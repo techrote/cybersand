@@ -1,0 +1,44 @@
+{
+  "assigned_cases": [
+    "test_megaflora_performance_app"
+  ],
+  "completed": true,
+  "errors": [],
+  "physical_owner_acceptance": false,
+  "run_attempt": "1",
+  "run_id": "48188499907",
+  "source_tree": "f22108570a1da921814793ddae503590a213b89d",
+  "status": "passed",
+  "case": {
+    "name": "test_megaflora_performance_app",
+    "seconds": 1120.376,
+    "timeout_seconds": 1200.0,
+    "natural_completion": true,
+    "returncode": 0,
+    "status": "passed",
+    "log_sha256": "243fc3c644c5b872d16bded878131ea63530a2241cebf7182fa3243dd20926c6",
+    "requires_display": true
+  },
+  "margin_seconds": 79.62400000000002,
+  "source_fields": {
+    "source_commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "source_tree": "f22108570a1da921814793ddae503590a213b89d"
+  },
+  "raw_receipt": {
+    "bytes": 274513,
+    "sha256": "a9a55b5113edb59fbc97d4252b5368ca854da1f4ac2242307514294e2dee4e9f"
+  },
+  "outer_download_receipt": {
+    "artifact_id": 16233775101,
+    "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "run_id": 48188499907,
+    "job_id": 147912752230,
+    "outer": {
+      "bytes": 1373950,
+      "sha256": "4f2aea7eb7fa4730cc535223e0140335e3886aa21447232eb6a28ff25af3987a"
+    },
+    "members": 11,
+    "independently_downloaded_and_rehashed": true,
+    "extraction_crc_verified": true
+  }
+}

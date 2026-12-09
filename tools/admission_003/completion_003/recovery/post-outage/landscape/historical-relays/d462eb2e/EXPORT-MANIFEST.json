@@ -1,0 +1,164 @@
+{
+  "schema": "cybersand.historical-relay-content-export.v1",
+  "created_utc": "2026-12-09 00:02:01 UTC",
+  "source": "d462eb2ed3f673f935176471d908583cabec3f5a",
+  "tree": "53ef69494917680c34c39ebfb7e54f02c752da61",
+  "parents": [
+    "13b64889d84ad0134323c2a2c4c50cf347e6519b"
+  ],
+  "base": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+  "comparison": {
+    "status": "diverged",
+    "ahead_by": 31,
+    "behind_by": 15,
+    "common_base": "346fa1efd497fa75455ee7eeb9c7d78f80724fb2"
+  },
+  "source_directory": "tools/admission_003/completion_002/relay/",
+  "directory_listing": [
+    {
+      "path": "tools/admission_003/completion_002/relay/DEPENDENCIES.md",
+      "type": "file",
+      "blob_sha": "5ee843e997e211d929f41be07bc2151c4efb7a94",
+      "bytes": 6675
+    },
+    {
+      "path": "tools/admission_003/completion_002/relay/README.md",
+      "type": "file",
+      "blob_sha": "62b0977654ebcf0e22759089c66cdbf8f0ca672a",
+      "bytes": 5661
+    },
+    {
+      "path": "tools/admission_003/completion_002/relay/exact_source_relay.py",
+      "type": "file",
+      "blob_sha": "c7693c582e524b1391b48ebc580e001fc79d2677",
+      "bytes": 40836
+    },
+    {
+      "path": "tools/admission_003/completion_002/relay/run_native_spill.py",
+      "type": "file",
+      "blob_sha": "5024c0011798754e9ae42abadfb2115fbfae9b72",
+      "bytes": 7780
+    },
+    {
+      "path": "tools/admission_003/completion_002/relay/test_exact_source_relay.py",
+      "type": "file",
+      "blob_sha": "5114e416e02b38399dda46d2a515faa5b83b8dd8",
+      "bytes": 18055
+    },
+    {
+      "path": "tools/admission_003/completion_002/relay/test_fresh_runtime.py",
+      "type": "file",
+      "blob_sha": "4a9f44074c93025124d34ee1df71733e8e350db8",
+      "bytes": 4501
+    },
+    {
+      "path": "tools/admission_003/completion_002/relay/test_native_science.py",
+      "type": "file",
+      "blob_sha": "0e03a16ccad7c794aaf58ee229cd2a9f3d1b97cb",
+      "bytes": 6982
+    },
+    {
+      "path": "tools/admission_003/completion_002/relay/test_scientific_successor.py",
+      "type": "file",
+      "blob_sha": "a37f8914bdaba42a01a16c912a3ab1ae5c3da7ca",
+      "bytes": 18671
+    },
+    {
+      "path": "tools/admission_003/completion_002/relay/test_wave_checkout.py",
+      "type": "file",
+      "blob_sha": "638c5d239ce254567ddba5089937b5fb3997fa0c",
+      "bytes": 4214
+    }
+  ],
+  "files": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/DEPENDENCIES.md",
+      "original_path": "tools/admission_003/completion_002/relay/DEPENDENCIES.md",
+      "blob_sha": "5ee843e997e211d929f41be07bc2151c4efb7a94",
+      "bytes": 6675,
+      "sha256": "ef33879d1c3aab88baca2e0e365e2c9ad4f1f26f2c54dd5dc09b37c55ad3c8bb"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/README.md",
+      "original_path": "tools/admission_003/completion_002/relay/README.md",
+      "blob_sha": "62b0977654ebcf0e22759089c66cdbf8f0ca672a",
+      "bytes": 5661,
+      "sha256": "520873a3047df9a3cbc8c27d39b97303ce2987e76e33b67952d865e87caefc38"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/exact_source_relay.py",
+      "original_path": "tools/admission_003/completion_002/relay/exact_source_relay.py",
+      "blob_sha": "c7693c582e524b1391b48ebc580e001fc79d2677",
+      "bytes": 40836,
+      "sha256": "92c8faaa959ed0c45c3a4759bbd34a9106d1815444a7dfaa545330984514bbe2"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/run_native_spill.py",
+      "original_path": "tools/admission_003/completion_002/relay/run_native_spill.py",
+      "blob_sha": "5024c0011798754e9ae42abadfb2115fbfae9b72",
+      "bytes": 7780,
+      "sha256": "57292dc5322cf31a4e95630fd4b10b1c8fbed1e0f47730f67e4430226f77fddf"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/test_exact_source_relay.py",
+      "original_path": "tools/admission_003/completion_002/relay/test_exact_source_relay.py",
+      "blob_sha": "5114e416e02b38399dda46d2a515faa5b83b8dd8",
+      "bytes": 18055,
+      "sha256": "01597fb21dbb825163b8b9a79546cc0df2165dcf5672eea2e9765fd7a70922fa"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/test_fresh_runtime.py",
+      "original_path": "tools/admission_003/completion_002/relay/test_fresh_runtime.py",
+      "blob_sha": "4a9f44074c93025124d34ee1df71733e8e350db8",
+      "bytes": 4501,
+      "sha256": "fc8a43c84cf1b5be07e541356447c365a32380beb61335486dd7c25f86c46314"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/test_native_science.py",
+      "original_path": "tools/admission_003/completion_002/relay/test_native_science.py",
+      "blob_sha": "0e03a16ccad7c794aaf58ee229cd2a9f3d1b97cb",
+      "bytes": 6982,
+      "sha256": "593e6237044628eba9b797b28c67478fcabb1cdcdef2f5a9520da8ada56c640e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/test_scientific_successor.py",
+      "original_path": "tools/admission_003/completion_002/relay/test_scientific_successor.py",
+      "blob_sha": "a37f8914bdaba42a01a16c912a3ab1ae5c3da7ca",
+      "bytes": 18671,
+      "sha256": "e686e169af8081fb346787b1f4002ce236243f6f538385db745fb9e701ee5b35"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/test_wave_checkout.py",
+      "original_path": "tools/admission_003/completion_002/relay/test_wave_checkout.py",
+      "blob_sha": "638c5d239ce254567ddba5089937b5fb3997fa0c",
+      "bytes": 4214,
+      "sha256": "0b31e99dae09b1dde2fd52539b1c503a736607cfbbed4d67c963f7aeba919630"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/.github/workflows/admission-003-exact-source-relay.yml",
+      "original_path": ".github/workflows/admission-003-exact-source-relay.yml",
+      "blob_sha": "bd1eda6f24c6be84970fae6055586fcbc4dca90b",
+      "bytes": 8957,
+      "sha256": "9e082a84db08ab0ba1695a398affbf90b6eb5a72b4b0b27bbe1ac939304e9c6b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/.github/admission-003-exact-source-request.json",
+      "original_path": ".github/admission-003-exact-source-request.json",
+      "blob_sha": "2a827e31086f705fe150903594f6dd9e31be05fb",
+      "bytes": 313,
+      "sha256": "ab35aabb29e4e4aae88601971cf498e759bab045da9ee93268541a1b98555174"
+    }
+  ],
+  "files_count": 11,
+  "bytes": 122645,
+  "bundle_head": false,
+  "git_head_recreated": false,
+  "original_commit_required": true,
+  "limits": [
+    "Exact historical relay content export; original publicd462 source/tree remains an explicit prerequisite for source identity and executable replay.",
+    "All nine tracked files under the frozen relay directory plus actual workflow/request are exported. Original Git file modes and the full Git HEAD are not reconstructed by these content copies.",
+    "This successor remains divergent from G; it is never advertised as a G-descendant recovery head.",
+    "The request being armed and code being recoverable supplies no scientific execution, admission or physical acceptance credit.",
+    "Earlier13b content export remains separately retained."
+  ]
+}

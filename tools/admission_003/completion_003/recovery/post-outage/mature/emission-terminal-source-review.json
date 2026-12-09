@@ -1,0 +1,75 @@
+{
+  "schema": "cybersand.admission003.independent-source-review.v1",
+  "reviewer": "Specialist2 landscape_startup",
+  "decision": "No source blocker; actual hosted controls remain required",
+  "source": {
+    "helper_blob": "bbbd6b6fd4cc7c528a33ea8ac35b67cb9fa8a6e5",
+    "helper_sha256": "5a1e095db635157dc6c00c3954aaf689b46323b22e351ac172cf9805687d1df0",
+    "component_blob": "96c82bb155f6dccd2914d0db502f8d512e77d566",
+    "component_sha256": "69e6f68a163b984b6552f872d06113a1b92c8dd1b23036fdc237ae815a9a5703",
+    "main_fixture_blob": "c2f5e3ea29aacd963130f2ebcb62e4d4b65cd433",
+    "main_fixture_sha256": "14e48268ddf9f1e9e9274d519d22959724c80a40f1079c301704bc9ad830f71a",
+    "prior_helper_blob": "b3a2627e5c923baa4b82aabe1d3a0c423431801a"
+  },
+  "byte_projection": {
+    "projection_equal": true,
+    "original_sha": "2f2d58d2a88c0b9097049f2cb71e51c746acc88fc4b0cb4ae1a0b78ae29f128c",
+    "projection_sha": "2f2d58d2a88c0b9097049f2cb71e51c746acc88fc4b0cb4ae1a0b78ae29f128c",
+    "changes": [
+      {
+        "from": "var _retired := false\n",
+        "to": "",
+        "count": 1
+      },
+      {
+        "from": "if _retired or not _main_thread(): return null",
+        "to": "if not _main_thread(): return null",
+        "count": 1
+      },
+      {
+        "from": "if _retired or not _main_thread() or is_instance_valid(_viewport)",
+        "to": "if not _main_thread() or is_instance_valid(_viewport)",
+        "count": 1
+      },
+      {
+        "from": "\tif _retired: return\n",
+        "to": "",
+        "count": 10
+      },
+      {
+        "from": "\t# Terminal before any disconnect can re-enter through another owner.\n\t_retired = true\n",
+        "to": "",
+        "count": 1
+      },
+      {
+        "from": "return not _retired and is_instance_valid(_viewport)",
+        "to": "return is_instance_valid(_viewport)",
+        "count": 1
+      },
+      {
+        "from": "{\"reason\":reason, \"retired\":_retired, \"fills\":fills",
+        "to": "{\"reason\":reason, \"fills\":fills",
+        "count": 1
+      },
+      {
+        "from": "\t_supported = false\n\t_guarding = false\n\t_poisoned = true\n",
+        "to": "",
+        "count": 1
+      }
+    ]
+  },
+  "findings": [
+    "Retirement first disables scheduling and clears pending/signature state, then sets the terminal bit before observer/resource disconnects.",
+    "Factories, enable/refuse, source callbacks, guard and returned-frame handling refuse all work after terminal retirement; guard and returned-frame handling recheck after state validation.",
+    "Guard reentry flags are sealed conservatively and owns_target becomes false; late certificate-revocation callbacks cannot change reason from retired or reacquire resources.",
+    "The additive component invokes each late entry point and repeated retirement, requires unchanged terminal status and a disconnected returned-frame callback.",
+    "The actual Main fixture now reports final status and requires retired=true, inactive state, retired reason and disconnected returned observer.",
+    "Removing precisely the recorded terminal-state changes restores the complete previous helper bytes. Literal shaders, Main production source and prior pixel arithmetic are unchanged."
+  ],
+  "limits": [
+    "No execution was performed in this independent review.",
+    "Earlier real Main shutdown failure remains failed; this source correction is not a retrospective pass.",
+    "Default remains OFF and no performance or physical acceptance is inferred."
+  ],
+  "review_record_created_at_utc": "2026-12-08 23:34:09 UTC"
+}

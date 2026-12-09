@@ -1,0 +1,172 @@
+{
+  "schema": "cybersand.historical-policy-projection-causal-proof.v1",
+  "status": "passed",
+  "admission": false,
+  "original_spill_status": "45/47 on baseline and candidate; unchanged failures retained",
+  "scope": "Diagnostic owned-quiescent World digest substitution only. This is not production identity or replacement acceptance. GCC14 diagnostic compilation.",
+  "source_sha256": "376553d36e3b34cdf3e892c78a30e10353b5fa81b3c4d999764229085d78ec27",
+  "original_fixture_sha256": "d354b7430d9cf492b02443f467cee3cbb2e5fc2b656f73855a09e168d8c32deb",
+  "historical_policy_inputs_sha256": "6f060975e17f133d73fcd4926cb8dd18a7aa0ef1639970b6637610e8975f922c",
+  "build_receipt_sha256": "c484b01163278bf610314d9f77e2dff2ddec35a87bee7c3f128cfa50d45b9a5b",
+  "commands": [
+    {
+      "name": "compile",
+      "command": [
+        "/usr/bin/g++",
+        "-std=c++20",
+        "-O3",
+        "-DNDEBUG",
+        "-pthread",
+        "-I/workspace/scratch/bd765445a1ed/wt-landscape/native/include",
+        "-I/workspace/scratch/bd765445a1ed/wt-landscape/native/src",
+        "-I/workspace/scratch/bd765445a1ed/wt-landscape/native/tests",
+        "-c",
+        "/workspace/scratch/bd765445a1ed/evidence/landscape/wave-dry-gather/historical-policy-projection.cpp",
+        "-o",
+        "/workspace/scratch/bd765445a1ed/evidence/landscape/wave-dry-gather/historical-policy-projection-run/projection.o"
+      ],
+      "returncode": 0,
+      "seconds": 14.860030906000247,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline-link",
+      "command": [
+        "/usr/bin/g++",
+        "-pthread",
+        "/workspace/scratch/bd765445a1ed/evidence/mature/bulk-empty-copy/objects/baseline-world.o",
+        "/workspace/scratch/bd765445a1ed/evidence/mature/bulk-empty-copy/objects/material_rules.o",
+        "/workspace/scratch/bd765445a1ed/evidence/mature/bulk-empty-copy/objects/scheduler_geometry.o",
+        "/workspace/scratch/bd765445a1ed/evidence/mature/bulk-empty-copy/objects/settled_world_discovery.o",
+        "/workspace/scratch/bd765445a1ed/evidence/mature/bulk-empty-copy/objects/render_snapshot.o",
+        "/workspace/scratch/bd765445a1ed/evidence/mature/bulk-empty-copy/objects/c_api.o",
+        "/workspace/scratch/bd765445a1ed/evidence/landscape/wave-dry-gather/historical-policy-projection-run/projection.o",
+        "-o",
+        "/workspace/scratch/bd765445a1ed/evidence/landscape/wave-dry-gather/historical-policy-projection-run/baseline-projection"
+      ],
+      "returncode": 0,
+      "seconds": 0.11486815399985062,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline-base",
+      "command": [
+        "/workspace/scratch/bd765445a1ed/evidence/landscape/wave-dry-gather/historical-policy-projection-run/baseline-projection",
+        "--filter",
+        "disabled spill reproduces the base law"
+      ],
+      "returncode": 0,
+      "seconds": 19.663787632000094,
+      "stdout_sha256": "fb36d8ef5667519aac29b538f8a1be2c258d0b63c622394098bef742f27e6870",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline-stream",
+      "command": [
+        "/workspace/scratch/bd765445a1ed/evidence/landscape/wave-dry-gather/historical-policy-projection-run/baseline-projection",
+        "--filter",
+        "stream draw zero is the earlier spill World"
+      ],
+      "returncode": 0,
+      "seconds": 1.7258812109994324,
+      "stdout_sha256": "e0e86e184b25e937dbd28419280d68380c914e77f786d0e4b99c9fd240b80f91",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate-link",
+      "command": [
+        "/usr/bin/g++",
+        "-pthread",
+        "/workspace/scratch/bd765445a1ed/evidence/landscape/wave-dry-gather/objects/candidate-world.o",
+        "/workspace/scratch/bd765445a1ed/evidence/mature/bulk-empty-copy/objects/material_rules.o",
+        "/workspace/scratch/bd765445a1ed/evidence/mature/bulk-empty-copy/objects/scheduler_geometry.o",
+        "/workspace/scratch/bd765445a1ed/evidence/mature/bulk-empty-copy/objects/settled_world_discovery.o",
+        "/workspace/scratch/bd765445a1ed/evidence/mature/bulk-empty-copy/objects/render_snapshot.o",
+        "/workspace/scratch/bd765445a1ed/evidence/mature/bulk-empty-copy/objects/c_api.o",
+        "/workspace/scratch/bd765445a1ed/evidence/landscape/wave-dry-gather/historical-policy-projection-run/projection.o",
+        "-o",
+        "/workspace/scratch/bd765445a1ed/evidence/landscape/wave-dry-gather/historical-policy-projection-run/candidate-projection"
+      ],
+      "returncode": 0,
+      "seconds": 0.11563762799960386,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate-base",
+      "command": [
+        "/workspace/scratch/bd765445a1ed/evidence/landscape/wave-dry-gather/historical-policy-projection-run/candidate-projection",
+        "--filter",
+        "disabled spill reproduces the base law"
+      ],
+      "returncode": 0,
+      "seconds": 19.901807975000338,
+      "stdout_sha256": "fb36d8ef5667519aac29b538f8a1be2c258d0b63c622394098bef742f27e6870",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate-stream",
+      "command": [
+        "/workspace/scratch/bd765445a1ed/evidence/landscape/wave-dry-gather/historical-policy-projection-run/candidate-projection",
+        "--filter",
+        "stream draw zero is the earlier spill World"
+      ],
+      "returncode": 0,
+      "seconds": 1.474037120999128,
+      "stdout_sha256": "e0e86e184b25e937dbd28419280d68380c914e77f786d0e4b99c9fd240b80f91",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "runs": [
+    {
+      "arm": "baseline",
+      "filter": "disabled spill reproduces the base law",
+      "rows": 12,
+      "executable_sha256": "101aaf98e47582f9db191d467573b5dd1e9a0aba8304b123cf99b2d036125253",
+      "current_and_historical_per_byte_oracles_match": true,
+      "actual_identity_restored": true,
+      "diagnostic_projection_matches_unchanged_historical_pins": true
+    },
+    {
+      "arm": "baseline",
+      "filter": "stream draw zero is the earlier spill World",
+      "rows": 4,
+      "executable_sha256": "101aaf98e47582f9db191d467573b5dd1e9a0aba8304b123cf99b2d036125253",
+      "current_and_historical_per_byte_oracles_match": true,
+      "actual_identity_restored": true,
+      "diagnostic_projection_matches_unchanged_historical_pins": true
+    },
+    {
+      "arm": "candidate",
+      "filter": "disabled spill reproduces the base law",
+      "rows": 12,
+      "executable_sha256": "6985136bc140f93e763cefd89509337fd35d0eeb419774b3cefd127511f42e81",
+      "current_and_historical_per_byte_oracles_match": true,
+      "actual_identity_restored": true,
+      "diagnostic_projection_matches_unchanged_historical_pins": true
+    },
+    {
+      "arm": "candidate",
+      "filter": "stream draw zero is the earlier spill World",
+      "rows": 4,
+      "executable_sha256": "6985136bc140f93e763cefd89509337fd35d0eeb419774b3cefd127511f42e81",
+      "current_and_historical_per_byte_oracles_match": true,
+      "actual_identity_restored": true,
+      "diagnostic_projection_matches_unchanged_historical_pins": true
+    }
+  ],
+  "objects_sha256": {
+    "/workspace/scratch/bd765445a1ed/evidence/mature/bulk-empty-copy/objects/baseline-world.o": "3161ae3830efd4987284df555b418a07cfb6d6b8fcbd6d3a34a570911968c09d",
+    "/workspace/scratch/bd765445a1ed/evidence/landscape/wave-dry-gather/objects/candidate-world.o": "e1208fa2a39c26c185d59b586c2a6bd9313fea509d28837580f17888efee4ec6",
+    "/workspace/scratch/bd765445a1ed/evidence/mature/bulk-empty-copy/objects/material_rules.o": "0fcaaee6cd135b6663ea3650a9982096ad0b88e0007d0369724e31d37e79781b",
+    "/workspace/scratch/bd765445a1ed/evidence/mature/bulk-empty-copy/objects/scheduler_geometry.o": "c4b7e2b9f375158c3e09d6a49e215048e3d6300e8ffb6f0d51e8fb77edc1d19f",
+    "/workspace/scratch/bd765445a1ed/evidence/mature/bulk-empty-copy/objects/settled_world_discovery.o": "5c2ba4667738524ac93b333f365c40ef2c2be90c2adf1de72a0c77a50b8b33f3",
+    "/workspace/scratch/bd765445a1ed/evidence/mature/bulk-empty-copy/objects/render_snapshot.o": "11c5e5c02debbad9cfb5803970bc89472b6be290fb13842e3dd93c1326fafec9",
+    "/workspace/scratch/bd765445a1ed/evidence/mature/bulk-empty-copy/objects/c_api.o": "391d3682f5555505125216c747fd77b7ec373da17291b6021c794d541e1f9db6"
+  },
+  "all16_historical_pins_exact": true,
+  "baseline_candidate_rows_identical": true,
+  "trace_sha256": "ff739b2c24ed35e0a069d54fdcbb3a32d21102d97d1f1e559437b92baaff2a3d"
+}

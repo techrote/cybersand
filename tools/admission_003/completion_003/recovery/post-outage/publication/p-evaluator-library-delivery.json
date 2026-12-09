@@ -1,0 +1,94 @@
+{
+  "schema": "cybersand.p.evaluator.durable.delivery.v1",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "tree": "f22108570a1da921814793ddae503590a213b89d",
+  "provider": {
+    "run_id": 48188525500,
+    "attempt": 1,
+    "job_id": 147929236581,
+    "artifact_id": 16233201924,
+    "outer_bytes": 110443149,
+    "outer_sha256": "7b6f21343435b2c2e2b309617515cf9c983281b8e9cd0cffaa5442bc7cd61437",
+    "outer_members": 2,
+    "outer_crc_pass": true
+  },
+  "inner": {
+    "file_name": "CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-4ef3b80abec9ffb29186467ba11258abb538ef3b.zip",
+    "bytes": 110441548,
+    "sha256": "4859328e7ce60d18d9a9bf37b5af0ec506aacbd269a1b8b57935540a375a399f",
+    "members": 2897,
+    "all_member_crc_pass": true,
+    "manifest_sha256": "7ee07a3b649cc73e4eeaef65355cd407516f2c2c6ea6df08bbc7a4dae1b275fb",
+    "original_review_evaluator_payload_files": 2895
+  },
+  "original_readers": {
+    "archive": "pass",
+    "fresh_same_source_manifest": "pass",
+    "full_input_custody_163": "pass",
+    "four_original_published_provenance_readers": "pass",
+    "published_pointer_scope": "actual tracked LFS pointer identities; no Linux runtime execution",
+    "actual_delivered_windows_native_join": "pass",
+    "actual_backend_build_record_join": "pass",
+    "local_original_reader_receipt": {
+      "bytes": 2753,
+      "sha256": "bee0c9843115031ccef685c708e4b133bba47d0b5260239a6b79040a8e3fdb71"
+    }
+  },
+  "library_save": {
+    "operation": "create_library_file",
+    "status": "succeeded",
+    "path": "/CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-4ef3b80abec9ffb29186467ba11258abb538ef3b.zip",
+    "file_id": "file_000000008bf882438a1e984577d54bd7",
+    "library_file_id": "libfile_132801ba55888191b15919e1605c8e39",
+    "file_name": "CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-4ef3b80abec9ffb29186467ba11258abb538ef3b.zip",
+    "current_version_number": 0,
+    "restored_from_version_number": null,
+    "xattrs": [
+      {
+        "name": "user.library-file-version",
+        "value": "0"
+      }
+    ],
+    "directory_id": "libdir_cfea78bef4c08191bf7c6e185190cdac",
+    "mime_type": "application/zip",
+    "library_artifact_type": "other",
+    "file_size_bytes": 110441548,
+    "external_connectors_accessed": false
+  },
+  "library_readback": {
+    "prepared_transfer_without_credentials": {
+      "transfer_id": "materialize-1",
+      "file_id": "file_000000008bf882438a1e984577d54bd7",
+      "library_file_id": "libfile_132801ba55888191b15919e1605c8e39",
+      "file_name": "CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-4ef3b80abec9ffb29186467ba11258abb538ef3b.zip",
+      "suggested_path": "CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-4ef3b80abec9ffb29186467ba11258abb538ef3b.zip",
+      "current_version_number": 0,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "workspace_path": null,
+      "method": "GET",
+      "mime_type": "application/zip",
+      "size_bytes": 110441548
+    },
+    "helper": "/home/agent/.codex/plugins/cache/openai-curated-remote/openai-library/0.1.93/skills/library/scripts/library_file_transfer.py",
+    "operation": "materialize",
+    "expected_sha256": "4859328e7ce60d18d9a9bf37b5af0ec506aacbd269a1b8b57935540a375a399f",
+    "exit_code": 0,
+    "stdout_path": "/tmp/cybersand-completion003-publication/library-readback/CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-4ef3b80abec9ffb29186467ba11258abb538ef3b.zip",
+    "semantics": "Original bundled helper downloads independent saved bytes, requires expected digest before atomic installation, and applies/verifies Library identity attributes.",
+    "original_local_rehash_and_xattrs": {
+      "bytes": 110441548,
+      "sha256": "4859328e7ce60d18d9a9bf37b5af0ec506aacbd269a1b8b57935540a375a399f",
+      "library_file_id": "libfile_132801ba55888191b15919e1605c8e39",
+      "version": 0
+    },
+    "extra_redundant_local_comparison": "not executed: exec-server disconnected before process creation; no claim of its receipt write or duplicate removal"
+  },
+  "physical_execution": false,
+  "admission": false,
+  "disposition": "Experimental / Draft / HOLD"
+}

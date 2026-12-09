@@ -1,0 +1,89 @@
+{
+  "schema": "cybersand.completion003.full-history-startup-alternative-review.v1",
+  "observed_utc": "2026-12-09T00:37:08Z",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "tree": "f22108570a1da921814793ddae503590a213b89d",
+  "decision": "Do not integrate the experimental canonical full-history transport into ordinary Main to address complete-program startup.",
+  "method": "Read-only inspection of exact committed P Git objects. No shader, application, flag, readiness, workload or acceptance predicate was changed.",
+  "source_files": [
+    {
+      "path": "godot/scripts/palette_shader_selector.gd",
+      "bytes": 8250,
+      "sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb"
+    },
+    {
+      "path": "godot/scripts/palette_presentation_cache.gd",
+      "bytes": 20235,
+      "sha256": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa"
+    },
+    {
+      "path": "godot/shaders/material_palette.gdshader",
+      "bytes": 155266,
+      "sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349"
+    },
+    {
+      "path": "godot/scripts/main.gd",
+      "bytes": 485742,
+      "sha256": "dac4662748d63901a17630e69a2068789861598c8670af96e81f0d03dbcd98e0"
+    }
+  ],
+  "source_findings": [
+    {
+      "path": "godot/scripts/palette_shader_selector.gd",
+      "lines": "82-86",
+      "finding": "full_history_for_driver explicitly selects an experimental complete previous-finish transport contract."
+    },
+    {
+      "path": "godot/scripts/palette_presentation_cache.gd",
+      "lines": "14-25",
+      "finding": "SELECTED_SHADER and CANONICAL_FULL_HISTORY are distinct contracts. Driver/blend alone are explicitly not consent to change the presented picture; only exact environment value1 selects the latter."
+    },
+    {
+      "path": "godot/shaders/material_palette.gdshader",
+      "lines": "3522-3540",
+      "finding": "Ordinary ANGLE uses material_base_colour for the previous publication. The experimental transport can read the complete previous material_colour finish from its side target. These are not the same live crossfade expression."
+    },
+    {
+      "path": "godot/scripts/palette_presentation_cache.gd",
+      "lines": "237-241",
+      "finding": "At exact snapshot_blend1, full_side_history is disabled and the established combined-cache/direct endpoint is retained."
+    },
+    {
+      "path": "godot/shaders/material_palette.gdshader",
+      "lines": "3485-3500",
+      "finding": "The transport shader still contains the same complete current material_colour call and adds side/packing control flow. No removal of this expensive complete compiler body is established by this source route."
+    },
+    {
+      "path": "godot/scripts/main.gd",
+      "lines": "2461-2466",
+      "finding": "The existing explicit environment contract is already integrated before palette-cache initialization; a new ordinary fallback selection would change that contract/default scope."
+    }
+  ],
+  "existing_numerical_scope": "The original106/212 experimental full-history numerical population proves its own canonical full-history contract. It does not prove equivalence to ordinary ANGLE bounded-crossfade Main.",
+  "actual_startup_failure": {
+    "run_id": 48188171570,
+    "attempt": 1,
+    "job_id": 147911297632,
+    "artifact_id": 16234446744,
+    "artifact_bytes": 649076,
+    "artifact_sha256": "4d93906cbcf565ce0f90ca77596404fa8f545ef60f50bf637bd68768960cf153",
+    "checks": 14,
+    "failures": [
+      "ordinary authored start installs"
+    ],
+    "process_seconds": 87.558,
+    "natural_completion": true,
+    "returncode": 1,
+    "original_outer_seconds": 600,
+    "original_fixture_ready_seconds": 60,
+    "process_relative_submission_msec": 11093,
+    "process_relative_return_msec": 85113,
+    "interval_msec": 74020,
+    "source_drift": false
+  },
+  "limits": [
+    "No claim that this source-only review measures full-history compiler performance.",
+    "No new compiler experiment or application run was dispatched.",
+    "Both final P Water213 passes and three default Main125 passes remain separate observations; the explicit complete-shader Main failure remains a blocker."
+  ]
+}

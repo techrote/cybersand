@@ -1,0 +1,639 @@
+{
+  "schema": "cybersand.completion003.post-outage-append6.v1",
+  "verified_utc": "2026-12-09 00:59:07 UTC",
+  "base_commit": "e2bee614d00d2b8b7f551f75fd4d17bb7ab53ca1",
+  "base_tree": "385fa4a79d92fba1626f44277bdbafebd51df390",
+  "base_files": 144,
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "source_tree": "f22108570a1da921814793ddae503590a213b89d",
+  "entries_count": 103,
+  "entries_bytes": 19092430,
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/candidate-p-job-147907452613.log",
+      "blob_sha": "cd967544ee59ef6ee4f12c9b420b6b48d441c204",
+      "bytes": 229906,
+      "sha256": "03c53910dd0baffc213fed3f28b979c310f62d6069931b0b9d5326dda1012206"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/candidate-p-job-147907453542.log",
+      "blob_sha": "5a40be359eee43ceb68652879abee93e0c17bdfb",
+      "bytes": 223123,
+      "sha256": "aabd539e8fec02f3c34437b224d9107c4dffd434ee7b556b2830caaf6fcb2413"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/candidate-p-job-147909932879.log",
+      "blob_sha": "281e35c271756e884333eebbdef25f7ddc808e80",
+      "bytes": 262576,
+      "sha256": "a189b68e01d0f1dea55431c016b267e86fec3df52e153e4bde4b79a0805f07d9"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/candidate-p-job-147909867937.log",
+      "blob_sha": "a8fb57d177d6895a9f5b6469524255c89ea7f254",
+      "bytes": 211287,
+      "sha256": "7a3288008c285b35e0174fce58db7398341231f82f8109c844dbd9a86955d62a"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/candidate-p-initial-original-readback.json",
+      "blob_sha": "b9fade755879df6d38d950e40bb3ef31bbb89c4b",
+      "bytes": 959353,
+      "sha256": "65f2bebf18e6e4fe00686a544114a90507c80a199b4552f2ff863e07ca4a3069"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/candidate-p-scoped-job-147908651760.log",
+      "blob_sha": "518c9a80bf681375b64ac8d7d37a6626979617d8",
+      "bytes": 28444,
+      "sha256": "1dae67980da5abd849b5f7dbdcad188ec83d913cf65c5d2e6bb494c8903e9def"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/candidate-p-scoped-job-147908652161.log",
+      "blob_sha": "6e160f1e9aa3fb6becb82449457745eae059b6f6",
+      "bytes": 253107,
+      "sha256": "576cf8c1b59147006e999dc742ba22dbce852515a70c3c9a0880552a200cb656"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/candidate-p-scoped-job-147908652225.log",
+      "blob_sha": "dcb14203fd5c7d3cddc30f26f31fd07b58d96f76",
+      "bytes": 234157,
+      "sha256": "69f9ef77624ef1339072794b221b1e34bf6e5d05184525c51e1517ba457980d7"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/candidate-p-scoped-job-147908652300.log",
+      "blob_sha": "baba6016461d244c780cb763865b65efa016b12f",
+      "bytes": 223938,
+      "sha256": "a4388fea864efd663add4fa5c5ee3f0bfaa8f877ef742d82015e973fc367b2d3"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/candidate-p-scoped-job-147908652329.log",
+      "blob_sha": "deaac1aa609febf7643fe907f82d257628d39829",
+      "bytes": 245212,
+      "sha256": "c87df3893f5562976a572dffebd2a22ad99651dd54322ed561dfd2900c79a98f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/candidate-p-scoped-job-147908652450.log",
+      "blob_sha": "d53100190e0f92abc50ebcb7ae7d62bddec1ed05",
+      "bytes": 250492,
+      "sha256": "99e867321fc2e0b35bf359d186728b009fd96b76707e8469ea4e65e3a56b5ded"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/candidate-p-scoped-job-147911297140.log",
+      "blob_sha": "0cda0aaf0d33fae249ff01c42301eb64fd8402a0",
+      "bytes": 707442,
+      "sha256": "9a0e947915afafcf1f6267fbbd774e612a74793a5abb3b31db0b8584e6023bd5"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/candidate-p-scoped-presentation-originals.json",
+      "blob_sha": "acc3bbd5b52a7177b790a2fbf9f3d1942c2ffb45",
+      "bytes": 52124,
+      "sha256": "580ffc22f65bb4887f814bfa5387ed4d2a9ab9f376118361e996cfa103d8f557"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-art-linux-job-147908590898.log",
+      "blob_sha": "d38b83a39852c2936bb043f7b55b33254a262e70",
+      "bytes": 383459,
+      "sha256": "0fecd1fc7e2e2833cd470012c78b63522b343c21eb0bb57f04722e87f7458144"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-art-windows-job-147908591080.log",
+      "blob_sha": "a812bf2c142bfd81267b747abc6c2f3914fb262d",
+      "bytes": 787900,
+      "sha256": "c9165d118fccb5b8fe5635c0cf743e60a2b6a25c3c8b3eb51c8c07daf6112341"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-docs-pr-job-147907552416.log",
+      "blob_sha": "49f38e724698db3c82a7e3787e4ad71bdc41431e",
+      "bytes": 516584,
+      "sha256": "336704cfd631273bfb3eac4e7b7abce5f762e4a8c452ce7b3e3aa3af9c0c0139"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-strict-job-147908652125.log",
+      "blob_sha": "634a0d73deea35283dc917d7eaa023a72d7a4880",
+      "bytes": 403959,
+      "sha256": "3e4eedd0da94544ac26697ec33f5531df21027a99cc068f00f403e2dbadc500f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-history-natural-job-147909867417.log",
+      "blob_sha": "bea29bd3908c5e26e1841406a35c28c21a8facc4",
+      "bytes": 238317,
+      "sha256": "772f2021fd3d90ea23b11615023db39b99120d19bb4f3a90a931acfa643e2c59"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-history-visual-job-147909867926.log",
+      "blob_sha": "cf3102d6d62f73990595f6077a7fb5c3505d100f",
+      "bytes": 399053,
+      "sha256": "7d21e95140e8c9458a31c55f4902bd7a4b79d1ca60ed012f1c238017802e30a4"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-presentation-job-147909838269.log",
+      "blob_sha": "4c9dae6dc417aa56abff98ee209f378a8080fb7c",
+      "bytes": 367298,
+      "sha256": "bfd9b1e373147c81b41d8f2a9d345a54e7a38fb7815e8c8a11f9d2ee30ed017e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-art-docs-presentation-full-history-readback.json",
+      "blob_sha": "25a41132d04aeb520e49801addacac6ca04ad029",
+      "bytes": 251592,
+      "sha256": "920f885d1f06e216b654ddc5ac8ee97823a6e002610459843eadc18c363d73e4"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-full-native-windows-source-job-147909777647.log",
+      "blob_sha": "d1297484a042831135fb6ca86b529d680b01551c",
+      "bytes": 85138,
+      "sha256": "7980ebb96b4e2561411521040d265e65d4aa0e3f3947bec9936afde8501c1124"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-full-literal-native-material-job-147909778247.log",
+      "blob_sha": "0b432dfb93598c2b77cace9465cd2ee903d9cd4d",
+      "bytes": 29319,
+      "sha256": "415da616ff81435566c0e98888ab25b42e90341c1ee6975764375a4a6e12eacc"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-full-native-asan-ubsan-job-147910531981.log",
+      "blob_sha": "6fdd1888a263d3db503aee4e9489e547721c9461",
+      "bytes": 90716,
+      "sha256": "521befb343b081febc71ad71bd2ce3369b4e2ada4808d4250834f08018e5d41f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-full-native-tsan-job-147910532002.log",
+      "blob_sha": "e4f5d4bb2562d638b5b2156f5b5a12ba6fe582d7",
+      "bytes": 74280,
+      "sha256": "4a175b3198505ab075b059face8b02b6e91f26186f93d0bd71390b42ea780ebe"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-full-native-presentation-domain-job-147910531949.log",
+      "blob_sha": "e161464c0a85523d13816e403128fb6107f411b9",
+      "bytes": 31089,
+      "sha256": "4d1a95a4112fad27a97fa2754e6e093f84c077e7348da22625add3f948de6b73"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-original-native-partial-readback.json",
+      "blob_sha": "094e88c9359e8f1166634a422ab9ed549bb64cd5",
+      "bytes": 41958,
+      "sha256": "1bd8bb44f9c813ddcd20f5e4b325a20521a874177e44bfe9c7d8d2d8fcdb7aff"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-fresh-linux-producer-147909900516.log",
+      "blob_sha": "8a4576514efb290f5d1b0131f2ad277521a21da5",
+      "bytes": 372681,
+      "sha256": "cf8e31985f326fb80ff80c0795537d1259df4180b78cdc3c74029fc3d80a4511"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-fresh-windows-producer-147909901077.log",
+      "blob_sha": "6fa3cc92f7d0fbb18ac2849e425607523d27d26d",
+      "bytes": 352200,
+      "sha256": "ef2a322b8af7cd64a695a1e54be9b8689fba76b3ead8c6e9c7554f2518e4adeb"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-fresh-native-producer-custody.json",
+      "blob_sha": "87e318c1cdcc72f19dc053ae07c61d416091141d",
+      "bytes": 4408,
+      "sha256": "869dd499054390b6ffcfe74ca9540be35c5a6e2ba8a9303948a1f07a924b82fa"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/scientific-relay-successor-review.json",
+      "blob_sha": "cfe7036dd47b0ff74655c01a5bf71611317ab036",
+      "bytes": 2339,
+      "sha256": "d0d2ea4fffedbaa56dfb9ee453d541e5487aa4ba1945447f6ad10ce7399045a6"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission57-retirement-failure.json",
+      "blob_sha": "52a6003a7bfb5e10a0d6bd450164e817768357ee",
+      "bytes": 5630,
+      "sha256": "8c1c0efb658da866294d3b9841eb560673d9d23b9b5e9f0663966b496200b5de"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission57-job.log",
+      "blob_sha": "6d422572587c9ff490c5c6ab0cb2dcad668fd234",
+      "bytes": 598948,
+      "sha256": "a77c06f86b3497d759bef77a9f02cd2de17652d8c5aeae456976ada3180b652b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission453-correctness-readback.json",
+      "blob_sha": "b38ff412c6d6fbfdcb176bf7ae190a55cc16a5c7",
+      "bytes": 9850,
+      "sha256": "42faaddc675b2d0ef68be46cad0291b16eb62380b0a2f550955b7c8c74f6f930"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission453-job.log",
+      "blob_sha": "f3d3d0dca71037545c3862a10f23cc682306b577",
+      "bytes": 626518,
+      "sha256": "01a422d61c531e77ef3d0813c17c9d02de03d9510ac6f6e0a7165a103208fec1"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-terminal-fix-manifest.json",
+      "blob_sha": "c33ecfdce223c6c47b4411d4b77981c9ad6f1820",
+      "bytes": 4146,
+      "sha256": "d3e1b485b52564d62049cfc76623f4ff072bfe3bbeaeb879e067af355f7148c0"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-combined-initial-manifest.json",
+      "blob_sha": "0f7ac6813f6167d382fdae1630aacccf9d513fb7",
+      "bytes": 3626,
+      "sha256": "8160934e30e1c43fdcc8e403aa2a32b4fa59ca4cec1a224645dda44b17357ac9"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-combined-final-manifest.json",
+      "blob_sha": "4e6d2536a34f14b92c6a43b376a1825d8e354070",
+      "bytes": 4019,
+      "sha256": "4159a571d4b7b1636dd585a87019a4ee5cf8f0450fc609ce02f21adf8cc19c4c"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/principal-p-mature-initial-readback.json",
+      "blob_sha": "e9ffa23c59a28e0ae1808f682328e44d80fc007a",
+      "bytes": 21782,
+      "sha256": "2c9c2397f7a4f9f420b77fd48418531751f2d909d436e375819bcbdbf03d13ec"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/principal-p-default-mature-job.log",
+      "blob_sha": "b31e8446184dab8d6e0352f84ff519adec881a34",
+      "bytes": 561151,
+      "sha256": "a81217cc7a20c1f06a594e261890321177855bf4bb50c392905be2e63f260465"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/principal-p-focused-mature-job.log",
+      "blob_sha": "075d4a3dd83e07781b00d78da37e6f565aabfd18",
+      "bytes": 1505105,
+      "sha256": "f525b42eb7879e2f719c983cbf2bf2be5d7f279e921d5d8bc2a577808d41583f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/principal-p-focused-original-process-independent.json",
+      "blob_sha": "35259ae59c248ea1145f1dfc594f433e67d566f3",
+      "bytes": 23064,
+      "sha256": "15d0228711107a96efe731c64527cb358b141d75e5ae2fa8553ba2eac07c8a7b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-mature-unarmed-comparison-draft.py",
+      "blob_sha": "5ad76cf93afb5d7fa50cdbdaab2b6ade092eae13",
+      "bytes": 55800,
+      "sha256": "48b85001c464c400be72b6b13fd87ab79d42a8a0e55b21d1c50cfc35f2ad9d9e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-terminal-source-review.json",
+      "blob_sha": "bbbc5ee7f85ab4b68a31e30e21ad73a29d473d65",
+      "bytes": 3556,
+      "sha256": "70eb0b51b855b8b401554b9252aca59e75f6398f711e818a5e7e60bb9fcae656"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-final-step-source-review.json",
+      "blob_sha": "aacaeb3efe2cfa4d66efc991136909d0ee2c1f85",
+      "bytes": 2466,
+      "sha256": "7b3c7277066c433bf21658a898ac127c7f7fcecb8da2fa84383c531e628b10bf"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-step-custody-review.json",
+      "blob_sha": "bbada7904a03bf439ffdaf7a3556e8ce78a3d83f",
+      "bytes": 5557,
+      "sha256": "8e7df0fcebfbb0d861e9fb24f3ea58196862d9bd3a5020af89211961e73d5e1f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/emission-step-final-independent-review.json",
+      "blob_sha": "aacaeb3efe2cfa4d66efc991136909d0ee2c1f85",
+      "bytes": 2466,
+      "sha256": "7b3c7277066c433bf21658a898ac127c7f7fcecb8da2fa84383c531e628b10bf"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/13b64889/.github/admission-003-exact-source-request.json",
+      "blob_sha": "aa9512ae7ac19bd49f671838cc3421b2b4beecaa",
+      "bytes": 310,
+      "sha256": "bf7ff13805d12d7733e9e5ca925795ed5484b35b60dceddc54bf8f33bc0f96e5"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/13b64889/.github/workflows/admission-003-exact-source-relay.yml",
+      "blob_sha": "208ca45d4a7beee597ee435c95a881e801633662",
+      "bytes": 8498,
+      "sha256": "e71b10ab5f3105687a3c8f92561e66aa9ab6824c3b8b53869dc1ea38aee344cc"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/13b64889/EXPORT-MANIFEST.json",
+      "blob_sha": "10fcc5d8bd1d4b7f21a0429fcc8e4fe6e46c8933",
+      "bytes": 7344,
+      "sha256": "099826c16be16352ab4595202d05ad496bec5d60082f8195ec0c93009df3c576"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/13b64889/tools/admission_003/completion_002/relay/DEPENDENCIES.md",
+      "blob_sha": "5ee843e997e211d929f41be07bc2151c4efb7a94",
+      "bytes": 6675,
+      "sha256": "ef33879d1c3aab88baca2e0e365e2c9ad4f1f26f2c54dd5dc09b37c55ad3c8bb"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/13b64889/tools/admission_003/completion_002/relay/exact_source_relay.py",
+      "blob_sha": "988b5337b62859d043a60472a4d1005536a1bb29",
+      "bytes": 32150,
+      "sha256": "38af684afb2ac9dc859798177047d5376a1ac589623d4d62685473bf0e05be8b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/13b64889/tools/admission_003/completion_002/relay/README.md",
+      "blob_sha": "62b0977654ebcf0e22759089c66cdbf8f0ca672a",
+      "bytes": 5661,
+      "sha256": "520873a3047df9a3cbc8c27d39b97303ce2987e76e33b67952d865e87caefc38"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/13b64889/tools/admission_003/completion_002/relay/run_native_spill.py",
+      "blob_sha": "39bdbae3e5a9821497f1b902b2423ae4933da9f6",
+      "bytes": 7390,
+      "sha256": "c631cc815e08755ff1d936dfeeeeab2ae9139d89d12065ef7ffc39fa70d79094"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/13b64889/tools/admission_003/completion_002/relay/test_exact_source_relay.py",
+      "blob_sha": "5114e416e02b38399dda46d2a515faa5b83b8dd8",
+      "bytes": 18055,
+      "sha256": "01597fb21dbb825163b8b9a79546cc0df2165dcf5672eea2e9765fd7a70922fa"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/13b64889/tools/admission_003/completion_002/relay/test_fresh_runtime.py",
+      "blob_sha": "4a9f44074c93025124d34ee1df71733e8e350db8",
+      "bytes": 4501,
+      "sha256": "fc8a43c84cf1b5be07e541356447c365a32380beb61335486dd7c25f86c46314"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/13b64889/tools/admission_003/completion_002/relay/test_native_science.py",
+      "blob_sha": "0e03a16ccad7c794aaf58ee229cd2a9f3d1b97cb",
+      "bytes": 6982,
+      "sha256": "593e6237044628eba9b797b28c67478fcabb1cdcdef2f5a9520da8ada56c640e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/13b64889/tools/admission_003/completion_002/relay/test_wave_checkout.py",
+      "blob_sha": "638c5d239ce254567ddba5089937b5fb3997fa0c",
+      "bytes": 4214,
+      "sha256": "0b31e99dae09b1dde2fd52539b1c503a736607cfbbed4d67c963f7aeba919630"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/.github/admission-003-exact-source-request.json",
+      "blob_sha": "2a827e31086f705fe150903594f6dd9e31be05fb",
+      "bytes": 313,
+      "sha256": "ab35aabb29e4e4aae88601971cf498e759bab045da9ee93268541a1b98555174"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/.github/workflows/admission-003-exact-source-relay.yml",
+      "blob_sha": "bd1eda6f24c6be84970fae6055586fcbc4dca90b",
+      "bytes": 8957,
+      "sha256": "9e082a84db08ab0ba1695a398affbf90b6eb5a72b4b0b27bbe1ac939304e9c6b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/EXPORT-MANIFEST.json",
+      "blob_sha": "38a5d2e0ce234a7afbedbfc0ec732605fd011d78",
+      "bytes": 7966,
+      "sha256": "74b82a334a1e6b6a9ea8f24ead2b50e17bd6e4d8978f874f068ea7086c1d68aa"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/DEPENDENCIES.md",
+      "blob_sha": "5ee843e997e211d929f41be07bc2151c4efb7a94",
+      "bytes": 6675,
+      "sha256": "ef33879d1c3aab88baca2e0e365e2c9ad4f1f26f2c54dd5dc09b37c55ad3c8bb"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/exact_source_relay.py",
+      "blob_sha": "c7693c582e524b1391b48ebc580e001fc79d2677",
+      "bytes": 40836,
+      "sha256": "92c8faaa959ed0c45c3a4759bbd34a9106d1815444a7dfaa545330984514bbe2"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/README.md",
+      "blob_sha": "62b0977654ebcf0e22759089c66cdbf8f0ca672a",
+      "bytes": 5661,
+      "sha256": "520873a3047df9a3cbc8c27d39b97303ce2987e76e33b67952d865e87caefc38"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/run_native_spill.py",
+      "blob_sha": "5024c0011798754e9ae42abadfb2115fbfae9b72",
+      "bytes": 7780,
+      "sha256": "57292dc5322cf31a4e95630fd4b10b1c8fbed1e0f47730f67e4430226f77fddf"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/test_exact_source_relay.py",
+      "blob_sha": "5114e416e02b38399dda46d2a515faa5b83b8dd8",
+      "bytes": 18055,
+      "sha256": "01597fb21dbb825163b8b9a79546cc0df2165dcf5672eea2e9765fd7a70922fa"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/test_fresh_runtime.py",
+      "blob_sha": "4a9f44074c93025124d34ee1df71733e8e350db8",
+      "bytes": 4501,
+      "sha256": "fc8a43c84cf1b5be07e541356447c365a32380beb61335486dd7c25f86c46314"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/test_native_science.py",
+      "blob_sha": "0e03a16ccad7c794aaf58ee229cd2a9f3d1b97cb",
+      "bytes": 6982,
+      "sha256": "593e6237044628eba9b797b28c67478fcabb1cdcdef2f5a9520da8ada56c640e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/test_scientific_successor.py",
+      "blob_sha": "a37f8914bdaba42a01a16c912a3ab1ae5c3da7ca",
+      "bytes": 18671,
+      "sha256": "e686e169af8081fb346787b1f4002ce236243f6f538385db745fb9e701ee5b35"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/test_wave_checkout.py",
+      "blob_sha": "638c5d239ce254567ddba5089937b5fb3997fa0c",
+      "bytes": 4214,
+      "sha256": "0b31e99dae09b1dde2fd52539b1c503a736607cfbbed4d67c963f7aeba919630"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/owner-kit-carrier-decoder-controls.json",
+      "blob_sha": "e6569f6c66b411f05c8c7a8370e4abd1457b4862",
+      "bytes": 1792,
+      "sha256": "9476075da98f0554415419ad8514fdefe95c80c9472016926fc5862b23089410"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/owner-kit-carrier-decoder.js",
+      "blob_sha": "f9acd689e01b99d4c2cbc16a2656dc4891b61ed9",
+      "bytes": 5072,
+      "sha256": "f05371726595fc2edb6870cd4c9c86afe9a06ac75425d6d23cf15c97343ebb63"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/owner-refresh-carrier-audit-decoded.log",
+      "blob_sha": "88a3342a41b4fffb92216c9f645fa2dcc620e9ac",
+      "bytes": 1407500,
+      "sha256": "1b1db3b01d60ad9c1030e5e7ab831674972397503626b84ddd847c250fad567e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/owner-refresh-carrier-unarmed-readback.json",
+      "blob_sha": "f7d3d5757ece86bc100274c3be8b8a7a3021ce88",
+      "bytes": 23196,
+      "sha256": "fc76d8bde7ec9203d3b50f1d0a6b62fbad5f94b0e9d77dca6a5445281ec29617"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-focused-water-decoded.log",
+      "blob_sha": "4652364ab41af34e0b969caf272e8ed8ed34684c",
+      "bytes": 386336,
+      "sha256": "b752914a81fcf52f8835f2681da5dd906cfc18f3af461793fb62273cea7c6e10"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-focused-water-readback.json",
+      "blob_sha": "22aeee933d19a4fab5afb15ba2b88c67d5f2518f",
+      "bytes": 44278,
+      "sha256": "8c1c30c6371977e794681be687a47489ad0da6f8380362f8da53d0119cd95c53"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-full-water-decoded.log",
+      "blob_sha": "ef515b61de64f325fb7927e7d7b5cdcedd396e72",
+      "bytes": 416875,
+      "sha256": "95ecc6463bfdfd5748fd81ace5c1ce45e64335639f8340df685262e4efc32f65"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-full-water-readback.json",
+      "blob_sha": "57ce3ab2b0a6690d038217022b212c0131a59ded",
+      "bytes": 46104,
+      "sha256": "4d368d44d8f33949c45f258933134ce5435ca4d96e138cd2d5b52aef97dd1bd9"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/prepared-owner-recovery-publication-readback.json",
+      "blob_sha": "1185c4a5e227afe2d415ab798e78959336708123",
+      "bytes": 2823,
+      "sha256": "af3955ecb52d40efba1eb00ac9fcf063b1ff3ba83172f975c9ac672cb6563d37"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-policy-proof/historical-policy-inputs.json",
+      "blob_sha": "489c01530b75977c7182c200406288cc7fa4169a",
+      "bytes": 4897,
+      "sha256": "6f060975e17f133d73fcd4926cb8dd18a7aa0ef1639970b6637610e8975f922c"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-policy-proof/historical-policy-projection-run/receipt.json",
+      "blob_sha": "f8738acfec7b58bdc3a8ff5577c4718519a96a61",
+      "bytes": 9092,
+      "sha256": "57b862e3da211ac7b6f68355df5ef85fd0d414340098539588b3eb00c3273143"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/principal-p-mature-remaining-scoped-failures.json",
+      "blob_sha": "9ecf774540e856a8e74f8b288e6c0ad8a6c3df85",
+      "bytes": 55801,
+      "sha256": "10a530e501cbd6d908f06130e0782e687cdd57dff68787a8df5987917136611e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/principal-p-mature-job-147911297562.log",
+      "blob_sha": "75dfad6c1d9cab1ba6a200478e47ae56a6dc95bd",
+      "bytes": 566267,
+      "sha256": "22fb842ec304a4d98434a66ad9ff452d264a61ea76747343287ff949f483fef1"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/principal-p-mature-job-147911297563.log",
+      "blob_sha": "c9a71d582ed648e48fb4a4a009246f483506e663",
+      "bytes": 729945,
+      "sha256": "e58af9c489a0ea980f9080787fb007f8f16983b6b834b3a5ab782b93e2d9fb93"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/principal-p-mature-job-147911297615.log",
+      "blob_sha": "986f8b7469ea9c18d9d478d81ab04ebd45b195bc",
+      "bytes": 567054,
+      "sha256": "532b2b3e6735c6ae68faf89edb076b61771edd9af42f24e4d2469680d502910d"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/cf9ec756/EXPORT-MANIFEST.json",
+      "blob_sha": "13ca7fe84950bb8ec29f68a01ffe49da90511b60",
+      "bytes": 10257,
+      "sha256": "beb565bca7fed5ed819cc9a20bf1e9c39826aed37679343c9f8d701bca049b5f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/cf9ec756/.github/admission-003-exact-source-request.json",
+      "blob_sha": "3b4df9668188e011f21a3107f75889120a00107b",
+      "bytes": 316,
+      "sha256": "2c6df52c6c65613a849f605fccfe70828d57b3ff64bd7d72015dc4166bf073a1"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-full-history-startup-alternative-review.json",
+      "blob_sha": "02530704571b2cd705f368f170d0e520bd4734d3",
+      "bytes": 4192,
+      "sha256": "c077d15d828dab9076a7438df9198f8bd12511ef93e1bdb3b66f71ffab953f11"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-combined-d35-failed-job.log",
+      "blob_sha": "da4bcda2f01e09081be991ec821a2bcf21686d5f",
+      "bytes": 615564,
+      "sha256": "d9dc12cdeff54f68a20d3a0af81d6872243263e00d661d190d12616a0514021f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/pending-s1-append6-inventory.json",
+      "blob_sha": "e73afd022a31200a25eed87524ada0ac60aba267",
+      "bytes": 5982,
+      "sha256": "eb2bffc7fbba1745d13274937dc1413c7ba3816079f10fa0263b73d986f772bc"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/pending-s2-append6-inventory.json",
+      "blob_sha": "d67f013bffbae50164080314f4ae0f384aa5c53b",
+      "bytes": 12045,
+      "sha256": "8392ac2fa724fe3ffe06670a666ad33399da15476bed8c8fd5c957fd85d29881"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-main-five-independent-readback.json",
+      "blob_sha": "2664ee176254f96b04c6d299a99944a0169a55ea",
+      "bytes": 172079,
+      "sha256": "a7198fc670ae9aa222cdac091c44d8e643fcb279579e6eb5c1bc39d6db6203d9"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-main-default-r1-decoded.log",
+      "bytes": 372630,
+      "sha256": "601564def8d2f9eefd37531082ce77f5854b0b1fbea4383ee9a8d036fd43df09",
+      "blob_sha": "5fb740435a1b72d512fc8205b1ab3d87c8c3903e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-main-default-r2-decoded.log",
+      "bytes": 372855,
+      "sha256": "7f3af6f26c56f0f45e3b1654ce45f5e6b22bd0be8eb2c0dbc490a45dec6397a9",
+      "blob_sha": "64fb80b948b3835afb947d0560eff76bc6a341ae"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-main-default-r3-decoded.log",
+      "bytes": 372948,
+      "sha256": "023e82c033546feaddfd9a3746a8aa9a968eaf40f2ad2db2855bc9416547d975",
+      "blob_sha": "0b1a869b2ecefcb9c7f88de115c9d2470b393315"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-main-on-r1-decoded.log",
+      "bytes": 376032,
+      "sha256": "979a41a5a70d1e114d79bce81cf20f938c7355cf15b550183be8b7b5af42c3f9",
+      "blob_sha": "71d51542d12e35bdd108be1bd5ae395da52d0386"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-main-off-r1-decoded.log",
+      "bytes": 362186,
+      "sha256": "21801071c2e16bd12d2aec47cd286c018efdee8978b03ccea08e17bef87bb26a",
+      "blob_sha": "df03a7dc13a3b3262a5461410615152f4c57f820"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-evaluator-library-delivery.json",
+      "blob_sha": "1cb3934507bd7b3676fd80e13037996dc0928cfb",
+      "bytes": 4259,
+      "sha256": "5342bab9ddc387d13937ebd0d6e9471088696458ba1057c8a9da4cfe13013504"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-fresh-terminal-provider.json",
+      "blob_sha": "1c94ba29628d137ff4cd1aa307b2f4f965af3491",
+      "bytes": 64559,
+      "sha256": "126f11f04fb973f8b0423514d481afe97803e1e664608786cfaa4ac611f58e0e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/parent/restored-focused-mature/parent-download-receipt.json",
+      "blob_sha": "2225672ea22bf2fdba6d1c094b1045aec743869b",
+      "bytes": 362,
+      "sha256": "0ad44d574fb1c371cb659ad8639eb486fc2a29ccdf07cc92bc9a4c8342164535"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/parent/restored-focused-mature/parent-original-result-readback.json",
+      "blob_sha": "caa2483a325e1b4384a6d9aa898bf592f2790b8b",
+      "bytes": 1318,
+      "sha256": "0ab1cc3581ae303b51f4c8e21497ad5768b671722d302d782527c519a61c94d1"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/parent/checkpoint-o-gates.json",
+      "blob_sha": "9c26f3dbb91587dd6f2c6ad35d978cc9b3962e42",
+      "bytes": 95671,
+      "sha256": "68008dbf0b8cd21f6505035612a2a5021fb8c5cf79a990c9c93d80e8500b1995"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/parent/combined-custody-independent-review.json",
+      "blob_sha": "e52c825c3594279bd7f729d3c911b50b59a490d8",
+      "bytes": 2617,
+      "sha256": "7bc9830f9be1d83cf98e3bad5163b36523b0aed6518aa97bc7c621f3babed7ee"
+    }
+  ],
+  "parent_verification": "Every listed immutable UTF-8 Git blob was fetched and independently checked for exact byte count and SHA256. Hash implementation was checked against three standard vectors and the independently sealed615564-byte actuald35 raw log.",
+  "scope": "Cumulative evidence append only; no production source, admission decision, runtime pointer or prior classification changes.",
+  "limits": [
+    "New later owner-kit/column/liquid deliveries are separate forthcoming evidence; this manifest does not retroactively include them.",
+    "Root gate snapshot contains pending jobs and actual scoped failures. No aggregate is inferred from prerequisites.",
+    "The prototype camera Step correction is not executed in this evidence tranche.",
+    "Physical acceptance is false and PR966 remains Draft/HOLD."
+  ]
+}

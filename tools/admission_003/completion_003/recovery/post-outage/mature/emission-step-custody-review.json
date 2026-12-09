@@ -1,0 +1,108 @@
+{
+  "schema": "cybersand.admission003.emission-pending-step-independent-review.v1",
+  "reviewer": "publication_qualification",
+  "scope": "Independent immutable-source, producer/consumer custody, reader packet/frame joins and bounded workflow review only",
+  "manifest": {
+    "schema": "cybersand.emission-step-correctness-support.v1",
+    "base_source": "453a9605d4add0d9388e703dd6aa1d536ff15dab",
+    "files": [
+      {
+        "key": "base-fixture",
+        "path": "godot/tests/probe_paused_step_lifetime.gd",
+        "blob_sha": "1fc0ff14bb53d176253798706a6f97e29d98912b",
+        "bytes": 16920,
+        "sha256": "8e2175bab3427ca00f4b770adcd03b4c46c9bff076709e01f39cd85c6b813581"
+      },
+      {
+        "key": "fixture",
+        "path": "godot/tests/probe_emission_target_step.gd",
+        "blob_sha": "f5f98e3f088dc430dbb06458652c507aee97ab12",
+        "bytes": 12593,
+        "sha256": "8ea6049aa6d6fb6b146d383b99a0e816345b1b0d9d5a029cf1abc85491278642"
+      },
+      {
+        "key": "supervisor",
+        "path": "tools/admission_003/completion_003/presentation/run_emission_target_controls.py",
+        "blob_sha": "c97e2dbca1221b07170ad4cc811d275308e2b711",
+        "bytes": 35540,
+        "sha256": "3c856fb73b5e2e8df5a99bf3c1c5adfb299aebfb081752445a9d5b365c0f82fb"
+      },
+      {
+        "key": "tests",
+        "path": "tools/admission_003/completion_003/presentation/test_emission_target_controls.py",
+        "blob_sha": "c2da1c194cc1031103f49e8f0cc7d1085f71c555",
+        "bytes": 21813,
+        "sha256": "22b403994005038e1b096a87f5b23c0374a29adee046f311601be6e4bff43fc7"
+      },
+      {
+        "key": "workflow",
+        "path": ".github/workflows/admission-003-emission-target-controls.yml",
+        "blob_sha": "fef683d1d112d63e4680846af5dcdcb9118c80b7",
+        "bytes": 20689,
+        "sha256": "99a46b6b8616d3c09957e2109a18f785d5e6a410214969b64680bee53e4e335e"
+      }
+    ],
+    "production_delta": false,
+    "tests_authored": 34,
+    "tests_executed": false,
+    "graphical_execution": false,
+    "original_clocks": "Original1200 for import/component/Main/Step; original Main fixture-local60 unchanged; three parse clocks300; original Main outer600",
+    "budget": "105min child clocks+32min original cleanup+40min original readback+10min metadata=187, inside200 step;265 declared within280 job.",
+    "scope": "Verbatim executed base Step witness plus derived actual ANGLE retained-target observations; no performance or Mature admission."
+  },
+  "verdict": "source-review-pass; hosted tests and actual graphical controls remain mandatory",
+  "findings": [
+    "All five immutable Git blob byte lengths and SHA256 were independently recomputed from fetched contents.",
+    "Own-head original Windows producer, same-run artifact IDs, producer attempt and original153-input native verifier remain source-matched.",
+    "Exactly eight original-supervised children: import1200, three parser300, component1200, Main observer1200, pending-Step1200 and original125-check Main600 with fixture-local60 unchanged.",
+    "Eight cases retain56 distinct seven-variable profile roots; pre/post source and native/runtime identity adjudicators remain authoritative.",
+    "The exact executed inherited fixture is SHA8e2175bab3427ca00f4b770adcd03b4c46c9bff076709e01f39cd85c6b813581; reader independently hashes actual retained binary/JSON packets and18 HDR frames.",
+    "Actual held/reset/stale-delivery/stop joins remain source/native/fixture-bound; failed or nonnatural original child results reject.",
+    "105-minute literal child clocks +32 original cleanup +40 original readback +10 original metadata=187 within200; declared265 within280.",
+    "Five distinct aggregate prerequisites remain required; no original44 or experimental full-history106/212 scope substitution.",
+    "No production code change, performance inference, original Mature qualification or physical acceptance is authorized by this review."
+  ],
+  "execution": {
+    "local_executor": "unavailable",
+    "authored_tests": 34,
+    "tests_executed_by_this_review": false,
+    "graphical_execution_by_this_review": false
+  },
+  "files": [
+    {
+      "key": "base-fixture",
+      "path": "godot/tests/probe_paused_step_lifetime.gd",
+      "blob_sha": "1fc0ff14bb53d176253798706a6f97e29d98912b",
+      "bytes": 16920,
+      "sha256": "8e2175bab3427ca00f4b770adcd03b4c46c9bff076709e01f39cd85c6b813581"
+    },
+    {
+      "key": "fixture",
+      "path": "godot/tests/probe_emission_target_step.gd",
+      "blob_sha": "f5f98e3f088dc430dbb06458652c507aee97ab12",
+      "bytes": 12593,
+      "sha256": "8ea6049aa6d6fb6b146d383b99a0e816345b1b0d9d5a029cf1abc85491278642"
+    },
+    {
+      "key": "supervisor",
+      "path": "tools/admission_003/completion_003/presentation/run_emission_target_controls.py",
+      "blob_sha": "c97e2dbca1221b07170ad4cc811d275308e2b711",
+      "bytes": 35540,
+      "sha256": "3c856fb73b5e2e8df5a99bf3c1c5adfb299aebfb081752445a9d5b365c0f82fb"
+    },
+    {
+      "key": "tests",
+      "path": "tools/admission_003/completion_003/presentation/test_emission_target_controls.py",
+      "blob_sha": "c2da1c194cc1031103f49e8f0cc7d1085f71c555",
+      "bytes": 21813,
+      "sha256": "22b403994005038e1b096a87f5b23c0374a29adee046f311601be6e4bff43fc7"
+    },
+    {
+      "key": "workflow",
+      "path": ".github/workflows/admission-003-emission-target-controls.yml",
+      "blob_sha": "fef683d1d112d63e4680846af5dcdcb9118c80b7",
+      "bytes": 20689,
+      "sha256": "99a46b6b8616d3c09957e2109a18f785d5e6a410214969b64680bee53e4e335e"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "cybersand.owner-carrier-pure-js-decoder-review.v1",
+  "source": {
+    "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/owner-kit-carrier-decoder.js",
+    "blob_sha": "f9acd689e01b99d4c2cbc16a2656dc4891b61ed9",
+    "bytes": 5072,
+    "sha256": "f05371726595fc2edb6870cd4c9c86afe9a06ac75425d6d23cf15c97343ebb63"
+  },
+  "created_utc": "2026-12-09 00:12:19 UTC",
+  "execution": "Pure JavaScript functions executor; no local OS/native/PowerShell process",
+  "binary_fixture": {
+    "bytes": 10241,
+    "sha256": "c204a976b0d0c78eea4c8402740618819772325e4bf9e3fc3d945b85f5b23c56",
+    "construction": "byte[i]=i%256"
+  },
+  "exact_multichunk_roundtrip": true,
+  "corrupt_transports": [
+    {
+      "name": "missing_footer",
+      "refused": true
+    },
+    {
+      "name": "reordered_chunks",
+      "refused": true
+    },
+    {
+      "name": "duplicate_chunk",
+      "refused": true
+    },
+    {
+      "name": "missing_chunk",
+      "refused": true
+    },
+    {
+      "name": "invalid_alphabet",
+      "refused": true
+    },
+    {
+      "name": "changed_footer",
+      "refused": true
+    },
+    {
+      "name": "duplicate_header_key",
+      "refused": true
+    },
+    {
+      "name": "wrong_chunk_index",
+      "refused": true
+    }
+  ],
+  "original_owner_zip_available": false,
+  "provider_custody_required_separately": true,
+  "physical_acceptance": false,
+  "limits": [
+    "This verifies only the bounded textual transport decoder, not an actual owner package.",
+    "Actual successful provider job/run/attempt/source, original uploaded archive and complete hosted regeneration must be verified before interpreting real decoded bytes.",
+    "The original37+13+7 hosted Python guard population is separate and remains queued at this observation."
+  ]
+}

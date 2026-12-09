@@ -1,0 +1,226 @@
+{
+  "schema": "cybersand.admission003.emission-correctness-provider-readback.v1",
+  "source": "453a9605d4add0d9388e703dd6aa1d536ff15dab",
+  "tree": "18c38aa4ded3f322c55b61516c10ca0ab2bafa37",
+  "run_id": 48188139313,
+  "attempt": 1,
+  "job_id": 147912025273,
+  "provider_status": "success",
+  "raw_log": {
+    "blob_sha": "f3d3d0dca71037545c3862a10f23cc682306b577",
+    "bytes": 626518,
+    "sha256": "01a422d61c531e77ef3d0813c17c9d02de03d9510ac6f6e0a7165a103208fec1"
+  },
+  "artifact": {
+    "id": 16231835890,
+    "name": "emission-target-controls-453a9605d4add0d9388e703dd6aa1d536ff15dab-48188139313-1",
+    "bytes": 541294,
+    "sha256": "cbd52a73e67a564dcd2a8a7df71c1eda3400569b6334458b8e4400e0fc0e664a",
+    "provider_and_upload_joined": true,
+    "independent_zip_download_performed": false
+  },
+  "component": {
+    "checks": 1521,
+    "failures": 0,
+    "rows": 84,
+    "exact_first_and_steady": true,
+    "raw_frames": 336,
+    "actual_driver": "opengl3_angle",
+    "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+    "helper_sha256": "5a1e095db635157dc6c00c3954aaf689b46323b22e351ac172cf9805687d1df0",
+    "fixture_sha256": "69e6f68a163b984b6552f872d06113a1b92c8dd1b23036fdc237ae815a9a5703",
+    "natural_shutdown": true
+  },
+  "actual_main": {
+    "checks": 100,
+    "failures": [],
+    "ok": true,
+    "retired_status": {
+      "active": false,
+      "default_enabled": false,
+      "fills": 2,
+      "guarded_reuses": 16,
+      "invalidations": 2,
+      "pending_draw": false,
+      "program_valid": false,
+      "reason": "retired",
+      "retired": true,
+      "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+    },
+    "natural_shutdown": true,
+    "source_identity": {
+      "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+      "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+      "display": "Windows",
+      "emission_main_sha256": "e08dc9dc959d4ac8ee5abf97f6533a555b96336f865b9c728b58ec275168bd99",
+      "emission_reuse_fixture_sha256": "14e48268ddf9f1e9e9274d519d22959724c80a40f1079c301704bc9ad830f71a",
+      "emission_reuse_helper_sha256": "5a1e095db635157dc6c00c3954aaf689b46323b22e351ac172cf9805687d1df0",
+      "emission_shader_sha256": "35935a4e0d3793abc5e04bfa9b93eafb8f1e33a6ed55d178ee502ebf770fd62d",
+      "expected_native_sha256": "dab1e18ffab6b3a28e343f52c3df25d71c49d5379fd2458cc7d85f87a6a85cc4",
+      "godot": "4.7-stable (official)",
+      "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+      "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+      "megaflora002_app_sha256": "e0662039eadc40f692302581ba63bdc9a28db59492c2de97adef84bbdb11602d",
+      "megaflora002_colony_starts.gd": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+      "megaflora002_fungal_starts.gd": "edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3",
+      "megaflora002_starts.gd": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965",
+      "megaflora002_woody_starts.gd": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+      "megaflora_app_sha256": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+      "megaflora_help.gd": "5bffc62815a6c97037c87f86c1464257a9b0a27bcef01bf8bf687ee5cdea0193",
+      "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+      "native_sha256": "dab1e18ffab6b3a28e343f52c3df25d71c49d5379fd2458cc7d85f87a6a85cc4",
+      "os": "Windows",
+      "performance_app_sha256": "329a9b224f91ff1766d2c7718e39c759e8d30b8731e627d1eca6e04021173c40",
+      "performance_fixture_sha256": "3547eabc6909ea466d3d1274fcf2746927525cab93d8ae8112443b6ec9867864",
+      "selected_scenes": "",
+      "shared_workbench.gd": "1f28dda04fc3fd331a6cf1020049fcc331ba509b220df6243ff329ccdf9d3ae3",
+      "simulation_worker.gd": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7",
+      "source_sha": "453a9605d4add0d9388e703dd6aa1d536ff15dab",
+      "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+      "workbench_material_audition_scenes.gd": "ee4ffbbe1df0e8ed5767f58c7f801408f29a79f65aadfacc9265b22aea22fd84",
+      "workbench_paint_editor_controller.gd": "63799641dd7e347e6ac76c36ac9e204d7d75bdbbf7c376d528fcb37fa0fbffc3",
+      "workbench_paint_editor_executor.gd": "28d3de0261735be9a483acd8a5db68efe7392ada1e0817fa8a3a7f6e4c2da4ea",
+      "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+      "workbench_setup.gd": "fe42a0816050f838d93e04a1dd95f212c47feec38717d143485f1a12118a2d83"
+    },
+    "rows": [
+      {
+        "after": {
+          "active": true,
+          "default_enabled": false,
+          "fills": 1,
+          "guarded_reuses": 5,
+          "invalidations": 0,
+          "pending_draw": false,
+          "program_valid": true,
+          "reason": "immutable_emission_reuse",
+          "retired": false,
+          "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+        },
+        "before": {
+          "active": true,
+          "default_enabled": false,
+          "fills": 1,
+          "guarded_reuses": 2,
+          "invalidations": 0,
+          "pending_draw": false,
+          "program_valid": true,
+          "reason": "immutable_emission_reuse",
+          "retired": false,
+          "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+        },
+        "composite_visible": true,
+        "current_rid": 120310623895681,
+        "domain": "0300000000000001000000000000000000000000c03f00000000000000000000",
+        "exact": true,
+        "generation": 3,
+        "glow_enabled": true,
+        "literal": {
+          "bytes": 8660880,
+          "file": "original_seed_installation-literal.rgbaf",
+          "finite": true,
+          "format": 11,
+          "positive": true,
+          "sha256": "a0e6c1c6a584f5b251028ff8782a71530b8cea0f19a6772e7aa60ec010ed9066",
+          "size": [
+            1035,
+            523
+          ]
+        },
+        "name": "original_seed_installation",
+        "previous_rid": 120306328928386,
+        "publication_count": 8,
+        "retained": {
+          "bytes": 8660880,
+          "file": "original_seed_installation-retained.rgbaf",
+          "finite": true,
+          "format": 11,
+          "positive": true,
+          "sha256": "a0e6c1c6a584f5b251028ff8782a71530b8cea0f19a6772e7aa60ec010ed9066",
+          "size": [
+            1035,
+            523
+          ]
+        },
+        "retained_palette_publications": 0,
+        "target_rid": 36962488549510,
+        "tick": 0
+      },
+      {
+        "after": {
+          "active": true,
+          "default_enabled": false,
+          "fills": 2,
+          "guarded_reuses": 16,
+          "invalidations": 1,
+          "pending_draw": false,
+          "program_valid": true,
+          "reason": "immutable_emission_reuse",
+          "retired": false,
+          "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+        },
+        "before": {
+          "active": true,
+          "default_enabled": false,
+          "fills": 2,
+          "guarded_reuses": 13,
+          "invalidations": 1,
+          "pending_draw": false,
+          "program_valid": true,
+          "reason": "immutable_emission_reuse",
+          "retired": false,
+          "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+        },
+        "composite_visible": true,
+        "current_rid": 120306328928386,
+        "domain": "0300000000000001000000000000000000000000c03f00000000000000000000",
+        "exact": true,
+        "generation": 4,
+        "glow_enabled": true,
+        "literal": {
+          "bytes": 8660880,
+          "file": "ordinary_world_replacement-literal.rgbaf",
+          "finite": true,
+          "format": 11,
+          "positive": true,
+          "sha256": "a0e6c1c6a584f5b251028ff8782a71530b8cea0f19a6772e7aa60ec010ed9066",
+          "size": [
+            1035,
+            523
+          ]
+        },
+        "name": "ordinary_world_replacement",
+        "previous_rid": 120310623895681,
+        "publication_count": 9,
+        "retained": {
+          "bytes": 8660880,
+          "file": "ordinary_world_replacement-retained.rgbaf",
+          "finite": true,
+          "format": 11,
+          "positive": true,
+          "sha256": "a0e6c1c6a584f5b251028ff8782a71530b8cea0f19a6772e7aa60ec010ed9066",
+          "size": [
+            1035,
+            523
+          ]
+        },
+        "retained_palette_publications": 1,
+        "target_rid": 36962488549510,
+        "tick": 0
+      }
+    ]
+  },
+  "original_main": {
+    "checks": 125,
+    "failures": [],
+    "ok": true,
+    "native_sha256": "dab1e18ffab6b3a28e343f52c3df25d71c49d5379fd2458cc7d85f87a6a85cc4",
+    "population": "Original cumulative mechanical Workbench125; original fixture-local60s startup guard and600s supervisor unchanged"
+  },
+  "scope": "Actual own-head G-lineage controls; independent source-bound hosted reader validated all raw HDR files before returning success. Pending native cancellation and combined P/native N execution remain unproved at this source.",
+  "performance_qualification": false,
+  "original_mature_qualification": false,
+  "physical_acceptance": false,
+  "previous_failed_source": "57fa3a7fe5279a036b5041ca2ddfa2393c8ff0d5",
+  "previous_main_retirement_failure_retained": true
+}

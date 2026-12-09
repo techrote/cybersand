@@ -1,0 +1,38 @@
+{
+  "schema": "cybersand.completion003.parent-combined-and-custody-review.v1",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "tree": "f22108570a1da921814793ddae503590a213b89d",
+  "combined_source": "d35f53a72efa97c03f565bc216c93cd0538c43d0",
+  "combined_tree": "fdc63a34daa1765ad5bf378a4243ebaa93d2baef",
+  "main_trace_review": {
+    "prior_blob": "0f07f6466acf687a1a509f34d4f5271162494fa3",
+    "prior_bytes": 487944,
+    "prior_sha256": "567946a68dd9e4a13b126fae11fbec16c3ec1661523362d8da588cf16120ebe1",
+    "final_blob": "56c1c387ab23345fc428ea8721cbfe698e8e2f14",
+    "final_bytes": 488010,
+    "final_sha256": "bacb9d262b6a1a765ab1cd5f41d75d53278254eed5d945d4e4e2866d787446b7",
+    "exact_comparison": true,
+    "difference": "Only continued the existing trace condition with OR of explicit CYBERSAND_EMISSION_REUSE_TRACE=1; original10s/128-row caps and regional reader unchanged."
+  },
+  "d35_actual_failure": {
+    "run": 48191937233,
+    "job": 147932822757,
+    "artifact": 16234346986,
+    "bytes": 380010,
+    "sha256": "57035b3bd37eed415965b89354851118cf31ab74183af41d01f01fc26cc8d8d4",
+    "step_seconds": 163.007,
+    "checks": 20,
+    "failures": 4,
+    "actual_claims": 0,
+    "rows": 0,
+    "mechanism": "foreign_publication_callback refusal at both first installations; actual identity of extra callback still unobserved at this checkpoint",
+    "retired_true": true,
+    "natural_process_exit": true,
+    "exit_code": 1,
+    "qualification": false
+  },
+  "reviewed_next_fixture_scope": "Must identify the exact existing live palette grid drawable listener, use only bounded existing camera-view presets outside held claims, preserve native generation/tick/revision and both image hashes, keep production helper/base62 fixture unchanged, then satisfy all nine HDR rows and real held claim/cancel/stale/stop obligations. No production allowlist broadening.",
+  "performance_adapter_review": "Original same-source four Windows ON/OFF/OFF/ON workloads and two Linux default/ON-fallback workloads retain1200 clocks, original runners and seven-variable fresh profiles. Add strict seconds<=clock predicates. Existing synchronous process owners and fully funded outer Actions limits remain; no unsupported Linux descendant-retirement claim. Performance unarmed.",
+  "executor_history": "Briefly restored local executor authenticated the focused original artifact and other archives. Workspace became full; temporary volume was later cleared on reconnect. Published Git objects and saved evaluator remain durable; no lost temporary file is claimed available.",
+  "physical_acceptance": false
+}

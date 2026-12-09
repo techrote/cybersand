@@ -1,0 +1,83 @@
+{
+  "schema": "cybersand.admission003.combined-emission-correctness-proposal.v1",
+  "parent": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "parent_tree": "f22108570a1da921814793ddae503590a213b89d",
+  "branch": "codex/admission-003-completion-003-emission-combined",
+  "files": [
+    {
+      "key": "workflow",
+      "path": ".github/workflows/admission-003-emission-target-controls.yml",
+      "blob_sha": "99f5670d33d9c262f77779c0e5833d6fe736a8d8",
+      "bytes": 20695,
+      "sha256": "896bbe6f1eec3415d12b4002aecbea9faccbb85dacca39151aa8e2894b871e4e"
+    },
+    {
+      "key": "helper",
+      "path": "godot/scripts/emission_presentation_reuse.gd",
+      "blob_sha": "bbbd6b6fd4cc7c528a33ea8ac35b67cb9fa8a6e5",
+      "bytes": 20132,
+      "sha256": "5a1e095db635157dc6c00c3954aaf689b46323b22e351ac172cf9805687d1df0"
+    },
+    {
+      "key": "main",
+      "path": "godot/scripts/main.gd",
+      "blob_sha": "0f07f6466acf687a1a509f34d4f5271162494fa3",
+      "bytes": 487944,
+      "sha256": "567946a68dd9e4a13b126fae11fbec16c3ec1661523362d8da588cf16120ebe1"
+    },
+    {
+      "key": "main-fixture",
+      "path": "godot/tests/probe_emission_target_main.gd",
+      "blob_sha": "c2f5e3ea29aacd963130f2ebcb62e4d4b65cd433",
+      "bytes": 10681,
+      "sha256": "14e48268ddf9f1e9e9274d519d22959724c80a40f1079c301704bc9ad830f71a"
+    },
+    {
+      "key": "component",
+      "path": "godot/tests/probe_emission_target_reuse.gd",
+      "blob_sha": "96c82bb155f6dccd2914d0db502f8d512e77d566",
+      "bytes": 22493,
+      "sha256": "69e6f68a163b984b6552f872d06113a1b92c8dd1b23036fdc237ae815a9a5703"
+    },
+    {
+      "key": "fixture",
+      "path": "godot/tests/probe_emission_target_step.gd",
+      "blob_sha": "f5f98e3f088dc430dbb06458652c507aee97ab12",
+      "bytes": 12593,
+      "sha256": "8ea6049aa6d6fb6b146d383b99a0e816345b1b0d9d5a029cf1abc85491278642"
+    },
+    {
+      "key": "base-fixture",
+      "path": "godot/tests/probe_paused_step_lifetime.gd",
+      "blob_sha": "1fc0ff14bb53d176253798706a6f97e29d98912b",
+      "bytes": 16920,
+      "sha256": "8e2175bab3427ca00f4b770adcd03b4c46c9bff076709e01f39cd85c6b813581"
+    },
+    {
+      "key": "supervisor",
+      "path": "tools/admission_003/completion_003/presentation/run_emission_target_controls.py",
+      "blob_sha": "c97e2dbca1221b07170ad4cc811d275308e2b711",
+      "bytes": 35540,
+      "sha256": "3c856fb73b5e2e8df5a99bf3c1c5adfb299aebfb081752445a9d5b365c0f82fb"
+    },
+    {
+      "key": "tests",
+      "path": "tools/admission_003/completion_003/presentation/test_emission_target_controls.py",
+      "blob_sha": "c2da1c194cc1031103f49e8f0cc7d1085f71c555",
+      "bytes": 21813,
+      "sha256": "22b403994005038e1b096a87f5b23c0374a29adee046f311601be6e4bff43fc7"
+    }
+  ],
+  "main_base_p_g_byte_equal": true,
+  "main_base_sha256": "dac4662748d63901a17630e69a2068789861598c8670af96e81f0d03dbcd98e0",
+  "production_default": "OFF",
+  "prior_source_preserved": "453a9605d4add0d9388e703dd6aa1d536ff15dab",
+  "changes": "Carry the reviewed immutable emission helper and Main integration onto published native P. Add exactly two status fields to each existing bounded trace/retirement record. Add the literal original executed Step fixture and its reviewed graphical derived cancellation/stop observer. Require all eight original supervised children plus original44 and experimental106/212, with genuine own-head native production.",
+  "review_blobs": [
+    "bbada7904a03bf439ffdaf7a3556e8ce78a3d83f",
+    "aacaeb3efe2cfa4d66efc991136909d0ee2c1f85"
+  ],
+  "execution_claimed": false,
+  "performance_armed": false,
+  "disposition": "Experimental / Draft / HOLD"
+}

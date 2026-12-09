@@ -1,0 +1,1003 @@
+﻿2026-12-08T23:37:43.9553534Z Current runner version: '2.338.2'
+2026-12-08T23:37:43.9572158Z ##[group]Runner Image Provisioner
+2026-12-08T23:37:43.9572691Z Hosted Compute Agent
+2026-12-08T23:37:43.9573022Z Version: 20261111.635
+2026-12-08T23:37:43.9573352Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T23:37:43.9573726Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T23:37:43.9574104Z Worker ID: {d5d80ca4-1f3a-4f44-b517-25c3e79960f8}
+2026-12-08T23:37:43.9574475Z Region: centralus
+2026-12-08T23:37:43.9574757Z Cloud: Azure
+2026-12-08T23:37:43.9575047Z ##[endgroup]
+2026-12-08T23:37:43.9575746Z ##[group]Operating System
+2026-12-08T23:37:43.9576098Z Microsoft Windows Server 2025
+2026-12-08T23:37:43.9576416Z 10.0.26100
+2026-12-08T23:37:43.9576927Z Datacenter
+2026-12-08T23:37:43.9577204Z ##[endgroup]
+2026-12-08T23:37:43.9577490Z ##[group]Runner Image
+2026-12-08T23:37:43.9577798Z Image: windows-2025-vs2026
+2026-12-08T23:37:43.9578109Z Version: 20261129.326.1
+2026-12-08T23:37:43.9578964Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-08T23:37:43.9579969Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-08T23:37:43.9580476Z ##[endgroup]
+2026-12-08T23:37:43.9581172Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T23:37:43.9582319Z Actions: read
+2026-12-08T23:37:43.9582648Z Contents: read
+2026-12-08T23:37:43.9582959Z Metadata: read
+2026-12-08T23:37:43.9583273Z PullRequests: read
+2026-12-08T23:37:43.9583562Z ##[endgroup]
+2026-12-08T23:37:43.9584863Z Secret source: Actions
+2026-12-08T23:37:43.9585304Z Cache mode: write
+2026-12-08T23:37:43.9585715Z Prepare workflow directory
+2026-12-08T23:37:43.9824489Z Prepare all required actions
+2026-12-08T23:37:43.9869689Z Getting action download info
+2026-12-08T23:37:44.1919469Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-08T23:37:44.2663059Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-08T23:37:44.4683431Z Complete job name: native-windows-source
+2026-12-08T23:37:44.5667845Z ##[group]Run git config --global core.longpaths true
+2026-12-08T23:37:44.5668362Z [36;1mgit config --global core.longpaths true[0m
+2026-12-08T23:37:44.5668774Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'Git long-path setup failed' }[0m
+2026-12-08T23:37:44.6179334Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-08T23:37:44.6179872Z env:
+2026-12-08T23:37:44.6180088Z   GIT_LFS_SKIP_SMUDGE: 1
+2026-12-08T23:37:44.6180317Z   PYTHONUTF8: 1
+2026-12-08T23:37:44.6180526Z ##[endgroup]
+2026-12-08T23:37:45.2740286Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-08T23:37:45.2740776Z with:
+2026-12-08T23:37:45.2741028Z   ref: 4ef3b80abec9ffb29186467ba11258abb538ef3b
+2026-12-08T23:37:45.2741360Z   persist-credentials: false
+2026-12-08T23:37:45.2741730Z   repository: techrote/cybersand
+2026-12-08T23:37:45.2743926Z   token: ***
+2026-12-08T23:37:45.2744144Z   ssh-strict: true
+2026-12-08T23:37:45.2744368Z   ssh-user: git
+2026-12-08T23:37:45.2744587Z   clean: true
+2026-12-08T23:37:45.2744827Z   sparse-checkout-cone-mode: true
+2026-12-08T23:37:45.2745110Z   fetch-depth: 1
+2026-12-08T23:37:45.2745336Z   fetch-tags: false
+2026-12-08T23:37:45.2745575Z   show-progress: true
+2026-12-08T23:37:45.2745806Z   lfs: false
+2026-12-08T23:37:45.2746024Z   submodules: false
+2026-12-08T23:37:45.2746275Z   set-safe-directory: true
+2026-12-08T23:37:45.2746526Z env:
+2026-12-08T23:37:45.2746737Z   GIT_LFS_SKIP_SMUDGE: 1
+2026-12-08T23:37:45.2746982Z   PYTHONUTF8: 1
+2026-12-08T23:37:45.2747230Z ##[endgroup]
+2026-12-08T23:37:45.3698336Z Syncing repository: techrote/cybersand
+2026-12-08T23:37:45.3699414Z ##[group]Getting Git version info
+2026-12-08T23:37:45.3699742Z Working directory is 'D:\a\cybersand\cybersand'
+2026-12-08T23:37:45.4019867Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-08T23:37:45.4267173Z git version 2.56.1.windows.1
+2026-12-08T23:37:45.4298069Z ##[endgroup]
+2026-12-08T23:37:45.4307924Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\a5188f38-cc8d-4291-885d-47b5e8cc2ae7\.gitconfig'
+2026-12-08T23:37:45.4322398Z Temporarily overriding HOME='D:\a\_temp\a5188f38-cc8d-4291-885d-47b5e8cc2ae7' before making global git config changes
+2026-12-08T23:37:45.4323404Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T23:37:45.4330062Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\cybersand\cybersand
+2026-12-08T23:37:45.4582495Z Deleting the contents of 'D:\a\cybersand\cybersand'
+2026-12-08T23:37:45.4586640Z ##[group]Initializing the repository
+2026-12-08T23:37:45.4592387Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\cybersand\cybersand
+2026-12-08T23:37:45.5363001Z Initialized empty Git repository in D:/a/cybersand/cybersand/.git/
+2026-12-08T23:37:45.5400259Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/techrote/cybersand
+2026-12-08T23:37:45.5888742Z ##[endgroup]
+2026-12-08T23:37:45.5889198Z ##[group]Disabling automatic garbage collection
+2026-12-08T23:37:45.5898715Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-08T23:37:45.6182669Z ##[endgroup]
+2026-12-08T23:37:45.6183767Z ##[group]Setting up auth
+2026-12-08T23:37:45.6191433Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T23:37:45.6454836Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T23:37:46.8273726Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T23:37:46.8550490Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T23:37:47.2928497Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-08T23:37:47.3190427Z ##[endgroup]
+2026-12-08T23:37:47.3191028Z ##[group]Fetching the repository
+2026-12-08T23:37:47.3199703Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 4ef3b80abec9ffb29186467ba11258abb538ef3b
+2026-12-08T23:37:58.5321876Z From https://github.com/techrote/cybersand
+2026-12-08T23:37:58.5322703Z  * branch            4ef3b80abec9ffb29186467ba11258abb538ef3b -> FETCH_HEAD
+2026-12-08T23:37:58.5355548Z ##[endgroup]
+2026-12-08T23:37:58.5355879Z ##[group]Determining the checkout info
+2026-12-08T23:37:58.5357828Z ##[endgroup]
+2026-12-08T23:37:58.5368164Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-08T23:37:58.5730330Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-08T23:37:58.5972593Z ##[group]Checking out the ref
+2026-12-08T23:37:58.5979220Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 4ef3b80abec9ffb29186467ba11258abb538ef3b
+2026-12-08T23:37:59.9127913Z Updating files:  18% (2810/15089)
+2026-12-08T23:38:00.3513744Z Updating files:  19% (2867/15089)
+2026-12-08T23:38:00.5772710Z Updating files:  20% (3018/15089)
+2026-12-08T23:38:00.6634484Z Updating files:  21% (3169/15089)
+2026-12-08T23:38:00.6654338Z Updating files:  21% (3317/15089)
+2026-12-08T23:38:00.8810378Z Updating files:  22% (3320/15089)
+2026-12-08T23:38:01.0457345Z Updating files:  23% (3471/15089)
+2026-12-08T23:38:01.1050878Z Updating files:  24% (3622/15089)
+2026-12-08T23:38:01.1414206Z Updating files:  25% (3773/15089)
+2026-12-08T23:38:01.2127160Z Updating files:  26% (3924/15089)
+2026-12-08T23:38:01.2755322Z Updating files:  27% (4075/15089)
+2026-12-08T23:38:01.4697355Z Updating files:  28% (4225/15089)
+2026-12-08T23:38:01.5049619Z Updating files:  29% (4376/15089)
+2026-12-08T23:38:01.5367621Z Updating files:  30% (4527/15089)
+2026-12-08T23:38:01.5681149Z Updating files:  31% (4678/15089)
+2026-12-08T23:38:01.5981539Z Updating files:  32% (4829/15089)
+2026-12-08T23:38:01.6680565Z Updating files:  33% (4980/15089)
+2026-12-08T23:38:01.7460628Z Updating files:  33% (5022/15089)
+2026-12-08T23:38:01.7909259Z Updating files:  34% (5131/15089)
+2026-12-08T23:38:01.8144087Z Updating files:  35% (5282/15089)
+2026-12-08T23:38:01.8494513Z Updating files:  36% (5433/15089)
+2026-12-08T23:38:01.8709434Z Updating files:  37% (5583/15089)
+2026-12-08T23:38:01.9047308Z Updating files:  38% (5734/15089)
+2026-12-08T23:38:01.9270462Z Updating files:  39% (5885/15089)
+2026-12-08T23:38:01.9772160Z Updating files:  40% (6036/15089)
+2026-12-08T23:38:02.0186137Z Updating files:  41% (6187/15089)
+2026-12-08T23:38:02.0435016Z Updating files:  42% (6338/15089)
+2026-12-08T23:38:02.1088117Z Updating files:  43% (6489/15089)
+2026-12-08T23:38:02.1877100Z Updating files:  44% (6640/15089)
+2026-12-08T23:38:02.4163311Z Updating files:  45% (6791/15089)
+2026-12-08T23:38:02.5069531Z Updating files:  46% (6941/15089)
+2026-12-08T23:38:02.5623138Z Updating files:  47% (7092/15089)
+2026-12-08T23:38:02.6001104Z Updating files:  48% (7243/15089)
+2026-12-08T23:38:02.6488533Z Updating files:  49% (7394/15089)
+2026-12-08T23:38:02.6639162Z Updating files:  50% (7545/15089)
+2026-12-08T23:38:02.6919262Z Updating files:  50% (7626/15089)
+2026-12-08T23:38:02.7191462Z Updating files:  51% (7696/15089)
+2026-12-08T23:38:02.7474406Z Updating files:  52% (7847/15089)
+2026-12-08T23:38:02.8030862Z Updating files:  53% (7998/15089)
+2026-12-08T23:38:02.8293241Z Updating files:  54% (8149/15089)
+2026-12-08T23:38:02.8663050Z Updating files:  55% (8299/15089)
+2026-12-08T23:38:02.8897939Z Updating files:  56% (8450/15089)
+2026-12-08T23:38:02.9195267Z Updating files:  57% (8601/15089)
+2026-12-08T23:38:02.9518902Z Updating files:  58% (8752/15089)
+2026-12-08T23:38:02.9811782Z Updating files:  59% (8903/15089)
+2026-12-08T23:38:03.0243827Z Updating files:  60% (9054/15089)
+2026-12-08T23:38:03.2862477Z Updating files:  61% (9205/15089)
+2026-12-08T23:38:03.3322076Z Updating files:  62% (9356/15089)
+2026-12-08T23:38:03.4712977Z Updating files:  63% (9507/15089)
+2026-12-08T23:38:03.6154311Z Updating files:  64% (9657/15089)
+2026-12-08T23:38:03.8063500Z Updating files:  65% (9808/15089)
+2026-12-08T23:38:03.8306121Z Updating files:  65% (9832/15089)
+2026-12-08T23:38:03.8595718Z Updating files:  66% (9959/15089)
+2026-12-08T23:38:03.9568698Z Updating files:  67% (10110/15089)
+2026-12-08T23:38:03.9859146Z Updating files:  68% (10261/15089)
+2026-12-08T23:38:04.6203151Z Updating files:  69% (10412/15089)
+2026-12-08T23:38:04.6700205Z Updating files:  70% (10563/15089)
+2026-12-08T23:38:05.2510670Z Updating files:  70% (10625/15089)
+2026-12-08T23:38:05.2974143Z Updating files:  71% (10714/15089)
+2026-12-08T23:38:05.3679635Z Updating files:  72% (10865/15089)
+2026-12-08T23:38:06.7365776Z Updating files:  73% (11015/15089)
+2026-12-08T23:38:06.7914478Z Updating files:  73% (11061/15089)
+2026-12-08T23:38:06.8167478Z Updating files:  74% (11166/15089)
+2026-12-08T23:38:06.8399998Z Updating files:  75% (11317/15089)
+2026-12-08T23:38:06.8641402Z Updating files:  76% (11468/15089)
+2026-12-08T23:38:06.8859632Z Updating files:  77% (11619/15089)
+2026-12-08T23:38:06.9068841Z Updating files:  78% (11770/15089)
+2026-12-08T23:38:06.9279482Z Updating files:  79% (11921/15089)
+2026-12-08T23:38:06.9492384Z Updating files:  80% (12072/15089)
+2026-12-08T23:38:06.9705166Z Updating files:  81% (12223/15089)
+2026-12-08T23:38:06.9888544Z Updating files:  82% (12373/15089)
+2026-12-08T23:38:07.0079780Z Updating files:  83% (12524/15089)
+2026-12-08T23:38:07.0330238Z Updating files:  84% (12675/15089)
+2026-12-08T23:38:07.0581690Z Updating files:  85% (12826/15089)
+2026-12-08T23:38:07.0855099Z Updating files:  86% (12977/15089)
+2026-12-08T23:38:07.1146223Z Updating files:  87% (13128/15089)
+2026-12-08T23:38:07.1625063Z Updating files:  88% (13279/15089)
+2026-12-08T23:38:07.1848964Z Updating files:  89% (13430/15089)
+2026-12-08T23:38:07.2074701Z Updating files:  90% (13581/15089)
+2026-12-08T23:38:07.2305211Z Updating files:  91% (13731/15089)
+2026-12-08T23:38:07.2900914Z Updating files:  92% (13882/15089)
+2026-12-08T23:38:07.3164038Z Updating files:  93% (14033/15089)
+2026-12-08T23:38:07.3408474Z Updating files:  94% (14184/15089)
+2026-12-08T23:38:07.3633651Z Updating files:  95% (14335/15089)
+2026-12-08T23:38:07.3861003Z Updating files:  96% (14486/15089)
+2026-12-08T23:38:07.4083331Z Updating files:  97% (14637/15089)
+2026-12-08T23:38:07.4510825Z Updating files:  98% (14788/15089)
+2026-12-08T23:38:07.4727837Z Updating files:  99% (14939/15089)
+2026-12-08T23:38:07.4728208Z Updating files: 100% (15089/15089)
+2026-12-08T23:38:07.4728435Z Updating files: 100% (15089/15089), done.
+2026-12-08T23:38:07.4918179Z Note: switching to '4ef3b80abec9ffb29186467ba11258abb538ef3b'.
+2026-12-08T23:38:07.4918449Z 
+2026-12-08T23:38:07.4918622Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-08T23:38:07.4919054Z changes and commit them, and you can discard any commits you make in this
+2026-12-08T23:38:07.4919449Z state without impacting any branches by switching back to a branch.
+2026-12-08T23:38:07.4919680Z 
+2026-12-08T23:38:07.4919843Z If you want to create a new branch to retain commits you create, you may
+2026-12-08T23:38:07.4920261Z do so (now or later) by using -c with the switch command. Example:
+2026-12-08T23:38:07.4920492Z 
+2026-12-08T23:38:07.4920665Z   git switch -c <new-branch-name>
+2026-12-08T23:38:07.4920827Z 
+2026-12-08T23:38:07.4920908Z Or undo this operation with:
+2026-12-08T23:38:07.4921048Z 
+2026-12-08T23:38:07.4921128Z   git switch -
+2026-12-08T23:38:07.4921238Z 
+2026-12-08T23:38:07.4921432Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-08T23:38:07.4921699Z 
+2026-12-08T23:38:07.4921965Z HEAD is now at 4ef3b80 runtime: publish verified cumulative native and Rapier custody for source75
+2026-12-08T23:38:07.8716359Z ##[endgroup]
+2026-12-08T23:38:07.9032673Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-08T23:38:07.9289454Z 4ef3b80abec9ffb29186467ba11258abb538ef3b
+2026-12-08T23:38:07.9327040Z ##[group]Removing auth
+2026-12-08T23:38:07.9334672Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T23:38:07.9615611Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T23:38:08.3757988Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T23:38:08.4031476Z http.https://github.com/.extraheader
+2026-12-08T23:38:08.4071212Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T23:38:08.4344821Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T23:38:08.8339611Z ##[endgroup]
+2026-12-08T23:38:08.8574962Z ##[group]Run @echo on
+2026-12-08T23:38:08.8575194Z [36;1m@echo on[0m
+2026-12-08T23:38:08.8575303Z [36;1mwhere git[0m
+2026-12-08T23:38:08.8575421Z [36;1mgit rev-parse HEAD[0m
+2026-12-08T23:38:08.8575930Z [36;1mfor /f "tokens=*" %%I in ('"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath') do set "VS_ROOT=%%I"[0m
+2026-12-08T23:38:08.8576898Z [36;1mif not defined VS_ROOT exit /b 1[0m
+2026-12-08T23:38:08.8577078Z [36;1mecho Found MSVC installation at %VS_ROOT%[0m
+2026-12-08T23:38:08.8577270Z [36;1mcall "%VS_ROOT%\VC\Auxiliary\Build\vcvars64.bat"[0m
+2026-12-08T23:38:08.8577443Z [36;1mif errorlevel 1 exit /b 1[0m
+2026-12-08T23:38:08.8577579Z [36;1mwhere cl[0m
+2026-12-08T23:38:08.8577693Z [36;1mif errorlevel 1 exit /b 1[0m
+2026-12-08T23:38:08.8577838Z [36;1mif not exist build mkdir build[0m
+2026-12-08T23:38:08.8579609Z [36;1mcl /nologo /std:c++20 /EHsc /W4 /I native\include /O2 /DNDEBUG /DCYBERSAND_PHYSICAL_HASH_ORACLE native\src\world.cpp native\src\material_rules.cpp native\src\scheduler_geometry.cpp native\src\settled_world_discovery.cpp native\src\render_snapshot.cpp native\src\c_api.cpp native\tests\test_world.cpp native\tests\test_liquid_solver_policy.cpp native\tests\test_lcb_inertial.cpp native\tests\test_water_inertial.cpp native\tests\test_lcb_pressure.cpp native\tests\test_pressure_moving_mask.cpp native\tests\test_pressure_setup_capacity.cpp native\tests\test_water_cellular_yield.cpp native\tests\test_water_normalization.cpp native\tests\test_liquid_run_receipt.cpp native\tests\test_liquid_construction_refusal.cpp native\tests\test_quantity_ledger.cpp native\tests\test_physical_hash_oracle.cpp native\tests\test_ballistic_water.cpp native\tests\test_workbench_pressure_heads.cpp native\tests\test_pf_renaissance.cpp /Fe:build\pf_gas_exact_windows_tests.exe[0m
+2026-12-08T23:38:08.8581321Z [36;1mif errorlevel 1 exit /b 1[0m
+2026-12-08T23:38:08.8581470Z [36;1mbuild\pf_gas_exact_windows_tests.exe[0m
+2026-12-08T23:38:08.8581623Z [36;1mif errorlevel 1 exit /b 1[0m
+2026-12-08T23:38:08.8600035Z shell: C:\Windows\system32\cmd.EXE /D /E:ON /V:OFF /S /C "CALL "{0}""
+2026-12-08T23:38:08.8600232Z env:
+2026-12-08T23:38:08.8600357Z   GIT_LFS_SKIP_SMUDGE: 1
+2026-12-08T23:38:08.8600484Z   PYTHONUTF8: 1
+2026-12-08T23:38:08.8600600Z ##[endgroup]
+2026-12-08T23:38:08.8703641Z 
+2026-12-08T23:38:08.8703848Z D:\a\cybersand\cybersand>where git 
+2026-12-08T23:38:08.8920929Z C:\Program Files\Git\bin\git.exe
+2026-12-08T23:38:09.3182777Z C:\Program Files\Git\cmd\git.exe
+2026-12-08T23:38:09.3186704Z C:\Program Files\Git\ucrt64\bin\git.exe
+2026-12-08T23:38:09.3576812Z 
+2026-12-08T23:38:09.3577239Z D:\a\cybersand\cybersand>git rev-parse HEAD 
+2026-12-08T23:38:09.3816965Z 4ef3b80abec9ffb29186467ba11258abb538ef3b
+2026-12-08T23:38:09.3846303Z 
+2026-12-08T23:38:09.3847243Z D:\a\cybersand\cybersand>for /F "tokens=*" %I in ('"C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath') do set "VS_ROOT=%I" 
+2026-12-08T23:38:09.6609361Z 
+2026-12-08T23:38:09.6609886Z D:\a\cybersand\cybersand>set "VS_ROOT=C:\Program Files\Microsoft Visual Studio\18\Enterprise" 
+2026-12-08T23:38:09.6612172Z 
+2026-12-08T23:38:09.6612466Z D:\a\cybersand\cybersand>if not defined VS_ROOT exit /b 1 
+2026-12-08T23:38:09.6613756Z 
+2026-12-08T23:38:09.6614008Z D:\a\cybersand\cybersand>echo Found MSVC installation at C:\Program Files\Microsoft Visual Studio\18\Enterprise 
+2026-12-08T23:38:09.6614741Z Found MSVC installation at C:\Program Files\Microsoft Visual Studio\18\Enterprise
+2026-12-08T23:38:09.6615672Z 
+2026-12-08T23:38:09.6615908Z D:\a\cybersand\cybersand>call "C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Auxiliary\Build\vcvars64.bat" 
+2026-12-08T23:38:09.8067080Z **********************************************************************
+2026-12-08T23:38:09.8067634Z ** Visual Studio 2026 Developer Command Prompt v18.12.1
+2026-12-08T23:38:09.8067917Z ** Copyright (c) 2026 Microsoft Corporation
+2026-12-08T23:38:09.8068168Z **********************************************************************
+2026-12-08T23:38:11.0854789Z [vcvarsall.bat] Environment initialized for: 'x64'
+2026-12-08T23:38:11.1320370Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\cl.exe
+2026-12-08T23:38:12.4176958Z world.cpp
+2026-12-08T23:38:18.7213424Z native\src\world.cpp(3636): warning C4244: 'argument': conversion from 'const int' to 'uint16_t', possible loss of data
+2026-12-08T23:38:18.8029825Z D:\a\cybersand\cybersand\native\src\world_megaflora.inc(49): warning C4456: declaration of 'neighbour' hides previous local declaration
+2026-12-08T23:38:18.8070322Z D:\a\cybersand\cybersand\native\src\world_rule_prelude.inc(12): note: see declaration of 'neighbour'
+2026-12-08T23:38:18.8095984Z D:\a\cybersand\cybersand\native\src\world_megaflora.inc(111): warning C4456: declaration of 'neighbour' hides previous local declaration
+2026-12-08T23:38:18.8096460Z D:\a\cybersand\cybersand\native\src\world_rule_prelude.inc(12): note: see declaration of 'neighbour'
+2026-12-08T23:38:18.9708118Z D:\a\cybersand\cybersand\native\src\world_pressure.inc(1210): warning C4456: declaration of 'position' hides previous local declaration
+2026-12-08T23:38:18.9708605Z D:\a\cybersand\cybersand\native\src\world_pressure.inc(996): note: see declaration of 'position'
+2026-12-08T23:38:19.1160361Z D:\a\cybersand\cybersand\native\src\world_pressure_bulk.inc(564): warning C4456: declaration of 'k' hides previous local declaration
+2026-12-08T23:38:19.1160815Z D:\a\cybersand\cybersand\native\src\world_pressure_bulk.inc(386): note: see declaration of 'k'
+2026-12-08T23:38:19.1180387Z D:\a\cybersand\cybersand\native\src\world_pressure_bulk.inc(679): warning C4244: 'argument': conversion from 'int64_t' to 'int', possible loss of data
+2026-12-08T23:38:19.1182344Z D:\a\cybersand\cybersand\native\src\world_pressure_bulk.inc(691): warning C4244: 'argument': conversion from 'int64_t' to 'int', possible loss of data
+2026-12-08T23:38:19.1188075Z D:\a\cybersand\cybersand\native\src\world_pressure_bulk.inc(735): warning C4244: 'argument': conversion from 'int64_t' to 'int', possible loss of data
+2026-12-08T23:38:19.2209335Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\xutility(5675): warning C4244: '=': conversion from 'const _Ty' to 'unsigned char', possible loss of data
+2026-12-08T23:38:19.2210397Z         with
+2026-12-08T23:38:19.2210560Z         [
+2026-12-08T23:38:19.2210711Z             _Ty=int
+2026-12-08T23:38:19.2210871Z         ]
+2026-12-08T23:38:19.2236481Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\xutility(5675): note: the template instantiation context (the oldest one first) is
+2026-12-08T23:38:19.2243346Z native\include\cybersand/botanical_noop_cache.hpp(61): note: see reference to function template instantiation or specialization '_OutIt std::fill_n<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<_Ty>>>,size_t,int>(_OutIt,const _Diff,const int &)' being compiled
+2026-12-08T23:38:19.2244273Z         with
+2026-12-08T23:38:19.2244430Z         [
+2026-12-08T23:38:19.2244714Z             _OutIt=std::_Vector_iterator<std::_Vector_val<std::_Simple_types<uint8_t>>>,
+2026-12-08T23:38:19.2245050Z             _Ty=uint8_t,
+2026-12-08T23:38:19.2245229Z             _Diff=size_t
+2026-12-08T23:38:19.2245403Z         ]
+2026-12-08T23:38:19.2245968Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\xutility(5631): warning C4244: '=': conversion from 'const _Ty' to 'unsigned char', possible loss of data
+2026-12-08T23:38:19.2246601Z         with
+2026-12-08T23:38:19.2246764Z         [
+2026-12-08T23:38:19.2246924Z             _Ty=int
+2026-12-08T23:38:19.2247097Z         ]
+2026-12-08T23:38:19.2248957Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\xutility(5631): note: the template instantiation context (the oldest one first) is
+2026-12-08T23:38:19.2250215Z native\include\cybersand/botanical_noop_cache.hpp(77): note: see reference to function template instantiation or specialization 'void std::fill<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<_Ty>>>,int>(const _FwdIt,const _FwdIt,const int &)' being compiled
+2026-12-08T23:38:19.2251274Z         with
+2026-12-08T23:38:19.2251421Z         [
+2026-12-08T23:38:19.2251570Z             _Ty=uint8_t,
+2026-12-08T23:38:19.2251878Z             _FwdIt=std::_Vector_iterator<std::_Vector_val<std::_Simple_types<uint8_t>>>
+2026-12-08T23:38:19.2252243Z         ]
+2026-12-08T23:38:19.2772275Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\xutility(5631): warning C4244: '=': conversion from 'const _Ty' to '_Ty', possible loss of data
+2026-12-08T23:38:19.2772699Z         with
+2026-12-08T23:38:19.2772839Z         [
+2026-12-08T23:38:19.2772939Z             _Ty=int
+2026-12-08T23:38:19.2773058Z         ]
+2026-12-08T23:38:19.2773284Z         and
+2026-12-08T23:38:19.2773429Z         [
+2026-12-08T23:38:19.2773527Z             _Ty=uint8_t
+2026-12-08T23:38:19.2773637Z         ]
+2026-12-08T23:38:19.2773962Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\xutility(5631): note: the template instantiation context (the oldest one first) is
+2026-12-08T23:38:19.2774694Z native\src\world.cpp(513): note: see reference to function template instantiation or specialization 'void std::fill<std::_Span_iterator<_Ty>,int>(const _FwdIt,const _FwdIt,const int &)' being compiled
+2026-12-08T23:38:19.2775101Z         with
+2026-12-08T23:38:19.2775202Z         [
+2026-12-08T23:38:19.2775301Z             _Ty=uint8_t,
+2026-12-08T23:38:19.2775445Z             _FwdIt=std::_Span_iterator<uint8_t>
+2026-12-08T23:38:19.2775595Z         ]
+2026-12-08T23:38:19.2840318Z native\src\world.cpp(139): warning C4333: '>>': right shift by too large amount, data loss
+2026-12-08T23:38:19.2840755Z native\src\world.cpp(139): note: the template instantiation context (the oldest one first) is
+2026-12-08T23:38:19.2841418Z D:\a\cybersand\cybersand\native\src\world_wave.inc(396): note: see reference to function template instantiation or specialization 'void cybersand::`anonymous-namespace'::hash_integer<uint8_t>(uint64_t &,Integer) noexcept' being compiled
+2026-12-08T23:38:19.2841952Z         with
+2026-12-08T23:38:19.2842062Z         [
+2026-12-08T23:38:19.2842165Z             Integer=uint8_t
+2026-12-08T23:38:19.2842287Z         ]
+2026-12-08T23:38:19.4969379Z D:\a\cybersand\cybersand\native\src\world_pressure.inc(2577): warning C4333: '>>': right shift by too large amount, data loss
+2026-12-08T23:38:19.4969909Z D:\a\cybersand\cybersand\native\src\world_pressure.inc(2577): note: the template instantiation context (the oldest one first) is
+2026-12-08T23:38:19.4970691Z D:\a\cybersand\cybersand\native\src\world_pressure.inc(2634): note: see reference to function template instantiation or specialization 'void cybersand::`anonymous-namespace'::StateWriter::put<uint8_t>(Integer)' being compiled
+2026-12-08T23:38:19.4971236Z         with
+2026-12-08T23:38:19.4971356Z         [
+2026-12-08T23:38:19.4971464Z             Integer=uint8_t
+2026-12-08T23:38:19.4971588Z         ]
+2026-12-08T23:38:19.6327582Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\xutility(5574): warning C4244: 'initializing': conversion from 'const _Ty' to 'unsigned char', possible loss of data
+2026-12-08T23:38:19.6328058Z         with
+2026-12-08T23:38:19.6328159Z         [
+2026-12-08T23:38:19.6328254Z             _Ty=int
+2026-12-08T23:38:19.6328359Z         ]
+2026-12-08T23:38:19.6328697Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\xutility(5574): note: the template instantiation context (the oldest one first) is
+2026-12-08T23:38:19.6329925Z native\include\cybersand/botanical_noop_cache.hpp(61): note: see reference to function template instantiation or specialization '_OutIt std::fill_n<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<_Ty>>>,size_t,int>(_OutIt,const _Diff,const int &)' being compiled
+2026-12-08T23:38:19.6330477Z         with
+2026-12-08T23:38:19.6330570Z         [
+2026-12-08T23:38:19.6330739Z             _OutIt=std::_Vector_iterator<std::_Vector_val<std::_Simple_types<uint8_t>>>,
+2026-12-08T23:38:19.6331082Z             _Ty=uint8_t,
+2026-12-08T23:38:19.6331193Z             _Diff=size_t
+2026-12-08T23:38:19.6331295Z         ]
+2026-12-08T23:38:19.6331829Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\xutility(5662): note: see reference to function template instantiation or specialization 'void std::_Fill_memset<unsigned char*,_Ty>(_CtgIt,const _Ty,const size_t)' being compiled
+2026-12-08T23:38:19.6332344Z         with
+2026-12-08T23:38:19.6332432Z         [
+2026-12-08T23:38:19.6332524Z             _Ty=int,
+2026-12-08T23:38:19.6332640Z             _CtgIt=unsigned char *
+2026-12-08T23:38:19.6332763Z         ]
+2026-12-08T23:38:21.1472633Z material_rules.cpp
+2026-12-08T23:38:21.6176730Z scheduler_geometry.cpp
+2026-12-08T23:38:21.8957917Z settled_world_discovery.cpp
+2026-12-08T23:38:27.0187921Z render_snapshot.cpp
+2026-12-08T23:38:28.4466671Z c_api.cpp
+2026-12-08T23:38:29.7998847Z test_world.cpp
+2026-12-08T23:38:30.9218517Z native\include\cybersand/demo_snapshot.hpp(48): warning C4244: '=': conversion from 'uint16_t' to '_Ty', possible loss of data
+2026-12-08T23:38:30.9218875Z         with
+2026-12-08T23:38:30.9218985Z         [
+2026-12-08T23:38:30.9219083Z             _Ty=uint8_t
+2026-12-08T23:38:30.9219199Z         ]
+2026-12-08T23:38:31.9582862Z test_liquid_solver_policy.cpp
+2026-12-08T23:38:33.8717555Z test_lcb_inertial.cpp
+2026-12-08T23:38:36.2467402Z test_water_inertial.cpp
+2026-12-08T23:38:37.3502333Z native\include\cybersand/demo_snapshot.hpp(48): warning C4244: '=': conversion from 'uint16_t' to '_Ty', possible loss of data
+2026-12-08T23:38:37.3502686Z         with
+2026-12-08T23:38:37.3502793Z         [
+2026-12-08T23:38:37.3502895Z             _Ty=uint8_t
+2026-12-08T23:38:37.3503012Z         ]
+2026-12-08T23:38:38.5710890Z test_lcb_pressure.cpp
+2026-12-08T23:38:40.7762772Z test_pressure_moving_mask.cpp
+2026-12-08T23:38:42.3724749Z test_pressure_setup_capacity.cpp
+2026-12-08T23:38:43.4807650Z native\include\cybersand/demo_snapshot.hpp(48): warning C4244: '=': conversion from 'uint16_t' to '_Ty', possible loss of data
+2026-12-08T23:38:43.4808024Z         with
+2026-12-08T23:38:43.4808157Z         [
+2026-12-08T23:38:43.4808269Z             _Ty=uint8_t
+2026-12-08T23:38:43.4808393Z         ]
+2026-12-08T23:38:44.6234365Z test_water_cellular_yield.cpp
+2026-12-08T23:38:45.6935546Z native\include\cybersand/demo_snapshot.hpp(48): warning C4244: '=': conversion from 'uint16_t' to '_Ty', possible loss of data
+2026-12-08T23:38:45.6935915Z         with
+2026-12-08T23:38:45.6936073Z         [
+2026-12-08T23:38:45.6936211Z             _Ty=uint8_t
+2026-12-08T23:38:45.6936355Z         ]
+2026-12-08T23:38:45.9945757Z test_water_normalization.cpp
+2026-12-08T23:38:46.8543597Z test_liquid_run_receipt.cpp
+2026-12-08T23:38:48.7141259Z native\tests\test_liquid_run_receipt.cpp(221): warning C4996: 'getenv': This function or variable may be unsafe. Consider using _dupenv_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+2026-12-08T23:38:49.3842512Z test_liquid_construction_refusal.cpp
+2026-12-08T23:38:51.6015578Z test_quantity_ledger.cpp
+2026-12-08T23:38:53.9044805Z test_physical_hash_oracle.cpp
+2026-12-08T23:38:55.5258623Z test_ballistic_water.cpp
+2026-12-08T23:38:57.8137642Z Generating Code...
+2026-12-08T23:39:39.3693002Z Compiling...
+2026-12-08T23:39:39.3693310Z test_workbench_pressure_heads.cpp
+2026-12-08T23:39:40.8935177Z test_pf_renaissance.cpp
+2026-12-08T23:39:41.9614351Z native\tests\test_pf_renaissance.cpp(106): warning C4244: 'initializing': conversion from 'const int64_t' to 'int', possible loss of data
+2026-12-08T23:39:41.9615356Z native\tests\test_pf_renaissance.cpp(107): warning C4244: 'initializing': conversion from 'const int64_t' to 'int', possible loss of data
+2026-12-08T23:39:42.2392197Z Generating Code...
+2026-12-08T23:39:47.6838240Z [pass] player material field payloads and signed seams
+2026-12-08T23:39:47.6932099Z [pass] player material field blocking and invalid nonmutation
+2026-12-08T23:39:47.7007906Z [pass] player material field budgets and source snapshot
+2026-12-08T23:39:47.7158933Z [pass] player material field storage refusal
+2026-12-08T23:39:47.7470435Z [pass] player material field distinct spread and squeeze
+2026-12-08T23:39:47.9484103Z [pass] player material field native quantity and worker parity
+2026-12-08T23:39:48.4232055Z [pass] persistent material contacts survive sleep
+2026-12-08T23:39:48.7704480Z [pass] Ice contact boundaries and worker parity
+2026-12-08T23:39:48.7814980Z [pass] inert material contacts still sleep
+2026-12-08T23:39:48.8156276Z [pass] material deadlines pause and unmask
+2026-12-08T23:39:48.8380871Z [pass] Ice neighbor success keeps pending contact
+2026-12-08T23:39:48.8545656Z [pass] material deadlines follow contact removal and reset
+2026-12-08T23:39:48.8959757Z [pass] material deadlines with discovery observer
+2026-12-08T23:39:48.9061875Z [pass] INT-000 sparse schema shadow equivalence
+2026-12-08T23:39:48.9510529Z [pass] flow resting packing, films, barriers and signed seams
+2026-12-08T23:39:53.9217684Z [pass] flow conserved state, temperature, workers and exclusion
+2026-12-08T23:39:54.4881735Z [pass] powder pairs and void-driven rearrangement
+2026-12-08T23:39:54.8236513Z [pass] Mercury lanes, sleeping wakes, seams and worker parity
+2026-12-08T23:39:54.9555697Z [pass] granular sampled support policy
+2026-12-08T23:39:56.4916017Z [pass] physics diagnostic observer and worker parity
+2026-12-08T23:39:56.5538711Z [pass] physics diagnostic isolated controls
+2026-12-08T23:39:56.5645067Z [pass] physics masked source characterisation
+2026-12-08T23:39:56.5800119Z [pass] ACT-004 articulated body identity capacity
+2026-12-08T23:39:56.6051701Z [pass] negative coordinates
+2026-12-08T23:39:56.6052408Z [pass] scheduler geometry
+2026-12-08T23:39:56.6302639Z [pass] sand fall
+2026-12-08T23:39:56.6551996Z [pass] cross chunk
+2026-12-08T23:39:56.6635237Z [pass] cross scheduler core
+2026-12-08T23:39:56.6709881Z [pass] activity sleep and wake
+2026-12-08T23:39:56.6971327Z [pass] serial/phased behavioral parity
+2026-12-08T23:39:56.7241431Z [pass] density swap
+2026-12-08T23:39:56.7440796Z [info] water settled after 209 ticks
+2026-12-08T23:39:56.7459908Z [pass] conserved water
+2026-12-08T23:39:57.9930770Z [pass] Water lateral speed
+2026-12-08T23:39:58.0036288Z [pass] level water surface
+2026-12-08T23:39:58.1094922Z [pass] water single/multiworker parity
+2026-12-08T23:39:58.1208644Z [pass] water storage boundary
+2026-12-08T23:39:58.1664628Z [pass] runtime Water experiment policy
+2026-12-08T23:39:58.3106957Z [pass] odd-lattice Water boundaries and ledgers
+2026-12-08T23:39:58.4313723Z [pass] Water experiment validation and coherence
+2026-12-08T23:39:58.6383825Z [pass] Water coherence gravity and exhaustive merge
+2026-12-08T23:39:58.9444344Z [pass] Water experiment worker parity
+2026-12-08T23:39:58.9700753Z [pass] default Water experiment state-hash correspondence
+2026-12-08T23:39:58.9782381Z [pass] optional temperature movement
+2026-12-08T23:39:58.9861036Z [pass] serialized relocation preserves payload
+2026-12-08T23:39:58.9947832Z [pass] preallocated hot path
+2026-12-08T23:39:59.0025132Z [pass] chunk capacity
+2026-12-08T23:39:59.0309096Z [pass] smoke
+2026-12-08T23:39:59.1314711Z [pass] smoke density displacement
+2026-12-08T23:39:59.3194321Z [pass] smoke lifecycle and fire exclusion
+2026-12-08T23:39:59.5219714Z [pass] fire and extinguishing
+2026-12-08T23:39:59.6625815Z [pass] hot material reactions
+2026-12-08T23:39:59.7192776Z [pass] acid and stone
+2026-12-08T23:39:59.7464304Z [pass] water/oil density
+2026-12-08T23:39:59.7753369Z [pass] cloner
+2026-12-08T23:39:59.7936594Z [pass] deferred explosion
+2026-12-08T23:39:59.8286322Z [pass] explosion worker parity
+2026-12-08T23:39:59.8557429Z [pass] growth and seed
+2026-12-08T23:39:59.8798950Z [pass] mite and rocket
+2026-12-08T23:40:00.0187422Z [pass] complete material worker parity
+2026-12-08T23:40:00.0941326Z [pass] determinism
+2026-12-08T23:40:00.2189636Z [pass] single/multiworker determinism
+2026-12-08T23:40:00.2434854Z [pass] sleeping
+2026-12-08T23:40:00.2510852Z [pass] issue #1 failed tick stop/reset
+2026-12-08T23:40:00.2740993Z [pass] issue #1 late failure and publication
+2026-12-08T23:40:00.2748159Z [pass] issue #1 C API failure/recovery
+2026-12-08T23:40:00.3638004Z [pass] issue #2 interest resume boundaries
+2026-12-08T23:40:00.3881366Z [pass] issue #2 sleeping region transitions
+2026-12-08T23:40:00.7664881Z [pass] issue #2 conservation and worker determinism
+2026-12-08T23:40:00.7737564Z [pass] issues #1/#2 failed re-entry and recovery
+2026-12-08T23:40:00.8011701Z [pass] dirty rectangles
+2026-12-08T23:40:00.8993893Z [pass] immutable render snapshots
+2026-12-08T23:40:02.4686229Z RENDER_COPY_QUALIFICATION {"assertions":228289,"regions":298,"compared_bytes":11748156,"nonmutation_checks":107,"refusal_checks":18,"failures":0}
+2026-12-08T23:40:02.4686645Z [pass] render copy production qualification
+2026-12-08T23:40:02.4758462Z [pass] concurrent render leases
+2026-12-08T23:40:02.5091249Z [pass] C API and RGBA
+2026-12-08T23:40:02.7113221Z [pass] extended material families
+2026-12-08T23:40:02.7113475Z [pass] Sandspiel material catalog
+2026-12-08T23:40:02.7113651Z [pass] themed static material catalog
+2026-12-08T23:40:02.7671423Z [pass] themed combustible kernels
+2026-12-08T23:40:02.7671667Z [pass] building material catalog
+2026-12-08T23:40:03.2291792Z [pass] building combustibles ignite
+2026-12-08T23:40:04.5243229Z [pass] building pair reactions execute
+2026-12-08T23:40:04.8661286Z [pass] building inert controls stay inert
+2026-12-08T23:40:05.0123216Z [pass] building CYSD1 constructor and snapshot round trip
+2026-12-08T23:40:05.0123642Z [pass] building transport schema bounds
+2026-12-08T23:40:05.4571586Z [pass] building contact boundaries and worker parity
+2026-12-08T23:40:05.5704384Z [info] SHA-256 compression: portable (fallback only)
+2026-12-08T23:40:05.5704669Z [pass] LCB-001 liquid policy SHA-256 known answers
+2026-12-08T23:40:05.5718535Z [pass] LCB-001 liquid policy identity matches source
+2026-12-08T23:40:05.5718853Z [pass] LCB-001 liquid policy catalogue matches descriptors
+2026-12-08T23:40:05.5722805Z [pass] LCB-001 liquid policy wire vectors
+2026-12-08T23:40:05.5723106Z [pass] LCB-001 liquid policy session transcript
+2026-12-08T23:40:05.5730374Z [pass] LCB-001 liquid policy running build admits defaults and qualified candidates
+2026-12-08T23:40:05.5803204Z [pass] LCB-001 liquid policy World construction and refusal
+2026-12-08T23:40:05.9752023Z [pass] LCB-001 liquid policy default behavior and workers
+2026-12-08T23:40:05.9894942Z [pass] LCB-001 liquid policy C API transaction
+2026-12-08T23:40:07.6408544Z IN worker observation: damping=0/16 configured=4 observed=4
+2026-12-08T23:40:09.2048617Z IN worker observation: damping=1/16 configured=4 observed=4
+2026-12-08T23:40:10.1252060Z IN worker observation: damping=16/16 configured=4 observed=4
+2026-12-08T23:40:10.1286593Z [pass] LCB-005 inertial boundary workers
+2026-12-08T23:40:10.1441380Z [pass] LCB-005 inertial reset products
+2026-12-08T23:40:12.9510528Z IN storage 1024: slot=6 align=2 bytes=6291456 owners=2048 worker_ledgers=655360 world=367 total_components=6949231 serialized=12604026 capture_restore_seconds=0.103253
+2026-12-08T23:40:12.9575086Z [pass] LCB-005 inertial storage capture
+2026-12-08T23:40:12.9660781Z [pass] LCB-005 inertial residual motion
+2026-12-08T23:40:12.9799421Z [pass] LCB-005 inertial admission
+2026-12-08T23:40:13.8574150Z [pass] Water IN admission and normalization
+2026-12-08T23:40:14.2238104Z [pass] Water IN coherence and resting contacts
+2026-12-08T23:40:14.2325938Z Water IN carry x=55 y=40 bits=3 workers=1 enabled=1 no_motion=0 pickups=2
+2026-12-08T23:40:14.2437471Z Water IN carry x=55 y=40 bits=3 workers=1 enabled=0 no_motion=0 pickups=0
+2026-12-08T23:40:14.2542638Z Water IN carry x=55 y=40 bits=3 workers=1 enabled=1 no_motion=1 pickups=0
+2026-12-08T23:40:14.2650183Z Water IN carry x=10 y=-24 bits=3 workers=1 enabled=1 no_motion=0 pickups=2
+2026-12-08T23:40:14.2757652Z Water IN carry x=10 y=-24 bits=3 workers=1 enabled=0 no_motion=0 pickups=0
+2026-12-08T23:40:14.2866430Z Water IN carry x=10 y=-24 bits=3 workers=1 enabled=1 no_motion=1 pickups=0
+2026-12-08T23:40:14.2976096Z Water IN carry x=55 y=40 bits=8 workers=1 enabled=1 no_motion=0 pickups=2
+2026-12-08T23:40:14.3089077Z Water IN carry x=55 y=40 bits=8 workers=1 enabled=0 no_motion=0 pickups=0
+2026-12-08T23:40:14.3201670Z Water IN carry x=55 y=40 bits=8 workers=1 enabled=1 no_motion=1 pickups=0
+2026-12-08T23:40:14.3331348Z Water IN carry x=10 y=-24 bits=8 workers=1 enabled=1 no_motion=0 pickups=2
+2026-12-08T23:40:14.3443671Z Water IN carry x=10 y=-24 bits=8 workers=1 enabled=0 no_motion=0 pickups=0
+2026-12-08T23:40:14.3556301Z Water IN carry x=10 y=-24 bits=8 workers=1 enabled=1 no_motion=1 pickups=0
+2026-12-08T23:40:14.3673706Z Water IN carry x=55 y=40 bits=3 workers=4 enabled=1 no_motion=0 pickups=2
+2026-12-08T23:40:14.3789226Z Water IN carry x=55 y=40 bits=3 workers=4 enabled=0 no_motion=0 pickups=0
+2026-12-08T23:40:14.3905874Z Water IN carry x=55 y=40 bits=3 workers=4 enabled=1 no_motion=1 pickups=0
+2026-12-08T23:40:14.4020682Z Water IN carry x=10 y=-24 bits=3 workers=4 enabled=1 no_motion=0 pickups=2
+2026-12-08T23:40:14.4143388Z Water IN carry x=10 y=-24 bits=3 workers=4 enabled=0 no_motion=0 pickups=0
+2026-12-08T23:40:14.4261884Z Water IN carry x=10 y=-24 bits=3 workers=4 enabled=1 no_motion=1 pickups=0
+2026-12-08T23:40:14.4378011Z Water IN carry x=55 y=40 bits=8 workers=4 enabled=1 no_motion=0 pickups=2
+2026-12-08T23:40:14.4493853Z Water IN carry x=55 y=40 bits=8 workers=4 enabled=0 no_motion=0 pickups=0
+2026-12-08T23:40:14.4610874Z Water IN carry x=55 y=40 bits=8 workers=4 enabled=1 no_motion=1 pickups=0
+2026-12-08T23:40:14.4727789Z Water IN carry x=10 y=-24 bits=8 workers=4 enabled=1 no_motion=0 pickups=2
+2026-12-08T23:40:14.4845316Z Water IN carry x=10 y=-24 bits=8 workers=4 enabled=0 no_motion=0 pickups=0
+2026-12-08T23:40:14.5051713Z Water IN carry x=10 y=-24 bits=8 workers=4 enabled=1 no_motion=1 pickups=0
+2026-12-08T23:40:14.5068846Z [pass] Water IN actual carrier and complete footprint
+2026-12-08T23:40:15.2496354Z [pass] Water IN real workers and continuation
+2026-12-08T23:40:15.5293752Z activity:256 targets/job without discovery passed
+2026-12-08T23:40:15.6254028Z activity:optional discovery overflow independent passed
+2026-12-08T23:40:15.6416509Z activity:same-phase shared middle block passed
+2026-12-08T23:40:15.6721745Z activity:unaligned negative seams and serial passed
+2026-12-08T23:40:16.0638921Z CURRENT_DEADLINE_PREDICATES workers_ok=1 max_actual_workers=4 sleep_observed=1 reaction_observed=1 checked_ticks=128 independent_rooms=70
+2026-12-08T23:40:16.0649476Z activity:Current deadlines and diagnostics passed
+2026-12-08T23:40:16.2135528Z [pass] worker activity publication and observer independence
+2026-12-08T23:40:16.2135851Z [pass] Water IN mandatory material hooks and lifecycle
+2026-12-08T23:40:16.2894927Z [pass] Water IN independent arithmetic examples
+2026-12-08T23:40:16.3918051Z [pass] Water IN cadence and powder exchange control
+2026-12-08T23:40:16.4046265Z Water IN storage side=128 slot=6 alignment=2 slot_capacity=16384 array_bytes=98304 owner_bytes=32 job_ledger_bytes=655360 world_members=367 total_components=754063 simultaneous_world_components=1508126 legacy_resident_bytes=131328
+2026-12-08T23:40:16.4288557Z Water IN storage side=1024 slot=6 alignment=2 slot_capacity=1048576 array_bytes=6291456 owner_bytes=2048 job_ledger_bytes=655360 world_members=367 total_components=6949231 simultaneous_world_components=13898462 legacy_resident_bytes=8404992
+2026-12-08T23:40:16.4808929Z Water IN storage side=2048 slot=6 alignment=2 slot_capacity=4194304 array_bytes=25165824 owner_bytes=8192 job_ledger_bytes=655360 world_members=367 total_components=25829743 simultaneous_world_components=51659486 legacy_resident_bytes=33619968
+2026-12-08T23:40:16.5017737Z [pass] Water IN storage pause and capacity
+2026-12-08T23:40:16.6454237Z IN damping tail: numerator=0/16 tick=30 x=65 vx=24 loss=120
+2026-12-08T23:40:16.7048304Z IN damping tail: numerator=1/16 tick=30 x=50 vx=15 loss=129
+2026-12-08T23:40:16.7629175Z IN damping tail: numerator=8/16 tick=30 x=21 vx=0 loss=56
+2026-12-08T23:40:16.8194819Z IN damping tail: numerator=16/16 tick=30 x=20 vx=0 loss=40
+2026-12-08T23:40:16.8550838Z [pass] LCB-005 inertial damping parameters
+2026-12-08T23:40:16.9277428Z [pass] LCB-005 inertial comparison projections
+2026-12-08T23:40:17.0140847Z [pass] LCB-005 inertial contract examples
+2026-12-08T23:40:17.5470258Z [pass] LCB-005 inertial ledgers rest parity
+2026-12-08T23:40:17.8766937Z [pass] LCB-005 inertial no tunnelling
+2026-12-08T23:40:17.9008686Z [pass] LCB-005 inertial lifecycle
+2026-12-08T23:40:21.9154256Z [pass] LCB-005 inertial three families
+2026-12-08T23:40:23.0311720Z [pass] LCB-005 inertial body contact
+2026-12-08T23:40:23.0551204Z [pass] LCB-001 pressure admission and refusal
+2026-12-08T23:40:23.0571848Z [pass] LCB-001 pressure gas ID restore bounds
+2026-12-08T23:40:23.0588869Z [pass] LCB-001 pressure gas ID creation exhaustion
+2026-12-08T23:40:23.0598640Z [pass] LCB-001 pressure gas ID split exhaustion
+2026-12-08T23:40:23.0685368Z [pass] LCB-001 pressure quantity rectangle bounds
+2026-12-08T23:40:23.1844289Z [pass] LCB-001 pressure pending event restore bounds
+2026-12-08T23:40:23.2187178Z [pass] LCB-001 pressure gas single and twin pockets
+2026-12-08T23:40:23.2354809Z [pass] LCB-001 pressure gas unequal merge
+2026-12-08T23:40:23.2583116Z [pass] LCB-001 pressure gas compress, vent and reseal
+2026-12-08T23:40:23.2803413Z [pass] LCB-001 pressure gas split
+2026-12-08T23:40:23.3111096Z [pass] LCB-001 pressure gas in Empty-only and unallocated chunks
+2026-12-08T23:40:23.7185803Z [pass] LCB-001 pressure quantity, motion and worker parity
+2026-12-08T23:40:25.5678058Z [pass] LCB-001 pressure vented two-limb head transmission
+2026-12-08T23:40:25.7023105Z [pass] LCB-001 pressure walls and body masks block head
+2026-12-08T23:40:25.7520616Z [pass] LCB-001 pressure static rest, sleep and remote wake
+2026-12-08T23:40:25.8236210Z [pass] LCB-001 pressure lifecycle state and ledgers
+2026-12-08T23:40:26.1808188Z [pass] LCB-001 pressure physical hash and exact persistence
+2026-12-08T23:40:26.2083852Z [pass] LCB-001 pressure default policy untouched
+2026-12-08T23:40:26.2890453Z [pass] LCB-002 comparison static content and retained authority
+2026-12-08T23:40:26.2890760Z [pass] LCB-002 comparison pressure variant normalization
+2026-12-08T23:40:26.4610363Z [pass] LCB-002 cached incremental heads and continuation
+2026-12-08T23:40:26.5603417Z [pass] LCB-002 native optimization identity and readback
+2026-12-08T23:40:26.9855482Z LCB002_CERTIFICATE_COST_POSITIVE jobs=4 enabled=1 suspend=0 saved=154752 reuse=152256 charge=20368 credit=159744 resets=1 invalid=7271 attempts=2496 coldcells=4096 chunks=4 water=159744
+2026-12-08T23:40:26.9962833Z [pass] LCB-002 deterministic dormant proof-cost admission
+2026-12-08T23:40:27.1275424Z [pass] LCB-002 cached gas invalidation and exact fallback
+2026-12-08T23:40:27.3102782Z [pass] LCB-002 affected gas component discovery and continuation
+2026-12-08T23:40:27.3728084Z [pass] LCB-002 gas component capacity and pair-budget fallback
+2026-12-08T23:40:27.4560954Z LCB002_BODY_COST_NEGATIVE workers=1 saved=182 reuse=156 refmotion=1280 motion=1098 attempts=32 charge=16852 credit=448 reset=4 suspended=4
+2026-12-08T23:40:27.5434496Z LCB002_BODY_COST_NEGATIVE workers=4 saved=182 reuse=156 refmotion=1280 motion=1098 attempts=32 charge=16852 credit=448 reset=4 suspended=4
+2026-12-08T23:40:27.5728024Z [pass] LCB-002 dormant motion and stationary body obligations
+2026-12-08T23:40:27.6880082Z [pass] LCB-002 acceptance remote hydraulic wake and sparse interest
+2026-12-08T23:40:27.7202602Z [pass] LCB-002 acceptance rotating native masks
+2026-12-08T23:40:27.8295809Z [pass] LCB-002 acceptance mandatory obligations and reconstruction
+2026-12-08T23:40:28.1489633Z LCB002_BASIN_DIAGNOSTICS: workers=1 passage_height=1 resident_samples_per_arm=552960 prepared_samples_per_arm=83882 max_head_error=0 status_mismatches=0 positive_net_inflow_ticks=161 maximum_net_inflow=133 tick_sources=0 tick_sinks=0
+2026-12-08T23:40:28.4795747Z LCB002_BASIN_DIAGNOSTICS: workers=1 passage_height=4 resident_samples_per_arm=552960 prepared_samples_per_arm=89142 max_head_error=0 status_mismatches=0 positive_net_inflow_ticks=202 maximum_net_inflow=219 tick_sources=0 tick_sinks=0
+2026-12-08T23:40:28.8402789Z LCB002_BASIN_DIAGNOSTICS: workers=4 passage_height=1 resident_samples_per_arm=552960 prepared_samples_per_arm=83882 max_head_error=0 status_mismatches=0 positive_net_inflow_ticks=161 maximum_net_inflow=133 tick_sources=0 tick_sinks=0
+2026-12-08T23:40:29.2026059Z LCB002_BASIN_DIAGNOSTICS: workers=4 passage_height=4 resident_samples_per_arm=552960 prepared_samples_per_arm=89142 max_head_error=0 status_mismatches=0 positive_net_inflow_ticks=202 maximum_net_inflow=219 tick_sources=0 tick_sinks=0
+2026-12-08T23:40:29.2033944Z [pass] LCB-002 acceptance communicating narrow and broad passages
+2026-12-08T23:40:29.2222182Z [pass] LCB-002 acceptance isolated vent into certified target
+2026-12-08T23:40:29.3905673Z MOVING_GAS_MASK: collapse/split/merge/vent/live; PF0/1/2; configured1/4; masked restore; exact parity
+2026-12-08T23:40:29.3906047Z [pass] LCB-002 moving gas masks retire and preserve exact identities
+2026-12-08T23:40:41.7570251Z [pass] PF renaissance warm fixed-point gas and approximate gas modes
+2026-12-08T23:40:43.8811707Z [pass] LCB-002 P1 wake summaries skip quiet scans and stay exact
+2026-12-08T23:40:44.1031229Z [pass] LCB-001 gas exact hotpath seams, masks and worker parity
+2026-12-08T23:40:44.7426637Z [pass] LCB-002 #201 moving region keeps exact warm pressure caches
+2026-12-08T23:40:45.4315246Z PRESSURE_SETUP_CAPACITY: 85 assertions; 0 failures
+2026-12-08T23:40:45.4328554Z [pass] LCB-003 prepared initial pressure gas capacity
+2026-12-08T23:40:45.5908945Z [pass] LCB-001 liquid policy C API allocation failures
+2026-12-08T23:40:45.6975020Z [pass] LCB-001 W-CY admission and ingress
+2026-12-08T23:40:46.1974911Z [pass] LCB-001 W-CY coherence, viscosity and masks
+2026-12-08T23:40:46.3280067Z [pass] LCB-001 W-CY material hooks
+2026-12-08T23:40:50.6512079Z [pass] LCB-001 W-CY workers, persistence and transport
+2026-12-08T23:40:52.2077652Z [pass] LCB-001 W-CY liveness and cadence
+2026-12-08T23:40:52.2094832Z [pass] LCB-001 Water normalization rounding
+2026-12-08T23:40:52.2099622Z [pass] LCB-001 Water normalization refusals
+2026-12-08T23:40:52.2100355Z [pass] LCB-001 Water normalization final identity
+2026-12-08T23:40:52.2100752Z [pass] LCB-001 Water normalization thermal fields
+2026-12-08T23:40:52.2100926Z [pass] LCB-001 Water normalization arithmetic
+2026-12-08T23:40:52.2101554Z [pass] LCB-001 Water normalization canonical vectors
+2026-12-08T23:40:52.3712625Z 125 receipt assertions passed; host fields remain explicitly qualified
+2026-12-08T23:40:52.3782812Z [pass] LCB-001 native run receipt identity
+2026-12-08T23:40:52.3785072Z [pass] LCB-001 native-issued construction refusals
+2026-12-08T23:40:52.5240117Z [pass] LCB-001 native quantity ledger
+2026-12-08T23:40:58.2453018Z physical hash oracle: 426 direct World comparisons, 47351 oracle-checked production hashes so far
+2026-12-08T23:40:58.2453354Z [pass] WB800-06A exact zero-run physical hash oracle
+2026-12-08T23:40:58.2670934Z [pass] BW-001 ballistic Water defaults unchanged
+2026-12-08T23:40:58.3223025Z [pass] BW-001 ballistic Water upward arc and return
+2026-12-08T23:40:58.3309092Z [pass] BW-001 ballistic Water ceiling wall no tunnel
+2026-12-08T23:40:58.3639251Z [pass] BW-001 ballistic Water surface merge and injection
+2026-12-08T23:40:58.4464999Z [pass] BW-001 ballistic Water families
+2026-12-08T23:40:58.4685406Z [pass] BW-001 ballistic Water capacity mask deferral
+2026-12-08T23:40:58.4754979Z [pass] BW-001 ballistic Water body contact
+2026-12-08T23:40:58.7150193Z [pass] BW-001 ballistic Water persistence and parity
+2026-12-08T23:40:58.7237948Z [pass] BW-001 ballistic Water render overlay and forced age
+2026-12-08T23:40:58.7388803Z [pass] BW-001 ballistic Water run receipt identity
+2026-12-08T23:40:58.7570618Z [pass] BW-001 ballistic Water engulfed parcel column
+2026-12-08T23:40:58.7840071Z [pass] BW-001 ballistic Water retained rebuild inheritance
+2026-12-08T23:40:58.8498200Z WCX-FR family 1 control front 38 release front 42
+2026-12-08T23:40:58.9083695Z WCX-FR family 2 control front 42 release front 44
+2026-12-08T23:40:59.1563470Z WCX-FR family 3 control front 35 release front 41
+2026-12-08T23:40:59.2213875Z WCX-FR family 4 control front 50 release front 42
+2026-12-08T23:40:59.2214166Z [pass] BW-001 ballistic Water face release dam break
+2026-12-08T23:40:59.5063421Z [pass] BW-001 ballistic Water face release pooled pre-pass matches serial
+2026-12-08T23:40:59.5210097Z [pass] IN-B1 signed vertical control and identity
+2026-12-08T23:40:59.6977635Z [pass] IN-B1 signed vertical arc ceiling parity
+2026-12-08T23:40:59.7207126Z [pass] IN-B1 signed vertical support and hybrid
+2026-12-08T23:41:01.5015833Z variant=0 cert_reuses=0 cert_invalidations=0 unknown=38042 wakes=15 gas_samples=179
+2026-12-08T23:41:03.3374748Z variant=1 cert_reuses=0 cert_invalidations=0 unknown=38042 wakes=15 gas_samples=179
+2026-12-08T23:41:05.1671032Z variant=2 cert_reuses=0 cert_invalidations=453619 unknown=38042 wakes=15 gas_samples=179
+2026-12-08T23:41:05.1687255Z WORKBENCH_PRESSURE_HEADS checks=14405631
+2026-12-08T23:41:05.1687537Z [pass] Workbench parallel PressureFlow heads match serial (all variants)
+2026-12-08T23:41:05.1932395Z [pass] Pair reaction tables match the authored resolver
+2026-12-08T23:41:05.2019429Z [pass] Active-core capacity counts distinct cores
+2026-12-08T23:41:05.2102189Z [pass] Hard-surface bits match the display projection
+2026-12-08T23:41:05.2133796Z [pass] Hard-surface collider rectangles match the original builder
+2026-12-08T23:41:05.2245337Z [pass] Bulk stored cell lanes match per-cell stored reads
+2026-12-08T23:41:05.2371254Z [pass] Hard-surface bits respect host and coordinate boundaries
+2026-12-08T23:41:05.2371815Z [info] bit-row positions: 64-bit size_t; original narrowed arithmetic wrong for 0 of 15 offsets
+2026-12-08T23:41:05.2372162Z [pass] Hard-surface bit positions stay exact beyond 2^32
+2026-12-08T23:41:05.2757844Z [pass] Hard-surface invalidation is independent and tile exact
+2026-12-08T23:41:05.2844459Z [pass] Hard-surface invalidation matches across worker counts
+2026-12-08T23:41:12.4542611Z [pass] LCB-002 PressureFlow pocket sealed from open air is atmospheric
+2026-12-08T23:41:12.4544266Z 198 tests passed
+2026-12-08T23:41:12.4544744Z physical hash oracle: 50280 production hashes compared with the per-byte oracle in this run, 0 differences
+2026-12-08T23:41:12.4847218Z ##[group]Run @echo on
+2026-12-08T23:41:12.4847443Z [36;1m@echo on[0m
+2026-12-08T23:41:12.4847564Z [36;1mfor /L %%I in (1,1,12) do ([0m
+2026-12-08T23:41:12.4847739Z [36;1m  echo PF522_STRICT_CURRENT_DEADLINE_REPEAT %%I[0m
+2026-12-08T23:41:12.4848020Z [36;1m  build\pf_gas_exact_windows_tests.exe "worker activity publication and observer independence"[0m
+2026-12-08T23:41:12.4848293Z [36;1m  if errorlevel 1 exit /b 1[0m
+2026-12-08T23:41:12.4848427Z [36;1m)[0m
+2026-12-08T23:41:12.4848583Z [36;1mecho PF522_STRICT_CURRENT_DEADLINE_STABILITY_PASS 12/12[0m
+2026-12-08T23:41:12.4865907Z shell: C:\Windows\system32\cmd.EXE /D /E:ON /V:OFF /S /C "CALL "{0}""
+2026-12-08T23:41:12.4866110Z env:
+2026-12-08T23:41:12.4866224Z   GIT_LFS_SKIP_SMUDGE: 1
+2026-12-08T23:41:12.4866350Z   PYTHONUTF8: 1
+2026-12-08T23:41:12.4866456Z ##[endgroup]
+2026-12-08T23:41:12.4960929Z 
+2026-12-08T23:41:12.4961244Z D:\a\cybersand\cybersand>for /L %I in (1 1 12) do (
+2026-12-08T23:41:12.4961624Z echo PF522_STRICT_CURRENT_DEADLINE_REPEAT %I  
+2026-12-08T23:41:12.4962042Z  build\pf_gas_exact_windows_tests.exe "worker activity publication and observer independence"  
+2026-12-08T23:41:12.4962454Z  if errorlevel 1 exit /b 1 
+2026-12-08T23:41:12.4962645Z ) 
+2026-12-08T23:41:12.4962732Z 
+2026-12-08T23:41:12.4963052Z D:\a\cybersand\cybersand>(
+2026-12-08T23:41:12.4963263Z echo PF522_STRICT_CURRENT_DEADLINE_REPEAT 1  
+2026-12-08T23:41:12.4963640Z  build\pf_gas_exact_windows_tests.exe "worker activity publication and observer independence"  
+2026-12-08T23:41:12.4964019Z  if errorlevel 1 exit /b 1 
+2026-12-08T23:41:12.4964147Z ) 
+2026-12-08T23:41:12.4964257Z PF522_STRICT_CURRENT_DEADLINE_REPEAT 1
+2026-12-08T23:41:12.7899200Z activity:256 targets/job without discovery passed
+2026-12-08T23:41:12.8844094Z activity:optional discovery overflow independent passed
+2026-12-08T23:41:12.9008118Z activity:same-phase shared middle block passed
+2026-12-08T23:41:12.9335204Z activity:unaligned negative seams and serial passed
+2026-12-08T23:41:13.3548076Z CURRENT_DEADLINE_PREDICATES workers_ok=1 max_actual_workers=4 sleep_observed=1 reaction_observed=1 checked_ticks=128 independent_rooms=70
+2026-12-08T23:41:13.3557175Z activity:Current deadlines and diagnostics passed
+2026-12-08T23:41:13.3557536Z [pass] worker activity publication and observer independence
+2026-12-08T23:41:13.3557832Z 1 tests passed
+2026-12-08T23:41:13.3558168Z physical hash oracle: 80 production hashes compared with the per-byte oracle in this run, 0 differences
+2026-12-08T23:41:13.3568738Z 
+2026-12-08T23:41:13.3569040Z D:\a\cybersand\cybersand>(
+2026-12-08T23:41:13.3569274Z echo PF522_STRICT_CURRENT_DEADLINE_REPEAT 2  
+2026-12-08T23:41:13.3569652Z  build\pf_gas_exact_windows_tests.exe "worker activity publication and observer independence"  
+2026-12-08T23:41:13.3570124Z  if errorlevel 1 exit /b 1 
+2026-12-08T23:41:13.3570311Z ) 
+2026-12-08T23:41:13.3570446Z PF522_STRICT_CURRENT_DEADLINE_REPEAT 2
+2026-12-08T23:41:13.6607666Z activity:256 targets/job without discovery passed
+2026-12-08T23:41:13.7617713Z activity:optional discovery overflow independent passed
+2026-12-08T23:41:13.7789687Z activity:same-phase shared middle block passed
+2026-12-08T23:41:13.8135255Z activity:unaligned negative seams and serial passed
+2026-12-08T23:41:14.2558376Z CURRENT_DEADLINE_PREDICATES workers_ok=1 max_actual_workers=4 sleep_observed=1 reaction_observed=1 checked_ticks=128 independent_rooms=70
+2026-12-08T23:41:14.2568029Z activity:Current deadlines and diagnostics passed
+2026-12-08T23:41:14.2568609Z [pass] worker activity publication and observer independence
+2026-12-08T23:41:14.2568992Z 1 tests passed
+2026-12-08T23:41:14.2569491Z physical hash oracle: 80 production hashes compared with the per-byte oracle in this run, 0 differences
+2026-12-08T23:41:14.2580371Z 
+2026-12-08T23:41:14.2580648Z D:\a\cybersand\cybersand>(
+2026-12-08T23:41:14.2580906Z echo PF522_STRICT_CURRENT_DEADLINE_REPEAT 3  
+2026-12-08T23:41:14.2583480Z  build\pf_gas_exact_windows_tests.exe "worker activity publication and observer independence"  
+2026-12-08T23:41:14.2583798Z  if errorlevel 1 exit /b 1 
+2026-12-08T23:41:14.2583947Z ) 
+2026-12-08T23:41:14.2584076Z PF522_STRICT_CURRENT_DEADLINE_REPEAT 3
+2026-12-08T23:41:14.5703705Z activity:256 targets/job without discovery passed
+2026-12-08T23:41:14.6721719Z activity:optional discovery overflow independent passed
+2026-12-08T23:41:14.6897065Z activity:same-phase shared middle block passed
+2026-12-08T23:41:14.7247447Z activity:unaligned negative seams and serial passed
+2026-12-08T23:41:15.1896351Z CURRENT_DEADLINE_PREDICATES workers_ok=1 max_actual_workers=4 sleep_observed=1 reaction_observed=1 checked_ticks=128 independent_rooms=70
+2026-12-08T23:41:15.1906074Z activity:Current deadlines and diagnostics passed
+2026-12-08T23:41:15.1906527Z [pass] worker activity publication and observer independence
+2026-12-08T23:41:15.1906845Z 1 tests passed
+2026-12-08T23:41:15.1907273Z physical hash oracle: 80 production hashes compared with the per-byte oracle in this run, 0 differences
+2026-12-08T23:41:15.1919321Z 
+2026-12-08T23:41:15.1919797Z D:\a\cybersand\cybersand>(
+2026-12-08T23:41:15.1920162Z echo PF522_STRICT_CURRENT_DEADLINE_REPEAT 4  
+2026-12-08T23:41:15.1920769Z  build\pf_gas_exact_windows_tests.exe "worker activity publication and observer independence"  
+2026-12-08T23:41:15.1921642Z  if errorlevel 1 exit /b 1 
+2026-12-08T23:41:15.1921835Z ) 
+2026-12-08T23:41:15.1922012Z PF522_STRICT_CURRENT_DEADLINE_REPEAT 4
+2026-12-08T23:41:15.4981315Z activity:256 targets/job without discovery passed
+2026-12-08T23:41:15.5946835Z activity:optional discovery overflow independent passed
+2026-12-08T23:41:15.6110272Z activity:same-phase shared middle block passed
+2026-12-08T23:41:15.6437217Z activity:unaligned negative seams and serial passed
+2026-12-08T23:41:16.0749717Z CURRENT_DEADLINE_PREDICATES workers_ok=1 max_actual_workers=4 sleep_observed=1 reaction_observed=1 checked_ticks=128 independent_rooms=70
+2026-12-08T23:41:16.0759127Z activity:Current deadlines and diagnostics passed
+2026-12-08T23:41:16.0759519Z [pass] worker activity publication and observer independence
+2026-12-08T23:41:16.0759799Z 1 tests passed
+2026-12-08T23:41:16.0760163Z physical hash oracle: 80 production hashes compared with the per-byte oracle in this run, 0 differences
+2026-12-08T23:41:16.0771901Z 
+2026-12-08T23:41:16.0772128Z D:\a\cybersand\cybersand>(
+2026-12-08T23:41:16.0772359Z echo PF522_STRICT_CURRENT_DEADLINE_REPEAT 5  
+2026-12-08T23:41:16.0772779Z  build\pf_gas_exact_windows_tests.exe "worker activity publication and observer independence"  
+2026-12-08T23:41:16.0773177Z  if errorlevel 1 exit /b 1 
+2026-12-08T23:41:16.0773308Z ) 
+2026-12-08T23:41:16.0773416Z PF522_STRICT_CURRENT_DEADLINE_REPEAT 5
+2026-12-08T23:41:16.3815297Z activity:256 targets/job without discovery passed
+2026-12-08T23:41:16.4805840Z activity:optional discovery overflow independent passed
+2026-12-08T23:41:16.4975965Z activity:same-phase shared middle block passed
+2026-12-08T23:41:16.5320996Z activity:unaligned negative seams and serial passed
+2026-12-08T23:41:16.9583623Z CURRENT_DEADLINE_PREDICATES workers_ok=1 max_actual_workers=4 sleep_observed=1 reaction_observed=1 checked_ticks=128 independent_rooms=70
+2026-12-08T23:41:16.9592768Z activity:Current deadlines and diagnostics passed
+2026-12-08T23:41:16.9593110Z [pass] worker activity publication and observer independence
+2026-12-08T23:41:16.9593343Z 1 tests passed
+2026-12-08T23:41:16.9593677Z physical hash oracle: 80 production hashes compared with the per-byte oracle in this run, 0 differences
+2026-12-08T23:41:16.9604910Z 
+2026-12-08T23:41:16.9605221Z D:\a\cybersand\cybersand>(
+2026-12-08T23:41:16.9605459Z echo PF522_STRICT_CURRENT_DEADLINE_REPEAT 6  
+2026-12-08T23:41:16.9605874Z  build\pf_gas_exact_windows_tests.exe "worker activity publication and observer independence"  
+2026-12-08T23:41:16.9606256Z  if errorlevel 1 exit /b 1 
+2026-12-08T23:41:16.9606409Z ) 
+2026-12-08T23:41:16.9607526Z PF522_STRICT_CURRENT_DEADLINE_REPEAT 6
+2026-12-08T23:41:17.2607308Z activity:256 targets/job without discovery passed
+2026-12-08T23:41:17.3555919Z activity:optional discovery overflow independent passed
+2026-12-08T23:41:17.3716475Z activity:same-phase shared middle block passed
+2026-12-08T23:41:17.4039569Z activity:unaligned negative seams and serial passed
+2026-12-08T23:41:17.8170880Z CURRENT_DEADLINE_PREDICATES workers_ok=1 max_actual_workers=4 sleep_observed=1 reaction_observed=1 checked_ticks=128 independent_rooms=70
+2026-12-08T23:41:17.8179870Z activity:Current deadlines and diagnostics passed
+2026-12-08T23:41:17.8180161Z [pass] worker activity publication and observer independence
+2026-12-08T23:41:17.8180336Z 1 tests passed
+2026-12-08T23:41:17.8180591Z physical hash oracle: 80 production hashes compared with the per-byte oracle in this run, 0 differences
+2026-12-08T23:41:17.8191961Z 
+2026-12-08T23:41:17.8192203Z D:\a\cybersand\cybersand>(
+2026-12-08T23:41:17.8192420Z echo PF522_STRICT_CURRENT_DEADLINE_REPEAT 7  
+2026-12-08T23:41:17.8192852Z  build\pf_gas_exact_windows_tests.exe "worker activity publication and observer independence"  
+2026-12-08T23:41:17.8193223Z  if errorlevel 1 exit /b 1 
+2026-12-08T23:41:17.8193346Z ) 
+2026-12-08T23:41:17.8193452Z PF522_STRICT_CURRENT_DEADLINE_REPEAT 7
+2026-12-08T23:41:18.1125694Z activity:256 targets/job without discovery passed
+2026-12-08T23:41:18.2074314Z activity:optional discovery overflow independent passed
+2026-12-08T23:41:18.2236749Z activity:same-phase shared middle block passed
+2026-12-08T23:41:18.2562173Z activity:unaligned negative seams and serial passed
+2026-12-08T23:41:18.6873852Z CURRENT_DEADLINE_PREDICATES workers_ok=1 max_actual_workers=4 sleep_observed=1 reaction_observed=1 checked_ticks=128 independent_rooms=70
+2026-12-08T23:41:18.6883173Z activity:Current deadlines and diagnostics passed
+2026-12-08T23:41:18.6883601Z [pass] worker activity publication and observer independence
+2026-12-08T23:41:18.6883923Z 1 tests passed
+2026-12-08T23:41:18.6884253Z physical hash oracle: 80 production hashes compared with the per-byte oracle in this run, 0 differences
+2026-12-08T23:41:18.6895351Z 
+2026-12-08T23:41:18.6895551Z D:\a\cybersand\cybersand>(
+2026-12-08T23:41:18.6895961Z echo PF522_STRICT_CURRENT_DEADLINE_REPEAT 8  
+2026-12-08T23:41:18.6896546Z  build\pf_gas_exact_windows_tests.exe "worker activity publication and observer independence"  
+2026-12-08T23:41:18.6897012Z  if errorlevel 1 exit /b 1 
+2026-12-08T23:41:18.6897149Z ) 
+2026-12-08T23:41:18.6897353Z PF522_STRICT_CURRENT_DEADLINE_REPEAT 8
+2026-12-08T23:41:18.9962822Z activity:256 targets/job without discovery passed
+2026-12-08T23:41:19.0975013Z activity:optional discovery overflow independent passed
+2026-12-08T23:41:19.1175938Z activity:same-phase shared middle block passed
+2026-12-08T23:41:19.1595764Z activity:unaligned negative seams and serial passed
+2026-12-08T23:41:19.5911812Z CURRENT_DEADLINE_PREDICATES workers_ok=1 max_actual_workers=4 sleep_observed=1 reaction_observed=1 checked_ticks=128 independent_rooms=70
+2026-12-08T23:41:19.5920672Z activity:Current deadlines and diagnostics passed
+2026-12-08T23:41:19.5921175Z [pass] worker activity publication and observer independence
+2026-12-08T23:41:19.5921474Z 1 tests passed
+2026-12-08T23:41:19.5921856Z physical hash oracle: 80 production hashes compared with the per-byte oracle in this run, 0 differences
+2026-12-08T23:41:19.5934953Z 
+2026-12-08T23:41:19.5935449Z D:\a\cybersand\cybersand>(
+2026-12-08T23:41:19.5935867Z echo PF522_STRICT_CURRENT_DEADLINE_REPEAT 9  
+2026-12-08T23:41:19.5936342Z  build\pf_gas_exact_windows_tests.exe "worker activity publication and observer independence"  
+2026-12-08T23:41:19.5936734Z  if errorlevel 1 exit /b 1 
+2026-12-08T23:41:19.5936975Z ) 
+2026-12-08T23:41:19.5937144Z PF522_STRICT_CURRENT_DEADLINE_REPEAT 9
+2026-12-08T23:41:19.8856912Z activity:256 targets/job without discovery passed
+2026-12-08T23:41:19.9834166Z activity:optional discovery overflow independent passed
+2026-12-08T23:41:19.9999958Z activity:same-phase shared middle block passed
+2026-12-08T23:41:20.0325656Z activity:unaligned negative seams and serial passed
+2026-12-08T23:41:20.4387741Z CURRENT_DEADLINE_PREDICATES workers_ok=1 max_actual_workers=4 sleep_observed=1 reaction_observed=1 checked_ticks=128 independent_rooms=70
+2026-12-08T23:41:20.4396474Z activity:Current deadlines and diagnostics passed
+2026-12-08T23:41:20.4396878Z [pass] worker activity publication and observer independence
+2026-12-08T23:41:20.4397189Z 1 tests passed
+2026-12-08T23:41:20.4397731Z physical hash oracle: 80 production hashes compared with the per-byte oracle in this run, 0 differences
+2026-12-08T23:41:20.4409832Z 
+2026-12-08T23:41:20.4410142Z D:\a\cybersand\cybersand>(
+2026-12-08T23:41:20.4410385Z echo PF522_STRICT_CURRENT_DEADLINE_REPEAT 10  
+2026-12-08T23:41:20.4410833Z  build\pf_gas_exact_windows_tests.exe "worker activity publication and observer independence"  
+2026-12-08T23:41:20.4411075Z  if errorlevel 1 exit /b 1 
+2026-12-08T23:41:20.4411199Z ) 
+2026-12-08T23:41:20.4411393Z PF522_STRICT_CURRENT_DEADLINE_REPEAT 10
+2026-12-08T23:41:20.7753834Z activity:256 targets/job without discovery passed
+2026-12-08T23:41:20.9281132Z activity:optional discovery overflow independent passed
+2026-12-08T23:41:20.9509523Z activity:same-phase shared middle block passed
+2026-12-08T23:41:21.0051979Z activity:unaligned negative seams and serial passed
+2026-12-08T23:41:21.4441359Z CURRENT_DEADLINE_PREDICATES workers_ok=1 max_actual_workers=4 sleep_observed=1 reaction_observed=1 checked_ticks=128 independent_rooms=70
+2026-12-08T23:41:21.4451213Z activity:Current deadlines and diagnostics passed
+2026-12-08T23:41:21.4451518Z [pass] worker activity publication and observer independence
+2026-12-08T23:41:21.4451710Z 1 tests passed
+2026-12-08T23:41:21.4451989Z physical hash oracle: 80 production hashes compared with the per-byte oracle in this run, 0 differences
+2026-12-08T23:41:21.4464928Z 
+2026-12-08T23:41:21.4465180Z D:\a\cybersand\cybersand>(
+2026-12-08T23:41:21.4465484Z echo PF522_STRICT_CURRENT_DEADLINE_REPEAT 11  
+2026-12-08T23:41:21.4465848Z  build\pf_gas_exact_windows_tests.exe "worker activity publication and observer independence"  
+2026-12-08T23:41:21.4466252Z  if errorlevel 1 exit /b 1 
+2026-12-08T23:41:21.4466469Z ) 
+2026-12-08T23:41:21.4466631Z PF522_STRICT_CURRENT_DEADLINE_REPEAT 11
+2026-12-08T23:41:21.7468998Z activity:256 targets/job without discovery passed
+2026-12-08T23:41:21.8415918Z activity:optional discovery overflow independent passed
+2026-12-08T23:41:21.8582094Z activity:same-phase shared middle block passed
+2026-12-08T23:41:21.8898829Z activity:unaligned negative seams and serial passed
+2026-12-08T23:41:22.3046141Z CURRENT_DEADLINE_PREDICATES workers_ok=1 max_actual_workers=4 sleep_observed=1 reaction_observed=1 checked_ticks=128 independent_rooms=70
+2026-12-08T23:41:22.3054219Z activity:Current deadlines and diagnostics passed
+2026-12-08T23:41:22.3054517Z [pass] worker activity publication and observer independence
+2026-12-08T23:41:22.3054731Z 1 tests passed
+2026-12-08T23:41:22.3054962Z physical hash oracle: 80 production hashes compared with the per-byte oracle in this run, 0 differences
+2026-12-08T23:41:22.3066159Z 
+2026-12-08T23:41:22.3066499Z D:\a\cybersand\cybersand>(
+2026-12-08T23:41:22.3066741Z echo PF522_STRICT_CURRENT_DEADLINE_REPEAT 12  
+2026-12-08T23:41:22.3067131Z  build\pf_gas_exact_windows_tests.exe "worker activity publication and observer independence"  
+2026-12-08T23:41:22.3067370Z  if errorlevel 1 exit /b 1 
+2026-12-08T23:41:22.3067493Z ) 
+2026-12-08T23:41:22.3067607Z PF522_STRICT_CURRENT_DEADLINE_REPEAT 12
+2026-12-08T23:41:22.6062715Z activity:256 targets/job without discovery passed
+2026-12-08T23:41:22.7056031Z activity:optional discovery overflow independent passed
+2026-12-08T23:41:22.7229650Z activity:same-phase shared middle block passed
+2026-12-08T23:41:22.7572993Z activity:unaligned negative seams and serial passed
+2026-12-08T23:41:23.1869549Z CURRENT_DEADLINE_PREDICATES workers_ok=1 max_actual_workers=4 sleep_observed=1 reaction_observed=1 checked_ticks=128 independent_rooms=70
+2026-12-08T23:41:23.1877484Z activity:Current deadlines and diagnostics passed
+2026-12-08T23:41:23.1877839Z [pass] worker activity publication and observer independence
+2026-12-08T23:41:23.1878099Z 1 tests passed
+2026-12-08T23:41:23.1878458Z physical hash oracle: 80 production hashes compared with the per-byte oracle in this run, 0 differences
+2026-12-08T23:41:23.1892010Z 
+2026-12-08T23:41:23.1892382Z D:\a\cybersand\cybersand>echo PF522_STRICT_CURRENT_DEADLINE_STABILITY_PASS 12/12 
+2026-12-08T23:41:23.1893110Z PF522_STRICT_CURRENT_DEADLINE_STABILITY_PASS 12/12
+2026-12-08T23:41:23.2030739Z ##[group]Run @echo on
+2026-12-08T23:41:23.2030934Z [36;1m@echo on[0m
+2026-12-08T23:41:23.2031147Z [36;1mif not exist build\presentation-domain-windows mkdir build\presentation-domain-windows[0m
+2026-12-08T23:41:23.2031523Z [36;1mfor /f "tokens=*" %%S in ('git rev-parse HEAD') do if not "%%S"=="4ef3b80abec9ffb29186467ba11258abb538ef3b" exit /b 1[0m
+2026-12-08T23:41:23.2031860Z [36;1mgit rev-parse HEAD "HEAD^{tree}" > build\presentation-domain-windows\source.txt[0m
+2026-12-08T23:41:23.2032080Z [36;1mif errorlevel 1 exit /b 1[0m
+2026-12-08T23:41:23.2032212Z [36;1mset "VS_ROOT="[0m
+2026-12-08T23:41:23.2032654Z [36;1mfor /f "tokens=*" %%I in ('"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath') do set "VS_ROOT=%%I"[0m
+2026-12-08T23:41:23.2033280Z [36;1mif not defined VS_ROOT exit /b 1[0m
+2026-12-08T23:41:23.2033501Z [36;1mcall "%VS_ROOT%\VC\Auxiliary\Build\vcvars64.bat"[0m
+2026-12-08T23:41:23.2033662Z [36;1mif errorlevel 1 exit /b 1[0m
+2026-12-08T23:41:23.2034209Z [36;1mcl /nologo /std:c++20 /EHsc /W4 /WX /O2 native\tests\test_presentation_material_domain.cpp /Fo:build\presentation-domain-windows\material_domain.obj /Fe:build\presentation-domain-windows\test_presentation_material_domain.exe > build\presentation-domain-windows\compiler.log 2>&1[0m
+2026-12-08T23:41:23.2034768Z [36;1mset "DOMAIN_COMPILE_EXIT=%ERRORLEVEL%"[0m
+2026-12-08T23:41:23.2034957Z [36;1mtype build\presentation-domain-windows\compiler.log[0m
+2026-12-08T23:41:23.2035181Z [36;1mif not "%DOMAIN_COMPILE_EXIT%"=="0" exit /b %DOMAIN_COMPILE_EXIT%[0m
+2026-12-08T23:41:23.2035529Z [36;1mbuild\presentation-domain-windows\test_presentation_material_domain.exe > build\presentation-domain-windows\run.log 2>&1[0m
+2026-12-08T23:41:23.2035833Z [36;1mset "DOMAIN_TEST_EXIT=%ERRORLEVEL%"[0m
+2026-12-08T23:41:23.2036007Z [36;1mtype build\presentation-domain-windows\run.log[0m
+2026-12-08T23:41:23.2036200Z [36;1mif not "%DOMAIN_TEST_EXIT%"=="0" exit /b %DOMAIN_TEST_EXIT%[0m
+2026-12-08T23:41:23.2036514Z [36;1mpython tools\ci\verify_native_shards.py presentation-domain-log --log build\presentation-domain-windows\run.log[0m
+2026-12-08T23:41:23.2036796Z [36;1mif errorlevel 1 exit /b 1[0m
+2026-12-08T23:41:23.2037530Z [36;1mpowershell -NoProfile -Command "Get-FileHash 'native\tests\test_presentation_material_domain.cpp','godot\native_extension\presentation_material_domain.hpp','build\presentation-domain-windows\test_presentation_material_domain.exe','build\presentation-domain-windows\run.log' -Algorithm SHA256 | Format-List | Out-File -Encoding utf8 'build\presentation-domain-windows\sha256.txt'"[0m
+2026-12-08T23:41:23.2038266Z [36;1mif errorlevel 1 exit /b 1[0m
+2026-12-08T23:41:23.2054338Z shell: C:\Windows\system32\cmd.EXE /D /E:ON /V:OFF /S /C "CALL "{0}""
+2026-12-08T23:41:23.2054521Z env:
+2026-12-08T23:41:23.2054619Z   GIT_LFS_SKIP_SMUDGE: 1
+2026-12-08T23:41:23.2054739Z   PYTHONUTF8: 1
+2026-12-08T23:41:23.2054846Z ##[endgroup]
+2026-12-08T23:41:23.2145610Z 
+2026-12-08T23:41:23.2146093Z D:\a\cybersand\cybersand>if not exist build\presentation-domain-windows mkdir build\presentation-domain-windows 
+2026-12-08T23:41:23.2149961Z 
+2026-12-08T23:41:23.2150246Z D:\a\cybersand\cybersand>for /F "tokens=*" %S in ('git rev-parse HEAD') do if not "%S" == "4ef3b80abec9ffb29186467ba11258abb538ef3b" exit /b 1 
+2026-12-08T23:41:23.2450634Z 
+2026-12-08T23:41:23.2451393Z D:\a\cybersand\cybersand>if not "4ef3b80abec9ffb29186467ba11258abb538ef3b" == "4ef3b80abec9ffb29186467ba11258abb538ef3b" exit /b 1 
+2026-12-08T23:41:23.2451988Z 
+2026-12-08T23:41:23.2452281Z D:\a\cybersand\cybersand>git rev-parse HEAD "HEAD^{tree}"  1>build\presentation-domain-windows\source.txt 
+2026-12-08T23:41:23.2718456Z 
+2026-12-08T23:41:23.2719014Z D:\a\cybersand\cybersand>if errorlevel 1 exit /b 1 
+2026-12-08T23:41:23.2719991Z 
+2026-12-08T23:41:23.2722121Z D:\a\cybersand\cybersand>set "VS_ROOT=" 
+2026-12-08T23:41:23.2722910Z 
+2026-12-08T23:41:23.2723583Z D:\a\cybersand\cybersand>for /F "tokens=*" %I in ('"C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath') do set "VS_ROOT=%I" 
+2026-12-08T23:41:23.3055928Z 
+2026-12-08T23:41:23.3056512Z D:\a\cybersand\cybersand>set "VS_ROOT=C:\Program Files\Microsoft Visual Studio\18\Enterprise" 
+2026-12-08T23:41:23.3059148Z 
+2026-12-08T23:41:23.3059353Z D:\a\cybersand\cybersand>if not defined VS_ROOT exit /b 1 
+2026-12-08T23:41:23.3060782Z 
+2026-12-08T23:41:23.3061211Z D:\a\cybersand\cybersand>call "C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Auxiliary\Build\vcvars64.bat" 
+2026-12-08T23:41:23.3973572Z **********************************************************************
+2026-12-08T23:41:23.3973968Z ** Visual Studio 2026 Developer Command Prompt v18.12.1
+2026-12-08T23:41:23.3974219Z ** Copyright (c) 2026 Microsoft Corporation
+2026-12-08T23:41:23.3974383Z **********************************************************************
+2026-12-08T23:41:24.1151533Z [vcvarsall.bat] Environment initialized for: 'x64'
+2026-12-08T23:41:25.7237871Z test_presentation_material_domain.cpp
+2026-12-08T23:41:25.8467479Z MATERIAL_DOMAIN checks=66354 failures=0 full_2048x1024_scan_p50_ms=0.957900 p95_ms=0.972900
+2026-12-08T23:41:27.0088403Z PRESENTATION_DOMAIN_VERIFIED checks=66354 executions=1
+2026-12-08T23:41:27.7894426Z ##[group]Run New-Item -ItemType Directory -Force -Path build/pf-gas-windows | Out-Null
+2026-12-08T23:41:27.7894803Z [36;1mNew-Item -ItemType Directory -Force -Path build/pf-gas-windows | Out-Null[0m
+2026-12-08T23:41:27.7895100Z [36;1m$info = @("source_sha=4ef3b80abec9ffb29186467ba11258abb538ef3b",[0m
+2026-12-08T23:41:27.7895340Z [36;1m          "runner_os=$env:RUNNER_OS", "runner_arch=$env:RUNNER_ARCH")[0m
+2026-12-08T23:41:27.7895569Z [36;1m$info | Set-Content -Path build/pf-gas-windows/identity.txt[0m
+2026-12-08T23:41:27.7895790Z [36;1mif (Test-Path build/pf_gas_exact_windows_tests.exe) {[0m
+2026-12-08T23:41:27.7896025Z [36;1m  Get-FileHash build/pf_gas_exact_windows_tests.exe -Algorithm SHA256 |[0m
+2026-12-08T23:41:27.7896290Z [36;1m    Format-List | Out-String | Add-Content build/pf-gas-windows/identity.txt[0m
+2026-12-08T23:41:27.7896488Z [36;1m}[0m
+2026-12-08T23:41:27.7896614Z [36;1mGet-Content build/pf-gas-windows/identity.txt[0m
+2026-12-08T23:41:27.7943677Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-08T23:41:27.7943862Z env:
+2026-12-08T23:41:27.7944044Z   GIT_LFS_SKIP_SMUDGE: 1
+2026-12-08T23:41:27.7944221Z   PYTHONUTF8: 1
+2026-12-08T23:41:27.7944428Z ##[endgroup]
+2026-12-08T23:41:28.0552076Z source_sha=4ef3b80abec9ffb29186467ba11258abb538ef3b
+2026-12-08T23:41:28.0553016Z runner_os=Windows
+2026-12-08T23:41:28.0553631Z runner_arch=X64
+2026-12-08T23:41:28.0554150Z 
+2026-12-08T23:41:28.0555332Z Algorithm : SHA256
+2026-12-08T23:41:28.0556242Z Hash      : 1EFBED3DA881AEE550EE81408340D33A9626EDF07212A3D1E58A0D2EE75AFAE6
+2026-12-08T23:41:28.0556842Z Path      : D:\a\cybersand\cybersand\build\pf_gas_exact_windows_tests.exe
+2026-12-08T23:41:28.0557087Z 
+2026-12-08T23:41:28.0557791Z 
+2026-12-08T23:41:28.1098971Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-08T23:41:28.1099386Z with:
+2026-12-08T23:41:28.1099586Z   name: pf-gas-windows-native-48188490691-1
+2026-12-08T23:41:28.1100221Z   path: build/pf-gas-windows/identity.txt
+build/pf_gas_exact_windows_tests.exe
+build/presentation-domain-windows/
+
+2026-12-08T23:41:28.1100675Z   if-no-files-found: warn
+2026-12-08T23:41:28.1100866Z   retention-days: 90
+2026-12-08T23:41:28.1101070Z   compression-level: 6
+2026-12-08T23:41:28.1101248Z   overwrite: false
+2026-12-08T23:41:28.1101420Z   include-hidden-files: false
+2026-12-08T23:41:28.1101616Z env:
+2026-12-08T23:41:28.1101759Z   GIT_LFS_SKIP_SMUDGE: 1
+2026-12-08T23:41:28.1101968Z   PYTHONUTF8: 1
+2026-12-08T23:41:28.1102155Z ##[endgroup]
+2026-12-08T23:41:28.2506911Z (node:7656) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T23:41:28.2507453Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T23:41:28.2566928Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-08T23:41:28.2568895Z The least common ancestor is D:\a\cybersand\cybersand\build. This will be the root directory of the artifact
+2026-12-08T23:41:28.2569313Z With the provided path, there will be 8 files uploaded
+2026-12-08T23:41:28.2572726Z Artifact name is valid!
+2026-12-08T23:41:28.2573628Z Root directory input is valid!
+2026-12-08T23:41:28.5490627Z Beginning upload of artifact content to blob storage
+2026-12-08T23:41:28.6430441Z (node:7656) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-08T23:41:29.1129022Z Uploaded bytes 1364400
+2026-12-08T23:41:29.2407332Z Finished uploading artifact content to blob storage!
+2026-12-08T23:41:29.2407852Z SHA256 digest of uploaded artifact zip is a8842a40abc664f1940159f5357f607217048a3a35f695ac3c271d3f0de420d1
+2026-12-08T23:41:29.2409728Z Finalizing artifact upload
+2026-12-08T23:41:29.6361994Z Artifact pf-gas-windows-native-48188490691-1.zip successfully finalized. Artifact ID 16231566358
+2026-12-08T23:41:29.6365747Z Artifact pf-gas-windows-native-48188490691-1 has been successfully uploaded! Final size is 1364400 bytes. Artifact ID is 16231566358
+2026-12-08T23:41:29.6373143Z Artifact download URL: https://github.com/techrote/cybersand/actions/runs/48188490691/artifacts/16231566358
+2026-12-08T23:41:29.6659509Z Post job cleanup.
+2026-12-08T23:41:29.7691769Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-08T23:41:29.7936885Z git version 2.56.1.windows.1
+2026-12-08T23:41:29.7979440Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\848fa392-30a8-413c-b527-3cc25c08d5d5\.gitconfig'
+2026-12-08T23:41:29.7993931Z Temporarily overriding HOME='D:\a\_temp\848fa392-30a8-413c-b527-3cc25c08d5d5' before making global git config changes
+2026-12-08T23:41:29.7995077Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T23:41:29.8001362Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\cybersand\cybersand
+2026-12-08T23:41:29.8271062Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T23:41:29.8538120Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T23:41:30.3039903Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T23:41:30.3314429Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T23:41:30.7778253Z Cleaning up orphan processes
+2026-12-08T23:41:30.8008079Z Terminate orphan process: pid (5432) (vctip)
+2026-12-08T23:41:30.8076663Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

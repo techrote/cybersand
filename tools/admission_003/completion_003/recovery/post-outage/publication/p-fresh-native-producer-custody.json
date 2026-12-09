@@ -1,0 +1,99 @@
+{
+  "schema": "cybersand.admission003.p-fresh-native-producer-custody.v1",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "tree": "f22108570a1da921814793ddae503590a213b89d",
+  "recorded_at": "2026-12-09 00:09:50 UTC",
+  "whole_fresh_workflow_complete": false,
+  "rows": [
+    {
+      "platform": "linux",
+      "run_id": 48188525500,
+      "attempt": 1,
+      "job_id": 147909900516,
+      "producer_conclusion": "success",
+      "original_full_163_input_verifier": {
+        "accepted_runtime_publication": false,
+        "build_source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "candidate_source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "candidate_tree": "f22108570a1da921814793ddae503590a213b89d",
+        "inputs": 163,
+        "native_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+        "ok": true
+      },
+      "artifact": {
+        "id": 16231770835,
+        "node_id": "MDg6QXJ0aWZhY3QxNjIzMTc3MDgzNQ==",
+        "name": "cumulative-runtime-native-linux-48188525500-1",
+        "size_in_bytes": 2651586,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16231770835",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16231770835/zip",
+        "expired": false,
+        "digest": "sha256:fe5edef924e79f09d4b69e912e6b95dcc36c1e2e5272273f9e82a66ebe3965ea",
+        "created_at": "2026-12-08T23:45:56Z",
+        "updated_at": "2026-12-08T23:45:56Z",
+        "expires_at": "2027-03-08T23:37:53Z",
+        "workflow_run": {
+          "id": 48188525500,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "integration/cumulative-foundation-performance-closure-002",
+          "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b"
+        }
+      },
+      "raw_log": {
+        "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-fresh-linux-producer-147909900516.log",
+        "blob_sha": "8a4576514efb290f5d1b0131f2ad277521a21da5",
+        "bytes": 372681,
+        "sha256": "cf8e31985f326fb80ff80c0795537d1259df4180b78cdc3c74029fc3d80a4511"
+      },
+      "provider_upload_join": true,
+      "independent_local_zip_rehash": false,
+      "native_sha_equals_actual_selected_and_committed_P": true
+    },
+    {
+      "platform": "windows",
+      "run_id": 48188525500,
+      "attempt": 1,
+      "job_id": 147909901077,
+      "producer_conclusion": "success",
+      "original_full_163_input_verifier": {
+        "accepted_runtime_publication": false,
+        "build_source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "candidate_source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "candidate_tree": "f22108570a1da921814793ddae503590a213b89d",
+        "inputs": 163,
+        "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+        "ok": true
+      },
+      "artifact": {
+        "id": 16230242429,
+        "node_id": "MDg6QXJ0aWZhY3QxNjIzMDI0MjQyOQ==",
+        "name": "cumulative-runtime-native-windows-48188525500-1",
+        "size_in_bytes": 2950806,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16230242429",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16230242429/zip",
+        "expired": false,
+        "digest": "sha256:194391e95636d2996b0a3f086ea6cbf3b6ecd4f72c0ea503520a227903694fa0",
+        "created_at": "2026-12-08T23:44:51Z",
+        "updated_at": "2026-12-08T23:44:51Z",
+        "expires_at": "2027-03-08T23:37:53Z",
+        "workflow_run": {
+          "id": 48188525500,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "integration/cumulative-foundation-performance-closure-002",
+          "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b"
+        }
+      },
+      "raw_log": {
+        "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-fresh-windows-producer-147909901077.log",
+        "blob_sha": "6fa3cc92f7d0fbb18ac2849e425607523d27d26d",
+        "bytes": 352200,
+        "sha256": "ef2a322b8af7cd64a695a1e54be9b8689fba76b3ead8c6e9c7554f2518e4adeb"
+      },
+      "provider_upload_join": true,
+      "independent_local_zip_rehash": false,
+      "native_sha_equals_actual_selected_and_committed_P": true
+    }
+  ]
+}

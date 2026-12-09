@@ -1,0 +1,51 @@
+{
+  "schema": "cybersand.admission003.scientific-relay-independent-source-review.v1",
+  "reviewer": "specialist1",
+  "status": "source-custody-budget-review-passed",
+  "files": [
+    {
+      "kind": "relay",
+      "blob_sha": "c7693c582e524b1391b48ebc580e001fc79d2677",
+      "bytes": 40836,
+      "sha256": "92c8faaa959ed0c45c3a4759bbd34a9106d1815444a7dfaa545330984514bbe2"
+    },
+    {
+      "kind": "spill",
+      "blob_sha": "5024c0011798754e9ae42abadfb2115fbfae9b72",
+      "bytes": 7780,
+      "sha256": "57292dc5322cf31a4e95630fd4b10b1c8fbed1e0f47730f67e4430226f77fddf"
+    },
+    {
+      "kind": "tests",
+      "blob_sha": "a37f8914bdaba42a01a16c912a3ab1ae5c3da7ca",
+      "bytes": 18671,
+      "sha256": "e686e169af8081fb346787b1f4002ce236243f6f538385db745fb9e701ee5b35"
+    },
+    {
+      "kind": "workflow",
+      "blob_sha": "bd1eda6f24c6be84970fae6055586fcbc4dca90b",
+      "bytes": 8957,
+      "sha256": "9e082a84db08ab0ba1695a398affbf90b6eb5a72b4b0b27bbe1ac939304e9c6b"
+    }
+  ],
+  "checks": {
+    "original_spill_snapshot_exact": true,
+    "original_spill_verdict_exact_ignoring_trailing_whitespace": true,
+    "original_request_validation_exact": true,
+    "original_stage_exact": true,
+    "original_native_science_dispatch_exact": true
+  },
+  "findings": [
+    "Column-only and derived-only dispatch bind the actual source-owned original workflow byte hashes and original manual input shapes.",
+    "The added fixed dispatch has one shared 900-second deadline, two complete prior-run inventories, original live Draft principal/source leases, and one persisted/fsynced no-retry POST.",
+    "Candidate-spill permits only candidate role; historical native-science still runs all six baseline/candidate by normal/ASan/TSan original targets.",
+    "The original 47-case literal verdict, make targets, GCC13.3, 7200-second allowance, source input guards and failed historical assertions remain unchanged.",
+    "The existing request job requires all 31 new controls before dispatch; existing outer budgets fund the fixed 900-second route."
+  ],
+  "tests_authored": 31,
+  "tests_executed_by_reviewer": false,
+  "execution_blocker": "Local executor offline; hosted adversaries must execute before dispatch.",
+  "qualification_claimed": false,
+  "ref_or_request_mutated": false,
+  "disposition": "Experimental / Draft / HOLD"
+}

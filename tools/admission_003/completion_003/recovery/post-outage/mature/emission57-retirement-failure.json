@@ -1,0 +1,161 @@
+{
+  "schema": "cybersand.admission003.emission-main-retirement-failure.v1",
+  "source": "57fa3a7fe5279a036b5041ca2ddfa2393c8ff0d5",
+  "tree": "0e436d3d63fb162f3ba3b6a6e7a9ee997a13107c",
+  "run_id": 48185503168,
+  "attempt": 1,
+  "job_id": 147902601263,
+  "status": "failed",
+  "raw_log": {
+    "blob_sha": "6d422572587c9ff490c5c6ab0cb2dcad668fd234",
+    "bytes": 598948,
+    "sha256": "a77c06f86b3497d759bef77a9f02cd2de17652d8c5aeae456976ada3180b652b"
+  },
+  "artifact": {
+    "id": 16229782253,
+    "bytes": 372826,
+    "sha256": "48b2a50db26a075705d8afdba87ed2e9fed39f478d1f382c3cb43556617190ed",
+    "custody": "Provider metadata and actual upload log; no independent ZIP download"
+  },
+  "component": {
+    "checks": 1505,
+    "failures": 0,
+    "rows": 84,
+    "passed_independent_hosted_raw_reader": true
+  },
+  "actual_main": {
+    "checks": 100,
+    "failures": [
+      "actual Main shutdown retired the retained emission consumer"
+    ],
+    "ok": false,
+    "natural_shutdown": true,
+    "rows": [
+      {
+        "after": {
+          "active": true,
+          "default_enabled": false,
+          "fills": 1,
+          "guarded_reuses": 5,
+          "invalidations": 0,
+          "pending_draw": false,
+          "program_valid": true,
+          "reason": "immutable_emission_reuse",
+          "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+        },
+        "before": {
+          "active": true,
+          "default_enabled": false,
+          "fills": 1,
+          "guarded_reuses": 2,
+          "invalidations": 0,
+          "pending_draw": false,
+          "program_valid": true,
+          "reason": "immutable_emission_reuse",
+          "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+        },
+        "composite_visible": true,
+        "current_rid": 119266946842753,
+        "domain": "0300000000000001000000000000000000000000c03f00000000000000000000",
+        "exact": true,
+        "generation": 3,
+        "glow_enabled": true,
+        "literal": {
+          "bytes": 8660880,
+          "file": "original_seed_installation-literal.rgbaf",
+          "finite": true,
+          "format": 11,
+          "positive": true,
+          "sha256": "a0e6c1c6a584f5b251028ff8782a71530b8cea0f19a6772e7aa60ec010ed9066",
+          "size": [
+            1035,
+            523
+          ]
+        },
+        "name": "original_seed_installation",
+        "previous_rid": 119262651875458,
+        "publication_count": 8,
+        "retained": {
+          "bytes": 8660880,
+          "file": "original_seed_installation-retained.rgbaf",
+          "finite": true,
+          "format": 11,
+          "positive": true,
+          "sha256": "a0e6c1c6a584f5b251028ff8782a71530b8cea0f19a6772e7aa60ec010ed9066",
+          "size": [
+            1035,
+            523
+          ]
+        },
+        "retained_palette_publications": 0,
+        "target_rid": 36962488549510,
+        "tick": 0
+      },
+      {
+        "after": {
+          "active": true,
+          "default_enabled": false,
+          "fills": 2,
+          "guarded_reuses": 16,
+          "invalidations": 1,
+          "pending_draw": false,
+          "program_valid": true,
+          "reason": "immutable_emission_reuse",
+          "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+        },
+        "before": {
+          "active": true,
+          "default_enabled": false,
+          "fills": 2,
+          "guarded_reuses": 13,
+          "invalidations": 1,
+          "pending_draw": false,
+          "program_valid": true,
+          "reason": "immutable_emission_reuse",
+          "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+        },
+        "composite_visible": true,
+        "current_rid": 119262651875458,
+        "domain": "0300000000000001000000000000000000000000c03f00000000000000000000",
+        "exact": true,
+        "generation": 4,
+        "glow_enabled": true,
+        "literal": {
+          "bytes": 8660880,
+          "file": "ordinary_world_replacement-literal.rgbaf",
+          "finite": true,
+          "format": 11,
+          "positive": true,
+          "sha256": "a0e6c1c6a584f5b251028ff8782a71530b8cea0f19a6772e7aa60ec010ed9066",
+          "size": [
+            1035,
+            523
+          ]
+        },
+        "name": "ordinary_world_replacement",
+        "previous_rid": 119266946842753,
+        "publication_count": 9,
+        "retained": {
+          "bytes": 8660880,
+          "file": "ordinary_world_replacement-retained.rgbaf",
+          "finite": true,
+          "format": 11,
+          "positive": true,
+          "sha256": "a0e6c1c6a584f5b251028ff8782a71530b8cea0f19a6772e7aa60ec010ed9066",
+          "size": [
+            1035,
+            523
+          ]
+        },
+        "retained_palette_publications": 1,
+        "target_rid": 36962488549510,
+        "tick": 0
+      }
+    ]
+  },
+  "original_main125_executed": false,
+  "cause": "Terminal helper retirement was not irreversible; subsequent certificate revocation changed the retired reason. The actual required teardown assertion failed.",
+  "classification": "Preserved failed correctness job despite successful component and Main pixel/reuse subsets; no whole Main pass.",
+  "later_supported_correction": "453a9605d4add0d9388e703dd6aa1d536ff15dab adds irreversible terminal state and late-entry adversaries; original failure remains historical.",
+  "performance_qualification": false
+}

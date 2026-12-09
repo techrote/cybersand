@@ -1,0 +1,114 @@
+{
+  "schema": "cybersand.admission003.mature-pending-evidence-inventory.v1",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "tree": "f22108570a1da921814793ddae503590a213b89d",
+  "combined_isolated_source": "d35f53a72efa97c03f565bc216c93cd0538c43d0",
+  "combined_tree": "fdc63a34daa1765ad5bf378a4243ebaa93d2baef",
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/scientific-relay-successor-review.json",
+      "blob_sha": "cfe7036dd47b0ff74655c01a5bf71611317ab036",
+      "bytes": 2339,
+      "sha256": "d0d2ea4fffedbaa56dfb9ee453d541e5487aa4ba1945447f6ad10ce7399045a6"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission57-retirement-failure.json",
+      "blob_sha": "52a6003a7bfb5e10a0d6bd450164e817768357ee",
+      "bytes": 5630,
+      "sha256": "8c1c0efb658da866294d3b9841eb560673d9d23b9b5e9f0663966b496200b5de"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission57-job.log",
+      "blob_sha": "6d422572587c9ff490c5c6ab0cb2dcad668fd234",
+      "bytes": 598948,
+      "sha256": "a77c06f86b3497d759bef77a9f02cd2de17652d8c5aeae456976ada3180b652b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission453-correctness-readback.json",
+      "blob_sha": "b38ff412c6d6fbfdcb176bf7ae190a55cc16a5c7",
+      "bytes": 9850,
+      "sha256": "42faaddc675b2d0ef68be46cad0291b16eb62380b0a2f550955b7c8c74f6f930"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission453-job.log",
+      "blob_sha": "f3d3d0dca71037545c3862a10f23cc682306b577",
+      "bytes": 626518,
+      "sha256": "01a422d61c531e77ef3d0813c17c9d02de03d9510ac6f6e0a7165a103208fec1"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-terminal-fix-manifest.json",
+      "blob_sha": "c33ecfdce223c6c47b4411d4b77981c9ad6f1820",
+      "bytes": 4146,
+      "sha256": "d3e1b485b52564d62049cfc76623f4ff072bfe3bbeaeb879e067af355f7148c0"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-combined-initial-manifest.json",
+      "blob_sha": "0f7ac6813f6167d382fdae1630aacccf9d513fb7",
+      "bytes": 3626,
+      "sha256": "8160934e30e1c43fdcc8e403aa2a32b4fa59ca4cec1a224645dda44b17357ac9"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-combined-final-manifest.json",
+      "blob_sha": "4e6d2536a34f14b92c6a43b376a1825d8e354070",
+      "bytes": 4019,
+      "sha256": "4159a571d4b7b1636dd585a87019a4ee5cf8f0450fc609ce02f21adf8cc19c4c"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/principal-p-mature-initial-readback.json",
+      "blob_sha": "e9ffa23c59a28e0ae1808f682328e44d80fc007a",
+      "bytes": 21782,
+      "sha256": "2c9c2397f7a4f9f420b77fd48418531751f2d909d436e375819bcbdbf03d13ec"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/principal-p-default-mature-job.log",
+      "blob_sha": "b31e8446184dab8d6e0352f84ff519adec881a34",
+      "bytes": 561151,
+      "sha256": "a81217cc7a20c1f06a594e261890321177855bf4bb50c392905be2e63f260465"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/principal-p-focused-mature-job.log",
+      "blob_sha": "075d4a3dd83e07781b00d78da37e6f565aabfd18",
+      "bytes": 1505105,
+      "sha256": "f525b42eb7879e2f719c983cbf2bf2be5d7f279e921d5d8bc2a577808d41583f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/principal-p-focused-original-process-independent.json",
+      "blob_sha": "35259ae59c248ea1145f1dfc594f433e67d566f3",
+      "bytes": 23064,
+      "sha256": "15d0228711107a96efe731c64527cb358b141d75e5ae2fa8553ba2eac07c8a7b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-mature-unarmed-comparison-draft.py",
+      "blob_sha": "5ad76cf93afb5d7fa50cdbdaab2b6ade092eae13",
+      "bytes": 55800,
+      "sha256": "48b85001c464c400be72b6b13fd87ab79d42a8a0e55b21d1c50cfc35f2ad9d9e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-terminal-source-review.json",
+      "blob_sha": "bbbc5ee7f85ab4b68a31e30e21ad73a29d473d65",
+      "bytes": 3556,
+      "sha256": "70eb0b51b855b8b401554b9252aca59e75f6398f711e818a5e7e60bb9fcae656"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-final-step-source-review.json",
+      "blob_sha": "aacaeb3efe2cfa4d66efc991136909d0ee2c1f85",
+      "bytes": 2466,
+      "sha256": "7b3c7277066c433bf21658a898ac127c7f7fcecb8da2fa84383c531e628b10bf"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-step-custody-review.json",
+      "blob_sha": "bbada7904a03bf439ffdaf7a3556e8ce78a3d83f",
+      "bytes": 5557,
+      "sha256": "8e7df0fcebfbb0d861e9fb24f3ea58196862d9bd3a5020af89211961e73d5e1f"
+    }
+  ],
+  "count": 16,
+  "total_bytes": 3433557,
+  "scope": [
+    "The genuine453 six-job correctness aggregate passed at its own G-lineage source; the57fa retirement failure remains separately retained.",
+    "Combined d35 P+emission correctness and real held-Step execution remain pending; no performance armed or admission claimed.",
+    "The original P focused artifact was independently rehashed, CRC checked and all11 extracted members compared on the restored executor. Actual original1120.376s and79.624s margin replace only the previously unobserved process fields; the initial receipt is preserved.",
+    "The55.8KB comparison source is an unarmed draft. Local Python compilation succeeded after exact blob recovery, but substantive tests, source review and budget corrections are still pending. It is not an executable qualification result."
+  ],
+  "disposition": "Experimental / Draft / HOLD"
+}

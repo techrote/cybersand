@@ -1,0 +1,1295 @@
+{
+  "schema": "cybersand.admission003.final-p-scoped-presentation-originals.v1",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "tree": "f22108570a1da921814793ddae503590a213b89d",
+  "run": 48188171570,
+  "attempt": 1,
+  "recorded_at_utc": "2026-12-08 23:51:50 UTC",
+  "original_registry": {
+    "linux_cases": 705,
+    "linux_shards": 45,
+    "windows_cases": 671,
+    "windows_shards": 42,
+    "total_descriptors": 1376,
+    "original_1328_retained": true,
+    "source9_1374_retained": true
+  },
+  "rows": [
+    {
+      "job": {
+        "id": 147908651760,
+        "run_id": 48188171570,
+        "workflow_name": "Admission 003 completion 002 scoped candidate qualification",
+        "head_branch": "codex/admission-003-completion-002",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48188171570",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAicArq8A",
+        "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147908651760",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48188171570/job/147908651760",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-08T23:35:40Z",
+        "started_at": "2026-12-08T23:35:43Z",
+        "completed_at": "2026-12-08T23:36:25Z",
+        "name": "Exact source and complete original registration inventory",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-08T23:35:44Z",
+            "completed_at": "2026-12-08T23:35:46Z"
+          },
+          {
+            "name": "Check out exact source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-08T23:35:46Z",
+            "completed_at": "2026-12-08T23:36:14Z"
+          },
+          {
+            "name": "Install pinned original workflow-audit dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-08T23:36:14Z",
+            "completed_at": "2026-12-08T23:36:18Z"
+          },
+          {
+            "name": "Validate original provider and scoped adverse controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-08T23:36:18Z",
+            "completed_at": "2026-12-08T23:36:20Z"
+          },
+          {
+            "name": "Derive complete current original populations and hash workflow",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-08T23:36:20Z",
+            "completed_at": "2026-12-08T23:36:20Z"
+          },
+          {
+            "name": "Retain complete inventory and source identity",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-08T23:36:20Z",
+            "completed_at": "2026-12-08T23:36:22Z"
+          },
+          {
+            "name": "Post Check out exact source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-08T23:36:22Z",
+            "completed_at": "2026-12-08T23:36:22Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-08T23:36:22Z",
+            "completed_at": "2026-12-08T23:36:22Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147908651760",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000204461,
+        "runner_name": "GitHub Actions 1000204461",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      "artifact": {
+        "id": 16229604191,
+        "node_id": "MDg6QXJ0aWZhY3QxNjIyOTYwNDE5MQ==",
+        "name": "completion-002-inventory-4ef3b80abec9ffb29186467ba11258abb538ef3b-48188171570-1",
+        "size_in_bytes": 25222,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16229604191",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16229604191/zip",
+        "expired": false,
+        "digest": "sha256:081c594997cc16e844650b61ec41170db279911babff20e42f30c502953af8fc",
+        "created_at": "2026-12-08T23:36:22Z",
+        "updated_at": "2026-12-08T23:36:22Z",
+        "expires_at": "2027-03-08T23:35:39Z",
+        "workflow_run": {
+          "id": 48188171570,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "codex/admission-003-completion-002",
+          "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b"
+        }
+      },
+      "raw": {
+        "path": "tools/admission_003/completion_003/recovery/post-outage/publication/candidate-p-scoped-job-147908651760.log",
+        "blob_sha": "518c9a80bf681375b64ac8d7d37a6626979617d8",
+        "bytes": 28444,
+        "sha256": "1dae67980da5abd849b5f7dbdcad188ec83d913cf65c5d2e6bb494c8903e9def"
+      },
+      "markers": {},
+      "summaries": [],
+      "archive_independently_downloaded": false
+    },
+    {
+      "job": {
+        "id": 147908652161,
+        "run_id": 48188171570,
+        "workflow_name": "Admission 003 completion 002 scoped candidate qualification",
+        "head_branch": "codex/admission-003-completion-002",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48188171570",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAicArsgQ",
+        "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147908652161",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48188171570/job/147908652161",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-08T23:35:40Z",
+        "started_at": "2026-12-08T23:35:42Z",
+        "completed_at": "2026-12-08T23:40:16Z",
+        "name": "Original Windows cache population",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-08T23:35:43Z",
+            "completed_at": "2026-12-08T23:35:44Z"
+          },
+          {
+            "name": "Preserve source text and allow repository paths",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-08T23:35:44Z",
+            "completed_at": "2026-12-08T23:35:46Z"
+          },
+          {
+            "name": "Check out exact source and historical shader controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-08T23:35:46Z",
+            "completed_at": "2026-12-08T23:36:36Z"
+          },
+          {
+            "name": "Select Python",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-08T23:36:36Z",
+            "completed_at": "2026-12-08T23:36:36Z"
+          },
+          {
+            "name": "Download pinned Godot 4.7 archive",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-08T23:36:36Z",
+            "completed_at": "2026-12-08T23:36:37Z"
+          },
+          {
+            "name": "Execute unchanged original complete presentation population",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-08T23:36:37Z",
+            "completed_at": "2026-12-08T23:40:12Z"
+          },
+          {
+            "name": "Retain actual measurements and original failures",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-08T23:40:12Z",
+            "completed_at": "2026-12-08T23:40:13Z"
+          },
+          {
+            "name": "Post Select Python",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-08T23:40:13Z",
+            "completed_at": "2026-12-08T23:40:13Z"
+          },
+          {
+            "name": "Post Check out exact source and historical shader controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-08T23:40:13Z",
+            "completed_at": "2026-12-08T23:40:14Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-08T23:40:14Z",
+            "completed_at": "2026-12-08T23:40:14Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147908652161",
+        "labels": [
+          "windows-2022"
+        ],
+        "runner_id": 1000204464,
+        "runner_name": "GitHub Actions 1000204464",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      "artifact": {
+        "id": 16230746029,
+        "node_id": "MDg6QXJ0aWZhY3QxNjIzMDc0NjAyOQ==",
+        "name": "completion-002-palette-cache-4ef3b80abec9ffb29186467ba11258abb538ef3b-48188171570-1",
+        "size_in_bytes": 85509,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16230746029",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16230746029/zip",
+        "expired": false,
+        "digest": "sha256:a964336d7a6200a54f3460db1dc2aa64df06e0860a0fe5af4db445b2c5b538ce",
+        "created_at": "2026-12-08T23:40:13Z",
+        "updated_at": "2026-12-08T23:40:13Z",
+        "expires_at": "2027-03-08T23:35:39Z",
+        "workflow_run": {
+          "id": 48188171570,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "codex/admission-003-completion-002",
+          "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b"
+        }
+      },
+      "raw": {
+        "path": "tools/admission_003/completion_003/recovery/post-outage/publication/candidate-p-scoped-job-147908652161.log",
+        "blob_sha": "6e160f1e9aa3fb6becb82449457745eae059b6f6",
+        "bytes": 253107,
+        "sha256": "576cf8c1b59147006e999dc742ba22dbce852515a70c3c9a0880552a200cb656"
+      },
+      "markers": {
+        "FOUNDATION_HDR_READBACK_CONTROL": 2,
+        "FOUNDATION_PALETTE_PREPASS_ROW": 21,
+        "FOUNDATION_PALETTE_PREPASS": 2
+      },
+      "summaries": [
+        {
+          "marker": "FOUNDATION_HDR_READBACK_CONTROL",
+          "summary": {
+            "error": "",
+            "format": 11,
+            "ok": true,
+            "pixels": 10,
+            "scope": "lossless finite RGBA16F values through an RGBA8 transport"
+          }
+        },
+        {
+          "marker": "FOUNDATION_PALETTE_PREPASS",
+          "summary": {
+            "driver": "opengl3_angle",
+            "failures": 0,
+            "readback": "lossless_rgba16f_via_packed_rgba8",
+            "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "rows": 3,
+            "scope": "Independent direct/cache framebuffer proof and synchronized draw timing; no owner FPS claim",
+            "shader_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+            "smoke_only": true
+          }
+        },
+        {
+          "marker": "FOUNDATION_HDR_READBACK_CONTROL",
+          "summary": {
+            "error": "",
+            "format": 11,
+            "ok": true,
+            "pixels": 10,
+            "scope": "lossless finite RGBA16F values through an RGBA8 transport"
+          }
+        },
+        {
+          "marker": "FOUNDATION_PALETTE_PREPASS",
+          "summary": {
+            "driver": "opengl3_angle",
+            "failures": 0,
+            "readback": "lossless_rgba16f_via_packed_rgba8",
+            "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "rows": 18,
+            "scope": "Independent direct/cache framebuffer proof and synchronized draw timing; no owner FPS claim",
+            "shader_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+            "smoke_only": false
+          }
+        }
+      ],
+      "archive_independently_downloaded": false
+    },
+    {
+      "job": {
+        "id": 147908652225,
+        "run_id": 48188171570,
+        "workflow_name": "Admission 003 completion 002 scoped candidate qualification",
+        "head_branch": "codex/admission-003-completion-002",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48188171570",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAicArswQ",
+        "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147908652225",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48188171570/job/147908652225",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-08T23:35:40Z",
+        "started_at": "2026-12-08T23:36:02Z",
+        "completed_at": "2026-12-08T23:39:19Z",
+        "name": "Original Windows history population",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-08T23:36:03Z",
+            "completed_at": "2026-12-08T23:36:04Z"
+          },
+          {
+            "name": "Preserve source text and allow repository paths",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-08T23:36:04Z",
+            "completed_at": "2026-12-08T23:36:05Z"
+          },
+          {
+            "name": "Check out exact source and historical shader controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-08T23:36:05Z",
+            "completed_at": "2026-12-08T23:37:15Z"
+          },
+          {
+            "name": "Select Python",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-08T23:37:15Z",
+            "completed_at": "2026-12-08T23:37:15Z"
+          },
+          {
+            "name": "Download pinned Godot 4.7 archive",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-08T23:37:15Z",
+            "completed_at": "2026-12-08T23:37:16Z"
+          },
+          {
+            "name": "Execute unchanged original complete presentation population",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-08T23:37:16Z",
+            "completed_at": "2026-12-08T23:39:13Z"
+          },
+          {
+            "name": "Retain actual measurements and original failures",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-08T23:39:13Z",
+            "completed_at": "2026-12-08T23:39:15Z"
+          },
+          {
+            "name": "Post Select Python",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-08T23:39:15Z",
+            "completed_at": "2026-12-08T23:39:15Z"
+          },
+          {
+            "name": "Post Check out exact source and historical shader controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-08T23:39:15Z",
+            "completed_at": "2026-12-08T23:39:17Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-08T23:39:17Z",
+            "completed_at": "2026-12-08T23:39:17Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147908652225",
+        "labels": [
+          "windows-2022"
+        ],
+        "runner_id": 1000204466,
+        "runner_name": "GitHub Actions 1000204466",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      "artifact": {
+        "id": 16229689512,
+        "node_id": "MDg6QXJ0aWZhY3QxNjIyOTY4OTUxMg==",
+        "name": "completion-002-palette-history-4ef3b80abec9ffb29186467ba11258abb538ef3b-48188171570-1",
+        "size_in_bytes": 201020,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16229689512",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16229689512/zip",
+        "expired": false,
+        "digest": "sha256:9dbbcbd2ea88aa4cf1d463642ea46bef0e2eb86de3836d23919032b7fe3d69ba",
+        "created_at": "2026-12-08T23:39:15Z",
+        "updated_at": "2026-12-08T23:39:15Z",
+        "expires_at": "2027-03-08T23:35:39Z",
+        "workflow_run": {
+          "id": 48188171570,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "codex/admission-003-completion-002",
+          "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b"
+        }
+      },
+      "raw": {
+        "path": "tools/admission_003/completion_003/recovery/post-outage/publication/candidate-p-scoped-job-147908652225.log",
+        "blob_sha": "dcb14203fd5c7d3cddc30f26f31fd07b58d96f76",
+        "bytes": 234157,
+        "sha256": "69f9ef77624ef1339072794b221b1e34bf6e5d05184525c51e1517ba457980d7"
+      },
+      "markers": {
+        "FOUNDATION_HDR_READBACK_CONTROL": 2,
+        "FOUNDATION_VIEWPORT_HISTORY_ROW": 15,
+        "FOUNDATION_VIEWPORT_HISTORY": 2
+      },
+      "summaries": [
+        {
+          "marker": "FOUNDATION_HDR_READBACK_CONTROL",
+          "summary": {
+            "error": "",
+            "format": 11,
+            "ok": true,
+            "pixels": 10,
+            "scope": "lossless finite RGBA16F values through an RGBA8 transport"
+          }
+        },
+        {
+          "marker": "FOUNDATION_VIEWPORT_HISTORY",
+          "summary": {
+            "adverse_rows": 2,
+            "driver": "opengl3_angle",
+            "dynamic_rows": 2,
+            "failures": 0,
+            "main_sha256": "dac4662748d63901a17630e69a2068789861598c8670af96e81f0d03dbcd98e0",
+            "palette_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+            "readback": "lossless_rgba16f_via_packed_rgba8",
+            "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "rows": 3,
+            "smoke_only": true,
+            "vapour_sha256": "a823c6d8b0561c769006e8bd0aa873725d5e919abeeddedff5f1c8ee54314aa3"
+          }
+        },
+        {
+          "marker": "FOUNDATION_HDR_READBACK_CONTROL",
+          "summary": {
+            "error": "",
+            "format": 11,
+            "ok": true,
+            "pixels": 10,
+            "scope": "lossless finite RGBA16F values through an RGBA8 transport"
+          }
+        },
+        {
+          "marker": "FOUNDATION_VIEWPORT_HISTORY",
+          "summary": {
+            "adverse_rows": 11,
+            "driver": "opengl3_angle",
+            "dynamic_rows": 11,
+            "failures": 0,
+            "main_sha256": "dac4662748d63901a17630e69a2068789861598c8670af96e81f0d03dbcd98e0",
+            "palette_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+            "readback": "lossless_rgba16f_via_packed_rgba8",
+            "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "rows": 12,
+            "smoke_only": false,
+            "vapour_sha256": "a823c6d8b0561c769006e8bd0aa873725d5e919abeeddedff5f1c8ee54314aa3"
+          }
+        }
+      ],
+      "archive_independently_downloaded": false
+    },
+    {
+      "job": {
+        "id": 147908652300,
+        "run_id": 48188171570,
+        "workflow_name": "Admission 003 completion 002 scoped candidate qualification",
+        "head_branch": "codex/admission-003-completion-002",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48188171570",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAicArtDA",
+        "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147908652300",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48188171570/job/147908652300",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-08T23:35:40Z",
+        "started_at": "2026-12-08T23:36:02Z",
+        "completed_at": "2026-12-08T23:41:08Z",
+        "name": "Original Windows palette population",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-08T23:36:02Z",
+            "completed_at": "2026-12-08T23:36:03Z"
+          },
+          {
+            "name": "Preserve source text and allow repository paths",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-08T23:36:03Z",
+            "completed_at": "2026-12-08T23:36:04Z"
+          },
+          {
+            "name": "Check out exact source and historical shader controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-08T23:36:04Z",
+            "completed_at": "2026-12-08T23:36:52Z"
+          },
+          {
+            "name": "Select Python",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-08T23:36:52Z",
+            "completed_at": "2026-12-08T23:36:52Z"
+          },
+          {
+            "name": "Download pinned Godot 4.7 archive",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-08T23:36:52Z",
+            "completed_at": "2026-12-08T23:36:53Z"
+          },
+          {
+            "name": "Execute unchanged original complete presentation population",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-08T23:36:53Z",
+            "completed_at": "2026-12-08T23:41:03Z"
+          },
+          {
+            "name": "Retain actual measurements and original failures",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-08T23:41:03Z",
+            "completed_at": "2026-12-08T23:41:05Z"
+          },
+          {
+            "name": "Post Select Python",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-08T23:41:05Z",
+            "completed_at": "2026-12-08T23:41:06Z"
+          },
+          {
+            "name": "Post Check out exact source and historical shader controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-08T23:41:06Z",
+            "completed_at": "2026-12-08T23:41:07Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-08T23:41:07Z",
+            "completed_at": "2026-12-08T23:41:07Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147908652300",
+        "labels": [
+          "windows-2022"
+        ],
+        "runner_id": 1000204467,
+        "runner_name": "GitHub Actions 1000204467",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      "artifact": {
+        "id": 16231770179,
+        "node_id": "MDg6QXJ0aWZhY3QxNjIzMTc3MDE3OQ==",
+        "name": "completion-002-palette-palette-4ef3b80abec9ffb29186467ba11258abb538ef3b-48188171570-1",
+        "size_in_bytes": 5944992,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16231770179",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16231770179/zip",
+        "expired": false,
+        "digest": "sha256:4669b1e5f415148d440432b072330bb2c21e2823687a289f53c9b3408ffa43c8",
+        "created_at": "2026-12-08T23:41:05Z",
+        "updated_at": "2026-12-08T23:41:05Z",
+        "expires_at": "2027-03-08T23:35:39Z",
+        "workflow_run": {
+          "id": 48188171570,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "codex/admission-003-completion-002",
+          "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b"
+        }
+      },
+      "raw": {
+        "path": "tools/admission_003/completion_003/recovery/post-outage/publication/candidate-p-scoped-job-147908652300.log",
+        "blob_sha": "baba6016461d244c780cb763865b65efa016b12f",
+        "bytes": 223938,
+        "sha256": "a4388fea864efd663add4fa5c5ee3f0bfaa8f877ef742d82015e973fc367b2d3"
+      },
+      "markers": {
+        "FOUNDATION_PALETTE_HOTPATH_ROW": 16,
+        "FOUNDATION_PALETTE_HOTPATH": 3
+      },
+      "summaries": [
+        {
+          "marker": "FOUNDATION_PALETTE_HOTPATH",
+          "summary": {
+            "candidate_only": true,
+            "driver": "opengl3_angle",
+            "failures": 0,
+            "historical_f4_included": false,
+            "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "rows": 1,
+            "scope": "Synthetic draw, sync and readback; not GPU-only or route qualification",
+            "smoke_arm": "F2",
+            "smoke_only": true
+          }
+        },
+        {
+          "marker": "FOUNDATION_PALETTE_HOTPATH",
+          "summary": {
+            "candidate_only": true,
+            "driver": "opengl3_angle",
+            "failures": 0,
+            "historical_f4_included": false,
+            "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "rows": 1,
+            "scope": "Synthetic draw, sync and readback; not GPU-only or route qualification",
+            "smoke_arm": "Candidate",
+            "smoke_only": true
+          }
+        },
+        {
+          "marker": "FOUNDATION_PALETTE_HOTPATH",
+          "summary": {
+            "candidate_only": true,
+            "driver": "opengl3_angle",
+            "failures": 0,
+            "historical_f4_included": false,
+            "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "rows": 14,
+            "scope": "Synthetic draw, sync and readback; not GPU-only or route qualification",
+            "smoke_arm": "",
+            "smoke_only": false
+          }
+        }
+      ],
+      "archive_independently_downloaded": false
+    },
+    {
+      "job": {
+        "id": 147908652329,
+        "run_id": 48188171570,
+        "workflow_name": "Admission 003 completion 002 scoped candidate qualification",
+        "head_branch": "codex/admission-003-completion-002",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48188171570",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAicArtKQ",
+        "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147908652329",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48188171570/job/147908652329",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-08T23:35:40Z",
+        "started_at": "2026-12-08T23:36:02Z",
+        "completed_at": "2026-12-08T23:40:07Z",
+        "name": "Original Windows sampling population",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-08T23:36:03Z",
+            "completed_at": "2026-12-08T23:36:04Z"
+          },
+          {
+            "name": "Preserve source text and allow repository paths",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-08T23:36:04Z",
+            "completed_at": "2026-12-08T23:36:05Z"
+          },
+          {
+            "name": "Check out exact source and historical shader controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-08T23:36:05Z",
+            "completed_at": "2026-12-08T23:36:44Z"
+          },
+          {
+            "name": "Select Python",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-08T23:36:44Z",
+            "completed_at": "2026-12-08T23:36:44Z"
+          },
+          {
+            "name": "Download pinned Godot 4.7 archive",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-08T23:36:44Z",
+            "completed_at": "2026-12-08T23:36:45Z"
+          },
+          {
+            "name": "Execute unchanged original complete presentation population",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-08T23:36:45Z",
+            "completed_at": "2026-12-08T23:40:02Z"
+          },
+          {
+            "name": "Retain actual measurements and original failures",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-08T23:40:02Z",
+            "completed_at": "2026-12-08T23:40:04Z"
+          },
+          {
+            "name": "Post Select Python",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-08T23:40:04Z",
+            "completed_at": "2026-12-08T23:40:04Z"
+          },
+          {
+            "name": "Post Check out exact source and historical shader controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-08T23:40:04Z",
+            "completed_at": "2026-12-08T23:40:05Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-08T23:40:05Z",
+            "completed_at": "2026-12-08T23:40:05Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147908652329",
+        "labels": [
+          "windows-2022"
+        ],
+        "runner_id": 1000204468,
+        "runner_name": "GitHub Actions 1000204468",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      "artifact": {
+        "id": 16231471141,
+        "node_id": "MDg6QXJ0aWZhY3QxNjIzMTQ3MTE0MQ==",
+        "name": "completion-002-palette-sampling-4ef3b80abec9ffb29186467ba11258abb538ef3b-48188171570-1",
+        "size_in_bytes": 124384,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16231471141",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16231471141/zip",
+        "expired": false,
+        "digest": "sha256:86bc949109c702d4cbda0414821b7ac6acc8d9f1020d5416f2adff7e4d3700c8",
+        "created_at": "2026-12-08T23:40:04Z",
+        "updated_at": "2026-12-08T23:40:04Z",
+        "expires_at": "2027-03-08T23:35:39Z",
+        "workflow_run": {
+          "id": 48188171570,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "codex/admission-003-completion-002",
+          "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b"
+        }
+      },
+      "raw": {
+        "path": "tools/admission_003/completion_003/recovery/post-outage/publication/candidate-p-scoped-job-147908652329.log",
+        "blob_sha": "deaac1aa609febf7643fe907f82d257628d39829",
+        "bytes": 245212,
+        "sha256": "c87df3893f5562976a572dffebd2a22ad99651dd54322ed561dfd2900c79a98f"
+      },
+      "markers": {
+        "FOUNDATION_HDR_READBACK_CONTROL": 2,
+        "FOUNDATION_PALETTE_SAMPLING_ROW": 28,
+        "FOUNDATION_PALETTE_SAMPLING": 2
+      },
+      "summaries": [
+        {
+          "marker": "FOUNDATION_HDR_READBACK_CONTROL",
+          "summary": {
+            "error": "",
+            "format": 11,
+            "ok": true,
+            "pixels": 10,
+            "scope": "lossless finite RGBA16F values through an RGBA8 transport"
+          }
+        },
+        {
+          "marker": "FOUNDATION_PALETTE_SAMPLING",
+          "summary": {
+            "adverse_control_rows": 4,
+            "candidate_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+            "control_kind": "changed_player_colour",
+            "control_shader_sha256": "a8bdd2837edccec10046b2c629c4d92be1875d0768b4a793c18b627c91e37240",
+            "driver": "opengl3_angle",
+            "failures": 0,
+            "forced_angle_path": true,
+            "readback": "lossless_rgba16f_via_packed_rgba8",
+            "reference_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+            "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "rows": 4,
+            "scope": "Explicit LOD against frozen P3 bounded variant; no FXC or owner claim on native OpenGL",
+            "selected_variant_sha256": "eba0fa886aaa011824cb8d9500fe9b3222ce5352a3a18e32a732253a91525268",
+            "smoke_only": true
+          }
+        },
+        {
+          "marker": "FOUNDATION_HDR_READBACK_CONTROL",
+          "summary": {
+            "error": "",
+            "format": 11,
+            "ok": true,
+            "pixels": 10,
+            "scope": "lossless finite RGBA16F values through an RGBA8 transport"
+          }
+        },
+        {
+          "marker": "FOUNDATION_PALETTE_SAMPLING",
+          "summary": {
+            "adverse_control_rows": 24,
+            "candidate_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+            "control_kind": "changed_player_colour",
+            "control_shader_sha256": "a8bdd2837edccec10046b2c629c4d92be1875d0768b4a793c18b627c91e37240",
+            "driver": "opengl3_angle",
+            "failures": 0,
+            "forced_angle_path": true,
+            "readback": "lossless_rgba16f_via_packed_rgba8",
+            "reference_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+            "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "rows": 24,
+            "scope": "Explicit LOD against frozen P3 bounded variant; no FXC or owner claim on native OpenGL",
+            "selected_variant_sha256": "eba0fa886aaa011824cb8d9500fe9b3222ce5352a3a18e32a732253a91525268",
+            "smoke_only": false
+          }
+        }
+      ],
+      "archive_independently_downloaded": false
+    },
+    {
+      "job": {
+        "id": 147908652450,
+        "run_id": 48188171570,
+        "workflow_name": "Admission 003 completion 002 scoped candidate qualification",
+        "head_branch": "codex/admission-003-completion-002",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48188171570",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAicArtog",
+        "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147908652450",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48188171570/job/147908652450",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-08T23:35:40Z",
+        "started_at": "2026-12-08T23:36:13Z",
+        "completed_at": "2026-12-08T23:38:00Z",
+        "name": "Original Windows emission population",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-08T23:36:13Z",
+            "completed_at": "2026-12-08T23:36:14Z"
+          },
+          {
+            "name": "Preserve source text and allow repository paths",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-08T23:36:14Z",
+            "completed_at": "2026-12-08T23:36:15Z"
+          },
+          {
+            "name": "Check out exact source and historical shader controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-08T23:36:15Z",
+            "completed_at": "2026-12-08T23:36:59Z"
+          },
+          {
+            "name": "Select Python",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-08T23:36:59Z",
+            "completed_at": "2026-12-08T23:36:59Z"
+          },
+          {
+            "name": "Download pinned Godot 4.7 archive",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-08T23:36:59Z",
+            "completed_at": "2026-12-08T23:37:00Z"
+          },
+          {
+            "name": "Execute unchanged original complete presentation population",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-08T23:37:00Z",
+            "completed_at": "2026-12-08T23:37:56Z"
+          },
+          {
+            "name": "Retain actual measurements and original failures",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-08T23:37:56Z",
+            "completed_at": "2026-12-08T23:37:57Z"
+          },
+          {
+            "name": "Post Select Python",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-08T23:37:57Z",
+            "completed_at": "2026-12-08T23:37:57Z"
+          },
+          {
+            "name": "Post Check out exact source and historical shader controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-08T23:37:57Z",
+            "completed_at": "2026-12-08T23:37:58Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-08T23:37:58Z",
+            "completed_at": "2026-12-08T23:37:58Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147908652450",
+        "labels": [
+          "windows-2022"
+        ],
+        "runner_id": 1000204469,
+        "runner_name": "GitHub Actions 1000204469",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      "artifact": {
+        "id": 16229749187,
+        "node_id": "MDg6QXJ0aWZhY3QxNjIyOTc0OTE4Nw==",
+        "name": "completion-002-palette-emission-4ef3b80abec9ffb29186467ba11258abb538ef3b-48188171570-1",
+        "size_in_bytes": 35054,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16229749187",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16229749187/zip",
+        "expired": false,
+        "digest": "sha256:504eb0ad815462ee0386d3d551ea28dac609ff3235564a1f1409b453d456b42f",
+        "created_at": "2026-12-08T23:37:57Z",
+        "updated_at": "2026-12-08T23:37:57Z",
+        "expires_at": "2027-03-08T23:35:39Z",
+        "workflow_run": {
+          "id": 48188171570,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "codex/admission-003-completion-002",
+          "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b"
+        }
+      },
+      "raw": {
+        "path": "tools/admission_003/completion_003/recovery/post-outage/publication/candidate-p-scoped-job-147908652450.log",
+        "blob_sha": "d53100190e0f92abc50ebcb7ae7d62bddec1ed05",
+        "bytes": 250492,
+        "sha256": "99e867321fc2e0b35bf359d186728b009fd96b76707e8469ea4e65e3a56b5ded"
+      },
+      "markers": {
+        "FOUNDATION_HDR_READBACK_CONTROL": 2,
+        "FOUNDATION_EMISSION_HOTPATH_ROW": 52,
+        "FOUNDATION_EMISSION_HOTPATH": 2
+      },
+      "summaries": [
+        {
+          "marker": "FOUNDATION_HDR_READBACK_CONTROL",
+          "summary": {
+            "error": "",
+            "format": 11,
+            "ok": true,
+            "pixels": 10,
+            "scope": "lossless finite RGBA16F values through an RGBA8 transport"
+          }
+        },
+        {
+          "marker": "FOUNDATION_EMISSION_HOTPATH",
+          "summary": {
+            "cases": 4,
+            "driver": "opengl3_angle",
+            "failures": 0,
+            "readback": "lossless_rgba16f_via_packed_rgba8",
+            "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "rows": 8,
+            "scope": "Same-host exact framebuffer and synchronized emission draw; not owner FPS or whole-application qualification",
+            "smoke_only": true
+          }
+        },
+        {
+          "marker": "FOUNDATION_HDR_READBACK_CONTROL",
+          "summary": {
+            "error": "",
+            "format": 11,
+            "ok": true,
+            "pixels": 10,
+            "scope": "lossless finite RGBA16F values through an RGBA8 transport"
+          }
+        },
+        {
+          "marker": "FOUNDATION_EMISSION_HOTPATH",
+          "summary": {
+            "cases": 16,
+            "driver": "opengl3_angle",
+            "failures": 0,
+            "readback": "lossless_rgba16f_via_packed_rgba8",
+            "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "rows": 44,
+            "scope": "Same-host exact framebuffer and synchronized emission draw; not owner FPS or whole-application qualification",
+            "smoke_only": false
+          }
+        }
+      ],
+      "archive_independently_downloaded": false
+    },
+    {
+      "job": {
+        "id": 147911297140,
+        "run_id": 48188171570,
+        "workflow_name": "Admission 003 completion 002 scoped candidate qualification",
+        "head_branch": "codex/admission-003-completion-002",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48188171570",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAicDNIdA",
+        "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147911297140",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48188171570/job/147911297140",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-08T23:40:28Z",
+        "started_at": "2026-12-08T23:40:34Z",
+        "completed_at": "2026-12-08T23:46:21Z",
+        "name": "Windows same-host domain ABBA diagnostic",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-08T23:40:35Z",
+            "completed_at": "2026-12-08T23:40:36Z"
+          },
+          {
+            "name": "Preserve source text and long paths",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-08T23:40:36Z",
+            "completed_at": "2026-12-08T23:40:37Z"
+          },
+          {
+            "name": "Check out exact candidate and immutable controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-08T23:40:37Z",
+            "completed_at": "2026-12-08T23:41:30Z"
+          },
+          {
+            "name": "Select Python 3.12",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-08T23:41:30Z",
+            "completed_at": "2026-12-08T23:41:30Z"
+          },
+          {
+            "name": "Download official pinned Windows Godot",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-08T23:41:30Z",
+            "completed_at": "2026-12-08T23:41:31Z"
+          },
+          {
+            "name": "Download exact same-run Windows candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-08T23:41:31Z",
+            "completed_at": "2026-12-08T23:41:33Z"
+          },
+          {
+            "name": "Download exact same-run Rapier payload",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-08T23:41:33Z",
+            "completed_at": "2026-12-08T23:41:34Z"
+          },
+          {
+            "name": "Authenticate source-built native and retained production Rapier",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-08T23:41:34Z",
+            "completed_at": "2026-12-08T23:41:36Z"
+          },
+          {
+            "name": "Observe same-host original seed frames with balanced domain arms",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-08T23:41:36Z",
+            "completed_at": "2026-12-08T23:46:16Z"
+          },
+          {
+            "name": "Retain diagnostic observations without admission credit",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-08T23:46:16Z",
+            "completed_at": "2026-12-08T23:46:17Z"
+          },
+          {
+            "name": "Post Select Python 3.12",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-08T23:46:17Z",
+            "completed_at": "2026-12-08T23:46:18Z"
+          },
+          {
+            "name": "Post Check out exact candidate and immutable controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 20,
+            "started_at": "2026-12-08T23:46:18Z",
+            "completed_at": "2026-12-08T23:46:19Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21,
+            "started_at": "2026-12-08T23:46:19Z",
+            "completed_at": "2026-12-08T23:46:19Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147911297140",
+        "labels": [
+          "windows-2022"
+        ],
+        "runner_id": 1000204507,
+        "runner_name": "GitHub Actions 1000204507",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      "artifact": {
+        "id": 16231031841,
+        "node_id": "MDg6QXJ0aWZhY3QxNjIzMTAzMTg0MQ==",
+        "name": "completion-002-domain-abba-4ef3b80abec9ffb29186467ba11258abb538ef3b-48188171570-1",
+        "size_in_bytes": 180908,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16231031841",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16231031841/zip",
+        "expired": false,
+        "digest": "sha256:4ea06a9dcd9698ad3118a350b927331f71343e38b3ddf782fdd8505f7067e011",
+        "created_at": "2026-12-08T23:46:17Z",
+        "updated_at": "2026-12-08T23:46:17Z",
+        "expires_at": "2027-03-08T23:35:39Z",
+        "workflow_run": {
+          "id": 48188171570,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "codex/admission-003-completion-002",
+          "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b"
+        }
+      },
+      "raw": {
+        "path": "tools/admission_003/completion_003/recovery/post-outage/publication/candidate-p-scoped-job-147911297140.log",
+        "blob_sha": "0cda0aaf0d33fae249ff01c42301eb64fd8402a0",
+        "bytes": 707442,
+        "sha256": "9a0e947915afafcf1f6267fbbd774e612a74793a5abb3b31db0b8584e6023bd5"
+      },
+      "markers": {
+        "MATERIAL_DOMAIN_ABBA_FRONTIER": 57,
+        "MEGAFLORA_PERFORMANCE_PROGRESS": 8,
+        "MATERIAL_DOMAIN_ABBA_RESULT": 1
+      },
+      "summaries": [
+        {
+          "marker": "MATERIAL_DOMAIN_ABBA_RESULT",
+          "summary": {
+            "admission": false,
+            "checks": 172,
+            "complete": true,
+            "frontier": "complete",
+            "observer_sha256": "8282ad6fd5219e7a8298e73b08f337a6bda6c02db3902d3bc9430cf45e33663c",
+            "ok": true,
+            "original_mature_qualified": false,
+            "schema": "cybersand.material-domain.abba.v1",
+            "scope": "Same-process warm ON/OFF/OFF/ON on original authored seed population, not32768-growth Mature. Two original Steps per lifetime outside measured windows. Natural intervals include observation/guard overhead; elapsed calls are not ownCPU or GPU time. No cold, physical, uncapped VSync or original admission credit.",
+            "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b"
+          }
+        }
+      ],
+      "archive_independently_downloaded": false
+    }
+  ],
+  "scope_notes": [
+    "Original palette sampling4/24, prepass3/18, history3/12 and emission8/44 all retain their distinct source-owned registrations.",
+    "Palette hotpath smoke1+1 and full14 are a separate population; no claim that these counts exhaust source/render/strict controls.",
+    "Domain ABBA172 is a supplemental same-host diagnostic with eight original Steps; it explicitly does not qualify original32768-growth Mature or physical rendering.",
+    "The strict106-row/212-comparison full-history numerical job is separately running; no transfer from ordinary palette controls.",
+    "Outer digest/API/upload identities joined, raw provider logs preserved exactly; no new local ZIP byte download/rehash during executor outage."
+  ]
+}

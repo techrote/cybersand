@@ -1,0 +1,37 @@
+{
+  "schema": "cybersand.emission-step-final-independent-review.v2",
+  "reviewer": "ADMISSION-003 Specialist 2 landscape/startup",
+  "created_utc": "2026-12-08 23:47:10 UTC",
+  "base_fixture": {
+    "blob": "1fc0ff14bb53d176253798706a6f97e29d98912b",
+    "sha256": "8e2175bab3427ca00f4b770adcd03b4c46c9bff076709e01f39cd85c6b813581"
+  },
+  "previous_reviewed_fixture": {
+    "blob": "5afe77e05528c1e84b50398686d0be907586452b",
+    "sha256": "055c1bf22e7c724e957c71060b71af85e0e57289be9e4daaf381026b9ea4d981"
+  },
+  "final_fixture": {
+    "blob": "f5f98e3f088dc430dbb06458652c507aee97ab12",
+    "bytes": 12593,
+    "sha256": "8ea6049aa6d6fb6b146d383b99a0e816345b1b0d9d5a029cf1abc85491278642"
+  },
+  "reader": {
+    "blob": "c97e2dbca1221b07170ad4cc811d275308e2b711",
+    "bytes": 35540,
+    "sha256": "3c856fb73b5e2e8df5a99bf3c1c5adfb299aebfb081752445a9d5b365c0f82fb"
+  },
+  "verdict": "source-review PASS; execution required",
+  "findings": [
+    "Independent complete-file comparison found only finite float readback positive-value accounting and an additional explicit terminal-retired assertion relative to the previously reviewed fixture.",
+    "Actual inherited owner/Step/reset/stop authority and held-gate ordering are unchanged. The base fixture remains independently hash-bound and unchanged.",
+    "The final reader requires nine exact target observation rows, eighteen original raw HDR frame files, positive actual returned-reuse counters, unchanged scientific input identities and exact literal-versus-retained pixels.",
+    "A genuine changed material Step must refill; duplicate/late completions must preserve input state and fill count; reset must install a newer generation and both new history RIDs.",
+    "The two reserved reset/stop claims must remain actually held through observation and then be cancelled before native tick or generation advances. Normal stop must join the owner and retire the target.",
+    "The actual packet binary and JSON files must rehash to both live-capture and retired hashes. The completed Step route is preserved as its actual disposition and is never assumed reserved."
+  ],
+  "limits": [
+    "No local or hosted execution was performed by this source review.",
+    "The cache observation fixture may use zero-emission Water; independent nonzero and HDR component/Main controls remain required.",
+    "No performance, original Mature, final-source complete-campaign or physical acceptance credit is provided."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "artifact_id": 16233775101,
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "run_id": 48188499907,
+  "job_id": 147912752230,
+  "outer": {
+    "bytes": 1373950,
+    "sha256": "4f2aea7eb7fa4730cc535223e0140335e3886aa21447232eb6a28ff25af3987a"
+  },
+  "members": 11,
+  "independently_downloaded_and_rehashed": true,
+  "extraction_crc_verified": true
+}

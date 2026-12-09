@@ -1,0 +1,172 @@
+{
+  "schema": "cybersand.historical-relay-shared-content-export.v1",
+  "created_utc": "2026-12-09T00:37:08Z",
+  "source": "cf9ec75685434f795aa4a75c934abb7d96cd029c",
+  "tree": "74d692964c8af59ed196b7ceb0186ef0fcaf9646",
+  "parents": [
+    "1fceab3a5664272c852599cb35a4b2d006ef98b8"
+  ],
+  "base": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+  "comparison": {
+    "status": "diverged",
+    "ahead_by": 34,
+    "behind_by": 15,
+    "merge_base": "346fa1efd497fa75455ee7eeb9c7d78f80724fb2"
+  },
+  "authenticated_ancestor": {
+    "source": "d462eb2ed3f673f935176471d908583cabec3f5a",
+    "tree": "53ef69494917680c34c39ebfb7e54f02c752da61",
+    "manifest_path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/EXPORT-MANIFEST.json",
+    "manifest_blob": "38a5d2e0ce234a7afbedbfc0ec732605fd011d78",
+    "manifest_sha256": "74b82a334a1e6b6a9ea8f24ead2b50e17bd6e4d8978f874f068ea7086c1d68aa"
+  },
+  "ordered_successors": [
+    {
+      "source": "919da4c135ddcd8768c2b7285bd2115b034a804d",
+      "tree": "b4a02ad8c6ff1e59aef7c19814199688ccbb815c",
+      "parents": [
+        "d462eb2ed3f673f935176471d908583cabec3f5a"
+      ]
+    },
+    {
+      "source": "1fceab3a5664272c852599cb35a4b2d006ef98b8",
+      "tree": "32847d67f2a6dbe59b09256989511b1f5b4b8991",
+      "parents": [
+        "919da4c135ddcd8768c2b7285bd2115b034a804d"
+      ]
+    },
+    {
+      "source": "cf9ec75685434f795aa4a75c934abb7d96cd029c",
+      "tree": "74d692964c8af59ed196b7ceb0186ef0fcaf9646",
+      "parents": [
+        "1fceab3a5664272c852599cb35a4b2d006ef98b8"
+      ]
+    }
+  ],
+  "exact_changes_from_ancestor": [
+    {
+      "path": ".github/admission-003-exact-source-request.json",
+      "status": "modified",
+      "blob_sha": "3b4df9668188e011f21a3107f75889120a00107b"
+    }
+  ],
+  "new_files": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/cf9ec756/.github/admission-003-exact-source-request.json",
+      "original_path": ".github/admission-003-exact-source-request.json",
+      "blob_sha": "3b4df9668188e011f21a3107f75889120a00107b",
+      "bytes": 316,
+      "sha256": "2c6df52c6c65613a849f605fccfe70828d57b3ff64bd7d72015dc4166bf073a1"
+    }
+  ],
+  "inherited_files": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/DEPENDENCIES.md",
+      "original_path": "tools/admission_003/completion_002/relay/DEPENDENCIES.md",
+      "blob_sha": "5ee843e997e211d929f41be07bc2151c4efb7a94",
+      "bytes": 6675,
+      "sha256": "ef33879d1c3aab88baca2e0e365e2c9ad4f1f26f2c54dd5dc09b37c55ad3c8bb",
+      "retained_path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/DEPENDENCIES.md",
+      "verified_final_blob_sha": "5ee843e997e211d929f41be07bc2151c4efb7a94"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/README.md",
+      "original_path": "tools/admission_003/completion_002/relay/README.md",
+      "blob_sha": "62b0977654ebcf0e22759089c66cdbf8f0ca672a",
+      "bytes": 5661,
+      "sha256": "520873a3047df9a3cbc8c27d39b97303ce2987e76e33b67952d865e87caefc38",
+      "retained_path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/README.md",
+      "verified_final_blob_sha": "62b0977654ebcf0e22759089c66cdbf8f0ca672a"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/exact_source_relay.py",
+      "original_path": "tools/admission_003/completion_002/relay/exact_source_relay.py",
+      "blob_sha": "c7693c582e524b1391b48ebc580e001fc79d2677",
+      "bytes": 40836,
+      "sha256": "92c8faaa959ed0c45c3a4759bbd34a9106d1815444a7dfaa545330984514bbe2",
+      "retained_path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/exact_source_relay.py",
+      "verified_final_blob_sha": "c7693c582e524b1391b48ebc580e001fc79d2677"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/run_native_spill.py",
+      "original_path": "tools/admission_003/completion_002/relay/run_native_spill.py",
+      "blob_sha": "5024c0011798754e9ae42abadfb2115fbfae9b72",
+      "bytes": 7780,
+      "sha256": "57292dc5322cf31a4e95630fd4b10b1c8fbed1e0f47730f67e4430226f77fddf",
+      "retained_path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/run_native_spill.py",
+      "verified_final_blob_sha": "5024c0011798754e9ae42abadfb2115fbfae9b72"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/test_exact_source_relay.py",
+      "original_path": "tools/admission_003/completion_002/relay/test_exact_source_relay.py",
+      "blob_sha": "5114e416e02b38399dda46d2a515faa5b83b8dd8",
+      "bytes": 18055,
+      "sha256": "01597fb21dbb825163b8b9a79546cc0df2165dcf5672eea2e9765fd7a70922fa",
+      "retained_path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/test_exact_source_relay.py",
+      "verified_final_blob_sha": "5114e416e02b38399dda46d2a515faa5b83b8dd8"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/test_fresh_runtime.py",
+      "original_path": "tools/admission_003/completion_002/relay/test_fresh_runtime.py",
+      "blob_sha": "4a9f44074c93025124d34ee1df71733e8e350db8",
+      "bytes": 4501,
+      "sha256": "fc8a43c84cf1b5be07e541356447c365a32380beb61335486dd7c25f86c46314",
+      "retained_path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/test_fresh_runtime.py",
+      "verified_final_blob_sha": "4a9f44074c93025124d34ee1df71733e8e350db8"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/test_native_science.py",
+      "original_path": "tools/admission_003/completion_002/relay/test_native_science.py",
+      "blob_sha": "0e03a16ccad7c794aaf58ee229cd2a9f3d1b97cb",
+      "bytes": 6982,
+      "sha256": "593e6237044628eba9b797b28c67478fcabb1cdcdef2f5a9520da8ada56c640e",
+      "retained_path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/test_native_science.py",
+      "verified_final_blob_sha": "0e03a16ccad7c794aaf58ee229cd2a9f3d1b97cb"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/test_scientific_successor.py",
+      "original_path": "tools/admission_003/completion_002/relay/test_scientific_successor.py",
+      "blob_sha": "a37f8914bdaba42a01a16c912a3ab1ae5c3da7ca",
+      "bytes": 18671,
+      "sha256": "e686e169af8081fb346787b1f4002ce236243f6f538385db745fb9e701ee5b35",
+      "retained_path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/test_scientific_successor.py",
+      "verified_final_blob_sha": "a37f8914bdaba42a01a16c912a3ab1ae5c3da7ca"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/test_wave_checkout.py",
+      "original_path": "tools/admission_003/completion_002/relay/test_wave_checkout.py",
+      "blob_sha": "638c5d239ce254567ddba5089937b5fb3997fa0c",
+      "bytes": 4214,
+      "sha256": "0b31e99dae09b1dde2fd52539b1c503a736607cfbbed4d67c963f7aeba919630",
+      "retained_path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/tools/admission_003/completion_002/relay/test_wave_checkout.py",
+      "verified_final_blob_sha": "638c5d239ce254567ddba5089937b5fb3997fa0c"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/.github/workflows/admission-003-exact-source-relay.yml",
+      "original_path": ".github/workflows/admission-003-exact-source-relay.yml",
+      "blob_sha": "bd1eda6f24c6be84970fae6055586fcbc4dca90b",
+      "bytes": 8957,
+      "sha256": "9e082a84db08ab0ba1695a398affbf90b6eb5a72b4b0b27bbe1ac939304e9c6b",
+      "retained_path": "tools/admission_003/completion_003/recovery/post-outage/landscape/historical-relays/d462eb2e/.github/workflows/admission-003-exact-source-relay.yml",
+      "verified_final_blob_sha": "bd1eda6f24c6be84970fae6055586fcbc4dca90b"
+    }
+  ],
+  "request": {
+    "schema": "cybersand.admission003.exact-source-request.v1",
+    "repository": "techrote/cybersand",
+    "branch": "integration/cumulative-foundation-performance-closure-002",
+    "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "tree": "f22108570a1da921814793ddae503590a213b89d",
+    "phase": "candidate-spill"
+  },
+  "total_source_files": 11,
+  "bundle_head": false,
+  "git_head_recreated": false,
+  "original_commit_required": true,
+  "limits": [
+    "This exact final relay is divergent from G and is not advertised as a G-prerequisite bundle head.",
+    "The ten unchanged file bytes are reused from the separately sealed d462 content export; only the exact new request and this manifest are added.",
+    "The original public cf9 commit remains an explicit prerequisite for Git source-identity/replay. These selected source exports do not recreate its Git HEAD or full repository closure.",
+    "Provider execution and actual scientific outcomes are separate records, not inferred from the request phase."
+  ]
+}

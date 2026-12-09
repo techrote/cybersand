@@ -1,0 +1,64 @@
+{
+  "schema": "cybersand.completion003.prepared-owner-recovery-publication-readback.v1",
+  "observed_utc": "2026-12-09T00:28:08Z",
+  "owner_carrier": {
+    "source": "7142952e4a7d63e7f182589253750fba09e9486e",
+    "tree": "77e1837a70118e0279ce93b62ff08ecf9488faf9",
+    "parent": "88f026e1c88cb0242cf12cdb27e680a51eef309b",
+    "branch": "codex/admission-003-completion-003-owner-refresh",
+    "paths": [
+      {
+        "path": "tools/admission_003/completion_003/owner_recovery/hosted_refresh.py",
+        "blob_sha": "218577413a5716496e26b5ea7f1fe11166742744",
+        "bytes": 45245,
+        "sha256": "e48f25bfc19f50e951513e707bfdead2f5802efccb68c0c119a1fdad443c2b17"
+      },
+      {
+        "path": "tools/admission_003/completion_003/owner_recovery/test_hosted_refresh.py",
+        "blob_sha": "83c022aa3b6bb017c242e7c774cf541358e8fe66",
+        "bytes": 25300,
+        "sha256": "871f19b02c5180b6ed94ee13b314e3ce3879189120f220b2d697d7eff632679f"
+      },
+      {
+        "path": ".github/workflows/admission-003-completion-003-owner-refresh.yml",
+        "blob_sha": "5427d59f26775898acf520e76a8ea8bd29696586",
+        "bytes": 14999,
+        "sha256": "a308a2bd0e53be9129c5feebbec9a29d7bd6d9e03c0aa3ed4e9f99e967db4590"
+      }
+    ],
+    "audit_run": 48192497116,
+    "actual_audit_tests": 57,
+    "armed": false
+  },
+  "prepared_recovery": {
+    "source": "5c385779ec94a657b01869df2e942171d068d4ad",
+    "tree": "2c68b44404fa6ba10e6bfa9884be062ed661a04c",
+    "parent": "e2bee614d00d2b8b7f551f75fd4d17bb7ab53ca1",
+    "branch": "codex/admission-003-completion-003-recovery-prepared",
+    "paths": [
+      {
+        "path": "tools/admission_003/completion_003/recovery/pack_post_outage.py",
+        "blob_sha": "af319df0bc59b4947bac9ba2ecfd8dcbd31149a7",
+        "bytes": 69613,
+        "sha256": "504a7eb14b222f026bdb0aa35aba798b30ff818541310f11cfa89bcd2401c550"
+      },
+      {
+        "path": "tools/admission_003/completion_003/recovery/test_pack_post_outage.py",
+        "blob_sha": "e43d670ab621d0cc739069cfe57b45681d382243",
+        "bytes": 38862,
+        "sha256": "fa693ffa1186f4c28f5392178a72b59dd7e28a1b4c41e9e49c5a61eff964c8cc"
+      }
+    ],
+    "authored_controls": 55,
+    "controls_executed_at_this_source": false,
+    "workflow_added": false,
+    "pins_added": false,
+    "package_generated": false
+  },
+  "verification": "Original API publications were made under their recorded leases with exact blob/tree/frontier readback. Both immutable commits, trees, and parents were independently re-fetched at this observation.",
+  "limits": [
+    "No final owner ZIP exists at this observation.",
+    "No physical owner route has executed.",
+    "Final recovery packaging awaits actual owner delivery and final explicit evidence/source pins; old J/067/d322 archives retain their frozen scope."
+  ]
+}

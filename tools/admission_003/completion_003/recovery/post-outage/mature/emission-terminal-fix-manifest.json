@@ -1,0 +1,109 @@
+{
+  "schema": "cybersand.emission-retirement-fix-source.v1",
+  "base_source": "57fa3a7fe5279a036b5041ca2ddfa2393c8ff0d5",
+  "base_tree": "0e436d3d63fb162f3ba3b6a6e7a9ee997a13107c",
+  "files": [
+    {
+      "key": "helper",
+      "path": "godot/scripts/emission_presentation_reuse.gd",
+      "blob_sha": "bbbd6b6fd4cc7c528a33ea8ac35b67cb9fa8a6e5",
+      "bytes": 20132,
+      "sha256": "5a1e095db635157dc6c00c3954aaf689b46323b22e351ac172cf9805687d1df0"
+    },
+    {
+      "key": "component",
+      "path": "godot/tests/probe_emission_target_reuse.gd",
+      "blob_sha": "96c82bb155f6dccd2914d0db502f8d512e77d566",
+      "bytes": 22493,
+      "sha256": "69e6f68a163b984b6552f872d06113a1b92c8dd1b23036fdc237ae815a9a5703"
+    },
+    {
+      "key": "main-fixture",
+      "path": "godot/tests/probe_emission_target_main.gd",
+      "blob_sha": "c2f5e3ea29aacd963130f2ebcb62e4d4b65cd433",
+      "bytes": 10681,
+      "sha256": "14e48268ddf9f1e9e9274d519d22959724c80a40f1079c301704bc9ad830f71a"
+    },
+    {
+      "key": "supervisor",
+      "path": "tools/admission_003/completion_003/presentation/run_emission_target_controls.py",
+      "blob_sha": "f14d4a3c6187be71d1ce3d0e41e2774d2010230e",
+      "bytes": 23920,
+      "sha256": "3e18511ccd20ad803479678e8fde1fefc09ffa74b55ece120c2818f999f53ed4"
+    },
+    {
+      "key": "tests",
+      "path": "tools/admission_003/completion_003/presentation/test_emission_target_controls.py",
+      "blob_sha": "3c4bea7434b337dede6afd6fb4dfd53724bb7e15",
+      "bytes": 12614,
+      "sha256": "f4c340f2b78e582dfc6d1b6e60edee32d9679068413908825a3d66dd160f0ae9"
+    }
+  ],
+  "helper_edits": [
+    [
+      "var _enabled := false",
+      "var _enabled := false\nvar _retired := false"
+    ],
+    [
+      "if not _main_thread(): return null",
+      "if _retired or not _main_thread(): return null"
+    ],
+    [
+      "if not _main_thread() or is_instance_valid(_viewport) or shader == null",
+      "if _retired or not _main_thread() or is_instance_valid(_viewport) or shader == null"
+    ],
+    [
+      "func _program_changed() -> void:\n",
+      "func _program_changed() -> void:\n\tif _retired: return\n"
+    ],
+    [
+      "func _shader_changed() -> void:\n",
+      "func _shader_changed() -> void:\n\tif _retired: return\n"
+    ],
+    [
+      "func _target_changed() -> void:\n",
+      "func _target_changed() -> void:\n\tif _retired: return\n"
+    ],
+    [
+      "func set_enabled(enabled: bool) -> void:\n",
+      "func set_enabled(enabled: bool) -> void:\n\tif _retired: return\n"
+    ],
+    [
+      "func refuse(why: String) -> void:\n",
+      "func refuse(why: String) -> void:\n\tif _retired: return\n"
+    ],
+    [
+      "func retire() -> void:\n\t_enabled = false\n\trefuse(\"retired\")",
+      "func retire() -> void:\n\tif _retired: return\n\t_enabled = false\n\trefuse(\"retired\")\n\t# Terminal before any disconnect can re-enter through another owner.\n\t_retired = true\n\t_supported = false\n\t_guarding = false\n\t_poisoned = true"
+    ],
+    [
+      "return is_instance_valid(_viewport) and is_instance_valid(_source) \\\n",
+      "return not _retired and is_instance_valid(_viewport) and is_instance_valid(_source) \\\n"
+    ],
+    [
+      "\t\tmaterial_drawable: TextureRect = null) -> void:\n",
+      "\t\tmaterial_drawable: TextureRect = null) -> void:\n\tif _retired: return\n"
+    ],
+    [
+      "\tvar state: Array = _state()\n\tif state.is_empty() or _poisoned:",
+      "\tvar state: Array = _state()\n\tif _retired: return\n\tif state.is_empty() or _poisoned:"
+    ],
+    [
+      "func _returned() -> void:\n",
+      "func _returned() -> void:\n\tif _retired: return\n"
+    ],
+    [
+      "\tvar state: Array = _state()\n\tif state.is_empty() or state != _signature:",
+      "\tvar state: Array = _state()\n\tif _retired: return\n\tif state.is_empty() or state != _signature:"
+    ],
+    [
+      "return {\"reason\":reason, \"fills\":fills,",
+      "return {\"reason\":reason, \"retired\":_retired, \"fills\":fills,"
+    ]
+  ],
+  "production_main_changed": false,
+  "shader_arithmetic_changed": false,
+  "certificate_changed": false,
+  "default_enabled": false,
+  "execution_claim": false
+}
