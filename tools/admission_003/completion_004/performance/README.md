@@ -1,14 +1,14 @@
 # Completion004 rendering qualification
 
-These are additive observers for one immutable grouped finish-switch experimental application source:
+These are additive observers for one immutable four-ID grouped finish-switch experimental application source:
 
 | Application | Commit | Tree |
 |---|---|---|
 | Published P reference | `4ef3b80abec9ffb29186467ba11258abb538ef3b` | `f22108570a1da921814793ddae503590a213b89d` |
-| Exact grouped finish switches | `ea6b6cd628beefeb8913d9821baa5c85a3822dba` | `f6f614ee7647cce728a1325de93e4349233de8c0` |
+| Exact four-ID grouped finish switches | `5b719d52c8993f1dbb0985f848314ef7618757f7` | `1f584a37b4e2a66b6aa4f4d6dce81073af7edf11` |
 
 The workflow is published on the separate
-`codex/admission-003-completion-004-bucket-qualification` observer branch.
+`codex/admission-003-completion-004-bucket-four-qualification` observer branch.
 It checks out each application by the exact commit and independently compares
 its tree before executing an original case. Its own commits do not supersede
 an application source or relabel an existing native binary.
@@ -84,7 +84,7 @@ They are observer tests, never application qualification evidence.
 
 ## Candidate and evidence separation
 
-The application partitions the two existing large material-flair and building-finish integer switches into nested groups of at most eight case labels on the ANGLE route. It retains every complete original case body and all pre/post arithmetic, preserves the original small preparation switch, and introduces no loop, uniform or vertex-stage value. It starts from P and contains no predicate, Empty transport, withdrawn cellular-loop-bound, Empty-first or family-loop change. Both histories, native source and published runtime remain unchanged. Exact source reconstruction, complete preprocessing and signed-selector proofs are source evidence. The separate balanced emitted-program experiment measured a compiler reduction at its own source and observer identities; this workflow independently establishes the candidate's actual original process populations. No previous numerical or application credit is inherited.
+The application partitions the two existing large material-flair and building-finish integer switches into nested groups of at most four case labels on the ANGLE route, except the exact union of outer quotients28/29 that retains the original shared building114/119 body and all112..119 clauses once. It retains every complete original case body and all pre/post arithmetic, preserves the original small preparation switch, and introduces no loop, uniform or vertex-stage value. It starts from P and contains no predicate, Empty transport, withdrawn cellular-loop-bound, Empty-first or family-loop change. Both histories, native source and published runtime remain unchanged. Exact source reconstruction, complete preprocessing and signed-selector proofs are source evidence. The separately frozen eight-ID candidate measured a compiler reduction at its own source and observer identities but failed all four original complete-shader Main arms on the measured host. That source does not qualify this four-ID candidate. This observer remains disarmed pending a supported compiler result; if published, it independently establishes only its actual original process populations. No previous numerical or application credit is inherited.
 
 The earlier two-candidate run remains independently recorded at its own observer/source identities. It is not superseded, rerun or relabelled by this one-candidate workflow. Its standalone numerical artifact profile omission is corrected here by keeping the isolation receipt in `build/completion004/isolation` while excluding only nested disposable profile data. Fresh profiles still do not establish cold driver or GPU caches.
 
@@ -94,7 +94,7 @@ The reviewed original23 adapter is copied byte for byte. It recovers the unchang
 
 ## Complete original regional predecessor
 
-The regional job is copied from the independently successful `a69264a72e59cb40402a5012628f29003e300ffc` observer, with only the single immutable application matrix row changed to the grouped finish candidate. The retained adapter and its seven registration adversaries are exact reviewed bytes from `ebdfd8a488a306f6203549fda3a148c09e71cc45`. The original source validator,34-row cache-render population,12-row domain-cache population and16-row prefix population all run in their registered order, with the original import. All five processes retain their literal1200-second watchdogs, original readers and original checks. The221declared step minutes fit the225minute job; its170minute execution allowance does not change any individual watchdog.
+The regional job is copied from the independently successful `a69264a72e59cb40402a5012628f29003e300ffc` observer, with only the single immutable application matrix row changed to the four-ID grouped finish candidate. The retained adapter and its seven registration adversaries are exact reviewed bytes from `ebdfd8a488a306f6203549fda3a148c09e71cc45`. The original source validator,34-row cache-render population,12-row domain-cache population and16-row prefix population all run in their registered order, with the original import. All five processes retain their literal1200-second watchdogs, original readers and original checks. The221declared step minutes fit the225minute job; its170minute execution allowance does not change any individual watchdog.
 
 This supplementary adapter records the outer static-region environment as OFF. The unchanged regional fixtures create their own cache and exercise actual fill, reuse, revocation, custom Empty flair40, live program-row writes and texture recreation. Those exact fixture results are useful rendering evidence but do not supersede the distinct original full scoped34 campaign whose outer regional route is ON. No production default is changed and no physical cache comparison is claimed.
 

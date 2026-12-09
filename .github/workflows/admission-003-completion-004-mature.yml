@@ -1,10 +1,10 @@
 # Additive observer; original numerical, body and Mature deadlines stay unchanged.
 # Only the isolated grouped finish candidate is tested; no other shader candidate is composed.
-name: Completion004 grouped finish original numerical regional body and Mature qualification
+name: Completion004 four-ID finish original numerical regional body and Mature qualification
 'on':
   push:
     branches:
-    - codex/admission-003-completion-004-bucket-qualification
+    - codex/admission-003-completion-004-bucket-four-qualification
     paths:
     - .github/workflows/admission-003-completion-004-mature.yml
     - tools/admission_003/completion_004/**
@@ -27,9 +27,9 @@ jobs:
       max-parallel: 4
       matrix:
         include:
-        - label: bucket-switch
-          source: ea6b6cd628beefeb8913d9821baa5c85a3822dba
-          tree: f6f614ee7647cce728a1325de93e4349233de8c0
+        - label: bucket-four
+          source: 5b719d52c8993f1dbb0985f848314ef7618757f7
+          tree: 1f584a37b4e2a66b6aa4f4d6dce81073af7edf11
     defaults:
       run:
         shell: bash
@@ -97,29 +97,29 @@ jobs:
       max-parallel: 4
       matrix:
         include:
-        - label: bucket-switch
-          source: ea6b6cd628beefeb8913d9821baa5c85a3822dba
-          tree: f6f614ee7647cce728a1325de93e4349233de8c0
+        - label: bucket-four
+          source: 5b719d52c8993f1dbb0985f848314ef7618757f7
+          tree: 1f584a37b4e2a66b6aa4f4d6dce81073af7edf11
           family: palette
           args: --standalone-palette --candidate-palette
-        - label: bucket-switch
-          source: ea6b6cd628beefeb8913d9821baa5c85a3822dba
-          tree: f6f614ee7647cce728a1325de93e4349233de8c0
+        - label: bucket-four
+          source: 5b719d52c8993f1dbb0985f848314ef7618757f7
+          tree: 1f584a37b4e2a66b6aa4f4d6dce81073af7edf11
           family: prepass
           args: --cache-probe
-        - label: bucket-switch
-          source: ea6b6cd628beefeb8913d9821baa5c85a3822dba
-          tree: f6f614ee7647cce728a1325de93e4349233de8c0
+        - label: bucket-four
+          source: 5b719d52c8993f1dbb0985f848314ef7618757f7
+          tree: 1f584a37b4e2a66b6aa4f4d6dce81073af7edf11
           family: sampling
           args: --sampling-probe
-        - label: bucket-switch
-          source: ea6b6cd628beefeb8913d9821baa5c85a3822dba
-          tree: f6f614ee7647cce728a1325de93e4349233de8c0
+        - label: bucket-four
+          source: 5b719d52c8993f1dbb0985f848314ef7618757f7
+          tree: 1f584a37b4e2a66b6aa4f4d6dce81073af7edf11
           family: emission
           args: --emission-probe
-        - label: bucket-switch
-          source: ea6b6cd628beefeb8913d9821baa5c85a3822dba
-          tree: f6f614ee7647cce728a1325de93e4349233de8c0
+        - label: bucket-four
+          source: 5b719d52c8993f1dbb0985f848314ef7618757f7
+          tree: 1f584a37b4e2a66b6aa4f4d6dce81073af7edf11
           family: history
           args: --history-probe
     defaults:
@@ -189,13 +189,13 @@ jobs:
       max-parallel: 4
       matrix:
         include:
-        - label: bucket-switch
-          source: ea6b6cd628beefeb8913d9821baa5c85a3822dba
-          tree: f6f614ee7647cce728a1325de93e4349233de8c0
+        - label: bucket-four
+          source: 5b719d52c8993f1dbb0985f848314ef7618757f7
+          tree: 1f584a37b4e2a66b6aa4f4d6dce81073af7edf11
           part: 1
-        - label: bucket-switch
-          source: ea6b6cd628beefeb8913d9821baa5c85a3822dba
-          tree: f6f614ee7647cce728a1325de93e4349233de8c0
+        - label: bucket-four
+          source: 5b719d52c8993f1dbb0985f848314ef7618757f7
+          tree: 1f584a37b4e2a66b6aa4f4d6dce81073af7edf11
           part: 2
     defaults:
       run:
@@ -272,9 +272,9 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-        - label: bucket-switch
-          source: ea6b6cd628beefeb8913d9821baa5c85a3822dba
-          tree: f6f614ee7647cce728a1325de93e4349233de8c0
+        - label: bucket-four
+          source: 5b719d52c8993f1dbb0985f848314ef7618757f7
+          tree: 1f584a37b4e2a66b6aa4f4d6dce81073af7edf11
     defaults:
       run:
         shell: bash
@@ -397,8 +397,8 @@ jobs:
         if-no-files-found: error
         retention-days: 90
     env:
-      APPLICATION_SOURCE: ea6b6cd628beefeb8913d9821baa5c85a3822dba
-      APPLICATION_TREE: f6f614ee7647cce728a1325de93e4349233de8c0
+      APPLICATION_SOURCE: 5b719d52c8993f1dbb0985f848314ef7618757f7
+      APPLICATION_TREE: 1f584a37b4e2a66b6aa4f4d6dce81073af7edf11
       CYBERSAND_CI_WATCHDOG_SCALE: '1'
   numerical-predecessors:
     name: Genuine complete selected numerical predecessors
@@ -422,7 +422,7 @@ jobs:
         r=json.loads(os.environ['RESULTS'])
         assert set(r)=={'full-history','ordinary','domain-render','original-live-body','regional'}
         assert all(v['result']=='success' for v in r.values()),r
-        print('The exact grouped finish application passed every selected numerical, original23 live-body and complete original regional predecessor; this is not full foundation admission.')
+        print('The exact four-ID grouped finish application passed every selected numerical, original23 live-body and complete original regional predecessor; this is not full foundation admission.')
         PYTHON
   mature-abba:
     name: Original Mature1200 P ${{ matrix.label }} ${{ matrix.label }} P same host
@@ -435,9 +435,9 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-        - label: bucket-switch
-          source: ea6b6cd628beefeb8913d9821baa5c85a3822dba
-          tree: f6f614ee7647cce728a1325de93e4349233de8c0
+        - label: bucket-four
+          source: 5b719d52c8993f1dbb0985f848314ef7618757f7
+          tree: 1f584a37b4e2a66b6aa4f4d6dce81073af7edf11
     defaults:
       run:
         shell: bash
