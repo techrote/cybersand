@@ -168,7 +168,9 @@ def prepare(args):
             'A distinct fresh owner package destination is required')
     pins = strict_json(args.pins)
     with tempfile.TemporaryDirectory(prefix='completion004-owner-review-') as scratch_name:
-        scratch = Path(scratch_name)
+        # The frozen original helper compares resolved module paths to this
+        # destination, so preserve its canonical-root precondition on Windows.
+        scratch = Path(scratch_name).resolve(strict=True)
         data = git(repo, 'show', REFRESH_SOURCE + ':' + REFRESH_PATH)
         require(hashlib.sha256(data).hexdigest() == REFRESH_SHA, 'Original hosted kit verifier differs')
         verifier_path = scratch / 'hosted_refresh.py'; verifier_path.write_bytes(data)

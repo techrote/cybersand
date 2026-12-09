@@ -18,7 +18,7 @@ import owner_batch_with_body as owner
 
 P = '4ef3b80abec9ffb29186467ba11258abb538ef3b'
 TREE = 'f22108570a1da921814793ddae503590a213b89d'
-OWNER_HELPER_SHA = '720952968be1e7627872ef784e37ec29939b72e0e9eb2c3c286c18f8686d001e'
+OWNER_HELPER_SHA = '42c9bfdad973c972e837fa8ce90011ee09c57684751d2e34d9eece212659b6df'
 HERE = Path(__file__).resolve().parent
 PARSER = r'''param([Parameter(Mandatory=$true)][string]$SourceScript)
 $ErrorActionPreference = 'Stop'
