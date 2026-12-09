@@ -1,7 +1,7 @@
-name: Completion004 grouped switches balanced original Main startup
+name: Completion004 four-ID grouped switches balanced original Main startup
 on:
   push:
-    branches: [codex/admission-003-completion-004-bucket-main-abba]
+    branches: [codex/admission-003-completion-004-bucket-four-main-abba]
     paths:
       - '.github/workflows/admission-003-completion-004-main-abba.yml'
       - 'tools/admission_003/completion_004/startup/run_original_main_abba.py'
@@ -15,8 +15,8 @@ env:
   PYTHONUTF8: '1'
   GODOT_SILENCE_ROOT_WARNING: '1'
   # Reviewed isolated existing-switch grouping; no implementation is overlaid.
-  CANDIDATE_SOURCE: 'ea6b6cd628beefeb8913d9821baa5c85a3822dba'
-  CANDIDATE_TREE: 'f6f614ee7647cce728a1325de93e4349233de8c0'
+  CANDIDATE_SOURCE: '5b719d52c8993f1dbb0985f848314ef7618757f7'
+  CANDIDATE_TREE: '1f584a37b4e2a66b6aa4f4d6dce81073af7edf11'
 jobs:
   originals:
     name: Original Main ${{ matrix.domain }} P candidate candidate P
