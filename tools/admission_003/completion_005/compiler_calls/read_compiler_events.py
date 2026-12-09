@@ -16,6 +16,7 @@ def read_events(folder: Path):
     require(2<=len(rows)<=520 and rows[0].get('event')=='process_begin' and rows[-1].get('event')=='process_end','Complete natural process journal required')
     require(not any(r.get('event')=='observer_failure' for r in rows),'Observer reported failure')
     first,last=rows[0],rows[-1]
+    require(first.get('debug_heap_policy')=='_NO_DEBUG_HEAP=1','Missing explicit standard-heap diagnostic policy')
     require(sum(r.get('event')=='process_begin' for r in rows)==sum(r.get('event')=='process_end' for r in rows)==1,'Duplicated process marker')
     require(first['pid']==last['pid'] and last['natural_exit'] is True and 0<=last['exit_code']<2**32,'Natural child identity differs')
     require(type(first['qpc_frequency']) is int and first['qpc_frequency']>0,'Invalid timing frequency')
@@ -56,7 +57,7 @@ def read_events(folder: Path):
     require(not active and not threads and len(calls)==last['compiler_calls']>0,'Incomplete actual compiler population')
     require({p.name for p in folder.glob('*.hlsl')}=={c['input'] for c in calls},'Missing or unregistered retained input population')
     require(sum(c['input_bytes'] for c in calls)==last['retained_input_bytes']<=64*1024*1024,'Retained population differs')
-    return {'schema':'cybersand.completion005.compiler-calls-readback.v1','status':'OBSERVED complete original compiler calls only','process':first,'termination':last,'compiler':loaded[0],'calls':calls,'palette_calls':[c for c in calls if c['palette_program']],'application_admission':False,'limitation':'Observed handler intervals are bounded within each reported call interval; debug-event delivery and scheduling overhead remain unmeasured. Hardware debugger pauses and scheduling perturbation; separate helper calibration required. CPU identifies thread/process work, not a sampled call-stack attribution.'}
+    return {'schema':'cybersand.completion005.compiler-calls-readback.v2','status':'OBSERVED complete original compiler calls only','process':first,'termination':last,'compiler':loaded[0],'calls':calls,'palette_calls':[c for c in calls if c['palette_program']],'application_admission':False,'limitation':'Windows standard heap is explicitly requested to avoid debugger heap substitution. Observed handler intervals are bounded within each reported call interval; debug-event delivery and scheduling overhead remain unmeasured. Hardware debugger pauses and scheduling perturbation; separate helper calibration required. CPU identifies thread/process work, not a sampled call-stack attribution.'}
 
 
 def main():

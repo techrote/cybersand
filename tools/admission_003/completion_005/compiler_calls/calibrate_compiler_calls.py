@@ -30,7 +30,7 @@ def main():
         require(source.sha(input_file.read_bytes())==source.INPUT_SHA256 and source.sha(expected.read_bytes())==source.DXBC_SHA256,'Original complete control inputs differ')
         compiler=Path(os.environ['SystemRoot'])/'System32/D3DCompiler_47.dll';report['compiler']=probe.identity(compiler);require(report['compiler']['sha256']==source.COMPILER_SHA256,'Actual system compiler differs')
         require(probe.build(SimpleNamespace(expected_source='325afcd413bd47b105d587008f2564b53578319e',output=out/'build'))==0,'Original API helper build failed')
-        build=json.loads((out/'build/build.json').read_text());helper=Path(build['executable']['path']);environment=os.environ|{'C005_OBSERVED_EXECUTABLE':str(helper),'C005_COMPILER_EVENT_OUTPUT':str(out/'events'),'C005_SYSTEM_COMPILER':str(compiler),'C005_OBSERVER_WATCHDOG_SECONDS':'180'}
+        build=json.loads((out/'build/build.json').read_text());helper=Path(build['executable']['path']);environment=os.environ|{'_NO_DEBUG_HEAP':'1','C005_OBSERVED_EXECUTABLE':str(helper),'C005_COMPILER_EVENT_OUTPUT':str(out/'events'),'C005_SYSTEM_COMPILER':str(compiler),'C005_OBSERVER_WATCHDOG_SECONDS':'180'}
         command=[str(a.observer_exe.resolve()),str(input_file),str(expected),str(out/'compiled.dxbc'),str(compiler),'WARP'];log=out/'original-helper.jsonl'
         with log.open('wb') as stream:code,timed_out=probe.bounded_process(command,cwd=out,env=environment,stdout=stream,timeout=180)
         require(not timed_out and code==0 and source.sha((out/'compiled.dxbc').read_bytes())==source.DXBC_SHA256,'Original helper did not reproduce entire Q DXBC naturally')

@@ -1,7 +1,7 @@
-name: Completion005 original Main actual compiler call observation
+name: Completion005 original Main compiler calls with standard heap
 on:
   push:
-    branches: [codex/admission-003-completion-005-compiler-calls]
+    branches: [codex/admission-003-completion-005-compiler-retail-heap]
     paths:
       - '.github/workflows/admission-003-completion-005-compiler-calls.yml'
       - 'tools/admission_003/completion_005/compiler_calls/**'

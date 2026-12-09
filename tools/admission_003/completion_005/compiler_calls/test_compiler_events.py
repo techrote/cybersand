@@ -8,7 +8,7 @@ RAW=b'unit fixture f_m_material_colour; not an executed shader'
 class Reader(unittest.TestCase):
     def setUp(self):
         self.area=tempfile.TemporaryDirectory();self.root=Path(self.area.name)
-        self.rows=[{'event':'process_begin','pid':41,'qpc':100,'qpc_frequency':1000,'executable':'C:/engine/Godot_v4.7-stable_win64.exe'},
+        self.rows=[{'event':'process_begin','pid':41,'qpc':100,'qpc_frequency':1000,'debug_heap_policy':'_NO_DEBUG_HEAP=1','executable':'C:/engine/Godot_v4.7-stable_win64.exe'},
           {'event':'compiler_loaded','path':'C:/Windows/System32/D3DCompiler_47.dll','entry_rva':1234,'qpc':110},
           {'event':'compile_begin','index':0,'thread':51,'qpc':120,'input':'call-000.hlsl','input_bytes':len(RAW),'input_sha256':hashlib.sha256(RAW).hexdigest(),'entry':'main','profile':'ps_5_0','flags':49152,'flags2':0,'macros':[{'name':'ANGLE_ENABLE_LOOP_FLATTEN','definition':'1'}]},
           {'event':'compile_end','index':0,'thread':51,'qpc':100120,'hresult':0,'wall_seconds':100.0,'compiler_thread_user_seconds':89.0,'compiler_thread_kernel_seconds':1.0,'process_user_seconds':94.0,'process_kernel_seconds':2.0,'observed_debug_event_handler_seconds':.012},
@@ -22,6 +22,7 @@ class Reader(unittest.TestCase):
         with self.assertRaises((ValueError,KeyError)):self.read()
     def test_natural_failure_is_observed_not_admitted(self):
         r=self.read();self.assertEqual(r['termination']['exit_code'],1);self.assertFalse(r['application_admission']);self.assertEqual(len(r['palette_calls']),1)
+    def test_missing_heap_policy(self):del self.rows[0]['debug_heap_policy'];self.reject()
     def test_missing_end(self):self.rows.pop();self.reject()
     def test_duplicate_begin(self):self.rows.insert(3,copy.deepcopy(self.rows[2]));self.reject()
     def test_missing_return(self):self.rows.pop(3);self.reject()

@@ -86,6 +86,7 @@ def main(argv=None):
     report = {
         "schema": "cybersand.completion005.observed-compiler-original-main.v1",
         "instrumented_execution": True,
+        "debug_heap_policy": "_NO_DEBUG_HEAP=1 for actual observed child only; original import remains uninstrumented",
         "observer_source": os.environ.get("COMPLETION005_OBSERVER_SOURCE"),
         "observer_executable_sha256": hashlib.sha256(args.observer_exe.read_bytes()).hexdigest(),
         "status": "running", "cases": [], "errors": [],
@@ -166,7 +167,7 @@ def main(argv=None):
             execution = godot
             if index:
                 execution = args.observer_exe.resolve(strict=True)
-                environment.update(C005_OBSERVED_EXECUTABLE=str(gui),
+                environment.update(_NO_DEBUG_HEAP="1", C005_OBSERVED_EXECUTABLE=str(gui),
                     C005_COMPILER_EVENT_OUTPUT=str(directory / "compiler-events"),
                     C005_SYSTEM_COMPILER=str(Path(os.environ["SystemRoot"]) / "System32/D3DCompiler_47.dll"),
                     C005_OBSERVER_WATCHDOG_SECONDS=str(case.timeout))
