@@ -18,7 +18,9 @@ spec.loader.exec_module(owner)
 class OwnerSupplementCustody(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        self.root = Path(self.temp.name)
+        # Production run() canonicalizes kit/work before retention. Windows
+        # tempfile may expose an 8.3 alias whose resolved child has a long name.
+        self.root = Path(self.temp.name).resolve(strict=True)
         self.kit = self.root / 'kit with spaces'
         self.kit.mkdir()
         original = self.kit / 'original21'; original.mkdir()

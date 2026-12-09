@@ -48,7 +48,7 @@ def temporary_path_witness():
                 'resolved_child_inside_raw_work': child.resolve(strict=True).is_relative_to(raw_work),
                 'resolved_child_inside_resolved_work': child.resolve(strict=True).is_relative_to(raw_work.resolve(strict=True)),
                 'expected_identity': expected, 'independently_recomputed_identity': actual,
-                'scope': 'Diagnostic only; original22 synthetic controls and production path behavior are unchanged.'}
+                'scope': 'Diagnostic only; production path behavior and all22 control predicates are unchanged.'}
 
 
 def main():
