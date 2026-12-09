@@ -217,6 +217,8 @@ class OriginalWorkflowInputs(unittest.TestCase):
 
     def test_actual_original_workflow_hash_seals_are_frozen(self):
         self.assertEqual(relay.FIXED_SCIENTIFIC, {
+            "scoped": ("admission-003-completion-002.yml",
+                "04b4a556fb45232c09a2014e55ae47877e946f38a8a3ead4a348a0d9b154c6f3"),
             "column-proof": ("admission-003-wave-column-qualification.yml",
                 "506bdeb72c3b08e2ccde84058039cd27c4d8a3beb6b6637fd8f39568c98ad59a"),
             "derived-state": ("simulation-derived-state.yml",

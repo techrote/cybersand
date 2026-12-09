@@ -89,3 +89,19 @@ every required job's failure, incomplete/duplicate/moving API pages, literal
 contradictory statuses, fresh/selection population differences and artifact
 source/run/hash custody. Hosted permission availability is an execution fact;
 an authorization rejection must be retained and must not be bypassed.
+# Completion004 original scoped qualification
+
+The additive `scoped` phase dispatches only the unchanged
+`admission-003-completion-002.yml` at the exact leased principal source. Its
+SHA256 is pinned to `04b4a556fb45232c09a2014e55ae47877e946f38a8a3ead4a348a0d9b154c6f3`.
+It supplies no manual inputs, changes no application registration or watchdog,
+and preserves the entire original 34-job population and aggregate. The existing
+fixed dispatch implementation requires a pristine exact checkout, two fully
+paginated prior-run inventories and fresh principal Draft/head leases. Any
+previous dispatch at that source, including failure or an active run, refuses
+another write. An uncertain write remains recorded and is never retried.
+
+This relay extension is prepared without a request file. Publishing the helper
+alone therefore executes no application campaign. A parent-reviewed request
+for the final published source must be committed separately or with the helper.
+The phase grants no acceptance, publication, Ready or merge credit.

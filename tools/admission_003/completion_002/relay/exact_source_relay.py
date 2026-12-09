@@ -29,7 +29,7 @@ BRANCH = "integration/cumulative-foundation-performance-closure-002"
 RELAY_BRANCH = "codex/admission-003-exact-source-relay"
 WORKFLOW = ".github/workflows/cumulative-runtime-delivery-001.yml"
 SELECTION = "tools/cumulative_mechanical/runtime-selection.json"
-PHASES = {"candidate", "selection", "published", "full-history", "stage-lfs", "native-science", "fresh-runtime", "wave-checkout", "column-proof", "derived-state", "candidate-spill"}
+PHASES = {"candidate", "selection", "published", "full-history", "stage-lfs", "native-science", "fresh-runtime", "wave-checkout", "column-proof", "derived-state", "candidate-spill", "scoped"}
 SCIENTIFIC_WORKFLOWS = ("wave-flow.yml", "simulation-derived-state.yml")
 REQUIRED_JOBS = {"linux", "windows", "windows-original-retained-water", "windows-evaluator",
     "windows-independent-archive-review", "windows-independent-registry", "windows-cold-portable-readback"}
@@ -462,6 +462,8 @@ def dispatch_fresh_runtime(request, root, output):
 # candidate and its eight-path runtime publication child. A different workflow
 # requires independent review, never a request-controlled command or input.
 FIXED_SCIENTIFIC = {
+    "scoped": ("admission-003-completion-002.yml",
+        "04b4a556fb45232c09a2014e55ae47877e946f38a8a3ead4a348a0d9b154c6f3"),
     "column-proof": ("admission-003-wave-column-qualification.yml",
         "506bdeb72c3b08e2ccde84058039cd27c4d8a3beb6b6637fd8f39568c98ad59a"),
     "derived-state": ("simulation-derived-state.yml",
@@ -479,8 +481,8 @@ def fixed_scientific_inputs(phase, raw, source):
     require(isinstance(parsed, dict) and isinstance(parsed.get("on"), dict)
         and "workflow_dispatch" in parsed["on"], "Original scientific manual route is absent")
     manual = parsed["on"]["workflow_dispatch"]
-    if phase == "derived-state":
-        require(manual in (None, "", {}), "Original derived-state workflow gained manual inputs")
+    if phase in {"derived-state", "scoped"}:
+        require(manual in (None, "", {}), "Original no-input workflow gained manual inputs")
         return {}
     require(isinstance(manual, dict) and set(manual) == {"inputs"}
         and isinstance(manual["inputs"], dict)
@@ -520,7 +522,7 @@ def validate_scientific_inventory(rows, workflow, workflow_id):
 
 
 def dispatch_fixed_scientific(request, root, output):
-    """One original column or derived-state dispatch, with two full inventories."""
+    """One frozen original scoped/column/derived dispatch, with two full inventories."""
     validate_request(request)
     phase = request["phase"]
     require(phase in FIXED_SCIENTIFIC, "Fixed scientific dispatch is not requested")
