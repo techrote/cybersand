@@ -188,6 +188,13 @@ def extract_cache(data):
     return programs
 
 
+def require_committed_paths(git, required):
+    """Retain exact path membership without twelve serial Git process starts."""
+    registered = git("ls-files", "--", *required).splitlines()
+    require(len(registered) == len(required) and sorted(registered) == sorted(required),
+            "Diagnostic source must be committed")
+
+
 def source_identity(expected):
     def git(*arguments):
         return subprocess.check_output(["git", *arguments], cwd=ROOT, timeout=30).decode().strip()
@@ -206,7 +213,7 @@ def source_identity(expected):
                 "tools/ci/check_repository.py", "tools/rapier_production/runtime_publication.py",
                 "tools/admission_003/completion_002/qualification/isolated_cli.py",
                 "tools/admission_003/completion_002/qualification/owner_cache_custody.py"]
-    require(all(git("ls-files", "--", path) == path for path in required), "Diagnostic source must be committed")
+    require_committed_paths(git, required)
     return {"commit": expected, "tree": git("rev-parse", "HEAD^{tree}"),
             "diagnostic_inputs": {path: identity(ROOT / path) for path in required}}
 
@@ -378,16 +385,23 @@ def observe(args):
     naturally exited engine is an unavailable observation, never a guessed DLL.
     """
     require(os.name == "nt", "Actual Windows required for loaded compiler identity")
+    authentication_started = time.perf_counter()
     source = source_identity(args.expected_source)
+    source_authentication_seconds = time.perf_counter() - authentication_started
     ready = json.loads(args.producer_receipt.read_text(encoding="utf-8"))
     require(ready.get("source") == args.expected_source and ready.get("first_requested_world_drawn") is True
             and ready.get("workbench_installed") is True and type(ready.get("process_id")) is int,
             "Actual installed-world return and source-bound engine PID required before observation")
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
+    engine_identity_started = time.perf_counter()
+    engine_identity = identity(ready["executable_path"], MAX_BINARY)
+    engine_identity_seconds = time.perf_counter() - engine_identity_started
     report = {"schema": "cybersand.angle-compiler-after-world.v1", "source": source,
               "producer_receipt": identity(args.producer_receipt), "producer_pid": ready["process_id"],
-              "engine": identity(ready["executable_path"], MAX_BINARY), "status": "running",
+              "engine": engine_identity, "status": "running",
+              "source_authentication_seconds": source_authentication_seconds,
+              "engine_identity_seconds": engine_identity_seconds,
               "scope": "One read-only loaded-module observation entered after installed-world return; no compiler timing, lifetime extension or cold claim"}
     write_json(out / "compiler.json", report)
     try:

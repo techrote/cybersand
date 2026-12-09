@@ -497,5 +497,28 @@ class DiagnosticBuildOwnershipTests(unittest.TestCase):
                     self.assertFalse(value["api_trial_admission"])
 
 
+class CommittedPathBatchTests(unittest.TestCase):
+    def test_one_inventory_preserves_exact_membership_and_path_order_independence(self):
+        paths = ["tools/z.py", "tools/a.py", "godot/shader.gdshader"]
+        calls = []
+        def git(*arguments):
+            calls.append(arguments)
+            return "\n".join(sorted(paths))
+        probe.require_committed_paths(git, paths)
+        self.assertEqual(calls, [("ls-files", "--", *paths)])
+
+    def test_missing_or_untracked_required_path_cannot_be_replaced_by_another_path(self):
+        required = ["tools/a.py", "tools/b.py", "tools/c.py"]
+        for observed in (required[:-1], required[:-1] + ["tools/d.py"], [], ["tools/a.py"]):
+            with self.subTest(observed=observed), self.assertRaisesRegex(ValueError, "must be committed"):
+                probe.require_committed_paths(lambda *args: "\n".join(observed), required)
+
+    def test_duplicate_or_extra_index_entries_fail_closed(self):
+        required = ["tools/a.py", "tools/b.py"]
+        for observed in (required + [required[0]], [required[0], required[0]], required + ["tools/c.py"]):
+            with self.subTest(observed=observed), self.assertRaisesRegex(ValueError, "must be committed"):
+                probe.require_committed_paths(lambda *args: "\n".join(observed), required)
+
+
 if __name__ == "__main__":
     unittest.main()
