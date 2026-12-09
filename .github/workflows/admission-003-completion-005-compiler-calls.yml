@@ -1,0 +1,137 @@
+name: Completion005 original Main actual compiler call observation
+on:
+  push:
+    branches: [codex/admission-003-completion-005-compiler-calls]
+    paths:
+      - '.github/workflows/admission-003-completion-005-compiler-calls.yml'
+      - 'tools/admission_003/completion_005/compiler_calls/**'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: completion005-compiler-calls-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  APPLICATION_SOURCE: 325afcd413bd47b105d587008f2564b53578319e
+  COMPLETION005_OBSERVER_SOURCE: ${{ github.sha }}
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+jobs:
+  compiler-boundaries:
+    runs-on: windows-2022
+    # Diagnostic envelope only. Original import1200/Main600/API180 and inner
+    # Main60 remain unchanged. Instrumented cases grant no startup admission.
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve original source text and long paths
+        timeout-minutes: 2
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - name: Check out immutable observer
+        timeout-minutes: 8
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Retain external observer before original application checkout
+        timeout-minutes: 2
+        run: |
+          mkdir -p "$RUNNER_TEMP/compiler-calls"
+          cp tools/admission_003/completion_005/compiler_calls/* "$RUNNER_TEMP/compiler-calls/"
+      - name: Check out exact independently retained application candidate
+        timeout-minutes: 8
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.APPLICATION_SOURCE }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Select original Python version
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Materialize unchanged source-authenticated runtime
+        timeout-minutes: 20
+        run: |
+          python tools/ci/materialize_lfs.py --root "$GITHUB_WORKSPACE" --expected-source "$APPLICATION_SOURCE" \
+            --output build/completion005-compiler-calls/lfs \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --include godot/tools/gentek_reciprocal.exe
+      - name: Acquire pinned official engine and original companions
+        timeout-minutes: 16
+        run: |
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          python tools/ci/prepare_documentation_companions.py --output build/completion005-compiler-calls/companions.json
+      - name: Authenticate all copied observer inputs and adverse reader controls
+        timeout-minutes: 2
+        run: |
+          python "$RUNNER_TEMP/compiler-calls/observer_custody.py" --root "$GITHUB_WORKSPACE" \
+            --output build/completion005-compiler-calls/observer-source-custody.json
+          python "$RUNNER_TEMP/compiler-calls/test_compiler_events.py"
+      - name: Build bounded external owned-process observer
+        id: build
+        timeout-minutes: 4
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b 1
+          cl /nologo /EHsc /std:c++20 /O2 /W4 /DUNICODE /D_UNICODE "%RUNNER_TEMP%\compiler-calls\observe_compiler_calls.cpp" /Fo"%RUNNER_TEMP%\compiler-calls\observer.obj" /Fe"%RUNNER_TEMP%\compiler-calls\observe_compiler_calls.exe"
+          if errorlevel 1 exit /b 1
+          copy "%RUNNER_TEMP%\compiler-calls\observe_compiler_calls.exe" "build\completion005-compiler-calls\observe_compiler_calls.exe"
+      - name: Observe original complete-shader Main60 OFF before calibration
+        id: off
+        timeout-minutes: 60
+        run: |
+          python "$RUNNER_TEMP/compiler-calls/run_observed_main.py" --root "$GITHUB_WORKSPACE" \
+            --expected-source "$APPLICATION_SOURCE" --group main --material-domain off \
+            --godot-archive "$RUNNER_TEMP/godot.zip" --observer-exe "$RUNNER_TEMP/compiler-calls/observe_compiler_calls.exe" \
+            --output build/completion005-compiler-calls/main-off
+      - name: Observe original default Main60 with separate fresh profiles
+        if: always() && steps.build.outcome == 'success'
+        timeout-minutes: 60
+        run: |
+          python "$RUNNER_TEMP/compiler-calls/run_observed_main.py" --root "$GITHUB_WORKSPACE" \
+            --expected-source "$APPLICATION_SOURCE" --group main --material-domain default \
+            --godot-archive "$RUNNER_TEMP/godot.zip" --observer-exe "$RUNNER_TEMP/compiler-calls/observe_compiler_calls.exe" \
+            --output build/completion005-compiler-calls/main-default
+      - name: Calibrate against original exact whole-Q API and timer
+        if: always() && steps.build.outcome == 'success'
+        timeout-minutes: 20
+        shell: cmd
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b 1
+          python "%RUNNER_TEMP%\compiler-calls\calibrate_compiler_calls.py" --root "%GITHUB_WORKSPACE%" --observer-exe "%RUNNER_TEMP%\compiler-calls\observe_compiler_calls.exe" --output build/completion005-compiler-calls/calibration
+      - name: Independently read complete original compiler events
+        if: always() && steps.build.outcome == 'success'
+        timeout-minutes: 2
+        run: |
+          python "$RUNNER_TEMP/compiler-calls/read_compiler_events.py" \
+            --directory build/completion005-compiler-calls/main-off/01-test_cumulative_mechanical_workbench/compiler-events \
+            --output build/completion005-compiler-calls/main-off-compiler-readback.json
+          python "$RUNNER_TEMP/compiler-calls/read_compiler_events.py" \
+            --directory build/completion005-compiler-calls/main-default/01-test_cumulative_mechanical_workbench/compiler-events \
+            --output build/completion005-compiler-calls/main-default-compiler-readback.json
+      - name: Preserve all actual original successes failures inputs and returns
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: completion005-compiler-calls-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/completion005-compiler-calls/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
