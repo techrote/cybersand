@@ -1,14 +1,18 @@
 extends "res://tests/test_megaflora_performance_app.gd"
 
-# Read-only boundary observer. The original Step implementation, complete
+# Boundary observer using built-in engine viewport timestamp queries. The
+# original Step implementation, complete
 # fixture, checks, native work, rendering, and natural shutdown are inherited.
 # No render callbacks are connected: foreign frame_pre_draw listeners revoke
 # the original material-domain certificate. Existing counters are read only.
-# No force_draw, wait, extra Step, early ACK, or GPU/physical timing claim.
+# No force_draw, wait, extra Step, early ACK, or physical GPU acceptance.
+# Timing enablement can add instrumentation overhead; no improvement claim.
 var _boundary_file: FileAccess
 var _boundary_index := 0
 var _observer_sha := ""
 var _fixture_sha := ""
+var _timed_viewports: Array[Viewport] = []
+var _measurement_enabled := false
 
 func _initialize() -> void:
 	super._initialize()
@@ -21,10 +25,36 @@ func _initialize() -> void:
 		"maximum_rows":4610,"process_id":OS.get_process_id(),"original_acceptance":false,
 		"physical_acceptance":false,"file_opened":_boundary_file!=null}))
 
+# Engine timestamp queries only. No render callback, extra draw, force-sync,
+# frame omission, changed material, or native work. Values may describe a
+# previous completed draw; zero values do not establish zero cost.
+func _viewport_measurements() -> Array:
+	if not _measurement_enabled:
+		for value: Variant in [root, host.glow_viewport]:
+			if value is Viewport and is_instance_valid(value):
+				_timed_viewports.append(value)
+				RenderingServer.viewport_set_measure_render_time(value.get_viewport_rid(), true)
+		_measurement_enabled = true
+	var result: Array = []
+	for viewport: Viewport in _timed_viewports:
+		if not is_instance_valid(viewport):
+			result.append({"retired":true})
+			continue
+		var rid := viewport.get_viewport_rid()
+		result.append({"path":str(viewport.get_path()), "instance_id":viewport.get_instance_id(),
+			"viewport_rid":rid.get_id(), "last_draw_cpu_ms":RenderingServer.viewport_get_measured_render_time_cpu(rid),
+			"last_draw_gpu_ms":RenderingServer.viewport_get_measured_render_time_gpu(rid),
+			"draw_calls":RenderingServer.viewport_get_render_info(rid,RenderingServer.VIEWPORT_RENDER_INFO_TYPE_CANVAS,RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME),
+			"process_frame_at_read":Engine.get_process_frames(),"rendered_frame_at_read":Engine.get_frames_drawn(),
+			"profile_scope":"last available engine viewport timestamp query; asynchronous/possibly lagged, no physical adapter acceptance",
+			"update_mode":viewport.render_target_update_mode if viewport is SubViewport else -1})
+	return result
+
 func _boundary_values() -> Dictionary:
 	var snapshot: Variant = host.latest_snapshot
 	var state: Dictionary = worker.paint_state()
 	var domain: Dictionary = host._palette_domain_certificate.status()
+	var viewports := _viewport_measurements()
 	return {"tick":int(snapshot.tick_index),"native_tick":int(state.tick),
 		"snapshot_serial":int(snapshot.serial),"simulation_generation":int(snapshot.physics_world_generation),
 		"simulation_revision":int(snapshot.simulation_world_revision),"render_revision":int(snapshot.world_revision),
@@ -47,12 +77,14 @@ func _boundary_values() -> Dictionary:
 		"last_process_monitor_seconds":Performance.get_monitor(Performance.TIME_PROCESS),
 		"last_physics_monitor_seconds":Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS),
 		"memory_static_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),
+		"viewports":viewports,"engine_reported_frame_setup_time_cpu":RenderingServer.get_frame_setup_time_cpu(),
 		"last_upload_ms":host.upload_time_ms,"current_content_id":host._presentation_current_content_id,
 		"previous_content_id":host._presentation_previous_content_id,
 		"palette_domain_reason":domain.reason,"palette_domain_active":domain.active,
 		"palette_domain_absent_families":domain.absent_families,
 		"palette_domain_owner_supported":host._palette_domain_owner_supported(),
 		"shader_instance_id":host.world_shader.shader.get_instance_id(),
+		"paused_step_completion_ready":state.get("paused_step_completion_ready",{}).duplicate(true),
 		"paused_step_disposition":state.get("paused_step_disposition",{}).duplicate(true)}
 
 func literal_step(phase: String, require_rest: bool = false) -> bool:
