@@ -163,6 +163,7 @@ jobs:
           python3 tools/ci/test_godot_job_plan.py
           python3 tools/ci/test_godot_attempt_custody.py
           python3 tools/ci/test_download_godot_custody.py
+          python3 tools/ci/test_download_timing_artifacts.py
           python3 tools/ci/test_godot_scheduling.py
           python3 tools/ci/test_verify_linux_godot_shards.py
           # Fail Windows evidence-reader controls before admitting the matrix;
@@ -951,12 +952,13 @@ jobs:
       - name: Check out timing reducer
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Fetch existing per-platform Godot test evidence
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          pattern: '*-godot-*-${{ github.run_id }}-*'
-          github-token: ${{ github.token }}
-          run-id: ${{ github.run_id }}
-          path: build/physical-timing-input/
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/ci/download_timing_artifacts.py \
+            --group godot --destination build/physical-timing-input \
+            --run-id "${{ github.run_id }}" --attempt "${{ github.run_attempt }}" \
+            --source-sha "${{ github.sha }}" --job-prefix "${{ inputs.custody_job_prefix }}"
       - name: Produce source-bound distributions, retaining timeouts
         run: |
           python3 tools/ci/physical_timing_report.py \
@@ -966,18 +968,29 @@ jobs:
             --attempt "${{ github.run_attempt }}" --source-sha "${{ github.sha }}"
       - name: Fetch compiler process evidence
         if: always()
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          pattern: 'godot-build-timing-*-${{ github.run_id }}-*'
-          github-token: ${{ github.token }}
-          run-id: ${{ github.run_id }}
-          path: build/compiler-timing-input/
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/ci/download_timing_artifacts.py \
+            --group compiler --destination build/compiler-timing-input \
+            --run-id "${{ github.run_id }}" --attempt "${{ github.run_attempt }}" \
+            --source-sha "${{ github.sha }}" --job-prefix "${{ inputs.custody_job_prefix }}"
       - name: Compare complete observations with matching hosted history
         if: always()
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           python3 tools/ci/performance_history.py --current build/physical-timing-input --current build/compiler-timing-input --output build/execution-performance --include-jobs
+      - name: Retain exact timing input custody with the existing report
+        if: always()
+        run: |
+          mkdir -p build/execution-performance
+          if test -f build/physical-timing-input/timing-artifact-custody.json; then
+            cp build/physical-timing-input/timing-artifact-custody.json build/execution-performance/godot-input-custody.json
+          fi
+          if test -f build/compiler-timing-input/timing-artifact-custody.json; then
+            cp build/compiler-timing-input/timing-artifact-custody.json build/execution-performance/compiler-input-custody.json
+          fi
       - name: Retain advisory execution performance history
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
