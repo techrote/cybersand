@@ -1,12 +1,8 @@
 {
   "branch": "integration/cumulative-foundation-performance-closure-002",
-  "fresh_attempt": 1,
-  "fresh_run": 48299450897,
-  "phase": "stage-lfs",
-  "qualification_attempt": 1,
-  "qualification_run": 48299441058,
+  "phase": "candidate",
   "repository": "techrote/cybersand",
   "schema": "cybersand.admission003.exact-source-request.v1",
-  "source": "413b074f0af3f29bbb08e4787cfdaba2eabc9eff",
-  "tree": "ef3f85bebea620c62587783e8d8e646441df3185"
+  "source": "3be9720fdae430086f5cc2b96c4241f6fa57e5d5",
+  "tree": "20ab9a6ac9f48d7e437bf476e2f62f9fd65105f0"
 }
