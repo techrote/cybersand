@@ -1,0 +1,67 @@
+{
+  "schema": "cybersand.completion004.scientific-summary.v2",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "tree": "f22108570a1da921814793ddae503590a213b89d",
+  "spill_causal_diagnostic": {
+    "paired_states": 5296,
+    "source_observations": 10592,
+    "configurations": 16,
+    "raw_pairs": 32,
+    "only_difference": "explicit32-byte global liquid-policy identity",
+    "historical_original_physical_pins": 16,
+    "P_original_physical_pins": 0,
+    "copied_byte_diagnostic_pins": 16,
+    "original_47_check_result": "FAIL45/47 unchanged",
+    "acceptance_contract_changed": false
+  },
+  "fresh_original_lifecycle": {
+    "processes": 14,
+    "all_passed": true,
+    "all_natural": true,
+    "source_inputs_unchanged": 2302,
+    "Wave_checks": 1274,
+    "Step_checks": 33,
+    "protocol_checks": [
+      302,
+      268,
+      157
+    ],
+    "liquid_lifetime_checks": 11,
+    "liquid_host_checks": [
+      86,
+      86,
+      86
+    ],
+    "LIFE010_checks": [
+      148,
+      148,
+      148,
+      148,
+      148
+    ],
+    "LIFE010_independent_readers": "all5pass"
+  },
+  "default_off_pair_status": {
+    "original_pairs": 24,
+    "original_status": "FAIL24/24 unchanged",
+    "diagnostic_processes": 48,
+    "checkpoint_pairs": 72,
+    "raw_pairs": 24,
+    "raw_bytes": 817758260,
+    "only_difference": "explicit32-byte global liquid-policy identity",
+    "all_original_protected_fields_reproduce_GCC13": true,
+    "independent_review": "PASS causal evidence only",
+    "acceptance_contract_changed": false
+  },
+  "evidence_roots": [
+    "evidence/native-science",
+    "evidence/qualification/reviews/scientific-independent-review-P.json"
+  ],
+  "production_changed": false,
+  "scope": "Source-bound diagnostic and scoped execution; not complete admission.",
+  "owner_decision": "Explicit source-domain applicability decision required for exactly2 dated spill predicates and24 policy/72 physical default-off equalities; no approval assumed.",
+  "scientific_decision": {
+    "path": "evidence/native-science/scientific-spill-decision.json",
+    "sha256": "f24752bcbda01032795c52a6f985483feb49b66ee1d6713065f6ebc41e64a179"
+  }
+}
