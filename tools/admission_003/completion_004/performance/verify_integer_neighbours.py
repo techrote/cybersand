@@ -23,25 +23,32 @@ REGISTRIES = (
     "tools/admission_003/completion_002/qualification/static_region_readback.py",
 )
 VERTEX_BLOCK = """#ifdef CYBER_BOUNDED_CROSSFADE
-// Actual LOD0 sampler dimensions are renewed for every submitted draw.
-// These integer values never retain a texture identity or cross-draw proof.
-varying flat ivec4 palette_neighbour_sizes;
+// Eligibility uses each actual LOD0 sampler in this submitted draw.
+// Exact flat integer flags never retain resource identity across draws.
+varying flat ivec2 palette_neighbour_ready;
 void vertex() {
-\tpalette_neighbour_sizes = ivec4(textureSize(current_world_texture, 0),
-\t\ttextureSize(previous_world_texture, 0));
+\tivec2 current_size = textureSize(current_world_texture, 0);
+\tivec2 previous_size = textureSize(previous_world_texture, 0);
+\tbool finite_world_size = !any(isnan(world_size_px)) && !any(isinf(world_size_px));
+\tbool current_ready = finite_world_size
+\t\t&& all(greaterThan(current_size, ivec2(0)))
+\t\t&& all(lessThanEqual(current_size, ivec2(16384)))
+\t\t&& all(equal(world_size_px, vec2(current_size)));
+\tbool previous_ready = finite_world_size
+\t\t&& all(greaterThan(previous_size, ivec2(0)))
+\t\t&& all(lessThanEqual(previous_size, ivec2(16384)))
+\t\t&& all(equal(world_size_px, vec2(previous_size)));
+\tpalette_neighbour_ready = ivec2(current_ready ? 1 : 0, previous_ready ? 1 : 0);
 }
 #endif
 
 """
 INTEGER_BLOCK = """#ifdef CYBER_BOUNDED_CROSSFADE
-\tivec2 neighbour_size = previous_snapshot ? palette_neighbour_sizes.zw : palette_neighbour_sizes.xy;
+\tint neighbour_ready = previous_snapshot ? palette_neighbour_ready.y : palette_neighbour_ready.x;
 \t// For highp binary32, a centre (p+0.5)/n with n<=16384 stays strictly
 \t// inside texel p. Unknown dimensions and nonfinite coordinates retain
 \t// the literal normalized-nearest path below, for each history separately.
-\tbool integer_neighbour = all(greaterThan(neighbour_size, ivec2(0)))
-\t\t&& all(lessThanEqual(neighbour_size, ivec2(16384)))
-\t\t&& !any(isnan(world_size_px)) && !any(isinf(world_size_px))
-\t\t&& all(equal(world_size_px, vec2(neighbour_size)))
+\tbool integer_neighbour = neighbour_ready != 0
 \t\t&& !any(isnan(pixel)) && !any(isinf(pixel));
 \tif (integer_neighbour) {
 \t\tfloat addressed = previous_snapshot
@@ -103,12 +110,12 @@ def prove(root: Path, apply: bool = False) -> dict:
         if apply:
             (root / path).write_text(expected)
         assert (root / path).read_text() == expected
-    return {"schema": "cybersand.completion004.integer-neighbour-source.v1", "status": "PASS_SOURCE_ONLY",
+    return {"schema": "cybersand.completion004.integer-neighbour-source.v2", "status": "PASS_SOURCE_ONLY",
             "base_source": BASE, "base_tree": BASE_TREE, "hashes": new_hashes,
             "whole_original_shader_reconstructed": True,
             "original_clamp_floor_decode_and_literal_fallback_unchanged": True,
             "non_ANGLE_source_unchanged_after_preprocessing": True,
-            "eligibility": "Each actual selected sampler size equals finite world_size_px, dimensions1..16384, finite input pixel. Integer dimensions refreshed in the vertex stage of each draw.",
+            "eligibility": "Each actual selected sampler size equals finite world_size_px, dimensions1..16384, finite input pixel. Separate exact integer predicates refreshed in the vertex stage of each draw; finite pixel check remains per call.",
             "precision_requirement": "Actual highp binary32 must be verified in emitted HLSL; no medium-precision assumption is accepted.",
             "original_numerical_application_and_physical_qualification": "NOT RUN"}
 

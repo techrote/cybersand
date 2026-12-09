@@ -215,26 +215,33 @@ int reference_current_material_id(vec2 pixel) {
 }
 
 #ifdef CYBER_BOUNDED_CROSSFADE
-// Actual LOD0 sampler dimensions are renewed for every submitted draw.
-// These integer values never retain a texture identity or cross-draw proof.
-varying flat ivec4 palette_neighbour_sizes;
+// Eligibility uses each actual LOD0 sampler in this submitted draw.
+// Exact flat integer flags never retain resource identity across draws.
+varying flat ivec2 palette_neighbour_ready;
 void vertex() {
-	palette_neighbour_sizes = ivec4(textureSize(current_world_texture, 0),
-		textureSize(previous_world_texture, 0));
+	ivec2 current_size = textureSize(current_world_texture, 0);
+	ivec2 previous_size = textureSize(previous_world_texture, 0);
+	bool finite_world_size = !any(isnan(world_size_px)) && !any(isinf(world_size_px));
+	bool current_ready = finite_world_size
+		&& all(greaterThan(current_size, ivec2(0)))
+		&& all(lessThanEqual(current_size, ivec2(16384)))
+		&& all(equal(world_size_px, vec2(current_size)));
+	bool previous_ready = finite_world_size
+		&& all(greaterThan(previous_size, ivec2(0)))
+		&& all(lessThanEqual(previous_size, ivec2(16384)))
+		&& all(equal(world_size_px, vec2(previous_size)));
+	palette_neighbour_ready = ivec2(current_ready ? 1 : 0, previous_ready ? 1 : 0);
 }
 #endif
 
 int sampled_material_id(vec2 pixel, bool previous_snapshot) {
 	vec2 clamped_pixel = clamp(floor(pixel), vec2(0.0), world_size_px - vec2(1.0));
 #ifdef CYBER_BOUNDED_CROSSFADE
-	ivec2 neighbour_size = previous_snapshot ? palette_neighbour_sizes.zw : palette_neighbour_sizes.xy;
+	int neighbour_ready = previous_snapshot ? palette_neighbour_ready.y : palette_neighbour_ready.x;
 	// For highp binary32, a centre (p+0.5)/n with n<=16384 stays strictly
 	// inside texel p. Unknown dimensions and nonfinite coordinates retain
 	// the literal normalized-nearest path below, for each history separately.
-	bool integer_neighbour = all(greaterThan(neighbour_size, ivec2(0)))
-		&& all(lessThanEqual(neighbour_size, ivec2(16384)))
-		&& !any(isnan(world_size_px)) && !any(isinf(world_size_px))
-		&& all(equal(world_size_px, vec2(neighbour_size)))
+	bool integer_neighbour = neighbour_ready != 0
 		&& !any(isnan(pixel)) && !any(isinf(pixel));
 	if (integer_neighbour) {
 		float addressed = previous_snapshot

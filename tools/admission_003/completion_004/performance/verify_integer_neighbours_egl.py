@@ -55,13 +55,13 @@ def program(vs,fs):
  return p
 old=subprocess.check_output(['git','-C',str(ROOT),'show','4ef3b80abec9ffb29186467ba11258abb538ef3b:godot/shaders/material_palette.gdshader'],text=True)
 new=(ROOT/'godot/shaders/material_palette.gdshader').read_text()
-varying='flat out ivec4 palette_neighbour_sizes;\n'
+varying='flat out ivec2 palette_neighbour_ready;\n'
 common='uniform sampler2D current_world_texture;uniform sampler2D previous_world_texture;uniform vec2 world_size_px;\n'
 draw_main='void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);VERTEX_CALL}'
 vs0='#version 330 core\n'+draw_main.replace('VERTEX_CALL','')
 vs1='#version 330 core\n'+common+varying+function(new,'vertex')+'\n'+draw_main.replace('VERTEX_CALL','vertex();')
-fsheader='#version 330 core\n#define CYBER_BOUNDED_CROSSFADE\n'+common+'uniform sampler2D positions;uniform bool previous_mode;layout(location=0)out ivec4 result;\n'
-test_main='\nvoid main(){vec2 pixel=texelFetch(positions,ivec2(gl_FragCoord.xy),0).rg;result=ivec4(sampled_material_id(pixel+vec2(0.,-1.),previous_mode),sampled_material_id(pixel+vec2(0.,1.),previous_mode),sampled_material_id(pixel+vec2(-1.,0.),previous_mode),sampled_material_id(pixel+vec2(1.,0.),previous_mode));WITNESS}\n'
+fsheader='#version 330 core\n#define CYBER_BOUNDED_CROSSFADE\n'+common+'uniform sampler2D positions;uniform bool previous_mode;uniform vec4 offsets_x;uniform vec4 offsets_y;layout(location=0)out ivec4 result;\n'
+test_main='\nvoid main(){vec2 pixel=texelFetch(positions,ivec2(gl_FragCoord.xy),0).rg;result=ivec4(sampled_material_id(pixel+vec2(offsets_x.x,offsets_y.x),previous_mode),sampled_material_id(pixel+vec2(offsets_x.y,offsets_y.y),previous_mode),sampled_material_id(pixel+vec2(offsets_x.z,offsets_y.z),previous_mode),sampled_material_id(pixel+vec2(offsets_x.w,offsets_y.w),previous_mode));WITNESS}\n'
 sources=[];programs=[];perf_programs=[]
 for ordinal in range(3):
  code=old if ordinal==0 else new
@@ -103,8 +103,11 @@ read_buffer=gl('glReadBuffer',None,C.c_uint);uniform2=gl('glUniform2f',None,C.c_
 sub_image=gl('glTexSubImage2D',None,C.c_uint,C.c_int,C.c_int,C.c_int,C.c_int,C.c_int,C.c_uint,C.c_uint,C.c_void_p)
 v=C.c_uint();genva(1,C.byref(v));bindva(v.value);viewport(0,0,W,H)
 metadata=(1.,1.)
+offsets=((0.,-1.),(0.,1.),(-1.,0.),(1.,0.))
+uniform4=gl('glUniform4f',None,C.c_int,C.c_float,C.c_float,C.c_float,C.c_float)
 def bind_program(p,previous):
  use(p)
+ uniform4(getloc(p,b'offsets_x'),*[x for x,y in offsets]);uniform4(getloc(p,b'offsets_y'),*[y for x,y in offsets])
  for unit,name in enumerate((b'current_world_texture',b'previous_world_texture',b'positions')):u1(getloc(p,name),unit)
  u1(getloc(p,b'previous_mode'),int(previous));uniform2(getloc(p,b'world_size_px'),*metadata)
 def render(p,previous):
@@ -149,37 +152,39 @@ cases=[
  ('rebound-images',131,71,131,71,1,2,None,False),
 ]
 rows=[];raw={}
-for label,cw,ch,pw,ph,cc,pc,requested,bad in cases:
- reuse=label=='same-object-resize';before=dict(texs)
- cur=material(0,cw,ch,cc,11,reuse);prev=material(1,pw,ph,pc,149,reuse)
- metadata=requested if requested is not None else (float(cw),float(ch))
- set_positions(cw,ch,bad)
- for previous in (False,True):
-  outputs=[render(p,previous) for p in programs]
-  differences=int(np.any(outputs[0][0]!=outputs[1][0],axis=1).sum())
-  adverse=int(np.any(outputs[0][0]!=outputs[2][0],axis=1).sum())
-  finite=np.isfinite(positions).all(axis=1)
-  selected=(pw,ph) if previous else (cw,ch)
-  eligible=bool(np.isfinite(metadata).all() and metadata==tuple(map(float,selected)) and max(selected)<=16384)
-  expected_hits=(finite.astype(np.uint32)*4) if eligible else np.zeros(N,np.uint32)
-  assert np.array_equal(outputs[1][1][:,:2],positions.view(np.uint32)),('input-bit-transport',label)
-  assert np.array_equal(outputs[1][1][:,2],expected_hits),('hit-witness',label,previous,int(outputs[1][1][:,2].sum()),int(expected_hits.sum()))
-  assert differences==0,('physical-sample-parity',label,previous,differences)
-  assert adverse==int((expected_hits>0).sum()),('adverse-witness',label,previous,adverse)
-  row={'case':label,'previous':previous,'actual_current_size':[cw,ch],'actual_previous_size':[pw,ph],
-       'world_size_px':[str(x) if not np.isfinite(x) else x for x in metadata],
-       'current_channels':cc,'previous_channels':pc,'pixels':N,'eligible_calls':int(expected_hits.sum()),
-       'result_differences':differences,'adverse_changed_pixels':adverse,'input_words_preserved':True,
-       'same_object_resize':reuse,'texture_names_preserved':not reuse or (before[0]==texs[0] and before[1]==texs[1]),
-       'source_input_sha256':[hashlib.sha256(cur.tobytes()).hexdigest(),hashlib.sha256(prev.tobytes()).hexdigest()],
-       'output_sha256':[hashlib.sha256(x[0].tobytes()).hexdigest() for x in outputs]}
-  assert row['texture_names_preserved'];rows.append(row)
-  if label in ('non-power-two','different-history-sizes','previous-size-selected','nonfinite-coordinates','same-object-resize'):
-   key=label.replace('-','_')+('_previous' if previous else '_current')
-   raw[key+'_positions']=positions.copy();raw[key+'_baseline']=outputs[0][0];raw[key+'_candidate']=outputs[1][0];raw[key+'_witness']=outputs[1][1]
+offset_families=[('cardinal',((0.,-1.),(0.,1.),(-1.,0.),(1.,0.))),('liquid',((0.,-3.),(0.,-6.),(0.,-10.),(0.,0.)))]+[('extent-'+str(n),((-float(n),0.),(float(n),0.),(0.,-float(n)),(0.,float(n)))) for n in (2,3,5,8)]
+for offset_family,offsets in offset_families:
+ for label,cw,ch,pw,ph,cc,pc,requested,bad in cases:
+  reuse=label=='same-object-resize';before=dict(texs)
+  cur=material(0,cw,ch,cc,11,reuse);prev=material(1,pw,ph,pc,149,reuse)
+  metadata=requested if requested is not None else (float(cw),float(ch))
+  set_positions(cw,ch,bad)
+  for previous in (False,True):
+   outputs=[render(p,previous) for p in programs]
+   differences=int(np.any(outputs[0][0]!=outputs[1][0],axis=1).sum())
+   adverse=int(np.any(outputs[0][0]!=outputs[2][0],axis=1).sum())
+   finite=np.isfinite(positions).all(axis=1)
+   selected=(pw,ph) if previous else (cw,ch)
+   eligible=bool(np.isfinite(metadata).all() and metadata==tuple(map(float,selected)) and max(selected)<=16384)
+   expected_hits=(finite.astype(np.uint32)*4) if eligible else np.zeros(N,np.uint32)
+   assert np.array_equal(outputs[1][1][:,:2],positions.view(np.uint32)),('input-bit-transport',label)
+   assert np.array_equal(outputs[1][1][:,2],expected_hits),('hit-witness',label,previous,int(outputs[1][1][:,2].sum()),int(expected_hits.sum()))
+   assert differences==0,('physical-sample-parity',label,previous,differences)
+   assert adverse==int((expected_hits>0).sum()),('adverse-witness',label,previous,adverse)
+   row={'case':label,'offset_family':offset_family,'offsets':offsets,'previous':previous,'actual_current_size':[cw,ch],'actual_previous_size':[pw,ph],
+        'world_size_px':[str(x) if not np.isfinite(x) else x for x in metadata],
+        'current_channels':cc,'previous_channels':pc,'pixels':N,'eligible_calls':int(expected_hits.sum()),
+        'result_differences':differences,'adverse_changed_pixels':adverse,'input_words_preserved':True,
+        'same_object_resize':reuse,'texture_names_preserved':not reuse or (before[0]==texs[0] and before[1]==texs[1]),
+        'source_input_sha256':[hashlib.sha256(cur.tobytes()).hexdigest(),hashlib.sha256(prev.tobytes()).hexdigest()],
+        'output_sha256':[hashlib.sha256(x[0].tobytes()).hexdigest() for x in outputs]}
+   assert row['texture_names_preserved'];rows.append(row)
+   if offset_family in ('liquid','extent-8') and label in ('non-power-two','same-object-resize'):
+    key=offset_family.replace('-','_')+'_'+label.replace('-','_')+('_previous' if previous else '_current')
+    raw[key+'_positions']=positions.copy();raw[key+'_baseline']=outputs[0][0];raw[key+'_candidate']=outputs[1][0];raw[key+'_witness']=outputs[1][1]
 
 # Live data updates change the first returned results on the same actual names.
-metadata=(131.,71.);set_positions(131,71);before=render(programs[1],False)[0]
+offsets=offset_families[0][1];metadata=(131.,71.);set_positions(131,71);before=render(programs[1],False)[0]
 cur=material(0,131,71,1,12,True)
 after=[render(p,False) for p in programs[:2]]
 assert np.array_equal(after[0][0],after[1][0]) and np.any(before!=after[1][0])
@@ -211,8 +216,8 @@ for previous in (False,True):
                   'p50_ms':float(np.percentile(samples,50)),'p95_ms':float(np.percentile(samples,95)),
                   'p99_ms':float(np.percentile(samples,99)),'worst_ms':max(samples)})
 args.output.parent.mkdir(parents=True,exist_ok=True);npz=args.output.with_suffix('.samples.npz');np.savez_compressed(npz,**raw)
-receipt={'schema':'cybersand.completion004.integer-neighbour-egl-component.v1','passed':True,
- 'scope':'Source-extracted four-neighbour integer-ID function and actual per-draw integer dimensions on Mesa EGL. No Godot/ANGLE, full shader, original numerical population, Main, Mature or physical acceptance.',
+receipt={'schema':'cybersand.completion004.integer-neighbour-egl-component.v2','passed':True,
+ 'scope':'Source-extracted integer-ID function with all cardinal, liquid and relief extent offsets, and actual per-draw integer eligibility on Mesa EGL. No Godot/ANGLE, full shader, original numerical population, Main, Mature or physical acceptance.',
  'renderer':gs(0x1F01).decode(),'vendor':gs(0x1F00).decode(),'version':gs(0x1F02).decode(),
  'shader_sha256':hashlib.sha256(new.encode()).hexdigest(),'observer_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
  'source_programs':[{k:hashlib.sha256(v.encode()).hexdigest() for k,v in x.items()} for x in sources],
