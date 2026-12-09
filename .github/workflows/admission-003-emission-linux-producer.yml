@@ -1,0 +1,211 @@
+name: Fixed application Linux native producer with separate observer custody
+
+on:
+  push:
+    branches: [codex/admission-003-completion-003-emission-linux-producer]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: admission-003-emission-linux-producer-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+
+# Only builds the frozen application. No application cohort, publication or performance claim.
+# Original compiler3600/dependency1200/domain600 allowances remain unchanged.
+# Separate source/custody observations and original native readers account for the new job envelope.
+jobs:
+  linux-build:
+    name: linux build x86_64 (fixed application, separate observer)
+    outputs:
+      runtime_id: ${{ steps.runtime_artifact.outputs.artifact-id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - name: Check out actual observer workflow source
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+          path: observer
+
+      - name: Check out fixed compiled application source
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: fdeaa353aa019c051f385111dea1f028a7e89961
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+          path: compiled
+
+      - name: Install pinned workflow audit dependencies
+        timeout-minutes: 5
+        working-directory: observer
+        run: |
+          python3 -m venv "$RUNNER_TEMP/audit"
+          "$RUNNER_TEMP/audit/bin/python" -m pip install --require-hashes -r tools/requirements-ci-audit.txt
+      - name: Execute source custody adversaries before any build
+        timeout-minutes: 10
+        working-directory: observer
+        run: |
+          python3 -m unittest discover -s tools/admission_003/completion_003/performance -p test_linux_native_producer.py -v
+          python3 -m unittest discover -s tools/ci -p test_native_build_capacity.py -v
+          python3 tools/ci/check_ci_provider_policy.py
+          "$RUNNER_TEMP/audit/bin/python" tools/ci/check_ci_scheduling_policy.py
+
+      - name: Bind true provider and capture original complete native inputs
+        timeout-minutes: 11
+        working-directory: compiled
+        run: |
+          python3 tools/ci/run_timed_command.py --policy-key operation_seconds --label observer-source-before --output-dir build/build-timing/observer-source-before -- "$RUNNER_TEMP/audit/bin/python" ../observer/tools/admission_003/completion_003/performance/linux_native_producer.py before --observer-root ../observer --compiled-root . --directory build/linux-runtime
+          python3 tools/ci/run_timed_command.py --policy-key operation_seconds --label native-input-capture --output-dir build/build-timing/native-input-capture -- "$RUNNER_TEMP/audit/bin/python" tools/cumulative_runtime_preflight/custody.py capture --output build/linux-runtime/input-before.json
+
+      - name: Fetch Linux Rapier runtime only
+        timeout-minutes: 10
+        working-directory: compiled
+        run: |
+          set -euo pipefail
+          python3 tools/ci/materialize_lfs.py \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
+            --expected-source "fdeaa353aa019c051f385111dea1f028a7e89961" --output build/build-timing/lfs-acquisition
+          echo "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e  godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" | sha256sum --check --strict
+
+      - name: Install pinned SCons
+        timeout-minutes: 5
+        working-directory: compiled
+        run: |
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt
+          "$RUNNER_TEMP/scons/bin/python" -c 'import SCons; assert SCons.__version__ == "4.10.1"'
+
+      - name: Check out exact godot-cpp source
+        timeout-minutes: 25
+        working-directory: compiled
+        run: |
+          mkdir "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" init
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          timeout "$(python3 tools/ci/execution_policy.py seconds dependency_prepare_seconds)" git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
+
+      - name: Select bounded Linux dependency compilation from actual capacity
+        timeout-minutes: 12
+        id: build_capacity
+        working-directory: observer
+        run: |
+          python3 tools/ci/native_build_capacity.py --target linux --maximum 4 \
+            --expected-source "$GITHUB_SHA" --output "$RUNNER_TEMP/observer-capacity.json"
+
+      - name: Build Linux godot-cpp and CyberSand extension
+        timeout-minutes: 125
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: ${{ steps.build_capacity.outputs.scons_jobs }}
+          # Same-worker ABBA proof preserves full runtime bytes and build inputs.
+          CYBERSAND_NATIVE_BUILD_JOBS: "2"
+          CYBERSAND_NATIVE_BUILD_EVIDENCE: build/build-timing/extension-linux/compilation
+          CYBERSAND_REAL_CXX: /usr/bin/g++-13
+          LINUX_CXX: /usr/bin/g++-13
+          CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/libcybersand_native.linux.x86_64.so
+        working-directory: compiled
+        run: |
+          python3 tools/ci/run_timed_command.py --policy-key native_compile_seconds --label godot-cpp-linux --output-dir build/build-timing/godot-cpp-linux -- tools/build_pinned_godot_cpp.sh linux
+          python3 tools/ci/run_timed_command.py --policy-key native_compile_seconds --label extension-linux --output-dir build/build-timing/extension-linux -- tools/build_native_extension.sh
+          file "$CYBERSAND_NATIVE_OUTPUT" | tee "$RUNNER_TEMP/linux-file.txt"
+          grep -q 'ELF 64-bit.*x86-64' "$RUNNER_TEMP/linux-file.txt"
+
+      - name: Validate and stage exact Linux runtime
+        timeout-minutes: 10
+        env:
+          CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/libcybersand_native.linux.x86_64.so
+        working-directory: compiled
+        run: |
+          cp "$CYBERSAND_NATIVE_OUTPUT" godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" tools/check_linux_runtime_floor.sh
+          mkdir -p build/linux-runtime
+          cp "$CYBERSAND_NATIVE_OUTPUT" build/linux-runtime/libcybersand_native.linux.x86_64.so
+          cp godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so build/linux-runtime/
+          git rev-parse HEAD > build/linux-runtime/source-sha.txt
+          {
+            echo "godot_cpp_commit=$GODOT_CPP_COMMIT"
+            echo "scons=4.10.1"
+            gcc-13 --version | head -n 1
+            g++-13 --version | head -n 1
+            ld --version | head -n 1
+          } > build/linux-runtime/toolchain.txt
+          (
+            cd build/linux-runtime
+            sha256sum libcybersand_native.linux.x86_64.so libgodot_rapier.linux.x86_64-unknown-linux-gnu.so > runtime.sha256
+            sha256sum --check --strict runtime.sha256
+          )
+          git diff --exit-code -- .             ':!godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so'             ':!godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so'
+
+      - name: Create and verify the original source-bound native manifest
+        timeout-minutes: 12
+        working-directory: compiled
+        run: |
+          cp "$RUNNER_TEMP/observer-capacity.json" build/linux-runtime/observer-capacity.json
+          python3 - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          library=Path(os.environ['RUNNER_TEMP'])/'godot-cpp/bin/libgodot-cpp.linux.template_debug.x86_64.a'
+          record={'compiler':subprocess.check_output(['/usr/bin/g++-13','--version'],text=True),
+                  'godot_cpp_commit':os.environ['GODOT_CPP_COMMIT'],'scons':'4.10.1',
+                  'godot_cpp_library_sha256':hashlib.sha256(library.read_bytes()).hexdigest(),
+                  'platform':'linux','toolchain_drift':False,'windows_toolchain_archive_sha256':None}
+          Path('build/linux-runtime/toolchain.json').write_text(json.dumps(record,indent=2)+'\n')
+          PY
+          
+          python3 tools/ci/run_timed_command.py --policy-key operation_seconds --label native-manifest-create --output-dir build/build-timing/native-manifest-create -- "$RUNNER_TEMP/audit/bin/python" tools/rapier_production/native_runtime.py --create --manifest build/linux-runtime/native-candidate.json --library build/linux-runtime/libcybersand_native.linux.x86_64.so --platform linux --toolchain build/linux-runtime/toolchain.json
+          python3 tools/ci/run_timed_command.py --policy-key operation_seconds --label native-manifest-verify --output-dir build/build-timing/native-manifest-verify -- "$RUNNER_TEMP/audit/bin/python" tools/rapier_production/native_runtime.py --manifest build/linux-runtime/native-candidate.json --platform linux
+
+      - name: Seal and verify original complete native/build input custody
+        timeout-minutes: 12
+        working-directory: compiled
+        run: |
+          python3 tools/ci/run_timed_command.py --policy-key operation_seconds --label native-input-seal --output-dir build/build-timing/native-input-seal -- "$RUNNER_TEMP/audit/bin/python" tools/cumulative_runtime_preflight/custody.py seal --record build/linux-runtime/input-before.json --manifest build/linux-runtime/native-candidate.json --platform linux --output build/linux-runtime/native-input-custody.json
+          python3 tools/ci/run_timed_command.py --policy-key operation_seconds --label native-input-verify --output-dir build/build-timing/native-input-verify -- "$RUNNER_TEMP/audit/bin/python" tools/cumulative_runtime_preflight/custody.py verify --record build/linux-runtime/native-input-custody.json --manifest build/linux-runtime/native-candidate.json --platform linux
+
+      - name: Execute the added exhaustive native domain and sanitizer controls
+        timeout-minutes: 10
+        working-directory: compiled
+        run: make presentation-domain-test presentation-domain-sanitize CXX=g++-13
+
+      - name: Rejoin both unchanged sources and actual runtime bytes
+        timeout-minutes: 6
+        working-directory: compiled
+        run: |
+          python3 tools/ci/run_timed_command.py --policy-key operation_seconds --label observer-source-after --output-dir build/build-timing/observer-source-after -- "$RUNNER_TEMP/audit/bin/python" ../observer/tools/admission_003/completion_003/performance/linux_native_producer.py after --observer-root ../observer --compiled-root . --directory build/linux-runtime
+
+      - name: Publish Linux runtime for isolated regression shards
+        timeout-minutes: 5
+        id: runtime_artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          # Preserve immutable attempts; consumers use the actual producer artifact ID.
+          name: linux-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          path: compiled/build/linux-runtime/
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Retain compiler process timing and original logs
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: godot-build-timing-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: compiled/build/build-timing/
+          if-no-files-found: warn
+          retention-days: 90
