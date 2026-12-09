@@ -1,0 +1,75 @@
+{
+  "actual_cut_tick": 33026,
+  "authored_reopen_native_tick": 0,
+  "censuses": {
+    "live_edit_census": {
+      "all_native_cells": 2097152,
+      "native_botanical_cells": 58706,
+      "sand_cells": 13
+    },
+    "mature_census": {
+      "all_native_cells": 2097152,
+      "native_botanical_cells": 130711,
+      "sand_cells": 0
+    },
+    "recovered_census": {
+      "all_native_cells": 2097152,
+      "native_botanical_cells": 58706,
+      "sand_cells": 0
+    },
+    "reopened_census": {
+      "all_native_cells": 2097152,
+      "native_botanical_cells": 62,
+      "sand_cells": 13
+    },
+    "seed_census": {
+      "all_native_cells": 2097152,
+      "native_botanical_cells": 62,
+      "sand_cells": 0
+    }
+  },
+  "complete_cut_plane_cells": 4608,
+  "erasure_exact": true,
+  "final_consecutive_rest_steps": 32,
+  "native_sha256": "2bf53533107df0d053756ca9aded881d6109e8cbf589b2419c85c6e307c58d56",
+  "natural_shutdown": true,
+  "new_application_execution": false,
+  "original_artifact_id": 15706041043,
+  "original_artifact_sha256": "dae073798c42f52667be4c9f38ca52448264e19c1a905e03d4dcd933b5b2a783",
+  "original_receipt_member": "evidence/performance-app/execution.json",
+  "original_receipt_sha256": "c36338362f65909a97cd8c353f15209b7f041aa354ab4b0504d1e5602b0152fd",
+  "original_recipe": {
+    "consecutive_response_rest_steps": 32.0,
+    "cut_rectangle": [
+      256.0,
+      789.0,
+      1536.0,
+      3.0
+    ],
+    "extent": [
+      2048.0,
+      1024.0
+    ],
+    "literal_rest_steps": 257.0,
+    "maximum_response_steps": 4096.0,
+    "minimum_growth_ticks": 32768.0,
+    "original_execution_source": "e098bbf679189432328120f0b064029af3fe7bc0",
+    "original_recipe_path": "docs/operations/megaflora/evidence/botanical-costs/run46812216516-e098bbf6/original/wake-observer/botanical-rested-cut-recovery-2048x1024/seed-recipe.rects",
+    "original_recipe_repository_commit": "867b31fcb3bee9a7b092e74641e30053fe1bb27a",
+    "original_recipe_sha256": "e7bc61611d28a096f6f63e08641e9d5c75e1919bb34cc56b78fdaf852f1655fa",
+    "schema": "cybersand.megaflora-performance.app-rest-cut-fixture",
+    "scope": "Additional ordinary Workbench diagnostic; actual app cut tick is recorded. Original native campaigns, horizons and failures remain unchanged."
+  },
+  "physical_owner_acceptance": false,
+  "platform": "linux",
+  "recolonized_previously_botanical_coordinates": 1968,
+  "removed_botanical_cells": 2670,
+  "response_steps": 677,
+  "run_attempt": 1,
+  "run_id": 47066389080,
+  "schema": "material-closure-003-final-graphical-recovery-byte-review/v1",
+  "scope": "Actual ordinary Workbench fixture-specific recolonization at erased coordinates. Total living tissue decreases after the severe cut. This neither proves universal regeneration nor replaces the original 8192-tick maturity requirement or historically recorded native zero-regrowth statement. The original zero raw receipt remains separately investigated; a positive predecessor application does not erase it. Authored reopen restores starting geometry and recorded edits, not the evolved World.",
+  "source_commit": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "source_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "status": "passed"
+}

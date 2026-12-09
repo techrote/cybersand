@@ -167,6 +167,12 @@ class CompatibilityGuards(unittest.TestCase):
         path.write_bytes(path.read_bytes() + b"\n// changed endpoint or wake authority\n")
         self.reject("world.cpp: LF source-byte drift")
 
+    def test_retained_mechanical_fork_is_authenticated_even_when_linear_targets_pass(self):
+        fork = list(guard.MECHANICAL_DONOR_REVIEW_CHAIN)
+        fork[-1] = {**fork[-1], "to_lf_sha256": "0" * 64}
+        with patch.object(guard, "MECHANICAL_DONOR_REVIEW_CHAIN", tuple(fork)):
+            self.reject("to_lf_sha256 is not the authenticated bytes")
+
     def test_new_native_consumer_cannot_import_shadow(self):
         path = self.root / "native/src/accidental_cutover.cpp"
         path.write_text('#include "materials/catalogue/generated/catalogue_shadow.hpp"\n')
@@ -328,6 +334,23 @@ class ReviewedTransitionGuards(unittest.TestCase):
         self.assertEqual(result["status"], "PASS")
         self.assertEqual(result["reviewed_transitions"], [self.step1])
         self.assertEqual(self.lock_path.read_bytes(), lock_before)
+
+    def test_historical_view_preserves_predecessor_and_authenticates_later_steps(self):
+        steps = (self.step1, self.step2)
+        self.assertEqual(guard.admitted_transitions(self.lock, steps, self.repository,
+                         as_of=self.first), {self.PATH: guard.sha(self.first_bytes)})
+        self.assertEqual(guard.admitted_transitions(self.lock, steps, self.repository),
+                         {self.PATH: guard.sha(self.second_bytes)})
+        self.assertEqual(guard.admitted_transitions(self.lock, steps, self.repository,
+                         as_of=guard.BASELINE), {})
+        for field, value in (("to_lf_sha256", "0" * 64),
+                             ("record", self.UNRELATED),
+                             ("source_commit", self.unretained)):
+            with self.subTest(field=field), self.assertRaises(guard.CompatibilityError):
+                guard.admitted_transitions(self.lock, (self.step1, {**self.step2, field: value}),
+                                           self.repository, as_of=self.first)
+        with self.assertRaises(guard.CompatibilityError):
+            guard.admitted_transitions(self.lock, steps, self.repository, as_of=self.first[:12])
 
     def test_crlf_target_uses_the_existing_lf_contract(self):
         self.write(self.first_bytes.replace(b"\n", b"\r\n"))

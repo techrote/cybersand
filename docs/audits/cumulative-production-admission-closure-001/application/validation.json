@@ -1,0 +1,66 @@
+{
+  "schema": "cybersand.cumulative-admission.workbench-final-doc-validation.v1",
+  "base_source": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+  "scope": "Documentation-only additions and canonical owner-guide routing; no application, runtime, launcher or immutable ZIP changes.",
+  "checks": {
+    "docs": {
+      "status": "passed",
+      "errors": [],
+      "report_sha256": "20ee8f690e4cc13ab81f7395203e133ab890e84dd4ce99bc8d55d09d6b9236a3",
+      "scope": null,
+      "documentation_errors": [],
+      "executed_source": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8 plus this documentation delta"
+    },
+    "m11": {
+      "status": "passed",
+      "errors": [],
+      "report_sha256": "8a902e9528f585b5d77d40881ac2df4076bff609ad23191bf56b26a0b8d79f3d",
+      "scope": "historical M11 integrity; no current runtime acceptance",
+      "documentation_errors": [],
+      "executed_source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f plus the same canonical guide delta; R changes no historical records or retrieval corpus inputs"
+    },
+    "repository": {
+      "status": "failed",
+      "errors": [
+        "SWARM linux: requires rebuild for changed native definition inputs",
+        "SWARM windows: requires rebuild for changed native definition inputs"
+      ],
+      "report_sha256": "53276bce4f61c9fb789bea2631c3351215ef61c9b371c84f67abb78b74a779c3",
+      "scope": "current source/documentation and artifact identity",
+      "documentation_errors": [],
+      "executed_source": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8 plus this documentation delta"
+    },
+    "retrieval": {
+      "exit_code": 0,
+      "summary": {
+        "questions": 33,
+        "canonical_hit_at_1": 19,
+        "canonical_hit_at_k": 31,
+        "mrr_at_k": 0.7348,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      },
+      "frozen_fixture_sha256": "9e9bcda73e112e76506affc01e85b28af8b0e0adf92445fb7c1b70e8123884c4",
+      "report_sha256": "81c6894c3b20d9b5bb313226369b5a0d616c357f8745ad262b25dab33e7b5119",
+      "scope": "Unchanged 33-question lexical development fixture; scores are not application or answer-sufficiency qualification.",
+      "executed_source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f plus the same canonical guide delta; R changes no historical records or retrieval corpus inputs"
+    }
+  },
+  "shipped_guide_and_launchers_reviewed": {
+    "READ-ME.md": "31f41851b6b35e1712a1f2e95da0f767a67f62dcb25ec27ebbc9808afa52318b",
+    "tools/cumulative_mechanical/owner_guide.md": "a1c1c64d7c8b9dcc0442d9500f2decade5d4c216d75a815a09c5bc06d9d55562",
+    "Open Cumulative Workbench.cmd": "71ad55ab081f44f3b57ab5655d128b03889e7964b5a3f8002ca759bd72794a3a",
+    "Start Physics Workshop.ps1": "bcfdefa0eb2d8226aaa98b03a77c867ba6cd6f9828f98e8ecd9e363068eb19ca"
+  },
+  "shipped_guide_findings": [
+    "Existing README correctly describes the six scenarios, ordinary controls, 1\u201316 segments, source-compilation limitation and authored-start persistence.",
+    "Separate dated owner addendum records final hosted startup variability, unreproduced Pause, full-population performance failures and retained helper-runtime provenance.",
+    "The immutable ZIP and shipping template were not edited."
+  ],
+  "initial_sparse_apparatus_observations": [
+    "Initial documentation run refused missing paths outside the sparse checkout; exact tracked files were then hydrated read-only and the full documentation check passed.",
+    "Initial repository run could not import the unhydrated runtime_publication module; subsequent full-tree T2 execution exposed its retained prepublication native inputs. Published-R execution resolves the native/backend inputs and retains exactly the two SWARM helper-definition provenance failures."
+  ],
+  "preserved_static_failure": "SWARM Linux and Windows helpers require a source-matched native-definition rebuild and original qualification; no hash or gate waiver.",
+  "retrieval_review": "The existing canonical owner topic now links a dated historical supplement. No new canonical topic, corpus inclusion, question wording or historical authority was introduced. Source control range, save exclusions, physical-owner boundary and passing-versus-failed populations were manually reviewed.",
+  "disposition": "Draft/HOLD"
+}

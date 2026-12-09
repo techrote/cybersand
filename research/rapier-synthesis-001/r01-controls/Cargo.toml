@@ -1,0 +1,9 @@
+[package]
+name = "rapier-r01-concurrency"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+rayon = "=1.12.0"
+rayon-core = "=1.13.0"

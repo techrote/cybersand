@@ -1,0 +1,85 @@
+{
+  "schema": "cybersand.owned-publication-retention.local.v1",
+  "base_source": "2546da10b4e31f233830f92a7cbf91b79a1f2ecc",
+  "source_inputs": {
+    "godot/scripts/palette_material_domain_certificate.gd": "c65afd6cdcf15072ea866bb8cbf0c07a364387fcce45fd9a401fb79416c67ace",
+    "godot/tests/test_palette_material_domain.gd": "9cd36993e32f62868717ec016dd25b7afb6d5ed5eafc9f715cfb74fb25cdc12d",
+    "godot/tests/test_palette_material_domain_render.gd": "30404ea002a97210933e38b5c8edb6996efa7dee03f1016460a3efb9cf9bf2dc",
+    "godot/scripts/vapour_source_certificate.gd": "94af8736353973f3ca59d05981eef22aae2a9c6388debeea3d6caa8831950534",
+    "godot/scripts/main.gd": "dac4662748d63901a17630e69a2068789861598c8670af96e81f0d03dbcd98e0",
+    "godot/shaders/material_palette.gdshader": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349"
+  },
+  "engine": {
+    "version": "4.7-stable.official.5b4e0cb0f",
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+  },
+  "native_input": {
+    "source": "2546da10b4e31f233830f92a7cbf91b79a1f2ecc",
+    "sha256": "eb87dd2b22261a7b92c7b9ac0b964bef7c8e78f678e39aaa58f87b5dd048c463",
+    "scope": "authenticated historical source9 Linux runtime, unchanged native implementation; supplemental local tests"
+  },
+  "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "graphics": {
+    "driver": "opengl3",
+    "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "selected_source": "ANGLE bounded crossfade",
+    "scope": "functional and numerical; CPU compiler running concurrently, no timing credit"
+  },
+  "results": {
+    "lifecycle": {
+      "checks": 650,
+      "failures": 0
+    },
+    "native_binding": {
+      "checks": 20,
+      "failures": 0
+    },
+    "region_fixed": {
+      "checks": 54,
+      "failures": 0
+    },
+    "region_prefix": {
+      "checks": 86,
+      "failures": 0
+    },
+    "original_hdr": {
+      "rows": 59,
+      "exact_rows": 59,
+      "adverse_rows": 59,
+      "failures": 0
+    },
+    "retained_hdr": {
+      "rows": 2,
+      "exact_rows": 2,
+      "adverse_rows": 2,
+      "retained_rows": 2,
+      "failures": 0
+    }
+  },
+  "logs": {
+    "domain-lifecycle-retain-owned-callbacks.log": {
+      "bytes": 2236,
+      "sha256": "7653a4945f92d3b23dc06d2ef7498ad9406d9592424e25c722275a88d9ff4b7d"
+    },
+    "domain-render-retain-full59-plus2.log": {
+      "bytes": 96260,
+      "sha256": "a21450eccf235e394af230b4a296e1dad6ee558b54888d2b9e3eb9c8680f36ad"
+    },
+    "test_presentation_material_domain-retention.log": {
+      "bytes": 266,
+      "sha256": "f6d67568c2ea3367a648d2ddb1586cea7433970f5b811ca39d9109a8e8e80cef"
+    },
+    "test_palette_static_region_cache-retention.log": {
+      "bytes": 2155,
+      "sha256": "02ab487063849bc646833ea447fb955f10b14c1c9fe1a964fe5801f2a284c476"
+    },
+    "test_palette_static_region_prefix-retention.log": {
+      "bytes": 2421,
+      "sha256": "3567264174332a48af8ead5b9fc976d765ae9bc53e2e9ac85498097016356bcb"
+    }
+  },
+  "admission": false,
+  "original_mature_qualified": false,
+  "windows_angle_qualified": false,
+  "physical_acceptance": false
+}

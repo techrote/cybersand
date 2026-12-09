@@ -1,0 +1,112 @@
+{
+  "schema": "cybersand.cumulative-admission.principal-native-review.v1",
+  "classification": "PASS: independent Linux selected-engine strict biology; Windows and complete evaluator separate",
+  "source": "b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0",
+  "tree": "523a28b35dda1ce901ead14d4fd3a308aab1f138",
+  "receipt_sha256": "b3ffb50cc7a9677c0937ff6d6b78643f1332f7470a795b3a1fc07cf8c21e9c21",
+  "fixture_sha256": "e87c264d671e3865649b5de9f672a0791361a22ec808fe8d03c90ac0c6579943",
+  "native_library_sha256": "9c3a95481ffaf603d42d747cdbb4fba06087b76560bdb561b0764f74d00bee8d",
+  "native_manifest_sha256": "da0d42b02c6bbd0b581d0fc979836db775e709f8aef718414f9920098528a193",
+  "native_source_inputs": 150,
+  "native_build_inputs": 6,
+  "backend_library_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "engine": {
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "source_custody_equal": true,
+  "source_custody_digest": "531dd3e212820985f8d96d31dfa1138f6af978d28f8566eb5057760c4c9ac04f",
+  "immutable_project_unchanged": true,
+  "checks": 24389,
+  "failures": [],
+  "observations": 43,
+  "terminal_sha256": "95e7f758cc1f7a0e4a405d5a11621ccf9407440a0bb9893bf5746b226f8f9bf2",
+  "rows": [
+    {
+      "label": "import",
+      "status": "pass",
+      "returncode": 0,
+      "joined": true,
+      "natural_completion": true,
+      "seconds": 18.86816696300002,
+      "diagnostics": [],
+      "log_sha256": "8ba2189881e6e7decc09104bcfd6f35c21358a9d80c08aeac338893c5ca4039a",
+      "timeout_seconds": 600
+    },
+    {
+      "label": "mature-biology-capacity",
+      "status": "pass",
+      "returncode": 0,
+      "joined": true,
+      "natural_completion": true,
+      "seconds": 135.3398163239999,
+      "diagnostics": [],
+      "log_sha256": "efaf236acaafc389b1ae4806119868c56ac3f85063f81902a9f4bf25bd42b76c",
+      "timeout_seconds": 1200
+    }
+  ],
+  "original_8192_tick_observation": {
+    "case": "original_8192_tick_observation",
+    "contract": "Retained original horizon; later hazard settling does not close its maturity obligation.",
+    "eligible": 13,
+    "jobs": 13,
+    "moves": 129,
+    "rest": false,
+    "scanned": 17272,
+    "tick": 8192
+  },
+  "strict_retirement": {
+    "all_wood": 7204,
+    "case": "severe_cut_continuation",
+    "living_above_blocker": 0,
+    "living_below_blocker": 1782,
+    "promoted_living": 0,
+    "promoted_wood": 0,
+    "world_tick_delta_wood": 7204
+  },
+  "comparison_to_first_corrected_checkpoint": {
+    "source": "efc882ce1faed9b895fedb2ca80ede8d6d1f8ca3",
+    "all_differences_retained": [
+      {
+        "path": "terminal.observations[1].seconds",
+        "before": 15.818059,
+        "after": 26.90918
+      },
+      {
+        "path": "terminal.observations[2].admission.native_instance_id",
+        "before": -9223372005716261394,
+        "after": -9223372005766593042
+      },
+      {
+        "path": "terminal.observations[41].p50_ms",
+        "before": 23.156,
+        "after": 34.063
+      },
+      {
+        "path": "terminal.observations[41].p95_ms",
+        "before": 79.685,
+        "after": 90.146
+      },
+      {
+        "path": "terminal.observations[41].p99_ms",
+        "before": 190.475,
+        "after": 240.45
+      },
+      {
+        "path": "terminal.observations[41].worst_ms",
+        "before": 306.884,
+        "after": 830.464
+      }
+    ],
+    "only_timing_and_process_instance_identity_differ": true,
+    "no_comparative_performance_claim": true
+  },
+  "preparation_observation": {
+    "status": "NOT-RUN",
+    "reason": "An additional disposable checkout exhausted local disk before independent application execution. The checkout and unused reproducible products were removed; evidence was retained. The successful replay used an existing immutable checkout with an isolated profile and staged project.",
+    "native_semantic_execution_occurred_in_failed_preparation": false
+  },
+  "original_maturity_contract_closed": false,
+  "physical_owner_acceptance": false,
+  "disposition": "Draft/HOLD"
+}

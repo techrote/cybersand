@@ -1,0 +1,455 @@
+{
+  "corrected_fixture_sha256": "f8f4bc55914f5852d005c3d1287d9acf998c5d292a7cb5feaf992eb5b2c8df6c",
+  "corrected_processes": [
+    {
+      "checks": 304,
+      "completed": true,
+      "display": "headless",
+      "failures": [],
+      "mode": "create",
+      "native_planes_sha256": {
+        "applied": "2a7166559b1e23af4a2324ebe088db99727d045c1564da62d79f803939c02fc6",
+        "baseline": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+        "expected": "2a7166559b1e23af4a2324ebe088db99727d045c1564da62d79f803939c02fc6",
+        "preview": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+        "regenerated": "2a7166559b1e23af4a2324ebe088db99727d045c1564da62d79f803939c02fc6",
+        "saved": "2a7166559b1e23af4a2324ebe088db99727d045c1564da62d79f803939c02fc6",
+        "undone": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541"
+      },
+      "pointer_routes": [
+        {
+          "control": "/root/Main/Layout/@VBoxContainer@1229/WorkbenchControlShelf/WorkbenchControlGroups/Tools & settings/@HFlowContainer@2193/@Button@1241",
+          "point": [
+            394.0,
+            115.0
+          ],
+          "text": "Reciprocal assembly\u2026",
+          "visible": true
+        },
+        {
+          "control": "/root/Main/Layout/@VBoxContainer@1229/ReciprocalAssembly/@MarginContainer@2249/@VBoxContainer@2250/@HBoxContainer@2255/@VBoxContainer@2447/@HFlowContainer@2448/@Button@2449",
+          "point": [
+            555.5,
+            213.0
+          ],
+          "text": "Generate",
+          "visible": true
+        },
+        {
+          "control": "/root/Main/Layout/@VBoxContainer@1229/ReciprocalAssembly/@MarginContainer@2249/@VBoxContainer@2250/@HBoxContainer@2255/@VBoxContainer@2447/@HFlowContainer@2448/@Button@2449",
+          "point": [
+            555.5,
+            213.0
+          ],
+          "text": "Generate",
+          "visible": true
+        },
+        {
+          "control": "/root/Main/Layout/@VBoxContainer@1229/ReciprocalAssembly/@MarginContainer@2249/@VBoxContainer@2250/@HBoxContainer@2255/@VBoxContainer@2447/@HFlowContainer@2448/@Button@2451",
+          "point": [
+            734.5,
+            213.0
+          ],
+          "text": "Apply construction",
+          "visible": true
+        },
+        {
+          "control": "/root/Main/Layout/@VBoxContainer@1229/ReciprocalAssembly/@MarginContainer@2249/@VBoxContainer@2250/@HBoxContainer@2255/@VBoxContainer@2447/@HFlowContainer@2448/@Button@2449",
+          "point": [
+            555.5,
+            213.0
+          ],
+          "text": "Generate",
+          "visible": true
+        },
+        {
+          "control": "/root/Main/Layout/@VBoxContainer@1229/ReciprocalAssembly/@MarginContainer@2249/@VBoxContainer@2250/@HBoxContainer@2255/@ScrollContainer@2258/@VBoxContainer@2259/@HFlowContainer@2443/@Button@2446",
+          "point": [
+            359.0,
+            503.0
+          ],
+          "text": "Clear marks",
+          "visible": true
+        },
+        {
+          "control": "/root/Main/Layout/@VBoxContainer@1229/ReciprocalAssembly/@MarginContainer@2249/@VBoxContainer@2250/@HBoxContainer@2255/@VBoxContainer@2447/@HFlowContainer@2448/@Button@2449",
+          "point": [
+            555.5,
+            213.0
+          ],
+          "text": "Generate",
+          "visible": true
+        },
+        {
+          "control": "/root/Main/Layout/@VBoxContainer@1229/ReciprocalAssembly/@MarginContainer@2249/@VBoxContainer@2250/@HBoxContainer@2255/@VBoxContainer@2447/@HFlowContainer@2448/@Button@2449",
+          "point": [
+            555.5,
+            213.0
+          ],
+          "text": "Generate",
+          "visible": true
+        },
+        {
+          "control": "/root/Main/Layout/@VBoxContainer@1229/ReciprocalAssembly/@MarginContainer@2249/@VBoxContainer@2250/@HBoxContainer@2255/@VBoxContainer@2447/@HFlowContainer@2448/@Button@2449",
+          "point": [
+            555.5,
+            213.0
+          ],
+          "text": "Generate",
+          "visible": true
+        },
+        {
+          "control": "/root/Main/Layout/@VBoxContainer@1229/ReciprocalAssembly/@MarginContainer@2249/@VBoxContainer@2250/@HBoxContainer@2255/@VBoxContainer@2447/@HFlowContainer@2448/@Button@2451",
+          "point": [
+            734.5,
+            213.0
+          ],
+          "text": "Apply construction",
+          "visible": true
+        },
+        {
+          "control": "/root/Main/Layout/@VBoxContainer@1229/ReciprocalAssembly/@MarginContainer@2249/@VBoxContainer@2250/@HBoxContainer@2255/@VBoxContainer@2447/@HFlowContainer@2448/@Button@2452",
+          "point": [
+            866.5,
+            213.0
+          ],
+          "text": "Undo construction",
+          "visible": true
+        },
+        {
+          "control": "/root/Main/Layout/@VBoxContainer@1229/ReciprocalAssembly/@MarginContainer@2249/@VBoxContainer@2250/@HBoxContainer@2255/@VBoxContainer@2447/@HFlowContainer@2448/@Button@2449",
+          "point": [
+            555.5,
+            213.0
+          ],
+          "text": "Generate",
+          "visible": true
+        },
+        {
+          "control": "/root/Main/Layout/@VBoxContainer@1229/ReciprocalAssembly/@MarginContainer@2249/@VBoxContainer@2250/@HBoxContainer@2255/@VBoxContainer@2447/@HFlowContainer@2448/@Button@2451",
+          "point": [
+            734.5,
+            213.0
+          ],
+          "text": "Apply construction",
+          "visible": true
+        },
+        {
+          "control": "/root/Main/Layout/@VBoxContainer@1229/WorkbenchControlShelf/WorkbenchControlGroups/Paint & save/@HFlowContainer@2179/@Button@1807",
+          "point": [
+            333.0,
+            145.0
+          ],
+          "text": "Save start [Ctrl+S]",
+          "visible": true
+        }
+      ],
+      "returncode": 0,
+      "timeout_seconds": 420
+    },
+    {
+      "checks": 173,
+      "completed": true,
+      "display": "headless",
+      "failures": [],
+      "mode": "reopen",
+      "native_planes_sha256": {
+        "expected": "2a7166559b1e23af4a2324ebe088db99727d045c1564da62d79f803939c02fc6",
+        "reopened": "2a7166559b1e23af4a2324ebe088db99727d045c1564da62d79f803939c02fc6"
+      },
+      "pointer_routes": [
+        {
+          "control": "/root/Main/Layout/@VBoxContainer@1229/WorkbenchControlShelf/WorkbenchControlGroups/Paint & save/@HFlowContainer@2179/@Button@1808",
+          "point": [
+            434.0,
+            145.0
+          ],
+          "text": "Load start",
+          "visible": true
+        },
+        {
+          "control": "/root/Main/Layout/@VBoxContainer@1229/WorkbenchControlShelf/WorkbenchControlGroups/Tools & settings/@HFlowContainer@2193/@Button@1241",
+          "point": [
+            394.0,
+            115.0
+          ],
+          "text": "Reciprocal assembly\u2026",
+          "visible": true
+        },
+        {
+          "control": "/root/Main/Layout/@VBoxContainer@1229/ReciprocalAssembly/@MarginContainer@2249/@VBoxContainer@2250/@HBoxContainer@2251/@Button@2253",
+          "point": [
+            1769.5,
+            183.0
+          ],
+          "text": "Inspect saved evidence",
+          "visible": true
+        },
+        {
+          "control": "/root/Main/Layout/@VBoxContainer@1229/ReciprocalAssembly/@MarginContainer@2249/@VBoxContainer@2250/@HBoxContainer@2255/@VBoxContainer@2447/@HFlowContainer@2448/@Button@2451",
+          "point": [
+            734.5,
+            213.0
+          ],
+          "text": "Apply construction",
+          "visible": true
+        },
+        {
+          "control": "/root/Main/Layout/@VBoxContainer@1229/ReciprocalAssembly/@MarginContainer@2249/@VBoxContainer@2250/@HBoxContainer@2255/@VBoxContainer@2447/@HFlowContainer@2448/@Button@2453",
+          "point": [
+            960.0,
+            213.0
+          ],
+          "text": "Cancel",
+          "visible": true
+        },
+        {
+          "control": "/root/Main/Layout/@VBoxContainer@1229/ReciprocalAssembly/@MarginContainer@2249/@VBoxContainer@2250/@HBoxContainer@2255/@VBoxContainer@2447/@HFlowContainer@2448/@Button@2449",
+          "point": [
+            555.5,
+            213.0
+          ],
+          "text": "Generate",
+          "visible": true
+        },
+        {
+          "control": "/root/Main/Layout/@VBoxContainer@1229/ReciprocalAssembly/@MarginContainer@2249/@VBoxContainer@2250/@HBoxContainer@2255/@VBoxContainer@2447/@HFlowContainer@2448/@Button@2449",
+          "point": [
+            555.5,
+            213.0
+          ],
+          "text": "Generate",
+          "visible": true
+        },
+        {
+          "control": "/root/Main/Layout/@VBoxContainer@1229/ReciprocalAssembly/@MarginContainer@2249/@VBoxContainer@2250/@HBoxContainer@2251/@Button@2253",
+          "point": [
+            1769.5,
+            183.0
+          ],
+          "text": "Inspect saved evidence",
+          "visible": true
+        }
+      ],
+      "returncode": 0,
+      "timeout_seconds": 420
+    }
+  ],
+  "disposition": "Draft/HOLD",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "helper_sha256": "4fb6cc14cbb06deb699b2cfabc9b32ee4b4c4cac169aadd8f684c7b50cac308d",
+  "helper_source": "6d561a70ab5600fa55ed0a1dabbff59d9dbe3771",
+  "local_artifact": {
+    "bytes": 538436,
+    "name": "reciprocal-tab-route-evidence.zip",
+    "published": false,
+    "sha256": "18b6933285780412d3890c769d5ab759865f88f06244ade19e21486c075ccc4a"
+  },
+  "local_base_source": "387e64c6060e42b29f2947fc3ec857a64e8e06a3",
+  "local_source_at_execution": "Recorded base plus exact uncommitted fixture correction; product/native/backend code identical to hosted source",
+  "native_sha256": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22",
+  "observational_subclass_sha256": "979076773c0020cbe404520059f6b3dce98e5c992b22b0a7757bf022bbce9d32",
+  "original_click_observations": {
+    "RECIPROCAL_CLICK_RESULT": {
+      "hovered": "/root/Main/Layout/@VBoxContainer@1229/WorkbenchControlShelf/WorkbenchControlGroups/@HBoxContainer@2172/@TabBar@2174",
+      "message": "Choose a flyer to pilot, or use Place model to add an independent body.",
+      "panel_constructed": false,
+      "visible_in_tree": false
+    },
+    "RECIPROCAL_CLICK_TARGET": {
+      "actual_center": "(93.0, 59.0)",
+      "ancestors": [
+        {
+          "path": "/root/Main/Layout/@VBoxContainer@1229/WorkbenchControlShelf/WorkbenchControlGroups/Tools & settings/@HFlowContainer@2193/@Button@1241",
+          "rect": "[P: (20.0, 46.0), S: (146.0, 26.0)]",
+          "type": "Button",
+          "visible_in_tree": false
+        },
+        {
+          "path": "/root/Main/Layout/@VBoxContainer@1229/WorkbenchControlShelf/WorkbenchControlGroups/Tools & settings/@HFlowContainer@2193",
+          "rect": "[P: (20.0, 46.0), S: (146.0, 0.0)]",
+          "type": "HFlowContainer",
+          "visible_in_tree": false
+        },
+        {
+          "path": "/root/Main/Layout/@VBoxContainer@1229/WorkbenchControlShelf/WorkbenchControlGroups/Tools & settings",
+          "rect": "[P: (20.0, 46.0), S: (170.0, 8.0)]",
+          "type": "VBoxContainer",
+          "visible_in_tree": false
+        },
+        {
+          "path": "/root/Main/Layout/@VBoxContainer@1229/WorkbenchControlShelf/WorkbenchControlGroups",
+          "rect": "[P: (20.0, 46.0), S: (1880.0, 112.0)]",
+          "selected_tab": 0,
+          "type": "TabContainer",
+          "visible_in_tree": true
+        },
+        {
+          "path": "/root/Main/Layout/@VBoxContainer@1229/WorkbenchControlShelf",
+          "rect": "[P: (20.0, 46.0), S: (1880.0, 112.0)]",
+          "type": "ScrollContainer",
+          "visible_in_tree": true
+        },
+        {
+          "path": "/root/Main/Layout/@VBoxContainer@1229",
+          "rect": "[P: (20.0, 16.0), S: (1880.0, 185.0)]",
+          "type": "VBoxContainer",
+          "visible_in_tree": true
+        },
+        {
+          "path": "/root/Main/Layout",
+          "rect": "[P: (20.0, 16.0), S: (1880.0, 1048.0)]",
+          "type": "VBoxContainer",
+          "visible_in_tree": true
+        },
+        {
+          "path": "/root/Main",
+          "rect": "[P: (0.0, 0.0), S: (1920.0, 1080.0)]",
+          "type": "Control",
+          "visible_in_tree": true
+        },
+        {
+          "path": "/root",
+          "type": "Window"
+        }
+      ]
+    }
+  },
+  "original_fixture_sha256": "fe726d8958ce62694443da23a6ee2a3a3cdeb89afcede65f105d480b7a3f7164",
+  "original_graphical_failures_preserved": true,
+  "original_hosted_run": 47354869059,
+  "original_hosted_source": "6d561a70ab5600fa55ed0a1dabbff59d9dbe3771",
+  "physical_owner_acceptance": false,
+  "qualification_scope": "Local causal input-routing diagnostic and headless full known605 create/reopen; no graphical or owner acceptance",
+  "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "raw_evidence": [
+    {
+      "bytes": 3916,
+      "path": "original.log",
+      "sha256": "341f06730212e854ca55420dcb26a5ce90fc7ffd5b50ec1f7a910c6624fac194"
+    },
+    {
+      "bytes": 12294,
+      "path": "corrected-create.log",
+      "sha256": "91f4b9d8989abe68a1fb3696cef591b17cfd4ec789a4335cfd0afa112ea79425"
+    },
+    {
+      "bytes": 7175,
+      "path": "corrected-reopen.log",
+      "sha256": "0758ebf8094ea5bf07774cdcc1c475a0d7464cc18c7c9e009f3f8f9a976e7271"
+    },
+    {
+      "bytes": 524288,
+      "path": "corrected/applied-native.le16",
+      "sha256": "2a7166559b1e23af4a2324ebe088db99727d045c1564da62d79f803939c02fc6"
+    },
+    {
+      "bytes": 524288,
+      "path": "corrected/baseline-native.le16",
+      "sha256": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541"
+    },
+    {
+      "bytes": 13506,
+      "path": "corrected/create.json",
+      "sha256": "ec11419ad2a1fd41c4577ac77e41383f80f8719291a0e00d0324eaadcc0e85db"
+    },
+    {
+      "bytes": 524288,
+      "path": "corrected/expected-native.le16",
+      "sha256": "2a7166559b1e23af4a2324ebe088db99727d045c1564da62d79f803939c02fc6"
+    },
+    {
+      "bytes": 24576,
+      "path": "corrected/historical-refresh-material.le16",
+      "sha256": "c02ce342c539a65a5c041078750655784d3d5b9d29887b04bfc6b2536ccf813f"
+    },
+    {
+      "bytes": 1542,
+      "path": "corrected/historical-refresh-native-pixels.png",
+      "sha256": "f2c1580cfcfe36efc42523dd35525d33094752385fab9adda4d4df35d7c32072"
+    },
+    {
+      "bytes": 127848,
+      "path": "corrected/historical-refresh-request.txt",
+      "sha256": "4c3abb9b7acba51fbf62fe59ff360c9a208dbe53eb79a36a5c299a7ba3c23896"
+    },
+    {
+      "bytes": 3000565,
+      "path": "corrected/historical-refresh-result.json",
+      "sha256": "45d0a3f0b444c2700ad3eab762829fd3c597b3fd0add0e506d72af55a9254792"
+    },
+    {
+      "bytes": 24576,
+      "path": "corrected/initial-material.le16",
+      "sha256": "ad225cdeafc75c923534f2654c3d82d724a1c55917c87d0cbbfbffc679d23a4b"
+    },
+    {
+      "bytes": 1297,
+      "path": "corrected/initial-native-pixels.png",
+      "sha256": "4a2647a04f062f0d51eca31e992c272e1dfe10616b7d51ec852fecc47decdec7"
+    },
+    {
+      "bytes": 123014,
+      "path": "corrected/initial-request.txt",
+      "sha256": "f046771b5a2164e276be18f627bee5a2c18968ddbf5c1348928458b2157cda62"
+    },
+    {
+      "bytes": 3486337,
+      "path": "corrected/initial-result.json",
+      "sha256": "407ffd2a91981067ed46b82c1d68bb7c6ad0f315b995bf3ed3295f5afc3d1562"
+    },
+    {
+      "bytes": 524288,
+      "path": "corrected/preview-native.le16",
+      "sha256": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541"
+    },
+    {
+      "bytes": 24576,
+      "path": "corrected/regenerated-material.le16",
+      "sha256": "ad225cdeafc75c923534f2654c3d82d724a1c55917c87d0cbbfbffc679d23a4b"
+    },
+    {
+      "bytes": 1297,
+      "path": "corrected/regenerated-native-pixels.png",
+      "sha256": "4a2647a04f062f0d51eca31e992c272e1dfe10616b7d51ec852fecc47decdec7"
+    },
+    {
+      "bytes": 524288,
+      "path": "corrected/regenerated-native.le16",
+      "sha256": "2a7166559b1e23af4a2324ebe088db99727d045c1564da62d79f803939c02fc6"
+    },
+    {
+      "bytes": 123014,
+      "path": "corrected/regenerated-request.txt",
+      "sha256": "f046771b5a2164e276be18f627bee5a2c18968ddbf5c1348928458b2157cda62"
+    },
+    {
+      "bytes": 3486337,
+      "path": "corrected/regenerated-result.json",
+      "sha256": "407ffd2a91981067ed46b82c1d68bb7c6ad0f315b995bf3ed3295f5afc3d1562"
+    },
+    {
+      "bytes": 7689,
+      "path": "corrected/reopen.json",
+      "sha256": "4ac41d0a081598bf37ad3f00e0f9139bf6c89fc32476a9267f2a9522e15af3a5"
+    },
+    {
+      "bytes": 524288,
+      "path": "corrected/reopened-native.le16",
+      "sha256": "2a7166559b1e23af4a2324ebe088db99727d045c1564da62d79f803939c02fc6"
+    },
+    {
+      "bytes": 524288,
+      "path": "corrected/saved-native.le16",
+      "sha256": "2a7166559b1e23af4a2324ebe088db99727d045c1564da62d79f803939c02fc6"
+    },
+    {
+      "bytes": 524288,
+      "path": "corrected/undone-native.le16",
+      "sha256": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541"
+    }
+  ],
+  "schema": "cybersand.cumulative-recovery.reciprocal-tab-route.v1",
+  "startup_message_correction": "Choose a flyer is the pre-click startup message; no Flyers navigation is proved",
+  "windows_input_integrity_original_timeout_seconds": 180
+}

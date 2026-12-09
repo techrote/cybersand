@@ -1,0 +1,498 @@
+{
+  "actual_windows_execution_complete": true,
+  "all_graphical_routes_qualified": true,
+  "attempt": 1,
+  "captures": [
+    {
+      "bytes": 86274,
+      "height": 1080,
+      "path": "review/execution/collision-images/collision-bench-0.png",
+      "sha256": "450b528acabc95722b4e6e0e824729a0976ce452d9ebce7ecf28549c1e2e69de",
+      "width": 1920
+    },
+    {
+      "bytes": 86853,
+      "height": 1080,
+      "path": "review/execution/collision-images/collision-bench-1.png",
+      "sha256": "e86e10e935e1bdf197cf1ce04d149f40cf8e11fd7462309e8d6c67014d43b03c",
+      "width": 1920
+    },
+    {
+      "bytes": 88540,
+      "height": 1080,
+      "path": "review/execution/collision-images/collision-bench-2.png",
+      "sha256": "78b367e2e3d620252e7c586a0bcab493cfe151d0e65c30769dac54310ce42e66",
+      "width": 1920
+    },
+    {
+      "bytes": 88797,
+      "height": 1080,
+      "path": "review/execution/collision-images/collision-bench-3.png",
+      "sha256": "45ead846caeaa2988e69ee11c47317a9ea344d6fed753e4b70839b4f8e33050b",
+      "width": 1920
+    },
+    {
+      "bytes": 88014,
+      "height": 1080,
+      "path": "review/execution/cumulative-workbench-images/cumulative-mechanical-authoring.png",
+      "sha256": "3a4fac111f87dbd2abf8d4165a552b9594b648a3a0af8eba68d7cc63cfc0b3da",
+      "width": 1920
+    },
+    {
+      "bytes": 88031,
+      "height": 1080,
+      "path": "review/execution/cumulative-workbench-images/cumulative-mechanical-fragments.png",
+      "sha256": "9facecb439ae6b5c3fe0098f0e2adde5bf26b403a39f886dae7b7f79b66a4e81",
+      "width": 1920
+    },
+    {
+      "bytes": 87181,
+      "height": 1080,
+      "path": "review/execution/fresh-zip-mechanical-consumers-images/mechanical-consumer-flight.png",
+      "sha256": "38cdb1a432625935cad4d9cbc5bda90e8c3443255c55eac0e81366179540e041",
+      "width": 1920
+    },
+    {
+      "bytes": 102659,
+      "height": 1080,
+      "path": "review/execution/fresh-zip-mechanical-consumers-images/mechanical-consumer-material_glider.png",
+      "sha256": "c371509693f1600abf339a858bba118caa2f3c9c173ecb0a13cf60a213356ef1",
+      "width": 1920
+    },
+    {
+      "bytes": 89217,
+      "height": 1080,
+      "path": "review/execution/fresh-zip-mechanical-consumers-images/mechanical-consumer-rotary.png",
+      "sha256": "a55ad8b588f66babc7a495aace341be9632c8a499c58ecfeeebefff6f2098d2a",
+      "width": 1920
+    },
+    {
+      "bytes": 105117,
+      "height": 1080,
+      "path": "review/execution/fresh-zip-mechanical-consumers-images/mechanical-consumer-sand_boom.png",
+      "sha256": "eef1ebd054d663acefbcd36b504f305b2450621f2345e15ee1034ba60fabf828",
+      "width": 1920
+    },
+    {
+      "bytes": 90873,
+      "height": 1080,
+      "path": "review/execution/fresh-zip-mechanical-consumers-images/mechanical-consumer-traction.png",
+      "sha256": "e65784931fbc26a01b3e9ded06daa465f07c980879d4913c73974514e5022ef1",
+      "width": 1920
+    },
+    {
+      "bytes": 90628,
+      "height": 1080,
+      "path": "review/execution/fresh-zip-mechanical-consumers-images/mechanical-consumer-water.png",
+      "sha256": "79447c36e70110bfd55d0c63f7fe0b57128ff582991a8d1ca0d1fa863e046c0f",
+      "width": 1920
+    },
+    {
+      "bytes": 117238,
+      "height": 1080,
+      "path": "review/execution/fresh-zip-objectshard-images/object-shard-actual-acid-fragments.png",
+      "sha256": "bb3be3fcc14fd98d4f57ccad1d9417eba60922c3a2ede2b3f27169e1f91e167a",
+      "width": 1920
+    },
+    {
+      "bytes": 114885,
+      "height": 1080,
+      "path": "review/execution/fresh-zip-objectshard-images/object-shard-actual-lava-ignition.png",
+      "sha256": "b5b0a5f9306681b1de18d4877cc023382c28b40745ba73ac0a992f67cfe378f2",
+      "width": 1920
+    },
+    {
+      "bytes": 119913,
+      "height": 1080,
+      "path": "review/execution/fresh-zip-objectshard-images/object-shard-fall-contact-fragments.png",
+      "sha256": "306235999973d46c96b43610b99bfcc1256b42256f5f6fdd56aab7b70705f185",
+      "width": 1920
+    }
+  ],
+  "delivered_archive_sha256": "5aec4602d3b5331bb808dcfff5e853d044265155eda65adbcee86415b51928b4",
+  "disposition": "Draft/HOLD",
+  "final_immutable_attestation": true,
+  "graphical_routes": {
+    "collision_default": true,
+    "collision_smoke": true,
+    "compatibility_workbench": true,
+    "cumulative_default": true,
+    "cumulative_workbench": true,
+    "destructible_material": true,
+    "mechanical_consumers": true,
+    "ordinary_workbench": true,
+    "workshop_default": true,
+    "workshop_smoke": true
+  },
+  "metadata_files": 2,
+  "observer_source": "7cfdb4af57761a3df820eccfca1f568afeee2693",
+  "original_artifact": {
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15842032665/zip",
+    "created_at": "2026-12-04T12:43:17Z",
+    "digest": "sha256:c95f582dcf33f8d5b28b3539de5ea92f095a90382f062e3f1f06562b6fb99eb3",
+    "expired": false,
+    "expires_at": "2027-03-04T12:32:01Z",
+    "id": 15842032665,
+    "name": "cumulative-delivery-recheck-47335119954-1",
+    "node_id": "MDg6QXJ0aWZhY3QxNTg0MjAzMjY2NQ==",
+    "size_in_bytes": 12598112,
+    "updated_at": "2026-12-04T12:43:17Z",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15842032665",
+    "workflow_run": {
+      "head_branch": "qualification/cumulative-production-admission-startup-001",
+      "head_repository_id": 1350077435,
+      "head_sha": "7cfdb4af57761a3df820eccfca1f568afeee2693",
+      "id": 47335119954,
+      "repository_id": 1350077435
+    }
+  },
+  "original_error": null,
+  "original_report_sha256": "b4228d7224bfad29e60602e4d31311433896d48922e0fe9c5d57bf4af462b581",
+  "original_result_ok": true,
+  "original_zip_sha256": "c95f582dcf33f8d5b28b3539de5ea92f095a90382f062e3f1f06562b6fb99eb3",
+  "owner_physical_acceptance": false,
+  "processes": [
+    {
+      "expected_negative_control": false,
+      "joined": true,
+      "log": "review/execution/fresh-zip-collision-default.log",
+      "log_sha256": "fc816449fc3e407e27215fe298843d8b83e4da64d5d8171ebfd3e83b8b1703c4",
+      "path": "$.collision_default.process",
+      "returncode": 0,
+      "seconds": 14.344000000000051,
+      "timeout_seconds": 90
+    },
+    {
+      "expected_negative_control": false,
+      "joined": true,
+      "log": "review/execution/fresh-zip-compatibility-workbench.log",
+      "log_sha256": "993f39ef3fe8096d8a900919a998cbeb208a028a6b6dc328c082d8cf679ce34f",
+      "path": "$.compatibility_workbench",
+      "returncode": 0,
+      "seconds": 15.327999999999975,
+      "timeout_seconds": 600
+    },
+    {
+      "expected_negative_control": false,
+      "joined": true,
+      "log": "review/execution/fresh-zip-compatibility-workbench-graphical.log",
+      "log_sha256": "9dd693a249ed8633f064fc64451f4e5167e965dcbd2cf49a50198f738bdc2786",
+      "path": "$.compatibility_workbench_graphical.process",
+      "returncode": 0,
+      "seconds": 22.297000000000025,
+      "timeout_seconds": 90
+    },
+    {
+      "expected_negative_control": false,
+      "joined": true,
+      "log": "review/execution/fresh-zip-cumulative-default.log",
+      "log_sha256": "f8cf70d4555b69d8f56ad532be35c2a60cec46fe0429cb20a012ab64d47b63fc",
+      "path": "$.cumulative_default.process",
+      "returncode": 0,
+      "seconds": 22.532000000000153,
+      "timeout_seconds": 90
+    },
+    {
+      "expected_negative_control": false,
+      "joined": true,
+      "log": "review/execution/fresh-zip-collision-graphical.log",
+      "log_sha256": "ad0bae4ec99c6b42db2a10656e9fd18c08bdd93bb222c922f2b4137cea9a1f9f",
+      "path": "$.fresh-zip-collision-graphical.process",
+      "returncode": 0,
+      "seconds": 15.108999999999924,
+      "timeout_seconds": 180
+    },
+    {
+      "expected_negative_control": false,
+      "joined": true,
+      "log": "review/execution/fresh-zip-collision-headless.log",
+      "log_sha256": "fe548b7f0ba6b77f97d3e260146d87202355a78eda11920ee7e108f1f7db8181",
+      "path": "$.fresh-zip-collision-headless.process",
+      "returncode": 0,
+      "seconds": 14.141000000000076,
+      "timeout_seconds": 180
+    },
+    {
+      "expected_negative_control": false,
+      "joined": true,
+      "log": "review/execution/fresh-zip-cumulative-graphical.log",
+      "log_sha256": "44ad2c139f6c22a527b9e38f67ca1d88bfc1132898fa2c876a14ec93a25517b0",
+      "path": "$.fresh-zip-cumulative-graphical.process",
+      "returncode": 0,
+      "seconds": 146.85899999999992,
+      "timeout_seconds": 600
+    },
+    {
+      "expected_negative_control": false,
+      "joined": true,
+      "log": "review/execution/fresh-zip-cumulative-headless.log",
+      "log_sha256": "53235a345370354707b44e5ee58f68ecb329b7672ac69cc03ad5d937b7f7d023",
+      "path": "$.fresh-zip-cumulative-headless.process",
+      "returncode": 0,
+      "seconds": 16.547000000000025,
+      "timeout_seconds": 600
+    },
+    {
+      "expected_negative_control": false,
+      "joined": true,
+      "log": "review/execution/fresh-zip-mechanical-consumers.log",
+      "log_sha256": "364c45bfa09858cb0089db0835c8f13d13e52b4305a5770041cc55d479de7661",
+      "path": "$.fresh-zip-mechanical-consumers.process",
+      "returncode": 0,
+      "seconds": 16.688000000000102,
+      "timeout_seconds": 600
+    },
+    {
+      "expected_negative_control": false,
+      "joined": true,
+      "log": "review/execution/fresh-zip-mechanical-consumers-import.log",
+      "log_sha256": "8785280dcc64da9bfe6cebc427ba5957ed7a143fb9947d4faa54f4825eec8c38",
+      "path": "$.fresh-zip-mechanical-consumers_import",
+      "returncode": 0,
+      "seconds": 11.860000000000127,
+      "timeout_seconds": 600
+    },
+    {
+      "expected_negative_control": false,
+      "joined": true,
+      "log": "review/execution/fresh-zip-objectshard.log",
+      "log_sha256": "a5881efd4934c3cc3a36f2ce9ba34b2032127d3a54417c0e23f7d10ecbe0d766",
+      "path": "$.fresh-zip-objectshard.process",
+      "returncode": 0,
+      "seconds": 7.25,
+      "timeout_seconds": 600
+    },
+    {
+      "expected_negative_control": false,
+      "joined": true,
+      "log": "review/execution/fresh-zip-objectshard-import.log",
+      "log_sha256": "8785280dcc64da9bfe6cebc427ba5957ed7a143fb9947d4faa54f4825eec8c38",
+      "path": "$.fresh-zip-objectshard_import",
+      "returncode": 0,
+      "seconds": 11.766000000000076,
+      "timeout_seconds": 600
+    },
+    {
+      "expected_negative_control": false,
+      "joined": true,
+      "log": "review/execution/fresh-zip-ordinary-workbench.log",
+      "log_sha256": "3dab1d390176053ac972224ce96b5332aef2b95c5d5baa83657428e2f42b4f77",
+      "path": "$.ordinary_workbench",
+      "returncode": 0,
+      "seconds": 21.717999999999847,
+      "timeout_seconds": 600
+    },
+    {
+      "expected_negative_control": false,
+      "joined": true,
+      "log": "review/execution/fresh-zip-ordinary-workbench-graphical.log",
+      "log_sha256": "4b779e873c8e99ec52e3fa8fe3040466e932147d7ada8dd4b6f4a0de9e225375",
+      "path": "$.ordinary_workbench_graphical.process",
+      "returncode": 0,
+      "seconds": 69.5630000000001,
+      "timeout_seconds": 90
+    },
+    {
+      "expected_negative_control": false,
+      "joined": true,
+      "log": "review/execution/fresh-zip-launch.log",
+      "log_sha256": "94d7869b10ff5830952112d5fdbcde6a9dd0f5b8ead323a4d73c26bdeb322164",
+      "path": "$.retained_review.cases[0].process",
+      "returncode": 0,
+      "seconds": 27.40599999999995,
+      "timeout_seconds": 240
+    },
+    {
+      "expected_negative_control": true,
+      "joined": true,
+      "log": "review/execution/missing-manifest.log",
+      "log_sha256": "8c54ba1b15c7589d2f8fbd314643f55d1b758fe5590e83730b05f69170349893",
+      "path": "$.retained_review.cases[1].process",
+      "returncode": 2,
+      "seconds": 0.31199999999989814,
+      "timeout_seconds": 30
+    },
+    {
+      "expected_negative_control": true,
+      "joined": true,
+      "log": "review/execution/malformed-manifest.log",
+      "log_sha256": "c561e6ecbf79c672652183e174140c2244adfa1e7d3456b6abb4958234e8f15e",
+      "path": "$.retained_review.cases[2].process",
+      "returncode": 2,
+      "seconds": 0.4839999999999236,
+      "timeout_seconds": 30
+    },
+    {
+      "expected_negative_control": true,
+      "joined": true,
+      "log": "review/execution/changed-manifest.log",
+      "log_sha256": "74432cd9d276e359ff4c294ee7e2fe4b430ea2b76e21aac2408b97694f00434d",
+      "path": "$.retained_review.cases[3].process",
+      "returncode": 2,
+      "seconds": 0.28099999999994907,
+      "timeout_seconds": 30
+    },
+    {
+      "expected_negative_control": true,
+      "joined": true,
+      "log": "review/execution/missing-manifest-digest.log",
+      "log_sha256": "69474609b12fdd3a9422e82949824f887f1574732814ca2b2d58bec5ce48edcc",
+      "path": "$.retained_review.cases[4].process",
+      "returncode": 2,
+      "seconds": 0.2820000000001528,
+      "timeout_seconds": 30
+    },
+    {
+      "expected_negative_control": true,
+      "joined": true,
+      "log": "review/execution/malformed-manifest-digest.log",
+      "log_sha256": "85aa34e98d0dc009c56c3ff9440ed86129e0b2d10f2d973360c3418890d153f8",
+      "path": "$.retained_review.cases[5].process",
+      "returncode": 2,
+      "seconds": 0.2660000000000764,
+      "timeout_seconds": 30
+    },
+    {
+      "expected_negative_control": true,
+      "joined": true,
+      "log": "review/execution/incomplete-inventory.log",
+      "log_sha256": "f136ec87753a14695f398c5ef1d60470004efd49e45d593ce4ff6847c5bf9152",
+      "path": "$.retained_review.cases[6].process",
+      "returncode": 2,
+      "seconds": 0.46900000000005093,
+      "timeout_seconds": 30
+    },
+    {
+      "expected_negative_control": true,
+      "joined": true,
+      "log": "review/execution/malformed-file-digest.log",
+      "log_sha256": "c0d243a028a544c74bf1e8c3887d6e61a76fe919562aabb4b4453b71271402c1",
+      "path": "$.retained_review.cases[7].process",
+      "returncode": 2,
+      "seconds": 1.1869999999998981,
+      "timeout_seconds": 30
+    },
+    {
+      "expected_negative_control": true,
+      "joined": true,
+      "log": "review/execution/missing-payload.log",
+      "log_sha256": "015a558055aaec782dce550cd5a17108c2f8b5dda8234bec90db8b0b03dc5a5c",
+      "path": "$.retained_review.cases[8].process",
+      "returncode": 2,
+      "seconds": 1.1720000000000255,
+      "timeout_seconds": 30
+    },
+    {
+      "expected_negative_control": true,
+      "joined": true,
+      "log": "review/execution/corrupt-payload.log",
+      "log_sha256": "bdafef7b2900c622740003289b602c1d31d9ddd5756a532ea5af811504917389",
+      "path": "$.retained_review.cases[9].process",
+      "returncode": 2,
+      "seconds": 1.2029999999999745,
+      "timeout_seconds": 30
+    },
+    {
+      "expected_negative_control": true,
+      "joined": true,
+      "log": "review/execution/engine-exit-23.log",
+      "log_sha256": "1f426cf9fbdb49cb0e9263d0ac4bd6c9062f5a150e80cc2ef872e47bc08cc65c",
+      "path": "$.retained_review.cases[10].process",
+      "returncode": 23,
+      "seconds": 13.811999999999898,
+      "timeout_seconds": 240
+    },
+    {
+      "expected_negative_control": false,
+      "joined": true,
+      "log": "review/execution/fresh-zip-default-owner.log",
+      "log_sha256": "97cc39ecfbc1f94dea20391a0ab0e984a344a045cc90b1a925f6f68aecdc54e2",
+      "path": "$.retained_review.default_owner.process",
+      "returncode": 0,
+      "seconds": 15.25,
+      "timeout_seconds": 90
+    },
+    {
+      "expected_negative_control": false,
+      "joined": true,
+      "log": "review/execution/fresh-zip-graphical-launch.log",
+      "log_sha256": "190b766dc5381ff21f9d36aae820cb02784ab0ab71a2a5247b86197412e02d57",
+      "path": "$.retained_review.graphical.process",
+      "returncode": 0,
+      "seconds": 22.516000000000076,
+      "timeout_seconds": 120
+    }
+  ],
+  "qualification_run": 47335119954,
+  "raw_process_receipts_exact": true,
+  "reviewer_and_six_support_module_sha256_exact": true,
+  "schema": "cybersand.cumulative-admission.independent-original-delivery-readback.v1",
+  "scope": "Original complete reviewer replay of exact same immutable T2 Windows ZIP; physical owner acceptance and separate cold/startup/performance/full-suite holds are not waived.",
+  "sealed_payload_files": 2806,
+  "sealed_payload_hashes_exact": true,
+  "source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+  "stored_capture_hashes_and_png_structure_exact": true,
+  "strict_utf8_terminal_reports": [
+    {
+      "marker": "RAPIER_COLLISION_BENCH_READY",
+      "process": "$.collision_default.process"
+    },
+    {
+      "marker": "RAPIER_PRODUCTION_WORKBENCH_TEST",
+      "process": "$.compatibility_workbench"
+    },
+    {
+      "marker": "WORKBENCH_LAUNCH_READY",
+      "process": "$.compatibility_workbench_graphical.process"
+    },
+    {
+      "marker": "WORKBENCH_LAUNCH_READY",
+      "process": "$.cumulative_default.process"
+    },
+    {
+      "marker": "RAPIER_PRODUCTION_WORKBENCH_TEST",
+      "process": "$.ordinary_workbench"
+    },
+    {
+      "marker": "WORKBENCH_LAUNCH_READY",
+      "process": "$.ordinary_workbench_graphical.process"
+    },
+    {
+      "marker": "RAPIER_SYNTHESIS_WORKSHOP_SMOKE",
+      "process": "$.retained_review.cases[0].process"
+    },
+    {
+      "marker": "RAPIER_SYNTHESIS_WORKSHOP_READY",
+      "process": "$.retained_review.default_owner.process"
+    },
+    {
+      "marker": "RAPIER_SYNTHESIS_WORKSHOP_SMOKE",
+      "process": "$.retained_review.graphical.process"
+    },
+    {
+      "marker": "RAPIER_COLLISION_BENCH",
+      "process": "fresh-zip-collision-graphical"
+    },
+    {
+      "marker": "RAPIER_COLLISION_BENCH",
+      "process": "fresh-zip-collision-headless"
+    },
+    {
+      "marker": "CUMULATIVE_MECHANICAL_WORKBENCH",
+      "process": "fresh-zip-cumulative-graphical"
+    },
+    {
+      "marker": "CUMULATIVE_MECHANICAL_WORKBENCH",
+      "process": "fresh-zip-cumulative-headless"
+    },
+    {
+      "marker": "MECHANICAL_CONSUMER_WORKSHOP_SMOKE",
+      "process": "fresh-zip-mechanical-consumers"
+    },
+    {
+      "marker": "OBJECT_SHARD_WORKSHOP_SMOKE",
+      "process": "fresh-zip-objectshard"
+    }
+  ],
+  "tree": "b1460de6784da98757ac67146b5b12cd247cc1bf"
+}

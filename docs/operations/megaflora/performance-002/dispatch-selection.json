@@ -1,0 +1,273 @@
+{
+  "schema": "cybersand.material-convergence.dispatch-selection.v1",
+  "created_utc": "2026-12-03T00:32:15.787315+00:00",
+  "disposition": "SELECTED_FOR_FRESH_HOSTED_QUALIFICATION_ONLY",
+  "production_admitted": false,
+  "physical_owner_acceptance": false,
+  "candidate": {
+    "local_commit": "48c9d6d46517b5f63ea90ade61a5141baabcca0c",
+    "public_identical_tree_commit": "e8d49d56440cbfc90f92df480559a403ac2ebcfd",
+    "tree": "67134f8e1539df3c9cb709b2a62a062738252f25",
+    "native_inputs_sha256": "4a29eeedd4c8d3cb5bc0295d5e930d333d6425eac4ef4e803cac48cafad8719c",
+    "all98_native_inputs_equal_committed_source": true,
+    "normal_ordinary_probe_sha256": "189db3bd878ba5885e308a3d95d211cec717cc36af9300bf79de77ec34cc04ee",
+    "normal_botanical_probe_sha256": "2ac05aec76b7ad69b911d869ea7186b2856711b4d72aa4421301abd549a18da0",
+    "triple_oracle_probe_sha256": "b5ebfb80c2ccedd998bb585eb72c93eee005137bebfcb089bc447e6a0937b959",
+    "changes": "Shared immutable256-byte projection of authoritative material kernel mappings in update_cell. Original control flow, native kernel bodies, write/wake order, catalogue and cell state unchanged."
+  },
+  "predecessor": {
+    "public_commit": "d504f3811456e3748bf76a4e4f85edca7b32de17",
+    "local_commit": "5eb18cb3c217a26fe336eb7ccbedc5b1422faa50",
+    "native_inputs_sha256": "56ac634cc0a128fe46f0120df025edd55c8645f0128d34d0c9da9e1b0140b183",
+    "retained_registered_amd_failure_percent": 94.79062650028659,
+    "minimum_retention_percent": 95,
+    "failure_not_erased": true
+  },
+  "generated_code_observation": {
+    "compiler": "GCC14.2 normal O2",
+    "update_cell_bytes": {
+      "selected_predecessor": 936,
+      "projection": 918,
+      "rejected_return": 976,
+      "unselected_inline": 950
+    },
+    "stack_bytes": {
+      "selected_predecessor": 168,
+      "projection": 168,
+      "rejected_return": 200,
+      "unselected_inline": 168
+    },
+    "projection_readonly_symbol_bytes": 256,
+    "per_cell_or_world_storage_added": 0,
+    "performance_cause_proven": false
+  },
+  "exact_native_matrix": {
+    "source_comparisons": 40,
+    "worker_comparisons": 60,
+    "passed": true,
+    "ticks_each": 1024,
+    "configured_workers": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "six_dedicated_processor_claim": false,
+    "all_three_verification_flags": true,
+    "literal_control": "867b31fcb3bee9a7b092e74641e30053fe1bb27a"
+  },
+  "ordinary_initial52process_diagnostic": [
+    {
+      "scene": "active_liquids",
+      "side": 1024,
+      "configured_workers": 4,
+      "projection_over_selected_throughput": 1.0431353069617608,
+      "projection_over_legacy_throughput": 0.9982457315375716,
+      "projection_over_selected_p99": 0.9455446901691823,
+      "projection_over_legacy_p99": 0.9991039012887778,
+      "all_roles_exact_tuples": true,
+      "all_alternative_median_ratios": {
+        "control": 1.0449684621791941,
+        "inline": 0.9907234913251661,
+        "projection": 1.0431353069617608,
+        "selected": 1.0
+      }
+    },
+    {
+      "scene": "active_liquids",
+      "side": 512,
+      "configured_workers": 1,
+      "projection_over_selected_throughput": 0.9939143157178436,
+      "projection_over_legacy_throughput": 0.9806048511442057,
+      "projection_over_selected_p99": 1.1782100037942815,
+      "projection_over_legacy_p99": 1.2398045670043771,
+      "all_roles_exact_tuples": true,
+      "all_alternative_median_ratios": {
+        "control": 1.0135727092907076,
+        "inline": 0.9853229306962161,
+        "projection": 0.9939143157178436,
+        "selected": 1.0
+      }
+    },
+    {
+      "scene": "active_liquids",
+      "side": 2048,
+      "configured_workers": 1,
+      "projection_over_selected_throughput": 0.9805324828604943,
+      "projection_over_legacy_throughput": 0.9883415571287518,
+      "projection_over_selected_p99": 1.1807817767943394,
+      "projection_over_legacy_p99": 1.0865300011246002,
+      "all_roles_exact_tuples": true,
+      "all_alternative_median_ratios": {
+        "control": 0.9920988101613942,
+        "inline": 0.9652514373755979,
+        "projection": 0.9805324828604943,
+        "selected": 1.0
+      }
+    },
+    {
+      "scene": "heavy_growth",
+      "side": 512,
+      "configured_workers": 1,
+      "projection_over_selected_throughput": 1.0307355039429322,
+      "projection_over_legacy_throughput": null,
+      "projection_over_selected_p99": 1.0157096003055253,
+      "projection_over_legacy_p99": null,
+      "all_roles_exact_tuples": true,
+      "all_alternative_median_ratios": {
+        "inline": 1.0157668485029876,
+        "projection": 1.0307355039429322,
+        "selected": 1.0
+      }
+    },
+    {
+      "scene": "mature_ecology",
+      "side": 512,
+      "configured_workers": 1,
+      "projection_over_selected_throughput": 1.0519202530355996,
+      "projection_over_legacy_throughput": null,
+      "projection_over_selected_p99": 0.7631575402817333,
+      "projection_over_legacy_p99": null,
+      "all_roles_exact_tuples": true,
+      "all_alternative_median_ratios": {
+        "inline": 1.012164457604529,
+        "projection": 1.0519202530355996,
+        "selected": 1.0
+      }
+    }
+  ],
+  "ordinary_512w1_quiet_followup": {
+    "fresh_processes": 12,
+    "projection_over_selected": 1.0336085583228374,
+    "projection_over_legacy": 1.0130384806663022,
+    "p99_projection_over_legacy": 0.8417559956410989
+  },
+  "ordinary_512w1_all24processes": {
+    "projection_over_selected": 0.999914597778482,
+    "projection_over_legacy": 0.9836612161337707,
+    "p99_projection_over_legacy": 1.1072573771891092
+  },
+  "botanical_original_forest512": {
+    "ticks_each": 32768,
+    "native_budget_seconds": 600,
+    "configured_workers": 1,
+    "original_first_ABBA_ratios": {
+      "active": 0.9485893154249576,
+      "all": 0.9485991343369274,
+      "rest": 1.0177650368716962,
+      "rest_epoch_wraps": 0.9792691821412274,
+      "rest_nonwrap": 1.0180399807273859
+    },
+    "quiet_followup_ABBA_ratios": {
+      "active": 1.026552488540479,
+      "all": 1.0265597844037115,
+      "rest": 1.0687178845387066,
+      "rest_epoch_wraps": 1.0130506581412313,
+      "rest_nonwrap": 1.0690895046131221
+    },
+    "all8_windows_ratios": {
+      "all": 1.0093760033977448,
+      "active": 1.0093607489354974,
+      "rest": 1.0361275471490214,
+      "rest_epoch_wraps": 0.9945025267947226,
+      "rest_nonwrap": 1.0364041105653055
+    },
+    "all_windows_complete": true,
+    "exact_semantic_observations_preserved": true,
+    "no_block_excluded": true
+  },
+  "unselected_alternatives": [
+    {
+      "source": "8fc1ba77057bebe33f6e09560bb1f9e78e7be4b8",
+      "public_source": "cdc2ebc2642533606d09a44fc8c910e5ee871caf",
+      "reason": "Explicit ordinary return passed exact tests but materially lost ordinary liquid throughput."
+    },
+    {
+      "source": "5248e2939ffd195850153deba40d574522c881fa",
+      "reason": "One-expression inline descriptor authority preserves semantics but underperformed compact projection in this diagnostic, including94.808937% legacy retention for1024/w4."
+    }
+  ],
+  "remaining_review": [
+    "Fresh complete source-bound hosted ordinary-material95percent campaign is required.",
+    "Local512/w1 pooled p99 ratio1.107257 remains above1.10 tail-review threshold; earlier1.239805 ratio is retained.",
+    "Initial botanical active block0.948589 remains adverse even though all-eight-window aggregate1.009361 preserves median throughput.",
+    "No AMD, Intel-to-AMD portability, actual Windows application, package or physical-owner result is inferred from localGCC14 experiments.",
+    "Both killed compilation attempts remain failed/incomplete; successful serial retries have fresh process receipts."
+  ],
+  "source_bound_evidence": [
+    {
+      "retained_path": "performance-kernel-projection/committed-source-equivalence.json",
+      "sha256": "a2b6a2d66b192a5ec3133bf143d68d8b16754be70d40120ca57c7fa6d0138db1"
+    },
+    {
+      "retained_path": "performance-kernel-projection/assembly-observation.json",
+      "sha256": "0748b85258b22dc52f682c7d3b3b65b319537a9d4baa2066ad56f7f9a02ca22e"
+    },
+    {
+      "retained_path": "performance-kernel-projection/build/candidate/build.json",
+      "sha256": "d3625914d3b4ca7fd7673670e4ceaba3d0c65a3212d1fcf4cc30f9bf39a0e9b2"
+    },
+    {
+      "retained_path": "performance-kernel-projection/build/candidate-retry1/build.json",
+      "sha256": "cb37ae7a401a7f2e1c9aa45d887be067a0568ab34156e5d4d813ff1e69a3ab96"
+    },
+    {
+      "retained_path": "performance-kernel-projection-oracle/build/candidate/build.json",
+      "sha256": "9ee1ade9c8b9085701a84eda3f72725b33bc472107ede09cd6c6bb68b6a2cb61"
+    },
+    {
+      "retained_path": "performance-kernel-projection-oracle-restart/report.json",
+      "sha256": "64cd9be3230bc554ad0578a99fbb782acfa7b93dc0d29e89d5569f31fd106e94"
+    },
+    {
+      "retained_path": "performance-dispatch-alternatives/report.json",
+      "sha256": "858544c20e57e10a1a7f83df198ee1fb2a10430a15e17a7599055b66054a5909"
+    },
+    {
+      "retained_path": "performance-dispatch-alternatives/independent-audit.json",
+      "sha256": "1faf35c50c8fddfa577d638d22d4a326435f948fa36b93f96ebed73b889326ec"
+    },
+    {
+      "retained_path": "performance-kernel-projection-quiet-followup/report.json",
+      "sha256": "e0131f596865d3f84740c9c65bbde36a0f1a749e679f3768a70e3409e3026887"
+    },
+    {
+      "retained_path": "performance-kernel-projection-quiet-followup/combined-liquid-observations.json",
+      "sha256": "48e191ac4d6d64990a7c7615cdd800fc6244638542feb57cf0de4f352bde1703"
+    },
+    {
+      "retained_path": "performance-kernel-projection-forest512-abba/report.json",
+      "sha256": "7b344b07c1687b8674f5c1c14b38d80ad46bc8c070909f0af0b63129c13b5255"
+    },
+    {
+      "retained_path": "performance-kernel-projection-forest512-abba/independent-work-ledger-audit.json",
+      "sha256": "6c6b99b234f0bce554189fd2ddb97281d5d30d0c80d26b8c97b7c974a6f6464e"
+    },
+    {
+      "retained_path": "performance-kernel-projection-forest512-abba-followup/report.json",
+      "sha256": "f14587be3a4244037b33053bd7467e138ef483b97005029a2a7534a4cc54ceaf"
+    },
+    {
+      "retained_path": "performance-kernel-projection-forest512-abba-followup/independent-work-ledger-audit.json",
+      "sha256": "f321b137ca0f7ee4cb1e068ea49c66fd36ac3961953b71c2f044077a708d7dfb"
+    },
+    {
+      "retained_path": "performance-kernel-projection-forest512-combined/report.json",
+      "sha256": "aef9c5cc431d64b43741bf50240bc2f8f96ca0ea8f66ff7a9a3585ba6d50484f"
+    },
+    {
+      "retained_path": "material-projection-independent/report.json",
+      "sha256": "a7a27310b38957657fcb44ee30a84a4a9fe2826bea6f139b5323d9659a8f9651"
+    },
+    {
+      "retained_path": "material-projection-independent/source-guards.json",
+      "sha256": "5cf81e25392f5b8b1056fb483557ff74ad6d791bbe688a1e684dbba0b999c6f3"
+    }
+  ]
+}

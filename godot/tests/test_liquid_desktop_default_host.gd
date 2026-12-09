@@ -13,9 +13,11 @@ const HeldOwner = preload("res://tests/fixtures/lcb/desktop_default_held_owner.g
 
 const TerrainRefusal = preload("res://tests/fixtures/lcb/desktop_default_terrain_refusal.gd")
 
-const EquipmentRefusal = preload("res://tests/fixtures/lcb/desktop_default_equipment_refusal.gd")
-
+# The worker preloads UsableSession. Load that branch before its separate test
+# subclass; the reverse order reproduced post-footer crashes on Godot 4.7.
 const PlayObserver = preload("res://tests/fixtures/lcb/desktop_default_play_observer.gd")
+
+const EquipmentRefusal = preload("res://tests/fixtures/lcb/desktop_default_equipment_refusal.gd")
 
 const FinalCommitBarrier = preload("res://tests/fixtures/lcb/desktop_default_commit_barrier.gd")
 

@@ -744,6 +744,17 @@ normalization receipt digest. An alternative before mass such as 128 versus
 129 cannot borrow the same after-255 World to assert a different installed
 normalization history.
 
+**MAINLINE-CONVERGENCE-002 capture candidate:** the fresh builder uses its
+immutable canonical tuple count only for the existing payload hash header. It
+scans every actual stored domain cell once, independently verifies the actual
+canonical count, and retains the full actual digest comparison. Generic live
+capture keeps its independent two-pass count/stream path. The scalar prepared
+installation and native World writer remain the existing implementation. No
+receipt, persistence schema, retained fingerprint or final admission guard is
+removed. The [admission audit](../audits/mainline-convergence-002/admission.md)
+separates selected capture work from the isolated bulk experiments and records
+actual qualification and measurement scope.
+
 Water `cellular_yield_v1/reference` is admitted in this native branch, with its
 own optional Water material block v2 (`viscosity_index` 0–255, default 0).
 Its ingress requires `maximum()` per Water cell. A fractional public bool
@@ -942,6 +953,16 @@ Run `python tools/lcb/water_normalization_contract.py --check` and
 accepts `--native-dir` to compare all complete native fixture bytes. These local
 proofs did not substitute for the final exact-head matrix linked above. Future
 source changes again require fresh source-matched publication and applicable gates.
+
+**MATERIAL-RENAISSANCE-001 successor:** the dated receipt JSON/include and Windows
+facts above are now explicit immutable historical evidence. The same
+`liquid_run_receipt_contract.py --check` command checks that archive and the
+separate current-source successor; `--scope historical` and `--scope current`
+produce separate checks. `--native-dir` selects the current oracle by default.
+The successor has fifteen liquid assignments while retaining the 81-entry
+transport schema. Its four freshly measured physical facts have Linux/GCC
+provenance. See the [receipt successor qualification](../operations/material-renaissance/receipt-successor.md)
+for exact tuple controls, complete-byte checks and the retained historical hashes.
 
 ## Imported CYSD payload preparation
 

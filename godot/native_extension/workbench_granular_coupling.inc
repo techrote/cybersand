@@ -14,6 +14,7 @@ bool add_checked(std::int64_t& total, std::int64_t value) {
 bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const Workbench& retained,
         const PackedFloat64Array& states, const PackedFloat64Array& geometry, const Array& owners,
         std::int64_t session, std::int64_t epoch) {
+    next.clear_active();
     constexpr std::int64_t exact_integer_limit = 9'007'199'254'740'991LL;
     const auto proxy_count = states.size() / 17;
     if (session < 1 || session > exact_integer_limit || epoch < 1 || epoch > exact_integer_limit ||
@@ -21,6 +22,9 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
         geometry.size() != 4 * proxy_count || owners.size() > static_cast<int>(kWorkbenchBodies)) return false;
     const auto& old = retained.sample;
     if (old.session && (session != old.session || epoch != old.epoch)) return false;
+    // All validated proxy writes are in1..proxy_count. Record that range before
+    // any mutation so a late refusal cannot poison the next preparation.
+    next.proxy_high_water = static_cast<std::size_t>(proxy_count);
     next.session = session;
     next.epoch = epoch;
     const auto integer = [](const Dictionary& row, const char* key) -> std::int64_t {
@@ -38,22 +42,31 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
         const auto id = integer(row,"id"), first = integer(row,"first_proxy"), count = integer(row,"count");
         const auto instance = integer(row,"instance_id"), generation = integer(row,"generation");
         const double budget = number(row,"budget"), gravity = number(row,"gravity");
+        // Legacy samples describe bodies whose origin is their COM. New
+        // authored COM samples retain the body-local offset explicitly so
+        // preparation and publication can check the actual rigid origin.
+        const Variant local_com_value = row.get("local_com", Vector2());
+        if (local_com_value.get_type() != Variant::VECTOR2) return false;
+        const Vector2 local_com = local_com_value;
         if (id < 1 || id > static_cast<int>(kWorkbenchBodies) || next.owners[id].instance ||
             instance < 1 || generation < 1 || first < 1 || count < 1 || count > 8 ||
             first > proxy_count - count + 1 || !std::isfinite(budget) || budget < 5 || budget > 80 ||
             (retained.response == "RFT" && budget != 20) || !std::isfinite(gravity) || gravity < 0 ||
-            row.get("external_drive",Variant()).get_type() != Variant::BOOL) return false;
-        for (const auto& owner : next.owners) if (owner.instance == instance) return false;
-        next.owners[id] = {instance,generation,static_cast<int>(first),static_cast<int>(count),budget,gravity,row["external_drive"]};
+            row.get("external_drive",Variant()).get_type() != Variant::BOOL ||
+            !local_com.is_finite() || std::abs(local_com.x) > 128 || std::abs(local_com.y) > 128) return false;
+        for (std::size_t seen = 1; seen <= next.owner_high_water; ++seen)
+            if (next.owners[seen].instance == instance) return false;
+        next.owner_high_water = std::max(next.owner_high_water, static_cast<std::size_t>(id));
+        next.owners[id] = {instance,generation,static_cast<int>(first),static_cast<int>(count),budget,gravity,row["external_drive"],local_com};
         const auto& previous = old.owners[id];
         if (old.session && (previous.instance != instance || previous.generation != generation ||
-            previous.first != first || previous.count != count || previous.budget != budget)) return false;
+            previous.first != first || previous.count != count || previous.budget != budget || previous.local_com != local_com)) return false;
         for (auto proxy = first; proxy < first + count; ++proxy) {
             if (next.owner_of[proxy]) return false;
             next.owner_of[proxy] = static_cast<std::uint16_t>(id);
         }
     }
-    for (std::size_t id = 1; id < old.owners.size(); ++id)
+    for (std::size_t id = 1; id <= old.owner_high_water; ++id)
         if (old.session && old.owners[id].instance != next.owners[id].instance) return false;
     for (std::int64_t offset = 0; offset < states.size(); offset += 17) {
         const auto* v = states.ptr() + offset;
@@ -88,10 +101,11 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
             if (advance == 0 || advance >= 500'000) return false;
         }
     }
-    for (const auto& owner : next.owners) {
+    for (std::size_t id = 1; id <= next.owner_high_water; ++id) {
+        const auto& owner = next.owners[id];
         if (!owner.instance) continue;
         const auto& first = next.proxies[owner.first];
-        double area=0, mx=0, my=0, min_x=128, min_y=128, max_x=-128, max_y=-128;
+        double min_x=128, min_y=128, max_x=-128, max_y=-128;
         constexpr double tolerance = 4. * std::numeric_limits<real_t>::epsilon() * 128.;
         for (int i=owner.first; i<owner.first+owner.count; ++i) {
             const auto& b=next.proxies[i]; const auto& r=next.geometry[i];
@@ -99,8 +113,6 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
                 b.angular_velocity != first.angular_velocity || b.mass != first.mass ||
                 b.inertia != first.inertia || b.sample_serial != first.sample_serial ||
                 b.com != first.com || b.friction != first.friction || b.dt != first.dt) return false;
-            const auto a=r[2]*r[3];
-            area+=a; mx+=a*r[0]; my+=a*r[1];
             min_x=std::min(min_x,r[0]-r[2]*.5); max_x=std::max(max_x,r[0]+r[2]*.5);
             min_y=std::min(min_y,r[1]-r[3]*.5); max_y=std::max(max_y,r[1]+r[3]*.5);
             for (int j=owner.first; j<i; ++j) {
@@ -109,8 +121,13 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
                     std::abs(q[1]-r[1])+tolerance < .5*(q[3]+r[3])) return false;
             }
         }
-        if (max_x-min_x>128+tolerance || max_y-min_y>128+tolerance ||
-            (owner.count>1 && (std::abs(mx/area)>tolerance || std::abs(my/area)>tolerance))) return false;
+        // These are occupancy rectangles relative to an authored mechanical
+        // COM, not a uniform-density mass decomposition. The physical owner
+        // supplies mass/inertia independently. Requiring their area centroid
+        // to equal that COM incorrectly rejects valid custom mass properties.
+        // Per-proxy point/COM agreement, common kinematics, finite bounds,
+        // non-overlap and immutable admitted geometry still hold above.
+        if (max_x-min_x>128+tolerance || max_y-min_y>128+tolerance) return false;
     }
     return true;
 }
@@ -118,17 +135,21 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
 bool CyberNativeCellWorld::prepare_workbench_coupling(const PackedFloat64Array& states,
         const PackedFloat64Array& geometry, const Array& owners, std::int64_t session,
         std::int64_t epoch, bool resolve_overlaps) {
+    if (mechanical_mutation_fenced()) return false;
     if (!world_ || world_->has_failed() || !workbench_) return false;
     try {
         workbench_->valid = false;
         auto& next = workbench_->pending;
-        next.proxies.fill({}); next.geometry.fill({});
-        next.owners.fill({}); next.owner_of.fill(0);
-        next.session = next.epoch = 0;
         if (!parse_workbench_sample(next,*workbench_,states,geometry,owners,session,epoch)) return false;
-        workbench_->sample = next;
-        current_bodies_ = next.proxies;
-        for (auto& bins : workbench_->bins) bins.fill({});
+        if (shard_owner()) for (std::size_t id = 1; id <= next.proxy_high_water; ++id)
+            if (next.proxies[id].valid && next.proxies[id].id >= cybersand::object_shard::Coordinator::kFirstMutableBodyId)
+                return false; // Mutable and immutable occupancy use disjoint identity ranges.
+        const auto bin_high_water = std::max(workbench_->sample.proxy_high_water, next.proxy_high_water);
+        workbench_->sample.assign_active(next);
+        // Validated proxy IDs occupy 1..states.size()/17; retain exact sparse
+        // semantics in the common storage helper and clear departed old slots.
+        replace_body_states(next.proxies, static_cast<std::size_t>(states.size() / 17));
+        for (std::size_t id = 0; id <= bin_high_water; ++id) workbench_->bins[id].fill({});
         prepare_body_coupling(resolve_overlaps);
         if (world_->has_failed()) return false;
         workbench_->prepared_tick = world_->completed_tick_index();
@@ -287,7 +308,11 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
                                obs.impulse.y+(static_cast<double>(world_->transient_contact_impulse_y(proxy))-gy)*gain};
         legacy=legacy+contributing;
         legacy_cost+=length(contributing);
-        if (owner.count>1) legacy_moment+=cybersand::gcr::cross({b.center.x-body.com.x,b.center.y-body.com.y},contributing);
+        // Point-aware displacement/pressure is already measured about this
+        // proxy centre. Rebase once to the coherent body's sampled COM. Other
+        // legacy aggregate contacts still have only the proxy-centre witness.
+        legacy_moment+=obs.impulse_moment+
+            cybersand::gcr::cross({b.center.x-body.com.x,b.center.y-body.com.y},contributing);
         if (!add_checked(gx_sum,gx) || !add_checked(gy_sum,gy) ||
             !add_checked(ax_sum,ax) || !add_checked(ay_sum,ay) ||
             !add_checked(event_moment,world_->transient_granular_moment2(proxy)) ||
@@ -308,7 +333,11 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
     radius+=2.;
     correction=correction*(1./area);
     if (length(correction)>.5) correction=correction*(.5/length(correction));
-    const double legacy_scale=legacy_cost>impulse_cap_ ? impulse_cap_/legacy_cost : 1.;
+    // Bound angular as well as linear delivery, including an opposing-force
+    // couple with little or no resultant force. This retains the existing
+    // linear cap and hull radius while scaling both parts of one wrench.
+    const double legacy_wrench_cost=std::max(legacy_cost,std::abs(legacy_moment)/radius);
+    const double legacy_scale=legacy_wrench_cost>impulse_cap_ ? impulse_cap_/legacy_wrench_cost : 1.;
     const bool selective=workbench_->response=="LA-SELECTIVE";
     const Vec selected{static_cast<double>(selective ? ax_sum : gx_sum),static_cast<double>(selective ? ay_sum : gy_sum)};
     const double moment=(.5*static_cast<double>(selective ? arrival_moment : event_moment)
@@ -341,7 +370,12 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
         Vector2 legacy32=observations_[proxy].impulse+sampled_vec(
             (static_cast<double>(world_->transient_contact_impulse_x(proxy))-gx_sum)*gain,
             (static_cast<double>(world_->transient_contact_impulse_y(proxy))-gy_sum)*gain);
-        if (legacy32.length()>impulse_cap_) legacy32=legacy32.normalized()*impulse_cap_;
+        const double cost32=std::max(static_cast<double>(legacy32.length()),std::abs(legacy_moment)/radius);
+        if (cost32>impulse_cap_) {
+            if (static_cast<double>(legacy32.length())>=std::abs(legacy_moment)/radius)
+                legacy32=legacy32.normalized()*impulse_cap_;
+            else legacy32*=impulse_cap_/cost32;
+        }
         const auto combined=legacy32+sampled_vec(event.x,event.y)+sampled_vec(passive.impulse.x,passive.impulse.y);
         impulse={combined.x,combined.y};
     }
@@ -354,7 +388,7 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
     if (!std::isfinite(impulse.x) || !std::isfinite(impulse.y) || !std::isfinite(torque)) return {};
     Dictionary row;
     row["id"]=static_cast<std::int64_t>(id); row["instance_id"]=owner.instance; row["generation"]=owner.generation;
-    row["sample"]=body.sample_serial; row["com"]=body.com;
+    row["sample"]=body.sample_serial; row["com"]=body.com; row["local_com"]=owner.local_com;
     row["impulse"]=sampled_vec(impulse.x,impulse.y); row["torque"]=torque;
     row["correction"]=sampled_vec(correction.x,correction.y); row["budget"]=owner.budget;
     row["mass"]=body.mass; row["inertia"]=body.inertia; row["gravity"]=owner.gravity;
@@ -377,8 +411,10 @@ Dictionary CyberNativeCellWorld::workbench_coupling_results() const try {
     result["proxy_limit"]=cybersand::World::kMaximumTransientBodies;
     result["body_limit"]=static_cast<std::int64_t>(kWorkbenchBodies);
     std::int64_t active_bodies = 0, active_proxies = 0;
-    for (const auto& owner : workbench_->sample.owners) if (owner.instance) ++active_bodies;
-    for (const auto& proxy : workbench_->sample.proxies) if (proxy.valid) ++active_proxies;
+    for (std::size_t id = 1; id <= workbench_->sample.owner_high_water; ++id)
+        if (workbench_->sample.owners[id].instance) ++active_bodies;
+    for (std::size_t id = 1; id <= workbench_->sample.proxy_high_water; ++id)
+        if (workbench_->sample.proxies[id].valid) ++active_proxies;
     result["active_bodies"]=active_bodies;
     result["active_proxies"]=active_proxies;
     result["response_workspace_bytes"]=static_cast<std::int64_t>(sizeof(Workbench));
@@ -390,7 +426,7 @@ Dictionary CyberNativeCellWorld::workbench_coupling_results() const try {
     result["arrival_storage_bytes"]=static_cast<std::int64_t>(world_->granular_arrival_storage_bytes());
     const bool valid=workbench_->valid && world_->completed_tick_index()-workbench_->prepared_tick<=1;
     result["valid"]=valid; result["sample_tick"]=static_cast<std::int64_t>(workbench_->prepared_tick);
-    if (valid) for (std::size_t id=1; id<workbench_->sample.owners.size(); ++id) {
+    if (valid) for (std::size_t id=1; id<=workbench_->sample.owner_high_water; ++id) {
         if (!workbench_->sample.owners[id].instance) continue;
         auto row=workbench_body_result(id);
         if (row.is_empty()) { result["valid"]=false; rows.clear(); break; }

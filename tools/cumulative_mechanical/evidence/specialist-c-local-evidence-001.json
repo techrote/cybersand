@@ -1,0 +1,1111 @@
+{
+  "schema": "cybersand-specialist-local-evidence-v1",
+  "specialist": "C ordinary Workbench, lifecycle and application convergence",
+  "mission": "CYBERSAND-CUMULATIVE-MECHANICAL-RECONCILIATION-001",
+  "date_utc": "2026-12-04",
+  "assembly_head": "f570dd5483fcf2f71ed1727838a11a5feff1b89c",
+  "scope": "Original local development receipts and selected actual framebuffer artifacts. Assembly identity is not the source of every test. Preserve the per-execution source/runtime identities in the original reports; some early local logs contain no complete source manifest. Hosted final-candidate qualification remains separate.",
+  "archive": "specialist-c-local-evidence-001.tar.gz",
+  "archive_sha256": "5ad2641741fed838f8dbd5189cd22fd1226f514de70088b12894dcba68d99871",
+  "archive_bytes": 3100284,
+  "file_count": 173,
+  "retained_adverse_observations": [
+    {
+      "execution": "cmr-c-scene-lifecycle-001.log",
+      "disposition": "FAIL",
+      "process_exit": 139,
+      "observation": "Actual SceneTree parent-removal error and crash during coherent-owner exit; acknowledgement-sensitive paint control also exposed stale source. Corrected in later receipts, original retained."
+    },
+    {
+      "execution": "cmr-c-scene-lifecycle-002.log",
+      "disposition": "INCONCLUSIVE",
+      "process_exit": 137,
+      "observation": "Killed without terminal test receipt; no inferred passing verdict."
+    },
+    {
+      "execution": "cmr-c-cold-start-001/cold-graphical.log",
+      "disposition": "INCONCLUSIVE",
+      "observation": "Actual first draw returned and Main became ready; process later received signal 9 without terminal gameplay receipt."
+    },
+    {
+      "execution": "cmr-c-cold-start-002",
+      "disposition": "ENVIRONMENT_FAILURE_THEN_PASS",
+      "observation": "Original graphical attempt encountered stale X99 lock. Separate verified-display retry retained independently; no timeout change."
+    },
+    {
+      "execution": "cmr-c-startup-arms-001",
+      "disposition": "INCONCLUSIVE",
+      "observation": "Full presentation diagnostic received signal 9 after a recorded first draw."
+    },
+    {
+      "execution": "cmr-c-startup-arms-002/1-no-effects",
+      "disposition": "INCONCLUSIVE",
+      "process_exit": -9,
+      "observation": "Palette-only diagnostic received signal 9 before first draw; no compiler or graphics verdict."
+    },
+    {
+      "execution": "cmr-c-art-profile-reuse/original-reused.log",
+      "disposition": "FAIL",
+      "process_exit": 1,
+      "observation": "Original single-directory-log-count assertion failed on a reused profile. Corrected fixture preserves old audit files and requires exactly one new session."
+    },
+    {
+      "execution": "cmr-c-biology-review-001.log",
+      "disposition": "FAIL",
+      "process_exit": 1,
+      "observation": "Independent actual-engine replay: 24,901 checks, one strict crown-retirement failure, no script errors. Ten native foliage cells remain beneath sleeping masks; separate finite physical unmasking succeeds. Original failure remains binding."
+    },
+    {
+      "execution": "cmr-c-water-composition-qualified-002",
+      "disposition": "PASS_WITH_ARTIFACT_LIMIT",
+      "process_exit": 0,
+      "observation": "197 original graphical assertions passed; output environment was not set, so this local replay has a terminal/process receipt but no complete per-frame JSON/PNG output."
+    }
+  ],
+  "runtime_context": {
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "selected_rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "pinned625_native_sha256": "38f7c8e639495a0f82f015725339af0c1c7bd71c0cd75b8fa50320bffe65b686",
+    "qualification_limit": "These identify the later pinned local replays, not every earlier development process. No Windows or physical-owner claim follows from Linux receipts."
+  },
+  "files": [
+    {
+      "file": "local/cmr-c-actor-composition-001.json",
+      "original_path": "/tmp/cmr-c-actor-composition-001.json",
+      "bytes": 24298,
+      "sha256": "ed61f157edd3b567032660f6f389e61f91673c83566fe4284374eaeae0dac95a"
+    },
+    {
+      "file": "local/cmr-c-actor-composition-001.log",
+      "original_path": "/tmp/cmr-c-actor-composition-001.log",
+      "bytes": 19697,
+      "sha256": "2cae45fc172215d2c2047006f9a3d1f0d2ca86c96666afd10a4fa471936ba6f0"
+    },
+    {
+      "file": "local/cmr-c-ambient-authoring-001.log",
+      "original_path": "/tmp/cmr-c-ambient-authoring-001.log",
+      "bytes": 306,
+      "sha256": "4c52c4620f54052ddce048f5683c4072e6519766ddbdaa98786765dc42960da2"
+    },
+    {
+      "file": "local/cmr-c-app-001.log",
+      "original_path": "/tmp/cmr-c-app-001.log",
+      "bytes": 1292,
+      "sha256": "3c2cb3ee0740e218c1f805c92c83ed9944b0873c5a5cdb93776c179d1704c5ad"
+    },
+    {
+      "file": "local/cmr-c-app-002.log",
+      "original_path": "/tmp/cmr-c-app-002.log",
+      "bytes": 2230,
+      "sha256": "64a21aedecc652f636ad3cec19978aaa0c5cbfbfc18a38333b5eead95fc52d1c"
+    },
+    {
+      "file": "local/cmr-c-app-003.log",
+      "original_path": "/tmp/cmr-c-app-003.log",
+      "bytes": 933,
+      "sha256": "2ddc71e213a410c38fcb8f18a97abf6a2e5ed0c91da90dba96e00b11273a2dbb"
+    },
+    {
+      "file": "local/cmr-c-app-004.log",
+      "original_path": "/tmp/cmr-c-app-004.log",
+      "bytes": 1268,
+      "sha256": "40b3453e27f784efe12c1039d41a9088facacf24672cc6d02934e1bf42889019"
+    },
+    {
+      "file": "local/cmr-c-app-005.log",
+      "original_path": "/tmp/cmr-c-app-005.log",
+      "bytes": 1398,
+      "sha256": "02a7e2d3a809e459c450be03a86ba74150b1a9ee6b679b36b2a11eff7109438c"
+    },
+    {
+      "file": "local/cmr-c-app-006.log",
+      "original_path": "/tmp/cmr-c-app-006.log",
+      "bytes": 609,
+      "sha256": "6226a48338f7d5ae82823e989bb7560dd2cd33cd4acfe1e2d5341167517b40a8"
+    },
+    {
+      "file": "local/cmr-c-app-007.log",
+      "original_path": "/tmp/cmr-c-app-007.log",
+      "bytes": 609,
+      "sha256": "f1cd3999aa148b2820bc64e31fe8e95097bb2d98915fdc4bf4273e3dd41b0351"
+    },
+    {
+      "file": "local/cmr-c-biology-review-001.log",
+      "original_path": "/tmp/cmr-c-biology-review-001.log",
+      "bytes": 38977,
+      "sha256": "407cfeff4f662b48c95b8115878fa1d41eca84d141b62a5821cdd5ad0cb5f52a"
+    },
+    {
+      "file": "local/cmr-c-biology-review-002.log",
+      "original_path": "/tmp/cmr-c-biology-review-002.log",
+      "bytes": 61,
+      "sha256": "cc951aa06436e8e227035c7f7f424998f80334ff2619ec2349c71b3e5bbb7bae"
+    },
+    {
+      "file": "local/cmr-c-biology-review-inputs.json",
+      "original_path": "/tmp/cmr-c-biology-review-inputs.json",
+      "bytes": 358,
+      "sha256": "aea6630559431ece8e963fa56759877a434a255dd58d97b881e3f8900bf2d239"
+    },
+    {
+      "file": "local/cmr-c-biology-review-summary.json",
+      "original_path": "/tmp/cmr-c-biology-review-summary.json",
+      "bytes": 88487,
+      "sha256": "4ad8aa4f6f8d52f046b4625d4fa4c389d6a35ce674a6324fa2b5ec948f7ef62e"
+    },
+    {
+      "file": "local/cmr-c-callback-exit-001.log",
+      "original_path": "/tmp/cmr-c-callback-exit-001.log",
+      "bytes": 1230,
+      "sha256": "8ce4fb34d8bf51f01489fbd08e9aab49f12b69b77dd762cc4d04c9f10c73411c"
+    },
+    {
+      "file": "local/cmr-c-callback-exit-002.log",
+      "original_path": "/tmp/cmr-c-callback-exit-002.log",
+      "bytes": 1230,
+      "sha256": "8d3504b3e1ef5a8bddce8ef97495aedbc77b5e34faff178e426f023c7e570c91"
+    },
+    {
+      "file": "local/cmr-c-callback-exit-003.log",
+      "original_path": "/tmp/cmr-c-callback-exit-003.log",
+      "bytes": 1230,
+      "sha256": "8775585389a2a8d9121ae17a9b16bfbdd64deb27cd191b26fd61730d12f8a5f6"
+    },
+    {
+      "file": "local/cmr-c-captures/cumulative-mechanical-authoring.png",
+      "original_path": "/tmp/cmr-c-captures/cumulative-mechanical-authoring.png",
+      "bytes": 86747,
+      "sha256": "e6967d7c7be066a579d4406d4cb312ee947ca93b89cd5a57030350d974d75b61"
+    },
+    {
+      "file": "local/cmr-c-captures/cumulative-mechanical-fragments.png",
+      "original_path": "/tmp/cmr-c-captures/cumulative-mechanical-fragments.png",
+      "bytes": 87199,
+      "sha256": "c5bfbbc4a28348ceb5f83521aded9cf930d497f16e7fdf773d14bc4d93563280"
+    },
+    {
+      "file": "local/cmr-c-cold-runtime-001-identity.json",
+      "original_path": "/tmp/cmr-c-cold-runtime-001-identity.json",
+      "bytes": 332,
+      "sha256": "67f2eb00959ded82e6a87f3e67b3e20dd603ed2ddf5c7bc810369e79c550470c"
+    },
+    {
+      "file": "local/cmr-c-cold-start-001/cold-graphical.log",
+      "original_path": "/tmp/cmr-c-cold-start-001/cold-graphical.log",
+      "bytes": 7083,
+      "sha256": "540d28175549e4ddf97473c71c51320d234b526969dcec97f52e61696afa6ca8"
+    },
+    {
+      "file": "local/cmr-c-cold-start-001/cold-import.log",
+      "original_path": "/tmp/cmr-c-cold-start-001/cold-import.log",
+      "bytes": 82417,
+      "sha256": "85c2727737f1b3863929e6fc5c3a510d76f0708000fa002834e00ab5c784ce14"
+    },
+    {
+      "file": "local/cmr-c-cold-start-001/headless.log",
+      "original_path": "/tmp/cmr-c-cold-start-001/headless.log",
+      "bytes": 10445,
+      "sha256": "408bf2ddb8e8ef03f2cd37c96a350819027b8966e6c45a128113ac60a556210c"
+    },
+    {
+      "file": "local/cmr-c-cold-start-001/processes.json",
+      "original_path": "/tmp/cmr-c-cold-start-001/processes.json",
+      "bytes": 1298,
+      "sha256": "dcc7dfc2a3f3525619d0052601a1e23ed26dd991999f650b05c84261806c7b46"
+    },
+    {
+      "file": "local/cmr-c-cold-start-002/captures/cumulative-mechanical-authoring.png",
+      "original_path": "/tmp/cmr-c-cold-start-002/captures/cumulative-mechanical-authoring.png",
+      "bytes": 87673,
+      "sha256": "a6f07794692709f617d283b0de022cbca7816f86db7d292222ee688ea0f8c492"
+    },
+    {
+      "file": "local/cmr-c-cold-start-002/captures/cumulative-mechanical-fragments.png",
+      "original_path": "/tmp/cmr-c-cold-start-002/captures/cumulative-mechanical-fragments.png",
+      "bytes": 88134,
+      "sha256": "05588500f1d31924c87bcb47761114df26296b7047d18af8d9b6b1e5983b9758"
+    },
+    {
+      "file": "local/cmr-c-cold-start-002/cold-graphical-display-fixed-process.json",
+      "original_path": "/tmp/cmr-c-cold-start-002/cold-graphical-display-fixed-process.json",
+      "bytes": 572,
+      "sha256": "99497c4bb7c65c5491b28f0f198d4caa509fcbd45e6fc6fd1700904e9cbf1d52"
+    },
+    {
+      "file": "local/cmr-c-cold-start-002/cold-graphical-display-fixed-resources.json",
+      "original_path": "/tmp/cmr-c-cold-start-002/cold-graphical-display-fixed-resources.json",
+      "bytes": 6852,
+      "sha256": "5067a992230a97ce0017dd5526714297b0998e923e457a0bd6ada9efd340281e"
+    },
+    {
+      "file": "local/cmr-c-cold-start-002/cold-graphical-display-fixed.log",
+      "original_path": "/tmp/cmr-c-cold-start-002/cold-graphical-display-fixed.log",
+      "bytes": 13270,
+      "sha256": "2be521735be1136d625c9c01c49f38e3c9d38dddd4277f1ef18bdb0a0aa1de7e"
+    },
+    {
+      "file": "local/cmr-c-cold-start-002/cold-graphical-resources.json",
+      "original_path": "/tmp/cmr-c-cold-start-002/cold-graphical-resources.json",
+      "bytes": 166,
+      "sha256": "f0abb545706f0667e33320e85f51bb470014bf0e68e9d7e1d0bd0a3e2354f7c7"
+    },
+    {
+      "file": "local/cmr-c-cold-start-002/cold-graphical.log",
+      "original_path": "/tmp/cmr-c-cold-start-002/cold-graphical.log",
+      "bytes": 2667,
+      "sha256": "92b2dd725efcc88d3e6f58abc5e8ab451b9199b1420355307069227618245f19"
+    },
+    {
+      "file": "local/cmr-c-cold-start-002/cold-import-resources.json",
+      "original_path": "/tmp/cmr-c-cold-start-002/cold-import-resources.json",
+      "bytes": 2910,
+      "sha256": "735e17c552f3a64dea3af27003177773532bb6dd9b544df3dca77e54fd51dd9a"
+    },
+    {
+      "file": "local/cmr-c-cold-start-002/cold-import.log",
+      "original_path": "/tmp/cmr-c-cold-start-002/cold-import.log",
+      "bytes": 82417,
+      "sha256": "85c2727737f1b3863929e6fc5c3a510d76f0708000fa002834e00ab5c784ce14"
+    },
+    {
+      "file": "local/cmr-c-cold-start-002/graphical-ready.json",
+      "original_path": "/tmp/cmr-c-cold-start-002/graphical-ready.json",
+      "bytes": 1562,
+      "sha256": "cfdb9f332bdad6626657725c563f1494c0b3882a9b76d2060d47dc436f2e722f"
+    },
+    {
+      "file": "local/cmr-c-cold-start-002/headless-resources.json",
+      "original_path": "/tmp/cmr-c-cold-start-002/headless-resources.json",
+      "bytes": 2221,
+      "sha256": "0e85c5e0b58c4f49ba4fabf015358edf6714668f0500c679029ee8afcf0eced7"
+    },
+    {
+      "file": "local/cmr-c-cold-start-002/headless.log",
+      "original_path": "/tmp/cmr-c-cold-start-002/headless.log",
+      "bytes": 10444,
+      "sha256": "fbed8691d6339cc6dc0483a5596dd45d04e84e52d9f170f472c1238c57a27d14"
+    },
+    {
+      "file": "local/cmr-c-cold-start-002/launch-ready.json",
+      "original_path": "/tmp/cmr-c-cold-start-002/launch-ready.json",
+      "bytes": 1561,
+      "sha256": "0e20b3a3824e77fe060b2c3f95966093e28f204e81b12a8a2e9cd2e217e96bc1"
+    },
+    {
+      "file": "local/cmr-c-cold-start-002/processes.json",
+      "original_path": "/tmp/cmr-c-cold-start-002/processes.json",
+      "bytes": 1299,
+      "sha256": "546f94aef98a29bfcafc405ef8c919ff8cb11293dd4ae81fb8692fe96b8ed3a7"
+    },
+    {
+      "file": "local/cmr-c-controls-captures/cumulative-mechanical-authoring.png",
+      "original_path": "/tmp/cmr-c-controls-captures/cumulative-mechanical-authoring.png",
+      "bytes": 83084,
+      "sha256": "3c73b066bcc0c62883a5f587f45a2cd332b731e583a7555c175ae1f8baab1254"
+    },
+    {
+      "file": "local/cmr-c-controls-captures/cumulative-mechanical-controls.png",
+      "original_path": "/tmp/cmr-c-controls-captures/cumulative-mechanical-controls.png",
+      "bytes": 137868,
+      "sha256": "eaa71b20a7af197f744af8d9fd0e98df4a2951d512af8f5c809b9b5ce1541889"
+    },
+    {
+      "file": "local/cmr-c-controls-captures/cumulative-mechanical-fragments.png",
+      "original_path": "/tmp/cmr-c-controls-captures/cumulative-mechanical-fragments.png",
+      "bytes": 88135,
+      "sha256": "5aa33280149f9ba40d584513c5498b28788108d8bbb763ca864d22a25f34cd72"
+    },
+    {
+      "file": "local/cmr-c-controls-captures/cumulative-mechanical-inspector.png",
+      "original_path": "/tmp/cmr-c-controls-captures/cumulative-mechanical-inspector.png",
+      "bytes": 143306,
+      "sha256": "d479d087299eb2bb44ef22586e27d1077d809f3c02a98fd2d8658480492018e7"
+    },
+    {
+      "file": "local/cmr-c-controls-graphical-001.log",
+      "original_path": "/tmp/cmr-c-controls-graphical-001.log",
+      "bytes": 1559,
+      "sha256": "9dacda24bdac8486bcdb2d773da20e965814c5ee9ca5a19c8bb2aaad39e91539"
+    },
+    {
+      "file": "local/cmr-c-current-program.rgba16f",
+      "original_path": "/tmp/cmr-c-current-program.rgba16f",
+      "bytes": 8192,
+      "sha256": "95e405ca5caad319cf2579c3f07f79e85bea3b21e2464bd51a46be2ed083cc9a"
+    },
+    {
+      "file": "local/cmr-c-donor-comparison.json",
+      "original_path": "/tmp/cmr-c-donor-comparison.json",
+      "bytes": 18729,
+      "sha256": "25adc0d32f32e55071de4a40210d5aec28877fe24375e00763dacb4f3017000b"
+    },
+    {
+      "file": "local/cmr-c-engine-lab-native-001.log",
+      "original_path": "/tmp/cmr-c-engine-lab-native-001.log",
+      "bytes": 17504,
+      "sha256": "7e3c0bc4408506b9c11819d9cf9be4a815ae83139d56fa678fdfc6a4e364e56b"
+    },
+    {
+      "file": "local/cmr-c-engine-lab-restart-after.log",
+      "original_path": "/tmp/cmr-c-engine-lab-restart-after.log",
+      "bytes": 675,
+      "sha256": "cf28b3b4f82a3f0921cadd2fb4797177a618fb62b35abfe427edb1175850b297"
+    },
+    {
+      "file": "local/cmr-c-engine-lab-restart-before.log",
+      "original_path": "/tmp/cmr-c-engine-lab-restart-before.log",
+      "bytes": 676,
+      "sha256": "870e24a0f8d5aa2ffa9cf79ddd71a65d223e5f8c24b2982b325c2d24c07e3af7"
+    },
+    {
+      "file": "local/cmr-c-engine-lab-sessions-001.log",
+      "original_path": "/tmp/cmr-c-engine-lab-sessions-001.log",
+      "bytes": 528,
+      "sha256": "8635cc05904b043fea1f4bd523fcfc217e7577b511ae4639e1d71adf00c1074f"
+    },
+    {
+      "file": "local/cmr-c-full-segment-ui-001.log",
+      "original_path": "/tmp/cmr-c-full-segment-ui-001.log",
+      "bytes": 633,
+      "sha256": "1609c9461c86e2f7256e8b04a1b2b27cb3a9839a1768f36b4c4b611ab676207f"
+    },
+    {
+      "file": "local/cmr-c-gallery-001.log",
+      "original_path": "/tmp/cmr-c-gallery-001.log",
+      "bytes": 32254,
+      "sha256": "fcbb1e13409ec2831639053d95e72f6bece1d4e4dac78e8a034efb4a6aa3317c"
+    },
+    {
+      "file": "local/cmr-c-gallery-captures/cumulative-fire-water.png",
+      "original_path": "/tmp/cmr-c-gallery-captures/cumulative-fire-water.png",
+      "bytes": 137599,
+      "sha256": "40f1d254481bf85ff6a5e5c0e1476a21f7547a165c2581d71767f2e61e876b12"
+    },
+    {
+      "file": "local/cmr-c-gallery-captures/cumulative-granular.png",
+      "original_path": "/tmp/cmr-c-gallery-captures/cumulative-granular.png",
+      "bytes": 168516,
+      "sha256": "66dc025362097e469aaeb1647aefc9631cfe5d9abed7ab7bf1b09fc712b71a9f"
+    },
+    {
+      "file": "local/cmr-c-gallery-captures/cumulative-living-edge.png",
+      "original_path": "/tmp/cmr-c-gallery-captures/cumulative-living-edge.png",
+      "bytes": 136196,
+      "sha256": "64842ec2e0c626eed59da973c503baa60147431839380beb1bee412964c004e9"
+    },
+    {
+      "file": "local/cmr-c-gallery-captures/cumulative-mechanical-authoring.png",
+      "original_path": "/tmp/cmr-c-gallery-captures/cumulative-mechanical-authoring.png",
+      "bytes": 87681,
+      "sha256": "f82afc9b5ded1176d4dd05a84626df7d8110900e6e2c817ed98be2b8d3efafc8"
+    },
+    {
+      "file": "local/cmr-c-gallery-captures/cumulative-mechanical-controls.png",
+      "original_path": "/tmp/cmr-c-gallery-captures/cumulative-mechanical-controls.png",
+      "bytes": 62257,
+      "sha256": "46083bdf882219952fbe6b4d4bd0de9078e76a66dd4398878fae21690f35716b"
+    },
+    {
+      "file": "local/cmr-c-gallery-captures/cumulative-mechanical-fragments.png",
+      "original_path": "/tmp/cmr-c-gallery-captures/cumulative-mechanical-fragments.png",
+      "bytes": 88136,
+      "sha256": "70529a4c5a6ca179affb3bdbd10779f23f65ab158570507e4155cc0b7027b932"
+    },
+    {
+      "file": "local/cmr-c-gallery-captures/cumulative-mixed-large.png",
+      "original_path": "/tmp/cmr-c-gallery-captures/cumulative-mixed-large.png",
+      "bytes": 216290,
+      "sha256": "b7863b9d57b1144085629a65337545b2727ebb5ec498e77adcacb7786f1cea6c"
+    },
+    {
+      "file": "local/cmr-c-gallery-captures/cumulative-timber-acid.png",
+      "original_path": "/tmp/cmr-c-gallery-captures/cumulative-timber-acid.png",
+      "bytes": 98216,
+      "sha256": "13a41ffb9ee2a919616daf3893b0f80b77af0e4fed3c19c85fc52f346a63d65a"
+    },
+    {
+      "file": "local/cmr-c-gallery-entry-001.log",
+      "original_path": "/tmp/cmr-c-gallery-entry-001.log",
+      "bytes": 32741,
+      "sha256": "7735040e07ff95eb84c22c2a604cf17ce0486a69c0b176e2e67032ba5a0801a2"
+    },
+    {
+      "file": "local/cmr-c-gallery-graphical-001.log",
+      "original_path": "/tmp/cmr-c-gallery-graphical-001.log",
+      "bytes": 34220,
+      "sha256": "1907c31ac046b953bc6df287df239a34169ea254e2519976557b447464abe39b"
+    },
+    {
+      "file": "local/cmr-c-graphical-001.log",
+      "original_path": "/tmp/cmr-c-graphical-001.log",
+      "bytes": 1202,
+      "sha256": "81e8a9518ac0296c2142a6eee657350d797d8340ae4bf8a95489b83300fa8b86"
+    },
+    {
+      "file": "local/cmr-c-import-001.log",
+      "original_path": "/tmp/cmr-c-import-001.log",
+      "bytes": 81315,
+      "sha256": "a71f59774e438229bb46ffb5a80d4d472f6419408693ff5b6b9327bb95f369ee"
+    },
+    {
+      "file": "local/cmr-c-independent-material-001.log",
+      "original_path": "/tmp/cmr-c-independent-material-001.log",
+      "bytes": 9421,
+      "sha256": "6e719b03eda70304bd9234459d8b50f35d7cb998e83d2607b42e9b5904b6614b"
+    },
+    {
+      "file": "local/cmr-c-instance-selection-001.log",
+      "original_path": "/tmp/cmr-c-instance-selection-001.log",
+      "bytes": 221,
+      "sha256": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8"
+    },
+    {
+      "file": "local/cmr-c-instance-selection-002.log",
+      "original_path": "/tmp/cmr-c-instance-selection-002.log",
+      "bytes": 1514,
+      "sha256": "c924661bac5bb42e227f6381ded804df5bf44b05e27e861388cb0f70a44e2c01"
+    },
+    {
+      "file": "local/cmr-c-navigation-panel-001.log",
+      "original_path": "/tmp/cmr-c-navigation-panel-001.log",
+      "bytes": 636,
+      "sha256": "53204aa5eed6ee55c7b91ccc6ba2ed127460d226529eba8a78c69ee1278e5d6f"
+    },
+    {
+      "file": "local/cmr-c-navigation-panel-002.log",
+      "original_path": "/tmp/cmr-c-navigation-panel-002.log",
+      "bytes": 636,
+      "sha256": "53204aa5eed6ee55c7b91ccc6ba2ed127460d226529eba8a78c69ee1278e5d6f"
+    },
+    {
+      "file": "local/cmr-c-navigation-recovery-001.log",
+      "original_path": "/tmp/cmr-c-navigation-recovery-001.log",
+      "bytes": 636,
+      "sha256": "153e1bae0840aaf4de0ca921431a9d4a81219da722b89cbb985a22ce6a9d427f"
+    },
+    {
+      "file": "local/cmr-c-navigation-recovery-epoch-001.log",
+      "original_path": "/tmp/cmr-c-navigation-recovery-epoch-001.log",
+      "bytes": 636,
+      "sha256": "a8e89cef63ed4834d4d13ac9ec4deb12c1ef74306cb8b3041424dc8c0b2ad317"
+    },
+    {
+      "file": "local/cmr-c-navigation-status-001.log",
+      "original_path": "/tmp/cmr-c-navigation-status-001.log",
+      "bytes": 646,
+      "sha256": "70cfc5dfdf17314bfd86856630582af435364b6babfd5450305f4e51e8306c64"
+    },
+    {
+      "file": "local/cmr-c-palette-probe.log",
+      "original_path": "/tmp/cmr-c-palette-probe.log",
+      "bytes": 1116,
+      "sha256": "67690c8b5e7b7d8317ddbf3313645d8bbcded325be5bdf1f10dbfc4c217e94f8"
+    },
+    {
+      "file": "local/cmr-c-palette-reader-001.log",
+      "original_path": "/tmp/cmr-c-palette-reader-001.log",
+      "bytes": 4799,
+      "sha256": "2780a3ecaa6335d4c0ad92f26addc14e9fc4a4ecc9162bfebc4467ac5566e83c"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/condition_0_blend_00.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/condition_0_blend_00.png",
+      "bytes": 250,
+      "sha256": "289a96ffe7a3823a77560370d8760785a094a4aa034cc3bd8229114805724735"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/condition_0_blend_00.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/condition_0_blend_00.raw",
+      "bytes": 36864,
+      "sha256": "199d91fac5a12914f97c0b10baa4a80134ebd4440f33750d5097f1dc47bef0b0"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/condition_0_blend_05.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/condition_0_blend_05.png",
+      "bytes": 4210,
+      "sha256": "4035092e56603d0af4d1a6cd23d7871dddc75ee8e683737e52970519dcc06b1f"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/condition_0_blend_05.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/condition_0_blend_05.raw",
+      "bytes": 36864,
+      "sha256": "c9373370f15b7ee90ed37712bc8757fc6c5af2ac4b27d65529752e39ab0d0e8d"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/condition_0_blend_10.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/condition_0_blend_10.png",
+      "bytes": 4677,
+      "sha256": "662e46f771ae1106e8c31bebce79480184eb107d67df5b422dca91f035479e8f"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/condition_0_blend_10.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/condition_0_blend_10.raw",
+      "bytes": 36864,
+      "sha256": "621d4906dbb8c10a5cde55b381da25cccc1e29aeea0161219cf35dce41c12506"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/condition_128_blend_00.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/condition_128_blend_00.png",
+      "bytes": 267,
+      "sha256": "79290368b170e93ce9e8c4b6bc8f5f982b883966b715bbb24433627687748615"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/condition_128_blend_00.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/condition_128_blend_00.raw",
+      "bytes": 36864,
+      "sha256": "5a0e94a7c172206c51400b3aff528a50dcd221c1069acf820f5c0e9d5471bde4"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/condition_128_blend_05.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/condition_128_blend_05.png",
+      "bytes": 4258,
+      "sha256": "58bad302fc2a032d93e996d5923e2195bd261af90d41c6eac7452189564c0aec"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/condition_128_blend_05.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/condition_128_blend_05.raw",
+      "bytes": 36864,
+      "sha256": "1d8432d84c1c05b474bda0003f0848accb8016c7c2e4dd61e39b252204ec0a4d"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/condition_128_blend_10.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/condition_128_blend_10.png",
+      "bytes": 4677,
+      "sha256": "662e46f771ae1106e8c31bebce79480184eb107d67df5b422dca91f035479e8f"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/condition_128_blend_10.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/condition_128_blend_10.raw",
+      "bytes": 36864,
+      "sha256": "621d4906dbb8c10a5cde55b381da25cccc1e29aeea0161219cf35dce41c12506"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/condition_255_blend_00.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/condition_255_blend_00.png",
+      "bytes": 272,
+      "sha256": "f5b703f4e6af1691d5b5d4512f1dffd0eec4bcf62e4840983730856048f41a90"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/condition_255_blend_00.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/condition_255_blend_00.raw",
+      "bytes": 36864,
+      "sha256": "8674da36fe11069de1bf0509b8076934f1e7ec1bba6b951d304feaf5204fb51d"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/condition_255_blend_05.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/condition_255_blend_05.png",
+      "bytes": 4229,
+      "sha256": "44d2053bf320d9891b5c51be682d83119c37fa6a3a45d73b1975e5b91cfdd8b6"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/condition_255_blend_05.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/condition_255_blend_05.raw",
+      "bytes": 36864,
+      "sha256": "46c47dbd8bc7f8e1ebccc76f1c5aa3d865b6892ecd09f1c01d2e4736a53d9133"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/condition_255_blend_10.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/condition_255_blend_10.png",
+      "bytes": 4677,
+      "sha256": "662e46f771ae1106e8c31bebce79480184eb107d67df5b422dca91f035479e8f"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/condition_255_blend_10.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/condition_255_blend_10.raw",
+      "bytes": 36864,
+      "sha256": "621d4906dbb8c10a5cde55b381da25cccc1e29aeea0161219cf35dce41c12506"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/crossfade.json",
+      "original_path": "/tmp/cmr-c-palette-render-001/crossfade.json",
+      "bytes": 22024,
+      "sha256": "757316532e3f543489d67fc01acdc9d0c6af033136ef9d33d2af757e4578d929"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/current_0.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/current_0.png",
+      "bytes": 4677,
+      "sha256": "662e46f771ae1106e8c31bebce79480184eb107d67df5b422dca91f035479e8f"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/current_0.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/current_0.raw",
+      "bytes": 36864,
+      "sha256": "621d4906dbb8c10a5cde55b381da25cccc1e29aeea0161219cf35dce41c12506"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/current_128.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/current_128.png",
+      "bytes": 4677,
+      "sha256": "662e46f771ae1106e8c31bebce79480184eb107d67df5b422dca91f035479e8f"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/current_128.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/current_128.raw",
+      "bytes": 36864,
+      "sha256": "621d4906dbb8c10a5cde55b381da25cccc1e29aeea0161219cf35dce41c12506"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/current_255.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/current_255.png",
+      "bytes": 4677,
+      "sha256": "662e46f771ae1106e8c31bebce79480184eb107d67df5b422dca91f035479e8f"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/current_255.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/current_255.raw",
+      "bytes": 36864,
+      "sha256": "621d4906dbb8c10a5cde55b381da25cccc1e29aeea0161219cf35dce41c12506"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/independent-readback.json",
+      "original_path": "/tmp/cmr-c-palette-render-001/independent-readback.json",
+      "bytes": 1050,
+      "sha256": "9adf72ec3e2ae06951aca418c434ef3df9b2a3467288aa6cc55ddafa6e27159c"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/pan_0_00.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/pan_0_00.png",
+      "bytes": 260,
+      "sha256": "e8a30c7f971755c06882c086b7a7dafc10fe17c23a3fd3f99bdbbc13da8cf88f"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/pan_0_00.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/pan_0_00.raw",
+      "bytes": 36864,
+      "sha256": "ee02b812e6dd0261ad0f3a0a31290ee685bf50fe35f689495749680240e5e4fa"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/pan_0_05.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/pan_0_05.png",
+      "bytes": 4196,
+      "sha256": "fa95965d4fd44215dc4aca396701976c92894ed9235ce6a832d27b5eb7a81818"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/pan_0_05.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/pan_0_05.raw",
+      "bytes": 36864,
+      "sha256": "e7db4ba2aa4e73ea028387390fa1e471f2dd5379e76bb1d338f5d58ab70adb63"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/pan_0_10.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/pan_0_10.png",
+      "bytes": 4630,
+      "sha256": "962d0f345642ae442c0fc6f2a815b4873d821cc0c116a47ae3e0d3c4c3dd5830"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/pan_0_10.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/pan_0_10.raw",
+      "bytes": 36864,
+      "sha256": "65461f193aa9c6a828d6c816096d54ecd6469a9c586d6340857c3a048f285a0e"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/pan_128_00.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/pan_128_00.png",
+      "bytes": 276,
+      "sha256": "824450c86127181b3245755059843212494c9b06d3936d31e0c3c875b90734de"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/pan_128_00.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/pan_128_00.raw",
+      "bytes": 36864,
+      "sha256": "a07e4e2418d958af56f6599895a19f3ae28c6f76bbb091cf9b72c23e9757cd33"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/pan_128_05.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/pan_128_05.png",
+      "bytes": 4217,
+      "sha256": "525d23a110c7a3fbbb243b2ba9a3e4acc77f05ad432f29ce704c348a6bf27296"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/pan_128_05.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/pan_128_05.raw",
+      "bytes": 36864,
+      "sha256": "74892977ef24e7d20a379dd498008443e1e6450f0c4dc36c74165a36ddb4c88d"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/pan_128_10.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/pan_128_10.png",
+      "bytes": 4630,
+      "sha256": "962d0f345642ae442c0fc6f2a815b4873d821cc0c116a47ae3e0d3c4c3dd5830"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/pan_128_10.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/pan_128_10.raw",
+      "bytes": 36864,
+      "sha256": "65461f193aa9c6a828d6c816096d54ecd6469a9c586d6340857c3a048f285a0e"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/pan_255_00.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/pan_255_00.png",
+      "bytes": 267,
+      "sha256": "9055ba24458995702a8e3ea9c9428d4e94766fc4aa9ad4f09b39c966e1f63611"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/pan_255_00.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/pan_255_00.raw",
+      "bytes": 36864,
+      "sha256": "db33651c1c3a889db6c04c3d06dfee4ccac776a0881004ea31d9617d81dd9ddd"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/pan_255_05.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/pan_255_05.png",
+      "bytes": 4220,
+      "sha256": "5b1e5169998218b232aac72d37c24ea872d2c19fe89ac36159c42b8a6a309d95"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/pan_255_05.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/pan_255_05.raw",
+      "bytes": 36864,
+      "sha256": "41bdb282e75d53968a6e136016e66a6de5c24cb8522656664e8a443492015dc3"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/pan_255_10.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/pan_255_10.png",
+      "bytes": 4630,
+      "sha256": "962d0f345642ae442c0fc6f2a815b4873d821cc0c116a47ae3e0d3c4c3dd5830"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/pan_255_10.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/pan_255_10.raw",
+      "bytes": 36864,
+      "sha256": "65461f193aa9c6a828d6c816096d54ecd6469a9c586d6340857c3a048f285a0e"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/process.json",
+      "original_path": "/tmp/cmr-c-palette-render-001/process.json",
+      "bytes": 384,
+      "sha256": "64cc1e91075e17d8eaa7814a07ef096fc8becd8d53a558bb20e2e5927d87f0b3"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/program_canonical.rgba16f",
+      "original_path": "/tmp/cmr-c-palette-render-001/program_canonical.rgba16f",
+      "bytes": 8192,
+      "sha256": "95e405ca5caad319cf2579c3f07f79e85bea3b21e2464bd51a46be2ed083cc9a"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/program_clamped_control.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/program_clamped_control.png",
+      "bytes": 216,
+      "sha256": "a9aa7bcff381297654d5e89f7892cfd362507169a582b0b83e45c58e28fd87e5"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/program_clamped_control.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/program_clamped_control.raw",
+      "bytes": 65536,
+      "sha256": "2b620a93260a44abc856b27770eea4e6ea411391b10b61637a8998d093c1a0d6"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/program_edited.rgba16f",
+      "original_path": "/tmp/cmr-c-palette-render-001/program_edited.rgba16f",
+      "bytes": 8192,
+      "sha256": "a96ac6972e85116a5ec0ed2b06172843775d4080e5564782486f998778ec4313"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/program_production_bound.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/program_production_bound.png",
+      "bytes": 515,
+      "sha256": "f1559001761ed1fdfe726f098e99e9485d513fa6aedb42cde44aef139b7faf59"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/program_production_bound.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/program_production_bound.raw",
+      "bytes": 65536,
+      "sha256": "568c33eb755de03d386090f4ea34d265f3151f98bed48d3cdc1f601ff554680f"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/reference_0.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/reference_0.png",
+      "bytes": 250,
+      "sha256": "289a96ffe7a3823a77560370d8760785a094a4aa034cc3bd8229114805724735"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/reference_0.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/reference_0.raw",
+      "bytes": 36864,
+      "sha256": "199d91fac5a12914f97c0b10baa4a80134ebd4440f33750d5097f1dc47bef0b0"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/reference_128.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/reference_128.png",
+      "bytes": 267,
+      "sha256": "79290368b170e93ce9e8c4b6bc8f5f982b883966b715bbb24433627687748615"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/reference_128.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/reference_128.raw",
+      "bytes": 36864,
+      "sha256": "5a0e94a7c172206c51400b3aff528a50dcd221c1069acf820f5c0e9d5471bde4"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/reference_255.png",
+      "original_path": "/tmp/cmr-c-palette-render-001/reference_255.png",
+      "bytes": 272,
+      "sha256": "f5b703f4e6af1691d5b5d4512f1dffd0eec4bcf62e4840983730856048f41a90"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/reference_255.raw",
+      "original_path": "/tmp/cmr-c-palette-render-001/reference_255.raw",
+      "bytes": 36864,
+      "sha256": "8674da36fe11069de1bf0509b8076934f1e7ec1bba6b951d304feaf5204fb51d"
+    },
+    {
+      "file": "local/cmr-c-palette-render-001/run.log",
+      "original_path": "/tmp/cmr-c-palette-render-001/run.log",
+      "bytes": 24271,
+      "sha256": "8d497602d5455798008d77f1d2a8952e2e01764cd664db62b9453a6971899370"
+    },
+    {
+      "file": "local/cmr-c-panel-callback-001.log",
+      "original_path": "/tmp/cmr-c-panel-callback-001.log",
+      "bytes": 1230,
+      "sha256": "a8a0b44372b9d3a4315b4f82223482b6e90998a19653a718a68d0a938820df76"
+    },
+    {
+      "file": "local/cmr-c-parse-001.log",
+      "original_path": "/tmp/cmr-c-parse-001.log",
+      "bytes": 547,
+      "sha256": "3c0e2e1881e856dadf3d939b4067bf64ac674fd666ff2f648a1fd2fd22d30bab"
+    },
+    {
+      "file": "local/cmr-c-parse-002.log",
+      "original_path": "/tmp/cmr-c-parse-002.log",
+      "bytes": 221,
+      "sha256": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8"
+    },
+    {
+      "file": "local/cmr-c-parse-custody.log",
+      "original_path": "/tmp/cmr-c-parse-custody.log",
+      "bytes": 221,
+      "sha256": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8"
+    },
+    {
+      "file": "local/cmr-c-pending-navigation-001.log",
+      "original_path": "/tmp/cmr-c-pending-navigation-001.log",
+      "bytes": 723,
+      "sha256": "02487024f43cabcc707442ca0b1cd2fd4c8c6455be6eb3596d799d14f05532ff"
+    },
+    {
+      "file": "local/cmr-c-pilot-ui-001.log",
+      "original_path": "/tmp/cmr-c-pilot-ui-001.log",
+      "bytes": 846,
+      "sha256": "812502db22ef1502c548c7a59956074b870939ad4e479535ab2d8079e62a7b13"
+    },
+    {
+      "file": "local/cmr-c-scene-lifecycle-001.log",
+      "original_path": "/tmp/cmr-c-scene-lifecycle-001.log",
+      "bytes": 2582,
+      "sha256": "b7b6084427541dc8ae973a6f6181cb2371a806edec4274e153b67e218043731c"
+    },
+    {
+      "file": "local/cmr-c-scene-lifecycle-002.log",
+      "original_path": "/tmp/cmr-c-scene-lifecycle-002.log",
+      "bytes": 221,
+      "sha256": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8"
+    },
+    {
+      "file": "local/cmr-c-scene-lifecycle-003.log",
+      "original_path": "/tmp/cmr-c-scene-lifecycle-003.log",
+      "bytes": 4532,
+      "sha256": "d72fbc07558149a8437439ccaf233dbfc2976e0e9cda5b51447bd65d2cd7767d"
+    },
+    {
+      "file": "local/cmr-c-scene-lifecycle-004.log",
+      "original_path": "/tmp/cmr-c-scene-lifecycle-004.log",
+      "bytes": 4532,
+      "sha256": "641a66a1de66719f834dcfd9c9fce591fa53952e1e7824f341720c171ecf37ef"
+    },
+    {
+      "file": "local/cmr-c-session-navigation-001.log",
+      "original_path": "/tmp/cmr-c-session-navigation-001.log",
+      "bytes": 1624,
+      "sha256": "a17bd2b27c01c54480b12cf51ae2558ca7de748a3d9809be62b41adef73269f0"
+    },
+    {
+      "file": "local/cmr-c-session-navigation-002.log",
+      "original_path": "/tmp/cmr-c-session-navigation-002.log",
+      "bytes": 712,
+      "sha256": "357f96aaed33f6e0b36a24f0747a611a6338397b6bf0922bebbd40a9434da4b4"
+    },
+    {
+      "file": "local/cmr-c-session-preferences-001.log",
+      "original_path": "/tmp/cmr-c-session-preferences-001.log",
+      "bytes": 447,
+      "sha256": "6039ad0fc4f5b079bef0c22331d1d23890847e78e5a0942704f1cd009b7ec99d"
+    },
+    {
+      "file": "local/cmr-c-startup-arms-001/0-full/run.log",
+      "original_path": "/tmp/cmr-c-startup-arms-001/0-full/run.log",
+      "bytes": 5659,
+      "sha256": "c143c3d4ffe1e3f873372c81903572b834411b3186687a2f7335f61084688b23"
+    },
+    {
+      "file": "local/cmr-c-startup-arms-001/processes.json",
+      "original_path": "/tmp/cmr-c-startup-arms-001/processes.json",
+      "bytes": 540,
+      "sha256": "c97ec0461c2d5c8b994c5b5c5a65f48edb56c39a20bf372369a61ab5029d76b9"
+    },
+    {
+      "file": "local/cmr-c-startup-arms-002/0-no-presentation/process.json",
+      "original_path": "/tmp/cmr-c-startup-arms-002/0-no-presentation/process.json",
+      "bytes": 651,
+      "sha256": "1ef45a19b61a55a849b8c4c97a9ec3354b050193e014306b3aed7cec5eeed67c"
+    },
+    {
+      "file": "local/cmr-c-startup-arms-002/0-no-presentation/run.log",
+      "original_path": "/tmp/cmr-c-startup-arms-002/0-no-presentation/run.log",
+      "bytes": 5766,
+      "sha256": "fcf70e233f11fac8b251e1e0c6650f2c9aa76a291ffbe5a39f7efc5fb34aeed4"
+    },
+    {
+      "file": "local/cmr-c-startup-arms-002/1-no-effects/process.json",
+      "original_path": "/tmp/cmr-c-startup-arms-002/1-no-effects/process.json",
+      "bytes": 650,
+      "sha256": "a6ddc2232b47a4c1e473c7c049b322024c2a308aa758771b09bb4c7a9fb8480f"
+    },
+    {
+      "file": "local/cmr-c-startup-arms-002/1-no-effects/run.log",
+      "original_path": "/tmp/cmr-c-startup-arms-002/1-no-effects/run.log",
+      "bytes": 516,
+      "sha256": "38648dc2f48ed75ccc413d36a6032e507277f912d11c0c7ca90fda37624ade9d"
+    },
+    {
+      "file": "local/cmr-c-startup-arms-002/2-no-palette/process.json",
+      "original_path": "/tmp/cmr-c-startup-arms-002/2-no-palette/process.json",
+      "bytes": 650,
+      "sha256": "5571ee455725bda24f0ec219974dc721bd552323d6d70a9488f6631c51372d8d"
+    },
+    {
+      "file": "local/cmr-c-startup-arms-002/2-no-palette/run.log",
+      "original_path": "/tmp/cmr-c-startup-arms-002/2-no-palette/run.log",
+      "bytes": 5751,
+      "sha256": "9c4d8403ab33b873c7e0e1383e32f128773a140f432f93505081b896afc68cd4"
+    },
+    {
+      "file": "local/cmr-c-startup-arms-002/3-full/process.json",
+      "original_path": "/tmp/cmr-c-startup-arms-002/3-full/process.json",
+      "bytes": 637,
+      "sha256": "f5ac580a77d631347ae8a93a8d5b341438065ecb3bc8412c8fd3165b0e246f66"
+    },
+    {
+      "file": "local/cmr-c-startup-arms-002/3-full/run.log",
+      "original_path": "/tmp/cmr-c-startup-arms-002/3-full/run.log",
+      "bytes": 5751,
+      "sha256": "d1c9a2bc2bb55afbbb76577630db9a3c22a9c87144b118b73d20131faf8c8d4a"
+    },
+    {
+      "file": "local/cmr-c-startup-arms-002/processes.json",
+      "original_path": "/tmp/cmr-c-startup-arms-002/processes.json",
+      "bytes": 2795,
+      "sha256": "9efb3105f0e7561be59dd7f4f42d475091037a420bdeadd26f823eece7137c08"
+    },
+    {
+      "file": "local/cmr-c-startup-arms-002/xorg.log",
+      "original_path": "/tmp/cmr-c-startup-arms-002/xorg.log",
+      "bytes": 55608,
+      "sha256": "557c0d52d0d6837de77f907a45fe19d9c90d5b141a93ae196aa546fcdc1cf484"
+    },
+    {
+      "file": "local/cmr-c-startup-arms-002/xorg.stdout.log",
+      "original_path": "/tmp/cmr-c-startup-arms-002/xorg.stdout.log",
+      "bytes": 1986,
+      "sha256": "a7052133e27380becc9ceb6db4c54d514632e686f1b788cb4327466d4cdaa002"
+    },
+    {
+      "file": "local/cmr-c-water-composition/report.json",
+      "original_path": "/tmp/cmr-c-water-composition/report.json",
+      "bytes": 3483,
+      "sha256": "77d0ad55b1db92c1803419fcb87407cb296efb13df9bb56d764408d3e0d8791e"
+    },
+    {
+      "file": "local/cmr-c-water-composition/run.log",
+      "original_path": "/tmp/cmr-c-water-composition/run.log",
+      "bytes": 2664,
+      "sha256": "31ae7222bcc2b6532cc4af14ff7ef90be0d41eff6a5b8ae5278e302773530315"
+    },
+    {
+      "file": "local/cmr-c-water-composition-qualified/request.json",
+      "original_path": "/tmp/cmr-c-water-composition-qualified/request.json",
+      "bytes": 1475,
+      "sha256": "5d0b61ad47d53bfca4f9631ef2a38eeea3ad31e9a189c1986ac96c3e86b262b4"
+    },
+    {
+      "file": "local/cmr-c-water-composition-qualified/run.log",
+      "original_path": "/tmp/cmr-c-water-composition-qualified/run.log",
+      "bytes": 2667,
+      "sha256": "92b2dd725efcc88d3e6f58abc5e8ab451b9199b1420355307069227618245f19"
+    },
+    {
+      "file": "local/cmr-c-water-composition-qualified-002/process.json",
+      "original_path": "/tmp/cmr-c-water-composition-qualified-002/process.json",
+      "bytes": 54,
+      "sha256": "057c1fcd6ce1fcc2f52c13a23937ea22834db580636a0c45a66cc2d8e9e4c809"
+    },
+    {
+      "file": "local/cmr-c-water-composition-qualified-002/request.json",
+      "original_path": "/tmp/cmr-c-water-composition-qualified-002/request.json",
+      "bytes": 1532,
+      "sha256": "5992c496eb52a5aa8fb83f3ad422532d51ac1dc996b7d6e0e0572ba8524af4de"
+    },
+    {
+      "file": "local/cmr-c-water-composition-qualified-002/run.log",
+      "original_path": "/tmp/cmr-c-water-composition-qualified-002/run.log",
+      "bytes": 1497,
+      "sha256": "5f3b3477d1a6e19e11f3ccaa3eeadaa62636f0f003a4e695bd88f038092d7d9a"
+    },
+    {
+      "file": "local/cmr-c-wave-002.log",
+      "original_path": "/tmp/cmr-c-wave-002.log",
+      "bytes": 71940,
+      "sha256": "c91149f10407f9e20f48f9eb681f9de3193146137fc66c6b9299c845d119601a"
+    },
+    {
+      "file": "local/cmr-c-wave-render-001.log",
+      "original_path": "/tmp/cmr-c-wave-render-001.log",
+      "bytes": 583,
+      "sha256": "02eaf3439e7e29fb50dfcfa0ef23eefc933ccf16ba434d2b4b9386ea141ec81d"
+    },
+    {
+      "file": "local/cmr-c-wave-render-captures/workbench-wave-cascade.png",
+      "original_path": "/tmp/cmr-c-wave-render-captures/workbench-wave-cascade.png",
+      "bytes": 376601,
+      "sha256": "7d36449cdefcc3fa41b717355c2d81e2f7509cb1e5b577f79c561f8c2518d802"
+    },
+    {
+      "file": "local/cmr-c-wave-render-captures/workbench-wave-impacts.png",
+      "original_path": "/tmp/cmr-c-wave-render-captures/workbench-wave-impacts.png",
+      "bytes": 164561,
+      "sha256": "13d4b48c25335d7ecaf7202e656ef4ab83635c8d7ae298f045caa43e6f4181cd"
+    },
+    {
+      "file": "local/cmr-c-wave-render-captures/workbench-wave-interference.png",
+      "original_path": "/tmp/cmr-c-wave-render-captures/workbench-wave-interference.png",
+      "bytes": 174818,
+      "sha256": "a27f576588a90344825216fb6991120d8003fdf12499da56a45664dc4e70080d"
+    },
+    {
+      "file": "local/cmr-c-wave-render-captures/workbench-wave-pressure-1280x720.png",
+      "original_path": "/tmp/cmr-c-wave-render-captures/workbench-wave-pressure-1280x720.png",
+      "bytes": 156892,
+      "sha256": "b4632edb4f5bd41990a14669a82a841953cbe1042c7a11a7fc4e465e2b3fe005"
+    },
+    {
+      "file": "local/cmr-c-wave-render-captures/workbench-wave-render.json",
+      "original_path": "/tmp/cmr-c-wave-render-captures/workbench-wave-render.json",
+      "bytes": 19522,
+      "sha256": "081e4b7bedf556304929001f59e6b4719e44d0b9fb08d7808dea64644de78bde"
+    },
+    {
+      "file": "local/cmr-c-wave-render-captures/workbench-wave-sparse.png",
+      "original_path": "/tmp/cmr-c-wave-render-captures/workbench-wave-sparse.png",
+      "bytes": 100269,
+      "sha256": "82e1fdd09c96d6aa3d00415d3e75833aa46338f78dd0cb035e1592e56b4d8d20"
+    },
+    {
+      "file": "local/cmr-c-wave-render-captures/workbench-wave-tuning.png",
+      "original_path": "/tmp/cmr-c-wave-render-captures/workbench-wave-tuning.png",
+      "bytes": 162236,
+      "sha256": "4de73dd508cc454eaa7e125294371254b379d380a501ac7b78cebe96a1e0ddfe"
+    }
+  ]
+}

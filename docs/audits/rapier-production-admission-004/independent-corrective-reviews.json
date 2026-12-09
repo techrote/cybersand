@@ -1,0 +1,2850 @@
+{
+  "schema": "cybersand.rapier-admission004.independent-corrections.v1",
+  "reviews": {
+    "collision_startup": {
+      "scope": "Independent actual Linux headless replay of exact corrected deferred-startup fixture; no graphical claim. Shared prepared staging project with authenticated correction files, pinned engine and matching immutable libraries.",
+      "application_base": "feeb9b9c8a170a2f83434c1f677ba8980280b8ed",
+      "correction_source": "23a0e3bae85f7b68683706ed00dc66408bb3b260",
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "script_sha256": {
+        "godot/scripts/rapier_collision_bench.gd": "9ad40a466ec43a0d6e113b5086224dd9901a0cbd2c0ed84b60e693ab955fb787",
+        "godot/tests/test_rapier_collision_bench.gd": "d0b4df721ef484cf0f4dec59b2fe19cb98526fc0d86785a26c63feaac5090f1f"
+      },
+      "runtimes": {
+        "addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "dc5fefc5be577ea87c5b278fca4dc38c1d144f925266be0dd40f4135fd4493d3",
+        "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+      },
+      "rows": [
+        {
+          "label": "fixture",
+          "command": [
+            "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+            "--headless",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/836ac08e78f0/runtime-intake/collision-graphical-feeb/godot",
+            "--script",
+            "res://tests/test_rapier_collision_bench.gd"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 0.8168979079996461,
+          "log_sha256": "c1d6c927f5521190f63fb692d27fef45f53c89bb02bcb32dc024a8b4ab4224b0",
+          "terminal": {
+            "captures": [],
+            "checks": 943,
+            "display": "headless",
+            "failures": [],
+            "observations": [
+              {
+                "authored": {
+                  "bodies": [
+                    {
+                      "angular_damp": 0.0,
+                      "bounce": 0.0,
+                      "can_sleep": false,
+                      "ccd": 2,
+                      "com": "(0.0, 0.0)",
+                      "friction": 0.0,
+                      "gravity": 0.0,
+                      "id": 101,
+                      "inertia": 0.5,
+                      "layer": 1,
+                      "linear_damp": 0.0,
+                      "mask": 1,
+                      "mass": 1.0,
+                      "omega": 0.0,
+                      "pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (16.0, 32.0)]",
+                      "rest_pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (16.0, 32.0)]",
+                      "shapes": [
+                        {
+                          "data": 1.0,
+                          "disabled": false,
+                          "kind": "circle",
+                          "pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (0.0, 0.0)]"
+                        }
+                      ],
+                      "sleeping": false,
+                      "static": false,
+                      "velocity": "(12000.0, 0.0)"
+                    },
+                    {
+                      "angular_damp": 0.0,
+                      "bounce": 0.0,
+                      "can_sleep": false,
+                      "ccd": 0,
+                      "com": "(0.0, 0.0)",
+                      "friction": 0.0,
+                      "gravity": 0.0,
+                      "id": 202,
+                      "inertia": 341.416666666667,
+                      "layer": 1,
+                      "linear_damp": 0.0,
+                      "mask": 1,
+                      "mass": 1.0,
+                      "omega": 0.0,
+                      "pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (128.0, 32.0)]",
+                      "rest_pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (128.0, 32.0)]",
+                      "shapes": [
+                        {
+                          "data": "(1.0, 64.0)",
+                          "disabled": false,
+                          "kind": "rectangle",
+                          "pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (0.0, 0.0)]"
+                        }
+                      ],
+                      "sleeping": false,
+                      "static": true,
+                      "velocity": "(0.0, 0.0)"
+                    }
+                  ],
+                  "fixed_delta": 0.0166666666666667,
+                  "joints": [],
+                  "schema": 1,
+                  "source_generation": 0,
+                  "source_step": 0
+                },
+                "collision_observation": {
+                  "allowed_penetration_px": 0.25,
+                  "displacement_response_first_turn": true,
+                  "executed": true,
+                  "expectation": "Contact response; penetration no greater than 0.25 px",
+                  "first_mover_velocity": "(12000.0, 0.0)",
+                  "first_target_velocity": "(0.0, 0.0)",
+                  "maximum_mover_center_x": 128.023056030273,
+                  "penetration_px": 1.52305603027344,
+                  "predicate_met": false,
+                  "response_in_first_turn": true,
+                  "scope": "Departure from authored free motion in completed displacement or velocity; not a direct impulse measurement, general CCD qualification or owner acceptance",
+                  "velocity_response_first_turn": false
+                },
+                "completed_trace": [
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 1,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      16.0,
+                      32.0,
+                      0.0,
+                      12000.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      2.0,
+                      2.0,
+                      0.0,
+                      128.0,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      1.0,
+                      64.0,
+                      1.0
+                    ],
+                    "step": 0,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 1,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      127.000007629395,
+                      32.0,
+                      0.0,
+                      12000.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      2.0,
+                      2.0,
+                      0.0,
+                      128.0,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      1.0,
+                      64.0,
+                      1.0
+                    ],
+                    "step": 1,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 1,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      128.023056030273,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      2.0,
+                      2.0,
+                      0.0,
+                      128.0,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      1.0,
+                      64.0,
+                      1.0
+                    ],
+                    "step": 2,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 1,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      127.6357421875,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      2.0,
+                      2.0,
+                      0.0,
+                      128.0,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      1.0,
+                      64.0,
+                      1.0
+                    ],
+                    "step": 3,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 1,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      127.34691619873,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      2.0,
+                      2.0,
+                      0.0,
+                      128.0,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      1.0,
+                      64.0,
+                      1.0
+                    ],
+                    "step": 4,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 1,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      127.131546020508,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      2.0,
+                      2.0,
+                      0.0,
+                      128.0,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      1.0,
+                      64.0,
+                      1.0
+                    ],
+                    "step": 5,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 1,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      126.970947265625,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      2.0,
+                      2.0,
+                      0.0,
+                      128.0,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      1.0,
+                      64.0,
+                      1.0
+                    ],
+                    "step": 6,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 1,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      126.851188659668,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      2.0,
+                      2.0,
+                      0.0,
+                      128.0,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      1.0,
+                      64.0,
+                      1.0
+                    ],
+                    "step": 7,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 1,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      126.761878967285,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      2.0,
+                      2.0,
+                      0.0,
+                      128.0,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      1.0,
+                      64.0,
+                      1.0
+                    ],
+                    "step": 8,
+                    "stride": 10
+                  }
+                ],
+                "fixed_delta": 0.0166666666666667,
+                "generation": 1,
+                "mode": 0,
+                "name": "Thin wall / circle",
+                "observation": {
+                  "applied_sequence": 0,
+                  "body_ids": [
+                    101,
+                    202
+                  ],
+                  "fixed_delta": 0.0166666666666667,
+                  "generation": 1,
+                  "retired": false,
+                  "schema": 1,
+                  "states": [
+                    126.761878967285,
+                    32.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    2.0,
+                    2.0,
+                    0.0,
+                    128.0,
+                    32.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.0,
+                    64.0,
+                    1.0
+                  ],
+                  "step": 8,
+                  "stride": 10
+                },
+                "owner_physical_acceptance": false,
+                "replacements": 0,
+                "retirements": [],
+                "scene_operational": true,
+                "scope": "Mechanical-only production owner; no native World. Unsupported collision outcomes remain visible.",
+                "step": 8
+              },
+              {
+                "authored": {
+                  "bodies": [
+                    {
+                      "angular_damp": 0.0,
+                      "bounce": 0.0,
+                      "can_sleep": false,
+                      "ccd": 2,
+                      "com": "(0.0, 0.0)",
+                      "friction": 0.0,
+                      "gravity": 0.0,
+                      "id": 101,
+                      "inertia": 16.6666666666667,
+                      "layer": 1,
+                      "linear_damp": 0.0,
+                      "mask": 1,
+                      "mass": 1.0,
+                      "omega": 0.0,
+                      "pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (16.0, 32.0)]",
+                      "rest_pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (16.0, 32.0)]",
+                      "shapes": [
+                        {
+                          "data": "(10.0, 10.0)",
+                          "disabled": false,
+                          "kind": "rectangle",
+                          "pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (0.0, 0.0)]"
+                        }
+                      ],
+                      "sleeping": false,
+                      "static": false,
+                      "velocity": "(12000.0, 0.0)"
+                    },
+                    {
+                      "angular_damp": 0.0,
+                      "bounce": 0.0,
+                      "can_sleep": false,
+                      "ccd": 0,
+                      "com": "(0.0, 0.0)",
+                      "friction": 0.0,
+                      "gravity": 0.0,
+                      "id": 202,
+                      "inertia": 341.416666666667,
+                      "layer": 1,
+                      "linear_damp": 0.0,
+                      "mask": 1,
+                      "mass": 1.0,
+                      "omega": 0.0,
+                      "pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (128.0, 32.0)]",
+                      "rest_pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (128.0, 32.0)]",
+                      "shapes": [
+                        {
+                          "data": "(1.0, 64.0)",
+                          "disabled": false,
+                          "kind": "rectangle",
+                          "pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (0.0, 0.0)]"
+                        }
+                      ],
+                      "sleeping": false,
+                      "static": true,
+                      "velocity": "(0.0, 0.0)"
+                    }
+                  ],
+                  "fixed_delta": 0.0166666666666667,
+                  "joints": [],
+                  "schema": 1,
+                  "source_generation": 0,
+                  "source_step": 0
+                },
+                "collision_observation": {
+                  "allowed_penetration_px": 0.25,
+                  "displacement_response_first_turn": true,
+                  "executed": true,
+                  "expectation": "Contact response; penetration no greater than 0.25 px",
+                  "first_mover_velocity": "(12000.0, 0.0)",
+                  "first_target_velocity": "(0.0, 0.0)",
+                  "maximum_mover_center_x": 122.5,
+                  "penetration_px": 0.0,
+                  "predicate_met": true,
+                  "response_in_first_turn": true,
+                  "scope": "Departure from authored free motion in completed displacement or velocity; not a direct impulse measurement, general CCD qualification or owner acceptance",
+                  "velocity_response_first_turn": false
+                },
+                "completed_trace": [
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 2,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      16.0,
+                      32.0,
+                      0.0,
+                      12000.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      128.0,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      1.0,
+                      64.0,
+                      1.0
+                    ],
+                    "step": 0,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 2,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      122.0,
+                      32.0,
+                      0.0,
+                      12000.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      128.0,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      1.0,
+                      64.0,
+                      1.0
+                    ],
+                    "step": 1,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 2,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      122.5,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      128.0,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      1.0,
+                      64.0,
+                      1.0
+                    ],
+                    "step": 2,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 2,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      122.5,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      128.0,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      1.0,
+                      64.0,
+                      1.0
+                    ],
+                    "step": 3,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 2,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      122.5,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      128.0,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      1.0,
+                      64.0,
+                      1.0
+                    ],
+                    "step": 4,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 2,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      122.5,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      128.0,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      1.0,
+                      64.0,
+                      1.0
+                    ],
+                    "step": 5,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 2,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      122.5,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      128.0,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      1.0,
+                      64.0,
+                      1.0
+                    ],
+                    "step": 6,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 2,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      122.5,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      128.0,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      1.0,
+                      64.0,
+                      1.0
+                    ],
+                    "step": 7,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 2,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      122.5,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      128.0,
+                      32.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      1.0,
+                      64.0,
+                      1.0
+                    ],
+                    "step": 8,
+                    "stride": 10
+                  }
+                ],
+                "fixed_delta": 0.0166666666666667,
+                "generation": 2,
+                "mode": 1,
+                "name": "Thin wall / box",
+                "observation": {
+                  "applied_sequence": 0,
+                  "body_ids": [
+                    101,
+                    202
+                  ],
+                  "fixed_delta": 0.0166666666666667,
+                  "generation": 2,
+                  "retired": false,
+                  "schema": 1,
+                  "states": [
+                    122.5,
+                    32.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    10.0,
+                    10.0,
+                    0.0,
+                    128.0,
+                    32.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.0,
+                    64.0,
+                    1.0
+                  ],
+                  "step": 8,
+                  "stride": 10
+                },
+                "owner_physical_acceptance": false,
+                "replacements": 1,
+                "retirements": [
+                  {
+                    "complete": false,
+                    "owner_id": -9223372004474747331,
+                    "resources": {
+                      "active": false,
+                      "body_nodes": 2,
+                      "joint_rids": 0,
+                      "owner_initialized": false,
+                      "pending_body_nodes": 2,
+                      "pending_viewports": 1,
+                      "retained_worlds": 0,
+                      "retired": true,
+                      "retirement_complete": false,
+                      "terrain_rids": 0,
+                      "viewport": 1
+                    },
+                    "retained_worlds": 0,
+                    "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                    "terrain": {
+                      "created_bodies": 1,
+                      "created_shapes": 0,
+                      "registered_bodies": 0,
+                      "registered_shapes": 0,
+                      "release_failures": 0,
+                      "released_bodies": 1,
+                      "released_shapes": 0,
+                      "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                      "unreleased": []
+                    },
+                    "terrain_rids": 0
+                  }
+                ],
+                "scene_operational": true,
+                "scope": "Mechanical-only production owner; no native World. Unsupported collision outcomes remain visible.",
+                "step": 8
+              },
+              {
+                "authored": {
+                  "bodies": [
+                    {
+                      "angular_damp": 0.0,
+                      "bounce": 0.0,
+                      "can_sleep": false,
+                      "ccd": 2,
+                      "com": "(0.0, 0.0)",
+                      "friction": 0.0,
+                      "gravity": 0.0,
+                      "id": 101,
+                      "inertia": 12.5,
+                      "layer": 1,
+                      "linear_damp": 0.0,
+                      "mask": 1,
+                      "mass": 1.0,
+                      "omega": 0.0,
+                      "pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (-500.0, 0.0)]",
+                      "rest_pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (-500.0, 0.0)]",
+                      "shapes": [
+                        {
+                          "data": 5.0,
+                          "disabled": false,
+                          "kind": "circle",
+                          "pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (0.0, 0.0)]"
+                        }
+                      ],
+                      "sleeping": false,
+                      "static": false,
+                      "velocity": "(30000.0, 0.0)"
+                    },
+                    {
+                      "angular_damp": 0.0,
+                      "bounce": 0.0,
+                      "can_sleep": false,
+                      "ccd": 0,
+                      "com": "(0.0, 0.0)",
+                      "friction": 0.0,
+                      "gravity": 0.0,
+                      "id": 202,
+                      "inertia": 2134.66666666667,
+                      "layer": 1,
+                      "linear_damp": 0.0,
+                      "mask": 1,
+                      "mass": 1.0,
+                      "omega": 0.0,
+                      "pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (-250.0, -250.0)]",
+                      "rest_pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (-250.0, -250.0)]",
+                      "shapes": [
+                        {
+                          "data": "(4.0, 160.0)",
+                          "disabled": false,
+                          "kind": "rectangle",
+                          "pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (0.0, 0.0)]"
+                        }
+                      ],
+                      "sleeping": false,
+                      "static": false,
+                      "velocity": "(0.0, 30000.0)"
+                    }
+                  ],
+                  "fixed_delta": 0.0166666666666667,
+                  "joints": [],
+                  "schema": 1,
+                  "source_generation": 0,
+                  "source_step": 0
+                },
+                "collision_observation": {
+                  "displacement_response_first_turn": false,
+                  "executed": true,
+                  "expectation": "A response in the first crossing turn",
+                  "expected_contact": true,
+                  "first_mover_velocity": "(30000.0, 0.0)",
+                  "first_target_velocity": "(0.0, 30000.0)",
+                  "linear_momentum_error": 0.0,
+                  "predicate_met": false,
+                  "response_in_first_turn": false,
+                  "scope": "Departure from authored free motion in completed displacement or velocity; not a direct impulse measurement, general CCD qualification or owner acceptance",
+                  "velocity_response_first_turn": false
+                },
+                "completed_trace": [
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 3,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      -500.0,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      -250.0,
+                      -250.0,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      1.0,
+                      4.0,
+                      160.0,
+                      0.0
+                    ],
+                    "step": 0,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 3,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      1.52587890625e-05,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      -250.0,
+                      250.000030517578,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      1.0,
+                      4.0,
+                      160.0,
+                      0.0
+                    ],
+                    "step": 1,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 3,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      500.000030517578,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      -250.0,
+                      750.000061035156,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      1.0,
+                      4.0,
+                      160.0,
+                      0.0
+                    ],
+                    "step": 2,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 3,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      1000.00006103516,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      -250.0,
+                      1250.00012207031,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      1.0,
+                      4.0,
+                      160.0,
+                      0.0
+                    ],
+                    "step": 3,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 3,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      1500.00012207031,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      -250.0,
+                      1750.00012207031,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      1.0,
+                      4.0,
+                      160.0,
+                      0.0
+                    ],
+                    "step": 4,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 3,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      2000.00012207031,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      -250.0,
+                      2250.00024414062,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      1.0,
+                      4.0,
+                      160.0,
+                      0.0
+                    ],
+                    "step": 5,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 3,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      2500.00024414062,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      -250.0,
+                      2750.00024414062,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      1.0,
+                      4.0,
+                      160.0,
+                      0.0
+                    ],
+                    "step": 6,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 3,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      3000.00024414062,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      -250.0,
+                      3250.00024414062,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      1.0,
+                      4.0,
+                      160.0,
+                      0.0
+                    ],
+                    "step": 7,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 3,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      3500.00024414062,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      -250.0,
+                      3750.00024414062,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      1.0,
+                      4.0,
+                      160.0,
+                      0.0
+                    ],
+                    "step": 8,
+                    "stride": 10
+                  }
+                ],
+                "fixed_delta": 0.0166666666666667,
+                "generation": 3,
+                "mode": 2,
+                "name": "Moving target / crossing",
+                "observation": {
+                  "applied_sequence": 0,
+                  "body_ids": [
+                    101,
+                    202
+                  ],
+                  "fixed_delta": 0.0166666666666667,
+                  "generation": 3,
+                  "retired": false,
+                  "schema": 1,
+                  "states": [
+                    3500.00024414062,
+                    0.0,
+                    0.0,
+                    30000.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    10.0,
+                    10.0,
+                    0.0,
+                    -250.0,
+                    3750.00024414062,
+                    0.0,
+                    0.0,
+                    30000.0,
+                    0.0,
+                    1.0,
+                    4.0,
+                    160.0,
+                    0.0
+                  ],
+                  "step": 8,
+                  "stride": 10
+                },
+                "owner_physical_acceptance": false,
+                "replacements": 2,
+                "retirements": [
+                  {
+                    "complete": false,
+                    "owner_id": -9223372003921099188,
+                    "resources": {
+                      "active": false,
+                      "body_nodes": 2,
+                      "joint_rids": 0,
+                      "owner_initialized": false,
+                      "pending_body_nodes": 2,
+                      "pending_viewports": 1,
+                      "retained_worlds": 0,
+                      "retired": true,
+                      "retirement_complete": false,
+                      "terrain_rids": 0,
+                      "viewport": 1
+                    },
+                    "retained_worlds": 0,
+                    "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                    "terrain": {
+                      "created_bodies": 1,
+                      "created_shapes": 0,
+                      "registered_bodies": 0,
+                      "registered_shapes": 0,
+                      "release_failures": 0,
+                      "released_bodies": 1,
+                      "released_shapes": 0,
+                      "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                      "unreleased": []
+                    },
+                    "terrain_rids": 0
+                  }
+                ],
+                "scene_operational": true,
+                "scope": "Mechanical-only production owner; no native World. Unsupported collision outcomes remain visible.",
+                "step": 8
+              },
+              {
+                "authored": {
+                  "bodies": [
+                    {
+                      "angular_damp": 0.0,
+                      "bounce": 0.0,
+                      "can_sleep": false,
+                      "ccd": 2,
+                      "com": "(0.0, 0.0)",
+                      "friction": 0.0,
+                      "gravity": 0.0,
+                      "id": 101,
+                      "inertia": 12.5,
+                      "layer": 1,
+                      "linear_damp": 0.0,
+                      "mask": 1,
+                      "mass": 1.0,
+                      "omega": 0.0,
+                      "pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (-500.0, 0.0)]",
+                      "rest_pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (-500.0, 0.0)]",
+                      "shapes": [
+                        {
+                          "data": 5.0,
+                          "disabled": false,
+                          "kind": "circle",
+                          "pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (0.0, 0.0)]"
+                        }
+                      ],
+                      "sleeping": false,
+                      "static": false,
+                      "velocity": "(30000.0, 0.0)"
+                    },
+                    {
+                      "angular_damp": 0.0,
+                      "bounce": 0.0,
+                      "can_sleep": false,
+                      "ccd": 0,
+                      "com": "(0.0, 0.0)",
+                      "friction": 0.0,
+                      "gravity": 0.0,
+                      "id": 202,
+                      "inertia": 2134.66666666667,
+                      "layer": 1,
+                      "linear_damp": 0.0,
+                      "mask": 1,
+                      "mass": 1.0,
+                      "omega": 0.0,
+                      "pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (-250.0, -500.0)]",
+                      "rest_pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (-250.0, -500.0)]",
+                      "shapes": [
+                        {
+                          "data": "(4.0, 160.0)",
+                          "disabled": false,
+                          "kind": "rectangle",
+                          "pose": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (0.0, 0.0)]"
+                        }
+                      ],
+                      "sleeping": false,
+                      "static": false,
+                      "velocity": "(0.0, 30000.0)"
+                    }
+                  ],
+                  "fixed_delta": 0.0166666666666667,
+                  "joints": [],
+                  "schema": 1,
+                  "source_generation": 0,
+                  "source_step": 0
+                },
+                "collision_observation": {
+                  "displacement_response_first_turn": false,
+                  "executed": true,
+                  "expectation": "Free motion: paths cross at different times",
+                  "expected_contact": false,
+                  "first_mover_velocity": "(30000.0, 0.0)",
+                  "first_target_velocity": "(0.0, 30000.0)",
+                  "linear_momentum_error": 0.0,
+                  "predicate_met": true,
+                  "response_in_first_turn": false,
+                  "scope": "Departure from authored free motion in completed displacement or velocity; not a direct impulse measurement, general CCD qualification or owner acceptance",
+                  "velocity_response_first_turn": false
+                },
+                "completed_trace": [
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 4,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      -500.0,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      -250.0,
+                      -500.0,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      1.0,
+                      4.0,
+                      160.0,
+                      0.0
+                    ],
+                    "step": 0,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 4,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      1.52587890625e-05,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      -250.0,
+                      1.52587890625e-05,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      1.0,
+                      4.0,
+                      160.0,
+                      0.0
+                    ],
+                    "step": 1,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 4,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      500.000030517578,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      -250.0,
+                      500.000030517578,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      1.0,
+                      4.0,
+                      160.0,
+                      0.0
+                    ],
+                    "step": 2,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 4,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      1000.00006103516,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      -250.0,
+                      1000.00006103516,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      1.0,
+                      4.0,
+                      160.0,
+                      0.0
+                    ],
+                    "step": 3,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 4,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      1500.00012207031,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      -250.0,
+                      1500.00012207031,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      1.0,
+                      4.0,
+                      160.0,
+                      0.0
+                    ],
+                    "step": 4,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 4,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      2000.00012207031,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      -250.0,
+                      2000.00012207031,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      1.0,
+                      4.0,
+                      160.0,
+                      0.0
+                    ],
+                    "step": 5,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 4,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      2500.00024414062,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      -250.0,
+                      2500.00024414062,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      1.0,
+                      4.0,
+                      160.0,
+                      0.0
+                    ],
+                    "step": 6,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 4,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      3000.00024414062,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      -250.0,
+                      3000.00024414062,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      1.0,
+                      4.0,
+                      160.0,
+                      0.0
+                    ],
+                    "step": 7,
+                    "stride": 10
+                  },
+                  {
+                    "applied_sequence": 0,
+                    "body_ids": [
+                      101,
+                      202
+                    ],
+                    "fixed_delta": 0.0166666666666667,
+                    "generation": 4,
+                    "retired": false,
+                    "schema": 1,
+                    "states": [
+                      3500.00024414062,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      0.0,
+                      1.0,
+                      10.0,
+                      10.0,
+                      0.0,
+                      -250.0,
+                      3500.00024414062,
+                      0.0,
+                      0.0,
+                      30000.0,
+                      0.0,
+                      1.0,
+                      4.0,
+                      160.0,
+                      0.0
+                    ],
+                    "step": 8,
+                    "stride": 10
+                  }
+                ],
+                "fixed_delta": 0.0166666666666667,
+                "generation": 4,
+                "mode": 3,
+                "name": "Moving target / near miss",
+                "observation": {
+                  "applied_sequence": 0,
+                  "body_ids": [
+                    101,
+                    202
+                  ],
+                  "fixed_delta": 0.0166666666666667,
+                  "generation": 4,
+                  "retired": false,
+                  "schema": 1,
+                  "states": [
+                    3500.00024414062,
+                    0.0,
+                    0.0,
+                    30000.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    10.0,
+                    10.0,
+                    0.0,
+                    -250.0,
+                    3500.00024414062,
+                    0.0,
+                    0.0,
+                    30000.0,
+                    0.0,
+                    1.0,
+                    4.0,
+                    160.0,
+                    0.0
+                  ],
+                  "step": 8,
+                  "stride": 10
+                },
+                "owner_physical_acceptance": false,
+                "replacements": 3,
+                "retirements": [
+                  {
+                    "complete": false,
+                    "owner_id": -9223372003518445984,
+                    "resources": {
+                      "active": false,
+                      "body_nodes": 2,
+                      "joint_rids": 0,
+                      "owner_initialized": false,
+                      "pending_body_nodes": 2,
+                      "pending_viewports": 1,
+                      "retained_worlds": 0,
+                      "retired": true,
+                      "retirement_complete": false,
+                      "terrain_rids": 0,
+                      "viewport": 1
+                    },
+                    "retained_worlds": 0,
+                    "scope": "retired semantic owner, raw resources and actual deferred node retirement",
+                    "terrain": {
+                      "created_bodies": 1,
+                      "created_shapes": 0,
+                      "registered_bodies": 0,
+                      "registered_shapes": 0,
+                      "release_failures": 0,
+                      "released_bodies": 1,
+                      "released_shapes": 0,
+                      "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                      "unreleased": []
+                    },
+                    "terrain_rids": 0
+                  }
+                ],
+                "scene_operational": true,
+                "scope": "Mechanical-only production owner; no native World. Unsupported collision outcomes remain visible.",
+                "step": 8
+              }
+            ],
+            "ok": true,
+            "scope": "Scene operation, true near-miss control, exact observation, bounded recording and retirement. Other collision predicates are exploratory and individually retained."
+          }
+        },
+        {
+          "label": "entry",
+          "command": [
+            "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+            "--headless",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/836ac08e78f0/runtime-intake/collision-graphical-feeb/godot",
+            "res://rapier_collision_bench.tscn",
+            "--quit-after",
+            "6"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 0.86751484899969,
+          "log_sha256": "1672cec47e32b7403a699e82cb28b1853013e27d27fed887985d93d8d3dab007",
+          "terminal": null
+        }
+      ],
+      "ok": true
+    },
+    "prepared_retirement_baseline_and_correction": {
+      "schema": "cybersand.rapier-admission004.prepared-retirement-independent.v1",
+      "corrected_source": "2dea995dc9983babad411e26bb4958168d365927",
+      "reference_source": "47fb28ded24bf677858ff0da78d2d5ed3ccdb4a5",
+      "overridden_paths": [
+        "godot/scripts/main.gd",
+        "godot/scripts/prepared_physical_session.gd",
+        "godot/scripts/prepared_reference_body_session.gd",
+        "godot/scripts/prepared_trial_body_session.gd"
+      ],
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "runtime_sha256": {
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "dc5fefc5be577ea87c5b278fca4dc38c1d144f925266be0dd40f4135fd4493d3",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+      },
+      "scope": "Actual pinned Linux engine with authenticated candidate overlay; independent differential prepared reference/trial lifecycle and Main raw-resource custody. No Windows or committed-runtime claim.",
+      "rows": [
+        {
+          "label": "import",
+          "exit": 0,
+          "elapsed_seconds": 9.208684505000292,
+          "log_sha256": "e117d681ef9f8527a3ea4c439a03f280f669507f1e49ed046b9c5124cf987926",
+          "terminal": null,
+          "command": [
+            "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+            "--headless",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/836ac08e78f0/mechanical-004-local/prepared-retirement-independent/stage/godot",
+            "--editor",
+            "--quit"
+          ]
+        },
+        {
+          "label": "reference-close",
+          "exit": 1,
+          "elapsed_seconds": 3.2288124639999296,
+          "log_sha256": "e73edc6e4ca3efd319b60ab2a50aed6a26fdc4eaac88fd8fa1e9b6faaa722557",
+          "terminal": {
+            "checks": 48,
+            "failures": [
+              "reference_body pending close retires the actual bridge before its World",
+              "reference_body adopted close retires the actual bridge before its World",
+              "trial_body pending close retires the actual bridge before its World",
+              "trial_body adopted close retires the actual bridge before its World"
+            ],
+            "ok": false,
+            "receipts": [
+              {
+                "adopted": false,
+                "after": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 2,
+                  "registered_shapes": 2,
+                  "release_failures": 0,
+                  "released_bodies": 0,
+                  "released_shapes": 0,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "before": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 2,
+                  "registered_shapes": 2,
+                  "release_failures": 0,
+                  "released_bodies": 0,
+                  "released_shapes": 0,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "kind": "reference_body"
+              },
+              {
+                "adopted": true,
+                "after": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 2,
+                  "registered_shapes": 2,
+                  "release_failures": 0,
+                  "released_bodies": 0,
+                  "released_shapes": 0,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "before": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 2,
+                  "registered_shapes": 2,
+                  "release_failures": 0,
+                  "released_bodies": 0,
+                  "released_shapes": 0,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "kind": "reference_body"
+              },
+              {
+                "adopted": false,
+                "after": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 2,
+                  "registered_shapes": 2,
+                  "release_failures": 0,
+                  "released_bodies": 0,
+                  "released_shapes": 0,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "before": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 2,
+                  "registered_shapes": 2,
+                  "release_failures": 0,
+                  "released_bodies": 0,
+                  "released_shapes": 0,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "kind": "trial_body"
+              },
+              {
+                "adopted": true,
+                "after": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 2,
+                  "registered_shapes": 2,
+                  "release_failures": 0,
+                  "released_bodies": 0,
+                  "released_shapes": 0,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "before": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 2,
+                  "registered_shapes": 2,
+                  "release_failures": 0,
+                  "released_bodies": 0,
+                  "released_shapes": 0,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "kind": "trial_body"
+              }
+            ],
+            "scope": "actual prepared reference/trial bridge retirement and Main raw-resource custody"
+          },
+          "command": [
+            "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+            "--headless",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/836ac08e78f0/mechanical-004-local/prepared-retirement-independent/stage/godot",
+            "--script",
+            "res://tests/test_rapier_reference_retirement.gd"
+          ]
+        },
+        {
+          "label": "corrected-close",
+          "exit": 0,
+          "elapsed_seconds": 3.445997911000177,
+          "log_sha256": "bf7eff9743123c31b733a802cb2781d3096d4b02c2e011028d96e4ced1eaf508",
+          "terminal": {
+            "checks": 86,
+            "failures": [],
+            "ok": true,
+            "receipts": [
+              {
+                "adopted": false,
+                "after": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 0,
+                  "registered_shapes": 0,
+                  "release_failures": 0,
+                  "released_bodies": 2,
+                  "released_shapes": 2,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "before": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 2,
+                  "registered_shapes": 2,
+                  "release_failures": 0,
+                  "released_bodies": 0,
+                  "released_shapes": 0,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "kind": "reference_body"
+              },
+              {
+                "adopted": true,
+                "after": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 0,
+                  "registered_shapes": 0,
+                  "release_failures": 0,
+                  "released_bodies": 2,
+                  "released_shapes": 2,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "before": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 2,
+                  "registered_shapes": 2,
+                  "release_failures": 0,
+                  "released_bodies": 0,
+                  "released_shapes": 0,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "kind": "reference_body"
+              },
+              {
+                "adopted": false,
+                "after": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 0,
+                  "registered_shapes": 0,
+                  "release_failures": 0,
+                  "released_bodies": 2,
+                  "released_shapes": 2,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "before": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 2,
+                  "registered_shapes": 2,
+                  "release_failures": 0,
+                  "released_bodies": 0,
+                  "released_shapes": 0,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "kind": "trial_body"
+              },
+              {
+                "adopted": true,
+                "after": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 0,
+                  "registered_shapes": 0,
+                  "release_failures": 0,
+                  "released_bodies": 2,
+                  "released_shapes": 2,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "before": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 2,
+                  "registered_shapes": 2,
+                  "release_failures": 0,
+                  "released_bodies": 0,
+                  "released_shapes": 0,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "kind": "trial_body"
+              },
+              {
+                "final": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 0,
+                  "registered_shapes": 0,
+                  "release_failures": 1,
+                  "released_bodies": 2,
+                  "released_shapes": 2,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "held": [
+                  {
+                    "complete": false,
+                    "owner_id": -9223371942768146830,
+                    "retained_worlds": 1,
+                    "scope": "raw resource custody; no physics stepping or backend allocator reclamation claim",
+                    "terrain": {
+                      "created_bodies": 2,
+                      "created_shapes": 2,
+                      "registered_bodies": 0,
+                      "registered_shapes": 0,
+                      "release_failures": 1,
+                      "released_bodies": 1,
+                      "released_shapes": 2,
+                      "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                      "unreleased": [
+                        {
+                          "kind": "body",
+                          "rid_id": 146
+                        }
+                      ]
+                    },
+                    "terrain_rids": 1
+                  }
+                ],
+                "kind": "reference_body",
+                "pending": true
+              },
+              {
+                "final": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 0,
+                  "registered_shapes": 0,
+                  "release_failures": 1,
+                  "released_bodies": 2,
+                  "released_shapes": 2,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "held": [
+                  {
+                    "complete": false,
+                    "owner_id": -9223371941040093440,
+                    "retained_worlds": 1,
+                    "scope": "raw resource custody; no physics stepping or backend allocator reclamation claim",
+                    "terrain": {
+                      "created_bodies": 2,
+                      "created_shapes": 2,
+                      "registered_bodies": 0,
+                      "registered_shapes": 0,
+                      "release_failures": 1,
+                      "released_bodies": 1,
+                      "released_shapes": 2,
+                      "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                      "unreleased": [
+                        {
+                          "kind": "body",
+                          "rid_id": 185
+                        }
+                      ]
+                    },
+                    "terrain_rids": 1
+                  }
+                ],
+                "kind": "reference_body",
+                "pending": false
+              },
+              {
+                "final": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 0,
+                  "registered_shapes": 0,
+                  "release_failures": 1,
+                  "released_bodies": 2,
+                  "released_shapes": 2,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "held": [
+                  {
+                    "complete": false,
+                    "owner_id": -9223371939295263022,
+                    "retained_worlds": 1,
+                    "scope": "raw resource custody; no physics stepping or backend allocator reclamation claim",
+                    "terrain": {
+                      "created_bodies": 2,
+                      "created_shapes": 2,
+                      "registered_bodies": 0,
+                      "registered_shapes": 0,
+                      "release_failures": 1,
+                      "released_bodies": 1,
+                      "released_shapes": 2,
+                      "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                      "unreleased": [
+                        {
+                          "kind": "body",
+                          "rid_id": 216
+                        }
+                      ]
+                    },
+                    "terrain_rids": 1
+                  }
+                ],
+                "kind": "trial_body",
+                "pending": true
+              },
+              {
+                "final": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 0,
+                  "registered_shapes": 0,
+                  "release_failures": 1,
+                  "released_bodies": 2,
+                  "released_shapes": 2,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "held": [
+                  {
+                    "complete": false,
+                    "owner_id": -9223371937667873073,
+                    "retained_worlds": 1,
+                    "scope": "raw resource custody; no physics stepping or backend allocator reclamation claim",
+                    "terrain": {
+                      "created_bodies": 2,
+                      "created_shapes": 2,
+                      "registered_bodies": 0,
+                      "registered_shapes": 0,
+                      "release_failures": 1,
+                      "released_bodies": 1,
+                      "released_shapes": 2,
+                      "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                      "unreleased": [
+                        {
+                          "kind": "body",
+                          "rid_id": 247
+                        }
+                      ]
+                    },
+                    "terrain_rids": 1
+                  }
+                ],
+                "kind": "trial_body",
+                "pending": false
+              }
+            ],
+            "scope": "actual prepared reference/trial bridge retirement and Main raw-resource custody"
+          },
+          "command": [
+            "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+            "--headless",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/836ac08e78f0/mechanical-004-local/prepared-retirement-independent/stage/godot",
+            "--script",
+            "res://tests/test_rapier_reference_retirement.gd"
+          ]
+        }
+      ],
+      "ok": true,
+      "source_review": {
+        "selected_core_paths": [
+          "godot/scripts/main.gd",
+          "godot/scripts/prepared_physical_session.gd",
+          "godot/scripts/prepared_reference_body_session.gd",
+          "godot/scripts/prepared_trial_body_session.gd"
+        ],
+        "native_or_backend_sources_changed": false,
+        "additional_solver_steps_added": false,
+        "custody_model": "existing PhysicalActorSession.RetirementCustody",
+        "pending_release_reuse_guard_reviewed": true
+      }
+    },
+    "prepared_retirement_s2": {
+      "schema": "cybersand.rapier-admission004.prepared-retirement-independent.v1",
+      "corrected_source": "62155a861ba42de3c639e3c733c5e708fa510334",
+      "reference_source": "47fb28ded24bf677858ff0da78d2d5ed3ccdb4a5",
+      "overridden_paths": [
+        "godot/scripts/main.gd",
+        "godot/scripts/prepared_physical_session.gd",
+        "godot/scripts/prepared_reference_body_session.gd",
+        "godot/scripts/prepared_trial_body_session.gd"
+      ],
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "runtime_sha256": {
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "dc5fefc5be577ea87c5b278fca4dc38c1d144f925266be0dd40f4135fd4493d3",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+      },
+      "scope": "Independent actual pinned Linux engine replay of complete S2 lifecycle, preserved reference poses and trial native continuation. Reference failures independently retained in predecessor review; no Windows or committed-runtime claim.",
+      "rows": [
+        {
+          "label": "import",
+          "exit": 0,
+          "elapsed_seconds": 9.802453448000051,
+          "log_sha256": "e117d681ef9f8527a3ea4c439a03f280f669507f1e49ed046b9c5124cf987926",
+          "terminal": null,
+          "command": [
+            "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+            "--headless",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/836ac08e78f0/mechanical-004-local/prepared-retirement-independent-s2/stage/godot",
+            "--editor",
+            "--quit"
+          ]
+        },
+        {
+          "label": "corrected-close",
+          "exit": 0,
+          "elapsed_seconds": 2.7211549929998,
+          "log_sha256": "4d3f051f6e7297892c1cd13ad655457ac526d7b4a939fb5d89dd681639a64894",
+          "terminal": {
+            "checks": 112,
+            "failures": [],
+            "ok": true,
+            "receipts": [
+              {
+                "adopted": false,
+                "after": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 0,
+                  "registered_shapes": 0,
+                  "release_failures": 0,
+                  "released_bodies": 2,
+                  "released_shapes": 2,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "before": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 2,
+                  "registered_shapes": 2,
+                  "release_failures": 0,
+                  "released_bodies": 0,
+                  "released_shapes": 0,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "kind": "reference_body"
+              },
+              {
+                "adopted": true,
+                "after": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 0,
+                  "registered_shapes": 0,
+                  "release_failures": 0,
+                  "released_bodies": 2,
+                  "released_shapes": 2,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "before": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 2,
+                  "registered_shapes": 2,
+                  "release_failures": 0,
+                  "released_bodies": 0,
+                  "released_shapes": 0,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "kind": "reference_body"
+              },
+              {
+                "adopted": false,
+                "after": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 0,
+                  "registered_shapes": 0,
+                  "release_failures": 0,
+                  "released_bodies": 2,
+                  "released_shapes": 2,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "before": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 2,
+                  "registered_shapes": 2,
+                  "release_failures": 0,
+                  "released_bodies": 0,
+                  "released_shapes": 0,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "kind": "trial_body"
+              },
+              {
+                "adopted": true,
+                "after": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 0,
+                  "registered_shapes": 0,
+                  "release_failures": 0,
+                  "released_bodies": 2,
+                  "released_shapes": 2,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "before": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 2,
+                  "registered_shapes": 2,
+                  "release_failures": 0,
+                  "released_bodies": 0,
+                  "released_shapes": 0,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "kind": "trial_body"
+              },
+              {
+                "final": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 0,
+                  "registered_shapes": 0,
+                  "release_failures": 1,
+                  "released_bodies": 2,
+                  "released_shapes": 2,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "held": [
+                  {
+                    "complete": false,
+                    "owner_id": -9223371942298384696,
+                    "retained_worlds": 1,
+                    "scope": "raw resource custody; no physics stepping or backend allocator reclamation claim",
+                    "terrain": {
+                      "created_bodies": 2,
+                      "created_shapes": 2,
+                      "registered_bodies": 0,
+                      "registered_shapes": 0,
+                      "release_failures": 1,
+                      "released_bodies": 1,
+                      "released_shapes": 2,
+                      "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                      "unreleased": [
+                        {
+                          "kind": "body",
+                          "rid_id": 176
+                        }
+                      ]
+                    },
+                    "terrain_rids": 1
+                  }
+                ],
+                "kind": "reference_body",
+                "route": "pre_admission"
+              },
+              {
+                "final": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 0,
+                  "registered_shapes": 0,
+                  "release_failures": 1,
+                  "released_bodies": 2,
+                  "released_shapes": 2,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "held": [
+                  {
+                    "complete": false,
+                    "owner_id": -9223371940570331392,
+                    "retained_worlds": 1,
+                    "scope": "raw resource custody; no physics stepping or backend allocator reclamation claim",
+                    "terrain": {
+                      "created_bodies": 2,
+                      "created_shapes": 2,
+                      "registered_bodies": 0,
+                      "registered_shapes": 0,
+                      "release_failures": 1,
+                      "released_bodies": 1,
+                      "released_shapes": 2,
+                      "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                      "unreleased": [
+                        {
+                          "kind": "body",
+                          "rid_id": 215
+                        }
+                      ]
+                    },
+                    "terrain_rids": 1
+                  }
+                ],
+                "kind": "reference_body",
+                "route": "pending"
+              },
+              {
+                "final": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 0,
+                  "registered_shapes": 0,
+                  "release_failures": 1,
+                  "released_bodies": 2,
+                  "released_shapes": 2,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "held": [
+                  {
+                    "complete": false,
+                    "owner_id": -9223371938842278196,
+                    "retained_worlds": 1,
+                    "scope": "raw resource custody; no physics stepping or backend allocator reclamation claim",
+                    "terrain": {
+                      "created_bodies": 2,
+                      "created_shapes": 2,
+                      "registered_bodies": 0,
+                      "registered_shapes": 0,
+                      "release_failures": 1,
+                      "released_bodies": 1,
+                      "released_shapes": 2,
+                      "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                      "unreleased": [
+                        {
+                          "kind": "body",
+                          "rid_id": 254
+                        }
+                      ]
+                    },
+                    "terrain_rids": 1
+                  }
+                ],
+                "kind": "reference_body",
+                "route": "adopted"
+              },
+              {
+                "final": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 0,
+                  "registered_shapes": 0,
+                  "release_failures": 1,
+                  "released_bodies": 2,
+                  "released_shapes": 2,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "held": [
+                  {
+                    "complete": false,
+                    "owner_id": -9223371937097447730,
+                    "retained_worlds": 1,
+                    "scope": "raw resource custody; no physics stepping or backend allocator reclamation claim",
+                    "terrain": {
+                      "created_bodies": 2,
+                      "created_shapes": 2,
+                      "registered_bodies": 0,
+                      "registered_shapes": 0,
+                      "release_failures": 1,
+                      "released_bodies": 1,
+                      "released_shapes": 2,
+                      "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                      "unreleased": [
+                        {
+                          "kind": "body",
+                          "rid_id": 285
+                        }
+                      ]
+                    },
+                    "terrain_rids": 1
+                  }
+                ],
+                "kind": "trial_body",
+                "route": "pre_admission"
+              },
+              {
+                "final": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 0,
+                  "registered_shapes": 0,
+                  "release_failures": 1,
+                  "released_bodies": 2,
+                  "released_shapes": 2,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "held": [
+                  {
+                    "complete": false,
+                    "owner_id": -9223371935470057691,
+                    "retained_worlds": 1,
+                    "scope": "raw resource custody; no physics stepping or backend allocator reclamation claim",
+                    "terrain": {
+                      "created_bodies": 2,
+                      "created_shapes": 2,
+                      "registered_bodies": 0,
+                      "registered_shapes": 0,
+                      "release_failures": 1,
+                      "released_bodies": 1,
+                      "released_shapes": 2,
+                      "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                      "unreleased": [
+                        {
+                          "kind": "body",
+                          "rid_id": 316
+                        }
+                      ]
+                    },
+                    "terrain_rids": 1
+                  }
+                ],
+                "kind": "trial_body",
+                "route": "pending"
+              },
+              {
+                "final": {
+                  "created_bodies": 2,
+                  "created_shapes": 2,
+                  "registered_bodies": 0,
+                  "registered_shapes": 0,
+                  "release_failures": 1,
+                  "released_bodies": 2,
+                  "released_shapes": 2,
+                  "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                  "unreleased": []
+                },
+                "held": [
+                  {
+                    "complete": false,
+                    "owner_id": -9223371933842667741,
+                    "retained_worlds": 1,
+                    "scope": "raw resource custody; no physics stepping or backend allocator reclamation claim",
+                    "terrain": {
+                      "created_bodies": 2,
+                      "created_shapes": 2,
+                      "registered_bodies": 0,
+                      "registered_shapes": 0,
+                      "release_failures": 1,
+                      "released_bodies": 1,
+                      "released_shapes": 2,
+                      "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                      "unreleased": [
+                        {
+                          "kind": "body",
+                          "rid_id": 347
+                        }
+                      ]
+                    },
+                    "terrain_rids": 1
+                  }
+                ],
+                "kind": "trial_body",
+                "route": "adopted"
+              }
+            ],
+            "scope": "actual prepared reference/trial bridge retirement and Main raw-resource custody"
+          },
+          "command": [
+            "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+            "--headless",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/836ac08e78f0/mechanical-004-local/prepared-retirement-independent-s2/stage/godot",
+            "--script",
+            "res://tests/test_rapier_reference_retirement.gd"
+          ]
+        },
+        {
+          "label": "test_liquid_reference_body_poses",
+          "exit": 0,
+          "elapsed_seconds": 3.1187785519996396,
+          "log_sha256": "558b82b13803fda6c40d30f3d02f36c8392b8b4969ea71b29ed194c80029ea9b",
+          "terminal": null,
+          "command": [
+            "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+            "--headless",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/836ac08e78f0/mechanical-004-local/prepared-retirement-independent-s2/stage/godot",
+            "--script",
+            "res://tests/test_liquid_reference_body_poses.gd"
+          ]
+        },
+        {
+          "label": "test_liquid_trial_body",
+          "exit": 0,
+          "elapsed_seconds": 20.126514521999525,
+          "log_sha256": "cf2c7a535ebe53d681f76494bad96a8a0eb59a0714a81c9cb205e1265c3014e5",
+          "terminal": null,
+          "command": [
+            "/workspace/scratch/b5ff5c354306/crash-check/engine/Godot_v4.7-stable_linux.x86_64",
+            "--headless",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/workspace/scratch/836ac08e78f0/mechanical-004-local/prepared-retirement-independent-s2/stage/godot",
+            "--script",
+            "res://tests/test_liquid_trial_body.gd"
+          ]
+        }
+      ],
+      "ok": true
+    }
+  },
+  "physical_owner_acceptance": false
+}

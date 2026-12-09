@@ -467,6 +467,12 @@ func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnati
 				collider.shape = rectangle
 			body.add_child(collider)
 		add_child(body)
+		# This factory authors a new awake actor. Rapier's public sleeping query
+		# initially reports its not-yet-published active-list state, even though
+		# the new RigidBody2D is authored awake. Install that initial choice before
+		# the bridge acquires and preserves the authoritative sleeping state.
+		# This is construction, not a wake applied when an existing owner changes.
+		PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING, false)
 		_parts.append(body)
 		_sizes.append(part.size)
 		_inertias.append(body.inertia)

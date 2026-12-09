@@ -1,0 +1,105 @@
+[
+  {
+    "path": "relocated-package/inherited/audition/package-execution.json",
+    "schema": "cybersand.material-audition.execution",
+    "status": "passed",
+    "source_commit": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+    "package_manifest_sha256": "7b183a8609ed04a01ca0b173899eb2f6a7d349f58d4828192380aef2fef83a01",
+    "relocated_zip_executed": true,
+    "candidate_sha256": "cf82dd328edb04b4f833576b972b45078dd5c736bf69cbf021c0bfde21a5966a",
+    "cases": [
+      {
+        "name": "import",
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_seconds": 17.312000000000012,
+        "timeout_seconds": 900
+      },
+      {
+        "name": "test_material_audition",
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_seconds": 223.45399999999995,
+        "timeout_seconds": 1200
+      },
+      {
+        "name": "test_material_audition_authored_scenes",
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_seconds": 47.67100000000005,
+        "timeout_seconds": 1200
+      },
+      {
+        "name": "test_material_audition_profile",
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_seconds": 3.2659999999999627,
+        "timeout_seconds": 1200
+      },
+      {
+        "name": "test_material_audition_ui_contract",
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_seconds": 1.5939999999999372,
+        "timeout_seconds": 1200
+      },
+      {
+        "name": "test_material_audition_layout",
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_seconds": 1.3900000000001,
+        "timeout_seconds": 1200
+      },
+      {
+        "name": "test_material_lab_ui",
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_seconds": 7.0,
+        "timeout_seconds": 1200
+      },
+      {
+        "name": "test_material_lab_catalogue",
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_seconds": 0.8279999999999745,
+        "timeout_seconds": 1200
+      },
+      {
+        "name": "test_material_lab_experiment",
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_seconds": 9.312999999999988,
+        "timeout_seconds": 1200
+      },
+      {
+        "name": "test_material_lab_diagnostics",
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_seconds": 4.4529999999999745,
+        "timeout_seconds": 1200
+      }
+    ]
+  },
+  {
+    "path": "relocated-package/inherited/package-execution.json",
+    "schema": "cybersand.material-renaissance.package-execution",
+    "status": "passed",
+    "source_commit": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+    "archive_sha256": "575d399e9a323f8b8f7d2f595c4242f436b200b659c06a61c69b5363ff6a01a9",
+    "package_manifest_sha256": "7b183a8609ed04a01ca0b173899eb2f6a7d349f58d4828192380aef2fef83a01",
+    "relocated_zip_executed": true,
+    "cases": []
+  },
+  {
+    "path": "relocated-package/package-execution.json",
+    "schema": "cybersand.megaflora002.package-execution.v1",
+    "status": "passed",
+    "source_commit": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+    "archive_sha256": "575d399e9a323f8b8f7d2f595c4242f436b200b659c06a61c69b5363ff6a01a9",
+    "package_manifest_sha256": "7b183a8609ed04a01ca0b173899eb2f6a7d349f58d4828192380aef2fef83a01",
+    "relocated_zip_executed": true,
+    "botanical_execution_sha256": "3045a7e69a56fbe85ab81eca0b58566e98df6983903dab9490ccf14e15e49e32",
+    "inherited_execution_sha256": "01014bed0bdf7f3374ec18159408077efcaa4a4c203179752de04abb687d2c31",
+    "cases": []
+  }
+]

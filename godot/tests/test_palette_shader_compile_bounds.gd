@@ -9,6 +9,8 @@ const Context = preload("res://tests/palette_qualification_context.gd")
 const PALETTE_PATH: String = "res://shaders/material_palette.gdshader"
 const SINGLE_EXIT_FUNCTIONS: Array[String] = [
 	"vec4 apply_building_finish(",
+	"vec4 apply_exotic_material_finish(",
+	"vec4 apply_living_material_finish(",
 	"vec4 apply_material_flair(",
 	"vec4 apply_neighbour_relief(",
 	"vec4 apply_structured_fill(",
@@ -88,6 +90,20 @@ func _run() -> void:
 		"reselecting the ANGLE palette must not stack a second define")
 	_expect(CyberPaletteShader.palette_for_driver(bounded, "opengl3") == palette,
 		"native OpenGL must resolve a selected palette back to its source")
+	# Preserve the original three noise samples and expression. A shared dynamic
+	# loop changed strict HDR pixels, so neither a mutable count nor a dead vertex
+	# bound may disguise an omitted octave or a reordered approximation.
+	var uniform_names: Array[StringName] = []
+	for info: Dictionary in bounded.get_shader_uniform_list():
+		uniform_names.append(StringName(info.get("name", "")))
+	_expect(uniform_names.has(&"world_size_px") and not uniform_names.has(&"palette_fbm_octaves"),
+		"ANGLE octave work must not become a mutable shader uniform")
+	var fbm_body: String = _body(code, "float fbm3(")
+	_expect(not code.contains("palette_fbm_octaves") and _count_calls(fbm_body, "value_noise") == 3,
+		"all three original noise samples must remain explicit without an unused vertex bound")
+	var compact_fbm: String = fbm_body.replace(" ", "").replace("\t", "").replace("\n", "").replace("\r", "")
+	_expect(compact_fbm == "{returnvalue_noise(p)*0.55+value_noise(p*2.03+vec2(17.1,3.7))*0.30+value_noise(p*4.11+vec2(5.3,29.9))*0.15;}",
+		"ANGLE octave work must preserve the original coordinates, weights and expression order")
 
 
 	var identity: Dictionary = CyberPaletteShader.provenance(bounded)

@@ -130,8 +130,9 @@ template<class Reader> QuantityLedgerSnapshot quantity_read(Reader& in) {
     return value;
 }
 
+template <class Sink>
 struct QuantityHashWriter {
-    std::uint64_t& hash;
+    Sink& hash;
     template<class Integer> void put(Integer value) { hash_integer(hash, value); }
 };
 
@@ -148,6 +149,44 @@ QuantityLedgerSnapshot World::quantity_ledger() const {
     if (tick_in_progress_) throw std::logic_error("cannot read quantity ledger during tick");
     validate_quantity_ledger(false);
     return quantity_;
+}
+
+StoredMaterialCensus World::material_census(RectI64 region, std::size_t maximum_cells) const {
+    require_healthy();
+    StoredMaterialCensus result;
+    if (tick_in_progress_ || region.width <= 0 || region.height <= 0) return result;
+    const auto edge = static_cast<std::size_t>(config_.chunk_size);
+    const auto area = edge * edge;
+    result.resident_chunks = chunks_.size();
+    if (chunks_.size() > maximum_cells / area) return result;
+    for (const auto& [coordinate, chunk] : chunks_) {
+        (void)chunk;
+        const auto width = static_cast<std::int64_t>(edge);
+        const auto low = std::numeric_limits<std::int64_t>::min() / width;
+        const auto high = (std::numeric_limits<std::int64_t>::max() - width + 1) / width;
+        if (coordinate.x < low || coordinate.x > high || coordinate.y < low || coordinate.y > high)
+            return result;
+    }
+    for (const auto& [coordinate, chunk] : chunks_) {
+        const auto base_x = coordinate.x * static_cast<std::int64_t>(edge);
+        const auto base_y = coordinate.y * static_cast<std::int64_t>(edge);
+        for (std::size_t at = 0; at < chunk->cells.size(); ++at) {
+            const auto material = chunk->cells[at].material_value();
+            if (material == Material::Empty) continue;
+            const auto slot = static_cast<std::uint8_t>(material);
+            ++result.material_cells[slot];
+            const auto x = base_x + static_cast<std::int64_t>(at % edge);
+            const auto y = base_y + static_cast<std::int64_t>(at / edge);
+            // Unsigned differences avoid signed overflow at either endpoint.
+            if (x < region.x || y < region.y ||
+                static_cast<std::uint64_t>(x) - static_cast<std::uint64_t>(region.x) >= static_cast<std::uint64_t>(region.width) ||
+                static_cast<std::uint64_t>(y) - static_cast<std::uint64_t>(region.y) >= static_cast<std::uint64_t>(region.height))
+                ++result.outside_region_cells[slot];
+        }
+    }
+    result.scanned_cells = chunks_.size() * area;
+    result.complete = true;
+    return result;
 }
 
 void World::initialize_quantity_ledger(const QuantityConstructionSeed& seed) {

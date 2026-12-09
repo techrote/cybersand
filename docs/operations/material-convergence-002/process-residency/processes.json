@@ -1,0 +1,84 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "runs": [
+    {
+      "sequence": 1,
+      "label": "eager",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/tmp/cybersand-mrc002/process-residency/eager",
+        "12",
+        "16",
+        "1"
+      ],
+      "returncode": 0,
+      "wall_seconds_observer_not_benchmark": 6.019449472427368,
+      "raw_sha256": "c6b38a4fd403cc6f42edee012fcd51f7506250381328d0734c3f6cb6e681cc60",
+      "raw_file": "01-eager.jsonl"
+    },
+    {
+      "sequence": 2,
+      "label": "selected",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/tmp/cybersand-mrc002/process-residency/selected",
+        "12",
+        "16",
+        "1"
+      ],
+      "returncode": 0,
+      "wall_seconds_observer_not_benchmark": 5.495518207550049,
+      "raw_sha256": "cf584b3f64004f726686d2e39c9d5450ce4b2cb01b395dd1c1881a621c64312f",
+      "raw_file": "02-selected.jsonl"
+    },
+    {
+      "sequence": 3,
+      "label": "selected",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/tmp/cybersand-mrc002/process-residency/selected",
+        "12",
+        "16",
+        "1"
+      ],
+      "returncode": 0,
+      "wall_seconds_observer_not_benchmark": 5.632533311843872,
+      "raw_sha256": "21cc8740886aa4dbe00b468a48ed901024248603703408aebe5b44a87abd8bf4",
+      "raw_file": "03-selected.jsonl"
+    },
+    {
+      "sequence": 4,
+      "label": "eager",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/tmp/cybersand-mrc002/process-residency/eager",
+        "12",
+        "16",
+        "1"
+      ],
+      "returncode": 0,
+      "wall_seconds_observer_not_benchmark": 5.0801661014556885,
+      "raw_sha256": "fffe9371aa3b21e7c473559236d23c35594bd62273fb916f833d9c05b0e1b6a8",
+      "raw_file": "04-eager.jsonl"
+    }
+  ]
+}

@@ -151,7 +151,7 @@ jobs:
           set -euo pipefail
           git lfs install --local
           git lfs pull --include="godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" --exclude=""
-          python -c 'import hashlib,pathlib; p=pathlib.Path("godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"); assert hashlib.sha256(p.read_bytes()).hexdigest()=="b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"'
+          python -c 'import hashlib,pathlib; p=pathlib.Path("godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"); assert hashlib.sha256(p.read_bytes()).hexdigest()=="8bf9958cee3d5eeaa57ed7ffce3f49f45f0dfd425f33acb06d44a8952dce46bf"'
       - name: Download same-run source-derived Windows candidate
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:

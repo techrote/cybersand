@@ -1,0 +1,48 @@
+name: Mainline published Workbench independent reduction
+on:
+  push:
+    branches: [qualification/mainline-convergence-002-evidence-001]
+    paths: ['.github/mainline-workbench-readback-request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mainline-workbench-readback-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+jobs:
+  complete-populations:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/qualification/mainline-convergence-002-evidence-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0, persist-credentials: false}
+      - name: Check out the original published measurement and reduction source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: a21e66ddc63c26546677da8a2476bd41674adccd
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Download both exact original observation archives and recompute complete populations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/mainline_convergence/reduce_published_workbench.py
+          python3 tools/ci/check_ci_provider_policy.py
+          mkdir -p build/observer-archives
+          gh api repos/techrote/cybersand/actions/artifacts/15675125132/zip > build/observer-archives/linux.zip
+          gh api repos/techrote/cybersand/actions/artifacts/15675671178/zip > build/observer-archives/windows.zip
+          python3 tools/mainline_convergence/reduce_published_workbench.py \
+            --workflow-sha "$GITHUB_SHA" --root source --archives build/observer-archives --output build/workbench-readback
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mainline-published-workbench-readback-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/workbench-readback/
+          if-no-files-found: error
+          retention-days: 90

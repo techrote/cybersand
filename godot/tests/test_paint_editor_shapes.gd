@@ -203,7 +203,7 @@ func _run() -> void:
 		reserved_materials, extent).get("accepted", true),
 		"native material slot 10 is reserved, even when outside the connected component")
 	var unknown_materials := pocket_materials.duplicate()
-	unknown_materials[0] = 132
+	unknown_materials[0] = 198
 	expect(not Shapes.fill_connected(
 		Vector2i(903, 303), Vector2i(900, 300), Vector2i(7, 7),
 		unknown_materials, extent).get("accepted", true),
@@ -252,6 +252,11 @@ func _run() -> void:
 		PackedInt32Array([7,7]), Vector2i(100,100), Vector2i(200,200), extent)
 	expect(dedup_multi.get("accepted", false) and dedup_multi.get("count", 0) == 1,
 		"duplicate identical source cells and material IDs coalesce")
+	var flora_multi: Dictionary = Shapes.stamp_materials(
+		multi_source, PackedInt32Array([7,0,167,185]),
+		Vector2i(100,100), Vector2i(200,200), extent)
+	expect(flora_multi.get("accepted", false) and flora_multi.get("groups", []).size() == 4,
+		"both Megaflora boundary IDs remain distinct valid stencil materials")
 	expect(not Shapes.stamp_materials(
 		PackedInt32Array([100,100,100,100]),
 		PackedInt32Array([7,2]), Vector2i(100,100), Vector2i(200,200), extent
@@ -269,9 +274,9 @@ func _run() -> void:
 		Vector2i(100,100), Vector2i(200,200), extent
 	).get("accepted", true), "reserved native slot 10 refuses multi-material paste")
 	expect(not Shapes.stamp_materials(
-		multi_source, PackedInt32Array([7,0,132,2]),
+		multi_source, PackedInt32Array([7,0,198,2]),
 		Vector2i(100,100), Vector2i(200,200), extent
-	).get("accepted", true), "unknown native material ID 132 refuses multi-material paste")
+	).get("accepted", true), "unknown native material ID 198 refuses multi-material paste")
 	expect(not Shapes.stamp_materials(
 		multi_source, PackedInt32Array([7,0,256,2]),
 		Vector2i(100,100), Vector2i(200,200), extent

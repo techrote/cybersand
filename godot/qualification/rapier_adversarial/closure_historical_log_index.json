@@ -1,0 +1,1986 @@
+{
+  "schema": "cybersand.rapier-adversarial-closure.historical-log-index.v1",
+  "source_run": 46575011283,
+  "lab_commit": "2527391887398b44346f02ca399ce6850a69c232",
+  "target_commit": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+  "scope": "Historical console disposition index supplemented with independently recovered original archive references. Original dispositions are immutable; classifications route follow-up, not new physics verdicts.",
+  "totals": {
+    "PASS": 383,
+    "CONTROL_DETECTED": 162,
+    "CONTROL_INVALID": 42,
+    "FAIL": 26,
+    "DEGRADED": 7
+  },
+  "rows": [
+    {
+      "ordinal": 14,
+      "suite_size": 42,
+      "case_id": "machinery_wheels_no_ground",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_drive_no_progress",
+        "machinery_ground_containment"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "linux",
+      "adapter": "direct",
+      "job_id": 142395205046,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452158570,
+        "receipt_member": "smoke/cases/0013-machinery_wheels_no_ground-013-r0/receipt.json",
+        "evaluation_member": "smoke/cases/0013-machinery_wheels_no_ground-013-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 16,
+      "suite_size": 42,
+      "case_id": "machinery_impulse_suppressed",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_impulse_response",
+        "machinery_projectile_no_impact"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "linux",
+      "adapter": "direct",
+      "job_id": 142395205046,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Positive impact/contact prerequisites fail independently of omitted impulse; use isolated known impulse control.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452158570,
+        "receipt_member": "smoke/cases/0015-machinery_impulse_suppressed-015-r0/receipt.json",
+        "evaluation_member": "smoke/cases/0015-machinery_impulse_suppressed-015-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 18,
+      "suite_size": 42,
+      "case_id": "buoyancy_wrench",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "BUOYANCY_FORCE_NOT_APPLIED",
+        "BUOYANCY_TORQUE_NOT_APPLIED"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "linux",
+      "adapter": "direct",
+      "job_id": 142395205046,
+      "classification": "BACKEND_IMPLEMENTATION_DEFECT",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "First input with both custom mass properties deferred; no implicit warmup.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452158570,
+        "receipt_member": "smoke/cases/0017-buoyancy_wrench-017-r0/receipt.json",
+        "evaluation_member": "smoke/cases/0017-buoyancy_wrench-017-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 20,
+      "suite_size": 42,
+      "case_id": "thin_wall_no_ccd_control",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "CCD_PENETRATION"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "linux",
+      "adapter": "direct",
+      "job_id": 142395205046,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "Fixed targets are swept even when projectile CCD is disabled; use separately registered kinematic/dynamic reductions.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452158570,
+        "receipt_member": "smoke/cases/0019-thin_wall_no_ccd_control-019-r0/receipt.json",
+        "evaluation_member": "smoke/cases/0019-thin_wall_no_ccd_control-019-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 35,
+      "suite_size": 42,
+      "case_id": "machinery_wheels_no_ground",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_drive_no_progress",
+        "machinery_ground_containment"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "linux",
+      "adapter": "direct",
+      "job_id": 142395205046,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452158570,
+        "receipt_member": "smoke/cases/0034-machinery_wheels_no_ground-013-r1/receipt.json",
+        "evaluation_member": "smoke/cases/0034-machinery_wheels_no_ground-013-r1/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 37,
+      "suite_size": 42,
+      "case_id": "machinery_impulse_suppressed",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_impulse_response",
+        "machinery_projectile_no_impact"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "linux",
+      "adapter": "direct",
+      "job_id": 142395205046,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Positive impact/contact prerequisites fail independently of omitted impulse; use isolated known impulse control.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452158570,
+        "receipt_member": "smoke/cases/0036-machinery_impulse_suppressed-015-r1/receipt.json",
+        "evaluation_member": "smoke/cases/0036-machinery_impulse_suppressed-015-r1/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 39,
+      "suite_size": 42,
+      "case_id": "buoyancy_wrench",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "BUOYANCY_FORCE_NOT_APPLIED",
+        "BUOYANCY_TORQUE_NOT_APPLIED"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "linux",
+      "adapter": "direct",
+      "job_id": 142395205046,
+      "classification": "BACKEND_IMPLEMENTATION_DEFECT",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "First input with both custom mass properties deferred; no implicit warmup.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452158570,
+        "receipt_member": "smoke/cases/0038-buoyancy_wrench-017-r1/receipt.json",
+        "evaluation_member": "smoke/cases/0038-buoyancy_wrench-017-r1/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 41,
+      "suite_size": 42,
+      "case_id": "thin_wall_no_ccd_control",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "CCD_PENETRATION"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "linux",
+      "adapter": "direct",
+      "job_id": 142395205046,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "Fixed targets are swept even when projectile CCD is disabled; use separately registered kinematic/dynamic reductions.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452158570,
+        "receipt_member": "smoke/cases/0040-thin_wall_no_ccd_control-019-r1/receipt.json",
+        "evaluation_member": "smoke/cases/0040-thin_wall_no_ccd_control-019-r1/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 23,
+      "suite_size": 64,
+      "case_id": "machinery_suspension",
+      "original": "DEGRADED",
+      "bodies": 32,
+      "failed_codes": [],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "linux",
+      "adapter": "direct",
+      "job_id": 142395205046,
+      "classification": "UNRESOLVED",
+      "reduction": "machinery.md",
+      "disposition": "Physical constraint-envelope degradation, not a service-budget failure: all four raw receipts have pin error 1.04379153251648 cells (pass <=0.6) and rail error 0.318599849939346 (pass <=0.15), with PASS performance envelope. Constraint configuration/solver cause remains unresolved.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452158570,
+        "receipt_member": "corpus/cases/0022-machinery_suspension-022-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0022-machinery_suspension-022-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 27,
+      "suite_size": 64,
+      "case_id": "machinery_projectile_impulse",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_projectile_no_impact"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "linux",
+      "adapter": "direct",
+      "job_id": 142395205046,
+      "classification": "BACKEND_IMPLEMENTATION_DEFECT",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Reported-contact observation defect, not absence of physical impact. All four raw receipts record 16/16 physical responses and 1/16 reported contact responses. Translated backend reduction attributes visibility to strict post-solve reporting filter; preserve separate physical and reporting verdicts.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452158570,
+        "receipt_member": "corpus/cases/0026-machinery_projectile_impulse-026-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0026-machinery_projectile_impulse-026-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 33,
+      "suite_size": 64,
+      "case_id": "machinery_wheels_no_ground",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_drive_no_progress",
+        "machinery_ground_containment"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "linux",
+      "adapter": "direct",
+      "job_id": 142395205046,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452158570,
+        "receipt_member": "corpus/cases/0032-machinery_wheels_no_ground-032-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0032-machinery_wheels_no_ground-032-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 35,
+      "suite_size": 64,
+      "case_id": "machinery_impulse_suppressed",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_impulse_response",
+        "machinery_projectile_no_impact"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "linux",
+      "adapter": "direct",
+      "job_id": 142395205046,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Positive impact/contact prerequisites fail independently of omitted impulse; use isolated known impulse control.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452158570,
+        "receipt_member": "corpus/cases/0034-machinery_impulse_suppressed-034-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0034-machinery_impulse_suppressed-034-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 37,
+      "suite_size": 64,
+      "case_id": "buoyancy_wrench",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "BUOYANCY_FORCE_NOT_APPLIED",
+        "BUOYANCY_TORQUE_NOT_APPLIED"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "linux",
+      "adapter": "direct",
+      "job_id": 142395205046,
+      "classification": "BACKEND_IMPLEMENTATION_DEFECT",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "First input with both custom mass properties deferred; no implicit warmup.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452158570,
+        "receipt_member": "corpus/cases/0036-buoyancy_wrench-036-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0036-buoyancy_wrench-036-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 39,
+      "suite_size": 64,
+      "case_id": "mass_payload_transitions",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "MASS_IMMEDIATE_ANGULAR_RESPONSE",
+        "MASS_IMMEDIATE_LINEAR_RESPONSE"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "linux",
+      "adapter": "direct",
+      "job_id": 142395205046,
+      "classification": "BACKEND_IMPLEMENTATION_DEFECT",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "Stale effective properties after mutation; immediate response is required.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452158570,
+        "receipt_member": "corpus/cases/0038-mass_payload_transitions-038-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0038-mass_payload_transitions-038-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 42,
+      "suite_size": 64,
+      "case_id": "thin_wall_ccd_fast",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "CCD_PENETRATION"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "linux",
+      "adapter": "direct",
+      "job_id": 142395205046,
+      "classification": "UNRESOLVED",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "Observed penetration exceeds fixed bound; CCD target-tier policy does not fully explain original geometry failure.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452158570,
+        "receipt_member": "corpus/cases/0041-thin_wall_ccd_fast-041-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0041-thin_wall_ccd_fast-041-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 43,
+      "suite_size": 64,
+      "case_id": "thin_wall_no_ccd_control",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "CCD_PENETRATION"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "linux",
+      "adapter": "direct",
+      "job_id": 142395205046,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "Fixed targets are swept even when projectile CCD is disabled; use separately registered kinematic/dynamic reductions.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452158570,
+        "receipt_member": "corpus/cases/0042-thin_wall_no_ccd_control-042-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0042-thin_wall_no_ccd_control-042-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 10,
+      "suite_size": 44,
+      "case_id": "lifecycle_omitted_replacement_wake_control",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "lifecycle_motion_witness",
+        "lifecycle_replacement_starts_asleep",
+        "lifecycle_sleep_wake_applied"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "windows",
+      "adapter": "owned",
+      "job_id": 142395205372,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "owned_sleep_diagnostics.md",
+      "disposition": "Initial-sleep prerequisite fails before intended omission; public awake-warmup/sleep/omitted-wake pair is distinct.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452094654,
+        "receipt_member": "smoke/cases/0009-lifecycle_omitted_replacement_wake_control-009-r0/receipt.json",
+        "evaluation_member": "smoke/cases/0009-lifecycle_omitted_replacement_wake_control-009-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 15,
+      "suite_size": 44,
+      "case_id": "machinery_wheels_no_ground",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_drive_no_progress",
+        "machinery_ground_containment"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "windows",
+      "adapter": "owned",
+      "job_id": 142395205372,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452094654,
+        "receipt_member": "smoke/cases/0014-machinery_wheels_no_ground-014-r0/receipt.json",
+        "evaluation_member": "smoke/cases/0014-machinery_wheels_no_ground-014-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 17,
+      "suite_size": 44,
+      "case_id": "machinery_impulse_suppressed",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_impulse_response",
+        "machinery_projectile_no_impact"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "windows",
+      "adapter": "owned",
+      "job_id": 142395205372,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Positive impact/contact prerequisites fail independently of omitted impulse; use isolated known impulse control.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452094654,
+        "receipt_member": "smoke/cases/0016-machinery_impulse_suppressed-016-r0/receipt.json",
+        "evaluation_member": "smoke/cases/0016-machinery_impulse_suppressed-016-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 19,
+      "suite_size": 44,
+      "case_id": "buoyancy_wrench",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "BUOYANCY_FORCE_NOT_APPLIED",
+        "BUOYANCY_TORQUE_NOT_APPLIED"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "windows",
+      "adapter": "owned",
+      "job_id": 142395205372,
+      "classification": "BACKEND_IMPLEMENTATION_DEFECT",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "First input with both custom mass properties deferred; no implicit warmup.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452094654,
+        "receipt_member": "smoke/cases/0018-buoyancy_wrench-018-r0/receipt.json",
+        "evaluation_member": "smoke/cases/0018-buoyancy_wrench-018-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 21,
+      "suite_size": 44,
+      "case_id": "thin_wall_no_ccd_control",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "CCD_PENETRATION"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "windows",
+      "adapter": "owned",
+      "job_id": 142395205372,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "Fixed targets are swept even when projectile CCD is disabled; use separately registered kinematic/dynamic reductions.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452094654,
+        "receipt_member": "smoke/cases/0020-thin_wall_no_ccd_control-020-r0/receipt.json",
+        "evaluation_member": "smoke/cases/0020-thin_wall_no_ccd_control-020-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 32,
+      "suite_size": 44,
+      "case_id": "lifecycle_omitted_replacement_wake_control",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "lifecycle_motion_witness",
+        "lifecycle_replacement_starts_asleep",
+        "lifecycle_sleep_wake_applied"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "windows",
+      "adapter": "owned",
+      "job_id": 142395205372,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "owned_sleep_diagnostics.md",
+      "disposition": "Initial-sleep prerequisite fails before intended omission; public awake-warmup/sleep/omitted-wake pair is distinct.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452094654,
+        "receipt_member": "smoke/cases/0031-lifecycle_omitted_replacement_wake_control-009-r1/receipt.json",
+        "evaluation_member": "smoke/cases/0031-lifecycle_omitted_replacement_wake_control-009-r1/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 37,
+      "suite_size": 44,
+      "case_id": "machinery_wheels_no_ground",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_drive_no_progress",
+        "machinery_ground_containment"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "windows",
+      "adapter": "owned",
+      "job_id": 142395205372,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452094654,
+        "receipt_member": "smoke/cases/0036-machinery_wheels_no_ground-014-r1/receipt.json",
+        "evaluation_member": "smoke/cases/0036-machinery_wheels_no_ground-014-r1/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 39,
+      "suite_size": 44,
+      "case_id": "machinery_impulse_suppressed",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_impulse_response",
+        "machinery_projectile_no_impact"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "windows",
+      "adapter": "owned",
+      "job_id": 142395205372,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Positive impact/contact prerequisites fail independently of omitted impulse; use isolated known impulse control.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452094654,
+        "receipt_member": "smoke/cases/0038-machinery_impulse_suppressed-016-r1/receipt.json",
+        "evaluation_member": "smoke/cases/0038-machinery_impulse_suppressed-016-r1/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 41,
+      "suite_size": 44,
+      "case_id": "buoyancy_wrench",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "BUOYANCY_FORCE_NOT_APPLIED",
+        "BUOYANCY_TORQUE_NOT_APPLIED"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "windows",
+      "adapter": "owned",
+      "job_id": 142395205372,
+      "classification": "BACKEND_IMPLEMENTATION_DEFECT",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "First input with both custom mass properties deferred; no implicit warmup.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452094654,
+        "receipt_member": "smoke/cases/0040-buoyancy_wrench-018-r1/receipt.json",
+        "evaluation_member": "smoke/cases/0040-buoyancy_wrench-018-r1/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 43,
+      "suite_size": 44,
+      "case_id": "thin_wall_no_ccd_control",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "CCD_PENETRATION"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "windows",
+      "adapter": "owned",
+      "job_id": 142395205372,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "Fixed targets are swept even when projectile CCD is disabled; use separately registered kinematic/dynamic reductions.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452094654,
+        "receipt_member": "smoke/cases/0042-thin_wall_no_ccd_control-020-r1/receipt.json",
+        "evaluation_member": "smoke/cases/0042-thin_wall_no_ccd_control-020-r1/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 23,
+      "suite_size": 71,
+      "case_id": "machinery_suspension",
+      "original": "DEGRADED",
+      "bodies": 32,
+      "failed_codes": [],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "windows",
+      "adapter": "owned",
+      "job_id": 142395205372,
+      "classification": "UNRESOLVED",
+      "reduction": "machinery.md",
+      "disposition": "Physical constraint-envelope degradation, not a service-budget failure: all four raw receipts have pin error 1.04379153251648 cells (pass <=0.6) and rail error 0.318599849939346 (pass <=0.15), with PASS performance envelope. Constraint configuration/solver cause remains unresolved.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452094654,
+        "receipt_member": "corpus/cases/0022-machinery_suspension-022-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0022-machinery_suspension-022-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 27,
+      "suite_size": 71,
+      "case_id": "machinery_projectile_impulse",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_projectile_no_impact"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "windows",
+      "adapter": "owned",
+      "job_id": 142395205372,
+      "classification": "BACKEND_IMPLEMENTATION_DEFECT",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Reported-contact observation defect, not absence of physical impact. All four raw receipts record 16/16 physical responses and 1/16 reported contact responses. Translated backend reduction attributes visibility to strict post-solve reporting filter; preserve separate physical and reporting verdicts.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452094654,
+        "receipt_member": "corpus/cases/0026-machinery_projectile_impulse-026-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0026-machinery_projectile_impulse-026-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 33,
+      "suite_size": 71,
+      "case_id": "machinery_wheels_no_ground",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_drive_no_progress",
+        "machinery_ground_containment"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "windows",
+      "adapter": "owned",
+      "job_id": 142395205372,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452094654,
+        "receipt_member": "corpus/cases/0032-machinery_wheels_no_ground-032-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0032-machinery_wheels_no_ground-032-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 35,
+      "suite_size": 71,
+      "case_id": "machinery_impulse_suppressed",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_impulse_response",
+        "machinery_projectile_no_impact"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "windows",
+      "adapter": "owned",
+      "job_id": 142395205372,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Positive impact/contact prerequisites fail independently of omitted impulse; use isolated known impulse control.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452094654,
+        "receipt_member": "corpus/cases/0034-machinery_impulse_suppressed-034-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0034-machinery_impulse_suppressed-034-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 37,
+      "suite_size": 71,
+      "case_id": "buoyancy_wrench",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "BUOYANCY_FORCE_NOT_APPLIED",
+        "BUOYANCY_TORQUE_NOT_APPLIED"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "windows",
+      "adapter": "owned",
+      "job_id": 142395205372,
+      "classification": "BACKEND_IMPLEMENTATION_DEFECT",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "First input with both custom mass properties deferred; no implicit warmup.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452094654,
+        "receipt_member": "corpus/cases/0036-buoyancy_wrench-036-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0036-buoyancy_wrench-036-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 39,
+      "suite_size": 71,
+      "case_id": "mass_payload_transitions",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "MASS_IMMEDIATE_ANGULAR_RESPONSE",
+        "MASS_IMMEDIATE_LINEAR_RESPONSE"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "windows",
+      "adapter": "owned",
+      "job_id": 142395205372,
+      "classification": "BACKEND_IMPLEMENTATION_DEFECT",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "Stale effective properties after mutation; immediate response is required.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452094654,
+        "receipt_member": "corpus/cases/0038-mass_payload_transitions-038-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0038-mass_payload_transitions-038-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 42,
+      "suite_size": 71,
+      "case_id": "thin_wall_ccd_fast",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "CCD_PENETRATION"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "windows",
+      "adapter": "owned",
+      "job_id": 142395205372,
+      "classification": "UNRESOLVED",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "Observed penetration exceeds fixed bound; CCD target-tier policy does not fully explain original geometry failure.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452094654,
+        "receipt_member": "corpus/cases/0041-thin_wall_ccd_fast-041-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0041-thin_wall_ccd_fast-041-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 43,
+      "suite_size": 71,
+      "case_id": "thin_wall_no_ccd_control",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "CCD_PENETRATION"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "windows",
+      "adapter": "owned",
+      "job_id": 142395205372,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "Fixed targets are swept even when projectile CCD is disabled; use separately registered kinematic/dynamic reductions.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452094654,
+        "receipt_member": "corpus/cases/0042-thin_wall_no_ccd_control-042-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0042-thin_wall_no_ccd_control-042-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 53,
+      "suite_size": 71,
+      "case_id": "lifecycle_sleeping_world_replacement",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "lifecycle_replacement_starts_asleep"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "windows",
+      "adapter": "owned",
+      "job_id": 142395205372,
+      "classification": "APPLICATION_INTEGRATION_DEFECT",
+      "reduction": "owned_sleep_diagnostics.md",
+      "disposition": "Direct passes; bridge and owned fail. Reapplying unchanged friction/bounce wakes on first step; repair owned integration separately.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452094654,
+        "receipt_member": "corpus/cases/0052-lifecycle_sleeping_world_replacement-052-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0052-lifecycle_sleeping_world_replacement-052-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 54,
+      "suite_size": 71,
+      "case_id": "lifecycle_omitted_replacement_wake_control",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "lifecycle_motion_witness",
+        "lifecycle_replacement_starts_asleep",
+        "lifecycle_sleep_wake_applied"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "windows",
+      "adapter": "owned",
+      "job_id": 142395205372,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "owned_sleep_diagnostics.md",
+      "disposition": "Initial-sleep prerequisite fails before intended omission; public awake-warmup/sleep/omitted-wake pair is distinct.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452094654,
+        "receipt_member": "corpus/cases/0053-lifecycle_omitted_replacement_wake_control-053-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0053-lifecycle_omitted_replacement_wake_control-053-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 22,
+      "suite_size": 43,
+      "case_id": "freefall",
+      "original": "DEGRADED",
+      "bodies": 1000,
+      "failed_codes": [],
+      "reader_errors": [],
+      "suite": "matrix",
+      "os": "windows",
+      "adapter": "owned",
+      "job_id": 142395205372,
+      "classification": "SERVICE_BUDGET_FAILURE",
+      "reduction": "CONTRACT.md",
+      "disposition": "Fixed service envelope exceeded; physical checks passed.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452094654,
+        "receipt_member": "matrix/cases/0021-freefall-021-r0/receipt.json",
+        "evaluation_member": "matrix/cases/0021-freefall-021-r0/evaluation.json"
+      },
+      "original_performance_envelope": "DEGRADED"
+    },
+    {
+      "ordinal": 23,
+      "suite_size": 43,
+      "case_id": "contact_crush",
+      "original": "DEGRADED",
+      "bodies": 1000,
+      "failed_codes": [],
+      "reader_errors": [],
+      "suite": "matrix",
+      "os": "windows",
+      "adapter": "owned",
+      "job_id": 142395205372,
+      "classification": "SERVICE_BUDGET_FAILURE",
+      "reduction": "CONTRACT.md",
+      "disposition": "Fixed service envelope exceeded; physical checks passed.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15452094654,
+        "receipt_member": "matrix/cases/0022-contact_crush-022-r0/receipt.json",
+        "evaluation_member": "matrix/cases/0022-contact_crush-022-r0/evaluation.json"
+      },
+      "original_performance_envelope": "DEGRADED"
+    },
+    {
+      "ordinal": 14,
+      "suite_size": 42,
+      "case_id": "machinery_wheels_no_ground",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_drive_no_progress",
+        "machinery_ground_containment"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "windows",
+      "adapter": "direct",
+      "job_id": 142395205458,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451343419,
+        "receipt_member": "smoke/cases/0013-machinery_wheels_no_ground-013-r0/receipt.json",
+        "evaluation_member": "smoke/cases/0013-machinery_wheels_no_ground-013-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 16,
+      "suite_size": 42,
+      "case_id": "machinery_impulse_suppressed",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_impulse_response",
+        "machinery_projectile_no_impact"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "windows",
+      "adapter": "direct",
+      "job_id": 142395205458,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Positive impact/contact prerequisites fail independently of omitted impulse; use isolated known impulse control.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451343419,
+        "receipt_member": "smoke/cases/0015-machinery_impulse_suppressed-015-r0/receipt.json",
+        "evaluation_member": "smoke/cases/0015-machinery_impulse_suppressed-015-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 18,
+      "suite_size": 42,
+      "case_id": "buoyancy_wrench",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "BUOYANCY_FORCE_NOT_APPLIED",
+        "BUOYANCY_TORQUE_NOT_APPLIED"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "windows",
+      "adapter": "direct",
+      "job_id": 142395205458,
+      "classification": "BACKEND_IMPLEMENTATION_DEFECT",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "First input with both custom mass properties deferred; no implicit warmup.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451343419,
+        "receipt_member": "smoke/cases/0017-buoyancy_wrench-017-r0/receipt.json",
+        "evaluation_member": "smoke/cases/0017-buoyancy_wrench-017-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 20,
+      "suite_size": 42,
+      "case_id": "thin_wall_no_ccd_control",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "CCD_PENETRATION"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "windows",
+      "adapter": "direct",
+      "job_id": 142395205458,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "Fixed targets are swept even when projectile CCD is disabled; use separately registered kinematic/dynamic reductions.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451343419,
+        "receipt_member": "smoke/cases/0019-thin_wall_no_ccd_control-019-r0/receipt.json",
+        "evaluation_member": "smoke/cases/0019-thin_wall_no_ccd_control-019-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 35,
+      "suite_size": 42,
+      "case_id": "machinery_wheels_no_ground",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_drive_no_progress",
+        "machinery_ground_containment"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "windows",
+      "adapter": "direct",
+      "job_id": 142395205458,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451343419,
+        "receipt_member": "smoke/cases/0034-machinery_wheels_no_ground-013-r1/receipt.json",
+        "evaluation_member": "smoke/cases/0034-machinery_wheels_no_ground-013-r1/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 37,
+      "suite_size": 42,
+      "case_id": "machinery_impulse_suppressed",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_impulse_response",
+        "machinery_projectile_no_impact"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "windows",
+      "adapter": "direct",
+      "job_id": 142395205458,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Positive impact/contact prerequisites fail independently of omitted impulse; use isolated known impulse control.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451343419,
+        "receipt_member": "smoke/cases/0036-machinery_impulse_suppressed-015-r1/receipt.json",
+        "evaluation_member": "smoke/cases/0036-machinery_impulse_suppressed-015-r1/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 39,
+      "suite_size": 42,
+      "case_id": "buoyancy_wrench",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "BUOYANCY_FORCE_NOT_APPLIED",
+        "BUOYANCY_TORQUE_NOT_APPLIED"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "windows",
+      "adapter": "direct",
+      "job_id": 142395205458,
+      "classification": "BACKEND_IMPLEMENTATION_DEFECT",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "First input with both custom mass properties deferred; no implicit warmup.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451343419,
+        "receipt_member": "smoke/cases/0038-buoyancy_wrench-017-r1/receipt.json",
+        "evaluation_member": "smoke/cases/0038-buoyancy_wrench-017-r1/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 41,
+      "suite_size": 42,
+      "case_id": "thin_wall_no_ccd_control",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "CCD_PENETRATION"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "windows",
+      "adapter": "direct",
+      "job_id": 142395205458,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "Fixed targets are swept even when projectile CCD is disabled; use separately registered kinematic/dynamic reductions.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451343419,
+        "receipt_member": "smoke/cases/0040-thin_wall_no_ccd_control-019-r1/receipt.json",
+        "evaluation_member": "smoke/cases/0040-thin_wall_no_ccd_control-019-r1/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 23,
+      "suite_size": 64,
+      "case_id": "machinery_suspension",
+      "original": "DEGRADED",
+      "bodies": 32,
+      "failed_codes": [],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "windows",
+      "adapter": "direct",
+      "job_id": 142395205458,
+      "classification": "UNRESOLVED",
+      "reduction": "machinery.md",
+      "disposition": "Physical constraint-envelope degradation, not a service-budget failure: all four raw receipts have pin error 1.04379153251648 cells (pass <=0.6) and rail error 0.318599849939346 (pass <=0.15), with PASS performance envelope. Constraint configuration/solver cause remains unresolved.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451343419,
+        "receipt_member": "corpus/cases/0022-machinery_suspension-022-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0022-machinery_suspension-022-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 27,
+      "suite_size": 64,
+      "case_id": "machinery_projectile_impulse",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_projectile_no_impact"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "windows",
+      "adapter": "direct",
+      "job_id": 142395205458,
+      "classification": "BACKEND_IMPLEMENTATION_DEFECT",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Reported-contact observation defect, not absence of physical impact. All four raw receipts record 16/16 physical responses and 1/16 reported contact responses. Translated backend reduction attributes visibility to strict post-solve reporting filter; preserve separate physical and reporting verdicts.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451343419,
+        "receipt_member": "corpus/cases/0026-machinery_projectile_impulse-026-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0026-machinery_projectile_impulse-026-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 33,
+      "suite_size": 64,
+      "case_id": "machinery_wheels_no_ground",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_drive_no_progress",
+        "machinery_ground_containment"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "windows",
+      "adapter": "direct",
+      "job_id": 142395205458,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451343419,
+        "receipt_member": "corpus/cases/0032-machinery_wheels_no_ground-032-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0032-machinery_wheels_no_ground-032-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 35,
+      "suite_size": 64,
+      "case_id": "machinery_impulse_suppressed",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_impulse_response",
+        "machinery_projectile_no_impact"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "windows",
+      "adapter": "direct",
+      "job_id": 142395205458,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Positive impact/contact prerequisites fail independently of omitted impulse; use isolated known impulse control.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451343419,
+        "receipt_member": "corpus/cases/0034-machinery_impulse_suppressed-034-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0034-machinery_impulse_suppressed-034-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 37,
+      "suite_size": 64,
+      "case_id": "buoyancy_wrench",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "BUOYANCY_FORCE_NOT_APPLIED",
+        "BUOYANCY_TORQUE_NOT_APPLIED"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "windows",
+      "adapter": "direct",
+      "job_id": 142395205458,
+      "classification": "BACKEND_IMPLEMENTATION_DEFECT",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "First input with both custom mass properties deferred; no implicit warmup.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451343419,
+        "receipt_member": "corpus/cases/0036-buoyancy_wrench-036-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0036-buoyancy_wrench-036-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 39,
+      "suite_size": 64,
+      "case_id": "mass_payload_transitions",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "MASS_IMMEDIATE_ANGULAR_RESPONSE",
+        "MASS_IMMEDIATE_LINEAR_RESPONSE"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "windows",
+      "adapter": "direct",
+      "job_id": 142395205458,
+      "classification": "BACKEND_IMPLEMENTATION_DEFECT",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "Stale effective properties after mutation; immediate response is required.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451343419,
+        "receipt_member": "corpus/cases/0038-mass_payload_transitions-038-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0038-mass_payload_transitions-038-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 42,
+      "suite_size": 64,
+      "case_id": "thin_wall_ccd_fast",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "CCD_PENETRATION"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "windows",
+      "adapter": "direct",
+      "job_id": 142395205458,
+      "classification": "UNRESOLVED",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "Observed penetration exceeds fixed bound; CCD target-tier policy does not fully explain original geometry failure.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451343419,
+        "receipt_member": "corpus/cases/0041-thin_wall_ccd_fast-041-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0041-thin_wall_ccd_fast-041-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 43,
+      "suite_size": 64,
+      "case_id": "thin_wall_no_ccd_control",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "CCD_PENETRATION"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "windows",
+      "adapter": "direct",
+      "job_id": 142395205458,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "Fixed targets are swept even when projectile CCD is disabled; use separately registered kinematic/dynamic reductions.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451343419,
+        "receipt_member": "corpus/cases/0042-thin_wall_no_ccd_control-042-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0042-thin_wall_no_ccd_control-042-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 24,
+      "suite_size": 44,
+      "case_id": "contact_crush",
+      "original": "DEGRADED",
+      "bodies": 1000,
+      "failed_codes": [],
+      "reader_errors": [],
+      "suite": "matrix",
+      "os": "windows",
+      "adapter": "direct",
+      "job_id": 142395205458,
+      "classification": "SERVICE_BUDGET_FAILURE",
+      "reduction": "CONTRACT.md",
+      "disposition": "Fixed service envelope exceeded; physical checks passed.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451343419,
+        "receipt_member": "matrix/cases/0023-contact_crush-023-r0/receipt.json",
+        "evaluation_member": "matrix/cases/0023-contact_crush-023-r0/evaluation.json"
+      },
+      "original_performance_envelope": "DEGRADED"
+    },
+    {
+      "ordinal": 10,
+      "suite_size": 44,
+      "case_id": "lifecycle_omitted_replacement_wake_control",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "lifecycle_motion_witness",
+        "lifecycle_replacement_starts_asleep",
+        "lifecycle_sleep_wake_applied"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "linux",
+      "adapter": "owned",
+      "job_id": 142395205480,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "owned_sleep_diagnostics.md",
+      "disposition": "Initial-sleep prerequisite fails before intended omission; public awake-warmup/sleep/omitted-wake pair is distinct.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451727726,
+        "receipt_member": "smoke/cases/0009-lifecycle_omitted_replacement_wake_control-009-r0/receipt.json",
+        "evaluation_member": "smoke/cases/0009-lifecycle_omitted_replacement_wake_control-009-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 15,
+      "suite_size": 44,
+      "case_id": "machinery_wheels_no_ground",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_drive_no_progress",
+        "machinery_ground_containment"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "linux",
+      "adapter": "owned",
+      "job_id": 142395205480,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451727726,
+        "receipt_member": "smoke/cases/0014-machinery_wheels_no_ground-014-r0/receipt.json",
+        "evaluation_member": "smoke/cases/0014-machinery_wheels_no_ground-014-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 17,
+      "suite_size": 44,
+      "case_id": "machinery_impulse_suppressed",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_impulse_response",
+        "machinery_projectile_no_impact"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "linux",
+      "adapter": "owned",
+      "job_id": 142395205480,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Positive impact/contact prerequisites fail independently of omitted impulse; use isolated known impulse control.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451727726,
+        "receipt_member": "smoke/cases/0016-machinery_impulse_suppressed-016-r0/receipt.json",
+        "evaluation_member": "smoke/cases/0016-machinery_impulse_suppressed-016-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 19,
+      "suite_size": 44,
+      "case_id": "buoyancy_wrench",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "BUOYANCY_FORCE_NOT_APPLIED",
+        "BUOYANCY_TORQUE_NOT_APPLIED"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "linux",
+      "adapter": "owned",
+      "job_id": 142395205480,
+      "classification": "BACKEND_IMPLEMENTATION_DEFECT",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "First input with both custom mass properties deferred; no implicit warmup.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451727726,
+        "receipt_member": "smoke/cases/0018-buoyancy_wrench-018-r0/receipt.json",
+        "evaluation_member": "smoke/cases/0018-buoyancy_wrench-018-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 21,
+      "suite_size": 44,
+      "case_id": "thin_wall_no_ccd_control",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "CCD_PENETRATION"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "linux",
+      "adapter": "owned",
+      "job_id": 142395205480,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "Fixed targets are swept even when projectile CCD is disabled; use separately registered kinematic/dynamic reductions.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451727726,
+        "receipt_member": "smoke/cases/0020-thin_wall_no_ccd_control-020-r0/receipt.json",
+        "evaluation_member": "smoke/cases/0020-thin_wall_no_ccd_control-020-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 32,
+      "suite_size": 44,
+      "case_id": "lifecycle_omitted_replacement_wake_control",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "lifecycle_motion_witness",
+        "lifecycle_replacement_starts_asleep",
+        "lifecycle_sleep_wake_applied"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "linux",
+      "adapter": "owned",
+      "job_id": 142395205480,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "owned_sleep_diagnostics.md",
+      "disposition": "Initial-sleep prerequisite fails before intended omission; public awake-warmup/sleep/omitted-wake pair is distinct.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451727726,
+        "receipt_member": "smoke/cases/0031-lifecycle_omitted_replacement_wake_control-009-r1/receipt.json",
+        "evaluation_member": "smoke/cases/0031-lifecycle_omitted_replacement_wake_control-009-r1/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 37,
+      "suite_size": 44,
+      "case_id": "machinery_wheels_no_ground",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_drive_no_progress",
+        "machinery_ground_containment"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "linux",
+      "adapter": "owned",
+      "job_id": 142395205480,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451727726,
+        "receipt_member": "smoke/cases/0036-machinery_wheels_no_ground-014-r1/receipt.json",
+        "evaluation_member": "smoke/cases/0036-machinery_wheels_no_ground-014-r1/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 39,
+      "suite_size": 44,
+      "case_id": "machinery_impulse_suppressed",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_impulse_response",
+        "machinery_projectile_no_impact"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "linux",
+      "adapter": "owned",
+      "job_id": 142395205480,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Positive impact/contact prerequisites fail independently of omitted impulse; use isolated known impulse control.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451727726,
+        "receipt_member": "smoke/cases/0038-machinery_impulse_suppressed-016-r1/receipt.json",
+        "evaluation_member": "smoke/cases/0038-machinery_impulse_suppressed-016-r1/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 41,
+      "suite_size": 44,
+      "case_id": "buoyancy_wrench",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "BUOYANCY_FORCE_NOT_APPLIED",
+        "BUOYANCY_TORQUE_NOT_APPLIED"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "linux",
+      "adapter": "owned",
+      "job_id": 142395205480,
+      "classification": "BACKEND_IMPLEMENTATION_DEFECT",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "First input with both custom mass properties deferred; no implicit warmup.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451727726,
+        "receipt_member": "smoke/cases/0040-buoyancy_wrench-018-r1/receipt.json",
+        "evaluation_member": "smoke/cases/0040-buoyancy_wrench-018-r1/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 43,
+      "suite_size": 44,
+      "case_id": "thin_wall_no_ccd_control",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "CCD_PENETRATION"
+      ],
+      "reader_errors": [],
+      "suite": "smoke",
+      "os": "linux",
+      "adapter": "owned",
+      "job_id": 142395205480,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "Fixed targets are swept even when projectile CCD is disabled; use separately registered kinematic/dynamic reductions.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451727726,
+        "receipt_member": "smoke/cases/0042-thin_wall_no_ccd_control-020-r1/receipt.json",
+        "evaluation_member": "smoke/cases/0042-thin_wall_no_ccd_control-020-r1/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 23,
+      "suite_size": 71,
+      "case_id": "machinery_suspension",
+      "original": "DEGRADED",
+      "bodies": 32,
+      "failed_codes": [],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "linux",
+      "adapter": "owned",
+      "job_id": 142395205480,
+      "classification": "UNRESOLVED",
+      "reduction": "machinery.md",
+      "disposition": "Physical constraint-envelope degradation, not a service-budget failure: all four raw receipts have pin error 1.04379153251648 cells (pass <=0.6) and rail error 0.318599849939346 (pass <=0.15), with PASS performance envelope. Constraint configuration/solver cause remains unresolved.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451727726,
+        "receipt_member": "corpus/cases/0022-machinery_suspension-022-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0022-machinery_suspension-022-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 27,
+      "suite_size": 71,
+      "case_id": "machinery_projectile_impulse",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_projectile_no_impact"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "linux",
+      "adapter": "owned",
+      "job_id": 142395205480,
+      "classification": "BACKEND_IMPLEMENTATION_DEFECT",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Reported-contact observation defect, not absence of physical impact. All four raw receipts record 16/16 physical responses and 1/16 reported contact responses. Translated backend reduction attributes visibility to strict post-solve reporting filter; preserve separate physical and reporting verdicts.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451727726,
+        "receipt_member": "corpus/cases/0026-machinery_projectile_impulse-026-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0026-machinery_projectile_impulse-026-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 33,
+      "suite_size": 71,
+      "case_id": "machinery_wheels_no_ground",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_drive_no_progress",
+        "machinery_ground_containment"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "linux",
+      "adapter": "owned",
+      "job_id": 142395205480,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Original signature requires only missing contact; removing ground also loses drive progress and containment. Isolate support and report visibility instead of broadening signature retrospectively.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451727726,
+        "receipt_member": "corpus/cases/0032-machinery_wheels_no_ground-032-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0032-machinery_wheels_no_ground-032-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 35,
+      "suite_size": 71,
+      "case_id": "machinery_impulse_suppressed",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "machinery_contact_missing",
+        "machinery_impulse_response",
+        "machinery_projectile_no_impact"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "linux",
+      "adapter": "owned",
+      "job_id": 142395205480,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "machinery_diagnostics.md",
+      "disposition": "Positive impact/contact prerequisites fail independently of omitted impulse; use isolated known impulse control.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451727726,
+        "receipt_member": "corpus/cases/0034-machinery_impulse_suppressed-034-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0034-machinery_impulse_suppressed-034-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 37,
+      "suite_size": 71,
+      "case_id": "buoyancy_wrench",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "BUOYANCY_FORCE_NOT_APPLIED",
+        "BUOYANCY_TORQUE_NOT_APPLIED"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "linux",
+      "adapter": "owned",
+      "job_id": 142395205480,
+      "classification": "BACKEND_IMPLEMENTATION_DEFECT",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "First input with both custom mass properties deferred; no implicit warmup.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451727726,
+        "receipt_member": "corpus/cases/0036-buoyancy_wrench-036-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0036-buoyancy_wrench-036-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 39,
+      "suite_size": 71,
+      "case_id": "mass_payload_transitions",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "MASS_IMMEDIATE_ANGULAR_RESPONSE",
+        "MASS_IMMEDIATE_LINEAR_RESPONSE"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "linux",
+      "adapter": "owned",
+      "job_id": 142395205480,
+      "classification": "BACKEND_IMPLEMENTATION_DEFECT",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "Stale effective properties after mutation; immediate response is required.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451727726,
+        "receipt_member": "corpus/cases/0038-mass_payload_transitions-038-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0038-mass_payload_transitions-038-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 42,
+      "suite_size": 71,
+      "case_id": "thin_wall_ccd_fast",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "CCD_PENETRATION"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "linux",
+      "adapter": "owned",
+      "job_id": 142395205480,
+      "classification": "UNRESOLVED",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "Observed penetration exceeds fixed bound; CCD target-tier policy does not fully explain original geometry failure.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451727726,
+        "receipt_member": "corpus/cases/0041-thin_wall_ccd_fast-041-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0041-thin_wall_ccd_fast-041-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 43,
+      "suite_size": 71,
+      "case_id": "thin_wall_no_ccd_control",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "CCD_PENETRATION"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "linux",
+      "adapter": "owned",
+      "job_id": 142395205480,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "flight_diagnostics.md",
+      "disposition": "Fixed targets are swept even when projectile CCD is disabled; use separately registered kinematic/dynamic reductions.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451727726,
+        "receipt_member": "corpus/cases/0042-thin_wall_no_ccd_control-042-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0042-thin_wall_no_ccd_control-042-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 53,
+      "suite_size": 71,
+      "case_id": "lifecycle_sleeping_world_replacement",
+      "original": "FAIL",
+      "bodies": 32,
+      "failed_codes": [
+        "lifecycle_replacement_starts_asleep"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "linux",
+      "adapter": "owned",
+      "job_id": 142395205480,
+      "classification": "APPLICATION_INTEGRATION_DEFECT",
+      "reduction": "owned_sleep_diagnostics.md",
+      "disposition": "Direct passes; bridge and owned fail. Reapplying unchanged friction/bounce wakes on first step; repair owned integration separately.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451727726,
+        "receipt_member": "corpus/cases/0052-lifecycle_sleeping_world_replacement-052-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0052-lifecycle_sleeping_world_replacement-052-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    },
+    {
+      "ordinal": 54,
+      "suite_size": 71,
+      "case_id": "lifecycle_omitted_replacement_wake_control",
+      "original": "CONTROL_INVALID",
+      "bodies": 32,
+      "failed_codes": [
+        "lifecycle_motion_witness",
+        "lifecycle_replacement_starts_asleep",
+        "lifecycle_sleep_wake_applied"
+      ],
+      "reader_errors": [],
+      "suite": "corpus",
+      "os": "linux",
+      "adapter": "owned",
+      "job_id": 142395205480,
+      "classification": "INVALID_NEGATIVE_CONTROL",
+      "reduction": "owned_sleep_diagnostics.md",
+      "disposition": "Initial-sleep prerequisite fails before intended omission; public awake-warmup/sleep/omitted-wake pair is distinct.",
+      "new_result": "NOT_RUN",
+      "original_archive": {
+        "artifact_id": 15451727726,
+        "receipt_member": "corpus/cases/0053-lifecycle_omitted_replacement_wake_control-053-r0/receipt.json",
+        "evaluation_member": "corpus/cases/0053-lifecycle_omitted_replacement_wake_control-053-r0/evaluation.json"
+      },
+      "original_performance_envelope": "PASS"
+    }
+  ],
+  "archive_audit": {
+    "source_run": 46575011283,
+    "archives": {
+      "linux-direct": {
+        "artifact_id": 15452158570,
+        "archive_sha256": "4f33b840c17a78f4f8ebae2abbbf9db6e4d7fac1ce1e29706041d212393b11db"
+      },
+      "linux-owned": {
+        "artifact_id": 15451727726,
+        "archive_sha256": "0743056cb962a2f0720aeac0ec746ea23c90327cda996b83a81457931bb051b2"
+      },
+      "windows-direct": {
+        "artifact_id": 15451343419,
+        "archive_sha256": "567d8ced8083c97ab61192b16caebb5e8069deb450168cb602a150521e557e5c"
+      },
+      "windows-owned": {
+        "artifact_id": 15452094654,
+        "archive_sha256": "db64664e75deb557ef2e7a1d4ece874c496b18ee0c531b11a142100b3b21831c"
+      }
+    },
+    "core_executions": 620,
+    "semantic_steps": 362040,
+    "referenced_case_file_hashes_verified": 4960,
+    "archive_sha256_match": true,
+    "zip_crc_match": true,
+    "campaign_identity_plan_policy_hash_match": true,
+    "evaluation_equals_campaign_row": true,
+    "scope": "Independent extraction and hash verification, not re-execution or independent recomputation of physical oracles."
+  }
+}

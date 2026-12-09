@@ -1,0 +1,7 @@
+{
+  "error": "source",
+  "error_type": "KeyError",
+  "reader_sha256": "f1f9e45ac6b5a77de7e033b1d4d32337412994f51437b6b1fb9f2bb83fbca2e8",
+  "reason": "New download receipt used source_commit; unchanged reader requires source. Added source as an identical alias of the authenticated workflow head_sha. Original receipt and archive bytes remain retained; native execution and reductions were not affected.",
+  "status": "failed-before-raw-review"
+}

@@ -1,0 +1,1411 @@
+{
+  "schema": "cybersand.material-megaflora-scout.identity.v1",
+  "source_commit": "bb6134be20232ea3754ba0879decb312113aa7f5",
+  "catalogue_blob": "55171d0ca4625d56616da5000b4af6916466328d",
+  "native_enum_blob": "4e008599ca597b8fe4ee2fe093ab54007d09169f",
+  "source_schema": 5,
+  "slots": 198,
+  "added": 66,
+  "reserved": [
+    10
+  ],
+  "native_numeric_enum_count": 197,
+  "aliases": [
+    {
+      "namespace": "native_enum",
+      "name": "Gas",
+      "target": 4
+    }
+  ],
+  "capability_entries": 256,
+  "appearance_entries": 256,
+  "scope": "Static JSON and native enum identity audit only; not compiled parity",
+  "identities": [
+    {
+      "id": 0,
+      "name": "empty",
+      "native_enum": "Empty",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 1,
+      "name": "wall",
+      "native_enum": "Wall",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 2,
+      "name": "sand",
+      "native_enum": "Sand",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 3,
+      "name": "water",
+      "native_enum": "Water",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 4,
+      "name": "smoke",
+      "native_enum": "Smoke",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 5,
+      "name": "cloner",
+      "native_enum": "Cloner",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 6,
+      "name": "fire",
+      "native_enum": "Fire",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 7,
+      "name": "wood",
+      "native_enum": "Wood",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 8,
+      "name": "lava",
+      "native_enum": "Lava",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 9,
+      "name": "ice",
+      "native_enum": "Ice",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 10,
+      "name": "invalid",
+      "native_enum": null,
+      "valid": false,
+      "generation": "original"
+    },
+    {
+      "id": 11,
+      "name": "plant",
+      "native_enum": "Plant",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 12,
+      "name": "acid",
+      "native_enum": "Acid",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 13,
+      "name": "stone",
+      "native_enum": "Stone",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 14,
+      "name": "dust",
+      "native_enum": "Dust",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 15,
+      "name": "mite",
+      "native_enum": "Mite",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 16,
+      "name": "oil",
+      "native_enum": "Oil",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 17,
+      "name": "rocket",
+      "native_enum": "Rocket",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 18,
+      "name": "fungus",
+      "native_enum": "Fungus",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 19,
+      "name": "seed",
+      "native_enum": "Seed",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 20,
+      "name": "paste",
+      "native_enum": "Paste",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 21,
+      "name": "slush",
+      "native_enum": "Slush",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 22,
+      "name": "steam",
+      "native_enum": "Steam",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 23,
+      "name": "salt",
+      "native_enum": "Salt",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 24,
+      "name": "brine",
+      "native_enum": "Brine",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 25,
+      "name": "sodium",
+      "native_enum": "Sodium",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 26,
+      "name": "gunpowder",
+      "native_enum": "Gunpowder",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 27,
+      "name": "coal",
+      "native_enum": "Coal",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 28,
+      "name": "metal",
+      "native_enum": "Metal",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 29,
+      "name": "rust",
+      "native_enum": "Rust",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 30,
+      "name": "cement",
+      "native_enum": "Cement",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 31,
+      "name": "concrete",
+      "native_enum": "Concrete",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 32,
+      "name": "toxic-sludge",
+      "native_enum": "ToxicSludge",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 33,
+      "name": "mercury",
+      "native_enum": "Mercury",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 34,
+      "name": "spark",
+      "native_enum": "Spark",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 35,
+      "name": "glass",
+      "native_enum": "Glass",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 36,
+      "name": "molten-glass",
+      "native_enum": "MoltenGlass",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 37,
+      "name": "foam",
+      "native_enum": "Foam",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 38,
+      "name": "limestone-block",
+      "native_enum": "LimestoneBlock",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 39,
+      "name": "sandstone-block",
+      "native_enum": "SandstoneBlock",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 40,
+      "name": "granite-block",
+      "native_enum": "GraniteBlock",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 41,
+      "name": "cobblestone",
+      "native_enum": "Cobblestone",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 42,
+      "name": "mossy-cobblestone",
+      "native_enum": "MossyCobblestone",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 43,
+      "name": "red-brick",
+      "native_enum": "RedBrick",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 44,
+      "name": "lime-plaster",
+      "native_enum": "LimePlaster",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 45,
+      "name": "wattle-and-daub",
+      "native_enum": "WattleAndDaub",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 46,
+      "name": "oak-timber",
+      "native_enum": "OakTimber",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 47,
+      "name": "thatch",
+      "native_enum": "Thatch",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 48,
+      "name": "terracotta-tile",
+      "native_enum": "TerracottaTile",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 49,
+      "name": "slate",
+      "native_enum": "Slate",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 50,
+      "name": "wrought-iron",
+      "native_enum": "WroughtIron",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 51,
+      "name": "lead-sheet",
+      "native_enum": "LeadSheet",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 52,
+      "name": "bronze",
+      "native_enum": "Bronze",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 53,
+      "name": "copper",
+      "native_enum": "Copper",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 54,
+      "name": "verdigris-copper",
+      "native_enum": "VerdigrisCopper",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 55,
+      "name": "stained-glass",
+      "native_enum": "StainedGlass",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 56,
+      "name": "packed-earth",
+      "native_enum": "PackedEarth",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 57,
+      "name": "industrial-brick",
+      "native_enum": "IndustrialBrick",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 58,
+      "name": "reinforced-concrete",
+      "native_enum": "ReinforcedConcrete",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 59,
+      "name": "asphalt",
+      "native_enum": "Asphalt",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 60,
+      "name": "wet-asphalt",
+      "native_enum": "WetAsphalt",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 61,
+      "name": "wet-cobblestone",
+      "native_enum": "WetCobblestone",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 62,
+      "name": "steel-plate",
+      "native_enum": "SteelPlate",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 63,
+      "name": "painted-steel",
+      "native_enum": "PaintedSteel",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 64,
+      "name": "corrugated-steel",
+      "native_enum": "CorrugatedSteel",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 65,
+      "name": "rusted-steel",
+      "native_enum": "RustedSteel",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 66,
+      "name": "steel-grating",
+      "native_enum": "SteelGrating",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 67,
+      "name": "chainlink",
+      "native_enum": "Chainlink",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 68,
+      "name": "steel-pipe",
+      "native_enum": "SteelPipe",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 69,
+      "name": "copper-pipe",
+      "native_enum": "CopperPipe",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 70,
+      "name": "ceramic-tile",
+      "native_enum": "CeramicTile",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 71,
+      "name": "chemical-glass",
+      "native_enum": "ChemicalGlass",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 72,
+      "name": "dark-glass",
+      "native_enum": "DarkGlass",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 73,
+      "name": "rubber",
+      "native_enum": "Rubber",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 74,
+      "name": "cable-bundle",
+      "native_enum": "CableBundle",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 75,
+      "name": "insulation",
+      "native_enum": "Insulation",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 76,
+      "name": "hazard-stripe",
+      "native_enum": "HazardStripe",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 77,
+      "name": "neon-cyan",
+      "native_enum": "NeonCyan",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 78,
+      "name": "neon-magenta",
+      "native_enum": "NeonMagenta",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 79,
+      "name": "neon-amber",
+      "native_enum": "NeonAmber",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 80,
+      "name": "led-white",
+      "native_enum": "LedWhite",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 81,
+      "name": "pine-planks",
+      "native_enum": "PinePlanks",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 82,
+      "name": "birch-log",
+      "native_enum": "BirchLog",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 83,
+      "name": "oak-log",
+      "native_enum": "OakLog",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 84,
+      "name": "walnut-panel",
+      "native_enum": "WalnutPanel",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 85,
+      "name": "mahogany-panel",
+      "native_enum": "MahoganyPanel",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 86,
+      "name": "bamboo",
+      "native_enum": "Bamboo",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 87,
+      "name": "plywood",
+      "native_enum": "Plywood",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 88,
+      "name": "driftwood",
+      "native_enum": "Driftwood",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 89,
+      "name": "cedar-shingles",
+      "native_enum": "CedarShingles",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 90,
+      "name": "charred-timber",
+      "native_enum": "CharredTimber",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 91,
+      "name": "cork",
+      "native_enum": "Cork",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 92,
+      "name": "wicker",
+      "native_enum": "Wicker",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 93,
+      "name": "cardboard",
+      "native_enum": "Cardboard",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 94,
+      "name": "paper-screen",
+      "native_enum": "PaperScreen",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 95,
+      "name": "tar-block",
+      "native_enum": "TarBlock",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 96,
+      "name": "acrylic-sheet",
+      "native_enum": "AcrylicSheet",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 97,
+      "name": "moss-wall",
+      "native_enum": "MossWall",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 98,
+      "name": "marble",
+      "native_enum": "Marble",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 99,
+      "name": "chalk-block",
+      "native_enum": "ChalkBlock",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 100,
+      "name": "basalt-columns",
+      "native_enum": "BasaltColumns",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 101,
+      "name": "obsidian",
+      "native_enum": "Obsidian",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 102,
+      "name": "adobe-brick",
+      "native_enum": "AdobeBrick",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 103,
+      "name": "raw-clay",
+      "native_enum": "RawClay",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 104,
+      "name": "firebrick",
+      "native_enum": "Firebrick",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 105,
+      "name": "packed-snow",
+      "native_enum": "PackedSnow",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 106,
+      "name": "rock-salt-block",
+      "native_enum": "RockSaltBlock",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 107,
+      "name": "gypsum-board",
+      "native_enum": "GypsumBoard",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 108,
+      "name": "quicklime-block",
+      "native_enum": "QuicklimeBlock",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 109,
+      "name": "rammed-earth",
+      "native_enum": "RammedEarth",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 110,
+      "name": "sandbag",
+      "native_enum": "Sandbag",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 111,
+      "name": "terrazzo",
+      "native_enum": "Terrazzo",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 112,
+      "name": "gabion",
+      "native_enum": "Gabion",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 113,
+      "name": "zinc-sheet",
+      "native_enum": "ZincSheet",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 114,
+      "name": "aluminium-panel",
+      "native_enum": "AluminiumPanel",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 115,
+      "name": "magnesium-plate",
+      "native_enum": "MagnesiumPlate",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 116,
+      "name": "thermite-brick",
+      "native_enum": "ThermiteBrick",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 117,
+      "name": "bare-iron",
+      "native_enum": "BareIron",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 118,
+      "name": "gold-leaf",
+      "native_enum": "GoldLeaf",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 119,
+      "name": "brass-panel",
+      "native_enum": "BrassPanel",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 120,
+      "name": "glass-block",
+      "native_enum": "GlassBlock",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 121,
+      "name": "frosted-glass",
+      "native_enum": "FrostedGlass",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 122,
+      "name": "quartz-crystal",
+      "native_enum": "QuartzCrystal",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 123,
+      "name": "uranium-glass",
+      "native_enum": "UraniumGlass",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 124,
+      "name": "sugar-glass",
+      "native_enum": "SugarGlass",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 125,
+      "name": "wax-block",
+      "native_enum": "WaxBlock",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 126,
+      "name": "sulfur-block",
+      "native_enum": "SulfurBlock",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 127,
+      "name": "phosphor-panel",
+      "native_enum": "PhosphorPanel",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 128,
+      "name": "polymer-panel",
+      "native_enum": "PolymerPanel",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 129,
+      "name": "solar-panel",
+      "native_enum": "SolarPanel",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 130,
+      "name": "carbon-fibre",
+      "native_enum": "CarbonFibre",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 131,
+      "name": "heat-shield-tile",
+      "native_enum": "HeatShieldTile",
+      "valid": true,
+      "generation": "original"
+    },
+    {
+      "id": 132,
+      "name": "fuel-gas",
+      "native_enum": "FuelGas",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 133,
+      "name": "flammable-vapour",
+      "native_enum": "FlammableVapour",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 134,
+      "name": "ash",
+      "native_enum": "Ash",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 135,
+      "name": "resin",
+      "native_enum": "Resin",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 136,
+      "name": "cured-resin",
+      "native_enum": "CuredResin",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 137,
+      "name": "aerogel",
+      "native_enum": "Aerogel",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 138,
+      "name": "conductive-granules",
+      "native_enum": "ConductiveGranules",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 139,
+      "name": "nano-feed",
+      "native_enum": "NanoFeed",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 140,
+      "name": "nano-waste",
+      "native_enum": "NanoWaste",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 141,
+      "name": "nano-seed",
+      "native_enum": "NanoSeed",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 142,
+      "name": "morph-gel",
+      "native_enum": "MorphGel",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 143,
+      "name": "branchite",
+      "native_enum": "Branchite",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 144,
+      "name": "repair-gel",
+      "native_enum": "RepairGel",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 145,
+      "name": "scar-tissue",
+      "native_enum": "ScarTissue",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 146,
+      "name": "synaptech",
+      "native_enum": "Synaptech",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 147,
+      "name": "pulse-cell",
+      "native_enum": "PulseCell",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 148,
+      "name": "inhibitor-cell",
+      "native_enum": "InhibitorCell",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 149,
+      "name": "grey-goo",
+      "native_enum": "GreyGoo",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 150,
+      "name": "branch-vine",
+      "native_enum": "BranchVine",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 151,
+      "name": "tide-kelp",
+      "native_enum": "TideKelp",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 152,
+      "name": "shore-creeper",
+      "native_enum": "ShoreCreeper",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 153,
+      "name": "bloom-climber",
+      "native_enum": "BloomClimber",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 154,
+      "name": "lumen-coral",
+      "native_enum": "LumenCoral",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 155,
+      "name": "mycelium",
+      "native_enum": "Mycelium",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 156,
+      "name": "living-spore",
+      "native_enum": "LivingSpore",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 157,
+      "name": "nibblebyte",
+      "native_enum": "Nibblebyte",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 158,
+      "name": "bloomboing",
+      "native_enum": "Bloomboing",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 159,
+      "name": "lanternsnail",
+      "native_enum": "Lanternsnail",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 160,
+      "name": "coilviper",
+      "native_enum": "Coilviper",
+      "valid": true,
+      "generation": "MR001"
+    },
+    {
+      "id": 161,
+      "name": "crystal-solution",
+      "native_enum": "CrystalSolution",
+      "valid": true,
+      "generation": "MR002"
+    },
+    {
+      "id": 162,
+      "name": "wick-fibre",
+      "native_enum": "WickFibre",
+      "valid": true,
+      "generation": "MR002"
+    },
+    {
+      "id": 163,
+      "name": "reactive-foam",
+      "native_enum": "ReactiveFoam",
+      "valid": true,
+      "generation": "MR002"
+    },
+    {
+      "id": 164,
+      "name": "edge-weaver",
+      "native_enum": "EdgeWeaver",
+      "valid": true,
+      "generation": "MR002"
+    },
+    {
+      "id": 165,
+      "name": "memory-mesh",
+      "native_enum": "MemoryMesh",
+      "valid": true,
+      "generation": "MR002"
+    },
+    {
+      "id": 166,
+      "name": "nutrient-vein",
+      "native_enum": "NutrientVein",
+      "valid": true,
+      "generation": "MR002"
+    },
+    {
+      "id": 167,
+      "name": "broad-oak",
+      "native_enum": "BroadOak",
+      "valid": true,
+      "generation": "MF001"
+    },
+    {
+      "id": 168,
+      "name": "spire-tree",
+      "native_enum": "SpireTree",
+      "valid": true,
+      "generation": "MF001"
+    },
+    {
+      "id": 169,
+      "name": "blue-conifer",
+      "native_enum": "BlueConifer",
+      "valid": true,
+      "generation": "MF001"
+    },
+    {
+      "id": 170,
+      "name": "drywood-tree",
+      "native_enum": "DrywoodTree",
+      "valid": true,
+      "generation": "MF001"
+    },
+    {
+      "id": 171,
+      "name": "mangrove-tree",
+      "native_enum": "MangroveTree",
+      "valid": true,
+      "generation": "MF001"
+    },
+    {
+      "id": 172,
+      "name": "lattice-tree",
+      "native_enum": "LatticeTree",
+      "valid": true,
+      "generation": "MF001"
+    },
+    {
+      "id": 173,
+      "name": "meadow-grass",
+      "native_enum": "MeadowGrass",
+      "valid": true,
+      "generation": "MF001"
+    },
+    {
+      "id": 174,
+      "name": "marsh-reed",
+      "native_enum": "MarshReed",
+      "valid": true,
+      "generation": "MF001"
+    },
+    {
+      "id": 175,
+      "name": "bramble-shrub",
+      "native_enum": "BrambleShrub",
+      "valid": true,
+      "generation": "MF001"
+    },
+    {
+      "id": 176,
+      "name": "climbing-vine",
+      "native_enum": "ClimbingVine",
+      "valid": true,
+      "generation": "MF001"
+    },
+    {
+      "id": 177,
+      "name": "carpet-moss",
+      "native_enum": "CarpetMoss",
+      "valid": true,
+      "generation": "MF001"
+    },
+    {
+      "id": 178,
+      "name": "giant-kelp",
+      "native_enum": "GiantKelp",
+      "valid": true,
+      "generation": "MF001"
+    },
+    {
+      "id": 179,
+      "name": "floating-fern",
+      "native_enum": "FloatingFern",
+      "valid": true,
+      "generation": "MF001"
+    },
+    {
+      "id": 180,
+      "name": "myco-network",
+      "native_enum": "MycoNetwork",
+      "valid": true,
+      "generation": "MF001"
+    },
+    {
+      "id": 181,
+      "name": "tower-fungus",
+      "native_enum": "TowerFungus",
+      "valid": true,
+      "generation": "MF001"
+    },
+    {
+      "id": 182,
+      "name": "fan-coral",
+      "native_enum": "FanCoral",
+      "valid": true,
+      "generation": "MF001"
+    },
+    {
+      "id": 183,
+      "name": "prism-flora",
+      "native_enum": "PrismFlora",
+      "valid": true,
+      "generation": "MF001"
+    },
+    {
+      "id": 184,
+      "name": "weave-flora",
+      "native_enum": "WeaveFlora",
+      "valid": true,
+      "generation": "MF001"
+    },
+    {
+      "id": 185,
+      "name": "lantern-bloom",
+      "native_enum": "LanternBloom",
+      "valid": true,
+      "generation": "MF001"
+    },
+    {
+      "id": 186,
+      "name": "giant-redwood",
+      "native_enum": "GiantRedwood",
+      "valid": true,
+      "generation": "MF002"
+    },
+    {
+      "id": 187,
+      "name": "banyan-tree",
+      "native_enum": "BanyanTree",
+      "valid": true,
+      "generation": "MF002"
+    },
+    {
+      "id": 188,
+      "name": "weeping-willow",
+      "native_enum": "WeepingWillow",
+      "valid": true,
+      "generation": "MF002"
+    },
+    {
+      "id": 189,
+      "name": "umbrella-acacia",
+      "native_enum": "UmbrellaAcacia",
+      "valid": true,
+      "generation": "MF002"
+    },
+    {
+      "id": 190,
+      "name": "fern-bracken",
+      "native_enum": "FernBracken",
+      "valid": true,
+      "generation": "MF002"
+    },
+    {
+      "id": 191,
+      "name": "bamboo-reed",
+      "native_enum": "BambooReed",
+      "valid": true,
+      "generation": "MF002"
+    },
+    {
+      "id": 192,
+      "name": "water-lily",
+      "native_enum": "WaterLily",
+      "valid": true,
+      "generation": "MF002"
+    },
+    {
+      "id": 193,
+      "name": "hanging-epiphyte",
+      "native_enum": "HangingEpiphyte",
+      "valid": true,
+      "generation": "MF002"
+    },
+    {
+      "id": 194,
+      "name": "shelf-fungus",
+      "native_enum": "ShelfFungus",
+      "valid": true,
+      "generation": "MF002"
+    },
+    {
+      "id": 195,
+      "name": "puffball-colony",
+      "native_enum": "PuffballColony",
+      "valid": true,
+      "generation": "MF002"
+    },
+    {
+      "id": 196,
+      "name": "spiral-coral",
+      "native_enum": "SpiralCoral",
+      "valid": true,
+      "generation": "MF002"
+    },
+    {
+      "id": 197,
+      "name": "living-lattice",
+      "native_enum": "LivingLattice",
+      "valid": true,
+      "generation": "MF002"
+    }
+  ]
+}

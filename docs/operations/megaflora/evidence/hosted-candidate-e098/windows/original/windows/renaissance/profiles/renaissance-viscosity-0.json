@@ -1,0 +1,34 @@
+{
+	"payload": {
+		"description": "Resin, Morph Gel, Repair Gel and Grey Goo. Restore the same start, Load named profile, then Apply draft. Vertical falling is unchanged; Revert restores configuration, not simulation.",
+		"name": "Renaissance lateral viscosity 0",
+		"native_compatibility": "material-audition-v1:019a4f7f8bec25b8",
+		"profile": {
+			"materials": [
+				{
+					"material_id": 135,
+					"viscosity": 0
+				},
+				{
+					"material_id": 142,
+					"viscosity": 0
+				},
+				{
+					"material_id": 144,
+					"viscosity": 0
+				},
+				{
+					"material_id": 149,
+					"viscosity": 0
+				}
+			],
+			"profile_id": "renaissance-viscosity-0",
+			"reactions": [],
+			"schema_version": 1
+		},
+		"schema_id": "cybersand.material-audition.profile",
+		"schema_version": 1,
+		"source_identity": "native-file-sha256:87b4f39b0a3576610f4705d8a1666c69ac77bf674988af5969c844ee747b709f"
+	},
+	"sha256": "ea7d2bc90ae4eb1bb1b1c672b5cba7a200d807e0ba0e93f8e340742fc6af5622"
+}

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Retain and independently verify the six required Native runner families."""
+"""Retain and independently verify every required Native runner family."""
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -16,8 +17,9 @@ from native_execution_policy import COMMANDS, command_timeout_seconds, family_ti
 from check_worldgen_build_inventory import SHOWCASES
 
 ROOT = Path(__file__).resolve().parents[2]
-SUITES = frozenset({"tsan", "native-normal", "asan-ubsan", "worldgen", "soliding-normal", "soliding-asan"})
+SUITES = frozenset({"tsan", "native-normal", "asan-ubsan", "worldgen", "soliding-normal", "soliding-asan", "presentation-domain"})
 CASE_SUITES = frozenset({"tsan", "native-normal", "asan-ubsan"})
+PRESENTATION_DOMAIN_CHECKS = 66354
 SCHEMA = "cybersand-native-shard-v2"
 INPUTS = {
     "workflow": ".github/workflows/native.yml",
@@ -33,6 +35,8 @@ INPUTS = {
     "physics_cli": "tools/physics/test_characterisation_cli.py",
     "worldgen_inventory": "tools/ci/check_worldgen_build_inventory.py",
     "native_watchdog_tests": "tools/ci/test_native_watchdogs.py",
+    "presentation_domain_header": "godot/native_extension/presentation_material_domain.hpp",
+    "presentation_domain_test": "native/tests/test_presentation_material_domain.cpp",
 }
 EXIT_FILES = {"family": "family-exit-code.txt", "log_capture": "log-capture-exit-code.txt"}
 STAGE_OUTPUTS = frozenset({"stage3b-validation-synthetic-smoke.json", "stage3b-validation-plan-smoke.json"})
@@ -183,6 +187,27 @@ def validate_command_outputs(folder, suite, inventory):
                 "Native command execution policy differs")
         require(record.get("log_sha256") == inventory[log_name]["sha256"],
                 "Original command log hash differs")
+        if suite == "presentation-domain" and directory != "family":
+            validate_presentation_domain_output((folder / log_name).read_text(encoding="utf-8"), 1)
+
+
+def validate_presentation_domain_output(text, expected_runs):
+    # A clean process/Make exit alone cannot stand in for the complete new
+    # oracle. Require its actual terminal marker in both independent command
+    # logs and the retained family log. Timing columns are diagnostic only.
+    lines = [line for line in text.splitlines() if line.startswith("MATERIAL_DOMAIN ")]
+    require(len(lines) == expected_runs, "Presentation-domain oracle terminal population is absent or duplicated")
+    pattern = (r"MATERIAL_DOMAIN checks=([0-9]+) failures=([0-9]+) "
+               r"full_2048x1024_scan_p50_ms=([0-9]+\.[0-9]+) p95_ms=([0-9]+\.[0-9]+)")
+    for line in lines:
+        result = re.fullmatch(pattern, line)
+        require(result is not None, "Malformed presentation-domain oracle terminal result")
+        checks, failures = int(result[1]), int(result[2])
+        p50, p95 = float(result[3]), float(result[4])
+        require(checks == PRESENTATION_DOMAIN_CHECKS and failures == 0,
+                "Presentation-domain complete oracle failed or check count differs")
+        require(math.isfinite(p50) and math.isfinite(p95) and 0 <= p50 <= p95,
+                "Presentation-domain diagnostic timing is malformed")
 
 
 def scientific_inventory(root):
@@ -375,12 +400,16 @@ def verify_evidence(directory, identity, expected_source, run_id, run_attempt, p
                 summaries = re.findall(r"^([0-9]+) tests passed$", text, re.M)
                 require(summaries == [str(len(identity["expected_cases"]))],
                         "Native test case summary is missing or inconsistent")
+            elif suite == "presentation-domain":
+                validate_presentation_domain_output(text, 2)
             originals.append({"suite": suite, "receipt": path.relative_to(directory).as_posix(),
                               "receipt_sha256": digest(path.read_bytes()),
                               "log": log.relative_to(directory).as_posix(), "log_bytes": len(raw),
                               "log_sha256": digest(raw), "source_case_passes": len(observed),
                               "exit_codes": codes, "exit_code_sha256": code_hashes,
-                              "scientific_outputs": outputs, "command_outputs": command_outputs})
+                              "scientific_outputs": outputs, "command_outputs": command_outputs,
+                              "presentation_domain_checks_per_execution": PRESENTATION_DOMAIN_CHECKS if suite == "presentation-domain" else None,
+                              "presentation_domain_executions": 2 if suite == "presentation-domain" else 0})
         except Exception as error:
             errors.append(str(path.relative_to(directory)) + ": " + type(error).__name__ + ": " + str(error))
     if set(seen) != SUITES:
@@ -391,6 +420,8 @@ def verify_evidence(directory, identity, expected_source, run_id, run_attempt, p
         "expected_suites": sorted(SUITES), "received_suites": sorted(seen),
         "source_fingerprints": identity.get("source_fingerprints"),
         "expected_native_case_count": len(identity.get("expected_cases", [])),
+        "expected_presentation_domain_checks_per_execution": PRESENTATION_DOMAIN_CHECKS,
+        "expected_presentation_domain_executions": 2,
         "policy_result": policy_result, "matrix_result": matrix_result,
         "outcomes": {suite: r.get("job_outcome") for suite, r in sorted(seen.items())},
         "original_evidence": originals, "errors": errors, "status": "failed" if errors else "passed",
@@ -400,6 +431,8 @@ def verify_evidence(directory, identity, expected_source, run_id, run_attempt, p
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="operation", required=True)
+    domain = sub.add_parser("presentation-domain-log")
+    domain.add_argument("--log", required=True, type=Path)
     for name in ("record", "verify"):
         child = sub.add_parser(name)
         child.add_argument("--source-sha", required=True)
@@ -414,6 +447,10 @@ def main():
             child.add_argument("--policy-result", required=True)
             child.add_argument("--matrix-result", required=True)
     args = parser.parse_args()
+    if args.operation == "presentation-domain-log":
+        validate_presentation_domain_output(args.log.read_text(encoding="utf-8"), 1)
+        print("PRESENTATION_DOMAIN_VERIFIED checks=66354 executions=1")
+        return 0
     if args.operation == "record":
         report = record_shard(ROOT, args.output, args.suite, args.outcome,
                               args.source_sha, args.run_id, args.run_attempt)

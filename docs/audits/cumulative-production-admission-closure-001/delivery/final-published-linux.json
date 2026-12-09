@@ -1,0 +1,82 @@
+{
+  "attempt": 1,
+  "job_id": 145039896981,
+  "ok": true,
+  "original_artifact_id": 15840745524,
+  "original_zip_sha256": "b6b5dd847cc7376b8b23a03e4a121f6b89ba899cf3604e22f1e46724867be44f",
+  "owner_physical_acceptance": false,
+  "platform": "linux",
+  "rows": [
+    {
+      "candidate_overlay": false,
+      "custody_unchanged": true,
+      "mode": "headless",
+      "natural_zero_joined": true,
+      "report_sha256": "3a6a086b90e75dde0bfefd44efef6f61f1a82d26a0c9be4c5d7b6cb21292f7ac",
+      "rows": 13,
+      "runtime_identities": {
+        "backend": {
+          "application_qualification_matches_current": true,
+          "build_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+          "disposition": "Draft/HOLD",
+          "kind": "backend",
+          "materialization": "materialized and hash-verified",
+          "owner_physical_acceptance": false,
+          "platform": "linux",
+          "qualified_application_source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+          "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+        },
+        "native": {
+          "application_qualification_matches_current": true,
+          "build_source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+          "disposition": "Draft/HOLD",
+          "kind": "native",
+          "materialization": "materialized and hash-verified",
+          "owner_physical_acceptance": false,
+          "platform": "linux",
+          "qualified_application_source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+          "sha256": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22"
+        }
+      },
+      "terminal_reports": 12
+    },
+    {
+      "candidate_overlay": false,
+      "custody_unchanged": true,
+      "mode": "graphical",
+      "natural_zero_joined": true,
+      "report_sha256": "c124d935dd578c1fc22fb6c2ff3bbbf7e0dc1b2e03dd357d0b09a87dfb14173f",
+      "rows": 13,
+      "runtime_identities": {
+        "backend": {
+          "application_qualification_matches_current": true,
+          "build_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+          "disposition": "Draft/HOLD",
+          "kind": "backend",
+          "materialization": "materialized and hash-verified",
+          "owner_physical_acceptance": false,
+          "platform": "linux",
+          "qualified_application_source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+          "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+        },
+        "native": {
+          "application_qualification_matches_current": true,
+          "build_source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+          "disposition": "Draft/HOLD",
+          "kind": "native",
+          "materialization": "materialized and hash-verified",
+          "owner_physical_acceptance": false,
+          "platform": "linux",
+          "qualified_application_source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+          "sha256": "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22"
+        }
+      },
+      "terminal_reports": 12
+    }
+  ],
+  "run_id": 47332635060,
+  "schema": "cybersand.cumulative-admission.committed-runtime-independent-readback.v1",
+  "scope": "Actual committed R runtime12-case headless and12-case graphical gates; not full679-case Linux regression or physical owner acceptance.",
+  "source": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+  "tree": "60054427e7f9d228dc77caedeb188ba4bd48a420"
+}

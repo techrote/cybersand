@@ -1,0 +1,16 @@
+{
+  "api_blobs_verified": 9,
+  "attempt": 1,
+  "hosted_observer": "8db3506bf5664fe7c1dae20c7f0edd73734cb42e",
+  "identical_complete_tree": "87e07d77c40b2ac2539e12b7a77b7b36a6dbe85b",
+  "local_observer": "b5a8690b16f20be5041be2cd7c09a19776165352",
+  "normal_parent": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "original_admission_changed": false,
+  "principal_modified": false,
+  "principal_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "principal_tree": "ded21457c3c6dbdee19a1c0c52032825272bafb5",
+  "raw_archive_disposition": "The three completed actual hosted ZIPs are retained byte-for-byte in hosted-science-early.tar.xz parts, with reconstructed ZIP sizes and SHA-256 independently checked.",
+  "remote_branch": "work/material-closure-003-scientific-replay",
+  "run_id": 47068777381,
+  "schema": "cybersand.material-closure-003.scientific-observer-custody.v1"
+}

@@ -1,0 +1,1039 @@
+{
+  "date": "2026-12-02",
+  "engine": {
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "implementation": "Protected fresh-owned-session factory; default unchanged; wrong/null/live/previously used owner refuses without foreign cleanup. Native adapter and semantic helper use one lease.",
+  "limitations": [
+    "Local selected-source Linux execution only; final hosted Linux/Windows gates remain separate",
+    "Explicit two-rectangle split law with authored masses, COM and velocities; no automatic general fragmentation law",
+    "Retained-cell transaction preserves cell inventory and metadata but starts a fresh native clock",
+    "Controlled serialized native commit then mechanical activation; no general multi-resource rollback guarantee",
+    "Subsequent reconstructions continue native ticks and application-point commands; nonzero native reaction is required for the initial compound and first split only",
+    "Raw geometry/scale mutation bypass remains unsupported; no new public save schema",
+    "No complete reciprocal energy-conservation claim or physical owner acceptance"
+  ],
+  "negative_controls": [
+    "Null and wrong-type owner factory refuses",
+    "Already live owner factory refuses while preserving original owner",
+    "Invalid native geometry/origin/COM retains material and mechanical state",
+    "Pending native transaction refuses mechanical activation",
+    "Stale native epoch cannot reach reused logical IDs",
+    "Authored split omitting rotational fragment velocity changes angular momentum by more than 1 and is detected"
+  ],
+  "owner_physical_acceptance": false,
+  "platform": "Linux",
+  "predecessor_source": "99824446873857bffe1fcc72d361dbc92790ce46",
+  "qualification": [
+    {
+      "diagnostics": [],
+      "fixture": "structural-native-final",
+      "log_sha256": "69ef0ed6b2095a85ece20c140d70e46d39ac344fef9d509e020373afe49fc0a3",
+      "marker": "RAPIER_STRUCTURAL_NATIVE_CONTINUATION",
+      "returncode": 0,
+      "terminal": {
+        "checks": 167,
+        "failures": [],
+        "ok": true,
+        "scope": "explicit authored split; retained native cells, fresh epoch and real continued response; no complete save or arbitrary topology claim",
+        "turns": [
+          {
+            "bodies": 1,
+            "epoch": 1,
+            "generation": 1,
+            "native_applied": 1,
+            "native_tick": 0,
+            "physics_step": 1
+          },
+          {
+            "bodies": 2,
+            "epoch": 2,
+            "generation": 2,
+            "native_applied": 2,
+            "native_tick": 1,
+            "physics_step": 1
+          },
+          {
+            "bodies": 2,
+            "epoch": 3,
+            "generation": 4,
+            "native_applied": 0,
+            "native_tick": 1,
+            "physics_step": 1
+          },
+          {
+            "bodies": 2,
+            "epoch": 4,
+            "generation": 5,
+            "native_applied": 0,
+            "native_tick": 1,
+            "physics_step": 1
+          },
+          {
+            "bodies": 2,
+            "epoch": 5,
+            "generation": 6,
+            "native_applied": 0,
+            "native_tick": 1,
+            "physics_step": 1
+          }
+        ]
+      }
+    },
+    {
+      "diagnostics": [],
+      "fixture": "factory-semantic",
+      "log_sha256": "8bafe78b1dedf3b7464762bfccb8f04535379dbe2e2de0f6eed4d49200c1ec39",
+      "marker": "RAPIER_SEMANTIC_RECONSTRUCTION_TEST",
+      "returncode": 0,
+      "terminal": {
+        "assertions": 2356,
+        "continuations": [
+          {
+            "actual_steps": 150,
+            "bodies": 1,
+            "final_mechanics": {},
+            "initial_mechanics": {},
+            "joints": 0,
+            "kind": "free",
+            "max_position_norm": 30.9948501586914,
+            "omitted_joint_control": {}
+          },
+          {
+            "actual_steps": 150,
+            "bodies": 1,
+            "final_mechanics": {},
+            "initial_mechanics": {},
+            "joints": 0,
+            "kind": "sleep",
+            "max_position_norm": 28.2842712402344,
+            "omitted_joint_control": {}
+          },
+          {
+            "actual_steps": 150,
+            "bodies": 1,
+            "final_mechanics": {},
+            "initial_mechanics": {},
+            "joints": 0,
+            "kind": "compound",
+            "max_position_norm": 30.9948501586914,
+            "omitted_joint_control": {}
+          },
+          {
+            "actual_steps": 150,
+            "bodies": 2,
+            "final_mechanics": {
+              "anchor_distance": 0.0,
+              "kinetic_plus_spring_energy": 0.0,
+              "omega": 0.0
+            },
+            "initial_mechanics": {
+              "anchor_distance": 1.9073486328125e-06,
+              "kinetic_plus_spring_energy": 1.21097357633436,
+              "omega": 0.199874073266983
+            },
+            "joints": 1,
+            "kind": "pin",
+            "max_position_norm": 35.8294525146484,
+            "omitted_joint_control": {
+              "anchor_distance": 196.764297485352,
+              "kinetic_plus_spring_energy": 38411.2862152016,
+              "omega": 0.199874073266983
+            }
+          },
+          {
+            "actual_steps": 150,
+            "bodies": 2,
+            "final_mechanics": {
+              "anchor_distance": 8.52992252475815e-06,
+              "kinetic_plus_spring_energy": 7.57808393241774,
+              "omega": 0.499998658895493
+            },
+            "initial_mechanics": {
+              "anchor_distance": 1.16019491542829e-05,
+              "kinetic_plus_spring_energy": 7.57871354001507,
+              "omega": 0.500019371509552
+            },
+            "joints": 1,
+            "kind": "pin_motor",
+            "max_position_norm": 35.2315559387207,
+            "omitted_joint_control": {}
+          },
+          {
+            "actual_steps": 150,
+            "bodies": 2,
+            "final_mechanics": {
+              "anchor_distance": 10.8971433639526,
+              "kinetic_plus_spring_energy": 8.04866215484253,
+              "omega": 0.0
+            },
+            "initial_mechanics": {
+              "anchor_distance": 10.3889007568359,
+              "kinetic_plus_spring_energy": 56.2149509897497,
+              "omega": 0.188051119446754
+            },
+            "joints": 1,
+            "kind": "spring",
+            "max_position_norm": 36.894718170166,
+            "omitted_joint_control": {
+              "anchor_distance": 4.49682378768921,
+              "kinetic_plus_spring_energy": 357.551997240507,
+              "omega": 0.188051119446754
+            }
+          }
+        ],
+        "engine": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "failures": [],
+        "ok": true,
+        "platform": "Linux",
+        "rapier_sha256": "e6649698c9be4d1f137026b83244c7527e9671150fc95c06f8853f3d75724778",
+        "source_sha256": "220c457e937d827b82a94fe481d3a4134c6e372f5618052eb693b4811329fc27",
+        "test_sha256": "2300818a202ad5f007b822e20face955c61d32ce9557c1b4cb2ffa04f8db6517"
+      }
+    },
+    {
+      "diagnostics": [],
+      "fixture": "factory-structural",
+      "log_sha256": "681b0945094a547858468421b5242a64edc8c0ef863a54538b0a8e2068202dc2",
+      "marker": "RAPIER_STRUCTURAL_TRANSACTIONS",
+      "returncode": 0,
+      "terminal": {
+        "assertions": 93,
+        "failures": [],
+        "ok": true,
+        "receipts": [
+          {
+            "changes": {
+              "added_bodies": [
+                103
+              ],
+              "added_joints": [],
+              "changed_bodies": [
+                101
+              ],
+              "changed_joints": [],
+              "removed_bodies": [],
+              "removed_joints": []
+            },
+            "executed_steps": 0,
+            "generation": 2,
+            "ok": true,
+            "previous_retired": true,
+            "previous_retirement": {
+              "after": {
+                "active": false,
+                "body_nodes": 1,
+                "joint_rids": 0,
+                "owner_initialized": false,
+                "pending_body_nodes": 1,
+                "pending_viewports": 1,
+                "retained_worlds": 0,
+                "retired": true,
+                "retirement_complete": false,
+                "terrain_rids": 0,
+                "viewport": 1
+              },
+              "before": {
+                "active": true,
+                "body_nodes": 1,
+                "joint_rids": 0,
+                "owner_initialized": true,
+                "pending_body_nodes": 0,
+                "pending_viewports": 0,
+                "retained_worlds": 0,
+                "retired": false,
+                "retirement_complete": false,
+                "terrain_rids": 1,
+                "viewport": 1
+              },
+              "complete": false,
+              "ok": true,
+              "reason": "node_retirement_pending",
+              "scope": "owned resource retirement; external memory evidence is separate",
+              "terrain": {
+                "created_bodies": 1,
+                "created_shapes": 0,
+                "registered_bodies": 0,
+                "registered_shapes": 0,
+                "release_failures": 0,
+                "released_bodies": 1,
+                "released_shapes": 0,
+                "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+                "unreleased": []
+              }
+            },
+            "reason": "activated",
+            "replacement_kind": "structural"
+          }
+        ],
+        "source_sha256": "220c457e937d827b82a94fe481d3a4134c6e372f5618052eb693b4811329fc27"
+      }
+    },
+    {
+      "diagnostics": [],
+      "fixture": "factory-frontiers",
+      "log_sha256": "4efeeb9e69017e7f474e65f2b9b1e4950e28ccfb458ef504e79f370354a92ab4",
+      "marker": "RAPIER_RECONSTRUCTION_FRONTIERS",
+      "returncode": 0,
+      "terminal": {
+        "assertions": 109,
+        "engine": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "failures": [],
+        "ok": true,
+        "pose_differences": [],
+        "source_sha256": "220c457e937d827b82a94fe481d3a4134c6e372f5618052eb693b4811329fc27"
+      }
+    },
+    {
+      "diagnostics": [],
+      "fixture": "factory-cleanup",
+      "log_sha256": "38cad894f907d9b7e5d559b8971ae766616ca0d1bfe0342c29e28685b3981ec1",
+      "marker": "RAPIER_SEMANTIC_CLEANUP",
+      "returncode": 0,
+      "terminal": {
+        "checks": 18,
+        "failures": [],
+        "ok": true,
+        "receipts": [
+          {
+            "after": {
+              "active": false,
+              "body_nodes": 3,
+              "joint_rids": 0,
+              "owner_initialized": false,
+              "pending_body_nodes": 3,
+              "pending_viewports": 1,
+              "retained_worlds": 1,
+              "retired": true,
+              "retirement_complete": false,
+              "terrain_rids": 1,
+              "viewport": 1
+            },
+            "before": {
+              "active": true,
+              "body_nodes": 3,
+              "joint_rids": 2,
+              "owner_initialized": true,
+              "pending_body_nodes": 0,
+              "pending_viewports": 0,
+              "retained_worlds": 0,
+              "retired": false,
+              "retirement_complete": false,
+              "terrain_rids": 1,
+              "viewport": 1
+            },
+            "complete": false,
+            "ok": true,
+            "reason": "resource_retirement_pending",
+            "scope": "owned resource retirement; external memory evidence is separate",
+            "terrain": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 1,
+              "released_bodies": 0,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": [
+                {
+                  "kind": "body",
+                  "rid_id": 42
+                }
+              ]
+            }
+          },
+          {
+            "after": {
+              "active": false,
+              "body_nodes": 0,
+              "joint_rids": 0,
+              "owner_initialized": false,
+              "pending_body_nodes": 0,
+              "pending_viewports": 0,
+              "retained_worlds": 1,
+              "retired": true,
+              "retirement_complete": false,
+              "terrain_rids": 1,
+              "viewport": 0
+            },
+            "before": {
+              "active": true,
+              "body_nodes": 3,
+              "joint_rids": 2,
+              "owner_initialized": true,
+              "pending_body_nodes": 0,
+              "pending_viewports": 0,
+              "retained_worlds": 0,
+              "retired": false,
+              "retirement_complete": false,
+              "terrain_rids": 1,
+              "viewport": 1
+            },
+            "complete": false,
+            "ok": true,
+            "reason": "resource_retirement_pending",
+            "scope": "owned resource retirement; external memory evidence is separate",
+            "terrain": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 2,
+              "released_bodies": 0,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": [
+                {
+                  "kind": "body",
+                  "rid_id": 42
+                }
+              ]
+            }
+          },
+          {
+            "after": {
+              "active": false,
+              "body_nodes": 0,
+              "joint_rids": 0,
+              "owner_initialized": false,
+              "pending_body_nodes": 0,
+              "pending_viewports": 0,
+              "retained_worlds": 0,
+              "retired": true,
+              "retirement_complete": true,
+              "terrain_rids": 0,
+              "viewport": 0
+            },
+            "before": {
+              "active": true,
+              "body_nodes": 3,
+              "joint_rids": 2,
+              "owner_initialized": true,
+              "pending_body_nodes": 0,
+              "pending_viewports": 0,
+              "retained_worlds": 0,
+              "retired": false,
+              "retirement_complete": false,
+              "terrain_rids": 1,
+              "viewport": 1
+            },
+            "complete": true,
+            "ok": true,
+            "reason": "retired",
+            "scope": "owned resource retirement; external memory evidence is separate",
+            "terrain": {
+              "created_bodies": 1,
+              "created_shapes": 0,
+              "registered_bodies": 0,
+              "registered_shapes": 0,
+              "release_failures": 2,
+              "released_bodies": 1,
+              "released_shapes": 0,
+              "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+              "unreleased": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "diagnostics": [],
+      "fixture": "factory-native-compat",
+      "log_sha256": "503ffb7b9eb3a15bc00708b193a4e9f81bf13230b1344dfbbeb2d61e64aecf1d",
+      "marker": "RAPIER_NATIVE_REPLACEMENT",
+      "returncode": 0,
+      "terminal": {
+        "checks": 660,
+        "failures": [],
+        "ok": true,
+        "owned": false,
+        "records": [
+          {
+            "bodies": 1,
+            "cycle": 0,
+            "manual_steps": 1,
+            "mode": 1,
+            "native_generation": 4,
+            "native_tick": 1,
+            "payload_sha256": "75578e68efe56914f90dda6b8cb5c3fcb6f1aabe298f4de2714f6a380cd1daec",
+            "session": 2
+          },
+          {
+            "bodies": 2,
+            "cycle": 1,
+            "manual_steps": 1,
+            "mode": 2,
+            "native_generation": 5,
+            "native_tick": 1,
+            "payload_sha256": "6029df3115dfc1625ddd3ff54335449609ed6c119cb17c47d6677f28cb5cde9b",
+            "session": 3
+          },
+          {
+            "bodies": 1,
+            "cycle": 2,
+            "manual_steps": 1,
+            "mode": 0,
+            "native_generation": 6,
+            "native_tick": 1,
+            "payload_sha256": "24e9cca6bec8dfa21bc26b82d56d97d41490463e1f62dc7ffc32653c9207551e",
+            "session": 4
+          },
+          {
+            "bodies": 1,
+            "cycle": 3,
+            "manual_steps": 1,
+            "mode": 1,
+            "native_generation": 7,
+            "native_tick": 1,
+            "payload_sha256": "8e1410cc75b13cb5776c923305163a9319ce8cc36fbd21de3be6c7663880da15",
+            "session": 5
+          },
+          {
+            "bodies": 2,
+            "cycle": 4,
+            "manual_steps": 1,
+            "mode": 2,
+            "native_generation": 8,
+            "native_tick": 1,
+            "payload_sha256": "5fe71101b5a6c8ac0233171c47164d3e8a04f15da811b2a00670e96f3546fd68",
+            "session": 6
+          },
+          {
+            "bodies": 1,
+            "cycle": 5,
+            "manual_steps": 1,
+            "mode": 0,
+            "native_generation": 9,
+            "native_tick": 1,
+            "payload_sha256": "5256bfe0de2742674cb05fe5e97596abb3ed5b126d6b2dc6af05e7223f196940",
+            "session": 7
+          },
+          {
+            "bodies": 1,
+            "cycle": 6,
+            "manual_steps": 1,
+            "mode": 1,
+            "native_generation": 10,
+            "native_tick": 1,
+            "payload_sha256": "b82a986fd982d6d49ae382b3c4b4d75169deb79c212ef85e68589760aadd36d8",
+            "session": 8
+          },
+          {
+            "bodies": 2,
+            "cycle": 7,
+            "manual_steps": 1,
+            "mode": 2,
+            "native_generation": 11,
+            "native_tick": 1,
+            "payload_sha256": "5ceb4e8dcb1ae5f509a3e36922d09f8c220e737d091725c5091225b39bdce5f7",
+            "session": 9
+          },
+          {
+            "bodies": 1,
+            "cycle": 8,
+            "manual_steps": 1,
+            "mode": 0,
+            "native_generation": 12,
+            "native_tick": 1,
+            "payload_sha256": "9dcb3c740d61e0db25e008fae119475d32ab1fd8d30c569114c56cac0de1725c",
+            "session": 10
+          },
+          {
+            "bodies": 1,
+            "cycle": 9,
+            "manual_steps": 1,
+            "mode": 1,
+            "native_generation": 13,
+            "native_tick": 1,
+            "payload_sha256": "f3e58e73d0b9e56bf347187f3cd1140b13c58eb52e90e654116f8f84897c6327",
+            "session": 11
+          },
+          {
+            "bodies": 2,
+            "cycle": 10,
+            "manual_steps": 1,
+            "mode": 2,
+            "native_generation": 14,
+            "native_tick": 1,
+            "payload_sha256": "bcd6515fb8beab54fbab65b68eac02841ef6d43267a8b68dfca42c22a287b331",
+            "session": 12
+          },
+          {
+            "bodies": 1,
+            "cycle": 11,
+            "manual_steps": 1,
+            "mode": 0,
+            "native_generation": 15,
+            "native_tick": 1,
+            "payload_sha256": "9050f325babe792ca985bec32b23df45a2928ff2e57c1475aeeab14cca93e047",
+            "session": 13
+          }
+        ],
+        "retired_rows": [
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          }
+        ],
+        "scope": "extracted shared native/Workbench lifecycle; cell-retaining reset, not full coupled save or ObjectShard integration",
+        "temperature_scope": "exact stored bytes; ambient fixture, no heat-law proof",
+        "worker_scope": "production collection on worker thread; ordinary scheduler qualification is separate"
+      }
+    },
+    {
+      "diagnostics": [],
+      "fixture": "factory-native-owned",
+      "log_sha256": "28120e32909dced4b3cf6d46dd75512886fe1b0101f75a90ecefca6f8a1ec857",
+      "marker": "RAPIER_NATIVE_REPLACEMENT",
+      "returncode": 0,
+      "terminal": {
+        "checks": 698,
+        "failures": [],
+        "ok": true,
+        "owned": true,
+        "records": [
+          {
+            "bodies": 1,
+            "cycle": 0,
+            "manual_steps": 1,
+            "mode": 1,
+            "native_generation": 4,
+            "native_tick": 1,
+            "payload_sha256": "75578e68efe56914f90dda6b8cb5c3fcb6f1aabe298f4de2714f6a380cd1daec",
+            "session": 2
+          },
+          {
+            "bodies": 2,
+            "cycle": 1,
+            "manual_steps": 1,
+            "mode": 2,
+            "native_generation": 5,
+            "native_tick": 1,
+            "payload_sha256": "6029df3115dfc1625ddd3ff54335449609ed6c119cb17c47d6677f28cb5cde9b",
+            "session": 3
+          },
+          {
+            "bodies": 1,
+            "cycle": 2,
+            "manual_steps": 1,
+            "mode": 0,
+            "native_generation": 6,
+            "native_tick": 1,
+            "payload_sha256": "24e9cca6bec8dfa21bc26b82d56d97d41490463e1f62dc7ffc32653c9207551e",
+            "session": 4
+          },
+          {
+            "bodies": 1,
+            "cycle": 3,
+            "manual_steps": 1,
+            "mode": 1,
+            "native_generation": 7,
+            "native_tick": 1,
+            "payload_sha256": "8e1410cc75b13cb5776c923305163a9319ce8cc36fbd21de3be6c7663880da15",
+            "session": 5
+          },
+          {
+            "bodies": 2,
+            "cycle": 4,
+            "manual_steps": 1,
+            "mode": 2,
+            "native_generation": 8,
+            "native_tick": 1,
+            "payload_sha256": "5fe71101b5a6c8ac0233171c47164d3e8a04f15da811b2a00670e96f3546fd68",
+            "session": 6
+          },
+          {
+            "bodies": 1,
+            "cycle": 5,
+            "manual_steps": 1,
+            "mode": 0,
+            "native_generation": 9,
+            "native_tick": 1,
+            "payload_sha256": "5256bfe0de2742674cb05fe5e97596abb3ed5b126d6b2dc6af05e7223f196940",
+            "session": 7
+          },
+          {
+            "bodies": 1,
+            "cycle": 6,
+            "manual_steps": 1,
+            "mode": 1,
+            "native_generation": 10,
+            "native_tick": 1,
+            "payload_sha256": "b82a986fd982d6d49ae382b3c4b4d75169deb79c212ef85e68589760aadd36d8",
+            "session": 8
+          },
+          {
+            "bodies": 2,
+            "cycle": 7,
+            "manual_steps": 1,
+            "mode": 2,
+            "native_generation": 11,
+            "native_tick": 1,
+            "payload_sha256": "5ceb4e8dcb1ae5f509a3e36922d09f8c220e737d091725c5091225b39bdce5f7",
+            "session": 9
+          },
+          {
+            "bodies": 1,
+            "cycle": 8,
+            "manual_steps": 1,
+            "mode": 0,
+            "native_generation": 12,
+            "native_tick": 1,
+            "payload_sha256": "9dcb3c740d61e0db25e008fae119475d32ab1fd8d30c569114c56cac0de1725c",
+            "session": 10
+          },
+          {
+            "bodies": 1,
+            "cycle": 9,
+            "manual_steps": 1,
+            "mode": 1,
+            "native_generation": 13,
+            "native_tick": 1,
+            "payload_sha256": "f3e58e73d0b9e56bf347187f3cd1140b13c58eb52e90e654116f8f84897c6327",
+            "session": 11
+          },
+          {
+            "bodies": 2,
+            "cycle": 10,
+            "manual_steps": 1,
+            "mode": 2,
+            "native_generation": 14,
+            "native_tick": 1,
+            "payload_sha256": "bcd6515fb8beab54fbab65b68eac02841ef6d43267a8b68dfca42c22a287b331",
+            "session": 12
+          },
+          {
+            "bodies": 1,
+            "cycle": 11,
+            "manual_steps": 1,
+            "mode": 0,
+            "native_generation": 15,
+            "native_tick": 1,
+            "payload_sha256": "9050f325babe792ca985bec32b23df45a2928ff2e57c1475aeeab14cca93e047",
+            "session": 13
+          }
+        ],
+        "retired_rows": [
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          },
+          {
+            "created_bodies": 1,
+            "created_shapes": 0,
+            "registered_bodies": 0,
+            "registered_shapes": 0,
+            "release_failures": 0,
+            "released_bodies": 1,
+            "released_shapes": 0,
+            "scope": "adapter allocation/release calls; backend memory reclamation requires external evidence",
+            "unreleased": []
+          }
+        ],
+        "scope": "extracted shared native/Workbench lifecycle; cell-retaining reset, not full coupled save or ObjectShard integration",
+        "temperature_scope": "exact stored bytes; ambient fixture, no heat-law proof",
+        "worker_scope": "production collection on worker thread; ordinary scheduler qualification is separate"
+      }
+    }
+  ],
+  "runtime_sha256": {
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "dec571b820bdb921c879e4936e58df041307b05745d9ce9b3c30f1692ec5103c",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "e6649698c9be4d1f137026b83244c7527e9671150fc95c06f8853f3d75724778"
+  },
+  "schema": "cybersand.rapier-production.structural-native-003.v1",
+  "source_sha256": {
+    "godot/scripts/rapier_semantic_reconstruction.gd": "220c457e937d827b82a94fe481d3a4134c6e372f5618052eb693b4811329fc27",
+    "godot/scripts/workbench_physics_bridge.gd": "fa96aaca55b8fcf3607be14d022e09dad519d63fe54cf5929a08e56f10d1d013",
+    "godot/tests/test_rapier_native_replacement.gd": "7d734223762bc7589765ec1095c858157db541b393e5c993eb6c89b8218a6a06",
+    "godot/tests/test_rapier_structural_native_continuation.gd": "aa2b47b6f5ffa046837cf880e40cb0c4a6b9f17119dc7e00af4c3c483b66f3e4"
+  }
+}

@@ -4,22 +4,78 @@ status: Current
 document-kind: guide
 scope: Short onboarding sequence and checkpoint protocol; product intent, source identity and contracts have canonical homes
 canonical-for: [development-onboarding]
-last-reviewed: 2026-12-04
+last-reviewed: 2026-12-09
 related-documents: [source-checkpoint-and-recovery.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, microscenarios-programme.md, development-claims-remediation-programme.md, water-hybrid-pressure-extension-programme.md, github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Development handover
 
+## Cumulative foundation definitive admission 003 — 2026-12-06
+
+The owner requested completion through merge of the cumulative foundation.
+The [admission record](../audits/cumulative-foundation-definitive-admission-003/README.md)
+tracks the liquid crash, ANGLE cold startup, strict full-history numerical
+correction and source-matched runtime publication. Preserve original gates,
+failures, selected physics laws and runtime pins. Keep Draft/HOLD until actual
+final-source qualification completes; earlier Draft documentation checks skip
+committed-runtime provenance and cannot establish Ready admission.
+
+The [Completion004 eight-ID dispatch candidate](../systems/material-appearance-and-rendering.md#exact-eight-id-finish-dispatch-candidate)
+preserves the original finish bodies and all existing defaults. Its isolated
+compiler result, selected original controls and failed complete-shader startup
+remain separate source-specific evidence. Palette-only ordered registration
+prepares actual final-source qualification; it grants no application, scientific,
+portable, physical or merge acceptance. Preserve original fresh/selected
+application prerequisites and authenticate the later provenance-only frontier
+without relabelling the retained native or Rapier binaries.
+
+Completion005 resumes published Q `3be9720fdae430086f5cc2b96c4241f6fa57e5d5`.
+The [bounded apparatus correction](../audits/cumulative-foundation-definitive-admission-003/2026-12-09-completion-005-apparatus.md)
+repairs five Windows checkout failures and stale palette producer inventories.
+It changes no application, shader, native implementation or runtime pointer.
+Execute the original affected workflows on the new source; retain Q's complete
+successful campaign separately from its failed scoped, backend and dated
+scientific obligations. Exact final publication, Main60, graphical Mature1200,
+physical owner acceptance and exact successor scientific joins remain required.
+The owner approved the documented Q-specific scientific applicability decision
+for only the twelve plus four historical spill pins, twenty-four dated policy
+equalities and seventy-two dated checkpoint equalities. Original failures,
+production policy identities and every other admission gate remain unchanged;
+successors require authenticated relevant-input and result equivalence.
+Do not rebuild or relabel Q's authenticated evaluator merely to establish its
+existence.
+
+The [literal native GL endpoint correction](../systems/material-appearance-and-rendering.md#literal-native-gl-blend-endpoint-restoration)
+restores original raw atlas equality without changing the ANGLE program. Its
+palette-only public implementation and ordered transition12 retain the exact
+original comparator and independently reproduced Q adverse control. The desktop
+workflow also accounts for its new two-minute long-path preparation within the
+unchanged180-minute job: original allowances remain166 minutes, Windows adds2,
+and the original10-minute headroom remains. Execute the resulting source through
+the original backend and desktop routes before claiming closure. Genuine native
+and Rapier inputs remain unchanged; final application publication still needs
+its original successful prerequisites and independent provenance review.
+
+The resulting Windows palette Main-cache route exposed a distinct reader defect:
+the unchanged ordinary Main producer selected its registered mask31 program,
+while the reader required the complete bounded variant. The Main-only repair
+authenticates exact canonical, emitted-variant, producer, selector and helper
+hashes for Q and the literal endpoint successor. Other palette readers retain
+their original full-program requirements. Both original cold/warm case records
+replay successfully and forged identities are rejected; their original provider
+failure remains retained until the complete affected workflow executes again.
+
 ## PressureFlow production reconciliation — 2026-12-04
 
 The owner authorized admission of [#920](https://github.com/techrote/cybersand/pull/920)
-and accepted its selected Water feel. Continue on
-`claude/pressureflow-performance-renaissance-001`; do not reconstruct the solver
-from individual research commits or reopen its selected law. The
+and accepted its selected Water feel. It merged on 2026-12-05 at 02:16:46 UTC.
+The former admission branch was `claude/pressureflow-performance-renaissance-001`.
+For cumulative work continue on `preflight/cumulative-liquid-native-reconciliation-001`;
+do not reconstruct the solver from individual research commits or reopen its selected law. The
 [reconciliation record](../audits/2026-12-04-pf-production-reconciliation-001.md)
 binds actual source, the four protected transitions, documentation checks and
-remaining runtime/final-head obligations. At this prepublication checkpoint,
-mainline merge and new runtime qualification remain pending.
+remaining runtime/final-head obligations. The accepted mainline merge is 05e8049054bc3b7ef8c87a809ffd1c57fcba972e.
+Combined native inputs require a separate experimental rebuild; no publication request is armed.
 
 Freeze all publisher inputs, including the dated evidence records, before
 arming the branch-leased runtime request. Push nothing while publication runs.
@@ -29,6 +85,102 @@ Late gate results belong in PR metadata if changing an audit would invalidate
 build inputs. Keep the [explicit Workbench profile](../reference/configuration-reference.md#pf-renaissance-construction-and-workbench-controls)
 and ordinary defaults distinct; retained donor Windows/local results are not
 new-source qualification. The historical audit remains unchanged.
+
+
+## Cumulative production admission recovery 002 — 2026-12-04
+
+Continue [PR #896](https://github.com/techrote/cybersand/pull/896) on
+`integration/cumulative-production-admission-recovery-002`; preserve #895 at
+`8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8` and the independently reviewed
+candidate002 Windows archive. The [recovery register](../audits/cumulative-production-admission-recovery-002/README.md)
+links the recovered final native/application/delivery/principal records and the
+reproducible original evidence readers. Both named unpublished documentation
+checkpoints and the principal staging files survived; no new mergedown is needed.
+Current engineering targets actual current-source reciprocal helper builds and
+consumer qualification, remaining Art admission, and focused original-failure
+observations. Keep original workloads, deadlines, scientific obligations and
+Draft/HOLD. Publish new evaluator bytes only with their actual source-bound
+qualification; no merge, Ready, default promotion or physical acceptance claim.
+
+## WORKBENCH-PRODUCTION-COMPLETION-002 — 2026-12-02
+
+Continue the #874 cumulative source on `integration/workbench-production-completion-002`.
+Read the [integration handover](../audits/workbench-production-completion-002/INTEGRATION-HANDOVER.md),
+[source and runtime custody](../audits/workbench-production-completion-002/README.md)
+and [owner routes](workbench-production-002-evaluation.md). The original seven
+writers, 21 ergonomics cases and complete creative populations remain mandatory;
+the independent Windows job executes those populations from the downloaded
+portable archive. Native inputs and runtime pointers are unchanged. Coordinate
+session-exit work with WORKBENCH-SESSION-RELIABILITY-001; do not replace #873's
+exit-confirmation/deferred-host interfaces wholesale. Optional NetGraph model
+corrections have a separate candidate and do not qualify application performance.
+Keep Draft/HOLD pending explicit owner approval and physical Windows acceptance.
+## ART-WORKBENCH-WORKFLOW-003 — extended 2026-12-01
+The owner explicitly activated #789 after #780 integration and #784 verification.
+The dedicated `art/workflow-003-20261129` branch and Draft PR #798 continue under
+the owner's 1 December extension request, with accepted main
+`2e8d81dd9510657e537e52a6e9e493e9576bf89c` reconciled. The extension adds a bounded
+local Art proposal notebook and ephemeral remaining-plan approval, plus compatible
+Architecture gallery/span recipes and source-bound next-part suggestions. Art
+finite execution remains incremental with native admission/readback at every
+stage; Architecture retains individual-stage approval. Read the
+[first-use guide](art-architecture-workflow-003-evaluation.md) and
+[presentation/approval contract](../systems/creative-workflow-modes.md).
+Keep one Draft/HOLD PR and independent Art, Architecture and workflow commits.
+The scoped campaign uses keyless fixtures and existing native owners; the
+separate Windows extraction job must execute the downloaded archive. Preserve
+the parallel #791/#792 ergonomics and Claude performance ownership. #790 and live
+AutoArt remain deferred; merge, genuine-model acceptance and physical input need
+the owner's later decision.
+## Production performance convergence — 2026-11-30
+[Draft PR #815](production-convergence-closeout.md) implements the accepted Wave, polling, epoch and resident-World portfolio on accepted main. Exact-source qualification, source-matched runtimes and owner physical acceptance remain separate gates; no merge is authorized.
+## Material Renaissance performance closure — 2026-12-03
+Use [performance closure 004](material-performance-closure-004/README.md) for the independent cumulative material admission lane. It preserves #876 and its final evidence, investigates the actual ordinary-material tail, and separately registers maturity and extended-control observations. Keep original failures and current-source qualification distinct. The candidate remains Draft/HOLD, with guarded development runtime publication only if applicable gates pass; no mainline merge or physical Windows acceptance is authorized by hosted evidence.
+## MEGAFLORA-001 — 2026-12-01
+The [cellular landscape mission](megaflora/mission.md) is Draft/HOLD on [PR #827](https://github.com/techrote/cybersand/pull/827), stacked on pinned #823. The owner positively evaluated #813 and requested larger, more varied foliage. Preserve that successful predecessor and its separately failed automated sparse-rest gate. Nineteen appended candidate species use existing two-byte living state, local parent links, finite nutrient packets, existing Water transport and activity wakeups. No plant entities or vehicle/Rapier programme implementation is introduced.
+All execution is cloud-only. First hosted native builds compiled, exposed a bad Reed fixture, undersized trees, root-crown self-blocking and a fungal refeeding problem. Later source fixes require their own executions. The ordinary graphical application test exposed a stale scenario material bound on Save/reopen. Original failures and source identities stay in the mission ledger; earlier passes do not qualify the revised union. Do not merge or mark Ready.
+## MATERIAL-RENAISSANCE-001 — 2026-11-30
+[Issue #807](https://github.com/techrote/cybersand/issues/807) authorizes this
+material-quality mission over accepted main
+`2e8d81dd9510657e537e52a6e9e493e9576bf89c`.
+[Draft/HOLD PR #813](https://github.com/techrote/cybersand/pull/813) is the single
+integrated candidate. Read the [material contract](../systems/material-renaissance.md),
+[exotic recipes and historical disposition](material-renaissance/exotic-materials.md),
+[living-pixel contract and Xenocean provenance](../systems/material-renaissance-living.md)
+and [physical evaluation guide](material-renaissance/owner-evaluation.md).
+The allocation appends 29 materials at IDs 132–160, retaining IDs 0–131 and
+reserved ID 10: 161 allocated slots, 159 paintable materials plus the Empty eraser.
+The authoring catalogue is schema 2; its descriptor-only synthetic fixture is
+ID 161. Native save formats are unchanged. Preserve the immutable compatibility
+baseline and its deliberately narrow successor guard; do not rewrite historical
+hashes or reuse the earlier experimental #358 allocation as production identity.
+The dated entries below describe their original source checkpoints.
+The four showcases run in ordinary Workbench with existing painting, history,
+Materials Lab and save controls. No general ecology engine, per-plant owner,
+scripting system or Water-quantity shortcut belongs to this implementation.
+Keep all finite life/feed costs, masks, local bounds, worker determinism and
+snapshot continuation qualified at the actual integrated source.
+The [performance registration](material-renaissance/performance-registration.md)
+preserves accepted main as the unchanged-workload comparator and separates new
+material costs. Integrated hosted Windows and performance qualification remain
+pending at this checkpoint; predecessor or lane-local passes do not qualify the
+union. Explicit physical owner acceptance is still required. Keep Draft/HOLD;
+do not merge, mark Ready or infer acceptance from implementation completion.
+
+## Rapier production admission — 2026-12-03
+
+RAPIER-PRODUCTION-ADMISSION-004 continues #863 on the existing integration branch.
+The [admission evidence](../audits/rapier-production-admission-004/README.md) binds
+current runtime selection, native-response retirement and actual consumer
+witnesses. Final source/runtime and extracted-package qualification remain
+explicit gates; a matching build is not a qualified application. The full native,
+Workbench, material and vehicle feature stacks remain separate. Keep Draft/HOLD.
+
+## Rapier production convergence — 2026-12-02
+
+Continue the single [production branch and Draft/HOLD PR #863](rapier-production-convergence.md). Preserve accepted-main maintenance, Godot 4.7 / addon 0.35.2 / Rapier2D 0.35.1, the cooperative BVH correction, Structures default OFF and original failed evidence. Candidate overlays require source/runtime custody; physical Windows acceptance is unavailable to hosted automation.
+
+Completion-003 retains the same Draft PR and adds source-bound [admission evidence](../../tools/rapier_production/completion-admission-register.json), strict current MSVC Job retirement, cross-World contact isolation, native property/roster frontiers and bounded owner diagnostics. The production runbook distinguishes passed candidate campaigns from pending final runtime publication, independently extracted Windows execution and physical owner acceptance.
 
 ## RAMCACHE-STRATA-INTEGRATION-001 — 2026-11-28
 

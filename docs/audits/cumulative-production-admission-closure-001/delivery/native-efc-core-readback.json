@@ -1,0 +1,87 @@
+{
+  "schema": "cybersand.cumulative-admission.native-independent-readback.v1",
+  "run_id": 47303881807,
+  "attempt": 1,
+  "source": "efc882ce1faed9b895fedb2ca80ede8d6d1f8ca3",
+  "tree": "79d99762f2e4a23d6fe0b3be70fbc887e562e82b",
+  "linux_commands": [
+    {
+      "label": "asan-ubsan-build-tests-sanitized",
+      "seconds": 336.495967326,
+      "returncode": 0,
+      "log_sha256": "f9eb46f620b0e88d66febcb41c561c28b6742e54d2dd0f4893cbc5b833bd92ee",
+      "scope": "native-asan-ubsan-47303881807"
+    },
+    {
+      "label": "asan-ubsan-tests-sanitized",
+      "seconds": 586.4072500899999,
+      "returncode": 0,
+      "log_sha256": "ca4ed96cae972acd42f7f0ff486b53d0f8048d510f8ccc17923fe8bb4e1055af",
+      "scope": "native-asan-ubsan-47303881807"
+    },
+    {
+      "label": "native-normal-benchmark",
+      "seconds": 1.199507955999934,
+      "returncode": 0,
+      "log_sha256": "cd564a99a0f2473b9e4bbe76b331ea47c6e1e6935247e589e1078a62df4c7392",
+      "scope": "native-normal-47303881807"
+    },
+    {
+      "label": "native-normal-build-benchmark",
+      "seconds": 23.725078015999998,
+      "returncode": 0,
+      "log_sha256": "f2a1a18305c9033db36a5458568b7d7caf8e3bb12024d79165002d777597f99e",
+      "scope": "native-normal-47303881807"
+    },
+    {
+      "label": "native-normal-build-tests",
+      "seconds": 56.27754706099999,
+      "returncode": 0,
+      "log_sha256": "3a2e180bf32888812cae3971683c1fea2764232fffe723c3c4d6701aa2c0cfeb",
+      "scope": "native-normal-47303881807"
+    },
+    {
+      "label": "native-normal-c-header-check",
+      "seconds": 1.1434582019999908,
+      "returncode": 0,
+      "log_sha256": "c6321bf0221f964befbdae8814780c35af0cb9c7d103f0af8cce470cfc632d5a",
+      "scope": "native-normal-47303881807"
+    },
+    {
+      "label": "native-normal-shared",
+      "seconds": 28.368691553000076,
+      "returncode": 0,
+      "log_sha256": "acc03e671fd5e92d1043c514107eb4be72fe29b8f6a58dcc6700c6d34ba9c60d",
+      "scope": "native-normal-47303881807"
+    },
+    {
+      "label": "native-normal-tests",
+      "seconds": 398.32798587599996,
+      "returncode": 0,
+      "log_sha256": "e53a1de1310798262718e35ef1232eee87b9a2942ccc224c6934a413ad5e9845",
+      "scope": "native-normal-47303881807"
+    }
+  ],
+  "windows_original_tests_passed": 197,
+  "windows_manifest_files_verified": 20,
+  "windows_current_job_retirement": {
+    "schema": "cybersand.rapier-production.current-job-retirement.v1",
+    "scope": "Current exact non-breakaway Job plus all retained handles; historical handle coverage remains separate",
+    "assigned_before_resume": true,
+    "termination_requested": true,
+    "limit_flags": 8192,
+    "active_before": 0,
+    "active_after": 0,
+    "listed_processes": 0,
+    "assigned_processes": 0,
+    "lifetime_before": 59,
+    "lifetime_after": 59,
+    "retained_handle_waits": {
+      "5812": 0
+    },
+    "direct_child_status": 0,
+    "complete": true
+  },
+  "windows_process_retirement_scope": "See original process-owner.json; short-lived descendant handle coverage may be unproven",
+  "tsan": "NOT-RUN; historical full-law spill timeout remains unresolved"
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "cumulative-native-stage-v1",
+  "disposition": "UNQUALIFIED_SOURCE_INTEGRATION",
+  "base": "7b991938a2b66e3d82e062873eac654eada02282",
+  "preflight": "96291e5fb80106b3aa2c024aaeda407618a1efd6",
+  "native_implementation": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+  "native_published_head": "ac0c0da661f56ed017243e214742b74e287bd3d5",
+  "native_delta_count": 227,
+  "applied_path_count": 213,
+  "shared_identical": [],
+  "resolved_blobs": {
+    ".github/workflows/gdextension.yml": "159b735e74d9674dac29688e819e4f54d8a662a7",
+    ".github/workflows/native.yml": "d9c29784be5aac9488187dc21beb5dcd13d24f18",
+    "tools/ci/godot_attempt_custody.py": "aaaa14184a14e0fad66b570a2e295967bc2ea920",
+    "tools/ci/test_godot_attempt_custody.py": "5f2a1c9c1d2f25f959f069e7e9df83508fd6173c",
+    "godot/scripts/main.gd": "fcac4a0be21d396f89dcad9f2e3e37b2daa495ce",
+    "godot/scripts/shared_workbench.gd": "8a8f9967bc3fd59807ec9b13b49e20d1707ecc0f",
+    "godot/scripts/simulation_worker.gd": "dbf67566967e8b86351086d524454daec4e88c41",
+    "godot/scripts/workbench_setup.gd": "e058398a024f0d8bff09222ff7ed5b6d5ce55f72",
+    "docs/README.md": "690c261ca9b8edfd01336e5eafdd25799ff96a10",
+    "docs/operations/cybersand-codex-development-handover.md": "bd506674cba02a732f8164b08ade0f6f6d7e04c6",
+    "docs/reference/retrieval-corpus.json": "ce1d63db8a61d160960abe5edbd1a10356b2b448",
+    "docs/reference/status-and-roadmap.md": "8ae392efc345a599c8671210dfce0d60793faa15"
+  },
+  "excluded_donor_paths": [
+    ".github/mainline-convergence-qualification-request.json",
+    ".github/mainline-evaluator-inspection-request.json",
+    ".github/mainline-linux-analysis-request.json",
+    ".github/mainline-msvc-recovery-request.json",
+    ".github/mainline-native-harness-request.json",
+    ".github/mainline-windows-recovery-request.json",
+    ".github/mainline-windows-shard-retry-request.json",
+    ".github/mainline-workbench-readback-request.json",
+    "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+    "godot/addons/cybersand_native/runtime-provenance.json",
+    "godot/addons/cybersand_native/runtime-provenance.linux.json",
+    "tools/ci/mainline_runtime_publish_request.json",
+    "tools/ci/production_runtime_publish_request.json"
+  ],
+  "exclusion_reason": "Retain historical donor requests in ancestry only; do not arm donor campaigns or publish/reuse mismatched runtime pointers. Existing runtime pointers are not qualified for this cumulative source.",
+  "method": "Complete recursive tree delta; verified donor-line edit replay for eight source/workflow paths, documentation insertions retained. Explicit trigger-list union and prefix-aware classified custody CLI; new CLI regression retained.",
+  "qualification": "NOT RUN: local Git transport cannot resolve GitHub; native, Godot, MSVC and graphical cumulative qualification remain outstanding.",
+  "original_spill_failure": "Run 47027779666, job 143985223075, timeout 1200 seconds; artifact 15682134067. Cause of excessive duration unresolved.",
+  "remaining": [
+    "Native/material integration",
+    "Mechanical convergence",
+    "Session reliability",
+    "Actual native and application execution",
+    "Cumulative runtime and evaluator"
+  ]
+}

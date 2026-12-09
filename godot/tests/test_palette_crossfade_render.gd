@@ -12,6 +12,8 @@ const TOLERANCE := 2.0 / 255.0
 const MATERIALS := 132
 const FIXTURE_VERSION := "palette-bounded-crossfade-v3"
 const PROGRAM_SHA256 := "6ab9c18f2f2993eda7c552b86a28d639a70fb03e0ffdfb2ae070da5c587bb60d"
+const CUMULATIVE_PROGRAM_SHA256 := "95e405ca5caad319cf2579c3f07f79e85bea3b21e2464bd51a46be2ed083cc9a"
+const LEGACY_PREFIX_SHA256 := "027659524fc61843b0d38ce7ce963a891f12d7b48a64a2aa1204b7d15d114389"
 const PROBE_SIZE := Vector2i(16, 256)
 const PROGRAM_PROBE_CODE := """shader_type canvas_item;
 render_mode unshaded;
@@ -38,6 +40,8 @@ var failures := 0
 var bounded: Shader
 var reference: Shader
 var palette: ImageTexture
+var program_registration := ""
+var registered_program_sha256 := ""
 var program: ImageTexture
 var canonical_program: Image
 var edited_program: Image
@@ -74,9 +78,20 @@ func _textures() -> void:
 	# Edit the canonical CPU image before upload. ANGLE's texture readback
 	# clamps HDR flair tags, even when the returned Image format is RGBAH.
 	canonical_program = CyberMaterialAppearanceLut.create_program_image()
+	# Register the expanded suffix explicitly. The original 132-row programme
+	# and its original rendered population stay byte-for-byte obligations.
+	match CyberMaterialAppearanceLut.BASE_RGBA8.size():
+		132:
+			program_registration = "legacy-132"
+			registered_program_sha256 = PROGRAM_SHA256
+		198:
+			program_registration = "cumulative-198"
+			registered_program_sha256 = CUMULATIVE_PROGRAM_SHA256
 	_expect(canonical_program.get_size() == Vector2i(4, 256) and canonical_program.get_format() == Image.FORMAT_RGBAH,
 		"canonical program is not the registered HDR image")
-	_expect(_bytes_sha256(canonical_program.get_data()) == PROGRAM_SHA256, "canonical program bytes differ from independent registration")
+	_expect(_bytes_sha256(canonical_program.get_data()) == registered_program_sha256
+		and _bytes_sha256(canonical_program.get_data().slice(0,132*32)) == LEGACY_PREFIX_SHA256,
+		"canonical program bytes differ from independent registration")
 	_expect(canonical_program.get_pixel(3, 2).a == 33.0 and canonical_program.get_pixel(3, 3).a == 29.0,
 		"canonical Sand/Water HDR flair tags differ")
 	var commands: Image = canonical_program.duplicate()
@@ -188,9 +203,9 @@ func _program_probes() -> Dictionary:
 	_expect(clamped_error <= TOLERANCE, "negative GPU control is not the registered clamped programme")
 	_expect(rejection_error > TOLERANCE, "positive comparator accepted clamped GPU instructions")
 	_expect(sand_error > TOLERANCE and water_error > TOLERANCE, "clamped Sand/Water HDR tags were not independently rejected")
-	_expect(_bytes_sha256(canonical_program.get_data()) == PROGRAM_SHA256 and _bytes_sha256(edited_program.get_data()) == edited_sha
+	_expect(_bytes_sha256(canonical_program.get_data()) == registered_program_sha256 and _bytes_sha256(edited_program.get_data()) == edited_sha
 		and _texture_identity(bound_program) == _texture_identity(program), "program inputs changed during probe retention")
-	return {"schema":"palette-program-gpu-inputs-v1", "scalar_count":4096, "flair_scale":64,
+	return {"schema":"palette-program-gpu-inputs-v1", "registration":program_registration, "scalar_count":4096, "flair_scale":64,
 		"canonical":canonical_bytes, "edited":edited_bytes, "production_bindings":program_bindings,
 		"probe_shader_sha256":PROGRAM_PROBE_CODE.sha256_text(), "positive":positive.receipt, "negative":negative.receipt,
 		"positive_max_error":positive_error, "negative_control_max_error":clamped_error,

@@ -26,13 +26,16 @@ import execution_telemetry
 import godot_scheduling as scheduling
 import run_art_local_close
 import _architecture_campaign_context as architecture_context
+import workbench_restart_context as restart_context
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_UNKNOWN_WEIGHT_SECONDS = scheduling.UNKNOWN_SECONDS
 # The Lab compiler and Art's local HTTP fixture run outside the Godot process.
 # Retain their exact inputs in addition to the existing Git/runtime identity.
 INPUT_SCOPES = ("tools/material_catalogue", "materials/catalogue", "tools/ci/run_art_local_close.py",
-                "tools/ci/_architecture_campaign_context.py", "tools/pubpres_mainline/common.py")
+                "tools/ci/_architecture_campaign_context.py", "tools/pubpres_mainline/common.py",
+                "tools/ci/workbench_restart_context.py", "tools/wb_ergonomics/qualification_maintenance.py",
+                "tools/wb_ergonomics/common.py", "tools/ci/windows_process_reader.py")
 
 
 def tested_inputs(root: Path, *, timeout: float | None = None) -> dict[str, str]:
@@ -47,6 +50,17 @@ def tested_inputs(root: Path, *, timeout: float | None = None) -> dict[str, str]
 # not pass/fail thresholds. Unknown tests deliberately receive a conservative
 # weight so new fixtures are never omitted and are unlikely to overload one shard.
 CASE_WEIGHTS_SECONDS = {
+    # CI-QUALIFICATION-RENAISSANCE-001: provisional upper-platform hints from
+    # clean run 46763740858, tested source 27f017d05ac48d8a915bb1ae66a6d3f4ba9aef9a.
+    # Previously unknown cases above 100s are rounded up to 5s; the existing
+    # 1.5x margin is applied below. These are not a qualified rolling baseline
+    # or acceptance limits. Full process watchdogs and scientific work remain.
+    "test_workbench_water_composition_native": 750.0,
+    "test_architecture_gameplay": 340.0,
+    "test_material_lab_ui": 270.0,
+    "test_material_lab_world": 140.0,
+    "test_persistent_area_advance_recovery": 145.0,
+    "test_persistent_area_hot_recovery": 110.0,
     # First Linux production-mount probe: 8.043s. This 30s provisional
     # cross-platform hint is not a Windows measurement or a watchdog change.
     "test_art_architecture_workbench": 30.0,
@@ -244,7 +258,7 @@ PERSISTENT_PROFILE_CASES = frozenset({
     "test_persistent_area_ramcache", "test_persistent_area_responsiveness",
     "test_persistent_area_recoverable_workbench", "test_persistent_area_hot_recovery",
     "test_persistent_area_resident_storage_recovery", "test_persistent_area_advance_recovery",
-    "test_ramcache_strata_boundaries",
+    "test_ramcache_strata_boundaries", "test_workbench_persistent_reflow",
 })
 
 
@@ -276,6 +290,41 @@ def discover_cases(root: Path = ROOT) -> list[Case]:
         )
         for name in ("profile_native_world", "profile_scheduler")
     ]
+    # The original default59 remains unchanged. The additional26 population
+    # completed24 exact rows before its historical single-process1200s timeout;
+    # five bounded cases now cover every same row with its global inputs intact.
+    # Keep each original graphical1200s deadline; do not count the failed former
+    # test_palette_material_domain_masks_render identity as a successful batch.
+    if (root / "godot/tests/test_palette_material_domain_render.gd").is_file():
+        for batch in range(1, 6):
+            variant_name = f"test_palette_material_domain_masks_batch{batch}_render"
+            cases.append(Case(variant_name,
+                ("--script", "res://tests/test_palette_material_domain_render.gd", "--",
+                 "--material-domain-mask-coverage", f"--material-domain-mask-batch={batch}"),
+                execution_policy.case_seconds(variant_name, True),
+                _weight(variant_name, profile=profile, root=root), requires_display=True))
+    # The static-region diagnostic's full pixel fixture has a probe_ basename,
+    # so register its complete population explicitly. No smoke flag is part of
+    # this admission case; the ordinary test_* source control is discovered above.
+    if (root / "godot/tests/probe_palette_static_region.gd").is_file():
+        name = "test_palette_static_region_cache_render"
+        cases.append(Case(name, ("--script", "res://tests/probe_palette_static_region.gd"),
+            execution_policy.case_seconds(name, True),
+            _weight(name, profile=profile, root=root), requires_display=True))
+    # The combined mask7/region population is additive: retain the entire
+    # original34 region fixture above and every original material-domain case.
+    if (root / "godot/tests/probe_palette_static_region_domain.gd").is_file():
+        name = "test_palette_static_region_cache_domain_render"
+        cases.append(Case(name, ("--script", "res://tests/probe_palette_static_region_domain.gd"),
+            execution_policy.case_seconds(name, True),
+            _weight(name, profile=profile, root=root), requires_display=True))
+    # Prefix certification has its own complete 16-row pixel population. Keep it
+    # additive to the original 34 and joint 12 cases, with the same 1200s deadline.
+    if (root / "godot/tests/probe_palette_static_region_prefix.gd").is_file():
+        name = "test_palette_static_region_prefix_render"
+        cases.append(Case(name, ("--script", "res://tests/probe_palette_static_region_prefix.gd"),
+            execution_policy.case_seconds(name, True),
+            _weight(name, profile=profile, root=root), requires_display=True))
     cases.append(Case("scene", ("--quit-after", "180"), execution_policy.watchdog_seconds("graphical_case_seconds"), _weight("scene", profile=profile, root=root)))
     names = [case.name for case in cases]
     if len(names) != len(set(names)):
@@ -352,6 +401,57 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def native_qualification_environment(native_sha256: str, source_sha: str) -> dict[str, str]:
+    """Forward an independently authenticated runtime pin to the unchanged fixtures.
+
+    The caller must verify build provenance first. Hashing an installed runtime
+    and using that observation as its own expected identity is not qualification.
+    """
+    if not re.fullmatch(r"[0-9a-f]{64}", native_sha256):
+        raise RuntimeError("Qualified native runtime SHA256 must be a lowercase hexadecimal digest")
+    if not re.fullmatch(r"[0-9a-f]{40}", source_sha):
+        raise RuntimeError("Qualified native source must be an exact Git commit")
+    return {"MEGAFLORA_EXPECTED_NATIVE_SHA256": native_sha256, "MEGAFLORA_SOURCE_SHA": source_sha}
+
+
+def verify_source_built_runtime(directory: Path, source_sha: str, runtime: Path, rapier: Path) -> dict:
+    """Bind installed Linux bytes to the separate same-run build artifact.
+
+    CI downloads this directory by the immutable artifact ID emitted by its
+    fresh build job. Neither its manifest nor its source marker is derived from
+    the installed libraries in this execution job.
+    """
+    if not re.fullmatch(r"[0-9a-f]{40}", source_sha):
+        raise RuntimeError("Runtime qualification requires an exact tested Git commit")
+    directory = directory.resolve()
+    if (directory / "source-sha.txt").read_text(encoding="utf-8").strip() != source_sha:
+        raise RuntimeError("Fresh runtime build source differs from the tested Git commit")
+    manifest = directory / "runtime.sha256"
+    expected: dict[str, str] = {}
+    for line in manifest.read_text(encoding="utf-8").splitlines():
+        row = re.fullmatch(r"([0-9a-f]{64}) [ *]([^/\\]+)", line)
+        if row is None or row[2] in expected:
+            raise RuntimeError("Fresh runtime manifest contains a malformed or duplicate entry")
+        expected[row[2]] = row[1]
+    if set(expected) != {runtime.name, rapier.name}:
+        raise RuntimeError("Fresh runtime manifest must identify exactly the native and Rapier libraries")
+    for installed in (runtime, rapier):
+        for binary in (directory / installed.name, installed):
+            with binary.open("rb") as handle:
+                if handle.read(4) != b"\x7fELF":
+                    raise RuntimeError(f"Fresh Linux runtime is not an ELF binary: {binary}")
+            if sha256(binary) != expected[installed.name]:
+                raise RuntimeError(f"Runtime differs from the separate fresh build manifest: {binary}")
+    return {
+        "authority": "same-run-build-artifact",
+        "directory": str(directory),
+        "source_sha": source_sha,
+        "manifest_sha256": sha256(manifest),
+        "native_sha256": expected[runtime.name],
+        "rapier_sha256": expected[rapier.name],
+    }
+
+
 def write_json(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
@@ -387,7 +487,8 @@ def case_command(godot: str, case: Case, platform: str = sys.platform) -> list[s
             # Existing qualification callers carry their own exact driver in
             # Case.flags. Supply ANGLE for the registered Windows graphics cases.
             command += ["--rendering-driver", "opengl3_angle"]
-        if case.name in architecture_context.PUBPRES_STOCK_GRAPHICAL_CASES:
+        if (case.name in architecture_context.PUBPRES_STOCK_GRAPHICAL_CASES or restart_context.registered(case.name)
+                or case.name == "test_workbench_persistent_reflow"):
             command += ["--render-thread", "safe"]
     else:
         command.append("--headless")
@@ -587,7 +688,9 @@ LIFE011_READBACK = ReadbackContract(
      ("fresh_observation_admissions", 8), ("unsupported_oil_refusals", 8),
      ("inertial_radius_refusals", 3), ("waits", 75),
      ("graphical_qualification", False), ("physical_device_qualification", False)),
-    (("adverse_controls", 38),), arguments=("--platform", "{platform}"),
+    # Original 37 controls plus exact envelope length, five new-liquid
+    # assignment substitutions and the stale PressureFlow repair-budget control.
+    (("adverse_controls", 44),), arguments=("--platform", "{platform}"),
     source_inputs=("godot/tests/play_life011_solver_case.gd",
                    "godot/scripts/liquid_comparison_panel.gd",
                    "godot/tests/test_play_life011_{rig}.gd",
@@ -752,13 +855,19 @@ def context_case_kwargs(case: Case, contexts: dict, results: list[dict]) -> dict
         return {}
     # run_case's env is complete, so preserve PATH and the source/runtime
     # identity before applying the component's isolated evidence/profile paths.
-    return {"env": {**os.environ, **contexts[case.name]},
-            "failed_context_producers": tuple(architecture_context.failed_dependencies(case.name, results))}
+    kwargs = {"env": {**os.environ, **contexts[case.name]},
+              "failed_context_producers": tuple(architecture_context.failed_dependencies(case.name, results))}
+    if restart_context.registered(case.name):
+        kwargs["restart_writer"] = next((row for row in results
+            if row.get("name") == restart_context.writer_name(case.name) and row.get("role") == "case"), None)
+    return kwargs
 
 
 def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
              env: dict[str, str] | None = None,
-             failed_context_producers: tuple[str, ...] = ()) -> tuple[dict, bool]:
+             failed_context_producers: tuple[str, ...] = (),
+             restart_writer: dict | None = None,
+             observe_process_tree: bool = False) -> tuple[dict, bool]:
     log_path = output_dir / (case.name + ".log")
     snapshot_path = output_dir / (case.name + ".timeout-diagnostics.txt")
     command = case_command(godot, case)
@@ -775,13 +884,19 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         evidence = (output_dir / (case.name + "-artifacts")).resolve()
         evidence.mkdir(parents=True, exist_ok=True)
         profile = tempfile.mkdtemp(prefix="profile-", dir=evidence)
-        command.extend(("--", "--persistent-start-paused", "--persistent-test-mode=write",
-                        "--persistent-test-workers=1", "--persistent-profile=" + profile,
-                        "--persistent-evidence=" + str(evidence)))
+        if case.name == "test_workbench_persistent_reflow":
+            command.extend(("--", "--persistent-start-paused", "--persistent-profile=" + profile,
+                            "--wb-evidence=" + str(evidence)))
+        else:
+            command.extend(("--", "--persistent-start-paused", "--persistent-test-mode=write",
+                            "--persistent-test-workers=1", "--persistent-profile=" + profile,
+                            "--persistent-evidence=" + str(evidence)))
         if case.name in {"test_persistent_areas_workbench", "test_persistent_area_owner_timeout"}:
             command.append("--persistent-cache-off")
         if case.name == "test_persistent_area_ramcache":
             command.extend(("--ramcache-hot-samples=2", "--ramcache-warm-samples=2"))
+    if restart_context.registered(case.name):
+        command.extend(restart_context.prepare(case.name, env, restart_writer))
     print(f"Running {case.name}, timeout {case.timeout}s: {command}", flush=True)
     started = time.perf_counter()
     timed_out = False
@@ -793,17 +908,44 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     capture_error = None
     timeout_kind = None
     resources = {"available": False, "scope": "direct_process_only"}
+    engine_observer = None
+    engine_observer_error = None
+    tree_observer = None
+    tree_observer_error = None
+    tree_interval = None
+    tree_case_offset = None
+    tree_next_sample = 0.0
     def observe_resources(observed_pid):
-        nonlocal resources
+        nonlocal resources, tree_next_sample, tree_observer_error
         observation = execution_telemetry.observe_process(observed_pid)
         if observation["available"]:
             resources = observation
+        if engine_observer is not None:
+            engine_observer.sample(observed_pid)
+        if tree_observer is not None:
+            now = time.monotonic()
+            if now >= tree_next_sample:
+                try:
+                    tree_observer.sample()
+                    tree_next_sample = now + tree_interval
+                except Exception as error:
+                    # The observer cannot suppress the original monitor or cleanup.
+                    tree_observer_error = type(error).__name__ + ": " + str(error)
+                    tree_next_sample = math.inf
     # Let graphical fixtures retain their raw captures beside the process log.
     # This is per-process test evidence, never production-frame instrumentation.
     process_env = dict(os.environ if env is None else env)
     process_env["CYBERSAND_TEST_ARTIFACT_DIR"] = str(
         (output_dir / (case.name + "-artifacts")).resolve()
     )
+    if case.name in {"test_megaflora_app", "test_megaflora002_app",
+                     "test_megaflora_performance_app", "test_material_convergence_legacy_app"}:
+        # Their source/native pins have already been admitted by the external
+        # build provenance check. Retain the fixtures' original observations
+        # and rendered captures; do not select shorter scenes or new horizons.
+        process_env["MEGAFLORA_APP_EVIDENCE_DIR"] = process_env["CYBERSAND_TEST_ARTIFACT_DIR"]
+    if restart_context.registered(case.name):
+        restart_context.configure_environment(case.name, process_env)
     if (case.name in {"test_workbench_running_workshop", "test_workbench_water_composition"}
             or case.name in architecture_context.PUBPRES_STOCK_GRAPHICAL_CASES):
         # These standalone scripts bypass the evaluator launcher. Admit the
@@ -827,6 +969,13 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
             process_env["CYBERSAND_MATERIAL_STAGING_REACHABILITY_OUTPUT"] = str(evidence / "receipt.json")
         elif case.name in architecture_context.WORKBENCH_WATER_GRAPHICAL_CASES:
             process_env["CYBERSAND_WATER_COMPOSITION_OUTPUT"] = str(evidence / "receipt.json")
+            if case.name == "test_workbench_water_composition_native":
+                # Observe the original startup deadline without selecting a new
+                # rendering/step route or quitting before the fixture completes.
+                process_env.update(
+                    CYBERSAND_LAUNCH_READY_RECEIPT=str(evidence / "launch-ready.json"),
+                    CYBERSAND_LAUNCH_QUIT_AFTER_READY="0",
+                )
     if case.name == "test_workbench_sample_idle":
         # Exercise the experimental worker wait through its real opt-in switch.
         evidence = Path(process_env["CYBERSAND_TEST_ARTIFACT_DIR"])
@@ -862,6 +1011,26 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
                 command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, env=process_env, **options,
             )
             pid = process.pid
+            if observe_process_tree:
+                # Explicit diagnostic opt-in. Keep the original command,
+                # monitor, deadline, termination and acceptance predicates.
+                # Bind descendants by OS creation identity; launcher counters
+                # never substitute for the actual Windows engine's counters.
+                try:
+                    import strata_process_metrics as tree_metrics
+                    tree_interval = max(tree_metrics.SAMPLE_SECONDS,
+                                        case.timeout / (tree_metrics.MAX_SAMPLES - 3))
+                    tree_started = time.monotonic()
+                    tree_case_offset = time.perf_counter() - started
+                    tree_observer = tree_metrics.ProcessTree(pid, tree_started)
+                except (OSError, RuntimeError, ValueError, ImportError) as error:
+                    tree_observer_error = type(error).__name__ + ": " + str(error)
+            if (sys.platform == "win32" and restart_context.registered(case.name)
+                    and command[0].casefold().endswith("_console.exe")):
+                try:
+                    engine_observer = restart_context.WindowsEngineObserver(command[0])
+                except (OSError, RuntimeError, ValueError, ImportError) as error:
+                    engine_observer_error = type(error).__name__ + ": " + str(error)
             def observe_timeout(now):
                 nonlocal timeout_observed
                 timeout_observed = now - started
@@ -923,10 +1092,25 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         failed = True
         if status == "passed":
             status = "failed"
+    tree_resources = None
+    if observe_process_tree:
+        tree_resources = (tree_observer.receipt() if tree_observer is not None else
+                          {"available": False, "observation_errors": [tree_observer_error or "process_not_started"]})
+        if tree_observer is not None and tree_observer_error:
+            tree_resources["observation_errors"].append(tree_observer_error)
+        tree_resources.update(schema="cybersand.cumulative-recovery.process-tree-observation.v1",
+                              sample_interval_seconds=tree_interval,
+                              sample_clock_origin="Sampler construction after subprocess launch",
+                              case_elapsed_at_sampler_origin_seconds=tree_case_offset,
+                              observer_wall_seconds_scope="Sampling only; excludes import, constructor and receipt construction",
+                              original_acceptance_unchanged=True,
+                              scope="Observed launched process and OS-bound descendants; CPU lower bounds and sampled working sets, no GPU attribution")
     record = {
         "name": case.name,
         "execution_policy": execution_policy.identity(),
-        "natural_completion": not timed_out and returncode is not None,
+        # Signal deaths and Windows exception statuses are not normal exits,
+        # even if earlier assertions printed successfully before termination.
+        "natural_completion": not timed_out and returncode is not None and 0 <= returncode <= 255,
         "resources": resources,
         "role": role,
         "status": status,
@@ -944,6 +1128,8 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         "log": log_path.name,
         "log_sha256": sha256(log_path),
         "pid": pid,
+        "engine_process": (engine_observer.result if engine_observer is not None else
+                           {"available": False, "errors": [engine_observer_error]} if engine_observer_error else None),
         "timeout_diagnostics": snapshot_path.name if timed_out and snapshot_path.exists() else None,
         "timeout_diagnostic_error": timeout_diagnostic_error,
         "last_progress": next(
@@ -953,8 +1139,18 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         "last_heartbeat": diagnostics.last_progress(output),
         "diagnostics": case.name + "-diagnostics" if (output_dir / (case.name + "-diagnostics")).exists() else None,
     }
+    if observe_process_tree:
+        record["process_tree_resources"] = tree_resources
     if failed_context_producers:
         record.update(process_status=process_status, failed_context_producers=list(failed_context_producers))
+    if not failed and restart_context.registered(case.name):
+        try:
+            record["restart_evidence"] = restart_context.capture(case.name, record, process_env, output_dir, restart_writer)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            failed = True
+            status = record["status"] = "failed"
+            record["restart_error"] = f"{type(error).__name__}: {error}"
+            print(record["restart_error"], flush=True)
     contract = case_readback_contract(case)
     if not failed and contract is not None:
         # The engine footer is necessary but insufficient for this adversarial
@@ -984,6 +1180,8 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--shard-count", type=int, default=1)
     parser.add_argument("--shard-index", type=int, default=0)
+    parser.add_argument("--runtime-artifact", type=Path,
+                        help="Separate same-run Linux build artifact with source-sha.txt and runtime.sha256")
     parser.add_argument("--execution-seconds", type=float,
                         help="Aggregate runner envelope, separate from every full case watchdog")
     parser.add_argument(
@@ -1045,6 +1243,10 @@ def execute(args, timing: dict, budget: scheduling.ExecutionBudget) -> int:
 
     source_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, timeout=metadata_remaining()).strip()
     os.environ["CYBERSAND_SOURCE_REVISION"] = source_sha
+    runtime_qualification = None
+    if args.runtime_artifact is not None:
+        runtime_qualification = verify_source_built_runtime(args.runtime_artifact, source_sha, runtime, rapier)
+        os.environ.update(native_qualification_environment(runtime_qualification["native_sha256"], source_sha))
     godot_version = subprocess.check_output([args.godot, "--version"], text=True, timeout=metadata_remaining()).strip()
     identity = {
         "source_sha": source_sha,
@@ -1065,6 +1267,8 @@ def execute(args, timing: dict, budget: scheduling.ExecutionBudget) -> int:
         "shard_index": args.shard_index,
         "tested_inputs": tested_inputs(ROOT, timeout=metadata_remaining()),
     }
+    if runtime_qualification is not None:
+        identity["runtime_qualification"] = runtime_qualification
     metadata_remaining()
     write_json(args.output / "identity.json", identity)
     (args.output / "identity.txt").write_text(

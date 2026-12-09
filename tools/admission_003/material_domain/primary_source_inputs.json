@@ -1,0 +1,96 @@
+{
+  "scope": "Read-only pinned primary-source construction and serialized-layout review; no engine fork or runtime substitution",
+  "sources": [
+    {
+      "repository": "godotengine/godot",
+      "ref": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "path": "drivers/gles3/shader_gles3.cpp",
+      "git_blob_sha": "4fe333e3cb9bbd7b71ad8cd486b98fc6c31029f8",
+      "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/drivers/gles3/shader_gles3.cpp"
+    },
+    {
+      "repository": "godotengine/godot",
+      "ref": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "path": "drivers/gles3/shader_gles3.h",
+      "git_blob_sha": "4ff35c1b08ea56cc2a2c52f97dcb426782910609",
+      "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/drivers/gles3/shader_gles3.h"
+    },
+    {
+      "repository": "godotengine/godot",
+      "ref": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "path": "drivers/gles3/storage/material_storage.cpp",
+      "git_blob_sha": "e81f66ef2276e62bf634a96598016e49846b5553",
+      "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/drivers/gles3/storage/material_storage.cpp"
+    },
+    {
+      "repository": "godotengine/godot",
+      "ref": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "path": "drivers/gles3/rasterizer_canvas_gles3.cpp",
+      "git_blob_sha": "3b570522c95561f7f8186fad781894265adae3bb",
+      "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/drivers/gles3/rasterizer_canvas_gles3.cpp"
+    },
+    {
+      "repository": "google/angle",
+      "ref": "aaebda1c5a40",
+      "path": "src/libANGLE/renderer/d3d/ProgramExecutableD3D.cpp",
+      "git_blob_sha": "133bb5ac042a3139ae54c9fe700c6bdbcd987ae9",
+      "url": "https://github.com/google/angle/blob/aaebda1c5a40/src/libANGLE/renderer/d3d/ProgramExecutableD3D.cpp"
+    },
+    {
+      "repository": "google/angle",
+      "ref": "aaebda1c5a40",
+      "path": "src/libANGLE/renderer/d3d/DynamicHLSL.cpp",
+      "git_blob_sha": "ca522deea155b7a5370777fd23de458c21bf9319",
+      "url": "https://github.com/google/angle/blob/aaebda1c5a40/src/libANGLE/renderer/d3d/DynamicHLSL.cpp"
+    },
+    {
+      "repository": "google/angle",
+      "ref": "aaebda1c5a40",
+      "path": "src/libANGLE/renderer/d3d/HLSLCompiler.cpp",
+      "git_blob_sha": "253b533e4e521097b6b71ec799a6a7a55f7e88e1",
+      "url": "https://github.com/google/angle/blob/aaebda1c5a40/src/libANGLE/renderer/d3d/HLSLCompiler.cpp"
+    },
+    {
+      "repository": "google/angle",
+      "ref": "aaebda1c5a40",
+      "path": "src/libANGLE/renderer/d3d/d3d11/Renderer11.cpp",
+      "git_blob_sha": "9a1ba6f4a8eaa88e0996aae0ec527e98c9e55664",
+      "url": "https://github.com/google/angle/blob/aaebda1c5a40/src/libANGLE/renderer/d3d/d3d11/Renderer11.cpp"
+    },
+    {
+      "repository": "google/angle",
+      "ref": "aaebda1c5a40",
+      "path": "src/libANGLE/renderer/d3d/d3d11/ResourceManager11.cpp",
+      "git_blob_sha": "d13aa40345df4eab0900805c10328aee7d60cb66",
+      "url": "https://github.com/google/angle/blob/aaebda1c5a40/src/libANGLE/renderer/d3d/d3d11/ResourceManager11.cpp"
+    },
+    {
+      "repository": "google/angle",
+      "ref": "aaebda1c5a40",
+      "path": "src/libANGLE/renderer/d3d/ShaderD3D.h",
+      "git_blob_sha": "c4bb1864a9e23462753bf3b651ca0c6685d0c185",
+      "url": "https://github.com/google/angle/blob/aaebda1c5a40/src/libANGLE/renderer/d3d/ShaderD3D.h"
+    },
+    {
+      "repository": "google/angle",
+      "ref": "aaebda1c5a40",
+      "path": "src/common/BinaryStream.h",
+      "git_blob_sha": "35ac02265b8eb842e39d102b4ebdb6b3c4cc5e74",
+      "url": "https://github.com/google/angle/blob/aaebda1c5a40/src/common/BinaryStream.h"
+    },
+    {
+      "repository": "google/angle",
+      "ref": "aaebda1c5a40",
+      "path": "src/common/PackedGLEnums_autogen.h",
+      "git_blob_sha": "725618a9f69f0d7d4bc498a7b79790500519398a",
+      "url": "https://github.com/google/angle/blob/aaebda1c5a40/src/common/PackedGLEnums_autogen.h"
+    },
+    {
+      "repository": "google/angle",
+      "ref": "aaebda1c5a40",
+      "path": "src/libANGLE/renderer/d3d/DynamicHLSL.h",
+      "git_blob_sha": "29c0fd5b06903d97dcb49b49cdf541570ee8a0c6",
+      "url": "https://github.com/google/angle/blob/aaebda1c5a40/src/libANGLE/renderer/d3d/DynamicHLSL.h"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "additional_job": "windows-pause-observation",
+  "both_reviewed_delivery_runtime_jobs_structurally_exact": true,
+  "corrected_files_sha256": {
+    "tools/rapier_production/review_evaluator.py": "8198d8463fae4b35a1e40e29d12626fbb568c563081b332f46c256159047abd7",
+    "tools/rapier_production/test_evaluator_archive.py": "ef025b34236fae84fbc742b94749e5584aae9856257ca2e92d6d0178e786210f",
+    "tools/rapier_production/test_runtime_publication.py": "5a65302c9f4bd5c54124a0666a559059306d19b1d74c3bff2ff730db64d0a13f"
+  },
+  "delivered_source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+  "observer_source": "7cfdb4af57761a3df820eccfca1f568afeee2693",
+  "observer_tree": "724715084321205c52c1262a1701c8be5857fa2b",
+  "principal_application_runtime_changes": false,
+  "published_runtime_source": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+  "reviewed_local_commit": "ab39f43c5e5bb5bafac0d2208756610e2a15c93b",
+  "schema": "cybersand.cumulative-admission.qualification-apparatus-independent-source-review.v1",
+  "scope": "Review of retained external qualification apparatus; does not replace actual original-attempt Windows execution.",
+  "unchanged_support_sha256": {
+    "tools/rapier_production/qualify_application.py": "5d5543ad2ab6c6e43c10223e7d026c10d40c23bec6799a611546e7d9cb0f2671",
+    "tools/rapier_production/run_candidate_adversarial.py": "dcad9af397938d31a15d4f8aa2c9923a641e2953ac45668b853a2ef57057acc3",
+    "tools/rapier_synthesis/package_artifact_review.py": "6ed51992e877082de3dfe1fde7aa260cfd67c3f2241dbdb7ed928e02781ba63d",
+    "tools/rapier_synthesis/package_window_close.py": "24455e7167fc30e701c5d2a69d727e3376f5095db7ed1a9597df5740f15287a6",
+    "tools/rapier_synthesis/package_windows.py": "3388a4dd4c1e58036e4e80ae6c8c0e755882d54e1aae0e29fa3c637a38a44879",
+    "tools/rapier_synthesis/qualify.py": "d588dd0ad47e82418fd3de8299b38285995632ec778fe370c8c03e1fe365678c"
+  },
+  "watchdogs_and_predicates_changed": false
+}

@@ -1,0 +1,15 @@
+PASS descriptors
+CRYSTAL cells=940 initial_total=1140 ticks=768
+PASS crystal_growth_and_conservation
+PASS crystal_heat_and_wake
+PASS capillary_conservation_and_wake
+PASS capillary_heat_and_masks
+FOAM initial_credit=48 peak_cells=42 bound=49 cure_ticks=192
+PASS foam_budget_and_cure
+PASS foam_water_and_sorption_chain
+PASS source_masks_regions_and_water
+PARITY requested=4 observed=4 ticks=192 continuation=128
+PASS workers_and_restore
+VISCOSITY material_id=161 bays=96 ticks=1 fast=96 middle=47 slow=0
+PASS crystal_viscosity_consumer
+PASS MATERIAL-RENAISSANCE-002 artistic assertions=2067

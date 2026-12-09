@@ -2,6 +2,7 @@ extends RefCounted
 
 # A starting construction recipe. Native runtime state and command leases are never serialized.
 const Fleet = preload("res://scripts/gcr_review_fleet.gd")
+const FileTransaction = preload("res://scripts/workbench_file_transaction.gd")
 const ActorCatalog = preload("res://scripts/workbench_actor_catalog.gd")
 const SandboxCapacity = preload("res://scripts/workbench_sandbox_capacity.gd")
 const AmbientAuthoring = preload("res://scripts/ambient/ambient_authoring.gd")
@@ -17,6 +18,8 @@ const MATERIAL_NAMES := ["Sand","Dust","Rust","Stone","Seed","Salt","Sodium","Gu
 # GEN-008 standalone baselines use a separately bounded raw material payload.
 const MAX_RUNS := 32768
 const MAX_STAMPS := 32768
+const MAX_CANVAS_SIDE := 8192
+const MAX_CANVAS_CELLS := 8192 * 1024
 const DIRECTORY := "user://workbench"
 const BYTE_LIMIT := 1024 * 1024
 const DEFAULT_OPTIONS := {"budget":20.0,"mass_multiplier":1.0,"inertia_multiplier":1.0,
@@ -576,8 +579,10 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 	if not value.extent is Array or value.extent.size() != 2:
 		return "Invalid canvas extent."
 	for side: Variant in value.extent:
-		if not _integer(side,512,2048) or int(side) % 64 != 0:
-			return "Each canvas side must be 512–2048 cells in multiples of 64."
+		if not _integer(side,512,MAX_CANVAS_SIDE) or int(side) % 64 != 0:
+			return "Each canvas side must be 512–8192 cells in multiples of 64."
+	if int(value.extent[0]) * int(value.extent[1]) > MAX_CANVAS_CELLS:
+		return "The authored canvas exceeds the 8,388,608-cell construction budget."
 	var size := extent_of(value)
 	if value.response not in RESPONSES or not value.normalize is bool or not value.fire is bool:
 		return "Invalid response, normalization or fire setting."
@@ -632,10 +637,37 @@ static func physical_definitions(setup: Dictionary) -> Array:
 			"workbench_control":control,"usable_index":int(control.usable_index)})
 	return result
 
+# One-entry memo of the last successful compilation. Restore re-submits the
+# installed start unchanged; recompiling a 2048-row start costs a ~215 ms
+# Main-thread frame on the physical owner machine. The key is the exact extent
+# and a private deep copy of the stamps compared with strict Array equality, so
+# any in-place edit or changed value recompiles. Callers receive a fresh copy.
+# Only the Main thread reads or replaces the memo; the paint planner Thread and
+# any other caller compile directly, so the static slot is never shared.
+static var _rectangles_memo: Dictionary = {}
+# Diagnostic only: whether the latest Main-thread compilation was served by the
+# memo (1), compiled (0) or not attempted on Main (-1). Never a decision input.
+static var last_rectangles_memo_hit: int = -1
+
+static func rectangles(setup: Dictionary) -> Dictionary:
+	if OS.get_thread_caller_id() != OS.get_main_thread_id(): return compile_rectangles(setup)
+	var size := extent_of(setup)
+	if not _rectangles_memo.is_empty() and _rectangles_memo.extent == size \
+			and setup.edits is Array and _rectangles_memo.edits == setup.edits:
+		last_rectangles_memo_hit = 1
+		return {"runs":(_rectangles_memo.runs as Array).duplicate()}
+	last_rectangles_memo_hit = 0
+	var result := compile_rectangles(setup)
+	if result.has("runs") and setup.edits is Array:
+		_rectangles_memo = {"extent":size,"edits":(setup.edits as Array).duplicate(true),
+			"runs":(result.runs as Array).duplicate()}
+	return result
+
 # Discs use the same integer circle and clipped extent as native paint_disc.
 # Coalesce each affected row; repeated edits over the same area do not consume
 # a rectangle for every historical stamp. Empty spans vanish from a blank recipe.
-static func rectangles(setup: Dictionary) -> Dictionary:
+# Uncached compiler; also the regression oracle for the memo above.
+static func compile_rectangles(setup: Dictionary) -> Dictionary:
 	var size := extent_of(setup)
 	var rows := {}
 	for stamp: Array in setup.edits:
@@ -719,20 +751,7 @@ static func write_named(label: String, setup: Dictionary) -> String:
 		return "Setup exceeds the file budget."
 	if DirAccess.make_dir_recursive_absolute(DIRECTORY) != OK:
 		return "Cannot create the setup directory."
-	var temp := path + "." + Crypto.new().generate_random_bytes(8).hex_encode() + ".tmp"
-	var file := FileAccess.open(temp, FileAccess.WRITE)
-	if file == null:
-		return "Cannot create temporary setup file."
-	file.store_string(content)
-	file.flush()
-	var result := file.get_error()
-	file.close()
-	if result == OK:
-		result = DirAccess.rename_absolute(temp,path)
-	if result != OK:
-		DirAccess.remove_absolute(temp)
-		return "Could not replace the named setup (%s)." % error_string(result)
-	return ""
+	return str(FileTransaction.write_text(path, content, BYTE_LIMIT).error)
 
 
 # All three authored formats use this after strict Setup.validate, so an

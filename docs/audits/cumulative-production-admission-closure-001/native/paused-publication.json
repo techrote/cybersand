@@ -1,0 +1,133 @@
+{
+  "schema": "cybersand.cumulative-admission.paused-publication-diagnostic.v1",
+  "disposition": "Draft/HOLD",
+  "source": "b79e4bb0bf02d1d8900d8ae7288cf69e45a7aed0",
+  "tree": "523a28b35dda1ce901ead14d4fd3a308aab1f138",
+  "native_runtime_sha256": "9c3a95481ffaf603d42d747cdbb4fba06087b76560bdb561b0764f74d00bee8d",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "scope": "Read-only Linux headless actual-worker diagnostic. Three blocked presentation-owner intervals and five seconds of latest-value status samples; no production code or acknowledgement/cadence change.",
+  "qualification": "Diagnostic only; not Windows startup, graphical first draw or owner-machine performance acceptance.",
+  "result": {
+    "ok": true,
+    "natural_completion": true,
+    "returncode": 0,
+    "wall_seconds": 24.072988357000213,
+    "immutable_project_unchanged": true,
+    "source_unchanged": true,
+    "failures": []
+  },
+  "specimen": {
+    "path": "paused-publication-specimen.gd",
+    "sha256": "0b0a2bf68892dbd37fe3c0767d4d0c4927e6de2a4be1a276cb6c54ea5f46ef19",
+    "native_workers": 1,
+    "world_extent": [
+      1024,
+      1024
+    ],
+    "static_native_tick": 0,
+    "static_render_serial": 1,
+    "unchanged_complete_material_bytes": 2097152,
+    "native_completed_usec": -1,
+    "main_block_method": "OS.delay_msec(5000); native worker and actual status ownership run unchanged"
+  },
+  "blocked_intervals": [
+    {
+      "attempt": 0,
+      "wall_seconds": 5.005426000000001,
+      "status_publications": 296,
+      "gross_process_cpu_seconds": 0.28,
+      "native_tick_after": 0,
+      "render_serial_after": 1,
+      "render_exchange_ms_after": 0.0,
+      "hard_surface_ms_after": 0.0
+    },
+    {
+      "attempt": 1,
+      "wall_seconds": 5.062447,
+      "status_publications": 300,
+      "gross_process_cpu_seconds": 0.25,
+      "native_tick_after": 0,
+      "render_serial_after": 1,
+      "render_exchange_ms_after": 0.0,
+      "hard_surface_ms_after": 0.0
+    },
+    {
+      "attempt": 2,
+      "wall_seconds": 5.000408999999999,
+      "status_publications": 300,
+      "gross_process_cpu_seconds": 0.23,
+      "native_tick_after": 0,
+      "render_serial_after": 1,
+      "render_exchange_ms_after": 0.0,
+      "hard_surface_ms_after": 0.0
+    }
+  ],
+  "sampled_status_timings": {
+    "sample_count": 299,
+    "scope": "Latest-value samples on the responsive main owner; wall durations from existing production snapshot fields.",
+    "serial_first": 900,
+    "serial_last": 1199,
+    "maximum_serial_gap": 2,
+    "milliseconds": {
+      "worker_step_ms": {
+        "p50": 0.105,
+        "p95": 0.214,
+        "p99": 1.398,
+        "maximum": 6.668
+      },
+      "copy_ms": {
+        "p50": 0.006,
+        "p95": 0.009,
+        "p99": 0.084,
+        "maximum": 0.173
+      },
+      "publication_ms": {
+        "p50": 0.229,
+        "p95": 0.598,
+        "p99": 4.137,
+        "maximum": 6.68
+      },
+      "render_exchange_ms": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "maximum": 0.0
+      },
+      "hard_surface_ms": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "maximum": 0.0
+      }
+    }
+  },
+  "source_audit": {
+    "native_material_predecessor": "7794b15d44966b255e98065a5b36f49c29bd1f88",
+    "predecessor_worker_sha256": "8f0252e258d24cc86ffc646e536e5b8728c9608c3b38c41011f49a7af1a3decb",
+    "current_worker_sha256": "4073b1ea2ac4d447ff24f544e61d3f33acc230d135118f96c4499fe712016cd0",
+    "unconditional_paused_status_publication_present_in_predecessor": true,
+    "payload_cache_function_byte_identical": true,
+    "payload_cache_function_sha256": "3feda01788528cc4bac8669e97834a9f67233ca5a3fef7e65fc9279a06d04e97",
+    "cached_behavior": "Unchanged published/pending render-payload generation returns immediately. A lone complete packet shares immutable cell storage. Native revision/generation also gates render capture and terrain geometry.",
+    "required_contract": "Existing test_render_cadence_worker requires later paused status serials while native tick and completed-native timestamp stay fixed."
+  },
+  "classification": "Retained status/metadata work. No evidence of repeated complete material copies or of a newly cumulative startup cause. No worker optimization enacted.",
+  "limitations": [
+    "One shared Linux host; headless worker, not a Windows/NVIDIA graphical startup.",
+    "Gross process CPU includes Godot background activity; it is not isolated native-worker CPU.",
+    "Process CPU read from Linux /proc at log markers has scheduling delay and clock-tick quantization.",
+    "Tail wall times can include host scheduling; no production performance threshold is evaluated."
+  ],
+  "receipts": {
+    "report": "paused-publication-b79-002/receipt.json",
+    "report_sha256": "98da7c165aa634d41da22118210dea9ae7b52f3d07ee012b28c04b4cc67d7a65",
+    "log": "paused-publication-b79-002/paused-publication.log",
+    "log_sha256": "ea1d06868d1da9f4e0152a8d3ff50f5488b545f41a88d23f50038c07deada827"
+  },
+  "retained_incomplete_attempt": {
+    "report": "paused-publication-b79/receipt.json",
+    "report_sha256": "4a91ad3236c58f8ed62fd25cc343f7fa2915e6f698fe5d8a008d8b260ae2c9e9",
+    "classification": "NOT-RUN",
+    "reason": "Diagnostic runner initially referenced nonexistent backend manifest path; no engine process executed."
+  }
+}

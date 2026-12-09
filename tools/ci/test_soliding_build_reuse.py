@@ -66,6 +66,10 @@ class SolidingMakeTests(unittest.TestCase):
         (self.root / "native/src").mkdir(parents=True)
         (self.root / "native/include/cybersand").mkdir(parents=True)
         (self.root / "native/tests").mkdir(parents=True)
+        # Materialize the Makefile include in this synthetic source checkout.
+        # Original flags, object inventory and failure assertions remain exact.
+        shutil.copy2(inventory.ROOT / "native/tests/simulation_optimizations.mk",
+                     self.root / "native/tests/simulation_optimizations.mk")
         self.header = self.root / "native/include/cybersand/reuse_fixture.hpp"
         self.header.write_text("#pragma once\ninline constexpr int fixture_value = 0;\n")
         for name in inventory.CORE:

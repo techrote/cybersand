@@ -14,6 +14,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 import zipfile
 
 import package_explore001_candidate as retained
@@ -208,10 +209,18 @@ def smoke(args: argparse.Namespace) -> None:
     log = args.evidence / "installed-launcher.log"
     timed_out = False
     exit_code = None
+    launch_directory = ""
     try:
-        with log.open("w", encoding="utf-8") as stream:
+        # The installed CMD owns its working directory through %~dp0. Exercise
+        # that contract from an unrelated fresh directory, including spaces,
+        # rather than accidentally supplying the package directory for it.
+        with tempfile.TemporaryDirectory(prefix="CyberSand external launcher ") as caller, \
+                log.open("w", encoding="utf-8") as stream:
+            launch_directory = str(Path(caller).resolve())
+            if Path(caller).resolve().is_relative_to(args.output.resolve()):
+                raise ValueError("Launcher caller directory must be outside the installation")
             process = subprocess.Popen(["cmd.exe", "/d", "/c", str(args.output.resolve() / "Open Workbench.cmd")],
-                                       cwd=args.output, env=env, stdout=stream, stderr=subprocess.STDOUT)
+                                       cwd=caller, env=env, stdout=stream, stderr=subprocess.STDOUT)
             try:
                 exit_code = process.wait(timeout=240)
             except subprocess.TimeoutExpired:
@@ -230,7 +239,11 @@ def smoke(args: argparse.Namespace) -> None:
             if source.is_file(): shutil.copyfile(source, args.evidence / name)
         (args.evidence / "installed-execution.json").write_text(json.dumps({
             "source_commit":identity["source_commit"], "timed_out":timed_out,
-            "exit_code":exit_code, "watchdog_seconds":240}, indent=2) + "\n")
+            "exit_code":exit_code, "watchdog_seconds":240,
+            "launcher_working_directory":launch_directory,
+            "package_directory":str(args.output.resolve()),
+            "launcher_working_directory_outside_package":bool(launch_directory) and not \
+                Path(launch_directory).is_relative_to(args.output.resolve())}, indent=2) + "\n")
     logs = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in args.evidence.glob("*.log"))
     if timed_out or exit_code != 0 or "SCRIPT ERROR:" in logs or "Parse Error:" in logs:
         raise ValueError("Installed launcher failed; original logs retained")

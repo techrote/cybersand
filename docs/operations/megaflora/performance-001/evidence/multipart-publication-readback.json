@@ -1,0 +1,42 @@
+{
+  "schema": "cybersand.megaflora-performance.multipart-git-export-readback.v1",
+  "status": "passed",
+  "indexed_git_tree": "fbd5f21b263fd9b3d41ffbf63833d93e215eaba4",
+  "source": "Fresh Git archive, with no working-tree original flat archives",
+  "positive_packets": [
+    {
+      "packet": "independent-frontier-hosted359",
+      "returncode": 0,
+      "stdout": "PASS: 9 original artifacts; 2653 decoded original members; no native execution claim\n"
+    },
+    {
+      "packet": "original-full-campaign-archives",
+      "returncode": 0,
+      "stdout": "PASS: 3 original archive SHA-256 values and 1293 original decoded members\n"
+    },
+    {
+      "packet": "independent-second/original-full-costs",
+      "returncode": 0,
+      "stdout": "PASS: original full-cost archive and 431 individually hashed original members\n"
+    },
+    {
+      "packet": "frontier-independent",
+      "returncode": 0,
+      "stdout": "Reconstructed 7053 authenticated original files\n"
+    }
+  ],
+  "negative_actual_archive_tests": [
+    {
+      "condition": "missing-part",
+      "refused": true,
+      "error_last_line": "ValueError: evidence archive: missing or linked part: original.zip.part-0001"
+    },
+    {
+      "condition": "corrupt-part",
+      "refused": true,
+      "error_last_line": "ValueError: evidence archive: part content differs: original.zip.part-0001"
+    }
+  ],
+  "synthetic_unit_tests": 6,
+  "original_measurements_reexecuted": false
+}

@@ -1,0 +1,652 @@
+{
+  "command": [
+    "/workspace/scratch/836ac08e78f0/Godot_v4.7-stable_linux.x86_64/Godot_v4.7-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "/workspace/scratch/836ac08e78f0/consumer-contracts-current/project",
+    "--script",
+    "res://qualification/consumer_contracts/test_segmented_owned_session.gd"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 1.56791090965271,
+  "prototype_source_commit": "f6a33c13eb2b68c22fd3a24d10f40b52248ab7c6",
+  "sources": {
+    "godot/qualification/consumer_contracts/segmented_owned_session.gd": "fc697b8a297013dc4e4d3dc2c206b309c612ac08ba0a7cdde5e3a69daac27617",
+    "godot/qualification/consumer_contracts/test_segmented_owned_session.gd": "545132ea7065aafed760924eed4a2f106ba4d22cbd43d6b37de5ee21e8365cb0"
+  },
+  "stdout_sha256": "fab00f7d46f886ab50934304075e89c275f73191d00217d207a708a2b6d89eb8",
+  "terminal": {
+    "actual_native_operations": 0,
+    "checks": 6483,
+    "consumer_admission": "HOLD",
+    "engine": {
+      "build": "official",
+      "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "hex": 263936,
+      "major": 4,
+      "minor": 7,
+      "patch": 0,
+      "status": "stable",
+      "string": "4.7-stable (official)",
+      "timestamp": 0
+    },
+    "failures": [],
+    "fixture_sha256": "545132ea7065aafed760924eed4a2f106ba4d22cbd43d6b37de5ee21e8365cb0",
+    "native_ack_scope": "synthetic host attestations only",
+    "ok": true,
+    "prototype_sha256": "fc697b8a297013dc4e4d3dc2c206b309c612ac08ba0a7cdde5e3a69daac27617",
+    "rows": [
+      {
+        "actual_segment_displacements": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "case": "independent_solver_clock",
+        "expected_segment_displacement": 0.25,
+        "velocity": 60.0
+      },
+      {
+        "actual_angular": 0.364999979734421,
+        "actual_linear": [
+          4.0,
+          0.799999952316284
+        ],
+        "duration": 0.0166666666666667,
+        "expected_angular": 0.365,
+        "expected_linear": [
+          4.0,
+          0.799999952316284
+        ],
+        "native_acknowledgements": "synthetic host attestations; no native operation",
+        "point_force": false,
+        "segments": 1,
+        "solver_steps": 1,
+        "status": {
+          "acknowledged_duration": 0.0166666666666667,
+          "acknowledged_segments": 1,
+          "admitted_duration": 0.0166666666666667,
+          "base_physics_step": 0,
+          "completed_duration": 0.0166666666666667,
+          "completed_intervals": 1,
+          "completed_segments": 1,
+          "fault": "",
+          "generation": 3,
+          "last_completed_native_tick": 1,
+          "native_ack_scope": "host_attestation_only",
+          "native_generation": 7,
+          "native_lease": 1,
+          "native_tick": 0,
+          "phase": "idle",
+          "physics_step": 1,
+          "segments": 1
+        }
+      },
+      {
+        "actual_angular": 0.41071492433548,
+        "actual_linear": [
+          4.03333330154419,
+          0.866666615009308
+        ],
+        "duration": 0.0166666666666667,
+        "expected_angular": 0.410714963277181,
+        "expected_linear": [
+          4.03333330154419,
+          0.866666615009308
+        ],
+        "native_acknowledgements": "synthetic host attestations; no native operation",
+        "point_force": true,
+        "segments": 1,
+        "solver_steps": 1,
+        "status": {
+          "acknowledged_duration": 0.0166666666666667,
+          "acknowledged_segments": 1,
+          "admitted_duration": 0.0166666666666667,
+          "base_physics_step": 0,
+          "completed_duration": 0.0166666666666667,
+          "completed_intervals": 1,
+          "completed_segments": 1,
+          "fault": "",
+          "generation": 4,
+          "last_completed_native_tick": 1,
+          "native_ack_scope": "host_attestation_only",
+          "native_generation": 7,
+          "native_lease": 1,
+          "native_tick": 0,
+          "phase": "idle",
+          "physics_step": 1,
+          "segments": 1
+        }
+      },
+      {
+        "actual_angular": 0.364999979734421,
+        "actual_linear": [
+          4.0,
+          0.800000011920929
+        ],
+        "duration": 0.0166666666666667,
+        "expected_angular": 0.365,
+        "expected_linear": [
+          4.0,
+          0.800000011920929
+        ],
+        "native_acknowledgements": "synthetic host attestations; no native operation",
+        "point_force": false,
+        "segments": 3,
+        "solver_steps": 3,
+        "status": {
+          "acknowledged_duration": 0.0166666666666667,
+          "acknowledged_segments": 3,
+          "admitted_duration": 0.0166666666666667,
+          "base_physics_step": 0,
+          "completed_duration": 0.0166666666666667,
+          "completed_intervals": 1,
+          "completed_segments": 3,
+          "fault": "",
+          "generation": 5,
+          "last_completed_native_tick": 1,
+          "native_ack_scope": "host_attestation_only",
+          "native_generation": 7,
+          "native_lease": 1,
+          "native_tick": 0,
+          "phase": "idle",
+          "physics_step": 3,
+          "segments": 3
+        }
+      },
+      {
+        "actual_angular": 0.410747706890106,
+        "actual_linear": [
+          4.03333330154419,
+          0.866666674613953
+        ],
+        "duration": 0.0166666666666667,
+        "expected_angular": 0.410747733645969,
+        "expected_linear": [
+          4.03333330154419,
+          0.866666674613953
+        ],
+        "native_acknowledgements": "synthetic host attestations; no native operation",
+        "point_force": true,
+        "segments": 3,
+        "solver_steps": 3,
+        "status": {
+          "acknowledged_duration": 0.0166666666666667,
+          "acknowledged_segments": 3,
+          "admitted_duration": 0.0166666666666667,
+          "base_physics_step": 0,
+          "completed_duration": 0.0166666666666667,
+          "completed_intervals": 1,
+          "completed_segments": 3,
+          "fault": "",
+          "generation": 6,
+          "last_completed_native_tick": 1,
+          "native_ack_scope": "host_attestation_only",
+          "native_generation": 7,
+          "native_lease": 1,
+          "native_tick": 0,
+          "phase": "idle",
+          "physics_step": 3,
+          "segments": 3
+        }
+      },
+      {
+        "actual_angular": 0.364999979734421,
+        "actual_linear": [
+          4.0,
+          0.799999952316284
+        ],
+        "duration": 0.0166666666666667,
+        "expected_angular": 0.365,
+        "expected_linear": [
+          4.0,
+          0.799999952316284
+        ],
+        "native_acknowledgements": "synthetic host attestations; no native operation",
+        "point_force": false,
+        "segments": 4,
+        "solver_steps": 4,
+        "status": {
+          "acknowledged_duration": 0.0166666666666667,
+          "acknowledged_segments": 4,
+          "admitted_duration": 0.0166666666666667,
+          "base_physics_step": 0,
+          "completed_duration": 0.0166666666666667,
+          "completed_intervals": 1,
+          "completed_segments": 4,
+          "fault": "",
+          "generation": 7,
+          "last_completed_native_tick": 1,
+          "native_ack_scope": "host_attestation_only",
+          "native_generation": 7,
+          "native_lease": 1,
+          "native_tick": 0,
+          "phase": "idle",
+          "physics_step": 4,
+          "segments": 4
+        }
+      },
+      {
+        "actual_angular": 0.410751670598984,
+        "actual_linear": [
+          4.03333377838135,
+          0.866666555404663
+        ],
+        "duration": 0.0166666666666667,
+        "expected_angular": 0.410751663049062,
+        "expected_linear": [
+          4.03333377838135,
+          0.866666555404663
+        ],
+        "native_acknowledgements": "synthetic host attestations; no native operation",
+        "point_force": true,
+        "segments": 4,
+        "solver_steps": 4,
+        "status": {
+          "acknowledged_duration": 0.0166666666666667,
+          "acknowledged_segments": 4,
+          "admitted_duration": 0.0166666666666667,
+          "base_physics_step": 0,
+          "completed_duration": 0.0166666666666667,
+          "completed_intervals": 1,
+          "completed_segments": 4,
+          "fault": "",
+          "generation": 8,
+          "last_completed_native_tick": 1,
+          "native_ack_scope": "host_attestation_only",
+          "native_generation": 7,
+          "native_lease": 1,
+          "native_tick": 0,
+          "phase": "idle",
+          "physics_step": 4,
+          "segments": 4
+        }
+      },
+      {
+        "actual_angular": 0.364999920129776,
+        "actual_linear": [
+          3.99999976158142,
+          0.800000011920929
+        ],
+        "duration": 0.0166666666666667,
+        "expected_angular": 0.365,
+        "expected_linear": [
+          3.99999976158142,
+          0.800000011920929
+        ],
+        "native_acknowledgements": "synthetic host attestations; no native operation",
+        "point_force": false,
+        "segments": 7,
+        "solver_steps": 7,
+        "status": {
+          "acknowledged_duration": 0.0166666666666667,
+          "acknowledged_segments": 7,
+          "admitted_duration": 0.0166666666666667,
+          "base_physics_step": 0,
+          "completed_duration": 0.0166666666666667,
+          "completed_intervals": 1,
+          "completed_segments": 7,
+          "fault": "",
+          "generation": 9,
+          "last_completed_native_tick": 1,
+          "native_ack_scope": "host_attestation_only",
+          "native_generation": 7,
+          "native_lease": 1,
+          "native_tick": 0,
+          "phase": "idle",
+          "physics_step": 7,
+          "segments": 7
+        }
+      },
+      {
+        "actual_angular": 0.410756587982178,
+        "actual_linear": [
+          4.03333330154419,
+          0.866666674613953
+        ],
+        "duration": 0.0166666666666667,
+        "expected_angular": 0.41075666200547,
+        "expected_linear": [
+          4.03333330154419,
+          0.866666674613953
+        ],
+        "native_acknowledgements": "synthetic host attestations; no native operation",
+        "point_force": true,
+        "segments": 7,
+        "solver_steps": 7,
+        "status": {
+          "acknowledged_duration": 0.0166666666666667,
+          "acknowledged_segments": 7,
+          "admitted_duration": 0.0166666666666667,
+          "base_physics_step": 0,
+          "completed_duration": 0.0166666666666667,
+          "completed_intervals": 1,
+          "completed_segments": 7,
+          "fault": "",
+          "generation": 10,
+          "last_completed_native_tick": 1,
+          "native_ack_scope": "host_attestation_only",
+          "native_generation": 7,
+          "native_lease": 1,
+          "native_tick": 0,
+          "phase": "idle",
+          "physics_step": 7,
+          "segments": 7
+        }
+      },
+      {
+        "actual_angular": 0.365000247955322,
+        "actual_linear": [
+          3.99999952316284,
+          0.800000190734863
+        ],
+        "duration": 0.0166666666666667,
+        "expected_angular": 0.365,
+        "expected_linear": [
+          3.99999952316284,
+          0.800000190734863
+        ],
+        "native_acknowledgements": "synthetic host attestations; no native operation",
+        "point_force": false,
+        "segments": 15,
+        "solver_steps": 15,
+        "status": {
+          "acknowledged_duration": 0.0166666666666667,
+          "acknowledged_segments": 15,
+          "admitted_duration": 0.0166666666666667,
+          "base_physics_step": 0,
+          "completed_duration": 0.0166666666666667,
+          "completed_intervals": 1,
+          "completed_segments": 15,
+          "fault": "",
+          "generation": 11,
+          "last_completed_native_tick": 1,
+          "native_ack_scope": "host_attestation_only",
+          "native_generation": 7,
+          "native_lease": 1,
+          "native_tick": 0,
+          "phase": "idle",
+          "physics_step": 15,
+          "segments": 15
+        }
+      },
+      {
+        "actual_angular": 0.410760402679443,
+        "actual_linear": [
+          4.03333377838135,
+          0.866666495800018
+        ],
+        "duration": 0.0166666666666667,
+        "expected_angular": 0.410760180155436,
+        "expected_linear": [
+          4.03333377838135,
+          0.866666495800018
+        ],
+        "native_acknowledgements": "synthetic host attestations; no native operation",
+        "point_force": true,
+        "segments": 15,
+        "solver_steps": 15,
+        "status": {
+          "acknowledged_duration": 0.0166666666666667,
+          "acknowledged_segments": 15,
+          "admitted_duration": 0.0166666666666667,
+          "base_physics_step": 0,
+          "completed_duration": 0.0166666666666667,
+          "completed_intervals": 1,
+          "completed_segments": 15,
+          "fault": "",
+          "generation": 12,
+          "last_completed_native_tick": 1,
+          "native_ack_scope": "host_attestation_only",
+          "native_generation": 7,
+          "native_lease": 1,
+          "native_tick": 0,
+          "phase": "idle",
+          "physics_step": 15,
+          "segments": 15
+        }
+      },
+      {
+        "actual_angular": 0.365000337362289,
+        "actual_linear": [
+          4.0,
+          0.800000190734863
+        ],
+        "duration": 0.0166666666666667,
+        "expected_angular": 0.365,
+        "expected_linear": [
+          4.0,
+          0.800000190734863
+        ],
+        "native_acknowledgements": "synthetic host attestations; no native operation",
+        "point_force": false,
+        "segments": 16,
+        "solver_steps": 16,
+        "status": {
+          "acknowledged_duration": 0.0166666666666667,
+          "acknowledged_segments": 16,
+          "admitted_duration": 0.0166666666666667,
+          "base_physics_step": 0,
+          "completed_duration": 0.0166666666666667,
+          "completed_intervals": 1,
+          "completed_segments": 16,
+          "fault": "",
+          "generation": 13,
+          "last_completed_native_tick": 1,
+          "native_ack_scope": "host_attestation_only",
+          "native_generation": 7,
+          "native_lease": 1,
+          "native_tick": 0,
+          "phase": "idle",
+          "physics_step": 16,
+          "segments": 16
+        }
+      },
+      {
+        "actual_angular": 0.41076073050499,
+        "actual_linear": [
+          4.03333282470703,
+          0.866666793823242
+        ],
+        "duration": 0.0166666666666667,
+        "expected_angular": 0.410760371486345,
+        "expected_linear": [
+          4.03333282470703,
+          0.866666793823242
+        ],
+        "native_acknowledgements": "synthetic host attestations; no native operation",
+        "point_force": true,
+        "segments": 16,
+        "solver_steps": 16,
+        "status": {
+          "acknowledged_duration": 0.0166666666666667,
+          "acknowledged_segments": 16,
+          "admitted_duration": 0.0166666666666667,
+          "base_physics_step": 0,
+          "completed_duration": 0.0166666666666667,
+          "completed_intervals": 1,
+          "completed_segments": 16,
+          "fault": "",
+          "generation": 14,
+          "last_completed_native_tick": 1,
+          "native_ack_scope": "host_attestation_only",
+          "native_generation": 7,
+          "native_lease": 1,
+          "native_tick": 0,
+          "phase": "idle",
+          "physics_step": 16,
+          "segments": 16
+        }
+      },
+      {
+        "negative_case": "generation",
+        "status": {
+          "acknowledged_duration": 0.0,
+          "acknowledged_segments": 0,
+          "admitted_duration": 0.0166666666666667,
+          "base_physics_step": 0,
+          "completed_duration": 0.00416666666666667,
+          "completed_intervals": 0,
+          "completed_segments": 1,
+          "fault": "segment_ack_identity",
+          "generation": 15,
+          "last_completed_native_tick": -1,
+          "native_ack_scope": "host_attestation_only",
+          "native_generation": 7,
+          "native_lease": 1,
+          "native_tick": 0,
+          "phase": "quarantined",
+          "physics_step": 1,
+          "segments": 4
+        }
+      },
+      {
+        "negative_case": "pose",
+        "status": {
+          "acknowledged_duration": 0.0,
+          "acknowledged_segments": 0,
+          "admitted_duration": 0.0166666666666667,
+          "base_physics_step": 0,
+          "completed_duration": 0.00416666666666667,
+          "completed_intervals": 0,
+          "completed_segments": 1,
+          "fault": "segment_ack_identity",
+          "generation": 16,
+          "last_completed_native_tick": -1,
+          "native_ack_scope": "host_attestation_only",
+          "native_generation": 7,
+          "native_lease": 1,
+          "native_tick": 0,
+          "phase": "quarantined",
+          "physics_step": 1,
+          "segments": 4
+        }
+      },
+      {
+        "negative_case": "refusal",
+        "status": {
+          "acknowledged_duration": 0.0,
+          "acknowledged_segments": 0,
+          "admitted_duration": 0.0166666666666667,
+          "base_physics_step": 0,
+          "completed_duration": 0.00416666666666667,
+          "completed_intervals": 0,
+          "completed_segments": 1,
+          "fault": "segment_ack_refused",
+          "generation": 17,
+          "last_completed_native_tick": -1,
+          "native_ack_scope": "host_attestation_only",
+          "native_generation": 7,
+          "native_lease": 1,
+          "native_tick": 0,
+          "phase": "quarantined",
+          "physics_step": 1,
+          "segments": 4
+        }
+      },
+      {
+        "negative_case": "duration",
+        "status": {
+          "acknowledged_duration": 0.0,
+          "acknowledged_segments": 0,
+          "admitted_duration": 0.0166666666666667,
+          "base_physics_step": 0,
+          "completed_duration": 0.00416666666666667,
+          "completed_intervals": 0,
+          "completed_segments": 1,
+          "fault": "segment_ack_identity",
+          "generation": 18,
+          "last_completed_native_tick": -1,
+          "native_ack_scope": "host_attestation_only",
+          "native_generation": 7,
+          "native_lease": 1,
+          "native_tick": 0,
+          "phase": "quarantined",
+          "physics_step": 1,
+          "segments": 4
+        }
+      },
+      {
+        "actual_contact_steps": 60,
+        "actual_solver_steps": 60,
+        "case": "contact_same_partition_control",
+        "intervals": 60,
+        "query_flush_reentry_callbacks": 1,
+        "reference_contact_steps": 60,
+        "reference_solver_steps": 60,
+        "scope": "same-partition contact control; not equivalence between different solver segment counts",
+        "segments": 1,
+        "worst_angular_error": 0.0,
+        "worst_pose_error": 0.0,
+        "worst_velocity_error": 0.0
+      },
+      {
+        "actual_contact_steps": 240,
+        "actual_solver_steps": 240,
+        "case": "contact_same_partition_control",
+        "intervals": 60,
+        "query_flush_reentry_callbacks": 1,
+        "reference_contact_steps": 240,
+        "reference_solver_steps": 240,
+        "scope": "same-partition contact control; not equivalence between different solver segment counts",
+        "segments": 4,
+        "worst_angular_error": 0.0,
+        "worst_pose_error": 0.0,
+        "worst_velocity_error": 0.0
+      },
+      {
+        "actual_contact_steps": 960,
+        "actual_solver_steps": 960,
+        "case": "contact_same_partition_control",
+        "intervals": 60,
+        "query_flush_reentry_callbacks": 1,
+        "reference_contact_steps": 960,
+        "reference_solver_steps": 960,
+        "scope": "same-partition contact control; not equivalence between different solver segment counts",
+        "segments": 16,
+        "worst_angular_error": 0.0,
+        "worst_pose_error": 0.0,
+        "worst_velocity_error": 0.0
+      },
+      {
+        "callbacks": 1,
+        "case": "query_flush_retirement",
+        "result": {
+          "accepted": false,
+          "completed_intervals": 0,
+          "generation": 24,
+          "phase": "quarantined",
+          "physics_step": 1,
+          "reason": "retired_after_segment"
+        },
+        "status": {
+          "acknowledged_duration": 0.0,
+          "acknowledged_segments": 0,
+          "admitted_duration": 0.0166666666666667,
+          "base_physics_step": 0,
+          "completed_duration": 0.00416666666666667,
+          "completed_intervals": 0,
+          "completed_segments": 1,
+          "fault": "retired_after_segment",
+          "generation": 24,
+          "last_completed_native_tick": -1,
+          "native_ack_scope": "host_attestation_only",
+          "native_generation": 7,
+          "native_lease": 1,
+          "native_tick": 0,
+          "phase": "quarantined",
+          "physics_step": 1,
+          "segments": 4
+        }
+      }
+    ],
+    "scope": "isolated derived-owner mechanical segment prototype"
+  },
+  "runtime_diagnostics": [],
+  "runtime_receipt_sha256": "a44735bdd4e01d89f448dfda22aa2afed13b5fffe36f70a05dae2893c528b05e",
+  "disposition": "PASS for explicitly bounded mechanical-only derived-owner experiment; full native/consumer contract HOLD",
+  "prototype_source_tree": "0f3e0efcb88e713ed4594b753155fa4765ceebac"
+}

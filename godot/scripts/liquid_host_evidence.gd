@@ -62,6 +62,8 @@ static func _hex_identity(value: Variant, length: int) -> bool:
 static func _native_only_input_binding(manifest: Dictionary) -> bool:
 	# Recognise the retained native-only publication schema by its internal
 	# source/input binding. This is manifest consistency, never loaded-code proof.
+	if manifest.get("kind") == "source-matched-rapier-production-native-draft-runtime":
+		return _production_native_input_binding(manifest)
 	if manifest.get("kind") != "source-matched-pubpres-mainline-draft-runtime" or manifest.get("schema_version") != 1:
 		return false
 	for key: String in ["source_commit","source_tree","build_commit"]:
@@ -91,6 +93,49 @@ static func _native_only_input_binding(manifest: Dictionary) -> bool:
 	for key: String in inputs:
 		if complete.get(key) != inputs[key]: return false
 	return true
+
+static func _production_native_input_binding(manifest: Dictionary) -> bool:
+	# Production publication already retains the original complete build record
+	# and its bytes. Observe that native-only view without interpreting the
+	# historical application registry as a promise to rehash live scripts here.
+	# The separate publication verifier owns Git/archive/execution qualification.
+	if manifest.get("schema") != "cybersand.rapier-production.runtime-provenance.v1" \
+			or manifest.get("schema_version") != 1 or manifest.get("disposition") != "Draft/HOLD" \
+			or manifest.get("owner_physical_acceptance") != false or manifest.get("mainline_promotion") != false:
+		return false
+	for key: String in ["source_commit","source_tree","build_commit"]:
+		if not _hex_identity(manifest.get(key),40): return false
+	if manifest.build_commit != manifest.source_commit or not _hex_identity(manifest.get("sha256"),64): return false
+	var inputs: Variant = manifest.get("source_inputs")
+	var record: Variant = manifest.get("build_record")
+	var custody: Variant = manifest.get("build_custody")
+	if not inputs is Dictionary or inputs.is_empty() or inputs.size() > MAX_SCRIPT_INPUTS \
+			or not record is Dictionary or not custody is Dictionary:
+		return false
+	if record.get("schema") != "cybersand.rapier-production.native-candidate.v1" \
+			or record.get("source_commit") != manifest.source_commit or record.get("source_tree") != manifest.source_tree \
+			or record.get("sha256") != manifest.sha256 or record.get("size") != manifest.get("size") \
+			or record.get("platform") != manifest.get("platform") or record.get("accepted_runtime_publication") != false:
+		return false
+	var complete: Variant = record.get("build_inputs")
+	if record.get("source_inputs") != inputs or not complete is Dictionary \
+			or complete.is_empty() or complete.size() > MAX_SCRIPT_INPUTS:
+		return false
+	for map: Dictionary in [inputs,complete]:
+		for key: Variant in map:
+			if not key is String or key.is_empty() or key.length() > 256 or key.ends_with(".gd") \
+					or key.begins_with("/") or key.contains(":") or key.simplify_path() != key or not _hex_identity(map[key],64):
+				return false
+	var original: Variant = custody.get("original_manifest_text")
+	var original_hash: Variant = custody.get("original_manifest_sha256")
+	var original_member: Variant = custody.get("original_manifest_member")
+	var files: Variant = custody.get("files_sha256")
+	if not original is String or original.is_empty() or original.to_utf8_buffer().size() > MAX_MANIFEST_BYTES \
+			or not _hex_identity(original_hash,64) or original.sha256_text() != original_hash \
+			or not original_member is String or not files is Dictionary or files.get(original_member) != original_hash:
+		return false
+	var parser := JSON.new()
+	return parser.parse(original) == OK and parser.data is Dictionary and parser.data == record
 
 static func resource_script_observations(manifest: Dictionary) -> Dictionary:
 	# Read only the manifest's bounded in-project resource-script subset. These

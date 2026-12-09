@@ -1,0 +1,144 @@
+{
+  "source": "bc35c19ca50ac645f99f2e28f89aa82d0cf4e977",
+  "helper_sha256": "5bf7f026d8a0986475f81636d930a9466e7e3c00b85703146b0cc4df94b1687c",
+  "case": "original SIGTERM driver with same-group descendant ignoring SIGTERM",
+  "checks": {
+    "helper_retains_signal_exit_143": true,
+    "both_original_term_ignoring_children_retired": true,
+    "unrelated_sibling_unchanged": true,
+    "not_complete": true,
+    "no_output_success_hash": true,
+    "no_cleanup_error": true,
+    "both_original_logs_hash_match": true
+  },
+  "status": "passed",
+  "original_child_identities": [
+    {
+      "pid": 9,
+      "start": 1425132
+    },
+    {
+      "pid": 10,
+      "start": 1425132
+    }
+  ],
+  "child_state_after_helper_exit": [
+    {
+      "pid": 9,
+      "state": "Z",
+      "start": 1425132
+    },
+    {
+      "pid": 10,
+      "state": "Z",
+      "start": 1425132
+    }
+  ],
+  "helper_exit": 143,
+  "stdout": "Native compile 1/2: exit -9\nCHILD_READY=10\nDRIVER_READY\nNative compile 2/2: exit -9\nDRIVER_READY\nCHILD_READY=9\n",
+  "stderr": "",
+  "receipt": {
+    "schema": "cybersand-native-compile-v1",
+    "status": "failed",
+    "returncode": 143,
+    "signal": 15,
+    "jobs": 2,
+    "peak_compiler_processes": 2,
+    "elapsed_seconds": 0.28596664399992733,
+    "original_command": [
+      "/tmp/compiler-retirement-independent-w5l8uarb/driver",
+      "-std=c++20",
+      "-O3",
+      "-fPIC",
+      "-shared",
+      "/tmp/compiler-retirement-independent-w5l8uarb/a.cpp",
+      "/tmp/compiler-retirement-independent-w5l8uarb/b.cpp",
+      "/tmp/compiler-retirement-independent-w5l8uarb/dependency.a",
+      "-o",
+      "/tmp/compiler-retirement-independent-w5l8uarb/runtime.so"
+    ],
+    "source_sha256": {
+      "/tmp/compiler-retirement-independent-w5l8uarb/a.cpp": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/tmp/compiler-retirement-independent-w5l8uarb/b.cpp": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "archives_sha256": {
+      "/tmp/compiler-retirement-independent-w5l8uarb/dependency.a": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "records": [
+      {
+        "phase": "compile",
+        "index": 0,
+        "command": [
+          "/tmp/compiler-retirement-independent-w5l8uarb/driver",
+          "-std=c++20",
+          "-O3",
+          "-fPIC",
+          "-shared",
+          "-c",
+          "/tmp/compiler-retirement-independent-w5l8uarb/a.cpp",
+          "-o",
+          "/tmp/cybersand-native-compile-e7h0tk_i/000-a.o"
+        ],
+        "returncode": -9,
+        "elapsed_seconds": 0.27790665899919986,
+        "cancelled": true,
+        "log": "compile-000.log",
+        "log_sha256": "a7f1fafc9b038fe2f1b14ea9dea56ff134d687dcfaf0c210bc3bb8022c8e7456"
+      },
+      {
+        "phase": "compile",
+        "index": 1,
+        "command": [
+          "/tmp/compiler-retirement-independent-w5l8uarb/driver",
+          "-std=c++20",
+          "-O3",
+          "-fPIC",
+          "-shared",
+          "-c",
+          "/tmp/compiler-retirement-independent-w5l8uarb/b.cpp",
+          "-o",
+          "/tmp/cybersand-native-compile-e7h0tk_i/001-b.o"
+        ],
+        "returncode": -9,
+        "elapsed_seconds": 0.2762316609987465,
+        "cancelled": true,
+        "log": "compile-001.log",
+        "log_sha256": "f2dbf6f8785f906798a4cd067b74af7758b11961fb5d717579ced2fcad6d4008"
+      }
+    ],
+    "surviving_descendants": {},
+    "terminated_descendants": {
+      "7": {
+        "state": "S",
+        "parent": 6,
+        "group": 7,
+        "start": 1425126
+      },
+      "8": {
+        "state": "S",
+        "parent": 6,
+        "group": 8,
+        "start": 1425126
+      },
+      "9": {
+        "state": "S",
+        "parent": 8,
+        "group": 8,
+        "start": 1425132
+      },
+      "10": {
+        "state": "S",
+        "parent": 7,
+        "group": 7,
+        "start": 1425132
+      }
+    },
+    "cleanup_error": null,
+    "complete": false,
+    "output_sha256": null,
+    "run_id": null,
+    "run_attempt": null,
+    "source_commit": null,
+    "scope": "Fresh compilation only; no cached objects or test outcomes; caller verifies and publishes runtime"
+  }
+}

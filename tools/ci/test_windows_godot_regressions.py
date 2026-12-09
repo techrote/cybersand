@@ -348,5 +348,159 @@ class ExecutionTests(unittest.TestCase):
                 subject.prepare_godot(archive)
 
 
+class MaterialDomainScopeTests(unittest.TestCase):
+    MASK_NAMES = {f"test_palette_material_domain_masks_batch{batch}_render": batch
+                  for batch in range(1, 6)}
+    NAMES = {"test_presentation_material_domain", "test_palette_material_domain",
+             "test_palette_material_domain_render", *MASK_NAMES}
+
+    def test_all_added_populations_are_registered_on_both_platforms(self):
+        cases = subject.runner.discover_cases()
+        selected = [case for case in cases if case.name in self.NAMES]
+        self.assertEqual(Counter(case.name for case in selected), Counter(self.NAMES))
+        self.assertTrue(all(subject.runner.architecture_context.windows_applicable(case) for case in selected))
+        for case in selected:
+            self.assertEqual(case.requires_display, case.name.endswith("_render"))
+            self.assertEqual(case.timeout, 1200.0)
+            expected = (("--script", "res://tests/test_palette_material_domain_render.gd", "--",
+                         "--material-domain-mask-coverage", "--material-domain-mask-batch=" + str(self.MASK_NAMES[case.name]))
+                        if case.name in self.MASK_NAMES
+                        else ("--script", "res://tests/" + case.name + ".gd"))
+            self.assertEqual(case.flags, expected)
+        self.assertNotIn("test_palette_material_domain_masks_render", {case.name for case in cases})
+
+    def test_complete_windows_shards_include_new_controls_once_without_opening_other_pixel_scope(self):
+        cases = subject.runner.discover_cases()
+        unrelated = subject.runner.Case("unregistered_pixel_render", (), 1200, 15, True)
+        cases.append(unrelated)
+        expected = [case.name for case in cases if subject.runner.architecture_context.windows_applicable(case)]
+        combined = []
+        for index in range(4):
+            report = {}
+            assigned = subject.plan_cases(report, cases, shard_count=4, shard_index=index)
+            combined.extend(case.name for case in assigned)
+            self.assertIn(unrelated.name, report["out_of_scope_graphical_cases"])
+            self.assertTrue(self.NAMES.issubset(report["applicable_cases"]))
+        self.assertEqual(Counter(combined), Counter(expected))
+        self.assertTrue(all(combined.count(name) == 1 for name in self.NAMES))
+
+    def test_registered_pixel_case_selects_actual_windows_angle_and_retains_linux_graphics(self):
+        cases = [case for case in subject.runner.discover_cases()
+                 if case.name in self.NAMES and case.requires_display]
+        self.assertEqual(len(cases), 6)
+        for case in cases:
+            windows_command = subject.runner.case_command("pinned-godot", case, platform="win32")
+            self.assertNotIn("--headless", windows_command)
+            self.assertEqual(windows_command[windows_command.index("--rendering-driver") + 1], "opengl3_angle")
+            self.assertEqual(windows_command[windows_command.index("--rendering-method") + 1], "gl_compatibility")
+            linux_command = subject.runner.case_command("pinned-godot", case, platform="linux")
+            self.assertNotIn("--headless", linux_command)
+            self.assertIn("x11", linux_command)
+
+
+class StaticRegionScopeTests(unittest.TestCase):
+    SCRIPTS = {
+        "test_palette_static_region_cache": "test_palette_static_region_cache.gd",
+        "test_palette_static_region_cache_render": "probe_palette_static_region.gd",
+        "test_palette_static_region_cache_domain_render": "probe_palette_static_region_domain.gd",
+        "test_palette_static_region_prefix": "test_palette_static_region_prefix.gd",
+        "test_palette_static_region_prefix_render": "probe_palette_static_region_prefix.gd",
+    }
+    NAMES = set(SCRIPTS)
+
+    def test_complete_source_and_pixel_populations_are_registered_on_both_platforms(self):
+        selected = [case for case in subject.runner.discover_cases() if case.name in self.NAMES]
+        self.assertEqual(Counter(case.name for case in selected), Counter(self.NAMES))
+        for case in selected:
+            self.assertTrue(subject.runner.architecture_context.windows_applicable(case))
+            self.assertEqual(case.timeout, 1200.0)
+            self.assertEqual(case.requires_display, case.name.endswith("_render"))
+            expected = self.SCRIPTS[case.name]
+            self.assertEqual(case.flags, ("--script", "res://tests/" + expected))
+            self.assertNotIn("--static-region-alpha-smoke", case.flags)
+
+    def test_full_windows_plan_preserves_every_applicable_case_and_each_added_case_once(self):
+        cases = subject.runner.discover_cases()
+        unrelated = subject.runner.Case("unregistered_region_render", (), 1200, 15, True)
+        cases.append(unrelated)
+        expected = [case.name for case in cases if subject.runner.architecture_context.windows_applicable(case)]
+        combined = []
+        for index in range(4):
+            report = {}
+            combined.extend(case.name for case in subject.plan_cases(report, cases, shard_count=4, shard_index=index))
+            self.assertTrue(self.NAMES.issubset(report["applicable_cases"]))
+            self.assertIn(unrelated.name, report["out_of_scope_graphical_cases"])
+        self.assertEqual(Counter(combined), Counter(expected))
+        self.assertTrue(all(combined.count(name) == 1 for name in self.NAMES))
+
+    def test_all_full_pixel_populations_select_windows_angle_and_linux_graphics(self):
+        cases = [case for case in subject.runner.discover_cases()
+                 if case.name in self.NAMES and case.requires_display]
+        self.assertEqual(len(cases), 3)
+        for case in cases:
+            windows_command = subject.runner.case_command("pinned-godot", case, platform="win32")
+            self.assertNotIn("--headless", windows_command)
+            self.assertEqual(windows_command[windows_command.index("--rendering-driver") + 1], "opengl3_angle")
+            self.assertEqual(windows_command[windows_command.index("--rendering-method") + 1], "gl_compatibility")
+            linux_command = subject.runner.case_command("pinned-godot", case, platform="linux")
+            self.assertNotIn("--headless", linux_command)
+            self.assertIn("x11", linux_command)
+
+
+class StepMaterialCompletionScopeTests(unittest.TestCase):
+    def test_original_wave_and_additional_real_owner_case_keep_both_platform_watchdogs(self):
+        names = {"test_workbench_wave", "test_workbench_step_material_completion"}
+        selected = [case for case in subject.runner.discover_cases() if case.name in names]
+        self.assertEqual(Counter(case.name for case in selected), Counter(names))
+        for case in selected:
+            self.assertEqual(case.flags, ("--script", "res://tests/" + case.name + ".gd"))
+            self.assertEqual(case.timeout, 3940.0 if case.name == "test_workbench_wave" else 1200.0)
+            self.assertFalse(case.requires_display)
+            self.assertTrue(subject.runner.architecture_context.windows_applicable(case))
+
+
+class ArchitectureFocusTests(unittest.TestCase):
+    def setUp(self):
+        self.cases = [
+            subject.runner.Case(name, ("--script", "res://tests/" + name + ".gd"),
+                                3940 if name == "test_architecture_gameplay" else 1200,
+                                15, requires_display=subject.runner._case_requires_display(name))
+            for name in subject.ARCHITECTURE_CASES
+        ]
+        self.other = subject.runner.Case("unrelated", (), 1200, 15)
+
+    def test_current_discovery_preserves_original_component_and_scope(self):
+        cases = subject.runner.discover_cases()
+        selected = subject.select_architecture_cases(cases, "original")
+        self.assertEqual(set(case.name for case in selected), set(subject.ARCHITECTURE_CASES))
+        self.assertFalse(next(case for case in selected if case.name == "test_architecture_flagships_native").requires_display)
+        self.assertTrue(all(subject.runner.architecture_context.windows_applicable(case) for case in selected))
+        report = {"architecture_arm": "original"}
+        assigned = subject.plan_cases(report, selected, shard_count=1, shard_index=0)
+        self.assertEqual(tuple(case.name for case in assigned), subject.ARCHITECTURE_CASES)
+
+    def test_original_selection_preserves_registered_case_objects(self):
+        self.assertEqual(subject.select_architecture_cases(self.cases + [self.other], "original"),
+                         self.cases)
+
+    def test_observation_changes_only_gameplay_script_not_deadlines(self):
+        observed = subject.select_architecture_cases(self.cases, "observed")
+        for old, new in zip(self.cases, observed):
+            self.assertEqual((old.name, old.timeout, old.requires_display),
+                             (new.name, new.timeout, new.requires_display))
+            if old.name == "test_architecture_gameplay":
+                self.assertEqual(new.flags, ("--script", "res://tests/probe_cumulative_architecture_recovery.gd"))
+            else:
+                self.assertEqual(old, new)
+
+    def test_refuses_missing_duplicate_or_unknown_population(self):
+        for cases, arm in ((self.cases[:-1], "original"),
+                           (self.cases + self.cases[:1], "original"),
+                           (self.cases, "wrong")):
+            with self.subTest(arm=arm, size=len(cases)):
+                with self.assertRaises(ValueError):
+                    subject.select_architecture_cases(cases, arm)
+
+
 if __name__ == "__main__":
     unittest.main()

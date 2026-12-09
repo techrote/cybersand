@@ -1,0 +1,862 @@
+{
+  "schema": "workbench-netgraph-windows-results-table-v1",
+  "disposition": "HOLD — PERFORMANCE QUALIFICATION",
+  "derivation_scope": "Arithmetic reduction of authenticated published original summaries; no new engine execution or new raw archive replay in this reduction.",
+  "run_id": 47004034640,
+  "run_attempt": 1,
+  "source": {
+    "source_commit": "2ea6f12fd5fd6b80a9a3a36192e53ddaedcc09c7",
+    "source_tree": "58440adbcb5d52c6c2b6c471b1c88d2d0ac48726"
+  },
+  "original_evidence": {
+    "commit": "c48550b2f9abdcb74a261fcaf636953484b13500",
+    "path": "docs/audits/workbench-production-completion-002/netgraph-windows-successor-qualification.json",
+    "git_blob": "e280498fe0543dd53f8fe666d790ce44fb8dbd65",
+    "sha256": "6343e4e024615100d089e513694e4024e4a0986c91d43d679084fad71c193741",
+    "artifacts": [
+      {
+        "mode": "micro",
+        "job_id": 143904145294,
+        "artifact": {
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15671534560/zip",
+          "created_at": "2026-12-03T01:06:46Z",
+          "digest": "sha256:1c6ca4125c7f86bec61d8c14bd4af78cfe580e4a42749a40481f876826c2baff",
+          "expired": false,
+          "expires_at": "2027-03-03T00:31:53Z",
+          "id": 15671534560,
+          "name": "netgraph-windows-recovery-micro-2ea6f12fd5fd6b80a9a3a36192e53ddaedcc09c7-47004034640-1",
+          "node_id": "MDg6QXJ0aWZhY3QxNTY3MTUzNDU2MA==",
+          "size_in_bytes": 2486654,
+          "updated_at": "2026-12-03T01:06:46Z",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15671534560",
+          "workflow_run": {
+            "head_branch": "specialist/workbench-production-002-netgraph",
+            "head_repository_id": 1350077435,
+            "head_sha": "2ea6f12fd5fd6b80a9a3a36192e53ddaedcc09c7",
+            "id": 47004034640,
+            "repository_id": 1350077435
+          }
+        },
+        "original_summary_sha256": "93a02923bb85429d3ef453312ee73f388fd4ef66dd0d42c4a806df5a8377f7fc"
+      },
+      {
+        "mode": "laboratory",
+        "job_id": 143904145799,
+        "artifact": {
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15676350595/zip",
+          "created_at": "2026-12-03T01:44:00Z",
+          "digest": "sha256:a3ec26908e5ad2eb52d4f72c66df67c235deb35ae5d97da4dfefe74a67e6ce3d",
+          "expired": false,
+          "expires_at": "2027-03-03T00:31:53Z",
+          "id": 15676350595,
+          "name": "netgraph-windows-recovery-laboratory-2ea6f12fd5fd6b80a9a3a36192e53ddaedcc09c7-47004034640-1",
+          "node_id": "MDg6QXJ0aWZhY3QxNTY3NjM1MDU5NQ==",
+          "size_in_bytes": 2736295,
+          "updated_at": "2026-12-03T01:44:00Z",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15676350595",
+          "workflow_run": {
+            "head_branch": "specialist/workbench-production-002-netgraph",
+            "head_repository_id": 1350077435,
+            "head_sha": "2ea6f12fd5fd6b80a9a3a36192e53ddaedcc09c7",
+            "id": 47004034640,
+            "repository_id": 1350077435
+          }
+        },
+        "original_summary_sha256": "12eabaed843bbb6c61c3534b80b41fc8a364474bc786e91981186f22378a5937"
+      }
+    ]
+  },
+  "population": {
+    "primary_arms": 32,
+    "primary_off_arms": 16,
+    "primary_enabled_arms": 16,
+    "separate_cadence_controls": 2,
+    "all_recorded_arms": 34,
+    "balanced_pairs_per_row": 4
+  },
+  "definitions": {
+    "observer_mean": "(processing_cpu_usec + draw_submission_cpu_usec) / 1000 / actual measured callbacks, including callbacks with zero observer work; elapsed wall time, not OS CPU utilization. Nested acquisition, model and sampling subtotals are not added again.",
+    "callback_intervals": "Time.get_ticks_usec differences between consecutive awaited SceneTree process_frame signals during the measured window. The original reader calls these frame intervals. They are not physical display cadence, scanout or input latency.",
+    "paired_percentile_effect": "100 * (enabled percentile / paired Off percentile - 1), then median across the four balanced pairs; percentiles are not pooled across processes.",
+    "native_throughput_loss": "100 * (1 - enabled completed native semantic ticks per second / paired Off completed native semantic ticks per second); a negative loss denotes greater observed throughput in that pair, not a causal speedup finding.",
+    "descriptive_interval": "Original exhaustive 4-of-4 paired bootstrap median, 256 ordered resamples, linearly interpolated 2.5th and 97.5th percentiles. Descriptive only; no equivalence or population-confidence claim.",
+    "worst_range": "Minimum and maximum of the four enabled arms' original frame_max_ms. This is a range of per-arm maxima, not a pooled callback percentile or an attribution of each delay to observer execution."
+  },
+  "arithmetic_verification": {
+    "numeric_comparisons": 158,
+    "differences": 0,
+    "relative_tolerance": 1e-12,
+    "absolute_tolerance": 1e-12,
+    "scope": "All 34 observer means from original cumulative counters and callback denominators; 16 original paired effect distributions and their medians/descriptive intervals; four observer mean ranges/medians."
+  },
+  "rows": [
+    {
+      "mode": "micro",
+      "workload": "ordinary",
+      "balanced_pair_count": 4,
+      "enabled_arm_count": 4,
+      "off_arm_count": 4,
+      "matching_identity": {
+        "actors": 0,
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "blueprint": false,
+        "bodies": 0,
+        "camera_origin": [
+          0.0,
+          0.0
+        ],
+        "camera_size": [
+          512,
+          512
+        ],
+        "engine": "4.7.stable.official.5b4e0cb0f",
+        "extent": [
+          512,
+          512
+        ],
+        "platform": "Windows",
+        "renderer": "opengl3_angle",
+        "settings": {
+          "continuous_source": false,
+          "frame_cap": 60,
+          "material_target_hz": 60,
+          "measurement_paused": false,
+          "native_pixel_target_hz": 60,
+          "native_sample_wake": true,
+          "native_worker_capacity": 2,
+          "native_workers_requested": 2,
+          "physics_ticks_per_second": 60,
+          "rapier_waits_for_native_sample": true,
+          "requested_measurement_seconds": 12.0,
+          "warmup_seconds": 60.0
+        },
+        "setup_sha256": "6ba34f5b412293ab41202af72e3ad8b48d3947e87a3469b81060d36b0d8d6662",
+        "viewport": [
+          1280,
+          800
+        ]
+      },
+      "observer_elapsed_wall_budget_ms_per_callback": 0.1,
+      "observer_elapsed_wall_mean_ms_per_callback_range": [
+        0.07700884955752213,
+        0.0815
+      ],
+      "all_enabled_observer_means_within_budget": true,
+      "paired_effects": {
+        "callback_p50_effect_percent": {
+          "paired_values_in_pair_order": [
+            0.35385195696298055,
+            -1.0288535057478954,
+            -0.3053668906624285,
+            -1.2642902774737452
+          ],
+          "median": -0.6671101982051619,
+          "paired_min": -1.2642902774737452,
+          "paired_max": 0.35385195696298055,
+          "descriptive_bootstrap95": [
+            -1.2642902774737452,
+            0.35385195696298055
+          ]
+        },
+        "callback_p95_effect_percent": {
+          "paired_values_in_pair_order": [
+            59.18736547425689,
+            62.952654682412,
+            -0.10848775180739567,
+            0.04266651683637601
+          ],
+          "median": 29.615015995546635,
+          "paired_min": -0.10848775180739567,
+          "paired_max": 62.952654682412,
+          "descriptive_bootstrap95": [
+            -0.10848775180739567,
+            62.952654682412
+          ]
+        },
+        "callback_p99_effect_percent": {
+          "paired_values_in_pair_order": [
+            75.51348071559278,
+            12.04926384291447,
+            -4.2812516037033514,
+            2.0341863858770015
+          ],
+          "median": 7.041725114395736,
+          "paired_min": -4.2812516037033514,
+          "paired_max": 75.51348071559278,
+          "descriptive_bootstrap95": [
+            -4.2812516037033514,
+            75.51348071559278
+          ]
+        },
+        "native_throughput_loss_percent": {
+          "paired_values_in_pair_order": [
+            -0.3671558465622837,
+            2.2565194354679408,
+            1.8659392970800215,
+            0.9713112106964239
+          ],
+          "median": 1.4186252538882227,
+          "paired_min": -0.3671558465622837,
+          "paired_max": 2.2565194354679408,
+          "descriptive_bootstrap95": [
+            -0.3671558465622837,
+            2.2565194354679408
+          ]
+        }
+      },
+      "enabled_per_arm_worst_callback_interval_ms_range": [
+        198.233,
+        201.865
+      ],
+      "registered_primary_target_status": {
+        "frame_p50": "within_sample_diagnostic_target",
+        "native_throughput": "within_sample_diagnostic_target",
+        "observer_cpu": "within_budget"
+      },
+      "enabled_arms": [
+        {
+          "arm_id": "ordinary-pair1-on",
+          "pair": 1,
+          "observer_elapsed_wall_mean_ms_per_callback": 0.0779909090909091,
+          "measured_callback_count": 110,
+          "callback_interval_p50_ms": 111.74000000000001,
+          "callback_interval_p95_ms": 180.8265,
+          "callback_interval_p99_ms": 200.16978999999998,
+          "worst_callback_interval_ms": 200.889,
+          "native_semantic_ticks_per_second": 59.50240574524733,
+          "callback_history_start": 512,
+          "callback_history_end": 512,
+          "owner_history_start": 96,
+          "owner_history_end": 96
+        },
+        {
+          "arm_id": "ordinary-pair2-on",
+          "pair": 2,
+          "observer_elapsed_wall_mean_ms_per_callback": 0.07700884955752213,
+          "measured_callback_count": 113,
+          "callback_interval_p50_ms": 110.673,
+          "callback_interval_p95_ms": 185.4798,
+          "callback_interval_p99_ms": 200.12812,
+          "worst_callback_interval_ms": 201.865,
+          "native_semantic_ticks_per_second": 57.75511350580924,
+          "callback_history_start": 512,
+          "callback_history_end": 512,
+          "owner_history_start": 96,
+          "owner_history_end": 96
+        },
+        {
+          "arm_id": "ordinary-pair3-on",
+          "pair": 3,
+          "observer_elapsed_wall_mean_ms_per_callback": 0.07750892857142856,
+          "measured_callback_count": 112,
+          "callback_interval_p50_ms": 110.67500000000001,
+          "callback_interval_p95_ms": 113.85235,
+          "callback_interval_p99_ms": 175.32784000000004,
+          "worst_callback_interval_ms": 200.284,
+          "native_semantic_ticks_per_second": 58.04428887501674,
+          "callback_history_start": 512,
+          "callback_history_end": 512,
+          "owner_history_start": 96,
+          "owner_history_end": 96
+        },
+        {
+          "arm_id": "ordinary-pair4-on",
+          "pair": 4,
+          "observer_elapsed_wall_mean_ms_per_callback": 0.0815,
+          "measured_callback_count": 112,
+          "callback_interval_p50_ms": 110.5055,
+          "callback_interval_p95_ms": 113.95524999999999,
+          "callback_interval_p99_ms": 193.32553000000001,
+          "worst_callback_interval_ms": 198.233,
+          "native_semantic_ticks_per_second": 59.396184882246445,
+          "callback_history_start": 512,
+          "callback_history_end": 512,
+          "owner_history_start": 96,
+          "owner_history_end": 96
+        }
+      ]
+    },
+    {
+      "mode": "micro",
+      "workload": "actors",
+      "balanced_pair_count": 4,
+      "enabled_arm_count": 4,
+      "off_arm_count": 4,
+      "matching_identity": {
+        "actors": 6,
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "blueprint": false,
+        "bodies": 24,
+        "camera_origin": [
+          0.0,
+          0.0
+        ],
+        "camera_size": [
+          1024,
+          512
+        ],
+        "engine": "4.7.stable.official.5b4e0cb0f",
+        "extent": [
+          1024,
+          512
+        ],
+        "platform": "Windows",
+        "renderer": "opengl3_angle",
+        "settings": {
+          "continuous_source": false,
+          "frame_cap": 60,
+          "material_target_hz": 60,
+          "measurement_paused": false,
+          "native_pixel_target_hz": 60,
+          "native_sample_wake": true,
+          "native_worker_capacity": 2,
+          "native_workers_requested": 2,
+          "physics_ticks_per_second": 60,
+          "rapier_waits_for_native_sample": true,
+          "requested_measurement_seconds": 12.0,
+          "warmup_seconds": 60.0
+        },
+        "setup_sha256": "18314645b21ec2e990cd5117bdc06ae779093a1f5c08e39818dda490ab654c3e",
+        "viewport": [
+          1280,
+          800
+        ]
+      },
+      "observer_elapsed_wall_budget_ms_per_callback": 0.1,
+      "observer_elapsed_wall_mean_ms_per_callback_range": [
+        0.08497222222222223,
+        0.08962857142857143
+      ],
+      "all_enabled_observer_means_within_budget": true,
+      "paired_effects": {
+        "callback_p50_effect_percent": {
+          "paired_values_in_pair_order": [
+            0.5721754710607874,
+            -0.3626875783829142,
+            -0.8388528636451786,
+            -1.5545725218327977
+          ],
+          "median": -0.6007702210140464,
+          "paired_min": -1.5545725218327977,
+          "paired_max": 0.5721754710607874,
+          "descriptive_bootstrap95": [
+            -1.5545725218327977,
+            0.5721754710607874
+          ]
+        },
+        "callback_p95_effect_percent": {
+          "paired_values_in_pair_order": [
+            31.997923126774207,
+            1.2816318236486213,
+            4.429771420672157,
+            -2.098307938939281
+          ],
+          "median": 2.8557016221603893,
+          "paired_min": -2.098307938939281,
+          "paired_max": 31.997923126774207,
+          "descriptive_bootstrap95": [
+            -2.098307938939281,
+            31.997923126774207
+          ]
+        },
+        "callback_p99_effect_percent": {
+          "paired_values_in_pair_order": [
+            1.8934400742198543,
+            1.1052579109327665,
+            0.8897742950676468,
+            -3.275724361005139
+          ],
+          "median": 0.9975161030002067,
+          "paired_min": -3.275724361005139,
+          "paired_max": 1.8934400742198543,
+          "descriptive_bootstrap95": [
+            -3.275724361005139,
+            1.8934400742198543
+          ]
+        },
+        "native_throughput_loss_percent": {
+          "paired_values_in_pair_order": [
+            -0.5165179270261167,
+            -2.0611936442224588,
+            -1.548058648077566,
+            0.7810014163997958
+          ],
+          "median": -1.0322882875518413,
+          "paired_min": -2.0611936442224588,
+          "paired_max": 0.7810014163997958,
+          "descriptive_bootstrap95": [
+            -2.0611936442224588,
+            0.7810014163997958
+          ]
+        }
+      },
+      "enabled_per_arm_worst_callback_interval_ms_range": [
+        319.126,
+        488.667
+      ],
+      "registered_primary_target_status": {
+        "frame_p50": "within_sample_diagnostic_target",
+        "native_throughput": "within_sample_diagnostic_target",
+        "observer_cpu": "within_budget"
+      },
+      "enabled_arms": [
+        {
+          "arm_id": "actors-pair1-on",
+          "pair": 1,
+          "observer_elapsed_wall_mean_ms_per_callback": 0.08713888888888889,
+          "measured_callback_count": 72,
+          "callback_interval_p50_ms": 171.2015,
+          "callback_interval_p95_ms": 310.40790000000004,
+          "callback_interval_p99_ms": 324.47805,
+          "worst_callback_interval_ms": 325.078,
+          "native_semantic_ticks_per_second": 10.196799896009221,
+          "callback_history_start": 337,
+          "callback_history_end": 409,
+          "owner_history_start": 96,
+          "owner_history_end": 96
+        },
+        {
+          "arm_id": "actors-pair2-on",
+          "pair": 2,
+          "observer_elapsed_wall_mean_ms_per_callback": 0.08962857142857143,
+          "measured_callback_count": 70,
+          "callback_interval_p50_ms": 172.7985,
+          "callback_interval_p95_ms": 321.4798,
+          "callback_interval_p99_ms": 381.1263600000003,
+          "worst_callback_interval_ms": 488.667,
+          "native_semantic_ticks_per_second": 10.59772743647299,
+          "callback_history_start": 340,
+          "callback_history_end": 410,
+          "owner_history_start": 96,
+          "owner_history_end": 96
+        },
+        {
+          "arm_id": "actors-pair3-on",
+          "pair": 3,
+          "observer_elapsed_wall_mean_ms_per_callback": 0.08626760563380281,
+          "measured_callback_count": 71,
+          "callback_interval_p50_ms": 171.346,
+          "callback_interval_p95_ms": 321.0615,
+          "callback_interval_p99_ms": 324.2286,
+          "worst_callback_interval_ms": 325.805,
+          "native_semantic_ticks_per_second": 10.501821327591026,
+          "callback_history_start": 341,
+          "callback_history_end": 412,
+          "owner_history_start": 96,
+          "owner_history_end": 96
+        },
+        {
+          "arm_id": "actors-pair4-on",
+          "pair": 4,
+          "observer_elapsed_wall_mean_ms_per_callback": 0.08497222222222223,
+          "measured_callback_count": 72,
+          "callback_interval_p50_ms": 168.13150000000002,
+          "callback_interval_p95_ms": 298.41870000000006,
+          "callback_interval_p99_ms": 314.87523000000004,
+          "worst_callback_interval_ms": 319.126,
+          "native_semantic_ticks_per_second": 10.390717581293648,
+          "callback_history_start": 349,
+          "callback_history_end": 421,
+          "owner_history_start": 96,
+          "owner_history_end": 96
+        }
+      ]
+    },
+    {
+      "mode": "laboratory",
+      "workload": "ordinary",
+      "balanced_pair_count": 4,
+      "enabled_arm_count": 4,
+      "off_arm_count": 4,
+      "matching_identity": {
+        "actors": 0,
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "blueprint": false,
+        "bodies": 0,
+        "camera_origin": [
+          0.0,
+          0.0
+        ],
+        "camera_size": [
+          512,
+          512
+        ],
+        "engine": "4.7.stable.official.5b4e0cb0f",
+        "extent": [
+          512,
+          512
+        ],
+        "platform": "Windows",
+        "renderer": "opengl3_angle",
+        "settings": {
+          "continuous_source": false,
+          "frame_cap": 60,
+          "material_target_hz": 60,
+          "measurement_paused": false,
+          "native_pixel_target_hz": 60,
+          "native_sample_wake": true,
+          "native_worker_capacity": 2,
+          "native_workers_requested": 2,
+          "physics_ticks_per_second": 60,
+          "rapier_waits_for_native_sample": true,
+          "requested_measurement_seconds": 12.0,
+          "warmup_seconds": 60.0
+        },
+        "setup_sha256": "6ba34f5b412293ab41202af72e3ad8b48d3947e87a3469b81060d36b0d8d6662",
+        "viewport": [
+          1280,
+          800
+        ]
+      },
+      "observer_elapsed_wall_budget_ms_per_callback": 0.75,
+      "observer_elapsed_wall_mean_ms_per_callback_range": [
+        0.3604318181818182,
+        0.37401149425287356
+      ],
+      "all_enabled_observer_means_within_budget": true,
+      "paired_effects": {
+        "callback_p50_effect_percent": {
+          "paired_values_in_pair_order": [
+            0.49028136374074105,
+            -0.7593751746493127,
+            -1.0973956174430977,
+            1.7132605876050366
+          ],
+          "median": -0.13454690545428583,
+          "paired_min": -1.0973956174430977,
+          "paired_max": 1.7132605876050366,
+          "descriptive_bootstrap95": [
+            -1.0973956174430977,
+            1.7132605876050366
+          ]
+        },
+        "callback_p95_effect_percent": {
+          "paired_values_in_pair_order": [
+            58.34889114757858,
+            28.951897264392446,
+            16.221379206915376,
+            65.03755557645957
+          ],
+          "median": 43.65039420598551,
+          "paired_min": 16.221379206915376,
+          "paired_max": 65.03755557645957,
+          "descriptive_bootstrap95": [
+            16.221379206915376,
+            65.03755557645957
+          ]
+        },
+        "callback_p99_effect_percent": {
+          "paired_values_in_pair_order": [
+            4.256623069364562,
+            38.05405807004727,
+            15.982369426717181,
+            2.4219570778246213
+          ],
+          "median": 10.119496248040871,
+          "paired_min": 2.4219570778246213,
+          "paired_max": 38.05405807004727,
+          "descriptive_bootstrap95": [
+            2.4219570778246213,
+            38.05405807004727
+          ]
+        },
+        "native_throughput_loss_percent": {
+          "paired_values_in_pair_order": [
+            -2.2624297315694486,
+            4.909400503930394,
+            -5.815180748089421,
+            -2.7943085023302894
+          ],
+          "median": -2.528369116949869,
+          "paired_min": -5.815180748089421,
+          "paired_max": 4.909400503930394,
+          "descriptive_bootstrap95": [
+            -5.815180748089421,
+            4.909400503930394
+          ]
+        }
+      },
+      "enabled_per_arm_worst_callback_interval_ms_range": [
+        268.885,
+        368.978
+      ],
+      "registered_primary_target_status": {
+        "frame_p50": "within_sample_diagnostic_target",
+        "native_throughput": "within_sample_diagnostic_target",
+        "observer_cpu": "within_budget"
+      },
+      "enabled_arms": [
+        {
+          "arm_id": "ordinary-pair1-on",
+          "pair": 1,
+          "observer_elapsed_wall_mean_ms_per_callback": 0.3653720930232558,
+          "measured_callback_count": 86,
+          "callback_interval_p50_ms": 144.39749999999998,
+          "callback_interval_p95_ms": 262.51,
+          "callback_interval_p99_ms": 273.2123,
+          "worst_callback_interval_ms": 274.132,
+          "native_semantic_ticks_per_second": 54.79201486717468,
+          "callback_history_start": 426,
+          "callback_history_end": 512,
+          "owner_history_start": 96,
+          "owner_history_end": 96
+        },
+        {
+          "arm_id": "ordinary-pair2-on",
+          "pair": 2,
+          "observer_elapsed_wall_mean_ms_per_callback": 0.3604318181818182,
+          "measured_callback_count": 88,
+          "callback_interval_p50_ms": 142.057,
+          "callback_interval_p95_ms": 264.31624999999997,
+          "callback_interval_p99_ms": 353.05150999999995,
+          "worst_callback_interval_ms": 364.559,
+          "native_semantic_ticks_per_second": 52.56223920444979,
+          "callback_history_start": 426,
+          "callback_history_end": 512,
+          "owner_history_start": 96,
+          "owner_history_end": 96
+        },
+        {
+          "arm_id": "ordinary-pair3-on",
+          "pair": 3,
+          "observer_elapsed_wall_mean_ms_per_callback": 0.37401149425287356,
+          "measured_callback_count": 87,
+          "callback_interval_p50_ms": 140.775,
+          "callback_interval_p95_ms": 259.99600000000004,
+          "callback_interval_p99_ms": 308.77542000000005,
+          "worst_callback_interval_ms": 368.978,
+          "native_semantic_ticks_per_second": 54.70643544190976,
+          "callback_history_start": 425,
+          "callback_history_end": 512,
+          "owner_history_start": 96,
+          "owner_history_end": 96
+        },
+        {
+          "arm_id": "ordinary-pair4-on",
+          "pair": 4,
+          "observer_elapsed_wall_mean_ms_per_callback": 0.3727558139534884,
+          "measured_callback_count": 86,
+          "callback_interval_p50_ms": 144.2945,
+          "callback_interval_p95_ms": 264.92175,
+          "callback_interval_p99_ms": 268.25175,
+          "worst_callback_interval_ms": 268.885,
+          "native_semantic_ticks_per_second": 54.60862339876603,
+          "callback_history_start": 429,
+          "callback_history_end": 512,
+          "owner_history_start": 96,
+          "owner_history_end": 96
+        }
+      ]
+    },
+    {
+      "mode": "laboratory",
+      "workload": "actors",
+      "balanced_pair_count": 4,
+      "enabled_arm_count": 4,
+      "off_arm_count": 4,
+      "matching_identity": {
+        "actors": 6,
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "blueprint": false,
+        "bodies": 24,
+        "camera_origin": [
+          0.0,
+          0.0
+        ],
+        "camera_size": [
+          1024,
+          512
+        ],
+        "engine": "4.7.stable.official.5b4e0cb0f",
+        "extent": [
+          1024,
+          512
+        ],
+        "platform": "Windows",
+        "renderer": "opengl3_angle",
+        "settings": {
+          "continuous_source": false,
+          "frame_cap": 60,
+          "material_target_hz": 60,
+          "measurement_paused": false,
+          "native_pixel_target_hz": 60,
+          "native_sample_wake": true,
+          "native_worker_capacity": 2,
+          "native_workers_requested": 2,
+          "physics_ticks_per_second": 60,
+          "rapier_waits_for_native_sample": true,
+          "requested_measurement_seconds": 12.0,
+          "warmup_seconds": 60.0
+        },
+        "setup_sha256": "18314645b21ec2e990cd5117bdc06ae779093a1f5c08e39818dda490ab654c3e",
+        "viewport": [
+          1280,
+          800
+        ]
+      },
+      "observer_elapsed_wall_budget_ms_per_callback": 0.75,
+      "observer_elapsed_wall_mean_ms_per_callback_range": [
+        0.4145370370370371,
+        0.46625925925925926
+      ],
+      "all_enabled_observer_means_within_budget": true,
+      "paired_effects": {
+        "callback_p50_effect_percent": {
+          "paired_values_in_pair_order": [
+            7.324087332563889,
+            1.1724506667625256,
+            -0.45180588419125867,
+            4.283149289061305
+          ],
+          "median": 2.7277999779119155,
+          "paired_min": -0.45180588419125867,
+          "paired_max": 7.324087332563889,
+          "descriptive_bootstrap95": [
+            -0.45180588419125867,
+            7.324087332563889
+          ]
+        },
+        "callback_p95_effect_percent": {
+          "paired_values_in_pair_order": [
+            -34.66453989042232,
+            -18.314985106685356,
+            22.504412920887273,
+            2.89641263062439
+          ],
+          "median": -7.709286238030483,
+          "paired_min": -34.66453989042232,
+          "paired_max": 22.504412920887273,
+          "descriptive_bootstrap95": [
+            -34.66453989042232,
+            22.504412920887273
+          ]
+        },
+        "callback_p99_effect_percent": {
+          "paired_values_in_pair_order": [
+            6.373546154616672,
+            -37.37635132293812,
+            63.42128299598446,
+            -23.05804613079536
+          ],
+          "median": -8.342249988089344,
+          "paired_min": -37.37635132293812,
+          "paired_max": 63.42128299598446,
+          "descriptive_bootstrap95": [
+            -37.37635132293812,
+            63.42128299598446
+          ]
+        },
+        "native_throughput_loss_percent": {
+          "paired_values_in_pair_order": [
+            -2.7921065382377375,
+            0.5627311456599116,
+            -4.5857531996583045,
+            -7.471338984501452
+          ],
+          "median": -3.688929868948021,
+          "paired_min": -7.471338984501452,
+          "paired_max": 0.5627311456599116,
+          "descriptive_bootstrap95": [
+            -7.471338984501452,
+            0.5627311456599116
+          ]
+        }
+      },
+      "enabled_per_arm_worst_callback_interval_ms_range": [
+        241.233,
+        601.585
+      ],
+      "registered_primary_target_status": {
+        "frame_p50": "inconclusive_interval_crosses_target",
+        "native_throughput": "within_sample_diagnostic_target",
+        "observer_cpu": "within_budget"
+      },
+      "enabled_arms": [
+        {
+          "arm_id": "actors-pair1-on",
+          "pair": 1,
+          "observer_elapsed_wall_mean_ms_per_callback": 0.46625925925925926,
+          "measured_callback_count": 54,
+          "callback_interval_p50_ms": 224.1045,
+          "callback_interval_p95_ms": 241.93355,
+          "callback_interval_p99_ms": 412.93732999999963,
+          "worst_callback_interval_ms": 601.585,
+          "native_semantic_ticks_per_second": 8.538745584380663,
+          "callback_history_start": 272,
+          "callback_history_end": 326,
+          "owner_history_start": 96,
+          "owner_history_end": 96
+        },
+        {
+          "arm_id": "actors-pair2-on",
+          "pair": 2,
+          "observer_elapsed_wall_mean_ms_per_callback": 0.4145370370370371,
+          "measured_callback_count": 54,
+          "callback_interval_p50_ms": 225.1775,
+          "callback_interval_p95_ms": 234.26425,
+          "callback_interval_p99_ms": 240.95422,
+          "worst_callback_interval_ms": 241.233,
+          "native_semantic_ticks_per_second": 10.013156957228345,
+          "callback_history_start": 273,
+          "callback_history_end": 327,
+          "owner_history_start": 96,
+          "owner_history_end": 96
+        },
+        {
+          "arm_id": "actors-pair3-on",
+          "pair": 3,
+          "observer_elapsed_wall_mean_ms_per_callback": 0.4529074074074074,
+          "measured_callback_count": 54,
+          "callback_interval_p50_ms": 222.978,
+          "callback_interval_p95_ms": 286.9383500000002,
+          "callback_interval_p99_ms": 387.63293,
+          "worst_callback_interval_ms": 393.579,
+          "native_semantic_ticks_per_second": 9.496971257583104,
+          "callback_history_start": 276,
+          "callback_history_end": 330,
+          "owner_history_start": 96,
+          "owner_history_end": 96
+        },
+        {
+          "arm_id": "actors-pair4-on",
+          "pair": 4,
+          "observer_elapsed_wall_mean_ms_per_callback": 0.4150740740740741,
+          "measured_callback_count": 54,
+          "callback_interval_p50_ms": 226.223,
+          "callback_interval_p95_ms": 241.0101,
+          "callback_interval_p99_ms": 304.24955999999986,
+          "worst_callback_interval_ms": 374.447,
+          "native_semantic_ticks_per_second": 9.878600303613384,
+          "callback_history_start": 275,
+          "callback_history_end": 329,
+          "owner_history_start": 96,
+          "owner_history_end": 96
+        }
+      ]
+    }
+  ],
+  "separate_cadence_controls": [
+    {
+      "mode": "micro",
+      "arm_id": "separated-native2hz-on",
+      "observer_elapsed_wall_mean_ms_per_callback": 0.05505633802816901,
+      "included_in_primary_population": false
+    },
+    {
+      "mode": "laboratory",
+      "arm_id": "separated-native2hz-on",
+      "observer_elapsed_wall_mean_ms_per_callback": 0.27671304347826087,
+      "included_in_primary_population": false
+    }
+  ],
+  "limitations": [
+    "Only the original Micro and Laboratory matched populations were executed by this successor. Compact and Expanded adverse historical evidence remains unchanged.",
+    "Actor callback rings were unsaturated in every enabled matched arm: Micro 337–349 at start and 409–421 at end; Laboratory 272–276 at start and 326–330 at end, capacity 512. Owner histories were full 96 in all enabled arms.",
+    "Ordinary Micro callback histories were full 512 throughout. Ordinary Laboratory began 425–429 and reached 512 at the endpoint, so it was not a full-window saturated callback-history test.",
+    "Each arm used 60 s warmup and a requested 12 s measurement. Observed callback counts were 110–113 ordinary Micro, 70–72 actor Micro, 86–88 ordinary Laboratory and 54 actor Laboratory.",
+    "Hosted Windows observations used Godot 4.7 opengl3_angle and Microsoft Basic Render Driver at 1280x800. They do not establish performance on the owner's physical Windows 11/NVIDIA system.",
+    "No cross-campaign causal speedup, native-engine CPU utilization, GPU cost or physical display latency is inferred.",
+    "All 16 primary enabled observer means meet the selected mode budget, but Laboratory actor p50 descriptive interval crosses 5%, ordinary Laboratory p95/p99 are adverse in all four pairs, and individual adverse tails remain. General diagnostic admission remains held.",
+    "The independently completed contemporary 1200 s continuous-use campaign is separate evidence and does not replace these matched performance results."
+  ]
+}

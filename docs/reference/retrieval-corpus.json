@@ -1,8 +1,64 @@
 {
   "version": 1,
-  "reviewed": "2026-11-28",
+  "reviewed": "2026-12-04",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
+    "operations/cumulative-mechanical-owner-evaluation.md",
+    "architecture/workbench-mechanical-material.md",
+    "architecture/cumulative-workbench-mechanics.md",
+    "operations/workbench-production-002-evaluation.md",
+    "systems/creative-workflow-modes.md",
+    "operations/art-architecture-workflow-003-evaluation.md",
+    "operations/mainline-convergence-owner.md",
+    "operations/production-convergence-closeout.md",
+    "operations/material-performance-closure-004/README.md",
+    "operations/material-performance-closure-004/owner-evaluation.md",
+    "operations/material-convergence-002/README.md",
+    "operations/megaflora/performance-002/README.md",
+    "operations/megaflora/performance-001/README.md",
+    "operations/megaflora/performance-001/performance-atlas.md",
+    "operations/megaflora/performance-001/botanical-activity-contract.md",
+    "operations/megaflora/performance-001/local-clipping.md",
+    "operations/megaflora/performance-001/owner-evaluation.md",
+    "operations/megaflora/performance-001/botanical-kernel.md",
+    "operations/megaflora/performance-001/integration-handover.md",
+    "operations/megaflora/performance-001/woody-preservation.md",
+    "operations/megaflora/performance-001/damage-response.md",
+    "operations/megaflora/performance-001/frontier-eligibility-review.md",
+    "operations/megaflora/performance-native-scheduling.md",
+    "operations/megaflora/botanical-renaissance-gallery.md",
+    "operations/megaflora/botanical-renaissance-qualification.md",
+    "operations/megaflora/evidence/renaissance-regression-development/README.md",
+    "operations/megaflora/botanical-renaissance-performance.md",
+    "operations/megaflora/botanical-renaissance-owner.md",
+    "operations/megaflora/botanical-renaissance-woody.md",
+    "operations/megaflora/botanical-renaissance-fungi.md",
+    "operations/megaflora/images/megaflora002-fungal/README.md",
+    "operations/megaflora/botanical-renaissance-mission.md",
+    "operations/megaflora/botanical-renaissance-atlas.md",
+    "operations/megaflora/botanical-renaissance-colonies.md",
+    "operations/megaflora/mission.md",
+    "operations/megaflora/cloud-qualification.md",
+    "operations/megaflora/catalogue-closure.md",
+    "operations/megaflora/myco-soil-experiment.md",
+    "operations/megaflora/woody-morphology.md",
+    "operations/megaflora/landscape-colonies.md",
+    "operations/material-renaissance-002/mission.md",
+    "operations/material-renaissance-002/owner-evaluation.md",
+    "operations/material-renaissance-002/experimental-ledger.md",
+    "operations/material-renaissance-002/artistic-lab.md",
+    "operations/material-renaissance-002/living-lab.md",
+    "operations/material-renaissance-002/catalogue-closure.md",
+    "operations/material-renaissance-002/gallery-costs.md",
+    "systems/material-renaissance.md",
+    "systems/material-renaissance-living.md",
+    "operations/material-renaissance/exotic-materials.md",
+    "operations/material-renaissance/exotic-consumer-ledger.md",
+    "operations/material-renaissance/performance-registration.md",
+    "operations/material-renaissance/owner-evaluation.md",
+    "operations/mechanical-consumer-convergence.md",
+    "architecture/mechanical-consumer-adapters.md",
+    "architecture/mechanical-consumers.md",
     "operations/ramcache-strata-integration.md",
     "architecture/experimental-workbench-authoring-patch.md",
     "operations/swarm004-workbench-playtest.md",
@@ -191,6 +247,7 @@
     "systems/persistent-area-residency.md",
     "operations/persistent-area-ramcache-evaluation.md",
     "decisions/ADR-016-persistent-area-native-residency.md",
+    "decisions/ADR-017-exact-material-domain-construction.md",
     "systems/ambient-actors.md",
     "operations/ambient-workbench.md",
     "systems/ambient-living-inhabitants.md",
@@ -201,7 +258,10 @@
     "operations/strata-workbench-evaluation.md",
     "systems/strata-optics.md",
     "operations/strata-optical-composition.md",
-    "operations/strata-optics-evaluation.md"
+    "operations/strata-optics-evaluation.md",
+    "architecture/rapier-owned-physics-sessions.md",
+    "operations/rapier-adversarial-lab.md",
+    "operations/rapier-production-convergence.md"
   ],
   "navigation": [
     "README.md",
@@ -214,6 +274,42 @@
     "../.github/pull_request_template.md"
   ],
   "excluded": [
+    {
+      "path": "operations/megaflora/performance-002/additional-observations.md",
+      "reason": "Source-bound d504/a569 computational observations, original failures and rejected alternatives. Retrieve explicitly through the performance-002 guide; these records do not qualify the later selected source."
+    },
+    {
+      "path": "operations/material-convergence-002/process-residency/README.md",
+      "reason": "Frozen a569 versus ccfc Linux process-residency experiment and observer custody. Retrieve explicitly through the cumulative material convergence guide; this is not current-source throughput, Windows or physical-owner qualification."
+    },
+    {
+      "path": "operations/material-convergence-002/cross-programme/README.md",
+      "reason": "Source-bound read-only interface review of independently frozen material, native, physics, vehicle, Web and lifecycle programmes. Retrieve explicitly through the convergence guide; no combined implementation or runtime qualification is implied."
+    },
+    {
+      "path": "operations/material-convergence-002/intake/a569-amd-cost/README.md",
+      "reason": "Original a569 hosted AMD largest-forest completion and retained failed early-rest comparisons. Retrieve explicitly through the cumulative guide with source, run, attempt and artifact custody; this does not qualify a successor."
+    },
+    {
+      "path": "operations/material-convergence-002/intake/early-rest/README.md",
+      "reason": "Retained original early rested-cut refusal, exact ancestral control and separately registered later-maturity fixture. Retrieve explicitly through the convergence guide; no assertion or original failed requirement is waived."
+    },
+    {
+      "path": "operations/material-renaissance/performance-results.md",
+      "reason": "Source-bound local Material Renaissance performance attempt, including unchanged-threshold failures and tail flags. Read explicitly through the documentation route; the registered gate and integrated material contract remain current authority, and hosted results require separate receipts."
+    },
+    {
+      "path": "operations/material-renaissance/persistence-qualification.md",
+      "reason": "Scoped native Material Renaissance continuation evidence for the existing supported CYPS2 family. Read explicitly through the integrated material contract and documentation route; this receipt does not expand persistence support or grant owner acceptance."
+    },
+    {
+      "path": "operations/material-renaissance/receipt-successor.md",
+      "reason": "Source-specific Material Renaissance receipt-oracle succession and immutable historical-vector custody. Read explicitly through the documentation route; preserve the distinction between archived measurements and the current independently encoded oracle."
+    },
+    {
+      "path": "operations/material-renaissance/godot-persistence-evidence.md",
+      "reason": "Scoped local Material Renaissance Godot HOT/WARM execution evidence and portable regression contract. Read explicitly through the documentation route; Linux, Windows, relocation and physical owner acceptance remain separate source-bound results."
+    },
     {
       "path": "audits/swarm006-finisher-native-review.md",
       "reason": "Dated Draft/HOLD SWARM-006 successor review; explicitly linked from its integration runbook, with development, frozen science, exact-source Windows and owner acceptance scopes kept separate."
@@ -901,9 +997,157 @@
     {
       "path": "operations/gentek80-physical-owner-acceptance.md",
       "reason": "Draft/HOLD current-mainline offline Windows owner evaluation and physical acceptance tooling. Hosted CI is not physical Windows 11/NVIDIA approval; the page must not become accepted-main runtime guidance until owner qualification."
+    },
+    {
+      "path": "operations/material-renaissance-002/performance-closure.md",
+      "reason": "Dated MATERIAL-RENAISSANCE-002 exact-source diagnostic evidence; retrieve directly for performance investigation. Current status and promotion boundaries belong to the successor mission guide."
+    },
+    {
+      "path": "operations/material-renaissance-002/crystal-valve-experiment.md",
+      "reason": "Dated MATERIAL-RENAISSANCE-002 native GALLERY experiment, controlled observations and optional authored exports. Retrieve directly for experimental evidence; full exported-file Workbench loading remains unobserved and this does not establish production or physical owner acceptance."
+    },
+    {
+      "path": "operations/material-renaissance-002/qualification-closure.md",
+      "reason": "Dated exact-source MATERIAL-RENAISSANCE-002 platform, archive and receipt qualification. Retrieve directly for evidence review; executed runtime76d, later verifier/audit source, performance HOLD and pending physical acceptance remain distinct. Current status and promotion boundaries belong to the mission and owner guides."
+    },
+    {
+      "path": "operations/megaflora/images/megaflora002-principal/README.md",
+      "reason": "Source-bound native capture ledger and pixel custody; reached explicitly through the current morphology atlas and mission, without treating concurrent development timing as general acceptance."
+    },
+    {
+      "path": "operations/megaflora/images/megaflora002-principal/workbench/README.md",
+      "reason": "Original local software-rendered application capture report, including timeout evidence. Current application coverage and hosted qualification are routed separately."
+    },
+    {
+      "path": "operations/megaflora/images/megaflora002-colonies/workbench/README.md",
+      "reason": "Source-bound three-scene local application evidence; the current catalogue and unified application report preserve its narrower runtime scope."
+    },
+    {
+      "path": "operations/megaflora/evidence/renaissance-regression-development/package-audit.md",
+      "reason": "Read-only audit of candidate e098 and synthetic package guards; explicit supporting evidence, not Windows execution or general retained-state acceptance."
+    },
+    {
+      "path": "operations/megaflora/evidence/application-scene-audit/application-qualification.md",
+      "reason": "Source-bound reconciliation of 13 local application scenes across two development runtimes; reached through the current qualification guide, preserving its separation from pinned hosted and physical-owner acceptance."
+    },
+    {
+      "path": "operations/megaflora/evidence/botanical-costs/README.md",
+      "reason": "Source-scoped hosted botanical cost campaign, including incomplete windows and failed maturity requirements; explicitly routed through the current performance guide, separate from the registered 95-percent material gate."
+    },
+    {
+      "path": "operations/megaflora/evidence/botanical-costs/run46806734938-a7927aad/README.md",
+      "reason": "Source-scoped hosted botanical cost campaign, including incomplete windows and failed maturity requirements; explicitly routed through the current performance guide, separate from the registered 95-percent material gate."
+    },
+    {
+      "path": "operations/megaflora/evidence/botanical-costs/run46809919736-edb56fd8/README.md",
+      "reason": "Second source-scoped botanical cost campaign, preserving incomplete windows and original failures separately from the registered material gate."
+    },
+    {
+      "path": "operations/megaflora/evidence/botanical-costs/run46812216516-e098bbf6/README.md",
+      "reason": "Current candidate's source-scoped botanical cost campaign, including failed full-window requirements; explicitly reached through the performance guide."
+    },
+    {
+      "path": "operations/megaflora/evidence/hosted-candidate-e098/linux/README.md",
+      "reason": "Pinned Linux original application evidence and explicitly identified recovery metadata; reached through the current qualification guide without extending Linux execution to Windows or physical acceptance."
+    },
+    {
+      "path": "operations/megaflora/evidence/hosted-candidate-e098/windows/README.md",
+      "reason": "Source-bound original failed Windows tropical landscape watchdog and unreached owner delivery phases; explicit evidence via the current qualification guide, never a current candidate pass."
+    },
+    {
+      "path": "operations/megaflora/performance-001/atlas-colony-frontier-ce75/README.md",
+      "reason": "Frozen source-specific MEGAFLORA-PERFORMANCE-001 measurement, preservation or review record. Retrieve explicitly through the current performance-atlas.md; preserve its original execution identity and adverse findings rather than treating it as qualification of the current runtime."
+    },
+    {
+      "path": "operations/megaflora/performance-001/atlas-independent-first/README.md",
+      "reason": "Frozen source-specific MEGAFLORA-PERFORMANCE-001 measurement, preservation or review record. Retrieve explicitly through the current performance-atlas.md; preserve its original execution identity and adverse findings rather than treating it as qualification of the current runtime."
+    },
+    {
+      "path": "operations/megaflora/performance-001/atlas-independent-second/README.md",
+      "reason": "Frozen source-specific MEGAFLORA-PERFORMANCE-001 measurement, preservation or review record. Retrieve explicitly through the current performance-atlas.md; preserve its original execution identity and adverse findings rather than treating it as qualification of the current runtime."
+    },
+    {
+      "path": "operations/megaflora/performance-001/evidence/colony-preservation-frontier-ce75/README.md",
+      "reason": "Frozen source-specific MEGAFLORA-PERFORMANCE-001 measurement, preservation or review record. Retrieve explicitly through the current performance-atlas.md; preserve its original execution identity and adverse findings rather than treating it as qualification of the current runtime."
+    },
+    {
+      "path": "operations/megaflora/performance-001/evidence/frontier-independent/README.md",
+      "reason": "Frozen source-specific MEGAFLORA-PERFORMANCE-001 measurement, preservation or review record. Retrieve explicitly through the current performance-atlas.md; preserve its original execution identity and adverse findings rather than treating it as qualification of the current runtime."
+    },
+    {
+      "path": "operations/megaflora/performance-001/evidence/linux-application-hosted85/README.md",
+      "reason": "Frozen source-specific MEGAFLORA-PERFORMANCE-001 measurement, preservation or review record. Retrieve explicitly through the current performance-atlas.md; preserve its original execution identity and adverse findings rather than treating it as qualification of the current runtime."
+    },
+    {
+      "path": "operations/megaflora/performance-001/evidence/local-clipping-frontier-v3/README.md",
+      "reason": "Frozen source-specific MEGAFLORA-PERFORMANCE-001 measurement, preservation or review record. Retrieve explicitly through the current performance-atlas.md; preserve its original execution identity and adverse findings rather than treating it as qualification of the current runtime."
+    },
+    {
+      "path": "operations/megaflora/performance-001/evidence/woody-preservation-frontier-ce75/README.md",
+      "reason": "Frozen source-specific MEGAFLORA-PERFORMANCE-001 measurement, preservation or review record. Retrieve explicitly through the current performance-atlas.md; preserve its original execution identity and adverse findings rather than treating it as qualification of the current runtime."
+    },
+    {
+      "path": "operations/megaflora/performance-001/independent-qualification-second.md",
+      "reason": "Frozen source-specific MEGAFLORA-PERFORMANCE-001 measurement, preservation or review record. Retrieve explicitly through the current performance-atlas.md; preserve its original execution identity and adverse findings rather than treating it as qualification of the current runtime."
+    },
+    {
+      "path": "operations/megaflora/performance-001/independent-qualification.md",
+      "reason": "Frozen source-specific MEGAFLORA-PERFORMANCE-001 measurement, preservation or review record. Retrieve explicitly through the current performance-atlas.md; preserve its original execution identity and adverse findings rather than treating it as qualification of the current runtime."
+    },
+    {
+      "path": "operations/megaflora/performance-001/atlas-frontier-hosted359/README.md",
+      "reason": "Frozen source-specific MEGAFLORA-PERFORMANCE-001 evidence. Retrieve explicitly through performance-atlas.md with its original source, raw observations, negative findings and qualification limits."
+    },
+    {
+      "path": "operations/megaflora/performance-001/evidence/independent-frontier-hosted359/README.md",
+      "reason": "Frozen source-specific MEGAFLORA-PERFORMANCE-001 evidence. Retrieve explicitly through performance-atlas.md with its original source, raw observations, negative findings and qualification limits."
+    },
+    {
+      "path": "operations/megaflora/performance-001/independent-frontier-qualification.md",
+      "reason": "Frozen source-specific MEGAFLORA-PERFORMANCE-001 evidence. Retrieve explicitly through performance-atlas.md with its original source, raw observations, negative findings and qualification limits."
+    },
+    {
+      "path": "operations/megaflora/performance-001/atlas-woody-frontier-ce75/README.md",
+      "reason": "Frozen source-specific default-frontier preservation evidence. Retrieve through performance-atlas.md with its original source, full-state comparisons and application/platform limits."
+    },
+    {
+      "path": "operations/megaflora/performance-001/evidence/eligibility-witness-independent-review/README.md",
+      "reason": "Frozen source-specific MEGAFLORA-PERFORMANCE-001 evidence. Retrieve through performance-atlas.md with original identities, archive custody, independent comparisons and adverse findings intact."
+    },
+    {
+      "path": "operations/megaflora/performance-001/evidence/linux-exact-frontier359/README.md",
+      "reason": "Frozen source-specific MEGAFLORA-PERFORMANCE-001 evidence. Retrieve through performance-atlas.md with original identities, archive custody, independent comparisons and adverse findings intact."
+    },
+    {
+      "path": "operations/megaflora/performance-001/evidence/original-full-campaign-archives/README.md",
+      "reason": "Frozen source-specific MEGAFLORA-PERFORMANCE-001 evidence. Retrieve through performance-atlas.md with original identities, archive custody, independent comparisons and adverse findings intact."
+    },
+    {
+      "path": "operations/megaflora/performance-001/independent-frontier-large-world.md",
+      "reason": "Frozen source-specific MEGAFLORA-PERFORMANCE-001 evidence. Retrieve through performance-atlas.md with original complete/incomplete windows, hardware identity and adverse findings intact."
+    },
+    {
+      "path": "operations/megaflora/performance-001/atlas-frontier-forest2048/README.md",
+      "reason": "Frozen source-specific MEGAFLORA-PERFORMANCE-001 evidence. Retrieve through performance-atlas.md with original complete/incomplete windows, hardware identity and adverse findings intact."
+    },
+    {
+      "path": "operations/megaflora/performance-001/evidence/independent-frontier-large-world359/README.md",
+      "reason": "Frozen source-specific MEGAFLORA-PERFORMANCE-001 evidence. Retrieve through performance-atlas.md with original complete/incomplete windows, hardware identity and adverse findings intact."
+    },
+    {
+      "path": "operations/megaflora/performance-001/evidence/independent-old85-forest8192/README.md",
+      "reason": "Frozen source-specific MEGAFLORA-PERFORMANCE-001 evidence. Retrieve through performance-atlas.md with original complete/incomplete windows, hardware identity and adverse findings intact."
+    },
+    {
+      "path": "research/rapier-renaissance-synthesis-001/persistence-and-reconstruction.md",
+      "reason": "Frozen synthesis evidence. Read directly for the requested donor checkpoint; current production adoption is owned by operations/rapier-production-convergence.md."
+    },
+    {
+      "path": "research/rapier-renaissance-synthesis-001/workloads-and-platforms.md",
+      "reason": "Frozen synthesis evidence. Read directly for the requested donor checkpoint; current production adoption is owned by operations/rapier-production-convergence.md."
     }
   ],
-  "integration_note": "Retains scene, generation, actor, sampled and physical actor-usable, Thunderbowl, physical-actor and presentation routes; historical questions remain separately scoped. Deepworks routes cover full-size four-plane exhibitions, independent native source schedules and parameterized depth dimensions; its dated audit remains explicitly scoped. Player playground adds seven human movement presets, native material-field authority and circular-wheel approximation routes; dated execution remains separately scoped. GEN-003 typed-spatial and operator-reference routes from main are retained alongside player playground routes. GEN-004 hierarchy and ADR-013 canonical routes coexist with the player and GEN-003 routes; both GEN-004 and player completion audits remain explicitly excluded from ordinary retrieval. The accepted main #246 native prepared-setup, normalization, typed receipt and exact quantity contract is an explicit Current route. Its earlier local checkpoint and final accepted source/platform audit remain excluded from default retrieval; native-v1 full-host qualification and #202 ownership remain explicit. The #201 optimization contract is an explicit branch-Current route; its dated evidence remains separately scoped, with historical execution1/2 and current execution3, actual host/platform gates and no universal speedup kept explicit. The combined #212 source also retains the IN canonical route and separately qualified standalone adapter evidence; fresh combined-source proof is required before publication. The #202 canonical host extensions and separately excluded dated UI/actor/observation/Tower/Water Feel records are retained; earlier application/runtime seals are not relabelled as combined-source qualification. The native CYSD thermal preparation API and LCB-CYSD-PREP-01 are retained with ordinary importer/host and final qualification still open. Moving-mask repair and LCB-MASK-GAS-01 are retained. Historical pressure LCB10/LCB11 aliases remain under the existing LCB-MAIN-ACCEPTANCE-01/LCB-PRESSURE-OPT-01 IDs with exact query wording; all current source requires fresh matching publication. The bounded ordinary synchronous four-demo recipe route and LCB-ORDINARY-DEMO-01 are additive; its dated proof remains excluded and source-qualified, with imported labels, healthy-World recovery and remaining constructors/platforms explicit. Authored synchronous Physics Pit and LCB-SYNC-BODY-01 are additive routes; their local Windows proof is separately excluded and does not qualify actual Wasm/visual, other physical constructors, same-policy quarantine recovery or final publication. Synchronous supported-body Water Feel and LCB-SYNC-WATER-BODY-01 are additive current routes with separately excluded local Windows evidence; actual native family readback supersedes older label-only PhysicsPit coverage without rewriting its hashes or claiming final source-matched/Web acceptance. Final application union and LCB-HOST-UNION-01 add exact immutable default namespaces, both whole-cell future-source refusals and strict Water005/native-Web functional evidence; dated integration results remain excluded and publication/browser/scientific gates stay separate. The separate actual common-Water Web record qualifies source4948 terminal functional execution on both profiles; ordinary visual/manual/body-bearing browser and final desktop publication remain separate. Post-publication identity regressions now test actual manifest/path equality in either artifact state while preserving full-host/module/script qualification; original publication and failed Linux evidence remain source-bound. All151 query strings and other150 question objects remain unchanged; only the existing UNION fact is appended. Corrected Appdc2 Trial consumption retains incoming151 question objects plus the separate Trial question/frozen32. Combined historical535 now has six changed entries and six new Trial paths/current541; actual engine proofs remain scoped to ad3 and the App correction overlay. The 2026-11-03 #359 checkpoint supersedes former pending-merge availability claims: four families and App/Trial/PLAY integration are landed at 89020b9e; comparison fairness, full-host profiling and human acceptance remain separate. Eight additive reassessment questions exercise material admission, IN limits, actual worker counts, scenario reuse and parked PR ownership; frozen32 and existing157 challenge objects are unchanged. The 2026-11-04 MAT354 Phase A route records merged shadow foundation7ef4856e and tests/tooling/documentation-only admission. Separate dated registration, findings and correction design remain excluded. Eight additive MAT354 questions preserve frozen32 and challenge157; no production implementation, final campaign or unexecuted platform pass follows from this navigation update.",
+  "integration_note": "Retains scene, generation, actor, sampled and physical actor-usable, Thunderbowl, physical-actor and presentation routes; historical questions remain separately scoped. Deepworks routes cover full-size four-plane exhibitions, independent native source schedules and parameterized depth dimensions; its dated audit remains explicitly scoped. Player playground adds seven human movement presets, native material-field authority and circular-wheel approximation routes; dated execution remains separately scoped. GEN-003 typed-spatial and operator-reference routes from main are retained alongside player playground routes. GEN-004 hierarchy and ADR-013 canonical routes coexist with the player and GEN-003 routes; both GEN-004 and player completion audits remain explicitly excluded from ordinary retrieval. The accepted main #246 native prepared-setup, normalization, typed receipt and exact quantity contract is an explicit Current route. Its earlier local checkpoint and final accepted source/platform audit remain excluded from default retrieval; native-v1 full-host qualification and #202 ownership remain explicit. The #201 optimization contract is an explicit branch-Current route; its dated evidence remains separately scoped, with historical execution1/2 and current execution3, actual host/platform gates and no universal speedup kept explicit. The combined #212 source also retains the IN canonical route and separately qualified standalone adapter evidence; fresh combined-source proof is required before publication. The #202 canonical host extensions and separately excluded dated UI/actor/observation/Tower/Water Feel records are retained; earlier application/runtime seals are not relabelled as combined-source qualification. The native CYSD thermal preparation API and LCB-CYSD-PREP-01 are retained with ordinary importer/host and final qualification still open. Moving-mask repair and LCB-MASK-GAS-01 are retained. Historical pressure LCB10/LCB11 aliases remain under the existing LCB-MAIN-ACCEPTANCE-01/LCB-PRESSURE-OPT-01 IDs with exact query wording; all current source requires fresh matching publication. The bounded ordinary synchronous four-demo recipe route and LCB-ORDINARY-DEMO-01 are additive; its dated proof remains excluded and source-qualified, with imported labels, healthy-World recovery and remaining constructors/platforms explicit. Authored synchronous Physics Pit and LCB-SYNC-BODY-01 are additive routes; their local Windows proof is separately excluded and does not qualify actual Wasm/visual, other physical constructors, same-policy quarantine recovery or final publication. Synchronous supported-body Water Feel and LCB-SYNC-WATER-BODY-01 are additive current routes with separately excluded local Windows evidence; actual native family readback supersedes older label-only PhysicsPit coverage without rewriting its hashes or claiming final source-matched/Web acceptance. Final application union and LCB-HOST-UNION-01 add exact immutable default namespaces, both whole-cell future-source refusals and strict Water005/native-Web functional evidence; dated integration results remain excluded and publication/browser/scientific gates stay separate. The separate actual common-Water Web record qualifies source4948 terminal functional execution on both profiles; ordinary visual/manual/body-bearing browser and final desktop publication remain separate. Post-publication identity regressions now test actual manifest/path equality in either artifact state while preserving full-host/module/script qualification; original publication and failed Linux evidence remain source-bound. All151 query strings and other150 question objects remain unchanged; only the existing UNION fact is appended. Corrected Appdc2 Trial consumption retains incoming151 question objects plus the separate Trial question/frozen32. Combined historical535 now has six changed entries and six new Trial paths/current541; actual engine proofs remain scoped to ad3 and the App correction overlay. The 2026-11-03 #359 checkpoint supersedes former pending-merge availability claims: four families and App/Trial/PLAY integration are landed at 89020b9e; comparison fairness, full-host profiling and human acceptance remain separate. Eight additive reassessment questions exercise material admission, IN limits, actual worker counts, scenario reuse and parked PR ownership; frozen32 and existing157 challenge objects are unchanged. The 2026-11-04 MAT354 Phase A route records merged shadow foundation7ef4856e and tests/tooling/documentation-only admission. Separate dated registration, findings and correction design remain excluded. Eight additive MAT354 questions preserve frozen32 and challenge157; no production implementation, final campaign or unexecuted platform pass follows from this navigation update. MATERIAL-RENAISSANCE-002 adds the current experimental disposition ledger; its dated crystal-valve observations and exact-source qualification closure are explicitly routed for direct evidence review alongside the existing performance-closure exclusion. This registration changes no runtime, publication rule or retrieval question.",
   "historical-isolation": {
     "policy": "historical-isolation-v1",
     "excluded-prefixes": [

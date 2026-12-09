@@ -1,0 +1,116 @@
+{
+  "schema": "cybersand.rapier-production-admission.segment-experiment.v1",
+  "date": "2026-12-03",
+  "classification": "MECHANICAL_LEDGER_EXPERIMENT_PASS; NATIVE_CUSTODY_AND_FULL_CONSUMER_EXTENSION_HOLD",
+  "selected_by_core": false,
+  "application_base": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+  "runtime": {
+    "schema": "cybersand.consumer-contracts.current-source.v1",
+    "base": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+    "base_tree": "71e439cc1d3389568d8b5eddf1b2ee4d5fc63709",
+    "backend_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+    "native_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "engine_version": "4.7.stable.official.5b4e0cb0f",
+    "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "native_sha256": "dc5fefc5be577ea87c5b278fca4dc38c1d144f925266be0dd40f4135fd4493d3",
+    "scope": "Current source-matched engine runtime with scout helper and fixture overlay; representative mechanical witnesses, no full consumer migration or physical owner acceptance"
+  },
+  "prototype_source_commit": "f6a33c13eb2b68c22fd3a24d10f40b52248ab7c6",
+  "prototype_source_tree": "0f3e0efcb88e713ed4594b753155fa4765ceebac",
+  "scope": "Linux headless selected-Rapier execution with source-matched ec375537 runtime artifacts and explicitly identified qualification-only derived-owner overlay. Zero native operations. No Windows or graphical qualification for this optional extension.",
+  "attempts": [
+    {
+      "attempt": 1,
+      "receipt": "segment-experiment-001.json",
+      "receipt_sha256": "a997d96d072358521000cc4712b3723ef0345ac5d53aa03cdb5928c90aab6c8a",
+      "exit_code": 1,
+      "checks": 872,
+      "failed_assertions": 80,
+      "actual_native_operations": 0
+    },
+    {
+      "attempt": 2,
+      "receipt": "segment-experiment-002.json",
+      "receipt_sha256": "14cf5ee30c21a3ef62f68d5fe75f645a344e2829c0a9bd873b979caad3e83da3",
+      "exit_code": 1,
+      "checks": 932,
+      "failed_assertions": 80,
+      "actual_native_operations": 0
+    },
+    {
+      "attempt": 3,
+      "receipt": "segment-experiment-003.json",
+      "receipt_sha256": "fad80faca11b985ccd8a3397209e77382f39af06b5c6fed91f19104ba4cc269c",
+      "exit_code": 0,
+      "checks": 5460,
+      "failed_assertions": 0,
+      "actual_native_operations": 0
+    },
+    {
+      "attempt": 4,
+      "receipt": "segment-experiment-004.json",
+      "receipt_sha256": "db0369064ad988286bcf20c043cac8792c42eead8558b89b27bbed797cc1b463",
+      "exit_code": 1,
+      "checks": 6481,
+      "failed_assertions": 3,
+      "actual_native_operations": 0
+    },
+    {
+      "attempt": 5,
+      "receipt": "segment-experiment-005.json",
+      "receipt_sha256": "50ad3f806f45bc4161feeba352d430316c9cac56e339c257f31228bb55c59694",
+      "exit_code": 0,
+      "checks": 6481,
+      "failed_assertions": 0,
+      "actual_native_operations": 0
+    },
+    {
+      "attempt": 6,
+      "receipt": "segment-experiment-006.json",
+      "receipt_sha256": "f7703e66518096ad7ba658e32fbd9654b60c100a2d1620c2b665787efee832b9",
+      "exit_code": 0,
+      "checks": 6483,
+      "failed_assertions": 0,
+      "actual_native_operations": 0
+    },
+    {
+      "attempt": 7,
+      "receipt": "segment-experiment-007.json",
+      "receipt_sha256": "1b17315a14d668d026f67c376e00251076b87655189c89d450d1144d1e56bb5a",
+      "exit_code": 0,
+      "checks": 6483,
+      "failed_assertions": 0,
+      "actual_native_operations": 0
+    }
+  ],
+  "unsupported": [
+    "Actual native motion receipt authentication",
+    "Native material transfer and coherent cohort custody",
+    "Dynamic body membership or per-member incarnation",
+    "In-place geometry and mass mutation",
+    "Passive or motorized constraint extension",
+    "Native motion cancellation and reversible correction after a rejected segment",
+    "Complete CCD contact impulse aggregation",
+    "General transverse CCD correction",
+    "Equivalence between different solver segment partitions",
+    "Population/performance parity",
+    "Full ObjectShard or vehicle admission"
+  ],
+  "latest_application_base": "feeb9b9c8a170a2f83434c1f677ba8980280b8ed",
+  "latest_tested_donor_commit": "589e5f602a03370edfa56797c774057a92ab401f",
+  "latest_tested_donor_tree": "1cf7e60feff30d65216739cf23ef234e68f19488",
+  "latest_scope": "Linux headless replay on frozen feeb core with1198 staged application files verified against exact donor589e5f commit. Native/backend admission remains source-input-identical ec375 build. Zero native operations by segmented fixture.",
+  "independent_review": {
+    "reviewer": "Mechanical Correctness and Performance specialist",
+    "reviewed_code_commit": "f6a33c13eb2b68c22fd3a24d10f40b52248ab7c6",
+    "scope": [
+      "per-segment impulse integration",
+      "once-only commands",
+      "rotating authored COM application point",
+      "consumed-duration accounting after retirement",
+      "query-flush reentry and capture guards"
+    ],
+    "result": "No semantic blocker found in bounded mechanical-only scope; native custody remains unsupported. Read-only code review, not a separate physical execution receipt."
+  }
+}

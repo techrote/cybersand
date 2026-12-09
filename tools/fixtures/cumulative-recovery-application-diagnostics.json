@@ -1,0 +1,18 @@
+{
+  "schema": "cybersand.cumulative-recovery.application-diagnostic-request.v1",
+  "mission": "CUMULATIVE-PRODUCTION-ADMISSION-RECOVERY-002",
+  "branch": "integration/cumulative-production-admission-recovery-002",
+  "request": "original-failure-frontiers-001",
+  "source_authority": "The workflow github.sha, verified before and after each original process",
+  "cases": [
+    "test_workbench_running_workshop",
+    "test_workbench_water_composition_native",
+    "test_workbench_presentation_submission",
+    "test_megaflora002_app",
+    "test_megaflora_performance_app"
+  ],
+  "original_watchdogs_and_workloads": true,
+  "full_regression_qualification": false,
+  "physical_owner_acceptance": false,
+  "disposition": "Draft/HOLD"
+}

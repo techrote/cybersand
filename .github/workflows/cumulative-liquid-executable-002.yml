@@ -1,0 +1,173 @@
+name: Cumulative liquid executable closure (isolated candidate)
+
+# No Ready promotion, publication, committed runtime changes or release.
+# Reuse unchanged complete native/GDExtension campaigns on this branch only.
+on:
+  push:
+    branches: [preflight/cumulative-liquid-executable-closure-002]
+    paths:
+      - '.github/workflows/cumulative-liquid-executable-002.yml'
+      - 'native/**'
+      - 'godot/native_extension/**'
+      - 'Makefile'
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+
+concurrency:
+  group: cumulative-liquid-executable-002-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+
+jobs:
+  full-native:
+    uses: ./.github/workflows/native.yml
+  full-godot:
+    uses: ./.github/workflows/gdextension.yml
+    with:
+      custody_job_prefix: 'full-godot / '
+  native-windows-source:
+    runs-on: windows-2025
+    timeout-minutes: 120
+    steps:
+      - name: Admit long repository paths before checkout
+        shell: pwsh
+        run: |
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { throw 'Git long-path setup failed' }
+      - name: Checkout exact head for Windows executable build
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Build and execute complete native test binary with hosted MSVC
+        shell: cmd
+        run: |
+          @echo on
+          where git
+          git rev-parse HEAD
+          for /f "tokens=*" %%I in ('"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath') do set "VS_ROOT=%%I"
+          if not defined VS_ROOT exit /b 1
+          echo Found MSVC installation at %VS_ROOT%
+          call "%VS_ROOT%\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b 1
+          where cl
+          if errorlevel 1 exit /b 1
+          if not exist build mkdir build
+          cl /nologo /std:c++20 /EHsc /W4 /I native\include /O2 /DNDEBUG /DCYBERSAND_PHYSICAL_HASH_ORACLE native\src\world.cpp native\src\material_rules.cpp native\src\scheduler_geometry.cpp native\src\settled_world_discovery.cpp native\src\render_snapshot.cpp native\src\c_api.cpp native\tests\test_world.cpp native\tests\test_liquid_solver_policy.cpp native\tests\test_lcb_inertial.cpp native\tests\test_water_inertial.cpp native\tests\test_lcb_pressure.cpp native\tests\test_pressure_moving_mask.cpp native\tests\test_pressure_setup_capacity.cpp native\tests\test_water_cellular_yield.cpp native\tests\test_water_normalization.cpp native\tests\test_liquid_run_receipt.cpp native\tests\test_liquid_construction_refusal.cpp native\tests\test_quantity_ledger.cpp native\tests\test_physical_hash_oracle.cpp native\tests\test_ballistic_water.cpp native\tests\test_workbench_pressure_heads.cpp native\tests\test_pf_renaissance.cpp /Fe:build\pf_gas_exact_windows_tests.exe
+          if errorlevel 1 exit /b 1
+          build\pf_gas_exact_windows_tests.exe
+          if errorlevel 1 exit /b 1
+      - name: Strict Current deadline predicate reliability — 12 separate original-binary executions
+        shell: cmd
+        timeout-minutes: 10
+        run: |
+          @echo on
+          for /L %%I in (1,1,12) do (
+            echo PF522_STRICT_CURRENT_DEADLINE_REPEAT %%I
+            build\pf_gas_exact_windows_tests.exe "worker activity publication and observer independence"
+            if errorlevel 1 exit /b 1
+          )
+          echo PF522_STRICT_CURRENT_DEADLINE_STABILITY_PASS 12/12
+      - name: Record executable SHA256 and source identity
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path build/pf-gas-windows | Out-Null
+          $info = @("source_sha=${{ github.event.pull_request.head.sha || github.sha }}",
+                    "runner_os=$env:RUNNER_OS", "runner_arch=$env:RUNNER_ARCH")
+          $info | Set-Content -Path build/pf-gas-windows/identity.txt
+          if (Test-Path build/pf_gas_exact_windows_tests.exe) {
+            Get-FileHash build/pf_gas_exact_windows_tests.exe -Algorithm SHA256 |
+              Format-List | Out-String | Add-Content build/pf-gas-windows/identity.txt
+          }
+          Get-Content build/pf-gas-windows/identity.txt
+      - name: Publish source-built Windows native runtime and proof
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pf-gas-windows-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/pf-gas-windows/identity.txt
+            build/pf_gas_exact_windows_tests.exe
+          if-no-files-found: warn
+          retention-days: 90
+
+  literal-native-material:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+      - name: Compile combined engine and independent literal witnesses
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/cumulative-native-material/{obj,bin,evidence}
+          root=build/cumulative-native-material
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD HEAD^{tree} > "$root/evidence/source.txt"
+          g++-13 --version > "$root/evidence/compiler.txt"
+          flags=(-std=c++20 -O2 -g -pthread -Inative/include
+            -DCYBERSAND_EPOCH_CLEAR_VERIFY -DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE
+            -DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES -DCYBERSAND_VERIFY_RESIDENT_ORDER
+            -DCYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE
+            -DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE -DCYBERSAND_BOTANICAL_NOOP_CENSUS
+            -DCYBERSAND_NATIVE_WORK_PROFILE -DCYBERSAND_PHYSICAL_HASH_ORACLE)
+          printf '%s\n' "${flags[@]}" > "$root/evidence/compile-flags.txt"
+          for src in world material_rules scheduler_geometry settled_world_discovery; do
+            g++-13 "${flags[@]}" -c "native/src/$src.cpp" -o "$root/obj/$src.o" 2>&1 | tee "$root/evidence/build-$src.log"
+          done
+          for name in test_cumulative_native_material test_epoch_clear_certificate test_epoch_wrap test_botanical_cache_mutations test_botanical_cache_residency test_native_work_profile; do
+            g++-13 "${flags[@]}" "native/tests/$name.cpp" "$root"/obj/*.o -o "$root/bin/$name" 2>&1 | tee "$root/evidence/build-$name.log"
+          done
+      - name: Execute mixed World, donor certificates and epoch parity controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=build/cumulative-native-material
+          failed=0
+          run_case() {
+            local label="$1"; shift
+            local code=0
+            printf '%q ' "$@" > "$root/evidence/$label.command"
+            printf '\n' >> "$root/evidence/$label.command"
+            timeout 1200 "$@" > "$root/evidence/$label.log" 2>&1 || code=$?
+            printf '%s\t%s\n' "$label" "$code" >> "$root/evidence/results.tsv"
+            if [ "$code" -ne 0 ]; then failed=1; fi
+            tail -n 3 "$root/evidence/$label.log"
+          }
+          for name in test_cumulative_native_material test_epoch_clear_certificate test_botanical_cache_mutations test_botanical_cache_residency test_native_work_profile; do
+            run_case "$name" "$root/bin/$name"
+          done
+          for mode in dense sparse small none; do
+            for workers in 1 4 12; do
+              run_case "epoch-$mode-$workers" "$root/bin/test_epoch_wrap" 800 "$workers" "$mode"
+            done
+            for workers in 4 12; do
+              code=0
+              cmp "$root/evidence/epoch-$mode-1.log" "$root/evidence/epoch-$mode-$workers.log" || code=$?
+              printf 'epoch-parity-%s-%s\t%s\n' "$mode" "$workers" "$code" >> "$root/evidence/results.tsv"
+              if [ "$code" -ne 0 ]; then failed=1; fi
+            done
+          done
+          cat "$root/evidence/results.tsv"
+          test "$failed" -eq 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cumulative-liquid-executable-material-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/cumulative-native-material/evidence/
+          if-no-files-found: error
+          retention-days: 90
+

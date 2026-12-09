@@ -1,0 +1,1709 @@
+{
+  "schema": 1,
+  "programme": "PRODUCTION-CONVERGENCE-CLOSEOUT-001",
+  "run_id": 46521557200,
+  "attempt": 1,
+  "baseline_commit": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "candidate_checkout": "c6c0335bd793d0b14a6966daa10e769eab670e3e",
+  "candidate_native_source_commit": "06807a3a484738f612015458c3f61bd2a154814a",
+  "apparatus": {
+    "native_only": true,
+    "owner_physical_acceptance": false,
+    "repetitions": 3,
+    "order": "baseline,candidate; candidate,baseline; baseline,candidate",
+    "parallel_job_threshold": 2,
+    "lifecycle_workers": 4,
+    "lifecycle_semantic_ticks": 32,
+    "lifecycle_active_cores": 8192,
+    "performance_workers": 6,
+    "aggregation": "median of three independent process measurements; preserve trial values",
+    "comparison_scope": "same hosted job, platform and compiler per pair; no cross-platform speed comparison"
+  },
+  "timing_caveats": [
+    "Initial engine_bench timing/oracle harness did not validate actual semantic completion; these performance rows are provisional until the guarded rerun.",
+    "Lifecycle executable and reader already validated requested/completed ticks and process failure; lifecycle rows are separately qualified.",
+    "The remote console printed tick p50/destruction only. Full p95, max, CPU, RSS and executable/source manifests remain in the identified ZIP artifacts; not inferred here.",
+    "No graphical steps/s, draw cadence, equal-wall-clock memory or owner workstation measurements are claimed."
+  ],
+  "platforms": {
+    "linux": {
+      "job_id": 142211770249,
+      "job_conclusion": "success",
+      "artifact": {
+        "id": 15428806499,
+        "zip_sha256": "bcc06a7eb28d872b811a5238c132782239f0982247de95c394f0bf82253ec553",
+        "url": "https://github.com/techrote/cybersand/actions/runs/46521557200/artifacts/15428806499"
+      },
+      "lifecycle_trial_count": 48,
+      "engine_trial_count": 150,
+      "lifecycle": [
+        {
+          "side": 4096,
+          "temperature": false,
+          "active_island": false,
+          "metric": "destroy_ms",
+          "baseline": {
+            "samples": [
+              12.321165,
+              10.105392,
+              10.380275
+            ],
+            "median": 10.380275,
+            "minimum": 10.105392,
+            "maximum": 12.321165
+          },
+          "candidate": {
+            "samples": [
+              9.833927,
+              10.023562,
+              10.484219
+            ],
+            "median": 10.023562,
+            "minimum": 9.833927,
+            "maximum": 10.484219
+          },
+          "candidate_over_baseline": 0.9656354961694176,
+          "reduction_percent": 3.4364503830582427
+        },
+        {
+          "side": 4096,
+          "temperature": false,
+          "active_island": true,
+          "metric": "destroy_ms",
+          "baseline": {
+            "samples": [
+              12.866838,
+              11.593035,
+              15.316256
+            ],
+            "median": 12.866838,
+            "minimum": 11.593035,
+            "maximum": 15.316256
+          },
+          "candidate": {
+            "samples": [
+              13.387137,
+              10.662455,
+              11.266765
+            ],
+            "median": 11.266765,
+            "minimum": 10.662455,
+            "maximum": 13.387137
+          },
+          "candidate_over_baseline": 0.8756436507555314,
+          "reduction_percent": 12.435634924446859
+        },
+        {
+          "side": 4096,
+          "temperature": true,
+          "active_island": false,
+          "metric": "destroy_ms",
+          "baseline": {
+            "samples": [
+              10.430972,
+              12.850396,
+              14.741005
+            ],
+            "median": 12.850396,
+            "minimum": 10.430972,
+            "maximum": 14.741005
+          },
+          "candidate": {
+            "samples": [
+              11.722047,
+              11.789928,
+              13.411656
+            ],
+            "median": 11.789928,
+            "minimum": 11.722047,
+            "maximum": 13.411656
+          },
+          "candidate_over_baseline": 0.917475850549664,
+          "reduction_percent": 8.252414945033603
+        },
+        {
+          "side": 4096,
+          "temperature": true,
+          "active_island": true,
+          "metric": "destroy_ms",
+          "baseline": {
+            "samples": [
+              10.681616,
+              13.973595,
+              15.509837
+            ],
+            "median": 13.973595,
+            "minimum": 10.681616,
+            "maximum": 15.509837
+          },
+          "candidate": {
+            "samples": [
+              10.198019,
+              15.178045,
+              11.04974
+            ],
+            "median": 11.04974,
+            "minimum": 10.198019,
+            "maximum": 15.178045
+          },
+          "candidate_over_baseline": 0.7907585700029234,
+          "reduction_percent": 20.924142999707662
+        },
+        {
+          "side": 8192,
+          "temperature": false,
+          "active_island": false,
+          "metric": "destroy_ms",
+          "baseline": {
+            "samples": [
+              39.420502,
+              36.316732,
+              37.837841
+            ],
+            "median": 37.837841,
+            "minimum": 36.316732,
+            "maximum": 39.420502
+          },
+          "candidate": {
+            "samples": [
+              33.538299,
+              31.449803,
+              36.069876
+            ],
+            "median": 33.538299,
+            "minimum": 31.449803,
+            "maximum": 36.069876
+          },
+          "candidate_over_baseline": 0.8863692566391408,
+          "reduction_percent": 11.363074336085921
+        },
+        {
+          "side": 8192,
+          "temperature": false,
+          "active_island": true,
+          "metric": "destroy_ms",
+          "baseline": {
+            "samples": [
+              40.773306,
+              41.577493,
+              43.978747
+            ],
+            "median": 41.577493,
+            "minimum": 40.773306,
+            "maximum": 43.978747
+          },
+          "candidate": {
+            "samples": [
+              37.872999,
+              39.330425,
+              42.500397
+            ],
+            "median": 39.330425,
+            "minimum": 37.872999,
+            "maximum": 42.500397
+          },
+          "candidate_over_baseline": 0.9459547019826328,
+          "reduction_percent": 5.404529801736723
+        },
+        {
+          "side": 8192,
+          "temperature": true,
+          "active_island": false,
+          "metric": "destroy_ms",
+          "baseline": {
+            "samples": [
+              41.396863,
+              44.618533,
+              43.772531
+            ],
+            "median": 43.772531,
+            "minimum": 41.396863,
+            "maximum": 44.618533
+          },
+          "candidate": {
+            "samples": [
+              38.439618,
+              39.168422,
+              42.74594
+            ],
+            "median": 39.168422,
+            "minimum": 38.439618,
+            "maximum": 42.74594
+          },
+          "candidate_over_baseline": 0.89481739129958,
+          "reduction_percent": 10.518260870041996
+        },
+        {
+          "side": 8192,
+          "temperature": true,
+          "active_island": true,
+          "metric": "destroy_ms",
+          "baseline": {
+            "samples": [
+              43.251158,
+              41.376405,
+              48.450835
+            ],
+            "median": 43.251158,
+            "minimum": 41.376405,
+            "maximum": 48.450835
+          },
+          "candidate": {
+            "samples": [
+              37.932142,
+              46.22088,
+              42.310912
+            ],
+            "median": 42.310912,
+            "minimum": 37.932142,
+            "maximum": 46.22088
+          },
+          "candidate_over_baseline": 0.9782607901504049,
+          "reduction_percent": 2.17392098495951
+        }
+      ],
+      "performance": [
+        {
+          "plan": "actors",
+          "workload": "game_mixed",
+          "side": 2048,
+          "warmup": 0,
+          "ticks": 120,
+          "bodies": 0,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              23.381,
+              23.496,
+              23.314
+            ],
+            "median": 23.381,
+            "minimum": 23.314,
+            "maximum": 23.496
+          },
+          "candidate": {
+            "samples": [
+              11.773,
+              11.957,
+              12.067
+            ],
+            "median": 11.957,
+            "minimum": 11.773,
+            "maximum": 12.067
+          },
+          "candidate_over_baseline": 0.5113981437919679,
+          "reduction_percent": 48.86018562080321
+        },
+        {
+          "plan": "actors",
+          "workload": "game_mixed",
+          "side": 2048,
+          "warmup": 0,
+          "ticks": 120,
+          "bodies": 1,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              37.199,
+              36.751,
+              36.88
+            ],
+            "median": 36.88,
+            "minimum": 36.751,
+            "maximum": 37.199
+          },
+          "candidate": {
+            "samples": [
+              12.795,
+              12.648,
+              12.964
+            ],
+            "median": 12.795,
+            "minimum": 12.648,
+            "maximum": 12.964
+          },
+          "candidate_over_baseline": 0.3469360086767896,
+          "reduction_percent": 65.30639913232103
+        },
+        {
+          "plan": "actors",
+          "workload": "game_mixed",
+          "side": 2048,
+          "warmup": 0,
+          "ticks": 120,
+          "bodies": 5,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              61.002,
+              61.457,
+              61.316
+            ],
+            "median": 61.316,
+            "minimum": 61.002,
+            "maximum": 61.457
+          },
+          "candidate": {
+            "samples": [
+              13.616,
+              13.51,
+              13.388
+            ],
+            "median": 13.51,
+            "minimum": 13.388,
+            "maximum": 13.616
+          },
+          "candidate_over_baseline": 0.22033400743688433,
+          "reduction_percent": 77.96659925631157
+        },
+        {
+          "plan": "actors",
+          "workload": "game_mixed",
+          "side": 2048,
+          "warmup": 0,
+          "ticks": 120,
+          "bodies": 10,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              61.09,
+              60.991,
+              60.549
+            ],
+            "median": 60.991,
+            "minimum": 60.549,
+            "maximum": 61.09
+          },
+          "candidate": {
+            "samples": [
+              13.969,
+              13.811,
+              14.118
+            ],
+            "median": 13.969,
+            "minimum": 13.811,
+            "maximum": 14.118
+          },
+          "candidate_over_baseline": 0.22903379187093176,
+          "reduction_percent": 77.09662081290682
+        },
+        {
+          "plan": "actors",
+          "workload": "game_mixed",
+          "side": 2048,
+          "warmup": 250,
+          "ticks": 120,
+          "bodies": 0,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              9.996,
+              9.879,
+              9.882
+            ],
+            "median": 9.882,
+            "minimum": 9.879,
+            "maximum": 9.996
+          },
+          "candidate": {
+            "samples": [
+              9.513,
+              9.585,
+              9.562
+            ],
+            "median": 9.562,
+            "minimum": 9.513,
+            "maximum": 9.585
+          },
+          "candidate_over_baseline": 0.9676178911151588,
+          "reduction_percent": 3.2382108884841165
+        },
+        {
+          "plan": "actors",
+          "workload": "game_mixed",
+          "side": 2048,
+          "warmup": 250,
+          "ticks": 120,
+          "bodies": 1,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              11.077,
+              11.051,
+              11.253
+            ],
+            "median": 11.077,
+            "minimum": 11.051,
+            "maximum": 11.253
+          },
+          "candidate": {
+            "samples": [
+              9.438,
+              9.39,
+              9.172
+            ],
+            "median": 9.39,
+            "minimum": 9.172,
+            "maximum": 9.438
+          },
+          "candidate_over_baseline": 0.8477024465107882,
+          "reduction_percent": 15.22975534892118
+        },
+        {
+          "plan": "actors",
+          "workload": "game_mixed",
+          "side": 2048,
+          "warmup": 250,
+          "ticks": 120,
+          "bodies": 5,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              10.983,
+              11.045,
+              11.155
+            ],
+            "median": 11.045,
+            "minimum": 10.983,
+            "maximum": 11.155
+          },
+          "candidate": {
+            "samples": [
+              9.284,
+              9.308,
+              9.468
+            ],
+            "median": 9.308,
+            "minimum": 9.284,
+            "maximum": 9.468
+          },
+          "candidate_over_baseline": 0.8427342688999547,
+          "reduction_percent": 15.726573110004527
+        },
+        {
+          "plan": "actors",
+          "workload": "game_mixed",
+          "side": 2048,
+          "warmup": 250,
+          "ticks": 120,
+          "bodies": 10,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              11.336,
+              11.055,
+              11.226
+            ],
+            "median": 11.226,
+            "minimum": 11.055,
+            "maximum": 11.336
+          },
+          "candidate": {
+            "samples": [
+              9.528,
+              9.418,
+              9.62
+            ],
+            "median": 9.528,
+            "minimum": 9.418,
+            "maximum": 9.62
+          },
+          "candidate_over_baseline": 0.8487439871726349,
+          "reduction_percent": 15.125601282736511
+        },
+        {
+          "plan": "wave",
+          "workload": "wave_dam",
+          "side": 512,
+          "warmup": 0,
+          "ticks": 300,
+          "bodies": 0,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              1.547,
+              1.424,
+              1.439
+            ],
+            "median": 1.439,
+            "minimum": 1.424,
+            "maximum": 1.547
+          },
+          "candidate": {
+            "samples": [
+              1.286,
+              1.347,
+              1.254
+            ],
+            "median": 1.286,
+            "minimum": 1.254,
+            "maximum": 1.347
+          },
+          "candidate_over_baseline": 0.8936761640027797,
+          "reduction_percent": 10.63238359972203
+        },
+        {
+          "plan": "wave",
+          "workload": "wave_dam",
+          "side": 512,
+          "warmup": 250,
+          "ticks": 300,
+          "bodies": 0,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              1.516,
+              1.539,
+              1.506
+            ],
+            "median": 1.516,
+            "minimum": 1.506,
+            "maximum": 1.539
+          },
+          "candidate": {
+            "samples": [
+              1.244,
+              1.388,
+              1.391
+            ],
+            "median": 1.388,
+            "minimum": 1.244,
+            "maximum": 1.391
+          },
+          "candidate_over_baseline": 0.9155672823218997,
+          "reduction_percent": 8.443271767810035
+        },
+        {
+          "plan": "giga",
+          "workload": "island",
+          "side": 2048,
+          "warmup": 60,
+          "ticks": 120,
+          "bodies": 0,
+          "islands": 1,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              4.065,
+              4.017,
+              4.034
+            ],
+            "median": 4.034,
+            "minimum": 4.017,
+            "maximum": 4.065
+          },
+          "candidate": {
+            "samples": [
+              4.029,
+              4.045,
+              3.976
+            ],
+            "median": 4.029,
+            "minimum": 3.976,
+            "maximum": 4.045
+          },
+          "candidate_over_baseline": 0.9987605354486861,
+          "reduction_percent": 0.12394645513138514
+        },
+        {
+          "plan": "giga",
+          "workload": "island",
+          "side": 2048,
+          "warmup": 60,
+          "ticks": 120,
+          "bodies": 0,
+          "islands": 4,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              15.941,
+              15.946,
+              15.868
+            ],
+            "median": 15.941,
+            "minimum": 15.868,
+            "maximum": 15.946
+          },
+          "candidate": {
+            "samples": [
+              15.806,
+              15.853,
+              15.676
+            ],
+            "median": 15.806,
+            "minimum": 15.676,
+            "maximum": 15.853
+          },
+          "candidate_over_baseline": 0.9915312715638918,
+          "reduction_percent": 0.8468728436108242
+        },
+        {
+          "plan": "giga",
+          "workload": "island",
+          "side": 4096,
+          "warmup": 60,
+          "ticks": 120,
+          "bodies": 0,
+          "islands": 1,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              4.085,
+              4.11,
+              4.087
+            ],
+            "median": 4.087,
+            "minimum": 4.085,
+            "maximum": 4.11
+          },
+          "candidate": {
+            "samples": [
+              4.002,
+              3.983,
+              3.99
+            ],
+            "median": 3.99,
+            "minimum": 3.983,
+            "maximum": 4.002
+          },
+          "candidate_over_baseline": 0.976266209933937,
+          "reduction_percent": 2.373379006606302
+        },
+        {
+          "plan": "giga",
+          "workload": "island",
+          "side": 4096,
+          "warmup": 60,
+          "ticks": 120,
+          "bodies": 0,
+          "islands": 4,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              13.174,
+              13.297,
+              13.208
+            ],
+            "median": 13.208,
+            "minimum": 13.174,
+            "maximum": 13.297
+          },
+          "candidate": {
+            "samples": [
+              13.077,
+              12.932,
+              13.003
+            ],
+            "median": 13.003,
+            "minimum": 12.932,
+            "maximum": 13.077
+          },
+          "candidate_over_baseline": 0.9844791035735918,
+          "reduction_percent": 1.5520896426408193
+        },
+        {
+          "plan": "giga",
+          "workload": "island",
+          "side": 8192,
+          "warmup": 60,
+          "ticks": 120,
+          "bodies": 0,
+          "islands": 1,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              4.356,
+              4.432,
+              4.386
+            ],
+            "median": 4.386,
+            "minimum": 4.356,
+            "maximum": 4.432
+          },
+          "candidate": {
+            "samples": [
+              4.045,
+              4.021,
+              3.932
+            ],
+            "median": 4.021,
+            "minimum": 3.932,
+            "maximum": 4.045
+          },
+          "candidate_over_baseline": 0.9167806657546739,
+          "reduction_percent": 8.321933424532613
+        },
+        {
+          "plan": "giga",
+          "workload": "island",
+          "side": 8192,
+          "warmup": 60,
+          "ticks": 120,
+          "bodies": 0,
+          "islands": 4,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              12.295,
+              12.208,
+              12.287
+            ],
+            "median": 12.287,
+            "minimum": 12.208,
+            "maximum": 12.295
+          },
+          "candidate": {
+            "samples": [
+              11.836,
+              11.766,
+              11.918
+            ],
+            "median": 11.836,
+            "minimum": 11.766,
+            "maximum": 11.918
+          },
+          "candidate_over_baseline": 0.9632945389435988,
+          "reduction_percent": 3.6705461056401156
+        },
+        {
+          "plan": "density",
+          "workload": "island",
+          "side": 8192,
+          "warmup": 60,
+          "ticks": 120,
+          "bodies": 0,
+          "islands": 1,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              4.463,
+              4.414,
+              4.396
+            ],
+            "median": 4.414,
+            "minimum": 4.396,
+            "maximum": 4.463
+          },
+          "candidate": {
+            "samples": [
+              3.964,
+              3.956,
+              3.992
+            ],
+            "median": 3.964,
+            "minimum": 3.956,
+            "maximum": 3.992
+          },
+          "candidate_over_baseline": 0.8980516538287269,
+          "reduction_percent": 10.194834617127313
+        },
+        {
+          "plan": "density",
+          "workload": "island",
+          "side": 8192,
+          "warmup": 60,
+          "ticks": 120,
+          "bodies": 0,
+          "islands": 4,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              12.226,
+              12.174,
+              12.371
+            ],
+            "median": 12.226,
+            "minimum": 12.174,
+            "maximum": 12.371
+          },
+          "candidate": {
+            "samples": [
+              11.827,
+              11.769,
+              11.687
+            ],
+            "median": 11.769,
+            "minimum": 11.687,
+            "maximum": 11.827
+          },
+          "candidate_over_baseline": 0.962620644528055,
+          "reduction_percent": 3.737935547194504
+        },
+        {
+          "plan": "density",
+          "workload": "island",
+          "side": 8192,
+          "warmup": 60,
+          "ticks": 120,
+          "bodies": 0,
+          "islands": 16,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              52.131,
+              52.265,
+              51.97
+            ],
+            "median": 52.131,
+            "minimum": 51.97,
+            "maximum": 52.265
+          },
+          "candidate": {
+            "samples": [
+              51.519,
+              51.439,
+              51.36
+            ],
+            "median": 51.439,
+            "minimum": 51.36,
+            "maximum": 51.519
+          },
+          "candidate_over_baseline": 0.9867257485948859,
+          "reduction_percent": 1.3274251405114068
+        },
+        {
+          "plan": "reactive",
+          "workload": "react_acid",
+          "side": 1024,
+          "warmup": 60,
+          "ticks": 150,
+          "bodies": 0,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              4.575,
+              4.553,
+              4.587
+            ],
+            "median": 4.575,
+            "minimum": 4.553,
+            "maximum": 4.587
+          },
+          "candidate": {
+            "samples": [
+              4.541,
+              4.553,
+              4.538
+            ],
+            "median": 4.541,
+            "minimum": 4.538,
+            "maximum": 4.553
+          },
+          "candidate_over_baseline": 0.992568306010929,
+          "reduction_percent": 0.7431693989070953
+        },
+        {
+          "plan": "reactive",
+          "workload": "react_lava_water",
+          "side": 1024,
+          "warmup": 60,
+          "ticks": 150,
+          "bodies": 0,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              3.783,
+              3.759,
+              3.741
+            ],
+            "median": 3.759,
+            "minimum": 3.741,
+            "maximum": 3.783
+          },
+          "candidate": {
+            "samples": [
+              3.703,
+              3.756,
+              3.718
+            ],
+            "median": 3.718,
+            "minimum": 3.703,
+            "maximum": 3.756
+          },
+          "candidate_over_baseline": 0.9890928438414472,
+          "reduction_percent": 1.0907156158552755
+        },
+        {
+          "plan": "reactive",
+          "workload": "react_combustion",
+          "side": 1024,
+          "warmup": 60,
+          "ticks": 150,
+          "bodies": 0,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              18.742,
+              18.809,
+              18.902
+            ],
+            "median": 18.809,
+            "minimum": 18.742,
+            "maximum": 18.902
+          },
+          "candidate": {
+            "samples": [
+              18.655,
+              18.584,
+              18.601
+            ],
+            "median": 18.601,
+            "minimum": 18.584,
+            "maximum": 18.655
+          },
+          "candidate_over_baseline": 0.9889414641926736,
+          "reduction_percent": 1.1058535807326408
+        },
+        {
+          "plan": "reactive",
+          "workload": "react_layered",
+          "side": 1024,
+          "warmup": 60,
+          "ticks": 150,
+          "bodies": 0,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              7.866,
+              7.877,
+              7.879
+            ],
+            "median": 7.877,
+            "minimum": 7.866,
+            "maximum": 7.879
+          },
+          "candidate": {
+            "samples": [
+              7.822,
+              7.799,
+              7.797
+            ],
+            "median": 7.799,
+            "minimum": 7.797,
+            "maximum": 7.822
+          },
+          "candidate_over_baseline": 0.9900977529516314,
+          "reduction_percent": 0.9902247048368618
+        },
+        {
+          "plan": "reactive",
+          "workload": "react_compound",
+          "side": 1024,
+          "warmup": 60,
+          "ticks": 150,
+          "bodies": 0,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              12.311,
+              12.317,
+              12.386
+            ],
+            "median": 12.317,
+            "minimum": 12.311,
+            "maximum": 12.386
+          },
+          "candidate": {
+            "samples": [
+              12.256,
+              12.287,
+              12.308
+            ],
+            "median": 12.287,
+            "minimum": 12.256,
+            "maximum": 12.308
+          },
+          "candidate_over_baseline": 0.997564341966388,
+          "reduction_percent": 0.24356580336120093
+        },
+        {
+          "plan": "reactive",
+          "workload": "react_blast",
+          "side": 1024,
+          "warmup": 60,
+          "ticks": 150,
+          "bodies": 0,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              8.104,
+              8.034,
+              8.137
+            ],
+            "median": 8.104,
+            "minimum": 8.034,
+            "maximum": 8.137
+          },
+          "candidate": {
+            "samples": [
+              8.042,
+              7.963,
+              8.063
+            ],
+            "median": 8.042,
+            "minimum": 7.963,
+            "maximum": 8.063
+          },
+          "candidate_over_baseline": 0.992349457058243,
+          "reduction_percent": 0.7650542941757044
+        }
+      ]
+    },
+    "windows": {
+      "job_id": 142212719006,
+      "job_conclusion": "success",
+      "artifact": {
+        "id": 15427783378,
+        "zip_sha256": "30a86fbdc6c157f61cbe85a1636acb83ed59c3fe58cd864a556b2d1503ae6a4c",
+        "url": "https://github.com/techrote/cybersand/actions/runs/46521557200/artifacts/15427783378"
+      },
+      "lifecycle_trial_count": 72,
+      "engine_trial_count": 48,
+      "lifecycle": [
+        {
+          "side": 4096,
+          "temperature": false,
+          "active_island": false,
+          "metric": "destroy_ms",
+          "baseline": {
+            "samples": [
+              15.2972,
+              15.4348,
+              15.5184
+            ],
+            "median": 15.4348,
+            "minimum": 15.2972,
+            "maximum": 15.5184
+          },
+          "candidate": {
+            "samples": [
+              15.1861,
+              14.276,
+              14.7079
+            ],
+            "median": 14.7079,
+            "minimum": 14.276,
+            "maximum": 15.1861
+          },
+          "candidate_over_baseline": 0.9529051234871849,
+          "reduction_percent": 4.709487651281508
+        },
+        {
+          "side": 4096,
+          "temperature": false,
+          "active_island": true,
+          "metric": "destroy_ms",
+          "baseline": {
+            "samples": [
+              15.3392,
+              15.924,
+              15.3119
+            ],
+            "median": 15.3392,
+            "minimum": 15.3119,
+            "maximum": 15.924
+          },
+          "candidate": {
+            "samples": [
+              14.9191,
+              15.1978,
+              15.0456
+            ],
+            "median": 15.0456,
+            "minimum": 14.9191,
+            "maximum": 15.1978
+          },
+          "candidate_over_baseline": 0.9808594972358402,
+          "reduction_percent": 1.9140502764159795
+        },
+        {
+          "side": 4096,
+          "temperature": true,
+          "active_island": false,
+          "metric": "destroy_ms",
+          "baseline": {
+            "samples": [
+              21.1605,
+              21.4699,
+              21.1473
+            ],
+            "median": 21.1605,
+            "minimum": 21.1473,
+            "maximum": 21.4699
+          },
+          "candidate": {
+            "samples": [
+              18.847,
+              18.7698,
+              18.5209
+            ],
+            "median": 18.7698,
+            "minimum": 18.5209,
+            "maximum": 18.847
+          },
+          "candidate_over_baseline": 0.887020628056993,
+          "reduction_percent": 11.297937194300701
+        },
+        {
+          "side": 4096,
+          "temperature": true,
+          "active_island": true,
+          "metric": "destroy_ms",
+          "baseline": {
+            "samples": [
+              21.0274,
+              22.0635,
+              21.0416
+            ],
+            "median": 21.0416,
+            "minimum": 21.0274,
+            "maximum": 22.0635
+          },
+          "candidate": {
+            "samples": [
+              18.5233,
+              19.1534,
+              19.3575
+            ],
+            "median": 19.1534,
+            "minimum": 18.5233,
+            "maximum": 19.3575
+          },
+          "candidate_over_baseline": 0.9102634780625048,
+          "reduction_percent": 8.973652193749516
+        },
+        {
+          "side": 8192,
+          "temperature": false,
+          "active_island": false,
+          "metric": "destroy_ms",
+          "baseline": {
+            "samples": [
+              58.9544,
+              60.3551,
+              60.1171
+            ],
+            "median": 60.1171,
+            "minimum": 58.9544,
+            "maximum": 60.3551
+          },
+          "candidate": {
+            "samples": [
+              45.3992,
+              44.9908,
+              46.0743
+            ],
+            "median": 45.3992,
+            "minimum": 44.9908,
+            "maximum": 46.0743
+          },
+          "candidate_over_baseline": 0.7551794747251613,
+          "reduction_percent": 24.482052527483866
+        },
+        {
+          "side": 8192,
+          "temperature": false,
+          "active_island": true,
+          "metric": "destroy_ms",
+          "baseline": {
+            "samples": [
+              60.415,
+              60.6503,
+              60.947
+            ],
+            "median": 60.6503,
+            "minimum": 60.415,
+            "maximum": 60.947
+          },
+          "candidate": {
+            "samples": [
+              46.1049,
+              45.5403,
+              46.2163
+            ],
+            "median": 46.1049,
+            "minimum": 45.5403,
+            "maximum": 46.2163
+          },
+          "candidate_over_baseline": 0.7601759595583204,
+          "reduction_percent": 23.98240404416796
+        },
+        {
+          "side": 8192,
+          "temperature": true,
+          "active_island": false,
+          "metric": "destroy_ms",
+          "baseline": {
+            "samples": [
+              102.4784,
+              103.2721,
+              103.2941
+            ],
+            "median": 103.2721,
+            "minimum": 102.4784,
+            "maximum": 103.2941
+          },
+          "candidate": {
+            "samples": [
+              63.6299,
+              62.0754,
+              62.9984
+            ],
+            "median": 62.9984,
+            "minimum": 62.0754,
+            "maximum": 63.6299
+          },
+          "candidate_over_baseline": 0.6100234235577663,
+          "reduction_percent": 38.99765764422337
+        },
+        {
+          "side": 8192,
+          "temperature": true,
+          "active_island": true,
+          "metric": "destroy_ms",
+          "baseline": {
+            "samples": [
+              101.886,
+              116.8401,
+              104.8133
+            ],
+            "median": 104.8133,
+            "minimum": 101.886,
+            "maximum": 116.8401
+          },
+          "candidate": {
+            "samples": [
+              62.3171,
+              62.5428,
+              63.2458
+            ],
+            "median": 62.5428,
+            "minimum": 62.3171,
+            "maximum": 63.2458
+          },
+          "candidate_over_baseline": 0.5967067156553605,
+          "reduction_percent": 40.32932843446395
+        },
+        {
+          "side": 16384,
+          "temperature": false,
+          "active_island": false,
+          "metric": "destroy_ms",
+          "baseline": {
+            "samples": [
+              392.0192,
+              394.6569,
+              400.7263
+            ],
+            "median": 394.6569,
+            "minimum": 392.0192,
+            "maximum": 400.7263
+          },
+          "candidate": {
+            "samples": [
+              198.7294,
+              209.2742,
+              199.7189
+            ],
+            "median": 199.7189,
+            "minimum": 198.7294,
+            "maximum": 209.2742
+          },
+          "candidate_over_baseline": 0.5060570333370581,
+          "reduction_percent": 49.39429666629419
+        },
+        {
+          "side": 16384,
+          "temperature": false,
+          "active_island": true,
+          "metric": "destroy_ms",
+          "baseline": {
+            "samples": [
+              396.1141,
+              412.6195,
+              398.9289
+            ],
+            "median": 398.9289,
+            "minimum": 396.1141,
+            "maximum": 412.6195
+          },
+          "candidate": {
+            "samples": [
+              208.2303,
+              208.3279,
+              205.2313
+            ],
+            "median": 208.2303,
+            "minimum": 205.2313,
+            "maximum": 208.3279
+          },
+          "candidate_over_baseline": 0.5219734644444161,
+          "reduction_percent": 47.80265355555839
+        },
+        {
+          "side": 16384,
+          "temperature": true,
+          "active_island": false,
+          "metric": "destroy_ms",
+          "baseline": {
+            "samples": [
+              1359.3339,
+              1413.5176,
+              1394.4789
+            ],
+            "median": 1394.4789,
+            "minimum": 1359.3339,
+            "maximum": 1413.5176
+          },
+          "candidate": {
+            "samples": [
+              413.2652,
+              391.7215,
+              339.6779
+            ],
+            "median": 391.7215,
+            "minimum": 339.6779,
+            "maximum": 413.2652
+          },
+          "candidate_over_baseline": 0.2809088757097723,
+          "reduction_percent": 71.90911242902277
+        },
+        {
+          "side": 16384,
+          "temperature": true,
+          "active_island": true,
+          "metric": "destroy_ms",
+          "baseline": {
+            "samples": [
+              1390.5538,
+              1379.7958,
+              1405.0471
+            ],
+            "median": 1390.5538,
+            "minimum": 1379.7958,
+            "maximum": 1405.0471
+          },
+          "candidate": {
+            "samples": [
+              354.8573,
+              389.1231,
+              419.1445
+            ],
+            "median": 389.1231,
+            "minimum": 354.8573,
+            "maximum": 419.1445
+          },
+          "candidate_over_baseline": 0.2798331858860837,
+          "reduction_percent": 72.01668141139163
+        }
+      ],
+      "performance": [
+        {
+          "plan": "actors",
+          "workload": "game_mixed",
+          "side": 2048,
+          "warmup": 0,
+          "ticks": 120,
+          "bodies": 0,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              34.814,
+              33.873,
+              34.099
+            ],
+            "median": 34.099,
+            "minimum": 33.873,
+            "maximum": 34.814
+          },
+          "candidate": {
+            "samples": [
+              16.482,
+              16.616,
+              16.527
+            ],
+            "median": 16.527,
+            "minimum": 16.482,
+            "maximum": 16.616
+          },
+          "candidate_over_baseline": 0.4846769699991203,
+          "reduction_percent": 51.53230300008798
+        },
+        {
+          "plan": "actors",
+          "workload": "game_mixed",
+          "side": 2048,
+          "warmup": 0,
+          "ticks": 120,
+          "bodies": 1,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              54.783,
+              54.768,
+              54.547
+            ],
+            "median": 54.768,
+            "minimum": 54.547,
+            "maximum": 54.783
+          },
+          "candidate": {
+            "samples": [
+              17.516,
+              17.888,
+              17.973
+            ],
+            "median": 17.888,
+            "minimum": 17.516,
+            "maximum": 17.973
+          },
+          "candidate_over_baseline": 0.3266140812153082,
+          "reduction_percent": 67.33859187846917
+        },
+        {
+          "plan": "actors",
+          "workload": "game_mixed",
+          "side": 2048,
+          "warmup": 0,
+          "ticks": 120,
+          "bodies": 5,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              80.759,
+              81.003,
+              81.486
+            ],
+            "median": 81.003,
+            "minimum": 80.759,
+            "maximum": 81.486
+          },
+          "candidate": {
+            "samples": [
+              18.717,
+              19.338,
+              18.856
+            ],
+            "median": 18.856,
+            "minimum": 18.717,
+            "maximum": 19.338
+          },
+          "candidate_over_baseline": 0.232781501919682,
+          "reduction_percent": 76.7218498080318
+        },
+        {
+          "plan": "actors",
+          "workload": "game_mixed",
+          "side": 2048,
+          "warmup": 0,
+          "ticks": 120,
+          "bodies": 10,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              81.149,
+              80.385,
+              80.762
+            ],
+            "median": 80.762,
+            "minimum": 80.385,
+            "maximum": 81.149
+          },
+          "candidate": {
+            "samples": [
+              20.154,
+              19.927,
+              20.321
+            ],
+            "median": 20.154,
+            "minimum": 19.927,
+            "maximum": 20.321
+          },
+          "candidate_over_baseline": 0.2495480547782373,
+          "reduction_percent": 75.04519452217627
+        },
+        {
+          "plan": "actors",
+          "workload": "game_mixed",
+          "side": 2048,
+          "warmup": 250,
+          "ticks": 120,
+          "bodies": 0,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              13.35,
+              13.949,
+              13.623
+            ],
+            "median": 13.623,
+            "minimum": 13.35,
+            "maximum": 13.949
+          },
+          "candidate": {
+            "samples": [
+              12.91,
+              12.862,
+              12.593
+            ],
+            "median": 12.862,
+            "minimum": 12.593,
+            "maximum": 12.91
+          },
+          "candidate_over_baseline": 0.944138589150701,
+          "reduction_percent": 5.5861410849298965
+        },
+        {
+          "plan": "actors",
+          "workload": "game_mixed",
+          "side": 2048,
+          "warmup": 250,
+          "ticks": 120,
+          "bodies": 1,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              15.776,
+              15.669,
+              15.67
+            ],
+            "median": 15.67,
+            "minimum": 15.669,
+            "maximum": 15.776
+          },
+          "candidate": {
+            "samples": [
+              13.024,
+              12.887,
+              13.044
+            ],
+            "median": 13.024,
+            "minimum": 12.887,
+            "maximum": 13.044
+          },
+          "candidate_over_baseline": 0.8311423101467772,
+          "reduction_percent": 16.88576898532228
+        },
+        {
+          "plan": "actors",
+          "workload": "game_mixed",
+          "side": 2048,
+          "warmup": 250,
+          "ticks": 120,
+          "bodies": 5,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              15.85,
+              15.735,
+              15.66
+            ],
+            "median": 15.735,
+            "minimum": 15.66,
+            "maximum": 15.85
+          },
+          "candidate": {
+            "samples": [
+              12.791,
+              12.979,
+              12.975
+            ],
+            "median": 12.975,
+            "minimum": 12.791,
+            "maximum": 12.979
+          },
+          "candidate_over_baseline": 0.8245948522402288,
+          "reduction_percent": 17.540514775977122
+        },
+        {
+          "plan": "actors",
+          "workload": "game_mixed",
+          "side": 2048,
+          "warmup": 250,
+          "ticks": 120,
+          "bodies": 10,
+          "islands": null,
+          "metric": "tick_p50_ms",
+          "semantic_completion": "not checked by initial harness",
+          "baseline": {
+            "samples": [
+              15.69,
+              15.767,
+              15.89
+            ],
+            "median": 15.767,
+            "minimum": 15.69,
+            "maximum": 15.89
+          },
+          "candidate": {
+            "samples": [
+              13.014,
+              12.858,
+              12.897
+            ],
+            "median": 12.897,
+            "minimum": 12.858,
+            "maximum": 13.014
+          },
+          "candidate_over_baseline": 0.817974250015856,
+          "reduction_percent": 18.2025749984144
+        }
+      ]
+    }
+  }
+}

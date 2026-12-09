@@ -1,0 +1,64 @@
+{
+  "schema": "cybersand.material-closure.evidence-transport.v1",
+  "implementation_source": "58186571629d0eba0cd9616b14b04b60921c77a5",
+  "evidence_branch": "evidence/material-renaissance-admission-closure-003",
+  "hosted_head": "c0dab2410650b66bd8fcb9eebfee17925019eb7a",
+  "mappings": [
+    {
+      "local": "390927d020b83001df44817e487103944b7a0c25",
+      "hosted": "97d186f241dc3521e7a943fdde0de3b3dc6a78a1",
+      "tree": "3fc0f95e8a637801debf5502de3ed2ebd3c4ae04",
+      "local_parents": [
+        "a6679b10c03a4d7e3865a2c1d7fbf6dd05dd874e",
+        "8e11810ecd26b7e24b7a0e3c9926a73a98d7fb2f"
+      ],
+      "hosted_parents": [
+        "6604ec6646b670d6929ab5d68946bd0e3a51c7eb",
+        "8e11810ecd26b7e24b7a0e3c9926a73a98d7fb2f"
+      ],
+      "local_raw_commit": "tree 3fc0f95e8a637801debf5502de3ed2ebd3c4ae04\nparent a6679b10c03a4d7e3865a2c1d7fbf6dd05dd874e\nparent 8e11810ecd26b7e24b7a0e3c9926a73a98d7fb2f\nauthor Codex <codex@openai.com> 1796297439 +0000\ncommitter Codex <codex@openai.com> 1796297439 +0000\n\nmerge: retain precise AMD tail corrective-engineering handover\n"
+    },
+    {
+      "local": "6d35a335da4bb9469513c5989cccd794d225ebbc",
+      "hosted": "15c7058f324e9e9e5645cff5400ba711e3ea629d",
+      "tree": "b2733f95df31e392c6a94d32faefa5798e351071",
+      "local_parents": [
+        "390927d020b83001df44817e487103944b7a0c25",
+        "a9230434a23feecdb017edaef04a477569312771"
+      ],
+      "hosted_parents": [
+        "97d186f241dc3521e7a943fdde0de3b3dc6a78a1",
+        "a9230434a23feecdb017edaef04a477569312771"
+      ],
+      "local_raw_commit": "tree b2733f95df31e392c6a94d32faefa5798e351071\nparent 390927d020b83001df44817e487103944b7a0c25\nparent a9230434a23feecdb017edaef04a477569312771\nauthor Codex <codex@openai.com> 1796298788 +0000\ncommitter Codex <codex@openai.com> 1796298788 +0000\n\nmerge: retain independent compact asset and science-scope audit\n"
+    },
+    {
+      "local": "065f6df61f33de482f54775e161d30b6c50974b7",
+      "hosted": "74100106095f4c1114a918de4cb60286023ada7c",
+      "tree": "f3cc7980f2c63a30c0d35576f3987dd14c038c29",
+      "local_parents": [
+        "6d35a335da4bb9469513c5989cccd794d225ebbc",
+        "0d5b960894dbf86c61747e832acb9e9934874dbf"
+      ],
+      "hosted_parents": [
+        "15c7058f324e9e9e5645cff5400ba711e3ea629d",
+        "0d5b960894dbf86c61747e832acb9e9934874dbf"
+      ],
+      "local_raw_commit": "tree f3cc7980f2c63a30c0d35576f3987dd14c038c29\nparent 6d35a335da4bb9469513c5989cccd794d225ebbc\nparent 0d5b960894dbf86c61747e832acb9e9934874dbf\nauthor Codex <codex@openai.com> 1796298788 +0000\ncommitter Codex <codex@openai.com> 1796298788 +0000\n\nmerge: preserve practical delivery limitations and final-source peer reviews\n"
+    },
+    {
+      "local": "d76c386fb897605dd1b8be6962e65d277d5eaed5",
+      "hosted": "c0dab2410650b66bd8fcb9eebfee17925019eb7a",
+      "tree": "89b23477a5d15c983254092e97c9fd6148b703e8",
+      "local_parents": [
+        "065f6df61f33de482f54775e161d30b6c50974b7"
+      ],
+      "hosted_parents": [
+        "74100106095f4c1114a918de4cb60286023ada7c"
+      ],
+      "local_raw_commit": "tree 89b23477a5d15c983254092e97c9fd6148b703e8\nparent 065f6df61f33de482f54775e161d30b6c50974b7\nauthor Codex <codex@openai.com> 1796299145 +0000\ncommitter Codex <codex@openai.com> 1796299145 +0000\n\nevidence(materials): bind original blockers to reviewed source and execution identities\n"
+    }
+  ],
+  "tree_identity_scope": "Each public evidence commit has the complete tree of its mapped local commit. All execution inputs remain bound to the independently frozen principal; this evidence branch is not a runtime publication."
+}
+

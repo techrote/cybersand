@@ -793,6 +793,28 @@ Sources: [main.gd](../../godot/scripts/main.gd),
 | `MAX_PENDING_RENDER_PATCHES` | 256 before full-refresh recovery |
 | Pending render-byte recovery threshold | Greater than 2,097,152 bytes |
 | `RENDER_PATCH_METADATA_STRIDE` | 6 integers |
+| `CYBERSAND_PALETTE_FULL_HISTORY` | Experimental Main rendering contract: only exact `1` selects `CANONICAL_FULL_HISTORY`; default/off is `SELECTED_SHADER`, preserving P5's bounded previous colour on ANGLE and existing full previous finish on native OpenGL |
+| `CYBERSAND_PALETTE_MATERIAL_DOMAIN` | Experimental/HOLD candidate: unset/empty selects measured masks31 or7 from both complete histories. Mask31 excludes all five optional finish families; mask7 excludes building/exotic/living while retaining laboratory/megaflora. Exact `0` retains the complete original program; exact `1` enables all31 proved masks for investigation; other nonempty values refuse. Ordinary ANGLE two-slot full-image publication only. Unknown resources, callbacks, source edits, other masks, unsupported contracts and proof-capacity refusal preserve ordinary rendering. |
+| `CYBERSAND_PALETTE_STATIC_REGION_CACHE` | Experimental/HOLD, off by default. Exact `1` requests one bounded static Empty/Wall region only when the ordinary complete-grid cache is ineligible. Main may shorten its height using complete byte equality of both private histories and at most ten bounded prefix predicates per changed revision. The entire eight-cell halo, live uniforms, custom-resource ownership and returned-target state must remain proved; every refused region uses the original direct shader. Existing 1,048,576 storage-texel and 32,768 rectangle caps are unchanged. |
+| `CYBERSAND_PALETTE_STATIC_REGION_TRACE` | Diagnostic only, off by default. Exact `1` emits at most128 source/process/Main-bound observations per lifetime at ten-second intervals and one retirement summary, including actual guarded returned reuse, drops and elapsed observer cost. It does not enable the cache or establish admission/performance by itself. |
+| Material-domain proof capacities | Two texture records, 4,194,304 pixels / 8,388,608 bytes per plane; four source identities × at most 31 variants. These limits do not change World capacity, image format or the 32,768-rectangle production cap. |
+
+The [rendering contract](../systems/material-appearance-and-rendering.md#definitive-admission-003-full-history-candidate)
+separates this experimental picture from ordinary cache reuse. `CYBERSAND_PALETTE_CACHE=0`
+disables reuse; it does not select a different rendering contract. In the explicit
+full-history experiment, side passes may still be required with reuse off.
+On ANGLE, exact opt-in also selects the separately compiled
+`CYBER_FULL_HISTORY_TRANSPORT` shader variant. The default program excludes
+that side-transport ABI; the opt-in changes no engine, renderer or driver setting.
+
+The [material-domain experiment](../systems/material-appearance-and-rendering.md#exact-material-domain-construction-experiment)
+has an independent construction policy and refuses the explicit full-history contract. Its domain
+includes both complete material planes and every byte ID. It prunes no live
+appearance-program arm, changes no cadence and supplies no cold-cache claim.
+Default policy restores the complete shader before drawing any complete-domain
+mask other than31 or7. The internal `startup` comparison policy remains31-only.
+The original Main60,
+launcher90 and Mature1200 gates still apply to the actual selected source.
 
 The 750 µs check excludes extraction and packet validation/copy/queueing; a single
 chunk can exceed it. Pending limits trigger recovery after accumulation and are

@@ -85,7 +85,16 @@ func run() -> void:
 			if FileAccess.file_exists(path):
 				var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 				check(Setup.validate(saved).is_empty(), "committed example is normal valid authored data")
-				check(saved == JSON.parse_string(JSON.stringify(scene, "", true, true)), "committed example exactly matches constructor: " + str(entry.id))
+				# A saved Setup-v2 file owns its explicit liquid policy. Material
+				# Renaissance extends the native default; it must not rewrite an
+				# older authored policy or make all other authoring drift invisible.
+				var authored := Examples.make(str(entry.id),PackedInt32Array(saved.liquid_policy))
+				check(saved == JSON.parse_string(JSON.stringify(authored, "", true, true)),
+					"committed example exactly matches constructor with authored policy: " + str(entry.id))
+				var current_without_policy: Dictionary = scene.duplicate(true)
+				current_without_policy.liquid_policy = saved.liquid_policy.duplicate()
+				check(saved == JSON.parse_string(JSON.stringify(current_without_policy,"",true,true)),
+					"current constructor preserves every non-policy authored field: " + str(entry.id))
 	var mixed := Setup.mixed_actor_workshop(policy)
 	check(Setup.validate(mixed).is_empty(), "existing four-source Mixed Actor Workshop stays valid")
 	for actor: Dictionary in mixed.actors:

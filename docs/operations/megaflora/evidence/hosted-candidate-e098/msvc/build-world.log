@@ -1,0 +1,15 @@
+world.cpp
+native/src/world.cpp(107): warning C4333: '>>': right shift by too large amount, data loss
+native/src/world.cpp(107): note: the template instantiation context (the oldest one first) is
+D:\a\cybersand\cybersand\native\src\world_wave.inc(224): note: see reference to function template instantiation 'void cybersand::`anonymous-namespace'::hash_integer<uint8_t>(uint64_t &,Integer) noexcept' being compiled
+        with
+        [
+            Integer=uint8_t
+        ]
+D:\a\cybersand\cybersand\native\src\world_pressure.inc(2448): warning C4333: '>>': right shift by too large amount, data loss
+D:\a\cybersand\cybersand\native\src\world_pressure.inc(2448): note: the template instantiation context (the oldest one first) is
+D:\a\cybersand\cybersand\native\src\world_pressure.inc(2505): note: see reference to function template instantiation 'void cybersand::`anonymous-namespace'::StateWriter::put<uint8_t>(Integer)' being compiled
+        with
+        [
+            Integer=uint8_t
+        ]

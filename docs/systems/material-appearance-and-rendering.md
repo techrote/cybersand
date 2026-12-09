@@ -4,7 +4,7 @@ document-kind: contract
 canonical-for: [material-visual-projection, palette-program-appearance, render-upload-cost]
 status: Current
 scope: Native RG8 presentation, palette/program LUTs, shader flair, temporal smoothing, glow, and current GPU upload limitation
-last-reviewed: 2026-10-19
+last-reviewed: 2026-12-09
 related-documents: [material-visual-pattern-library.md, ../reference/material-effects-register.md, themed-construction-materials.md, materials-and-rule-kernels.md, ../architecture/rendering-and-gameplay-bridges.md, ../architecture/item-authored-material-programs.md]
 ---
 
@@ -21,6 +21,242 @@ This page owns appearance and cost semantics at the
 The [render bridge](../architecture/rendering-and-gameplay-bridges.md) owns payload
 lifetimes; the [evidence ledger](../reference/validation-evidence.md) distinguishes
 headless checks, browser observations, and absent representative GPU profiling.
+
+## Cumulative foundation presentation candidate
+
+**Experimental / Draft / HOLD:** [performance closure002](../audits/cumulative-foundation-performance-closure-002/README.md) retains full presentation while reusing repeated world-cell colours. Water coverage keeps four half-cell samples and the original final physical-pixel mapping. The cache and final raster share one compiled shader; paired opaque HDR texels retain raw RGB and alpha for the original final blend. Independent comparisons quantify intermediate half-float rounding. An immutable presentation-byte classifier bounds only particle sampling; vapour remains independent. Wide views, custom shaders, LDR destinations, capacity refusal and Web retain direct rendering. `CYBERSAND_PALETTE_CACHE=0` is the direct comparison control. Original cumulative, fresh-runtime, portable and physical-owner gates remain separate.
+
+The P4 candidate uses explicit level-zero sampling for the palette's named,
+non-mipmapped textures. This preserves their filtering while removing implicit
+gradient requirements from guarded particle and growth loops. The built-in
+CanvasItem texture keeps its original sampling. The
+[compiler mechanism and exact visual controls](../audits/cumulative-foundation-performance-closure-002/explicit-level-zero-sampling.md)
+record the pinned ANGLE source and its retry caveat; Windows performance remains
+an execution gate rather than a consequence inferred from the shader text.
+
+The historical [ADMISSION-003 compile-graph checkpoint](../audits/cumulative-foundation-performance-closure-002/angle-compile-graph-admission-003.md)
+introduced shared building-cell/swirl calls and a vertex-literal three-octave
+loop. The [7 December exact-noise correction](../audits/cumulative-foundation-definitive-admission-003/2026-12-07-palette-exact-noise.md)
+withdraws swirl sharing and the noise loop after strict HDR equality failures,
+retaining shared building cells and the original three explicit noise samples.
+Native OpenGL retains its effective program. The corrected isolated palette
+passes the original four-row smoke and complete 24-row byte-equality populations on
+physical ANGLE; startup improvement is unestablished for this correction.
+Original numerical, portable90s/60s, mature1200s and exact-source gates remain
+independently required. Experimental / Draft / HOLD continues.
+
+The palette cache is initialized after both production vapour-history targets.
+Godot's sibling viewport order then lets the cache sample the history generated
+for the current draw. The
+[dynamic first-frame proof](../audits/cumulative-foundation-performance-closure-002/viewport-history-order.md)
+retains the former stale ordering as an adverse control.
+
+Disabled cache drawables detach their material-plane textures only after their
+sampling flags and viewport updates are disabled. This removes the inactive
+TextureRect's synchronous texture observer from a recycled publication slot;
+the immutable-domain certificate still rejects every unknown live observer.
+Ordinary and full-history reactivation bind the exact current/previous planes
+before enabling target updates. A returned regional target remains attached
+while frozen for reuse: `UPDATE_DISABLED` alone is not retirement authority.
+
+### Exact eight-ID finish dispatch candidate
+
+**Experimental / Draft / HOLD:** the Completion004 candidate wraps the two large
+building-finish and material-flair switches with exact integer division-by-eight
+selection on the existing ANGLE path. Original case bodies, shared labels,
+original final default, floating-point expressions, effects, both histories and
+live controls remain unchanged. Native OpenGL retains its original program.
+The bounded source transformer reconstructs the complete P shader by removing
+only its added wrappers; the copied no-op defaults introduce no physical or
+rendering approximation. Default material-domain masks remain31 and7, explicit
+OFF still selects the complete shader, and regional caching remains default-OFF.
+
+The [exact source-admission record](../audits/cumulative-foundation-definitive-admission-003/2026-12-09-completion004-eight-id-source-admission.md)
+binds the real implementation ancestor, palette-only order11 transition and
+separate observed sources. The isolated ea6 compiler comparison improved its
+balanced mean by11.2309964%, while its complete-shader original Main cases still
+failed. Selected numerical/body/regional passes are distinct from final-source
+Mature, complete Linux/Windows application, portable and physical acceptance.
+Authentic native/Rapier builds remain unchanged; changed application provenance
+requires the original successful prerequisites and independent publication review.
+
+### Literal native GL blend endpoint restoration
+
+The [Completion005 endpoint source admission](../audits/cumulative-foundation-definitive-admission-003/2026-12-09-completion005-native-gl-endpoint-source-admission.md)
+restores the historical native GL floating-point mix at blend one. The original
+Q atlas retained identical PNGs while four raw bytes differed across three
+pixels. Two complete corrected sixteen-frame executions match the original raw
+framebuffers exactly; the Q adverse control still reproduces all four bytes.
+The change confines the endpoint shortcut to the existing ANGLE macro, whose
+complete preprocessed programs remain unchanged. Eight-ID dispatch, original
+inner predicates, authored effects, both histories and user defaults remain.
+
+Palette-only implementation `00f95fbca36142fdedd47ffdde1ee645edf73626` is registered
+as ordered transition12. Five existing source registries are resealed to those
+executed bytes. These actual atlas results do not qualify final-source Main60,
+Mature1200, Windows backend readback, strict numerical populations or physical
+owner acceptance. The original comparator and raw equality requirement remain.
+
+### Actual palette backend evidence inventory
+
+The current qualification reader seals the cumulative guard and material
+producers by their exact source hashes. It requires all 34 guard assertions
+(the original 27 plus seven retained additions), exactly one explicit 198-slot
+material completion marker, and its complete 576 by 408 pixel atlas. This
+corrects stale 27-assertion/132-slot reader expectations while preserving every
+original assertion. Foreign producers, duplicate or absent markers, incorrect
+counts and incomplete captures are rejected. The
+[Completion005 apparatus record](../audits/cumulative-foundation-definitive-admission-003/2026-12-09-completion-005-apparatus.md)
+separates independent readback of Q's retained evidence from resulting-source
+execution. The native full shader still requires byte-exact raw framebuffer
+identity against the original historical atlas; PNG tolerance is not a substitute.
+
+### Exact material-domain construction experiment
+
+The same immutable publication certificate can optionally prove a bounded
+static region for temporal reuse after the existing complete-grid cache refuses
+capacity or cost. This separate extension defaults off, admits only exact
+Empty/Wall current/previous bytes and an eight-cell halo, and retains direct
+rendering for every other pixel. Live shaders, LUTs, overlays, history, resize,
+custom resources and target ownership remain guarded. Its
+height may shrink or grow only after a complete proof of the actual leading
+rows in both immutable histories, keeping the right and lower halos intact.
+The fixed capture and target caps remain unchanged; at most ten bounded prefix
+predicates run once per changed publication revision. No scene-specific row
+boundary is assumed. Its
+[dependency and lifetime proof](../../tools/admission_003/completion_002/presentation/STATIC-REGION.md)
+and [owner controls](../reference/configuration-reference.md) retain the original
+caps, numerical oracle and all original qualification requirements.
+
+**Experimental / Draft / HOLD:** the default candidate permits only the
+observed startup and botanical programs (masks31 and7) on Main's ordinary ANGLE
+two-slot full-image publisher. Exact `CYBERSAND_PALETTE_MATERIAL_DOMAIN=0`
+retains the complete original program; exact `1` enables all31 proved masks
+for separately identified investigation. Other nonempty values refuse the
+optimization. A native value helper
+scans the exact immutable current and previous R8/RG8 payloads into two 256-ID
+bitmaps. The full planes cover every neighbour coordinate; Empty is included
+for the existing view boundary and Water projection. Only complete material
+families proved absent from both histories may have their unreachable finish
+bodies replaced. The canonical shader digest seals the dispatch proof. All
+other source expressions, arbitrary live appearance/LUT arms, precision stages,
+effects and current/previous selection remain unchanged.
+
+Mask31 excludes all five optional finish families; mask7 excludes building,
+exotic and living finishes while retaining laboratory and megaflora. Any other
+resulting mask restores the complete program under the default policy before
+the next draw. The explicit internal `startup` comparison policy stays
+mask31-only. Required compilation and returned-world
+readiness remain inside the original measurement. Shader provenance keeps the
+ordinary bounded-crossfade rendering contract and separately records actual
+program specialization, absent-family bits and complete variant hash.
+
+The owner revokes the variant before replacing bytes that can invalidate its
+admitted family mask and checks actual texture,
+sampler, extent, filter, shader and draw-callback identities before drawing.
+An immutable full upload may retain the same already observed program only
+when the union of both complete histories keeps the identical admitted mask.
+Unknown/deferred texture callbacks or a changed captured region restore the
+complete program before notification; reentrant, nested and foreign writes
+cannot inherit the transaction's proof. The post-upload and actual post-swap
+sampler pairs are independently revalidated. The
+[publication retention proof](../../tools/admission_003/completion_003/presentation/PUBLICATION-REUSE.md)
+records the callback contract and additive rendered R8/RG8 controls. This is
+not a change to default mask selection or static-region eligibility.
+Foreign resources and unsupported publication/rendering contracts retain their
+ordinary program. Custom shader edits are preserved. The certificate holds at
+most two texture records; the derived-program cache holds at most four source
+resources and 31 family variants each, with full-program fallback at capacity.
+The proof budget is 4,194,304 pixels / 8,388,608 bytes; it does not change World
+capacity or the 32,768-rectangle cap. Raw RenderingServer writes to privately
+owned RIDs remain outside the supported main-thread owner interface.
+
+The [implementation and executable controls](../../tools/admission_003/material_domain/README.md)
+record the exact family predicates, lifetime proof and conservative fallbacks.
+The [construction decision](../decisions/ADR-017-exact-material-domain-construction.md)
+records the narrow default, its reversal control and the retained failed Mature
+observation. The [program construction map](../../tools/admission_003/material_domain/PROGRAM-CONSTRUCTION.md)
+separates actual engine readiness from isolated compiler/device/shader calls.
+The [scanner audit](../audits/cumulative-foundation-definitive-admission-003/2026-12-08-material-domain-scanner.md)
+and source-bound execution packet distinguish component evidence from required
+Windows compiler, strict numerical, installed-world60, portable90, Mature1200
+and physical-owner qualification. Source reduction and correct pixels alone
+establish no speedup. The explicit full-history experiment below remains a
+separate rendering contract.
+
+### Definitive admission 003 full-history candidate
+
+**Experimental / Draft/HOLD:** the
+[admission candidate](../audits/cumulative-foundation-definitive-admission-003/README.md)
+has two explicit rendering contracts. The default `SELECTED_SHADER` contract
+preserves the selected shader's direct/cache picture: P5's bounded previous
+colour on ANGLE, and its existing full previous finish on native OpenGL. It does not
+substitute a complete previous-material finish merely because ANGLE and a
+nonendpoint blend are present. Original direct/cache and history-order probes
+retain this default contract.
+
+The shader excludes full-history side uniforms, half-float transport and
+side-resolution branches from ordinary compilation. One raw fragment preserves
+the unique final-colour and native-pixel coordinate seams used by Strata and
+the original scrolling control. Its preprocessed ordinary program retains P5;
+the preprocessed experimental program retains admission-003 transport.
+`CYBER_FULL_HISTORY_TRANSPORT` selects that separate
+ANGLE program only through the explicit selector/helper contract. Each contract
+shares its selected Shader resource across final and cache consumers; active
+experimental side consumers share that same experimental resource. Native
+OpenGL keeps the original source resource and complete previous-side finish.
+This changes the compile boundary without rewriting material or noise math.
+The [dated source and component record](../audits/cumulative-foundation-definitive-admission-003/2026-12-07-explicit-full-history-shader.md)
+separates these checks from pending startup and application qualification.
+The [single-fragment correction](../audits/cumulative-foundation-definitive-admission-003/2026-12-07-strata-source-seams.md)
+records the failed split-source consumers, unchanged source guards and bounded
+owner-platform regression results. Selector, source-retirement and helper
+contracts remain the same.
+
+`CANONICAL_FULL_HISTORY` is an experimental successor. Main selects it only when
+`CYBERSAND_PALETTE_FULL_HISTORY=1`; unset, `0` and other values leave it off.
+This contract uses separate current/previous material-finish passes for admitted
+HDR views while snapshots blend, then retires them at the settled endpoint.
+Hidden and startup-pending publications disable the passes in either contract.
+Within the explicit full-history contract, cache-off comparisons retain complete
+history through the physical side raster. The new canonical full-history probes
+select that contract in setup; their frozen oracle, complete scientific rows and
+pixel limits are unchanged. The [contract correction and design choice](../audits/2026-12-06-palette-rendering-contracts.md)
+records the conflicting C comparisons and validation scope. Component proof does
+not authorize integration of this experimental successor into ordinary P5 or
+declare it production ready.
+
+Each side retains two opaque RGBA16F texels per logical sample. RGB remains
+half-float, explicitly rounded to nearest-even before side-target storage;
+alpha's float32 bits occupy three exactly representable integer
+limbs in the existing second texel. This removes independent side-alpha
+quantization without adding targets or texels. The side capacity remains
+4,194,304 texels per target, at most 32 MiB each, with two targets. Existing
+custom/LDR/capacity refusal paths remain explicit. The original strict visual
+bounds and complete population remain mandatory; component qualification does
+not establish Main, portable or final-source admission.
+
+The same corrective candidate restores canonical per-sample emission
+arithmetic. The P5 per-sample zero-endpoint conditional is withdrawn: it
+reproduced a 23-pixel byte-equality failure on the physical NVIDIA ANGLE path.
+The whole-quad source/live-LUT zero-emission certificate remains, and all five
+named nearest-filtered emission reads use explicit level zero. The
+[dated emission comparison](../audits/cumulative-foundation-definitive-admission-003/2026-12-06-emission-equivalence.md)
+records unchanged smoke/full proofs and the additional lookup-cost tradeoff;
+Main and final-source qualification remain separate.
+
+## Material Renaissance candidate
+
+The [Draft/HOLD portfolio](material-renaissance.md) appends appearance for IDs
+132–160 without altering the first132 palette/program rows. Dedicated shader
+branches make persistent Fuel Gas visible at condition0, distinguish Resin
+and cured amber, show charge and signal/refractory phases, and give six flora
+and four critters recognisable color and silhouettes. Living orientation bit7
+is not treated as burn brightness; fungal stalk/cap and bloom accents use
+their actual compact-state encodings. Windows shader helpers retain a single
+exit for FXC compatibility. LUT and source checks are separate from actual
+graphical frame review and physical GPU qualification. No new cell appearance
+field, per-cell object, flair registry or simulation authority is introduced.
 
 ## Current visual projection
 
@@ -195,7 +431,8 @@ or replay.
   denser; Smoke's last lifetime thins from the wisps inward. A presentation-only
   **vapour afterimage** ([material_vapour_trail.gdshader](../../godot/shaders/material_vapour_trail.gdshader),
   `setup_vapour_trail_pipeline`/`update_vapour_trail` in [main.gd](../../godot/scripts/main.gd))
-  ping-pongs two half-float view-sized SubViewports once per rendered frame. Each
+  maintains two half-float view-sized SubViewports and ping-pongs at most once
+  per rendered frame. Each
   keeps the brighter of current Steam/Smoke coverage and the reprojected, risen,
   bilinearly diffused previous frame, decayed with 0.42 s / 0.65 s e-folding times;
   the palette draws the remainder over Empty cells. It reads the same immutable
@@ -210,6 +447,28 @@ or replay.
   nothing. `set_vapour_trail_enabled(false)` stops both viewport updates and sets
   palette strength to zero; re-enabling starts from current gas. This persistent
   quality hook remains separate from the user-facing glow control.
+
+  **Current source candidate / Draft / HOLD:** Main may omit an exactly zero
+  vapour pass only before history has ever become possible since the existing
+  reset. Its private [source certificate](../../godot/scripts/vapour_source_certificate.gd)
+  admits an owned R8/RG8 ImageTexture publication in ordinary Main/SharedWorkbench
+  with full mode selected, including its default, whose entire ID plane excludes
+  Smoke 4 and Steam 22. Legacy Main and auto-mode fallback remain ineligible.
+  The proof is independent of the optional
+  ambient-particle classifier and does not classify condition bytes as IDs.
+  It requires the known palette's actual strength to remain zero, canonical
+  trail shaders and actual current-texture bindings. Unknown, scripted, foreign,
+  headless, blit, ring and atomic-submission paths keep normal rendering.
+
+  Each admitted image is bounded to 4,194,304 pixels and 8,388,608 source bytes;
+  this is not an aggregate memory or scan/copy-traffic budget. Exceeding it
+  refuses the optimization without limiting the World. Full
+  classification never clears existing history. Partial patches only revoke
+  or preserve a prior absence proof, and a separately checked immutable full
+  upload is still required. Once gas or unknown history is possible, normal
+  seeding, decay and camera reprojection continue until the existing real reset.
+  The [dated source and validation record](../audits/cumulative-foundation-definitive-admission-003/vapour-zero-source.md)
+  keeps local component evidence, failed controls and final-source gates separate.
 
   The desktop owner's `render_world_generation` is retained with the exact
   render bytes. An accepted upload from a new World/reset generation clears the
@@ -257,9 +516,14 @@ No second mutable world image is introduced by shader neighbor sampling.
 Two RG8 textures alternate on accepted snapshots. The shader may evaluate
 previous and current material appearance during transitions. Only pixels whose
 displayed material changes and where either side is temporally smoothed are
-crossfaded. **Current since 2026-10-18:** each side's neighbour relief reads its
+crossfaded. In the canonical full shader, each side's neighbour relief reads its
 own snapshot (same four reads), so `snapshot_blend` 0 and 1 reproduce the
-previous and current snapshot alone for those pixels. The emission pass reads
+previous and current snapshot alone for those pixels. The inherited F4 ANGLE
+bounded variant uses only the previous side's base colour to avoid a second
+large material-finish expansion in that compiler. P4 preserves that variant's
+pixels exactly; it does not yet restore the omitted previous-side finishes.
+Full cross-backend transition equivalence therefore remains an open gate.
+The emission pass reads
 only the latest snapshot; halo changes are not crossfaded. **Current desktop
 default:** publication targets 60 Hz; `H` cycles the retained 30/45/60 Hz
 presentation modes. The desktop simulation remains independently fixed at 60 Hz;

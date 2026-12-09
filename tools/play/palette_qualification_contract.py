@@ -30,7 +30,34 @@ ORACLE_VERSION = 'palette-bounded-crossfade-v3'
 ORACLE_ASSERTIONS = 1274
 # Independently registered canonical 4x256 RGBAH bytes, unchanged by v3.
 PROGRAM_SHA256 = '6ab9c18f2f2993eda7c552b86a28d639a70fb03e0ffdfb2ae070da5c587bb60d'
+PROGRAM_REGISTRATIONS = {'legacy-132': PROGRAM_SHA256,
+                         'cumulative-198': '95e405ca5caad319cf2579c3f07f79e85bea3b21e2464bd51a46be2ed083cc9a'}
+LEGACY_PREFIX_SHA256 = '027659524fc61843b0d38ce7ce963a891f12d7b48a64a2aa1204b7d15d114389'
 PROGRAM_PROBE_SHA256 = '9a21543c0cdf2105bf8350a94e7526547eed3a71f3062cee85370601f313e93e'
+# The cumulative producers preserve the original 27 guard assertions and add
+# four exotic/living single-exit checks plus three exact-noise checks. These
+# literal source seals prevent a changed producer from choosing its own count.
+VISUAL_PRODUCERS = {
+    'guard': ('a328ae32fa5ae78500e6ccf53c4daa285a7eda7a76bbf87f8a4437258326a00c', 34),
+    'material': ('ab7ab3acd2f0f47892d6e786c77656525df1725f0ea0a3765631078247dd1ec2', 198),
+}
+# The original Main probe observes the ordinary authored program, including its
+# existing mask31 construction. These independently derived exact variants are
+# exclusive to that probe; visual/oracle/atlas readers retain their full hashes.
+MAIN_DOMAIN_PRODUCERS = {
+    'godot/tests/play_palette_shader_main_probe.gd': '97422b0dca4dc0669fb7176ee7407be90c70de74300f421031c2777ff57a070a',
+    'godot/scripts/palette_shader_selector.gd': '2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb',
+}
+MAIN_DOMAIN_PROGRAMS = {
+    '02351ec1b2cee3f21272c74f6f1952c0152cac1141ec780a00251c7c68fceecf': {
+        'variant_sha256': '19ccc841f9798150e3ce194076126215a8047bb6867cd7005e57840425417489',
+        'helper_sha256': 'ba05b037114247eac345783b46bf97c3b22db666825b37352707307d97817813',
+    },
+    '884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673': {
+        'variant_sha256': '5183825c90944969785061cf8a6e7932bf420a32d28252b6bb765ddc8951c1c3',
+        'helper_sha256': 'fc8fa8b3b3a85904bedf17aec7052c8697382c68dd3fa8c52474f3c49b57c863',
+    },
+}
 # Runtime preparation is separate from the immutable scientific inputs.
 PYTHON_PACKAGES = ('numpy==2.3.5', 'Pillow==12.3.0')
 VISUAL = (
@@ -43,7 +70,7 @@ VISUAL = (
 )
 SUCCESS = {
  'guard': r'^PALETTE_COMPILE_BOUNDS: PASS$',
- 'material': r'^MATERIAL_PRESENTATION_RENDER: actual pixels passed \(time override, still scenery, anchoring, crossfade endpoints, conditions, all 132 ID slots, invalid bounds, growth blockers, vapour footprint, half-resolution single-cell fireworks\)$',
+ 'material': r'^MATERIAL_PRESENTATION_RENDER: actual pixels passed \(time override, still scenery, anchoring, crossfade endpoints, conditions, all 198 ID slots, invalid bounds, growth blockers, vapour footprint, half-resolution single-cell fireworks\)$',
  'vapour': r'^MATERIAL_VAPOUR_PIPELINE: actual pixels, 26 assertions, 0 failures$',
  'water': r'^WATER_PRESENTATION_RENDER: actual pixels coverage=2/4 at 2x, 8/16 at 4x; oriented right edge passed$',
  'integration': r'^WATER_FEEL_INTEGRATION: 24 policy cases \+ 70 scenario builds/reset/invalid/actions/RG8/authority passed default_hash=.+$',
@@ -239,6 +266,34 @@ def verify_shader(value: dict, variant: str, shader_hashes: dict) -> None:
             and value.get('variant_sha256') == shader_hashes[variant], 'Actual shader is not source-bound to its registered variant')
 
 
+def verify_main_shader(value: dict, report: dict) -> None:
+    """Authenticate the unchanged Main contract and its exact observed program."""
+    require(isinstance(value, dict), 'Main shader identity missing')
+    variant = 'angle_bounded_crossfade' if report['platform'] == 'win32' else 'full_crossfade'
+    specialization = value.get('program_specialization', 'none')
+    absent = value.get('absent_material_families', 0)
+    require(type(absent) is int and value.get('full_history_transport', False) is False,
+            'Main program construction identity differs')
+    if specialization == 'none':
+        require(absent == 0, 'Generic Main program claims absent families')
+        verify_shader(value, variant, report['shader_hashes'])
+        return
+    require(specialization == 'material_domain' and report['platform'] == 'win32' and absent == 31,
+            'Unregistered Main program specialization')
+    registration = MAIN_DOMAIN_PROGRAMS.get(report['shader_hashes']['full_crossfade'])
+    require(registration is not None, 'Unregistered Main material-domain source')
+    expected_sources = dict(MAIN_DOMAIN_PRODUCERS)
+    expected_sources['godot/scripts/palette_material_domain_variant.gd'] = registration['helper_sha256']
+    source_inputs = report.get('source_inputs', {})
+    require(isinstance(source_inputs, dict) and all(source_inputs.get(path) == digest
+            for path, digest in expected_sources.items()), 'Main program producer or source helper changed')
+    # Reuse every original path/source/file/variant binding predicate. Only the
+    # independently registered emitted-program identity differs for this Main.
+    hashes = dict(report['shader_hashes'])
+    hashes[variant] = registration['variant_sha256']
+    verify_shader(value, variant, hashes)
+
+
 def verify_process(process: dict, case: dict, log: str, report: dict) -> None:
     require(process.get('status') == 'passed' and type(process.get('returncode')) is int
             and process['returncode'] == 0 and process.get('natural_completion') is True
@@ -346,9 +401,11 @@ def reference_pixels(condition: int):
     return np.concatenate([rgb, np.ones((36, 64, 1))], axis=2)
 
 
-def edited_program(canonical: bytes):
+def edited_program(canonical: bytes, registration: str = 'legacy-132'):
     import numpy as np
-    require(len(canonical) == 8192 and hashlib.sha256(canonical).hexdigest() == PROGRAM_SHA256,
+    require(type(registration) is str and registration in PROGRAM_REGISTRATIONS, 'Unknown canonical program registration')
+    require(len(canonical) == 8192 and hashlib.sha256(canonical).hexdigest() == PROGRAM_REGISTRATIONS[registration]
+            and hashlib.sha256(canonical[:132 * 32]).hexdigest() == LEGACY_PREFIX_SHA256,
             'Canonical CPU program differs from the independent byte registration')
     values = np.frombuffer(canonical, dtype='<f2').reshape(256, 4, 4).copy()
     require(values[2, 3, 3] == 33 and values[3, 3, 3] == 29, 'Registered Sand/Water HDR instructions differ')
@@ -380,7 +437,8 @@ def verify_program_inputs(value: dict, directory: Path, draw_timings: list) -> d
         require(len(data) == 8192 and sha(path) == item.get('sha256'), 'Retained CPU program bytes/digest differ')
         return data
 
-    expected = edited_program(cpu_bytes('canonical'))
+    registration = value.get('registration', 'legacy-132')
+    expected = edited_program(cpu_bytes('canonical'), registration)
     edited = cpu_bytes('edited')
     require(edited == expected.tobytes(), 'Edited CPU program differs from independently reconstructed instructions')
     clamped = expected.copy(); clamped[:, 3, 3] = np.minimum(clamped[:, 3, 3], 1)
@@ -430,7 +488,7 @@ def verify_program_inputs(value: dict, directory: Path, draw_timings: list) -> d
               'negative_rejection_max_error': rejection_error, 'sand_rejection_error': sand, 'water_rejection_error': water}
     require(all(type(value.get(key)) in (int, float) and math.isclose(value[key], error, abs_tol=1e-6)
                 for key, error in errors.items()), 'GPU input self-report differs from independent scalar reduction')
-    return {'status': 'passed', 'canonical_sha256': PROGRAM_SHA256, 'edited_sha256': hashlib.sha256(edited).hexdigest(),
+    return {'status': 'passed', 'registration': registration, 'canonical_sha256': PROGRAM_REGISTRATIONS[registration], 'edited_sha256': hashlib.sha256(edited).hexdigest(),
             'scalars_per_probe': 4096, 'retained_probe_images': 2, 'production_bindings': 21,
             'bound_texture': bound, 'clamped_texture': control, **errors,
             'scope': 'Actual production-bound GPU instructions and separately rendered clamped negative; neither uses endpoint self-reference'}
@@ -492,6 +550,9 @@ def compare_bounded_backends(left: Path, right: Path) -> dict:
     a = json.loads(file(left, 'crossfade.json').read_text()); b = json.loads(file(right, 'crossfade.json').read_text())
     require(a.get('fixture') == b.get('fixture') == ORACLE_VERSION and a.get('backend') == 'opengl3'
             and b.get('backend') == 'opengl3_angle', 'Cross-backend semantic contract/backend differs')
+    require(a.get('program_inputs', {}).get('registration', 'legacy-132')
+            == b.get('program_inputs', {}).get('registration', 'legacy-132'),
+            'Cross-backend canonical program registrations differ')
     require(len(a.get('rows', [])) == len(b.get('rows', [])) == 9, 'Cross-backend frame inventory differs')
     frames = []; outgoing = []
     for x, y in zip(a['rows'], b['rows']):
@@ -545,12 +606,11 @@ def verify_main(result: dict, context: dict, directory: Path, report: dict) -> d
     require(all(type(row.get(key)) is int and -(2**63) <= row[key] < 2**63 and row[key] != 0 for row in lives
                 for key in ('worker_id', 'session_id', 'shader_instance_id'))
             and lives[0]['shader_instance_id'] == lives[1]['shader_instance_id'], 'Main shader/owner instance identity differs')
-    variant = 'angle_bounded_crossfade' if report['platform'] == 'win32' else 'full_crossfade'
     started = result['fixture_started_usec']; finished = result['fixture_finished_usec']
     require(type(started) is int and type(finished) is int and 0 <= started < finished
             and _same(result.get('elapsed_usec'), finished - started), 'Main whole-fixture clock differs')
     for life in lives:
-        verify_shader(life.get('shader'), variant, report['shader_hashes'])
+        verify_main_shader(life.get('shader'), report)
         require(life.get('ready') is True and life.get('worker_joined') is True and life.get('session_retired') is True
                 and life.get('world_surface_visible') is True and life.get('world_material_bound') is True
                 and life.get('world_texture_bound') is True
@@ -580,6 +640,32 @@ def verify_main(result: dict, context: dict, directory: Path, report: dict) -> d
             'timing_scope': 'whole Main construction/request to actual readback; never compiler-only or FXC time'}
 
 
+def verify_visual_completion(case: dict, log: str, captures: Path, report: dict) -> None:
+    """Check the independently registered producer inventory and exact footer."""
+    kind = case['kind']
+    if kind in SUCCESS:
+        require(len(re.findall(SUCCESS[kind], log, re.M)) == 1,
+                'Missing/duplicate explicit visual completion marker')
+    if kind not in VISUAL_PRODUCERS:
+        return
+    producer_hash, count = VISUAL_PRODUCERS[kind]
+    require(report['source_inputs'].get('godot/tests/' + case['script']) == producer_hash,
+            'Unregistered visual completion producer')
+    if kind == 'guard':
+        value = one(log, 'PALETTE_COMPILE_BOUNDS_RESULT ')
+        require(type(value.get('assertions')) is int and value['assertions'] == count
+                and type(value.get('failures')) is int and value['failures'] == 0,
+                'Compiler/custody guard inventory differs')
+        verify_shader(value.get('production_variant'), 'angle_bounded_crossfade', report['shader_hashes'])
+    elif kind == 'material':
+        from PIL import Image
+        # The source-bound producer paints every allocated slot into 12 columns
+        # of 48x24 swatches. The legacy132 population remains contained in198.
+        with Image.open(file(captures, f'material-id-slots-000-{count - 1:03d}.png')) as image:
+            require(image.size == (48 * 12, 24 * math.ceil(count / 12)),
+                    'Incomplete original material atlas pixels')
+
+
 def verify_case(case: dict, row: dict, directory: Path, report: dict) -> dict:
     process = json.loads(file(directory, 'process.json').read_text())
     require(_same(process, row['process']), 'Original shader process receipt changed')
@@ -589,9 +675,8 @@ def verify_case(case: dict, row: dict, directory: Path, report: dict) -> dict:
     verify_process(process, case, log, report)
     context = one(log, CONTEXT)
     verify_context(context, case, report, row)
-    if case['kind'] in SUCCESS:
-        require(len(re.findall(SUCCESS[case['kind']], log, re.M)) == 1, 'Missing/duplicate explicit visual completion marker')
     captures = directory / 'captures'
+    verify_visual_completion(case, log, captures, report)
     if case['kind'] == 'oracle':
         result = one(log, ORACLE_RESULT)
         require(result == json.loads(file(captures, 'crossfade.json').read_text()), 'Oracle report differs from original engine output')
@@ -615,16 +700,6 @@ def verify_case(case: dict, row: dict, directory: Path, report: dict) -> dict:
         reduced = {'frames': 16, 'shader_sha256': expected_hash, 'scope': value['scope']}
     else:
         reduced = {'explicit_completion_marker': True}
-        if case['kind'] == 'guard':
-            value = one(log, 'PALETTE_COMPILE_BOUNDS_RESULT ')
-            require(type(value.get('assertions')) is int and value['assertions'] == 27
-                    and type(value.get('failures')) is int and value['failures'] == 0,
-                    'Compiler/custody guard inventory differs')
-            verify_shader(value.get('production_variant'), 'angle_bounded_crossfade', report['shader_hashes'])
-        if case['kind'] == 'material':
-            from PIL import Image
-            with Image.open(file(captures, 'material-id-slots-000-131.png')) as image:
-                require(image.width > 0 and image.height > 0, 'Missing original material atlas pixels')
         if case['kind'] == 'vapour':
             for name in ('vapour-seeded.exr', 'vapour-decayed.exr', 'vapour-reset.exr'):
                 require(file(captures, name).stat().st_size > 100, 'Missing original vapour framebuffer')

@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Executable test selection and future gates; dated results and save format live in separate references
 canonical-for: [test-inventory, test-selection, future-validation-gates]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-07
 related-documents: [local-build-and-validation.md, ../reference/validation-evidence.md, ../reference/level-saves-and-replay.md]
 ---
 
@@ -38,7 +38,109 @@ or final Wasm/release/Brine-contact/Water-IN acceptance is claimed. Before
 arming003, integrate this new case plus the incoming strict Water005 proof
 and final native/default sources into its still-unarmed publisher.
 
+## Liquid host script loading and process exit
+
+The native-default host fixture loads its worker-derived observer before the
+equipment-refusal subclass of the worker's shared `UsableSession` dependency.
+The reverse order reproduced intermittent abnormal process exits on Windows
+Godot 4.7 even when the scripts were only loaded and never instantiated. The
+[dated comparison](../audits/2026-12-06-liquid-default-script-resource-lifetime.md)
+preserves the failed ordering and bounded corrected observations.
+
+`test_liquid_default_resource_lifetime.gd` loads and releases the actual host
+fixture, checks all eight required resources and the shared base relationship,
+and creates no scene, worker, World, body or fixture instance. Run it alongside
+the unchanged 86-assertion `test_liquid_desktop_default_host.gd` case for changes
+to these helper dependencies. Both must finish with a zero process exit; an
+assertion footer followed by a crash is a failure. Fresh-process repetitions
+are useful for this intermittent release path. The ordinary source-discovered
+Godot suite includes the focused resource case with its existing watchdog and
+strict exit/error policy.
+
+## Selected shader and experimental full history
+
+`test_palette_rendering_contract.gd` checks the default selected-shader contract,
+the exact `CYBERSAND_PALETTE_FULL_HISTORY=1` opt-in boundary and isolation between
+helper instances. It is a headless configuration regression, not a pixel proof.
+The [appearance contract](../systems/material-appearance-and-rendering.md#definitive-admission-003-full-history-candidate)
+owns the two rendering semantics and their experimental status.
+
+`test_palette_full_history_variant.gd` checks the compile-time ABI boundary,
+native OpenGL resource preservation, one resource per source/contract, source
+and variant mutation handling, and safe side-parameter retirement. Ordinary
+compilation has no side uniforms; the explicit experimental variant has them.
+This headless component test does not render or qualify startup. The new
+`test_full_history_variant_readers.py` uses synthetic adversarial receipts to
+check identity rejection; those receipts supply no scientific execution result.
+
+Run the unchanged `probe_foundation_palette_prepass.gd` and
+`probe_foundation_viewport_history.gd` comparisons with the default contract.
+They compare direct and cached output of the selected shader, including ANGLE's
+bounded previous colour, and retain their original populations and pixel limits.
+`probe_foundation_palette_sampling.gd` independently compares selected shader
+programs without a cache helper. Its exact-equality checks remain separate.
+
+The new `probe_foundation_palette_full_history.gd`,
+`probe_foundation_full_history_natural.gd` and
+`probe_foundation_full_history_cold.gd` explicitly select canonical full history
+in candidate setup. Their frozen oracle, 106-row scientific population and
+original limits are unchanged. Test both grid and physical side transport and
+bind the exact full-history variant hash, source/helper identity and shared
+side shader in each applicable receipt. Frozen Q retains its original bounded
+variant and helper binding in the natural-frame comparison. Retain cache-off,
+endpoint and adverse controls. Main uses this experimental
+contract only with the explicit environment opt-in; unset is ordinary P5.
+Component results and an explicitly opted-in Main run do not qualify an ordinary
+default run or authorize successor production integration. The
+[dated correction](../audits/2026-12-06-palette-rendering-contracts.md) records
+source identities, failures and actual validation separately.
+
 ## Which tests should a simulation change run?
+
+`test_vapour_zero_source_certificate.gd` checks the private main-thread proof's
+full-plane classification, immutable upload identity, mutation epochs, weak
+lifetime, refusal and bounded capacity. It is a headless protocol test.
+`test_vapour_zero_source_render.gd` requires actual rendering and compares the
+certified zero case with unchanged rendered zero output, then exercises source
+arrival, sticky history, reset/resize and foreign/scripted bindings. Neither
+replaces the unchanged vapour pipeline, material presentation, camera, liquid
+shutdown or whole-application populations. The
+[dated record](../audits/cumulative-foundation-definitive-admission-003/vapour-zero-source.md)
+distinguishes explicit physical ANGLE controls from the original platform
+registrations, retains failures and records the outstanding exact-source gates.
+
+`test_workbench_step_completion_admission.gd` checks a completed ticking
+publication followed by a ticket-bound admission without an intervening idle
+publication. Its copied packets retain `paused=false` and no paused-only cell
+proof. Replay, stale identity, changed epochs, cancellation, failure and physical
+fences remain adverse controls. Its synthetic state is not actual native work.
+The [dated completion record](../audits/2026-12-07-paused-step-completion-readiness-proposal.md)
+also identifies an external actual-native witness with short publication
+barriers: it proves the intended interleaving and three exact ticks, not natural
+pacing, graphical readiness or performance. Original Mature and final-source
+application/portable populations remain required.
+
+`test_workbench_paused_step_intent.gd` exercises immediate copied submission,
+deferred no-mutation fallback, pause/serial/generation fences, conflicting edits,
+control/reset/stop ordering, failed publication and one-time immutable consumer
+completion. Its packets and tick changes are controlled values; it starts no
+native worker or Rapier step and supplies no throughput or rendered-frame proof.
+The [intent admission audit](../audits/2026-12-07-paused-native-step-intent-admission.md)
+records a separate actual-native three-Step witness, unchanged short cases and
+the unsuccessful external late-getter injection. The latter receives no combined
+fault-interleaving credit. Original long Mature, graphical and portable gates
+remain independent and must run at the eventual joined source.
+
+`test_workbench_paused_step_adoption.gd` checks controlled native Step completion
+before process-frame waiters, exact serial/generation/tick fences, stale/failure
+rejection, reentrancy and immutable payload lifetime. Its overridden material
+offer provides no actual GPU-upload or rendered-frame proof. Run the unchanged
+failure-containment and live-liquid-edit cases for actual native ownership and
+normal Step coverage, retaining their source-discovered contexts and bounds.
+The [dated component record](../audits/2026-12-07-paused-native-step-early-adoption.md)
+also retains a separate real-native early-path diagnostic. These observations do
+not replace the original 1,200-second Mature population, installed-world
+graphical readiness or portable launch acceptance.
 
 **Current inventory:** [native/tests/test_world.cpp](../../native/tests/test_world.cpp)
 contains 46 native tests at the coordinated issue #1/#2 checkpoint; [test_c_header.c](../../native/tests/test_c_header.c)

@@ -1,0 +1,105 @@
+{
+  "source_commit": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+  "source_tree": "af08632cf8cbc760dea72b4b1861e58dbe1800e1",
+  "artifact_sha256": "00632131f31bbb5f270abe440345ed84dea96e4df81420e671be4a9ad5ef7afd",
+  "all_execution_receipts_verified": 12,
+  "execution_files_verified": 24,
+  "native_input_files": 119,
+  "modes": [
+    {
+      "mode": "native",
+      "artistic": {
+        "binary_sha256": "7990de8ab90f7225d21d77d3740928a238f8aac9f9302510ad6db09e6d2f3f67",
+        "command": [
+          "/home/runner/work/cybersand/cybersand/build/renaissance-native/material_renaissance002_artistic_tests"
+        ],
+        "elapsed_seconds": 3.6741178499999023,
+        "exit_code": 0,
+        "log_sha256": "a4f850c9dea15497320487cb5dd23449f022923101f2ca556e039f1dd0ca74c5",
+        "name": "material_renaissance002_artistic_tests",
+        "process_id": 41400,
+        "status": "passed",
+        "timeout_seconds": 1200
+      },
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "sanitizers": false,
+      "test_source_sha256": "a57cde4bec9742ac0a45e7d4d3ea7fe7b40353bbb3d5262e2baa9086db1e840c",
+      "build_command": [
+        "/usr/bin/g++-13",
+        "-std=c++20",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-pthread",
+        "-I",
+        "/home/runner/work/cybersand/cybersand/native/include",
+        "/home/runner/work/cybersand/cybersand/native/tests/material_renaissance002_artistic_tests.cpp",
+        "/home/runner/work/cybersand/cybersand/native/src/material_rules.cpp",
+        "/home/runner/work/cybersand/cybersand/native/src/scheduler_geometry.cpp",
+        "/home/runner/work/cybersand/cybersand/native/src/settled_world_discovery.cpp",
+        "/home/runner/work/cybersand/cybersand/native/src/world.cpp",
+        "-o",
+        "/home/runner/work/cybersand/cybersand/build/renaissance-native/material_renaissance002_artistic_tests"
+      ],
+      "log": "PASS descriptors\nCRYSTAL cells=940 initial_total=1140 ticks=768\nPASS crystal_growth_and_conservation\nPASS crystal_heat_and_wake\nPASS capillary_conservation_and_wake\nPASS capillary_heat_and_masks\nFOAM initial_credit=48 peak_cells=42 bound=49 cure_ticks=192\nPASS foam_budget_and_cure\nPASS foam_water_and_sorption_chain\nPASS source_masks_regions_and_water\nPARITY requested=4 observed=4 ticks=192 continuation=128\nPASS workers_and_restore\nVISCOSITY material_id=161 bays=96 ticks=1 fast=96 middle=47 slow=0\nPASS crystal_viscosity_consumer\nPASS MATERIAL-RENAISSANCE-002 artistic assertions=2067\n"
+    },
+    {
+      "mode": "sanitized",
+      "artistic": {
+        "binary_sha256": "0e928176e5cd5c39203c1543479c414fbdcaf3672ab99a9714860062bdeeef63",
+        "command": [
+          "/home/runner/work/cybersand/cybersand/build/renaissance-sanitized/material_renaissance002_artistic_tests"
+        ],
+        "elapsed_seconds": 17.487248833999956,
+        "exit_code": 0,
+        "log_sha256": "a4f850c9dea15497320487cb5dd23449f022923101f2ca556e039f1dd0ca74c5",
+        "name": "material_renaissance002_artistic_tests",
+        "process_id": 41795,
+        "status": "passed",
+        "timeout_seconds": 1200
+      },
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "sanitizers": true,
+      "test_source_sha256": "a57cde4bec9742ac0a45e7d4d3ea7fe7b40353bbb3d5262e2baa9086db1e840c",
+      "build_command": [
+        "/usr/bin/g++-13",
+        "-std=c++20",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-pthread",
+        "-I",
+        "/home/runner/work/cybersand/cybersand/native/include",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "/home/runner/work/cybersand/cybersand/native/tests/material_renaissance002_artistic_tests.cpp",
+        "/home/runner/work/cybersand/cybersand/native/src/material_rules.cpp",
+        "/home/runner/work/cybersand/cybersand/native/src/scheduler_geometry.cpp",
+        "/home/runner/work/cybersand/cybersand/native/src/settled_world_discovery.cpp",
+        "/home/runner/work/cybersand/cybersand/native/src/world.cpp",
+        "-o",
+        "/home/runner/work/cybersand/cybersand/build/renaissance-sanitized/material_renaissance002_artistic_tests"
+      ],
+      "log": "PASS descriptors\nCRYSTAL cells=940 initial_total=1140 ticks=768\nPASS crystal_growth_and_conservation\nPASS crystal_heat_and_wake\nPASS capillary_conservation_and_wake\nPASS capillary_heat_and_masks\nFOAM initial_credit=48 peak_cells=42 bound=49 cure_ticks=192\nPASS foam_budget_and_cure\nPASS foam_water_and_sorption_chain\nPASS source_masks_regions_and_water\nPARITY requested=4 observed=4 ticks=192 continuation=128\nPASS workers_and_restore\nVISCOSITY material_id=161 bays=96 ticks=1 fast=96 middle=47 slow=0\nPASS crystal_viscosity_consumer\nPASS MATERIAL-RENAISSANCE-002 artistic assertions=2067\n"
+    }
+  ],
+  "schema": "cybersand.material-renaissance-002.artistic-hosted-native-review.v1",
+  "run_id": 46552888724,
+  "job_id": 142320531369,
+  "artifact_id": 15443193022,
+  "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46552888724/artifacts/15443193022",
+  "assertions_per_mode": 2067,
+  "groups_per_mode": 10,
+  "environment_for_sanitized_runner": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "limits": [
+    "The companion application/graphical job is separate.",
+    "This artifact retains receipts and logs, not Linux executables.",
+    "Physical owner Windows evaluation and production promotion remain pending."
+  ]
+}

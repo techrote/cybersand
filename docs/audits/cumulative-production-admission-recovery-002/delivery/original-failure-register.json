@@ -1,0 +1,1340 @@
+{
+  "schema": "cybersand.cumulative-recovery.original-failure-register.v1",
+  "snapshot_utc": "2026-12-04T14:49:43.403Z",
+  "recovery_integration_source": "6d561a70ab5600fa55ed0a1dabbff59d9dbe3771",
+  "qualified_application_source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+  "published_predecessor_source": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+  "disposition": "Draft/HOLD",
+  "physical_owner_acceptance": false,
+  "original_failures_relabelled": false,
+  "complete_cumulative_admission": false,
+  "scope": "Compact cross-domain index. Raw originals and full per-process census remain in the referenced records. New helper and Art qualification are pending; no pending result closes an original failure.",
+  "source_records": [
+    {
+      "path": "docs/audits/cumulative-production-admission-closure-001/application/workbench-012.json",
+      "sha256": "287393e403eaf1ce77d0b304bbdfaadcf0e684396a35e105651c294131b4d675"
+    },
+    {
+      "path": "docs/audits/cumulative-production-admission-closure-001/application/README.md",
+      "sha256": "586f74fce4959f46f63a0942387b84a9ab515a06ec3883e099b3fb22b6ab94b4"
+    },
+    {
+      "path": "docs/audits/cumulative-production-admission-closure-001/native/final-native-admission.md",
+      "sha256": "dc8dace4662e559e2204551a16cfe178154984ec2f2774e54987d07fd729f87a"
+    },
+    {
+      "path": "docs/audits/cumulative-production-admission-closure-001/native/final-material-science-003.json",
+      "sha256": "f74af6353fc08470f8ebd61e7ed1681b89c0b8dc37e38344fc30082c450aebd7"
+    },
+    {
+      "path": "docs/audits/cumulative-production-admission-closure-001/delivery/final-windows-closure-register.json",
+      "sha256": "48fef8f65c3bf2b5fc883df56cc55b480c0708898d68ba888a4086ad7bd7497d"
+    },
+    {
+      "path": "docs/audits/cumulative-production-admission-closure-001/delivery/final-owned-legacy-performance.json",
+      "sha256": "604622fd853675cd31504af1631cd5d6d4046c34e600e61970091b5efb16036a"
+    },
+    {
+      "path": "docs/audits/cumulative-production-admission-recovery-002/application/ART-RECOVERY.md",
+      "sha256": "e6c3e45b1f648128e094e4f9d9b46a588e106b67afc57659ef103d4222f48ee3"
+    },
+    {
+      "path": "docs/audits/cumulative-production-admission-closure-001/native/performance-science-successor-protocol.md",
+      "sha256": "e40d717bd7cbf9fb5af5756b42509aaee13a74b22653eb26850ead58ca412afa"
+    }
+  ],
+  "original_application_families": [
+    {
+      "case": "test_art_local_close",
+      "first_cause_classification": "Application/fixture boundary",
+      "selected_correction": "Use actual persistent toolbar ancestor; absent optional audit directory is empty. Preserve request retirement and native actions.",
+      "correction_checkpoint": "b700555391e79ebb864ca0fb2b92ca19f4796f5c",
+      "original_jobs": [
+        {
+          "job_id": 144831395030,
+          "name": "full-godot / windows regression shard 36",
+          "outcome": "failed"
+        },
+        {
+          "job_id": 144831466870,
+          "name": "full-godot / linux regression shard 30",
+          "outcome": "failed"
+        }
+      ],
+      "t2_platforms": {
+        "linux": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 7.053,
+          "timeout_seconds": 1200,
+          "log_sha256": "73e347db73b52ebfed302c1b4c296d656c6c2f2ced80df16e0fee53fa3ce2277",
+          "artifact_id": 15838314159
+        },
+        "windows": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 11.79,
+          "timeout_seconds": 1200,
+          "log_sha256": "d80ddefc146705944f8b610267463cd4f3321c6c795e0ba30e87b34da0c18190",
+          "artifact_id": 15841040180
+        }
+      },
+      "closure_classification": "CORRECTED_AND_QUALIFIED_AT_T2"
+    },
+    {
+      "case": "test_batch_lab_ui",
+      "first_cause_classification": "Application implementation",
+      "selected_correction": "Defer expensive final tile preview until queued/active capture leases retire; original15s capture/90s owner limits and final preview remain.",
+      "correction_checkpoint": "7ded9b2672f1d697818bb78fc45c25bf0082faa4",
+      "original_jobs": [
+        {
+          "job_id": 144831396238,
+          "name": "full-godot / windows regression shard 39",
+          "outcome": "failed"
+        }
+      ],
+      "t2_platforms": {
+        "linux": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 21.025,
+          "timeout_seconds": 1200,
+          "log_sha256": "07d29b5df3c562879d144bc4ec2e35efe8ba7551dfb0d7a970403bb3f8b092d6",
+          "artifact_id": 15839214038
+        },
+        "windows": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 78.383,
+          "timeout_seconds": 1200,
+          "log_sha256": "72749ca90295e55a25a23a8244ee4a99a6c0b2ae10126229e7ad697b116c14f6",
+          "artifact_id": 15840735619
+        }
+      },
+      "closure_classification": "CORRECTED_AND_QUALIFIED_AT_T2"
+    },
+    {
+      "case": "test_material_lab_ui",
+      "first_cause_classification": "Qualification apparatus and explicit scope",
+      "selected_correction": "Current toolbar/palette identity plus exact reviewed shader-source transitions. Full source-checkout Lab234checks passed; compiler authoring explicitly unavailable in portable scope.",
+      "correction_checkpoint": "b700555391e79ebb864ca0fb2b92ca19f4796f5c",
+      "original_jobs": [
+        {
+          "job_id": 144831391477,
+          "name": "full-godot / windows regression shard 2",
+          "outcome": "failed"
+        },
+        {
+          "job_id": 144831463777,
+          "name": "full-godot / linux regression shard 2",
+          "outcome": "failed"
+        }
+      ],
+      "t2_platforms": {
+        "linux": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 196.096,
+          "timeout_seconds": 3940,
+          "log_sha256": "8c4ca9fa07df1e8be7d8dee223f89db38b3e48282e7290b90d13cd08e7cf20b4",
+          "artifact_id": 15838167580
+        },
+        "windows": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 940.546,
+          "timeout_seconds": 3940,
+          "log_sha256": "db84b0cd3b9d5262661a077455d57e304cfbe365ef4bf16c3cf72ebe79aa724a",
+          "artifact_id": 15838493701
+        }
+      },
+      "closure_classification": "CORRECTED_AND_QUALIFIED_AT_T2"
+    },
+    {
+      "case": "test_megaflora002_app",
+      "first_cause_classification": "Unresolved censored runtime observation",
+      "selected_correction": "Retain original13scene HEADLESS fixture and1200s watchdog. Separate graphical supplement cannot close original Windows headless timeout.",
+      "correction_checkpoint": "",
+      "original_jobs": [
+        {
+          "job_id": 144831391342,
+          "name": "full-godot / windows regression shard 12",
+          "outcome": "timeout"
+        }
+      ],
+      "t2_platforms": {
+        "linux": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 1103.091,
+          "timeout_seconds": 1200,
+          "log_sha256": "876c72a872f7b2a649a231d9688fd88038475f8af710d78afb8648d521945389",
+          "artifact_id": 15838674741
+        },
+        "windows": {
+          "status": "timeout",
+          "returncode": null,
+          "seconds": 1200.001,
+          "timeout_seconds": 1200,
+          "log_sha256": "4edfd09d22e034e35b0ef077ac84f3726ef3577c2d19782832a7fddedb6b8000",
+          "artifact_id": 15840820280
+        }
+      },
+      "closure_classification": "PARTIAL_PLATFORM_QUALIFICATION"
+    },
+    {
+      "case": "test_megaflora_performance_app",
+      "first_cause_classification": "Unresolved censored runtime observation",
+      "selected_correction": "Retain original32768growth/rest/damage/recovery/final-rest graphical sequence and1200s. Both local shader arms still timeout despite recovery and no observed failed assertions.",
+      "correction_checkpoint": "",
+      "original_jobs": [
+        {
+          "job_id": 144831394829,
+          "name": "full-godot / windows regression shard 31",
+          "outcome": "timeout"
+        },
+        {
+          "job_id": 144831466858,
+          "name": "full-godot / linux regression shard 28",
+          "outcome": "timeout"
+        }
+      ],
+      "t2_platforms": {
+        "linux": {
+          "status": "timeout",
+          "returncode": null,
+          "seconds": 1200,
+          "timeout_seconds": 1200,
+          "log_sha256": "e921e5aa02d4fb706aee0e42eaf4dc1e42ac106598393849b689f5510c923e7d",
+          "artifact_id": 15841141844
+        },
+        "windows": {
+          "status": "timeout",
+          "returncode": null,
+          "seconds": 1200.001,
+          "timeout_seconds": 1200,
+          "log_sha256": "dcb7584594a343a51b2cea8210bfebf3f9f2cbad534df379a1f1fbeeb6103eb8",
+          "artifact_id": 15841547172
+        }
+      },
+      "closure_classification": "PARTIAL_PLATFORM_QUALIFICATION"
+    },
+    {
+      "case": "test_paint_editor_workbench",
+      "first_cause_classification": "Qualification apparatus",
+      "selected_correction": "Select exact current catalogue identities via authoritative native/palette map; retain painting and expanded catalogue coverage.",
+      "correction_checkpoint": "b700555391e79ebb864ca0fb2b92ca19f4796f5c",
+      "original_jobs": [
+        {
+          "job_id": 144831394847,
+          "name": "full-godot / windows regression shard 34",
+          "outcome": "failed"
+        },
+        {
+          "job_id": 144831466870,
+          "name": "full-godot / linux regression shard 30",
+          "outcome": "failed"
+        }
+      ],
+      "t2_platforms": {
+        "linux": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 6.793,
+          "timeout_seconds": 1200,
+          "log_sha256": "2cf0a65414c3a541e5d323a27c1ebe962792797d3406ee06e4ea9392edbe4472",
+          "artifact_id": 15838314159
+        },
+        "windows": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 8.355,
+          "timeout_seconds": 1200,
+          "log_sha256": "c87786cde8eeeba1c0f3a9751b8c6806265aa3bbddfa40572d8d1e540add2858",
+          "artifact_id": 15840975668
+        }
+      },
+      "closure_classification": "CORRECTED_AND_QUALIFIED_AT_T2"
+    },
+    {
+      "case": "test_physical_actor_session",
+      "first_cause_classification": "Application ownership implementation",
+      "selected_correction": "Faulted input retirement must not require an unavailable fresh completed physical step. Keep quarantine and ownership refusal.",
+      "correction_checkpoint": "4608a8b9",
+      "original_jobs": [
+        {
+          "job_id": 144831393460,
+          "name": "full-godot / windows regression shard 27",
+          "outcome": "failed"
+        },
+        {
+          "job_id": 144831466870,
+          "name": "full-godot / linux regression shard 30",
+          "outcome": "failed"
+        }
+      ],
+      "t2_platforms": {
+        "linux": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 0.811,
+          "timeout_seconds": 3940,
+          "log_sha256": "dea4c6339df9d124422e4252ba70cc976da6d4aef0f622e89d741ab11487064e",
+          "artifact_id": 15838314159
+        },
+        "windows": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 1.32,
+          "timeout_seconds": 3940,
+          "log_sha256": "e0f0fd643dd0c1a9f2c1c9382a49b48918645aeefc1f2e31262c23c91fcaa022",
+          "artifact_id": 15838964752
+        }
+      },
+      "closure_classification": "CORRECTED_AND_QUALIFIED_AT_T2"
+    },
+    {
+      "case": "test_physical_flight_lab",
+      "first_cause_classification": "Application construction-state implementation",
+      "selected_correction": "Publish authored awake state once at new actor/reference construction; backend initial sleep cache is not a completed owner observation.",
+      "correction_checkpoint": "4608a8b9",
+      "original_jobs": [
+        {
+          "job_id": 144831395030,
+          "name": "full-godot / windows regression shard 36",
+          "outcome": "failed"
+        },
+        {
+          "job_id": 144831467083,
+          "name": "full-godot / linux regression shard 35",
+          "outcome": "failed"
+        }
+      ],
+      "t2_platforms": {
+        "linux": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 4.282,
+          "timeout_seconds": 3940,
+          "log_sha256": "551191aa215cb1b022b237a2655f3f7acc8be429f9668af840d6e8aac72fee61",
+          "artifact_id": 15839714320
+        },
+        "windows": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 5.388,
+          "timeout_seconds": 3940,
+          "log_sha256": "561d5edc3351df344f360178e7eac13a37de738c9a77300d58677f78ff839f5d",
+          "artifact_id": 15841040180
+        }
+      },
+      "closure_classification": "CORRECTED_AND_QUALIFIED_AT_T2"
+    },
+    {
+      "case": "test_rapier_manual_step",
+      "first_cause_classification": "Application construction-state implementation",
+      "selected_correction": "Same new-body awake publication, retaining exactly-one-step semantic time and gravity predicates.",
+      "correction_checkpoint": "4608a8b9",
+      "original_jobs": [
+        {
+          "job_id": 144831391422,
+          "name": "full-godot / windows regression shard 17",
+          "outcome": "failed"
+        },
+        {
+          "job_id": 144831463839,
+          "name": "full-godot / linux regression shard 13",
+          "outcome": "failed"
+        }
+      ],
+      "t2_platforms": {
+        "linux": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 2.613,
+          "timeout_seconds": 1200,
+          "log_sha256": "63165079068c4d20a8c438aec07c7af478379c695af4a227b19d7781eaf9b222",
+          "artifact_id": 15839362356
+        },
+        "windows": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 4.108,
+          "timeout_seconds": 1200,
+          "log_sha256": "c9d666439938849ed88bff6402271b3a99bb7b597c8a049903a5ff9d993f9201",
+          "artifact_id": 15839831954
+        }
+      },
+      "closure_classification": "CORRECTED_AND_QUALIFIED_AT_T2"
+    },
+    {
+      "case": "test_workbench_canvas_reopen",
+      "first_cause_classification": "Windows process custody apparatus",
+      "selected_correction": "Independently observe one exact direct Godot engine child under retained console wrapper with image and creation-time fence. Actual Windows producer/reopen closure remains mandatory.",
+      "correction_checkpoint": "9fad996cec1b8b9dbb9b1ff78c74cc781efd4688",
+      "original_jobs": [
+        {
+          "job_id": 144831395054,
+          "name": "full-godot / windows regression shard 37",
+          "outcome": "failed"
+        }
+      ],
+      "t2_platforms": {
+        "linux": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 8.166,
+          "timeout_seconds": 1200,
+          "log_sha256": "603db3a8136e7ba005610ef380abb4d3ab8ab7a3f07ec2a1f9a1feea3554139e",
+          "artifact_id": 15840120866
+        },
+        "windows": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 19.147,
+          "timeout_seconds": 1200,
+          "log_sha256": "de4a262dc8e499ab47e9f8be4a6d0dbf647c6b2f9d36f7ad832a28befc754635",
+          "artifact_id": 15841126714
+        }
+      },
+      "closure_classification": "CORRECTED_AND_QUALIFIED_AT_T2"
+    },
+    {
+      "case": "test_workbench_desktop_interest",
+      "first_cause_classification": "Qualification apparatus",
+      "selected_correction": "Retain falling on near needle and actual distant passive barrel; observe powered Scooper hover command before pause cancels it. No actuator law change.",
+      "correction_checkpoint": "4608a8b9",
+      "original_jobs": [
+        {
+          "job_id": 144831391335,
+          "name": "full-godot / windows regression shard 8",
+          "outcome": "failed"
+        },
+        {
+          "job_id": 144831463810,
+          "name": "full-godot / linux regression shard 4",
+          "outcome": "failed"
+        }
+      ],
+      "t2_platforms": {
+        "linux": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 6.038,
+          "timeout_seconds": 1200,
+          "log_sha256": "47e1a17fa91dba5b4f10ef679f9aa24e19cc53c1d9c91fb3ab205754b432f278",
+          "artifact_id": 15837942447
+        },
+        "windows": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 7.433,
+          "timeout_seconds": 1200,
+          "log_sha256": "168d7481a9f868729ee70387cdbccf2bb5342e7e2ba07a845b8fa27ce78785d6",
+          "artifact_id": 15839271510
+        }
+      },
+      "closure_classification": "CORRECTED_AND_QUALIFIED_AT_T2"
+    },
+    {
+      "case": "test_workbench_maintenance_preferences_restart_reopen",
+      "first_cause_classification": "Windows process custody apparatus",
+      "selected_correction": "Same independent exact engine child PID custody with distinct fresh profile producer/reopen processes; no fixture self-report shortcut.",
+      "correction_checkpoint": "9fad996cec1b8b9dbb9b1ff78c74cc781efd4688",
+      "original_jobs": [
+        {
+          "job_id": 144831396132,
+          "name": "full-godot / windows regression shard 38",
+          "outcome": "failed"
+        }
+      ],
+      "t2_platforms": {
+        "linux": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 6.122,
+          "timeout_seconds": 1200,
+          "log_sha256": "f14a3c636ff6d01c6f35cab8ef5d02ecb953ed659ea04a2b117e1376adb829ff",
+          "artifact_id": 15838399643
+        },
+        "windows": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 15.473,
+          "timeout_seconds": 1200,
+          "log_sha256": "3b2f9c3be5e8be3a397443a0437addaedde4f3b782019e021aa4b7608930bb87",
+          "artifact_id": 15840850784
+        }
+      },
+      "closure_classification": "CORRECTED_AND_QUALIFIED_AT_T2"
+    },
+    {
+      "case": "test_workbench_mechanical_biology_capacity",
+      "first_cause_classification": "Native derived occupancy implementation",
+      "selected_correction": "Do not mask retained native hard BroadOak source cells during coherent-body raster displacement; support/roots/material quantity predicates retained.",
+      "correction_checkpoint": "3c34b391",
+      "original_jobs": [
+        {
+          "job_id": 144831391396,
+          "name": "full-godot / windows regression shard 10",
+          "outcome": "failed"
+        },
+        {
+          "job_id": 144831463871,
+          "name": "full-godot / linux regression shard 7",
+          "outcome": "failed"
+        }
+      ],
+      "t2_platforms": {
+        "linux": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 38.667,
+          "timeout_seconds": 1200,
+          "log_sha256": "a368b0c49932d978cd9acfc582a489b6c0efb63b3fbc3c917487b9e935130434",
+          "artifact_id": 15838674741
+        },
+        "windows": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 44.437,
+          "timeout_seconds": 1200,
+          "log_sha256": "bf6149117ed2a42c04e9b5e7101e308c1b315ab152b5af6d35b87cb4f2b80c1f",
+          "artifact_id": 15839441372
+        }
+      },
+      "closure_classification": "CORRECTED_AND_QUALIFIED_AT_T2"
+    },
+    {
+      "case": "test_workbench_native_rendezvous_integration",
+      "first_cause_classification": "Qualification observation ordering",
+      "selected_correction": "Capture original early rendezvous window while active; original admission and waiting predicates retained.",
+      "correction_checkpoint": "4608a8b9",
+      "original_jobs": [
+        {
+          "job_id": 144831391346,
+          "name": "full-godot / windows regression shard 6",
+          "outcome": "failed"
+        },
+        {
+          "job_id": 144831463788,
+          "name": "full-godot / linux regression shard 5",
+          "outcome": "failed"
+        }
+      ],
+      "t2_platforms": {
+        "linux": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 5.942,
+          "timeout_seconds": 1200,
+          "log_sha256": "4ddd4fd796fd549d75a2a67f07fd7335bd69ff810e5b4ff6dda2316391643661",
+          "artifact_id": 15838796490
+        },
+        "windows": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 9.506,
+          "timeout_seconds": 1200,
+          "log_sha256": "d613b010bdaf8cd3558df92eb9c30023f209ec5a5fad5ca8783723491057e670",
+          "artifact_id": 15838136799
+        }
+      },
+      "closure_classification": "CORRECTED_AND_QUALIFIED_AT_T2"
+    },
+    {
+      "case": "test_workbench_water_composition",
+      "first_cause_classification": "Qualification apparatus",
+      "selected_correction": "Supply mandatory local COM and COM-relative exact geometry with registered selectors; retain exact physical/native basis predicates.",
+      "correction_checkpoint": "4608a8b9",
+      "original_jobs": [
+        {
+          "job_id": 144831391477,
+          "name": "full-godot / windows regression shard 2",
+          "outcome": "failed"
+        },
+        {
+          "job_id": 144831463824,
+          "name": "full-godot / linux regression shard 1",
+          "outcome": "failed"
+        }
+      ],
+      "t2_platforms": {
+        "linux": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 1.942,
+          "timeout_seconds": 1200,
+          "log_sha256": "92294613037ca772d74b15114e716fb16116c807c3835cfb63ab14073e05240b",
+          "artifact_id": 15838167580
+        },
+        "windows": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 2.529,
+          "timeout_seconds": 1200,
+          "log_sha256": "9fd8dc22bbfbfd5d8e344049c0c23ab314ef1b3f39adae90e601474e79c3fed6",
+          "artifact_id": 15839023940
+        }
+      },
+      "closure_classification": "CORRECTED_AND_QUALIFIED_AT_T2"
+    },
+    {
+      "case": "test_workbench_water_composition_native",
+      "first_cause_classification": "Application layout implementation",
+      "selected_correction": "Reserve theme-correct existing two-line status height so same-state restore cannot move canvas21px; all5actual-pixel/owner/material controls retained.",
+      "correction_checkpoint": "9a2faa8172fcae8a0e61cd56e7b3fbd091cc0046",
+      "original_jobs": [
+        {
+          "job_id": 144831391299,
+          "name": "full-godot / windows regression shard 0",
+          "outcome": "failed"
+        },
+        {
+          "job_id": 144831463826,
+          "name": "full-godot / linux regression shard 0",
+          "outcome": "failed"
+        }
+      ],
+      "t2_platforms": {
+        "linux": {
+          "status": "passed",
+          "returncode": 0,
+          "seconds": 391.019,
+          "timeout_seconds": 1200,
+          "log_sha256": "6d667522029b76d0fd37e973e1b7c3976ccc3976c1e578e241593aeb7bdd1ab2",
+          "artifact_id": 15839780985
+        },
+        "windows": {
+          "status": "timeout",
+          "returncode": null,
+          "seconds": 1200.046,
+          "timeout_seconds": 1200,
+          "log_sha256": "4f72fc1d5afdb9af1f25e5bc443655ef9d2ef4a93972006f2aa894b4014f8d74",
+          "artifact_id": 15838498755
+        }
+      },
+      "closure_classification": "PARTIAL_PLATFORM_QUALIFICATION"
+    }
+  ],
+  "current_full_regression_nonpasses": [
+    {
+      "platform": "linux",
+      "shard": 28,
+      "name": "test_megaflora_performance_app",
+      "status": "timeout",
+      "returncode": null,
+      "natural_completion": false,
+      "seconds": 1200,
+      "timeout_seconds": 1200,
+      "timeout_kind": "case_deadline",
+      "requires_display": true,
+      "diagnostic_error": false,
+      "log_sha256": "e921e5aa02d4fb706aee0e42eaf4dc1e42ac106598393849b689f5510c923e7d",
+      "closure_classification": "CENSORED_ORIGINAL_DEADLINE",
+      "observed": "1,263 true and zero false checks; all 32,768 growth ticks, 257 rest steps and 671 admitted damage steps reached, at least 670 damage steps completed. Later rest, edit, persistence and natural shutdown remain censored.",
+      "next": "Reproduce unchanged complete fixture with CPU, native tick and owner progress telemetry; resolve runtime cost under original 1,200-second deadline."
+    },
+    {
+      "platform": "windows",
+      "shard": 0,
+      "name": "test_workbench_water_composition_native",
+      "status": "timeout",
+      "returncode": null,
+      "natural_completion": false,
+      "seconds": 1200.046,
+      "timeout_seconds": 1200,
+      "timeout_kind": "case_deadline",
+      "requires_display": true,
+      "diagnostic_error": true,
+      "log_sha256": "4f72fc1d5afdb9af1f25e5bc443655ef9d2ef4a93972006f2aa894b4014f8d74",
+      "closure_classification": "CENSORED_THROUGHPUT_AND_HISTORY",
+      "observed": "119 of 280 paused draws in original 60-second window. The 2,056-operation history adversary remained incomplete at case timeout; zero native/physical ticks with valid presentation frames.",
+      "next": "Measure paused publication and history costs separately, then qualify complete fixture with unchanged workload and deadlines."
+    },
+    {
+      "platform": "windows",
+      "shard": 1,
+      "name": "test_architecture_gameplay",
+      "status": "failed",
+      "returncode": 1,
+      "natural_completion": true,
+      "seconds": 849.19,
+      "timeout_seconds": 3940,
+      "timeout_kind": null,
+      "requires_display": true,
+      "diagnostic_error": true,
+      "log_sha256": "0b0fc27070925c76fe551d426f84c73923cdb473d2bea5c9ff2fdae4e22da589",
+      "closure_classification": "UNRESOLVED_ROUTE_THROUGHPUT",
+      "observed": "126 checks, eight failures. Four original 180-second route windows produced 522–555 physical steps, no first waypoint and no owner fault. Earlier Windows and T2 Linux executions passed.",
+      "next": "Matched route replay with step/owner telemetry; preserve route targets and deadlines."
+    },
+    {
+      "platform": "windows",
+      "shard": 1,
+      "name": "test_architecture_gameplay_reopen",
+      "status": "failed",
+      "returncode": 0,
+      "natural_completion": true,
+      "seconds": 181.226,
+      "timeout_seconds": 1200,
+      "timeout_kind": null,
+      "requires_display": true,
+      "diagnostic_error": false,
+      "log_sha256": "5056011d74a29ffea4568ead4844f1492bd660065c945e09605331b13dd32efe",
+      "closure_classification": "PRODUCER_DEPENDENCY_FAILURE",
+      "observed": "Own process exited naturally with code 0 and 66 passing checks; complete case failed because its required Architecture producer failed.",
+      "next": "Qualify unchanged producer and dependent reopen together after route correction."
+    },
+    {
+      "platform": "windows",
+      "shard": 2,
+      "name": "test_workbench_presentation_submission",
+      "status": "failed",
+      "returncode": 1,
+      "natural_completion": true,
+      "seconds": 106.657,
+      "timeout_seconds": 1200,
+      "timeout_kind": null,
+      "requires_display": true,
+      "diagnostic_error": true,
+      "log_sha256": "e65de5e8d2fd370b6714a212d4771184c084bf12405f0c126d3c32ec266b4071",
+      "closure_classification": "UNRESOLVED_COLD_STARTUP",
+      "observed": "One of two checks failed. First draw arrived 93.425 seconds after mount, beyond unchanged admission deadline, with simulation tick zero.",
+      "next": "Measure clean matched Windows import, shader and first-draw stages; preserve renderer defaults and deadlines."
+    },
+    {
+      "platform": "windows",
+      "shard": 2,
+      "name": "test_workbench_running_workshop",
+      "status": "failed",
+      "returncode": 1,
+      "natural_completion": true,
+      "seconds": 24.608,
+      "timeout_seconds": 3940,
+      "timeout_kind": null,
+      "requires_display": false,
+      "diagnostic_error": false,
+      "log_sha256": "cff556c1f8718422798b48cd1765f69ba5c36e7de675d90ec00b67cb94f6748b",
+      "closure_classification": "NOT_REPRODUCED_CAUSE_UNRESOLVED",
+      "observed": "Original missing guard-state observation remains failed. Exact committed-runtime replay later passed 18 original controls in 26.782 seconds; telemetry-only replay passed 18 in 26.312 seconds.",
+      "next": "Retain original failure. Matched unchanged observation and telemetry must establish cause before claiming correction."
+    },
+    {
+      "platform": "windows",
+      "shard": 12,
+      "name": "test_megaflora002_app",
+      "status": "timeout",
+      "returncode": null,
+      "natural_completion": false,
+      "seconds": 1200.001,
+      "timeout_seconds": 1200,
+      "timeout_kind": "case_deadline",
+      "requires_display": false,
+      "diagnostic_error": false,
+      "log_sha256": "4edfd09d22e034e35b0ef077ac84f3726ef3577c2d19782832a7fddedb6b8000",
+      "closure_classification": "CENSORED_MATURITY_PROGRESSION",
+      "observed": "1,731 true, zero false checks; 11 windows and at least 30,720 ticks complete, twelfth Megatransect started. Final recovery and natural shutdown did not run. T2 Linux completed all 1,871 checks naturally.",
+      "next": "Profile unchanged complete Windows progression under original deadline; strict mature-biology qualification does not substitute."
+    },
+    {
+      "platform": "windows",
+      "shard": 31,
+      "name": "test_megaflora_performance_app",
+      "status": "timeout",
+      "returncode": null,
+      "natural_completion": false,
+      "seconds": 1200.001,
+      "timeout_seconds": 1200,
+      "timeout_kind": "case_deadline",
+      "requires_display": true,
+      "diagnostic_error": false,
+      "log_sha256": "dcb7584594a343a51b2cea8210bfebf3f9f2cbad534df379a1f1fbeeb6103eb8",
+      "closure_classification": "CENSORED_WITHOUT_PROGRESS_DIAGNOSTICS",
+      "observed": "34 true, zero false setup checks. Growth Play admitted without target or Step witness. Both process diagnostics and minidump collection hit their 12-second limits.",
+      "next": "Acquire bounded early process/native progress telemetry; complete unchanged growth, rest, cut, persistence and natural shutdown."
+    }
+  ],
+  "delivery_and_qualification_entries": [
+    {
+      "closure_classification": "QUALIFICATION APPARATUS CORRECTED AND EXECUTED",
+      "current_observation": "Precheckout longpaths and explicit line endings are in applicable cumulative/native and observed creative workflows. U47323908455 actual MSVC197 named tests and43,592 oracle comparisons passed; T2 full native families and aggregate passed.",
+      "evidence": [
+        {
+          "bytes": 173917,
+          "path": "c_windows_evidence/msvc-original.log",
+          "sha256": "14782a0a2545f6c597e1e5fab473da0661730de440ee324ae06e56e6f56473f4"
+        },
+        {
+          "bytes": 6246,
+          "path": "c_windows_evidence/native-U-core-independent-readback.json",
+          "sha256": "22cf9f7cb0019f1b7cd5927be6c47fe9f9a83da5e43a4f356abfb19bd20cfcb9"
+        }
+      ],
+      "id": "windows-checkout",
+      "original_observation": "47272344499/job144837731745: checkout exit1 with16 Filename too long errors; no MSVC semantic execution.",
+      "smallest_followup": ""
+    },
+    {
+      "closure_classification": "QUALIFICATION APPARATUS CORRECTED AND EXECUTED",
+      "current_observation": "Exact original populations declared1/1/3/4/2. Frozen T2 docs47327530265 completed194-workflow inventory, scheduling/provider/actionlint and405 material metadata controls. D3 adds one separately scoped observer workflow, inventory195 locally verified.",
+      "evidence": [
+        {
+          "bytes": 1521,
+          "path": "c_windows_evidence/original-policy-failure-register.json",
+          "sha256": "5427bf4c035d5da67590978c234f8e1620fd3d9238e3806176cc35ae4c6413bd"
+        },
+        {
+          "bytes": 4396,
+          "path": "c_windows_evidence/T2-docs-independent-readback.json",
+          "sha256": "f65c41e4ebff1457fd8611488e14820c17d937b5d3c58e09189c4a8038e149c5"
+        }
+      ],
+      "id": "workflow-inventory",
+      "original_observation": "47272344481/job144837731290: five literal matrix requires an explicit max-parallel errors; inventory upload failed downstream.",
+      "smallest_followup": ""
+    },
+    {
+      "closure_classification": "QUALIFICATION APPARATUS CORRECTED AND EXECUTED",
+      "current_observation": "Explicit UTF8 engine-log decoding preserved raw bytes and strict equality. Complete T2 Windows99+import and11 graphical+import all112 rows and100 terminal objects independently match original raw UTF8.",
+      "evidence": [
+        {
+          "bytes": 2288,
+          "path": "c_windows_evidence/original-e5-windows-utf8-independent-readback.json",
+          "sha256": "369533ba74fd7369568c8ef0db48ebd792811e5e4ef91f806ddde70c11ea2fd9"
+        },
+        {
+          "bytes": 94868,
+          "path": "workbench-evidence/T2-complete-windows-producer-independent-readback.json",
+          "sha256": "fd1688cf35cd864b36f7312d82fbf4cb73c54d6bd258f5ff2638659549d3f906"
+        }
+      ],
+      "id": "windows-terminal-encoding",
+      "original_observation": "Original e5 Windows producer stored three cp1252-decoded terminal reports differing from their correctly retained UTF8 raw logs.",
+      "smallest_followup": ""
+    },
+    {
+      "closure_classification": "SOURCE-BOUND DEVELOPMENT PUBLICATION COMPLETE",
+      "current_observation": "U934d Linux8c251a/Windowscaa4a fresh native libraries are bound to150 source+6 build inputs; T2 complete producer execution gates passed. R8e1b published onlysix paths within eight-file allowlist, verified qualified LFS objects and original four provenance manifests.",
+      "evidence": [
+        {
+          "bytes": 3227,
+          "path": "c_windows_evidence/native-runtime-47323908455-readback.json",
+          "sha256": "67b68687aa4eb7affe8394bca919271546ca902cd1a6c16dfcce77afdd30728f"
+        },
+        {
+          "bytes": 1840,
+          "path": "c_windows_evidence/U-lfs-object-readback/receipt.json",
+          "sha256": "9810b771f8e920dd1d57b65edd01caeaa11e7e7a97feba50da03cc86be85f49b"
+        },
+        {
+          "bytes": 7130,
+          "path": "c_windows_evidence/R-publication-independent-readback.json",
+          "sha256": "8db2819412a18b0ed22b1a3e106ae069c98ee9a389319d2e219ad1ac0301778c"
+        }
+      ],
+      "id": "source-matched-native-runtime",
+      "original_observation": "Original cumulative development binaries did not by themselves establish newly compiled cumulative inputs.",
+      "smallest_followup": ""
+    },
+    {
+      "closure_classification": "NATIVE IMPLEMENTATION CORRECTED; ORIGINAL SCIENTIFIC CONTRACTS RETAINED",
+      "current_observation": "Final T2 exact original fixture passes24,389 checks/natural0 on Windows47.391s and Linux39.022s; all43 non-timing scientific observations match. The512 conditional lifting-diagnostic checks are correctly not entered after the original crown predicate succeeds. Original8,192-tick rest=false remains.",
+      "evidence": [
+        {
+          "bytes": 78027,
+          "path": "native-evidence/final-T2-readback/T2-strict-biology-independent-readback.json",
+          "sha256": "8d0a0764bdc8496e90256d6dca8a979c56876346818258ef1324a49e4c03d2c5"
+        }
+      ],
+      "id": "strict-windows-mature-biology",
+      "original_observation": "Original47272336770/job144837703348 failed the unchanged mature support-cut predicate with living crown survivors under a sleeping mechanical body.",
+      "smallest_followup": "Retain the separate original8,192/forest/AMD obligations for scientific owner adjudication and performance reconciliation."
+    },
+    {
+      "closure_classification": "IMPLEMENTATION CORRECTED AND INDEPENDENTLY EXECUTED",
+      "current_observation": "U accepted-projection correction preserves refusal/cancel atomicity. T2 both complete99 registries PASS; exact delivered Windows independent99 registry alsoPASS with lifecycle4,580 checks and natural0.",
+      "evidence": [
+        {
+          "bytes": 1288,
+          "path": "c_windows_evidence/T2-extracted-registry-independent-readback.json",
+          "sha256": "8fd6e0420698e9fab65e6308ab72cfc00a03f5b900bd4138d1cfadc7d88fbbba"
+        },
+        {
+          "bytes": 94868,
+          "path": "workbench-evidence/T2-complete-windows-producer-independent-readback.json",
+          "sha256": "fd1688cf35cd864b36f7312d82fbf4cb73c54d6bd258f5ff2638659549d3f906"
+        }
+      ],
+      "id": "projected-edit-custody",
+      "original_observation": "T162fec complete99 registry failed objectshard-owned-lifecycle on both platforms; terrain edit over projected coherent ownership was accepted.",
+      "smallest_followup": ""
+    },
+    {
+      "closure_classification": "ARCHIVE IDENTITY PASS; EXECUTION SEPARATE",
+      "current_observation": "Actual T2 cumulative ZIP109,621,073B SHA5aec4602... validated against original artifact15839839109/outer2fc5615...;2,806 immutable payload files, source/tree, official engine, native/backend and full99 producer registry exact.",
+      "evidence": [
+        {
+          "bytes": 3133,
+          "path": "c_windows_evidence/T2-delivered-archive-independent-readback.json",
+          "sha256": "4a600f0ea3279d3423953b192ead0fd99d5124e65d3c4d636e6808010b7d30ee"
+        },
+        {
+          "bytes": 1405,
+          "path": "c_windows_evidence/T2-delivered-independent-pin.json",
+          "sha256": "6bf29c9aa396ca0d088c35542fba43eb2bdfa7938776d4c7df40e08f92d73832"
+        }
+      ],
+      "id": "portable-archive-identity",
+      "original_observation": "Original archive integrity alone was not graphical acceptance.",
+      "smallest_followup": ""
+    },
+    {
+      "closure_classification": "FRESH EXACT-ARCHIVE REGISTRY PASS",
+      "current_observation": "Actual T2 extracted Windows original99+import100 processes allnatural0;89 strict UTF8 terminal reports exact,2806 immutable files unchanged. Artifact15841525955 SHA1618bea9... independently read.",
+      "evidence": [
+        {
+          "bytes": 1288,
+          "path": "c_windows_evidence/T2-extracted-registry-independent-readback.json",
+          "sha256": "8fd6e0420698e9fab65e6308ab72cfc00a03f5b900bd4138d1cfadc7d88fbbba"
+        }
+      ],
+      "id": "independent-extracted-registry",
+      "original_observation": "Original e5 extracted registry passed, which did not transfer to a later runtime.",
+      "smallest_followup": ""
+    },
+    {
+      "closure_classification": "INDEPENDENT FULL GRAPHICAL REVIEW PASS",
+      "current_observation": "D3 complete original same-T2-ZIP graphical review readback: {\"actual_windows_execution_complete\": true, \"original_result_ok\": true, \"original_error\": null, \"all_graphical_routes_qualified\": true}",
+      "evidence": [
+        {
+          "bytes": 1484,
+          "path": "c_windows_evidence/T2-capture-apparatus-independent-readback.json",
+          "sha256": "0a08a8805d05937104ca1c327f41c6500928296d2042eeb84edbff38251e7427"
+        },
+        {
+          "bytes": 1942,
+          "path": "c_windows_evidence/D3-qualified-apparatus-independent-source-review.json",
+          "sha256": "b5a15277226937da2ba98c82e30e4ef042579c919e37fea22404434321ba2c5b"
+        },
+        {
+          "bytes": 18059,
+          "path": "c_windows_evidence/D3-independent-delivery-readback.json",
+          "sha256": "5b39e1bc0f8ca56df4e9d9ae1458399842b27f0db88c26f3b6687159c6e87e20"
+        },
+        {
+          "bytes": 1975,
+          "path": "c_windows_evidence/D3-cumulative-visual-independent-readback.json",
+          "sha256": "38861409d1be7410144f39457f0ba3ecbc8aa85bd3c7ad8e1fe0a36b2e38a1a0"
+        }
+      ],
+      "id": "extracted-graphical-review",
+      "original_observation": "Original e5 fresh-zip-cumulative-graphical failed unchanged Main60s startup predicate. First T2 review145037913158 executed primary125 checks/natural0 but then refused wrong reviewer capture IDs, stopping later routes.",
+      "smallest_followup": "Physical owner evaluation remains required; retain separate failed current cold-start and full-regression observations. The original e5 startup cause is not erased by this fresh full-review pass."
+    },
+    {
+      "closure_classification": "QUALIFICATION APPARATUS CORRECTED; BOTH PLATFORMS ACTUALLY EXECUTED",
+      "current_observation": "D3 exact-LF synthetic fixture positives plus explicitCRLF negative passed42 controls. Unchanged actualR12 headless+12 graphical gates all26 processes natural0,24 strict terminal reports,2716 exact source identities and three materialized LFS objects verified. R Linux12+12 alsoPASS.",
+      "evidence": [
+        {
+          "bytes": 3447,
+          "path": "c_windows_evidence/R-linux-committed-runtime-independent-readback.json",
+          "sha256": "ef65361ee00801948935cbdf9356e46428c230bf7f1293ddb69eab65cafeecfa"
+        },
+        {
+          "bytes": 59370,
+          "path": "c_windows_evidence/D3-R-windows-committed-runtime-independent-readback.json",
+          "sha256": "e1acc2ab8e075ede858be58678ca60905bc80bd04fa9470f472202bd422d494e"
+        }
+      ],
+      "id": "committed-runtime-windows",
+      "original_observation": "R47332635060/job145039896466 failed four synthetic fixture controls because host text writes emittedCRLF; engine execution was skipped.",
+      "smallest_followup": "Keep qualifier D3 distinct from R; integrating apparatus fixes later requires normal new-source qualification/publication frontier."
+    },
+    {
+      "closure_classification": "APPARATUS CORRECTED; CURRENT COLD STARTUP FAILURE REMAINS",
+      "current_observation": "Selected shader is exact ca77. Principal current-T2-archive D2 readback retains cold Main60s FAIL/natural1 versus warm125-check PASS/natural0; no shader-causality or physical NVIDIA claim.",
+      "evidence": [
+        {
+          "bytes": 31363,
+          "path": "principal-current-startup/principal-current-startup-readback.json",
+          "sha256": "44561bf8cbd34403b42155733137c468d8e0885d196916ee05a1ef4e68fb217d"
+        }
+      ],
+      "id": "cold-startup",
+      "original_observation": "Original47272337081 changed sealed shader after assembly; candidate arms refused before Godot. Three subsequent matched shader changes retained adverse or non-equivalent results and were rejected.",
+      "smallest_followup": "Use principal D1/D2 original observer receipt for exact timings; profile original selected shader on controlled physical owner hardware without relaxing60s predicate."
+    },
+    {
+      "closure_classification": "FULL POPULATION COMPLETE; MANDATORY FAILURES RETAINED",
+      "current_observation": "B independently authenticated all84 original T2 shards/1326 cases. Windows640/647PASS,4failed and3timeouts; Linux678/679PASS,1timeout. Passing99 registry does not erase this mandatory full-suite result.",
+      "evidence": [
+        {
+          "bytes": 56881,
+          "path": "workbench-evidence/admission-closure-workbench-checkpoint-012.json",
+          "sha256": "287393e403eaf1ce77d0b304bbdfaadcf0e684396a35e105651c294131b4d675"
+        }
+      ],
+      "id": "full-windows-godot",
+      "original_observation": "Original full campaign had incomplete first-page accounting and multiple failed families.",
+      "smallest_followup": "Resolve actual Windows Water timeout, Architecture producer/reopen, presentation startup, intermittent Pause, and retained Megaflora app/performance deadlines."
+    },
+    {
+      "closure_classification": "NOT REPRODUCED; ORIGINAL FAILURE UNRESOLVED",
+      "current_observation": "D3 exactR original18-control fixture and read-only telemetry18-control fixture bothnatural0; original failing guard state was not recorded, so the intermittent T2 failure is not closed.",
+      "evidence": [
+        {
+          "bytes": 5848,
+          "path": "workbench-evidence/admission-closure-workbench-checkpoint-013.json",
+          "sha256": "bd0f1d126597fe07b5d57cdafce754c582351cc4518b179011dd8b8eff5cd2f3"
+        }
+      ],
+      "id": "ordinary-pause",
+      "original_observation": "T2 Windows test_workbench_running_workshop failed one-shot Pause after original14s running window.",
+      "smallest_followup": "Capture original failing guard state with the retained read-only observer under matched host conditions."
+    },
+    {
+      "closure_classification": "MEASURED PERFORMANCE DEGRADED; CAUSAL CHANGE UNRESOLVED",
+      "current_observation": "T2 exact304 process population/platform has identical original physical observations but median0.9473118631106456 Linux(21/38below0.95),0.9226617686470464 Windows(25/38below0.95). Host contention uncontrolled.",
+      "evidence": [
+        {
+          "bytes": 1531,
+          "path": "c_windows_evidence/T2-owned-legacy-independent-summary.json",
+          "sha256": "604622fd853675cd31504af1631cd5d6d4046c34e600e61970091b5efb16036a"
+        }
+      ],
+      "id": "mechanical-performance",
+      "original_observation": "Inherited median owned/legacy ratios near0.933 Linux/0.931 Windows and0.95 threshold retained.",
+      "smallest_followup": "Use frozen T2/U workloads and original raw timing distributions in cumulative performance reconciliation; preserve0.95 threshold."
+    },
+    {
+      "closure_classification": "PHYSICAL OWNER ACCEPTANCE NOT-RUN",
+      "current_observation": "Exact dependency-complete cumulative evaluator is available, Structures remains off by default, all six practical scenarios retained, no merge/Ready/default promotion.",
+      "evidence": [
+        {
+          "bytes": 3133,
+          "path": "c_windows_evidence/T2-delivered-archive-independent-readback.json",
+          "sha256": "4a600f0ea3279d3423953b192ead0fd99d5124e65d3c4d636e6808010b7d30ee"
+        }
+      ],
+      "id": "physical-owner",
+      "original_observation": "Hosted Windows uses software/ANGLE graphics; no physical owner acceptance exists.",
+      "smallest_followup": "Owner evaluates Windows11/Ryzen5600X/TITANRTX/1920x1080 Compatibility with retained startup, performance, native/mechanical and scientific limits."
+    }
+  ],
+  "rejected_shader_experiments": [
+    {
+      "run_id": 47308687853,
+      "source": "0d3ed44fbc18954e9ac8ebbf5a630832c69748ee",
+      "artifact_id": 15827798792,
+      "artifact_sha256": "fde4d007ab1252f65261e99f7cae482051fb089cd97e0c3a80ed4c45562d91dc",
+      "classification": "FAIL graphical initialization; PASS diagnostic custody and visual equivalence; not a source-matched owner evaluator",
+      "selection": "REJECTED_OR_UNSELECTED",
+      "next": "Retain adverse original evidence. A repeat requires a materially different evidence-supported hypothesis."
+    },
+    {
+      "source": "b92f41d514490c63129e0b3313385f7a05f6c4c6",
+      "run_id": 47313400052,
+      "artifact_id": 15831080006,
+      "artifact_sha256": "102f6f2f88ac4318c582b65070e133798b8cc1d83fd816a1e441461099313c7d",
+      "classification": "FAIL both actual Main graphical initialization predicates; both headless and visual probes PASS. The candidate remains unselected. No full source-matched evaluator or physical owner qualification.",
+      "selection": "REJECTED_OR_UNSELECTED",
+      "next": "Retain adverse original evidence. A repeat requires a materially different evidence-supported hypothesis."
+    },
+    {
+      "source": "1119164b0d32359881d77755fe4e327288c19267",
+      "run_id": 47316687975,
+      "artifact_id": 15832037089,
+      "artifact_sha256": "9e1fa0115523d3553d9623d09e4322a05ce7fb11c3b0c870e8bbf66c749b6358",
+      "classification": "Control graphical PASS; candidate graphical FAIL. Candidate remains unselected. Both headless and external bounded-palette probes PASS naturally.",
+      "selection": "REJECTED_OR_UNSELECTED",
+      "next": "Retain adverse original evidence. A repeat requires a materially different evidence-supported hypothesis."
+    },
+    {
+      "artifact_id": 15833345797,
+      "artifact_sha256": "5a99c51866d84663c6d5202326e28fbcf8b4a968f7c8a68e7e1a3de961e3d632",
+      "run_id": 47318675090,
+      "scope": "Automatic repeat on selection S, retained as a distinct observation. It confirms the rejected diagnostic noise specimen is adverse on this hosted Windows ANGLE software-rendering host. The live module identity is not proof of compiler causality. The source-matched current application and physical NVIDIA owner remain separate.",
+      "source": "f6a7291d4c2fd398867ea0b30e60ebfe71884061",
+      "selection": "REJECTED_OR_UNSELECTED",
+      "next": "Retain adverse original evidence. A repeat requires a materially different evidence-supported hypothesis."
+    }
+  ],
+  "native_material_scientific_performance": [
+    {
+      "id": "projected-edit-custody",
+      "classification": "CAUSALLY_CORRECTED_AND_QUALIFIED",
+      "observation": "Accepted full projected edit custody remains distinct from filtered native hard-terrain simulation masks. Correction 879d00288 is built in U 934d2c302cf5bbbe4a84b49a8c732884aecc5f91. Both 99-case registries and applicable lifecycle controls pass.",
+      "next": "Preserve full accepted edit ownership when changing native masks or mechanical projection.",
+      "evidence": [
+        "docs/audits/cumulative-production-admission-closure-001/native/final-native-admission.md",
+        "docs/audits/cumulative-production-admission-closure-001/native/final-material-science-003.json"
+      ]
+    },
+    {
+      "id": "strict-mature-biology-mask",
+      "classification": "CAUSALLY_CORRECTED_AND_QUALIFIED",
+      "observation": "Native hard-terrain mask excludes conservative mechanical plant occupancy. T2 strict mature-biology qualification passed 24,389 checks per platform.",
+      "next": "Preserve complete catalogue and admitted Megaflora; separate full-law obligations remain.",
+      "evidence": [
+        "docs/audits/cumulative-production-admission-closure-001/native/final-native-admission.md",
+        "docs/audits/cumulative-production-admission-closure-001/native/final-material-science-003.json"
+      ]
+    },
+    {
+      "id": "acid-literal-equivalence",
+      "classification": "UNRESOLVED_SCIENTIFIC_EQUIVALENCE",
+      "observation": "Inherited literal comparison fails: sampled cells and temperature agree at ticks 9, 10, 64 and 256; future next_interaction_tick first differs at tick 10. Diagnostic Acid deadline suppression restores 256 trace ticks but changes chemistry wake semantics and remains unselected. All 32 T2 candidate/control pairs match frozen T.",
+      "next": "Resolve original future-scheduler-state predicate without substituting visible-cell agreement.",
+      "evidence": [
+        "docs/audits/cumulative-production-admission-closure-001/native/final-native-admission.md",
+        "docs/audits/cumulative-production-admission-closure-001/native/final-material-science-003.json"
+      ]
+    },
+    {
+      "id": "botanical-original-8192-rest",
+      "classification": "UNRESOLVED_PROTOCOL_AND_REST_OBLIGATION",
+      "observation": "Original 8,192-tick rest=false observation retains 17,272 scanned cells, 13 jobs and 129 moves. Later rest at 8,801 includes 593 settling ticks and 16 rest controls; the older 8,294 zero-work observation is a distinct protocol.",
+      "next": "Reconcile original protocols and complete identical growth/rest/cut obligations.",
+      "evidence": [
+        "docs/audits/cumulative-production-admission-closure-001/native/final-native-admission.md",
+        "docs/audits/cumulative-production-admission-closure-001/native/final-material-science-003.json"
+      ]
+    },
+    {
+      "id": "amd-original-parity",
+      "classification": "UNRESOLVED_PERFORMANCE",
+      "observation": "Original AMD ratio 0.9499123083002411 remains below 0.95. Development ratios 0.995471 (512/workers4), 0.971942 (1024/workers4), 0.975557 (512/workers1) do not close it.",
+      "next": "Use original CPU/platform, fixture, workload, workers and denominator.",
+      "evidence": [
+        "docs/audits/cumulative-production-admission-closure-001/native/final-native-admission.md",
+        "docs/audits/cumulative-production-admission-closure-001/native/final-material-science-003.json"
+      ]
+    },
+    {
+      "id": "botanical-forest-tail-maturity",
+      "classification": "UNRESOLVED_PERFORMANCE",
+      "observation": "Inherited forest, tail and maturity parity failures remain binding. The T2 fungal workers4 rest epoch-wrap ratio is 0.908515. This development subset does not evaluate or close the complete original 95-percent botanical matrix.",
+      "next": "Complete original forest, tail, maturity, growth, rest and cut matrix with matched controls.",
+      "evidence": [
+        "docs/audits/cumulative-production-admission-closure-001/native/final-native-admission.md",
+        "docs/audits/cumulative-production-admission-closure-001/native/final-material-science-003.json"
+      ]
+    },
+    {
+      "id": "native-development-ratio-tails",
+      "classification": "UNRESOLVED_PERFORMANCE_CAUSALITY",
+      "observation": "Four profiles below 0.95: Wave/workers1/cold 0.900305; mixed/workers2/cold 0.856243; Acid/workers1/warm 0.901620; Acid/workers6/warm 0.943134. Two observations per role do not establish cause. Longer projected-edit diagnostics 0.990526 and 1.005008 preserve literal state/ticks but do not prove general parity.",
+      "next": "Balanced matched repeats with native work-count, scheduler and latency attribution; retain original fixtures and threshold.",
+      "evidence": [
+        "docs/audits/cumulative-production-admission-closure-001/native/final-native-admission.md",
+        "docs/audits/cumulative-production-admission-closure-001/native/final-material-science-003.json"
+      ]
+    },
+    {
+      "id": "mechanical-owned-legacy-throughput",
+      "classification": "UNRESOLVED_PERFORMANCE",
+      "observation": "Inherited median ratios about 0.933 Linux and 0.931 Windows, 24/38 rows below 0.95 per platform. T2 same 304-process population per platform: Linux median 0.9473118631106456, 21/38 below 0.95; Windows 0.9226617686470464, 25/38 below 0.95. Physical observations agree; host contention uncontrolled.",
+      "next": "Preserve all 304 processes/platform, original denominators and no-loss behavior; distinguish causal cost from host variance in the named successor.",
+      "evidence": [
+        "docs/audits/cumulative-production-admission-closure-001/native/final-native-admission.md",
+        "docs/audits/cumulative-production-admission-closure-001/native/final-material-science-003.json",
+        "docs/audits/cumulative-production-admission-closure-001/delivery/final-owned-legacy-performance.json"
+      ]
+    },
+    {
+      "id": "ccd-original-law",
+      "classification": "UNRESOLVED_CORRECTNESS",
+      "observation": "Original CCD population retains 38 passes and 12 failures of 50 obligations.",
+      "next": "Resolve each original failed contact/sweep obligation without substituting unrelated passing mechanical gates.",
+      "evidence": [
+        "docs/audits/cumulative-production-admission-closure-001/native/final-native-admission.md",
+        "docs/audits/cumulative-production-admission-closure-001/native/final-material-science-003.json"
+      ]
+    },
+    {
+      "id": "full-law-tsan-diagnostic-spill",
+      "classification": "CENSORED_ORIGINAL_LAW",
+      "observation": "Original full-law diagnostic-spill TSan run 47027779666, job 143985223075, timed out. Separate T2 six-family 197-test TSan success does not complete that law workload.",
+      "next": "Complete original full-law TSan workload without shortening population or rewriting the timeout.",
+      "evidence": [
+        "docs/audits/cumulative-production-admission-closure-001/native/final-native-admission.md",
+        "docs/audits/cumulative-production-admission-closure-001/native/final-material-science-003.json"
+      ]
+    },
+    {
+      "id": "narrow-sand-pocket",
+      "classification": "DEGRADED_SUPPORTED_BOUNDARY",
+      "observation": "One-cell Sand pocket retains one native cell and zero ingested at tick 49 because rounding and conservative occupancy prevent capture. Wider pocket succeeds. Quantity remains exact with no loss or duplication.",
+      "next": "Characterise narrow geometric boundary; any correction must retain no-loss ownership and coherent simulation masks.",
+      "evidence": [
+        "docs/audits/cumulative-production-admission-closure-001/native/final-native-admission.md",
+        "docs/audits/cumulative-production-admission-closure-001/native/final-material-science-003.json"
+      ]
+    }
+  ],
+  "separate_art_failures": [
+    {
+      "id": "art-collaborative-linux-stale-native",
+      "run_id": 47316694985,
+      "platform": "linux",
+      "source": "1119164b0d32359881d77755fe4e327288c19267",
+      "classification": "INFRASTRUCTURE_CORRECTION_AWAITING_COMPLETE_REQUALIFICATION",
+      "original": "simulation_worker.gd parse lacked native precise_delay_usec; dependent errors exhausted original allowance.",
+      "correction": "Precheckout long paths and fixed line endings retained. Current native source/bytes, backend pointer and full provenance checked before engine launch. Original workloads retained.",
+      "next": "Complete original target-OS population with current source-bound runtimes and retain original process/capture evidence.",
+      "evidence": "docs/audits/cumulative-production-admission-recovery-002/application/ART-RECOVERY.md"
+    },
+    {
+      "id": "art-collaborative-windows-checkout",
+      "run_id": 47316694985,
+      "platform": "windows",
+      "source": "1119164b0d32359881d77755fe4e327288c19267",
+      "classification": "INFRASTRUCTURE_CORRECTION_AWAITING_COMPLETE_REQUALIFICATION",
+      "original": "Checkout failed before collaborative application execution.",
+      "correction": "Precheckout long paths and fixed line endings retained. Current native source/bytes, backend pointer and full provenance checked before engine launch. Original workloads retained.",
+      "next": "Complete original target-OS population with current source-bound runtimes and retain original process/capture evidence.",
+      "evidence": "docs/audits/cumulative-production-admission-recovery-002/application/ART-RECOVERY.md"
+    },
+    {
+      "id": "art-preview-windows-checkout",
+      "run_id": 47316695191,
+      "platform": "windows",
+      "source": "1119164b0d32359881d77755fe4e327288c19267",
+      "classification": "INFRASTRUCTURE_CORRECTION_AWAITING_COMPLETE_REQUALIFICATION",
+      "original": "Checkout failed before graphics; Linux job's success is distinct.",
+      "correction": "Precheckout long paths and fixed line endings retained. Current native source/bytes, backend pointer and full provenance checked before engine launch. Original workloads retained.",
+      "next": "Complete original target-OS population with current source-bound runtimes and retain original process/capture evidence.",
+      "evidence": "docs/audits/cumulative-production-admission-recovery-002/application/ART-RECOVERY.md"
+    },
+    {
+      "id": "art-unattended-capture-windows-checkout",
+      "run_id": 47316694974,
+      "platform": "windows",
+      "source": "1119164b0d32359881d77755fe4e327288c19267",
+      "classification": "INFRASTRUCTURE_CORRECTION_AWAITING_COMPLETE_REQUALIFICATION",
+      "original": "Checkout failed before unattended capture; Linux job's success is distinct.",
+      "correction": "Precheckout long paths and fixed line endings retained. Current native source/bytes, backend pointer and full provenance checked before engine launch. Original workloads retained.",
+      "next": "Complete original target-OS population with current source-bound runtimes and retain original process/capture evidence.",
+      "evidence": "docs/audits/cumulative-production-admission-recovery-002/application/ART-RECOVERY.md"
+    }
+  ],
+  "unsupported_and_owner_obligations": [
+    {
+      "id": "living-organism-capture",
+      "classification": "EXPLICIT_UNSUPPORTED_OPERATION",
+      "observation": "Living Plant, BroadOak, GiantRedwood and LivingLattice capture refuses loss of native biological state; living cells remain native.",
+      "next": "Retain explicit refusal absent separately qualified supported capture contract."
+    },
+    {
+      "id": "evolved-coherent-state-save",
+      "classification": "EXPLICIT_UNSUPPORTED_OPERATION",
+      "observation": "Authored-start saves are supported. Evolved coherent-state capture and Flatten refuse unsupported state loss.",
+      "next": "Preserve supported save contracts and explicit coherent-state capture refusal."
+    },
+    {
+      "id": "portable-materials-native-compilation",
+      "classification": "OUTSIDE_DEPENDENCY_FREE_EVALUATOR_SCOPE",
+      "observation": "Materials Lab native-law compilation requires source and development dependencies.",
+      "next": "Describe boundary in owner guide without presenting source compilation as installed-evaluator capability."
+    },
+    {
+      "id": "reciprocal-helper-definition",
+      "classification": "ACTUAL_BINARIES_REBUILT_CONSUMER_QUALIFICATION_BLOCKED",
+      "observation": "Inherited Linux/Windows helper definitions mismatch one of 52 current inputs, material.hpp. Both current-source builds and actual native contracts passed run 47354869059; graphical consumers failed and helper publication is not admitted.",
+      "next": "Correct diagnosed consumer apparatus; qualify both actual OS populations and independently authenticate originals before publishing actual verified binaries/bindings."
+    },
+    {
+      "id": "reciprocal-research-and-synthetic-lifecycle",
+      "classification": "SEPARATE_UNCLOSED_PROGRAMME_SCOPE",
+      "observation": "Recovery renewal covers original native contracts, four headless seams, input and nine graphical recipes. Separate synthetic lifecycle and full reciprocal research corpora remain outside renewal.",
+      "next": "Retain distinct research/lifecycle acceptance and no implied capability expansion."
+    },
+    {
+      "id": "physical-owner-evaluation",
+      "classification": "NOT_EXECUTED",
+      "observation": "No physical Windows 11 / Ryzen 5600X / TITAN RTX execution or acceptance is claimed.",
+      "next": "Deliver verified source-bound evaluator/guide for bounded owner evaluation; retain Draft/HOLD."
+    }
+  ],
+  "successor_programme": "CUMULATIVE-PERFORMANCE-RECONCILIATION-001",
+  "coverage": {
+    "original_application_families": 16,
+    "current_full_regression_original_archives": 84,
+    "current_full_regression_raw_logs": 1410,
+    "current_full_regression_case_processes": 1326,
+    "current_full_regression_imports": 84,
+    "linux": {
+      "passed": 678,
+      "failed": 0,
+      "timeout": 1
+    },
+    "windows": {
+      "passed": 640,
+      "failed": 4,
+      "timeout": 3
+    },
+    "separate_art_failures": 4,
+    "original_delivery_entries": 15,
+    "native_scientific_performance_entries": 11,
+    "rejected_shader_experiments": 4
+  },
+  "qualification_runs": [
+    {
+      "run_id": 47323908455,
+      "source": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+      "conclusion": "success",
+      "scope": "Native producer."
+    },
+    {
+      "run_id": 47327522673,
+      "source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+      "conclusion": "failure",
+      "scope": "Application/biology and evaluator qualification pass; original independent archive reviewer fails capture-label apparatus."
+    },
+    {
+      "run_id": 47327522963,
+      "source": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+      "conclusion": "failure",
+      "scope": "Complete native/Godot population; original eight Godot nonpasses retained."
+    },
+    {
+      "run_id": 47335119954,
+      "source": "7cfdb4af57761a3df820eccfca1f568afeee2693",
+      "conclusion": "success",
+      "scope": "All three corrected immutable delivery recheck jobs; original application source and archive remain frozen."
+    }
+  ],
+  "custody_evidence": {
+    "current_remote_metadata": "docs/audits/cumulative-production-admission-recovery-002/delivery/github-authentication.json",
+    "independent_original_readback": "docs/audits/cumulative-production-admission-recovery-002/delivery/independent-custody.json",
+    "verifier": "docs/audits/cumulative-production-admission-recovery-002/delivery/verify_recovered_custody.py",
+    "new_engine_executions_in_readback": 0,
+    "extracted_positive_executions": 17,
+    "graphical_captures": 15,
+    "negative_launcher_controls": 10,
+    "committed_windows_processes": 26,
+    "original_evaluator_sha256": "5aec4602d3b5331bb808dcfff5e853d044265155eda65adbcee86415b51928b4",
+    "original_evaluator_bytes": 109621073
+  },
+  "recovery_observations": [
+    {
+      "id": "helper-consumer-first-recovery-attempt",
+      "source": "6d561a70ab5600fa55ed0a1dabbff59d9dbe3771",
+      "run_id": 47354869059,
+      "classification": "FAILED_CONSUMER_ATTEMPT_RETAINED",
+      "linux_artifact": {
+        "id": 15851616995,
+        "bytes": 30927473,
+        "sha256": "c5a5115ee6375c978c068a9b884c2c29e1b81e6f1006d90e9a081b50744efc9d"
+      },
+      "windows_artifact": {
+        "id": 15853331548,
+        "bytes": 11184940,
+        "sha256": "a3e1a811d2580d1d2002a1f4f84e71acff169d2117eed9bcbc0b7ca5c97aa151"
+      },
+      "observation": "Both platforms pass import and four headless consumers; Linux also passes input integrity. All nine graphical recipe processes per platform fail at early lazy-dock assertion. Windows input integrity times out at original 180 seconds after retaining busy-hidden planes, before keyboard/idle planes. Both record source-stage unchanged=false. Local diagnosis identifies new Godot sidecars requiring separately qualified custody correction.",
+      "next": "Preserve originals and deadlines; reexecute corrected source with independent final inventory, process, plane and capture readback."
+    }
+  ]
+}

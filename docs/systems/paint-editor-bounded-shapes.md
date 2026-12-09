@@ -106,6 +106,21 @@ The source-matched API is required before any write. This also works beyond the 
 bridge's 1,024-coordinate limit. RG8 colour, Water dithering and ballistic overlays
 are never interpreted as stored IDs.
 
+Read-only capture uses `capture_stored_material_slice` when the loaded native
+adapter provides it. The same exclusive owner requests at most 4,096 cells after
+every existing per-slice identity, cancellation, pause and settings fence. The
+native method visits the original row-major cells and checks protected rectangles,
+transient bodies and stored-material policy in that order. It returns a copied
+material array only for a complete successful slice; a refusal reports the same
+checked prefix without exposing partial captured values. Native storage never
+escapes, and capture changes neither the World tick nor revision. The previous
+scalar path remains available for adapters without this read-only API; edit
+preflight and write/readback are unchanged. The differential
+`test_paint_capture_slice.gd` covers row and chunk boundaries, protection ordering,
+malformed/capacity inputs, immutable return values and all existing executor
+invalidation fences. Its component timings do not qualify the original landscape
+application or change that application's work or watchdog.
+
 Each written cell is read back. The immutable result reports operation ID,
 requested/applied counts, actual applied prefix, prior and resulting material IDs,
 source identity and recovery possibility. Stop, source replacement, revision

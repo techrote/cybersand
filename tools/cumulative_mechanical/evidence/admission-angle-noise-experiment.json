@@ -1,0 +1,449 @@
+{
+  "schema": "cybersand.cumulative-admission.angle-noise-experiment.v1",
+  "selected_in_application": false,
+  "date_utc": "2026-12-04",
+  "control_source": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+  "control_shader_sha256": "ca77dae5687f0ba9e8393918b28971ffea751c9a6bcbd3fa3a36ad50495e1d32",
+  "candidate_path": "tools/cumulative_mechanical/experiments/material_palette_angle_noise.gdshader",
+  "candidate_shader_sha256": "19675a10f073523e771025de4b8eb861ad965b4889cad92acfbb7420642c038b",
+  "hypothesis": "A runtime-bound four-corner ANGLE loop retains one hash kernel per value_noise call; original four arguments/order and interpolation retained. Full OpenGL follows unchanged original branch.",
+  "local_environment": {
+    "engine": "4.7.stable.official.5b4e0cb0f",
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "graphics": "X11 Mesa llvmpipe software rendering",
+    "native_sha256": "751a18c83adbe208d066dcbacb123fb7c77a2e5d5cd7a6dfec002b7cdb686aec",
+    "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+  },
+  "frames": [
+    {
+      "file": "bounded/captures/bounded-bars-0.raw",
+      "bytes": 819200,
+      "identical": false,
+      "sha256": "01bc0aaea8395aa3923fb3ade59f11b945e699c5db8854d932288ec00e5a934e",
+      "baseline_sha256": "cd2c26ea5a6a26b1a27a23ba14bccd22902434cc7ab6e98ae2daca64f820e55e"
+    },
+    {
+      "file": "bounded/captures/bounded-bars-128.raw",
+      "bytes": 819200,
+      "identical": false,
+      "sha256": "bada01d070a46e441e4729b67d38a837c238a62c850c3be9227333cf98b265bf",
+      "baseline_sha256": "21a3757812a0775fbb0ba8e8b7305f47725bc051e13b23d9e3b2ebb0aa859f6c"
+    },
+    {
+      "file": "bounded/captures/bounded-bars-255.raw",
+      "bytes": 819200,
+      "identical": false,
+      "sha256": "e5f847f498f7e1aea31399a44a55b1041255a7947776f269f05616f1f02dc3c4",
+      "baseline_sha256": "369a025f486f7424cc660bf85670db10f01d44fc36f19d8682e4326a03f6d972"
+    },
+    {
+      "file": "bounded/captures/bounded-blocks-0.raw",
+      "bytes": 819200,
+      "identical": false,
+      "sha256": "3cb8ac3f65a89a30b4ca479a1f3554aa1e2e2d4c57653d29c300e1278bc96f15",
+      "baseline_sha256": "89d0630395c19a9ea6db4df5c05521997cff7bc61d1bd50e2783f9e0f81c7bc1"
+    },
+    {
+      "file": "bounded/captures/bounded-blocks-128.raw",
+      "bytes": 819200,
+      "identical": false,
+      "sha256": "0a8f7c1e5014e5db43ce8ed1f370f9834b7e3296a885bf045415f42d54696ac0",
+      "baseline_sha256": "b335a44e1879d16607747b3f2296813ee1c18678f882bca04cfbb51320d766e6"
+    },
+    {
+      "file": "bounded/captures/bounded-blocks-255.raw",
+      "bytes": 819200,
+      "identical": false,
+      "sha256": "f887a222c962870779b491fd717ace320969ffe485cbe6f3fdc1b21a8f3e4b90",
+      "baseline_sha256": "24a432752a5f456ecb98ebb630c7034be1c7754ad77f73ccea9b994b2d48ae6e"
+    },
+    {
+      "file": "crossfade/captures/condition_0_blend_00.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "199d91fac5a12914f97c0b10baa4a80134ebd4440f33750d5097f1dc47bef0b0",
+      "baseline_sha256": "199d91fac5a12914f97c0b10baa4a80134ebd4440f33750d5097f1dc47bef0b0"
+    },
+    {
+      "file": "crossfade/captures/condition_0_blend_05.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "c9373370f15b7ee90ed37712bc8757fc6c5af2ac4b27d65529752e39ab0d0e8d",
+      "baseline_sha256": "c9373370f15b7ee90ed37712bc8757fc6c5af2ac4b27d65529752e39ab0d0e8d"
+    },
+    {
+      "file": "crossfade/captures/condition_0_blend_10.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "621d4906dbb8c10a5cde55b381da25cccc1e29aeea0161219cf35dce41c12506",
+      "baseline_sha256": "621d4906dbb8c10a5cde55b381da25cccc1e29aeea0161219cf35dce41c12506"
+    },
+    {
+      "file": "crossfade/captures/condition_128_blend_00.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "5a0e94a7c172206c51400b3aff528a50dcd221c1069acf820f5c0e9d5471bde4",
+      "baseline_sha256": "5a0e94a7c172206c51400b3aff528a50dcd221c1069acf820f5c0e9d5471bde4"
+    },
+    {
+      "file": "crossfade/captures/condition_128_blend_05.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "1d8432d84c1c05b474bda0003f0848accb8016c7c2e4dd61e39b252204ec0a4d",
+      "baseline_sha256": "1d8432d84c1c05b474bda0003f0848accb8016c7c2e4dd61e39b252204ec0a4d"
+    },
+    {
+      "file": "crossfade/captures/condition_128_blend_10.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "621d4906dbb8c10a5cde55b381da25cccc1e29aeea0161219cf35dce41c12506",
+      "baseline_sha256": "621d4906dbb8c10a5cde55b381da25cccc1e29aeea0161219cf35dce41c12506"
+    },
+    {
+      "file": "crossfade/captures/condition_255_blend_00.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "8674da36fe11069de1bf0509b8076934f1e7ec1bba6b951d304feaf5204fb51d",
+      "baseline_sha256": "8674da36fe11069de1bf0509b8076934f1e7ec1bba6b951d304feaf5204fb51d"
+    },
+    {
+      "file": "crossfade/captures/condition_255_blend_05.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "46c47dbd8bc7f8e1ebccc76f1c5aa3d865b6892ecd09f1c01d2e4736a53d9133",
+      "baseline_sha256": "46c47dbd8bc7f8e1ebccc76f1c5aa3d865b6892ecd09f1c01d2e4736a53d9133"
+    },
+    {
+      "file": "crossfade/captures/condition_255_blend_10.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "621d4906dbb8c10a5cde55b381da25cccc1e29aeea0161219cf35dce41c12506",
+      "baseline_sha256": "621d4906dbb8c10a5cde55b381da25cccc1e29aeea0161219cf35dce41c12506"
+    },
+    {
+      "file": "crossfade/captures/current_0.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "621d4906dbb8c10a5cde55b381da25cccc1e29aeea0161219cf35dce41c12506",
+      "baseline_sha256": "621d4906dbb8c10a5cde55b381da25cccc1e29aeea0161219cf35dce41c12506"
+    },
+    {
+      "file": "crossfade/captures/current_128.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "621d4906dbb8c10a5cde55b381da25cccc1e29aeea0161219cf35dce41c12506",
+      "baseline_sha256": "621d4906dbb8c10a5cde55b381da25cccc1e29aeea0161219cf35dce41c12506"
+    },
+    {
+      "file": "crossfade/captures/current_255.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "621d4906dbb8c10a5cde55b381da25cccc1e29aeea0161219cf35dce41c12506",
+      "baseline_sha256": "621d4906dbb8c10a5cde55b381da25cccc1e29aeea0161219cf35dce41c12506"
+    },
+    {
+      "file": "crossfade/captures/pan_0_00.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "ee02b812e6dd0261ad0f3a0a31290ee685bf50fe35f689495749680240e5e4fa",
+      "baseline_sha256": "ee02b812e6dd0261ad0f3a0a31290ee685bf50fe35f689495749680240e5e4fa"
+    },
+    {
+      "file": "crossfade/captures/pan_0_05.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "e7db4ba2aa4e73ea028387390fa1e471f2dd5379e76bb1d338f5d58ab70adb63",
+      "baseline_sha256": "e7db4ba2aa4e73ea028387390fa1e471f2dd5379e76bb1d338f5d58ab70adb63"
+    },
+    {
+      "file": "crossfade/captures/pan_0_10.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "65461f193aa9c6a828d6c816096d54ecd6469a9c586d6340857c3a048f285a0e",
+      "baseline_sha256": "65461f193aa9c6a828d6c816096d54ecd6469a9c586d6340857c3a048f285a0e"
+    },
+    {
+      "file": "crossfade/captures/pan_128_00.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "a07e4e2418d958af56f6599895a19f3ae28c6f76bbb091cf9b72c23e9757cd33",
+      "baseline_sha256": "a07e4e2418d958af56f6599895a19f3ae28c6f76bbb091cf9b72c23e9757cd33"
+    },
+    {
+      "file": "crossfade/captures/pan_128_05.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "74892977ef24e7d20a379dd498008443e1e6450f0c4dc36c74165a36ddb4c88d",
+      "baseline_sha256": "74892977ef24e7d20a379dd498008443e1e6450f0c4dc36c74165a36ddb4c88d"
+    },
+    {
+      "file": "crossfade/captures/pan_128_10.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "65461f193aa9c6a828d6c816096d54ecd6469a9c586d6340857c3a048f285a0e",
+      "baseline_sha256": "65461f193aa9c6a828d6c816096d54ecd6469a9c586d6340857c3a048f285a0e"
+    },
+    {
+      "file": "crossfade/captures/pan_255_00.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "db33651c1c3a889db6c04c3d06dfee4ccac776a0881004ea31d9617d81dd9ddd",
+      "baseline_sha256": "db33651c1c3a889db6c04c3d06dfee4ccac776a0881004ea31d9617d81dd9ddd"
+    },
+    {
+      "file": "crossfade/captures/pan_255_05.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "41bdb282e75d53968a6e136016e66a6de5c24cb8522656664e8a443492015dc3",
+      "baseline_sha256": "41bdb282e75d53968a6e136016e66a6de5c24cb8522656664e8a443492015dc3"
+    },
+    {
+      "file": "crossfade/captures/pan_255_10.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "65461f193aa9c6a828d6c816096d54ecd6469a9c586d6340857c3a048f285a0e",
+      "baseline_sha256": "65461f193aa9c6a828d6c816096d54ecd6469a9c586d6340857c3a048f285a0e"
+    },
+    {
+      "file": "crossfade/captures/program_clamped_control.raw",
+      "bytes": 65536,
+      "identical": true,
+      "sha256": "2b620a93260a44abc856b27770eea4e6ea411391b10b61637a8998d093c1a0d6",
+      "baseline_sha256": "2b620a93260a44abc856b27770eea4e6ea411391b10b61637a8998d093c1a0d6"
+    },
+    {
+      "file": "crossfade/captures/program_production_bound.raw",
+      "bytes": 65536,
+      "identical": true,
+      "sha256": "568c33eb755de03d386090f4ea34d265f3151f98bed48d3cdc1f601ff554680f",
+      "baseline_sha256": "568c33eb755de03d386090f4ea34d265f3151f98bed48d3cdc1f601ff554680f"
+    },
+    {
+      "file": "crossfade/captures/reference_0.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "199d91fac5a12914f97c0b10baa4a80134ebd4440f33750d5097f1dc47bef0b0",
+      "baseline_sha256": "199d91fac5a12914f97c0b10baa4a80134ebd4440f33750d5097f1dc47bef0b0"
+    },
+    {
+      "file": "crossfade/captures/reference_128.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "5a0e94a7c172206c51400b3aff528a50dcd221c1069acf820f5c0e9d5471bde4",
+      "baseline_sha256": "5a0e94a7c172206c51400b3aff528a50dcd221c1069acf820f5c0e9d5471bde4"
+    },
+    {
+      "file": "crossfade/captures/reference_255.raw",
+      "bytes": 36864,
+      "identical": true,
+      "sha256": "8674da36fe11069de1bf0509b8076934f1e7ec1bba6b951d304feaf5204fb51d",
+      "baseline_sha256": "8674da36fe11069de1bf0509b8076934f1e7ec1bba6b951d304feaf5204fb51d"
+    },
+    {
+      "file": "full/captures/full-bars-0.raw",
+      "bytes": 819200,
+      "identical": true,
+      "sha256": "cd2c26ea5a6a26b1a27a23ba14bccd22902434cc7ab6e98ae2daca64f820e55e",
+      "baseline_sha256": "cd2c26ea5a6a26b1a27a23ba14bccd22902434cc7ab6e98ae2daca64f820e55e"
+    },
+    {
+      "file": "full/captures/full-bars-128.raw",
+      "bytes": 819200,
+      "identical": true,
+      "sha256": "21a3757812a0775fbb0ba8e8b7305f47725bc051e13b23d9e3b2ebb0aa859f6c",
+      "baseline_sha256": "21a3757812a0775fbb0ba8e8b7305f47725bc051e13b23d9e3b2ebb0aa859f6c"
+    },
+    {
+      "file": "full/captures/full-bars-255.raw",
+      "bytes": 819200,
+      "identical": true,
+      "sha256": "369a025f486f7424cc660bf85670db10f01d44fc36f19d8682e4326a03f6d972",
+      "baseline_sha256": "369a025f486f7424cc660bf85670db10f01d44fc36f19d8682e4326a03f6d972"
+    },
+    {
+      "file": "full/captures/full-blocks-0.raw",
+      "bytes": 819200,
+      "identical": true,
+      "sha256": "89d0630395c19a9ea6db4df5c05521997cff7bc61d1bd50e2783f9e0f81c7bc1",
+      "baseline_sha256": "89d0630395c19a9ea6db4df5c05521997cff7bc61d1bd50e2783f9e0f81c7bc1"
+    },
+    {
+      "file": "full/captures/full-blocks-128.raw",
+      "bytes": 819200,
+      "identical": true,
+      "sha256": "b335a44e1879d16607747b3f2296813ee1c18678f882bca04cfbb51320d766e6",
+      "baseline_sha256": "b335a44e1879d16607747b3f2296813ee1c18678f882bca04cfbb51320d766e6"
+    },
+    {
+      "file": "full/captures/full-blocks-255.raw",
+      "bytes": 819200,
+      "identical": true,
+      "sha256": "24a432752a5f456ecb98ebb630c7034be1c7754ad77f73ccea9b994b2d48ae6e",
+      "baseline_sha256": "24a432752a5f456ecb98ebb630c7034be1c7754ad77f73ccea9b994b2d48ae6e"
+    }
+  ],
+  "raw_frame_count": 38,
+  "raw_bytes": 10846208,
+  "byte_identical_frames": 32,
+  "all_raw_frames_identical": false,
+  "numerical_differences": [
+    {
+      "frame": "bounded-bars-0.raw",
+      "components": 204800,
+      "changed": 86,
+      "max_abs": 0.0009765625,
+      "mean_abs": 1.3291835898598947e-07,
+      "above_2_255": 0,
+      "nonfinite": 0
+    },
+    {
+      "frame": "bounded-bars-128.raw",
+      "components": 204800,
+      "changed": 86,
+      "max_abs": 0.0009765625,
+      "mean_abs": 1.3291835898598947e-07,
+      "above_2_255": 0,
+      "nonfinite": 0
+    },
+    {
+      "frame": "bounded-bars-255.raw",
+      "components": 204800,
+      "changed": 86,
+      "max_abs": 0.0009765625,
+      "mean_abs": 1.3291835898598947e-07,
+      "above_2_255": 0,
+      "nonfinite": 0
+    },
+    {
+      "frame": "bounded-blocks-0.raw",
+      "components": 204800,
+      "changed": 486,
+      "max_abs": 0.0009765625,
+      "mean_abs": 8.657574426251813e-07,
+      "above_2_255": 0,
+      "nonfinite": 0
+    },
+    {
+      "frame": "bounded-blocks-128.raw",
+      "components": 204800,
+      "changed": 486,
+      "max_abs": 0.0009765625,
+      "mean_abs": 8.657574426251813e-07,
+      "above_2_255": 0,
+      "nonfinite": 0
+    },
+    {
+      "frame": "bounded-blocks-255.raw",
+      "components": 204800,
+      "changed": 486,
+      "max_abs": 0.0009765625,
+      "mean_abs": 8.657574426251813e-07,
+      "above_2_255": 0,
+      "nonfinite": 0
+    }
+  ],
+  "numerical_format": "Image.FORMAT_RGBAF (11), four little-endian float32 components per pixel; 320*160*4*4=819200 bytes. Initial half-float exploratory decoding was invalid and is not a result.",
+  "processes": [
+    {
+      "variant": "full",
+      "fixture": "probe_palette_dispatch",
+      "status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 16.05008041400015,
+      "shader_sha256": "19675a10f073523e771025de4b8eb861ad965b4889cad92acfbb7420642c038b",
+      "log_sha256": "0a2081ccfcbb72fa18683cb79f83febe3608ce646daa18faa5ca8857fc0f8711",
+      "command": [
+        "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+        "--display-driver",
+        "x11",
+        "--rendering-method",
+        "gl_compatibility",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/b768da0f1685/cybersand/godot",
+        "--script",
+        "res://tests/probe_palette_dispatch.gd"
+      ]
+    },
+    {
+      "variant": "bounded",
+      "fixture": "probe_palette_dispatch",
+      "status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 12.989345248000063,
+      "shader_sha256": "19675a10f073523e771025de4b8eb861ad965b4889cad92acfbb7420642c038b",
+      "log_sha256": "95cf8725036181d323de8d84d203e2dcc7ca2e8b0055b647c82ce4fc7dae6054",
+      "command": [
+        "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+        "--display-driver",
+        "x11",
+        "--rendering-method",
+        "gl_compatibility",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/b768da0f1685/cybersand/godot",
+        "--script",
+        "res://tests/probe_palette_dispatch.gd"
+      ]
+    },
+    {
+      "variant": "crossfade",
+      "fixture": "test_palette_crossfade_render",
+      "status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 11.379575787000249,
+      "shader_sha256": "19675a10f073523e771025de4b8eb861ad965b4889cad92acfbb7420642c038b",
+      "log_sha256": "752b67804a01b700050dc12e00f07bec6123f27df3884e065bc4a686675f7164",
+      "command": [
+        "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+        "--display-driver",
+        "x11",
+        "--rendering-method",
+        "gl_compatibility",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/b768da0f1685/cybersand/godot",
+        "--script",
+        "res://tests/test_palette_crossfade_render.gd"
+      ]
+    }
+  ],
+  "compile_guard": {
+    "command": [
+      "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/workspace/scratch/b768da0f1685/cybersand/godot",
+      "--script",
+      "res://tests/test_palette_shader_compile_bounds.gd"
+    ],
+    "exit_code": 0,
+    "natural_completion": true,
+    "elapsed_seconds": 1.7952769000003173,
+    "shader_sha256": "19675a10f073523e771025de4b8eb861ad965b4889cad92acfbb7420642c038b",
+    "log_sha256": "8403df6607013051b2d1e0c021dffcbe0c7b510eb790be740b56cff01fc80117",
+    "assertions": 31,
+    "failures": 0
+  },
+  "original_crossfade": {
+    "assertions": 1274,
+    "failures": 0,
+    "fixture": "palette-bounded-crossfade-v3",
+    "tolerance": 0.00784313725490196,
+    "shader": {
+      "source_bound": true,
+      "source_file_bound": true,
+      "source_file_sha256": "19675a10f073523e771025de4b8eb861ad965b4889cad92acfbb7420642c038b",
+      "source_path": "res://shaders/material_palette.gdshader",
+      "source_sha256": "19675a10f073523e771025de4b8eb861ad965b4889cad92acfbb7420642c038b",
+      "variant": "angle_bounded_crossfade",
+      "variant_sha256": "13cb5cc05274e7599f20d002f251bc4a3c8f740ee29c21e4fd34eb6195d5fe9a"
+    }
+  },
+  "interpretation": "Six bounded198-ID probe frames are not byte-identical and must not be reported exact. Original1274 crossfade assertions pass; all full OpenGL and crossfade paired frames are exact. Small measured probe variance does not change the original strict raw comparison gate. No Windows or production admission at this checkpoint.",
+  "windows_status": "NOT-RUN",
+  "production_admitted": false
+}

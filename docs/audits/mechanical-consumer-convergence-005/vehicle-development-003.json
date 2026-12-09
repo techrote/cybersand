@@ -1,0 +1,4480 @@
+{
+  "application_commit": "f0be6d0bc7c37bf298a9e47f24ca1679f146cdec",
+  "date": "2026-12-03",
+  "development_predecessors": [
+    {
+      "bytes": 15017,
+      "classification": "Wrong runtime setup: failed copy path left baseline native loaded; capability refusals are not a selected-new-native defect.",
+      "log": "segments-001.log",
+      "records": [
+        {
+          "marker": "MECHANICAL_CONSUMER_SEGMENTS",
+          "receipt": {
+            "checks": 57,
+            "engine": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "failures": [
+              "actual native World binds to only mechanical owner",
+              "ordinary reconstruction does not claim native interval capture",
+              "first interval admitted",
+              "native preparation before cancellation",
+              "cancellation settles acceptance without inventing dispatch",
+              "fresh consumer sample after accepted cancellation: { \"ok\": false, \"accepted\": false, \"reason\": \"capture_refused\", \"queued\": false, \"advanced\": false }",
+              "actual native World binds to only mechanical owner",
+              "ordinary reconstruction does not claim native interval capture",
+              "first interval admitted",
+              "native preparation before cancellation",
+              "cancellation settles acceptance without inventing dispatch",
+              "fresh consumer sample after accepted cancellation: { \"ok\": false, \"accepted\": false, \"reason\": \"capture_refused\", \"queued\": false, \"advanced\": false }",
+              "actual native World binds to only mechanical owner",
+              "ordinary reconstruction does not claim native interval capture",
+              "first interval admitted",
+              "native preparation before cancellation",
+              "cancellation settles acceptance without inventing dispatch",
+              "fresh consumer sample after accepted cancellation: { \"ok\": false, \"accepted\": false, \"reason\": \"capture_refused\", \"queued\": false, \"advanced\": false }",
+              "actual native World binds to only mechanical owner",
+              "ordinary reconstruction does not claim native interval capture",
+              "first interval admitted",
+              "native preparation before cancellation",
+              "cancellation settles acceptance without inventing dispatch",
+              "fresh consumer sample after accepted cancellation: { \"ok\": false, \"accepted\": false, \"reason\": \"capture_refused\", \"queued\": false, \"advanced\": false }"
+            ],
+            "measurements": [],
+            "ok": false,
+            "physics_server": "RapierPhysicsServer2D",
+            "scope": "actual empty native World intervals plus live mechanical consumer bodies; not a migrated native vehicle material roster"
+          }
+        }
+      ],
+      "sha256": "2075bfe835395b2caa553aacf031d3427cad520fc7dd008899b7a12cd03e2ee6"
+    },
+    {
+      "bytes": 3749,
+      "classification": "Failed new adapter validation: opaque negative RefCounted ObjectID was incorrectly treated as a bounded positive generation counter.",
+      "log": "segments-002.log",
+      "records": [
+        {
+          "marker": "MECHANICAL_CONSUMER_SEGMENTS",
+          "receipt": {
+            "checks": 25,
+            "engine": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "failures": [
+              "planning read binds at native idle: { \"ok\": false, \"accepted\": false, \"reason\": \"command_boundary_identity\", \"queued\": false, \"advanced\": false }",
+              "planning read binds at native idle: { \"ok\": false, \"accepted\": false, \"reason\": \"command_boundary_identity\", \"queued\": false, \"advanced\": false }",
+              "planning read binds at native idle: { \"ok\": false, \"accepted\": false, \"reason\": \"command_boundary_identity\", \"queued\": false, \"advanced\": false }",
+              "planning read binds at native idle: { \"ok\": false, \"accepted\": false, \"reason\": \"command_boundary_identity\", \"queued\": false, \"advanced\": false }"
+            ],
+            "measurements": [],
+            "ok": false,
+            "physics_server": "RapierPhysicsServer2D",
+            "scope": "actual empty native World intervals plus live mechanical consumer bodies; not a migrated native vehicle material roster"
+          }
+        }
+      ],
+      "sha256": "c80ea61ce22e8806839e2c6dbec1e14b1dfc13a0e8c0cce35e4c053c9b6b8df1"
+    },
+    {
+      "bytes": 5865,
+      "classification": "Diagnostic reproduces negative opaque native ObjectIDs for the previous refusal.",
+      "log": "segments-003.log",
+      "records": [
+        {
+          "marker": "MECHANICAL_CONSUMER_BOUNDARY_DIAGNOSTIC",
+          "receipt": {
+            "cancelled_sustained_loads": 0,
+            "command_delta": 0.0166666666666667,
+            "completed_segments": 0,
+            "consumed_delta": 0.0,
+            "fault": "",
+            "generation": 1,
+            "interval_delta": 0.0,
+            "interval_id": 0,
+            "last_native_receipt": {},
+            "native_completed_segments": 0,
+            "native_consumed_delta": 0.0,
+            "native_generation": 2,
+            "native_instance_id": -9223372004139203085,
+            "native_lease": 0,
+            "native_reference_held": true,
+            "native_retirement": {},
+            "native_tick_before": -1,
+            "phase": "idle",
+            "remaining_delta": 0.0,
+            "roster_revision": 1,
+            "segment_count": 0
+          }
+        },
+        {
+          "marker": "MECHANICAL_CONSUMER_BOUNDARY_DIAGNOSTIC",
+          "receipt": {
+            "cancelled_sustained_loads": 0,
+            "command_delta": 0.0166666666666667,
+            "completed_segments": 0,
+            "consumed_delta": 0.0,
+            "fault": "",
+            "generation": 2,
+            "interval_delta": 0.0,
+            "interval_id": 0,
+            "last_native_receipt": {},
+            "native_completed_segments": 0,
+            "native_consumed_delta": 0.0,
+            "native_generation": 2,
+            "native_instance_id": -9223372003786881545,
+            "native_lease": 0,
+            "native_reference_held": true,
+            "native_retirement": {},
+            "native_tick_before": -1,
+            "phase": "idle",
+            "remaining_delta": 0.0,
+            "roster_revision": 1,
+            "segment_count": 0
+          }
+        },
+        {
+          "marker": "MECHANICAL_CONSUMER_BOUNDARY_DIAGNOSTIC",
+          "receipt": {
+            "cancelled_sustained_loads": 0,
+            "command_delta": 0.0166666666666667,
+            "completed_segments": 0,
+            "consumed_delta": 0.0,
+            "fault": "",
+            "generation": 3,
+            "interval_delta": 0.0,
+            "interval_id": 0,
+            "last_native_receipt": {},
+            "native_completed_segments": 0,
+            "native_consumed_delta": 0.0,
+            "native_generation": 2,
+            "native_instance_id": -9223372003434560007,
+            "native_lease": 0,
+            "native_reference_held": true,
+            "native_retirement": {},
+            "native_tick_before": -1,
+            "phase": "idle",
+            "remaining_delta": 0.0,
+            "roster_revision": 1,
+            "segment_count": 0
+          }
+        },
+        {
+          "marker": "MECHANICAL_CONSUMER_BOUNDARY_DIAGNOSTIC",
+          "receipt": {
+            "cancelled_sustained_loads": 0,
+            "command_delta": 0.0166666666666667,
+            "completed_segments": 0,
+            "consumed_delta": 0.0,
+            "fault": "",
+            "generation": 4,
+            "interval_delta": 0.0,
+            "interval_id": 0,
+            "last_native_receipt": {},
+            "native_completed_segments": 0,
+            "native_consumed_delta": 0.0,
+            "native_generation": 2,
+            "native_instance_id": -9223372003082238469,
+            "native_lease": 0,
+            "native_reference_held": true,
+            "native_retirement": {},
+            "native_tick_before": -1,
+            "phase": "idle",
+            "remaining_delta": 0.0,
+            "roster_revision": 1,
+            "segment_count": 0
+          }
+        },
+        {
+          "marker": "MECHANICAL_CONSUMER_SEGMENTS",
+          "receipt": {
+            "checks": 25,
+            "engine": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "failures": [
+              "planning read binds at native idle: { \"ok\": false, \"accepted\": false, \"reason\": \"command_boundary_identity\", \"queued\": false, \"advanced\": false }",
+              "planning read binds at native idle: { \"ok\": false, \"accepted\": false, \"reason\": \"command_boundary_identity\", \"queued\": false, \"advanced\": false }",
+              "planning read binds at native idle: { \"ok\": false, \"accepted\": false, \"reason\": \"command_boundary_identity\", \"queued\": false, \"advanced\": false }",
+              "planning read binds at native idle: { \"ok\": false, \"accepted\": false, \"reason\": \"command_boundary_identity\", \"queued\": false, \"advanced\": false }"
+            ],
+            "measurements": [],
+            "ok": false,
+            "physics_server": "RapierPhysicsServer2D",
+            "scope": "actual empty native World intervals plus live mechanical consumer bodies; not a migrated native vehicle material roster"
+          }
+        }
+      ],
+      "sha256": "4f4357e27342cee47da774c6b6f9fc817cd12e4581917dc9b50a6e5a803af184"
+    },
+    {
+      "bytes": 6248,
+      "classification": "Passed initial corrected segment join.",
+      "log": "segments-004.log",
+      "records": [
+        {
+          "marker": "MECHANICAL_CONSUMER_SEGMENTS",
+          "receipt": {
+            "checks": 268,
+            "engine": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "failures": [],
+            "measurements": [
+              {
+                "cancelled_status": {
+                  "accepted_sequence": 1,
+                  "cancelled_sequence": 1,
+                  "completed_step": 0,
+                  "dispatched_sequence": 0,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 1,
+                  "published_sequence": 0,
+                  "published_step": 0,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 1
+                },
+                "final_status": {
+                  "accepted_sequence": 2,
+                  "cancelled_sequence": 1,
+                  "completed_step": 1,
+                  "dispatched_sequence": 2,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 1,
+                  "published_sequence": 2,
+                  "published_step": 1,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 2
+                },
+                "native_tick": 1,
+                "observations": [
+                  {
+                    "consumed_delta": 0.0166666666666667,
+                    "native_completed": 1,
+                    "observed_delta": 0.0166666666666667,
+                    "step": 1
+                  }
+                ],
+                "segments": 1,
+                "velocity_x": 0.100000008940697
+              },
+              {
+                "cancelled_status": {
+                  "accepted_sequence": 1,
+                  "cancelled_sequence": 1,
+                  "completed_step": 0,
+                  "dispatched_sequence": 0,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 2,
+                  "published_sequence": 0,
+                  "published_step": 0,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 1
+                },
+                "final_status": {
+                  "accepted_sequence": 3,
+                  "cancelled_sequence": 1,
+                  "completed_step": 2,
+                  "dispatched_sequence": 3,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 2,
+                  "published_sequence": 3,
+                  "published_step": 2,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 3
+                },
+                "native_tick": 1,
+                "observations": [
+                  {
+                    "consumed_delta": 0.00833333333333333,
+                    "native_completed": 1,
+                    "observed_delta": 0.00833333333333333,
+                    "step": 1
+                  },
+                  {
+                    "consumed_delta": 0.0166666666666667,
+                    "native_completed": 2,
+                    "observed_delta": 0.00833333333333333,
+                    "step": 2
+                  }
+                ],
+                "segments": 2,
+                "velocity_x": 0.100000008940697
+              },
+              {
+                "cancelled_status": {
+                  "accepted_sequence": 1,
+                  "cancelled_sequence": 1,
+                  "completed_step": 0,
+                  "dispatched_sequence": 0,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 3,
+                  "published_sequence": 0,
+                  "published_step": 0,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 1
+                },
+                "final_status": {
+                  "accepted_sequence": 5,
+                  "cancelled_sequence": 1,
+                  "completed_step": 4,
+                  "dispatched_sequence": 5,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 3,
+                  "published_sequence": 5,
+                  "published_step": 4,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 5
+                },
+                "native_tick": 1,
+                "observations": [
+                  {
+                    "consumed_delta": 0.00416666666666667,
+                    "native_completed": 1,
+                    "observed_delta": 0.00416666666666667,
+                    "step": 1
+                  },
+                  {
+                    "consumed_delta": 0.00833333333333333,
+                    "native_completed": 2,
+                    "observed_delta": 0.00416666666666667,
+                    "step": 2
+                  },
+                  {
+                    "consumed_delta": 0.0125,
+                    "native_completed": 3,
+                    "observed_delta": 0.00416666666666667,
+                    "step": 3
+                  },
+                  {
+                    "consumed_delta": 0.0166666666666667,
+                    "native_completed": 4,
+                    "observed_delta": 0.00416666666666667,
+                    "step": 4
+                  }
+                ],
+                "segments": 4,
+                "velocity_x": 0.100000008940697
+              },
+              {
+                "cancelled_status": {
+                  "accepted_sequence": 1,
+                  "cancelled_sequence": 1,
+                  "completed_step": 0,
+                  "dispatched_sequence": 0,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 4,
+                  "published_sequence": 0,
+                  "published_step": 0,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 1
+                },
+                "final_status": {
+                  "accepted_sequence": 17,
+                  "cancelled_sequence": 1,
+                  "completed_step": 16,
+                  "dispatched_sequence": 17,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 4,
+                  "published_sequence": 17,
+                  "published_step": 16,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 17
+                },
+                "native_tick": 1,
+                "observations": [
+                  {
+                    "consumed_delta": 0.00104166666666667,
+                    "native_completed": 1,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 1
+                  },
+                  {
+                    "consumed_delta": 0.00208333333333333,
+                    "native_completed": 2,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 2
+                  },
+                  {
+                    "consumed_delta": 0.003125,
+                    "native_completed": 3,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 3
+                  },
+                  {
+                    "consumed_delta": 0.00416666666666667,
+                    "native_completed": 4,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 4
+                  },
+                  {
+                    "consumed_delta": 0.00520833333333333,
+                    "native_completed": 5,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 5
+                  },
+                  {
+                    "consumed_delta": 0.00625,
+                    "native_completed": 6,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 6
+                  },
+                  {
+                    "consumed_delta": 0.00729166666666667,
+                    "native_completed": 7,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 7
+                  },
+                  {
+                    "consumed_delta": 0.00833333333333333,
+                    "native_completed": 8,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 8
+                  },
+                  {
+                    "consumed_delta": 0.009375,
+                    "native_completed": 9,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 9
+                  },
+                  {
+                    "consumed_delta": 0.0104166666666667,
+                    "native_completed": 10,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 10
+                  },
+                  {
+                    "consumed_delta": 0.0114583333333333,
+                    "native_completed": 11,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 11
+                  },
+                  {
+                    "consumed_delta": 0.0125,
+                    "native_completed": 12,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 12
+                  },
+                  {
+                    "consumed_delta": 0.0135416666666667,
+                    "native_completed": 13,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 13
+                  },
+                  {
+                    "consumed_delta": 0.0145833333333333,
+                    "native_completed": 14,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 14
+                  },
+                  {
+                    "consumed_delta": 0.015625,
+                    "native_completed": 15,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 15
+                  },
+                  {
+                    "consumed_delta": 0.0166666666666667,
+                    "native_completed": 16,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 16
+                  }
+                ],
+                "segments": 16,
+                "velocity_x": 0.100000016391277
+              }
+            ],
+            "ok": true,
+            "physics_server": "RapierPhysicsServer2D",
+            "scope": "actual empty native World intervals plus live mechanical consumer bodies; not a migrated native vehicle material roster"
+          }
+        }
+      ],
+      "sha256": "c42925e8bf79ec2c3a01dac45af935def63777d51c8b2362400bed85c1226d95"
+    },
+    {
+      "bytes": 6369,
+      "classification": "Passed extended324-check boundary cases on local GCC14 native.",
+      "log": "segments-005.log",
+      "records": [
+        {
+          "marker": "MECHANICAL_CONSUMER_SEGMENTS",
+          "receipt": {
+            "checks": 324,
+            "engine": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "failures": [],
+            "measurements": [
+              {
+                "cancelled_status": {
+                  "accepted_sequence": 1,
+                  "cancelled_sequence": 1,
+                  "completed_step": 0,
+                  "dispatched_sequence": 0,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 1,
+                  "published_sequence": 0,
+                  "published_step": 0,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 1
+                },
+                "dispatch_capture_refusals": 1,
+                "final_status": {
+                  "accepted_sequence": 2,
+                  "cancelled_sequence": 1,
+                  "completed_step": 1,
+                  "dispatched_sequence": 2,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 1,
+                  "published_sequence": 2,
+                  "published_step": 1,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 2
+                },
+                "native_tick": 1,
+                "observations": [
+                  {
+                    "consumed_delta": 0.0166666666666667,
+                    "native_completed": 1,
+                    "observed_delta": 0.0166666666666667,
+                    "step": 1
+                  }
+                ],
+                "segments": 1,
+                "velocity_x": 0.100000008940697
+              },
+              {
+                "cancelled_status": {
+                  "accepted_sequence": 1,
+                  "cancelled_sequence": 1,
+                  "completed_step": 0,
+                  "dispatched_sequence": 0,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 2,
+                  "published_sequence": 0,
+                  "published_step": 0,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 1
+                },
+                "dispatch_capture_refusals": 2,
+                "final_status": {
+                  "accepted_sequence": 3,
+                  "cancelled_sequence": 1,
+                  "completed_step": 2,
+                  "dispatched_sequence": 3,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 2,
+                  "published_sequence": 3,
+                  "published_step": 2,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 3
+                },
+                "native_tick": 1,
+                "observations": [
+                  {
+                    "consumed_delta": 0.00833333333333333,
+                    "native_completed": 1,
+                    "observed_delta": 0.00833333333333333,
+                    "step": 1
+                  },
+                  {
+                    "consumed_delta": 0.0166666666666667,
+                    "native_completed": 2,
+                    "observed_delta": 0.00833333333333333,
+                    "step": 2
+                  }
+                ],
+                "segments": 2,
+                "velocity_x": 0.100000008940697
+              },
+              {
+                "cancelled_status": {
+                  "accepted_sequence": 1,
+                  "cancelled_sequence": 1,
+                  "completed_step": 0,
+                  "dispatched_sequence": 0,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 3,
+                  "published_sequence": 0,
+                  "published_step": 0,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 1
+                },
+                "dispatch_capture_refusals": 4,
+                "final_status": {
+                  "accepted_sequence": 5,
+                  "cancelled_sequence": 1,
+                  "completed_step": 4,
+                  "dispatched_sequence": 5,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 3,
+                  "published_sequence": 5,
+                  "published_step": 4,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 5
+                },
+                "native_tick": 1,
+                "observations": [
+                  {
+                    "consumed_delta": 0.00416666666666667,
+                    "native_completed": 1,
+                    "observed_delta": 0.00416666666666667,
+                    "step": 1
+                  },
+                  {
+                    "consumed_delta": 0.00833333333333333,
+                    "native_completed": 2,
+                    "observed_delta": 0.00416666666666667,
+                    "step": 2
+                  },
+                  {
+                    "consumed_delta": 0.0125,
+                    "native_completed": 3,
+                    "observed_delta": 0.00416666666666667,
+                    "step": 3
+                  },
+                  {
+                    "consumed_delta": 0.0166666666666667,
+                    "native_completed": 4,
+                    "observed_delta": 0.00416666666666667,
+                    "step": 4
+                  }
+                ],
+                "segments": 4,
+                "velocity_x": 0.100000008940697
+              },
+              {
+                "cancelled_status": {
+                  "accepted_sequence": 1,
+                  "cancelled_sequence": 1,
+                  "completed_step": 0,
+                  "dispatched_sequence": 0,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 4,
+                  "published_sequence": 0,
+                  "published_step": 0,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 1
+                },
+                "dispatch_capture_refusals": 16,
+                "final_status": {
+                  "accepted_sequence": 17,
+                  "cancelled_sequence": 1,
+                  "completed_step": 16,
+                  "dispatched_sequence": 17,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 4,
+                  "published_sequence": 17,
+                  "published_step": 16,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 17
+                },
+                "native_tick": 1,
+                "observations": [
+                  {
+                    "consumed_delta": 0.00104166666666667,
+                    "native_completed": 1,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 1
+                  },
+                  {
+                    "consumed_delta": 0.00208333333333333,
+                    "native_completed": 2,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 2
+                  },
+                  {
+                    "consumed_delta": 0.003125,
+                    "native_completed": 3,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 3
+                  },
+                  {
+                    "consumed_delta": 0.00416666666666667,
+                    "native_completed": 4,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 4
+                  },
+                  {
+                    "consumed_delta": 0.00520833333333333,
+                    "native_completed": 5,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 5
+                  },
+                  {
+                    "consumed_delta": 0.00625,
+                    "native_completed": 6,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 6
+                  },
+                  {
+                    "consumed_delta": 0.00729166666666667,
+                    "native_completed": 7,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 7
+                  },
+                  {
+                    "consumed_delta": 0.00833333333333333,
+                    "native_completed": 8,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 8
+                  },
+                  {
+                    "consumed_delta": 0.009375,
+                    "native_completed": 9,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 9
+                  },
+                  {
+                    "consumed_delta": 0.0104166666666667,
+                    "native_completed": 10,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 10
+                  },
+                  {
+                    "consumed_delta": 0.0114583333333333,
+                    "native_completed": 11,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 11
+                  },
+                  {
+                    "consumed_delta": 0.0125,
+                    "native_completed": 12,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 12
+                  },
+                  {
+                    "consumed_delta": 0.0135416666666667,
+                    "native_completed": 13,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 13
+                  },
+                  {
+                    "consumed_delta": 0.0145833333333333,
+                    "native_completed": 14,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 14
+                  },
+                  {
+                    "consumed_delta": 0.015625,
+                    "native_completed": 15,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 15
+                  },
+                  {
+                    "consumed_delta": 0.0166666666666667,
+                    "native_completed": 16,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 16
+                  }
+                ],
+                "segments": 16,
+                "velocity_x": 0.100000016391277
+              }
+            ],
+            "ok": true,
+            "physics_server": "RapierPhysicsServer2D",
+            "scope": "actual empty native World intervals plus live mechanical consumer bodies; not a migrated native vehicle material roster"
+          }
+        }
+      ],
+      "sha256": "0f83dfdfaa94a70d7397f9ef496d23c58a785a04007776d2e9c973047e413e7f"
+    },
+    {
+      "bytes": 6369,
+      "classification": "Passed324checks after root payload-retirement guard on local GCC14 native.",
+      "log": "segments-006.log",
+      "records": [
+        {
+          "marker": "MECHANICAL_CONSUMER_SEGMENTS",
+          "receipt": {
+            "checks": 324,
+            "engine": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "failures": [],
+            "measurements": [
+              {
+                "cancelled_status": {
+                  "accepted_sequence": 1,
+                  "cancelled_sequence": 1,
+                  "completed_step": 0,
+                  "dispatched_sequence": 0,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 1,
+                  "published_sequence": 0,
+                  "published_step": 0,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 1
+                },
+                "dispatch_capture_refusals": 1,
+                "final_status": {
+                  "accepted_sequence": 2,
+                  "cancelled_sequence": 1,
+                  "completed_step": 1,
+                  "dispatched_sequence": 2,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 1,
+                  "published_sequence": 2,
+                  "published_step": 1,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 2
+                },
+                "native_tick": 1,
+                "observations": [
+                  {
+                    "consumed_delta": 0.0166666666666667,
+                    "native_completed": 1,
+                    "observed_delta": 0.0166666666666667,
+                    "step": 1
+                  }
+                ],
+                "segments": 1,
+                "velocity_x": 0.100000008940697
+              },
+              {
+                "cancelled_status": {
+                  "accepted_sequence": 1,
+                  "cancelled_sequence": 1,
+                  "completed_step": 0,
+                  "dispatched_sequence": 0,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 2,
+                  "published_sequence": 0,
+                  "published_step": 0,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 1
+                },
+                "dispatch_capture_refusals": 2,
+                "final_status": {
+                  "accepted_sequence": 3,
+                  "cancelled_sequence": 1,
+                  "completed_step": 2,
+                  "dispatched_sequence": 3,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 2,
+                  "published_sequence": 3,
+                  "published_step": 2,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 3
+                },
+                "native_tick": 1,
+                "observations": [
+                  {
+                    "consumed_delta": 0.00833333333333333,
+                    "native_completed": 1,
+                    "observed_delta": 0.00833333333333333,
+                    "step": 1
+                  },
+                  {
+                    "consumed_delta": 0.0166666666666667,
+                    "native_completed": 2,
+                    "observed_delta": 0.00833333333333333,
+                    "step": 2
+                  }
+                ],
+                "segments": 2,
+                "velocity_x": 0.100000008940697
+              },
+              {
+                "cancelled_status": {
+                  "accepted_sequence": 1,
+                  "cancelled_sequence": 1,
+                  "completed_step": 0,
+                  "dispatched_sequence": 0,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 3,
+                  "published_sequence": 0,
+                  "published_step": 0,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 1
+                },
+                "dispatch_capture_refusals": 4,
+                "final_status": {
+                  "accepted_sequence": 5,
+                  "cancelled_sequence": 1,
+                  "completed_step": 4,
+                  "dispatched_sequence": 5,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 3,
+                  "published_sequence": 5,
+                  "published_step": 4,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 5
+                },
+                "native_tick": 1,
+                "observations": [
+                  {
+                    "consumed_delta": 0.00416666666666667,
+                    "native_completed": 1,
+                    "observed_delta": 0.00416666666666667,
+                    "step": 1
+                  },
+                  {
+                    "consumed_delta": 0.00833333333333333,
+                    "native_completed": 2,
+                    "observed_delta": 0.00416666666666667,
+                    "step": 2
+                  },
+                  {
+                    "consumed_delta": 0.0125,
+                    "native_completed": 3,
+                    "observed_delta": 0.00416666666666667,
+                    "step": 3
+                  },
+                  {
+                    "consumed_delta": 0.0166666666666667,
+                    "native_completed": 4,
+                    "observed_delta": 0.00416666666666667,
+                    "step": 4
+                  }
+                ],
+                "segments": 4,
+                "velocity_x": 0.100000008940697
+              },
+              {
+                "cancelled_status": {
+                  "accepted_sequence": 1,
+                  "cancelled_sequence": 1,
+                  "completed_step": 0,
+                  "dispatched_sequence": 0,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 4,
+                  "published_sequence": 0,
+                  "published_step": 0,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 1
+                },
+                "dispatch_capture_refusals": 16,
+                "final_status": {
+                  "accepted_sequence": 17,
+                  "cancelled_sequence": 1,
+                  "completed_step": 16,
+                  "dispatched_sequence": 17,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 4,
+                  "published_sequence": 17,
+                  "published_step": 16,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 17
+                },
+                "native_tick": 1,
+                "observations": [
+                  {
+                    "consumed_delta": 0.00104166666666667,
+                    "native_completed": 1,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 1
+                  },
+                  {
+                    "consumed_delta": 0.00208333333333333,
+                    "native_completed": 2,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 2
+                  },
+                  {
+                    "consumed_delta": 0.003125,
+                    "native_completed": 3,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 3
+                  },
+                  {
+                    "consumed_delta": 0.00416666666666667,
+                    "native_completed": 4,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 4
+                  },
+                  {
+                    "consumed_delta": 0.00520833333333333,
+                    "native_completed": 5,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 5
+                  },
+                  {
+                    "consumed_delta": 0.00625,
+                    "native_completed": 6,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 6
+                  },
+                  {
+                    "consumed_delta": 0.00729166666666667,
+                    "native_completed": 7,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 7
+                  },
+                  {
+                    "consumed_delta": 0.00833333333333333,
+                    "native_completed": 8,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 8
+                  },
+                  {
+                    "consumed_delta": 0.009375,
+                    "native_completed": 9,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 9
+                  },
+                  {
+                    "consumed_delta": 0.0104166666666667,
+                    "native_completed": 10,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 10
+                  },
+                  {
+                    "consumed_delta": 0.0114583333333333,
+                    "native_completed": 11,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 11
+                  },
+                  {
+                    "consumed_delta": 0.0125,
+                    "native_completed": 12,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 12
+                  },
+                  {
+                    "consumed_delta": 0.0135416666666667,
+                    "native_completed": 13,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 13
+                  },
+                  {
+                    "consumed_delta": 0.0145833333333333,
+                    "native_completed": 14,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 14
+                  },
+                  {
+                    "consumed_delta": 0.015625,
+                    "native_completed": 15,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 15
+                  },
+                  {
+                    "consumed_delta": 0.0166666666666667,
+                    "native_completed": 16,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 16
+                  }
+                ],
+                "segments": 16,
+                "velocity_x": 0.100000016391277
+              }
+            ],
+            "ok": true,
+            "physics_server": "RapierPhysicsServer2D",
+            "scope": "actual empty native World intervals plus live mechanical consumer bodies; not a migrated native vehicle material roster"
+          }
+        }
+      ],
+      "sha256": "0f83dfdfaa94a70d7397f9ef496d23c58a785a04007776d2e9c973047e413e7f"
+    },
+    {
+      "bytes": 13854,
+      "classification": "Passed matched numerical pipeline parity on local GCC14 native; original timing distributions retained.",
+      "log": "delivery-001.log",
+      "records": [
+        {
+          "marker": "MECHANICAL_CONSUMER_DELIVERY",
+          "receipt": {
+            "checks": 6792,
+            "engine": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "failures": [],
+            "measurements": [
+              {
+                "cold_command_boundary_usec": 448,
+                "command_boundary_usec": {
+                  "max": 731,
+                  "p50": 402,
+                  "p95": 601,
+                  "p99": 667
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 244,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 140,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 957,
+                  "p50": 126,
+                  "p95": 333,
+                  "p99": 836
+                },
+                "pipeline": "sample_deliver",
+                "population": 1,
+                "repeat": 0,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 580,
+                "command_boundary_usec": {
+                  "max": 2624,
+                  "p50": 583,
+                  "p95": 822,
+                  "p99": 2183
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 245,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 143,
+                  "samples": 140,
+                  "submit_usec": 163
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 2320,
+                  "p50": 135,
+                  "p95": 550,
+                  "p99": 1589
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 1,
+                "repeat": 0,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 707,
+                "command_boundary_usec": {
+                  "max": 9575,
+                  "p50": 590,
+                  "p95": 1050,
+                  "p99": 1384
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 176,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 142,
+                  "samples": 140,
+                  "submit_usec": 308
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 2249,
+                  "p50": 127,
+                  "p95": 336,
+                  "p99": 547
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 1,
+                "repeat": 1,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 590,
+                "command_boundary_usec": {
+                  "max": 2567,
+                  "p50": 429,
+                  "p95": 755,
+                  "p99": 1614
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 197,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 142,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 1935,
+                  "p50": 137,
+                  "p95": 400,
+                  "p99": 1266
+                },
+                "pipeline": "sample_deliver",
+                "population": 1,
+                "repeat": 1,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 464,
+                "command_boundary_usec": {
+                  "max": 3103,
+                  "p50": 623,
+                  "p95": 1027,
+                  "p99": 2173
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 440,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 346,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 5046,
+                  "p50": 182,
+                  "p95": 552,
+                  "p99": 2159
+                },
+                "pipeline": "sample_deliver",
+                "population": 1,
+                "repeat": 2,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 993,
+                "command_boundary_usec": {
+                  "max": 2073,
+                  "p50": 937,
+                  "p95": 1612,
+                  "p99": 1778
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 349,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 236,
+                  "samples": 140,
+                  "submit_usec": 253
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 3547,
+                  "p50": 199,
+                  "p95": 845,
+                  "p99": 2340
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 1,
+                "repeat": 2,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 1432,
+                "command_boundary_usec": {
+                  "max": 8888,
+                  "p50": 1494,
+                  "p95": 2394,
+                  "p99": 6926
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 819,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 542,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 2827,
+                  "p50": 227,
+                  "p95": 552,
+                  "p99": 2611
+                },
+                "pipeline": "sample_deliver",
+                "population": 4,
+                "repeat": 0,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 1780,
+                "command_boundary_usec": {
+                  "max": 4009,
+                  "p50": 2041,
+                  "p95": 3000,
+                  "p99": 3271
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 678,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 614,
+                  "samples": 140,
+                  "submit_usec": 819
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 11829,
+                  "p50": 200,
+                  "p95": 875,
+                  "p99": 5098
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 4,
+                "repeat": 0,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 1792,
+                "command_boundary_usec": {
+                  "max": 3681,
+                  "p50": 1845,
+                  "p95": 2501,
+                  "p99": 2986
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 795,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 452,
+                  "samples": 140,
+                  "submit_usec": 500
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 2513,
+                  "p50": 184,
+                  "p95": 738,
+                  "p99": 1944
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 4,
+                "repeat": 1,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 1332,
+                "command_boundary_usec": {
+                  "max": 3285,
+                  "p50": 1393,
+                  "p95": 2180,
+                  "p99": 3225
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 726,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 476,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 5442,
+                  "p50": 207,
+                  "p95": 2912,
+                  "p99": 3298
+                },
+                "pipeline": "sample_deliver",
+                "population": 4,
+                "repeat": 1,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 1280,
+                "command_boundary_usec": {
+                  "max": 11475,
+                  "p50": 1501,
+                  "p95": 2227,
+                  "p99": 3481
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 735,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 629,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 6889,
+                  "p50": 233,
+                  "p95": 1347,
+                  "p99": 3310
+                },
+                "pipeline": "sample_deliver",
+                "population": 4,
+                "repeat": 2,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 2250,
+                "command_boundary_usec": {
+                  "max": 4328,
+                  "p50": 2102,
+                  "p95": 3100,
+                  "p99": 3705
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 655,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 545,
+                  "samples": 140,
+                  "submit_usec": 660
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 1899,
+                  "p50": 203,
+                  "p95": 506,
+                  "p99": 983
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 4,
+                "repeat": 2,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 4627,
+                "command_boundary_usec": {
+                  "max": 6635,
+                  "p50": 4454,
+                  "p95": 5578,
+                  "p99": 6229
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 2841,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 2243,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 1265,
+                  "p50": 291,
+                  "p95": 731,
+                  "p99": 1179
+                },
+                "pipeline": "sample_deliver",
+                "population": 16,
+                "repeat": 0,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 6105,
+                "command_boundary_usec": {
+                  "max": 32497,
+                  "p50": 6317,
+                  "p95": 10008,
+                  "p99": 17088
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 2201,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 1806,
+                  "samples": 140,
+                  "submit_usec": 1684
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 1743,
+                  "p50": 279,
+                  "p95": 611,
+                  "p99": 1025
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 16,
+                "repeat": 0,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 5429,
+                "command_boundary_usec": {
+                  "max": 12181,
+                  "p50": 5887,
+                  "p95": 7130,
+                  "p99": 11749
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 1377,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 1156,
+                  "samples": 140,
+                  "submit_usec": 1256
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 3329,
+                  "p50": 277,
+                  "p95": 865,
+                  "p99": 1841
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 16,
+                "repeat": 1,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 3831,
+                "command_boundary_usec": {
+                  "max": 18170,
+                  "p50": 3476,
+                  "p95": 5853,
+                  "p99": 10757
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 2436,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 1738,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 1415,
+                  "p50": 231,
+                  "p95": 521,
+                  "p99": 1136
+                },
+                "pipeline": "sample_deliver",
+                "population": 16,
+                "repeat": 1,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 3482,
+                "command_boundary_usec": {
+                  "max": 6003,
+                  "p50": 4313,
+                  "p95": 5688,
+                  "p99": 5916
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 2384,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 3379,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 26147,
+                  "p50": 254,
+                  "p95": 646,
+                  "p99": 5158
+                },
+                "pipeline": "sample_deliver",
+                "population": 16,
+                "repeat": 2,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 5546,
+                "command_boundary_usec": {
+                  "max": 8277,
+                  "p50": 6138,
+                  "p95": 7472,
+                  "p99": 7942
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 2082,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 1590,
+                  "samples": 140,
+                  "submit_usec": 1562
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 1809,
+                  "p50": 281,
+                  "p95": 572,
+                  "p99": 1035
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 16,
+                "repeat": 2,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 17143,
+                "command_boundary_usec": {
+                  "max": 20702,
+                  "p50": 10840,
+                  "p95": 16675,
+                  "p99": 19588
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 6147,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 4117,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 18569,
+                  "p50": 543,
+                  "p95": 1082,
+                  "p99": 4597
+                },
+                "pipeline": "sample_deliver",
+                "population": 64,
+                "repeat": 0,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 14568,
+                "command_boundary_usec": {
+                  "max": 94396,
+                  "p50": 15418,
+                  "p95": 28098,
+                  "p99": 56053
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 18544,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 6154,
+                  "samples": 140,
+                  "submit_usec": 4525
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 7303,
+                  "p50": 660,
+                  "p95": 1570,
+                  "p99": 4525
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 64,
+                "repeat": 0,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 13463,
+                "command_boundary_usec": {
+                  "max": 108463,
+                  "p50": 14634,
+                  "p95": 27402,
+                  "p99": 72117
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 5116,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 3761,
+                  "samples": 140,
+                  "submit_usec": 3874
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 2089,
+                  "p50": 544,
+                  "p95": 991,
+                  "p99": 1795
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 64,
+                "repeat": 1,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 10411,
+                "command_boundary_usec": {
+                  "max": 40891,
+                  "p50": 10662,
+                  "p95": 17446,
+                  "p99": 39086
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 4967,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 4048,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 4492,
+                  "p50": 608,
+                  "p95": 2128,
+                  "p99": 4359
+                },
+                "pipeline": "sample_deliver",
+                "population": 64,
+                "repeat": 1,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 10110,
+                "command_boundary_usec": {
+                  "max": 18799,
+                  "p50": 10967,
+                  "p95": 17301,
+                  "p99": 18186
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 6069,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 4472,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 4097,
+                  "p50": 600,
+                  "p95": 1194,
+                  "p99": 2695
+                },
+                "pipeline": "sample_deliver",
+                "population": 64,
+                "repeat": 2,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 14060,
+                "command_boundary_usec": {
+                  "max": 66998,
+                  "p50": 15204,
+                  "p95": 25708,
+                  "p99": 31733
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 6170,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 3807,
+                  "samples": 140,
+                  "submit_usec": 4533
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 3275,
+                  "p50": 569,
+                  "p95": 1278,
+                  "p99": 1898
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 64,
+                "repeat": 2,
+                "steps": 140,
+                "warmup_steps": 20
+              }
+            ],
+            "ok": true,
+            "physics_server": "RapierPhysicsServer2D",
+            "scope": "matched synchronous consumer boundary cost; native time, graphical FPS and legacy owner throughput are not measured here"
+          }
+        }
+      ],
+      "sha256": "1298eaccc2d727bd4e8f119e9f533a5ee9b2d6432513d0c46253edc3a8250a2e"
+    }
+  ],
+  "ok": true,
+  "performance_comparison": [
+    {
+      "adverse": false,
+      "atomic_median_of_p50_usec": 429,
+      "atomic_over_deferred": 0.7271186440677966,
+      "bodies": 1,
+      "deferred_median_of_p50_usec": 590,
+      "run": "local_gcc14_initial"
+    },
+    {
+      "adverse": false,
+      "atomic_median_of_p50_usec": 1494,
+      "atomic_over_deferred": 0.7319941205291524,
+      "bodies": 4,
+      "deferred_median_of_p50_usec": 2041,
+      "run": "local_gcc14_initial"
+    },
+    {
+      "adverse": false,
+      "atomic_median_of_p50_usec": 4313,
+      "atomic_over_deferred": 0.7026718800912349,
+      "bodies": 16,
+      "deferred_median_of_p50_usec": 6138,
+      "run": "local_gcc14_initial"
+    },
+    {
+      "adverse": false,
+      "atomic_median_of_p50_usec": 10840,
+      "atomic_over_deferred": 0.7129702709813207,
+      "bodies": 64,
+      "deferred_median_of_p50_usec": 15204,
+      "run": "local_gcc14_initial"
+    },
+    {
+      "adverse": false,
+      "atomic_median_of_p50_usec": 661,
+      "atomic_over_deferred": 0.6957894736842105,
+      "bodies": 1,
+      "deferred_median_of_p50_usec": 950,
+      "run": "pinned_native_repeat"
+    },
+    {
+      "adverse": true,
+      "atomic_median_of_p50_usec": 2261,
+      "atomic_over_deferred": 1.0875420875420876,
+      "bodies": 4,
+      "deferred_median_of_p50_usec": 2079,
+      "run": "pinned_native_repeat"
+    },
+    {
+      "adverse": false,
+      "atomic_median_of_p50_usec": 3018,
+      "atomic_over_deferred": 0.7328800388538125,
+      "bodies": 16,
+      "deferred_median_of_p50_usec": 4118,
+      "run": "pinned_native_repeat"
+    },
+    {
+      "adverse": false,
+      "atomic_median_of_p50_usec": 11081,
+      "atomic_over_deferred": 0.674190800681431,
+      "bodies": 64,
+      "deferred_median_of_p50_usec": 16436,
+      "run": "pinned_native_repeat"
+    }
+  ],
+  "performance_interpretation": "Numerical parity passes. Atomic delivery removes one live capture. Initial medians improve27\u201330%; pinned repeat retains a4-body adverse ratio1.08754 and substantial timing tails/solver-time variability. Cause of timing variability is not isolated; no universal speedup, legacy-equivalence, native throughput or FPS claim.",
+  "physical_owner_acceptance": false,
+  "profiles": [
+    {
+      "argv": [
+        "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/8ca1b4b40038/vehicle-project",
+        "--script",
+        "res://tests/test_mechanical_consumer_segments.gd"
+      ],
+      "cwd": "/workspace/scratch/8ca1b4b40038/vehicle-staging",
+      "engine_error_lines": 0,
+      "exit_code": 0,
+      "log": "segments-pinned-003.log",
+      "log_bytes": 6369,
+      "log_sha256": "0f83dfdfaa94a70d7397f9ef496d23c58a785a04007776d2e9c973047e413e7f",
+      "passed": true,
+      "profile": "segments-pinned-003",
+      "records": [
+        {
+          "marker": "MECHANICAL_CONSUMER_SEGMENTS",
+          "receipt": {
+            "checks": 324,
+            "engine": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "failures": [],
+            "measurements": [
+              {
+                "cancelled_status": {
+                  "accepted_sequence": 1,
+                  "cancelled_sequence": 1,
+                  "completed_step": 0,
+                  "dispatched_sequence": 0,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 1,
+                  "published_sequence": 0,
+                  "published_step": 0,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 1
+                },
+                "dispatch_capture_refusals": 1,
+                "final_status": {
+                  "accepted_sequence": 2,
+                  "cancelled_sequence": 1,
+                  "completed_step": 1,
+                  "dispatched_sequence": 2,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 1,
+                  "published_sequence": 2,
+                  "published_step": 1,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 2
+                },
+                "native_tick": 1,
+                "observations": [
+                  {
+                    "consumed_delta": 0.0166666666666667,
+                    "native_completed": 1,
+                    "observed_delta": 0.0166666666666667,
+                    "step": 1
+                  }
+                ],
+                "segments": 1,
+                "velocity_x": 0.100000008940697
+              },
+              {
+                "cancelled_status": {
+                  "accepted_sequence": 1,
+                  "cancelled_sequence": 1,
+                  "completed_step": 0,
+                  "dispatched_sequence": 0,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 2,
+                  "published_sequence": 0,
+                  "published_step": 0,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 1
+                },
+                "dispatch_capture_refusals": 2,
+                "final_status": {
+                  "accepted_sequence": 3,
+                  "cancelled_sequence": 1,
+                  "completed_step": 2,
+                  "dispatched_sequence": 3,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 2,
+                  "published_sequence": 3,
+                  "published_step": 2,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 3
+                },
+                "native_tick": 1,
+                "observations": [
+                  {
+                    "consumed_delta": 0.00833333333333333,
+                    "native_completed": 1,
+                    "observed_delta": 0.00833333333333333,
+                    "step": 1
+                  },
+                  {
+                    "consumed_delta": 0.0166666666666667,
+                    "native_completed": 2,
+                    "observed_delta": 0.00833333333333333,
+                    "step": 2
+                  }
+                ],
+                "segments": 2,
+                "velocity_x": 0.100000008940697
+              },
+              {
+                "cancelled_status": {
+                  "accepted_sequence": 1,
+                  "cancelled_sequence": 1,
+                  "completed_step": 0,
+                  "dispatched_sequence": 0,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 3,
+                  "published_sequence": 0,
+                  "published_step": 0,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 1
+                },
+                "dispatch_capture_refusals": 4,
+                "final_status": {
+                  "accepted_sequence": 5,
+                  "cancelled_sequence": 1,
+                  "completed_step": 4,
+                  "dispatched_sequence": 5,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 3,
+                  "published_sequence": 5,
+                  "published_step": 4,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 5
+                },
+                "native_tick": 1,
+                "observations": [
+                  {
+                    "consumed_delta": 0.00416666666666667,
+                    "native_completed": 1,
+                    "observed_delta": 0.00416666666666667,
+                    "step": 1
+                  },
+                  {
+                    "consumed_delta": 0.00833333333333333,
+                    "native_completed": 2,
+                    "observed_delta": 0.00416666666666667,
+                    "step": 2
+                  },
+                  {
+                    "consumed_delta": 0.0125,
+                    "native_completed": 3,
+                    "observed_delta": 0.00416666666666667,
+                    "step": 3
+                  },
+                  {
+                    "consumed_delta": 0.0166666666666667,
+                    "native_completed": 4,
+                    "observed_delta": 0.00416666666666667,
+                    "step": 4
+                  }
+                ],
+                "segments": 4,
+                "velocity_x": 0.100000008940697
+              },
+              {
+                "cancelled_status": {
+                  "accepted_sequence": 1,
+                  "cancelled_sequence": 1,
+                  "completed_step": 0,
+                  "dispatched_sequence": 0,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 4,
+                  "published_sequence": 0,
+                  "published_step": 0,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 1
+                },
+                "dispatch_capture_refusals": 16,
+                "final_status": {
+                  "accepted_sequence": 17,
+                  "cancelled_sequence": 1,
+                  "completed_step": 16,
+                  "dispatched_sequence": 17,
+                  "dynamic_roster": true,
+                  "effect_scope": "dispatch and completed publication; physical effect requires a mechanical witness",
+                  "generation": 4,
+                  "published_sequence": 17,
+                  "published_step": 16,
+                  "retained_count": 0,
+                  "retired": false,
+                  "roster_revision": 1,
+                  "settled_sequence": 17
+                },
+                "native_tick": 1,
+                "observations": [
+                  {
+                    "consumed_delta": 0.00104166666666667,
+                    "native_completed": 1,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 1
+                  },
+                  {
+                    "consumed_delta": 0.00208333333333333,
+                    "native_completed": 2,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 2
+                  },
+                  {
+                    "consumed_delta": 0.003125,
+                    "native_completed": 3,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 3
+                  },
+                  {
+                    "consumed_delta": 0.00416666666666667,
+                    "native_completed": 4,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 4
+                  },
+                  {
+                    "consumed_delta": 0.00520833333333333,
+                    "native_completed": 5,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 5
+                  },
+                  {
+                    "consumed_delta": 0.00625,
+                    "native_completed": 6,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 6
+                  },
+                  {
+                    "consumed_delta": 0.00729166666666667,
+                    "native_completed": 7,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 7
+                  },
+                  {
+                    "consumed_delta": 0.00833333333333333,
+                    "native_completed": 8,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 8
+                  },
+                  {
+                    "consumed_delta": 0.009375,
+                    "native_completed": 9,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 9
+                  },
+                  {
+                    "consumed_delta": 0.0104166666666667,
+                    "native_completed": 10,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 10
+                  },
+                  {
+                    "consumed_delta": 0.0114583333333333,
+                    "native_completed": 11,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 11
+                  },
+                  {
+                    "consumed_delta": 0.0125,
+                    "native_completed": 12,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 12
+                  },
+                  {
+                    "consumed_delta": 0.0135416666666667,
+                    "native_completed": 13,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 13
+                  },
+                  {
+                    "consumed_delta": 0.0145833333333333,
+                    "native_completed": 14,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 14
+                  },
+                  {
+                    "consumed_delta": 0.015625,
+                    "native_completed": 15,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 15
+                  },
+                  {
+                    "consumed_delta": 0.0166666666666667,
+                    "native_completed": 16,
+                    "observed_delta": 0.00104166666666667,
+                    "step": 16
+                  }
+                ],
+                "segments": 16,
+                "velocity_x": 0.100000016391277
+              }
+            ],
+            "ok": true,
+            "physics_server": "RapierPhysicsServer2D",
+            "scope": "actual empty native World intervals plus live mechanical consumer bodies; not a migrated native vehicle material roster"
+          }
+        }
+      ],
+      "seconds": 4.877887657999963
+    },
+    {
+      "argv": [
+        "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/8ca1b4b40038/vehicle-project",
+        "--script",
+        "res://tests/test_mechanical_consumer_delivery.gd"
+      ],
+      "cwd": "/workspace/scratch/8ca1b4b40038/vehicle-staging",
+      "engine_error_lines": 0,
+      "exit_code": 0,
+      "log": "delivery-pinned-003.log",
+      "log_bytes": 13909,
+      "log_sha256": "dba5fc8fb544aa328276843e65d5bb32bafb1fe90f60abcceedc07d8c2df3a09",
+      "passed": true,
+      "profile": "delivery-pinned-003",
+      "records": [
+        {
+          "marker": "MECHANICAL_CONSUMER_DELIVERY",
+          "receipt": {
+            "checks": 6792,
+            "engine": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "failures": [],
+            "measurements": [
+              {
+                "cold_command_boundary_usec": 582,
+                "command_boundary_usec": {
+                  "max": 1312,
+                  "p50": 661,
+                  "p95": 1132,
+                  "p99": 1268
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 305,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 225,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 684,
+                  "p50": 165,
+                  "p95": 531,
+                  "p99": 663
+                },
+                "pipeline": "sample_deliver",
+                "population": 1,
+                "repeat": 0,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 1175,
+                "command_boundary_usec": {
+                  "max": 15325,
+                  "p50": 950,
+                  "p95": 4680,
+                  "p99": 10316
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 185,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 266,
+                  "samples": 140,
+                  "submit_usec": 156
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 5300,
+                  "p50": 174,
+                  "p95": 1900,
+                  "p99": 2890
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 1,
+                "repeat": 0,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 723,
+                "command_boundary_usec": {
+                  "max": 2052,
+                  "p50": 900,
+                  "p95": 1510,
+                  "p99": 1899
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 903,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 583,
+                  "samples": 140,
+                  "submit_usec": 278
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 2205,
+                  "p50": 172,
+                  "p95": 1508,
+                  "p99": 1836
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 1,
+                "repeat": 1,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 649,
+                "command_boundary_usec": {
+                  "max": 8421,
+                  "p50": 649,
+                  "p95": 3775,
+                  "p99": 7833
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 298,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 280,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 6344,
+                  "p50": 206,
+                  "p95": 3871,
+                  "p99": 5717
+                },
+                "pipeline": "sample_deliver",
+                "population": 1,
+                "repeat": 1,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 2700,
+                "command_boundary_usec": {
+                  "max": 42208,
+                  "p50": 2140,
+                  "p95": 7773,
+                  "p99": 9651
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 434,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 1478,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 9486,
+                  "p50": 3190,
+                  "p95": 6882,
+                  "p99": 8432
+                },
+                "pipeline": "sample_deliver",
+                "population": 1,
+                "repeat": 2,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 11801,
+                "command_boundary_usec": {
+                  "max": 8351,
+                  "p50": 1045,
+                  "p95": 3602,
+                  "p99": 8136
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 834,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 357,
+                  "samples": 140,
+                  "submit_usec": 309
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 5341,
+                  "p50": 201,
+                  "p95": 2966,
+                  "p99": 5307
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 1,
+                "repeat": 2,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 1517,
+                "command_boundary_usec": {
+                  "max": 10598,
+                  "p50": 1597,
+                  "p95": 3634,
+                  "p99": 8306
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 766,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 756,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 1831,
+                  "p50": 211,
+                  "p95": 833,
+                  "p99": 1393
+                },
+                "pipeline": "sample_deliver",
+                "population": 4,
+                "repeat": 0,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 2290,
+                "command_boundary_usec": {
+                  "max": 3420,
+                  "p50": 2079,
+                  "p95": 2881,
+                  "p99": 3372
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 405,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 465,
+                  "samples": 140,
+                  "submit_usec": 369
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 1751,
+                  "p50": 220,
+                  "p95": 409,
+                  "p99": 509
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 4,
+                "repeat": 0,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 2856,
+                "command_boundary_usec": {
+                  "max": 8572,
+                  "p50": 2073,
+                  "p95": 3245,
+                  "p99": 6349
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 614,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 700,
+                  "samples": 140,
+                  "submit_usec": 503
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 4181,
+                  "p50": 215,
+                  "p95": 612,
+                  "p99": 1155
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 4,
+                "repeat": 1,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 1640,
+                "command_boundary_usec": {
+                  "max": 22770,
+                  "p50": 2261,
+                  "p95": 11202,
+                  "p99": 12893
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 5674,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 2967,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 10309,
+                  "p50": 935,
+                  "p95": 6814,
+                  "p99": 8357
+                },
+                "pipeline": "sample_deliver",
+                "population": 4,
+                "repeat": 1,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 5993,
+                "command_boundary_usec": {
+                  "max": 22432,
+                  "p50": 4534,
+                  "p95": 12418,
+                  "p99": 15821
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 812,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 3545,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 10145,
+                  "p50": 2641,
+                  "p95": 7148,
+                  "p99": 9042
+                },
+                "pipeline": "sample_deliver",
+                "population": 4,
+                "repeat": 2,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 12410,
+                "command_boundary_usec": {
+                  "max": 93541,
+                  "p50": 9266,
+                  "p95": 20211,
+                  "p99": 32647
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 2091,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 7062,
+                  "samples": 140,
+                  "submit_usec": 11203
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 16164,
+                  "p50": 3245,
+                  "p95": 9828,
+                  "p99": 13502
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 4,
+                "repeat": 2,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 28247,
+                "command_boundary_usec": {
+                  "max": 128624,
+                  "p50": 21377,
+                  "p95": 35630,
+                  "p99": 121445
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 1459,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 1091,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 18062,
+                  "p50": 2621,
+                  "p95": 9123,
+                  "p99": 12197
+                },
+                "pipeline": "sample_deliver",
+                "population": 16,
+                "repeat": 0,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 5013,
+                "command_boundary_usec": {
+                  "max": 8861,
+                  "p50": 4118,
+                  "p95": 6126,
+                  "p99": 8001
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 1645,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 1299,
+                  "samples": 140,
+                  "submit_usec": 1101
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 1096,
+                  "p50": 276,
+                  "p95": 640,
+                  "p99": 867
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 16,
+                "repeat": 0,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 4753,
+                "command_boundary_usec": {
+                  "max": 15833,
+                  "p50": 4028,
+                  "p95": 9054,
+                  "p99": 13307
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 1447,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 1036,
+                  "samples": 140,
+                  "submit_usec": 1121
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 1856,
+                  "p50": 237,
+                  "p95": 762,
+                  "p99": 998
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 16,
+                "repeat": 1,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 2688,
+                "command_boundary_usec": {
+                  "max": 18746,
+                  "p50": 3018,
+                  "p95": 12463,
+                  "p99": 17377
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 1497,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 1173,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 3311,
+                  "p50": 264,
+                  "p95": 1155,
+                  "p99": 2770
+                },
+                "pipeline": "sample_deliver",
+                "population": 16,
+                "repeat": 1,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 2630,
+                "command_boundary_usec": {
+                  "max": 17446,
+                  "p50": 2989,
+                  "p95": 5882,
+                  "p99": 14052
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 4416,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 1270,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 2492,
+                  "p50": 260,
+                  "p95": 782,
+                  "p99": 2151
+                },
+                "pipeline": "sample_deliver",
+                "population": 16,
+                "repeat": 2,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 4026,
+                "command_boundary_usec": {
+                  "max": 38544,
+                  "p50": 4371,
+                  "p95": 13916,
+                  "p99": 20977
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 3424,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 2442,
+                  "samples": 140,
+                  "submit_usec": 2693
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 7535,
+                  "p50": 286,
+                  "p95": 2665,
+                  "p99": 5352
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 16,
+                "repeat": 2,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 16722,
+                "command_boundary_usec": {
+                  "max": 68128,
+                  "p50": 18157,
+                  "p95": 32678,
+                  "p99": 41500
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 9248,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 6206,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 28360,
+                  "p50": 825,
+                  "p95": 3264,
+                  "p99": 4653
+                },
+                "pipeline": "sample_deliver",
+                "population": 64,
+                "repeat": 0,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 26771,
+                "command_boundary_usec": {
+                  "max": 37198,
+                  "p50": 16346,
+                  "p95": 26906,
+                  "p99": 32241
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 8961,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 6305,
+                  "samples": 140,
+                  "submit_usec": 10242
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 1632,
+                  "p50": 683,
+                  "p95": 1151,
+                  "p99": 1477
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 64,
+                "repeat": 0,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 26050,
+                "command_boundary_usec": {
+                  "max": 98113,
+                  "p50": 18586,
+                  "p95": 32975,
+                  "p99": 51904
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 5877,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 3645,
+                  "samples": 140,
+                  "submit_usec": 4375
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 4101,
+                  "p50": 698,
+                  "p95": 1930,
+                  "p99": 3854
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 64,
+                "repeat": 1,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 9920,
+                "command_boundary_usec": {
+                  "max": 62299,
+                  "p50": 10849,
+                  "p95": 14195,
+                  "p99": 22972
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 5057,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 4002,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 1802,
+                  "p50": 567,
+                  "p95": 983,
+                  "p99": 1315
+                },
+                "pipeline": "sample_deliver",
+                "population": 64,
+                "repeat": 1,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 9165,
+                "command_boundary_usec": {
+                  "max": 74691,
+                  "p50": 11081,
+                  "p95": 15544,
+                  "p99": 18448
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 6767,
+                  "empty": 0,
+                  "prepare_usec": 0,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 3928,
+                  "samples": 140,
+                  "submit_usec": 0
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 2568,
+                  "p50": 634,
+                  "p95": 1431,
+                  "p99": 2114
+                },
+                "pipeline": "sample_deliver",
+                "population": 64,
+                "repeat": 2,
+                "steps": 140,
+                "warmup_steps": 20
+              },
+              {
+                "cold_command_boundary_usec": 16971,
+                "command_boundary_usec": {
+                  "max": 82681,
+                  "p50": 16436,
+                  "p95": 29024,
+                  "p99": 39106
+                },
+                "counts": {
+                  "cancelled": 0,
+                  "deliver_usec": 0,
+                  "empty": 0,
+                  "prepare_usec": 5084,
+                  "prepared": 140,
+                  "queued": 140,
+                  "refused": 0,
+                  "sample_usec": 4052,
+                  "samples": 140,
+                  "submit_usec": 4704
+                },
+                "final_angular": 0.0,
+                "final_position": [
+                  30.3427124023438,
+                  80.0
+                ],
+                "final_velocity": [
+                  0.291666477918625,
+                  0.0
+                ],
+                "measured_steps": 120,
+                "mechanical_advance_usec": {
+                  "max": 4652,
+                  "p50": 668,
+                  "p95": 1384,
+                  "p99": 3945
+                },
+                "pipeline": "sample_prepare_submit",
+                "population": 64,
+                "repeat": 2,
+                "steps": 140,
+                "warmup_steps": 20
+              }
+            ],
+            "ok": true,
+            "physics_server": "RapierPhysicsServer2D",
+            "scope": "matched synchronous consumer boundary cost; native time, graphical FPS and legacy owner throughput are not measured here"
+          }
+        }
+      ],
+      "seconds": 30.417422200000146
+    },
+    {
+      "argv": [
+        "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/8ca1b4b40038/vehicle-project",
+        "res://mechanical_consumer_workshop.tscn",
+        "--",
+        "--mechanical-consumer-smoke"
+      ],
+      "cwd": "/workspace/scratch/8ca1b4b40038/vehicle-staging",
+      "engine_error_lines": 0,
+      "exit_code": 0,
+      "log": "workshop-smoke-pinned-003.log",
+      "log_bytes": 6912,
+      "log_sha256": "6ab764ce5a34c5ad002affde7e3648b3d34ec8ef8f58ec1b4882d84703d40e41",
+      "passed": true,
+      "profile": "workshop-smoke-pinned-003",
+      "records": [
+        {
+          "marker": "MECHANICAL_CONSUMER_WORKSHOP_READY",
+          "receipt": {
+            "display": "headless",
+            "engine": "4.7-stable (official)",
+            "ok": true,
+            "platform": "Linux",
+            "renderer": "gl_compatibility",
+            "scene": "res://mechanical_consumer_workshop.tscn"
+          }
+        },
+        {
+          "marker": "MECHANICAL_CONSUMER_WORKSHOP_SMOKE",
+          "receipt": {
+            "captures": [],
+            "checks": 190,
+            "control_bounds": [
+              {
+                "control": "@OptionButton@18",
+                "family": "water",
+                "fits": true,
+                "rectangle": [
+                  24.0,
+                  104.0,
+                  217.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@19",
+                "family": "water",
+                "fits": true,
+                "rectangle": [
+                  250.0,
+                  104.0,
+                  70.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@20",
+                "family": "water",
+                "fits": true,
+                "rectangle": [
+                  329.0,
+                  104.0,
+                  92.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@21",
+                "family": "water",
+                "fits": true,
+                "rectangle": [
+                  430.0,
+                  104.0,
+                  99.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@22",
+                "family": "water",
+                "fits": true,
+                "rectangle": [
+                  538.0,
+                  104.0,
+                  132.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@23",
+                "family": "water",
+                "fits": true,
+                "rectangle": [
+                  679.0,
+                  104.0,
+                  101.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@24",
+                "family": "water",
+                "fits": true,
+                "rectangle": [
+                  789.0,
+                  104.0,
+                  148.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@HSlider@27",
+                "family": "water",
+                "fits": true,
+                "rectangle": [
+                  77.0,
+                  144.0,
+                  150.0,
+                  16.0
+                ]
+              },
+              {
+                "control": "@HSlider@29",
+                "family": "water",
+                "fits": true,
+                "rectangle": [
+                  292.0,
+                  144.0,
+                  150.0,
+                  16.0
+                ]
+              },
+              {
+                "control": "@CheckButton@30",
+                "family": "water",
+                "fits": true,
+                "rectangle": [
+                  454.0,
+                  144.0,
+                  152.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@31",
+                "family": "water",
+                "fits": true,
+                "rectangle": [
+                  618.0,
+                  144.0,
+                  135.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@OptionButton@42",
+                "family": "water",
+                "fits": true,
+                "rectangle": [
+                  765.0,
+                  144.0,
+                  161.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@CheckButton@43",
+                "family": "water",
+                "fits": true,
+                "rectangle": [
+                  938.0,
+                  144.0,
+                  101.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@OptionButton@18",
+                "family": "traction",
+                "fits": true,
+                "rectangle": [
+                  24.0,
+                  104.0,
+                  217.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@19",
+                "family": "traction",
+                "fits": true,
+                "rectangle": [
+                  250.0,
+                  104.0,
+                  70.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@20",
+                "family": "traction",
+                "fits": true,
+                "rectangle": [
+                  329.0,
+                  104.0,
+                  92.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@21",
+                "family": "traction",
+                "fits": true,
+                "rectangle": [
+                  430.0,
+                  104.0,
+                  99.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@22",
+                "family": "traction",
+                "fits": true,
+                "rectangle": [
+                  538.0,
+                  104.0,
+                  132.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@23",
+                "family": "traction",
+                "fits": true,
+                "rectangle": [
+                  679.0,
+                  104.0,
+                  101.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@24",
+                "family": "traction",
+                "fits": true,
+                "rectangle": [
+                  789.0,
+                  104.0,
+                  148.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@HSlider@27",
+                "family": "traction",
+                "fits": true,
+                "rectangle": [
+                  77.0,
+                  144.0,
+                  150.0,
+                  16.0
+                ]
+              },
+              {
+                "control": "@HSlider@29",
+                "family": "traction",
+                "fits": true,
+                "rectangle": [
+                  292.0,
+                  144.0,
+                  150.0,
+                  16.0
+                ]
+              },
+              {
+                "control": "@CheckButton@30",
+                "family": "traction",
+                "fits": true,
+                "rectangle": [
+                  454.0,
+                  144.0,
+                  152.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@31",
+                "family": "traction",
+                "fits": true,
+                "rectangle": [
+                  618.0,
+                  144.0,
+                  135.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@OptionButton@42",
+                "family": "traction",
+                "fits": true,
+                "rectangle": [
+                  765.0,
+                  144.0,
+                  161.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@CheckButton@43",
+                "family": "traction",
+                "fits": true,
+                "rectangle": [
+                  938.0,
+                  144.0,
+                  101.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@OptionButton@18",
+                "family": "flight",
+                "fits": true,
+                "rectangle": [
+                  24.0,
+                  104.0,
+                  217.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@19",
+                "family": "flight",
+                "fits": true,
+                "rectangle": [
+                  250.0,
+                  104.0,
+                  70.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@20",
+                "family": "flight",
+                "fits": true,
+                "rectangle": [
+                  329.0,
+                  104.0,
+                  92.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@21",
+                "family": "flight",
+                "fits": true,
+                "rectangle": [
+                  430.0,
+                  104.0,
+                  99.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@22",
+                "family": "flight",
+                "fits": true,
+                "rectangle": [
+                  538.0,
+                  104.0,
+                  132.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@23",
+                "family": "flight",
+                "fits": true,
+                "rectangle": [
+                  679.0,
+                  104.0,
+                  101.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@24",
+                "family": "flight",
+                "fits": true,
+                "rectangle": [
+                  789.0,
+                  104.0,
+                  148.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@HSlider@27",
+                "family": "flight",
+                "fits": true,
+                "rectangle": [
+                  77.0,
+                  144.0,
+                  150.0,
+                  16.0
+                ]
+              },
+              {
+                "control": "@HSlider@29",
+                "family": "flight",
+                "fits": true,
+                "rectangle": [
+                  292.0,
+                  144.0,
+                  150.0,
+                  16.0
+                ]
+              },
+              {
+                "control": "@CheckButton@30",
+                "family": "flight",
+                "fits": true,
+                "rectangle": [
+                  454.0,
+                  144.0,
+                  152.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@31",
+                "family": "flight",
+                "fits": true,
+                "rectangle": [
+                  618.0,
+                  144.0,
+                  135.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@OptionButton@42",
+                "family": "flight",
+                "fits": true,
+                "rectangle": [
+                  765.0,
+                  144.0,
+                  161.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@CheckButton@43",
+                "family": "flight",
+                "fits": true,
+                "rectangle": [
+                  938.0,
+                  144.0,
+                  101.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@OptionButton@18",
+                "family": "rotary",
+                "fits": true,
+                "rectangle": [
+                  24.0,
+                  104.0,
+                  217.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@19",
+                "family": "rotary",
+                "fits": true,
+                "rectangle": [
+                  250.0,
+                  104.0,
+                  70.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@20",
+                "family": "rotary",
+                "fits": true,
+                "rectangle": [
+                  329.0,
+                  104.0,
+                  92.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@21",
+                "family": "rotary",
+                "fits": true,
+                "rectangle": [
+                  430.0,
+                  104.0,
+                  99.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@22",
+                "family": "rotary",
+                "fits": true,
+                "rectangle": [
+                  538.0,
+                  104.0,
+                  132.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@23",
+                "family": "rotary",
+                "fits": true,
+                "rectangle": [
+                  679.0,
+                  104.0,
+                  101.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@24",
+                "family": "rotary",
+                "fits": true,
+                "rectangle": [
+                  789.0,
+                  104.0,
+                  148.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@HSlider@27",
+                "family": "rotary",
+                "fits": true,
+                "rectangle": [
+                  77.0,
+                  144.0,
+                  150.0,
+                  16.0
+                ]
+              },
+              {
+                "control": "@HSlider@29",
+                "family": "rotary",
+                "fits": true,
+                "rectangle": [
+                  292.0,
+                  144.0,
+                  150.0,
+                  16.0
+                ]
+              },
+              {
+                "control": "@CheckButton@30",
+                "family": "rotary",
+                "fits": true,
+                "rectangle": [
+                  454.0,
+                  144.0,
+                  152.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@Button@31",
+                "family": "rotary",
+                "fits": true,
+                "rectangle": [
+                  618.0,
+                  144.0,
+                  135.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@OptionButton@42",
+                "family": "rotary",
+                "fits": true,
+                "rectangle": [
+                  765.0,
+                  144.0,
+                  161.0,
+                  31.0
+                ]
+              },
+              {
+                "control": "@CheckButton@43",
+                "family": "rotary",
+                "fits": true,
+                "rectangle": [
+                  938.0,
+                  144.0,
+                  101.0,
+                  31.0
+                ]
+              }
+            ],
+            "display": "headless",
+            "engine": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "executable_path": "/workspace/scratch/8ca1b4b40038/runtime-base/Godot_v4.7-stable_linux.x86_64",
+            "failures": [],
+            "measurements": [
+              {
+                "family": "water",
+                "generation": 2,
+                "mechanical_steps": 30,
+                "native_tick": 30,
+                "state": [
+                  129.784301757812,
+                  87.9583053588867,
+                  -0.00647728238254786,
+                  5.54157304763794,
+                  -9.80688762664795,
+                  -0.0901401042938232,
+                  3.5,
+                  49.0,
+                  12.0,
+                  0.0
+                ]
+              },
+              {
+                "family": "traction",
+                "generation": 4,
+                "mechanical_steps": 1,
+                "native_tick": -1,
+                "state": [
+                  96.8157348632812,
+                  130.0,
+                  -0.0798425823450089,
+                  1.27731812000275,
+                  0.0,
+                  -0.189381256699562,
+                  2.0,
+                  48.0,
+                  8.0,
+                  0.0,
+                  128.0,
+                  150.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  2.0,
+                  640.0,
+                  8.0,
+                  1.0
+                ]
+              },
+              {
+                "family": "flight",
+                "generation": 6,
+                "mechanical_steps": 1,
+                "native_tick": -1,
+                "state": [
+                  81.8702011108398,
+                  129.850326538086,
+                  -0.028825169429183,
+                  37.3455085754395,
+                  -0.80843597650528,
+                  -0.105247892439365,
+                  2.0,
+                  24.0,
+                  3.0,
+                  0.0
+                ]
+              },
+              {
+                "family": "rotary",
+                "generation": 8,
+                "mechanical_steps": 1,
+                "native_tick": -1,
+                "state": [
+                  128.0,
+                  128.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  2.0,
+                  8.0,
+                  8.0,
+                  1.0,
+                  128.0,
+                  128.0,
+                  0.0319485478103161,
+                  0.0,
+                  0.0,
+                  0.113994732499123,
+                  2.0,
+                  70.0,
+                  7.0,
+                  0.0
+                ]
+              }
+            ],
+            "native_worker_choices": [
+              1,
+              2,
+              4,
+              6
+            ],
+            "ok": true,
+            "physics_server": "RapierPhysicsServer2D",
+            "platform": "Linux",
+            "project_path": "/workspace/scratch/8ca1b4b40038/vehicle-project/",
+            "scene": "res://mechanical_consumer_workshop.tscn",
+            "scope": "actual consumer scene controls, reconstruction, worker replacement and ordinary launcher return",
+            "world_replacements": 9
+          }
+        }
+      ],
+      "seconds": 3.5804527099999177
+    }
+  ],
+  "qualification_limits": [
+    "Local Linux headless execution; no hosted Windows or owner acceptance.",
+    "Empty native material roster in segmented command tests; actual Water workshop remains existing single-segment Workbench route.",
+    "Whole vehicle applications, native flooding/excavation and cellular aircraft structural migration remain incomplete.",
+    "Finite actuator new admission currently limited to free/static pairs and a passive COM pin; off-COM investigation is separate."
+  ],
+  "raw_evidence_archive": {
+    "bytes": 125026,
+    "contains_runtime_binary": false,
+    "entries": 49,
+    "file": "vehicle-consumer-evidence-003.zip",
+    "published": false,
+    "sha256": "221465e7df3e576fcf052ac54d09726d3c65db76132b0816303f43bb412d1e96"
+  },
+  "runtime": {
+    "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "native_manifest_sha256": "f0fd7e4674e629c4049e323ecc7c6e51b2e4b31b8aa662afc493c5ad2f813e8b",
+    "native_sha256": "0123a1665f2311ce84cb9010aca1dc1c13151aafaab132280c5092bef2131cc0",
+    "native_source_commit": "a740ab390caad7bceb1962f0df69373a309506c2",
+    "native_toolchain": {
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+      "godot_cpp_library_sha256": "bc5f860471475c745ebad2b45988607a15c9a35c6996b0f08fea37570e6ef666",
+      "platform": "linux",
+      "scons": "4.10.1",
+      "toolchain_drift": false,
+      "windows_toolchain_archive_sha256": null
+    }
+  },
+  "schema": "cybersand.mechanical-consumer-vehicles.pinned-runtime.v1",
+  "scope": "Pinned native actual-engine command/segment integration and ordinary consumer scene. Timing remains local shared-host evidence.",
+  "script_inputs": {
+    "godot/mechanical_consumer_workshop.tscn": "64d5df86caf49ed200a38195d809be245f9acdec3972d37434b2f14d6511eb8b",
+    "godot/scripts/mechanical_consumer_adapter.gd": "e0aa60fb28a795a19b626973e73f146e337a0b36106007e0e00369608b178c39",
+    "godot/scripts/mechanical_consumer_commands.gd": "cc514d81db37b0006f2cb5d888832d75d53b7e08fbd068198df176556034c43e",
+    "godot/scripts/mechanical_consumer_specimen.gd": "bc66ba75339a89127366d9d4f238fe8867445186d2ff57075015b103117d89cf",
+    "godot/scripts/mechanical_consumer_workshop.gd": "d9248ad6b1e12cd8a49d362802b8f8f2b7ec1e433fcd309b55b96fb255936ba0",
+    "godot/scripts/mechanical_environmental_forces.gd": "3fb2a5429fe4f00bb6da78199a8fddb084935acd805cd62cbdd14e4911b9ed1b",
+    "godot/scripts/mechanical_finite_actuator.gd": "46a22b24f276db5dad855d754c498ec24589fd9caf12df06c8e83d8cff6805cf",
+    "godot/scripts/mechanical_interval_session.gd": "333494b92ca35dd0ea87ba2b05ae26936fa0f6bab790d491765bfd1a5b830c24",
+    "godot/scripts/mechanical_member_roster.gd": "ef0303ebf70377c826742f5129059ed65c8b0b3a302bb2ea6cea98eb9f867c5c",
+    "godot/scripts/pixelboat_controller.gd": "58acc29cb9226eec6ff9d18a8eccbdbf5ff316867beeb628047a4dc98737a814",
+    "godot/scripts/pixelboat_profile.gd": "e773349b26baa248a58a3459158979e00e35bde4680103574a27f37f0cbe86c7",
+    "godot/scripts/pixelflyers/flight_model.gd": "403cffd3296a43c6968357fbf75a5b2ba78630017184dd725800277ba0b226e9",
+    "godot/scripts/rapier_owned_session.gd": "eb43fc4c19c09691af4e66d749bd20cb809f1a88a75e3f09127e799e12d284aa",
+    "godot/scripts/rapier_semantic_reconstruction.gd": "02f1b81ee65a8402db160a0793cd7833237593ae0584a153fbf37bfc0aaf8403",
+    "godot/scripts/workbench_physics_bridge.gd": "2ff6f680d4edd1308e70d0718c12888ca763f66cb5a8284110ee81c645dcb335",
+    "godot/tests/support/mechanical_consumer_fixture.gd": "f6d4f3069a4610a8c1653c635cf7d56c12b3632e4eaa5d6e8183534f16ed35d8",
+    "godot/tests/test_mechanical_consumer_binding.gd": "b46caf0aa381e91f9109a94bbb4d245eb601351b04b436d472c265554aa90451",
+    "godot/tests/test_mechanical_consumer_delivery.gd": "3276690d1d94114e461d3333809e9fbdce5704d53e4465253bf37089511aa34b",
+    "godot/tests/test_mechanical_consumer_segments.gd": "bd702685252ff0174c4848b9bfa994cc624e6301143cbac642f564000b026b62",
+    "godot/tests/test_mechanical_consumer_specimens.gd": "97f40c4a6132d7e9e4001560be95a04768a401d546b1f209f4dac24e1f10e93c"
+  },
+  "windows_execution": false
+}
