@@ -530,16 +530,6 @@ vec2 block_courses(vec2 pixel, vec2 size, float seed) {
 	return vec2(seam, cheap_hash(vec2(floor(shifted / size.x), row) + vec2(seed)));
 }
 
-// The vertex stage supplies an exact, immutable traversal bound. ANGLE keeps
-// these nine literal-order cellular samples rolled instead of cloning their
-// arithmetic at every call site. No user uniform can reduce the sample count.
-#ifdef CYBER_BOUNDED_CROSSFADE
-varying flat float palette_cell_last;
-void vertex() {
-	palette_cell_last = 1.0;
-}
-#endif
-
 // Cheap jittered cellular field: x = distance to nearest site, y = gap to the
 // second site (small near borders), z = owning site hash.
 vec3 cell_field(vec2 pixel, float size, float seed) {
@@ -547,13 +537,8 @@ vec3 cell_field(vec2 pixel, float size, float seed) {
 	float nearest = 9.0;
 	float second = 9.0;
 	float owner = 0.0;
-#ifdef CYBER_BOUNDED_CROSSFADE
-	int cell_last = int(palette_cell_last);
-#else
-	int cell_last = 1;
-#endif
-	for (int y = -1; y <= cell_last; y++) {
-		for (int x = -1; x <= cell_last; x++) {
+	for (int y = -1; y <= 1; y++) {
+		for (int x = -1; x <= 1; x++) {
 			vec2 candidate = cell + vec2(float(x), float(y));
 			vec2 site = (candidate + vec2(0.15) + vec2(cheap_hash(candidate + vec2(seed)),
 				cheap_hash(candidate + vec2(seed + 7.0))) * 0.7) * size;
