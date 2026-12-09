@@ -1,0 +1,43 @@
+{
+  "application_source": "3be9720fdae430086f5cc2b96c4241f6fa57e5d5",
+  "application_tree": "20ab9a6ac9f48d7e437bf476e2f62f9fd65105f0",
+  "files": {
+    "Q-original21/RECOVERY-MANIFEST.json": {
+      "bytes": 778,
+      "sha256": "724739918d26cd93bdd9ca343be788e96db543a4960211d9009281023941be94"
+    },
+    "Q-original21/Run-Owner-Batch.ps1": {
+      "bytes": 5806,
+      "sha256": "f12c427ea62374335fbf2c7381b942deb1e81379f8d8d8f4862dc8bee0a5b58b"
+    },
+    "Q-original21/owner-acquisition.json": {
+      "bytes": 3063,
+      "sha256": "be9d2264eea1550c44c8f4deb0038e4453f6394f0f3b2036ba0146e0e61f630d"
+    },
+    "Q-original21/owner-packet.json": {
+      "bytes": 5123,
+      "sha256": "c4ee510798122e13c29d0f39c182bd42a422d4593b90c013dd319be51e4729fb"
+    },
+    "Q-original21/recovery_acquire.py": {
+      "bytes": 15658,
+      "sha256": "163e9ba518d798c0a98575d642aea7ad0e469aff01978527fd3ea93095a40a5f"
+    },
+    "Q-owner-refresh-pins.json": {
+      "bytes": 1957,
+      "sha256": "e6e2cd9e9e669c8d2e0715f6063a7e97aa89db454ecadc8ee3d2030bce03705c"
+    }
+  },
+  "original_hosted_prepare_review_run": 48400323061,
+  "original_kit_artifact": {
+    "bytes": 479622,
+    "id": 16333355288,
+    "sha256": "f5e894e425250e2d65d9cf4967f69dd583143ed8cfd714d818f46e9ca46524f3"
+  },
+  "original_kit_zip": {
+    "bytes": 11444,
+    "sha256": "405489c0acee9ee8dcb2b33e1143f6e02266d9110976daa533a8327c11ab868f"
+  },
+  "original_observer_source": "5397241f7706bc943deedb9a8d3f26d9b3e0b1b7",
+  "schema": "cybersand.completion005.owner-reference-fixture.v1",
+  "scope": "Verbatim independently authenticated Q five-file original21 kit and pins. Original22 unit controls and16 actual Windows parser/relocation/adverse-entry controls remain. No application or physical acceptance claimed."
+}

@@ -1,0 +1,73 @@
+{
+  "artifacts": {
+    "evaluator": {
+      "api_head_sha": "3be9720fdae430086f5cc2b96c4241f6fa57e5d5",
+      "artifact_digest": "sha256:6f1a4b5328eabd09faa847ef87e8318a792baaabaeab70803d90ebe2941c80a7",
+      "artifact_id": 16289208550,
+      "bytes": 110443832,
+      "name": "cumulative-mechanical-windows-evaluator-48309934136-1",
+      "original_producer_log_sha256": "dddca9f923f3bae99928af050e8cbf53376609bce5ef46c19aded4f7aa06a25d",
+      "producer": {
+        "id": 148337612821,
+        "name": "windows-evaluator",
+        "run_attempt": 1,
+        "run_id": 48309934136
+      },
+      "provider_metadata_sha256": "6e3d86635e28998e4b8ce4166c18e8638e145c5be8494d4ad4fcfd842fb147de",
+      "run_id": 48309934136
+    },
+    "native": {
+      "api_head_sha": "3be9720fdae430086f5cc2b96c4241f6fa57e5d5",
+      "artifact_digest": "sha256:35e703c7d43ac933a082b43c5b5a17a872ee57dec368776813c3c2a823b75a9f",
+      "artifact_id": 16287839928,
+      "bytes": 2911473,
+      "name": "native-candidate-windows-48309874523-1",
+      "original_producer_log_sha256": "b2d02d1c77ea9afd38cac9abe3dca612234a5327f6d656c37669a035eacb1886",
+      "producer": {
+        "id": 148323910553,
+        "name": "full-godot / windows x86_64",
+        "run_attempt": 1,
+        "run_id": 48309874523
+      },
+      "provider_metadata_sha256": "12994178fe07ac7bc9aca3f724be9347ce7dc1d0effbebc4726b7eaace7f3fbe",
+      "run_id": 48309874523
+    }
+  },
+  "engine_url": "https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip",
+  "members": {
+    "CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-3be9720fdae430086f5cc2b96c4241f6fa57e5d5.zip": {
+      "kind": "evaluator",
+      "member": "CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-3be9720fdae430086f5cc2b96c4241f6fa57e5d5.zip"
+    },
+    "delivery-receipt.json": {
+      "kind": "evaluator",
+      "member": "CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-3be9720fdae430086f5cc2b96c4241f6fa57e5d5.json"
+    },
+    "native-candidate/candidate-provenance.json": {
+      "kind": "native",
+      "member": "candidate-provenance.json"
+    },
+    "native-candidate/cybersand_native.windows.x86_64.dll": {
+      "kind": "native",
+      "member": "cybersand_native.windows.x86_64.dll"
+    },
+    "native-candidate/runtime.sha256": {
+      "kind": "native",
+      "member": "runtime.sha256"
+    },
+    "native-candidate/source-sha.txt": {
+      "kind": "native",
+      "member": "source-sha.txt"
+    },
+    "native-candidate/toolchain.txt": {
+      "kind": "native",
+      "member": "toolchain.txt"
+    }
+  },
+  "owner_packet_sha256": "c4ee510798122e13c29d0f39c182bd42a422d4593b90c013dd319be51e4729fb",
+  "repository": "techrote/cybersand",
+  "schema": "cybersand.admission003.owner-recovery-acquisition.v1",
+  "scope": "Fixed original provider artifacts and original owner packet; no admission, runtime substitution or new build",
+  "source": "3be9720fdae430086f5cc2b96c4241f6fa57e5d5",
+  "tree": "20ab9a6ac9f48d7e437bf476e2f62f9fd65105f0"
+}

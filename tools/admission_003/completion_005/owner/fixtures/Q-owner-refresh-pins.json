@@ -1,0 +1,45 @@
+{
+  "application": {
+    "source": "3be9720fdae430086f5cc2b96c4241f6fa57e5d5",
+    "tree": "20ab9a6ac9f48d7e437bf476e2f62f9fd65105f0"
+  },
+  "artifacts": {
+    "evaluator": {
+      "artifact_id": 16289208550,
+      "bytes": 110443832,
+      "event": "workflow_dispatch",
+      "head_branch": "integration/cumulative-foundation-performance-closure-002",
+      "job_id": 148337612821,
+      "job_name": "windows-evaluator",
+      "name": "cumulative-mechanical-windows-evaluator-48309934136-1",
+      "run_attempt": 1,
+      "run_id": 48309934136,
+      "sha256": "6f1a4b5328eabd09faa847ef87e8318a792baaabaeab70803d90ebe2941c80a7",
+      "source": "3be9720fdae430086f5cc2b96c4241f6fa57e5d5",
+      "workflow_path": ".github/workflows/cumulative-runtime-delivery-001.yml"
+    },
+    "native": {
+      "artifact_id": 16287839928,
+      "bytes": 2911473,
+      "event": "workflow_dispatch",
+      "head_branch": "integration/cumulative-foundation-performance-closure-002",
+      "job_id": 148323910553,
+      "job_name": "full-godot / windows x86_64",
+      "name": "native-candidate-windows-48309874523-1",
+      "run_attempt": 1,
+      "run_id": 48309874523,
+      "sha256": "35e703c7d43ac933a082b43c5b5a17a872ee57dec368776813c3c2a823b75a9f",
+      "source": "3be9720fdae430086f5cc2b96c4241f6fa57e5d5",
+      "workflow_path": ".github/workflows/cumulative-foundation-full-002.yml"
+    }
+  },
+  "engine": {
+    "bytes": 83764371,
+    "sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+    "url": "https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip"
+  },
+  "helpers_commit": "b49578afefe308fd04c450811553d75fb80d396b",
+  "owner_batch_sha256": "58ef01d1de795c846bf0ac7df9c391e9b8f2273efdf50a22eceec56ccfbc80e9",
+  "repository": "techrote/cybersand",
+  "schema": "cybersand.admission003.hosted-owner-refresh-pins.v1"
+}

@@ -1,0 +1,23 @@
+{
+  "files": {
+    "Run-Owner-Batch.ps1": {
+      "bytes": 5806,
+      "sha256": "f12c427ea62374335fbf2c7381b942deb1e81379f8d8d8f4862dc8bee0a5b58b"
+    },
+    "owner-acquisition.json": {
+      "bytes": 3063,
+      "sha256": "be9d2264eea1550c44c8f4deb0038e4453f6394f0f3b2036ba0146e0e61f630d"
+    },
+    "owner-packet.json": {
+      "bytes": 5123,
+      "sha256": "c4ee510798122e13c29d0f39c182bd42a422d4593b90c013dd319be51e4729fb"
+    },
+    "recovery_acquire.py": {
+      "bytes": 15658,
+      "sha256": "163e9ba518d798c0a98575d642aea7ad0e469aff01978527fd3ea93095a40a5f"
+    }
+  },
+  "scope": "Prepared acquisition and execution only; no owner hardware was accessed",
+  "source": "3be9720fdae430086f5cc2b96c4241f6fa57e5d5",
+  "tree": "20ab9a6ac9f48d7e437bf476e2f62f9fd65105f0"
+}
