@@ -1,0 +1,31 @@
+{
+  "schema": "cybersand.completion003.specialist2.final-recovery-hosted-controls.v1",
+  "run_id": 48225549431,
+  "run_attempt": 1,
+  "source": "a014e556119981074d8020ff8daaec6cb354a836",
+  "status": "completed",
+  "conclusion": "success",
+  "actual_jobs": 2,
+  "jobs": [
+    {
+      "job_id": 148036238226,
+      "representation": "Independently fetched decoded GitHub job log encoded as UTF-8",
+      "bytes": 238429,
+      "sha256": "a584052596b6e124d03fc93ee002b6c32adf55dbacd74349c79fbe106cdd5dd2",
+      "tests": "2026-12-09T04:03:57.6227159Z Ran 55 tests in 3.523s",
+      "ok": "2026-12-09T04:03:57.6227450Z OK",
+      "upload_digest_line": "2026-12-09T04:05:18.9930461Z SHA256 digest of uploaded artifact zip is d9638241235274cff760c99efa3d9e6ac55a942e0e8caae4bb63683d80e340ac"
+    },
+    {
+      "job_id": 148037005907,
+      "representation": "Independently fetched decoded GitHub job log encoded as UTF-8",
+      "bytes": 235583,
+      "sha256": "daacc9dfbfa05cb55e55f402a9c18faf943b584ccc92ec88e4e5370f80348f03",
+      "tests": "2026-12-09T04:05:46.9281159Z Ran 55 tests in 1.689s",
+      "ok": "2026-12-09T04:05:46.9281557Z OK",
+      "upload_digest_line": "2026-12-09T04:06:28.6108444Z SHA256 digest of uploaded artifact zip is e77d83c4202b8aada9869b9e41801eecf9110fde17bcc71164fc62f0cd4799f1"
+    }
+  ],
+  "scope": "Actual original55 controls passed in each distinct hosted job; both original artifact upload digests independently joined to provider metadata. This does not claim application or physical execution.",
+  "physical_acceptance": false
+}

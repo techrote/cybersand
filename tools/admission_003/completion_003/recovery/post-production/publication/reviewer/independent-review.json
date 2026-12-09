@@ -1,0 +1,2247 @@
+{
+  "admission": false,
+  "artifact_id": 16247392394,
+  "bundle_recovery": {
+    "base_only_seed": {
+      "alternates": false,
+      "candidate_heads_absent_before_bundle": true,
+      "partial_or_shallow": false,
+      "provider": "https://github.com/techrote/cybersand.git",
+      "source": {
+        "commit": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+        "tree": "caf3582411574edf0676711acf48a93612afc352"
+      }
+    },
+    "delta_objects_readable": 932,
+    "git_bundle_verify_stderr": "/tmp/cybersand-recovery-reviewer-_kflc1ru/extracted/recovery.bundle is okay\n",
+    "git_bundle_verify_stdout": "The bundle contains these 13 refs:\n75d74b9fe66c85b546d4a29d2137280f036b4fdc refs/heads/recovery/completion003/selection\n6a569410a86e46730b327c9b19a5f890bf8f8adf refs/heads/recovery/completion003/fresh_dispatch\nb86ba766c9da8cd6a928b8b1de82be7c02f95f85 refs/heads/recovery/completion003/evidence\n4ef3b80abec9ffb29186467ba11258abb538ef3b refs/heads/recovery/completion003/published_candidate\n6c98c99c342cc306cff150f4be4c551c1aeddd2a refs/heads/recovery/completion003/publication_observer\n7ef038d00a0319e35d7872c1ecc6c7e6db4a16f0 refs/heads/recovery/completion003/publication_activator\n9cbba9fead58f4016caaaea409eaa0036e8e714d refs/heads/recovery/completion003/owner_delivery\nfdeaa353aa019c051f385111dea1f028a7e89961 refs/heads/recovery/completion003/emission_experiment\nf612c037d59aba8bb307487cab8fa9bbbeaa3e33 refs/heads/recovery/completion003/emission_mature_observer\na21e645b8464d02bb2aed8d7d629ef789ed30f7c refs/heads/recovery/completion003/emission_linux_producer\n4c49d36ca119a7156f9da12fd72a73a26a7cccf1 refs/heads/recovery/completion003/timing_custody\na014e556119981074d8020ff8daaec6cb354a836 refs/heads/recovery/completion003/packer\na229d7a6c905b62aff701544b12a0c16e6b9e411 refs/heads/recovery/completion003/retained_matched_mature_windows\nThe bundle requires this ref:\n42a4b55a0b338343828af2b3d6aa4424dd03cacb \nThe bundle uses this hash algorithm: sha1\n",
+    "heads": {
+      "emission_experiment": {
+        "commit": "fdeaa353aa019c051f385111dea1f028a7e89961",
+        "tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5"
+      },
+      "emission_linux_producer": {
+        "commit": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+        "tree": "2ebaa4359b9b9671be25150f9cd89c4adefe3d39"
+      },
+      "emission_mature_observer": {
+        "commit": "f612c037d59aba8bb307487cab8fa9bbbeaa3e33",
+        "tree": "c401a69848fc10ab4f4d0a1023a2f70871a26a27"
+      },
+      "evidence": {
+        "commit": "b86ba766c9da8cd6a928b8b1de82be7c02f95f85",
+        "tree": "eef1abd3fe9f44a8dc0a54f74502d6de1f4de1a2"
+      },
+      "fresh_dispatch": {
+        "commit": "6a569410a86e46730b327c9b19a5f890bf8f8adf",
+        "tree": "d2a55752244d6cbac4a69aea08090fe7458e9cec"
+      },
+      "owner_delivery": {
+        "commit": "9cbba9fead58f4016caaaea409eaa0036e8e714d",
+        "tree": "ec1d90c3b675dcf879c223f9b329027ee78556d9"
+      },
+      "packer": {
+        "commit": "a014e556119981074d8020ff8daaec6cb354a836",
+        "tree": "11d4e73a4240155dd697a5d408202864c3c46c72"
+      },
+      "publication_activator": {
+        "commit": "7ef038d00a0319e35d7872c1ecc6c7e6db4a16f0",
+        "tree": "30721d05ade960df73bcab87a89f3f57aae19d80"
+      },
+      "publication_observer": {
+        "commit": "6c98c99c342cc306cff150f4be4c551c1aeddd2a",
+        "tree": "26d476ded1ea3784a00e74ac841c492aadef64d6"
+      },
+      "published_candidate": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "retained_matched_mature_windows": {
+        "commit": "a229d7a6c905b62aff701544b12a0c16e6b9e411",
+        "tree": "1fed37d8b92edf294e91998ecfb3ef0ce57af366"
+      },
+      "selection": {
+        "commit": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+        "tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc"
+      },
+      "timing_custody": {
+        "commit": "4c49d36ca119a7156f9da12fd72a73a26a7cccf1",
+        "tree": "83869ee2a1b6fb9622b3842797b7358eb71da8c1"
+      }
+    },
+    "lfs_payload_recovery_claimed": false,
+    "network_after_seed": false,
+    "original_recovery_j_reverified": false,
+    "source_deltas": [
+      {
+        "changed_paths": 18,
+        "label": "selection",
+        "materialized_files": 18
+      },
+      {
+        "changed_paths": 3,
+        "label": "fresh_dispatch",
+        "materialized_files": 3
+      },
+      {
+        "changed_paths": 511,
+        "label": "evidence",
+        "materialized_files": 511
+      },
+      {
+        "changed_paths": 4,
+        "label": "packer",
+        "materialized_files": 4
+      },
+      {
+        "changed_paths": 33,
+        "label": "emission_experiment",
+        "materialized_files": 33
+      },
+      {
+        "changed_paths": 36,
+        "label": "emission_linux_producer",
+        "materialized_files": 36
+      },
+      {
+        "changed_paths": 37,
+        "label": "emission_mature_observer",
+        "materialized_files": 37
+      },
+      {
+        "changed_paths": 28,
+        "label": "owner_delivery",
+        "materialized_files": 28
+      },
+      {
+        "changed_paths": 25,
+        "label": "publication_activator",
+        "materialized_files": 25
+      },
+      {
+        "changed_paths": 21,
+        "label": "publication_observer",
+        "materialized_files": 21
+      },
+      {
+        "changed_paths": 24,
+        "label": "published_candidate",
+        "materialized_files": 24
+      },
+      {
+        "changed_paths": 27,
+        "label": "timing_custody",
+        "materialized_files": 27
+      },
+      {
+        "changed_paths": 29,
+        "label": "retained_matched_mature_windows",
+        "materialized_files": 29
+      }
+    ],
+    "status": "passed"
+  },
+  "completed_utc": "2026-12-09T04:06:27.803490+00:00",
+  "extracted_files": 834,
+  "inner_bytes": 107333925,
+  "inner_sha256": "0ca711fd54789cd710b7bac486796aab5d549a9d14d9e275150a581ef2dcfdbb",
+  "manifest_sha256": "5b617b91b32d0ab2233d9e470fac71c10c206275ae54a99d9284cbc97a294781",
+  "observer": {
+    "branch": "codex/admission-003-completion-003-recovery-final",
+    "commit": "a014e556119981074d8020ff8daaec6cb354a836",
+    "event": "push",
+    "run_attempt": 1,
+    "run_id": 48225549431,
+    "tree": "11d4e73a4240155dd697a5d408202864c3c46c72",
+    "workflow_path": ".github/workflows/admission-003-completion-003-recovery.yml"
+  },
+  "original_recovery_j_reverified": false,
+  "outer_bytes": 107469755,
+  "outer_sha256": "d9638241235274cff760c99efa3d9e6ac55a942e0e8caae4bb63683d80e340ac",
+  "producer_attempt": 1,
+  "producer_job_id": 148036238226,
+  "producer_log_sha256": "a584052596b6e124d03fc93ee002b6c32adf55dbacd74349c79fbe106cdd5dd2",
+  "provider_download": [
+    {
+      "artifact_id": 16247392394,
+      "bytes": 107469755,
+      "files": 3,
+      "name": "completion003-recovery-delta-a014e556119981074d8020ff8daaec6cb354a836-48225549431-1",
+      "sha256": "d9638241235274cff760c99efa3d9e6ac55a942e0e8caae4bb63683d80e340ac"
+    }
+  ],
+  "read_retries": [],
+  "retained_experiments": [
+    {
+      "admission": false,
+      "application_rerun": false,
+      "arms": [
+        {
+          "arm": "G",
+          "ordinal": 0,
+          "original_result": {
+            "engine": {
+              "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+              "archive_size": 83764371,
+              "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+              "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+              "version": "4.7.stable.official.5b4e0cb0f"
+            },
+            "errors": [],
+            "log_sha256": "690f63ff8bf7383f2d0843f48ebb04abdadc2b77a976670ddb17e43c95c3a8f2",
+            "margin_seconds": -0.0009999999999763531,
+            "material_domain": {
+              "absent_families": 7,
+              "active": true,
+              "captured_region": "[P: (0, 0), S: (0, 0)]",
+              "classification_usec": 2028,
+              "classified_bytes": 41943040,
+              "proved_prefix_region": "[P: (0, 0), S: (0, 0)]",
+              "publication_count": 8,
+              "reason": "exact_current_previous_domain",
+              "region_capture_usec": 0,
+              "region_exact_prefix": false,
+              "region_prefix_elapsed_usec": 0,
+              "region_prefix_predicates": 0,
+              "region_revision": 0,
+              "retained_publications": 0,
+              "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+            },
+            "process": {
+              "capture_error": null,
+              "command": [
+                "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\acquired\\Godot_v4.7-stable_win64.exe\\Godot_v4.7-stable_win64_console.exe",
+                "--rendering-method",
+                "gl_compatibility",
+                "--audio-driver",
+                "Dummy",
+                "--rendering-driver",
+                "opengl3_angle",
+                "--path",
+                "D:\\a\\_temp\\matched-mature-apps\\G\\godot",
+                "--script",
+                "res://tests/test_megaflora_performance_app.gd"
+              ],
+              "diagnostic_error": false,
+              "diagnostic_seconds": 14.288,
+              "diagnostics": "test_megaflora_performance_app-diagnostics",
+              "engine_process": null,
+              "execution_policy": {
+                "advisories": {
+                  "drift_ratio": 1.2,
+                  "drift_window": 5,
+                  "minimum_baseline_samples": 3,
+                  "prominent_ratio": 2.0,
+                  "rolling_window": 10,
+                  "warning_ratio": 1.5
+                },
+                "path": "godot/tests/support/ci_execution_policy.json",
+                "policy_id": "github-hosted-complete-execution-v1",
+                "scale": 1.0,
+                "schema_version": 1,
+                "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+                "watchdogs": {
+                  "aggregate_headroom_seconds": 600.0,
+                  "complex_fixture_seconds": 3600.0,
+                  "dependency_prepare_seconds": 1200.0,
+                  "diagnostic_capture_seconds": 30.0,
+                  "godot_import_seconds": 1200.0,
+                  "godot_job_minutes": 360.0,
+                  "godot_metadata_seconds": 900.0,
+                  "godot_setup_seconds": 4200.0,
+                  "graphical_case_seconds": 1200.0,
+                  "hosted_job_minutes": 180.0,
+                  "main_ack_seconds": 600.0,
+                  "native_case_seconds": 3600.0,
+                  "native_compile_seconds": 3600.0,
+                  "native_suite_seconds": 7200.0,
+                  "operation_seconds": 300.0,
+                  "ordinary_case_seconds": 1200.0,
+                  "terminate_grace_seconds": 10.0
+                }
+              },
+              "last_heartbeat": null,
+              "last_progress": null,
+              "launch_error": null,
+              "log": "test_megaflora_performance_app.log",
+              "log_sha256": "690f63ff8bf7383f2d0843f48ebb04abdadc2b77a976670ddb17e43c95c3a8f2",
+              "name": "test_megaflora_performance_app",
+              "natural_completion": false,
+              "pid": 3752,
+              "requires_display": true,
+              "resources": {
+                "available": false,
+                "scope": "direct_process_only"
+              },
+              "returncode": null,
+              "role": "case",
+              "seconds": 1200.001,
+              "skip_messages": [],
+              "status": "timeout",
+              "timeout_diagnostic_error": null,
+              "timeout_diagnostics": "test_megaflora_performance_app.timeout-diagnostics.txt",
+              "timeout_kind": "case_deadline",
+              "timeout_seconds": 1200.0
+            },
+            "profile_roots": {
+              "APPDATA": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\00-G\\profiles\\1\\APPDATA",
+              "LOCALAPPDATA": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\00-G\\profiles\\1\\LOCALAPPDATA",
+              "TEMP": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\00-G\\profiles\\1\\TEMP",
+              "TMP": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\00-G\\profiles\\1\\TMP",
+              "XDG_CACHE_HOME": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\00-G\\profiles\\1\\XDG_CACHE_HOME",
+              "XDG_CONFIG_HOME": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\00-G\\profiles\\1\\XDG_CONFIG_HOME",
+              "XDG_DATA_HOME": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\00-G\\profiles\\1\\XDG_DATA_HOME"
+            },
+            "reader_error": null,
+            "rendering_driver": "opengl3_angle",
+            "root_hdr_2d": true,
+            "scope_receipt_sha256": "596016d3f17c19546065fd346053315a792e8f2bec8c3620312aa54158d9ffc0",
+            "seconds": 1200.001,
+            "status": "failed",
+            "video_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+          },
+          "phases": {
+            "phase_boundary_scope": "First/last progress observations only; no invented complete phase cost.",
+            "phase_segments": [
+              {
+                "count": 80,
+                "first": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 83608,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0,
+                  "paused": false,
+                  "phase": "growth",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 18,
+                  "publication_serial": 4524,
+                  "rendered_frames": 18,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 0,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "last": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 884298,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0214,
+                  "paused": false,
+                  "phase": "growth",
+                  "phase_elapsed_msec": 800690,
+                  "process_frames": 3181,
+                  "publication_serial": 36839,
+                  "rendered_frames": 3181,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 32296,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "phase": "growth"
+              },
+              {
+                "count": 1,
+                "first": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 893643,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0186,
+                  "paused": true,
+                  "phase": "growth-window-ended",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3219,
+                  "publication_serial": 37342,
+                  "rendered_frames": 3219,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 32776,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "last": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 893643,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0186,
+                  "paused": true,
+                  "phase": "growth-window-ended",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3219,
+                  "publication_serial": 37342,
+                  "rendered_frames": 3219,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 32776,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "phase": "growth-window-ended"
+              },
+              {
+                "count": 7,
+                "first": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 895789,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0467,
+                  "paused": true,
+                  "phase": "mature-before-cut",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3228,
+                  "publication_serial": 37419,
+                  "rendered_frames": 3228,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 32777,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "last": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 956366,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0318,
+                  "paused": true,
+                  "phase": "mature-before-cut",
+                  "phase_elapsed_msec": 60577,
+                  "process_frames": 3481,
+                  "publication_serial": 40421,
+                  "rendered_frames": 3481,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 33030,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "phase": "mature-before-cut"
+              },
+              {
+                "count": 1,
+                "first": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 958270,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0348,
+                  "paused": true,
+                  "phase": "damage-readback",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3485,
+                  "publication_serial": 40472,
+                  "rendered_frames": 3485,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 33033,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "last": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 958270,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0348,
+                  "paused": true,
+                  "phase": "damage-readback",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3485,
+                  "publication_serial": 40472,
+                  "rendered_frames": 3485,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 33033,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "phase": "damage-readback"
+              },
+              {
+                "count": 24,
+                "first": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 960295,
+                  "eligible_cores": 26,
+                  "moves": 8562,
+                  "native_ms": 22.2597,
+                  "paused": true,
+                  "phase": "damage-response",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3494,
+                  "publication_serial": 40576,
+                  "rendered_frames": 3494,
+                  "scheduled_jobs": 26,
+                  "step_pending": false,
+                  "tick": 33034,
+                  "visited_cells": 40420,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "last": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 1195284,
+                  "eligible_cores": 1,
+                  "moves": 0,
+                  "native_ms": 0.1608,
+                  "paused": true,
+                  "phase": "damage-response",
+                  "phase_elapsed_msec": 234989,
+                  "process_frames": 4364,
+                  "publication_serial": 51658,
+                  "rendered_frames": 4364,
+                  "scheduled_jobs": 1,
+                  "step_pending": false,
+                  "tick": 33724,
+                  "visited_cells": 1639,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "phase": "damage-response"
+              },
+              {
+                "count": 1,
+                "first": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 1206578,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0484,
+                  "paused": true,
+                  "phase": "mature-after-cut",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 4406,
+                  "publication_serial": 52215,
+                  "rendered_frames": 4406,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 33757,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "last": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 1206578,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0484,
+                  "paused": true,
+                  "phase": "mature-after-cut",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 4406,
+                  "publication_serial": 52215,
+                  "rendered_frames": 4406,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 33757,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "phase": "mature-after-cut"
+              }
+            ],
+            "progress_acknowledgement_ms_is_measured": false,
+            "progress_rows": 114,
+            "terminal_cost_distributions_observed": false,
+            "terminal_cost_scope": "Only original terminal.samples and terminal.play_windows, when present.",
+            "terminal_scope": "Any terminal is retained only as a failed-process observation, including cleanup.",
+            "terminals": []
+          }
+        },
+        {
+          "arm": "N",
+          "ordinal": 1,
+          "original_result": {
+            "engine": {
+              "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+              "archive_size": 83764371,
+              "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+              "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+              "version": "4.7.stable.official.5b4e0cb0f"
+            },
+            "errors": [],
+            "log_sha256": "370eff9fa7beac2cdeed214fef55986a37551c51d0a4aaa5c5729bb0d88b03b8",
+            "margin_seconds": -0.11899999999991451,
+            "material_domain": {
+              "absent_families": 7,
+              "active": true,
+              "captured_region": "[P: (0, 0), S: (0, 0)]",
+              "classification_usec": 2026,
+              "classified_bytes": 41943040,
+              "proved_prefix_region": "[P: (0, 0), S: (0, 0)]",
+              "publication_count": 8,
+              "reason": "exact_current_previous_domain",
+              "region_capture_usec": 0,
+              "region_exact_prefix": false,
+              "region_prefix_elapsed_usec": 0,
+              "region_prefix_predicates": 0,
+              "region_revision": 0,
+              "retained_publications": 0,
+              "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+            },
+            "process": {
+              "capture_error": null,
+              "command": [
+                "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\acquired\\Godot_v4.7-stable_win64.exe\\Godot_v4.7-stable_win64_console.exe",
+                "--rendering-method",
+                "gl_compatibility",
+                "--audio-driver",
+                "Dummy",
+                "--rendering-driver",
+                "opengl3_angle",
+                "--path",
+                "D:\\a\\_temp\\matched-mature-apps\\N\\godot",
+                "--script",
+                "res://tests/test_megaflora_performance_app.gd"
+              ],
+              "diagnostic_error": false,
+              "diagnostic_seconds": 7.574,
+              "diagnostics": "test_megaflora_performance_app-diagnostics",
+              "engine_process": null,
+              "execution_policy": {
+                "advisories": {
+                  "drift_ratio": 1.2,
+                  "drift_window": 5,
+                  "minimum_baseline_samples": 3,
+                  "prominent_ratio": 2.0,
+                  "rolling_window": 10,
+                  "warning_ratio": 1.5
+                },
+                "path": "godot/tests/support/ci_execution_policy.json",
+                "policy_id": "github-hosted-complete-execution-v1",
+                "scale": 1.0,
+                "schema_version": 1,
+                "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+                "watchdogs": {
+                  "aggregate_headroom_seconds": 600.0,
+                  "complex_fixture_seconds": 3600.0,
+                  "dependency_prepare_seconds": 1200.0,
+                  "diagnostic_capture_seconds": 30.0,
+                  "godot_import_seconds": 1200.0,
+                  "godot_job_minutes": 360.0,
+                  "godot_metadata_seconds": 900.0,
+                  "godot_setup_seconds": 4200.0,
+                  "graphical_case_seconds": 1200.0,
+                  "hosted_job_minutes": 180.0,
+                  "main_ack_seconds": 600.0,
+                  "native_case_seconds": 3600.0,
+                  "native_compile_seconds": 3600.0,
+                  "native_suite_seconds": 7200.0,
+                  "operation_seconds": 300.0,
+                  "ordinary_case_seconds": 1200.0,
+                  "terminate_grace_seconds": 10.0
+                }
+              },
+              "last_heartbeat": null,
+              "last_progress": null,
+              "launch_error": null,
+              "log": "test_megaflora_performance_app.log",
+              "log_sha256": "370eff9fa7beac2cdeed214fef55986a37551c51d0a4aaa5c5729bb0d88b03b8",
+              "name": "test_megaflora_performance_app",
+              "natural_completion": false,
+              "pid": 1384,
+              "requires_display": true,
+              "resources": {
+                "available": false,
+                "scope": "direct_process_only"
+              },
+              "returncode": null,
+              "role": "case",
+              "seconds": 1200.119,
+              "skip_messages": [],
+              "status": "timeout",
+              "timeout_diagnostic_error": null,
+              "timeout_diagnostics": "test_megaflora_performance_app.timeout-diagnostics.txt",
+              "timeout_kind": "case_deadline",
+              "timeout_seconds": 1200.0
+            },
+            "profile_roots": {
+              "APPDATA": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\01-N\\profiles\\1\\APPDATA",
+              "LOCALAPPDATA": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\01-N\\profiles\\1\\LOCALAPPDATA",
+              "TEMP": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\01-N\\profiles\\1\\TEMP",
+              "TMP": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\01-N\\profiles\\1\\TMP",
+              "XDG_CACHE_HOME": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\01-N\\profiles\\1\\XDG_CACHE_HOME",
+              "XDG_CONFIG_HOME": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\01-N\\profiles\\1\\XDG_CONFIG_HOME",
+              "XDG_DATA_HOME": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\01-N\\profiles\\1\\XDG_DATA_HOME"
+            },
+            "reader_error": null,
+            "rendering_driver": "opengl3_angle",
+            "root_hdr_2d": true,
+            "scope_receipt_sha256": "b9ffa78e129de5ef95b66db9165bc1d695bad69c453be091f1fe2c38d24919bb",
+            "seconds": 1200.119,
+            "status": "failed",
+            "video_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+          },
+          "phases": {
+            "phase_boundary_scope": "First/last progress observations only; no invented complete phase cost.",
+            "phase_segments": [
+              {
+                "count": 80,
+                "first": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 77089,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0,
+                  "paused": false,
+                  "phase": "growth",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 18,
+                  "publication_serial": 4136,
+                  "rendered_frames": 18,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 0,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "last": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 875755,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0183,
+                  "paused": false,
+                  "phase": "growth",
+                  "phase_elapsed_msec": 798666,
+                  "process_frames": 3176,
+                  "publication_serial": 36824,
+                  "rendered_frames": 3176,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 32666,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "phase": "growth"
+              },
+              {
+                "count": 1,
+                "first": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 878276,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0181,
+                  "paused": true,
+                  "phase": "growth-window-ended",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3185,
+                  "publication_serial": 36957,
+                  "rendered_frames": 3185,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 32770,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "last": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 878276,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0181,
+                  "paused": true,
+                  "phase": "growth-window-ended",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3185,
+                  "publication_serial": 36957,
+                  "rendered_frames": 3185,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 32770,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "phase": "growth-window-ended"
+              },
+              {
+                "count": 7,
+                "first": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 880712,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0612,
+                  "paused": true,
+                  "phase": "mature-before-cut",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3195,
+                  "publication_serial": 37069,
+                  "rendered_frames": 3195,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 32771,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "last": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 941373,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.038,
+                  "paused": true,
+                  "phase": "mature-before-cut",
+                  "phase_elapsed_msec": 60661,
+                  "process_frames": 3445,
+                  "publication_serial": 40215,
+                  "rendered_frames": 3445,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 33021,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "phase": "mature-before-cut"
+              },
+              {
+                "count": 1,
+                "first": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 944167,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0396,
+                  "paused": true,
+                  "phase": "damage-readback",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3452,
+                  "publication_serial": 40307,
+                  "rendered_frames": 3452,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 33027,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "last": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 944167,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0396,
+                  "paused": true,
+                  "phase": "damage-readback",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3452,
+                  "publication_serial": 40307,
+                  "rendered_frames": 3452,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 33027,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "phase": "damage-readback"
+              },
+              {
+                "count": 24,
+                "first": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 946477,
+                  "eligible_cores": 26,
+                  "moves": 8562,
+                  "native_ms": 22.0468,
+                  "paused": true,
+                  "phase": "damage-response",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3462,
+                  "publication_serial": 40443,
+                  "rendered_frames": 3462,
+                  "scheduled_jobs": 26,
+                  "step_pending": false,
+                  "tick": 33028,
+                  "visited_cells": 40420,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "last": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 1182576,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0411,
+                  "paused": true,
+                  "phase": "damage-response",
+                  "phase_elapsed_msec": 236099,
+                  "process_frames": 4328,
+                  "publication_serial": 51561,
+                  "rendered_frames": 4328,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 33737,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "phase": "damage-response"
+              },
+              {
+                "count": 2,
+                "first": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 1188865,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0486,
+                  "paused": true,
+                  "phase": "mature-after-cut",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 4351,
+                  "publication_serial": 51813,
+                  "rendered_frames": 4351,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 33751,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "last": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 1199124,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0288,
+                  "paused": true,
+                  "phase": "mature-after-cut",
+                  "phase_elapsed_msec": 10259,
+                  "process_frames": 4390,
+                  "publication_serial": 52367,
+                  "rendered_frames": 4390,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 33790,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "phase": "mature-after-cut"
+              }
+            ],
+            "progress_acknowledgement_ms_is_measured": false,
+            "progress_rows": 115,
+            "terminal_cost_distributions_observed": false,
+            "terminal_cost_scope": "Only original terminal.samples and terminal.play_windows, when present.",
+            "terminal_scope": "Any terminal is retained only as a failed-process observation, including cleanup.",
+            "terminals": []
+          }
+        },
+        {
+          "arm": "N",
+          "ordinal": 2,
+          "original_result": {
+            "engine": {
+              "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+              "archive_size": 83764371,
+              "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+              "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+              "version": "4.7.stable.official.5b4e0cb0f"
+            },
+            "errors": [],
+            "log_sha256": "dbb91209454dc701f702a7a447b24ad11cc5d93f6e87f0e6fedc4c670a7e00e2",
+            "margin_seconds": 0.0,
+            "material_domain": {
+              "absent_families": 7,
+              "active": true,
+              "captured_region": "[P: (0, 0), S: (0, 0)]",
+              "classification_usec": 2032,
+              "classified_bytes": 41943040,
+              "proved_prefix_region": "[P: (0, 0), S: (0, 0)]",
+              "publication_count": 8,
+              "reason": "exact_current_previous_domain",
+              "region_capture_usec": 0,
+              "region_exact_prefix": false,
+              "region_prefix_elapsed_usec": 0,
+              "region_prefix_predicates": 0,
+              "region_revision": 0,
+              "retained_publications": 0,
+              "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+            },
+            "process": {
+              "capture_error": null,
+              "command": [
+                "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\acquired\\Godot_v4.7-stable_win64.exe\\Godot_v4.7-stable_win64_console.exe",
+                "--rendering-method",
+                "gl_compatibility",
+                "--audio-driver",
+                "Dummy",
+                "--rendering-driver",
+                "opengl3_angle",
+                "--path",
+                "D:\\a\\_temp\\matched-mature-apps\\N\\godot",
+                "--script",
+                "res://tests/test_megaflora_performance_app.gd"
+              ],
+              "diagnostic_error": false,
+              "diagnostic_seconds": 10.393,
+              "diagnostics": "test_megaflora_performance_app-diagnostics",
+              "engine_process": null,
+              "execution_policy": {
+                "advisories": {
+                  "drift_ratio": 1.2,
+                  "drift_window": 5,
+                  "minimum_baseline_samples": 3,
+                  "prominent_ratio": 2.0,
+                  "rolling_window": 10,
+                  "warning_ratio": 1.5
+                },
+                "path": "godot/tests/support/ci_execution_policy.json",
+                "policy_id": "github-hosted-complete-execution-v1",
+                "scale": 1.0,
+                "schema_version": 1,
+                "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+                "watchdogs": {
+                  "aggregate_headroom_seconds": 600.0,
+                  "complex_fixture_seconds": 3600.0,
+                  "dependency_prepare_seconds": 1200.0,
+                  "diagnostic_capture_seconds": 30.0,
+                  "godot_import_seconds": 1200.0,
+                  "godot_job_minutes": 360.0,
+                  "godot_metadata_seconds": 900.0,
+                  "godot_setup_seconds": 4200.0,
+                  "graphical_case_seconds": 1200.0,
+                  "hosted_job_minutes": 180.0,
+                  "main_ack_seconds": 600.0,
+                  "native_case_seconds": 3600.0,
+                  "native_compile_seconds": 3600.0,
+                  "native_suite_seconds": 7200.0,
+                  "operation_seconds": 300.0,
+                  "ordinary_case_seconds": 1200.0,
+                  "terminate_grace_seconds": 10.0
+                }
+              },
+              "last_heartbeat": null,
+              "last_progress": null,
+              "launch_error": null,
+              "log": "test_megaflora_performance_app.log",
+              "log_sha256": "dbb91209454dc701f702a7a447b24ad11cc5d93f6e87f0e6fedc4c670a7e00e2",
+              "name": "test_megaflora_performance_app",
+              "natural_completion": false,
+              "pid": 7604,
+              "requires_display": true,
+              "resources": {
+                "available": false,
+                "scope": "direct_process_only"
+              },
+              "returncode": null,
+              "role": "case",
+              "seconds": 1200.0,
+              "skip_messages": [],
+              "status": "timeout",
+              "timeout_diagnostic_error": null,
+              "timeout_diagnostics": "test_megaflora_performance_app.timeout-diagnostics.txt",
+              "timeout_kind": "case_deadline",
+              "timeout_seconds": 1200.0
+            },
+            "profile_roots": {
+              "APPDATA": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\02-N\\profiles\\1\\APPDATA",
+              "LOCALAPPDATA": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\02-N\\profiles\\1\\LOCALAPPDATA",
+              "TEMP": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\02-N\\profiles\\1\\TEMP",
+              "TMP": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\02-N\\profiles\\1\\TMP",
+              "XDG_CACHE_HOME": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\02-N\\profiles\\1\\XDG_CACHE_HOME",
+              "XDG_CONFIG_HOME": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\02-N\\profiles\\1\\XDG_CONFIG_HOME",
+              "XDG_DATA_HOME": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\02-N\\profiles\\1\\XDG_DATA_HOME"
+            },
+            "reader_error": null,
+            "rendering_driver": "opengl3_angle",
+            "root_hdr_2d": true,
+            "scope_receipt_sha256": "ae3026abd13bcf032cfb4d6d35cb32cd7426bff8ff3c66998e725374a6c50a84",
+            "seconds": 1200.0,
+            "status": "failed",
+            "video_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+          },
+          "phases": {
+            "phase_boundary_scope": "First/last progress observations only; no invented complete phase cost.",
+            "phase_segments": [
+              {
+                "count": 81,
+                "first": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 84188,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0,
+                  "paused": false,
+                  "phase": "growth",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 17,
+                  "publication_serial": 4558,
+                  "rendered_frames": 17,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 0,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "last": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 894925,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0295,
+                  "paused": false,
+                  "phase": "growth",
+                  "phase_elapsed_msec": 810737,
+                  "process_frames": 3236,
+                  "publication_serial": 37091,
+                  "rendered_frames": 3236,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 32503,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "phase": "growth"
+              },
+              {
+                "count": 1,
+                "first": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 900278,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0513,
+                  "paused": true,
+                  "phase": "growth-window-ended",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3257,
+                  "publication_serial": 37384,
+                  "rendered_frames": 3257,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 32772,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "last": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 900278,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0513,
+                  "paused": true,
+                  "phase": "growth-window-ended",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3257,
+                  "publication_serial": 37384,
+                  "rendered_frames": 3257,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 32772,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "phase": "growth-window-ended"
+              },
+              {
+                "count": 7,
+                "first": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 902400,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0559,
+                  "paused": true,
+                  "phase": "mature-before-cut",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3266,
+                  "publication_serial": 37474,
+                  "rendered_frames": 3266,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 32773,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "last": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 962916,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0368,
+                  "paused": true,
+                  "phase": "mature-before-cut",
+                  "phase_elapsed_msec": 60516,
+                  "process_frames": 3514,
+                  "publication_serial": 40702,
+                  "rendered_frames": 3514,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 33021,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "phase": "mature-before-cut"
+              },
+              {
+                "count": 1,
+                "first": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 966126,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0308,
+                  "paused": true,
+                  "phase": "damage-readback",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3523,
+                  "publication_serial": 40843,
+                  "rendered_frames": 3523,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 33029,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "last": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 966126,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0308,
+                  "paused": true,
+                  "phase": "damage-readback",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3523,
+                  "publication_serial": 40843,
+                  "rendered_frames": 3523,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 33029,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "phase": "damage-readback"
+              },
+              {
+                "count": 23,
+                "first": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 968595,
+                  "eligible_cores": 26,
+                  "moves": 8562,
+                  "native_ms": 23.0788,
+                  "paused": true,
+                  "phase": "damage-response",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3534,
+                  "publication_serial": 40969,
+                  "rendered_frames": 3534,
+                  "scheduled_jobs": 26,
+                  "step_pending": false,
+                  "tick": 33030,
+                  "visited_cells": 40420,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "last": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 1191043,
+                  "eligible_cores": 4,
+                  "moves": 3,
+                  "native_ms": 2.4852,
+                  "paused": true,
+                  "phase": "damage-response",
+                  "phase_elapsed_msec": 222448,
+                  "process_frames": 4347,
+                  "publication_serial": 51725,
+                  "rendered_frames": 4347,
+                  "scheduled_jobs": 4,
+                  "step_pending": false,
+                  "tick": 33717,
+                  "visited_cells": 5475,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "phase": "damage-response"
+              },
+              {
+                "count": 1,
+                "first": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 1203300,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0481,
+                  "paused": true,
+                  "phase": "mature-after-cut",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 4395,
+                  "publication_serial": 52349,
+                  "rendered_frames": 4395,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 33755,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "last": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 1203300,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0481,
+                  "paused": true,
+                  "phase": "mature-after-cut",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 4395,
+                  "publication_serial": 52349,
+                  "rendered_frames": 4395,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 33755,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "phase": "mature-after-cut"
+              }
+            ],
+            "progress_acknowledgement_ms_is_measured": false,
+            "progress_rows": 114,
+            "terminal_cost_distributions_observed": false,
+            "terminal_cost_scope": "Only original terminal.samples and terminal.play_windows, when present.",
+            "terminal_scope": "Any terminal is retained only as a failed-process observation, including cleanup.",
+            "terminals": []
+          }
+        },
+        {
+          "arm": "G",
+          "ordinal": 3,
+          "original_result": {
+            "engine": {
+              "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+              "archive_size": 83764371,
+              "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+              "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+              "version": "4.7.stable.official.5b4e0cb0f"
+            },
+            "errors": [],
+            "log_sha256": "3a0ce71e0bf942df9b912bc122e186c9c12b7ef8a534bbab448a756f90cb1a15",
+            "margin_seconds": -0.07799999999997453,
+            "material_domain": {
+              "absent_families": 7,
+              "active": true,
+              "captured_region": "[P: (0, 0), S: (0, 0)]",
+              "classification_usec": 2070,
+              "classified_bytes": 41943040,
+              "proved_prefix_region": "[P: (0, 0), S: (0, 0)]",
+              "publication_count": 8,
+              "reason": "exact_current_previous_domain",
+              "region_capture_usec": 0,
+              "region_exact_prefix": false,
+              "region_prefix_elapsed_usec": 0,
+              "region_prefix_predicates": 0,
+              "region_revision": 0,
+              "retained_publications": 0,
+              "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+            },
+            "process": {
+              "capture_error": null,
+              "command": [
+                "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\acquired\\Godot_v4.7-stable_win64.exe\\Godot_v4.7-stable_win64_console.exe",
+                "--rendering-method",
+                "gl_compatibility",
+                "--audio-driver",
+                "Dummy",
+                "--rendering-driver",
+                "opengl3_angle",
+                "--path",
+                "D:\\a\\_temp\\matched-mature-apps\\G\\godot",
+                "--script",
+                "res://tests/test_megaflora_performance_app.gd"
+              ],
+              "diagnostic_error": false,
+              "diagnostic_seconds": 7.706,
+              "diagnostics": "test_megaflora_performance_app-diagnostics",
+              "engine_process": null,
+              "execution_policy": {
+                "advisories": {
+                  "drift_ratio": 1.2,
+                  "drift_window": 5,
+                  "minimum_baseline_samples": 3,
+                  "prominent_ratio": 2.0,
+                  "rolling_window": 10,
+                  "warning_ratio": 1.5
+                },
+                "path": "godot/tests/support/ci_execution_policy.json",
+                "policy_id": "github-hosted-complete-execution-v1",
+                "scale": 1.0,
+                "schema_version": 1,
+                "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+                "watchdogs": {
+                  "aggregate_headroom_seconds": 600.0,
+                  "complex_fixture_seconds": 3600.0,
+                  "dependency_prepare_seconds": 1200.0,
+                  "diagnostic_capture_seconds": 30.0,
+                  "godot_import_seconds": 1200.0,
+                  "godot_job_minutes": 360.0,
+                  "godot_metadata_seconds": 900.0,
+                  "godot_setup_seconds": 4200.0,
+                  "graphical_case_seconds": 1200.0,
+                  "hosted_job_minutes": 180.0,
+                  "main_ack_seconds": 600.0,
+                  "native_case_seconds": 3600.0,
+                  "native_compile_seconds": 3600.0,
+                  "native_suite_seconds": 7200.0,
+                  "operation_seconds": 300.0,
+                  "ordinary_case_seconds": 1200.0,
+                  "terminate_grace_seconds": 10.0
+                }
+              },
+              "last_heartbeat": null,
+              "last_progress": null,
+              "launch_error": null,
+              "log": "test_megaflora_performance_app.log",
+              "log_sha256": "3a0ce71e0bf942df9b912bc122e186c9c12b7ef8a534bbab448a756f90cb1a15",
+              "name": "test_megaflora_performance_app",
+              "natural_completion": false,
+              "pid": 3984,
+              "requires_display": true,
+              "resources": {
+                "available": false,
+                "scope": "direct_process_only"
+              },
+              "returncode": null,
+              "role": "case",
+              "seconds": 1200.078,
+              "skip_messages": [],
+              "status": "timeout",
+              "timeout_diagnostic_error": null,
+              "timeout_diagnostics": "test_megaflora_performance_app.timeout-diagnostics.txt",
+              "timeout_kind": "case_deadline",
+              "timeout_seconds": 1200.0
+            },
+            "profile_roots": {
+              "APPDATA": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\03-G\\profiles\\1\\APPDATA",
+              "LOCALAPPDATA": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\03-G\\profiles\\1\\LOCALAPPDATA",
+              "TEMP": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\03-G\\profiles\\1\\TEMP",
+              "TMP": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\03-G\\profiles\\1\\TMP",
+              "XDG_CACHE_HOME": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\03-G\\profiles\\1\\XDG_CACHE_HOME",
+              "XDG_CONFIG_HOME": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\03-G\\profiles\\1\\XDG_CONFIG_HOME",
+              "XDG_DATA_HOME": "D:\\a\\cybersand\\cybersand\\build\\matched-mature\\observed\\03-G\\profiles\\1\\XDG_DATA_HOME"
+            },
+            "reader_error": null,
+            "rendering_driver": "opengl3_angle",
+            "root_hdr_2d": true,
+            "scope_receipt_sha256": "c278320ada75957359af1353938ef516544173747ab9ba4b81eb9602fc4d1b7f",
+            "seconds": 1200.078,
+            "status": "failed",
+            "video_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+          },
+          "phases": {
+            "phase_boundary_scope": "First/last progress observations only; no invented complete phase cost.",
+            "phase_segments": [
+              {
+                "count": 81,
+                "first": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 82126,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0,
+                  "paused": false,
+                  "phase": "growth",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 18,
+                  "publication_serial": 4441,
+                  "rendered_frames": 18,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 0,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "last": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 892061,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0199,
+                  "paused": false,
+                  "phase": "growth",
+                  "phase_elapsed_msec": 809935,
+                  "process_frames": 3198,
+                  "publication_serial": 36844,
+                  "rendered_frames": 3198,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 32374,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "phase": "growth"
+              },
+              {
+                "count": 1,
+                "first": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 900057,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0191,
+                  "paused": true,
+                  "phase": "growth-window-ended",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3230,
+                  "publication_serial": 37267,
+                  "rendered_frames": 3230,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 32777,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "last": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 900057,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0191,
+                  "paused": true,
+                  "phase": "growth-window-ended",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3230,
+                  "publication_serial": 37267,
+                  "rendered_frames": 3230,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 32777,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "phase": "growth-window-ended"
+              },
+              {
+                "count": 7,
+                "first": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 902261,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0415,
+                  "paused": true,
+                  "phase": "mature-before-cut",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3239,
+                  "publication_serial": 37368,
+                  "rendered_frames": 3239,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 32778,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "last": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 962999,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0321,
+                  "paused": true,
+                  "phase": "mature-before-cut",
+                  "phase_elapsed_msec": 60738,
+                  "process_frames": 3490,
+                  "publication_serial": 40539,
+                  "rendered_frames": 3490,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 33029,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "phase": "mature-before-cut"
+              },
+              {
+                "count": 1,
+                "first": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 965379,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0367,
+                  "paused": true,
+                  "phase": "damage-readback",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3496,
+                  "publication_serial": 40617,
+                  "rendered_frames": 3496,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 33034,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "last": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 965379,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0367,
+                  "paused": true,
+                  "phase": "damage-readback",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3496,
+                  "publication_serial": 40617,
+                  "rendered_frames": 3496,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 33034,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "phase": "damage-readback"
+              },
+              {
+                "count": 24,
+                "first": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 967460,
+                  "eligible_cores": 26,
+                  "moves": 8662,
+                  "native_ms": 22.133,
+                  "paused": true,
+                  "phase": "damage-response",
+                  "phase_elapsed_msec": 0,
+                  "process_frames": 3505,
+                  "publication_serial": 40727,
+                  "rendered_frames": 3505,
+                  "scheduled_jobs": 26,
+                  "step_pending": false,
+                  "tick": 33035,
+                  "visited_cells": 40420,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "last": {
+                  "acknowledgement_ms": 0.0,
+                  "elapsed_msec": 1203073,
+                  "eligible_cores": 0,
+                  "moves": 0,
+                  "native_ms": 0.0339,
+                  "paused": true,
+                  "phase": "damage-response",
+                  "phase_elapsed_msec": 235613,
+                  "process_frames": 4378,
+                  "publication_serial": 51505,
+                  "rendered_frames": 4378,
+                  "scheduled_jobs": 0,
+                  "step_pending": false,
+                  "tick": 33693,
+                  "visited_cells": 0,
+                  "worker_failed": false,
+                  "world_generation": 3
+                },
+                "phase": "damage-response"
+              }
+            ],
+            "progress_acknowledgement_ms_is_measured": false,
+            "progress_rows": 114,
+            "terminal_cost_distributions_observed": false,
+            "terminal_cost_scope": "Only original terminal.samples and terminal.play_windows, when present.",
+            "terminal_scope": "Any terminal is retained only as a failed-process observation, including cleanup.",
+            "terminals": []
+          }
+        }
+      ],
+      "artifact_id": 16224047151,
+      "comparison": null,
+      "matched_receipt_sha256": "2e35b4ad1d99b973b48869fd58879a82b056b32168938551beb12da20e4961bb",
+      "meaning": "Retention and original-reader replay passed; all four applications remain failed.",
+      "original_control_representations": [
+        {
+          "git_blob_bytes": 23051,
+          "git_blob_sha256": "7a8b2ad34367bb4b6d6dbbf562c3b87bd5aa023fc203a8332235868e7daba9a3",
+          "original_checkout_sha256": "7a8b2ad34367bb4b6d6dbbf562c3b87bd5aa023fc203a8332235868e7daba9a3",
+          "path": "tools/admission_003/completion_002/qualification/run_candidate_controls.py",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 23051,
+          "git_blob_sha256": "7a8b2ad34367bb4b6d6dbbf562c3b87bd5aa023fc203a8332235868e7daba9a3",
+          "original_checkout_sha256": "7a8b2ad34367bb4b6d6dbbf562c3b87bd5aa023fc203a8332235868e7daba9a3",
+          "path": "tools/admission_003/completion_002/qualification/run_candidate_controls.py",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 40126,
+          "git_blob_sha256": "04b4a556fb45232c09a2014e55ae47877e946f38a8a3ead4a348a0d9b154c6f3",
+          "original_checkout_sha256": "04b4a556fb45232c09a2014e55ae47877e946f38a8a3ead4a348a0d9b154c6f3",
+          "path": ".github/workflows/admission-003-completion-002.yml",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 40126,
+          "git_blob_sha256": "04b4a556fb45232c09a2014e55ae47877e946f38a8a3ead4a348a0d9b154c6f3",
+          "original_checkout_sha256": "04b4a556fb45232c09a2014e55ae47877e946f38a8a3ead4a348a0d9b154c6f3",
+          "path": ".github/workflows/admission-003-completion-002.yml",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 73593,
+          "git_blob_sha256": "2058e5c4ef3a5497f3fd1deab184dca5c2c618e2e0887a005448f1f82808e78b",
+          "original_checkout_sha256": "2058e5c4ef3a5497f3fd1deab184dca5c2c618e2e0887a005448f1f82808e78b",
+          "path": "tools/ci/run_godot_regressions.py",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 73593,
+          "git_blob_sha256": "2058e5c4ef3a5497f3fd1deab184dca5c2c618e2e0887a005448f1f82808e78b",
+          "original_checkout_sha256": "2058e5c4ef3a5497f3fd1deab184dca5c2c618e2e0887a005448f1f82808e78b",
+          "path": "tools/ci/run_godot_regressions.py",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 10963,
+          "git_blob_sha256": "489109a5004c6efc45c72360003cb725ba261e536b67915bcec8e7d8a953523a",
+          "original_checkout_sha256": "489109a5004c6efc45c72360003cb725ba261e536b67915bcec8e7d8a953523a",
+          "path": "tools/ci/run_foundation_regressions.py",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 10963,
+          "git_blob_sha256": "489109a5004c6efc45c72360003cb725ba261e536b67915bcec8e7d8a953523a",
+          "original_checkout_sha256": "489109a5004c6efc45c72360003cb725ba261e536b67915bcec8e7d8a953523a",
+          "path": "tools/ci/run_foundation_regressions.py",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 21347,
+          "git_blob_sha256": "5babafc750db0cd7e812ff0f82295f24fb2876e44dc7f68dc982ade5a43c0766",
+          "original_checkout_sha256": "5babafc750db0cd7e812ff0f82295f24fb2876e44dc7f68dc982ade5a43c0766",
+          "path": "tools/ci/run_windows_godot_regressions.py",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 21347,
+          "git_blob_sha256": "5babafc750db0cd7e812ff0f82295f24fb2876e44dc7f68dc982ade5a43c0766",
+          "original_checkout_sha256": "5babafc750db0cd7e812ff0f82295f24fb2876e44dc7f68dc982ade5a43c0766",
+          "path": "tools/ci/run_windows_godot_regressions.py",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 3486,
+          "git_blob_sha256": "51fdf546b8217935628e41b44e514fe757f48d62d4a15985334bf6f99c4e8720",
+          "original_checkout_sha256": "51fdf546b8217935628e41b44e514fe757f48d62d4a15985334bf6f99c4e8720",
+          "path": "tools/ci/native_candidate_identity.py",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 3486,
+          "git_blob_sha256": "51fdf546b8217935628e41b44e514fe757f48d62d4a15985334bf6f99c4e8720",
+          "original_checkout_sha256": "51fdf546b8217935628e41b44e514fe757f48d62d4a15985334bf6f99c4e8720",
+          "path": "tools/ci/native_candidate_identity.py",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 19753,
+          "git_blob_sha256": "2a929c8a1f68b6fa815596dcb460b7ae86e80a4f48276e0c53f1d770f7b36fed",
+          "original_checkout_sha256": "2a929c8a1f68b6fa815596dcb460b7ae86e80a4f48276e0c53f1d770f7b36fed",
+          "path": "tools/ci/lfs_runtime_artifact.py",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 19753,
+          "git_blob_sha256": "2a929c8a1f68b6fa815596dcb460b7ae86e80a4f48276e0c53f1d770f7b36fed",
+          "original_checkout_sha256": "2a929c8a1f68b6fa815596dcb460b7ae86e80a4f48276e0c53f1d770f7b36fed",
+          "path": "tools/ci/lfs_runtime_artifact.py",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 25646,
+          "git_blob_sha256": "a693db7633dee1072e7419c82163fbe1cf0fd2462cb34db78a6b758c5c656979",
+          "original_checkout_sha256": "a693db7633dee1072e7419c82163fbe1cf0fd2462cb34db78a6b758c5c656979",
+          "path": "tools/admission_003/completion_002/qualification/coverage_inventory.py",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 25646,
+          "git_blob_sha256": "a693db7633dee1072e7419c82163fbe1cf0fd2462cb34db78a6b758c5c656979",
+          "original_checkout_sha256": "a693db7633dee1072e7419c82163fbe1cf0fd2462cb34db78a6b758c5c656979",
+          "path": "tools/admission_003/completion_002/qualification/coverage_inventory.py",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 5833,
+          "git_blob_sha256": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+          "original_checkout_sha256": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+          "path": "tools/ci/execution_policy.py",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 5833,
+          "git_blob_sha256": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+          "original_checkout_sha256": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+          "path": "tools/ci/execution_policy.py",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 9129,
+          "git_blob_sha256": "62d7d150e5bec770c28cd7b2362557787ccc7cb2ab02c9b4a0851eefda61c0eb",
+          "original_checkout_sha256": "62d7d150e5bec770c28cd7b2362557787ccc7cb2ab02c9b4a0851eefda61c0eb",
+          "path": "tools/ci/godot_scheduling.py",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 9129,
+          "git_blob_sha256": "62d7d150e5bec770c28cd7b2362557787ccc7cb2ab02c9b4a0851eefda61c0eb",
+          "original_checkout_sha256": "62d7d150e5bec770c28cd7b2362557787ccc7cb2ab02c9b4a0851eefda61c0eb",
+          "path": "tools/ci/godot_scheduling.py",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 7911,
+          "git_blob_sha256": "8012d2f9d6e8b9153325adf8d5866c9d0ae4e3f95e20ae06eeea0bbcd6904571",
+          "original_checkout_sha256": "8012d2f9d6e8b9153325adf8d5866c9d0ae4e3f95e20ae06eeea0bbcd6904571",
+          "path": "tools/ci/godot_process_monitor.py",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 7911,
+          "git_blob_sha256": "8012d2f9d6e8b9153325adf8d5866c9d0ae4e3f95e20ae06eeea0bbcd6904571",
+          "original_checkout_sha256": "8012d2f9d6e8b9153325adf8d5866c9d0ae4e3f95e20ae06eeea0bbcd6904571",
+          "path": "tools/ci/godot_process_monitor.py",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 3967,
+          "git_blob_sha256": "455df4ba78d9dbadbd424b82fa5d386d7b68f74185a2fa3a7da30fcdc6ccc3d2",
+          "original_checkout_sha256": "455df4ba78d9dbadbd424b82fa5d386d7b68f74185a2fa3a7da30fcdc6ccc3d2",
+          "path": "tools/ci/windows_process_reader.py",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 3967,
+          "git_blob_sha256": "455df4ba78d9dbadbd424b82fa5d386d7b68f74185a2fa3a7da30fcdc6ccc3d2",
+          "original_checkout_sha256": "455df4ba78d9dbadbd424b82fa5d386d7b68f74185a2fa3a7da30fcdc6ccc3d2",
+          "path": "tools/ci/windows_process_reader.py",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 10404,
+          "git_blob_sha256": "3c0bf0552b8d1d4ed408f9ea3df94d2f3416aae51e37f644456da6594d1f7fcd",
+          "original_checkout_sha256": "3c0bf0552b8d1d4ed408f9ea3df94d2f3416aae51e37f644456da6594d1f7fcd",
+          "path": "tools/ci/godot_timeout_diagnostics.py",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 10404,
+          "git_blob_sha256": "3c0bf0552b8d1d4ed408f9ea3df94d2f3416aae51e37f644456da6594d1f7fcd",
+          "original_checkout_sha256": "3c0bf0552b8d1d4ed408f9ea3df94d2f3416aae51e37f644456da6594d1f7fcd",
+          "path": "tools/ci/godot_timeout_diagnostics.py",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 6554,
+          "git_blob_sha256": "6799250dd0d1c78507dfd8140a0555348eea5d662b3c991f774559e4d3d886e5",
+          "original_checkout_sha256": "6799250dd0d1c78507dfd8140a0555348eea5d662b3c991f774559e4d3d886e5",
+          "path": "tools/admission_003/completion_002/qualification/isolated_cli.py",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 6554,
+          "git_blob_sha256": "6799250dd0d1c78507dfd8140a0555348eea5d662b3c991f774559e4d3d886e5",
+          "original_checkout_sha256": "6799250dd0d1c78507dfd8140a0555348eea5d662b3c991f774559e4d3d886e5",
+          "path": "tools/admission_003/completion_002/qualification/isolated_cli.py",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 14507,
+          "git_blob_sha256": "329a9b224f91ff1766d2c7718e39c759e8d30b8731e627d1eca6e04021173c40",
+          "original_checkout_sha256": "329a9b224f91ff1766d2c7718e39c759e8d30b8731e627d1eca6e04021173c40",
+          "path": "godot/tests/test_megaflora_performance_app.gd",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 14507,
+          "git_blob_sha256": "329a9b224f91ff1766d2c7718e39c759e8d30b8731e627d1eca6e04021173c40",
+          "original_checkout_sha256": "329a9b224f91ff1766d2c7718e39c759e8d30b8731e627d1eca6e04021173c40",
+          "path": "godot/tests/test_megaflora_performance_app.gd",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 13290,
+          "git_blob_sha256": "3547eabc6909ea466d3d1274fcf2746927525cab93d8ae8112443b6ec9867864",
+          "original_checkout_sha256": "3547eabc6909ea466d3d1274fcf2746927525cab93d8ae8112443b6ec9867864",
+          "path": "godot/tests/fixtures/megaflora_performance_rest_cut.json",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 13290,
+          "git_blob_sha256": "3547eabc6909ea466d3d1274fcf2746927525cab93d8ae8112443b6ec9867864",
+          "original_checkout_sha256": "3547eabc6909ea466d3d1274fcf2746927525cab93d8ae8112443b6ec9867864",
+          "path": "godot/tests/fixtures/megaflora_performance_rest_cut.json",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 1023,
+          "git_blob_sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "original_checkout_sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 1023,
+          "git_blob_sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "original_checkout_sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 905,
+          "git_blob_sha256": "722e9d1180764a2cd942610ba44275d5ba457ed5e64ed2fa35caa46fb97c2efa",
+          "original_checkout_sha256": "722e9d1180764a2cd942610ba44275d5ba457ed5e64ed2fa35caa46fb97c2efa",
+          "path": "godot/project.godot",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 905,
+          "git_blob_sha256": "722e9d1180764a2cd942610ba44275d5ba457ed5e64ed2fa35caa46fb97c2efa",
+          "original_checkout_sha256": "722e9d1180764a2cd942610ba44275d5ba457ed5e64ed2fa35caa46fb97c2efa",
+          "path": "godot/project.godot",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 485742,
+          "git_blob_sha256": "dac4662748d63901a17630e69a2068789861598c8670af96e81f0d03dbcd98e0",
+          "original_checkout_sha256": "dac4662748d63901a17630e69a2068789861598c8670af96e81f0d03dbcd98e0",
+          "path": "godot/scripts/main.gd",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 485742,
+          "git_blob_sha256": "dac4662748d63901a17630e69a2068789861598c8670af96e81f0d03dbcd98e0",
+          "original_checkout_sha256": "dac4662748d63901a17630e69a2068789861598c8670af96e81f0d03dbcd98e0",
+          "path": "godot/scripts/main.gd",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 291797,
+          "git_blob_sha256": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7",
+          "original_checkout_sha256": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7",
+          "path": "godot/scripts/simulation_worker.gd",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 291797,
+          "git_blob_sha256": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7",
+          "original_checkout_sha256": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7",
+          "path": "godot/scripts/simulation_worker.gd",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 8250,
+          "git_blob_sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb",
+          "original_checkout_sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb",
+          "path": "godot/scripts/palette_shader_selector.gd",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 8250,
+          "git_blob_sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb",
+          "original_checkout_sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb",
+          "path": "godot/scripts/palette_shader_selector.gd",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 20235,
+          "git_blob_sha256": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa",
+          "original_checkout_sha256": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa",
+          "path": "godot/scripts/palette_presentation_cache.gd",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 20235,
+          "git_blob_sha256": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa",
+          "original_checkout_sha256": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa",
+          "path": "godot/scripts/palette_presentation_cache.gd",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 155266,
+          "git_blob_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+          "original_checkout_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+          "path": "godot/shaders/material_palette.gdshader",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 155266,
+          "git_blob_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+          "original_checkout_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+          "path": "godot/shaders/material_palette.gdshader",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 7109,
+          "git_blob_sha256": "35935a4e0d3793abc5e04bfa9b93eafb8f1e33a6ed55d178ee502ebf770fd62d",
+          "original_checkout_sha256": "35935a4e0d3793abc5e04bfa9b93eafb8f1e33a6ed55d178ee502ebf770fd62d",
+          "path": "godot/shaders/material_emission.gdshader",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 7109,
+          "git_blob_sha256": "35935a4e0d3793abc5e04bfa9b93eafb8f1e33a6ed55d178ee502ebf770fd62d",
+          "original_checkout_sha256": "35935a4e0d3793abc5e04bfa9b93eafb8f1e33a6ed55d178ee502ebf770fd62d",
+          "path": "godot/shaders/material_emission.gdshader",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 7003,
+          "git_blob_sha256": "ca2547c8777f1bf8824079b338a03bc13d7b4d8dd67b4560970cb5a9f7f5185e",
+          "original_checkout_sha256": "ca2547c8777f1bf8824079b338a03bc13d7b4d8dd67b4560970cb5a9f7f5185e",
+          "path": "tools/build_native_extension.sh",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 7003,
+          "git_blob_sha256": "ca2547c8777f1bf8824079b338a03bc13d7b4d8dd67b4560970cb5a9f7f5185e",
+          "original_checkout_sha256": "ca2547c8777f1bf8824079b338a03bc13d7b4d8dd67b4560970cb5a9f7f5185e",
+          "path": "tools/build_native_extension.sh",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 7333,
+          "git_blob_sha256": "7659e436547e8767332b29ba58d5653462a8b4ce8e4ffebef13f0597465651d5",
+          "original_checkout_sha256": "7659e436547e8767332b29ba58d5653462a8b4ce8e4ffebef13f0597465651d5",
+          "path": "tools/build_native_extension_windows.sh",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 7333,
+          "git_blob_sha256": "7659e436547e8767332b29ba58d5653462a8b4ce8e4ffebef13f0597465651d5",
+          "original_checkout_sha256": "7659e436547e8767332b29ba58d5653462a8b4ce8e4ffebef13f0597465651d5",
+          "path": "tools/build_native_extension_windows.sh",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 6957,
+          "git_blob_sha256": "21bc23d818da7b80d89a7d4d9c6a113bdc035f0bab83496ec2c7410640bf58b1",
+          "original_checkout_sha256": "21bc23d818da7b80d89a7d4d9c6a113bdc035f0bab83496ec2c7410640bf58b1",
+          "path": "tools/build_pinned_godot_cpp.sh",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 6957,
+          "git_blob_sha256": "21bc23d818da7b80d89a7d4d9c6a113bdc035f0bab83496ec2c7410640bf58b1",
+          "original_checkout_sha256": "21bc23d818da7b80d89a7d4d9c6a113bdc035f0bab83496ec2c7410640bf58b1",
+          "path": "tools/build_pinned_godot_cpp.sh",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 113,
+          "git_blob_sha256": "6ef2d94fd9f11d4b4e95730c9c14468c739f51f22d175212b5019edd9dbe7409",
+          "original_checkout_sha256": "6ef2d94fd9f11d4b4e95730c9c14468c739f51f22d175212b5019edd9dbe7409",
+          "path": "tools/requirements-build.txt",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 113,
+          "git_blob_sha256": "6ef2d94fd9f11d4b4e95730c9c14468c739f51f22d175212b5019edd9dbe7409",
+          "original_checkout_sha256": "6ef2d94fd9f11d4b4e95730c9c14468c739f51f22d175212b5019edd9dbe7409",
+          "path": "tools/requirements-build.txt",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "attributes": {
+            "eol": "unspecified",
+            "filter": "unspecified",
+            "text": "auto"
+          },
+          "canonical_blob_base64": "IyBZQU1MIHBhcnNpbmcgZm9yIHRoZSB3b3JrZmxvdyBpbnZlbnRvcnk7IG5vIGV4ZWN1dGlvbiBvZiBZQU1MIG9iamVjdHMuCiMgUHlZQU1MIDYuMC4yOiBNSVQ7IGh0dHBzOi8vZ2l0aHViLmNvbS95YW1sL3B5eWFtbC90cmVlLzYuMC4yCiMgQXJ0aWZhY3QgZGlnZXN0czogaHR0cHM6Ly9weXBpLm9yZy9weXBpL1B5WUFNTC82LjAuMi9qc29uClB5WUFNTD09Ni4wLjIgXAogICAgLS1oYXNoPXNoYTI1NjowMTE3OWE0YTg1NTlhYjVkZTA3ODA3OGYzN2U1YzFhMzBkNzZiYjg4NTE5OTA2ODQ0ZmQ3YmRlYTFiNzcyOWZmIFwKICAgIC0taGFzaD1zaGEyNTY6MDgzM2Y4Njk0NTQ5ZTU4NjU0N2I1NzZkY2ZhYmE0YTZiNTViOWU5NjA5OGIzNmNkYzdlYmVmZTY2N2RmZWQ0OCBcCiAgICAtLWhhc2g9c2hhMjU2OjBhOWEyODQ4YTViN2ZlYWMzMDEzNTM0MzdlYjdkNTk1Nzg4N2VkYmY4MWQ1NmU5MDM5OTlhNzVhM2Q3NDMwODYgXAogICAgLS1oYXNoPXNoYTI1NjowYjY5ZTRjZTdhMTMxZmU1NmI3ZTRkNzcwYzY3NDI5NzAwOTA4ZmMwNzUyYWYwNTk4MzhiMWNmYjQxOTYwZTRlIFwKICAgIC0taGFzaD1zaGEyNTY6MGZmZTgzNjBiYWI0OTEwZWYxYjllODdmYjgxMmQ4YmMwYTMwOGIwZDBlZWY4YzhmNDRlMDI1NGFiM2IwNzEzMyBcCiAgICAtLWhhc2g9c2hhMjU2OjExZDhmM2RkMmI5YzEyMDdkY2FmMmVlMGJiYmZkNTk5MWY1NzExODZlYzljYzc4NDI3YmE1YmQzMmFmYWU0YjUgXAogICAgLS1oYXNoPXNoYTI1NjoxN2UzMTFiNmM2NzgyMDc5MjhkNjQ5ZmFhN2NiMGQ3YjRjMjZhMGJhNzNkNDFlOTljNGZmZjZiNmMzMjc2NDg0IFwKICAgIC0taGFzaD1zaGEyNTY6MWUyMTIwZWY4NTNmNTljNzQxOTIzMWYzYmY0ZTcwMjFmMWI5MzZmNmViZDIyMjQwNmMzYjYwMjEyMjA1ZDJlZSBcCiAgICAtLWhhc2g9c2hhMjU2OjFmNzFlYTUyNzc4NmRlOTdkMWEwY2MwZWFjZDFkZWZjMDk4NWRjZjZiM2YxN2JiNzdkY2ZjOGMzNGJlYzRkYzUgXAogICAgLS1oYXNoPXNoYTI1NjoyMzUwMmY0MzE5NDgwOTBmNTk3Mzc4NDgyYjQ4MTJiMGNhYWUzMmMyMjIxM2FlY2YzYjU1MzI1ZTA0OWE2YzY4IFwKICAgIC0taGFzaD1zaGEyNTY6MjQ0NzFiODI5YjNiZjYwN2UwNGU4OGQ3OTU0MmE5ZDQ4YmIwMzdjMjI2N2Q3OTI3YTg3NGU2YzIwNWNhN2U5YSBcCiAgICAtLWhhc2g9c2hhMjU2OjI5NzE3MTE0ZTUxYzg0ZGRmYmE4Nzk1NDNmYjIzMmE2ZWQ2MDA4NjYwMjMxM2NhMzhjY2U2MjNjMWQ2MmNmYmYgXAogICAgLS1oYXNoPXNoYTI1NjoyZTk5YzY4MjZmZmE5NzRmZTZlMjdjZGI1ZWQwMDIxNzg2YjAzZmM5OGU1ZWUzYzViZmUxZmQ1MDE1ZjQyYjk5IFwKICAgIC0taGFzaD1zaGEyNTY6Mzk2OTNlMWY4MzIwYWU0ZjQzOTQzNTkwYjQ5Nzc5ZmZiOThhY2I4MWY3ODgyMjBlYTkzMmE2YjZjNTEwMDRkOCBcCiAgICAtLWhhc2g9c2hhMjU2OjNhZDJhM2RlY2Y5YWFiYTNkMjljOGY1MzdhYzRiMjQzZTM2YmVmOTU3NTExYjQ3NjZjYjAwNTdkMzJiMGJlODUgXAogICAgLS1oYXNoPXNoYTI1NjozYjFmZGI5ZGMxN2Y1YTc2Nzc0MjNkNTA4YWI0ZjI0M2E3MjZkZWE1MWZhNWU3MDk5MmU1OWE3NDExYzg5ZDE5IFwKICAgIC0taGFzaD1zaGEyNTY6NDFlNGUzOTUzYTc5NDA3Yzc5NDkxNmZhMjc3YTgyNTMxZGQ5M2FhZDM0ZTI5YzJhNTE0YzJjMGM1ZmU5NzFjYyBcCiAgICAtLWhhc2g9c2hhMjU2OjQzZmE5NmEzY2EwZDZiMTgxMmUwMWNlZDEwNDRhMDAzNTMzYzQ3ZjZlZThhY2EzMTcyNGY3OGU5M2NjYzA4OWEgXAogICAgLS1oYXNoPXNoYTI1Njo1MDE4NzY5NTQyM2ZmZTQ5ZTJkZWFjYjhjZDEwNTEwYmMzNjFmYWFjOTk3ZGU5ZWZlZjg4YmFkYzNiYjllMmQxIFwKICAgIC0taGFzaD1zaGEyNTY6NWFjOTMyOGVjNDgzMTIzN2JlYzc1ZGVmYWY4MzlmN2Q0NTY0YmUxZTZiMjVhYzcxMGJkMWE5NjMyMWNjODMxNyBcCiAgICAtLWhhc2g9c2hhMjU2OjVkMjI1ZGI1YTQ1ZjIxZTc4ZGQ5MzU4ZTU4YTk4NzAyYTAzMDJmMjY1OWEzYzZjZDMyMDU2NGI3NWI4NmY0N2MgXAogICAgLS1oYXNoPXNoYTI1Njo2Mzk1YzI5N2Q0MjI3NDc3MmFiYzM2N2JhYWE3OTY4Mzk1ODA0NGU1ZDM4MzU0ODZjMTZkYTc1ZDJhNjk0NjMxIFwKICAgIC0taGFzaD1zaGEyNTY6Njg4YmEzMmExY2ZmZWY2N2ZkMmU5Mzk4YTJlZmViYWVhNDYxNTc4YjA5MjM2MjQ3Nzg2NjRjYzFjOTE0ZGI1ZCBcCiAgICAtLWhhc2g9c2hhMjU2OjY4Y2NjNjAyM2EzNDAwODc3ODE4MTUyYWQ5YTEwMzNlM2RiODYyNWQ4OTljNzJlYWNiNWE2Njg5MDJlNGQ2NTIgXAogICAgLS1oYXNoPXNoYTI1Njo3MGIxODk1OTRkYmU1NGY3NWFiM2ExYWNlYzVmMWUzZmFhN2U4Y2YyZjFlMDhkOWI1NjFjYjQxYjg0NWY2OWQ1IFwKICAgIC0taGFzaD1zaGEyNTY6Nzk3YjRmNzIyZmZhMDdjYzhkNjIwNTNlNGNmZjE0ODZmYTZkYzA5NDEwNWQxM2ZlYTdiMWRlN2Q4YmY3MWM5ZSBcCiAgICAtLWhhc2g9c2hhMjU2OjdjMzYyODBlNmZiODM4NWU1MjA5MzZjM2NiM2I4MDQyODUxOTA0ZWJhMGU1OGQyNzdkY2E4MGE1Y2ZlZDU5MGIgXAogICAgLS1oYXNoPXNoYTI1Njo3ZTc0MDFkMGRlODlhOWE4NTVjODM5YmM2OTdjMDc5YTRhZjgxY2Y4NzgzNzNhYmQ3ZGM2MjU4NDdkMjVjYmQ4IFwKICAgIC0taGFzaD1zaGEyNTY6ODBiYWI3YmZjNjI5ODgyNDkzYWY0YWEzMWE0Y2ZhNDNhNGM1N2M4MzgxMzI1MzYyNjkxNmI4YzdhZGE4MzQ3NiBcCiAgICAtLWhhc2g9c2hhMjU2OjgyZDA5ODczZTQwOTU1NDg1NzQ2NzM5YmNiOGI0NTg2OTgzNjcwNDY2YzIzMzgyYzE5Y2ZmZWNiZjFmZDg3MDYgXAogICAgLS1oYXNoPXNoYTI1Njo4Mzg4ZWUxOTc2YzQxNjczMTg3OWFjMTZkYTBhZmYzZjYzYjI4NmZmZGQ1N2NkZWI5NWYzZjJlMDg1Njg3NTYzIFwKICAgIC0taGFzaD1zaGEyNTY6ODgyNGI1YTA0YTA0YTA0N2U3MmVlYTVjZWMzYmMyNjZkYjA5ZTM1ZGU2YmRmZTM0Yzk0MzZhYzVlZTI3ZDIzNyBcCiAgICAtLWhhc2g9c2hhMjU2OjhiOWM3MTk3ZjdjYjI3MzgwNjVjNDgxYTA0NjFlNTBhZDAyZjE4Yzc4Y2Q3NTc3NTYyOGFmYjRkNzEzN2ZiM2IgXAogICAgLS1oYXNoPXNoYTI1Njo5MDU2YzFlY2QyNTc5NTIwN2FkMjk0YmNmMzlmMmRiM2Q4NDU3NjdiZTBlYTZlNmEzNGQ4NTZmMDA2MDA2MDgzIFwKICAgIC0taGFzaD1zaGEyNTY6OTM2ZDY4Njg5Mjk4YzM2YjUzYjI5ZjIzYzZkYmI3NGRlMTJiNGFjMTJjYTZjZmUwZTA0N2JlZGNlZWE1NjE4MCBcCiAgICAtLWhhc2g9c2hhMjU2OjliMjI2NzZlODA5N2U5ZTIyZTM2ZDZiN2JkYTMzMTkwZDBkNDAwZjM0NWYyM2Q0MDY1ZDQ4ZjRjYTdhZTA0MjUgXAogICAgLS1oYXNoPXNoYTI1NjphNGQzMDkxNDE1ZjAxMDM2OWFlNGVkMWZjNmI3OWRlZjk0MTYzNTg4Nzc1MzRjYWY2YTBmZGQyMTQ2Yzg3YTNlIFwKICAgIC0taGFzaD1zaGEyNTY6YTg3ODZhY2NiMTcyYmQ4YWZiOGJlMTQ0OTBhMTY2MjVjYmMzODcwMzY4NzZhYjZiYTcwOTEyNzMwZmFmOGUxZiBcCiAgICAtLWhhc2g9c2hhMjU2OmE5ZjhjMmU2Nzk3MGYxM2IxNjA4NGUwNGYxMzQ2MTBmZDFkMzc0YmY0NzdiMTdlYzE1OTkxODVjZjYxMWQ3MjUgXAogICAgLS1oYXNoPXNoYTI1NjpiYzJmYTdjNmI0N2Q2YmM2MThkZDdmYjAyZWY2ZmRlZGIxMDkwZWMwMzZhYmFiODBkNDY4MTQyNGI4NGMxMTgzIFwKICAgIC0taGFzaD1zaGEyNTY6YzcwYzk1MTk4YzAxNWI4NWZlYWZjMTM2NTE1MjUyYTI2MWE4NDU2MWI3YjFkNTFlMzM4NGUwNjU1ZGRmMjVhYiBcCiAgICAtLWhhc2g9c2hhMjU2OmNjMWMxMTU5YjNkNDU2NTc2YWY3YTNlNGQxYmE3ZTY5MjRjYjM5ZGU4ZjY3MTExYzczNWY2ZmM4MzIwODI3NzQgXAogICAgLS1oYXNoPXNoYTI1NjpjZTgyNmQ2ZWYyMGIxYmM4NjRmMGE2ODM0MGM4YjMyODc3MDVjYWUyZjhiNGIxZDkzMjE3N2RjYzc2NzIxNzI1IFwKICAgIC0taGFzaD1zaGEyNTY6ZDU4NGQ5ZWM5MWFkNjU4NjFjYzA4ZDQyZTgzNDMyNGVmODkwYTA4MmU1OTEwMzdhYmUxMTQ4NTBmZjdiYmMzZSBcCiAgICAtLWhhc2g9c2hhMjU2OmQ3ZmRlZDQ2MjYyOWNmYTRiNjg1YzU0MTZiOTQ5ZWJhZDZjZWM3NGFmNWUyZDQyOTA1ZDQxZTI1N2UwODY5ZjUgXAogICAgLS1oYXNoPXNoYTI1NjpkODRhMTcxOGVlMzk2ZjU0ZjNhMDg2ZWEwYTY2ZDhlNTUyYjJhYjIwMTdlZjhiNDIwZTkyZWRiYzg0MWMzNTJkIFwKICAgIC0taGFzaD1zaGEyNTY6ZDhlMDM0MDZjYWM4NTEzNDM1MzM1ZGJhYjU0YzBkMzg1ZTRhNDllNDk0NWQyOTA5YTU4MWM4MzY0N2NhMDI5MCBcCiAgICAtLWhhc2g9c2hhMjU2OmUxMGNlNjM3YjE4Y2FlYTA0NDMxY2UxNGZhYmNmNWM2NGExYzYxZWM5YzU2YjA3MWE0YjdjYTEzMWNhNTJkNDQgXAogICAgLS1oYXNoPXNoYTI1NjplYzAzMWQ1ZDJmZWIzNmQxZDFhMjQzODBlNGRiNmQ0MzY5NWYzNzQ4MzQzZDk5NDM0ZTZmNWY5MTU2YWFhMmVkIFwKICAgIC0taGFzaD1zaGEyNTY6ZWY2MTA3NzI1YmQ1NGIyNjJkNmRlZGNjMmFmNDQ4YTI2Njk3NTAzMmJjODVlZjAxNzJjNWYwNTlkYTYzMjViNCBcCiAgICAtLWhhc2g9c2hhMjU2OmVmZGNhNTYzMDMyMmExMDc3NGU4ZTk4ZTFhZjQ4MWFhZDQ3MGRkNjJjMzE3MDgwMTg1MmQ3NTJhYTdhNzgzYmEgXAogICAgLS1oYXNoPXNoYTI1NjpmNzUzMTIwY2I4MTgxZTczNmM1N2VmNzYzNmU4M2YzMWI5YzBkMTcyMmM1MTZmN2U4NmNmMTViN2FhNTdmZjEyIFwKICAgIC0taGFzaD1zaGEyNTY6ZmYzODI0ZGM1MjYxZjUwYzliMGRmYjNiZTIyYjQ1NjdhNmY5MzhjY2NlNDU4N2IzODk1MmQ4NWZkOWU5YWZlNAo=",
+          "checkout_bytes": 4772,
+          "checkout_sha256": "ed02e55beae73dde77757bec09fb6685b9fb1fb790d61567ada41c639096c481",
+          "git_blob_bytes": 4715,
+          "git_blob_sha256": "a46f5dcf1fe3117494560cdeb09af952eb7ef9b21e2c50282c5112447c87d9be",
+          "gitattributes_sha256": "fbc4afc8931ef95bc6810ebb68da5d729fc2e96ce5bdc6780baf1eb09b8a3aa4",
+          "original_checkout_sha256": "ed02e55beae73dde77757bec09fb6685b9fb1fb790d61567ada41c639096c481",
+          "original_working_tree_bytes_downloaded": false,
+          "path": "tools/requirements-ci-audit.txt",
+          "representation": "git_text_auto_windows_crlf",
+          "reproduced_checkout_base64": "IyBZQU1MIHBhcnNpbmcgZm9yIHRoZSB3b3JrZmxvdyBpbnZlbnRvcnk7IG5vIGV4ZWN1dGlvbiBvZiBZQU1MIG9iamVjdHMuDQojIFB5WUFNTCA2LjAuMjogTUlUOyBodHRwczovL2dpdGh1Yi5jb20veWFtbC9weXlhbWwvdHJlZS82LjAuMg0KIyBBcnRpZmFjdCBkaWdlc3RzOiBodHRwczovL3B5cGkub3JnL3B5cGkvUHlZQU1MLzYuMC4yL2pzb24NClB5WUFNTD09Ni4wLjIgXA0KICAgIC0taGFzaD1zaGEyNTY6MDExNzlhNGE4NTU5YWI1ZGUwNzgwNzhmMzdlNWMxYTMwZDc2YmI4ODUxOTkwNjg0NGZkN2JkZWExYjc3MjlmZiBcDQogICAgLS1oYXNoPXNoYTI1NjowODMzZjg2OTQ1NDllNTg2NTQ3YjU3NmRjZmFiYTRhNmI1NWI5ZTk2MDk4YjM2Y2RjN2ViZWZlNjY3ZGZlZDQ4IFwNCiAgICAtLWhhc2g9c2hhMjU2OjBhOWEyODQ4YTViN2ZlYWMzMDEzNTM0MzdlYjdkNTk1Nzg4N2VkYmY4MWQ1NmU5MDM5OTlhNzVhM2Q3NDMwODYgXA0KICAgIC0taGFzaD1zaGEyNTY6MGI2OWU0Y2U3YTEzMWZlNTZiN2U0ZDc3MGM2NzQyOTcwMDkwOGZjMDc1MmFmMDU5ODM4YjFjZmI0MTk2MGU0ZSBcDQogICAgLS1oYXNoPXNoYTI1NjowZmZlODM2MGJhYjQ5MTBlZjFiOWU4N2ZiODEyZDhiYzBhMzA4YjBkMGVlZjhjOGY0NGUwMjU0YWIzYjA3MTMzIFwNCiAgICAtLWhhc2g9c2hhMjU2OjExZDhmM2RkMmI5YzEyMDdkY2FmMmVlMGJiYmZkNTk5MWY1NzExODZlYzljYzc4NDI3YmE1YmQzMmFmYWU0YjUgXA0KICAgIC0taGFzaD1zaGEyNTY6MTdlMzExYjZjNjc4MjA3OTI4ZDY0OWZhYTdjYjBkN2I0YzI2YTBiYTczZDQxZTk5YzRmZmY2YjZjMzI3NjQ4NCBcDQogICAgLS1oYXNoPXNoYTI1NjoxZTIxMjBlZjg1M2Y1OWM3NDE5MjMxZjNiZjRlNzAyMWYxYjkzNmY2ZWJkMjIyNDA2YzNiNjAyMTIyMDVkMmVlIFwNCiAgICAtLWhhc2g9c2hhMjU2OjFmNzFlYTUyNzc4NmRlOTdkMWEwY2MwZWFjZDFkZWZjMDk4NWRjZjZiM2YxN2JiNzdkY2ZjOGMzNGJlYzRkYzUgXA0KICAgIC0taGFzaD1zaGEyNTY6MjM1MDJmNDMxOTQ4MDkwZjU5NzM3ODQ4MmI0ODEyYjBjYWFlMzJjMjIyMTNhZWNmM2I1NTMyNWUwNDlhNmM2OCBcDQogICAgLS1oYXNoPXNoYTI1NjoyNDQ3MWI4MjliM2JmNjA3ZTA0ZTg4ZDc5NTQyYTlkNDhiYjAzN2MyMjY3ZDc5MjdhODc0ZTZjMjA1Y2E3ZTlhIFwNCiAgICAtLWhhc2g9c2hhMjU2OjI5NzE3MTE0ZTUxYzg0ZGRmYmE4Nzk1NDNmYjIzMmE2ZWQ2MDA4NjYwMjMxM2NhMzhjY2U2MjNjMWQ2MmNmYmYgXA0KICAgIC0taGFzaD1zaGEyNTY6MmU5OWM2ODI2ZmZhOTc0ZmU2ZTI3Y2RiNWVkMDAyMTc4NmIwM2ZjOThlNWVlM2M1YmZlMWZkNTAxNWY0MmI5OSBcDQogICAgLS1oYXNoPXNoYTI1NjozOTY5M2UxZjgzMjBhZTRmNDM5NDM1OTBiNDk3NzlmZmI5OGFjYjgxZjc4ODIyMGVhOTMyYTZiNmM1MTAwNGQ4IFwNCiAgICAtLWhhc2g9c2hhMjU2OjNhZDJhM2RlY2Y5YWFiYTNkMjljOGY1MzdhYzRiMjQzZTM2YmVmOTU3NTExYjQ3NjZjYjAwNTdkMzJiMGJlODUgXA0KICAgIC0taGFzaD1zaGEyNTY6M2IxZmRiOWRjMTdmNWE3Njc3NDIzZDUwOGFiNGYyNDNhNzI2ZGVhNTFmYTVlNzA5OTJlNTlhNzQxMWM4OWQxOSBcDQogICAgLS1oYXNoPXNoYTI1Njo0MWU0ZTM5NTNhNzk0MDdjNzk0OTE2ZmEyNzdhODI1MzFkZDkzYWFkMzRlMjljMmE1MTRjMmMwYzVmZTk3MWNjIFwNCiAgICAtLWhhc2g9c2hhMjU2OjQzZmE5NmEzY2EwZDZiMTgxMmUwMWNlZDEwNDRhMDAzNTMzYzQ3ZjZlZThhY2EzMTcyNGY3OGU5M2NjYzA4OWEgXA0KICAgIC0taGFzaD1zaGEyNTY6NTAxODc2OTU0MjNmZmU0OWUyZGVhY2I4Y2QxMDUxMGJjMzYxZmFhYzk5N2RlOWVmZWY4OGJhZGMzYmI5ZTJkMSBcDQogICAgLS1oYXNoPXNoYTI1Njo1YWM5MzI4ZWM0ODMxMjM3YmVjNzVkZWZhZjgzOWY3ZDQ1NjRiZTFlNmIyNWFjNzEwYmQxYTk2MzIxY2M4MzE3IFwNCiAgICAtLWhhc2g9c2hhMjU2OjVkMjI1ZGI1YTQ1ZjIxZTc4ZGQ5MzU4ZTU4YTk4NzAyYTAzMDJmMjY1OWEzYzZjZDMyMDU2NGI3NWI4NmY0N2MgXA0KICAgIC0taGFzaD1zaGEyNTY6NjM5NWMyOTdkNDIyNzQ3NzJhYmMzNjdiYWFhNzk2ODM5NTgwNDRlNWQzODM1NDg2YzE2ZGE3NWQyYTY5NDYzMSBcDQogICAgLS1oYXNoPXNoYTI1Njo2ODhiYTMyYTFjZmZlZjY3ZmQyZTkzOThhMmVmZWJhZWE0NjE1NzhiMDkyMzYyNDc3ODY2NGNjMWM5MTRkYjVkIFwNCiAgICAtLWhhc2g9c2hhMjU2OjY4Y2NjNjAyM2EzNDAwODc3ODE4MTUyYWQ5YTEwMzNlM2RiODYyNWQ4OTljNzJlYWNiNWE2Njg5MDJlNGQ2NTIgXA0KICAgIC0taGFzaD1zaGEyNTY6NzBiMTg5NTk0ZGJlNTRmNzVhYjNhMWFjZWM1ZjFlM2ZhYTdlOGNmMmYxZTA4ZDliNTYxY2I0MWI4NDVmNjlkNSBcDQogICAgLS1oYXNoPXNoYTI1Njo3OTdiNGY3MjJmZmEwN2NjOGQ2MjA1M2U0Y2ZmMTQ4NmZhNmRjMDk0MTA1ZDEzZmVhN2IxZGU3ZDhiZjcxYzllIFwNCiAgICAtLWhhc2g9c2hhMjU2OjdjMzYyODBlNmZiODM4NWU1MjA5MzZjM2NiM2I4MDQyODUxOTA0ZWJhMGU1OGQyNzdkY2E4MGE1Y2ZlZDU5MGIgXA0KICAgIC0taGFzaD1zaGEyNTY6N2U3NDAxZDBkZTg5YTlhODU1YzgzOWJjNjk3YzA3OWE0YWY4MWNmODc4MzczYWJkN2RjNjI1ODQ3ZDI1Y2JkOCBcDQogICAgLS1oYXNoPXNoYTI1Njo4MGJhYjdiZmM2Mjk4ODI0OTNhZjRhYTMxYTRjZmE0M2E0YzU3YzgzODEzMjUzNjI2OTE2YjhjN2FkYTgzNDc2IFwNCiAgICAtLWhhc2g9c2hhMjU2OjgyZDA5ODczZTQwOTU1NDg1NzQ2NzM5YmNiOGI0NTg2OTgzNjcwNDY2YzIzMzgyYzE5Y2ZmZWNiZjFmZDg3MDYgXA0KICAgIC0taGFzaD1zaGEyNTY6ODM4OGVlMTk3NmM0MTY3MzE4NzlhYzE2ZGEwYWZmM2Y2M2IyODZmZmRkNTdjZGViOTVmM2YyZTA4NTY4NzU2MyBcDQogICAgLS1oYXNoPXNoYTI1Njo4ODI0YjVhMDRhMDRhMDQ3ZTcyZWVhNWNlYzNiYzI2NmRiMDllMzVkZTZiZGZlMzRjOTQzNmFjNWVlMjdkMjM3IFwNCiAgICAtLWhhc2g9c2hhMjU2OjhiOWM3MTk3ZjdjYjI3MzgwNjVjNDgxYTA0NjFlNTBhZDAyZjE4Yzc4Y2Q3NTc3NTYyOGFmYjRkNzEzN2ZiM2IgXA0KICAgIC0taGFzaD1zaGEyNTY6OTA1NmMxZWNkMjU3OTUyMDdhZDI5NGJjZjM5ZjJkYjNkODQ1NzY3YmUwZWE2ZTZhMzRkODU2ZjAwNjAwNjA4MyBcDQogICAgLS1oYXNoPXNoYTI1Njo5MzZkNjg2ODkyOThjMzZiNTNiMjlmMjNjNmRiYjc0ZGUxMmI0YWMxMmNhNmNmZTBlMDQ3YmVkY2VlYTU2MTgwIFwNCiAgICAtLWhhc2g9c2hhMjU2OjliMjI2NzZlODA5N2U5ZTIyZTM2ZDZiN2JkYTMzMTkwZDBkNDAwZjM0NWYyM2Q0MDY1ZDQ4ZjRjYTdhZTA0MjUgXA0KICAgIC0taGFzaD1zaGEyNTY6YTRkMzA5MTQxNWYwMTAzNjlhZTRlZDFmYzZiNzlkZWY5NDE2MzU4ODc3NTM0Y2FmNmEwZmRkMjE0NmM4N2EzZSBcDQogICAgLS1oYXNoPXNoYTI1NjphODc4NmFjY2IxNzJiZDhhZmI4YmUxNDQ5MGExNjYyNWNiYzM4NzAzNjg3NmFiNmJhNzA5MTI3MzBmYWY4ZTFmIFwNCiAgICAtLWhhc2g9c2hhMjU2OmE5ZjhjMmU2Nzk3MGYxM2IxNjA4NGUwNGYxMzQ2MTBmZDFkMzc0YmY0NzdiMTdlYzE1OTkxODVjZjYxMWQ3MjUgXA0KICAgIC0taGFzaD1zaGEyNTY6YmMyZmE3YzZiNDdkNmJjNjE4ZGQ3ZmIwMmVmNmZkZWRiMTA5MGVjMDM2YWJhYjgwZDQ2ODE0MjRiODRjMTE4MyBcDQogICAgLS1oYXNoPXNoYTI1NjpjNzBjOTUxOThjMDE1Yjg1ZmVhZmMxMzY1MTUyNTJhMjYxYTg0NTYxYjdiMWQ1MWUzMzg0ZTA2NTVkZGYyNWFiIFwNCiAgICAtLWhhc2g9c2hhMjU2OmNjMWMxMTU5YjNkNDU2NTc2YWY3YTNlNGQxYmE3ZTY5MjRjYjM5ZGU4ZjY3MTExYzczNWY2ZmM4MzIwODI3NzQgXA0KICAgIC0taGFzaD1zaGEyNTY6Y2U4MjZkNmVmMjBiMWJjODY0ZjBhNjgzNDBjOGIzMjg3NzA1Y2FlMmY4YjRiMWQ5MzIxNzdkY2M3NjcyMTcyNSBcDQogICAgLS1oYXNoPXNoYTI1NjpkNTg0ZDllYzkxYWQ2NTg2MWNjMDhkNDJlODM0MzI0ZWY4OTBhMDgyZTU5MTAzN2FiZTExNDg1MGZmN2JiYzNlIFwNCiAgICAtLWhhc2g9c2hhMjU2OmQ3ZmRlZDQ2MjYyOWNmYTRiNjg1YzU0MTZiOTQ5ZWJhZDZjZWM3NGFmNWUyZDQyOTA1ZDQxZTI1N2UwODY5ZjUgXA0KICAgIC0taGFzaD1zaGEyNTY6ZDg0YTE3MThlZTM5NmY1NGYzYTA4NmVhMGE2NmQ4ZTU1MmIyYWIyMDE3ZWY4YjQyMGU5MmVkYmM4NDFjMzUyZCBcDQogICAgLS1oYXNoPXNoYTI1NjpkOGUwMzQwNmNhYzg1MTM0MzUzMzVkYmFiNTRjMGQzODVlNGE0OWU0OTQ1ZDI5MDlhNTgxYzgzNjQ3Y2EwMjkwIFwNCiAgICAtLWhhc2g9c2hhMjU2OmUxMGNlNjM3YjE4Y2FlYTA0NDMxY2UxNGZhYmNmNWM2NGExYzYxZWM5YzU2YjA3MWE0YjdjYTEzMWNhNTJkNDQgXA0KICAgIC0taGFzaD1zaGEyNTY6ZWMwMzFkNWQyZmViMzZkMWQxYTI0MzgwZTRkYjZkNDM2OTVmMzc0ODM0M2Q5OTQzNGU2ZjVmOTE1NmFhYTJlZCBcDQogICAgLS1oYXNoPXNoYTI1NjplZjYxMDc3MjViZDU0YjI2MmQ2ZGVkY2MyYWY0NDhhMjY2OTc1MDMyYmM4NWVmMDE3MmM1ZjA1OWRhNjMyNWI0IFwNCiAgICAtLWhhc2g9c2hhMjU2OmVmZGNhNTYzMDMyMmExMDc3NGU4ZTk4ZTFhZjQ4MWFhZDQ3MGRkNjJjMzE3MDgwMTg1MmQ3NTJhYTdhNzgzYmEgXA0KICAgIC0taGFzaD1zaGEyNTY6Zjc1MzEyMGNiODE4MWU3MzZjNTdlZjc2MzZlODNmMzFiOWMwZDE3MjJjNTE2ZjdlODZjZjE1YjdhYTU3ZmYxMiBcDQogICAgLS1oYXNoPXNoYTI1NjpmZjM4MjRkYzUyNjFmNTBjOWIwZGZiM2JlMjJiNDU2N2E2ZjkzOGNjY2U0NTg3YjM4OTUyZDg1ZmQ5ZTlhZmU0DQo=",
+          "scope": "Git-reproduced Windows checkout bytes exactly match the retained original working-tree SHA; the canonical Git blob remains separate.",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "attributes": {
+            "eol": "unspecified",
+            "filter": "unspecified",
+            "text": "auto"
+          },
+          "canonical_blob_base64": "IyBZQU1MIHBhcnNpbmcgZm9yIHRoZSB3b3JrZmxvdyBpbnZlbnRvcnk7IG5vIGV4ZWN1dGlvbiBvZiBZQU1MIG9iamVjdHMuCiMgUHlZQU1MIDYuMC4yOiBNSVQ7IGh0dHBzOi8vZ2l0aHViLmNvbS95YW1sL3B5eWFtbC90cmVlLzYuMC4yCiMgQXJ0aWZhY3QgZGlnZXN0czogaHR0cHM6Ly9weXBpLm9yZy9weXBpL1B5WUFNTC82LjAuMi9qc29uClB5WUFNTD09Ni4wLjIgXAogICAgLS1oYXNoPXNoYTI1NjowMTE3OWE0YTg1NTlhYjVkZTA3ODA3OGYzN2U1YzFhMzBkNzZiYjg4NTE5OTA2ODQ0ZmQ3YmRlYTFiNzcyOWZmIFwKICAgIC0taGFzaD1zaGEyNTY6MDgzM2Y4Njk0NTQ5ZTU4NjU0N2I1NzZkY2ZhYmE0YTZiNTViOWU5NjA5OGIzNmNkYzdlYmVmZTY2N2RmZWQ0OCBcCiAgICAtLWhhc2g9c2hhMjU2OjBhOWEyODQ4YTViN2ZlYWMzMDEzNTM0MzdlYjdkNTk1Nzg4N2VkYmY4MWQ1NmU5MDM5OTlhNzVhM2Q3NDMwODYgXAogICAgLS1oYXNoPXNoYTI1NjowYjY5ZTRjZTdhMTMxZmU1NmI3ZTRkNzcwYzY3NDI5NzAwOTA4ZmMwNzUyYWYwNTk4MzhiMWNmYjQxOTYwZTRlIFwKICAgIC0taGFzaD1zaGEyNTY6MGZmZTgzNjBiYWI0OTEwZWYxYjllODdmYjgxMmQ4YmMwYTMwOGIwZDBlZWY4YzhmNDRlMDI1NGFiM2IwNzEzMyBcCiAgICAtLWhhc2g9c2hhMjU2OjExZDhmM2RkMmI5YzEyMDdkY2FmMmVlMGJiYmZkNTk5MWY1NzExODZlYzljYzc4NDI3YmE1YmQzMmFmYWU0YjUgXAogICAgLS1oYXNoPXNoYTI1NjoxN2UzMTFiNmM2NzgyMDc5MjhkNjQ5ZmFhN2NiMGQ3YjRjMjZhMGJhNzNkNDFlOTljNGZmZjZiNmMzMjc2NDg0IFwKICAgIC0taGFzaD1zaGEyNTY6MWUyMTIwZWY4NTNmNTljNzQxOTIzMWYzYmY0ZTcwMjFmMWI5MzZmNmViZDIyMjQwNmMzYjYwMjEyMjA1ZDJlZSBcCiAgICAtLWhhc2g9c2hhMjU2OjFmNzFlYTUyNzc4NmRlOTdkMWEwY2MwZWFjZDFkZWZjMDk4NWRjZjZiM2YxN2JiNzdkY2ZjOGMzNGJlYzRkYzUgXAogICAgLS1oYXNoPXNoYTI1NjoyMzUwMmY0MzE5NDgwOTBmNTk3Mzc4NDgyYjQ4MTJiMGNhYWUzMmMyMjIxM2FlY2YzYjU1MzI1ZTA0OWE2YzY4IFwKICAgIC0taGFzaD1zaGEyNTY6MjQ0NzFiODI5YjNiZjYwN2UwNGU4OGQ3OTU0MmE5ZDQ4YmIwMzdjMjI2N2Q3OTI3YTg3NGU2YzIwNWNhN2U5YSBcCiAgICAtLWhhc2g9c2hhMjU2OjI5NzE3MTE0ZTUxYzg0ZGRmYmE4Nzk1NDNmYjIzMmE2ZWQ2MDA4NjYwMjMxM2NhMzhjY2U2MjNjMWQ2MmNmYmYgXAogICAgLS1oYXNoPXNoYTI1NjoyZTk5YzY4MjZmZmE5NzRmZTZlMjdjZGI1ZWQwMDIxNzg2YjAzZmM5OGU1ZWUzYzViZmUxZmQ1MDE1ZjQyYjk5IFwKICAgIC0taGFzaD1zaGEyNTY6Mzk2OTNlMWY4MzIwYWU0ZjQzOTQzNTkwYjQ5Nzc5ZmZiOThhY2I4MWY3ODgyMjBlYTkzMmE2YjZjNTEwMDRkOCBcCiAgICAtLWhhc2g9c2hhMjU2OjNhZDJhM2RlY2Y5YWFiYTNkMjljOGY1MzdhYzRiMjQzZTM2YmVmOTU3NTExYjQ3NjZjYjAwNTdkMzJiMGJlODUgXAogICAgLS1oYXNoPXNoYTI1NjozYjFmZGI5ZGMxN2Y1YTc2Nzc0MjNkNTA4YWI0ZjI0M2E3MjZkZWE1MWZhNWU3MDk5MmU1OWE3NDExYzg5ZDE5IFwKICAgIC0taGFzaD1zaGEyNTY6NDFlNGUzOTUzYTc5NDA3Yzc5NDkxNmZhMjc3YTgyNTMxZGQ5M2FhZDM0ZTI5YzJhNTE0YzJjMGM1ZmU5NzFjYyBcCiAgICAtLWhhc2g9c2hhMjU2OjQzZmE5NmEzY2EwZDZiMTgxMmUwMWNlZDEwNDRhMDAzNTMzYzQ3ZjZlZThhY2EzMTcyNGY3OGU5M2NjYzA4OWEgXAogICAgLS1oYXNoPXNoYTI1Njo1MDE4NzY5NTQyM2ZmZTQ5ZTJkZWFjYjhjZDEwNTEwYmMzNjFmYWFjOTk3ZGU5ZWZlZjg4YmFkYzNiYjllMmQxIFwKICAgIC0taGFzaD1zaGEyNTY6NWFjOTMyOGVjNDgzMTIzN2JlYzc1ZGVmYWY4MzlmN2Q0NTY0YmUxZTZiMjVhYzcxMGJkMWE5NjMyMWNjODMxNyBcCiAgICAtLWhhc2g9c2hhMjU2OjVkMjI1ZGI1YTQ1ZjIxZTc4ZGQ5MzU4ZTU4YTk4NzAyYTAzMDJmMjY1OWEzYzZjZDMyMDU2NGI3NWI4NmY0N2MgXAogICAgLS1oYXNoPXNoYTI1Njo2Mzk1YzI5N2Q0MjI3NDc3MmFiYzM2N2JhYWE3OTY4Mzk1ODA0NGU1ZDM4MzU0ODZjMTZkYTc1ZDJhNjk0NjMxIFwKICAgIC0taGFzaD1zaGEyNTY6Njg4YmEzMmExY2ZmZWY2N2ZkMmU5Mzk4YTJlZmViYWVhNDYxNTc4YjA5MjM2MjQ3Nzg2NjRjYzFjOTE0ZGI1ZCBcCiAgICAtLWhhc2g9c2hhMjU2OjY4Y2NjNjAyM2EzNDAwODc3ODE4MTUyYWQ5YTEwMzNlM2RiODYyNWQ4OTljNzJlYWNiNWE2Njg5MDJlNGQ2NTIgXAogICAgLS1oYXNoPXNoYTI1Njo3MGIxODk1OTRkYmU1NGY3NWFiM2ExYWNlYzVmMWUzZmFhN2U4Y2YyZjFlMDhkOWI1NjFjYjQxYjg0NWY2OWQ1IFwKICAgIC0taGFzaD1zaGEyNTY6Nzk3YjRmNzIyZmZhMDdjYzhkNjIwNTNlNGNmZjE0ODZmYTZkYzA5NDEwNWQxM2ZlYTdiMWRlN2Q4YmY3MWM5ZSBcCiAgICAtLWhhc2g9c2hhMjU2OjdjMzYyODBlNmZiODM4NWU1MjA5MzZjM2NiM2I4MDQyODUxOTA0ZWJhMGU1OGQyNzdkY2E4MGE1Y2ZlZDU5MGIgXAogICAgLS1oYXNoPXNoYTI1Njo3ZTc0MDFkMGRlODlhOWE4NTVjODM5YmM2OTdjMDc5YTRhZjgxY2Y4NzgzNzNhYmQ3ZGM2MjU4NDdkMjVjYmQ4IFwKICAgIC0taGFzaD1zaGEyNTY6ODBiYWI3YmZjNjI5ODgyNDkzYWY0YWEzMWE0Y2ZhNDNhNGM1N2M4MzgxMzI1MzYyNjkxNmI4YzdhZGE4MzQ3NiBcCiAgICAtLWhhc2g9c2hhMjU2OjgyZDA5ODczZTQwOTU1NDg1NzQ2NzM5YmNiOGI0NTg2OTgzNjcwNDY2YzIzMzgyYzE5Y2ZmZWNiZjFmZDg3MDYgXAogICAgLS1oYXNoPXNoYTI1Njo4Mzg4ZWUxOTc2YzQxNjczMTg3OWFjMTZkYTBhZmYzZjYzYjI4NmZmZGQ1N2NkZWI5NWYzZjJlMDg1Njg3NTYzIFwKICAgIC0taGFzaD1zaGEyNTY6ODgyNGI1YTA0YTA0YTA0N2U3MmVlYTVjZWMzYmMyNjZkYjA5ZTM1ZGU2YmRmZTM0Yzk0MzZhYzVlZTI3ZDIzNyBcCiAgICAtLWhhc2g9c2hhMjU2OjhiOWM3MTk3ZjdjYjI3MzgwNjVjNDgxYTA0NjFlNTBhZDAyZjE4Yzc4Y2Q3NTc3NTYyOGFmYjRkNzEzN2ZiM2IgXAogICAgLS1oYXNoPXNoYTI1Njo5MDU2YzFlY2QyNTc5NTIwN2FkMjk0YmNmMzlmMmRiM2Q4NDU3NjdiZTBlYTZlNmEzNGQ4NTZmMDA2MDA2MDgzIFwKICAgIC0taGFzaD1zaGEyNTY6OTM2ZDY4Njg5Mjk4YzM2YjUzYjI5ZjIzYzZkYmI3NGRlMTJiNGFjMTJjYTZjZmUwZTA0N2JlZGNlZWE1NjE4MCBcCiAgICAtLWhhc2g9c2hhMjU2OjliMjI2NzZlODA5N2U5ZTIyZTM2ZDZiN2JkYTMzMTkwZDBkNDAwZjM0NWYyM2Q0MDY1ZDQ4ZjRjYTdhZTA0MjUgXAogICAgLS1oYXNoPXNoYTI1NjphNGQzMDkxNDE1ZjAxMDM2OWFlNGVkMWZjNmI3OWRlZjk0MTYzNTg4Nzc1MzRjYWY2YTBmZGQyMTQ2Yzg3YTNlIFwKICAgIC0taGFzaD1zaGEyNTY6YTg3ODZhY2NiMTcyYmQ4YWZiOGJlMTQ0OTBhMTY2MjVjYmMzODcwMzY4NzZhYjZiYTcwOTEyNzMwZmFmOGUxZiBcCiAgICAtLWhhc2g9c2hhMjU2OmE5ZjhjMmU2Nzk3MGYxM2IxNjA4NGUwNGYxMzQ2MTBmZDFkMzc0YmY0NzdiMTdlYzE1OTkxODVjZjYxMWQ3MjUgXAogICAgLS1oYXNoPXNoYTI1NjpiYzJmYTdjNmI0N2Q2YmM2MThkZDdmYjAyZWY2ZmRlZGIxMDkwZWMwMzZhYmFiODBkNDY4MTQyNGI4NGMxMTgzIFwKICAgIC0taGFzaD1zaGEyNTY6YzcwYzk1MTk4YzAxNWI4NWZlYWZjMTM2NTE1MjUyYTI2MWE4NDU2MWI3YjFkNTFlMzM4NGUwNjU1ZGRmMjVhYiBcCiAgICAtLWhhc2g9c2hhMjU2OmNjMWMxMTU5YjNkNDU2NTc2YWY3YTNlNGQxYmE3ZTY5MjRjYjM5ZGU4ZjY3MTExYzczNWY2ZmM4MzIwODI3NzQgXAogICAgLS1oYXNoPXNoYTI1NjpjZTgyNmQ2ZWYyMGIxYmM4NjRmMGE2ODM0MGM4YjMyODc3MDVjYWUyZjhiNGIxZDkzMjE3N2RjYzc2NzIxNzI1IFwKICAgIC0taGFzaD1zaGEyNTY6ZDU4NGQ5ZWM5MWFkNjU4NjFjYzA4ZDQyZTgzNDMyNGVmODkwYTA4MmU1OTEwMzdhYmUxMTQ4NTBmZjdiYmMzZSBcCiAgICAtLWhhc2g9c2hhMjU2OmQ3ZmRlZDQ2MjYyOWNmYTRiNjg1YzU0MTZiOTQ5ZWJhZDZjZWM3NGFmNWUyZDQyOTA1ZDQxZTI1N2UwODY5ZjUgXAogICAgLS1oYXNoPXNoYTI1NjpkODRhMTcxOGVlMzk2ZjU0ZjNhMDg2ZWEwYTY2ZDhlNTUyYjJhYjIwMTdlZjhiNDIwZTkyZWRiYzg0MWMzNTJkIFwKICAgIC0taGFzaD1zaGEyNTY6ZDhlMDM0MDZjYWM4NTEzNDM1MzM1ZGJhYjU0YzBkMzg1ZTRhNDllNDk0NWQyOTA5YTU4MWM4MzY0N2NhMDI5MCBcCiAgICAtLWhhc2g9c2hhMjU2OmUxMGNlNjM3YjE4Y2FlYTA0NDMxY2UxNGZhYmNmNWM2NGExYzYxZWM5YzU2YjA3MWE0YjdjYTEzMWNhNTJkNDQgXAogICAgLS1oYXNoPXNoYTI1NjplYzAzMWQ1ZDJmZWIzNmQxZDFhMjQzODBlNGRiNmQ0MzY5NWYzNzQ4MzQzZDk5NDM0ZTZmNWY5MTU2YWFhMmVkIFwKICAgIC0taGFzaD1zaGEyNTY6ZWY2MTA3NzI1YmQ1NGIyNjJkNmRlZGNjMmFmNDQ4YTI2Njk3NTAzMmJjODVlZjAxNzJjNWYwNTlkYTYzMjViNCBcCiAgICAtLWhhc2g9c2hhMjU2OmVmZGNhNTYzMDMyMmExMDc3NGU4ZTk4ZTFhZjQ4MWFhZDQ3MGRkNjJjMzE3MDgwMTg1MmQ3NTJhYTdhNzgzYmEgXAogICAgLS1oYXNoPXNoYTI1NjpmNzUzMTIwY2I4MTgxZTczNmM1N2VmNzYzNmU4M2YzMWI5YzBkMTcyMmM1MTZmN2U4NmNmMTViN2FhNTdmZjEyIFwKICAgIC0taGFzaD1zaGEyNTY6ZmYzODI0ZGM1MjYxZjUwYzliMGRmYjNiZTIyYjQ1NjdhNmY5MzhjY2NlNDU4N2IzODk1MmQ4NWZkOWU5YWZlNAo=",
+          "checkout_bytes": 4772,
+          "checkout_sha256": "ed02e55beae73dde77757bec09fb6685b9fb1fb790d61567ada41c639096c481",
+          "git_blob_bytes": 4715,
+          "git_blob_sha256": "a46f5dcf1fe3117494560cdeb09af952eb7ef9b21e2c50282c5112447c87d9be",
+          "gitattributes_sha256": "fbc4afc8931ef95bc6810ebb68da5d729fc2e96ce5bdc6780baf1eb09b8a3aa4",
+          "original_checkout_sha256": "ed02e55beae73dde77757bec09fb6685b9fb1fb790d61567ada41c639096c481",
+          "original_working_tree_bytes_downloaded": false,
+          "path": "tools/requirements-ci-audit.txt",
+          "representation": "git_text_auto_windows_crlf",
+          "reproduced_checkout_base64": "IyBZQU1MIHBhcnNpbmcgZm9yIHRoZSB3b3JrZmxvdyBpbnZlbnRvcnk7IG5vIGV4ZWN1dGlvbiBvZiBZQU1MIG9iamVjdHMuDQojIFB5WUFNTCA2LjAuMjogTUlUOyBodHRwczovL2dpdGh1Yi5jb20veWFtbC9weXlhbWwvdHJlZS82LjAuMg0KIyBBcnRpZmFjdCBkaWdlc3RzOiBodHRwczovL3B5cGkub3JnL3B5cGkvUHlZQU1MLzYuMC4yL2pzb24NClB5WUFNTD09Ni4wLjIgXA0KICAgIC0taGFzaD1zaGEyNTY6MDExNzlhNGE4NTU5YWI1ZGUwNzgwNzhmMzdlNWMxYTMwZDc2YmI4ODUxOTkwNjg0NGZkN2JkZWExYjc3MjlmZiBcDQogICAgLS1oYXNoPXNoYTI1NjowODMzZjg2OTQ1NDllNTg2NTQ3YjU3NmRjZmFiYTRhNmI1NWI5ZTk2MDk4YjM2Y2RjN2ViZWZlNjY3ZGZlZDQ4IFwNCiAgICAtLWhhc2g9c2hhMjU2OjBhOWEyODQ4YTViN2ZlYWMzMDEzNTM0MzdlYjdkNTk1Nzg4N2VkYmY4MWQ1NmU5MDM5OTlhNzVhM2Q3NDMwODYgXA0KICAgIC0taGFzaD1zaGEyNTY6MGI2OWU0Y2U3YTEzMWZlNTZiN2U0ZDc3MGM2NzQyOTcwMDkwOGZjMDc1MmFmMDU5ODM4YjFjZmI0MTk2MGU0ZSBcDQogICAgLS1oYXNoPXNoYTI1NjowZmZlODM2MGJhYjQ5MTBlZjFiOWU4N2ZiODEyZDhiYzBhMzA4YjBkMGVlZjhjOGY0NGUwMjU0YWIzYjA3MTMzIFwNCiAgICAtLWhhc2g9c2hhMjU2OjExZDhmM2RkMmI5YzEyMDdkY2FmMmVlMGJiYmZkNTk5MWY1NzExODZlYzljYzc4NDI3YmE1YmQzMmFmYWU0YjUgXA0KICAgIC0taGFzaD1zaGEyNTY6MTdlMzExYjZjNjc4MjA3OTI4ZDY0OWZhYTdjYjBkN2I0YzI2YTBiYTczZDQxZTk5YzRmZmY2YjZjMzI3NjQ4NCBcDQogICAgLS1oYXNoPXNoYTI1NjoxZTIxMjBlZjg1M2Y1OWM3NDE5MjMxZjNiZjRlNzAyMWYxYjkzNmY2ZWJkMjIyNDA2YzNiNjAyMTIyMDVkMmVlIFwNCiAgICAtLWhhc2g9c2hhMjU2OjFmNzFlYTUyNzc4NmRlOTdkMWEwY2MwZWFjZDFkZWZjMDk4NWRjZjZiM2YxN2JiNzdkY2ZjOGMzNGJlYzRkYzUgXA0KICAgIC0taGFzaD1zaGEyNTY6MjM1MDJmNDMxOTQ4MDkwZjU5NzM3ODQ4MmI0ODEyYjBjYWFlMzJjMjIyMTNhZWNmM2I1NTMyNWUwNDlhNmM2OCBcDQogICAgLS1oYXNoPXNoYTI1NjoyNDQ3MWI4MjliM2JmNjA3ZTA0ZTg4ZDc5NTQyYTlkNDhiYjAzN2MyMjY3ZDc5MjdhODc0ZTZjMjA1Y2E3ZTlhIFwNCiAgICAtLWhhc2g9c2hhMjU2OjI5NzE3MTE0ZTUxYzg0ZGRmYmE4Nzk1NDNmYjIzMmE2ZWQ2MDA4NjYwMjMxM2NhMzhjY2U2MjNjMWQ2MmNmYmYgXA0KICAgIC0taGFzaD1zaGEyNTY6MmU5OWM2ODI2ZmZhOTc0ZmU2ZTI3Y2RiNWVkMDAyMTc4NmIwM2ZjOThlNWVlM2M1YmZlMWZkNTAxNWY0MmI5OSBcDQogICAgLS1oYXNoPXNoYTI1NjozOTY5M2UxZjgzMjBhZTRmNDM5NDM1OTBiNDk3NzlmZmI5OGFjYjgxZjc4ODIyMGVhOTMyYTZiNmM1MTAwNGQ4IFwNCiAgICAtLWhhc2g9c2hhMjU2OjNhZDJhM2RlY2Y5YWFiYTNkMjljOGY1MzdhYzRiMjQzZTM2YmVmOTU3NTExYjQ3NjZjYjAwNTdkMzJiMGJlODUgXA0KICAgIC0taGFzaD1zaGEyNTY6M2IxZmRiOWRjMTdmNWE3Njc3NDIzZDUwOGFiNGYyNDNhNzI2ZGVhNTFmYTVlNzA5OTJlNTlhNzQxMWM4OWQxOSBcDQogICAgLS1oYXNoPXNoYTI1Njo0MWU0ZTM5NTNhNzk0MDdjNzk0OTE2ZmEyNzdhODI1MzFkZDkzYWFkMzRlMjljMmE1MTRjMmMwYzVmZTk3MWNjIFwNCiAgICAtLWhhc2g9c2hhMjU2OjQzZmE5NmEzY2EwZDZiMTgxMmUwMWNlZDEwNDRhMDAzNTMzYzQ3ZjZlZThhY2EzMTcyNGY3OGU5M2NjYzA4OWEgXA0KICAgIC0taGFzaD1zaGEyNTY6NTAxODc2OTU0MjNmZmU0OWUyZGVhY2I4Y2QxMDUxMGJjMzYxZmFhYzk5N2RlOWVmZWY4OGJhZGMzYmI5ZTJkMSBcDQogICAgLS1oYXNoPXNoYTI1Njo1YWM5MzI4ZWM0ODMxMjM3YmVjNzVkZWZhZjgzOWY3ZDQ1NjRiZTFlNmIyNWFjNzEwYmQxYTk2MzIxY2M4MzE3IFwNCiAgICAtLWhhc2g9c2hhMjU2OjVkMjI1ZGI1YTQ1ZjIxZTc4ZGQ5MzU4ZTU4YTk4NzAyYTAzMDJmMjY1OWEzYzZjZDMyMDU2NGI3NWI4NmY0N2MgXA0KICAgIC0taGFzaD1zaGEyNTY6NjM5NWMyOTdkNDIyNzQ3NzJhYmMzNjdiYWFhNzk2ODM5NTgwNDRlNWQzODM1NDg2YzE2ZGE3NWQyYTY5NDYzMSBcDQogICAgLS1oYXNoPXNoYTI1Njo2ODhiYTMyYTFjZmZlZjY3ZmQyZTkzOThhMmVmZWJhZWE0NjE1NzhiMDkyMzYyNDc3ODY2NGNjMWM5MTRkYjVkIFwNCiAgICAtLWhhc2g9c2hhMjU2OjY4Y2NjNjAyM2EzNDAwODc3ODE4MTUyYWQ5YTEwMzNlM2RiODYyNWQ4OTljNzJlYWNiNWE2Njg5MDJlNGQ2NTIgXA0KICAgIC0taGFzaD1zaGEyNTY6NzBiMTg5NTk0ZGJlNTRmNzVhYjNhMWFjZWM1ZjFlM2ZhYTdlOGNmMmYxZTA4ZDliNTYxY2I0MWI4NDVmNjlkNSBcDQogICAgLS1oYXNoPXNoYTI1Njo3OTdiNGY3MjJmZmEwN2NjOGQ2MjA1M2U0Y2ZmMTQ4NmZhNmRjMDk0MTA1ZDEzZmVhN2IxZGU3ZDhiZjcxYzllIFwNCiAgICAtLWhhc2g9c2hhMjU2OjdjMzYyODBlNmZiODM4NWU1MjA5MzZjM2NiM2I4MDQyODUxOTA0ZWJhMGU1OGQyNzdkY2E4MGE1Y2ZlZDU5MGIgXA0KICAgIC0taGFzaD1zaGEyNTY6N2U3NDAxZDBkZTg5YTlhODU1YzgzOWJjNjk3YzA3OWE0YWY4MWNmODc4MzczYWJkN2RjNjI1ODQ3ZDI1Y2JkOCBcDQogICAgLS1oYXNoPXNoYTI1Njo4MGJhYjdiZmM2Mjk4ODI0OTNhZjRhYTMxYTRjZmE0M2E0YzU3YzgzODEzMjUzNjI2OTE2YjhjN2FkYTgzNDc2IFwNCiAgICAtLWhhc2g9c2hhMjU2OjgyZDA5ODczZTQwOTU1NDg1NzQ2NzM5YmNiOGI0NTg2OTgzNjcwNDY2YzIzMzgyYzE5Y2ZmZWNiZjFmZDg3MDYgXA0KICAgIC0taGFzaD1zaGEyNTY6ODM4OGVlMTk3NmM0MTY3MzE4NzlhYzE2ZGEwYWZmM2Y2M2IyODZmZmRkNTdjZGViOTVmM2YyZTA4NTY4NzU2MyBcDQogICAgLS1oYXNoPXNoYTI1Njo4ODI0YjVhMDRhMDRhMDQ3ZTcyZWVhNWNlYzNiYzI2NmRiMDllMzVkZTZiZGZlMzRjOTQzNmFjNWVlMjdkMjM3IFwNCiAgICAtLWhhc2g9c2hhMjU2OjhiOWM3MTk3ZjdjYjI3MzgwNjVjNDgxYTA0NjFlNTBhZDAyZjE4Yzc4Y2Q3NTc3NTYyOGFmYjRkNzEzN2ZiM2IgXA0KICAgIC0taGFzaD1zaGEyNTY6OTA1NmMxZWNkMjU3OTUyMDdhZDI5NGJjZjM5ZjJkYjNkODQ1NzY3YmUwZWE2ZTZhMzRkODU2ZjAwNjAwNjA4MyBcDQogICAgLS1oYXNoPXNoYTI1Njo5MzZkNjg2ODkyOThjMzZiNTNiMjlmMjNjNmRiYjc0ZGUxMmI0YWMxMmNhNmNmZTBlMDQ3YmVkY2VlYTU2MTgwIFwNCiAgICAtLWhhc2g9c2hhMjU2OjliMjI2NzZlODA5N2U5ZTIyZTM2ZDZiN2JkYTMzMTkwZDBkNDAwZjM0NWYyM2Q0MDY1ZDQ4ZjRjYTdhZTA0MjUgXA0KICAgIC0taGFzaD1zaGEyNTY6YTRkMzA5MTQxNWYwMTAzNjlhZTRlZDFmYzZiNzlkZWY5NDE2MzU4ODc3NTM0Y2FmNmEwZmRkMjE0NmM4N2EzZSBcDQogICAgLS1oYXNoPXNoYTI1NjphODc4NmFjY2IxNzJiZDhhZmI4YmUxNDQ5MGExNjYyNWNiYzM4NzAzNjg3NmFiNmJhNzA5MTI3MzBmYWY4ZTFmIFwNCiAgICAtLWhhc2g9c2hhMjU2OmE5ZjhjMmU2Nzk3MGYxM2IxNjA4NGUwNGYxMzQ2MTBmZDFkMzc0YmY0NzdiMTdlYzE1OTkxODVjZjYxMWQ3MjUgXA0KICAgIC0taGFzaD1zaGEyNTY6YmMyZmE3YzZiNDdkNmJjNjE4ZGQ3ZmIwMmVmNmZkZWRiMTA5MGVjMDM2YWJhYjgwZDQ2ODE0MjRiODRjMTE4MyBcDQogICAgLS1oYXNoPXNoYTI1NjpjNzBjOTUxOThjMDE1Yjg1ZmVhZmMxMzY1MTUyNTJhMjYxYTg0NTYxYjdiMWQ1MWUzMzg0ZTA2NTVkZGYyNWFiIFwNCiAgICAtLWhhc2g9c2hhMjU2OmNjMWMxMTU5YjNkNDU2NTc2YWY3YTNlNGQxYmE3ZTY5MjRjYjM5ZGU4ZjY3MTExYzczNWY2ZmM4MzIwODI3NzQgXA0KICAgIC0taGFzaD1zaGEyNTY6Y2U4MjZkNmVmMjBiMWJjODY0ZjBhNjgzNDBjOGIzMjg3NzA1Y2FlMmY4YjRiMWQ5MzIxNzdkY2M3NjcyMTcyNSBcDQogICAgLS1oYXNoPXNoYTI1NjpkNTg0ZDllYzkxYWQ2NTg2MWNjMDhkNDJlODM0MzI0ZWY4OTBhMDgyZTU5MTAzN2FiZTExNDg1MGZmN2JiYzNlIFwNCiAgICAtLWhhc2g9c2hhMjU2OmQ3ZmRlZDQ2MjYyOWNmYTRiNjg1YzU0MTZiOTQ5ZWJhZDZjZWM3NGFmNWUyZDQyOTA1ZDQxZTI1N2UwODY5ZjUgXA0KICAgIC0taGFzaD1zaGEyNTY6ZDg0YTE3MThlZTM5NmY1NGYzYTA4NmVhMGE2NmQ4ZTU1MmIyYWIyMDE3ZWY4YjQyMGU5MmVkYmM4NDFjMzUyZCBcDQogICAgLS1oYXNoPXNoYTI1NjpkOGUwMzQwNmNhYzg1MTM0MzUzMzVkYmFiNTRjMGQzODVlNGE0OWU0OTQ1ZDI5MDlhNTgxYzgzNjQ3Y2EwMjkwIFwNCiAgICAtLWhhc2g9c2hhMjU2OmUxMGNlNjM3YjE4Y2FlYTA0NDMxY2UxNGZhYmNmNWM2NGExYzYxZWM5YzU2YjA3MWE0YjdjYTEzMWNhNTJkNDQgXA0KICAgIC0taGFzaD1zaGEyNTY6ZWMwMzFkNWQyZmViMzZkMWQxYTI0MzgwZTRkYjZkNDM2OTVmMzc0ODM0M2Q5OTQzNGU2ZjVmOTE1NmFhYTJlZCBcDQogICAgLS1oYXNoPXNoYTI1NjplZjYxMDc3MjViZDU0YjI2MmQ2ZGVkY2MyYWY0NDhhMjY2OTc1MDMyYmM4NWVmMDE3MmM1ZjA1OWRhNjMyNWI0IFwNCiAgICAtLWhhc2g9c2hhMjU2OmVmZGNhNTYzMDMyMmExMDc3NGU4ZTk4ZTFhZjQ4MWFhZDQ3MGRkNjJjMzE3MDgwMTg1MmQ3NTJhYTdhNzgzYmEgXA0KICAgIC0taGFzaD1zaGEyNTY6Zjc1MzEyMGNiODE4MWU3MzZjNTdlZjc2MzZlODNmMzFiOWMwZDE3MjJjNTE2ZjdlODZjZjE1YjdhYTU3ZmYxMiBcDQogICAgLS1oYXNoPXNoYTI1NjpmZjM4MjRkYzUyNjFmNTBjOWIwZGZiM2JlMjJiNDU2N2E2ZjkzOGNjY2U0NTg3YjM4OTUyZDg1ZmQ5ZTlhZmU0DQo=",
+          "scope": "Git-reproduced Windows checkout bytes exactly match the retained original working-tree SHA; the canonical Git blob remains separate.",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 1517,
+          "git_blob_sha256": "38addc53f9c4e64afc024a7ce5dc1bef9c6238148ce6e66dcc63e9ec70d106fe",
+          "original_checkout_sha256": "38addc53f9c4e64afc024a7ce5dc1bef9c6238148ce6e66dcc63e9ec70d106fe",
+          "path": "third_party/godot-runtime.lock.json",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 1517,
+          "git_blob_sha256": "38addc53f9c4e64afc024a7ce5dc1bef9c6238148ce6e66dcc63e9ec70d106fe",
+          "original_checkout_sha256": "38addc53f9c4e64afc024a7ce5dc1bef9c6238148ce6e66dcc63e9ec70d106fe",
+          "path": "third_party/godot-runtime.lock.json",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        },
+        {
+          "git_blob_bytes": 8627,
+          "git_blob_sha256": "1d279b5fb4a09ae668c963dce794a3d7b7eac7d95aa88dc48fdf48189fc84414",
+          "original_checkout_sha256": "1d279b5fb4a09ae668c963dce794a3d7b7eac7d95aa88dc48fdf48189fc84414",
+          "path": "third_party/native-toolchain.lock.json",
+          "representation": "exact_git_blob",
+          "source": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+        },
+        {
+          "git_blob_bytes": 8627,
+          "git_blob_sha256": "1d279b5fb4a09ae668c963dce794a3d7b7eac7d95aa88dc48fdf48189fc84414",
+          "original_checkout_sha256": "1d279b5fb4a09ae668c963dce794a3d7b7eac7d95aa88dc48fdf48189fc84414",
+          "path": "third_party/native-toolchain.lock.json",
+          "representation": "exact_git_blob",
+          "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+        }
+      ],
+      "original_experiment_status": "failed",
+      "original_reader_sha256": "01d2f4ed76bd97a69722ca50d38d614f23e9325afb95bf74fcb686a3fefe8fff",
+      "physical_acceptance": false,
+      "prepared_sha256": "af3694afeeaf2d5985f1c120cfa476350b41cf6ac09d31908dc7374b868bd787",
+      "receipt_sha256": "9db30f825d2f7b5a4d10eff67a183fa8b9845f82a90446e23c4faa93d00a85a4",
+      "schema": "cybersand.retained-matched-mature-readback.v1",
+      "source": {
+        "commit": "a229d7a6c905b62aff701544b12a0c16e6b9e411",
+        "tree": "1fed37d8b92edf294e91998ecfb3ef0ce57af366"
+      },
+      "source_causal_performance_claim": false,
+      "status": "passed"
+    }
+  ],
+  "schema": "cybersand.completion003.recovery-independent-review.v1",
+  "source_guard": {
+    "commit": "a014e556119981074d8020ff8daaec6cb354a836",
+    "support_sha256": {
+      ".github/workflows/admission-003-completion-003-recovery.yml": "10b462149aeebab32927cff9e38e824fea3e67fdb0580021239b04de02b70b2b",
+      "tools/admission_003/completion_003/recovery/pack_post_outage.py": "504a7eb14b222f026bdb0aa35aba798b30ff818541310f11cfa89bcd2401c550",
+      "tools/admission_003/completion_003/recovery/post_outage_pins.json": "14c6a8003aa0ed3ab27675ef555ef7e28da4d0816e9e3333ef17c240bce5aa2e",
+      "tools/admission_003/completion_003/recovery/test_pack_post_outage.py": "fa693ffa1186f4c28f5392178a72b59dd7e28a1b4c41e9e49c5a61eff964c8cc",
+      "tools/ci/download_godot_custody.py": "24cb1b4a6fcb7022300704cebfea5ce040d155aa40b2c8fbfc3fa02ad465474c",
+      "tools/ci/execution_policy.py": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+      "tools/ci/execution_telemetry.py": "3022c51d9fc08316c840c68f04417108b9b4b91fa644eb2ede1a891ca7f3d137",
+      "tools/ci/godot_attempt_custody.py": "b45d094423d560eca538551922fdcf4d50f4a814d9fcfe2e2db2068d7bf2f3ae",
+      "tools/ci/performance_history.py": "177d408613f7eb342eefc670a7a7307036dc7e16ba3959424e377f6f11de63c8"
+    },
+    "tree": "11d4e73a4240155dd697a5d408202864c3c46c72"
+  },
+  "status": "passed"
+}

@@ -1,0 +1,78 @@
+{
+  "artifact": {
+    "id": 16247352766,
+    "node_id": "MDg6QXJ0aWZhY3QxNjI0NzM1Mjc2Ng==",
+    "name": "completion003-recovery-review-a014e556119981074d8020ff8daaec6cb354a836-48225549431-1",
+    "size_in_bytes": 152152,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16247352766",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16247352766/zip",
+    "expired": false,
+    "digest": "sha256:e77d83c4202b8aada9869b9e41801eecf9110fde17bcc71164fc62f0cd4799f1",
+    "created_at": "2026-12-09T04:06:28Z",
+    "updated_at": "2026-12-09T04:06:28Z",
+    "expires_at": "2027-03-09T04:03:35Z",
+    "workflow_run": {
+      "id": 48225549431,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "codex/admission-003-completion-003-recovery-final",
+      "head_sha": "a014e556119981074d8020ff8daaec6cb354a836"
+    }
+  },
+  "outer": {
+    "path": "/tmp/cybersand-completion003-publication/final-recovery-run48225549431/reviewer-provider.zip",
+    "bytes": 152152,
+    "sha256": "e77d83c4202b8aada9869b9e41801eecf9110fde17bcc71164fc62f0cd4799f1"
+  },
+  "members": [
+    {
+      "path": "bundle-recovery.json",
+      "bytes": 5425,
+      "sha256": "f9afb39a763d124124566c42131d5476ff5bac7111adfffd238644df49f691d3",
+      "crc32": "027230b2"
+    },
+    {
+      "path": "producer-job.log",
+      "bytes": 238429,
+      "sha256": "a584052596b6e124d03fc93ee002b6c32adf55dbacd74349c79fbe106cdd5dd2",
+      "crc32": "c11ec75f"
+    },
+    {
+      "path": "independent-review.json",
+      "bytes": 126134,
+      "sha256": "d8e2278b4d8b56d8fe9f3fb25d34e15d49032a69a91733d472d9477caa7c4ff9",
+      "crc32": "b955b25f"
+    },
+    {
+      "path": "delta-manifest.json",
+      "bytes": 218350,
+      "sha256": "5b617b91b32d0ab2233d9e470fac71c10c206275ae54a99d9284cbc97a294781",
+      "crc32": "85df3de5"
+    },
+    {
+      "path": "provider.json",
+      "bytes": 27232,
+      "sha256": "3c72729fb6e41a9ac176d338554409657d254e6d0d7987aa1cf7758af9d17172",
+      "crc32": "ca84ce05"
+    },
+    {
+      "path": "retained-matched_mature_windows-job.log",
+      "bytes": 224316,
+      "sha256": "000d886a7db9b9f82b61feda032ed2ab47d9ce8d9763c3d91f97aa87d6e3a27f",
+      "crc32": "42dfa822"
+    },
+    {
+      "path": "retained-matched_mature_windows-provider.json",
+      "bytes": 43878,
+      "sha256": "0ceaef7377e4a27cb6e3304d0ba52228e9f70d382ab1349ec1170e3e7f75833e",
+      "crc32": "a97d07cf"
+    },
+    {
+      "path": "retained-matched_mature_windows-readback.json",
+      "bytes": 109456,
+      "sha256": "b1a9098653e4696fb7b4976562fa6d27e908b140782d743a69bd031a65e1d673",
+      "crc32": "a2e40e7f"
+    }
+  ],
+  "crc_all_members": true
+}

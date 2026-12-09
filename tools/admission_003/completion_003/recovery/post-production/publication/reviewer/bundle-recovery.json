@@ -1,0 +1,140 @@
+{
+  "base_only_seed": {
+    "alternates": false,
+    "candidate_heads_absent_before_bundle": true,
+    "partial_or_shallow": false,
+    "provider": "https://github.com/techrote/cybersand.git",
+    "source": {
+      "commit": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+      "tree": "caf3582411574edf0676711acf48a93612afc352"
+    }
+  },
+  "delta_objects_readable": 932,
+  "git_bundle_verify_stderr": "/tmp/cybersand-recovery-reviewer-_kflc1ru/extracted/recovery.bundle is okay\n",
+  "git_bundle_verify_stdout": "The bundle contains these 13 refs:\n75d74b9fe66c85b546d4a29d2137280f036b4fdc refs/heads/recovery/completion003/selection\n6a569410a86e46730b327c9b19a5f890bf8f8adf refs/heads/recovery/completion003/fresh_dispatch\nb86ba766c9da8cd6a928b8b1de82be7c02f95f85 refs/heads/recovery/completion003/evidence\n4ef3b80abec9ffb29186467ba11258abb538ef3b refs/heads/recovery/completion003/published_candidate\n6c98c99c342cc306cff150f4be4c551c1aeddd2a refs/heads/recovery/completion003/publication_observer\n7ef038d00a0319e35d7872c1ecc6c7e6db4a16f0 refs/heads/recovery/completion003/publication_activator\n9cbba9fead58f4016caaaea409eaa0036e8e714d refs/heads/recovery/completion003/owner_delivery\nfdeaa353aa019c051f385111dea1f028a7e89961 refs/heads/recovery/completion003/emission_experiment\nf612c037d59aba8bb307487cab8fa9bbbeaa3e33 refs/heads/recovery/completion003/emission_mature_observer\na21e645b8464d02bb2aed8d7d629ef789ed30f7c refs/heads/recovery/completion003/emission_linux_producer\n4c49d36ca119a7156f9da12fd72a73a26a7cccf1 refs/heads/recovery/completion003/timing_custody\na014e556119981074d8020ff8daaec6cb354a836 refs/heads/recovery/completion003/packer\na229d7a6c905b62aff701544b12a0c16e6b9e411 refs/heads/recovery/completion003/retained_matched_mature_windows\nThe bundle requires this ref:\n42a4b55a0b338343828af2b3d6aa4424dd03cacb \nThe bundle uses this hash algorithm: sha1\n",
+  "heads": {
+    "emission_experiment": {
+      "commit": "fdeaa353aa019c051f385111dea1f028a7e89961",
+      "tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5"
+    },
+    "emission_linux_producer": {
+      "commit": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+      "tree": "2ebaa4359b9b9671be25150f9cd89c4adefe3d39"
+    },
+    "emission_mature_observer": {
+      "commit": "f612c037d59aba8bb307487cab8fa9bbbeaa3e33",
+      "tree": "c401a69848fc10ab4f4d0a1023a2f70871a26a27"
+    },
+    "evidence": {
+      "commit": "b86ba766c9da8cd6a928b8b1de82be7c02f95f85",
+      "tree": "eef1abd3fe9f44a8dc0a54f74502d6de1f4de1a2"
+    },
+    "fresh_dispatch": {
+      "commit": "6a569410a86e46730b327c9b19a5f890bf8f8adf",
+      "tree": "d2a55752244d6cbac4a69aea08090fe7458e9cec"
+    },
+    "owner_delivery": {
+      "commit": "9cbba9fead58f4016caaaea409eaa0036e8e714d",
+      "tree": "ec1d90c3b675dcf879c223f9b329027ee78556d9"
+    },
+    "packer": {
+      "commit": "a014e556119981074d8020ff8daaec6cb354a836",
+      "tree": "11d4e73a4240155dd697a5d408202864c3c46c72"
+    },
+    "publication_activator": {
+      "commit": "7ef038d00a0319e35d7872c1ecc6c7e6db4a16f0",
+      "tree": "30721d05ade960df73bcab87a89f3f57aae19d80"
+    },
+    "publication_observer": {
+      "commit": "6c98c99c342cc306cff150f4be4c551c1aeddd2a",
+      "tree": "26d476ded1ea3784a00e74ac841c492aadef64d6"
+    },
+    "published_candidate": {
+      "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "tree": "f22108570a1da921814793ddae503590a213b89d"
+    },
+    "retained_matched_mature_windows": {
+      "commit": "a229d7a6c905b62aff701544b12a0c16e6b9e411",
+      "tree": "1fed37d8b92edf294e91998ecfb3ef0ce57af366"
+    },
+    "selection": {
+      "commit": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc"
+    },
+    "timing_custody": {
+      "commit": "4c49d36ca119a7156f9da12fd72a73a26a7cccf1",
+      "tree": "83869ee2a1b6fb9622b3842797b7358eb71da8c1"
+    }
+  },
+  "lfs_payload_recovery_claimed": false,
+  "network_after_seed": false,
+  "original_recovery_j_reverified": false,
+  "source_deltas": [
+    {
+      "changed_paths": 18,
+      "label": "selection",
+      "materialized_files": 18
+    },
+    {
+      "changed_paths": 3,
+      "label": "fresh_dispatch",
+      "materialized_files": 3
+    },
+    {
+      "changed_paths": 511,
+      "label": "evidence",
+      "materialized_files": 511
+    },
+    {
+      "changed_paths": 4,
+      "label": "packer",
+      "materialized_files": 4
+    },
+    {
+      "changed_paths": 33,
+      "label": "emission_experiment",
+      "materialized_files": 33
+    },
+    {
+      "changed_paths": 36,
+      "label": "emission_linux_producer",
+      "materialized_files": 36
+    },
+    {
+      "changed_paths": 37,
+      "label": "emission_mature_observer",
+      "materialized_files": 37
+    },
+    {
+      "changed_paths": 28,
+      "label": "owner_delivery",
+      "materialized_files": 28
+    },
+    {
+      "changed_paths": 25,
+      "label": "publication_activator",
+      "materialized_files": 25
+    },
+    {
+      "changed_paths": 21,
+      "label": "publication_observer",
+      "materialized_files": 21
+    },
+    {
+      "changed_paths": 24,
+      "label": "published_candidate",
+      "materialized_files": 24
+    },
+    {
+      "changed_paths": 27,
+      "label": "timing_custody",
+      "materialized_files": 27
+    },
+    {
+      "changed_paths": 29,
+      "label": "retained_matched_mature_windows",
+      "materialized_files": 29
+    }
+  ],
+  "status": "passed"
+}

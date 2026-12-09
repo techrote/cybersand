@@ -1,0 +1,95 @@
+{
+  "schema": "cybersand.final-recovery-saved-readback.v1",
+  "status": "passed",
+  "verified_utc": "2026-12-09T04:21:55.358074+00:00",
+  "save": {
+    "library_file_id": "libfile_fca46848aebc8191858440c5e71a2865",
+    "file_id": "file_000000003bf881f497ba728cdcd79504",
+    "file_name": "CyberSand-Completion003-Final-Recovery-P4ef3-a014.zip",
+    "version": 0,
+    "bytes": 107780991,
+    "create_calls": 1
+  },
+  "original_path": "/tmp/cybersand-completion003-publication/final-recovery-run48225549431/CyberSand-Completion003-Final-Recovery-P4ef3-a014.zip",
+  "official_rematerialized_path": "/tmp/cybersand-completion003-publication/final-recovery-run48225549431/library-readback/CyberSand-Completion003-Final-Recovery-P4ef3-a014.zip",
+  "sha256": "9a306a454a44e04948781bf86ba331270d7de6bb444745f306fe7fc656e9eafb",
+  "independently_rehashed_saved_bytes": true,
+  "official_helper_exit_code": 0,
+  "xattrs_verified": {
+    "user.library-file-id": "libfile_fca46848aebc8191858440c5e71a2865",
+    "user.library-file-version": "0"
+  },
+  "all_wrapper_members": {
+    "count": 39,
+    "expanded_bytes": 109125117,
+    "crc_sha256_mode_verified": true
+  },
+  "wrapper_manifest_sha256": "ad680171747a1f15bbb1a7225eb510389b9e93993a24ab7532a284d8a94ef5dc",
+  "unchanged_hosted_core": {
+    "sha256": "0ca711fd54789cd710b7bac486796aab5d549a9d14d9e275150a581ef2dcfdbb",
+    "bytes": 107333925,
+    "members": 834,
+    "expanded_bytes": 313254855,
+    "every_member_sha_crc_mode_reverified": true
+  },
+  "hosted_reviewer_original": {
+    "members": [
+      {
+        "path": "bundle-recovery.json",
+        "bytes": 5425,
+        "sha256": "f9afb39a763d124124566c42131d5476ff5bac7111adfffd238644df49f691d3"
+      },
+      {
+        "path": "producer-job.log",
+        "bytes": 238429,
+        "sha256": "a584052596b6e124d03fc93ee002b6c32adf55dbacd74349c79fbe106cdd5dd2"
+      },
+      {
+        "path": "independent-review.json",
+        "bytes": 126134,
+        "sha256": "d8e2278b4d8b56d8fe9f3fb25d34e15d49032a69a91733d472d9477caa7c4ff9"
+      },
+      {
+        "path": "delta-manifest.json",
+        "bytes": 218350,
+        "sha256": "5b617b91b32d0ab2233d9e470fac71c10c206275ae54a99d9284cbc97a294781"
+      },
+      {
+        "path": "provider.json",
+        "bytes": 27232,
+        "sha256": "3c72729fb6e41a9ac176d338554409657d254e6d0d7987aa1cf7758af9d17172"
+      },
+      {
+        "path": "retained-matched_mature_windows-job.log",
+        "bytes": 224316,
+        "sha256": "000d886a7db9b9f82b61feda032ed2ab47d9ce8d9763c3d91f97aa87d6e3a27f"
+      },
+      {
+        "path": "retained-matched_mature_windows-provider.json",
+        "bytes": 43878,
+        "sha256": "0ceaef7377e4a27cb6e3304d0ba52228e9f70d382ab1349ec1170e3e7f75833e"
+      },
+      {
+        "path": "retained-matched_mature_windows-readback.json",
+        "bytes": 109456,
+        "sha256": "b1a9098653e4696fb7b4976562fa6d27e908b140782d743a69bd031a65e1d673"
+      }
+    ],
+    "all_crc_verified": true
+  },
+  "direct_P5_original": {
+    "members": [
+      {
+        "path": "execution-plan.json",
+        "bytes": 451779,
+        "sha256": "d20618fb1695942977d1d187e585892ec289c2d1ca52d325618120228241400f"
+      }
+    ],
+    "all_crc_verified": true
+  },
+  "source": "a014e556119981074d8020ff8daaec6cb354a836",
+  "application": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "application_execution": false,
+  "physical_acceptance": false,
+  "admission": false
+}

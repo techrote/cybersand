@@ -1,0 +1,39 @@
+{
+  "schema": "cybersand.completion003.specialist2.final-returned-evidence-inventory.v1",
+  "observer": "a014e556119981074d8020ff8daaec6cb354a836",
+  "run_id": 48225549431,
+  "run_attempt": 1,
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/final-recovery-returned/independent-returned-readback.json",
+      "blob_sha": "c952e41d6b8fa1cf785ddb24451ea27b305f5aab",
+      "bytes": 12097,
+      "sha256": "6c60fc7f35bbd1bb4b0c3886058e8fb227a6e315dc9818ac9e12a6f268be122f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/final-recovery-returned/verify_returned.py",
+      "blob_sha": "427cb62a23c6bfbd27d0db9534bea067a5b42759",
+      "bytes": 13468,
+      "sha256": "6d3146ba080facd0c7a24b637292837c11149a149699aed52748a5810bde2dcf"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/final-recovery-returned/expected.json",
+      "blob_sha": "b9336bbf4e7c9b798a4959fb8f32f694dcb2ac94",
+      "bytes": 67156,
+      "sha256": "5f2cddd581d60c07c7d8238e64d4ed2aeb348003340192a48cf8e96df9d9f60b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/final-recovery-returned/hosted-controls.json",
+      "blob_sha": "7b3d2ba475e3820d3f6e08dbfc7dad974e7f2381",
+      "bytes": 1566,
+      "sha256": "ff74da3513c889bb4390273b38d3bb85e42a64ebfa3ed02d5c8332d605709460"
+    }
+  ],
+  "source_review": {
+    "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/final-recovery-source-review.json",
+    "bytes": 20490,
+    "sha256": "58b3391725aa09b5b729e6b881c21aa1105c8e56664a11cfd154cc14c8e64c38",
+    "blob_sha": "45ef42b2c8a339dec4cee72c07f7bdca1377f923"
+  },
+  "scope": "Separate post-core independent readback; frozen a014/b86 core remains unchanged. Exact source/owner/archive verification, no new application execution or admission."
+}

@@ -1,0 +1,192 @@
+{
+  "actual_recovery_source": "a014e556119981074d8020ff8daaec6cb354a836",
+  "causal_whole_case_gain_qualified": false,
+  "inner_bytes": 107333925,
+  "inner_sha256": "0ca711fd54789cd710b7bac486796aab5d549a9d14d9e275150a581ef2dcfdbb",
+  "manifest_sha256": "5b617b91b32d0ab2233d9e470fac71c10c206275ae54a99d9284cbc97a294781",
+  "member_comparison": {
+    "bytes": 308032,
+    "directly_equal_retained_members": 898,
+    "file": "original-and-recovered-member-comparison.json",
+    "original_members": 905,
+    "sha256": "f19de1185f53368ec73f6adfc0dda5d1a360aab042452affb01b8b54e0dd5306"
+  },
+  "new_application_execution": false,
+  "new_native_build": false,
+  "outcome_limits": [
+    "All six original results remain specific to fdeaa.",
+    "The Windows whole-case difference remains descriptive: observed work and recovered census differ, and history-byte equality was not observed.",
+    "Both ON postcut p95 ACK tails remain worse.",
+    "Linux remains conservative no-reuse fallback with no gain ratio.",
+    "Principal P and all production defaults remain unchanged."
+  ],
+  "outer_bytes": 107469755,
+  "outer_sha256": "d9638241235274cff760c99efa3d9e6ac55a942e0e8caae4bb63683d80e340ac",
+  "physical_acceptance": false,
+  "platforms": {
+    "linux": {
+      "added_metadata": {
+        "readback/original-440-member-authentication.json": {
+          "bytes": 133335,
+          "sha256": "33311f0495372557f8abb4fb9b7c96335c1bc6eb23e36a96b023213214f1589d"
+        },
+        "readback/subset-manifest.json": {
+          "bytes": 3445,
+          "sha256": "f404ba14ca760bbd96d35732c59758de22d05af1bc7e5576ca9308186cecd180"
+        }
+      },
+      "all_original_members_streamed_crc_sha": true,
+      "all_retained_bytes_compared_directly": true,
+      "derived_subset_not_original_artifact": true,
+      "only_exclusions": [
+        {
+          "bytes": 22920461,
+          "crc32": "7b3b3756",
+          "extracted_for_readback": false,
+          "path": "acquired/16242760258-original.zip",
+          "sha256": "d81e83ec2ad02176525d53250bf882104e27ee1d224620373d0f9d53d96aca6c"
+        },
+        {
+          "bytes": 6728272,
+          "crc32": "01ba0207",
+          "extracted_for_readback": false,
+          "path": "acquired/linux-runtime/libcybersand_native.linux.x86_64.so",
+          "sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c"
+        },
+        {
+          "bytes": 117219088,
+          "crc32": "8d57be87",
+          "extracted_for_readback": false,
+          "path": "acquired/linux-runtime/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+        }
+      ],
+      "original_bytes": 50099797,
+      "original_members": 440,
+      "original_reader_sha256": "2ebd7430988c2b2b3fa5f55daa06f9255c0ee51aaba216d069b71e0b9c283078",
+      "original_replays": [
+        {
+          "all_three_original_pure_outputs_equal": true,
+          "checks": 1884,
+          "natural_completion": true,
+          "seconds": 781.954,
+          "state": "default"
+        },
+        {
+          "all_three_original_pure_outputs_equal": true,
+          "checks": 1886,
+          "natural_completion": true,
+          "seconds": 781.604,
+          "state": "on"
+        }
+      ],
+      "original_sha256": "ae9be36e2f4bc31996e5c20a30f1bf2054779cf3cd5025f53d33f589bbaacc82",
+      "recovered_member": "source/evidence/tools/admission_003/completion_003/recovery/post-outage/mature/linux-original-mature-observations-thin.zip",
+      "recovered_thin_bytes": 4541840,
+      "recovered_thin_sha256": "2ac98e6bdc27fb91a50e04b6742b587ac75a6dfe736d9c36e499593d86b04dfd",
+      "retained_original_bytes": 95881621,
+      "retained_original_members": 437,
+      "same_host_comparable_passed": true
+    },
+    "windows": {
+      "added_metadata": {
+        "readback/original-465-member-authentication.json": {
+          "bytes": 140372,
+          "sha256": "319e370ead38754e73897184a2752884f00a38f0dfe7b2ed407c52ee5c2c82c0"
+        },
+        "readback/subset-manifest.json": {
+          "bytes": 4234,
+          "sha256": "9738766b9787125732ffafe6d1aad9aeb31c39813a1c7ec066eb8c5f6066fef8"
+        }
+      },
+      "all_original_members_streamed_crc_sha": true,
+      "all_retained_bytes_compared_directly": true,
+      "derived_subset_not_original_artifact": true,
+      "only_exclusions": [
+        {
+          "bytes": 3204409,
+          "crc32": "df244605",
+          "extracted_for_readback": false,
+          "path": "acquired/16237804423-original.zip",
+          "sha256": "79ea7a34f7bd382627bccf4288e9858a3e8374fd611854f03b32044c5531720f"
+        },
+        {
+          "bytes": 2911474,
+          "crc32": "b163024d",
+          "extracted_for_readback": false,
+          "path": "acquired/16237719523-original.zip",
+          "sha256": "acb46152b3b9ba0df1d87ad2408337a6db931941f57f61dd4099abe8da85fb85"
+        },
+        {
+          "bytes": 7892480,
+          "crc32": "3b545a25",
+          "extracted_for_readback": false,
+          "path": "acquired/native-candidate-windows/cybersand_native.windows.x86_64.dll",
+          "sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26"
+        },
+        {
+          "bytes": 9985536,
+          "crc32": "e5078490",
+          "extracted_for_readback": false,
+          "path": "acquired/windows-lfs-runtime/payload/godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+        }
+      ],
+      "original_bytes": 19481624,
+      "original_members": 465,
+      "original_reader_sha256": "973a5c1b17712040def635234b516ff6ac6127b948bce8e6c1df44ecf310888b",
+      "original_replays": [
+        {
+          "all_three_original_pure_outputs_equal": true,
+          "checks": 1889,
+          "natural_completion": true,
+          "seconds": 1035.695,
+          "state": "on"
+        },
+        {
+          "all_three_original_pure_outputs_equal": true,
+          "checks": 1884,
+          "natural_completion": true,
+          "seconds": 1082.67,
+          "state": "off"
+        },
+        {
+          "all_three_original_pure_outputs_equal": true,
+          "checks": 1889,
+          "natural_completion": true,
+          "seconds": 1076.312,
+          "state": "off"
+        },
+        {
+          "all_three_original_pure_outputs_equal": true,
+          "checks": 1889,
+          "natural_completion": true,
+          "seconds": 1037.055,
+          "state": "on"
+        }
+      ],
+      "original_sha256": "ef9679da8045c4e8a3477bd2e58ffa8e63a005a4711e66d5f10f97e4fa998f8b",
+      "recovered_member": "source/evidence/tools/admission_003/completion_003/recovery/post-outage/mature/windows-original-mature-observations-thin.zip",
+      "recovered_thin_bytes": 7329183,
+      "recovered_thin_sha256": "918533b518da62933ed7445e70b7620b4ecfb7b0da29e9d164b08831341a59cf",
+      "retained_original_bytes": 107439286,
+      "retained_original_members": 461,
+      "same_host_comparable_passed": true
+    }
+  },
+  "principal_transfer": false,
+  "producer_artifact_id": 16247392394,
+  "producer_extracted_files": 834,
+  "producer_job_id": 148036238226,
+  "producer_readable_delta_objects": 932,
+  "producer_recovered_heads": 13,
+  "reviewer_job_id": 148037005907,
+  "run_attempt": 1,
+  "run_id": 48225549431,
+  "schema": "cybersand.s1.actual-returned-recovery-observation-verification.v1",
+  "scope": "Independent local rehash and direct comparison of recovered observation members with the actual authenticated original comparison ZIPs, followed by original pure result/injection/trace/comparable reader replay. Hosted bundle restoration belongs to its separately retained producer/reviewer receipts.",
+  "script_sha256": "1ac40ebc8dfefa3dc455f523ce555725908c7bc5359b60f1176db604c40a872b",
+  "source_or_default_change": false,
+  "status": "passed",
+  "tree": "11d4e73a4240155dd697a5d408202864c3c46c72"
+}

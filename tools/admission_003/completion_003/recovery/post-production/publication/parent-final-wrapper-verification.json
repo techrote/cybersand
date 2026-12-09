@@ -1,0 +1,34 @@
+{
+  "schema": "cybersand.completion003.parent-final-wrapper-verification.v1",
+  "observed_utc": "2026-12-09T04:19:26.976332+00:00",
+  "wrapper": {
+    "filename": "CyberSand-Completion003-Final-Recovery-P4ef3-a014.zip",
+    "bytes": 107780991,
+    "sha256": "9a306a454a44e04948781bf86ba331270d7de6bb444745f306fe7fc656e9eafb",
+    "members": 39,
+    "expanded_bytes": 109125117,
+    "manifest_bytes": 13826,
+    "manifest_sha256": "ad680171747a1f15bbb1a7225eb510389b9e93993a24ab7532a284d8a94ef5dc"
+  },
+  "all38_declared_members_hashes_lengths_modes_pass": true,
+  "all39_member_crc_pass": true,
+  "fresh_extraction_all38_payloads_rehashed": true,
+  "hosted_core_byte_identity_preserved": true,
+  "original_reviewer_eight_members_crc_and_duplicate_receipt_bytes_match": true,
+  "frozen_application_source": {
+    "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "tree": "f22108570a1da921814793ddae503590a213b89d",
+    "pull_request": 966,
+    "disposition": "Draft/open/unmerged; admission HOLD"
+  },
+  "recovery_observer": {
+    "commit": "a014e556119981074d8020ff8daaec6cb354a836",
+    "tree": "11d4e73a4240155dd697a5d408202864c3c46c72",
+    "run": 48225549431,
+    "attempt": 1,
+    "producer_job": 148036238226,
+    "reviewer_job": 148037005907,
+    "whole_run": "success"
+  },
+  "scope": "Independent actual delivered-wrapper verification. This wrapper adds explicitly dated post-production evidence around an unchanged hosted core. It does not change source/defaults,perform application/physical execution,grant admission or merge."
+}

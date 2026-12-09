@@ -1,0 +1,62 @@
+{
+  "schema": "cybersand.final-recovery-saved-delivery-inventory.v1",
+  "library_file_id": "libfile_fca46848aebc8191858440c5e71a2865",
+  "version": 0,
+  "file_name": "CyberSand-Completion003-Final-Recovery-P4ef3-a014.zip",
+  "bytes": 107780991,
+  "sha256": "9a306a454a44e04948781bf86ba331270d7de6bb444745f306fe7fc656e9eafb",
+  "hosted_source": "a014e556119981074d8020ff8daaec6cb354a836",
+  "application": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "provider_and_core_inventory_blob": "620172c8a8c97edd0abd87df27c76f06c685b620",
+  "scope": "Final saved delivery, officially rematerialized and independently verified; observations remain outside the frozen hosted core and evidence b86.",
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-production/publication/final-wrapper-manifest.json",
+      "blob_sha": "db044d2d815511f0d4294afbce0436125ec2db77",
+      "bytes": 13826,
+      "sha256": "ad680171747a1f15bbb1a7225eb510389b9e93993a24ab7532a284d8a94ef5dc"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-production/publication/final-wrapper-readme.md",
+      "blob_sha": "c4317ee3a7227c4cf73206830e2bab9b1a69f5c6",
+      "bytes": 7341,
+      "sha256": "63e64cdb47386128121b0f82906a78dd4eb423a87eca99b49948537baf648134"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-production/publication/final-wrapper-delivery-receipt.json",
+      "blob_sha": "92673d2babb53addae990a055e52e2a5a0159351",
+      "bytes": 9114,
+      "sha256": "dcd8589d2f68ddfce4b167397b420e7f6d5401df8adca1ac7771da5d7c8de46b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-production/publication/final-library-save.json",
+      "blob_sha": "2e096322b46acc6141b1a69a23d14a23d977147a",
+      "bytes": 693,
+      "sha256": "734bb7ad39d29271ae6b29f1a57fc3e56ea049a4faae008e33df9ab90e3e3597"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-production/publication/final-library-saved-readback.json",
+      "blob_sha": "88efdb63182821a196ecf7e8a96d9764a1543e07",
+      "bytes": 3431,
+      "sha256": "36624ee055cfeb4bdd9aec908d148ddfb5dbe57373b2a41a7b781c3c97a130e8"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-production/publication/final-library-saved-39-member-manifest.json",
+      "blob_sha": "7f9bbedd0512e70bc97ac6a26f07d009c162d754",
+      "bytes": 9012,
+      "sha256": "93ba989df3e469beabbfaa4d04ce052c513cbb48574b57a1bbdb44d620c1f8ac"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-production/publication/parent-final-wrapper-verification.json",
+      "blob_sha": "9691f9f038db6d1161352a9ac016cbc00b44a66d",
+      "bytes": 1549,
+      "sha256": "1c7904d9b402b83d5498ffc816d36f86c83e0cad52b43213a349d125cecbeea3"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-production/publication/S2-final-wrapper-readback.json",
+      "blob_sha": "924793c38af08ca4e301dc16d402aa18844ce953",
+      "bytes": 8969,
+      "sha256": "05c915d9b9491f8bee31c9ea15a94a78f2aac70bf9108d80fd1385e71620a698"
+    }
+  ]
+}

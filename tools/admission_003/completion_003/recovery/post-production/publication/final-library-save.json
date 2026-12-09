@@ -1,0 +1,21 @@
+{
+  "operation": "create_library_file",
+  "status": "succeeded",
+  "path": "/CyberSand-Completion003-Final-Recovery-P4ef3-a014.zip",
+  "file_id": "file_000000003bf881f497ba728cdcd79504",
+  "library_file_id": "libfile_fca46848aebc8191858440c5e71a2865",
+  "file_name": "CyberSand-Completion003-Final-Recovery-P4ef3-a014.zip",
+  "current_version_number": 0,
+  "restored_from_version_number": null,
+  "xattrs": [
+    {
+      "name": "user.library-file-version",
+      "value": "0"
+    }
+  ],
+  "directory_id": "libdir_cfea78bef4c08191bf7c6e185190cdac",
+  "mime_type": "application/zip",
+  "library_artifact_type": "other",
+  "file_size_bytes": 107780991,
+  "external_connectors_accessed": false
+}

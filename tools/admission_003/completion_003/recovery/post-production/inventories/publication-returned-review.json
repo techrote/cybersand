@@ -1,0 +1,94 @@
+{
+  "schema": "cybersand-final-recovery-immutable-readback-inventory/v1",
+  "source": "a014e556119981074d8020ff8daaec6cb354a836",
+  "tree": "11d4e73a4240155dd697a5d408202864c3c46c72",
+  "run": 48225549431,
+  "attempt": 1,
+  "scope": "Post-production immutable observations; not inside frozen b86 or hosted delta.zip.",
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-production/publication/independent-custody.json",
+      "blob_sha": "20678a2bcfb513f95026acb72ffeaab4e6cd0c7c",
+      "bytes": 1527,
+      "sha256": "eb58a4559a21af94cd2f69c30a96fcbbb78f2520f3cf139acdbc72ba34b82e81"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-production/publication/provider-acquisition.json",
+      "blob_sha": "f8088954b7bf7a98e39b9588970c6c1c353b0e2e",
+      "bytes": 1997,
+      "sha256": "0f8d6d4454c322a19477bb26bb862d5a36ae29d5fd96e4b0f0bbd998b30bf0e4"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-production/publication/reviewer-acquisition.json",
+      "blob_sha": "295eff71a178dff07735d9ceda76404a5c766d18",
+      "bytes": 2734,
+      "sha256": "7a03fd6dc3d1421ac10871a0990c88f21cd56af67da46b8225f6f51ef4bf42bf"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-production/publication/834-member-manifest.json",
+      "blob_sha": "6d7b24a90347fa34ddd0110872d3594ada3c79e3",
+      "bytes": 241027,
+      "sha256": "4022246838df3b976bd86207bec1a556e0c377deb608893951683992e4f5e300"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-production/publication/provider-run.json",
+      "blob_sha": "c80a07f624485990ace73cce8c506fa644cfdbe2",
+      "bytes": 12111,
+      "sha256": "92104df4e61c48844f9e9f63083961618b1370cd2e33b014e81cfb8443c38706"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-production/publication/provider-jobs.json",
+      "blob_sha": "0c541134f3614516ebd7aa21d320b8e6901abd30",
+      "bytes": 6126,
+      "sha256": "45e1c4940dab7880412076327b5aa15538d0be334c169c51fabec6d5c2721cda"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-production/publication/provider-artifacts.json",
+      "blob_sha": "a6ce366d540b1e2e2db58f7e64621121529cd2e6",
+      "bytes": 1621,
+      "sha256": "e50a1396ae2ea7c9444064fa4f7200808dcafbcfa8983e335adba5ad80e046da"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-production/publication/producer-receipt.json",
+      "blob_sha": "433aa095b9c16565b1631857664d2ef0549aeb35",
+      "bytes": 135350,
+      "sha256": "ba5c11369d4c86e533c9667667676dddfd14e0383e91a9d28e398b5807c6f798"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-production/publication/producer-job.log",
+      "blob_sha": "d8dfbee1fab767858acfc5032db884530e30b858",
+      "bytes": 238429,
+      "sha256": "a584052596b6e124d03fc93ee002b6c32adf55dbacd74349c79fbe106cdd5dd2"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-production/publication/reviewer-job.log",
+      "blob_sha": "3b7987c8766b25bdbbaadbe611bc7983f158bc2f",
+      "bytes": 235583,
+      "sha256": "daacc9dfbfa05cb55e55f402a9c18faf943b584ccc92ec88e4e5370f80348f03"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-production/publication/reviewer/independent-review.json",
+      "blob_sha": "28fb4ce7b2427752909a7d91befa6464ce79d6fc",
+      "bytes": 126134,
+      "sha256": "d8e2278b4d8b56d8fe9f3fb25d34e15d49032a69a91733d472d9477caa7c4ff9"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-production/publication/reviewer/bundle-recovery.json",
+      "blob_sha": "c5face3940d4cf8a0a772b23be8361f52572528b",
+      "bytes": 5425,
+      "sha256": "f9afb39a763d124124566c42131d5476ff5bac7111adfffd238644df49f691d3"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-production/publication/reviewer/delta-manifest.json",
+      "blob_sha": "52af226ab28a7118e2024209cc19411540b9c7c3",
+      "bytes": 218350,
+      "sha256": "5b617b91b32d0ab2233d9e470fac71c10c206275ae54a99d9284cbc97a294781"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-production/publication/reviewer/provider.json",
+      "blob_sha": "67894d6a4ea17e64b4f4f3b0792ff0a14e7e6474",
+      "bytes": 27232,
+      "sha256": "3c72729fb6e41a9ac176d338554409657d254e6d0d7987aa1cf7758af9d17172"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "cybersand-final-recovery-provider-acquisition/v1",
+  "run": 48225549431,
+  "attempt": 1,
+  "producer_job": 148036238226,
+  "source": "a014e556119981074d8020ff8daaec6cb354a836",
+  "tree": "11d4e73a4240155dd697a5d408202864c3c46c72",
+  "artifact": {
+    "id": 16247392394,
+    "node_id": "MDg6QXJ0aWZhY3QxNjI0NzM5MjM5NA==",
+    "name": "completion003-recovery-delta-a014e556119981074d8020ff8daaec6cb354a836-48225549431-1",
+    "size_in_bytes": 107469755,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16247392394",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16247392394/zip",
+    "expired": false,
+    "digest": "sha256:d9638241235274cff760c99efa3d9e6ac55a942e0e8caae4bb63683d80e340ac",
+    "created_at": "2026-12-09T04:05:19Z",
+    "updated_at": "2026-12-09T04:05:19Z",
+    "expires_at": "2027-03-09T04:03:35Z",
+    "workflow_run": {
+      "id": 48225549431,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "codex/admission-003-completion-003-recovery-final",
+      "head_sha": "a014e556119981074d8020ff8daaec6cb354a836"
+    }
+  },
+  "outer": {
+    "path": "/tmp/cybersand-completion003-publication/final-recovery-run48225549431/original-provider.zip",
+    "bytes": 107469755,
+    "sha256": "d9638241235274cff760c99efa3d9e6ac55a942e0e8caae4bb63683d80e340ac"
+  },
+  "members": [
+    {
+      "path": "delta-manifest.sha256",
+      "bytes": 80,
+      "sha256": "d48f987e0e54f97d8c41a928ce2c67436f2d493fa73baaf9a8a6f0c969d740c1",
+      "crc32": "4964c693"
+    },
+    {
+      "path": "delta.zip",
+      "bytes": 107333925,
+      "sha256": "0ca711fd54789cd710b7bac486796aab5d549a9d14d9e275150a581ef2dcfdbb",
+      "crc32": "d04c606b"
+    },
+    {
+      "path": "producer-receipt.json",
+      "bytes": 135350,
+      "sha256": "ba5c11369d4c86e533c9667667676dddfd14e0383e91a9d28e398b5807c6f798",
+      "crc32": "9f6c586c"
+    }
+  ],
+  "crc_all_members": true
+}

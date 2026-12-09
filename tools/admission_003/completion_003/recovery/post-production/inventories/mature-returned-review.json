@@ -1,0 +1,41 @@
+{
+  "schema": "cybersand.s1.final-recovery-actual-returned-evidence.v1",
+  "source": "a014e556119981074d8020ff8daaec6cb354a836",
+  "tree": "11d4e73a4240155dd697a5d408202864c3c46c72",
+  "actual_run_id": 48225549431,
+  "attempt": 1,
+  "producer_artifact_id": 16247392394,
+  "scope": "Source review plus independent returned outer/inner archive rehash, direct905-original/898-retained-member verification and six original pure-reader replays. No application execution or source/default/admission change.",
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/final-recovery-source-pin-independent-review.json",
+      "blob_sha": "4e4cd1eaccbea795228374dae413e98d7a00b6d1",
+      "bytes": 9617,
+      "sha256": "c9404dad2988efe8becdf715a2ebd7e77a1c365fd22cf2194655ed47fbb3eca1"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/final-recovery-returned-observations-verification.json",
+      "blob_sha": "2e7c691e2823e1c6b221902a6dc8f88a6cec83ff",
+      "bytes": 7990,
+      "sha256": "46d3084ca103db64f5e8ac91c21ac5433796747bc0979434b7fa8a1750c65698"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/final-recovery-905-original-member-comparison.json",
+      "blob_sha": "17be4bcdb4f8fc9b35293f1232fbcc21ed65efe7",
+      "bytes": 308032,
+      "sha256": "f19de1185f53368ec73f6adfc0dda5d1a360aab042452affb01b8b54e0dd5306"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/verify-final-recovery-returned-observations.py",
+      "blob_sha": "fc7966c821ef9e488f1b74f389fe653760564fd0",
+      "bytes": 15187,
+      "sha256": "1ac40ebc8dfefa3dc455f523ce555725908c7bc5359b60f1176db604c40a872b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/final-recovery-returned-provider-readback.json",
+      "blob_sha": "0d1306ac47234fdac6ca69887f7bd1acf5f31e12",
+      "bytes": 25193,
+      "sha256": "e39c416ca7d45fcefd0a6b192cb7727414379e5e630c6629f15632f2f622ab5e"
+    }
+  ]
+}

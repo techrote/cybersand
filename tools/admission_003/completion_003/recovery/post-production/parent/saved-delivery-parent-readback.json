@@ -1,0 +1,19 @@
+{
+  "schema": "cybersand.completion003.parent-saved-delivery-readback.v1",
+  "verified_utc": "2026-12-09T04:23:49.499366+00:00",
+  "library_file_id": "libfile_fca46848aebc8191858440c5e71a2865",
+  "version": 0,
+  "filename": "CyberSand-Completion003-Final-Recovery-P4ef3-a014.zip",
+  "bytes": 107780991,
+  "sha256": "9a306a454a44e04948781bf86ba331270d7de6bb444745f306fe7fc656e9eafb",
+  "exact_official_rematerialized_file_rehashed": true,
+  "different_file_from_original": true,
+  "symlink": false,
+  "metadata_xattrs": {
+    "user.library-file-id": "libfile_fca46848aebc8191858440c5e71a2865",
+    "user.library-file-version": "0"
+  },
+  "specialist_full_39_and_834_member_readback_blob": "88efdb63182821a196ecf7e8a96d9764a1543e07",
+  "parent_original_wrapper_full_extraction_blob": "9691f9f038db6d1161352a9ac016cbc00b44a66d",
+  "source_default_admission_or_physical_claim_changed": false
+}

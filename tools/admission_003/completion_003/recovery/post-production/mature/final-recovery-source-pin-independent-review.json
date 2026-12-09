@@ -1,0 +1,259 @@
+{
+  "schema": "cybersand.s1.final-recovery-source-pin-review.v1",
+  "status": "passed_source_review_only",
+  "preparation_blob": "73b09d211617755dc2892590afd8503d52c10f70",
+  "base": {
+    "commit": "b86ba766c9da8cd6a928b8b1de82be7c02f95f85",
+    "tree": "eef1abd3fe9f44a8dc0a54f74502d6de1f4de1a2"
+  },
+  "prospective_tree": "11d4e73a4240155dd697a5d408202864c3c46c72",
+  "pins": {
+    "blob_sha": "a02c35fd60d55ccc8782fa32c7cf06b436f2be40",
+    "bytes": 9393,
+    "sha256": "14c6a8003aa0ed3ab27675ef555ef7e28da4d0816e9e3333ef17c240bce5aa2e"
+  },
+  "previous_pins": {
+    "blob_sha": "636aac92d6027bf3a0effa4967816159029b360b",
+    "bytes": 8716,
+    "sha256": "39a7674f185d6024539c15f0aeca50896871142de8f730f14ffb27523156ecc3"
+  },
+  "exact_pin_leaf_changes": [
+    "heads.evidence.commit",
+    "heads.evidence.tree",
+    "evidence_file_count",
+    "claims.later_terminal_observations",
+    "evidence_ancestry.9",
+    "evidence_ancestry.10"
+  ],
+  "actual_api_head_identity_readbacks": {
+    "selection": {
+      "commit": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc",
+      "observed_parents": [
+        "5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
+      ]
+    },
+    "fresh_dispatch": {
+      "commit": "6a569410a86e46730b327c9b19a5f890bf8f8adf",
+      "tree": "d2a55752244d6cbac4a69aea08090fe7458e9cec",
+      "observed_parents": [
+        "75d74b9fe66c85b546d4a29d2137280f036b4fdc"
+      ]
+    },
+    "evidence": {
+      "commit": "b86ba766c9da8cd6a928b8b1de82be7c02f95f85",
+      "tree": "eef1abd3fe9f44a8dc0a54f74502d6de1f4de1a2",
+      "observed_parents": [
+        "e424f6464a0c78155759a3392fa75ea400ec4777"
+      ]
+    },
+    "published_candidate": {
+      "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "tree": "f22108570a1da921814793ddae503590a213b89d",
+      "observed_parents": [
+        "75d74b9fe66c85b546d4a29d2137280f036b4fdc"
+      ]
+    },
+    "publication_observer": {
+      "commit": "6c98c99c342cc306cff150f4be4c551c1aeddd2a",
+      "tree": "26d476ded1ea3784a00e74ac841c492aadef64d6",
+      "observed_parents": [
+        "75d74b9fe66c85b546d4a29d2137280f036b4fdc"
+      ]
+    },
+    "publication_activator": {
+      "commit": "7ef038d00a0319e35d7872c1ecc6c7e6db4a16f0",
+      "tree": "30721d05ade960df73bcab87a89f3f57aae19d80",
+      "observed_parents": [
+        "5ed993c812c0de92b34dfa371c80569e99c13574"
+      ]
+    },
+    "owner_delivery": {
+      "commit": "9cbba9fead58f4016caaaea409eaa0036e8e714d",
+      "tree": "ec1d90c3b675dcf879c223f9b329027ee78556d9",
+      "observed_parents": [
+        "7142952e4a7d63e7f182589253750fba09e9486e"
+      ]
+    },
+    "emission_experiment": {
+      "commit": "fdeaa353aa019c051f385111dea1f028a7e89961",
+      "tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5",
+      "observed_parents": [
+        "8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3"
+      ]
+    },
+    "emission_mature_observer": {
+      "commit": "f612c037d59aba8bb307487cab8fa9bbbeaa3e33",
+      "tree": "c401a69848fc10ab4f4d0a1023a2f70871a26a27",
+      "observed_parents": [
+        "dabb036364f1e9fd6d7a79b58a585acac304a2a8"
+      ]
+    },
+    "emission_linux_producer": {
+      "commit": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+      "tree": "2ebaa4359b9b9671be25150f9cd89c4adefe3d39",
+      "observed_parents": [
+        "fdeaa353aa019c051f385111dea1f028a7e89961"
+      ]
+    },
+    "timing_custody": {
+      "commit": "4c49d36ca119a7156f9da12fd72a73a26a7cccf1",
+      "tree": "83869ee2a1b6fb9622b3842797b7358eb71da8c1",
+      "observed_parents": [
+        "4ef3b80abec9ffb29186467ba11258abb538ef3b"
+      ]
+    }
+  },
+  "independently_observed_evidence_edges": [
+    {
+      "child": "e424f6464a0c78155759a3392fa75ea400ec4777",
+      "tree": "040f556bb4bc8c891c8c59b26c806b44a6f9edf8",
+      "sole_parent": "12a6b20b31d1b9673b42d1329db176bf2558db10"
+    },
+    {
+      "child": "b86ba766c9da8cd6a928b8b1de82be7c02f95f85",
+      "tree": "eef1abd3fe9f44a8dc0a54f74502d6de1f4de1a2",
+      "sole_parent": "e424f6464a0c78155759a3392fa75ea400ec4777"
+    }
+  ],
+  "actual_prospective_tree_diff": [
+    {
+      "path": ".github/workflows/admission-003-completion-003-recovery.yml",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob_sha": "c3f0626fa23a130bf77d1f25f0eaca95da33fdc4",
+        "bytes": 5544
+      }
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/pack_post_outage.py",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob_sha": "af319df0bc59b4947bac9ba2ecfd8dcbd31149a7",
+        "bytes": 69613
+      }
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post_outage_pins.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob_sha": "a02c35fd60d55ccc8782fa32c7cf06b436f2be40",
+        "bytes": 9393
+      }
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/test_pack_post_outage.py",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob_sha": "e43d670ab621d0cc739069cfe57b45681d382243",
+        "bytes": 38862
+      }
+    }
+  ],
+  "tree_frontier_review": {
+    "actual_api_tree_objects_compared": 14,
+    "changes_exact_four_added_files": true,
+    "evidence_subtree_unchanged": "2d445ede6b5b80574a6da5c604f6abb21ff832ec",
+    "all_other_tree_entries_modes_and_blob_identities_unchanged": true
+  },
+  "support_rehashed": [
+    {
+      "role": "packer",
+      "blob_sha": "af319df0bc59b4947bac9ba2ecfd8dcbd31149a7",
+      "bytes": 69613,
+      "sha256": "504a7eb14b222f026bdb0aa35aba798b30ff818541310f11cfa89bcd2401c550"
+    },
+    {
+      "role": "tests",
+      "blob_sha": "e43d670ab621d0cc739069cfe57b45681d382243",
+      "bytes": 38862,
+      "sha256": "fa693ffa1186f4c28f5392178a72b59dd7e28a1b4c41e9e49c5a61eff964c8cc"
+    },
+    {
+      "role": "workflow",
+      "blob_sha": "c3f0626fa23a130bf77d1f25f0eaca95da33fdc4",
+      "bytes": 5544,
+      "sha256": "10b462149aeebab32927cff9e38e824fea3e67fdb0580021239b04de02b70b2b"
+    }
+  ],
+  "frozen_evidence": {
+    "tree": "2d445ede6b5b80574a6da5c604f6abb21ff832ec",
+    "truncated": false,
+    "files": 511,
+    "bytes": 95922211,
+    "owned_inputs": [
+      {
+        "path": "mature/attribute-windows-original-mature-fixed-phases.py",
+        "blob_sha": "195914bd621b5cc7dace47415e2614b3efd66a4d",
+        "bytes": 12984,
+        "mode": "100644"
+      },
+      {
+        "path": "mature/linux-original-mature-observations-thin.zip",
+        "blob_sha": "4bc89f864f7d83b5cf5d34364587bb2763249dd7",
+        "bytes": 4541840,
+        "mode": "100644"
+      },
+      {
+        "path": "mature/windows-original-mature-fixed-phase-accounting.json",
+        "blob_sha": "634d451192ddb8b53c9999e449b4a571cd198d50",
+        "bytes": 33332,
+        "mode": "100644"
+      },
+      {
+        "path": "mature/windows-original-mature-observations-thin.zip",
+        "blob_sha": "179d6298cd25efc74e9b97e16b1e9a181d6263fb",
+        "bytes": 7329183,
+        "mode": "100644"
+      }
+    ]
+  },
+  "advertised_bundle_scope": {
+    "pinned_roles": 11,
+    "actual_packer_self_ref": 1,
+    "retained_failed_a229_ref": 1,
+    "total": 13,
+    "base_prerequisite": {
+      "commit": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+      "tree": "caf3582411574edf0676711acf48a93612afc352"
+    },
+    "retained_source": {
+      "commit": "a229d7a6c905b62aff701544b12a0c16e6b9e411",
+      "tree": "1fed37d8b92edf294e91998ecfb3ef0ce57af366"
+    },
+    "external_historical_cf9_claimed_as_recovered_head": false,
+    "private_j_heads_claimed": false
+  },
+  "reviewed_source_contracts": [
+    "All pinned source trees and G ancestry remain checked before packaging. The full frozen evidence parent chain is checked literally.",
+    "The complete package source delta must be exactly the four declared files. Original custody helpers remain byte-identical to G.",
+    "The bundle header must advertise exactly all eleven roles, the actual packer, and retained failed a229, with only public G as prerequisite.",
+    "Both producers and reviewer recover into a newly initialized complete G-only bare repository without alternates, shallow/promisor history or remotes. Subsequent recovery runs without network and requires all source/mode/object inventories.",
+    "The original failed a229 artifact/provider/attempt/reader population is unchanged. Its four failures and late observations are not reclassified.",
+    "Final fdeaa comparison success belongs to the isolated source; principal P failures/defaults/physical HOLD remain unchanged.",
+    "Thin Linux437 and Windows461 subsets retain their derived identity and exact full-original recovery prerequisites. Their raw-byte verification in the eventual returned package remains a separate pending gate.",
+    "Recovery J and earlier deltas remain separately identified and are neither included nor reauthenticated; native/engine/toolchain/LFS payload recovery is not claimed."
+  ],
+  "control_execution_scope": {
+    "read_original_raw_55_control_log": true,
+    "raw_log_blob": "09dbaf114f163cf0f8b7904681ce2473cfc9f5e5",
+    "bytes": 7988,
+    "sha256": "59870c27daabeadcb4b6b0eb2a0611cf66295a441b11f27b166352520769e86d",
+    "reported_by_S3": {
+      "tests": 55,
+      "seconds": 3.343,
+      "exit_code": 0
+    },
+    "independent_S1_test_execution": false
+  },
+  "runtime_execution": false,
+  "native_build": false,
+  "performance_claim": false,
+  "admission": false,
+  "principal_mutation": false,
+  "actual_produced_archive_and_recovered_raw_member_check": "Pending genuine hosted producer and reviewer; no archive identity or outcome invented."
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "cybersand.completion003.parent-returned-core-verification.v1",
+  "observed_utc": "2026-12-09T04:11:27.659844+00:00",
+  "run": 48225549431,
+  "attempt": 1,
+  "producer_job": 148036238226,
+  "reviewer_job": 148037005907,
+  "source": "a014e556119981074d8020ff8daaec6cb354a836",
+  "tree": "11d4e73a4240155dd697a5d408202864c3c46c72",
+  "core": {
+    "bytes": 107333925,
+    "sha256": "0ca711fd54789cd710b7bac486796aab5d549a9d14d9e275150a581ef2dcfdbb",
+    "members": 834,
+    "expanded_bytes": 313254855,
+    "manifest_sha256": "5b617b91b32d0ab2233d9e470fac71c10c206275ae54a99d9284cbc97a294781",
+    "all833_payloads_match_manifest_and_modes": true,
+    "all_crc_pass": true,
+    "safe_unique_paths": true
+  },
+  "evidence": {
+    "files": 511,
+    "bytes": 95922211,
+    "independently_rebuilt_git_subtree": "2d445ede6b5b80574a6da5c604f6abb21ff832ec",
+    "matches_frozen_live_Git_subtree": true
+  },
+  "bundle": {
+    "bytes": 29132135,
+    "sha256": "6e14b12bf471b4849dcbcbfa7a56a918033baa2f1845486aa33ab7d64e5a0fc3",
+    "header": [
+      "# v2 git bundle",
+      "-42a4b55a0b338343828af2b3d6aa4424dd03cacb admission003: publish eight source-qualified runtime and provenance paths",
+      "75d74b9fe66c85b546d4a29d2137280f036b4fdc refs/heads/recovery/completion003/selection",
+      "6a569410a86e46730b327c9b19a5f890bf8f8adf refs/heads/recovery/completion003/fresh_dispatch",
+      "b86ba766c9da8cd6a928b8b1de82be7c02f95f85 refs/heads/recovery/completion003/evidence",
+      "4ef3b80abec9ffb29186467ba11258abb538ef3b refs/heads/recovery/completion003/published_candidate",
+      "6c98c99c342cc306cff150f4be4c551c1aeddd2a refs/heads/recovery/completion003/publication_observer",
+      "7ef038d00a0319e35d7872c1ecc6c7e6db4a16f0 refs/heads/recovery/completion003/publication_activator",
+      "9cbba9fead58f4016caaaea409eaa0036e8e714d refs/heads/recovery/completion003/owner_delivery",
+      "fdeaa353aa019c051f385111dea1f028a7e89961 refs/heads/recovery/completion003/emission_experiment",
+      "f612c037d59aba8bb307487cab8fa9bbbeaa3e33 refs/heads/recovery/completion003/emission_mature_observer",
+      "a21e645b8464d02bb2aed8d7d629ef789ed30f7c refs/heads/recovery/completion003/emission_linux_producer",
+      "4c49d36ca119a7156f9da12fd72a73a26a7cccf1 refs/heads/recovery/completion003/timing_custody",
+      "a014e556119981074d8020ff8daaec6cb354a836 refs/heads/recovery/completion003/packer",
+      "a229d7a6c905b62aff701544b12a0c16e6b9e411 refs/heads/recovery/completion003/retained_matched_mature_windows"
+    ],
+    "unique_exact_heads": 13,
+    "only_prerequisite": "42a4b55a0b338343828af2b3d6aa4424dd03cacb"
+  },
+  "scope": "Actual downloaded-byte/archive/source-tree/header authentication. The two separate hosted producer/reviewer receipts supply actual freshG-only restoration; this parent check does not claim a third local Git restore or any application/physical execution."
+}

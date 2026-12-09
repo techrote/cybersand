@@ -1,0 +1,160 @@
+{
+  "schema": "cybersand.final-recovery-preparation.v1",
+  "status": "prepared_not_dispatched",
+  "base_evidence": {
+    "source": "b86ba766c9da8cd6a928b8b1de82be7c02f95f85",
+    "tree": "eef1abd3fe9f44a8dc0a54f74502d6de1f4de1a2",
+    "subtree": "2d445ede6b5b80574a6da5c604f6abb21ff832ec",
+    "files": 511,
+    "bytes": 95922211
+  },
+  "base_commit": "b86ba766c9da8cd6a928b8b1de82be7c02f95f85",
+  "base_tree": "eef1abd3fe9f44a8dc0a54f74502d6de1f4de1a2",
+  "expected_tree": "11d4e73a4240155dd697a5d408202864c3c46c72",
+  "files": [
+    {
+      "path": ".github/workflows/admission-003-completion-003-recovery.yml",
+      "mode": "100644",
+      "blob_sha": "c3f0626fa23a130bf77d1f25f0eaca95da33fdc4",
+      "bytes": 5544,
+      "sha256": "10b462149aeebab32927cff9e38e824fea3e67fdb0580021239b04de02b70b2b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/pack_post_outage.py",
+      "mode": "100644",
+      "blob_sha": "af319df0bc59b4947bac9ba2ecfd8dcbd31149a7",
+      "bytes": 69613,
+      "sha256": "504a7eb14b222f026bdb0aa35aba798b30ff818541310f11cfa89bcd2401c550"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/test_pack_post_outage.py",
+      "mode": "100644",
+      "blob_sha": "e43d670ab621d0cc739069cfe57b45681d382243",
+      "bytes": 38862,
+      "sha256": "fa693ffa1186f4c28f5392178a72b59dd7e28a1b4c41e9e49c5a61eff964c8cc"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post_outage_pins.json",
+      "mode": "100644",
+      "blob_sha": "a02c35fd60d55ccc8782fa32c7cf06b436f2be40",
+      "bytes": 9393,
+      "sha256": "14c6a8003aa0ed3ab27675ef555ef7e28da4d0816e9e3333ef17c240bce5aa2e"
+    }
+  ],
+  "independently_recomputed_base_trees": [
+    {
+      "path": "",
+      "sha": "eef1abd3fe9f44a8dc0a54f74502d6de1f4de1a2",
+      "entries": 22
+    },
+    {
+      "path": ".github",
+      "sha": "52e09ab600844afb7259ead84011716f0850d22d",
+      "entries": 25
+    },
+    {
+      "path": ".github/workflows",
+      "sha": "3078d63c4ba679f055baea0dc2a4eb3872ffbda8",
+      "entries": 210
+    },
+    {
+      "path": "tools",
+      "sha": "48b3598081e64db087c8f7a6a98903593ca8315f",
+      "entries": 128
+    },
+    {
+      "path": "tools/admission_003",
+      "sha": "2b025f1e0644efacd8a546d86d951ba6a8b7d06c",
+      "entries": 3
+    },
+    {
+      "path": "tools/admission_003/completion_003",
+      "sha": "f4132c8bde687beaf1f931835141d069c332a303",
+      "entries": 3
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery",
+      "sha": "0d501ad6a5c0514d563cfecd5af54fd6a79125b8",
+      "entries": 1
+    }
+  ],
+  "computed_new_trees": [
+    {
+      "path": "tools/admission_003/completion_003/recovery",
+      "old_sha": "0d501ad6a5c0514d563cfecd5af54fd6a79125b8",
+      "new_sha": "39bebb36a27d5308fe3de1921982e0be6d92ccfd"
+    },
+    {
+      "path": "tools/admission_003/completion_003",
+      "old_sha": "f4132c8bde687beaf1f931835141d069c332a303",
+      "new_sha": "9e6501d838b4763aed0d339518bb1a2e1da29dba"
+    },
+    {
+      "path": ".github/workflows",
+      "old_sha": "3078d63c4ba679f055baea0dc2a4eb3872ffbda8",
+      "new_sha": "6863f5ffdc0291838e8af1d77590fe3e9e6e6851"
+    },
+    {
+      "path": "tools/admission_003",
+      "old_sha": "2b025f1e0644efacd8a546d86d951ba6a8b7d06c",
+      "new_sha": "caa1c6454ec9717bf24b203628935be0058f33a1"
+    },
+    {
+      "path": ".github",
+      "old_sha": "52e09ab600844afb7259ead84011716f0850d22d",
+      "new_sha": "d35ff4c020978e3eb2ece88f55622ceb695d1e67"
+    },
+    {
+      "path": "tools",
+      "old_sha": "48b3598081e64db087c8f7a6a98903593ca8315f",
+      "new_sha": "aecc0d470508670b9c329f6c0f40e3a599de88d2"
+    },
+    {
+      "path": "",
+      "old_sha": "eef1abd3fe9f44a8dc0a54f74502d6de1f4de1a2",
+      "new_sha": "11d4e73a4240155dd697a5d408202864c3c46c72"
+    }
+  ],
+  "evidence_subtree_unchanged": "2d445ede6b5b80574a6da5c604f6abb21ff832ec",
+  "pins": {
+    "path": "tools/admission_003/completion_003/recovery/post_outage_pins.json",
+    "blob_sha": "a02c35fd60d55ccc8782fa32c7cf06b436f2be40",
+    "bytes": 9393,
+    "sha256": "14c6a8003aa0ed3ab27675ef555ef7e28da4d0816e9e3333ef17c240bce5aa2e"
+  },
+  "roles": 11,
+  "advertised_bundle_refs": 13,
+  "retained_failure_source": "a229d7a6c905b62aff701544b12a0c16e6b9e411",
+  "original_test_log": {
+    "path": "tools/admission_003/completion_003/recovery/post-outage/publication/final-recovery/independent-55-controls.log",
+    "blob_sha": "09dbaf114f163cf0f8b7904681ce2473cfc9f5e5",
+    "bytes": 7988,
+    "sha256": "59870c27daabeadcb4b6b0eb2a0611cf66295a441b11f27b166352520769e86d"
+  },
+  "local55": {
+    "exit_code": 0,
+    "seconds": 3.343,
+    "tests": 55,
+    "passed": true
+  },
+  "setup_observations": [
+    "Initial monolithic local materialization exceeded the operating-system argument-size limit before any process was created. The unchanged four source blobs were subsequently materialized individually and all exact hashes and 55 controls passed."
+  ],
+  "publication_actions": {
+    "immutable_blobs_and_tree_only": true,
+    "commit_created": false,
+    "ref_created_or_updated": false
+  },
+  "frozen_scope": {
+    "principal": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "admission": false,
+    "physical_acceptance": false,
+    "new_application_execution": false
+  },
+  "pin_changes_from_636aac92": [
+    "heads.evidence",
+    "evidence_file_count",
+    "evidence_ancestry appended e424 and b86",
+    "claims.later_terminal_observations descriptive terminal snapshot only"
+  ]
+}
