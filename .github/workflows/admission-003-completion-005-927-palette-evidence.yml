@@ -1,0 +1,47 @@
+name: Completion005 original927 palette evidence custody
+on:
+  push:
+    branches: [codex/admission-003-completion-005-927-palette-evidence]
+    paths:
+      - '.github/workflows/admission-003-completion-005-927-palette-evidence.yml'
+      - 'tools/admission_003/completion_005/correctness/extract_927_palette.py'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: completion005-927-palette-evidence-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  authenticate-and-extract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        cohort: [linux-visual-0, linux-visual-1, linux-main-cache-0, win32-visual-0, win32-visual-1, win32-main-cache-0]
+    steps:
+      - name: Preserve source text bytes
+        timeout-minutes: 1
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          lfs: false
+      - name: Authenticate complete original archive and retain bounded evidence
+        timeout-minutes: 25
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COHORT: ${{ matrix.cohort }}
+        run: python3 -B tools/admission_003/completion_005/correctness/extract_927_palette.py --cohort "$COHORT" --output build/completion005-927-palette-evidence
+      - name: Retain original processes raw frames and complete member inventory
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: completion005-927-palette-${{ matrix.cohort }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/completion005-927-palette-evidence/
+          if-no-files-found: error
+          retention-days: 90
