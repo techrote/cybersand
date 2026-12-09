@@ -494,5 +494,285 @@ class OriginalLoopControls(unittest.TestCase):
         self.assertFalse(receipt["comparison"]["work_equality_observed"]);self.assertFalse(receipt["comparison"]["causal_gain_qualified"])
 
 
+
+class FixedLinuxProviderControls(unittest.TestCase):
+    def setUp(self):
+        self.spec={"run_id":321,"attempt":1,"job_id":654}
+        self.run={"id":321,"run_attempt":1,"head_sha":target.LINUX_PRODUCER_SOURCE,
+                  "head_branch":target.LINUX_PRODUCER_BRANCH,"event":"push",
+                  "path":target.LINUX_PRODUCER_WORKFLOW,"status":"completed","conclusion":"success"}
+        self.job={"id":654,"run_id":321,"run_attempt":1,"head_sha":target.LINUX_PRODUCER_SOURCE,
+                  "name":target.LINUX_PRODUCER_JOB,"status":"completed","conclusion":"success"}
+        self.commit={"sha":target.LINUX_PRODUCER_SOURCE,"tree":{"sha":target.LINUX_PRODUCER_TREE},
+                     "parents":[{"sha":target.SOURCE}]}
+        self.comparison={"status":"ahead","total_commits":1,"base_commit":{"sha":target.SOURCE},
+                         "merge_base_commit":{"sha":target.SOURCE},
+                         "files":[{"filename":p,"sha":v[0],"status":"added"}
+                                  for p,v in target.LINUX_PRODUCER_FILES.items()]}
+
+    def check(self):
+        target.validate_linux_producer(self.run,self.job,self.spec,self.commit,self.comparison)
+
+    def test_true_observer_and_compiled_sources_remain_distinct(self):
+        self.assertNotEqual(target.LINUX_PRODUCER_SOURCE,target.SOURCE)
+        self.check()
+
+    def test_compiled_source_cannot_relabel_actual_observer(self):
+        self.run["head_sha"]=target.SOURCE
+        with self.assertRaises(ValueError): self.check()
+
+    def test_wrong_workflow_or_event_refuses(self):
+        for field,value in (("path",target.SCOPED_WORKFLOW),("event","workflow_dispatch"),
+                            ("head_branch",target.APP_BRANCH)):
+            with self.subTest(field=field):
+                old=self.run[field];self.run[field]=value
+                with self.assertRaises(ValueError): self.check()
+                self.run[field]=old
+
+    def test_incomplete_or_failed_actual_build_refuses(self):
+        for row in (self.run,self.job):
+            for field,value in (("status","in_progress"),("conclusion","failure")):
+                old=row[field];row[field]=value
+                with self.assertRaises(ValueError): self.check()
+                row[field]=old
+
+    def test_wrong_job_attempt_name_or_identity_refuses(self):
+        for field,value in (("id",655),("run_attempt",2),("name","linux build x86_64"),("head_sha",target.SOURCE)):
+            old=self.job[field];self.job[field]=value
+            with self.assertRaises(ValueError): self.check()
+            self.job[field]=old
+
+    def test_nonpositive_or_boolean_pins_refuse(self):
+        for field in ("run_id","attempt","job_id"):
+            for value in (0,-1,True,"1"):
+                old=self.spec[field];self.spec[field]=value
+                with self.assertRaises(ValueError): self.check()
+                self.spec[field]=old
+
+    def test_unreviewed_observer_tree_or_parent_refuses(self):
+        self.commit["tree"]["sha"]="a"*40
+        with self.assertRaises(ValueError): self.check()
+        self.commit["tree"]["sha"]=target.LINUX_PRODUCER_TREE
+        self.commit["parents"].append({"sha":"a"*40})
+        with self.assertRaises(ValueError): self.check()
+
+    def test_hidden_production_change_or_changed_producer_blob_refuses(self):
+        self.comparison["files"].append({"filename":"native/src/world.cpp","sha":"b"*40,"status":"modified"})
+        with self.assertRaises(ValueError): self.check()
+        self.comparison["files"].pop()
+        self.comparison["files"][0]["sha"]="c"*40
+        with self.assertRaises(ValueError): self.check()
+
+    def test_foreign_compare_base_or_history_refuses(self):
+        self.comparison["base_commit"]["sha"]="d"*40
+        with self.assertRaises(ValueError): self.check()
+        self.comparison["base_commit"]["sha"]=target.SOURCE
+        self.comparison["total_commits"]=2
+        with self.assertRaises(ValueError): self.check()
+
+    def test_auxiliary_archive_requires_explicit_actual_api_head(self):
+        pin={"id":987,"bytes":123,"sha256":"a"*64}
+        artifact={"id":987,"name":"linux-runtime-321-1","size_in_bytes":123,"expired":False,
+                  "digest":"sha256:"+"a"*64,"workflow_run":{"id":321,"head_sha":target.LINUX_PRODUCER_SOURCE}}
+        target.validate_artifact(artifact,pin,321,"linux-runtime-321-1",target.LINUX_PRODUCER_SOURCE)
+        with self.assertRaises(ValueError):
+            target.validate_artifact(artifact,pin,321,"linux-runtime-321-1")
+        artifact["workflow_run"]["head_sha"]=target.SOURCE
+        with self.assertRaises(ValueError):
+            target.validate_artifact(artifact,pin,321,"linux-runtime-321-1",target.LINUX_PRODUCER_SOURCE)
+
+
+class FixedLinuxPayloadControls(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.directory=Path(self.tmp.name)
+        self.producer={"run_id":321,"attempt":1,"job_id":654}
+        self.hashes={name:"1"*64 for name in (
+            target.SCOPED_WORKFLOW,"tools/ci/native_build_capacity.py",
+            "tools/ci/execution_telemetry.py","tools/ci/execution_policy.py",
+            "godot/tests/support/ci_execution_policy.json")}
+        native=Path(target.NATIVE["linux"]).name
+        rapier=Path(target.RAPIER["linux"]).name
+        (self.directory/native).write_bytes(b"\x7fELFsynthetic native unit fixture")
+        (self.directory/rapier).write_bytes(b"\x7fELFsynthetic backend unit fixture")
+        self.native_sha=target.sha(self.directory/native)
+        actual_sha=target.sha
+        self.addCleanup(patch.stopall)
+        self.mock_sha=patch.object(target,"sha",side_effect=lambda p:
+            "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+            if Path(p).name==rapier else actual_sha(p)).start()
+        self.before={
+            "schema":"cybersand.fixed-linux-native-producer.v1",
+            "observer":{"source":target.LINUX_PRODUCER_SOURCE,"tree":target.LINUX_PRODUCER_TREE},
+            "compiled":{"source":target.SOURCE,"tree":target.TREE},
+            "provider":{"GITHUB_SHA":target.LINUX_PRODUCER_SOURCE,
+                "GITHUB_REF":"refs/heads/"+target.LINUX_PRODUCER_BRANCH,"GITHUB_EVENT_NAME":"push",
+                "GITHUB_REPOSITORY":"techrote/cybersand","GITHUB_RUN_ID":"321",
+                "GITHUB_RUN_ATTEMPT":"1","GITHUB_JOB":"linux-build"},
+            "observer_files":{p:v[1] for p,v in target.LINUX_PRODUCER_FILES.items()},
+            "original_source_files":self.hashes,"github_environment_overridden":False,
+            "accepted_runtime_publication":False}
+        self.capacity={"schema":"cybersand-native-build-capacity-v1","target":"linux",
+            "maximum_admitted_jobs":4,"selected_scons_jobs":2,"reason":"unit fixture",
+            "source":{"commit":target.LINUX_PRODUCER_SOURCE,"tree":target.LINUX_PRODUCER_TREE,
+                "tracked_delta_sha256":None,"run_id":"321","run_attempt":"1","job":"linux-build"}}
+        self.capture={"schema":"cybersand.cumulative-native-input-custody.v1",
+            "source_commit":target.SOURCE,"source_tree":target.TREE,
+            "scopes":["native"],"inputs":{"native/unit.cpp":{"sha256":"2"*64}}}
+        self.manifest={"schema":"cybersand.rapier-production.native-candidate.v1",
+            "source_commit":target.SOURCE,"source_tree":target.TREE,"platform":"linux",
+            "artifact":native,"accepted_runtime_publication":False,
+            "source_inputs":{"native/unit.cpp":"2"*64},"sha256":self.native_sha,
+            "size":(self.directory/native).stat().st_size}
+        target.save(self.directory/"native-candidate.json",self.manifest)
+        self.custody=dict(copy.deepcopy(self.capture),platform="linux",
+            native_manifest_sha256=target.sha(self.directory/"native-candidate.json"),
+            native_sha256=self.native_sha,accepted_runtime_publication=False)
+        for name,row in (("producer-before.json",self.before),("observer-capacity.json",self.capacity),
+                         ("input-before.json",self.capture),("native-input-custody.json",self.custody)):
+            target.save(self.directory/name,row)
+        (self.directory/"runtime.sha256").write_text("synthetic join fixture only\n")
+        self.record=dict(copy.deepcopy(self.before),status="passed",
+            runtime={name:{"bytes":(self.directory/name).stat().st_size,"sha256":target.sha(self.directory/name)}
+                     for name in (native,rapier)},
+            capacity_observer_sha256=target.sha(self.directory/"observer-capacity.json"),
+            selected_scons_jobs=2,complete_native_input_count=1,compiled_source_input_count=1,
+            native_manifest_sha256=target.sha(self.directory/"native-candidate.json"),
+            native_input_custody_sha256=target.sha(self.directory/"native-input-custody.json"),
+            original_generic_manifest_sha256=target.sha(self.directory/"runtime.sha256"),
+            scope="Synthetic join tests; original CLI execution remains independently required.")
+        target.save(self.directory/"producer-identity.json",self.record)
+
+    def check(self):
+        return target.validate_linux_identity(self.directory,self.producer,self.hashes,(2,"unit fixture"))
+
+    def test_true_distinct_source_join(self):
+        self.check()
+
+    def test_environment_relabel_or_before_after_change_refuses(self):
+        self.record["provider"]["GITHUB_SHA"]=target.SOURCE
+        target.save(self.directory/"producer-identity.json",self.record)
+        with self.assertRaises(ValueError): self.check()
+
+    def test_workflow_hash_drift_refuses(self):
+        self.record["observer_files"][target.LINUX_PRODUCER_WORKFLOW]="a"*64
+        target.save(self.directory/"producer-identity.json",self.record)
+        with self.assertRaises(ValueError): self.check()
+
+    def test_native_source_relabel_refuses(self):
+        self.capture["source_commit"]=target.LINUX_PRODUCER_SOURCE
+        target.save(self.directory/"input-before.json",self.capture)
+        with self.assertRaises(ValueError): self.check()
+
+    def test_actual_capacity_from_wrong_source_or_attempt_refuses(self):
+        for field,value in (("commit",target.SOURCE),("run_attempt","2")):
+            old=self.capacity["source"][field];self.capacity["source"][field]=value
+            target.save(self.directory/"observer-capacity.json",self.capacity)
+            with self.assertRaises(ValueError): self.check()
+            self.capacity["source"][field]=old
+
+    def test_original_capacity_predicate_must_reproduce(self):
+        with self.assertRaises(ValueError):
+            target.validate_linux_identity(self.directory,self.producer,self.hashes,(4,"other"))
+
+    def test_native_bytes_and_generic_manifest_drift_refuse(self):
+        native=self.directory/Path(target.NATIVE["linux"]).name
+        raw=native.read_bytes();native.write_bytes(raw+b"x")
+        with self.assertRaises(ValueError): self.check()
+        native.write_bytes(raw)
+        (self.directory/"runtime.sha256").write_text("changed")
+        with self.assertRaises(ValueError): self.check()
+
+    def test_original_full_capture_and_manifest_join_are_required(self):
+        self.custody["native_manifest_sha256"]="f"*64
+        target.save(self.directory/"native-input-custody.json",self.custody)
+        with self.assertRaises(ValueError): self.check()
+
+    def test_false_publication_or_runtime_count_claim_refuses(self):
+        self.record["accepted_runtime_publication"]=True
+        target.save(self.directory/"producer-identity.json",self.record)
+        with self.assertRaises(ValueError): self.check()
+        self.record["accepted_runtime_publication"]=False
+        self.record["compiled_source_input_count"]=0
+        target.save(self.directory/"producer-identity.json",self.record)
+        with self.assertRaises(ValueError): self.check()
+
+
+class OriginalLinuxCustodyOwnerControls(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root=Path(self.tmp.name)/"source"
+        self.directory=Path(self.tmp.name)/"payload"
+        self.root.mkdir();self.directory.mkdir()
+        self.directory.joinpath("producer-identity.json").write_text("{}\n")
+        self.directory.joinpath("observer-capacity.json").write_text('{"host":{}}\n')
+        self.output=Path(self.tmp.name)/"proof"
+        self.producer={"run_id":321,"attempt":1,"job_id":654}
+        self.record={"complete_native_input_count":163,"compiled_source_input_count":153}
+        self.commands=[]
+        self.mutation={}
+        self.capacity=SimpleNamespace(ROOT=self.root,select_jobs=lambda host,n:(2,"fixture"))
+        self.spec=SimpleNamespace(loader=SimpleNamespace(exec_module=lambda m:None))
+        self.addCleanup(patch.stopall)
+        patch.object(target,"git",side_effect=lambda root,*args,**kw:
+                     target.SOURCE if args==("rev-parse","HEAD") else
+                     target.TREE if args==("rev-parse","HEAD^{tree}") else "").start()
+        patch.object(target.importlib.util,"spec_from_file_location",return_value=self.spec).start()
+        patch.object(target.importlib.util,"module_from_spec",return_value=self.capacity).start()
+        patch.object(target,"validate_linux_identity",return_value=self.record).start()
+        realsha=target.sha
+        patch.object(target,"sha",side_effect=lambda p:realsha(p) if Path(p).exists() else "1"*64).start()
+        patch.object(target.subprocess,"run",side_effect=self.execute).start()
+
+    def execute(self,command,**kw):
+        self.commands.append(command)
+        destination=Path(command[command.index("--output-dir")+1])
+        destination.mkdir(parents=True)
+        destination.joinpath("command.log").write_text('{"ok":true}\n')
+        row={"status":"passed","natural_completion":True,"complete":True,"timed_out":False,
+             "returncode":0,"timeout_seconds":300,"elapsed_seconds":0.1,
+             "source":{"commit":target.SOURCE,"tree":target.TREE},
+             "log_sha256":target.sha(destination/"command.log")}
+        row.update(self.mutation)
+        target.save(destination/"receipt.json",row)
+        return SimpleNamespace(returncode=0,stdout="original fixture",stderr="")
+
+    def check(self):
+        return target.verify_linux_custody(self.root,self.directory,self.producer,self.output)
+
+    def test_original_custody_cli_and_300_owner_are_literal(self):
+        result=self.check()
+        self.assertEqual(len(self.commands),1)
+        words=self.commands[0]
+        self.assertEqual(words[1],str(self.root/"tools/ci/run_timed_command.py"))
+        self.assertEqual(words[2:4],["--policy-key","operation_seconds"])
+        self.assertIn(str(self.root/"tools/cumulative_runtime_preflight/custody.py"),words)
+        self.assertIn("verify",words)
+        self.assertNotIn("--timeout-seconds",words)
+        self.assertTrue(result["original_native_runtime_verified_inside_custody"])
+        self.assertFalse(result["runtime_publication_claimed"])
+
+    def test_late_natural_result_cannot_qualify(self):
+        self.mutation={"elapsed_seconds":300.001}
+        with self.assertRaises(ValueError):self.check()
+
+    def test_surviving_descendant_or_non_natural_result_refuses(self):
+        self.mutation={"surviving_descendants":{"99":{}}}
+        with self.assertRaises(ValueError):self.check()
+
+    def test_changed_original_clock_refuses(self):
+        self.mutation={"timeout_seconds":301}
+        with self.assertRaises(ValueError):self.check()
+
+    def test_foreign_compiled_source_in_cli_receipt_refuses(self):
+        self.mutation={"source":{"commit":target.LINUX_PRODUCER_SOURCE,"tree":target.LINUX_PRODUCER_TREE}}
+        with self.assertRaises(ValueError):self.check()
+
+    def test_failed_original_custody_receipt_refuses(self):
+        self.mutation={"status":"failed","returncode":1,"natural_completion":False}
+        with self.assertRaises(ValueError):self.check()
+
 if __name__=="__main__":
     unittest.main()

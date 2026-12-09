@@ -39,6 +39,20 @@ OBSERVER_BRANCH = "codex/admission-003-completion-003-emission-mature"
 CORRECTNESS_WORKFLOW = ".github/workflows/admission-003-emission-target-controls.yml"
 CORRECTNESS_WORKFLOW_SHA256 = "896bbe6f1eec3415d12b4002aecbea9faccbb85dacca39151aa8e2894b871e4e"
 SCOPED_WORKFLOW = ".github/workflows/admission-003-completion-002.yml"
+
+LINUX_PRODUCER_SOURCE = "a21e645b8464d02bb2aed8d7d629ef789ed30f7c"
+LINUX_PRODUCER_TREE = "2ebaa4359b9b9671be25150f9cd89c4adefe3d39"
+LINUX_PRODUCER_BRANCH = "codex/admission-003-completion-003-emission-linux-producer"
+LINUX_PRODUCER_WORKFLOW = ".github/workflows/admission-003-emission-linux-producer.yml"
+LINUX_PRODUCER_JOB = "linux build x86_64 (fixed application, separate observer)"
+LINUX_PRODUCER_FILES = {
+    "tools/admission_003/completion_003/performance/linux_native_producer.py":
+        ("157b55ad8be8667d90f6c2373e2195b3612a4c52", "bcd174d20e1c2946b839c983c52633fa4db4899e80cf7927b3d3c23fcf5c591b"),
+    "tools/admission_003/completion_003/performance/test_linux_native_producer.py":
+        ("2c4632d8ace5109301820c11be0b1aea257ba01c", "c3fafc5b86afe2d5803fb2c9ffe726102dff3be63b07c296cc8cb983b2b434f5"),
+    LINUX_PRODUCER_WORKFLOW:
+        ("4ced4e79c522c730a0c5fe5ad0d17e5a23ec217d", "7bea4014476eca9436dca96684187ad149b32b6a82390a6e05d6c826b1202562"),
+}
 ORDERS = {"windows": ("on", "off", "off", "on"), "linux": ("default", "on")}
 PROFILE_KEYS = {"APPDATA", "LOCALAPPDATA", "TEMP", "TMP", "XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME"}
 ENV_KEY = "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE"
@@ -170,7 +184,7 @@ def validate_job(job, spec, name):
             and job.get("status") == "completed" and job.get("conclusion") == "success",
             "Genuine source-specific producer did not succeed")
 
-def validate_artifact(artifact, pin, run_id, name):
+def validate_artifact(artifact, pin, run_id, name, expected_source=SOURCE):
     require(set(pin) == {"id", "bytes", "sha256"}
             and type(pin["id"]) is int and pin["id"] > 0 and type(pin["bytes"]) is int and pin["bytes"] > 0
             and re.fullmatch(r"[0-9a-f]{64}", pin["sha256"]), "Archive pin is incomplete")
@@ -178,8 +192,161 @@ def validate_artifact(artifact, pin, run_id, name):
             and artifact.get("size_in_bytes") == pin["bytes"] and artifact.get("expired") is False
             and artifact.get("digest") == "sha256:" + pin["sha256"]
             and artifact.get("workflow_run", {}).get("id") == run_id
-            and artifact["workflow_run"].get("head_sha") == SOURCE,
+            and artifact["workflow_run"].get("head_sha") == expected_source,
             "Pinned original archive identity changed")
+
+
+def validate_linux_producer(run, job, spec, commit, comparison):
+    require(type(spec.get("run_id")) is int and spec["run_id"] > 0
+            and type(spec.get("attempt")) is int and spec["attempt"] > 0
+            and type(spec.get("job_id")) is int and spec["job_id"] > 0,
+            "Actual positive Linux observer provider IDs must be pinned")
+    require(run.get("id") == spec["run_id"] and run.get("run_attempt") == spec["attempt"]
+            and run.get("head_sha") == LINUX_PRODUCER_SOURCE
+            and run.get("head_branch") == LINUX_PRODUCER_BRANCH and run.get("event") == "push"
+            and run.get("path", "").split("@", 1)[0] == LINUX_PRODUCER_WORKFLOW
+            and run.get("status") == "completed" and run.get("conclusion") == "success",
+            "Actual Linux observer workflow did not succeed")
+    require(job.get("id") == spec["job_id"] and job.get("run_id") == spec["run_id"]
+            and job.get("run_attempt") == spec["attempt"] and job.get("head_sha") == LINUX_PRODUCER_SOURCE
+            and job.get("name") == LINUX_PRODUCER_JOB and job.get("status") == "completed"
+            and job.get("conclusion") == "success", "Actual Linux observer producer differs")
+    require(commit.get("sha") == LINUX_PRODUCER_SOURCE and commit.get("tree", {}).get("sha") == LINUX_PRODUCER_TREE
+            and [row.get("sha") for row in commit.get("parents", [])] == [SOURCE],
+            "Linux observer is not the reviewed direct application child")
+    files = comparison.get("files", [])
+    require(comparison.get("status") == "ahead" and comparison.get("total_commits") == 1
+            and comparison.get("base_commit", {}).get("sha") == SOURCE
+            and comparison.get("merge_base_commit", {}).get("sha") == SOURCE
+            and len(files) == 3
+            and {row.get("filename"): row.get("sha") for row in files}
+                == {path: row[0] for path, row in LINUX_PRODUCER_FILES.items()}
+            and all(row.get("status") == "added" for row in files),
+            "Linux observer differs from the exact reviewed three-file frontier")
+
+
+def validate_linux_identity(directory, producer, source_hashes, recomputed_capacity):
+    record = read(directory / "producer-identity.json")
+    before = read(directory / "producer-before.json")
+    capacity = read(directory / "observer-capacity.json")
+    capture = read(directory / "input-before.json")
+    custody = read(directory / "native-input-custody.json")
+    manifest = read(directory / "native-candidate.json")
+    expected_provider = {
+        "GITHUB_SHA": LINUX_PRODUCER_SOURCE, "GITHUB_REF": "refs/heads/" + LINUX_PRODUCER_BRANCH,
+        "GITHUB_EVENT_NAME": "push", "GITHUB_REPOSITORY": "techrote/cybersand",
+        "GITHUB_RUN_ID": str(producer["run_id"]), "GITHUB_RUN_ATTEMPT": str(producer["attempt"]),
+        "GITHUB_JOB": "linux-build",
+    }
+    expected_base = {
+        "schema": "cybersand.fixed-linux-native-producer.v1",
+        "observer": {"source": LINUX_PRODUCER_SOURCE, "tree": LINUX_PRODUCER_TREE},
+        "compiled": {"source": SOURCE, "tree": TREE}, "provider": expected_provider,
+        "observer_files": {path: row[1] for path, row in LINUX_PRODUCER_FILES.items()},
+        "original_source_files": source_hashes, "github_environment_overridden": False,
+        "accepted_runtime_publication": False,
+    }
+    extra = {"status", "runtime", "capacity_observer_sha256", "selected_scons_jobs",
+             "complete_native_input_count", "compiled_source_input_count", "native_manifest_sha256",
+             "native_input_custody_sha256", "original_generic_manifest_sha256", "scope"}
+    require(before == expected_base and {k:v for k,v in record.items() if k not in extra} == before
+            and set(record) == set(before) | extra and record.get("status") == "passed",
+            "True observer/fixed compiled source or before/after custody differs")
+    cs = capacity.get("source", {})
+    require(capacity.get("schema") == "cybersand-native-build-capacity-v1"
+            and capacity.get("target") == "linux" and capacity.get("maximum_admitted_jobs") == 4
+            and cs.get("commit") == LINUX_PRODUCER_SOURCE and cs.get("tree") == LINUX_PRODUCER_TREE
+            and cs.get("tracked_delta_sha256") is None and cs.get("run_id") == str(producer["run_id"])
+            and cs.get("run_attempt") == str(producer["attempt"]) and cs.get("job") == "linux-build"
+            and (capacity.get("selected_scons_jobs"), capacity.get("reason")) == recomputed_capacity
+            and record["selected_scons_jobs"] == capacity["selected_scons_jobs"],
+            "Actual observer host-capacity proof differs")
+    fields = {"platform", "native_manifest_sha256", "native_sha256", "accepted_runtime_publication"}
+    require(capture.get("source_commit") == SOURCE and capture.get("source_tree") == TREE
+            and {k:v for k,v in custody.items() if k not in fields} == capture
+            and custody.get("platform") == "linux" and custody.get("accepted_runtime_publication") is False
+            and manifest.get("source_commit") == SOURCE and manifest.get("source_tree") == TREE
+            and manifest.get("accepted_runtime_publication") is False
+            and custody.get("native_sha256") == manifest.get("sha256")
+            and custody.get("native_manifest_sha256") == sha(directory / "native-candidate.json")
+            and record["complete_native_input_count"] == len(capture["inputs"]) > 0
+            and record["compiled_source_input_count"] == len(manifest["source_inputs"]) > 0,
+            "Original fixed-source native manifests disagree")
+    files = {Path(path).name: {"bytes": (directory / Path(path).name).stat().st_size,
+                              "sha256": sha(directory / Path(path).name)}
+             for path in (NATIVE["linux"], RAPIER["linux"])}
+    require(record["runtime"] == files and files[Path(NATIVE["linux"]).name]["sha256"] == manifest["sha256"]
+            and files[Path(NATIVE["linux"]).name]["bytes"] == manifest["size"]
+            and files[Path(RAPIER["linux"]).name]["sha256"]
+                == "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+            and record["capacity_observer_sha256"] == sha(directory / "observer-capacity.json")
+            and record["native_manifest_sha256"] == sha(directory / "native-candidate.json")
+            and record["native_input_custody_sha256"] == sha(directory / "native-input-custody.json")
+            and record["original_generic_manifest_sha256"] == sha(directory / "runtime.sha256"),
+            "Actual Linux payload differs from sealed original producer bytes")
+    return record
+
+
+def verify_linux_custody(root, directory, producer, output):
+    """Replay original complete custody, including its original native-runtime verifier."""
+    output.mkdir(parents=True, exist_ok=False)
+    metadata_deadline = time.monotonic() + 180
+    def query(*args):
+        remaining = metadata_deadline - time.monotonic()
+        require(remaining > 0, "Linux custody source metadata allowance expired")
+        value = git(root, *args, timeout=remaining)
+        require(time.monotonic() <= metadata_deadline, "Linux custody metadata completed late")
+        return value
+    require(query("rev-parse", "HEAD") == SOURCE and query("rev-parse", "HEAD^{tree}") == TREE,
+            "Linux custody checkout differs")
+    query("diff", "--exit-code", "HEAD", "--", ".", ":!" + NATIVE["linux"], ":!" + RAPIER["linux"])
+    names = (SCOPED_WORKFLOW, "tools/ci/native_build_capacity.py", "tools/ci/execution_telemetry.py",
+             "tools/ci/execution_policy.py", "godot/tests/support/ci_execution_policy.json")
+    hashes = {name: sha(root / name) for name in names}
+    path = root / "tools/ci/native_build_capacity.py"
+    spec = importlib.util.spec_from_file_location("emission_original_linux_capacity", path)
+    capacity_module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(capacity_module)
+    require(capacity_module.ROOT.resolve() == root.resolve(), "Capacity module escaped the fixed source")
+    cap = read(directory / "observer-capacity.json")
+    record = validate_linux_identity(directory, producer, hashes, capacity_module.select_jobs(cap["host"], 4))
+    require(time.monotonic() <= metadata_deadline, "Linux custody metadata completed late")
+    receipts = {}
+    for name, arguments in (
+        ("original-complete-inputs", ["tools/cumulative_runtime_preflight/custody.py", "verify",
+             "--record", str(directory / "native-input-custody.json"),
+             "--manifest", str(directory / "native-candidate.json"), "--platform", "linux"]),
+    ):
+        destination = output / name
+        command = [sys.executable, str(root / "tools/ci/run_timed_command.py"),
+                   "--policy-key", "operation_seconds", "--label", name, "--output-dir", str(destination),
+                   "--", sys.executable, str(root / arguments[0]), *arguments[1:]]
+        # The unchanged Linux owner bounds and retires the CLI and its descendants.
+        # The funded provider preparation step is the outer owner bound.
+        result = subprocess.run(command, cwd=root, capture_output=True, text=True)
+        save(output / (name + ".wrapper.json"), {"returncode": result.returncode,
+             "stdout": result.stdout, "stderr": result.stderr})
+        receipt = read(destination / "receipt.json")
+        require(result.returncode == 0 and receipt.get("status") == "passed"
+                and receipt.get("natural_completion") is True and receipt.get("complete") is True
+                and receipt.get("timed_out") is False and receipt.get("returncode") == 0
+                and receipt.get("timeout_seconds") == 300
+                and type(receipt.get("elapsed_seconds")) in (int, float)
+                and math.isfinite(receipt["elapsed_seconds"]) and 0 <= receipt["elapsed_seconds"] <= 300
+                and not receipt.get("surviving_descendants") and not receipt.get("terminated_descendants")
+                and receipt.get("source", {}).get("commit") == SOURCE
+                and receipt["source"].get("tree") == TREE
+                and receipt.get("log_sha256") == sha(destination / "command.log"),
+                "Original Linux native custody CLI failed or returned late: " + name)
+        receipts[name] = {"receipt_sha256": sha(destination / "receipt.json"),
+                          "log_sha256": sha(destination / "command.log"), "seconds": receipt["elapsed_seconds"]}
+    return {"status": "passed", "true_observer_source": LINUX_PRODUCER_SOURCE,
+            "true_observer_tree": LINUX_PRODUCER_TREE, "compiled_source": SOURCE, "compiled_tree": TREE,
+            "producer_identity_sha256": sha(directory / "producer-identity.json"),
+            "original_readers": receipts, "original_native_runtime_verified_inside_custody": True,
+            "complete_native_inputs": record["complete_native_input_count"],
+            "compiled_native_inputs": record["compiled_source_input_count"],
+            "runtime_publication_claimed": False}
 
 def acquire(args):
     sys.path.insert(0, str(ROOT / "tools/ci"))
@@ -238,15 +405,21 @@ def acquire(args):
             "artifact_digest": control_artifact["digest"]}], out / "correctness",
             run_id=str(correctness["run_id"]))[0]
         producer = requested["producers"][args.platform]
-        workflow = CORRECTNESS_WORKFLOW if args.platform == "windows" else SCOPED_WORKFLOW
-        event = "push" if args.platform == "windows" else "workflow_dispatch"
         run = client.json(prefix + f"/actions/runs/{producer['run_id']}/attempts/{producer['attempt']}")
         job = client.json(prefix + f"/actions/jobs/{producer['job_id']}")
-        validate_run(run, producer, workflow, event)
-        validate_job(job, producer, "windows x86_64" if args.platform == "windows" else "linux build x86_64")
+        producer_head = SOURCE
         if args.platform == "windows":
+            validate_run(run, producer, CORRECTNESS_WORKFLOW, "push")
+            validate_job(job, producer, "windows x86_64")
             require((producer["run_id"], producer["attempt"]) == (correctness["run_id"], correctness["attempt"]),
                     "Windows runtime must be the actual combined correctness producer")
+        else:
+            commit = client.json(prefix + "/git/commits/" + LINUX_PRODUCER_SOURCE)
+            comparison = client.json(prefix + "/compare/" + SOURCE + "..." + LINUX_PRODUCER_SOURCE)
+            validate_linux_producer(run, job, producer, commit, comparison)
+            producer_head = LINUX_PRODUCER_SOURCE
+            report["linux_producer_source"] = {"commit": commit, "comparison": comparison,
+                "actual_observer_source": LINUX_PRODUCER_SOURCE, "compiled_source": SOURCE, "compiled_tree": TREE}
         log = client.request(prefix + f"/actions/jobs/{job['id']}/logs", limit=16 * 1024 * 1024)
         (out / "native-producer.log").write_bytes(log)
         artifacts = pages(client, prefix + f"/actions/runs/{producer['run_id']}/artifacts", "artifacts")
@@ -258,11 +431,11 @@ def acquire(args):
             selected = [row for row in artifacts if row["id"] == pin["id"]]
             require(len(selected) == 1, "Unique authentic runtime artifact missing")
             artifact = selected[0]
-            validate_artifact(artifact, pin, producer["run_id"], name)
+            validate_artifact(artifact, pin, producer["run_id"], name, producer_head)
             require(all(value in log.decode("utf-8-sig") for value in (name, str(pin["id"]), pin["sha256"])),
                     "Actual source-build upload does not join runtime archive")
             result = download_artifacts(client, "techrote/cybersand", [{
-                "artifact_id": pin["id"], "name": name, "api_head_sha": SOURCE,
+                "artifact_id": pin["id"], "name": name, "api_head_sha": producer_head,
                 "artifact_digest": artifact["digest"]}], out / label, run_id=str(producer["run_id"]))[0]
             report["producer"]["artifacts"][label] = {"metadata": artifact, "download": result}
             save(out / "acquisition.json", report)
@@ -406,10 +579,13 @@ def prepare(args):
                     root / NATIVE["linux"], root / RAPIER["linux"])
                 native = runtime["native_sha256"]
         require((directory / "source-sha.txt").read_text().strip() == SOURCE, "Original runtime source marker differs")
+        if args.platform == "linux":
+            report["auxiliary_linux_custody"] = verify_linux_custody(
+                root, directory, producer, out / "original-linux-custody")
         report.update(original_source=source, runtime=runtime, native_sha256=native,
             rapier_sha256=sha(root / RAPIER[args.platform]), runtime_manifest_sha256=sha(directory / "runtime.sha256"),
             toolchain_sha256=sha(directory / "toolchain.txt"),
-            generic_linux_compiled_manifest_present=False if args.platform == "linux" else None)
+            generic_linux_compiled_manifest_present=True if args.platform == "linux" else None)
         report["correctness"] = replay_correctness(root, acquired, out / "correctness-replay.json")
         report["compatibility"] = compatibility(root, out / "compatibility.json")
         if args.platform == "linux":

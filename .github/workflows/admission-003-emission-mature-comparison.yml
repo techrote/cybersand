@@ -153,9 +153,9 @@ jobs:
     runs-on: ubuntu-24.04
     # Two unchanged originals136min + child source/observer guards6min
     # + parent/final source checks4min =146min. Run150 reserves4min IO.
-    # Declared steps221 <= job240. Native OpenGL conservatively refuses
+    # Declared steps241 <= job250. Native OpenGL conservatively refuses
     # reuse; these original1200 cases produce no cache improvement ratio.
-    timeout-minutes: 240
+    timeout-minutes: 250
     defaults:
       run:
         shell: pwsh
@@ -204,8 +204,12 @@ jobs:
         run: |
           python tools/admission_003/completion_003/performance/emission_mature_comparison.py acquire --expected-source $env:GITHUB_SHA --platform linux --output build/emission-mature/acquired
           exit $LASTEXITCODE
+      # Additional Linux custody funding: one original custody CLI also performs
+      # native_runtime.verify. Its original owner retains300s command plus two
+      # independent300s source metadata windows and10s cleanup. Add180s auxiliary
+      # source proof and110s readback/IO:1200s beyond the existing24min prepare.
       - name: Replay exact correctness and prepare the original complete application
-        timeout-minutes: 24
+        timeout-minutes: 44
         run: |
           python tools/admission_003/completion_003/performance/emission_mature_comparison.py prepare --expected-source $env:GITHUB_SHA --platform linux --acquired build/emission-mature/acquired --godot-archive (Join-Path $env:RUNNER_TEMP 'emission-mature-godot.zip') --app (Join-Path $env:RUNNER_TEMP 'emission-mature-app') --output build/emission-mature/prepared
           exit $LASTEXITCODE

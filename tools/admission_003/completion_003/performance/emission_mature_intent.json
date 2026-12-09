@@ -5,7 +5,7 @@
   "app_branch": "codex/admission-003-completion-003-emission-combined",
   "armed": true,
   "platforms": [
-    "windows"
+    "linux"
   ],
   "correctness": {
     "run_id": 48207194891,
@@ -18,20 +18,15 @@
     }
   },
   "producers": {
-    "windows": {
-      "run_id": 48207194891,
+    "linux": {
+      "run_id": 48212633059,
       "attempt": 1,
-      "job_id": 147974500545,
+      "job_id": 147992431833,
       "artifacts": {
-        "native-candidate-windows": {
-          "id": 16237719523,
-          "bytes": 2911474,
-          "sha256": "acb46152b3b9ba0df1d87ad2408337a6db931941f57f61dd4099abe8da85fb85"
-        },
-        "windows-lfs-runtime": {
-          "id": 16237804423,
-          "bytes": 3204409,
-          "sha256": "79ea7a34f7bd382627bccf4288e9858a3e8374fd611854f03b32044c5531720f"
+        "linux-runtime": {
+          "id": 16242760258,
+          "bytes": 22920461,
+          "sha256": "d81e83ec2ad02176525d53250bf882104e27ee1d224620373d0f9d53d96aca6c"
         }
       }
     }
