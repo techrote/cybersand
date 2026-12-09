@@ -2366,7 +2366,8 @@ func _paused_publication_inputs_idle_locked() -> bool:
 func _wait_for_completed_paused_publication(pause_request: bool,
 		settings_revision: int, paint_epoch: int, art_epoch: int,
 		pixel_interval_usec: int, render_interval_usec: int,
-		interest_center: Vector2i, view_origin: Vector2i) -> bool:
+		interest_center: Vector2i, view_origin: Vector2i,
+		body_epoch: int, physical_epoch: int, sample_wake: bool) -> bool:
 	# Exclusive worker owner only, after the original complete publication. The
 	# running60Hz loop, native tick, image producer and Step ticket are unchanged.
 	# No renderer/consumer is awaited; the same immutable image remains available.
@@ -2383,12 +2384,12 @@ func _wait_for_completed_paused_publication(pause_request: bool,
 		and snapshot.render_world_generation == _world_generation \
 		and snapshot.simulation_world_revision == snapshot.world_revision \
 		and snapshot.tick_index == int(_world.tick_index) \
+		and snapshot.rigid_body_epoch == body_epoch \
+		and _physical_effect_epoch == physical_epoch and _rigid_body_epoch == body_epoch \
+		and _engine_lab_sample_wake == sample_wake \
 		and snapshot.lab_context.get("paused_step_cell_only",false) \
 		and int(snapshot.lab_context.get("workbench_pause_ack_serial",-1)) >= _workbench_pause_request_serial
 	var serial := snapshot.serial if snapshot != null else -1
-	var body_epoch := _physical_effect_epoch
-	var rigid_epoch := _rigid_body_epoch
-	var sample_wake := _engine_lab_sample_wake
 	_mutex.unlock()
 	if not admitted: return false
 	var began := Time.get_ticks_usec()
@@ -2403,7 +2404,7 @@ func _wait_for_completed_paused_publication(pause_request: bool,
 			or _paint_epoch != paint_epoch or _art_epoch != art_epoch \
 			or _engine_lab_pixel_interval_usec != pixel_interval_usec \
 			or _engine_lab_sample_wake != sample_wake \
-			or _physical_effect_epoch != body_epoch or _rigid_body_epoch != rigid_epoch \
+			or _physical_effect_epoch != physical_epoch or _rigid_body_epoch != body_epoch \
 			or _render_snapshot_interval_usec != render_interval_usec \
 			or _interest_center != interest_center or _view_origin != view_origin \
 			or (_published_snapshot != null and (_acknowledged_render_snapshot_serial > _published_snapshot.render_acknowledged_serial \
@@ -4343,6 +4344,7 @@ func _worker_loop() -> void:
 		var local_idle_trace_active: bool = false
 		var local_rigid_body_states: PackedFloat32Array = PackedFloat32Array()
 		var local_rigid_body_epoch: int = 0
+		var local_physical_effect_epoch: int = 0
 		var local_physical_effects: Array = []
 		var local_physical_usables: Array = []
 		var local_physical_usable_frame: Dictionary = {}
@@ -4390,6 +4392,7 @@ func _worker_loop() -> void:
 			or not _lab_request.get("controlled_liquid_setup",{}).get("physical_owner",{}).is_empty()
 		local_rigid_body_states = _rigid_body_states
 		local_rigid_body_epoch = _rigid_body_epoch
+		local_physical_effect_epoch = _physical_effect_epoch
 		local_body_publication = _rigid_body_publication
 		if not physical_wait:
 			local_physical_effects = _pending_physical_effects
@@ -4855,7 +4858,7 @@ func _worker_loop() -> void:
 		if _wait_for_completed_paused_publication(local_pause_request,
 				local_settings_revision,local_paint_epoch,local_art_epoch,
 				local_pixel_interval_usec,local_render_snapshot_interval_usec,
-				local_interest_center,local_view_origin):
+				local_interest_center,local_view_origin,local_rigid_body_epoch,local_physical_effect_epoch,local_sample_wake):
 			next_tick_usec = Time.get_ticks_usec()
 			continue
 		if local_sample_wake and _wait_for_completed_workbench_sample(local_pause_request,
