@@ -1,0 +1,99 @@
+name: Completion005 exact mature image publication ABBA discriminator
+'on':
+  push:
+    branches:
+    - codex/admission-003-completion-005-image-publication-observer
+    paths:
+    - .github/workflows/admission-003-completion-005-image-publication.yml
+    - tools/admission_003/completion_005/performance/*image_publication*
+  workflow_dispatch: null
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: completion005-image-publication-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  CANDIDATE_SOURCE: d8d96277eadb51fa6a72b5d833a13c3f46cc5681
+  CANDIDATE_TREE: ded196745e7b96e107b4a679e24b69fc4419e9d5
+jobs:
+  observe:
+    name: Actual ANGLE fixed-payload update and replacement comparison
+    runs-on: windows-2022
+    timeout-minutes: 110
+    defaults:
+      run:
+        shell: bash
+    steps:
+    - name: Preserve exact text and long paths
+      timeout-minutes: 2
+      run: |
+        git config --global core.autocrlf false
+        git config --global core.longpaths true
+    - name: Check out the frozen additive observer
+      timeout-minutes: 8
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Select Python3.12
+      timeout-minutes: 5
+      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - name: Create the immutable application worktree
+      timeout-minutes: 8
+      run: |
+        git worktree add --detach "$RUNNER_TEMP/candidate" "$CANDIDATE_SOURCE"
+        test "$(git -C "$RUNNER_TEMP/candidate" rev-parse HEAD)" = "$CANDIDATE_SOURCE"
+        test "$(git -C "$RUNNER_TEMP/candidate" rev-parse HEAD^{tree})" = "$CANDIDATE_TREE"
+        python - <<'PYTHON'
+        import os,shutil
+        assert shutil.disk_usage(os.environ['RUNNER_TEMP']).free>=4*1024**3,'Insufficient space for original captures and diagnostic output'
+        PYTHON
+    - name: Acquire the original pinned official engine archive
+      timeout-minutes: 8
+      run: |
+        curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" \
+          https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+    - name: Materialize genuine committed native and Rapier bytes
+      timeout-minutes: 12
+      run: |
+        python "$RUNNER_TEMP/candidate/tools/ci/materialize_lfs.py" --root "$RUNNER_TEMP/candidate" \
+          --expected-source "$CANDIDATE_SOURCE" --output build/completion005/candidate-lfs \
+          --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+          --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+          --include godot/tools/gentek_reciprocal.exe
+    - name: Prepare authenticated historical source dependencies
+      timeout-minutes: 8
+      run: |
+        python "$RUNNER_TEMP/candidate/tools/ci/prepare_documentation_companions.py" --output build/completion005/candidate-companions.json
+    - name: Acquire original retained mature input archive
+      timeout-minutes: 8
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        curl --fail --location --retry 3 --max-time 300 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" --output "$RUNNER_TEMP/mature-input.zip" https://api.github.com/repos/techrote/cybersand/actions/artifacts/16347035661/zip
+    - name: Measure128 same-image publications with original exact ownership
+      timeout-minutes: 45
+      run: |
+        python tools/admission_003/completion_005/performance/run_image_publication.py \
+          --root "$RUNNER_TEMP/candidate" --observer-source "$GITHUB_SHA" \
+          --godot-archive "$RUNNER_TEMP/godot.zip" --input-archive "$RUNNER_TEMP/mature-input.zip" \
+          --output build/completion005/image-publication
+    - name: Retain complete component source inputs raw frames and failures
+      if: always()
+      timeout-minutes: 5
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: completion005-image-publication-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          build/completion005/
+          !build/completion005/**/profiles/
+        if-no-files-found: error
+        retention-days: 90
