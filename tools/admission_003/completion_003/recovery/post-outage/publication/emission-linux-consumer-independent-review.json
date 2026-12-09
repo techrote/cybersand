@@ -1,0 +1,105 @@
+{
+  "schema": "cybersand.emission-linux-consumer-independent-review.v1",
+  "status": "passed",
+  "reviewed": {
+    "helper": {
+      "blob_sha": "e11ff2932cd426c56c7dd30c78a75664a8969e34",
+      "sha256": "2ebd7430988c2b2b3fa5f55daa06f9255c0ee51aaba216d069b71e0b9c283078"
+    },
+    "tests": {
+      "blob_sha": "f445d37c314d4cc679e7523253bc210457ef58b1",
+      "sha256": "d30ce9f006ddb65bd71f16e7924884ba8b4e2a6c9987fb5035d07ad732ea7288"
+    },
+    "workflow": {
+      "blob_sha": "872710527b8b2a6f194fc63ccdcaf50eac62a7e7",
+      "sha256": "65af6489941aa7dc0ab27181281f874506f0fa2e8508f249be883f2fe8f8da6f"
+    },
+    "intent": {
+      "blob_sha": "6ef5cb43ca6fed931ebcaf214554ee44a7fb2717",
+      "sha256": "4a301f7f6f315e58984fd42f71a05efc8a64127d3cbe6f33c0d1421aed1f1b25"
+    }
+  },
+  "actual_test_log": {
+    "path": "tools/admission_003/completion_003/recovery/post-outage/publication/emission-linux-consumer-independent73.log",
+    "blob_sha": "380ed64f5f97b1ef13ca4d0e389ab1eabcf8d56d",
+    "bytes": 12035,
+    "sha256": "fa9b3d6153e2cd84cb30cb8d1bac95edea08a0db6f3663c5f91c9b2a2c17a285"
+  },
+  "exact_review_copy_bytes_verified": true,
+  "source_diff": {
+    "changed_original_functions": [
+      "validate_artifact",
+      "acquire",
+      "prepare"
+    ],
+    "added_functions": [
+      "validate_linux_producer",
+      "validate_linux_identity",
+      "verify_linux_custody"
+    ],
+    "original48_tests_ast_identical": true,
+    "original_application_run_child_injection_and_readers_ast_identical": true
+  },
+  "custody": {
+    "actual_api_head": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+    "compiled_source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+    "producer_run": 48212633059,
+    "attempt": 1,
+    "job": 147992431833,
+    "artifact": 16242760258,
+    "independent_acquisition": {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/emission-linux-producer-independent-acquisition.json",
+      "blob_sha": "f0ef435f73cb5507741daa5153586c63290720a0",
+      "bytes": 31146,
+      "sha256": "7b06ac38ca43d489b2de9587f25b6a240d4423813508400cfd82b0f143a73130"
+    },
+    "original153_and163_replay_receipt": {
+      "blob_sha": "ac11f5eeba44c6ae9b84ffcd04c90fa7d898e645",
+      "sha256": "88758dfa8b8eb0a8352dd8ce6fa34480329270800cd73d6e1961556e7af2edf2",
+      "actual_source": {
+        "status": "passed",
+        "true_observer_source": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+        "true_observer_tree": "2ebaa4359b9b9671be25150f9cd89c4adefe3d39",
+        "compiled_source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+        "compiled_tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5",
+        "producer_identity_sha256": "d73a950d903244d63825a3499fff02a5312affb27bdb302c38de7f868082ddd5",
+        "original_readers": {
+          "original-complete-inputs": {
+            "receipt_sha256": "8053893e53859e94530f89deec4c6be632dffc27b32a647682c2dce514216b79",
+            "log_sha256": "87533a493e8b6d446f4255f83f66a3ea347ec731d43ccbd99fb3e3522bbef38a",
+            "seconds": 1.0311590140045155
+          }
+        },
+        "original_native_runtime_verified_inside_custody": true,
+        "complete_native_inputs": 163,
+        "compiled_native_inputs": 153,
+        "runtime_publication_claimed": false,
+        "local_seconds": 1.311221427997225,
+        "provider_and_archive_identity_passed": true,
+        "source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+        "tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5",
+        "scope": "Actual source/runtime custody replay only; no engine/application/performance execution."
+      }
+    },
+    "original_cli_receipt": {
+      "blob_sha": "2066a31c505261e68bbd81189c7ddaf359ba92c0",
+      "sha256": "8053893e53859e94530f89deec4c6be632dffc27b32a647682c2dce514216b79",
+      "seconds": 1.0311590140045155
+    }
+  },
+  "budget": {
+    "linux_preparation_minutes": 44,
+    "additional_minutes": 20,
+    "added_original_custody_command_seconds": 300,
+    "added_original_source_metadata_seconds": 600,
+    "added_original_cleanup_seconds": 10,
+    "added_sourceproof_seconds": 180,
+    "added_io_reserve_seconds": 110,
+    "linux_execution_minutes": 150,
+    "linux_declared_step_sum_minutes": 241,
+    "linux_job_minutes": 250,
+    "original_child_seconds": 1200
+  },
+  "workflow_actionlint": "Pinned1.7.12 actual pass",
+  "scope": "Only Linux intent armed. Actual workflow observer and compiled application remain distinct. No Windows repetition, application success, benefit or admission is claimed by this review."
+}

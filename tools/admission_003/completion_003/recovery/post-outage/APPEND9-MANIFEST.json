@@ -1,0 +1,248 @@
+{
+  "schema": "cybersand.completion003.post-outage-append9.v1",
+  "recorded_utc": "2026-12-09 02:53:49 UTC",
+  "base_commit": "12a6b20b31d1b9673b42d1329db176bf2558db10",
+  "base_tree": "3bcd98b050d3fe3f93ea241cb4a1590f17fed1f2",
+  "previous_evidence_file_count": 408,
+  "previous_evidence_bytes": 73704600,
+  "principal_source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "principal_tree": "f22108570a1da921814793ddae503590a213b89d",
+  "entry_count": 35,
+  "payload_bytes": 4912383,
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/final-recovery11-preflight/proposed-pins.json",
+      "blob_sha": "636aac92d6027bf3a0effa4967816159029b360b",
+      "bytes": 8716,
+      "sha256": "39a7674f185d6024539c15f0aeca50896871142de8f730f14ffb27523156ecc3"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/final-recovery11-preflight/receipt.json",
+      "blob_sha": "d7a0f063f7486542681834045509e471b62bebcf",
+      "bytes": 3142,
+      "sha256": "5339b5cf263da0860c5ba7ba6196e26092311b34bff7732a99acbc351282b315"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/final-recovery11-preflight/test55.log",
+      "blob_sha": "fc01f5fd8d3747ba80dcfe7ddd89050a99ffd5c3",
+      "bytes": 7988,
+      "sha256": "99e10d919b871d91616f9b6291c9845735a4d9e4cdcde4c372b998b185eb711c"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/linux-emission-mature-independent-review.json",
+      "blob_sha": "f74a1857d040ee0b1399c28df9db13956533393e",
+      "bytes": 5747,
+      "sha256": "f70ea9125f2341992538ba9f065135b15797bdab40033d89b8d67c7a2a76abc7"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/timing-transport-independent-review.json",
+      "blob_sha": "3c58196830e287b4961d09699d9bebed56a1c534",
+      "bytes": 6604,
+      "sha256": "bda1926d301af32f74e616eb9ea7c0514fa2099d88055fd9a55d2d4488c1c82d"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/timing-transport-retention-independent-review.json",
+      "blob_sha": "3ba41de6902db3e6a9fba35cd1db1dab7f739291",
+      "bytes": 3553,
+      "sha256": "23b59c9366bfa7d6759f54ca3b85588eca3d51fce6ecb8fcaccbb93e440f9ea1"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/append9-inventory.json",
+      "blob_sha": "724c208bca5d4965d689a76c7d958deeda89cfa8",
+      "bytes": 6392,
+      "sha256": "92f89005e5625490c471c01773fe2d804510a9e189ba8467bef5268c6dc971a9"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-linux-original-mature-publication.json",
+      "blob_sha": "955c0edda0299aaa8036a8f663cad04a55f2a0c3",
+      "bytes": 5784,
+      "sha256": "25188d091de7e1049bed9c83e3c3136f3ca0d77798835c47adc5b6b31945c0ed"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/actual-custody-readback.json",
+      "blob_sha": "ac11f5eeba44c6ae9b84ffcd04c90fa7d898e645",
+      "bytes": 1137,
+      "sha256": "88758dfa8b8eb0a8352dd8ce6fa34480329270800cd73d6e1961556e7af2edf2"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/actual-original-custody/original-complete-inputs/command.log",
+      "blob_sha": "79b3b760ba3bbda1ed5742420ef0c5162d7562af",
+      "bytes": 338,
+      "sha256": "87533a493e8b6d446f4255f83f66a3ea347ec731d43ccbd99fb3e3522bbef38a"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/actual-original-custody/original-complete-inputs/receipt.json",
+      "blob_sha": "2066a31c505261e68bbd81189c7ddaf359ba92c0",
+      "bytes": 2477,
+      "sha256": "8053893e53859e94530f89deec4c6be632dffc27b32a647682c2dce514216b79"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/actual-provider-records.json",
+      "blob_sha": "c07472a8ab09ebc94729f0b59f3b716241f86682",
+      "bytes": 80137,
+      "sha256": "ee5d7ef10b9bb9d200d34d766d91897deb9f6d788eb91b8d5ffcfd3eb42d44b0"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/independent73.json",
+      "blob_sha": "1dd1eb84e77895db8d29ce937765b1937287f04d",
+      "bytes": 1704,
+      "sha256": "02aa1d6fcdcbfb3cb4baeaba415b6e6002f2857f29a7c7cd34f70a815d96df50"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/independent73.log",
+      "blob_sha": "2d4f07aba780946bc47ef238f5c30a1f970deebb",
+      "bytes": 12035,
+      "sha256": "3f12838325a93c460f730f64487cddef93e1f4624acbea29d85f2c7c8eaabedd"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/review-manifest.json",
+      "blob_sha": "a141564c8387bcfe83627d02ff3bac060ee4403a",
+      "bytes": 6091,
+      "sha256": "32ea03d70a712a797c4b17c0f5b9a5c42dce019e269641cef629c994102ce2a2"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/source/.github/workflows/admission-003-emission-mature-comparison.yml",
+      "blob_sha": "872710527b8b2a6f194fc63ccdcaf50eac62a7e7",
+      "bytes": 12714,
+      "sha256": "65af6489941aa7dc0ab27181281f874506f0fa2e8508f249be883f2fe8f8da6f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/source/tools/admission_003/completion_003/performance/emission_mature_comparison.py",
+      "blob_sha": "e11ff2932cd426c56c7dd30c78a75664a8969e34",
+      "bytes": 70508,
+      "sha256": "2ebd7430988c2b2b3fa5f55daa06f9255c0ee51aaba216d069b71e0b9c283078"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/source/tools/admission_003/completion_003/performance/emission_mature_intent.json",
+      "blob_sha": "6ef5cb43ca6fed931ebcaf214554ee44a7fb2717",
+      "bytes": 930,
+      "sha256": "4a301f7f6f315e58984fd42f71a05efc8a64127d3cbe6f33c0d1421aed1f1b25"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/source/tools/admission_003/completion_003/performance/test_emission_mature_comparison.py",
+      "blob_sha": "f445d37c314d4cc679e7523253bc210457ef58b1",
+      "bytes": 47466,
+      "sha256": "d30ce9f006ddb65bd71f16e7924884ba8b4e2a6c9987fb5035d07ad732ea7288"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-producer-independent33.log",
+      "blob_sha": "7d0fe305196b649246c219478155286b56fd57a9",
+      "bytes": 3791,
+      "sha256": "c9d600ff45ff6ef0dba608f7802aed3574715354c104a809f925d80bc260dc92"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/parent/gate-ledger-0247.json",
+      "blob_sha": "8da407b3740bcd72a58bfd03379f1f57d605c326",
+      "bytes": 963231,
+      "sha256": "e936dce6476b66e7cb1c14983d5f060e08957735417cc3e437c63a4fe8cc1509"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/parent/p-timing-1556-independent-archive-readback.json",
+      "blob_sha": "6cb1e1b47ca61319076ec3402a6e9d630fb47eb2",
+      "bytes": 1046,
+      "sha256": "c37e9a9ebfa54801d3cd3386ba79fad3c8bfab161f421fbbc47c20e9543492f1"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/append9-inventory.json",
+      "blob_sha": "1a040ea87f45c393e7ec1606ae8a96ba00ba86f5",
+      "bytes": 2652,
+      "sha256": "9d39498f84ec188eeb510fba60c9cb0b54ab381fadb72345be1d1c9e01db7bd3"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/emission-linux-consumer-independent-review.json",
+      "blob_sha": "2f97702eaf1a8e96a0692c90fe4cf53583e4e80c",
+      "bytes": 4541,
+      "sha256": "c75308dcd9f976c10826a9e025f4036b98afd5bdc00c3e08662867c3695772bf"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/emission-linux-consumer-independent73.log",
+      "blob_sha": "380ed64f5f97b1ef13ca4d0e389ab1eabcf8d56d",
+      "bytes": 12035,
+      "sha256": "fa9b3d6153e2cd84cb30cb8d1bac95edea08a0db6f3663c5f91c9b2a2c17a285"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-backfill/13-member-manifest.json",
+      "blob_sha": "583ea04febead5716a2a86cb7876b16bff9ec486",
+      "bytes": 2851,
+      "sha256": "9c422179f22b9a08849118cc65a60c6a73fdf6f48d7678b701afe2865131cd14"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-backfill/CyberSand-P-Timing-Backfill-1556-Observations.zip",
+      "blob_sha": "8051fcb8cfca41bb66d494bd5a963e9a330175f9",
+      "bytes": 3558077,
+      "sha256": "30563497782b82f4a6f305aba84fa8d52d427717510a4f9394010655f55f7c00"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-backfill/durable-archive-receipt.json",
+      "blob_sha": "16ca0f347ac508061eb3251c02dc6754ec35e1a6",
+      "bytes": 2541,
+      "sha256": "ec723aaa6ea8370d4a0824f0e395a72240789431cf7ee4d964ba74c14613e38b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-custody-source-publication.json",
+      "blob_sha": "f9b04de253fb74a1176b6c0e8d50c42bbabc6d51",
+      "bytes": 3670,
+      "sha256": "d2fee8daa998ff5b643ff12b033c4d4a2064635701d79217a825e59960ccbc2c"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-custody-source/.github/workflows/gdextension.yml",
+      "blob_sha": "b1427af6da2cf0dadaeca1142497f7550429a227",
+      "bytes": 50652,
+      "sha256": "a09b5b5c3bfef4da4836891051faa167187f792951f6e5303c9e2628f06ad075"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-custody-source/tools/ci/download_timing_artifacts.py",
+      "bytes": 7864,
+      "sha256": "97c25a38a849756c8c1aa00210347e5e64f00c909affcc50aadd0b87802b29d0",
+      "blob_sha": "40b65168a9f20fddef9d7f305cceeb080abc4c10"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-custody-source/tools/ci/test_download_timing_artifacts.py",
+      "bytes": 11360,
+      "sha256": "41713f3a25c2ba4ce7ea252b83db68ebfc8e33bcd64570b9fb59f9e70c0de435",
+      "blob_sha": "a9d1478f4b67322c24c230f91ce89ccf150b1f0e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-fix-receipt-retention.json",
+      "blob_sha": "a1687fa9f495459b1ea21779b8254e067d60fc2c",
+      "bytes": 1117,
+      "sha256": "1a843341c0ba54d23004043e2dfc945361e010a7f1cc139f6c03a417a3cd8d24"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-raw-companion-inventory.json",
+      "blob_sha": "f208c174feea294635a8f71fea22395bf11351f7",
+      "bytes": 1097,
+      "sha256": "05d42a651532e28547d44e8a0b81a159977d28475488b8b1b01a9c8cef454bb8"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-transport-final-source-manifest.json",
+      "blob_sha": "2af1fa14cfab13299c2d04cdbdca5d122a678966",
+      "bytes": 2395,
+      "sha256": "405e18c33e334666470e4b828f48c2880c12db0137de24dd4b8f7edeaadc0f5c"
+    }
+  ],
+  "verification": {
+    "all34_new_text_blobs_independently_fetched_and_sha256_checked": true,
+    "binary_archive": "Parent and S3 independently checked the actual3558077-byte timing companion, outer SHA256 and binary Git identity, all13ZIP members, all12manifest payload hashes and five original nested ZIP CRCs. Original1499-row partial remains intact;1556 source-bound rows contain1376cases,87imports,4compiler commands and89host jobs.",
+    "provider": "Parent independently fetched21 workflows and222 currently materialized jobs including complete109-job full campaign pagination; exact API head and compiled application source remain distinct for the historical relay."
+  },
+  "new_source": {
+    "timing_custody": {
+      "source": "4c49d36ca119a7156f9da12fd72a73a26a7cccf1",
+      "tree": "83869ee2a1b6fb9622b3842797b7358eb71da8c1",
+      "parent": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "scope": "Three-file isolated correction; exact paginated acquisition plus retained custody receipts; full changed source exported."
+    },
+    "linux_mature_observer": {
+      "source": "f612c037d59aba8bb307487cab8fa9bbbeaa3e33",
+      "tree": "c401a69848fc10ab4f4d0a1023a2f70871a26a27",
+      "parent": "dabb036364f1e9fd6d7a79b58a585acac304a2a8",
+      "application": "fdeaa353aa019c051f385111dea1f028a7e89961",
+      "run": 48215343226,
+      "attempt": 1,
+      "scope": "OnlyLinux original default/ON conservative fallback; Windows is explicitly skipped in newrun. Existing Windows comparison48210500648 remains running and untouched. Actual73 audit and complete153/163 runtime custody passed before original cases."
+    }
+  },
+  "recovery": "Unchanged55 recovery controls and concrete11-head pins passed local structural preflight. Final package, actual hosted producer and independentG-only bundle recovery remain pending final evidence freeze.",
+  "admission": "Experimental / Draft / HOLD. No performance outcome, application default change, Ready transition, physical acceptance or merge is asserted."
+}

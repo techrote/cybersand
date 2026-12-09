@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "returncode": 0,
+  "elapsed_seconds": 0.27376759899925673,
+  "old_test_classes_byte_ast_identical": [
+    "EnvironmentControls",
+    "ProviderControls",
+    "TraceControls",
+    "ArmControls",
+    "CorrectnessReplayControls",
+    "ChildBoundaryControls",
+    "OriginalLoopControls"
+  ],
+  "changed_existing_functions": [
+    "validate_artifact",
+    "acquire",
+    "prepare"
+  ],
+  "new_functions": [
+    "validate_linux_producer",
+    "validate_linux_identity",
+    "verify_linux_custody"
+  ],
+  "unchanged_actual_application_functions": [
+    "child",
+    "run",
+    "summarize_arm",
+    "emission_trace",
+    "replay_correctness",
+    "original_arguments",
+    "inject_environment"
+  ],
+  "linux_declared_minutes": 241,
+  "linux_job_minutes": 250,
+  "source_files": {
+    "tools/admission_003/completion_003/performance/emission_mature_comparison.py": {
+      "bytes": 70508,
+      "sha256": "2ebd7430988c2b2b3fa5f55daa06f9255c0ee51aaba216d069b71e0b9c283078"
+    },
+    "tools/admission_003/completion_003/performance/test_emission_mature_comparison.py": {
+      "bytes": 47466,
+      "sha256": "d30ce9f006ddb65bd71f16e7924884ba8b4e2a6c9987fb5035d07ad732ea7288"
+    },
+    ".github/workflows/admission-003-emission-mature-comparison.yml": {
+      "bytes": 12714,
+      "sha256": "65af6489941aa7dc0ab27181281f874506f0fa2e8508f249be883f2fe8f8da6f"
+    }
+  },
+  "raw_log": {
+    "bytes": 12035,
+    "sha256": "3f12838325a93c460f730f64487cddef93e1f4624acbea29d85f2c7c8eaabedd"
+  },
+  "initial_setup_failure": "Temporary flat path had fewer than five parents for the unchanged ROOT expression; no tests executed. Moved exact files to their canonical repository-relative depth."
+}

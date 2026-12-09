@@ -1,0 +1,120 @@
+{
+  "schema": "cybersand.completion003.linux-emission-mature-independent-workload-review.v1",
+  "observed_utc": "2026-12-09 02:42:53 UTC",
+  "reviewer": "landscape_startup",
+  "decision": "PASS for isolated Linux-only original fallback consumer; execution outcomes remain pending.",
+  "intended_parent": "dabb036364f1e9fd6d7a79b58a585acac304a2a8",
+  "prepared_tree": "c401a69848fc10ab4f4d0a1023a2f70871a26a27",
+  "application": {
+    "source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+    "tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5",
+    "correctness_run": 48207194891,
+    "attempt": 1,
+    "all_six_success": true
+  },
+  "files": [
+    {
+      "path": "tools/admission_003/completion_003/performance/emission_mature_comparison.py",
+      "blob_sha": "e11ff2932cd426c56c7dd30c78a75664a8969e34",
+      "bytes": 70508,
+      "sha256": "2ebd7430988c2b2b3fa5f55daa06f9255c0ee51aaba216d069b71e0b9c283078"
+    },
+    {
+      "path": "tools/admission_003/completion_003/performance/test_emission_mature_comparison.py",
+      "blob_sha": "f445d37c314d4cc679e7523253bc210457ef58b1",
+      "bytes": 47466,
+      "sha256": "d30ce9f006ddb65bd71f16e7924884ba8b4e2a6c9987fb5035d07ad732ea7288"
+    },
+    {
+      "path": ".github/workflows/admission-003-emission-mature-comparison.yml",
+      "blob_sha": "872710527b8b2a6f194fc63ccdcaf50eac62a7e7",
+      "bytes": 12714,
+      "sha256": "65af6489941aa7dc0ab27181281f874506f0fa2e8508f249be883f2fe8f8da6f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/performance/emission_mature_intent.json",
+      "blob_sha": "6ef5cb43ca6fed931ebcaf214554ee44a7fb2717",
+      "bytes": 930,
+      "sha256": "4a301f7f6f315e58984fd42f71a05efc8a64127d3cbe6f33c0d1421aed1f1b25"
+    }
+  ],
+  "invariants": {
+    "unchanged_functions": [
+      "require",
+      "digest",
+      "sha",
+      "read",
+      "save",
+      "git",
+      "observer_identity",
+      "intent",
+      "pages",
+      "load_original",
+      "validate_run",
+      "validate_job",
+      "app_guard",
+      "replay_correctness",
+      "compatibility",
+      "inject_environment",
+      "original_arguments",
+      "child",
+      "log_rows",
+      "validate_emission_status",
+      "emission_trace",
+      "summarize_arm",
+      "comparable",
+      "check_injection",
+      "run",
+      "audit",
+      "main"
+    ],
+    "changed_existing_functions": [
+      "validate_artifact",
+      "acquire",
+      "prepare"
+    ],
+    "added_functions": [
+      "validate_linux_producer",
+      "validate_linux_identity",
+      "verify_linux_custody"
+    ],
+    "preamble": "Only exact immutable Linux producer constants and one separating blank line are added. Application constants, control-file list, original runner hash, environment names and both original arm orders are unchanged.",
+    "previous_test_definitions": "All48 previous test definitions remain byte-for-byte identical;25 additive custody/owner cases produce73 total.",
+    "workflow": "Entire audit, Windows job and final exact-intent aggregate are byte-identical to dabb. Linux preparation alone funds original complete custody and source windows; execution remains150min with two original1200 cases.",
+    "actual_workload": "Original arguments, environment injection, child supervisor, run loop, first/steady/correctness readers, progress/census collection and comparability logic remain byte-identical. No source/runtime overlay beyond authentic original candidate installation; no GITHUB_SHA override.",
+    "comparison_scope": "Two default/explicit-ON Linux native-OpenGL fallback arms, fixed fdeaa app, same authenticated native/Rapier/engine inputs and original work. No cache gain ratio or automatic selection. Existing four Windows arms run on their original dabb observer unchanged.",
+    "ownership": "Original metadata/source/runtime validators and300s complete custody owner remain literal. A failed, late, nonnatural, terminated or surviving-descendant custody process refuses. Original application1200 watchdogs and cleanup/readback/source guards are unchanged."
+  },
+  "independently_observed_provider": {
+    "observer_source": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+    "observer_tree": "2ebaa4359b9b9671be25150f9cd89c4adefe3d39",
+    "direct_parent": "fdeaa353aa019c051f385111dea1f028a7e89961",
+    "exact_added_files": 3,
+    "g_ancestor": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+    "g_compare_behind": 0,
+    "run_id": 48212633059,
+    "attempt": 1,
+    "job_id": 147992431833,
+    "run_and_job": "completed/success",
+    "artifact_id": 16242760258,
+    "bytes": 22920461,
+    "sha256": "d81e83ec2ad02176525d53250bf882104e27ee1d224620373d0f9d53d96aca6c",
+    "compiled_application": "fdeaa353aa019c051f385111dea1f028a7e89961",
+    "authority": "Actual producer observer and compiled application remain distinct in API, payload, before/after capture, original153/163 manifests and receipt."
+  },
+  "reviewed_execution_receipts": {
+    "test73": "1dd1eb84e77895db8d29ce937765b1937287f04d",
+    "original_custody": "2066a31c505261e68bbd81189c7ddaf359ba92c0",
+    "actual_custody_readback": "ac11f5eeba44c6ae9b84ffcd04c90fa7d898e645",
+    "original_log": "79b3b760ba3bbda1ed5742420ef0c5162d7562af",
+    "observed": "S1 actual73 controls passed; source-matched original full custody naturally returned1.031159014s under unchanged300s with163complete/153compiled inputs and native4972dd5a…. S2 fetched/rehashed/read those immutable receipts and original log; no duplicate local test or runtime execution is claimed."
+  },
+  "limits": {
+    "new_application_execution": false,
+    "new_benchmark_result": false,
+    "cache_effectiveness_claim": false,
+    "physical_acceptance": false,
+    "runtime_publication": false,
+    "principal_change": false
+  }
+}

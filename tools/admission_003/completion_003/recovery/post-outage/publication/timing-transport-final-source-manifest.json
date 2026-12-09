@@ -1,0 +1,55 @@
+{
+  "base_source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "base_tree": "f22108570a1da921814793ddae503590a213b89d",
+  "branch": "codex/admission-003-completion-003-timing-custody",
+  "files": [
+    {
+      "path": "tools/ci/download_timing_artifacts.py",
+      "bytes": 7864,
+      "sha256": "97c25a38a849756c8c1aa00210347e5e64f00c909affcc50aadd0b87802b29d0",
+      "blob_sha": "40b65168a9f20fddef9d7f305cceeb080abc4c10"
+    },
+    {
+      "path": "tools/ci/test_download_timing_artifacts.py",
+      "bytes": 11360,
+      "sha256": "41713f3a25c2ba4ce7ea252b83db68ebfc8e33bcd64570b9fb59f9e70c0de435",
+      "blob_sha": "a9d1478f4b67322c24c230f91ce89ccf150b1f0e"
+    },
+    {
+      "path": ".github/workflows/gdextension.yml",
+      "blob_sha": "b1427af6da2cf0dadaeca1142497f7550429a227",
+      "bytes": 50652,
+      "sha256": "a09b5b5c3bfef4da4836891051faa167187f792951f6e5303c9e2628f06ad075"
+    }
+  ],
+  "scope": "Exact-ID timing transport only, original helper/readers and application populations untouched. Original upload root and report paths preserved; both input custody receipts retained as new sidecars.",
+  "actual_checks": {
+    "unit_controls": 28,
+    "unit_log": {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-fix-unit28.log",
+      "blob_sha": "1cbed956efff46df85cdf59570f888b897cdd43b",
+      "bytes": 3861,
+      "sha256": "59dc4ed56c3ac110195082ee3d908338a25f3318ac404bc8d19976d53dbd8c3c"
+    },
+    "original112_inventory_selection": {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-fix-actual-P-selection.json",
+      "blob_sha": "1358a86a5b61363f219413973af99b349e6f0dfe",
+      "bytes": 39753,
+      "sha256": "4d7e06762addfa3d244206a460a1484223705ea4abc06284b3a568d1d19e381d"
+    },
+    "final_actionlint": {
+      "exit_code": 0
+    },
+    "retention_rehearsal": {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-fix-receipt-retention.json",
+      "blob_sha": "a1687fa9f495459b1ea21779b8254e067d60fc2c",
+      "bytes": 1117,
+      "sha256": "1a843341c0ba54d23004043e2dfc945361e010a7f1cc139f6c03a417a3cd8d24"
+    }
+  },
+  "independent_reviews": {
+    "initial_source": "3c58196830e287b4961d09699d9bebed56a1c534",
+    "retention_successor": "3ba41de6902db3e6a9fba35cd1db1dab7f739291"
+  },
+  "principal_or_application_execution": false
+}

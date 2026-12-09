@@ -1,0 +1,52 @@
+{
+  "schema": "cybersand.P-timing-backfill-durable-archive.v1",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "run_id": 48188490691,
+  "attempt": 1,
+  "binary": {
+    "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-backfill/CyberSand-P-Timing-Backfill-1556-Observations.zip",
+    "blob_sha": "8051fcb8cfca41bb66d494bd5a963e9a330175f9",
+    "bytes": 3558077,
+    "sha256": "30563497782b82f4a6f305aba84fa8d52d427717510a4f9394010655f55f7c00"
+  },
+  "manifest": {
+    "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-backfill/13-member-manifest.json",
+    "blob_sha": "583ea04febead5716a2a86cb7876b16bff9ec486",
+    "bytes": 2851,
+    "sha256": "9c422179f22b9a08849118cc65a60c6a73fdf6f48d7678b701afe2865131cd14"
+  },
+  "local_independent_extraction": {
+    "path": "/tmp/cybersand-completion003-publication/timing-backfill/CyberSand-P-Timing-Backfill-1556-Observations.zip",
+    "bytes": 3558077,
+    "sha256": "30563497782b82f4a6f305aba84fa8d52d427717510a4f9394010655f55f7c00",
+    "members": 13,
+    "independent_extraction_and_all_manifest_hashes_passed": true,
+    "nested_original_zip_crc_passed": true,
+    "manifest_sha256": "29711af685b307bcfb35eac1816d91aaa906c95ace7dfef628ef4405e26e07f9"
+  },
+  "immutable_binary_git_blob_matches_independently_computed_blob_identity": true,
+  "library_save": {
+    "operation": "create_library_file",
+    "status": "succeeded",
+    "path": "/CyberSand-P-Timing-Backfill-1556-Observations.zip",
+    "file_id": "file_00000000e02081f4bd65535fff977cd4",
+    "library_file_id": "libfile_3f7865bd0a208191a1baed87f7d1acdd",
+    "file_name": "CyberSand-P-Timing-Backfill-1556-Observations.zip",
+    "current_version_number": 0,
+    "restored_from_version_number": null,
+    "xattrs": [
+      {
+        "name": "user.library-file-version",
+        "value": "0"
+      }
+    ],
+    "directory_id": "libdir_cfea78bef4c08191bf7c6e185190cdac",
+    "mime_type": "application/zip",
+    "library_artifact_type": "other",
+    "file_size_bytes": 3558077,
+    "external_connectors_accessed": false
+  },
+  "library_local_xattrs_verified": true,
+  "library_independent_rematerialization": "not yet performed; immutable Git byte identity and local extraction are independently verified",
+  "scope": "Complete raw data companion: original1499-row report ZIP, all four omitted original ZIPs, recovered1556-row current observations and original source-bound acquisition/provider/readback. No application rerun or historical outcome change."
+}

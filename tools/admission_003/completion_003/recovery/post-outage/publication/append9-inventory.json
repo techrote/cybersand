@@ -1,0 +1,55 @@
+{
+  "schema": "cybersand.completion003.publication.incremental-evidence.v1",
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-custody-source-publication.json",
+      "blob_sha": "f9b04de253fb74a1176b6c0e8d50c42bbabc6d51",
+      "bytes": 3670,
+      "sha256": "d2fee8daa998ff5b643ff12b033c4d4a2064635701d79217a825e59960ccbc2c"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-transport-final-source-manifest.json",
+      "blob_sha": "2af1fa14cfab13299c2d04cdbdca5d122a678966",
+      "bytes": 2395,
+      "sha256": "405e18c33e334666470e4b828f48c2880c12db0137de24dd4b8f7edeaadc0f5c"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-fix-receipt-retention.json",
+      "blob_sha": "a1687fa9f495459b1ea21779b8254e067d60fc2c",
+      "bytes": 1117,
+      "sha256": "1a843341c0ba54d23004043e2dfc945361e010a7f1cc139f6c03a417a3cd8d24"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-custody-source/tools/ci/download_timing_artifacts.py",
+      "bytes": 7864,
+      "sha256": "97c25a38a849756c8c1aa00210347e5e64f00c909affcc50aadd0b87802b29d0",
+      "blob_sha": "40b65168a9f20fddef9d7f305cceeb080abc4c10"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-custody-source/tools/ci/test_download_timing_artifacts.py",
+      "bytes": 11360,
+      "sha256": "41713f3a25c2ba4ce7ea252b83db68ebfc8e33bcd64570b9fb59f9e70c0de435",
+      "blob_sha": "a9d1478f4b67322c24c230f91ce89ccf150b1f0e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-custody-source/.github/workflows/gdextension.yml",
+      "blob_sha": "b1427af6da2cf0dadaeca1142497f7550429a227",
+      "bytes": 50652,
+      "sha256": "a09b5b5c3bfef4da4836891051faa167187f792951f6e5303c9e2628f06ad075"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/emission-linux-consumer-independent-review.json",
+      "blob_sha": "2f97702eaf1a8e96a0692c90fe4cf53583e4e80c",
+      "bytes": 4541,
+      "sha256": "c75308dcd9f976c10826a9e025f4036b98afd5bdc00c3e08662867c3695772bf"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/emission-linux-consumer-independent73.log",
+      "blob_sha": "380ed64f5f97b1ef13ca4d0e389ab1eabcf8d56d",
+      "bytes": 12035,
+      "sha256": "fa9b3d6153e2cd84cb30cb8d1bac95edea08a0db6f3663c5f91c9b2a2c17a285"
+    }
+  ],
+  "entry_count": 8,
+  "total_payload_bytes": 93634
+}

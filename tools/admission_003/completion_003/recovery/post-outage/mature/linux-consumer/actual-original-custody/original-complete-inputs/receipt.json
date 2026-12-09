@@ -1,0 +1,75 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/tmp/cybersand-completion003-mature/fde-native-proof/tools/cumulative_runtime_preflight/custody.py",
+    "verify",
+    "--record",
+    "/tmp/cybersand-completion003-publication/linux-producer-48212633059/payload/native-input-custody.json",
+    "--manifest",
+    "/tmp/cybersand-completion003-publication/linux-producer-48212633059/payload/native-candidate.json",
+    "--platform",
+    "linux"
+  ],
+  "complete": true,
+  "elapsed_seconds": 1.0311590140045155,
+  "execution_policy": {
+    "advisories": {
+      "drift_ratio": 1.2,
+      "drift_window": 5,
+      "minimum_baseline_samples": 3,
+      "prominent_ratio": 2.0,
+      "rolling_window": 10,
+      "warning_ratio": 1.5
+    },
+    "path": "godot/tests/support/ci_execution_policy.json",
+    "policy_id": "github-hosted-complete-execution-v1",
+    "scale": 1.0,
+    "schema_version": 1,
+    "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+    "watchdogs": {
+      "aggregate_headroom_seconds": 600.0,
+      "complex_fixture_seconds": 3600.0,
+      "dependency_prepare_seconds": 1200.0,
+      "diagnostic_capture_seconds": 30.0,
+      "godot_import_seconds": 1200.0,
+      "godot_job_minutes": 360.0,
+      "godot_metadata_seconds": 900.0,
+      "godot_setup_seconds": 4200.0,
+      "graphical_case_seconds": 1200.0,
+      "hosted_job_minutes": 180.0,
+      "main_ack_seconds": 600.0,
+      "native_case_seconds": 3600.0,
+      "native_compile_seconds": 3600.0,
+      "native_suite_seconds": 7200.0,
+      "operation_seconds": 300.0,
+      "ordinary_case_seconds": 1200.0,
+      "terminate_grace_seconds": 10.0
+    }
+  },
+  "label": "original-complete-inputs",
+  "log": "command.log",
+  "log_sha256": "87533a493e8b6d446f4255f83f66a3ea347ec731d43ccbd99fb3e3522bbef38a",
+  "natural_completion": true,
+  "pid": 53,
+  "resources": {
+    "available": true,
+    "cpu_seconds": 0.18,
+    "peak_rss_bytes": 22708224,
+    "scope": "direct_process_only"
+  },
+  "returncode": 0,
+  "schema": "execution-command-v1",
+  "source": {
+    "commit": "fdeaa353aa019c051f385111dea1f028a7e89961",
+    "job": null,
+    "run_attempt": null,
+    "run_id": null,
+    "runner_name_sha256": null,
+    "tracked_delta_sha256": null,
+    "tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5"
+  },
+  "started_utc": "2026-12-09T02:37:32.357065+00:00",
+  "status": "passed",
+  "timed_out": false,
+  "timeout_seconds": 300.0
+}

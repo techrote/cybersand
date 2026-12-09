@@ -1,0 +1,779 @@
+{
+  "run": {
+    "id": 48212633059,
+    "name": "Fixed application Linux native producer with separate observer custody",
+    "node_id": "WFR_kwLOUHiL-88AAAALObJl4w",
+    "head_branch": "codex/admission-003-completion-003-emission-linux-producer",
+    "head_sha": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+    "path": ".github/workflows/admission-003-emission-linux-producer.yml",
+    "display_title": "ci: build fixed emission Linux runtime with truthful observer custody",
+    "run_number": 1,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 446348023,
+    "check_suite_id": 130333682746,
+    "check_suite_node_id": "CS_kwDOUHiL-88AAAAeWH4sOg",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48212633059",
+    "html_url": "https://github.com/techrote/cybersand/actions/runs/48212633059",
+    "pull_requests": [],
+    "created_at": "2026-12-09T02:23:05Z",
+    "updated_at": "2026-12-09T02:29:18Z",
+    "actor": {
+      "login": "techrote",
+      "id": 261801702,
+      "node_id": "U_kgDOD5rG5g",
+      "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/techrote",
+      "html_url": "https://github.com/techrote",
+      "followers_url": "https://api.github.com/users/techrote/followers",
+      "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+      "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+      "organizations_url": "https://api.github.com/users/techrote/orgs",
+      "repos_url": "https://api.github.com/users/techrote/repos",
+      "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/techrote/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-12-09T02:23:05Z",
+    "triggering_actor": {
+      "login": "techrote",
+      "id": 261801702,
+      "node_id": "U_kgDOD5rG5g",
+      "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/techrote",
+      "html_url": "https://github.com/techrote",
+      "followers_url": "https://api.github.com/users/techrote/followers",
+      "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+      "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+      "organizations_url": "https://api.github.com/users/techrote/orgs",
+      "repos_url": "https://api.github.com/users/techrote/repos",
+      "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/techrote/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48212633059/attempts/1/jobs",
+    "logs_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48212633059/attempts/1/logs",
+    "check_suite_url": "https://api.github.com/repos/techrote/cybersand/check-suites/130333682746",
+    "artifacts_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48212633059/artifacts",
+    "cancel_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48212633059/cancel",
+    "rerun_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48212633059/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/techrote/cybersand/actions/workflows/446348023",
+    "head_commit": {
+      "id": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+      "tree_id": "2ebaa4359b9b9671be25150f9cd89c4adefe3d39",
+      "message": "ci: build fixed emission Linux runtime with truthful observer custody\n\nRun the unchanged original Linux capacity probe at the workflow checkout and\nthe pinned compiler, native builders, staging and controls at the immutable\napplication checkout. Preserve all GITHUB identities and both original\n153-input and 163-input provenance readers. Retain explicit source, runtime,\nprovider and before/after custody receipts without an application cohort.\n\n33 adverse controls, pinned actionlint, provider and scheduling checks pass;\nindependent review confirms original compiler bodies and bounded envelopes.\nThis auxiliary build neither publishes runtimes nor qualifies performance.",
+      "timestamp": "2026-12-09T02:22:52Z",
+      "author": {
+        "name": "tom",
+        "email": "261801702+techrote@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "tom",
+        "email": "261801702+techrote@users.noreply.github.com"
+      }
+    },
+    "repository": {
+      "id": 1350077435,
+      "node_id": "R_kgDOUHiL-w",
+      "name": "cybersand",
+      "full_name": "techrote/cybersand",
+      "private": false,
+      "owner": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/techrote/cybersand",
+      "description": "godot sand physics engine",
+      "fork": false,
+      "url": "https://api.github.com/repos/techrote/cybersand",
+      "forks_url": "https://api.github.com/repos/techrote/cybersand/forks",
+      "keys_url": "https://api.github.com/repos/techrote/cybersand/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/techrote/cybersand/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/techrote/cybersand/teams",
+      "hooks_url": "https://api.github.com/repos/techrote/cybersand/hooks",
+      "issue_events_url": "https://api.github.com/repos/techrote/cybersand/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/techrote/cybersand/events",
+      "assignees_url": "https://api.github.com/repos/techrote/cybersand/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/techrote/cybersand/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/techrote/cybersand/tags",
+      "blobs_url": "https://api.github.com/repos/techrote/cybersand/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/techrote/cybersand/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/techrote/cybersand/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/techrote/cybersand/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/techrote/cybersand/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/techrote/cybersand/languages",
+      "stargazers_url": "https://api.github.com/repos/techrote/cybersand/stargazers",
+      "contributors_url": "https://api.github.com/repos/techrote/cybersand/contributors",
+      "subscribers_url": "https://api.github.com/repos/techrote/cybersand/subscribers",
+      "subscription_url": "https://api.github.com/repos/techrote/cybersand/subscription",
+      "commits_url": "https://api.github.com/repos/techrote/cybersand/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/techrote/cybersand/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/techrote/cybersand/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/techrote/cybersand/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/techrote/cybersand/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/techrote/cybersand/merges",
+      "archive_url": "https://api.github.com/repos/techrote/cybersand/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/techrote/cybersand/downloads",
+      "issues_url": "https://api.github.com/repos/techrote/cybersand/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/techrote/cybersand/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/techrote/cybersand/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/techrote/cybersand/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/techrote/cybersand/labels{/name}",
+      "releases_url": "https://api.github.com/repos/techrote/cybersand/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/techrote/cybersand/deployments"
+    },
+    "head_repository": {
+      "id": 1350077435,
+      "node_id": "R_kgDOUHiL-w",
+      "name": "cybersand",
+      "full_name": "techrote/cybersand",
+      "private": false,
+      "owner": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/techrote/cybersand",
+      "description": "godot sand physics engine",
+      "fork": false,
+      "url": "https://api.github.com/repos/techrote/cybersand",
+      "forks_url": "https://api.github.com/repos/techrote/cybersand/forks",
+      "keys_url": "https://api.github.com/repos/techrote/cybersand/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/techrote/cybersand/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/techrote/cybersand/teams",
+      "hooks_url": "https://api.github.com/repos/techrote/cybersand/hooks",
+      "issue_events_url": "https://api.github.com/repos/techrote/cybersand/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/techrote/cybersand/events",
+      "assignees_url": "https://api.github.com/repos/techrote/cybersand/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/techrote/cybersand/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/techrote/cybersand/tags",
+      "blobs_url": "https://api.github.com/repos/techrote/cybersand/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/techrote/cybersand/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/techrote/cybersand/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/techrote/cybersand/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/techrote/cybersand/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/techrote/cybersand/languages",
+      "stargazers_url": "https://api.github.com/repos/techrote/cybersand/stargazers",
+      "contributors_url": "https://api.github.com/repos/techrote/cybersand/contributors",
+      "subscribers_url": "https://api.github.com/repos/techrote/cybersand/subscribers",
+      "subscription_url": "https://api.github.com/repos/techrote/cybersand/subscription",
+      "commits_url": "https://api.github.com/repos/techrote/cybersand/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/techrote/cybersand/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/techrote/cybersand/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/techrote/cybersand/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/techrote/cybersand/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/techrote/cybersand/merges",
+      "archive_url": "https://api.github.com/repos/techrote/cybersand/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/techrote/cybersand/downloads",
+      "issues_url": "https://api.github.com/repos/techrote/cybersand/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/techrote/cybersand/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/techrote/cybersand/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/techrote/cybersand/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/techrote/cybersand/labels{/name}",
+      "releases_url": "https://api.github.com/repos/techrote/cybersand/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/techrote/cybersand/deployments"
+    }
+  },
+  "job": {
+    "id": 147992431833,
+    "run_id": 48212633059,
+    "workflow_name": "Fixed application Linux native producer with separate observer custody",
+    "head_branch": "codex/admission-003-completion-003-emission-linux-producer",
+    "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48212633059",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOUHiL-88AAAAidQlM2Q",
+    "head_sha": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147992431833",
+    "html_url": "https://github.com/techrote/cybersand/actions/runs/48212633059/job/147992431833",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-09T02:23:06Z",
+    "started_at": "2026-12-09T02:23:08Z",
+    "completed_at": "2026-12-09T02:29:17Z",
+    "name": "linux build x86_64 (fixed application, separate observer)",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-09T02:23:09Z",
+        "completed_at": "2026-12-09T02:23:09Z"
+      },
+      {
+        "name": "Check out actual observer workflow source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-09T02:23:09Z",
+        "completed_at": "2026-12-09T02:23:43Z"
+      },
+      {
+        "name": "Check out fixed compiled application source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-09T02:23:43Z",
+        "completed_at": "2026-12-09T02:24:16Z"
+      },
+      {
+        "name": "Install pinned workflow audit dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-09T02:24:16Z",
+        "completed_at": "2026-12-09T02:24:20Z"
+      },
+      {
+        "name": "Execute source custody adversaries before any build",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-09T02:24:20Z",
+        "completed_at": "2026-12-09T02:24:23Z"
+      },
+      {
+        "name": "Bind true provider and capture original complete native inputs",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-09T02:24:23Z",
+        "completed_at": "2026-12-09T02:24:27Z"
+      },
+      {
+        "name": "Fetch Linux Rapier runtime only",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-09T02:24:27Z",
+        "completed_at": "2026-12-09T02:24:35Z"
+      },
+      {
+        "name": "Install pinned SCons",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-09T02:24:35Z",
+        "completed_at": "2026-12-09T02:24:38Z"
+      },
+      {
+        "name": "Check out exact godot-cpp source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-09T02:24:38Z",
+        "completed_at": "2026-12-09T02:24:40Z"
+      },
+      {
+        "name": "Select bounded Linux dependency compilation from actual capacity",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-09T02:24:40Z",
+        "completed_at": "2026-12-09T02:24:40Z"
+      },
+      {
+        "name": "Build Linux godot-cpp and CyberSand extension",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-09T02:24:40Z",
+        "completed_at": "2026-12-09T02:29:03Z"
+      },
+      {
+        "name": "Validate and stage exact Linux runtime",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-09T02:29:03Z",
+        "completed_at": "2026-12-09T02:29:04Z"
+      },
+      {
+        "name": "Create and verify the original source-bound native manifest",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-12-09T02:29:04Z",
+        "completed_at": "2026-12-09T02:29:04Z"
+      },
+      {
+        "name": "Seal and verify original complete native/build input custody",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-12-09T02:29:04Z",
+        "completed_at": "2026-12-09T02:29:05Z"
+      },
+      {
+        "name": "Execute the added exhaustive native domain and sanitizer controls",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-12-09T02:29:05Z",
+        "completed_at": "2026-12-09T02:29:09Z"
+      },
+      {
+        "name": "Rejoin both unchanged sources and actual runtime bytes",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-12-09T02:29:09Z",
+        "completed_at": "2026-12-09T02:29:10Z"
+      },
+      {
+        "name": "Publish Linux runtime for isolated regression shards",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-12-09T02:29:10Z",
+        "completed_at": "2026-12-09T02:29:13Z"
+      },
+      {
+        "name": "Retain compiler process timing and original logs",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-12-09T02:29:13Z",
+        "completed_at": "2026-12-09T02:29:14Z"
+      },
+      {
+        "name": "Post Check out fixed compiled application source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 35,
+        "started_at": "2026-12-09T02:29:14Z",
+        "completed_at": "2026-12-09T02:29:14Z"
+      },
+      {
+        "name": "Post Check out actual observer workflow source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 36,
+        "started_at": "2026-12-09T02:29:14Z",
+        "completed_at": "2026-12-09T02:29:14Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 37,
+        "started_at": "2026-12-09T02:29:14Z",
+        "completed_at": "2026-12-09T02:29:14Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147992431833",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "runner_id": 1000205838,
+    "runner_name": "GitHub Actions 1000205838",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  "commit": {
+    "sha": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+    "node_id": "C_kwDOUHiL-9oAKGEyMWU2NDViODQ2NGQwMmJiMmFlZDhkN2Q2MjllZjc4OWVkMzBmN2M",
+    "url": "https://api.github.com/repos/techrote/cybersand/git/commits/a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+    "html_url": "https://github.com/techrote/cybersand/commit/a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+    "author": {
+      "name": "tom",
+      "email": "261801702+techrote@users.noreply.github.com",
+      "date": "2026-12-09T02:22:52Z"
+    },
+    "committer": {
+      "name": "tom",
+      "email": "261801702+techrote@users.noreply.github.com",
+      "date": "2026-12-09T02:22:52Z"
+    },
+    "tree": {
+      "sha": "2ebaa4359b9b9671be25150f9cd89c4adefe3d39",
+      "url": "https://api.github.com/repos/techrote/cybersand/git/trees/2ebaa4359b9b9671be25150f9cd89c4adefe3d39"
+    },
+    "message": "ci: build fixed emission Linux runtime with truthful observer custody\n\nRun the unchanged original Linux capacity probe at the workflow checkout and\nthe pinned compiler, native builders, staging and controls at the immutable\napplication checkout. Preserve all GITHUB identities and both original\n153-input and 163-input provenance readers. Retain explicit source, runtime,\nprovider and before/after custody receipts without an application cohort.\n\n33 adverse controls, pinned actionlint, provider and scheduling checks pass;\nindependent review confirms original compiler bodies and bounded envelopes.\nThis auxiliary build neither publishes runtimes nor qualifies performance.",
+    "parents": [
+      {
+        "sha": "fdeaa353aa019c051f385111dea1f028a7e89961",
+        "url": "https://api.github.com/repos/techrote/cybersand/git/commits/fdeaa353aa019c051f385111dea1f028a7e89961",
+        "html_url": "https://github.com/techrote/cybersand/commit/fdeaa353aa019c051f385111dea1f028a7e89961"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "comparison": {
+    "url": "https://api.github.com/repos/techrote/cybersand/compare/fdeaa353aa019c051f385111dea1f028a7e89961...a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+    "html_url": "https://github.com/techrote/cybersand/compare/fdeaa353aa019c051f385111dea1f028a7e89961...a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+    "permalink_url": "https://github.com/techrote/cybersand/compare/techrote:fdeaa35...techrote:a21e645",
+    "diff_url": "https://github.com/techrote/cybersand/compare/fdeaa353aa019c051f385111dea1f028a7e89961...a21e645b8464d02bb2aed8d7d629ef789ed30f7c.diff",
+    "patch_url": "https://github.com/techrote/cybersand/compare/fdeaa353aa019c051f385111dea1f028a7e89961...a21e645b8464d02bb2aed8d7d629ef789ed30f7c.patch",
+    "base_commit": {
+      "sha": "fdeaa353aa019c051f385111dea1f028a7e89961",
+      "node_id": "C_kwDOUHiL-9oAKGZkZWFhMzUzYWEwMTljMDUxZjM4NTExMWRlYTFmMDI4YTdlODk5NjE",
+      "commit": {
+        "author": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com",
+          "date": "2026-12-09T01:42:59Z"
+        },
+        "committer": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com",
+          "date": "2026-12-09T01:42:59Z"
+        },
+        "message": "test: read actual camera state and signed Godot instance identities\n\nPreserve exact signed64 nonzero ObjectIDs, ownership and binding equality.\nOrdinary installation may set an original view preset without advancing its\ncycle index; every observed cycle still requires the exact next preset.\n\nOnly the new camera reader and nine additive adverse controls change. All53\nprior tests and other readers remain unchanged. All62 controls and replay of\nthe actual336 component,4 Main and18 Step HDR frames passed; the prior failed\nworkflow and unexecuted original125 are retained. Production, fixture, runtime,\nsource authority and original qualification clocks are unchanged.",
+        "tree": {
+          "sha": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5",
+          "url": "https://api.github.com/repos/techrote/cybersand/git/trees/2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5"
+        },
+        "url": "https://api.github.com/repos/techrote/cybersand/git/commits/fdeaa353aa019c051f385111dea1f028a7e89961",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/techrote/cybersand/commits/fdeaa353aa019c051f385111dea1f028a7e89961",
+      "html_url": "https://github.com/techrote/cybersand/commit/fdeaa353aa019c051f385111dea1f028a7e89961",
+      "comments_url": "https://api.github.com/repos/techrote/cybersand/commits/fdeaa353aa019c051f385111dea1f028a7e89961/comments",
+      "author": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3",
+          "url": "https://api.github.com/repos/techrote/cybersand/commits/8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3",
+          "html_url": "https://github.com/techrote/cybersand/commit/8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3"
+        }
+      ]
+    },
+    "merge_base_commit": {
+      "sha": "fdeaa353aa019c051f385111dea1f028a7e89961",
+      "node_id": "C_kwDOUHiL-9oAKGZkZWFhMzUzYWEwMTljMDUxZjM4NTExMWRlYTFmMDI4YTdlODk5NjE",
+      "commit": {
+        "author": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com",
+          "date": "2026-12-09T01:42:59Z"
+        },
+        "committer": {
+          "name": "tom",
+          "email": "261801702+techrote@users.noreply.github.com",
+          "date": "2026-12-09T01:42:59Z"
+        },
+        "message": "test: read actual camera state and signed Godot instance identities\n\nPreserve exact signed64 nonzero ObjectIDs, ownership and binding equality.\nOrdinary installation may set an original view preset without advancing its\ncycle index; every observed cycle still requires the exact next preset.\n\nOnly the new camera reader and nine additive adverse controls change. All53\nprior tests and other readers remain unchanged. All62 controls and replay of\nthe actual336 component,4 Main and18 Step HDR frames passed; the prior failed\nworkflow and unexecuted original125 are retained. Production, fixture, runtime,\nsource authority and original qualification clocks are unchanged.",
+        "tree": {
+          "sha": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5",
+          "url": "https://api.github.com/repos/techrote/cybersand/git/trees/2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5"
+        },
+        "url": "https://api.github.com/repos/techrote/cybersand/git/commits/fdeaa353aa019c051f385111dea1f028a7e89961",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/techrote/cybersand/commits/fdeaa353aa019c051f385111dea1f028a7e89961",
+      "html_url": "https://github.com/techrote/cybersand/commit/fdeaa353aa019c051f385111dea1f028a7e89961",
+      "comments_url": "https://api.github.com/repos/techrote/cybersand/commits/fdeaa353aa019c051f385111dea1f028a7e89961/comments",
+      "author": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3",
+          "url": "https://api.github.com/repos/techrote/cybersand/commits/8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3",
+          "html_url": "https://github.com/techrote/cybersand/commit/8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3"
+        }
+      ]
+    },
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "commits": [
+      {
+        "sha": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+        "node_id": "C_kwDOUHiL-9oAKGEyMWU2NDViODQ2NGQwMmJiMmFlZDhkN2Q2MjllZjc4OWVkMzBmN2M",
+        "commit": {
+          "author": {
+            "name": "tom",
+            "email": "261801702+techrote@users.noreply.github.com",
+            "date": "2026-12-09T02:22:52Z"
+          },
+          "committer": {
+            "name": "tom",
+            "email": "261801702+techrote@users.noreply.github.com",
+            "date": "2026-12-09T02:22:52Z"
+          },
+          "message": "ci: build fixed emission Linux runtime with truthful observer custody\n\nRun the unchanged original Linux capacity probe at the workflow checkout and\nthe pinned compiler, native builders, staging and controls at the immutable\napplication checkout. Preserve all GITHUB identities and both original\n153-input and 163-input provenance readers. Retain explicit source, runtime,\nprovider and before/after custody receipts without an application cohort.\n\n33 adverse controls, pinned actionlint, provider and scheduling checks pass;\nindependent review confirms original compiler bodies and bounded envelopes.\nThis auxiliary build neither publishes runtimes nor qualifies performance.",
+          "tree": {
+            "sha": "2ebaa4359b9b9671be25150f9cd89c4adefe3d39",
+            "url": "https://api.github.com/repos/techrote/cybersand/git/trees/2ebaa4359b9b9671be25150f9cd89c4adefe3d39"
+          },
+          "url": "https://api.github.com/repos/techrote/cybersand/git/commits/a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+          "comment_count": 0,
+          "verification": {
+            "verified": false,
+            "reason": "unsigned",
+            "signature": null,
+            "payload": null,
+            "verified_at": null
+          }
+        },
+        "url": "https://api.github.com/repos/techrote/cybersand/commits/a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+        "html_url": "https://github.com/techrote/cybersand/commit/a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+        "comments_url": "https://api.github.com/repos/techrote/cybersand/commits/a21e645b8464d02bb2aed8d7d629ef789ed30f7c/comments",
+        "author": {
+          "login": "techrote",
+          "id": 261801702,
+          "node_id": "U_kgDOD5rG5g",
+          "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/techrote",
+          "html_url": "https://github.com/techrote",
+          "followers_url": "https://api.github.com/users/techrote/followers",
+          "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+          "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+          "organizations_url": "https://api.github.com/users/techrote/orgs",
+          "repos_url": "https://api.github.com/users/techrote/repos",
+          "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/techrote/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "committer": {
+          "login": "techrote",
+          "id": 261801702,
+          "node_id": "U_kgDOD5rG5g",
+          "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/techrote",
+          "html_url": "https://github.com/techrote",
+          "followers_url": "https://api.github.com/users/techrote/followers",
+          "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+          "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+          "organizations_url": "https://api.github.com/users/techrote/orgs",
+          "repos_url": "https://api.github.com/users/techrote/repos",
+          "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/techrote/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "parents": [
+          {
+            "sha": "fdeaa353aa019c051f385111dea1f028a7e89961",
+            "url": "https://api.github.com/repos/techrote/cybersand/commits/fdeaa353aa019c051f385111dea1f028a7e89961",
+            "html_url": "https://github.com/techrote/cybersand/commit/fdeaa353aa019c051f385111dea1f028a7e89961"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "sha": "4ced4e79c522c730a0c5fe5ad0d17e5a23ec217d",
+        "filename": ".github/workflows/admission-003-emission-linux-producer.yml",
+        "status": "added",
+        "additions": 211,
+        "deletions": 0,
+        "changes": 211,
+        "blob_url": "https://github.com/techrote/cybersand/blob/a21e645b8464d02bb2aed8d7d629ef789ed30f7c/.github%2Fworkflows%2Fadmission-003-emission-linux-producer.yml",
+        "raw_url": "https://github.com/techrote/cybersand/raw/a21e645b8464d02bb2aed8d7d629ef789ed30f7c/.github%2Fworkflows%2Fadmission-003-emission-linux-producer.yml",
+        "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/.github%2Fworkflows%2Fadmission-003-emission-linux-producer.yml?ref=a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+        "patch": "@@ -0,0 +1,211 @@\n+name: Fixed application Linux native producer with separate observer custody\n+\n+on:\n+  push:\n+    branches: [codex/admission-003-completion-003-emission-linux-producer]\n+\n+permissions:\n+  contents: read\n+  actions: read\n+\n+concurrency:\n+  group: admission-003-emission-linux-producer-${{ github.run_id }}\n+  cancel-in-progress: false\n+\n+env:\n+  GIT_LFS_SKIP_SMUDGE: '1'\n+  CYBERSAND_CI_WATCHDOG_SCALE: '1'\n+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496\n+\n+# Only builds the frozen application. No application cohort, publication or performance claim.\n+# Original compiler3600/dependency1200/domain600 allowances remain unchanged.\n+# Separate source/custody observations and original native readers account for the new job envelope.\n+jobs:\n+  linux-build:\n+    name: linux build x86_64 (fixed application, separate observer)\n+    outputs:\n+      runtime_id: ${{ steps.runtime_artifact.outputs.artifact-id }}\n+    runs-on: ubuntu-24.04\n+    timeout-minutes: 300\n+    steps:\n+      - name: Check out actual observer workflow source\n+        timeout-minutes: 5\n+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683\n+        with:\n+          ref: ${{ github.sha }}\n+          fetch-depth: 0\n+          lfs: false\n+          persist-credentials: false\n+          path: observer\n+\n+      - name: Check out fixed compiled application source\n+        timeout-minutes: 5\n+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683\n+        with:\n+          ref: fdeaa353aa019c051f385111dea1f028a7e89961\n+          fetch-depth: 0\n+          lfs: false\n+          persist-credentials: false\n+          path: compiled\n+\n+      - name: Install pinned workflow audit dependencies\n+        timeout-minutes: 5\n+        working-directory: observer\n+        run: |\n+          python3 -m venv \"$RUNNER_TEMP/audit\"\n+          \"$RUNNER_TEMP/audit/bin/python\" -m pip install --require-hashes -r tools/requirements-ci-audit.txt\n+      - name: Execute source custody adversaries before any build\n+        timeout-minutes: 10\n+        working-directory: observer\n+        run: |\n+          python3 -m unittest discover -s tools/admission_003/completion_003/performance -p test_linux_native_producer.py -v\n+          python3 -m unittest discover -s tools/ci -p test_native_build_capacity.py -v\n+          python3 tools/ci/check_ci_provider_policy.py\n+          \"$RUNNER_TEMP/audit/bin/python\" tools/ci/check_ci_scheduling_policy.py\n+\n+      - name: Bind true provider and capture original complete native inputs\n+        timeout-minutes: 11\n+        working-directory: compiled\n+        run: |\n+          python3 tools/ci/run_timed_command.py --policy-key operation_seconds --label observer-source-before --output-dir build/build-timing/observer-source-before -- \"$RUNNER_TEMP/audit/bin/python\" ../observer/tools/admission_003/completion_003/performance/linux_native_producer.py before --observer-root ../observer --compiled-root . --directory build/linux-runtime\n+          python3 tools/ci/run_timed_command.py --policy-key operation_seconds --label native-input-capture --output-dir build/build-timing/native-input-capture -- \"$RUNNER_TEMP/audit/bin/python\" tools/cumulative_runtime_preflight/custody.py capture --output build/linux-runtime/input-before.json\n+\n+      - name: Fetch Linux Rapier runtime only\n+        timeout-minutes: 10\n+        working-directory: compiled\n+        run: |\n+          set -euo pipefail\n+          python3 tools/ci/materialize_lfs.py \\\n+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \\\n+            --expected-source \"fdeaa353aa019c051f385111dea1f028a7e89961\" --output build/build-timing/lfs-acquisition\n+          echo \"e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e  godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so\" | sha256sum --check --strict\n+\n+      - name: Install pinned SCons\n+        timeout-minutes: 5\n+        working-directory: compiled\n+        run: |\n+          python3 -m venv \"$RUNNER_TEMP/scons\"\n+          \"$RUNNER_TEMP/scons/bin/python\" -m pip install --require-hashes -r tools/requirements-build.txt\n+          \"$RUNNER_TEMP/scons/bin/python\" -c 'import SCons; assert SCons.__version__ == \"4.10.1\"'\n+\n+      - name: Check out exact godot-cpp source\n+        timeout-minutes: 25\n+        working-directory: compiled\n+        run: |\n+          mkdir \"$RUNNER_TEMP/godot-cpp\"\n+          git -C \"$RUNNER_TEMP/godot-cpp\" init\n+          git -C \"$RUNNER_TEMP/godot-cpp\" remote add origin https://github.com/godotengine/godot-cpp.git\n+          timeout \"$(python3 tools/ci/execution_policy.py seconds dependency_prepare_seconds)\" git -C \"$RUNNER_TEMP/godot-cpp\" fetch --depth=1 origin \"$GODOT_CPP_COMMIT\"\n+          git -C \"$RUNNER_TEMP/godot-cpp\" checkout --detach FETCH_HEAD\n+          test \"$(git -C \"$RUNNER_TEMP/godot-cpp\" rev-parse HEAD)\" = \"$GODOT_CPP_COMMIT\"\n+\n+      - name: Select bounded Linux dependency compilation from actual capacity\n+        timeout-minutes: 12\n+        id: build_capacity\n+        working-directory: observer\n+        run: |\n+          python3 tools/ci/native_build_capacity.py --target linux --maximum 4 \\\n+            --expected-source \"$GITHUB_SHA\" --output \"$RUNNER_TEMP/observer-capacity.json\"\n+\n+      - name: Build Linux godot-cpp and CyberSand extension\n+        timeout-minutes: 125\n+        env:\n+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp\n+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python\n+          SCONS_JOBS: ${{ steps.build_capacity.outputs.scons_jobs }}\n+          # Same-worker ABBA proof preserves full runtime bytes and build inputs.\n+          CYBERSAND_NATIVE_BUILD_JOBS: \"2\"\n+          CYBERSAND_NATIVE_BUILD_EVIDENCE: build/build-timing/extension-linux/compilation\n+          CYBERSAND_REAL_CXX: /usr/bin/g++-13\n+          LINUX_CXX: /usr/bin/g++-13\n+          CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/libcybersand_native.linux.x86_64.so\n+        working-directory: compiled\n+        run: |\n+          python3 tools/ci/run_timed_command.py --policy-key native_compile_seconds --label godot-cpp-linux --output-dir build/build-timing/godot-cpp-linux -- tools/build_pinned_godot_cpp.sh linux\n+          python3 tools/ci/run_timed_command.py --policy-key native_compile_seconds --label extension-linux --output-dir build/build-timing/extension-linux -- tools/build_native_extension.sh\n+          file \"$CYBERSAND_NATIVE_OUTPUT\" | tee \"$RUNNER_TEMP/linux-file.txt\"\n+          grep -q 'ELF 64-bit.*x86-64' \"$RUNNER_TEMP/linux-file.txt\"\n+\n+      - name: Validate and stage exact Linux runtime\n+        timeout-minutes: 10\n+        env:\n+          CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/libcybersand_native.linux.x86_64.so\n+        working-directory: compiled\n+        run: |\n+          cp \"$CYBERSAND_NATIVE_OUTPUT\" godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so\n+          timeout \"$(python3 tools/ci/execution_policy.py seconds operation_seconds)\" tools/check_linux_runtime_floor.sh\n+          mkdir -p build/linux-runtime\n+          cp \"$CYBERSAND_NATIVE_OUTPUT\" build/linux-runtime/libcybersand_native.linux.x86_64.so\n+          cp godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so build/linux-runtime/\n+          git rev-parse HEAD > build/linux-runtime/source-sha.txt\n+          {\n+            echo \"godot_cpp_commit=$GODOT_CPP_COMMIT\"\n+            echo \"scons=4.10.1\"\n+            gcc-13 --version | head -n 1\n+            g++-13 --version | head -n 1\n+            ld --version | head -n 1\n+          } > build/linux-runtime/toolchain.txt\n+          (\n+            cd build/linux-runtime\n+            sha256sum libcybersand_native.linux.x86_64.so libgodot_rapier.linux.x86_64-unknown-linux-gnu.so > runtime.sha256\n+            sha256sum --check --strict runtime.sha256\n+          )\n+          git diff --exit-code -- .             ':!godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so'             ':!godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so'\n+\n+      - name: Create and verify the original source-bound native manifest\n+        timeout-minutes: 12\n+        working-directory: compiled\n+        run: |\n+          cp \"$RUNNER_TEMP/observer-capacity.json\" build/linux-runtime/observer-capacity.json\n+          python3 - <<'PY'\n+          import hashlib,json,os,subprocess\n+          from pathlib import Path\n+          library=Path(os.environ['RUNNER_TEMP'])/'godot-cpp/bin/libgodot-cpp.linux.template_debug.x86_64.a'\n+          record={'compiler':subprocess.check_output(['/usr/bin/g++-13','--version'],text=True),\n+                  'godot_cpp_commit':os.environ['GODOT_CPP_COMMIT'],'scons':'4.10.1',\n+                  'godot_cpp_library_sha256':hashlib.sha256(library.read_bytes()).hexdigest(),\n+                  'platform':'linux','toolchain_drift':False,'windows_toolchain_archive_sha256':None}\n+          Path('build/linux-runtime/toolchain.json').write_text(json.dumps(record,indent=2)+'\\n')\n+          PY\n+          \n+          python3 tools/ci/run_timed_command.py --policy-key operation_seconds --label native-manifest-create --output-dir build/build-timing/native-manifest-create -- \"$RUNNER_TEMP/audit/bin/python\" tools/rapier_production/native_runtime.py --create --manifest build/linux-runtime/native-candidate.json --library build/linux-runtime/libcybersand_native.linux.x86_64.so --platform linux --toolchain build/linux-runtime/toolchain.json\n+          python3 tools/ci/run_timed_command.py --policy-key operation_seconds --label native-manifest-verify --output-dir build/build-timing/native-manifest-verify -- \"$RUNNER_TEMP/audit/bin/python\" tools/rapier_production/native_runtime.py --manifest build/linux-runtime/native-candidate.json --platform linux\n+\n+      - name: Seal and verify original complete native/build input custody\n+        timeout-minutes: 12\n+        working-directory: compiled\n+        run: |\n+          python3 tools/ci/run_timed_command.py --policy-key operation_seconds --label native-input-seal --output-dir build/build-timing/native-input-seal -- \"$RUNNER_TEMP/audit/bin/python\" tools/cumulative_runtime_preflight/custody.py seal --record build/linux-runtime/input-before.json --manifest build/linux-runtime/native-candidate.json --platform linux --output build/linux-runtime/native-input-custody.json\n+          python3 tools/ci/run_timed_command.py --policy-key operation_seconds --label native-input-verify --output-dir build/build-timing/native-input-verify -- \"$RUNNER_TEMP/audit/bin/python\" tools/cumulative_runtime_preflight/custody.py verify --record build/linux-runtime/native-input-custody.json --manifest build/linux-runtime/native-candidate.json --platform linux\n+\n+      - name: Execute the added exhaustive native domain and sanitizer controls\n+        timeout-minutes: 10\n+        working-directory: compiled\n+        run: make presentation-domain-test presentation-domain-sanitize CXX=g++-13\n+\n+      - name: Rejoin both unchanged sources and actual runtime bytes\n+        timeout-minutes: 6\n+        working-directory: compiled\n+        run: |\n+          python3 tools/ci/run_timed_command.py --policy-key operation_seconds --label observer-source-after --output-dir build/build-timing/observer-source-after -- \"$RUNNER_TEMP/audit/bin/python\" ../observer/tools/admission_003/completion_003/performance/linux_native_producer.py after --observer-root ../observer --compiled-root . --directory build/linux-runtime\n+\n+      - name: Publish Linux runtime for isolated regression shards\n+        timeout-minutes: 5\n+        id: runtime_artifact\n+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n+        with:\n+          # Preserve immutable attempts; consumers use the actual producer artifact ID.\n+          name: linux-runtime-${{ github.run_id }}-${{ github.run_attempt }}\n+          path: compiled/build/linux-runtime/\n+          if-no-files-found: error\n+          retention-days: 90\n+\n+      - name: Retain compiler process timing and original logs\n+        if: always()\n+        timeout-minutes: 5\n+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n+        with:\n+          name: godot-build-timing-linux-${{ github.run_id }}-${{ github.run_attempt }}\n+          path: compiled/build/build-timing/\n+          if-no-files-found: warn\n+          retention-days: 90"
+      },
+      {
+        "sha": "157b55ad8be8667d90f6c2373e2195b3612a4c52",
+        "filename": "tools/admission_003/completion_003/performance/linux_native_producer.py",
+        "status": "added",
+        "additions": 244,
+        "deletions": 0,
+        "changes": 244,
+        "blob_url": "https://github.com/techrote/cybersand/blob/a21e645b8464d02bb2aed8d7d629ef789ed30f7c/tools%2Fadmission_003%2Fcompletion_003%2Fperformance%2Flinux_native_producer.py",
+        "raw_url": "https://github.com/techrote/cybersand/raw/a21e645b8464d02bb2aed8d7d629ef789ed30f7c/tools%2Fadmission_003%2Fcompletion_003%2Fperformance%2Flinux_native_producer.py",
+        "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/tools%2Fadmission_003%2Fcompletion_003%2Fperformance%2Flinux_native_producer.py?ref=a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+        "patch": "@@ -0,0 +1,244 @@\n+#!/usr/bin/env python3\n+\"\"\"One fixed Linux native build: truthful observer and compiled-source identities.\n+\n+The original capacity CLI runs at the actual workflow head. The original\n+builders and both original native provenance CLIs run at the separate, frozen\n+application checkout. This helper never changes GITHUB_* or writes a manifest\n+in an original native schema. It only binds their actual outputs.\n+\"\"\"\n+from __future__ import annotations\n+import argparse\n+import hashlib\n+import importlib.util\n+import json\n+import os\n+from pathlib import Path\n+import re\n+import subprocess\n+import time\n+\n+SOURCE = \"fdeaa353aa019c051f385111dea1f028a7e89961\"\n+TREE = \"2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5\"\n+BRANCH = \"codex/admission-003-completion-003-emission-linux-producer\"\n+WORKFLOW = \".github/workflows/admission-003-emission-linux-producer.yml\"\n+HELPER = \"tools/admission_003/completion_003/performance/linux_native_producer.py\"\n+TEST = \"tools/admission_003/completion_003/performance/test_linux_native_producer.py\"\n+FRONTIER = {WORKFLOW, HELPER, TEST}\n+ORIGINAL_WORKFLOW = \".github/workflows/admission-003-completion-002.yml\"\n+CAPACITY = \"tools/ci/native_build_capacity.py\"\n+NATIVE = \"libcybersand_native.linux.x86_64.so\"\n+RAPIER = \"libgodot_rapier.linux.x86_64-unknown-linux-gnu.so\"\n+RAPIER_SHA = \"e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e\"\n+SCHEMA = \"cybersand.fixed-linux-native-producer.v1\"\n+\n+\n+def require(ok, message):\n+    if not ok:\n+        raise ValueError(message)\n+\n+\n+def digest(data):\n+    return hashlib.sha256(data).hexdigest()\n+\n+\n+class Metadata:\n+    def __init__(self, seconds=180):\n+        self.deadline = time.monotonic() + seconds\n+\n+    def remaining(self):\n+        value = self.deadline - time.monotonic()\n+        require(value > 0, \"Shared metadata allowance expired\")\n+        return value\n+\n+    def git(self, root, *args):\n+        result = subprocess.run(\n+            [\"git\", \"-C\", str(root), *args], check=True, capture_output=True,\n+            timeout=min(30.0, self.remaining()))\n+        self.remaining()\n+        return result.stdout\n+\n+    def read(self, path):\n+        self.remaining()\n+        require(path.is_file() and not path.is_symlink(), \"Missing or linked input: \" + str(path))\n+        data = path.read_bytes()\n+        self.remaining()\n+        return data\n+\n+\n+def validate_source_contract(observer, compiled, environment, changed):\n+    require(re.fullmatch(r\"[a-f0-9]{40}\", observer[\"source\"] or \"\") is not None\n+            and re.fullmatch(r\"[a-f0-9]{40}\", observer[\"tree\"] or \"\") is not None,\n+            \"Malformed actual observer identity\")\n+    require(compiled == {\"source\": SOURCE, \"tree\": TREE}, \"Foreign compiled checkout\")\n+    require(observer[\"source\"] != SOURCE, \"Observer must remain a distinct workflow source\")\n+    require(environment.get(\"GITHUB_SHA\") == observer[\"source\"]\n+            and environment.get(\"GITHUB_REF\") == \"refs/heads/\" + BRANCH\n+            and environment.get(\"GITHUB_EVENT_NAME\") == \"push\"\n+            and environment.get(\"GITHUB_REPOSITORY\") == \"techrote/cybersand\"\n+            and environment.get(\"GITHUB_JOB\") == \"linux-build\",\n+            \"Actual provider context differs from observer\")\n+    require(all(re.fullmatch(r\"[1-9][0-9]*\", environment.get(key, \"\")) is not None\n+                for key in (\"GITHUB_RUN_ID\", \"GITHUB_RUN_ATTEMPT\")), \"Invalid provider run/attempt\")\n+    require(set(changed) == FRONTIER and len(changed) == len(FRONTIER),\n+            \"Observer changes exceed the exact three-path frontier\")\n+\n+\n+def validate_capacity(record, observer, environment, recomputed):\n+    source = record.get(\"source\", {})\n+    require(record.get(\"schema\") == \"cybersand-native-build-capacity-v1\"\n+            and record.get(\"target\") == \"linux\"\n+            and record.get(\"maximum_admitted_jobs\") == 4\n+            and source.get(\"commit\") == observer[\"source\"]\n+            and source.get(\"tree\") == observer[\"tree\"]\n+            and source.get(\"tracked_delta_sha256\") is None\n+            and source.get(\"run_id\") == environment[\"GITHUB_RUN_ID\"]\n+            and source.get(\"run_attempt\") == environment[\"GITHUB_RUN_ATTEMPT\"]\n+            and source.get(\"job\") == \"linux-build\",\n+            \"Capacity observation is not from the true observer\")\n+    require((record.get(\"selected_scons_jobs\"), record.get(\"reason\")) == recomputed,\n+            \"Original capacity predicate does not reproduce its selection\")\n+\n+\n+def validate_native_join(before, custody, manifest, manifest_sha, files):\n+    require(before.get(\"source_commit\") == SOURCE and before.get(\"source_tree\") == TREE,\n+            \"Capture is not the fixed application\")\n+    require(manifest.get(\"source_commit\") == SOURCE and manifest.get(\"source_tree\") == TREE\n+            and manifest.get(\"platform\") == \"linux\"\n+            and manifest.get(\"artifact\") == NATIVE\n+            and manifest.get(\"accepted_runtime_publication\") is False,\n+            \"Native producer manifest is foreign or claims publication\")\n+    extras = {\"platform\", \"native_manifest_sha256\", \"native_sha256\", \"accepted_runtime_publication\"}\n+    require({k: v for k, v in custody.items() if k not in extras} == before,\n+            \"Original complete native/build capture changed\")\n+    require(custody.get(\"platform\") == \"linux\"\n+            and custody.get(\"native_manifest_sha256\") == manifest_sha\n+            and custody.get(\"native_sha256\") == manifest.get(\"sha256\")\n+            and custody.get(\"accepted_runtime_publication\") is False,\n+            \"Original custody/native manifest join failed\")\n+    require(set(files) == {NATIVE, RAPIER}\n+            and files[NATIVE][\"sha256\"] == manifest.get(\"sha256\")\n+            and files[NATIVE][\"bytes\"] == manifest.get(\"size\")\n+            and files[RAPIER][\"sha256\"] == RAPIER_SHA,\n+            \"Generic runtime bytes differ from original custody\")\n+    require(isinstance(before.get(\"inputs\"), dict) and before[\"inputs\"]\n+            and isinstance(manifest.get(\"source_inputs\"), dict) and manifest[\"source_inputs\"],\n+            \"Complete original input inventories are missing\")\n+\n+\n+def source_record(observer_root, compiled_root, budget, environment):\n+    observer = {\n+        \"source\": budget.git(observer_root, \"rev-parse\", \"HEAD\").decode().strip(),\n+        \"tree\": budget.git(observer_root, \"rev-parse\", \"HEAD^{tree}\").decode().strip(),\n+    }\n+    compiled = {\n+        \"source\": budget.git(compiled_root, \"rev-parse\", \"HEAD\").decode().strip(),\n+        \"tree\": budget.git(compiled_root, \"rev-parse\", \"HEAD^{tree}\").decode().strip(),\n+    }\n+    budget.git(observer_root, \"merge-base\", \"--is-ancestor\", SOURCE, observer[\"source\"])\n+    changed = budget.git(observer_root, \"diff\", \"--name-only\", SOURCE, observer[\"source\"]).decode().splitlines()\n+    validate_source_contract(observer, compiled, environment, changed)\n+    budget.git(observer_root, \"diff\", \"--exit-code\", \"HEAD\", \"--\")\n+    require(not budget.git(observer_root, \"ls-files\", \"--others\", \"--exclude-standard\"),\n+            \"Untracked observer file\")\n+    require(not budget.git(compiled_root, \"ls-files\", \"--others\", \"--exclude-standard\"),\n+            \"Untracked compiled checkout file\")\n+    budget.git(compiled_root, \"diff\", \"--exit-code\", \"HEAD\", \"--\", \".\",\n+               \":!godot/addons/cybersand_native/bin/\" + NATIVE,\n+               \":!godot/addons/godot-rapier2d/bin/\" + RAPIER)\n+    tracked = {}\n+    for path in sorted(FRONTIER):\n+        actual = budget.read(observer_root / path)\n+        expected = budget.git(observer_root, \"show\", observer[\"source\"] + \":\" + path)\n+        require(actual == expected, \"Uncommitted observer file: \" + path)\n+        tracked[path] = digest(actual)\n+    source_files = {}\n+    for path in (ORIGINAL_WORKFLOW, CAPACITY, \"tools/ci/execution_telemetry.py\",\n+                 \"tools/ci/execution_policy.py\", \"godot/tests/support/ci_execution_policy.json\"):\n+        original = budget.git(compiled_root, \"show\", SOURCE + \":\" + path)\n+        require(budget.read(compiled_root / path) == original\n+                and budget.read(observer_root / path) == original,\n+                \"Original capacity/recipe source differs between checkouts: \" + path)\n+        source_files[path] = digest(original)\n+    return {\n+        \"schema\": SCHEMA, \"observer\": observer, \"compiled\": compiled,\n+        \"provider\": {k: environment[k] for k in (\n+            \"GITHUB_SHA\", \"GITHUB_REF\", \"GITHUB_EVENT_NAME\", \"GITHUB_REPOSITORY\",\n+            \"GITHUB_RUN_ID\", \"GITHUB_RUN_ATTEMPT\", \"GITHUB_JOB\")},\n+        \"observer_files\": tracked, \"original_source_files\": source_files,\n+        \"github_environment_overridden\": False, \"accepted_runtime_publication\": False,\n+    }\n+\n+\n+def write_new(path, record):\n+    path.parent.mkdir(parents=True, exist_ok=True)\n+    with path.open(\"x\", encoding=\"utf-8\", newline=\"\\n\") as stream:\n+        json.dump(record, stream, indent=2, sort_keys=True, allow_nan=False)\n+        stream.write(\"\\n\")\n+\n+\n+def main():\n+    parser = argparse.ArgumentParser(description=__doc__)\n+    parser.add_argument(\"phase\", choices=(\"before\", \"after\"))\n+    parser.add_argument(\"--observer-root\", type=Path, required=True)\n+    parser.add_argument(\"--compiled-root\", type=Path, required=True)\n+    parser.add_argument(\"--directory\", type=Path, required=True)\n+    args = parser.parse_args()\n+    observer, compiled, directory = (p.resolve() for p in\n+                                     (args.observer_root, args.compiled_root, args.directory))\n+    require(observer != compiled and not observer.is_relative_to(compiled)\n+            and not compiled.is_relative_to(observer), \"Checkouts must be separate siblings\")\n+    budget = Metadata()\n+    observed = source_record(observer, compiled, budget, os.environ)\n+    if args.phase == \"before\":\n+        write_new(directory / \"producer-before.json\", observed)\n+    else:\n+        prior = json.loads(budget.read(directory / \"producer-before.json\"))\n+        require(observed == prior, \"Observer/compiled/provider source changed during build\")\n+        capacity_bytes = budget.read(directory / \"observer-capacity.json\")\n+        capacity = json.loads(capacity_bytes)\n+        spec = importlib.util.spec_from_file_location(\"original_capacity\", observer / CAPACITY)\n+        module = importlib.util.module_from_spec(spec)\n+        import sys\n+        sys.path.insert(0, str(observer / \"tools/ci\"))\n+        spec.loader.exec_module(module)\n+        validate_capacity(capacity, observed[\"observer\"], os.environ,\n+                          module.select_jobs(capacity[\"host\"], 4))\n+        capture = json.loads(budget.read(directory / \"input-before.json\"))\n+        custody = json.loads(budget.read(directory / \"native-input-custody.json\"))\n+        manifest_bytes = budget.read(directory / \"native-candidate.json\")\n+        manifest = json.loads(manifest_bytes)\n+        files = {}\n+        for name in (NATIVE, RAPIER):\n+            data = budget.read(directory / name)\n+            require(data[:4] == b\"\\x7fELF\", \"Actual Linux ELF required: \" + name)\n+            files[name] = {\"bytes\": len(data), \"sha256\": digest(data)}\n+        require(budget.read(directory / \"source-sha.txt\") == (SOURCE + \"\\n\").encode(),\n+                \"Original generic source marker differs\")\n+        lines = budget.read(directory / \"runtime.sha256\").decode().splitlines()\n+        require(len(lines) == 2, \"Original generic manifest must bind exactly two libraries\")\n+        listed = {}\n+        for line in lines:\n+            found = re.fullmatch(r\"([a-f0-9]{64})  ([A-Za-z0-9_.-]+)\", line)\n+            require(found and found[2] not in listed, \"Malformed/duplicate original runtime hash row\")\n+            listed[found[2]] = found[1]\n+        require(listed == {name: row[\"sha256\"] for name, row in files.items()},\n+                \"Original generic runtime hash manifest differs from bytes\")\n+        validate_native_join(capture, custody, manifest, digest(manifest_bytes), files)\n+        budget.remaining()\n+        observed.update(\n+            status=\"passed\", runtime=files,\n+            capacity_observer_sha256=digest(capacity_bytes),\n+            selected_scons_jobs=capacity[\"selected_scons_jobs\"],\n+            complete_native_input_count=len(capture[\"inputs\"]),\n+            compiled_source_input_count=len(manifest[\"source_inputs\"]),\n+            native_manifest_sha256=digest(manifest_bytes),\n+            native_input_custody_sha256=digest(budget.read(directory / \"native-input-custody.json\")),\n+            original_generic_manifest_sha256=digest(budget.read(directory / \"runtime.sha256\")),\n+            scope=\"Original generic Linux producer plus original full input custody; no application or performance qualification.\",\n+        )\n+        write_new(directory / \"producer-identity.json\", observed)\n+    print(json.dumps(observed, sort_keys=True))\n+\n+\n+if __name__ == \"__main__\":\n+    main()"
+      },
+      {
+        "sha": "2c4632d8ace5109301820c11be0b1aea257ba01c",
+        "filename": "tools/admission_003/completion_003/performance/test_linux_native_producer.py",
+        "status": "added",
+        "additions": 237,
+        "deletions": 0,
+        "changes": 237,
+        "blob_url": "https://github.com/techrote/cybersand/blob/a21e645b8464d02bb2aed8d7d629ef789ed30f7c/tools%2Fadmission_003%2Fcompletion_003%2Fperformance%2Ftest_linux_native_producer.py",
+        "raw_url": "https://github.com/techrote/cybersand/raw/a21e645b8464d02bb2aed8d7d629ef789ed30f7c/tools%2Fadmission_003%2Fcompletion_003%2Fperformance%2Ftest_linux_native_producer.py",
+        "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/tools%2Fadmission_003%2Fcompletion_003%2Fperformance%2Ftest_linux_native_producer.py?ref=a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+        "patch": "@@ -0,0 +1,237 @@\n+#!/usr/bin/env python3\n+\"\"\"Adversarial joins for the fixed, separate-source Linux producer.\"\"\"\n+from __future__ import annotations\n+import copy\n+import importlib.util\n+import json\n+from pathlib import Path\n+import subprocess\n+import tempfile\n+import unittest\n+from unittest import mock\n+import linux_native_producer as p\n+\n+\n+class SourceContract(unittest.TestCase):\n+    def setUp(self):\n+        self.observer = {\"source\": \"a\" * 40, \"tree\": \"b\" * 40}\n+        self.compiled = {\"source\": p.SOURCE, \"tree\": p.TREE}\n+        self.env = {\"GITHUB_SHA\": \"a\" * 40, \"GITHUB_REF\": \"refs/heads/\" + p.BRANCH,\n+                    \"GITHUB_EVENT_NAME\": \"push\", \"GITHUB_REPOSITORY\": \"techrote/cybersand\",\n+                    \"GITHUB_JOB\": \"linux-build\", \"GITHUB_RUN_ID\": \"123\", \"GITHUB_RUN_ATTEMPT\": \"1\"}\n+\n+    def check(self, changed=None):\n+        p.validate_source_contract(self.observer, self.compiled, self.env,\n+                                   list(p.FRONTIER) if changed is None else changed)\n+\n+    def test_real_separate_source_contract(self):\n+        self.check()\n+\n+    def test_foreign_compiled_source(self):\n+        self.compiled[\"source\"] = \"c\" * 40\n+        with self.assertRaises(ValueError): self.check()\n+\n+    def test_foreign_compiled_tree(self):\n+        self.compiled[\"tree\"] = \"c\" * 40\n+        with self.assertRaises(ValueError): self.check()\n+\n+    def test_source_identity_substitution(self):\n+        self.observer[\"source\"] = p.SOURCE\n+        self.env[\"GITHUB_SHA\"] = p.SOURCE\n+        with self.assertRaises(ValueError): self.check()\n+\n+    def test_wrong_actual_provider_sha(self):\n+        self.env[\"GITHUB_SHA\"] = p.SOURCE\n+        with self.assertRaises(ValueError): self.check()\n+\n+    def test_wrong_branch(self):\n+        self.env[\"GITHUB_REF\"] = \"refs/heads/main\"\n+        with self.assertRaises(ValueError): self.check()\n+\n+    def test_wrong_provider_event(self):\n+        self.env[\"GITHUB_EVENT_NAME\"] = \"workflow_dispatch\"\n+        with self.assertRaises(ValueError): self.check()\n+\n+    def test_wrong_repository(self):\n+        self.env[\"GITHUB_REPOSITORY\"] = \"foreign/cybersand\"\n+        with self.assertRaises(ValueError): self.check()\n+\n+    def test_wrong_job(self):\n+        self.env[\"GITHUB_JOB\"] = \"other\"\n+        with self.assertRaises(ValueError): self.check()\n+\n+    def test_nonpositive_run_attempt(self):\n+        self.env[\"GITHUB_RUN_ATTEMPT\"] = \"0\"\n+        with self.assertRaises(ValueError): self.check()\n+\n+    def test_malformed_run(self):\n+        self.env[\"GITHUB_RUN_ID\"] = \"latest\"\n+        with self.assertRaises(ValueError): self.check()\n+\n+    def test_production_frontier_mutation(self):\n+        with self.assertRaises(ValueError): self.check(list(p.FRONTIER) + [\"native/src/world.cpp\"])\n+\n+    def test_missing_observer_file(self):\n+        with self.assertRaises(ValueError): self.check(list(p.FRONTIER)[:-1])\n+\n+    def test_duplicate_frontier(self):\n+        with self.assertRaises(ValueError): self.check(list(p.FRONTIER) + [p.HELPER])\n+\n+\n+class CapacityContract(unittest.TestCase):\n+    def setUp(self):\n+        SourceContract.setUp(self)\n+        self.record = {\"schema\": \"cybersand-native-build-capacity-v1\", \"target\": \"linux\",\n+                       \"maximum_admitted_jobs\": 4, \"selected_scons_jobs\": 2, \"reason\": \"test\",\n+                       \"source\": {\"commit\": self.observer[\"source\"], \"tree\": self.observer[\"tree\"],\n+                                  \"tracked_delta_sha256\": None, \"run_id\": \"123\",\n+                                  \"run_attempt\": \"1\", \"job\": \"linux-build\"}}\n+\n+    def check_capacity(self):\n+        p.validate_capacity(self.record, self.observer, self.env, (2, \"test\"))\n+\n+    def test_true_observer_capacity(self):\n+        self.check_capacity()\n+\n+    def test_compiled_source_cannot_label_observer_capacity(self):\n+        self.record[\"source\"][\"commit\"] = p.SOURCE\n+        with self.assertRaises(ValueError): self.check_capacity()\n+\n+    def test_capacity_foreign_attempt(self):\n+        self.record[\"source\"][\"run_attempt\"] = \"2\"\n+        with self.assertRaises(ValueError): self.check_capacity()\n+\n+    def test_capacity_changed_source(self):\n+        self.record[\"source\"][\"tracked_delta_sha256\"] = \"c\" * 64\n+        with self.assertRaises(ValueError): self.check_capacity()\n+\n+    def test_capacity_predicate_disagrees(self):\n+        self.record[\"selected_scons_jobs\"] = 4\n+        with self.assertRaises(ValueError): self.check_capacity()\n+\n+\n+class NativeContract(unittest.TestCase):\n+    def setUp(self):\n+        self.before = {\"schema\": \"cybersand.cumulative-native-input-custody.v1\",\n+                       \"source_commit\": p.SOURCE, \"source_tree\": p.TREE,\n+                       \"scopes\": [\"native\"], \"inputs\": {\"native/source.cpp\": {\"sha256\": \"b\"*64}}}\n+        self.manifest = {\"source_commit\": p.SOURCE, \"source_tree\": p.TREE, \"platform\": \"linux\",\n+                         \"artifact\": p.NATIVE, \"sha256\": \"a\"*64, \"size\": 4096,\n+                         \"source_inputs\": {\"native/source.cpp\": \"b\"*64},\n+                         \"accepted_runtime_publication\": False}\n+        self.custody = dict(copy.deepcopy(self.before), platform=\"linux\",\n+                            native_manifest_sha256=\"c\"*64, native_sha256=\"a\"*64,\n+                            accepted_runtime_publication=False)\n+        self.files = {p.NATIVE: {\"bytes\": 4096, \"sha256\": \"a\"*64},\n+                      p.RAPIER: {\"bytes\": 4096, \"sha256\": p.RAPIER_SHA}}\n+\n+    def check(self):\n+        p.validate_native_join(self.before, self.custody, self.manifest, \"c\"*64, self.files)\n+\n+    def test_original_native_full_generic_joins(self):\n+        self.check()\n+\n+    def test_changed_complete_inputs(self):\n+        self.custody[\"inputs\"][\"native/source.cpp\"][\"sha256\"] = \"d\"*64\n+        with self.assertRaises(ValueError): self.check()\n+\n+    def test_foreign_native_source(self):\n+        self.manifest[\"source_commit\"] = \"d\"*40\n+        with self.assertRaises(ValueError): self.check()\n+\n+    def test_false_publication_credit(self):\n+        self.manifest[\"accepted_runtime_publication\"] = True\n+        with self.assertRaises(ValueError): self.check()\n+\n+    def test_wrong_manifest_digest(self):\n+        self.custody[\"native_manifest_sha256\"] = \"d\"*64\n+        with self.assertRaises(ValueError): self.check()\n+\n+    def test_wrong_native_bytes(self):\n+        self.files[p.NATIVE][\"sha256\"] = \"d\"*64\n+        with self.assertRaises(ValueError): self.check()\n+\n+    def test_wrong_native_size(self):\n+        self.files[p.NATIVE][\"bytes\"] = 4095\n+        with self.assertRaises(ValueError): self.check()\n+\n+    def test_wrong_backend_bytes(self):\n+        self.files[p.RAPIER][\"sha256\"] = \"d\"*64\n+        with self.assertRaises(ValueError): self.check()\n+\n+    def test_extra_runtime_file(self):\n+        self.files[\"foreign.so\"] = {\"bytes\": 4, \"sha256\": \"d\"*64}\n+        with self.assertRaises(ValueError): self.check()\n+\n+    def test_empty_complete_capture(self):\n+        self.before[\"inputs\"] = {}\n+        self.custody[\"inputs\"] = {}\n+        with self.assertRaises(ValueError): self.check()\n+\n+\n+class MetadataContract(unittest.TestCase):\n+    def test_expired_budget_refuses_before_git(self):\n+        with mock.patch.object(p.time, \"monotonic\", side_effect=[1, 182]):\n+            b = p.Metadata()\n+            with mock.patch.object(p.subprocess, \"run\") as run:\n+                with self.assertRaises(ValueError): b.git(Path(\".\"), \"status\")\n+                run.assert_not_called()\n+\n+    def test_late_zero_exit_still_refuses(self):\n+        with mock.patch.object(p.time, \"monotonic\", side_effect=[1, 2, 182]):\n+            b = p.Metadata()\n+            with mock.patch.object(p.subprocess, \"run\", return_value=subprocess.CompletedProcess([], 0, b\"ok\")):\n+                with self.assertRaises(ValueError): b.git(Path(\".\"), \"status\")\n+\n+    def test_two_git_calls_share_remaining_budget(self):\n+        with mock.patch.object(p.time, \"monotonic\", side_effect=[1, 2, 160, 170, 180]):\n+            b = p.Metadata()\n+            with mock.patch.object(p.subprocess, \"run\", return_value=subprocess.CompletedProcess([], 0, b\"ok\")) as run:\n+                b.git(Path(\".\"), \"status\")\n+                b.git(Path(\".\"), \"status\")\n+                self.assertEqual([c.kwargs[\"timeout\"] for c in run.call_args_list], [30.0, 11])\n+\n+\n+class RealGitBoundary(unittest.TestCase):\n+    def test_actual_two_checkout_source_record_and_untracked_refusal(self):\n+        with tempfile.TemporaryDirectory() as tmp:\n+            root = Path(tmp)\n+            compiled, observer = root/\"compiled\", root/\"observer\"\n+            compiled.mkdir()\n+            def git(at, *args):\n+                return subprocess.check_output([\"git\", \"-C\", str(at), *args], stderr=subprocess.DEVNULL).decode().strip()\n+            git(compiled, \"init\")\n+            git(compiled, \"config\", \"user.email\", \"qualification@example.invalid\")\n+            git(compiled, \"config\", \"user.name\", \"qualification\")\n+            for path in (p.ORIGINAL_WORKFLOW, p.CAPACITY, \"tools/ci/execution_telemetry.py\",\n+                         \"tools/ci/execution_policy.py\", \"godot/tests/support/ci_execution_policy.json\"):\n+                dest = compiled/path\n+                dest.parent.mkdir(parents=True, exist_ok=True)\n+                dest.write_text(\"source fixture\\n\")\n+            git(compiled, \"add\", \".\")\n+            git(compiled, \"commit\", \"-m\", \"immutable compiled fixture\")\n+            source, tree = git(compiled, \"rev-parse\", \"HEAD\"), git(compiled, \"rev-parse\", \"HEAD^{tree}\")\n+            subprocess.check_call([\"git\", \"clone\", \"--quiet\", str(compiled), str(observer)])\n+            git(observer, \"config\", \"user.email\", \"qualification@example.invalid\")\n+            git(observer, \"config\", \"user.name\", \"qualification\")\n+            for path in sorted(p.FRONTIER):\n+                dest = observer/path\n+                dest.parent.mkdir(parents=True, exist_ok=True)\n+                dest.write_text(\"observer fixture\\n\")\n+            git(observer, \"add\", \".\")\n+            git(observer, \"commit\", \"-m\", \"only observer frontier\")\n+            env = {\"GITHUB_SHA\": git(observer, \"rev-parse\", \"HEAD\"),\n+                   \"GITHUB_REF\": \"refs/heads/\"+p.BRANCH, \"GITHUB_EVENT_NAME\": \"push\",\n+                   \"GITHUB_REPOSITORY\": \"techrote/cybersand\", \"GITHUB_RUN_ID\": \"123\",\n+                   \"GITHUB_RUN_ATTEMPT\": \"1\", \"GITHUB_JOB\": \"linux-build\"}\n+            with mock.patch.object(p, \"SOURCE\", source), mock.patch.object(p, \"TREE\", tree):\n+                record = p.source_record(observer, compiled, p.Metadata(), env)\n+                self.assertEqual(record[\"compiled\"], {\"source\": source, \"tree\": tree})\n+                self.assertNotEqual(record[\"observer\"][\"source\"], source)\n+                (compiled/\"foreign.py\").write_text(\"raise RuntimeError\\n\")\n+                with self.assertRaises(ValueError):\n+                    p.source_record(observer, compiled, p.Metadata(), env)\n+\n+\n+if __name__ == \"__main__\":\n+    unittest.main()"
+      }
+    ]
+  },
+  "artifact": {
+    "id": 16242760258,
+    "node_id": "MDg6QXJ0aWZhY3QxNjI0Mjc2MDI1OA==",
+    "name": "linux-runtime-48212633059-1",
+    "size_in_bytes": 22920461,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16242760258",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16242760258/zip",
+    "expired": false,
+    "digest": "sha256:d81e83ec2ad02176525d53250bf882104e27ee1d224620373d0f9d53d96aca6c",
+    "created_at": "2026-12-09T02:29:13Z",
+    "updated_at": "2026-12-09T02:29:13Z",
+    "expires_at": "2027-03-09T02:23:05Z",
+    "workflow_run": {
+      "id": 48212633059,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "codex/admission-003-completion-003-emission-linux-producer",
+      "head_sha": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c"
+    }
+  },
+  "spec": {
+    "run_id": 48212633059,
+    "attempt": 1,
+    "job_id": 147992431833
+  }
+}

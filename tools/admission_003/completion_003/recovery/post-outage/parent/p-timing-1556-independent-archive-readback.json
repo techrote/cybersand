@@ -1,0 +1,25 @@
+{
+  "schema": "cybersand.completion003.parent-timing-raw-custody.v1",
+  "observed_utc": "2026-12-09T02:52:34.876321+00:00",
+  "archive": {
+    "blob_sha": "8051fcb8cfca41bb66d494bd5a963e9a330175f9",
+    "bytes": 3558077,
+    "sha256": "30563497782b82f4a6f305aba84fa8d52d427717510a4f9394010655f55f7c00"
+  },
+  "verification": {
+    "outer_and_binary_git_hash_previously_checked": true,
+    "all13_zip_crc_previously_checked": true,
+    "all12_internal_manifest_payload_hashes_pass": true,
+    "five_original_nested_zip_crc_previously_pass": true,
+    "original_partial_rows": 1499,
+    "recovered_rows": 1556,
+    "phases": {
+      "preflight": 87,
+      "case": 1376,
+      "native-command": 4,
+      "hosted-job": 89
+    },
+    "all_recovered_rows_exact_principal_source": "4ef3b80abec9ffb29186467ba11258abb538ef3b"
+  },
+  "source_scope": "Parent independently read the shared actual archive bytes and checked row identities and exact manifest. This adds no application execution and does not repeat or replace original-reader qualification."
+}

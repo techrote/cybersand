@@ -1,0 +1,88 @@
+{
+  "schema": "cybersand.timing-custody-fix-publication.v1",
+  "source": "4c49d36ca119a7156f9da12fd72a73a26a7cccf1",
+  "tree": "83869ee2a1b6fb9622b3842797b7358eb71da8c1",
+  "parent": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "branch": "codex/admission-003-completion-003-timing-custody",
+  "source_files": [
+    {
+      "path": "tools/ci/download_timing_artifacts.py",
+      "bytes": 7864,
+      "sha256": "97c25a38a849756c8c1aa00210347e5e64f00c909affcc50aadd0b87802b29d0",
+      "blob_sha": "40b65168a9f20fddef9d7f305cceeb080abc4c10"
+    },
+    {
+      "path": "tools/ci/test_download_timing_artifacts.py",
+      "bytes": 11360,
+      "sha256": "41713f3a25c2ba4ce7ea252b83db68ebfc8e33bcd64570b9fb59f9e70c0de435",
+      "blob_sha": "a9d1478f4b67322c24c230f91ce89ccf150b1f0e"
+    },
+    {
+      "path": ".github/workflows/gdextension.yml",
+      "blob_sha": "b1427af6da2cf0dadaeca1142497f7550429a227",
+      "bytes": 50652,
+      "sha256": "a09b5b5c3bfef4da4836891051faa167187f792951f6e5303c9e2628f06ad075"
+    }
+  ],
+  "source_manifest": {
+    "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-transport-final-source-manifest.json",
+    "blob_sha": "2af1fa14cfab13299c2d04cdbdca5d122a678966",
+    "bytes": 2395,
+    "sha256": "405e18c33e334666470e4b828f48c2880c12db0137de24dd4b8f7edeaadc0f5c"
+  },
+  "local_tree_proof": {
+    "base": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "tree": "83869ee2a1b6fb9622b3842797b7358eb71da8c1",
+    "diff": "M\t.github/workflows/gdextension.yml\nA\ttools/ci/download_timing_artifacts.py\nA\ttools/ci/test_download_timing_artifacts.py"
+  },
+  "exact_public_diff": [
+    {
+      "path": ".github/workflows/gdextension.yml",
+      "mode": "100644",
+      "blob_sha": "b1427af6da2cf0dadaeca1142497f7550429a227",
+      "status": "modified"
+    },
+    {
+      "path": "tools/ci/download_timing_artifacts.py",
+      "mode": "100644",
+      "blob_sha": "40b65168a9f20fddef9d7f305cceeb080abc4c10",
+      "status": "added"
+    },
+    {
+      "path": "tools/ci/test_download_timing_artifacts.py",
+      "mode": "100644",
+      "blob_sha": "a9d1478f4b67322c24c230f91ce89ccf150b1f0e",
+      "status": "added"
+    }
+  ],
+  "fresh_absence": "NOT_FOUND",
+  "ref_after": {
+    "ref": "refs/heads/codex/admission-003-completion-003-timing-custody",
+    "node_id": "REF_kwDOUHiL-9oAPHJlZnMvaGVhZHMvY29kZXgvYWRtaXNzaW9uLTAwMy1jb21wbGV0aW9uLTAwMy10aW1pbmctY3VzdG9keQ",
+    "url": "https://api.github.com/repos/techrote/cybersand/git/refs/heads/codex/admission-003-completion-003-timing-custody",
+    "object": {
+      "sha": "4c49d36ca119a7156f9da12fd72a73a26a7cccf1",
+      "type": "commit",
+      "url": "https://api.github.com/repos/techrote/cybersand/git/commits/4c49d36ca119a7156f9da12fd72a73a26a7cccf1"
+    }
+  },
+  "independent_reviews": [
+    "3c58196830e287b4961d09699d9bebed56a1c534",
+    "3ba41de6902db3e6a9fba35cd1db1dab7f739291"
+  ],
+  "retention_rehearsal": {
+    "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-fix-receipt-retention.json",
+    "blob_sha": "a1687fa9f495459b1ea21779b8254e067d60fc2c",
+    "bytes": 1117,
+    "sha256": "1a843341c0ba54d23004043e2dfc945361e010a7f1cc139f6c03a417a3cd8d24"
+  },
+  "source_export": "All three complete changed files are retained alongside this receipt; they reproduce this tree from exactP without an ephemeral workspace.",
+  "scope": {
+    "principal_changed": false,
+    "original_application_or_scientific_predicates_changed": false,
+    "original_payload_paths_changed": false,
+    "applications_rerun": false,
+    "original_incomplete_advisory_output_retained": true,
+    "current_backfill_observations": 1556
+  }
+}

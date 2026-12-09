@@ -1,0 +1,89 @@
+{
+  "schema": "cybersand.P-timing-backfill-13-member-manifest.v1",
+  "archive": {
+    "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-backfill/CyberSand-P-Timing-Backfill-1556-Observations.zip",
+    "blob_sha": "8051fcb8cfca41bb66d494bd5a963e9a330175f9",
+    "bytes": 3558077,
+    "sha256": "30563497782b82f4a6f305aba84fa8d52d427717510a4f9394010655f55f7c00"
+  },
+  "members": [
+    {
+      "path": "MANIFEST.json",
+      "mode": "100644",
+      "bytes": 2197,
+      "sha256": "29711af685b307bcfb35eac1816d91aaa906c95ace7dfef628ef4405e26e07f9"
+    },
+    {
+      "path": "README.txt",
+      "mode": "100644",
+      "bytes": 906,
+      "sha256": "73b85e7641c519ca81ddaeec286c4744b1b71a6fc20a53a879ea3f6e9a2c418a"
+    },
+    {
+      "path": "acquisition.json",
+      "mode": "100644",
+      "bytes": 70368,
+      "sha256": "004e991caa563dde40139d51a911419e67aa6bd5a61d01c5a85840f7979c43e7"
+    },
+    {
+      "path": "original-artifacts/16230419812.zip",
+      "mode": "100644",
+      "bytes": 1078241,
+      "sha256": "a9a4e27de7a167ee5836d29836cd68a34950d7cae39e093fc0edd6cb6c740dbb"
+    },
+    {
+      "path": "original-artifacts/16230434255.zip",
+      "mode": "100644",
+      "bytes": 413782,
+      "sha256": "6fcb11997c1840589cd71251bdd0f287d21e3d94092bfde6a377cd435b9a3d8f"
+    },
+    {
+      "path": "original-artifacts/16230631436.zip",
+      "mode": "100644",
+      "bytes": 22751,
+      "sha256": "dc6957fc5269356c81e8b3b954337ec6085496c37e7c3415277bb89fc5375d06"
+    },
+    {
+      "path": "original-artifacts/16230739821.zip",
+      "mode": "100644",
+      "bytes": 147424,
+      "sha256": "9c0a30cdfe7363a99ff670089951bec0e9c399cfe849cc07eff4722fb1843361"
+    },
+    {
+      "path": "original-artifacts/16239525195.zip",
+      "mode": "100644",
+      "bytes": 946384,
+      "sha256": "6e0dfce015974adecd24927ee30107451b72cba6d8f84ac9d863e36645e8b32f"
+    },
+    {
+      "path": "p-timing-artifact-backfill.json",
+      "mode": "100644",
+      "bytes": 122183,
+      "sha256": "e943a0c39d1654db443f4fd5a344c5eaa2c6bc0fe311af6ff54aa89459b9d93e"
+    },
+    {
+      "path": "provider.json",
+      "mode": "100644",
+      "bytes": 662704,
+      "sha256": "1b4f9b950f8544b92be9c0f56f189966de05001551c933d8171f432171d7fa80"
+    },
+    {
+      "path": "recovered-advisory/current.jsonl",
+      "mode": "100644",
+      "bytes": 12053414,
+      "sha256": "6c9e31d1dfc7340148eaab2efb341b53d129ea8decb2ca85171bb69c42df98d6"
+    },
+    {
+      "path": "recovered-advisory/summary.json",
+      "mode": "100644",
+      "bytes": 1903312,
+      "sha256": "dbc23e8003e20ebd4af1404c56026ea2d82ea9ce6e4625be0986c976090e5b62"
+    },
+    {
+      "path": "recovered-advisory/summary.md",
+      "mode": "100644",
+      "bytes": 574,
+      "sha256": "cc969649b484143b9dea3a145b0265d90a1b92d3b7794710f00e2cb0ce9367cc"
+    }
+  ]
+}

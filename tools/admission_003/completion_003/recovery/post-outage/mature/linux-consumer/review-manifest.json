@@ -1,0 +1,147 @@
+{
+  "schema": "cybersand.emission-mature-linux-consumer.review-manifest.v1",
+  "intended_parent": "dabb036364f1e9fd6d7a79b58a585acac304a2a8",
+  "parent_tree": "588ff59baa39b2ba58f1840e2421f61db848a4a0",
+  "prepared_tree": "c401a69848fc10ab4f4d0a1023a2f70871a26a27",
+  "branch": "codex/admission-003-completion-003-emission-mature",
+  "application": {
+    "source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+    "tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5",
+    "correctness_run": 48207194891,
+    "attempt": 1,
+    "all_six_success": true
+  },
+  "files": [
+    {
+      "path": "tools/admission_003/completion_003/performance/emission_mature_comparison.py",
+      "blob_sha": "e11ff2932cd426c56c7dd30c78a75664a8969e34",
+      "bytes": 70508,
+      "sha256": "2ebd7430988c2b2b3fa5f55daa06f9255c0ee51aaba216d069b71e0b9c283078"
+    },
+    {
+      "path": "tools/admission_003/completion_003/performance/test_emission_mature_comparison.py",
+      "blob_sha": "f445d37c314d4cc679e7523253bc210457ef58b1",
+      "bytes": 47466,
+      "sha256": "d30ce9f006ddb65bd71f16e7924884ba8b4e2a6c9987fb5035d07ad732ea7288"
+    },
+    {
+      "path": ".github/workflows/admission-003-emission-mature-comparison.yml",
+      "blob_sha": "872710527b8b2a6f194fc63ccdcaf50eac62a7e7",
+      "bytes": 12714,
+      "sha256": "65af6489941aa7dc0ab27181281f874506f0fa2e8508f249be883f2fe8f8da6f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/performance/emission_mature_intent.json",
+      "blob_sha": "6ef5cb43ca6fed931ebcaf214554ee44a7fb2717",
+      "bytes": 930,
+      "sha256": "4a301f7f6f315e58984fd42f71a05efc8a64127d3cbe6f33c0d1421aed1f1b25"
+    }
+  ],
+  "baseline_helper": {
+    "blob_sha": "12f2b2f543807cc0734c8a02a334b805964bdb72",
+    "bytes": 57895,
+    "sha256": "973a5c1b17712040def635234b516ff6ac6127b948bce8e6c1df44ecf310888b"
+  },
+  "producer": {
+    "observer_source": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+    "observer_tree": "2ebaa4359b9b9671be25150f9cd89c4adefe3d39",
+    "compiled_source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+    "run_id": 48212633059,
+    "attempt": 1,
+    "job_id": 147992431833,
+    "artifact_id": 16242760258,
+    "artifact_bytes": 22920461,
+    "artifact_sha256": "d81e83ec2ad02176525d53250bf882104e27ee1d224620373d0f9d53d96aca6c",
+    "actual_native_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c"
+  },
+  "evidence": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/independent73.json",
+      "blob_sha": "1dd1eb84e77895db8d29ce937765b1937287f04d",
+      "bytes": 1704,
+      "sha256": "02aa1d6fcdcbfb3cb4baeaba415b6e6002f2857f29a7c7cd34f70a815d96df50"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/independent73.log",
+      "blob_sha": "2d4f07aba780946bc47ef238f5c30a1f970deebb",
+      "bytes": 12035,
+      "sha256": "3f12838325a93c460f730f64487cddef93e1f4624acbea29d85f2c7c8eaabedd"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/actual-custody-readback.json",
+      "blob_sha": "ac11f5eeba44c6ae9b84ffcd04c90fa7d898e645",
+      "bytes": 1137,
+      "sha256": "88758dfa8b8eb0a8352dd8ce6fa34480329270800cd73d6e1961556e7af2edf2"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/actual-original-custody/original-complete-inputs/receipt.json",
+      "blob_sha": "2066a31c505261e68bbd81189c7ddaf359ba92c0",
+      "bytes": 2477,
+      "sha256": "8053893e53859e94530f89deec4c6be632dffc27b32a647682c2dce514216b79"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/actual-original-custody/original-complete-inputs/command.log",
+      "blob_sha": "79b3b760ba3bbda1ed5742420ef0c5162d7562af",
+      "bytes": 338,
+      "sha256": "87533a493e8b6d446f4255f83f66a3ea347ec731d43ccbd99fb3e3522bbef38a"
+    }
+  ],
+  "actual_checks": {
+    "unit_tests": 73,
+    "previous_48_test_asts_identical": true,
+    "unchanged_application_function_asts": [
+      "run",
+      "child",
+      "summarize_arm",
+      "emission_trace",
+      "comparable",
+      "replay_correctness",
+      "original_arguments",
+      "inject_environment"
+    ],
+    "changed_existing_functions": [
+      "validate_artifact",
+      "acquire",
+      "prepare"
+    ],
+    "actual_api_commit_parent_frontier_and_archive_pins_passed": true,
+    "actual_original_native_and_complete_custody_replay": {
+      "compiled_inputs": 153,
+      "complete_inputs": 163,
+      "natural_seconds": 1.0311590140045155,
+      "clock_seconds": 300,
+      "source": "fdeaa353aa019c051f385111dea1f028a7e89961"
+    }
+  },
+  "bounds": {
+    "linux_preparation_minutes": 44,
+    "previous_preparation_minutes": 24,
+    "added_metadata_funding_seconds": 1200,
+    "added_scope": "One unchanged custody CLI internally invokes original native_runtime.verify:300 command+two300 source-identity windows+10cleanup;180 extra source proof+110 IO/readback reserve.",
+    "linux_execution_minutes": 150,
+    "linux_declared_step_minutes": 241,
+    "linux_job_minutes": 250,
+    "windows_execution_minutes_unchanged": 292,
+    "original_app_and_import_watchdogs_seconds": 1200
+  },
+  "intent": {
+    "platforms": [
+      "linux"
+    ],
+    "original_arms": [
+      "default",
+      "on"
+    ],
+    "windows_job_skipped": true,
+    "cache_gain_ratio_or_promotion": false,
+    "production_default": "off",
+    "regional_cache": "off"
+  },
+  "limits": [
+    "Current dabb Windows four-arm run remains untouched and has no observed completed arm result yet.",
+    "Linux cases prove only native-OpenGL conservative fallback compatibility, never cache effectiveness or performance gain.",
+    "All same-fdeaa eight-child raw correctness readers still replay before any original case.",
+    "No application run, source promotion, Ready/admission or runtime publication is claimed by this preparation."
+  ],
+  "status": "Prepared for independent source/custody/budget review; no new ref or application dispatch."
+}

@@ -1,0 +1,86 @@
+{
+  "status": "passed",
+  "returncode": 0,
+  "seconds": 3.5436565799973323,
+  "original_control_count": 55,
+  "source_files": [
+    {
+      "path": "pack_post_outage.py",
+      "git_blob": "af319df0bc59b4947bac9ba2ecfd8dcbd31149a7",
+      "bytes": 69613,
+      "sha256": "504a7eb14b222f026bdb0aa35aba798b30ff818541310f11cfa89bcd2401c550"
+    },
+    {
+      "path": "test_pack_post_outage.py",
+      "git_blob": "e43d670ab621d0cc739069cfe57b45681d382243",
+      "bytes": 38862,
+      "sha256": "fa693ffa1186f4c28f5392178a72b59dd7e28a1b4c41e9e49c5a61eff964c8cc"
+    }
+  ],
+  "pins_sha256": "39a7674f185d6024539c15f0aeca50896871142de8f730f14ffb27523156ecc3",
+  "heads": {
+    "selection": {
+      "commit": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc"
+    },
+    "fresh_dispatch": {
+      "commit": "6a569410a86e46730b327c9b19a5f890bf8f8adf",
+      "tree": "d2a55752244d6cbac4a69aea08090fe7458e9cec"
+    },
+    "evidence": {
+      "commit": "12a6b20b31d1b9673b42d1329db176bf2558db10",
+      "tree": "3bcd98b050d3fe3f93ea241cb4a1590f17fed1f2"
+    },
+    "published_candidate": {
+      "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "tree": "f22108570a1da921814793ddae503590a213b89d"
+    },
+    "publication_observer": {
+      "commit": "6c98c99c342cc306cff150f4be4c551c1aeddd2a",
+      "tree": "26d476ded1ea3784a00e74ac841c492aadef64d6"
+    },
+    "publication_activator": {
+      "commit": "7ef038d00a0319e35d7872c1ecc6c7e6db4a16f0",
+      "tree": "30721d05ade960df73bcab87a89f3f57aae19d80"
+    },
+    "owner_delivery": {
+      "commit": "9cbba9fead58f4016caaaea409eaa0036e8e714d",
+      "tree": "ec1d90c3b675dcf879c223f9b329027ee78556d9"
+    },
+    "emission_experiment": {
+      "commit": "fdeaa353aa019c051f385111dea1f028a7e89961",
+      "tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5"
+    },
+    "emission_mature_observer": {
+      "commit": "f612c037d59aba8bb307487cab8fa9bbbeaa3e33",
+      "tree": "c401a69848fc10ab4f4d0a1023a2f70871a26a27"
+    },
+    "emission_linux_producer": {
+      "commit": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+      "tree": "2ebaa4359b9b9671be25150f9cd89c4adefe3d39"
+    },
+    "timing_custody": {
+      "commit": "4c49d36ca119a7156f9da12fd72a73a26a7cccf1",
+      "tree": "83869ee2a1b6fb9622b3842797b7358eb71da8c1"
+    }
+  },
+  "evidence_file_count": 408,
+  "expected_delta_labels": [
+    "selection",
+    "fresh_dispatch",
+    "evidence",
+    "packer",
+    "emission_experiment",
+    "emission_linux_producer",
+    "emission_mature_observer",
+    "owner_delivery",
+    "publication_activator",
+    "publication_observer",
+    "published_candidate",
+    "timing_custody",
+    "retained_matched_mature_windows"
+  ],
+  "test_log_bytes": 7988,
+  "test_log_sha256": "99e10d919b871d91616f9b6291c9845735a4d9e4cdcde4c372b998b185eb711c",
+  "scope": "Existing unchanged55 controls plus concrete11-head load_pins/expected_deltas structure. No final source_guard, package construction, application execution, network bundle recovery or remote ref mutation. Evidence408 and terminal comparison results remain preliminary; final package unarmed."
+}

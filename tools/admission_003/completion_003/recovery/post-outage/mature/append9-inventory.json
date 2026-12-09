@@ -1,0 +1,130 @@
+{
+  "schema": "cybersand.mature.append9.inventory.v1",
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-producer-independent-review.json",
+      "blob_sha": "aff5d339ade65bfbc0bf20da4a141b13b7e01776",
+      "bytes": 4552,
+      "sha256": "e40d524e90679541e89d8cd8247236cc331ebca29d3d791b4f857979ddafa5fe"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-producer-independent33.log",
+      "blob_sha": "7d0fe305196b649246c219478155286b56fd57a9",
+      "bytes": 3791,
+      "sha256": "c9d600ff45ff6ef0dba608f7802aed3574715354c104a809f925d80bc260dc92"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/review-manifest.json",
+      "blob_sha": "a141564c8387bcfe83627d02ff3bac060ee4403a",
+      "bytes": 6091,
+      "sha256": "32ea03d70a712a797c4b17c0f5b9a5c42dce019e269641cef629c994102ce2a2"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/source/tools/admission_003/completion_003/performance/emission_mature_comparison.py",
+      "blob_sha": "e11ff2932cd426c56c7dd30c78a75664a8969e34",
+      "bytes": 70508,
+      "sha256": "2ebd7430988c2b2b3fa5f55daa06f9255c0ee51aaba216d069b71e0b9c283078"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/source/tools/admission_003/completion_003/performance/test_emission_mature_comparison.py",
+      "blob_sha": "f445d37c314d4cc679e7523253bc210457ef58b1",
+      "bytes": 47466,
+      "sha256": "d30ce9f006ddb65bd71f16e7924884ba8b4e2a6c9987fb5035d07ad732ea7288"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/source/.github/workflows/admission-003-emission-mature-comparison.yml",
+      "blob_sha": "872710527b8b2a6f194fc63ccdcaf50eac62a7e7",
+      "bytes": 12714,
+      "sha256": "65af6489941aa7dc0ab27181281f874506f0fa2e8508f249be883f2fe8f8da6f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/source/tools/admission_003/completion_003/performance/emission_mature_intent.json",
+      "blob_sha": "6ef5cb43ca6fed931ebcaf214554ee44a7fb2717",
+      "bytes": 930,
+      "sha256": "4a301f7f6f315e58984fd42f71a05efc8a64127d3cbe6f33c0d1421aed1f1b25"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/independent73.json",
+      "blob_sha": "1dd1eb84e77895db8d29ce937765b1937287f04d",
+      "bytes": 1704,
+      "sha256": "02aa1d6fcdcbfb3cb4baeaba415b6e6002f2857f29a7c7cd34f70a815d96df50"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/independent73.log",
+      "blob_sha": "2d4f07aba780946bc47ef238f5c30a1f970deebb",
+      "bytes": 12035,
+      "sha256": "3f12838325a93c460f730f64487cddef93e1f4624acbea29d85f2c7c8eaabedd"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/actual-custody-readback.json",
+      "blob_sha": "ac11f5eeba44c6ae9b84ffcd04c90fa7d898e645",
+      "bytes": 1137,
+      "sha256": "88758dfa8b8eb0a8352dd8ce6fa34480329270800cd73d6e1961556e7af2edf2"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/actual-original-custody/original-complete-inputs/receipt.json",
+      "blob_sha": "2066a31c505261e68bbd81189c7ddaf359ba92c0",
+      "bytes": 2477,
+      "sha256": "8053893e53859e94530f89deec4c6be632dffc27b32a647682c2dce514216b79"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/actual-original-custody/original-complete-inputs/command.log",
+      "blob_sha": "79b3b760ba3bbda1ed5742420ef0c5162d7562af",
+      "bytes": 338,
+      "sha256": "87533a493e8b6d446f4255f83f66a3ea347ec731d43ccbd99fb3e3522bbef38a"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-consumer/actual-provider-records.json",
+      "blob_sha": "c07472a8ab09ebc94729f0b59f3b716241f86682",
+      "bytes": 80137,
+      "sha256": "ee5d7ef10b9bb9d200d34d766d91897deb9f6d788eb91b8d5ffcfd3eb42d44b0"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-linux-original-mature-publication.json",
+      "blob_sha": "955c0edda0299aaa8036a8f663cad04a55f2a0c3",
+      "bytes": 5784,
+      "sha256": "25188d091de7e1049bed9c83e3c3136f3ca0d77798835c47adc5b6b31945c0ed"
+    }
+  ],
+  "entry_count": 14,
+  "total_bytes": 249664,
+  "reviews_owned_by_other_lanes": [
+    {
+      "blob_sha": "2f97702eaf1a8e96a0692c90fe4cf53583e4e80c",
+      "bytes": 4541,
+      "sha256": "c75308dcd9f976c10826a9e025f4036b98afd5bdc00c3e08662867c3695772bf"
+    },
+    {
+      "blob_sha": "f74a1857d040ee0b1399c28df9db13956533393e",
+      "bytes": 5747,
+      "sha256": "f70ea9125f2341992538ba9f065135b15797bdab40033d89b8d67c7a2a76abc7"
+    }
+  ],
+  "actual_execution": {
+    "windows": {
+      "source": "dabb036364f1e9fd6d7a79b58a585acac304a2a8",
+      "run_id": 48210500648,
+      "attempt": 1,
+      "job_id": 147985610711,
+      "original_step_started_utc": "2026-12-09T02:10:47Z",
+      "status": "in_progress",
+      "arm_outcomes_not_yet_observed": true
+    },
+    "linux": {
+      "source": "f612c037d59aba8bb307487cab8fa9bbbeaa3e33",
+      "tree": "c401a69848fc10ab4f4d0a1023a2f70871a26a27",
+      "run_id": 48215343226,
+      "attempt": 1,
+      "job_id": 148002140338,
+      "original_step_started_utc": "2026-12-09T02:46:03Z",
+      "status": "in_progress",
+      "case_outcomes_not_yet_observed": true
+    }
+  },
+  "limits": [
+    "No original comparison result or gain is present in this inventory.",
+    "Current Windows four-arm comparison is unchanged; Linux successor runs only two conservative fallback originals.",
+    "Linux producer review273-minute figure is the sum of declared Actions ceilings, not a full nested worst-case reserve proof. Original run_timed_command invokes300-second source metadata before and after its named clock. The actual producer completed successfully; all actual source/runtime custody was independently replayed. The new consumer explicitly funds those nested reserves.",
+    "Parent and other lanes retain the actual producer original ZIP and their distinct independent review logs."
+  ]
+}

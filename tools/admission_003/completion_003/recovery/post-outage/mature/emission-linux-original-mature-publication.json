@@ -1,0 +1,149 @@
+{
+  "schema": "cybersand.emission-mature-linux-consumer.publication.v1",
+  "published_source": "f612c037d59aba8bb307487cab8fa9bbbeaa3e33",
+  "tree": "c401a69848fc10ab4f4d0a1023a2f70871a26a27",
+  "parents": [
+    "dabb036364f1e9fd6d7a79b58a585acac304a2a8"
+  ],
+  "branch": "codex/admission-003-completion-003-emission-mature",
+  "expected_ref_lease": "dabb036364f1e9fd6d7a79b58a585acac304a2a8",
+  "ref_readback": {
+    "ref": "refs/heads/codex/admission-003-completion-003-emission-mature",
+    "node_id": "REF_kwDOUHiL-9oAPXJlZnMvaGVhZHMvY29kZXgvYWRtaXNzaW9uLTAwMy1jb21wbGV0aW9uLTAwMy1lbWlzc2lvbi1tYXR1cmU",
+    "url": "https://api.github.com/repos/techrote/cybersand/git/refs/heads/codex/admission-003-completion-003-emission-mature",
+    "object": {
+      "sha": "f612c037d59aba8bb307487cab8fa9bbbeaa3e33",
+      "type": "commit",
+      "url": "https://api.github.com/repos/techrote/cybersand/git/commits/f612c037d59aba8bb307487cab8fa9bbbeaa3e33"
+    }
+  },
+  "commit_readback": {
+    "sha": "f612c037d59aba8bb307487cab8fa9bbbeaa3e33",
+    "node_id": "C_kwDOUHiL-9oAKGY2MTJjMDM3ZDU5YWJhOGJiMzA3NDg3Y2FiOGZhOWJiYmVhYTNlMzM",
+    "url": "https://api.github.com/repos/techrote/cybersand/git/commits/f612c037d59aba8bb307487cab8fa9bbbeaa3e33",
+    "html_url": "https://github.com/techrote/cybersand/commit/f612c037d59aba8bb307487cab8fa9bbbeaa3e33",
+    "author": {
+      "name": "tom",
+      "email": "261801702+techrote@users.noreply.github.com",
+      "date": "2026-12-09T02:43:11Z"
+    },
+    "committer": {
+      "name": "tom",
+      "email": "261801702+techrote@users.noreply.github.com",
+      "date": "2026-12-09T02:43:11Z"
+    },
+    "tree": {
+      "sha": "c401a69848fc10ab4f4d0a1023a2f70871a26a27",
+      "url": "https://api.github.com/repos/techrote/cybersand/git/trees/c401a69848fc10ab4f4d0a1023a2f70871a26a27"
+    },
+    "message": "admission: qualify genuine-source Linux emission fallback originals",
+    "parents": [
+      {
+        "sha": "dabb036364f1e9fd6d7a79b58a585acac304a2a8",
+        "url": "https://api.github.com/repos/techrote/cybersand/git/commits/dabb036364f1e9fd6d7a79b58a585acac304a2a8",
+        "html_url": "https://github.com/techrote/cybersand/commit/dabb036364f1e9fd6d7a79b58a585acac304a2a8"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "reviewed_manifest": {
+    "blob_sha": "a141564c8387bcfe83627d02ff3bac060ee4403a",
+    "bytes": 6091,
+    "sha256": "32ea03d70a712a797c4b17c0f5b9a5c42dce019e269641cef629c994102ce2a2"
+  },
+  "source_files": [
+    {
+      "path": "tools/admission_003/completion_003/performance/emission_mature_comparison.py",
+      "blob_sha": "e11ff2932cd426c56c7dd30c78a75664a8969e34",
+      "bytes": 70508,
+      "sha256": "2ebd7430988c2b2b3fa5f55daa06f9255c0ee51aaba216d069b71e0b9c283078"
+    },
+    {
+      "path": "tools/admission_003/completion_003/performance/test_emission_mature_comparison.py",
+      "blob_sha": "f445d37c314d4cc679e7523253bc210457ef58b1",
+      "bytes": 47466,
+      "sha256": "d30ce9f006ddb65bd71f16e7924884ba8b4e2a6c9987fb5035d07ad732ea7288"
+    },
+    {
+      "path": ".github/workflows/admission-003-emission-mature-comparison.yml",
+      "blob_sha": "872710527b8b2a6f194fc63ccdcaf50eac62a7e7",
+      "bytes": 12714,
+      "sha256": "65af6489941aa7dc0ab27181281f874506f0fa2e8508f249be883f2fe8f8da6f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/performance/emission_mature_intent.json",
+      "blob_sha": "6ef5cb43ca6fed931ebcaf214554ee44a7fb2717",
+      "bytes": 930,
+      "sha256": "4a301f7f6f315e58984fd42f71a05efc8a64127d3cbe6f33c0d1421aed1f1b25"
+    }
+  ],
+  "reviews": {
+    "source_workload": {
+      "blob_sha": "f74a1857d040ee0b1399c28df9db13956533393e",
+      "bytes": 5747,
+      "sha256": "f70ea9125f2341992538ba9f065135b15797bdab40033d89b8d67c7a2a76abc7"
+    },
+    "custody_budget": {
+      "blob_sha": "2f97702eaf1a8e96a0692c90fe4cf53583e4e80c",
+      "bytes": 4541
+    }
+  },
+  "parent_authorized_exact_tree": true,
+  "actual_run": {
+    "id": 48215343226,
+    "attempt": 1,
+    "head_sha": "f612c037d59aba8bb307487cab8fa9bbbeaa3e33",
+    "path": ".github/workflows/admission-003-emission-mature-comparison.yml",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "html_url": "https://github.com/techrote/cybersand/actions/runs/48215343226"
+  },
+  "actual_producer": {
+    "observer_source": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+    "tree": "2ebaa4359b9b9671be25150f9cd89c4adefe3d39",
+    "compiled_source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+    "run_id": 48212633059,
+    "attempt": 1,
+    "job_id": 147992431833,
+    "artifact_id": 16242760258,
+    "artifact_sha256": "d81e83ec2ad02176525d53250bf882104e27ee1d224620373d0f9d53d96aca6c"
+  },
+  "proof": {
+    "actual_controls": 73,
+    "original_controls_unchanged": 48,
+    "actual_full_custody_replay_inputs": 163,
+    "actual_native_replay_inputs": 153,
+    "original_custody_natural_seconds": 1.0311590140045155
+  },
+  "execution": {
+    "platforms": [
+      "linux"
+    ],
+    "order": [
+      "default",
+      "on"
+    ],
+    "original_case_seconds": 1200,
+    "linux_prepare_minutes": 44,
+    "linux_execute_minutes": 150,
+    "declared_step_minutes": 241,
+    "job_minutes": 250,
+    "cache_gain_claim": false
+  },
+  "prior_windows_run": {
+    "id": 48210500648,
+    "job_id": 147985610711,
+    "observer_source": "dabb036364f1e9fd6d7a79b58a585acac304a2a8",
+    "unchanged": true,
+    "status": "in_progress",
+    "individual_arm_outcomes_not_yet_observed": true
+  },
+  "scope": "Publication and actual triggered workflow only. No Linux case completion, Windows arm result, cache gain, default promotion or admission is claimed."
+}

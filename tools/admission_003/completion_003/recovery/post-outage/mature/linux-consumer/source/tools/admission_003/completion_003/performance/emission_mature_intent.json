@@ -1,0 +1,36 @@
+{
+  "schema": "cybersand.emission-mature-intent.v1",
+  "source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+  "tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5",
+  "app_branch": "codex/admission-003-completion-003-emission-combined",
+  "armed": true,
+  "platforms": [
+    "linux"
+  ],
+  "correctness": {
+    "run_id": 48207194891,
+    "attempt": 1,
+    "job_id": 147977802553,
+    "artifact": {
+      "id": 16239622684,
+      "bytes": 650826,
+      "sha256": "0678f066953c8328ea0e312f5ffa407b71361a8af9eb6a1b93eccd16e41c9c75"
+    }
+  },
+  "producers": {
+    "linux": {
+      "run_id": 48212633059,
+      "attempt": 1,
+      "job_id": 147992431833,
+      "artifacts": {
+        "linux-runtime": {
+          "id": 16242760258,
+          "bytes": 22920461,
+          "sha256": "d81e83ec2ad02176525d53250bf882104e27ee1d224620373d0f9d53d96aca6c"
+        }
+      }
+    }
+  },
+  "production_default": "off",
+  "regional_cache": "off"
+}

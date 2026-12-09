@@ -1,0 +1,25 @@
+{
+  "schema": "cybersand.completion003.publication.incremental-evidence.v1",
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-backfill/CyberSand-P-Timing-Backfill-1556-Observations.zip",
+      "blob_sha": "8051fcb8cfca41bb66d494bd5a963e9a330175f9",
+      "bytes": 3558077,
+      "sha256": "30563497782b82f4a6f305aba84fa8d52d427717510a4f9394010655f55f7c00"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-backfill/13-member-manifest.json",
+      "blob_sha": "583ea04febead5716a2a86cb7876b16bff9ec486",
+      "bytes": 2851,
+      "sha256": "9c422179f22b9a08849118cc65a60c6a73fdf6f48d7678b701afe2865131cd14"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-backfill/durable-archive-receipt.json",
+      "blob_sha": "16ca0f347ac508061eb3251c02dc6754ec35e1a6",
+      "bytes": 2541,
+      "sha256": "ec723aaa6ea8370d4a0824f0e395a72240789431cf7ee4d964ba74c14613e38b"
+    }
+  ],
+  "entry_count": 3,
+  "total_payload_bytes": 3563469
+}

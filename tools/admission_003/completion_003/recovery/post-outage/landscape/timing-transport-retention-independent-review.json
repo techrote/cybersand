@@ -1,0 +1,70 @@
+{
+  "schema": "cybersand.completion003.timing-transport-retention-review.v2",
+  "observed_utc": "2026-12-09 02:44:41 UTC",
+  "reviewer": "landscape_startup",
+  "decision": "PASS with exact custody receipt retention restored.",
+  "supersedes_for_final_workflow": {
+    "review_blob": "3c58196830e287b4961d09699d9bebed56a1c534",
+    "workflow_blob": "27cd68bc793478d4f93c65f868d01e79f1fe73cd",
+    "scope": "Prior source/custody review remains historical; parent correctly identified that input-directory receipts were not part of the hosted upload."
+  },
+  "files": [
+    {
+      "path": "tools/ci/download_timing_artifacts.py",
+      "blob_sha": "40b65168a9f20fddef9d7f305cceeb080abc4c10",
+      "bytes": 7864,
+      "sha256": "97c25a38a849756c8c1aa00210347e5e64f00c909affcc50aadd0b87802b29d0"
+    },
+    {
+      "path": "tools/ci/test_download_timing_artifacts.py",
+      "blob_sha": "a9d1478f4b67322c24c230f91ce89ccf150b1f0e",
+      "bytes": 11360,
+      "sha256": "41713f3a25c2ba4ce7ea252b83db68ebfc8e33bcd64570b9fb59f9e70c0de435"
+    },
+    {
+      "path": ".github/workflows/gdextension.yml",
+      "blob_sha": "b1427af6da2cf0dadaeca1142497f7550429a227",
+      "bytes": 50652,
+      "sha256": "a09b5b5c3bfef4da4836891051faa167187f792951f6e5303c9e2628f06ad075"
+    }
+  ],
+  "mechanical_projection": "Removing only the new always() receipt-copy step reproduces27cd byte-for-byte; the prior full projection to P still proves only the two transport replacements and28-test registration changed.",
+  "retained_paths": {
+    "existing_upload_root": "build/execution-performance/",
+    "copied_exact_files": [
+      {
+        "from": "build/physical-timing-input/timing-artifact-custody.json",
+        "to": "build/execution-performance/godot-input-custody.json"
+      },
+      {
+        "from": "build/compiler-timing-input/timing-artifact-custody.json",
+        "to": "build/execution-performance/compiler-input-custody.json"
+      }
+    ],
+    "existing_archive_members_unchanged": [
+      "current.jsonl",
+      "summary.json",
+      "summary.md"
+    ],
+    "upload_artifact_inputs": "The original single-directory upload path and all physical-timing output paths remain byte-identical. No sibling path is added, so the upload root cannot shift.",
+    "failure_retention": "The copy and original upload both use always(). Any existing complete or incomplete custody receipt is copied verbatim even after acquisition/reducer failure. An absent receipt is not invented or labelled successful. Original job/failure conclusions are unchanged."
+  },
+  "reviewed_execution": {
+    "unchanged28_control_receipt": "9992f128a48a4254084df1058937b11d75fb6c84",
+    "actual_retention_rehearsal": {
+      "blob_sha": "a1687fa9f495459b1ea21779b8254e067d60fc2c",
+      "bytes": 1117,
+      "sha256": "1a843341c0ba54d23004043e2dfc945361e010a7f1cc139f6c03a417a3cd8d24",
+      "scope": "S3 ran the exact shell step with actual P87+2 selection receipts and explicitly synthetic existing-report placeholders. Exact copied hashes and original member layout were checked. This is not an actual hosted upload."
+    },
+    "s2_execution_scope": "Independent immutable-source/readback and byte projection only; no redundant28 rerun, engine execution or artifact re-download."
+  },
+  "claims": {
+    "receipt_configured_to_survive_existing_hosted_upload": true,
+    "actual_new_hosted_upload_observed": false,
+    "original_application_population_changed": false,
+    "original_watchdogs_changed": false,
+    "physical_acceptance": false,
+    "principal_mutation": false
+  }
+}

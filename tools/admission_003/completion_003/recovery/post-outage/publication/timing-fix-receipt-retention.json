@@ -1,0 +1,22 @@
+{
+  "workflow_bytes": 50652,
+  "workflow_sha256": "a09b5b5c3bfef4da4836891051faa167187f792951f6e5303c9e2628f06ad075",
+  "actual_original_upload_path_unchanged": "build/execution-performance/",
+  "existing_payload_hashes_unchanged": {
+    "summary.json": "d377d717b814cee76662a315f97f0556b772b6f7b3b8b4995a937176e8c2d809",
+    "current.jsonl": "d6e50d6862ae43e22097126726130c3f5895f3fb96ee7de65e282322d059d96f"
+  },
+  "actual_custody_copies": {
+    "godot-input-custody.json": "296df76b3f427d338a0ed781c1a0fc407efe9f06d2f7ce490f672dc4be8da1f2",
+    "compiler-input-custody.json": "fac908f9fe69351804b8b0515d33820d9cb3b413d066d42f8d5e2f92c19993c5"
+  },
+  "actual_output_member_paths": [
+    "compiler-input-custody.json",
+    "current.jsonl",
+    "godot-input-custody.json",
+    "summary.json"
+  ],
+  "retention_step_exit": 0,
+  "engine_execution": false,
+  "scope": "Actual revised shell copy step replay using synthetic pre-existing current/summary placeholders and the actual P87+2 selection receipts. This verifies retention/path preservation only; it is not a hosted artifact upload or a rerun of applications."
+}

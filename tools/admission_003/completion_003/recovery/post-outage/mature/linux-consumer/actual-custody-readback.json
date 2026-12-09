@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "true_observer_source": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+  "true_observer_tree": "2ebaa4359b9b9671be25150f9cd89c4adefe3d39",
+  "compiled_source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+  "compiled_tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5",
+  "producer_identity_sha256": "d73a950d903244d63825a3499fff02a5312affb27bdb302c38de7f868082ddd5",
+  "original_readers": {
+    "original-complete-inputs": {
+      "receipt_sha256": "8053893e53859e94530f89deec4c6be632dffc27b32a647682c2dce514216b79",
+      "log_sha256": "87533a493e8b6d446f4255f83f66a3ea347ec731d43ccbd99fb3e3522bbef38a",
+      "seconds": 1.0311590140045155
+    }
+  },
+  "original_native_runtime_verified_inside_custody": true,
+  "complete_native_inputs": 163,
+  "compiled_native_inputs": 153,
+  "runtime_publication_claimed": false,
+  "local_seconds": 1.311221427997225,
+  "provider_and_archive_identity_passed": true,
+  "source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+  "tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5",
+  "scope": "Actual source/runtime custody replay only; no engine/application/performance execution."
+}
