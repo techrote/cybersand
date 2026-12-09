@@ -4,5 +4,5 @@
   "branch": "integration/cumulative-foundation-performance-closure-002",
   "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
   "tree": "907bb921f42375afae6b2b909019b5682c7a3ecc",
-  "phase": "candidate"
+  "phase": "scoped"
 }
