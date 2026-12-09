@@ -214,8 +214,35 @@ int reference_current_material_id(vec2 pixel) {
 	return int(floor(reference_current_cell((clamped_pixel + vec2(0.5)) / world_size_px).r * 255.0 + 0.5));
 }
 
+#ifdef CYBER_BOUNDED_CROSSFADE
+// Actual LOD0 sampler dimensions are renewed for every submitted draw.
+// These integer values never retain a texture identity or cross-draw proof.
+varying flat ivec4 palette_neighbour_sizes;
+void vertex() {
+	palette_neighbour_sizes = ivec4(textureSize(current_world_texture, 0),
+		textureSize(previous_world_texture, 0));
+}
+#endif
+
 int sampled_material_id(vec2 pixel, bool previous_snapshot) {
 	vec2 clamped_pixel = clamp(floor(pixel), vec2(0.0), world_size_px - vec2(1.0));
+#ifdef CYBER_BOUNDED_CROSSFADE
+	ivec2 neighbour_size = previous_snapshot ? palette_neighbour_sizes.zw : palette_neighbour_sizes.xy;
+	// For highp binary32, a centre (p+0.5)/n with n<=16384 stays strictly
+	// inside texel p. Unknown dimensions and nonfinite coordinates retain
+	// the literal normalized-nearest path below, for each history separately.
+	bool integer_neighbour = all(greaterThan(neighbour_size, ivec2(0)))
+		&& all(lessThanEqual(neighbour_size, ivec2(16384)))
+		&& !any(isnan(world_size_px)) && !any(isinf(world_size_px))
+		&& all(equal(world_size_px, vec2(neighbour_size)))
+		&& !any(isnan(pixel)) && !any(isinf(pixel));
+	if (integer_neighbour) {
+		float addressed = previous_snapshot
+			? texelFetch(previous_world_texture, ivec2(clamped_pixel), 0).r
+			: texelFetch(current_world_texture, ivec2(clamped_pixel), 0).r;
+		return int(floor(addressed * 255.0 + 0.5));
+	}
+#endif
 	vec2 world_uv = (clamped_pixel + vec2(0.5)) / world_size_px;
 	// Relief reads the same snapshot as the material being shaded, so the old
 	// side of a crossfade keeps its own neighbourhood. Same four reads.

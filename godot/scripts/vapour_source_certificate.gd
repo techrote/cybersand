@@ -10,9 +10,9 @@ const PaletteSelector = preload("res://scripts/palette_shader_selector.gd")
 # All three exact K palette programs return before sampling trail texture
 # when strength is zero. Source edits fail closed until this proof is renewed.
 const PALETTE_PROGRAMS := [
-	"8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
-	"eba0fa886aaa011824cb8d9500fe9b3222ce5352a3a18e32a732253a91525268",
-	"2e433cf2c00fca95878a404ea7e1f032ca93e72bbe03b1e6b14bbca2d2f829a2",
+	"76273543420b9a7e311d0cd2dc58738a69772d0bf3d0193a1599cdc35f290077",
+	"6c62c11554624dbe44bc1d2ad356684261f6d8c32462bd3c4c2df34c4f303581",
+	"3445c559b793a363498f8fb7373ce6237cef6ddd70574011d9ee77e7ba672a8d",
 ]
 var _sources_absent := false
 var _certified := false
