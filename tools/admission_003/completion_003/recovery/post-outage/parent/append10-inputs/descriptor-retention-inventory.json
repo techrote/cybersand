@@ -1,0 +1,47 @@
+{
+  "schema": "cybersand-exact-descriptor-retention-inventory-v1",
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/descriptor-retention/16142943557-original.zip",
+      "blob_sha": "5d960322028994f72acf181f34b9aa504c269f1a",
+      "bytes": 24821,
+      "sha256": "f41457b5972d58753313a4a8cc65cd96e9ac57216cfeedf483013b934db0718b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/descriptor-retention/16231090544-original.zip",
+      "blob_sha": "ae0fd73990f4a7b92ac7bbbcb8acea33f7291fc7",
+      "bytes": 24838,
+      "sha256": "3b2fd97ca36f3b2737769bc5096116e894cba31acad6b8dbd0f31a966af36721"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/descriptor-retention/job-147269384123.log",
+      "blob_sha": "11a8de184b272cf8693351e67c520495c5ac8ef9",
+      "bytes": 27095,
+      "sha256": "9ecf2768039070f14d93715c3f2f7c6493f0a73527650874aecec0046799ecfb"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/descriptor-retention/job-147909779407.log",
+      "blob_sha": "0b0299bda988dcf85f6ba51298296adb44ea71a4",
+      "bytes": 27037,
+      "sha256": "e2ead981b75ab4de9130c290112e0b2e334b262e2dcea48b1790ba7b846902c0"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/descriptor-retention/job-147912258305.log",
+      "blob_sha": "cb6cf099a210fa0cad9966c09c3413f9af82e76b",
+      "bytes": 470987,
+      "sha256": "dff7f021923323091eb97b9f8583467809a0ab50a8e6ed4f895c48ccc932dcd4"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/descriptor-retention/job-147913076709.log",
+      "blob_sha": "5c063034cb93359a829ca33e8bb0c2421c903b01",
+      "bytes": 448296,
+      "sha256": "77bb05366e6871254992bab82b6f6c6f2e1bd049826c3b3e1646a0280726e1ba"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/descriptor-retention/source9-to-P-exact-set-difference.json",
+      "blob_sha": "2afe7602437cbc3367003bc214ba98ac4a835ee8",
+      "bytes": 66240,
+      "sha256": "6d8af8f4cd3e9e3152e9747093769ce57477255ba6b372375340f9c7fddcea81"
+    }
+  ]
+}

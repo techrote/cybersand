@@ -1,0 +1,402 @@
+{
+  "schema": "cybersand.completion003.windows-emission-independent-custody.v1",
+  "observed_at_utc": "2026-12-09 03:32:39 UTC",
+  "reviewer": "Specialist 2 /root/landscape_startup",
+  "actual_provider": {
+    "run": 48210500648,
+    "attempt": 1,
+    "source": "dabb036364f1e9fd6d7a79b58a585acac304a2a8",
+    "branch": "codex/admission-003-completion-003-emission-mature",
+    "event": "push",
+    "path": ".github/workflows/admission-003-emission-mature-comparison.yml",
+    "status": "completed",
+    "conclusion": "success",
+    "job": {
+      "id": 147985610711,
+      "name": "Original Windows Mature ON OFF OFF ON",
+      "head_sha": "dabb036364f1e9fd6d7a79b58a585acac304a2a8",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-09T02:08:33Z",
+      "completed_at": "2026-12-09T03:22:39Z"
+    },
+    "complete_jobs": [
+      {
+        "id": 147985185249,
+        "name": "Exact unarmed intent and original boundary adversaries",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147985610711,
+        "name": "Original Windows Mature ON OFF OFF ON",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 147985613878,
+        "name": "Original Linux Mature default and explicit conservative fallback",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 148018819574,
+        "name": "Exact requested comparison state without admission",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "artifact": {
+      "id": 16244228753,
+      "node_id": "MDg6QXJ0aWZhY3QxNjI0NDIyODc1Mw==",
+      "name": "original-mature-emission-windows-48210500648-1",
+      "size_in_bytes": 19481624,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16244228753",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16244228753/zip",
+      "expired": false,
+      "digest": "sha256:ef9679da8045c4e8a3477bd2e58ffa8e63a005a4711e66d5f10f97e4fa998f8b",
+      "created_at": "2026-12-09T03:22:35Z",
+      "updated_at": "2026-12-09T03:22:35Z",
+      "expires_at": "2027-03-09T02:07:34Z",
+      "workflow_run": {
+        "id": 48210500648,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "codex/admission-003-completion-003-emission-mature",
+        "head_sha": "dabb036364f1e9fd6d7a79b58a585acac304a2a8"
+      }
+    }
+  },
+  "application": {
+    "source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+    "tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5",
+    "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+    "engine": {
+      "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+      "archive_size": 83764371,
+      "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+      "version": "4.7.stable.official.5b4e0cb0f"
+    },
+    "video_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+    "rendering_driver": "opengl3_angle",
+    "root_hdr_2d": true
+  },
+  "independent_archive": {
+    "bytes": 19481624,
+    "sha256": "ef9679da8045c4e8a3477bd2e58ffa8e63a005a4711e66d5f10f97e4fa998f8b",
+    "members": 465,
+    "expanded_bytes": 131433185,
+    "all_crc_and_sha256_verified": true,
+    "unsafe_paths_and_symlinks_refused": true,
+    "source": "The same original ZIP downloaded once by Specialist1 was independently reopened and streamed by Specialist2. No second provider transfer; no current raw body is inferred from API hashes alone."
+  },
+  "independent_readback": {
+    "original_reader_blob": "12f2b2f543807cc0734c8a02a334b805964bdb72",
+    "original_reader_sha256": "973a5c1b17712040def635234b516ff6ac6127b948bce8e6c1df44ecf310888b",
+    "functions": [
+      "summarize_arm",
+      "emission_trace",
+      "check_injection",
+      "comparable"
+    ],
+    "all_retained_results_exactly_reproduced": true,
+    "source_controls_rehashed_from_actual_fdeaa_git_objects": 27,
+    "prepared_sha256": "624ec0fddd1f977cb049233acab40d6bffed9a575df9642dd80ff3f15e293ad6",
+    "observed_receipt_sha256": "adf315960d73179da750a9bd60ab7beb237922d8fae16ead89f5471cb1352bef",
+    "new_application_execution": false
+  },
+  "results": [
+    {
+      "ordinal": 0,
+      "state": "on",
+      "seconds": 1035.695,
+      "margin_seconds": 164.30500000000006,
+      "checks": 1889,
+      "status": "passed",
+      "failures": [],
+      "play_windows": [
+        {
+          "completed_ticks": 32769,
+          "elapsed_seconds": 717.421098,
+          "first_tick": 0,
+          "frame_ms_max": 321.69,
+          "frame_ms_p50": 119.614,
+          "frame_ms_p95": 228.639,
+          "frames": 5251,
+          "last_tick": 32769,
+          "native_sampling": "latest published tick once per rendered frame",
+          "phase": "growth",
+          "requested_ticks": 32768,
+          "timeout_seconds": 1800
+        }
+      ],
+      "response_steps": 677,
+      "trace_rows": 99,
+      "sampled_active_reuse_rows": 60,
+      "trace_reasons": {
+        "foreign_publication_callback": 2,
+        "immutable_emission_reuse": 60,
+        "literal_emission_fill_pending": 36,
+        "owner_disabled": 1
+      },
+      "pre_retirement_status": [
+        {
+          "active": false,
+          "default_enabled": false,
+          "fills": 1584,
+          "guarded_reuses": 5117,
+          "invalidations": 1,
+          "pending_draw": false,
+          "program_valid": true,
+          "reason": "foreign_publication_callback",
+          "retired": false,
+          "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+        }
+      ]
+    },
+    {
+      "ordinal": 1,
+      "state": "off",
+      "seconds": 1082.67,
+      "margin_seconds": 117.32999999999993,
+      "checks": 1884,
+      "status": "passed",
+      "failures": [],
+      "play_windows": [
+        {
+          "completed_ticks": 32771,
+          "elapsed_seconds": 716.992889,
+          "first_tick": 0,
+          "frame_ms_max": 294.126,
+          "frame_ms_p50": 193.908,
+          "frame_ms_p95": 244.463,
+          "frames": 3648,
+          "last_tick": 32771,
+          "native_sampling": "latest published tick once per rendered frame",
+          "phase": "growth",
+          "requested_ticks": 32768,
+          "timeout_seconds": 1800
+        }
+      ],
+      "response_steps": 672,
+      "trace_rows": 103,
+      "sampled_active_reuse_rows": 0,
+      "trace_reasons": {
+        "disabled": 103
+      },
+      "pre_retirement_status": [
+        {
+          "active": false,
+          "default_enabled": false,
+          "fills": 0,
+          "guarded_reuses": 0,
+          "invalidations": 0,
+          "pending_draw": false,
+          "program_valid": false,
+          "reason": "disabled",
+          "retired": false,
+          "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+        }
+      ]
+    },
+    {
+      "ordinal": 2,
+      "state": "off",
+      "seconds": 1076.312,
+      "margin_seconds": 123.6880000000001,
+      "checks": 1889,
+      "status": "passed",
+      "failures": [],
+      "play_windows": [
+        {
+          "completed_ticks": 32777,
+          "elapsed_seconds": 721.228824,
+          "first_tick": 0,
+          "frame_ms_max": 520.535,
+          "frame_ms_p50": 198.915,
+          "frame_ms_p95": 250.079,
+          "frames": 3593,
+          "last_tick": 32777,
+          "native_sampling": "latest published tick once per rendered frame",
+          "phase": "growth",
+          "requested_ticks": 32768,
+          "timeout_seconds": 1800
+        }
+      ],
+      "response_steps": 677,
+      "trace_rows": 103,
+      "sampled_active_reuse_rows": 0,
+      "trace_reasons": {
+        "disabled": 103
+      },
+      "pre_retirement_status": [
+        {
+          "active": false,
+          "default_enabled": false,
+          "fills": 0,
+          "guarded_reuses": 0,
+          "invalidations": 0,
+          "pending_draw": false,
+          "program_valid": false,
+          "reason": "disabled",
+          "retired": false,
+          "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+        }
+      ]
+    },
+    {
+      "ordinal": 3,
+      "state": "on",
+      "seconds": 1037.055,
+      "margin_seconds": 162.94499999999994,
+      "checks": 1889,
+      "status": "passed",
+      "failures": [],
+      "play_windows": [
+        {
+          "completed_ticks": 32769,
+          "elapsed_seconds": 720.828983,
+          "first_tick": 0,
+          "frame_ms_max": 295.857,
+          "frame_ms_p50": 119.762,
+          "frame_ms_p95": 229.845,
+          "frames": 5254,
+          "last_tick": 32769,
+          "native_sampling": "latest published tick once per rendered frame",
+          "phase": "growth",
+          "requested_ticks": 32768,
+          "timeout_seconds": 1800
+        }
+      ],
+      "response_steps": 677,
+      "trace_rows": 99,
+      "sampled_active_reuse_rows": 58,
+      "trace_reasons": {
+        "foreign_publication_callback": 2,
+        "immutable_emission_reuse": 58,
+        "literal_emission_fill_pending": 38,
+        "owner_disabled": 1
+      },
+      "pre_retirement_status": [
+        {
+          "active": false,
+          "default_enabled": false,
+          "fills": 1607,
+          "guarded_reuses": 5067,
+          "invalidations": 1,
+          "pending_draw": false,
+          "program_valid": true,
+          "reason": "foreign_publication_callback",
+          "retired": false,
+          "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+        }
+      ]
+    }
+  ],
+  "observed_fixed_rest": {
+    "mature-before-cut": {
+      "on_mean_ack_ms": 136.04303501945526,
+      "off_mean_ack_ms": 192.47073346303503,
+      "on_over_off": 0.7068245263666697,
+      "observed_mean_reduction_percent": 29.31754736333303,
+      "on_p95_ack_ms": [
+        231.078,
+        236.804
+      ],
+      "off_p95_ack_ms": [
+        243.372,
+        253.059
+      ],
+      "all_arms_original_steps": 257,
+      "all_arms_native_work_counters_zero": true,
+      "scope": "Descriptive fixed-population ordinary Step ACK observations. These are not GPU timers, a whole-application causal improvement, physical hardware acceptance or proof of unobserved material-history byte equality."
+    },
+    "mature-after-cut": {
+      "on_mean_ack_ms": 159.1513171206226,
+      "off_mean_ack_ms": 209.8786011673152,
+      "on_over_off": 0.7583017812937831,
+      "observed_mean_reduction_percent": 24.16982187062169,
+      "on_p95_ack_ms": [
+        273.875,
+        272.804
+      ],
+      "off_p95_ack_ms": [
+        228.15,
+        233.53
+      ],
+      "all_arms_original_steps": 257,
+      "all_arms_native_work_counters_zero": true,
+      "scope": "Descriptive fixed-population ordinary Step ACK observations. These are not GPU timers, a whole-application causal improvement, physical hardware acceptance or proof of unobserved material-history byte equality."
+    }
+  },
+  "original_comparison": {
+    "causal_gain_qualified": false,
+    "interpretation": "Materially unequal observed work prohibits a causal gain claim. Even equal reported counters do not prove unobserved history-byte equality.",
+    "off_mean_seconds": 1079.491,
+    "on_max_seconds": 1037.055,
+    "on_mean_seconds": 1036.375,
+    "on_over_off": 0.9600589537105914,
+    "scope": "Raw complete original same-source same-host ON/OFF/OFF/ON. Work differences and caches remain visible; no normalization, grace or automatic promotion.",
+    "work_equality_observed": false
+  },
+  "observations": {
+    "all_original_natural_completions": true,
+    "material_history_byte_equality_observed": false,
+    "mature_censuses_equal": true,
+    "raw_margins_seconds": [
+      164.30500000000006,
+      117.32999999999993,
+      123.6880000000001,
+      162.94499999999994
+    ],
+    "raw_seconds": [
+      1035.695,
+      1082.67,
+      1076.312,
+      1037.055
+    ],
+    "recovered_censuses_equal": false,
+    "response_steps": [
+      677,
+      672,
+      677,
+      677
+    ],
+    "same_installed_runtime_and_source": true
+  },
+  "adverse_observation": "Both ON post-cut acknowledgement p95 values (273.875,272.804ms) exceed both OFF values (228.150,233.530ms), despite lower ON mean and median ACK. Preserve these worse tails. Whole-case response work and recovered censuses differ; the original reader explicitly refuses causal_gain_qualified.",
+  "interpretation": "The isolated opt-in provides an actual returned-target reuse witness and lower observed mean ACK during both fixed native-rest populations. Growth window elapsed remains near717-721s while more process-frame intervals are observed with ON. This does not establish complete application causal gain, 60FPS/tail acceptance, startup improvement or a reason to select a new default without further qualification. PrincipalP and its original owner packet remain unchanged.",
+  "limits": {
+    "physical_acceptance": false,
+    "full_current_pr_admission": false,
+    "principal_or_default_changed": false,
+    "linux_result_transferred": false,
+    "progress_default_zero_ack_is_unmeasured": true,
+    "native_elapsed_is_not_total_cpu_or_gpu": true,
+    "source_timing_review_blob": "ac3cbc47b0e620f50b92e35dbe79a8d3c7904783",
+    "helper_counter_review_blob": "de2d34b3ecdbd45f37ecaab386fe3af7e315a713",
+    "sparse_phase_counter_scope": "Within same process/owner/generation and recorded native phase tick ranges; observed counter differences between retained frontiers only, not complete phase durations or GPU draw counts."
+  },
+  "evidence": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/windows-emission-comparison/members.json",
+      "blob_sha": "9f66bcb53d3512bb5d6f2aecc9b67df46cface21",
+      "bytes": 122233,
+      "sha256": "1dcc323e9275d5710b14979b2cf342489abd210f72a4c653e9580d3764bde45e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/windows-emission-comparison/independent-readback.json",
+      "blob_sha": "592ea441dbd59d25850dacf6b3d3d2f9a74303f6",
+      "bytes": 212243,
+      "sha256": "cbd3939d270cc6f1faeaa822e56db0360496c38dbe63016cc47b12f093688c78"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/windows-emission-comparison/provider-job.log",
+      "blob_sha": "1da6c80680924300f2d3decab28be8db2a9e6dce",
+      "bytes": 219458,
+      "sha256": "46fffa9bb7454405850ca25abe4a78d6e4b9a52fc8b34db2a0d3868b266ddade"
+    }
+  ]
+}

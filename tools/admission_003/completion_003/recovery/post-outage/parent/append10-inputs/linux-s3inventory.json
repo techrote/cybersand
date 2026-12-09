@@ -1,0 +1,35 @@
+{
+  "schema": "cybersand.evidence-blob-inventory.v1",
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/linux-emission-originals/independent-custody.json",
+      "blob_sha": "63c518a0eaebbb7de8b96354ccefeebc4776a5ab",
+      "bytes": 81710,
+      "sha256": "d3e1dbadb37d093f484eb603bb848522eafcdc11cad7b63d3384cc0875f56b76"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/linux-emission-originals/440-member-manifest.json",
+      "blob_sha": "343bf3c29643337a9c2d0be68f798f960b2cb443",
+      "bytes": 115966,
+      "sha256": "69c3c7ce5992c8d2d3d4a020f60cd68a71777e1848d562572466f542bfcc7f3e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/linux-emission-originals/library-readback.json",
+      "blob_sha": "44cf56dc3154ee556397d6bb4ecab86807c2842a",
+      "bytes": 1531,
+      "sha256": "560d97df0066f64ce2c265cf5c344c552e091a9a2477c0dea02af858f6006dbe"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/linux-emission-originals/provider-job-148002140338.log",
+      "blob_sha": "a1776950125e7ab87bf7ec888422e37b0f3744f5",
+      "bytes": 217808,
+      "sha256": "793b203e28e2272806a5fa40304718a016abfff3f09559346336a72005762937"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/descriptor-retention/source9-to-P-exact-full-job-set.json",
+      "blob_sha": "4dab01c6a43670a6236538af0a847bd67e35c51a",
+      "bytes": 65179,
+      "sha256": "c179ffd1a0a40bf648666e61a5d79cfd0c09ed1b425735ba0db569cccfb4c00f"
+    }
+  ]
+}

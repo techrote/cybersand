@@ -1,0 +1,228 @@
+{
+  "schema": "cybersand.completion003.linux-emission-independent-custody.v1",
+  "observed_at_utc": "2026-12-09 03:20:50 UTC",
+  "reviewer": "Specialist 2 /root/landscape_startup",
+  "actual_provider": {
+    "run": 48215343226,
+    "attempt": 1,
+    "source": "f612c037d59aba8bb307487cab8fa9bbbeaa3e33",
+    "branch": "codex/admission-003-completion-003-emission-mature",
+    "event": "push",
+    "path": ".github/workflows/admission-003-emission-mature-comparison.yml",
+    "status": "completed",
+    "conclusion": "success",
+    "job": {
+      "id": 148002140338,
+      "name": "Original Linux Mature default and explicit conservative fallback",
+      "head_sha": "f612c037d59aba8bb307487cab8fa9bbbeaa3e33",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-09T02:44:38Z",
+      "completed_at": "2026-12-09T03:12:38Z"
+    },
+    "complete_jobs": [
+      {
+        "id": 148001616748,
+        "name": "Exact unarmed intent and original boundary adversaries",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 148002140338,
+        "name": "Original Linux Mature default and explicit conservative fallback",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 148002143775,
+        "name": "Original Windows Mature ON OFF OFF ON",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 148014461878,
+        "name": "Exact requested comparison state without admission",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "artifact": {
+      "id": 16245255179,
+      "node_id": "MDg6QXJ0aWZhY3QxNjI0NTI1NTE3OQ==",
+      "name": "original-mature-emission-linux-48215343226-1",
+      "size_in_bytes": 50099797,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16245255179",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16245255179/zip",
+      "expired": false,
+      "digest": "sha256:ae9be36e2f4bc31996e5c20a30f1bf2054779cf3cd5025f53d33f589bbaacc82",
+      "created_at": "2026-12-09T03:12:35Z",
+      "updated_at": "2026-12-09T03:12:35Z",
+      "expires_at": "2027-03-09T02:43:23Z",
+      "workflow_run": {
+        "id": 48215343226,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "codex/admission-003-completion-003-emission-mature",
+        "head_sha": "f612c037d59aba8bb307487cab8fa9bbbeaa3e33"
+      }
+    }
+  },
+  "application": {
+    "source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+    "tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5",
+    "native_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+    "engine": {
+      "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+      "archive_size": 75664355,
+      "runtime_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "version": "4.7.stable.official.5b4e0cb0f"
+    },
+    "video_adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "rendering_driver": "opengl3",
+    "root_hdr_2d": true
+  },
+  "independent_archive": {
+    "bytes": 50099797,
+    "sha256": "ae9be36e2f4bc31996e5c20a30f1bf2054779cf3cd5025f53d33f589bbaacc82",
+    "members": 440,
+    "expanded_bytes": 242749442,
+    "all_crc_and_sha256_verified": true,
+    "unsafe_paths_and_symlinks_refused": true,
+    "source": "The same original ZIP downloaded once by Specialist1 was independently reopened and streamed by Specialist2. No second provider transfer; no current raw body is inferred from API hashes alone."
+  },
+  "independent_readback": {
+    "original_reader_blob": "e11ff2932cd426c56c7dd30c78a75664a8969e34",
+    "original_reader_sha256": "2ebd7430988c2b2b3fa5f55daa06f9255c0ee51aaba216d069b71e0b9c283078",
+    "functions": [
+      "summarize_arm",
+      "emission_trace",
+      "check_injection",
+      "comparable"
+    ],
+    "all_retained_results_exactly_reproduced": true,
+    "source_controls_rehashed_from_actual_fdeaa_git_objects": 27,
+    "prepared_sha256": "34d5bc6295994d0609f41c5dfdbc61cff627090a0844b62b53d21d346c520a8f",
+    "observed_receipt_sha256": "f96e11de3796fee7d6b0deb0465c2d2478742937f0cefe762789287610be9ba9",
+    "new_application_execution": false
+  },
+  "results": [
+    {
+      "state": "default",
+      "seconds": 781.954,
+      "margin_seconds": 418.04600000000005,
+      "checks": 1884,
+      "status": "passed",
+      "failures": [],
+      "play_windows": [
+        {
+          "completed_ticks": 32771,
+          "elapsed_seconds": 566.623423,
+          "first_tick": 0,
+          "frame_ms_max": 221.236,
+          "frame_ms_p50": 143.27,
+          "frame_ms_p95": 195.242,
+          "frames": 3719,
+          "last_tick": 32771,
+          "native_sampling": "latest published tick once per rendered frame",
+          "phase": "growth",
+          "requested_ticks": 32768,
+          "timeout_seconds": 1800
+        }
+      ],
+      "response_steps": 672,
+      "rest_steps_before": 257,
+      "rest_steps_after": 257,
+      "rest_ack_mean_ms_before": 145.02618287937742,
+      "rest_ack_mean_ms_after": 149.82887548638132,
+      "trace_rows": 77,
+      "sampled_active_reuse_rows": 0,
+      "trace_reasons": {
+        "disabled": 77
+      }
+    },
+    {
+      "state": "on",
+      "seconds": 781.604,
+      "margin_seconds": 418.39599999999996,
+      "checks": 1886,
+      "status": "passed",
+      "failures": [],
+      "play_windows": [
+        {
+          "completed_ticks": 32775,
+          "elapsed_seconds": 569.322858,
+          "first_tick": 0,
+          "frame_ms_max": 219.541,
+          "frame_ms_p50": 144.215,
+          "frame_ms_p95": 196.719,
+          "frames": 3705,
+          "last_tick": 32775,
+          "native_sampling": "latest published tick once per rendered frame",
+          "phase": "growth",
+          "requested_ticks": 32768,
+          "timeout_seconds": 1800
+        }
+      ],
+      "response_steps": 674,
+      "rest_steps_before": 257,
+      "rest_steps_after": 257,
+      "rest_ack_mean_ms_before": 145.8323073929961,
+      "rest_ack_mean_ms_after": 150.51918287937744,
+      "trace_rows": 77,
+      "sampled_active_reuse_rows": 0,
+      "trace_reasons": {
+        "owner_disabled": 77
+      }
+    }
+  ],
+  "observations": {
+    "all_original_natural_completions": true,
+    "material_history_byte_equality_observed": false,
+    "mature_censuses_equal": true,
+    "raw_margins_seconds": [
+      418.04600000000005,
+      418.39599999999996
+    ],
+    "raw_seconds": [
+      781.954,
+      781.604
+    ],
+    "recovered_censuses_equal": false,
+    "response_steps": [
+      672,
+      674
+    ],
+    "same_installed_runtime_and_source": true
+  },
+  "classification": "Both unchanged original Linux applications completed naturally. Explicit opt-in conservatively did not reuse the emission target. The two arms are fallback compatibility evidence; no cache speedup ratio or improvement is inferred. Response counts and recovered censuses differ and all raw observations remain retained.",
+  "limits": {
+    "physical_acceptance": false,
+    "full_current_pr_admission": false,
+    "principal_or_default_changed": false,
+    "windows_result_transferred": false,
+    "progress_default_zero_ack_is_unmeasured": true,
+    "native_elapsed_is_not_total_cpu_or_gpu": true,
+    "source_timing_review_blob": "ac3cbc47b0e620f50b92e35dbe79a8d3c7904783"
+  },
+  "evidence": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/linux-emission-comparison/members.json",
+      "blob_sha": "13c2dcfe9d2488abbaaeae7527504892becce131",
+      "bytes": 116153,
+      "sha256": "45e0d0508e43fed79b722cad4905184050a0bbf44add572a91fd340e49b6a61b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/linux-emission-comparison/independent-readback.json",
+      "blob_sha": "5fe122725be6ce170386bee432b2727547d1782f",
+      "bytes": 64414,
+      "sha256": "602c805d3cb85ee7abdbcd88b605ea14b95435613e42cc6fd27373e7a7c89314"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/linux-emission-comparison/provider-job.log",
+      "blob_sha": "a1776950125e7ab87bf7ec888422e37b0f3744f5",
+      "bytes": 217808,
+      "sha256": "793b203e28e2272806a5fa40304718a016abfff3f09559346336a72005762937"
+    }
+  ]
+}

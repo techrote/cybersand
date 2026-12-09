@@ -1,0 +1,56 @@
+{
+  "schema": "cybersand-timing-backfill-library-materialization-v1",
+  "observed_utc": "2026-12-09T03:05:14.497420+00:00",
+  "library_file_id": "libfile_3f7865bd0a208191a1baed87f7d1acdd",
+  "file_id": "file_00000000e02081f4bd65535fff977cd4",
+  "version": 0,
+  "filename": "CyberSand-P-Timing-Backfill-1556-Observations.zip",
+  "bytes": 3558077,
+  "sha256": "30563497782b82f4a6f305aba84fa8d52d427717510a4f9394010655f55f7c00",
+  "git_blob": "8051fcb8cfca41bb66d494bd5a963e9a330175f9",
+  "verified_library_xattrs": {
+    "user.library-file-id": "libfile_3f7865bd0a208191a1baed87f7d1acdd",
+    "user.library-file-version": "0"
+  },
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "tree": "f22108570a1da921814793ddae503590a213b89d",
+  "member_count": 13,
+  "all_manifest_member_hashes_replayed": true,
+  "nested_original_artifacts": [
+    {
+      "path": "original-artifacts/16230419812.zip",
+      "bytes": 1078241,
+      "sha256": "a9a4e27de7a167ee5836d29836cd68a34950d7cae39e093fc0edd6cb6c740dbb",
+      "crc_members": 69
+    },
+    {
+      "path": "original-artifacts/16230434255.zip",
+      "bytes": 413782,
+      "sha256": "6fcb11997c1840589cd71251bdd0f287d21e3d94092bfde6a377cd435b9a3d8f",
+      "crc_members": 36
+    },
+    {
+      "path": "original-artifacts/16230631436.zip",
+      "bytes": 22751,
+      "sha256": "dc6957fc5269356c81e8b3b954337ec6085496c37e7c3415277bb89fc5375d06",
+      "crc_members": 28
+    },
+    {
+      "path": "original-artifacts/16230739821.zip",
+      "bytes": 147424,
+      "sha256": "9c0a30cdfe7363a99ff670089951bec0e9c399cfe849cc07eff4722fb1843361",
+      "crc_members": 23
+    },
+    {
+      "path": "original-artifacts/16239525195.zip",
+      "bytes": 946384,
+      "sha256": "6e0dfce015974adecd24927ee30107451b72cba6d8f84ac9d863e36645e8b32f",
+      "crc_members": 3
+    }
+  ],
+  "recovered_observations": 1556,
+  "original_advisory_preserved": true,
+  "new_save_performed": false,
+  "application_rerun": false,
+  "comparison_scope": "New official saved-v0 materialization independently matches original retained size, SHA256 and Git blob identity; original transient ZIP path was lost during environment reset."
+}

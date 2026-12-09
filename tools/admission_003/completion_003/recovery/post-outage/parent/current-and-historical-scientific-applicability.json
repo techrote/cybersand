@@ -1,0 +1,100 @@
+{
+  "schema": "cybersand.completion003.parent-scientific-applicability.v1",
+  "observed_utc": "2026-12-09 03:06:43 UTC",
+  "principal": {
+    "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "tree": "f22108570a1da921814793ddae503590a213b89d",
+    "draft": true,
+    "merged": false
+  },
+  "independent_review": {
+    "specialist_receipt_blob": "d440231e97b4fa908dae144eb5e6ced73da6afd1",
+    "bytes": 58551,
+    "sha256": "64ac3aae58a33c52882a2b4ead89ce0d637b50341f9794267e8a46343a7c2e0a",
+    "parent_verified": {
+      "actual_P5_run": 47641769461,
+      "attempt": 1,
+      "source": "8a1c235842dc52fdd2929f631d81820d4d37348d",
+      "job_pages": [
+        100,
+        4
+      ],
+      "unique_jobs": 104,
+      "literal_counts": {
+        "success": 97,
+        "skipped": 3,
+        "failure": 4
+      },
+      "original_native_twenty_commands_read": true,
+      "original_full_Native_GDExtension_registrations_read": true,
+      "catalogue_byte_joins": [
+        {
+          "source": "8a1c235842dc52fdd2929f631d81820d4d37348d",
+          "bytes": 4188,
+          "sha256": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5",
+          "count_lines": [
+            "inline constexpr std::array<LiquidRow, 16> kLiquidRows{{"
+          ]
+        },
+        {
+          "source": "2546da10b4e31f233830f92a7cbf91b79a1f2ecc",
+          "bytes": 4188,
+          "sha256": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5",
+          "count_lines": [
+            "inline constexpr std::array<LiquidRow, 16> kLiquidRows{{"
+          ]
+        },
+        {
+          "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+          "bytes": 4188,
+          "sha256": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5",
+          "count_lines": [
+            "inline constexpr std::array<LiquidRow, 16> kLiquidRows{{"
+          ]
+        }
+      ],
+      "current_exact_Wave_event_and_PR_predicate_read": true,
+      "current_canonical_policy_byte_contract_and_native_implementation_read": true,
+      "dated_Waterwall_fixture_source_scope_read": true,
+      "full_column_source_record_read": true
+    }
+  },
+  "decision": {
+    "inherited_current_requirements": "The original P5 campaign and expanded source9 populations require their actual registered current Native/scientific/application cases and all legitimately applicable successors. Neither the dated accepted-main policy pair nor the standalone47 historical complete-identity pins occur in the P5 104-job population or its original20 Native invocations. The inherited catalogue already contains198 material descriptors and16 liquids; its generated identity bytes are identical at P5, source9 and P.",
+    "current_science": "Current registered Native/sanitizer qualification, current Wave suites, the source-matched complete physical/state differential column controls and the derived-state controls remain required. Their actual P results remain independently recorded; this scope determination grants none of those tests a pass.",
+    "dated_pair": "The registered job executes on an explicit manual campaign or ready PR618/631. It is not an unconditional PR966 Ready requirement. Our manual P campaign actually ran it and failed; that failure remains literal and reproducible.",
+    "standalone_spill": "The focused47 suite and its aggregate remain real registered tools and retain their failures. Its two literal complete-identity pins belong to the stated historical Waterwall/pre-stream-draw source domain. The current canonical catalogue-inclusive policy contract deliberately changes identity across those domains. Retaining these historical comparisons does not create an owner instruction to force the old132/11 catalogue identity onto the inherited198/16 catalogue.",
+    "prior_interpretation_corrected": "Earlier blanket statements that these extra historical-domain failures themselves establish a new unconditional current-admission science blocker were too broad. This dated successor corrects applicability only. No prior source, raw run, fixture, hash, predicate, watchdog, tolerance or outcome is edited.",
+    "no_waiver": "No existing current gate is removed, no historical failed run is labelled successful, and no full-campaign pass substitutes for required scoped application qualification. Historical M11 policy is not used as a blanket exemption. The independently read original registrations, explicit fixture source domains and unchanged current policy contract establish this narrow decision."
+  },
+  "literal_failures_preserved": [
+    {
+      "run": 48196970945,
+      "api_head": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "success": 7,
+      "failure": 1,
+      "detail": "The dated policy-pair job retains24 failed pairs after48 natural native processes; seven current native Wave jobs remain successful."
+    },
+    {
+      "run": 48197430635,
+      "api_head": "cf9ec75685434f795aa4a75c934abb7d96cd029c",
+      "tested_source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "success": 1,
+      "failure": 4,
+      "skipped": 2,
+      "detail": "Each of three original47 modes retains45passes/twofailed historical complete-identity predicates; its genuine aggregate rejects them."
+    }
+  ],
+  "remaining_admission_blocks": [
+    "P original scoped Windows Mature repeatability: four unchanged1200-second failures remain alongside full/focused natural passes.",
+    "P ordinary complete-shader domain-OFF Main60 readiness failure.",
+    "Required physical owner execution and its actual adapter, original timings,60FPS/tails and acceptance receipts remain unexecuted."
+  ],
+  "experimental_performance": "Separate fdeaa Windows and Linux original comparisons remain in progress at this snapshot; no outcome or source selection follows from this decision.",
+  "source_links": {
+    "original_P5_run": "https://github.com/techrote/cybersand/actions/runs/47641769461",
+    "current_Wave_registration": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/.github/workflows/wave-flow.yml",
+    "canonical_Wave": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/docs/architecture/wave-flow-v1.md",
+    "canonical_policy": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/docs/architecture/liquid-solver-family-policy.md"
+  }
+}

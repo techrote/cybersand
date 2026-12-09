@@ -1,0 +1,2804 @@
+{
+  "members": [
+    {
+      "bytes": 650826,
+      "crc32": "7bcf5832",
+      "path": "acquired/16239622684-original.zip",
+      "sha256": "0678f066953c8328ea0e312f5ffa407b71361a8af9eb6a1b93eccd16e41c9c75"
+    },
+    {
+      "bytes": 3204409,
+      "crc32": "df244605",
+      "path": "acquired/16237804423-original.zip",
+      "sha256": "79ea7a34f7bd382627bccf4288e9858a3e8374fd611854f03b32044c5531720f"
+    },
+    {
+      "bytes": 2911474,
+      "crc32": "b163024d",
+      "path": "acquired/16237719523-original.zip",
+      "sha256": "acb46152b3b9ba0df1d87ad2408337a6db931941f57f61dd4099abe8da85fb85"
+    },
+    {
+      "bytes": 66211,
+      "crc32": "8ceecb64",
+      "path": "acquired/acquisition.json",
+      "sha256": "18ee0573a1c9706942b35c8f43e92565b0ae4dc9f27efb5dd259dfa99c837a76"
+    },
+    {
+      "bytes": 808,
+      "crc32": "288c26ce",
+      "path": "acquired/correctness/emission-target-acquisition/install.json",
+      "sha256": "c44aac172fac423e18a20c1b8a5cc5370cef5d60d6a898635640f93c16ed274d"
+    },
+    {
+      "bytes": 87141,
+      "crc32": "3d7fede7",
+      "path": "acquired/correctness/emission-target-controls/00-import/import.log",
+      "sha256": "1ae50e4e1b421653eaa52dff68e51c3ecbb39fb2825cc6627120f1f39427988e"
+    },
+    {
+      "bytes": 2632,
+      "crc32": "f24bb859",
+      "path": "acquired/correctness/emission-target-controls/00-import/performance.jsonl",
+      "sha256": "603a48d7595208da95dd17c09294c8901e631dfb6f8c545fae22e27db85231b9"
+    },
+    {
+      "bytes": 224,
+      "crc32": "1a239a12",
+      "path": "acquired/correctness/emission-target-controls/01-parse-emission-target/parse-emission-target.log",
+      "sha256": "21a186e0c91d055410b55afc9984333d25a1cdb6b9c73b6e7f9df28e9c7d7aa6"
+    },
+    {
+      "bytes": 2655,
+      "crc32": "eb18e482",
+      "path": "acquired/correctness/emission-target-controls/01-parse-emission-target/performance.jsonl",
+      "sha256": "4915edbd91c21f9be274bcce61c82cf9468b2a9932798ad9f963a6844848d927"
+    },
+    {
+      "bytes": 224,
+      "crc32": "1a239a12",
+      "path": "acquired/correctness/emission-target-controls/02-parse-emission-main/parse-emission-main.log",
+      "sha256": "21a186e0c91d055410b55afc9984333d25a1cdb6b9c73b6e7f9df28e9c7d7aa6"
+    },
+    {
+      "bytes": 2651,
+      "crc32": "e10725bd",
+      "path": "acquired/correctness/emission-target-controls/02-parse-emission-main/performance.jsonl",
+      "sha256": "a4c4645050545444df2c547c77d16ab1612ea90fafc199ea2707dd373bdc3d05"
+    },
+    {
+      "bytes": 224,
+      "crc32": "1a239a12",
+      "path": "acquired/correctness/emission-target-controls/03-parse-emission-step/parse-emission-step.log",
+      "sha256": "21a186e0c91d055410b55afc9984333d25a1cdb6b9c73b6e7f9df28e9c7d7aa6"
+    },
+    {
+      "bytes": 2651,
+      "crc32": "4f13f87e",
+      "path": "acquired/correctness/emission-target-controls/03-parse-emission-step/performance.jsonl",
+      "sha256": "1401d4fd5ae3f3c7fef132bc52c88edaffa7738d11fd91e7b7e7c66a1bc49f57"
+    },
+    {
+      "bytes": 223113,
+      "crc32": "f8f77909",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/emission-target.log",
+      "sha256": "bdc73de786518d4a0291dfa516f05aa07f0a45e5fffef7493ae74970914c4469"
+    },
+    {
+      "bytes": 3723,
+      "crc32": "0c7af13d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/performance.jsonl",
+      "sha256": "01e10f46a6fb06f58d09af7bfa96534278cacc95360e0b2d85ce2ac93d716ece"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c8fa8067",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-animated_127-literal-first.rgbaf",
+      "sha256": "c461346a9bfd3b76f41f47b6b9b8496ffc84738909c3a8f1e512f36376b72eec"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c8fa8067",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-animated_127-literal-steady.rgbaf",
+      "sha256": "c461346a9bfd3b76f41f47b6b9b8496ffc84738909c3a8f1e512f36376b72eec"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c8fa8067",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-animated_127-reuse-first.rgbaf",
+      "sha256": "c461346a9bfd3b76f41f47b6b9b8496ffc84738909c3a8f1e512f36376b72eec"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c8fa8067",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-animated_127-reuse-steady.rgbaf",
+      "sha256": "c461346a9bfd3b76f41f47b6b9b8496ffc84738909c3a8f1e512f36376b72eec"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "4f2554d7",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-animated_flair-literal-first.rgbaf",
+      "sha256": "bbdfed2ed98cba679e7d2e47c5b2b2864639df987aa6d0d79623e4d5d7282479"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "4f2554d7",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-animated_flair-literal-steady.rgbaf",
+      "sha256": "bbdfed2ed98cba679e7d2e47c5b2b2864639df987aa6d0d79623e4d5d7282479"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "4f2554d7",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-animated_flair-reuse-first.rgbaf",
+      "sha256": "bbdfed2ed98cba679e7d2e47c5b2b2864639df987aa6d0d79623e4d5d7282479"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "4f2554d7",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-animated_flair-reuse-steady.rgbaf",
+      "sha256": "bbdfed2ed98cba679e7d2e47c5b2b2864639df987aa6d0d79623e4d5d7282479"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "d8f49994",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-animated_zero_colour-literal-first.rgbaf",
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "d8f49994",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-animated_zero_colour-literal-steady.rgbaf",
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "d8f49994",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-animated_zero_colour-reuse-first.rgbaf",
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "d8f49994",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-animated_zero_colour-reuse-steady.rgbaf",
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "ae0f3bb2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-callback_disconnected-literal-first.rgbaf",
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "ae0f3bb2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-callback_disconnected-literal-steady.rgbaf",
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "ae0f3bb2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-callback_disconnected-reuse-first.rgbaf",
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "ae0f3bb2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-callback_disconnected-reuse-steady.rgbaf",
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "04f4727e",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-camera_and_radius-literal-first.rgbaf",
+      "sha256": "3eff9dc3389bf735feaa0d041ae28adfb804bb7338f1e07edfbb15b4b02633d2"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "04f4727e",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-camera_and_radius-literal-steady.rgbaf",
+      "sha256": "3eff9dc3389bf735feaa0d041ae28adfb804bb7338f1e07edfbb15b4b02633d2"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "04f4727e",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-camera_and_radius-reuse-first.rgbaf",
+      "sha256": "3eff9dc3389bf735feaa0d041ae28adfb804bb7338f1e07edfbb15b4b02633d2"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "04f4727e",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-camera_and_radius-reuse-steady.rgbaf",
+      "sha256": "3eff9dc3389bf735feaa0d041ae28adfb804bb7338f1e07edfbb15b4b02633d2"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-certificate_retired-literal-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-certificate_retired-literal-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-certificate_retired-reuse-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-certificate_retired-reuse-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-consumer_detached-literal-first.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-consumer_detached-literal-steady.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-consumer_detached-reuse-first.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "d8f49994",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-cull_hidden-literal-first.rgbaf",
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-consumer_detached-reuse-steady.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "d8f49994",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-cull_hidden-literal-steady.rgbaf",
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "d8f49994",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-cull_hidden-reuse-first.rgbaf",
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "d8f49994",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-cull_hidden-reuse-steady.rgbaf",
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-cull_restored-literal-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-cull_restored-literal-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-cull_restored-reuse-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-cull_restored-reuse-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-disabled-literal-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-disabled-literal-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-disabled-reuse-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-disabled-reuse-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-disabled_publication-literal-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-disabled_publication-literal-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-disabled_publication-reuse-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-disabled_publication-reuse-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-foreign_frame_callback-literal-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-foreign_frame_callback-literal-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-foreign_frame_callback-reuse-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-foreign_frame_callback-reuse-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-foreign_shader-literal-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-foreign_shader-literal-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-foreign_shader-reuse-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-foreign_shader-reuse-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "ae0f3bb2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-foreign_texture_callback-literal-first.rgbaf",
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "ae0f3bb2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-foreign_texture_callback-literal-steady.rgbaf",
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "ae0f3bb2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-foreign_texture_callback-reuse-first.rgbaf",
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "ae0f3bb2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-foreign_texture_callback-reuse-steady.rgbaf",
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-frame_callback_disconnected-literal-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-frame_callback_disconnected-literal-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-frame_callback_disconnected-reuse-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-frame_callback_disconnected-reuse-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e7a46ac0",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-geometry_changed-literal-first.rgbaf",
+      "sha256": "9d92c28f33dbd88438185638fb701e71d57c33f533089319e0b0d93a28eb9908"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e7a46ac0",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-geometry_changed-literal-steady.rgbaf",
+      "sha256": "9d92c28f33dbd88438185638fb701e71d57c33f533089319e0b0d93a28eb9908"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e7a46ac0",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-geometry_changed-reuse-first.rgbaf",
+      "sha256": "9d92c28f33dbd88438185638fb701e71d57c33f533089319e0b0d93a28eb9908"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e7a46ac0",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-geometry_changed-reuse-steady.rgbaf",
+      "sha256": "9d92c28f33dbd88438185638fb701e71d57c33f533089319e0b0d93a28eb9908"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-geometry_restored-literal-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-geometry_restored-literal-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-geometry_restored-reuse-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-geometry_restored-reuse-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-inactive_nonfinite_program-literal-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-inactive_nonfinite_program-literal-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-inactive_nonfinite_program-reuse-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-inactive_nonfinite_program-reuse-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-invalid_curve_program-literal-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-invalid_curve_program-literal-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-invalid_curve_program-reuse-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-invalid_curve_program-reuse-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "52e416a2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-live_hdr_owned_program-literal-first.rgbaf",
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "52e416a2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-live_hdr_owned_program-literal-steady.rgbaf",
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "52e416a2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-live_hdr_owned_program-reuse-steady.rgbaf",
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "52e416a2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-live_hdr_owned_program-reuse-first.rgbaf",
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "ae0f3bb2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-owned_current_publication-literal-first.rgbaf",
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "ae0f3bb2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-owned_current_publication-literal-steady.rgbaf",
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "ae0f3bb2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-owned_current_publication-reuse-steady.rgbaf",
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "ae0f3bb2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-owned_current_publication-reuse-first.rgbaf",
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "ae0f3bb2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-previous_only_127-literal-first.rgbaf",
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "ae0f3bb2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-previous_only_127-literal-steady.rgbaf",
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "ae0f3bb2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-previous_only_127-reuse-first.rgbaf",
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "ae0f3bb2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-previous_only_127-reuse-steady.rgbaf",
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "ae0f3bb2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-previous_restored-literal-first.rgbaf",
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "ae0f3bb2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-previous_restored-literal-steady.rgbaf",
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "ae0f3bb2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-previous_restored-reuse-first.rgbaf",
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "ae0f3bb2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-previous_restored-reuse-steady.rgbaf",
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "1aef0fd1",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-program_in_place-literal-first.rgbaf",
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "1aef0fd1",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-program_in_place-literal-steady.rgbaf",
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "1aef0fd1",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-program_in_place-reuse-first.rgbaf",
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "1aef0fd1",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-program_in_place-reuse-steady.rgbaf",
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "1aef0fd1",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-program_recreated-literal-first.rgbaf",
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "1aef0fd1",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-program_recreated-literal-steady.rgbaf",
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "1aef0fd1",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-program_recreated-reuse-first.rgbaf",
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "1aef0fd1",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-program_recreated-reuse-steady.rgbaf",
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-program_restored-literal-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-program_restored-literal-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-program_restored-reuse-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-program_restored-reuse-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "52e416a2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-projection_one-literal-first.rgbaf",
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "52e416a2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-projection_one-literal-steady.rgbaf",
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "52e416a2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-projection_one-reuse-first.rgbaf",
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "52e416a2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-projection_one-reuse-steady.rgbaf",
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "52e416a2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-projection_zero-literal-first.rgbaf",
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "52e416a2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-projection_zero-literal-steady.rgbaf",
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "52e416a2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-projection_zero-reuse-first.rgbaf",
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "52e416a2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-projection_zero-reuse-steady.rgbaf",
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-reenabled-literal-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-reenabled-literal-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-reenabled-reuse-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-reenabled-reuse-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 10368,
+      "crc32": "af91b8dd",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-resized-literal-steady.rgbaf",
+      "sha256": "19dde5380a162ef95b4764d932b274620f4685461d139fdcc94ac5bb876bb82d"
+    },
+    {
+      "bytes": 10368,
+      "crc32": "af91b8dd",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-resized-literal-first.rgbaf",
+      "sha256": "19dde5380a162ef95b4764d932b274620f4685461d139fdcc94ac5bb876bb82d"
+    },
+    {
+      "bytes": 10368,
+      "crc32": "af91b8dd",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-resized-reuse-first.rgbaf",
+      "sha256": "19dde5380a162ef95b4764d932b274620f4685461d139fdcc94ac5bb876bb82d"
+    },
+    {
+      "bytes": 10368,
+      "crc32": "af91b8dd",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-resized-reuse-steady.rgbaf",
+      "sha256": "19dde5380a162ef95b4764d932b274620f4685461d139fdcc94ac5bb876bb82d"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-resize_restored-literal-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-resize_restored-literal-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-resize_restored-reuse-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-resize_restored-reuse-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-second_texture_consumer-literal-first.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-second_texture_consumer-literal-steady.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-second_texture_consumer-reuse-first.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-second_texture_consumer-reuse-steady.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-shader_restored-literal-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-shader_restored-literal-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-shader_restored-reuse-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-shader_restored-reuse-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "d8f49994",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-source_layer_hidden-literal-steady.rgbaf",
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "d8f49994",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-source_layer_hidden-literal-first.rgbaf",
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "d8f49994",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-source_layer_hidden-reuse-first.rgbaf",
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "d8f49994",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-source_layer_hidden-reuse-steady.rgbaf",
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-source_layer_restored-literal-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-source_layer_restored-literal-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-source_layer_restored-reuse-first.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "358c9525",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-source_layer_restored-reuse-steady.rgbaf",
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-static_nonzero-literal-first.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-static_nonzero-literal-steady.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-static_nonzero-reuse-first.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-static_nonzero-reuse-steady.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-static_restored-literal-steady.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-static_restored-literal-first.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-static_restored-reuse-first.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-static_restored-reuse-steady.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-target_recreated-literal-first.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-target_recreated-literal-steady.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-target_recreated-reuse-first.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-target_recreated-reuse-steady.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-time_only-literal-first.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-time_only-literal-steady.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-time_only-reuse-first.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-time_only-reuse-steady.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-wrapped_callback_detached-literal-first.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-wrapped_callback_detached-reuse-first.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-wrapped_callback_detached-literal-steady.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-wrapped_callback_detached-reuse-steady.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-wrapped_texture_callback-literal-first.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-wrapped_texture_callback-literal-steady.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-wrapped_texture_callback-reuse-steady.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "1aef0fd1",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-wrong_size_program-literal-first.rgbaf",
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "c2aef0d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-wrapped_texture_callback-reuse-first.rgbaf",
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "1aef0fd1",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-wrong_size_program-literal-steady.rgbaf",
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "1aef0fd1",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-wrong_size_program-reuse-first.rgbaf",
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "1aef0fd1",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/2-wrong_size_program-reuse-steady.rgbaf",
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "9ce6a411",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-animated_127-literal-first.rgbaf",
+      "sha256": "dbf3235ce6c453e6acd442cf4eb519593dea26f2330dd33eacd502df4c805f8c"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "9ce6a411",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-animated_127-literal-steady.rgbaf",
+      "sha256": "dbf3235ce6c453e6acd442cf4eb519593dea26f2330dd33eacd502df4c805f8c"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "9ce6a411",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-animated_127-reuse-first.rgbaf",
+      "sha256": "dbf3235ce6c453e6acd442cf4eb519593dea26f2330dd33eacd502df4c805f8c"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "9ce6a411",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-animated_127-reuse-steady.rgbaf",
+      "sha256": "dbf3235ce6c453e6acd442cf4eb519593dea26f2330dd33eacd502df4c805f8c"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "057f418c",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-animated_flair-literal-first.rgbaf",
+      "sha256": "99db443d0aae7599a4183d1bf378310dc1c8baa9b067cfc35eb4a0eb774348af"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "057f418c",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-animated_flair-reuse-first.rgbaf",
+      "sha256": "99db443d0aae7599a4183d1bf378310dc1c8baa9b067cfc35eb4a0eb774348af"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "057f418c",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-animated_flair-literal-steady.rgbaf",
+      "sha256": "99db443d0aae7599a4183d1bf378310dc1c8baa9b067cfc35eb4a0eb774348af"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "057f418c",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-animated_flair-reuse-steady.rgbaf",
+      "sha256": "99db443d0aae7599a4183d1bf378310dc1c8baa9b067cfc35eb4a0eb774348af"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "3211f5d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-animated_zero_colour-literal-first.rgbaf",
+      "sha256": "cdbe4e06969162068b9a606c8f57a362dae6a192f56c3b10813080c626156015"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "3211f5d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-animated_zero_colour-literal-steady.rgbaf",
+      "sha256": "cdbe4e06969162068b9a606c8f57a362dae6a192f56c3b10813080c626156015"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "3211f5d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-animated_zero_colour-reuse-first.rgbaf",
+      "sha256": "cdbe4e06969162068b9a606c8f57a362dae6a192f56c3b10813080c626156015"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "02f71b28",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-callback_disconnected-literal-first.rgbaf",
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "3211f5d6",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-animated_zero_colour-reuse-steady.rgbaf",
+      "sha256": "cdbe4e06969162068b9a606c8f57a362dae6a192f56c3b10813080c626156015"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "02f71b28",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-callback_disconnected-literal-steady.rgbaf",
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "02f71b28",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-callback_disconnected-reuse-first.rgbaf",
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "02f71b28",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-callback_disconnected-reuse-steady.rgbaf",
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "072a5751",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-camera_and_radius-literal-first.rgbaf",
+      "sha256": "02a995f68e1f40e10286a6d238eb3af971992c212b8d70b22efb678653d3f345"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "072a5751",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-camera_and_radius-literal-steady.rgbaf",
+      "sha256": "02a995f68e1f40e10286a6d238eb3af971992c212b8d70b22efb678653d3f345"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "072a5751",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-camera_and_radius-reuse-first.rgbaf",
+      "sha256": "02a995f68e1f40e10286a6d238eb3af971992c212b8d70b22efb678653d3f345"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "072a5751",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-camera_and_radius-reuse-steady.rgbaf",
+      "sha256": "02a995f68e1f40e10286a6d238eb3af971992c212b8d70b22efb678653d3f345"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-certificate_retired-literal-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-certificate_retired-literal-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-certificate_retired-reuse-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-certificate_retired-reuse-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-consumer_detached-literal-first.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-consumer_detached-literal-steady.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-consumer_detached-reuse-first.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "d8f49994",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-cull_hidden-literal-first.rgbaf",
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-consumer_detached-reuse-steady.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "d8f49994",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-cull_hidden-literal-steady.rgbaf",
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "d8f49994",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-cull_hidden-reuse-first.rgbaf",
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "d8f49994",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-cull_hidden-reuse-steady.rgbaf",
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-cull_restored-literal-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-cull_restored-reuse-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-cull_restored-literal-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-cull_restored-reuse-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-disabled-literal-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-disabled-literal-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-disabled-reuse-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-disabled-reuse-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-disabled_publication-literal-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-disabled_publication-literal-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-disabled_publication-reuse-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-disabled_publication-reuse-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-foreign_frame_callback-literal-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-foreign_frame_callback-literal-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-foreign_frame_callback-reuse-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-foreign_frame_callback-reuse-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-foreign_shader-literal-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-foreign_shader-literal-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-foreign_shader-reuse-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-foreign_shader-reuse-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "02f71b28",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-foreign_texture_callback-literal-first.rgbaf",
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "02f71b28",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-foreign_texture_callback-literal-steady.rgbaf",
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "02f71b28",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-foreign_texture_callback-reuse-first.rgbaf",
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "02f71b28",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-foreign_texture_callback-reuse-steady.rgbaf",
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-frame_callback_disconnected-literal-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-frame_callback_disconnected-literal-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-frame_callback_disconnected-reuse-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-frame_callback_disconnected-reuse-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "4dde6df2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-geometry_changed-literal-first.rgbaf",
+      "sha256": "46b4ba17e0f77ebb68578840cff42e20072b00ddafbc0f90e4cc43b764ca4d6a"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "4dde6df2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-geometry_changed-literal-steady.rgbaf",
+      "sha256": "46b4ba17e0f77ebb68578840cff42e20072b00ddafbc0f90e4cc43b764ca4d6a"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "4dde6df2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-geometry_changed-reuse-first.rgbaf",
+      "sha256": "46b4ba17e0f77ebb68578840cff42e20072b00ddafbc0f90e4cc43b764ca4d6a"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "4dde6df2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-geometry_changed-reuse-steady.rgbaf",
+      "sha256": "46b4ba17e0f77ebb68578840cff42e20072b00ddafbc0f90e4cc43b764ca4d6a"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-geometry_restored-literal-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-geometry_restored-literal-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-geometry_restored-reuse-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-geometry_restored-reuse-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-inactive_nonfinite_program-literal-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-inactive_nonfinite_program-literal-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-inactive_nonfinite_program-reuse-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-inactive_nonfinite_program-reuse-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-invalid_curve_program-literal-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-invalid_curve_program-literal-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-invalid_curve_program-reuse-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-invalid_curve_program-reuse-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "1f7fbb9d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-live_hdr_owned_program-literal-first.rgbaf",
+      "sha256": "1cfe73711220de4b685904cb8817db6ff8a156df6c014dd8f651d43d73c62ab3"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "1f7fbb9d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-live_hdr_owned_program-literal-steady.rgbaf",
+      "sha256": "1cfe73711220de4b685904cb8817db6ff8a156df6c014dd8f651d43d73c62ab3"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "1f7fbb9d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-live_hdr_owned_program-reuse-first.rgbaf",
+      "sha256": "1cfe73711220de4b685904cb8817db6ff8a156df6c014dd8f651d43d73c62ab3"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "1f7fbb9d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-live_hdr_owned_program-reuse-steady.rgbaf",
+      "sha256": "1cfe73711220de4b685904cb8817db6ff8a156df6c014dd8f651d43d73c62ab3"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "02f71b28",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-owned_current_publication-literal-first.rgbaf",
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "02f71b28",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-owned_current_publication-literal-steady.rgbaf",
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "02f71b28",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-owned_current_publication-reuse-first.rgbaf",
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "02f71b28",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-owned_current_publication-reuse-steady.rgbaf",
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "02f71b28",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-previous_only_127-literal-first.rgbaf",
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "02f71b28",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-previous_only_127-literal-steady.rgbaf",
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "02f71b28",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-previous_only_127-reuse-first.rgbaf",
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "02f71b28",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-previous_only_127-reuse-steady.rgbaf",
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "02f71b28",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-previous_restored-literal-first.rgbaf",
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "02f71b28",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-previous_restored-literal-steady.rgbaf",
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "02f71b28",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-previous_restored-reuse-steady.rgbaf",
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "02f71b28",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-previous_restored-reuse-first.rgbaf",
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "634e4973",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-program_in_place-literal-steady.rgbaf",
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "634e4973",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-program_in_place-literal-first.rgbaf",
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "634e4973",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-program_in_place-reuse-steady.rgbaf",
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "634e4973",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-program_in_place-reuse-first.rgbaf",
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "634e4973",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-program_recreated-literal-first.rgbaf",
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "634e4973",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-program_recreated-literal-steady.rgbaf",
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "634e4973",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-program_recreated-reuse-first.rgbaf",
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "634e4973",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-program_recreated-reuse-steady.rgbaf",
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-program_restored-literal-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-program_restored-literal-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-program_restored-reuse-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-program_restored-reuse-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "1f7fbb9d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-projection_one-literal-first.rgbaf",
+      "sha256": "1cfe73711220de4b685904cb8817db6ff8a156df6c014dd8f651d43d73c62ab3"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "1f7fbb9d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-projection_one-literal-steady.rgbaf",
+      "sha256": "1cfe73711220de4b685904cb8817db6ff8a156df6c014dd8f651d43d73c62ab3"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "1f7fbb9d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-projection_one-reuse-first.rgbaf",
+      "sha256": "1cfe73711220de4b685904cb8817db6ff8a156df6c014dd8f651d43d73c62ab3"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "1f7fbb9d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-projection_one-reuse-steady.rgbaf",
+      "sha256": "1cfe73711220de4b685904cb8817db6ff8a156df6c014dd8f651d43d73c62ab3"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "52e416a2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-projection_zero-literal-first.rgbaf",
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "52e416a2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-projection_zero-reuse-first.rgbaf",
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "52e416a2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-projection_zero-literal-steady.rgbaf",
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-reenabled-literal-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "52e416a2",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-projection_zero-reuse-steady.rgbaf",
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-reenabled-reuse-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-reenabled-literal-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-reenabled-reuse-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 10368,
+      "crc32": "c35c73c4",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-resized-literal-first.rgbaf",
+      "sha256": "fff838bfb80869ae1aac2b496a46f149660f12e380d3c8ce60f658ad5e14fa49"
+    },
+    {
+      "bytes": 10368,
+      "crc32": "c35c73c4",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-resized-reuse-first.rgbaf",
+      "sha256": "fff838bfb80869ae1aac2b496a46f149660f12e380d3c8ce60f658ad5e14fa49"
+    },
+    {
+      "bytes": 10368,
+      "crc32": "c35c73c4",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-resized-literal-steady.rgbaf",
+      "sha256": "fff838bfb80869ae1aac2b496a46f149660f12e380d3c8ce60f658ad5e14fa49"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-resize_restored-literal-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 10368,
+      "crc32": "c35c73c4",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-resized-reuse-steady.rgbaf",
+      "sha256": "fff838bfb80869ae1aac2b496a46f149660f12e380d3c8ce60f658ad5e14fa49"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-resize_restored-reuse-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-resize_restored-literal-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-second_texture_consumer-literal-first.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-resize_restored-reuse-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-second_texture_consumer-literal-steady.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-second_texture_consumer-reuse-first.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-shader_restored-literal-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-second_texture_consumer-reuse-steady.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-shader_restored-literal-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-shader_restored-reuse-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "d8f49994",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-source_layer_hidden-literal-first.rgbaf",
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-shader_restored-reuse-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "d8f49994",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-source_layer_hidden-literal-steady.rgbaf",
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "d8f49994",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-source_layer_hidden-reuse-first.rgbaf",
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "d8f49994",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-source_layer_hidden-reuse-steady.rgbaf",
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-source_layer_restored-literal-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-source_layer_restored-literal-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-source_layer_restored-reuse-first.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e252190d",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-source_layer_restored-reuse-steady.rgbaf",
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-static_nonzero-literal-first.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-static_nonzero-literal-steady.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-static_nonzero-reuse-first.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-static_nonzero-reuse-steady.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-static_restored-literal-first.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-static_restored-literal-steady.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-static_restored-reuse-first.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-static_restored-reuse-steady.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-target_recreated-literal-first.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-target_recreated-reuse-first.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-target_recreated-literal-steady.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-target_recreated-reuse-steady.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-time_only-literal-first.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-time_only-reuse-first.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-time_only-literal-steady.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-time_only-reuse-steady.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-wrapped_callback_detached-literal-first.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-wrapped_callback_detached-literal-steady.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-wrapped_callback_detached-reuse-first.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-wrapped_callback_detached-reuse-steady.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-wrapped_texture_callback-literal-steady.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-wrapped_texture_callback-literal-first.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-wrapped_texture_callback-reuse-steady.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "e51af0e3",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-wrapped_texture_callback-reuse-first.rgbaf",
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "634e4973",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-wrong_size_program-literal-steady.rgbaf",
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "634e4973",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-wrong_size_program-literal-first.rgbaf",
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "634e4973",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-wrong_size_program-reuse-first.rgbaf",
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf"
+    },
+    {
+      "bytes": 8192,
+      "crc32": "634e4973",
+      "path": "acquired/correctness/emission-target-controls/04-emission-target/raw/3-wrong_size_program-reuse-steady.rgbaf",
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf"
+    },
+    {
+      "bytes": 23279,
+      "crc32": "daa8e6e9",
+      "path": "acquired/correctness/emission-target-controls/05-emission-main/emission-main.log",
+      "sha256": "9563978258b86395c0b86d45edaeacb613b1c2ed23bbf05112beb018ab56602a"
+    },
+    {
+      "bytes": 25929,
+      "crc32": "ac724280",
+      "path": "acquired/correctness/emission-target-controls/05-emission-main/raw/emission-target-main.json",
+      "sha256": "3777d1c7a3d72b4506c0ec126b00033affb23802a5732880f3aa8e343b6edaec"
+    },
+    {
+      "bytes": 8660880,
+      "crc32": "9baa8be2",
+      "path": "acquired/correctness/emission-target-controls/05-emission-main/raw/ordinary_world_replacement-literal.rgbaf",
+      "sha256": "a0e6c1c6a584f5b251028ff8782a71530b8cea0f19a6772e7aa60ec010ed9066"
+    },
+    {
+      "bytes": 3309,
+      "crc32": "edeeba5a",
+      "path": "acquired/correctness/emission-target-controls/05-emission-main/performance.jsonl",
+      "sha256": "b3d23c45b459866302dcde2a7bbc24b1211523f5c886aa8c640ac68aa0e671d0"
+    },
+    {
+      "bytes": 8660880,
+      "crc32": "9baa8be2",
+      "path": "acquired/correctness/emission-target-controls/05-emission-main/raw/ordinary_world_replacement-retained.rgbaf",
+      "sha256": "a0e6c1c6a584f5b251028ff8782a71530b8cea0f19a6772e7aa60ec010ed9066"
+    },
+    {
+      "bytes": 8660880,
+      "crc32": "9baa8be2",
+      "path": "acquired/correctness/emission-target-controls/05-emission-main/raw/original_seed_installation-literal.rgbaf",
+      "sha256": "a0e6c1c6a584f5b251028ff8782a71530b8cea0f19a6772e7aa60ec010ed9066"
+    },
+    {
+      "bytes": 8660880,
+      "crc32": "9baa8be2",
+      "path": "acquired/correctness/emission-target-controls/05-emission-main/raw/original_seed_installation-retained.rgbaf",
+      "sha256": "a0e6c1c6a584f5b251028ff8782a71530b8cea0f19a6772e7aa60ec010ed9066"
+    },
+    {
+      "bytes": 169057,
+      "crc32": "d3fde3bc",
+      "path": "acquired/correctness/emission-target-controls/06-emission-step/emission-step.log",
+      "sha256": "6d2aada2850a5d04a8669df678887dc053c10cdb7e731decea4fc3f5ee03ce32"
+    },
+    {
+      "bytes": 186823,
+      "crc32": "7082ad0d",
+      "path": "acquired/correctness/emission-target-controls/06-emission-step/performance.jsonl",
+      "sha256": "5d1049b45784e8948a767e0425ab52311e65137a8f284894cbdfe2b1afcb3af7"
+    },
+    {
+      "bytes": 2207536,
+      "crc32": "a159bf19",
+      "path": "acquired/correctness/emission-target-controls/06-emission-step/raw/changed_step_complete-literal.rgbaf",
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b"
+    },
+    {
+      "bytes": 2207536,
+      "crc32": "a159bf19",
+      "path": "acquired/correctness/emission-target-controls/06-emission-step/raw/duplicate_completion_same_world-literal.rgbaf",
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b"
+    },
+    {
+      "bytes": 2207536,
+      "crc32": "a159bf19",
+      "path": "acquired/correctness/emission-target-controls/06-emission-step/raw/changed_step_complete-retained.rgbaf",
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b"
+    },
+    {
+      "bytes": 2207536,
+      "crc32": "a159bf19",
+      "path": "acquired/correctness/emission-target-controls/06-emission-step/raw/duplicate_completion_same_world-retained.rgbaf",
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b"
+    },
+    {
+      "bytes": 2207536,
+      "crc32": "a159bf19",
+      "path": "acquired/correctness/emission-target-controls/06-emission-step/raw/held_reset_before_native_claim-literal.rgbaf",
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b"
+    },
+    {
+      "bytes": 2207536,
+      "crc32": "a159bf19",
+      "path": "acquired/correctness/emission-target-controls/06-emission-step/raw/held_reset_before_native_claim-retained.rgbaf",
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b"
+    },
+    {
+      "bytes": 2207536,
+      "crc32": "a159bf19",
+      "path": "acquired/correctness/emission-target-controls/06-emission-step/raw/held_stop_before_native_claim-literal.rgbaf",
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b"
+    },
+    {
+      "bytes": 2207536,
+      "crc32": "a159bf19",
+      "path": "acquired/correctness/emission-target-controls/06-emission-step/raw/held_stop_before_native_claim-retained.rgbaf",
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b"
+    },
+    {
+      "bytes": 2207536,
+      "crc32": "a159bf19",
+      "path": "acquired/correctness/emission-target-controls/06-emission-step/raw/install_1-literal.rgbaf",
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b"
+    },
+    {
+      "bytes": 2207536,
+      "crc32": "a159bf19",
+      "path": "acquired/correctness/emission-target-controls/06-emission-step/raw/install_1-retained.rgbaf",
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b"
+    },
+    {
+      "bytes": 2207536,
+      "crc32": "a159bf19",
+      "path": "acquired/correctness/emission-target-controls/06-emission-step/raw/install_2-literal.rgbaf",
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b"
+    },
+    {
+      "bytes": 2207536,
+      "crc32": "a159bf19",
+      "path": "acquired/correctness/emission-target-controls/06-emission-step/raw/install_2-retained.rgbaf",
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b"
+    },
+    {
+      "bytes": 2207536,
+      "crc32": "a159bf19",
+      "path": "acquired/correctness/emission-target-controls/06-emission-step/raw/install_3-literal.rgbaf",
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b"
+    },
+    {
+      "bytes": 2207536,
+      "crc32": "a159bf19",
+      "path": "acquired/correctness/emission-target-controls/06-emission-step/raw/install_3-retained.rgbaf",
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b"
+    },
+    {
+      "bytes": 2207536,
+      "crc32": "a159bf19",
+      "path": "acquired/correctness/emission-target-controls/06-emission-step/raw/late_completion_after_replacement-literal.rgbaf",
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b"
+    },
+    {
+      "bytes": 2207536,
+      "crc32": "a159bf19",
+      "path": "acquired/correctness/emission-target-controls/06-emission-step/raw/late_completion_after_replacement-retained.rgbaf",
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b"
+    },
+    {
+      "bytes": 577240,
+      "crc32": "b26f930e",
+      "path": "acquired/correctness/emission-target-controls/06-emission-step/raw/real-step-lifetime-packet-00.bin",
+      "sha256": "2b89d1d1b0649e4d8b452733bfcbc0e75ff1d3cf2ab48ccf4386c159a4f0c199"
+    },
+    {
+      "bytes": 1668089,
+      "crc32": "492cbe9b",
+      "path": "acquired/correctness/emission-target-controls/06-emission-step/raw/real-step-lifetime-packet-00.json",
+      "sha256": "41e6db09672bd0d5ae8e6d6cc835b7c332781487f43a8249acc78cb67a4ff7e4"
+    },
+    {
+      "bytes": 2207536,
+      "crc32": "a159bf19",
+      "path": "acquired/correctness/emission-target-controls/06-emission-step/raw/reset_completed-literal.rgbaf",
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b"
+    },
+    {
+      "bytes": 2207536,
+      "crc32": "a159bf19",
+      "path": "acquired/correctness/emission-target-controls/06-emission-step/raw/reset_completed-retained.rgbaf",
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b"
+    },
+    {
+      "bytes": 88013,
+      "crc32": "cccbdb7c",
+      "path": "acquired/correctness/emission-target-controls/07-test_cumulative_mechanical_workbench/captures/cumulative-mechanical-authoring.png",
+      "sha256": "414e24d2b78bd6a0a9da386f7e58c4ff56e9f8741f691fa63fdde9cb6dbdc2b5"
+    },
+    {
+      "bytes": 88032,
+      "crc32": "9d175f16",
+      "path": "acquired/correctness/emission-target-controls/07-test_cumulative_mechanical_workbench/captures/cumulative-mechanical-fragments.png",
+      "sha256": "79ffe0664546acae44774a8b58f40106cad9f8de5243c1a32b77a1ffe1452a1b"
+    },
+    {
+      "bytes": 4588,
+      "crc32": "ed73cd91",
+      "path": "acquired/correctness/emission-target-controls/07-test_cumulative_mechanical_workbench/installed-world.json",
+      "sha256": "c66339951ad1db60d20c40eb750e8aa103b456063acb347b245a79f594d2b8b9"
+    },
+    {
+      "bytes": 7207,
+      "crc32": "dd04df6e",
+      "path": "acquired/correctness/emission-target-controls/07-test_cumulative_mechanical_workbench/performance.jsonl",
+      "sha256": "998b06f8965f37941a2fe034af5aa0dd79c1bfd85150858bc7c7356fc0dfbe80"
+    },
+    {
+      "bytes": 22042,
+      "crc32": "30f80cfd",
+      "path": "acquired/correctness/emission-target-controls/07-test_cumulative_mechanical_workbench/test_cumulative_mechanical_workbench.log",
+      "sha256": "e8214dde72a156fbe9c952b757318545b6fa6958cf9fb9ced739162593dbf777"
+    },
+    {
+      "bytes": 465055,
+      "crc32": "97f297e1",
+      "path": "acquired/correctness/emission-target-controls/supervisor.json",
+      "sha256": "eec9167b9f45191a148e7097998c2665974ff890ef82fed8054c109f26dcefcc"
+    },
+    {
+      "bytes": 18913,
+      "crc32": "e68dedcd",
+      "path": "acquired/correctness/windows-candidate/candidate-provenance.json",
+      "sha256": "3bbdead310f63767b502d136d2481f44486063dc6b181fdbf9ba0a83630180f8"
+    },
+    {
+      "bytes": 102,
+      "crc32": "e8cf1a65",
+      "path": "acquired/correctness/windows-candidate/runtime.sha256",
+      "sha256": "5df5afc6d3b167e1ff715fe85c093f29208622988e1e43a1468308818f86dd91"
+    },
+    {
+      "bytes": 41,
+      "crc32": "40f7ddbe",
+      "path": "acquired/correctness/windows-candidate/source-sha.txt",
+      "sha256": "7456a3afa58cb12a2a1809de36cb5d34d6e5bc913bfc1f2f0aad8d5b30e93535"
+    },
+    {
+      "bytes": 799003,
+      "crc32": "ad1ed97e",
+      "path": "acquired/correctness-producer.log",
+      "sha256": "70f39fc725aba2d0685e64c60b777f0b068a8c5d57714d15c5210f915a4ce91b"
+    },
+    {
+      "bytes": 141,
+      "crc32": "b7d9295c",
+      "path": "acquired/correctness/windows-candidate/toolchain.txt",
+      "sha256": "f98fdba363587b356edff2f39e9ed1ec133eea37829be352d5737c0a3b869b16"
+    },
+    {
+      "bytes": 18913,
+      "crc32": "e68dedcd",
+      "path": "acquired/native-candidate-windows/candidate-provenance.json",
+      "sha256": "3bbdead310f63767b502d136d2481f44486063dc6b181fdbf9ba0a83630180f8"
+    },
+    {
+      "bytes": 7892480,
+      "crc32": "3b545a25",
+      "path": "acquired/native-candidate-windows/cybersand_native.windows.x86_64.dll",
+      "sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26"
+    },
+    {
+      "bytes": 102,
+      "crc32": "e8cf1a65",
+      "path": "acquired/native-candidate-windows/runtime.sha256",
+      "sha256": "5df5afc6d3b167e1ff715fe85c093f29208622988e1e43a1468308818f86dd91"
+    },
+    {
+      "bytes": 41,
+      "crc32": "40f7ddbe",
+      "path": "acquired/native-candidate-windows/source-sha.txt",
+      "sha256": "7456a3afa58cb12a2a1809de36cb5d34d6e5bc913bfc1f2f0aad8d5b30e93535"
+    },
+    {
+      "bytes": 141174,
+      "crc32": "33f7232a",
+      "path": "acquired/native-producer.log",
+      "sha256": "15fce06870d2a3ba38400d7be59137c4fda36d01ceea097d12022c9619c73f2d"
+    },
+    {
+      "bytes": 141,
+      "crc32": "b7d9295c",
+      "path": "acquired/native-candidate-windows/toolchain.txt",
+      "sha256": "f98fdba363587b356edff2f39e9ed1ec133eea37829be352d5737c0a3b869b16"
+    },
+    {
+      "bytes": 0,
+      "crc32": "00000000",
+      "path": "acquired/windows-lfs-runtime/acquisition/lfs-pull-1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 40,
+      "crc32": "427bd1e6",
+      "path": "acquired/windows-lfs-runtime/acquisition/lfs-setup.log",
+      "sha256": "4fea4bc2b3b77e0192bd58ef65c3a0c982ecc7409dbffab6873bb6e04be6a875"
+    },
+    {
+      "bytes": 1766,
+      "crc32": "07622374",
+      "path": "acquired/windows-lfs-runtime/acquisition/receipt.json",
+      "sha256": "fc827a23f54587d65fae7438a59318766df57c34e7056494061117fcb0e54a3f"
+    },
+    {
+      "bytes": 1005,
+      "crc32": "983c4e8e",
+      "path": "acquired/windows-lfs-runtime/manifest.json",
+      "sha256": "fb61b6a5ff115893387f5c02e8fdaf558c1eb059cf31e50c0204ab37f7499e17"
+    },
+    {
+      "bytes": 258,
+      "crc32": "48709ee7",
+      "path": "acquired/windows-lfs-runtime/stage-result.json",
+      "sha256": "71a6d3df81d9fac09707d12829912fc3a64cfacf6af44de88a4209d5f07c30fa"
+    },
+    {
+      "bytes": 9985536,
+      "crc32": "e5078490",
+      "path": "acquired/windows-lfs-runtime/payload/godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+    },
+    {
+      "bytes": 87141,
+      "crc32": "3d7fede7",
+      "path": "observed/00-on/00-import/import.log",
+      "sha256": "1ae50e4e1b421653eaa52dff68e51c3ecbb39fb2825cc6627120f1f39427988e"
+    },
+    {
+      "bytes": 2624,
+      "crc32": "27b5650b",
+      "path": "observed/00-on/00-import/performance.jsonl",
+      "sha256": "113e4f0de36ac9d53b9c14956f7fd5185804614ef2fbce3537457ffef0cdc394"
+    },
+    {
+      "bytes": 4612,
+      "crc32": "7e62c997",
+      "path": "observed/00-on/01-test_megaflora_performance_app/installed-world.json",
+      "sha256": "1754a62c1be03cf0986d9e58dd4cda9ffd8f5960e13c8caeb3e25ca4f88b7eea"
+    },
+    {
+      "bytes": 15995,
+      "crc32": "182dc2ad",
+      "path": "observed/00-on/01-test_megaflora_performance_app/performance.jsonl",
+      "sha256": "a65902c3c985fd23ca8d516008590aaeb5df6a06ffd7e1c6f0ed33446b824769"
+    },
+    {
+      "bytes": 1801328,
+      "crc32": "9636310d",
+      "path": "observed/00-on/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/megaflora-performance-app.json",
+      "sha256": "9ca0217280676d08e18ec822be062ab65c71f1b7ca033d57392788b1383501d5"
+    },
+    {
+      "bytes": 251264,
+      "crc32": "2dff0776",
+      "path": "observed/00-on/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/performance-cut.png",
+      "sha256": "fee565acbda9b56d84a3d480552752ed3690e9c92d83cd30fe51c64d820301cd"
+    },
+    {
+      "bytes": 294187,
+      "crc32": "2196c2f4",
+      "path": "observed/00-on/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/performance-live-edit.png",
+      "sha256": "1e39c32ca685cb1516e92571738846fa007725be9f931567e75de1dc6438df6a"
+    },
+    {
+      "bytes": 56023,
+      "crc32": "966144dd",
+      "path": "observed/00-on/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/performance-reopened.png",
+      "sha256": "a05f56edc3aa5134481a5254e349381b2d2b149c97a345fb1737cc005878add6"
+    },
+    {
+      "bytes": 294155,
+      "crc32": "395b62b6",
+      "path": "observed/00-on/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/performance-recovered.png",
+      "sha256": "829182cd006c1af0b1e659c8d689ecda0609c3143bf3ea4749a4dde1855881fd"
+    },
+    {
+      "bytes": 249762,
+      "crc32": "a421ca4e",
+      "path": "observed/00-on/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/performance-settled.png",
+      "sha256": "4bd2635b88d41ceb7ec7f6bbfb23aa793f5d9d59e5adf49eb2d4f289e8d054f9"
+    },
+    {
+      "bytes": 1467644,
+      "crc32": "b37c00d5",
+      "path": "observed/00-on/01-test_megaflora_performance_app/test_megaflora_performance_app.log",
+      "sha256": "9815ce71c572fac8e6e2c7e8d0f63c12b51a0d64e6b7af58bece022f298842ef"
+    },
+    {
+      "bytes": 296879,
+      "crc32": "714ac399",
+      "path": "observed/00-on/scoped-candidate.json",
+      "sha256": "dc7b74b66471e959348f959c998d094680bb139692477552fb14dfc01bbeec61"
+    },
+    {
+      "bytes": 2472,
+      "crc32": "d8b6d00e",
+      "path": "observed/00-on-environment.json",
+      "sha256": "84e5e1d85bd0e27bd09e0774598d1db3720b2e9dfe73a82dfb92e371b072448f"
+    },
+    {
+      "bytes": 1555401,
+      "crc32": "9bb1ba22",
+      "path": "observed/00-on-supervisor.log",
+      "sha256": "80308062bb690bbe55c138fe86d1dc986873e076b7bcd9dfee9a5e1722dfcee8"
+    },
+    {
+      "bytes": 1182,
+      "crc32": "84705393",
+      "path": "observed/01-off/00-import/import.log",
+      "sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+    },
+    {
+      "bytes": 2623,
+      "crc32": "a969a0dc",
+      "path": "observed/01-off/00-import/performance.jsonl",
+      "sha256": "6544273e690613698ff7095fe832a713e71f817021a6782dff487cee76650ce6"
+    },
+    {
+      "bytes": 4594,
+      "crc32": "e27d868b",
+      "path": "observed/01-off/01-test_megaflora_performance_app/installed-world.json",
+      "sha256": "a6cbaa17ba64fb3b27657fe3b86179fd39cf72ebf002c890a81bdc1bc15d240e"
+    },
+    {
+      "bytes": 15996,
+      "crc32": "da1ae1b8",
+      "path": "observed/01-off/01-test_megaflora_performance_app/performance.jsonl",
+      "sha256": "a8eeb165ffe1b8733be9de996748cb02bf65aad855e6880dbe8075132b1797cb"
+    },
+    {
+      "bytes": 1438213,
+      "crc32": "a5697f9e",
+      "path": "observed/01-off/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/megaflora-performance-app.json",
+      "sha256": "67756da2751d4dc5c743cf442ab5b22b69e802c1c3d8680e101e4510f8ece22d"
+    },
+    {
+      "bytes": 251263,
+      "crc32": "1754206f",
+      "path": "observed/01-off/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/performance-cut.png",
+      "sha256": "308a787211d5d30d8d02caea68a73539bda0fb6c997ade9ef5f334234c1db682"
+    },
+    {
+      "bytes": 294326,
+      "crc32": "e02f8121",
+      "path": "observed/01-off/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/performance-live-edit.png",
+      "sha256": "f2cca5c08232d495ccef982b762a3d896f1e57db955478a96183f5daab3cafa9"
+    },
+    {
+      "bytes": 294274,
+      "crc32": "8a665390",
+      "path": "observed/01-off/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/performance-recovered.png",
+      "sha256": "83e13e4715093ae3b58bee70fafb22bda2ad506ffeb851b3c59a2bc24ff6c23f"
+    },
+    {
+      "bytes": 56022,
+      "crc32": "55a4be8b",
+      "path": "observed/01-off/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/performance-reopened.png",
+      "sha256": "56c31c16767ff35a5507839612f335d1356400e23ac3f03b341b2d54fe6d2bf3"
+    },
+    {
+      "bytes": 249757,
+      "crc32": "d132d6c5",
+      "path": "observed/01-off/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/performance-settled.png",
+      "sha256": "4150d94fe69813a6def636545fae78b0d2ab810bcdabcaadd3d7f3743f5fe769"
+    },
+    {
+      "bytes": 1231222,
+      "crc32": "5f047e6c",
+      "path": "observed/01-off/01-test_megaflora_performance_app/test_megaflora_performance_app.log",
+      "sha256": "91fb900065ba3bb42838933167f5298d658b912213a736363c41de5a38f816ac"
+    },
+    {
+      "bytes": 296844,
+      "crc32": "7e83794a",
+      "path": "observed/01-off/scoped-candidate.json",
+      "sha256": "0f5091e9c2d3e8f737b36958b43072cea7aa321af931006da6dec0cdc3a4a9c8"
+    },
+    {
+      "bytes": 1233020,
+      "crc32": "4bfdf4d6",
+      "path": "observed/01-off-supervisor.log",
+      "sha256": "308777246cc96ccbfc0b28521a960e68c66d1118138b3de9a26f9ee399bb90cd"
+    },
+    {
+      "bytes": 2487,
+      "crc32": "d0ac5d2b",
+      "path": "observed/01-off-environment.json",
+      "sha256": "720b9065896059ae4b86fc4fe1cf033ca288cf15b1ff64c9a417604d62174302"
+    },
+    {
+      "bytes": 1182,
+      "crc32": "84705393",
+      "path": "observed/02-off/00-import/import.log",
+      "sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+    },
+    {
+      "bytes": 2623,
+      "crc32": "d6f2102a",
+      "path": "observed/02-off/00-import/performance.jsonl",
+      "sha256": "5fed1707d71874ce4b111794a21a970dd884e4d606a6e2c197f0d8eb52a700ed"
+    },
+    {
+      "bytes": 4593,
+      "crc32": "88eaff72",
+      "path": "observed/02-off/01-test_megaflora_performance_app/installed-world.json",
+      "sha256": "3bcb028414cb659b3938925ff8b83f8b5069d784d854f8d67ee2cbf10636bf86"
+    },
+    {
+      "bytes": 15998,
+      "crc32": "55d248cd",
+      "path": "observed/02-off/01-test_megaflora_performance_app/performance.jsonl",
+      "sha256": "c385c41647a90084b5ae1ce752d703be9f42c6013ffea8a42de11a6847818fec"
+    },
+    {
+      "bytes": 1425695,
+      "crc32": "59759df8",
+      "path": "observed/02-off/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/megaflora-performance-app.json",
+      "sha256": "2e0784d8a1b101931f631fbfb1d257552186a5a20cbaa20abe7781236f8f65fd"
+    },
+    {
+      "bytes": 251263,
+      "crc32": "1039560a",
+      "path": "observed/02-off/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/performance-cut.png",
+      "sha256": "b1ba7f0a8df0708bcf2068e912cbaf133fa3513597db57e74eb74d7850585121"
+    },
+    {
+      "bytes": 294050,
+      "crc32": "4ec70172",
+      "path": "observed/02-off/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/performance-live-edit.png",
+      "sha256": "8a4b891ca44ef18d159ff49d5a37ca3a10d7e900940cc13ea3aae0d3ca6ca1d9"
+    },
+    {
+      "bytes": 294060,
+      "crc32": "e13ace71",
+      "path": "observed/02-off/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/performance-recovered.png",
+      "sha256": "fd6ebbba2b696f485f4cdc8e6dfeea555fd2fccb1179a2b88c5c90d40a9c756b"
+    },
+    {
+      "bytes": 56023,
+      "crc32": "966144dd",
+      "path": "observed/02-off/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/performance-reopened.png",
+      "sha256": "a05f56edc3aa5134481a5254e349381b2d2b149c97a345fb1737cc005878add6"
+    },
+    {
+      "bytes": 249760,
+      "crc32": "cbc30aec",
+      "path": "observed/02-off/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/performance-settled.png",
+      "sha256": "df2f9e9e3e846dcee00565c8a1c05c2e3222c328f8ef6fd80afe7481a799579c"
+    },
+    {
+      "bytes": 1223483,
+      "crc32": "b71e6cee",
+      "path": "observed/02-off/01-test_megaflora_performance_app/test_megaflora_performance_app.log",
+      "sha256": "96d3575f7984deff8337c1bcfa756df2c3936c255aa0f413aeb18190780dca4f"
+    },
+    {
+      "bytes": 296844,
+      "crc32": "d412d031",
+      "path": "observed/02-off/scoped-candidate.json",
+      "sha256": "65a4b3047fd14827b876efce21949ee69aa00249d45b4757c7d7119717cf1cf2"
+    },
+    {
+      "bytes": 2487,
+      "crc32": "97ff9b52",
+      "path": "observed/02-off-environment.json",
+      "sha256": "f7bb5e3136bef92a13520dffe364d4038fddeb45323d32c4da3abce0b61217d3"
+    },
+    {
+      "bytes": 1182,
+      "crc32": "84705393",
+      "path": "observed/03-on/00-import/import.log",
+      "sha256": "1b3475b1bed81cfb316d94630b0789c237eb7bc5353cea95becb12bc27b89b59"
+    },
+    {
+      "bytes": 1225281,
+      "crc32": "f0623a47",
+      "path": "observed/02-off-supervisor.log",
+      "sha256": "923b811bbb2048bd2c31db3daceb58a58a4a03f6719b6d553d6a3706f590e529"
+    },
+    {
+      "bytes": 2623,
+      "crc32": "dc91c45d",
+      "path": "observed/03-on/00-import/performance.jsonl",
+      "sha256": "82f9493aa05bdf1c0eeae3a1ec26c161c82f3e65f3cb7606ae3ce57cc5c5a6c3"
+    },
+    {
+      "bytes": 4612,
+      "crc32": "efa9eb4c",
+      "path": "observed/03-on/01-test_megaflora_performance_app/installed-world.json",
+      "sha256": "6215b877304fce7240687f923227fd0628b16eabe6dda72ab10cb1b0c55e1237"
+    },
+    {
+      "bytes": 15998,
+      "crc32": "c04388a1",
+      "path": "observed/03-on/01-test_megaflora_performance_app/performance.jsonl",
+      "sha256": "81766754e7f87f41b4fb6d1be32c11411e0891196aca39e10d8f0d86823531f0"
+    },
+    {
+      "bytes": 1809533,
+      "crc32": "41ebe846",
+      "path": "observed/03-on/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/megaflora-performance-app.json",
+      "sha256": "a381ac20ca6b86cf2d4be856053ebcf83b0c0a4c50537ffd9b75854d6ac3ff0a"
+    },
+    {
+      "bytes": 251264,
+      "crc32": "690d4197",
+      "path": "observed/03-on/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/performance-cut.png",
+      "sha256": "7526a5c3b9b2f36b6382e9f28711b5086bd286cd8265b49b9fe8a0acebabb754"
+    },
+    {
+      "bytes": 294199,
+      "crc32": "3effe268",
+      "path": "observed/03-on/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/performance-live-edit.png",
+      "sha256": "bedef6e1fb9b87d8574f4dacc61aef17100e2b012bf7ab45f4928a4c4b1e4825"
+    },
+    {
+      "bytes": 294144,
+      "crc32": "a03d3d42",
+      "path": "observed/03-on/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/performance-recovered.png",
+      "sha256": "870f0657467c87e648f03120b1d81d3d841723676291730dfd55cbfba5f734be"
+    },
+    {
+      "bytes": 56023,
+      "crc32": "966144dd",
+      "path": "observed/03-on/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/performance-reopened.png",
+      "sha256": "a05f56edc3aa5134481a5254e349381b2d2b149c97a345fb1737cc005878add6"
+    },
+    {
+      "bytes": 249758,
+      "crc32": "8f0b5b7a",
+      "path": "observed/03-on/01-test_megaflora_performance_app/test_megaflora_performance_app-artifacts/performance-settled.png",
+      "sha256": "b4a17d6f0b6410866f6c33975fd57571818bd3533f72847e85c6249168532b5e"
+    },
+    {
+      "bytes": 1473154,
+      "crc32": "54245ac7",
+      "path": "observed/03-on/01-test_megaflora_performance_app/test_megaflora_performance_app.log",
+      "sha256": "ac54be0597df09ddbba8021a3f7c3460afc699c17ec7605e2c4dac345c61e835"
+    },
+    {
+      "bytes": 296868,
+      "crc32": "51206b67",
+      "path": "observed/03-on/scoped-candidate.json",
+      "sha256": "c146f02f059b30700e6b1bc85033f0be7aeaee6518e6bbc12ff3e33c1b7e27f4"
+    },
+    {
+      "bytes": 2472,
+      "crc32": "5b4f9807",
+      "path": "observed/03-on-environment.json",
+      "sha256": "1fbdd0a581bf089f1a6900b99c8896ecbba25fb7edbd997d7fbcdb2a9933caa9"
+    },
+    {
+      "bytes": 1474952,
+      "crc32": "15191297",
+      "path": "observed/03-on-supervisor.log",
+      "sha256": "7fd73adb79bc65ba7bce8501540ff0fcbb110232c83ea86eb67ad63621a2f3bd"
+    },
+    {
+      "bytes": 1118502,
+      "crc32": "0b577d82",
+      "path": "observed/receipt.json",
+      "sha256": "adf315960d73179da750a9bd60ab7beb237922d8fae16ead89f5471cb1352bef"
+    },
+    {
+      "bytes": 69931,
+      "crc32": "dd089fdd",
+      "path": "prepared/compatibility.json",
+      "sha256": "98630840ca53feb3f798092951acfaca978faeb4be8cb2f92e93a27d4fd78f3b"
+    },
+    {
+      "bytes": 93,
+      "crc32": "8430af94",
+      "path": "prepared/compatibility.process.json",
+      "sha256": "3fd4a6113ba2fbbadcb1405fac55d83bd20193912104c6fca360e6a50f341ad6"
+    },
+    {
+      "bytes": 149704,
+      "crc32": "451c2203",
+      "path": "prepared/correctness-replay.json",
+      "sha256": "fe30d75bce1e1ef33bf13f01d51aafe8b08ad78b71a02e5fbf47bb4bb76594c3"
+    },
+    {
+      "bytes": 276341,
+      "crc32": "4bd3e73a",
+      "path": "prepared/prepared.json",
+      "sha256": "624ec0fddd1f977cb049233acab40d6bffed9a575df9642dd80ff3f15e293ad6"
+    },
+    {
+      "bytes": 807,
+      "crc32": "18931d1e",
+      "path": "prepared/rapier-install.json",
+      "sha256": "074068a0cc35f567b3ae82113c64064342ba56d8770e4c0da91320b1172c8e7a"
+    }
+  ],
+  "original": {
+    "all_crc_and_sha256_streamed": true,
+    "attempt": 1,
+    "bytes": 19481624,
+    "id": 16244228753,
+    "job_id": 147985610711,
+    "members": 465,
+    "run_id": 48210500648,
+    "sha256": "ef9679da8045c4e8a3477bd2e58ffa8e63a005a4711e66d5f10f97e4fa998f8b"
+  }
+}

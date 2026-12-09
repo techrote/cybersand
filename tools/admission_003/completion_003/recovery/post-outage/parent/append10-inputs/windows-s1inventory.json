@@ -1,0 +1,104 @@
+{
+  "schema": "cybersand.completion003.mature-windows-terminal-evidence-inventory.v1",
+  "source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+  "tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5",
+  "observer": "dabb036364f1e9fd6d7a79b58a585acac304a2a8",
+  "run": 48210500648,
+  "attempt": 1,
+  "job": 147985610711,
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/windows-original-mature-terminal-reduction.json",
+      "blob_sha": "263b5a98dc1fd83846e81f9c21f4ce0f88d4c5ec",
+      "bytes": 230052,
+      "sha256": "0273592382733ca6fdebdb93308a9fcbed378dc780d063b26b56cdc854417786"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/windows-original-mature-465-member-authentication.json",
+      "blob_sha": "06db8c965eedf9c315790f99078fa6fd2a1fd393",
+      "bytes": 140372,
+      "sha256": "319e370ead38754e73897184a2752884f00a38f0dfe7b2ed407c52ee5c2c82c0"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/windows-original-mature-bounded-interpretation.json",
+      "blob_sha": "79e60aa2c8feab0e8ee413db62adcf263dcbdb98",
+      "bytes": 10595,
+      "sha256": "8b8fbbf2c831197407fc6022c336ebd99de13b0a73c014d957045bcee5765f9a"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/windows-original-mature-provider-metadata.json",
+      "blob_sha": "30abd796801677fde5893e18696181f6e53808d5",
+      "bytes": 29138,
+      "sha256": "3a8c7b7b71b05bf6ab455dd1123fb0e6f759a069e76c3bfb52ed0b09f122ad7c"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/windows-original-mature-provider.log",
+      "blob_sha": "1da6c80680924300f2d3decab28be8db2a9e6dce",
+      "bytes": 219458,
+      "sha256": "46fffa9bb7454405850ca25abe4a78d6e4b9a52fc8b34db2a0d3868b266ddade"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/windows-original-mature-thin-subset-verification.json",
+      "blob_sha": "edb4bc20815937d70d44c2e7a6dbc2def4652fb4",
+      "bytes": 3149,
+      "sha256": "f92699c44102bbb9a49811394beb266ce90d828ca8653a5bb48f0ce7353b3444"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/windows-original-mature-observations-thin.zip",
+      "blob_sha": "179d6298cd25efc74e9b97e16b1e9a181d6263fb",
+      "bytes": 7329183,
+      "sha256": "918533b518da62933ed7445e70b7620b4ecfb7b0da29e9d164b08831341a59cf"
+    }
+  ],
+  "total_entry_bytes": 7961947,
+  "original_order": [
+    "on",
+    "off",
+    "off",
+    "on"
+  ],
+  "all_original_complete_readers_pass": true,
+  "original_seconds": [
+    1035.695,
+    1082.67,
+    1076.312,
+    1037.055
+  ],
+  "original_checks": [
+    1889,
+    1884,
+    1889,
+    1889
+  ],
+  "actual_on_active_sampled_reuse_rows": [
+    60,
+    58
+  ],
+  "raw_balanced_on_over_off": 0.9600589537105914,
+  "causal_gain_qualified": false,
+  "work_equality_observed": false,
+  "material_history_byte_equality_observed": false,
+  "adverse_tail": "Post-cut257-Step p95 acknowledgement ON273.875/272.804ms versus OFF228.150/233.530ms; keep alongside lower mean.",
+  "principal_source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "principal_advanced": false,
+  "production_default_changed": false,
+  "physical_acceptance": false,
+  "full_original_archive": {
+    "artifact": 16244228753,
+    "bytes": 19481624,
+    "sha256": "ef9679da8045c4e8a3477bd2e58ffa8e63a005a4711e66d5f10f97e4fa998f8b",
+    "all465_members_independently_verified": true,
+    "library_file_id": "libfile_1d80abe02f1081919330ff47657f03ea",
+    "version": 0,
+    "saved_readback_git_blob": "9a54d40eff964de8d5248c8b2f640a2ee61492bd",
+    "saved_readback_sha256": "d7ff98e95ec0602593beb86406ddad31587b689f3a783710f28f29a4efc2371a"
+  },
+  "subset": {
+    "included_original_members": 461,
+    "excluded_exact_runtime_duplicates": 4,
+    "metadata_members": 2,
+    "all_four_original_pure_readers_reproduce_from_subset": true,
+    "not_byte_identical_to_original": true,
+    "all_included_original_member_bytes_preserved": true
+  }
+}

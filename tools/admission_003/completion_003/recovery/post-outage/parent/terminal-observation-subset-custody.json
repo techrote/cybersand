@@ -1,0 +1,81 @@
+{
+  "schema": "cybersand.completion003.parent-terminal-observation-subset-custody.v1",
+  "observed_utc": "2026-12-09T03:36:21.848348+00:00",
+  "principal": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "application": "fdeaa353aa019c051f385111dea1f028a7e89961",
+  "rechecks_are_archive_custody_not_new_application_executions": true,
+  "records": [
+    {
+      "platform": "linux",
+      "run": 48215343226,
+      "original": {
+        "bytes": 50099797,
+        "sha256": "ae9be36e2f4bc31996e5c20a30f1bf2054779cf3cd5025f53d33f589bbaacc82",
+        "members": 440,
+        "crc_pass": true
+      },
+      "thin": {
+        "bytes": 4541840,
+        "sha256": "2ac98e6bdc27fb91a50e04b6742b587ac75a6dfe736d9c36e499593d86b04dfd",
+        "git_blob": "4bc89f864f7d83b5cf5d34364587bb2763249dd7",
+        "members": 439,
+        "crc_pass": true,
+        "included_original_members": 437,
+        "metadata_members": [
+          "readback/original-440-member-authentication.json",
+          "readback/subset-manifest.json"
+        ],
+        "exact_exclusions": [
+          "acquired/16242760258-original.zip",
+          "acquired/linux-runtime/libcybersand_native.linux.x86_64.so",
+          "acquired/linux-runtime/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"
+        ]
+      },
+      "all_included_original_member_bytes_equal": true,
+      "included_manifest": {
+        "rows": 437,
+        "canonical_json_sha256": "dd0455faee86f5d2a4faa0644c5ce5f223d273eae6c4744b69460e430616652b",
+        "source": "Every included member is present byte-for-byte in the thin ZIP and authenticated original. Equivalent complete member records are retained in specialist manifests and both ZIP metadata members."
+      }
+    },
+    {
+      "platform": "windows",
+      "run": 48210500648,
+      "original": {
+        "bytes": 19481624,
+        "sha256": "ef9679da8045c4e8a3477bd2e58ffa8e63a005a4711e66d5f10f97e4fa998f8b",
+        "members": 465,
+        "crc_pass": true
+      },
+      "thin": {
+        "bytes": 7329183,
+        "sha256": "918533b518da62933ed7445e70b7620b4ecfb7b0da29e9d164b08831341a59cf",
+        "git_blob": "179d6298cd25efc74e9b97e16b1e9a181d6263fb",
+        "members": 463,
+        "crc_pass": true,
+        "included_original_members": 461,
+        "metadata_members": [
+          "readback/original-465-member-authentication.json",
+          "readback/subset-manifest.json"
+        ],
+        "exact_exclusions": [
+          "acquired/16237719523-original.zip",
+          "acquired/16237804423-original.zip",
+          "acquired/native-candidate-windows/cybersand_native.windows.x86_64.dll",
+          "acquired/windows-lfs-runtime/payload/godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
+        ]
+      },
+      "all_included_original_member_bytes_equal": true,
+      "included_manifest": {
+        "rows": 461,
+        "canonical_json_sha256": "4918aa9803d296421aef754e1511797f852bb5496b134ad0a5a3f7e9e7e848cb",
+        "source": "Every included member is present byte-for-byte in the thin ZIP and authenticated original. Equivalent complete member records are retained in specialist manifests and both ZIP metadata members."
+      }
+    }
+  ],
+  "full_local_reduction": {
+    "bytes": 232074,
+    "sha256": "074fcfae0687aef72e3ed0b7cf9659fab5d24f2cdbc27b074e1180fa46b550d3",
+    "purpose": "Locally generated independent verification transcript. Its duplicate per-member data are fully represented by retained original/ZIP manifests; no application execution is inferred."
+  }
+}

@@ -1,0 +1,338 @@
+{
+  "schema": "cybersand-scientific-applicability-actual-registration-supplement-v1",
+  "review_blob": "d440231e97b4fa908dae144eb5e6ced73da6afd1",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "tree": "f22108570a1da921814793ddae503590a213b89d",
+  "original_p5_run": {
+    "id": 47641769461,
+    "name": "Cumulative foundation original complete population",
+    "workflow_id": 442796590,
+    "event": "push",
+    "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d",
+    "head_branch": "integration/cumulative-foundation-performance-closure-002",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "failure",
+    "html_url": "https://github.com/techrote/cybersand/actions/runs/47641769461"
+  },
+  "original_p5_20_invocations": [
+    {
+      "family": "tsan",
+      "label": "build-tests-tsan",
+      "policy_key": "native_compile_seconds",
+      "line": 33,
+      "command": "make build/tests_tsan"
+    },
+    {
+      "family": "tsan",
+      "label": "tests-tsan",
+      "policy_key": "native_case_seconds",
+      "line": 34,
+      "command": "env TSAN_OPTIONS=halt_on_error=1 ./build/tests_tsan"
+    },
+    {
+      "family": "native-normal",
+      "label": "c-header-check",
+      "policy_key": "operation_seconds",
+      "line": 37,
+      "command": "make c-header-check"
+    },
+    {
+      "family": "native-normal",
+      "label": "build-tests",
+      "policy_key": "native_compile_seconds",
+      "line": 38,
+      "command": "make build/tests"
+    },
+    {
+      "family": "native-normal",
+      "label": "tests",
+      "policy_key": "native_case_seconds",
+      "line": 39,
+      "command": "./build/tests"
+    },
+    {
+      "family": "native-normal",
+      "label": "shared",
+      "policy_key": "native_compile_seconds",
+      "line": 40,
+      "command": "make shared"
+    },
+    {
+      "family": "native-normal",
+      "label": "build-benchmark",
+      "policy_key": "native_compile_seconds",
+      "line": 41,
+      "command": "make build/benchmark"
+    },
+    {
+      "family": "native-normal",
+      "label": "benchmark",
+      "policy_key": "native_case_seconds",
+      "line": 42,
+      "command": "./build/benchmark"
+    },
+    {
+      "family": "asan-ubsan",
+      "label": "build-tests-sanitized",
+      "policy_key": "native_compile_seconds",
+      "line": 45,
+      "command": "make build/tests_sanitized"
+    },
+    {
+      "family": "asan-ubsan",
+      "label": "tests-sanitized",
+      "policy_key": "native_case_seconds",
+      "line": 46,
+      "command": "env ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1 UBSAN_OPTIONS=halt_on_error=1 ./build/tests_sanitized"
+    },
+    {
+      "family": "worldgen",
+      "label": "physics-characterisation-sanitize",
+      "policy_key": "native_case_seconds",
+      "line": 54,
+      "command": "env ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 make physics-characterisation-sanitize 2>&1 | tee build/physics-cli-validation/validation.log"
+    },
+    {
+      "family": "worldgen",
+      "label": "worldgen-test",
+      "policy_key": "native_case_seconds",
+      "line": 57,
+      "command": "/usr/bin/time -v make -j2 --output-sync=target worldgen-test"
+    },
+    {
+      "family": "worldgen",
+      "label": "worldgen-sanitize",
+      "policy_key": "native_case_seconds",
+      "line": 58,
+      "command": "env ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1 UBSAN_OPTIONS=halt_on_error=1 /usr/bin/time -v make -j2 --output-sync=target worldgen-sanitize"
+    },
+    {
+      "family": "soliding-normal",
+      "label": "soliding-test",
+      "policy_key": "native_case_seconds",
+      "line": 61,
+      "command": "make soliding-test"
+    },
+    {
+      "family": "soliding-normal",
+      "label": "soliding-benchmark-smoke",
+      "policy_key": "native_case_seconds",
+      "line": 62,
+      "command": "make soliding-benchmark-smoke"
+    },
+    {
+      "family": "soliding-normal",
+      "label": "soliding-stage3b-validation-apparatus-test",
+      "policy_key": "native_case_seconds",
+      "line": 63,
+      "command": "make soliding-stage3b-validation-apparatus-test"
+    },
+    {
+      "family": "soliding-normal",
+      "label": "soliding-stage3-cost-smoke",
+      "policy_key": "native_case_seconds",
+      "line": 64,
+      "command": "make soliding-stage3-cost-smoke"
+    },
+    {
+      "family": "soliding-asan",
+      "label": "build-settled-regions-sanitized",
+      "policy_key": "native_compile_seconds",
+      "line": 69,
+      "command": "/usr/bin/time -v make build/test_settled_regions_sanitized"
+    },
+    {
+      "family": "soliding-asan",
+      "label": "build-soliding-sanitized",
+      "policy_key": "native_compile_seconds",
+      "line": 70,
+      "command": "make  build/test_soliding_lifecycle_sanitized  build/test_settled_discovery_sanitized  build/test_settled_regions_sanitized  build/test_settled_world_discovery_sanitized  build/test_stage3b_runtime_storage_sanitized  build/test_stage3b_bounded_spatial_index_sanitized  build/test_stage3b_sparse_mutation_witness_sanitized  build/test_stage3b_sparse_activity_deadline_sanitized"
+    },
+    {
+      "family": "soliding-asan",
+      "label": "soliding-sanitize",
+      "policy_key": "native_case_seconds",
+      "line": 79,
+      "command": "env ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1 UBSAN_OPTIONS=halt_on_error=1 make soliding-sanitize"
+    }
+  ],
+  "original_p5_native_family_source": "#!/usr/bin/env bash\nset -euo pipefail\n\nif [ \"$#\" -ne 2 ]; then\n  echo \"Usage: run_native_family.sh SUITE OUTPUT_DIRECTORY\" >&2\n  exit 2\nfi\nsuite=\"$1\"\noutput_directory=\"$2\"\ncase \"$suite\" in\n  tsan|native-normal|asan-ubsan|worldgen|soliding-normal|soliding-asan) ;;\n  *) echo \"Unknown suite: $suite\" >&2; exit 2 ;;\nesac\nmkdir -p \"$output_directory/commands\"\n\n# Keep every original invocation and sanitizer environment. Only execution\n# watchdogs change; native sample counts, fixtures and gate holds stay intact.\n# The workflow wraps this complete family with native_suite_seconds as well.\nnative_command() {\n  local label=\"$1\"\n  local policy_key=\"$2\"\n  local timeout_seconds\n  shift 2\n  timeout_seconds=\"$(python3 tools/ci/native_execution_policy.py command-seconds \"$suite\" \"$label\")\"\n  python3 tools/ci/run_timed_command.py \\\n    --policy-key \"$policy_key\" --label \"$suite-$label\" \\\n    --timeout-seconds \"$timeout_seconds\" \\\n    --output-dir \"$output_directory/commands/$label\" -- \"$@\"\n}\n\ncase \"$suite\" in\n  tsan)\n    native_command build-tests-tsan native_compile_seconds make build/tests_tsan\n    native_command tests-tsan native_case_seconds env TSAN_OPTIONS=halt_on_error=1 ./build/tests_tsan\n    ;;\n  native-normal)\n    native_command c-header-check operation_seconds make c-header-check\n    native_command build-tests native_compile_seconds make build/tests\n    native_command tests native_case_seconds ./build/tests\n    native_command shared native_compile_seconds make shared\n    native_command build-benchmark native_compile_seconds make build/benchmark\n    native_command benchmark native_case_seconds ./build/benchmark\n    ;;\n  asan-ubsan)\n    native_command build-tests-sanitized native_compile_seconds make build/tests_sanitized\n    native_command tests-sanitized native_case_seconds env ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1 UBSAN_OPTIONS=halt_on_error=1 ./build/tests_sanitized\n    ;;\n  worldgen)\n    python3 tools/ci/check_worldgen_build_inventory.py --output \"$output_directory/build-inventory.json\"\n    # Read-only host context; no compilation or test prebuild.\n    nproc\n    awk '/^MemTotal:/ { print }' /proc/meminfo\n    mkdir -p build/physics-cli-validation\n    native_command physics-characterisation-sanitize native_case_seconds env ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 make physics-characterisation-sanitize 2>&1 | tee build/physics-cli-validation/validation.log\n    # Two prerequisite jobs; the nine test recipe lines remain serial.\n    # time reports max-child RSS, not concurrent aggregate RSS.\n    native_command worldgen-test native_case_seconds /usr/bin/time -v make -j2 --output-sync=target worldgen-test\n    native_command worldgen-sanitize native_case_seconds env ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1 UBSAN_OPTIONS=halt_on_error=1 /usr/bin/time -v make -j2 --output-sync=target worldgen-sanitize\n    ;;\n  soliding-normal)\n    native_command soliding-test native_case_seconds make soliding-test\n    native_command soliding-benchmark-smoke native_case_seconds make soliding-benchmark-smoke\n    native_command soliding-stage3b-validation-apparatus-test native_case_seconds make soliding-stage3b-validation-apparatus-test\n    native_command soliding-stage3-cost-smoke native_case_seconds make soliding-stage3-cost-smoke\n    ;;\n  soliding-asan)\n    # Preserve the resource-characterised settled-region build, followed by\n    # the full eight-binary sanitizer contract suite.\n    native_command build-settled-regions-sanitized native_compile_seconds /usr/bin/time -v make build/test_settled_regions_sanitized\n    native_command build-soliding-sanitized native_compile_seconds make \\\n      build/test_soliding_lifecycle_sanitized \\\n      build/test_settled_discovery_sanitized \\\n      build/test_settled_regions_sanitized \\\n      build/test_settled_world_discovery_sanitized \\\n      build/test_stage3b_runtime_storage_sanitized \\\n      build/test_stage3b_bounded_spatial_index_sanitized \\\n      build/test_stage3b_sparse_mutation_witness_sanitized \\\n      build/test_stage3b_sparse_activity_deadline_sanitized\n    native_command soliding-sanitize native_case_seconds env ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1 UBSAN_OPTIONS=halt_on_error=1 make soliding-sanitize\n    ;;\nesac\n",
+  "original_p5_full_workflow_source": "name: Cumulative foundation original complete population\n\n# No Ready promotion, publication, committed runtime changes or release.\n# Reuse unchanged complete native/GDExtension campaigns on this branch only.\non:\n  push:\n    branches: [integration/cumulative-foundation-performance-closure-002]\n    paths:\n      - '.github/foundation-full-002-request.json'\n\npermissions:\n  contents: read\n  actions: read\n  pull-requests: read\n\nconcurrency:\n  group: cumulative-liquid-executable-002-${{ github.run_id }}\n  cancel-in-progress: false\n\nenv:\n  GIT_LFS_SKIP_SMUDGE: '1'\n  PYTHONUTF8: '1'\n\njobs:\n  full-native:\n    uses: ./.github/workflows/native.yml\n  full-godot:\n    uses: ./.github/workflows/gdextension.yml\n    with:\n      custody_job_prefix: 'full-godot / '\n  native-windows-source:\n    runs-on: windows-2025\n    timeout-minutes: 120\n    steps:\n      - name: Admit long repository paths before checkout\n        shell: pwsh\n        run: |\n          git config --global core.longpaths true\n          if ($LASTEXITCODE -ne 0) { throw 'Git long-path setup failed' }\n      - name: Checkout exact head for Windows executable build\n        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683\n        with:\n          ref: ${{ github.event.pull_request.head.sha || github.sha }}\n          persist-credentials: false\n      - name: Build and execute complete native test binary with hosted MSVC\n        shell: cmd\n        run: |\n          @echo on\n          where git\n          git rev-parse HEAD\n          for /f \"tokens=*\" %%I in ('\"%ProgramFiles(x86)%\\Microsoft Visual Studio\\Installer\\vswhere.exe\" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath') do set \"VS_ROOT=%%I\"\n          if not defined VS_ROOT exit /b 1\n          echo Found MSVC installation at %VS_ROOT%\n          call \"%VS_ROOT%\\VC\\Auxiliary\\Build\\vcvars64.bat\"\n          if errorlevel 1 exit /b 1\n          where cl\n          if errorlevel 1 exit /b 1\n          if not exist build mkdir build\n          cl /nologo /std:c++20 /EHsc /W4 /I native\\include /O2 /DNDEBUG /DCYBERSAND_PHYSICAL_HASH_ORACLE native\\src\\world.cpp native\\src\\material_rules.cpp native\\src\\scheduler_geometry.cpp native\\src\\settled_world_discovery.cpp native\\src\\render_snapshot.cpp native\\src\\c_api.cpp native\\tests\\test_world.cpp native\\tests\\test_liquid_solver_policy.cpp native\\tests\\test_lcb_inertial.cpp native\\tests\\test_water_inertial.cpp native\\tests\\test_lcb_pressure.cpp native\\tests\\test_pressure_moving_mask.cpp native\\tests\\test_pressure_setup_capacity.cpp native\\tests\\test_water_cellular_yield.cpp native\\tests\\test_water_normalization.cpp native\\tests\\test_liquid_run_receipt.cpp native\\tests\\test_liquid_construction_refusal.cpp native\\tests\\test_quantity_ledger.cpp native\\tests\\test_physical_hash_oracle.cpp native\\tests\\test_ballistic_water.cpp native\\tests\\test_workbench_pressure_heads.cpp native\\tests\\test_pf_renaissance.cpp /Fe:build\\pf_gas_exact_windows_tests.exe\n          if errorlevel 1 exit /b 1\n          build\\pf_gas_exact_windows_tests.exe\n          if errorlevel 1 exit /b 1\n      - name: Strict Current deadline predicate reliability — 12 separate original-binary executions\n        shell: cmd\n        timeout-minutes: 10\n        run: |\n          @echo on\n          for /L %%I in (1,1,12) do (\n            echo PF522_STRICT_CURRENT_DEADLINE_REPEAT %%I\n            build\\pf_gas_exact_windows_tests.exe \"worker activity publication and observer independence\"\n            if errorlevel 1 exit /b 1\n          )\n          echo PF522_STRICT_CURRENT_DEADLINE_STABILITY_PASS 12/12\n      - name: Record executable SHA256 and source identity\n        if: always()\n        shell: pwsh\n        run: |\n          New-Item -ItemType Directory -Force -Path build/pf-gas-windows | Out-Null\n          $info = @(\"source_sha=${{ github.event.pull_request.head.sha || github.sha }}\",\n                    \"runner_os=$env:RUNNER_OS\", \"runner_arch=$env:RUNNER_ARCH\")\n          $info | Set-Content -Path build/pf-gas-windows/identity.txt\n          if (Test-Path build/pf_gas_exact_windows_tests.exe) {\n            Get-FileHash build/pf_gas_exact_windows_tests.exe -Algorithm SHA256 |\n              Format-List | Out-String | Add-Content build/pf-gas-windows/identity.txt\n          }\n          Get-Content build/pf-gas-windows/identity.txt\n      - name: Publish source-built Windows native runtime and proof\n        if: always()\n        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n        with:\n          name: pf-gas-windows-native-${{ github.run_id }}-${{ github.run_attempt }}\n          path: |\n            build/pf-gas-windows/identity.txt\n            build/pf_gas_exact_windows_tests.exe\n          if-no-files-found: warn\n          retention-days: 90\n\n  literal-native-material:\n    runs-on: ubuntu-24.04\n    timeout-minutes: 180\n    env:\n      GIT_LFS_SKIP_SMUDGE: '1'\n    steps:\n      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683\n        with:\n          ref: ${{ github.sha }}\n          lfs: false\n          persist-credentials: false\n      - name: Compile combined engine and independent literal witnesses\n        shell: bash\n        run: |\n          set -euo pipefail\n          mkdir -p build/cumulative-native-material/{obj,bin,evidence}\n          root=build/cumulative-native-material\n          test \"$(git rev-parse HEAD)\" = \"$GITHUB_SHA\"\n          git rev-parse HEAD HEAD^{tree} > \"$root/evidence/source.txt\"\n          g++-13 --version > \"$root/evidence/compiler.txt\"\n          flags=(-std=c++20 -O2 -g -pthread -Inative/include\n            -DCYBERSAND_EPOCH_CLEAR_VERIFY -DCYBERSAND_VERIFY_EPOCH_CLEAR_CERTIFICATE\n            -DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES -DCYBERSAND_VERIFY_RESIDENT_ORDER\n            -DCYBERSAND_VERIFY_RESTING_METADATA_CERTIFICATE\n            -DCYBERSAND_VERIFY_BOTANICAL_NOOP_CACHE -DCYBERSAND_BOTANICAL_NOOP_CENSUS\n            -DCYBERSAND_NATIVE_WORK_PROFILE -DCYBERSAND_PHYSICAL_HASH_ORACLE)\n          printf '%s\\n' \"${flags[@]}\" > \"$root/evidence/compile-flags.txt\"\n          for src in world material_rules scheduler_geometry settled_world_discovery; do\n            g++-13 \"${flags[@]}\" -c \"native/src/$src.cpp\" -o \"$root/obj/$src.o\" 2>&1 | tee \"$root/evidence/build-$src.log\"\n          done\n          for name in test_cumulative_native_material test_epoch_clear_certificate test_epoch_wrap test_botanical_cache_mutations test_botanical_cache_residency test_native_work_profile; do\n            g++-13 \"${flags[@]}\" \"native/tests/$name.cpp\" \"$root\"/obj/*.o -o \"$root/bin/$name\" 2>&1 | tee \"$root/evidence/build-$name.log\"\n          done\n      - name: Execute mixed World, donor certificates and epoch parity controls\n        shell: bash\n        run: |\n          set -euo pipefail\n          root=build/cumulative-native-material\n          failed=0\n          run_case() {\n            local label=\"$1\"; shift\n            local code=0\n            printf '%q ' \"$@\" > \"$root/evidence/$label.command\"\n            printf '\\n' >> \"$root/evidence/$label.command\"\n            timeout 1200 \"$@\" > \"$root/evidence/$label.log\" 2>&1 || code=$?\n            printf '%s\\t%s\\n' \"$label\" \"$code\" >> \"$root/evidence/results.tsv\"\n            if [ \"$code\" -ne 0 ]; then failed=1; fi\n            tail -n 3 \"$root/evidence/$label.log\"\n          }\n          for name in test_cumulative_native_material test_epoch_clear_certificate test_botanical_cache_mutations test_botanical_cache_residency test_native_work_profile; do\n            run_case \"$name\" \"$root/bin/$name\"\n          done\n          for mode in dense sparse small none; do\n            for workers in 1 4 12; do\n              run_case \"epoch-$mode-$workers\" \"$root/bin/test_epoch_wrap\" 800 \"$workers\" \"$mode\"\n            done\n            for workers in 4 12; do\n              code=0\n              cmp \"$root/evidence/epoch-$mode-1.log\" \"$root/evidence/epoch-$mode-$workers.log\" || code=$?\n              printf 'epoch-parity-%s-%s\\t%s\\n' \"$mode\" \"$workers\" \"$code\" >> \"$root/evidence/results.tsv\"\n              if [ \"$code\" -ne 0 ]; then failed=1; fi\n            done\n          done\n          cat \"$root/evidence/results.tsv\"\n          test \"$failed\" -eq 0\n      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n        if: always()\n        with:\n          name: cumulative-liquid-executable-material-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}\n          path: build/cumulative-native-material/evidence/\n          if-no-files-found: error\n          retention-days: 90\n\n",
+  "current_actual_failed_wave_run": {
+    "run": {
+      "id": 48196970945,
+      "name": "Wave Flow native qualification",
+      "workflow_id": 419287784,
+      "event": "workflow_dispatch",
+      "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "head_branch": "integration/cumulative-foundation-performance-closure-002",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/48196970945"
+    },
+    "total_count": 8,
+    "jobs": [
+      {
+        "id": 147939191859,
+        "name": "Wave Flow asan-ubsan",
+        "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48196970945/job/147939191859"
+      },
+      {
+        "id": 147939192408,
+        "name": "Paired default-off Water against accepted main",
+        "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48196970945/job/147939192408"
+      },
+      {
+        "id": 147939192457,
+        "name": "Wave Flow normal",
+        "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48196970945/job/147939192457"
+      },
+      {
+        "id": 147939192467,
+        "name": "Windows Wave Flow wave",
+        "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48196970945/job/147939192467"
+      },
+      {
+        "id": 147939192551,
+        "name": "Wave Flow tsan",
+        "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48196970945/job/147939192551"
+      },
+      {
+        "id": 147939192589,
+        "name": "Windows Wave Flow dam",
+        "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48196970945/job/147939192589"
+      },
+      {
+        "id": 147939192604,
+        "name": "Windows Wave Flow sparse",
+        "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48196970945/job/147939192604"
+      },
+      {
+        "id": 147939192664,
+        "name": "Windows Wave Flow idle",
+        "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48196970945/job/147939192664"
+      }
+    ],
+    "literal_counts": {
+      "success": 7,
+      "failure": 1,
+      "skipped": 0
+    },
+    "disposition_unchanged": true
+  },
+  "current_actual_spill_run": {
+    "id": 48197430635,
+    "observer_source": "cf9ec75685434f795aa4a75c934abb7d96cd029c",
+    "compiled_candidate_source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "total_count": 7,
+    "jobs": [
+      {
+        "id": 147940764363,
+        "name": "request",
+        "head_sha": "cf9ec75685434f795aa4a75c934abb7d96cd029c",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48197430635/job/147940764363"
+      },
+      {
+        "id": 147942303850,
+        "name": "Original spill / candidate / asan-ubsan",
+        "head_sha": "cf9ec75685434f795aa4a75c934abb7d96cd029c",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48197430635/job/147942303850"
+      },
+      {
+        "id": 147942303874,
+        "name": "Original spill / candidate / tsan",
+        "head_sha": "cf9ec75685434f795aa4a75c934abb7d96cd029c",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48197430635/job/147942303874"
+      },
+      {
+        "id": 147942303945,
+        "name": "Original spill / candidate / normal",
+        "head_sha": "cf9ec75685434f795aa4a75c934abb7d96cd029c",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48197430635/job/147942303945"
+      },
+      {
+        "id": 147942306517,
+        "name": "stage-lfs",
+        "head_sha": "cf9ec75685434f795aa4a75c934abb7d96cd029c",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "skipped",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48197430635/job/147942306517"
+      },
+      {
+        "id": 147942307001,
+        "name": "dispatch",
+        "head_sha": "cf9ec75685434f795aa4a75c934abb7d96cd029c",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "skipped",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48197430635/job/147942307001"
+      },
+      {
+        "id": 147951221441,
+        "name": "native-spill-aggregate",
+        "head_sha": "cf9ec75685434f795aa4a75c934abb7d96cd029c",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48197430635/job/147951221441"
+      }
+    ],
+    "literal_counts": {
+      "success": 1,
+      "failure": 4,
+      "skipped": 2
+    },
+    "disposition_unchanged": true,
+    "scope": "Three current compiled-source original47 tests and rejecting aggregate; current parent separately authenticated source joins. No oldD repetition or original predicate change."
+  },
+  "no_reclassification": "The explicit historical-control runs remain failed7/1 and1/4/2. Evidence that their original scope is dated does not turn any result into PASS. Parent owns the explicit release-applicability adjudication; this supplement makes no admission decision.",
+  "no_source_mutation": true,
+  "no_application_rerun": true
+}

@@ -1,0 +1,85 @@
+{
+  "schema": "cybersand.completion003.mature-linux-terminal-evidence-inventory.v2",
+  "source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+  "observer": "f612c037d59aba8bb307487cab8fa9bbbeaa3e33",
+  "run": 48215343226,
+  "attempt": 1,
+  "job": 148002140338,
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-original-mature-terminal-reduction.json",
+      "blob_sha": "84b8c146b2edf16bd5fcdd8d68e258fb26882370",
+      "bytes": 114308,
+      "sha256": "ccce530a6ad3d29647177fdc62d52a9430cd2770d0d838ee112b941e89e33fbb"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-original-mature-440-member-authentication.json",
+      "blob_sha": "1c7e5ead8482be2d40d28cad0143da49312532ea",
+      "bytes": 133335,
+      "sha256": "33311f0495372557f8abb4fb9b7c96335c1bc6eb23e36a96b023213214f1589d"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-original-mature-provider-metadata.json",
+      "blob_sha": "a294b59f5469a4e44ffcdf1ad0b8619a30fddb04",
+      "bytes": 28685,
+      "sha256": "76ff4365879470492c9db25de653d02b6c947054d8ab2da8bff8b73a43bed866"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-original-mature-provider.log",
+      "blob_sha": "a1776950125e7ab87bf7ec888422e37b0f3744f5",
+      "bytes": 217808,
+      "sha256": "793b203e28e2272806a5fa40304718a016abfff3f09559346336a72005762937"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/original-mature-readonly-reduction.py",
+      "blob_sha": "ae7aea2c4a7b19e3ac68cd9971ddb43cffbf5043",
+      "bytes": 12126,
+      "sha256": "87732d66a36577dbb1d826bd17a1787c30855deed991a44c030437123b146c3b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-original-mature-observations-thin.zip",
+      "blob_sha": "4bc89f864f7d83b5cf5d34364587bb2763249dd7",
+      "bytes": 4541840,
+      "sha256": "2ac98e6bdc27fb91a50e04b6742b587ac75a6dfe736d9c36e499593d86b04dfd"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/linux-original-mature-thin-subset-verification.json",
+      "blob_sha": "601a9cc290d36b7c44091e0f73983185e09c6b26",
+      "bytes": 2192,
+      "sha256": "4b85d59d137cb1ae3f98eb220b88705428bc30b8f5781813d3033af1b636446d"
+    }
+  ],
+  "all_original_complete_readers_pass": true,
+  "original_seconds": [
+    781.954,
+    781.604
+  ],
+  "original_checks": [
+    1884,
+    1886
+  ],
+  "fallback_active_reuse_rows": [
+    0,
+    0
+  ],
+  "cache_gain_ratio": null,
+  "causal_gain_qualified": false,
+  "full_original_archive": {
+    "artifact": 16245255179,
+    "bytes": 50099797,
+    "sha256": "ae9be36e2f4bc31996e5c20a30f1bf2054779cf3cd5025f53d33f589bbaacc82",
+    "actual_downloaded_and_all440_members_verified": true,
+    "local_path": "/tmp/cybersand-completion003-mature/linux-48215343226/original.zip",
+    "thin_subset": {
+      "bytes": 4541840,
+      "sha256": "2ac98e6bdc27fb91a50e04b6742b587ac75a6dfe736d9c36e499593d86b04dfd",
+      "git_blob": "4bc89f864f7d83b5cf5d34364587bb2763249dd7",
+      "included_original_members": 437,
+      "metadata_files": 2,
+      "excluded_exact_members": 3,
+      "all_included_original_bytes_verified": true,
+      "all_four_original_pure_readers_reproduce_from_subset": true,
+      "not_byte_identical_to_original": true
+    }
+  }
+}

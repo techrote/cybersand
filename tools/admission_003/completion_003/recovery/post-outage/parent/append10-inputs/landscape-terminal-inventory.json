@@ -1,0 +1,118 @@
+{
+  "schema": "cybersand.completion003.specialist2.final-comparison-evidence-inventory.v1",
+  "observed_at_utc": "2026-12-09 03:34:21 UTC",
+  "previous_evidence": {
+    "commit": "e424f6464a0c78155759a3392fa75ea400ec4777",
+    "tree": "040f556bb4bc8c891c8c59b26c806b44a6f9edf8"
+  },
+  "principal_unchanged": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "application_experiment": "fdeaa353aa019c051f385111dea1f028a7e89961",
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/mature-timing-semantics-independent-review.json",
+      "blob_sha": "ac3cbc47b0e620f50b92e35dbe79a8d3c7904783",
+      "bytes": 11675,
+      "sha256": "354158666ad8d28779081a52bd01f446b497d31b66e085ee583abb87e83fbfc1"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/emission-return-counter-interpretation.json",
+      "blob_sha": "de2d34b3ecdbd45f37ecaab386fe3af7e315a713",
+      "bytes": 3369,
+      "sha256": "e4924d4951ca0d15223f8c8ca94fedf215ec1f55f8c00570777f8b48d512c289"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/linux-emission-comparison/members.json",
+      "blob_sha": "13c2dcfe9d2488abbaaeae7527504892becce131",
+      "bytes": 116153,
+      "sha256": "45e0d0508e43fed79b722cad4905184050a0bbf44add572a91fd340e49b6a61b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/linux-emission-comparison/independent-readback.json",
+      "blob_sha": "5fe122725be6ce170386bee432b2727547d1782f",
+      "bytes": 64414,
+      "sha256": "602c805d3cb85ee7abdbcd88b605ea14b95435613e42cc6fd27373e7a7c89314"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/linux-emission-comparison/provider-job.log",
+      "blob_sha": "a1776950125e7ab87bf7ec888422e37b0f3744f5",
+      "bytes": 217808,
+      "sha256": "793b203e28e2272806a5fa40304718a016abfff3f09559346336a72005762937"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/linux-emission-comparison/independent-custody.json",
+      "blob_sha": "4b53105dac49d6772cedad48b6ad228b9df79ce6",
+      "bytes": 8441,
+      "sha256": "163a30a483da498cfb7a480afa86db119cbd148e6bbf8c9b31e0cbdbad4f2668"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/linux-emission-comparison/thin-independent-replay.json",
+      "blob_sha": "f9e3387c8d833bac50b5fe7315612f447bc05dff",
+      "bytes": 2625,
+      "sha256": "79b1b253d1f81aea357c9146beea07e2631a352e9d08487c9442a042cff18146"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/windows-emission-comparison/members.json",
+      "blob_sha": "9f66bcb53d3512bb5d6f2aecc9b67df46cface21",
+      "bytes": 122233,
+      "sha256": "1dcc323e9275d5710b14979b2cf342489abd210f72a4c653e9580d3764bde45e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/windows-emission-comparison/independent-readback.json",
+      "blob_sha": "592ea441dbd59d25850dacf6b3d3d2f9a74303f6",
+      "bytes": 212243,
+      "sha256": "cbd3939d270cc6f1faeaa822e56db0360496c38dbe63016cc47b12f093688c78"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/windows-emission-comparison/provider-job.log",
+      "blob_sha": "1da6c80680924300f2d3decab28be8db2a9e6dce",
+      "bytes": 219458,
+      "sha256": "46fffa9bb7454405850ca25abe4a78d6e4b9a52fc8b34db2a0d3868b266ddade"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/windows-emission-comparison/independent-custody.json",
+      "blob_sha": "8a085246453ec8a6af05feb92c1c7a2c08df7671",
+      "bytes": 15044,
+      "sha256": "ee5c4bc093e1f2985ca807c2ca1e408a8009a3b637d0f3caf91ee729cf466610"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/windows-emission-comparison/thin-independent-replay.json",
+      "blob_sha": "fa56c95e42655725d11cb52130381e929f8f4700",
+      "bytes": 3526,
+      "sha256": "7da63dae0adf5aa533b6655c5119a8798c01734a3d58bb03f087bb902db6af1a"
+    }
+  ],
+  "actual_reads": {
+    "linux": {
+      "run": 48215343226,
+      "artifact": 16245255179,
+      "bytes": 50099797,
+      "sha256": "ae9be36e2f4bc31996e5c20a30f1bf2054779cf3cd5025f53d33f589bbaacc82",
+      "members": 440,
+      "thin_included": 437,
+      "thin_bytes": 4541840,
+      "thin_sha256": "2ac98e6bdc27fb91a50e04b6742b587ac75a6dfe736d9c36e499593d86b04dfd",
+      "full_original_library": "libfile_c2ef6b4e417881919f1cc8545d91366f",
+      "independent_saved_readback_owner": "Specialist3"
+    },
+    "windows": {
+      "run": 48210500648,
+      "artifact": 16244228753,
+      "bytes": 19481624,
+      "sha256": "ef9679da8045c4e8a3477bd2e58ffa8e63a005a4711e66d5f10f97e4fa998f8b",
+      "members": 465,
+      "thin_included": 461,
+      "thin_bytes": 7329183,
+      "thin_sha256": "918533b518da62933ed7445e70b7620b4ecfb7b0da29e9d164b08831341a59cf",
+      "full_original_library": "libfile_1d80abe02f1081919330ff47657f03ea",
+      "independent_saved_readback_owner": "Specialist3"
+    }
+  },
+  "limits": {
+    "new_application_execution": false,
+    "default_change": false,
+    "physical_acceptance": false,
+    "whole_case_causal_gain_qualified": false,
+    "post_cut_on_ack_p95_regression_retained": true
+  },
+  "summary": "Both original comparison archives and all members independently streamed; exact published pure readers and 27 original application/source controls replayed for every arm. Both thin subsets independently rehashed and replayed from separate extractions. No original process, source, sample, failure or timing predicate changed."
+}

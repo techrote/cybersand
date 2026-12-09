@@ -1,0 +1,29 @@
+{
+  "schema": "cybersand.evidence-blob-inventory.v1",
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/windows-emission-originals/independent-custody.json",
+      "blob_sha": "8ba4323bfe3973c11e4cf18b70fb0bbf70227d4c",
+      "bytes": 82218,
+      "sha256": "439cddebfb147b5dd900b6b3871ee47981955b7a14eb990247a117d42d2d48ca"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/windows-emission-originals/465-member-manifest.json",
+      "blob_sha": "60425caaa746e64581aea274d5bd2e4d1145d07f",
+      "bytes": 122042,
+      "sha256": "cc52697c2cbaacd0f088c2cfe163742f3129c6ccd3d654ce5f8a33ddfe2b6ddf"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/windows-emission-originals/library-readback.json",
+      "blob_sha": "9a54d40eff964de8d5248c8b2f640a2ee61492bd",
+      "bytes": 1539,
+      "sha256": "d7ff98e95ec0602593beb86406ddad31587b689f3a783710f28f29a4efc2371a"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/windows-emission-originals/provider-job-147985610711.log",
+      "blob_sha": "1da6c80680924300f2d3decab28be8db2a9e6dce",
+      "bytes": 219458,
+      "sha256": "46fffa9bb7454405850ca25abe4a78d6e4b9a52fc8b34db2a0d3868b266ddade"
+    }
+  ]
+}

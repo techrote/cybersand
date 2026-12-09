@@ -1,0 +1,41 @@
+{
+  "actual_readback": {
+    "all_member_crc_passed": true,
+    "bytes": 19481624,
+    "matches_original_provider_artifact": 16244228753,
+    "member_count": 465,
+    "path": "/tmp/cybersand-completion003-publication/windows-comparison/library-readback/CyberSand-fdeaa353-Windows-Mature-Original-48210500648.zip",
+    "sha256": "ef9679da8045c4e8a3477bd2e58ffa8e63a005a4711e66d5f10f97e4fa998f8b",
+    "xattrs": {
+      "user.library-file-id": "libfile_1d80abe02f1081919330ff47657f03ea",
+      "user.library-file-version": "0"
+    }
+  },
+  "library_save": {
+    "current_version_number": 0,
+    "directory_id": "libdir_cfea78bef4c08191bf7c6e185190cdac",
+    "external_connectors_accessed": false,
+    "file_id": "file_00000000b70c8210ab060acce7b33e26",
+    "file_name": "CyberSand-fdeaa353-Windows-Mature-Original-48210500648.zip",
+    "file_size_bytes": 19481624,
+    "library_artifact_type": "other",
+    "library_file_id": "libfile_1d80abe02f1081919330ff47657f03ea",
+    "mime_type": "application/zip",
+    "operation": "create_library_file",
+    "path": "/CyberSand-fdeaa353-Windows-Mature-Original-48210500648.zip",
+    "restored_from_version_number": null,
+    "status": "succeeded",
+    "xattrs": [
+      {
+        "name": "user.library-file-version",
+        "value": "0"
+      }
+    ]
+  },
+  "no_application_execution": true,
+  "no_original_zip_reconstruction": true,
+  "original_retained": true,
+  "schema": "cybersand.original-comparison-library-readback.v1",
+  "status": "passed",
+  "thin_observation_subset_is_separate": true
+}

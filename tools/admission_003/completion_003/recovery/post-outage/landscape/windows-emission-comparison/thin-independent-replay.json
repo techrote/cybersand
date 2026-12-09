@@ -1,0 +1,87 @@
+{
+  "added_metadata": [
+    {
+      "bytes": 140372,
+      "crc32": "3d553f81",
+      "path": "readback/original-465-member-authentication.json",
+      "sha256": "319e370ead38754e73897184a2752884f00a38f0dfe7b2ed407c52ee5c2c82c0"
+    },
+    {
+      "bytes": 4234,
+      "crc32": "3c3e30a3",
+      "path": "readback/subset-manifest.json",
+      "sha256": "9738766b9787125732ffafe6d1aad9aeb31c39813a1c7ec066eb8c5f6066fef8"
+    }
+  ],
+  "all_four_original_pure_readers_reproduced_from_subset_only": true,
+  "all_included_original_member_bytes_crc_sha256_equal": true,
+  "checks": [
+    1889,
+    1884,
+    1889,
+    1889
+  ],
+  "derived_subset_not_original_archive": true,
+  "excluded_members": [
+    {
+      "bytes": 2911474,
+      "crc32": "b163024d",
+      "path": "acquired/16237719523-original.zip",
+      "sha256": "acb46152b3b9ba0df1d87ad2408337a6db931941f57f61dd4099abe8da85fb85"
+    },
+    {
+      "bytes": 3204409,
+      "crc32": "df244605",
+      "path": "acquired/16237804423-original.zip",
+      "sha256": "79ea7a34f7bd382627bccf4288e9858a3e8374fd611854f03b32044c5531720f"
+    },
+    {
+      "bytes": 7892480,
+      "crc32": "3b545a25",
+      "path": "acquired/native-candidate-windows/cybersand_native.windows.x86_64.dll",
+      "sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26"
+    },
+    {
+      "bytes": 9985536,
+      "crc32": "e5078490",
+      "path": "acquired/windows-lfs-runtime/payload/godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+    }
+  ],
+  "full_original_saved_copy": {
+    "backing_file_id": "file_00000000b70c8210ab060acce7b33e26",
+    "bytes": 19481624,
+    "filename": "CyberSand-fdeaa353-Windows-Mature-Original-48210500648.zip",
+    "independent_saved_readback_git_blob": "9a54d40eff964de8d5248c8b2f640a2ee61492bd",
+    "independent_saved_readback_sha256": "d7ff98e95ec0602593beb86406ddad31587b689f3a783710f28f29a4efc2371a",
+    "library_file_id": "libfile_1d80abe02f1081919330ff47657f03ea",
+    "sha256": "ef9679da8045c4e8a3477bd2e58ffa8e63a005a4711e66d5f10f97e4fa998f8b",
+    "version": 0
+  },
+  "included_original_bytes": 107439286,
+  "included_original_members": 461,
+  "no_new_application_execution": true,
+  "no_original_outer_reconstruction_claim": true,
+  "observer": "dabb036364f1e9fd6d7a79b58a585acac304a2a8",
+  "original_artifact": 16244228753,
+  "original_on_sampled_active_reuse_rows": [
+    60,
+    58
+  ],
+  "original_outer_bytes": 19481624,
+  "original_outer_sha256": "ef9679da8045c4e8a3477bd2e58ffa8e63a005a4711e66d5f10f97e4fa998f8b",
+  "original_process_seconds": [
+    1035.695,
+    1082.67,
+    1076.312,
+    1037.055
+  ],
+  "original_readback_blob": "592ea441dbd59d25850dacf6b3d3d2f9a74303f6",
+  "original_reader_sha256": "973a5c1b17712040def635234b516ff6ac6127b948bce8e6c1df44ecf310888b",
+  "physical_acceptance": false,
+  "schema": "cybersand.completion003.windows-emission-thin-independent-replay.v1",
+  "scope": "Only four duplicate runtime payload members are excluded. Every original metadata, source/custody record, process log, terminal, capture, raw correctness frame and retained packet remains byte-identical. The full original ZIP was independently authenticated before this reduction; this derived ZIP deliberately has a separate identity.",
+  "source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+  "subset_bytes": 7329183,
+  "subset_sha256": "918533b518da62933ed7445e70b7620b4ecfb7b0da29e9d164b08831341a59cf"
+}

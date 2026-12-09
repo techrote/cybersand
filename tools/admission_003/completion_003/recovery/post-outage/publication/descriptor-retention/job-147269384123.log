@@ -1,0 +1,360 @@
+﻿2026-12-08T06:47:29.2940932Z Current runner version: '2.338.2'
+2026-12-08T06:47:29.2959360Z ##[group]Runner Image Provisioner
+2026-12-08T06:47:29.2960060Z Hosted Compute Agent
+2026-12-08T06:47:29.2960493Z Version: 20261111.635
+2026-12-08T06:47:29.2960924Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T06:47:29.2961518Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T06:47:29.2961998Z Worker ID: {08b0ba47-eb8d-4306-9318-b6d897a28aa0}
+2026-12-08T06:47:29.2962498Z Region: us-west-2
+2026-12-08T06:47:29.2962916Z Cloud: AWS
+2026-12-08T06:47:29.2963290Z ##[endgroup]
+2026-12-08T06:47:29.2964216Z ##[group]Operating System
+2026-12-08T06:47:29.2964652Z Ubuntu
+2026-12-08T06:47:29.2965020Z 24.04.5
+2026-12-08T06:47:29.2965409Z LTS
+2026-12-08T06:47:29.2965775Z ##[endgroup]
+2026-12-08T06:47:29.2966175Z ##[group]Runner Image
+2026-12-08T06:47:29.2966585Z Image: ubuntu-24.04
+2026-12-08T06:47:29.2967147Z Version: 20261129.29.1
+2026-12-08T06:47:29.2968389Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-08T06:47:29.2969531Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-08T06:47:29.2970222Z ##[endgroup]
+2026-12-08T06:47:29.2971215Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T06:47:29.2973001Z Actions: read
+2026-12-08T06:47:29.2973439Z Contents: read
+2026-12-08T06:47:29.2973834Z Metadata: read
+2026-12-08T06:47:29.2974220Z PullRequests: read
+2026-12-08T06:47:29.2974638Z ##[endgroup]
+2026-12-08T06:47:29.2976117Z Secret source: Actions
+2026-12-08T06:47:29.2976774Z Cache mode: write
+2026-12-08T06:47:29.2977250Z Prepare workflow directory
+2026-12-08T06:47:29.3239875Z Prepare all required actions
+2026-12-08T06:47:29.3291016Z Getting action download info
+2026-12-08T06:47:29.7000865Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-08T06:47:30.9311877Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-08T06:47:31.2746448Z Uses: techrote/cybersand/.github/workflows/gdextension.yml@refs/heads/integration/cumulative-foundation-performance-closure-002 (2546da10b4e31f233830f92a7cbf91b79a1f2ecc)
+2026-12-08T06:47:31.2751667Z ##[group] Inputs
+2026-12-08T06:47:31.2752636Z   custody_job_prefix: full-godot / 
+2026-12-08T06:47:31.2753608Z ##[endgroup]
+2026-12-08T06:47:31.2754575Z Complete job name: full-godot / complete execution budgets
+2026-12-08T06:47:31.3464773Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-08T06:47:31.3466190Z with:
+2026-12-08T06:47:31.3466992Z   repository: techrote/cybersand
+2026-12-08T06:47:31.3474745Z   token: ***
+2026-12-08T06:47:31.3475602Z   ssh-strict: true
+2026-12-08T06:47:31.3476415Z   ssh-user: git
+2026-12-08T06:47:31.3477242Z   persist-credentials: true
+2026-12-08T06:47:31.3478307Z   clean: true
+2026-12-08T06:47:31.3479172Z   sparse-checkout-cone-mode: true
+2026-12-08T06:47:31.3480138Z   fetch-depth: 1
+2026-12-08T06:47:31.3480938Z   fetch-tags: false
+2026-12-08T06:47:31.3481737Z   show-progress: true
+2026-12-08T06:47:31.3482511Z   lfs: false
+2026-12-08T06:47:31.3483243Z   submodules: false
+2026-12-08T06:47:31.3484076Z   set-safe-directory: true
+2026-12-08T06:47:31.3485139Z env:
+2026-12-08T06:47:31.3485884Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-08T06:47:31.3487737Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-08T06:47:31.3490069Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-08T06:47:31.3491510Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-08T06:47:31.3492673Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-08T06:47:31.3494653Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-08T06:47:31.3496854Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-08T06:47:31.3498601Z ##[endgroup]
+2026-12-08T06:47:35.1381606Z Syncing repository: techrote/cybersand
+2026-12-08T06:47:35.1383012Z ##[group]Getting Git version info
+2026-12-08T06:47:35.1383425Z Working directory is '/home/runner/work/cybersand/cybersand'
+2026-12-08T06:47:35.1384060Z [command]/usr/bin/git version
+2026-12-08T06:47:35.4614110Z git version 2.56.1
+2026-12-08T06:47:35.4632639Z ##[endgroup]
+2026-12-08T06:47:35.4644968Z Temporarily overriding HOME='/home/runner/work/_temp/696e56a1-d502-48cf-884a-69beee1f2fa1' before making global git config changes
+2026-12-08T06:47:35.4645808Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T06:47:35.4650057Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-08T06:47:35.4996646Z Deleting the contents of '/home/runner/work/cybersand/cybersand'
+2026-12-08T06:47:35.5000130Z ##[group]Initializing the repository
+2026-12-08T06:47:35.5002941Z [command]/usr/bin/git init /home/runner/work/cybersand/cybersand
+2026-12-08T06:47:35.5470944Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T06:47:35.5471453Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T06:47:35.5471920Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T06:47:35.5472340Z hint: call:
+2026-12-08T06:47:35.5472635Z hint:
+2026-12-08T06:47:35.5473037Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T06:47:35.5473330Z hint:
+2026-12-08T06:47:35.5473631Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T06:47:35.5474083Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T06:47:35.5474436Z hint:
+2026-12-08T06:47:35.5474700Z hint: 	git branch -m <name>
+2026-12-08T06:47:35.5475026Z hint:
+2026-12-08T06:47:35.5475433Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T06:47:35.5476299Z Initialized empty Git repository in /home/runner/work/cybersand/cybersand/.git/
+2026-12-08T06:47:35.5484675Z [command]/usr/bin/git remote add origin https://github.com/techrote/cybersand
+2026-12-08T06:47:35.5526220Z ##[endgroup]
+2026-12-08T06:47:35.5526693Z ##[group]Disabling automatic garbage collection
+2026-12-08T06:47:35.5529239Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-08T06:47:35.5554251Z ##[endgroup]
+2026-12-08T06:47:35.5555255Z ##[group]Setting up auth
+2026-12-08T06:47:35.5559779Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T06:47:35.5584780Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T06:47:35.9509457Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T06:47:35.9534049Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T06:47:35.9683646Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T06:47:35.9710729Z ##[endgroup]
+2026-12-08T06:47:35.9711408Z ##[group]Fetching the repository
+2026-12-08T06:47:35.9723322Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +2546da10b4e31f233830f92a7cbf91b79a1f2ecc:refs/remotes/origin/integration/cumulative-foundation-performance-closure-002
+2026-12-08T06:47:54.1084415Z From https://github.com/techrote/cybersand
+2026-12-08T06:47:54.1085907Z  * [new ref]         2546da10b4e31f233830f92a7cbf91b79a1f2ecc -> origin/integration/cumulative-foundation-performance-closure-002
+2026-12-08T06:47:54.1100404Z ##[endgroup]
+2026-12-08T06:47:54.1100980Z ##[group]Determining the checkout info
+2026-12-08T06:47:54.1101949Z ##[endgroup]
+2026-12-08T06:47:54.1102280Z [command]/usr/bin/git sparse-checkout disable
+2026-12-08T06:47:54.1164439Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-08T06:47:54.1186982Z ##[group]Checking out the ref
+2026-12-08T06:47:54.1190879Z [command]/usr/bin/git checkout --progress --force -B integration/cumulative-foundation-performance-closure-002 refs/remotes/origin/integration/cumulative-foundation-performance-closure-002
+2026-12-08T06:47:55.1703646Z Updating files:  22% (3342/15068)
+2026-12-08T06:47:55.1896554Z Updating files:  23% (3466/15068)
+2026-12-08T06:47:55.2202831Z Updating files:  24% (3617/15068)
+2026-12-08T06:47:55.2420245Z Updating files:  25% (3767/15068)
+2026-12-08T06:47:55.2782270Z Updating files:  26% (3918/15068)
+2026-12-08T06:47:55.3018028Z Updating files:  27% (4069/15068)
+2026-12-08T06:47:55.4468727Z Updating files:  28% (4220/15068)
+2026-12-08T06:47:55.4549290Z Updating files:  29% (4370/15068)
+2026-12-08T06:47:55.4644297Z Updating files:  30% (4521/15068)
+2026-12-08T06:47:55.4730629Z Updating files:  31% (4672/15068)
+2026-12-08T06:47:55.4877193Z Updating files:  32% (4822/15068)
+2026-12-08T06:47:55.5745668Z Updating files:  33% (4973/15068)
+2026-12-08T06:47:55.6010464Z Updating files:  34% (5124/15068)
+2026-12-08T06:47:55.6104179Z Updating files:  35% (5274/15068)
+2026-12-08T06:47:55.6351463Z Updating files:  36% (5425/15068)
+2026-12-08T06:47:55.6420756Z Updating files:  37% (5576/15068)
+2026-12-08T06:47:55.6658984Z Updating files:  38% (5726/15068)
+2026-12-08T06:47:55.6751612Z Updating files:  39% (5877/15068)
+2026-12-08T06:47:55.7152388Z Updating files:  40% (6028/15068)
+2026-12-08T06:47:55.7513607Z Updating files:  41% (6178/15068)
+2026-12-08T06:47:55.7635140Z Updating files:  42% (6329/15068)
+2026-12-08T06:47:55.8017210Z Updating files:  43% (6480/15068)
+2026-12-08T06:47:55.8539153Z Updating files:  44% (6630/15068)
+2026-12-08T06:47:55.9302141Z Updating files:  45% (6781/15068)
+2026-12-08T06:47:55.9976980Z Updating files:  46% (6932/15068)
+2026-12-08T06:47:56.0395694Z Updating files:  47% (7082/15068)
+2026-12-08T06:47:56.0669212Z Updating files:  48% (7233/15068)
+2026-12-08T06:47:56.0973820Z Updating files:  49% (7384/15068)
+2026-12-08T06:47:56.1063995Z Updating files:  50% (7534/15068)
+2026-12-08T06:47:56.1148349Z Updating files:  51% (7685/15068)
+2026-12-08T06:47:56.1249754Z Updating files:  52% (7836/15068)
+2026-12-08T06:47:56.1405976Z Updating files:  53% (7987/15068)
+2026-12-08T06:47:56.1528244Z Updating files:  53% (8101/15068)
+2026-12-08T06:47:56.1586648Z Updating files:  54% (8137/15068)
+2026-12-08T06:47:56.1784635Z Updating files:  55% (8288/15068)
+2026-12-08T06:47:56.1858705Z Updating files:  56% (8439/15068)
+2026-12-08T06:47:56.1993569Z Updating files:  57% (8589/15068)
+2026-12-08T06:47:56.2188179Z Updating files:  58% (8740/15068)
+2026-12-08T06:47:56.2343880Z Updating files:  59% (8891/15068)
+2026-12-08T06:47:56.2628847Z Updating files:  60% (9041/15068)
+2026-12-08T06:47:56.5044855Z Updating files:  61% (9192/15068)
+2026-12-08T06:47:56.5594542Z Updating files:  62% (9343/15068)
+2026-12-08T06:47:56.7087638Z Updating files:  63% (9493/15068)
+2026-12-08T06:47:56.8642197Z Updating files:  64% (9644/15068)
+2026-12-08T06:47:56.8804092Z Updating files:  65% (9795/15068)
+2026-12-08T06:47:56.8949825Z Updating files:  66% (9945/15068)
+2026-12-08T06:47:56.9405741Z Updating files:  67% (10096/15068)
+2026-12-08T06:47:56.9536459Z Updating files:  68% (10247/15068)
+2026-12-08T06:47:57.1435553Z Updating files:  69% (10397/15068)
+2026-12-08T06:47:57.1571577Z Updating files:  69% (10516/15068)
+2026-12-08T06:47:57.3510790Z Updating files:  70% (10548/15068)
+2026-12-08T06:47:57.3858243Z Updating files:  71% (10699/15068)
+2026-12-08T06:47:57.4347831Z Updating files:  72% (10849/15068)
+2026-12-08T06:47:58.4142222Z Updating files:  73% (11000/15068)
+2026-12-08T06:47:58.4259458Z Updating files:  73% (11055/15068)
+2026-12-08T06:47:58.4359339Z Updating files:  74% (11151/15068)
+2026-12-08T06:47:58.4469094Z Updating files:  75% (11301/15068)
+2026-12-08T06:47:58.4587109Z Updating files:  76% (11452/15068)
+2026-12-08T06:47:58.4704842Z Updating files:  77% (11603/15068)
+2026-12-08T06:47:58.4784221Z Updating files:  78% (11754/15068)
+2026-12-08T06:47:58.4871929Z Updating files:  79% (11904/15068)
+2026-12-08T06:47:58.4981299Z Updating files:  80% (12055/15068)
+2026-12-08T06:47:58.5081221Z Updating files:  81% (12206/15068)
+2026-12-08T06:47:58.5147566Z Updating files:  82% (12356/15068)
+2026-12-08T06:47:58.5209943Z Updating files:  83% (12507/15068)
+2026-12-08T06:47:58.5312954Z Updating files:  84% (12658/15068)
+2026-12-08T06:47:58.5398382Z Updating files:  85% (12808/15068)
+2026-12-08T06:47:58.5523442Z Updating files:  86% (12959/15068)
+2026-12-08T06:47:58.5654140Z Updating files:  87% (13110/15068)
+2026-12-08T06:47:58.5929236Z Updating files:  88% (13260/15068)
+2026-12-08T06:47:58.6006534Z Updating files:  89% (13411/15068)
+2026-12-08T06:47:58.6094963Z Updating files:  90% (13562/15068)
+2026-12-08T06:47:58.6185315Z Updating files:  91% (13712/15068)
+2026-12-08T06:47:58.6444264Z Updating files:  92% (13863/15068)
+2026-12-08T06:47:58.6553981Z Updating files:  93% (14014/15068)
+2026-12-08T06:47:58.6647643Z Updating files:  94% (14164/15068)
+2026-12-08T06:47:58.6732443Z Updating files:  95% (14315/15068)
+2026-12-08T06:47:58.6812941Z Updating files:  96% (14466/15068)
+2026-12-08T06:47:58.6893738Z Updating files:  97% (14616/15068)
+2026-12-08T06:47:58.7189846Z Updating files:  98% (14767/15068)
+2026-12-08T06:47:58.7261377Z Updating files:  99% (14918/15068)
+2026-12-08T06:47:58.7261726Z Updating files: 100% (15068/15068)
+2026-12-08T06:47:58.7262054Z Updating files: 100% (15068/15068), done.
+2026-12-08T06:47:58.7400530Z Switched to a new branch 'integration/cumulative-foundation-performance-closure-002'
+2026-12-08T06:47:58.7401838Z branch 'integration/cumulative-foundation-performance-closure-002' set up to track 'origin/integration/cumulative-foundation-performance-closure-002'.
+2026-12-08T06:47:58.8076684Z ##[endgroup]
+2026-12-08T06:47:58.8111750Z [command]/usr/bin/git log -1 --format=%H
+2026-12-08T06:47:58.8133167Z 2546da10b4e31f233830f92a7cbf91b79a1f2ecc
+2026-12-08T06:47:58.8300987Z ##[group]Run python3 tools/ci/test_execution_policy.py
+2026-12-08T06:47:58.8301429Z [36;1mpython3 tools/ci/test_execution_policy.py[0m
+2026-12-08T06:47:58.8301792Z [36;1mpython3 tools/ci/test_execution_telemetry.py[0m
+2026-12-08T06:47:58.8302113Z [36;1mpython3 tools/ci/test_job_performance.py[0m
+2026-12-08T06:47:58.8302417Z [36;1mpython3 tools/ci/test_godot_job_plan.py[0m
+2026-12-08T06:47:58.8302774Z [36;1mpython3 tools/ci/test_godot_attempt_custody.py[0m
+2026-12-08T06:47:58.8303102Z [36;1mpython3 tools/ci/test_download_godot_custody.py[0m
+2026-12-08T06:47:58.8303431Z [36;1mpython3 tools/ci/test_godot_scheduling.py[0m
+2026-12-08T06:47:58.8303758Z [36;1mpython3 tools/ci/test_verify_linux_godot_shards.py[0m
+2026-12-08T06:47:58.8304132Z [36;1m# Fail Windows evidence-reader controls before admitting the matrix;[0m
+2026-12-08T06:47:58.8304557Z [36;1m# retain its original independent tests in the Windows reducer too.[0m
+2026-12-08T06:47:58.8305069Z [36;1mpython3 tools/ci/test_verify_windows_godot_shards.py[0m
+2026-12-08T06:47:58.8305432Z [36;1mpython3 tools/ci/test_verify_retained_play_readback.py[0m
+2026-12-08T06:47:58.8305762Z [36;1mpython3 tools/ci/test_performance_history.py[0m
+2026-12-08T06:47:58.8306101Z [36;1mpython3 tools/ci/test_prepare_linux_display.py[0m
+2026-12-08T06:47:59.3361545Z shell: /usr/bin/bash -e {0}
+2026-12-08T06:47:59.3362190Z env:
+2026-12-08T06:47:59.3362516Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-08T06:47:59.3363029Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-08T06:47:59.3363696Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-08T06:47:59.3364660Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-08T06:47:59.3365071Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-08T06:47:59.3365959Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-08T06:47:59.3366571Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-08T06:47:59.3366934Z ##[endgroup]
+2026-12-08T06:48:33.3335911Z ..............
+2026-12-08T06:48:33.3336600Z ----------------------------------------------------------------------
+2026-12-08T06:48:33.3337394Z Ran 14 tests in 33.822s
+2026-12-08T06:48:33.3337641Z 
+2026-12-08T06:48:33.3337872Z OK
+2026-12-08T06:48:33.4107701Z .....
+2026-12-08T06:48:33.4108780Z ----------------------------------------------------------------------
+2026-12-08T06:48:33.4109493Z Ran 5 tests in 0.008s
+2026-12-08T06:48:33.4109788Z 
+2026-12-08T06:48:33.4109947Z OK
+2026-12-08T06:48:33.4751549Z ......
+2026-12-08T06:48:33.4751948Z ----------------------------------------------------------------------
+2026-12-08T06:48:33.4752440Z Ran 6 tests in 0.001s
+2026-12-08T06:48:33.4752605Z 
+2026-12-08T06:48:33.4752719Z OK
+2026-12-08T06:48:35.0021560Z ................
+2026-12-08T06:48:35.0022014Z ----------------------------------------------------------------------
+2026-12-08T06:48:35.0022693Z Ran 16 tests in 1.447s
+2026-12-08T06:48:35.0022834Z 
+2026-12-08T06:48:35.0022945Z OK
+2026-12-08T06:48:43.1574299Z .....................
+2026-12-08T06:48:43.1574742Z ----------------------------------------------------------------------
+2026-12-08T06:48:43.1575065Z Ran 21 tests in 8.075s
+2026-12-08T06:48:43.1575255Z 
+2026-12-08T06:48:43.1575336Z OK
+2026-12-08T06:48:43.2293930Z ........
+2026-12-08T06:48:43.2294480Z ----------------------------------------------------------------------
+2026-12-08T06:48:43.2294863Z Ran 8 tests in 0.005s
+2026-12-08T06:48:43.2294992Z 
+2026-12-08T06:48:43.2295090Z OK
+2026-12-08T06:48:43.3294782Z ..........
+2026-12-08T06:48:43.3295237Z ----------------------------------------------------------------------
+2026-12-08T06:48:43.3295735Z Ran 10 tests in 0.014s
+2026-12-08T06:48:43.3295977Z 
+2026-12-08T06:48:43.3296084Z OK
+2026-12-08T06:48:43.4953762Z .................
+2026-12-08T06:48:43.4954691Z ----------------------------------------------------------------------
+2026-12-08T06:48:43.4955595Z Ran 17 tests in 0.054s
+2026-12-08T06:48:43.4955861Z 
+2026-12-08T06:48:43.4956055Z OK
+2026-12-08T06:48:44.8355999Z ..........................................................
+2026-12-08T06:48:44.8356716Z ----------------------------------------------------------------------
+2026-12-08T06:48:44.8357079Z Ran 58 tests in 1.240s
+2026-12-08T06:48:44.8357207Z 
+2026-12-08T06:48:44.8357328Z OK
+2026-12-08T06:48:46.6631790Z ............................
+2026-12-08T06:48:46.6632313Z ----------------------------------------------------------------------
+2026-12-08T06:48:46.6632626Z Ran 28 tests in 1.737s
+2026-12-08T06:48:46.6632773Z 
+2026-12-08T06:48:46.6632837Z OK
+2026-12-08T06:48:46.7530214Z .....PERFORMANCE_HISTORY unavailable: ValueError
+2026-12-08T06:48:46.7568741Z ...PERFORMANCE_HISTORY unavailable: RuntimeError
+2026-12-08T06:48:47.0468363Z .........................................
+2026-12-08T06:48:47.0469098Z ----------------------------------------------------------------------
+2026-12-08T06:48:47.0469709Z Ran 49 tests in 0.300s
+2026-12-08T06:48:47.0469840Z 
+2026-12-08T06:48:47.0469948Z OK
+2026-12-08T06:48:47.0470266Z PERFORMANCE_HISTORY advisory-only current=2 history=3 status=available
+2026-12-08T06:48:47.0470712Z PERFORMANCE_HISTORY advisory-only current=1 history=0 status=not_requested
+2026-12-08T06:48:47.0471123Z PERFORMANCE_HISTORY advisory-only current=1 history=0 status=not_requested
+2026-12-08T06:48:47.1327466Z .....
+2026-12-08T06:48:47.1328126Z ----------------------------------------------------------------------
+2026-12-08T06:48:47.1328518Z Ran 5 tests in 0.035s
+2026-12-08T06:48:47.1328679Z 
+2026-12-08T06:48:47.1328802Z OK
+2026-12-08T06:48:47.1435313Z ##[group]Run python3 tools/ci/godot_job_plan.py --output build/execution-plan.json
+2026-12-08T06:48:47.1435813Z [36;1mpython3 tools/ci/godot_job_plan.py --output build/execution-plan.json[0m
+2026-12-08T06:48:47.1465137Z shell: /usr/bin/bash -e {0}
+2026-12-08T06:48:47.1465489Z env:
+2026-12-08T06:48:47.1465762Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-08T06:48:47.1466222Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-08T06:48:47.1466752Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-08T06:48:47.1467104Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-08T06:48:47.1467433Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-08T06:48:47.1468070Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-08T06:48:47.1468761Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-08T06:48:47.1469110Z ##[endgroup]
+2026-12-08T06:48:48.0523125Z linux: 704 cases in 44 complete shards; execution 280m inside 360m parent
+2026-12-08T06:48:48.0524139Z windows: 670 cases in 42 complete shards; execution 280m inside 360m parent
+2026-12-08T06:48:48.0735111Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-08T06:48:48.0735562Z with:
+2026-12-08T06:48:48.0735812Z   name: godot-execution-plan-48005118943-1
+2026-12-08T06:48:48.0736128Z   path: build/execution-plan.json
+2026-12-08T06:48:48.0736405Z   if-no-files-found: warn
+2026-12-08T06:48:48.0736654Z   retention-days: 90
+2026-12-08T06:48:48.0736896Z   compression-level: 6
+2026-12-08T06:48:48.0737120Z   overwrite: false
+2026-12-08T06:48:48.0737395Z   include-hidden-files: false
+2026-12-08T06:48:48.0737638Z env:
+2026-12-08T06:48:48.0737858Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-08T06:48:48.0738518Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-08T06:48:48.0739061Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-08T06:48:48.0739461Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-08T06:48:48.0739888Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-08T06:48:48.0740391Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-08T06:48:48.0741020Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-08T06:48:48.0741388Z ##[endgroup]
+2026-12-08T06:48:48.2002067Z (node:4106) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T06:48:48.2002985Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T06:48:48.2039142Z With the provided path, there will be 1 file uploaded
+2026-12-08T06:48:48.2047457Z Artifact name is valid!
+2026-12-08T06:48:48.2067813Z Root directory input is valid!
+2026-12-08T06:48:48.8669221Z Beginning upload of artifact content to blob storage
+2026-12-08T06:48:49.0117137Z (node:4106) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-08T06:48:49.4039720Z Uploaded bytes 24821
+2026-12-08T06:48:49.4916214Z Finished uploading artifact content to blob storage!
+2026-12-08T06:48:49.4917047Z SHA256 digest of uploaded artifact zip is f41457b5972d58753313a4a8cc65cd96e9ac57216cfeedf483013b934db0718b
+2026-12-08T06:48:49.4917612Z Finalizing artifact upload
+2026-12-08T06:48:49.9028017Z Artifact godot-execution-plan-48005118943-1.zip successfully finalized. Artifact ID 16142943557
+2026-12-08T06:48:49.9028941Z Artifact godot-execution-plan-48005118943-1 has been successfully uploaded! Final size is 24821 bytes. Artifact ID is 16142943557
+2026-12-08T06:48:49.9033429Z Artifact download URL: https://github.com/techrote/cybersand/actions/runs/48005118943/artifacts/16142943557
+2026-12-08T06:48:49.9208967Z Post job cleanup.
+2026-12-08T06:48:49.9879566Z [command]/usr/bin/git version
+2026-12-08T06:48:49.9898106Z git version 2.56.1
+2026-12-08T06:48:49.9929197Z Temporarily overriding HOME='/home/runner/work/_temp/eab220a5-281e-4bf1-84c5-a85ae9d424d9' before making global git config changes
+2026-12-08T06:48:49.9929912Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T06:48:49.9934259Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-08T06:48:49.9964512Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T06:48:49.9999233Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T06:48:50.0174635Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T06:48:50.0199013Z http.https://github.com/.extraheader
+2026-12-08T06:48:50.0204401Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T06:48:50.0226648Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T06:48:50.0567598Z Evaluate and set job outputs
+2026-12-08T06:48:50.0577478Z Set output 'linux_matrix'
+2026-12-08T06:48:50.0579782Z Set output 'linux_shard_count'
+2026-12-08T06:48:50.0581173Z Set output 'linux_job_minutes'
+2026-12-08T06:48:50.0581961Z Set output 'linux_execution_minutes'
+2026-12-08T06:48:50.0582557Z Set output 'linux_execution_seconds'
+2026-12-08T06:48:50.0583266Z Set output 'windows_matrix'
+2026-12-08T06:48:50.0583726Z Set output 'windows_shard_count'
+2026-12-08T06:48:50.0584084Z Set output 'windows_job_minutes'
+2026-12-08T06:48:50.0584444Z Set output 'windows_execution_minutes'
+2026-12-08T06:48:50.0585271Z Cleaning up orphan processes
+2026-12-08T06:48:50.0848768Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

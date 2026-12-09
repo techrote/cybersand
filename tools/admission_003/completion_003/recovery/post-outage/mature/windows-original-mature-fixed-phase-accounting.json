@@ -1,0 +1,842 @@
+{
+  "all_four_original_natural_passes": true,
+  "arms": [
+    {
+      "checks": 1889,
+      "clock_accounting": {
+        "cut_ack_seconds": 0.456766,
+        "growth_play_window_seconds": 717.421098,
+        "live_edit_ack_seconds": 1.963555,
+        "postcut_257_ack_seconds": 41.307053,
+        "precut_257_ack_seconds": 34.76973,
+        "response_ack_seconds": 166.163631,
+        "unattributed_clock_remainder_seconds": 73.613167
+      },
+      "cut_cells": 2670,
+      "growth_completed_ticks": 32769,
+      "log_path": "observed/00-on/01-test_megaflora_performance_app/test_megaflora_performance_app.log",
+      "log_sha256": "9815ce71c572fac8e6e2c7e8d0f63c12b51a0d64e6b7af58bece022f298842ef",
+      "ordinal": 0,
+      "original_whole_case_seconds": 1035.695,
+      "phases": {
+        "damage-response": {
+          "ack_mean_ms": 245.4411093057607,
+          "ack_over_250_ms_count": 79,
+          "ack_over_300_ms_count": 73,
+          "ack_p95_ms_original_reader": 485.362,
+          "ack_sum_seconds": 166.163631,
+          "active_work_rows": 645,
+          "all_reported_work_counters_zero": false,
+          "native_elapsed_sum_seconds": 9.3812286,
+          "native_work_counter_sums": {
+            "eligible_cores": 35409,
+            "moves": 1856254,
+            "scheduled_jobs": 35409,
+            "visited_cells": 29672372
+          },
+          "ordered_native_work_counter_rows_sha256": "2af75f670b11b7280b6e46e325b6560cb8aa5108c221e6e248ad075a6d6f8368",
+          "rows": 677,
+          "sparse_observed_trace": {
+            "counter_endpoints": [
+              {
+                "active": false,
+                "default_enabled": false,
+                "fills": 968,
+                "guarded_reuses": 4647,
+                "invalidations": 0,
+                "pending_draw": true,
+                "program_valid": true,
+                "reason": "literal_emission_fill_pending",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              },
+              {
+                "active": true,
+                "default_enabled": false,
+                "fills": 1574,
+                "guarded_reuses": 4754,
+                "invalidations": 0,
+                "pending_draw": false,
+                "program_valid": true,
+                "reason": "immutable_emission_reuse",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              }
+            ],
+            "observed_span_seconds": 161.911,
+            "reasons": {
+              "immutable_emission_reuse": 1,
+              "literal_emission_fill_pending": 15
+            },
+            "trace_row_count": 16
+          }
+        },
+        "mature-after-cut": {
+          "ack_mean_ms": 160.7278326848249,
+          "ack_over_250_ms_count": 51,
+          "ack_over_300_ms_count": 1,
+          "ack_p95_ms_original_reader": 273.875,
+          "ack_sum_seconds": 41.307053,
+          "active_work_rows": 0,
+          "all_reported_work_counters_zero": true,
+          "native_elapsed_sum_seconds": 0.0114656,
+          "native_work_counter_sums": {
+            "eligible_cores": 0,
+            "moves": 0,
+            "scheduled_jobs": 0,
+            "visited_cells": 0
+          },
+          "ordered_native_work_counter_rows_sha256": "0b5f5e61ccc7bc8c7cd8fda78082e665c8d14a52f239d61bdd031eb5c826a120",
+          "rows": 257,
+          "sparse_observed_trace": {
+            "counter_endpoints": [
+              {
+                "active": true,
+                "default_enabled": false,
+                "fills": 1574,
+                "guarded_reuses": 4825,
+                "invalidations": 0,
+                "pending_draw": false,
+                "program_valid": true,
+                "reason": "immutable_emission_reuse",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              },
+              {
+                "active": true,
+                "default_enabled": false,
+                "fills": 1574,
+                "guarded_reuses": 5042,
+                "invalidations": 0,
+                "pending_draw": false,
+                "program_valid": true,
+                "reason": "immutable_emission_reuse",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              }
+            ],
+            "observed_span_seconds": 40.675,
+            "reasons": {
+              "immutable_emission_reuse": 4
+            },
+            "trace_row_count": 4
+          }
+        },
+        "mature-before-cut": {
+          "ack_mean_ms": 135.29077821011674,
+          "ack_over_250_ms_count": 1,
+          "ack_over_300_ms_count": 0,
+          "ack_p95_ms_original_reader": 231.078,
+          "ack_sum_seconds": 34.76973,
+          "active_work_rows": 0,
+          "all_reported_work_counters_zero": true,
+          "native_elapsed_sum_seconds": 0.0116871,
+          "native_work_counter_sums": {
+            "eligible_cores": 0,
+            "moves": 0,
+            "scheduled_jobs": 0,
+            "visited_cells": 0
+          },
+          "ordered_native_work_counter_rows_sha256": "0b5f5e61ccc7bc8c7cd8fda78082e665c8d14a52f239d61bdd031eb5c826a120",
+          "rows": 257,
+          "sparse_observed_trace": {
+            "counter_endpoints": [
+              {
+                "active": true,
+                "default_enabled": false,
+                "fills": 931,
+                "guarded_reuses": 4381,
+                "invalidations": 0,
+                "pending_draw": false,
+                "program_valid": true,
+                "reason": "immutable_emission_reuse",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              },
+              {
+                "active": true,
+                "default_enabled": false,
+                "fills": 931,
+                "guarded_reuses": 4551,
+                "invalidations": 0,
+                "pending_draw": false,
+                "program_valid": true,
+                "reason": "immutable_emission_reuse",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              }
+            ],
+            "observed_span_seconds": 30.152,
+            "reasons": {
+              "immutable_emission_reuse": 3
+            },
+            "trace_row_count": 3
+          }
+        }
+      },
+      "regrown_cut_cells": 1968,
+      "state": "on"
+    },
+    {
+      "checks": 1884,
+      "clock_accounting": {
+        "cut_ack_seconds": 0.672657,
+        "growth_play_window_seconds": 716.992889,
+        "live_edit_ack_seconds": 1.275925,
+        "postcut_257_ack_seconds": 53.515127,
+        "precut_257_ack_seconds": 48.944889,
+        "response_ack_seconds": 180.435969,
+        "unattributed_clock_remainder_seconds": 80.832544
+      },
+      "cut_cells": 2670,
+      "growth_completed_ticks": 32771,
+      "log_path": "observed/01-off/01-test_megaflora_performance_app/test_megaflora_performance_app.log",
+      "log_sha256": "91fb900065ba3bb42838933167f5298d658b912213a736363c41de5a38f816ac",
+      "ordinal": 1,
+      "original_whole_case_seconds": 1082.67,
+      "phases": {
+        "damage-response": {
+          "ack_mean_ms": 268.50590625,
+          "ack_over_250_ms_count": 95,
+          "ack_over_300_ms_count": 94,
+          "ack_p95_ms_original_reader": 619.407,
+          "ack_sum_seconds": 180.435969,
+          "active_work_rows": 640,
+          "all_reported_work_counters_zero": false,
+          "native_elapsed_sum_seconds": 9.0478007,
+          "native_work_counter_sums": {
+            "eligible_cores": 35208,
+            "moves": 1854377,
+            "scheduled_jobs": 35208,
+            "visited_cells": 29519116
+          },
+          "ordered_native_work_counter_rows_sha256": "ecaa7d58bcc30fc837db28f0398c76cd65c2ef09b86d26bc76807070f6605981",
+          "rows": 672,
+          "sparse_observed_trace": {
+            "counter_endpoints": [
+              {
+                "active": false,
+                "default_enabled": false,
+                "fills": 0,
+                "guarded_reuses": 0,
+                "invalidations": 0,
+                "pending_draw": false,
+                "program_valid": false,
+                "reason": "disabled",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              },
+              {
+                "active": false,
+                "default_enabled": false,
+                "fills": 0,
+                "guarded_reuses": 0,
+                "invalidations": 0,
+                "pending_draw": false,
+                "program_valid": false,
+                "reason": "disabled",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              }
+            ],
+            "observed_span_seconds": 172.736,
+            "reasons": {
+              "disabled": 17
+            },
+            "trace_row_count": 17
+          }
+        },
+        "mature-after-cut": {
+          "ack_mean_ms": 208.23006614785993,
+          "ack_over_250_ms_count": 9,
+          "ack_over_300_ms_count": 1,
+          "ack_p95_ms_original_reader": 228.15,
+          "ack_sum_seconds": 53.515127,
+          "active_work_rows": 0,
+          "all_reported_work_counters_zero": true,
+          "native_elapsed_sum_seconds": 0.0107091,
+          "native_work_counter_sums": {
+            "eligible_cores": 0,
+            "moves": 0,
+            "scheduled_jobs": 0,
+            "visited_cells": 0
+          },
+          "ordered_native_work_counter_rows_sha256": "0b5f5e61ccc7bc8c7cd8fda78082e665c8d14a52f239d61bdd031eb5c826a120",
+          "rows": 257,
+          "sparse_observed_trace": {
+            "counter_endpoints": [
+              {
+                "active": false,
+                "default_enabled": false,
+                "fills": 0,
+                "guarded_reuses": 0,
+                "invalidations": 0,
+                "pending_draw": false,
+                "program_valid": false,
+                "reason": "disabled",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              },
+              {
+                "active": false,
+                "default_enabled": false,
+                "fills": 0,
+                "guarded_reuses": 0,
+                "invalidations": 0,
+                "pending_draw": false,
+                "program_valid": false,
+                "reason": "disabled",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              }
+            ],
+            "observed_span_seconds": 50.557,
+            "reasons": {
+              "disabled": 5
+            },
+            "trace_row_count": 5
+          }
+        },
+        "mature-before-cut": {
+          "ack_mean_ms": 190.44703891050582,
+          "ack_over_250_ms_count": 7,
+          "ack_over_300_ms_count": 0,
+          "ack_p95_ms_original_reader": 243.372,
+          "ack_sum_seconds": 48.944889,
+          "active_work_rows": 0,
+          "all_reported_work_counters_zero": true,
+          "native_elapsed_sum_seconds": 0.0094774,
+          "native_work_counter_sums": {
+            "eligible_cores": 0,
+            "moves": 0,
+            "scheduled_jobs": 0,
+            "visited_cells": 0
+          },
+          "ordered_native_work_counter_rows_sha256": "0b5f5e61ccc7bc8c7cd8fda78082e665c8d14a52f239d61bdd031eb5c826a120",
+          "rows": 257,
+          "sparse_observed_trace": {
+            "counter_endpoints": [
+              {
+                "active": false,
+                "default_enabled": false,
+                "fills": 0,
+                "guarded_reuses": 0,
+                "invalidations": 0,
+                "pending_draw": false,
+                "program_valid": false,
+                "reason": "disabled",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              },
+              {
+                "active": false,
+                "default_enabled": false,
+                "fills": 0,
+                "guarded_reuses": 0,
+                "invalidations": 0,
+                "pending_draw": false,
+                "program_valid": false,
+                "reason": "disabled",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              }
+            ],
+            "observed_span_seconds": 40.402,
+            "reasons": {
+              "disabled": 4
+            },
+            "trace_row_count": 4
+          }
+        }
+      },
+      "regrown_cut_cells": 1961,
+      "state": "off"
+    },
+    {
+      "checks": 1889,
+      "clock_accounting": {
+        "cut_ack_seconds": 0.766746,
+        "growth_play_window_seconds": 721.228824,
+        "live_edit_ack_seconds": 2.235277,
+        "postcut_257_ack_seconds": 54.362474,
+        "precut_257_ack_seconds": 49.985068,
+        "response_ack_seconds": 173.124847,
+        "unattributed_clock_remainder_seconds": 74.608764
+      },
+      "cut_cells": 2670,
+      "growth_completed_ticks": 32777,
+      "log_path": "observed/02-off/01-test_megaflora_performance_app/test_megaflora_performance_app.log",
+      "log_sha256": "96d3575f7984deff8337c1bcfa756df2c3936c255aa0f413aeb18190780dca4f",
+      "ordinal": 2,
+      "original_whole_case_seconds": 1076.312,
+      "phases": {
+        "damage-response": {
+          "ack_mean_ms": 255.7235553914328,
+          "ack_over_250_ms_count": 62,
+          "ack_over_300_ms_count": 60,
+          "ack_p95_ms_original_reader": 449.536,
+          "ack_sum_seconds": 173.124847,
+          "active_work_rows": 645,
+          "all_reported_work_counters_zero": false,
+          "native_elapsed_sum_seconds": 8.9657116,
+          "native_work_counter_sums": {
+            "eligible_cores": 35250,
+            "moves": 1855850,
+            "scheduled_jobs": 35250,
+            "visited_cells": 29544952
+          },
+          "ordered_native_work_counter_rows_sha256": "5249d07e16a3bd678a86d479c74c1dcd9ce5569fa1f247fceb3f1af0cd0fc519",
+          "rows": 677,
+          "sparse_observed_trace": {
+            "counter_endpoints": [
+              {
+                "active": false,
+                "default_enabled": false,
+                "fills": 0,
+                "guarded_reuses": 0,
+                "invalidations": 0,
+                "pending_draw": false,
+                "program_valid": false,
+                "reason": "disabled",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              },
+              {
+                "active": false,
+                "default_enabled": false,
+                "fills": 0,
+                "guarded_reuses": 0,
+                "invalidations": 0,
+                "pending_draw": false,
+                "program_valid": false,
+                "reason": "disabled",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              }
+            ],
+            "observed_span_seconds": 172.664,
+            "reasons": {
+              "disabled": 17
+            },
+            "trace_row_count": 17
+          }
+        },
+        "mature-after-cut": {
+          "ack_mean_ms": 211.52713618677043,
+          "ack_over_250_ms_count": 6,
+          "ack_over_300_ms_count": 0,
+          "ack_p95_ms_original_reader": 233.53,
+          "ack_sum_seconds": 54.362474,
+          "active_work_rows": 0,
+          "all_reported_work_counters_zero": true,
+          "native_elapsed_sum_seconds": 0.0102096,
+          "native_work_counter_sums": {
+            "eligible_cores": 0,
+            "moves": 0,
+            "scheduled_jobs": 0,
+            "visited_cells": 0
+          },
+          "ordered_native_work_counter_rows_sha256": "0b5f5e61ccc7bc8c7cd8fda78082e665c8d14a52f239d61bdd031eb5c826a120",
+          "rows": 257,
+          "sparse_observed_trace": {
+            "counter_endpoints": [
+              {
+                "active": false,
+                "default_enabled": false,
+                "fills": 0,
+                "guarded_reuses": 0,
+                "invalidations": 0,
+                "pending_draw": false,
+                "program_valid": false,
+                "reason": "disabled",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              },
+              {
+                "active": false,
+                "default_enabled": false,
+                "fills": 0,
+                "guarded_reuses": 0,
+                "invalidations": 0,
+                "pending_draw": false,
+                "program_valid": false,
+                "reason": "disabled",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              }
+            ],
+            "observed_span_seconds": 50.571,
+            "reasons": {
+              "disabled": 5
+            },
+            "trace_row_count": 5
+          }
+        },
+        "mature-before-cut": {
+          "ack_mean_ms": 194.4944280155642,
+          "ack_over_250_ms_count": 18,
+          "ack_over_300_ms_count": 1,
+          "ack_p95_ms_original_reader": 253.059,
+          "ack_sum_seconds": 49.985068,
+          "active_work_rows": 0,
+          "all_reported_work_counters_zero": true,
+          "native_elapsed_sum_seconds": 0.0115312,
+          "native_work_counter_sums": {
+            "eligible_cores": 0,
+            "moves": 0,
+            "scheduled_jobs": 0,
+            "visited_cells": 0
+          },
+          "ordered_native_work_counter_rows_sha256": "0b5f5e61ccc7bc8c7cd8fda78082e665c8d14a52f239d61bdd031eb5c826a120",
+          "rows": 257,
+          "sparse_observed_trace": {
+            "counter_endpoints": [
+              {
+                "active": false,
+                "default_enabled": false,
+                "fills": 0,
+                "guarded_reuses": 0,
+                "invalidations": 0,
+                "pending_draw": false,
+                "program_valid": false,
+                "reason": "disabled",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              },
+              {
+                "active": false,
+                "default_enabled": false,
+                "fills": 0,
+                "guarded_reuses": 0,
+                "invalidations": 0,
+                "pending_draw": false,
+                "program_valid": false,
+                "reason": "disabled",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              }
+            ],
+            "observed_span_seconds": 40.31,
+            "reasons": {
+              "disabled": 4
+            },
+            "trace_row_count": 4
+          }
+        }
+      },
+      "regrown_cut_cells": 1965,
+      "state": "off"
+    },
+    {
+      "checks": 1889,
+      "clock_accounting": {
+        "cut_ack_seconds": 0.587475,
+        "growth_play_window_seconds": 720.828983,
+        "live_edit_ack_seconds": 1.755431,
+        "postcut_257_ack_seconds": 40.496724,
+        "precut_257_ack_seconds": 35.15639,
+        "response_ack_seconds": 162.919287,
+        "unattributed_clock_remainder_seconds": 75.31071
+      },
+      "cut_cells": 2670,
+      "growth_completed_ticks": 32769,
+      "log_path": "observed/03-on/01-test_megaflora_performance_app/test_megaflora_performance_app.log",
+      "log_sha256": "ac54be0597df09ddbba8021a3f7c3460afc699c17ec7605e2c4dac345c61e835",
+      "ordinal": 3,
+      "original_whole_case_seconds": 1037.055,
+      "phases": {
+        "damage-response": {
+          "ack_mean_ms": 240.6488729689808,
+          "ack_over_250_ms_count": 60,
+          "ack_over_300_ms_count": 55,
+          "ack_p95_ms_original_reader": 371.748,
+          "ack_sum_seconds": 162.919287,
+          "active_work_rows": 645,
+          "all_reported_work_counters_zero": false,
+          "native_elapsed_sum_seconds": 8.3864334,
+          "native_work_counter_sums": {
+            "eligible_cores": 35409,
+            "moves": 1856254,
+            "scheduled_jobs": 35409,
+            "visited_cells": 29672372
+          },
+          "ordered_native_work_counter_rows_sha256": "2af75f670b11b7280b6e46e325b6560cb8aa5108c221e6e248ad075a6d6f8368",
+          "rows": 677,
+          "sparse_observed_trace": {
+            "counter_endpoints": [
+              {
+                "active": false,
+                "default_enabled": false,
+                "fills": 976,
+                "guarded_reuses": 4621,
+                "invalidations": 0,
+                "pending_draw": true,
+                "program_valid": true,
+                "reason": "literal_emission_fill_pending",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              },
+              {
+                "active": false,
+                "default_enabled": false,
+                "fills": 1592,
+                "guarded_reuses": 4705,
+                "invalidations": 0,
+                "pending_draw": true,
+                "program_valid": true,
+                "reason": "literal_emission_fill_pending",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              }
+            ],
+            "observed_span_seconds": 161.904,
+            "reasons": {
+              "literal_emission_fill_pending": 16
+            },
+            "trace_row_count": 16
+          }
+        },
+        "mature-after-cut": {
+          "ack_mean_ms": 157.57480155642023,
+          "ack_over_250_ms_count": 53,
+          "ack_over_300_ms_count": 0,
+          "ack_p95_ms_original_reader": 272.804,
+          "ack_sum_seconds": 40.496724,
+          "active_work_rows": 0,
+          "all_reported_work_counters_zero": true,
+          "native_elapsed_sum_seconds": 0.0107555,
+          "native_work_counter_sums": {
+            "eligible_cores": 0,
+            "moves": 0,
+            "scheduled_jobs": 0,
+            "visited_cells": 0
+          },
+          "ordered_native_work_counter_rows_sha256": "0b5f5e61ccc7bc8c7cd8fda78082e665c8d14a52f239d61bdd031eb5c826a120",
+          "rows": 257,
+          "sparse_observed_trace": {
+            "counter_endpoints": [
+              {
+                "active": true,
+                "default_enabled": false,
+                "fills": 1599,
+                "guarded_reuses": 4769,
+                "invalidations": 0,
+                "pending_draw": false,
+                "program_valid": true,
+                "reason": "immutable_emission_reuse",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              },
+              {
+                "active": true,
+                "default_enabled": false,
+                "fills": 1599,
+                "guarded_reuses": 4988,
+                "invalidations": 0,
+                "pending_draw": false,
+                "program_valid": true,
+                "reason": "immutable_emission_reuse",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              }
+            ],
+            "observed_span_seconds": 40.566,
+            "reasons": {
+              "immutable_emission_reuse": 4
+            },
+            "trace_row_count": 4
+          }
+        },
+        "mature-before-cut": {
+          "ack_mean_ms": 136.79529182879378,
+          "ack_over_250_ms_count": 0,
+          "ack_over_300_ms_count": 0,
+          "ack_p95_ms_original_reader": 236.804,
+          "ack_sum_seconds": 35.15639,
+          "active_work_rows": 0,
+          "all_reported_work_counters_zero": true,
+          "native_elapsed_sum_seconds": 0.012538,
+          "native_work_counter_sums": {
+            "eligible_cores": 0,
+            "moves": 0,
+            "scheduled_jobs": 0,
+            "visited_cells": 0
+          },
+          "ordered_native_work_counter_rows_sha256": "0b5f5e61ccc7bc8c7cd8fda78082e665c8d14a52f239d61bdd031eb5c826a120",
+          "rows": 257,
+          "sparse_observed_trace": {
+            "counter_endpoints": [
+              {
+                "active": true,
+                "default_enabled": false,
+                "fills": 956,
+                "guarded_reuses": 4327,
+                "invalidations": 0,
+                "pending_draw": false,
+                "program_valid": true,
+                "reason": "immutable_emission_reuse",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              },
+              {
+                "active": true,
+                "default_enabled": false,
+                "fills": 956,
+                "guarded_reuses": 4495,
+                "invalidations": 0,
+                "pending_draw": false,
+                "program_valid": true,
+                "reason": "immutable_emission_reuse",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+              }
+            ],
+            "observed_span_seconds": 30.452,
+            "reasons": {
+              "immutable_emission_reuse": 3
+            },
+            "trace_row_count": 3
+          }
+        }
+      },
+      "regrown_cut_cells": 1968,
+      "state": "on"
+    }
+  ],
+  "artifact": {
+    "artifact_id": 16244228753,
+    "attempt": 1,
+    "bytes": 19481624,
+    "job": 147985610711,
+    "run": 48210500648,
+    "sha256": "ef9679da8045c4e8a3477bd2e58ffa8e63a005a4711e66d5f10f97e4fa998f8b"
+  },
+  "balanced_disjoint_observed_clock_accounting": {
+    "cut_ack_seconds": {
+      "off_mean": 0.7197015,
+      "off_minus_on": 0.197581,
+      "on_mean": 0.5221205
+    },
+    "growth_play_window_seconds": {
+      "off_mean": 719.1108565,
+      "off_minus_on": -0.014184,
+      "on_mean": 719.1250405
+    },
+    "live_edit_ack_seconds": {
+      "off_mean": 1.755601,
+      "off_minus_on": -0.103892,
+      "on_mean": 1.859493
+    },
+    "postcut_257_ack_seconds": {
+      "off_mean": 53.9388005,
+      "off_minus_on": 13.036912,
+      "on_mean": 40.9018885
+    },
+    "precut_257_ack_seconds": {
+      "off_mean": 49.4649785,
+      "off_minus_on": 14.5019185,
+      "on_mean": 34.96306
+    },
+    "response_ack_seconds": {
+      "off_mean": 176.780408,
+      "off_minus_on": 12.238949,
+      "on_mean": 164.541459
+    },
+    "unattributed_clock_remainder_seconds": {
+      "off_mean": 77.720654,
+      "off_minus_on": 3.2587155,
+      "on_mean": 74.4619385
+    }
+  },
+  "balanced_fixed_514_step_ack_sum": {
+    "off_mean": 103.403779,
+    "off_minus_on": 27.5388305,
+    "on_mean": 75.8649485
+  },
+  "balanced_response_native_work_counters": {
+    "eligible_cores": {
+      "off_mean": 35229.0,
+      "off_minus_on": -180.0,
+      "on_mean": 35409.0,
+      "on_minus_off_percent_of_off": 0.5109426892616878
+    },
+    "moves": {
+      "off_mean": 1855113.5,
+      "off_minus_on": -1140.5,
+      "on_mean": 1856254.0,
+      "on_minus_off_percent_of_off": 0.061478718148512204
+    },
+    "scheduled_jobs": {
+      "off_mean": 35229.0,
+      "off_minus_on": -180.0,
+      "on_mean": 35409.0,
+      "on_minus_off_percent_of_off": 0.5109426892616878
+    },
+    "visited_cells": {
+      "off_mean": 29532034.0,
+      "off_minus_on": -140338.0,
+      "on_mean": 29672372.0,
+      "on_minus_off_percent_of_off": 0.4752060084991098
+    }
+  },
+  "balanced_response_reported_native_elapsed_seconds": {
+    "off_mean": 9.00675615,
+    "off_minus_on": 0.12292515,
+    "on_mean": 8.883831
+  },
+  "balanced_response_step_count": {
+    "off_mean": 674.5,
+    "off_minus_on": -2.5,
+    "on_mean": 677.0
+  },
+  "balanced_whole_case": {
+    "off_mean": 1079.491,
+    "off_minus_on": 43.116,
+    "on_mean": 1036.375
+  },
+  "clock_scope_limits": [
+    "Accounting is an identity over disjoint recorded fixture intervals, not a fitted performance model or causal attribution.",
+    "The remainder includes startup, replacement, pause acknowledgement, checks/readbacks/screenshots, gaps between Steps, reopen and shutdown. Its components are not individually timed.",
+    "Growth elapsed ends before pause acknowledgement while completed_ticks is read after it; no per-tick normalization is performed.",
+    "Literal Step ACK includes admission, owner/publication and process-frame polling; it is not an isolated GPU or Main-frame timer.",
+    "Native milliseconds are the reported native adapter elapsed, not summed CPU or all worker activity.",
+    "Sparse trace intervals do not cover exact whole phase boundaries and cannot pair an individual ACK tail with a helper callback.",
+    "Returned-reuse counters count accepted returned boundaries; they do not measure GPU time or the number of eliminated GPU draws."
+  ],
+  "conclusions": [
+    "ON did not perform fewer response Steps or fewer reported native operations. Its response counts and each aggregate work counter are greater than OFF's balanced values.",
+    "Most of the observed whole-case clock difference is present in the two complete fixed257-Step ACK populations. Neither population performs reported native work.",
+    "The complete observed response native elapsed difference is much smaller than the response ACK difference. This separates the reported native elapsed contribution, not all worker or rendering cost.",
+    "Unequal scientific work, recovered census and unobserved spatial/history byte equality still prohibit the original whole-case causal claim. No trimming, normalization, extrapolation or reclassification is made.",
+    "The postcut ON ACK tail is worse: the p95 and >250ms counts must accompany the lower mean. Sparse interior ON traces have constant fill counts and increasing accepted returned-reuse counters; they do not identify a refill storm.",
+    "The existing observations do not isolate the cause of those tail delays or establish a further helper correctness/performance defect. No additional source correction or application run follows from this accounting alone."
+  ],
+  "fixed_ack_difference_share_of_observed_whole_gap_percent": 63.87148738287411,
+  "observer": "dabb036364f1e9fd6d7a79b58a585acac304a2a8",
+  "order": [
+    "on",
+    "off",
+    "off",
+    "on"
+  ],
+  "original_causal_gain_qualified": false,
+  "original_selection_unchanged": "Principal P and production defaults remain unchanged; fdeaa remains experimental.",
+  "original_terminal_reduction_sha256": "0273592382733ca6fdebdb93308a9fcbed378dc780d063b26b56cdc854417786",
+  "readback_setup_history": "Two initial attribution-script invocations refused before arithmetic: the existing observer is a nested record, and terminal failures is an empty list, not a count. The script now uses those exact original shapes. No raw data, original reader, fixture, application or verdict changed.",
+  "response_ack_difference_share_of_observed_whole_gap_percent": 28.386095648947027,
+  "response_native_elapsed_difference_share_of_response_ack_gap_percent": 1.004376682997862,
+  "schema": "cybersand.windows-original-mature-fixed-phase-accounting.v1",
+  "script_sha256": "486970088481b5a12d288e725c4d60eaf572557410d305540f7f2a33952a25f1",
+  "source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+  "source_interpretation_receipts": [
+    {
+      "git_blob": "ac3cbc47b0e620f50b92e35dbe79a8d3c7904783",
+      "sha256": "354158666ad8d28779081a52bd01f446b497d31b66e085ee583abb87e83fbfc1"
+    },
+    {
+      "git_blob": "de2d34b3ecdbd45f37ecaab386fe3af7e315a713",
+      "sha256": "e4924d4951ca0d15223f8c8ca94fedf215ec1f55f8c00570777f8b48d512c289"
+    }
+  ],
+  "tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5"
+}

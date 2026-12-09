@@ -1,0 +1,110 @@
+{
+  "schema": "cybersand.completion003.parent-source-selection-and-remaining-operations.v1",
+  "observed_utc": "2026-12-09 03:40:02 UTC",
+  "principal": {
+    "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "tree": "f22108570a1da921814793ddae503590a213b89d",
+    "disposition": "Experimental / Draft / HOLD",
+    "merged": false
+  },
+  "selection": {
+    "principal_advanced": false,
+    "production_default_changed": false,
+    "regional_cache_default": "OFF",
+    "emission_reuse_default": "OFF",
+    "experimental_application": "fdeaa353aa019c051f385111dea1f028a7e89961",
+    "reason": "All six original experimental Mature cases naturally complete. Windows balanced whole-case mean is3.99410462894086% lower with reuse, but damage response/recovered census differ, histories are not byte-equality observed, and both ON post-cut p95 tails worsen. These results do not establish a causal end-to-end gain or justify automatic promotion."
+  },
+  "experimental_results": {
+    "windows": {
+      "observer": "dabb036364f1e9fd6d7a79b58a585acac304a2a8",
+      "run": 48210500648,
+      "attempt": 1,
+      "job": 147985610711,
+      "order": [
+        "ON",
+        "OFF",
+        "OFF",
+        "ON"
+      ],
+      "seconds": [
+        1035.695,
+        1082.67,
+        1076.312,
+        1037.055
+      ],
+      "literal_outer_watchdog_seconds": 1200,
+      "all_original_readers_pass": true,
+      "balanced_ratio": 0.9600589537105914,
+      "causal_gain_qualified": false,
+      "work_equality_observed": false,
+      "post_cut_ack_p95_msec": [
+        273.875,
+        228.15,
+        233.53,
+        272.804
+      ],
+      "source_custody": "dabb observer / fdeaa application / actual compiled native provenance retained"
+    },
+    "linux": {
+      "observer": "f612c037d59aba8bb307487cab8fa9bbbeaa3e33",
+      "run": 48215343226,
+      "attempt": 1,
+      "job": 148002140338,
+      "seconds": [
+        781.954,
+        781.604
+      ],
+      "checks": [
+        1884,
+        1886
+      ],
+      "literal_outer_watchdog_seconds": 1200,
+      "all_original_readers_pass": true,
+      "reuse_observed": false,
+      "causal_gain_qualified": false
+    }
+  },
+  "required_remaining": [
+    {
+      "obligation": "P scoped original Windows Mature repeatability",
+      "status": "NOT CLOSED",
+      "evidence": "Four original1200 timeouts remain. Full/focused original P Windows passes1095.856/1120.376s and Linux705.169s are preserved; isolated fdeaa passes are not transferred.",
+      "operation": "Implement a supported production correction or establish a source-qualified cause and obtain meaningful repeated original natural completion on the actual final application/runtime identity without changing original work or1200 watchdog."
+    },
+    {
+      "obligation": "P complete-shader domain-OFF ordinary Main startup",
+      "status": "NOT CLOSED",
+      "evidence": "Original125-check Main60 run147911297632 failed14checks,first return85.113s aftergeneration2submitted11.093s;whole87.558s.",
+      "operation": "A newly distinguished one-body dynamic current/previous material_colour loop is being prepared as an isolated discriminator. It is not the previously closed side-helper/fbm-loop experiment. Require unchanged strict106/212,numerical controls and actual originalMain60/fallback execution before any source/default selection."
+    },
+    {
+      "obligation": "Physical Windows11/Ryzen5600X/TITANRTX/1920x1080 ANGLE",
+      "status": "PREPARED,NOT EXECUTED",
+      "evidence": "One original21-route P-bound owner batch,actual archive/runtime/engine/source hashes,independent regeneration andPowerShell parse. No owner physical access.",
+      "operation": "Execute Run-Owner-Batch.ps1 in a new short WorkRoot with the authenticated P evaluator. Retain adapter identity,all raw samples,natural shutdown,literalwatchdogs,hashes andmachine-readable receipts. Rebind through original tooling if a later source is actually selected."
+    },
+    {
+      "obligation": "Normal admission and merge",
+      "status": "NOT AUTHORIZED BY CURRENT RESULTS",
+      "operation": "KeepDraft/HOLD until all applicable cloud andphysical obligations independently pass atonefinalsource. ThenReady transition,actualexact-headchecks/reviews,normalmerge andactualreadback."
+    }
+  ],
+  "current_scientific_applicability": {
+    "decision_blob": "5155a0e6caadba27bc6b9cc3f5d52bd174afc9b4",
+    "scope": "Current original registered Wave/Native scientific gates retain their real successful P results. Dated policy-pair/spill failures remain literal historical-domain experiments. No source/hash/predicate/status waived or rewritten."
+  },
+  "delivery": {
+    "evaluator": {
+      "library_file_id": "libfile_132801ba55888191b15919e1605c8e39",
+      "bytes": 110441548,
+      "sha256": "4859328e7ce60d18d9a9bf37b5af0ec506aacbd269a1b8b57935540a375a399f"
+    },
+    "one_owner_batch": {
+      "library_file_id": "libfile_8dd9295b3df8819185eae3b9e6c125e3",
+      "bytes": 11436,
+      "sha256": "98f6e0e12c97dd516f2d88bf28267fc83d8a6132854039bed41d7faed11b1a58"
+    }
+  },
+  "recovery": "The independently tested multi-head recovery package will bind the exact evidence snapshot and all11 declared G-descendant heads. It is a recoverable checkpoint,not a premature freeze or admission of P. Later legitimate work remains separately source-bound."
+}

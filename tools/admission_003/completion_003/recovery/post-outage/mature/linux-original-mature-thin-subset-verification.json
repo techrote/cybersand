@@ -1,0 +1,62 @@
+{
+  "added_metadata_files": [
+    {
+      "bytes": 133335,
+      "path": "readback/original-440-member-authentication.json",
+      "sha256": "33311f0495372557f8abb4fb9b7c96335c1bc6eb23e36a96b023213214f1589d"
+    },
+    {
+      "bytes": 3445,
+      "path": "readback/subset-manifest.json",
+      "sha256": "f404ba14ca760bbd96d35732c59758de22d05af1bc7e5576ca9308186cecd180"
+    }
+  ],
+  "all_four_original_pure_readers_reproduce": true,
+  "all_included_bytes_crc_sha256_match_original": true,
+  "cache_gain_ratio": null,
+  "derived_subset_not_original_artifact": true,
+  "elapsed_seconds": 1.604970187006984,
+  "excluded_exact_members": [
+    {
+      "bytes": 22920461,
+      "crc32": "7b3b3756",
+      "extracted_for_readback": false,
+      "path": "acquired/16242760258-original.zip",
+      "sha256": "d81e83ec2ad02176525d53250bf882104e27ee1d224620373d0f9d53d96aca6c"
+    },
+    {
+      "bytes": 6728272,
+      "crc32": "01ba0207",
+      "extracted_for_readback": false,
+      "path": "acquired/linux-runtime/libcybersand_native.linux.x86_64.so",
+      "sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c"
+    },
+    {
+      "bytes": 117219088,
+      "crc32": "8d57be87",
+      "extracted_for_readback": false,
+      "path": "acquired/linux-runtime/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+    }
+  ],
+  "included_original_bytes": 95881621,
+  "included_original_members": 437,
+  "original_artifact_id": 16245255179,
+  "original_checks": [
+    1884,
+    1886
+  ],
+  "original_member_count": 440,
+  "original_process_seconds": [
+    781.954,
+    781.604
+  ],
+  "original_sha256": "ae9be36e2f4bc31996e5c20a30f1bf2054779cf3cd5025f53d33f589bbaacc82",
+  "replay_from_subset_only": true,
+  "schema": "cybersand.original-mature-thin-subset-verification.v1",
+  "status": "passed",
+  "subset_bytes": 4541840,
+  "subset_git_blob_sha1": "4bc89f864f7d83b5cf5d34364587bb2763249dd7",
+  "subset_path": "/tmp/cybersand-completion003-mature/linux-48215343226/linux-original-mature-observations-thin.zip",
+  "subset_sha256": "2ac98e6bdc27fb91a50e04b6742b587ac75a6dfe736d9c36e499593d86b04dfd"
+}

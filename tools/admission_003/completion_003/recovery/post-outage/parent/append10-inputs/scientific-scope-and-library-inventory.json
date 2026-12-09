@@ -1,0 +1,23 @@
+{
+  "schema": "cybersand-publication-scientific-scope-and-library-readback-inventory-v1",
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-scientific-applicability-review-v2.json",
+      "blob_sha": "d440231e97b4fa908dae144eb5e6ced73da6afd1",
+      "bytes": 58551,
+      "sha256": "64ac3aae58a33c52882a2b4ead89ce0d637b50341f9794267e8a46343a7c2e0a"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-scientific-applicability-original-registration.json",
+      "blob_sha": "8ce8adb3c30867bfb270c64eddb4158448dd1b27",
+      "bytes": 25537,
+      "sha256": "039169b8bac1d0ef064932fa9eef958d0b76d8ae9e17f70f34158845b5064b03"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-backfill/library-materialization-verification.json",
+      "blob_sha": "cbc7fe7b9dd1aeb2aab1220382e90685ac0d7339",
+      "bytes": 2161,
+      "sha256": "5ca999adc4c4eae1ae14b9a51b9cd9d88277dc1ca5da081e4c561d9a0cc463be"
+    }
+  ]
+}

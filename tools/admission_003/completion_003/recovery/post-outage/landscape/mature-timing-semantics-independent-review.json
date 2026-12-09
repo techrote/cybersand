@@ -1,0 +1,161 @@
+{
+  "schema": "cybersand.completion003.mature-timing-semantics-independent-review.v1",
+  "observed_at_utc": "2026-12-09 03:04:28 UTC",
+  "reviewer": "Specialist 2 /root/landscape_startup",
+  "repository": "techrote/cybersand",
+  "application": {
+    "commit": "fdeaa353aa019c051f385111dea1f028a7e89961",
+    "tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5"
+  },
+  "observers": {
+    "windows": {
+      "commit": "dabb036364f1e9fd6d7a79b58a585acac304a2a8",
+      "run": 48210500648,
+      "attempt": 1
+    },
+    "linux": {
+      "commit": "f612c037d59aba8bb307487cab8fa9bbbeaa3e33",
+      "run": 48215343226,
+      "attempt": 1
+    }
+  },
+  "scope": "Read-only exact-source interpretation for later original-result reduction; no application, test, compiler or benchmark executed and no source changed.",
+  "files": [
+    {
+      "path": "godot/tests/test_megaflora_performance_app.gd",
+      "git_blob": "c0b96c06efe945da155e3ebf8af81ff68569867f",
+      "bytes": 14507,
+      "sha256": "329a9b224f91ff1766d2c7718e39c759e8d30b8731e627d1eca6e04021173c40"
+    },
+    {
+      "path": "godot/tests/fixtures/megaflora_performance_rest_cut.json",
+      "git_blob": "ef5012ec32892ce80ca34bb0b3ff157cdcf72e85",
+      "bytes": 13290,
+      "sha256": "3547eabc6909ea466d3d1274fcf2746927525cab93d8ae8112443b6ec9867864"
+    },
+    {
+      "path": "godot/scripts/main.gd",
+      "git_blob": "56c1c387ab23345fc428ea8721cbfe698e8e2f14",
+      "bytes": 488010,
+      "sha256": "bacb9d262b6a1a765ab1cd5f41d75d53278254eed5d945d4e4e2866d787446b7"
+    },
+    {
+      "path": "godot/scripts/simulation_worker.gd",
+      "git_blob": "89867049a2a04a4a864409bfa2d331ecd47283bd",
+      "bytes": 291797,
+      "sha256": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7"
+    },
+    {
+      "path": "godot/native_extension/cyber_native_cell_world.cpp",
+      "git_blob": "c206367508e05346824fdf7e5e5158c9cf8d3268",
+      "bytes": 191672,
+      "sha256": "65b8100a56df28b03be02b0547a9b499ea830305033c073db43221982ed228b6"
+    },
+    {
+      "path": "godot/tests/material_renaissance_test.gd",
+      "git_blob": "f7e9de711e38c2da63e8311a948503e220b62498",
+      "bytes": 14924,
+      "sha256": "fc7b62ac2af93a7ae2afabee0c54d050514b1618991d68f1bf60a43824552e90"
+    },
+    {
+      "path": "godot/tests/material_renaissance_002_test.gd",
+      "git_blob": "59a030d5b3b18a1fff0dfbb8c0fd83f4bbf7961c",
+      "bytes": 15891,
+      "sha256": "e33ba973dd55030cf9c45ddbb45686549162a2e5fb1b97db300ab43fe0d0a917"
+    },
+    {
+      "path": "godot/tests/test_art_undo.gd",
+      "git_blob": "b58244b0edca80fd96724d143306df4c75d852e9",
+      "bytes": 24388,
+      "sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599"
+    }
+  ],
+  "findings": [
+    {
+      "topic": "Clock origin",
+      "source": "test_megaflora_performance_app.gd::progress_observation; main.gd::_trace_palette_static_region",
+      "finding": "Progress elapsed_msec is the direct Time.get_ticks_msec() value, not elapsed time since test/phase start. Trace time_usec is Time.get_ticks_usec(). Within the same engine process these can be joined after dividing microseconds by 1000, allowing millisecond quantization and different callback points. They are not the Python supervisor process-origin clock or UTC.",
+      "constraint": "Do not subtract the first progress row as an implied fixture origin or join clocks across processes."
+    },
+    {
+      "topic": "Identity and sparse joins",
+      "source": "native_sample; progress_observation; _trace_palette_static_region",
+      "finding": "Progress world_generation is read from worker.paint_state().generation, while trace generation is latest_snapshot.render_world_generation. Progress publication_serial and trace snapshot_serial identify copied publications; tick alone is not a generation identity. Trace rows are at most once per 10 seconds with a 128-row per-owner cap; progress phase changes reset its own independent 10-second sampling cadence.",
+      "constraint": "Join only within actual process/owner/generation/publication evidence. Nearest sparse trace rows do not establish exact phase-transition or every-frame reuse time; retain intervening intervals as unobserved."
+    },
+    {
+      "topic": "Growth sampling",
+      "source": "test_megaflora_performance_app.gd::play_window",
+      "finding": "The literal metadata says latest published tick once per rendered frame, but the implementation awaits process_frame and records a native sample only when latest_snapshot.tick_index differs from the last sampled tick. Intermediate ticks can be omitted; an initial unchanged-from-entry tick can be the first observation because last_sampled_tick starts at -1. This is not a complete per-native-tick distribution or a frame_post_draw/GPU timer.",
+      "constraint": "Retain the authored metadata literally and explain the actual process-frame sampling. Do not extrapolate all native work from sampled mean multiplied by completed ticks."
+    },
+    {
+      "topic": "Growth time boundary",
+      "source": "play_window; material_renaissance_test.gd::pause_ack",
+      "finding": "The play elapsed_seconds and frame intervals stop before await pause_ack(), while last_tick and completed_ticks are read after the ordinary native pause acknowledgement. Thus post-loop in-flight tick overshoot can be included in completed_ticks but excluded from elapsed_seconds. Frame intervals start before toggle_pause and measure process-frame return intervals, not isolated render duration.",
+      "constraint": "Report elapsed and completed/requested ticks separately; any derived throughput must retain this boundary and overshoot limitation."
+    },
+    {
+      "topic": "Native elapsed scope",
+      "source": "simulation_worker.gd::_publish_snapshot; cyber_native_cell_world.cpp::simulation_tick/get_simulation_time_ms",
+      "finding": "native_ms is snapshot.simulation_time_ms copied from the native adapter. The adapter uses std::chrono::steady_clock elapsed wall time around world_->tick(), optional shard owner service and revision/stat bookkeeping, starting after initial validity/lease refusals. This is elapsed native-call work including possible scheduling delay, not summed CPU usage. Worker_step_time_ms, snapshot_copy_time_ms, render_exchange_time_ms and hard_surface_packet_time_ms are separate snapshot fields.",
+      "constraint": "Do not relabel native_ms as the complete worker/publication/render cost, GPU time, or CPU utilization."
+    },
+    {
+      "topic": "Literal Step acknowledgement",
+      "source": "test_megaflora_performance_app.gd::literal_step; test_art_undo.gd::until",
+      "finding": "The timer begins before bench.step_once() and ends only after !bench.step_pending, latest_snapshot.tick_index==before+1 and worker.paint_state().tick==before+1. The inherited until checks on process-frame wakeups under the original 90000ms bound. This observes the full ordinary one-tick command/owner/publication acknowledgement path plus polling/descheduling, not an isolated native call or direct pixel-return timing.",
+      "constraint": "No exclusive CPU/GPU/publication split can be inferred by simply subtracting native_ms from acknowledgement_ms."
+    },
+    {
+      "topic": "Rest population and variable response",
+      "source": "recipe JSON; exercise; damage_and_recover",
+      "finding": "The unchanged fixture requires 32768 growth ticks, 257 literal mature-before-cut Steps and 257 mature-after-cut Steps on a complete pass. Damage response executes up to 4096 Steps until 32 consecutive native-rest observations. Response steps, natural overshoot and resulting censuses can differ across runs.",
+      "constraint": "Preserve all samples and both fixed rest populations. Report variable work/census differences before attributing whole-case timing changes."
+    },
+    {
+      "topic": "Zero ACK in progress/growth",
+      "source": "native_sample; progress_observation; play_window",
+      "finding": "acknowledgement_ms defaults to 0.0 and is not measured for progress/growth calls. Only literal_step supplies its measured elapsed value.",
+      "constraint": "Default zeros are unobserved ACKs, not zero-latency evidence. Without terminal.samples the literal-Step ACK distribution is unavailable."
+    },
+    {
+      "topic": "Phase span boundary",
+      "source": "progress_observation; literal_step; damage_and_recover",
+      "finding": "phase_elapsed_msec begins at the first progress observation for that phase. For literal-Step phases that observation occurs after the first Step completes. Damage-readback starts before bounded native capture; growth-window-ended occurs after pause acknowledgement. First/last sparse progress rows therefore delimit observed windows, not every entire operation.",
+      "constraint": "Label phase-boundary/counter deltas as observed intervals; do not claim exact complete phase duration from the sparse first/last pair."
+    },
+    {
+      "topic": "Edit and reopen fields",
+      "source": "damage_and_recover; live_edit_and_reopen; laboratory_installed",
+      "finding": "cut_acknowledgement_ms spans ordinary editor commit through the original settled predicate. live_edit_acknowledgement_ms spans live paint plus camera change and at least 64 continuing ticks until legacy_busy clears, before pause acknowledgement. Authored replacement/reopen records exact generation/request/tick acceptance but has no dedicated elapsed duration here.",
+      "constraint": "Do not call live_edit_acknowledgement_ms paint-only latency or invent startup/reopen/shutdown duration from milestones."
+    },
+    {
+      "topic": "Trace observer cost",
+      "source": "main.gd::_trace_palette_static_region",
+      "finding": "previous_emission_elapsed_usec is the elapsed duration of the previous trace-print function call; emission here means emitting the diagnostic row. observer_elapsed_usec_before_row sums those diagnostic calls including possible logging/descheduling. It is not the material-emission pass or graphics work.",
+      "constraint": "Preserve the raw field name, but never use it as emission shader/GPU timing or subtract it as measured CPU overhead."
+    },
+    {
+      "topic": "Retirement summary",
+      "source": "main.gd::_exit_tree",
+      "finding": "PALETTE_STATIC_REGION_TRACE_SUMMARY is printed before _emission_presentation_reuse.retire(), certificate retirement and subsequent owner teardown. Its helper status is therefore explicitly pre-retirement.",
+      "constraint": "Do not demand retired=true there or treat it as proof of worker join. Natural process completion and original complete fixture terminal remain separate requirements."
+    },
+    {
+      "topic": "Terminal and censorship",
+      "source": "emission_mature_comparison.py::summarize_arm/emission_trace",
+      "finding": "The existing reader retains failed process rows, requires the literal natural 1200s result for a pass, and does not promote a late terminal emitted during cleanup. No terminal means full terminal.samples, final censuses and exact defined phase scalars remain unobserved even if sparse progress exists.",
+      "constraint": "Retain every original failure and compute a complete comparison only when its original requirements hold."
+    }
+  ],
+  "reader_projection": {
+    "summarize_arm_byte_identical_dabb_to_f612": true,
+    "emission_trace_byte_identical_dabb_to_f612": true,
+    "comparable_byte_identical_dabb_to_f612": true
+  },
+  "verdict": "Source interpretation complete. No original predicate, population, clock, renderer selection or application source change requested.",
+  "performance_outcome": null,
+  "physical_acceptance": false
+}

@@ -1,0 +1,41 @@
+{
+  "actual_readback": {
+    "all_member_crc_passed": true,
+    "bytes": 50099797,
+    "matches_original_provider_artifact": 16245255179,
+    "member_count": 440,
+    "path": "/tmp/cybersand-completion003-publication/linux-comparison/library-readback/CyberSand-fdeaa353-Linux-Mature-Original-48215343226.zip",
+    "sha256": "ae9be36e2f4bc31996e5c20a30f1bf2054779cf3cd5025f53d33f589bbaacc82",
+    "xattrs": {
+      "user.library-file-id": "libfile_c2ef6b4e417881919f1cc8545d91366f",
+      "user.library-file-version": "0"
+    }
+  },
+  "library_save": {
+    "current_version_number": 0,
+    "directory_id": "libdir_cfea78bef4c08191bf7c6e185190cdac",
+    "external_connectors_accessed": false,
+    "file_id": "file_00000000c7a08210b1f740565982477a",
+    "file_name": "CyberSand-fdeaa353-Linux-Mature-Original-48215343226.zip",
+    "file_size_bytes": 50099797,
+    "library_artifact_type": "other",
+    "library_file_id": "libfile_c2ef6b4e417881919f1cc8545d91366f",
+    "mime_type": "application/zip",
+    "operation": "create_library_file",
+    "path": "/CyberSand-fdeaa353-Linux-Mature-Original-48215343226.zip",
+    "restored_from_version_number": null,
+    "status": "succeeded",
+    "xattrs": [
+      {
+        "name": "user.library-file-version",
+        "value": "0"
+      }
+    ]
+  },
+  "no_application_execution": true,
+  "no_original_zip_reconstruction": true,
+  "original_retained": true,
+  "schema": "cybersand.original-comparison-library-readback.v1",
+  "status": "passed",
+  "thin_observation_subset_is_separate": true
+}

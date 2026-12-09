@@ -1,0 +1,36 @@
+{
+  "schema": "cybersand.completion003.emission-return-counter-interpretation.v1",
+  "observed_at_utc": "2026-12-09 03:25:14 UTC",
+  "reviewer": "Specialist 2 /root/landscape_startup",
+  "application": {
+    "commit": "fdeaa353aa019c051f385111dea1f028a7e89961",
+    "tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5"
+  },
+  "source": {
+    "path": "godot/scripts/emission_presentation_reuse.gd",
+    "git_blob": "bbbd6b6fd4cc7c528a33ea8ac35b67cb9fa8a6e5",
+    "bytes": 20132,
+    "sha256": "5a1e095db635157dc6c00c3954aaf689b46323b22e351ac172cf9805687d1df0"
+  },
+  "main": {
+    "git_blob": "56c1c387ab23345fc428ea8721cbfe698e8e2f14",
+    "sha256": "bacb9d262b6a1a765ab1cd5f41d75d53278254eed5d945d4e4e2866d787446b7"
+  },
+  "base_timing_interpretation": "ac3cbc47b0e620f50b92e35dbe79a8d3c7904783",
+  "counter_contracts": {
+    "fills": "Incremented only by _returned() after a previously guarded pending fill remains on the exact proved state and UPDATE_ALWAYS target at frame_post_draw. The callback switches the target to UPDATE_DISABLED and clears pending. It counts accepted returned literal fills; it does not independently establish nonzero pixels or a duration.",
+    "guarded_reuses": "guard() sets a single _guarded_return flag for an unchanged proved signature with no pending fill and UPDATE_DISABLED target. _returned() consumes that flag before rechecking state; only then, with no pending fill and UPDATE_DISABLED still present, it increments guarded_reuses. In the actual Main path these are accepted returned render boundaries with a disabled reusable target, not raw guard-call counts. Another post-draw callback without an intervening accepted guard cannot increment again.",
+    "invalidations": "refuse() increments only if a signature is nonempty or a fill is pending, then clears both signature/pending and the guarded-return flag. Repeated refusals while empty do not increment. A valid state change handled by guard() can directly replace the signature and request a new fill without calling refuse(), so invalidations is not the total number of input mutations, changed signatures or failed guards.",
+    "retirement": "Counters are cumulative for the helper lifetime and are not reset by refuse(). Main's trace summary occurs before retire(). retire() calls refuse('retired') before setting its terminal bit, so an active signature can add one final invalidation after the printed summary."
+  },
+  "constraints": [
+    "RenderingServer pre/post signals and the helper's strict synchronous-render-thread guard establish the accepted boundary, not an elapsed GPU measurement.",
+    "Do not equate guarded_reuses with driver draw calls or exact GPU work avoided. Culling, empty output, renderer scheduling and the unchanged composite are not timed by this counter.",
+    "Do not use fills or guarded_reuses as a frame-rate, CPU/GPU cost or complete current/previous-history byte-equality proof.",
+    "Sparse trace deltas report observed cumulative counters within the same helper/owner. Their change cannot be assigned precisely to a native phase without actual boundary evidence.",
+    "Correctness fixtures and original-case natural completion remain separate execution obligations. This read-only source interpretation supplies neither."
+  ],
+  "new_application_execution": false,
+  "production_change": false,
+  "physical_acceptance": false
+}

@@ -1,0 +1,209 @@
+{
+  "schema": "cybersand.completion003.history-loop-applicability-correction.v1",
+  "observed_at_utc": "2026-12-09 03:48:11 UTC",
+  "source": {
+    "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "tree": "f22108570a1da921814793ddae503590a213b89d"
+  },
+  "decision": "Do not implement or dispatch the proposed current/previous full-material history loop for ordinary complete ANGLE Main startup. Its assumed second active full finish call does not exist in this selected contract.",
+  "status": "Source applicability refusal; no implementation, compilation, engine execution, workflow dispatch or production/default change.",
+  "corrects": "The parent's dated 03:40 proposed history-loop lead was unexecuted. This record corrects its ordinary-Main applicability without rewriting that proposal or earlier experimental records.",
+  "files": [
+    {
+      "path": "godot/shaders/material_palette.gdshader",
+      "blob_sha": "fb60c700c3a3de1b82e788498bcb1fefa76486b6",
+      "bytes": 155266,
+      "sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349"
+    },
+    {
+      "path": "godot/scripts/palette_shader_selector.gd",
+      "blob_sha": "c9983fcc244c1345da8a091429b0cb6cf338811e",
+      "bytes": 8250,
+      "sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb"
+    },
+    {
+      "path": "godot/scripts/main.gd",
+      "blob_sha": "abe54e59e92e95228be166a7d817a8f01e0468e4",
+      "bytes": 485742,
+      "sha256": "dac4662748d63901a17630e69a2068789861598c8670af96e81f0d03dbcd98e0"
+    },
+    {
+      "path": "godot/scripts/palette_material_domain_variant.gd",
+      "blob_sha": "516eb1ee13dcd1327d8bac48dbb25ee2e82ec42b",
+      "bytes": 4572,
+      "sha256": "edf8a9f8b52ddbd4d0839e137b725db4cf812422400c5733797815790f94ce1e"
+    }
+  ],
+  "source_chain": [
+    {
+      "path": "godot/scripts/main.gd",
+      "lines": [
+        2304,
+        2306
+      ],
+      "finding": "Main duplicates its ShaderMaterial, assigns it to world_view, then selects CyberPaletteShader.for_current_renderer(world_shader.shader)."
+    },
+    {
+      "path": "godot/scripts/main.gd",
+      "lines": [
+        2037,
+        2038
+      ],
+      "finding": "CYBERSAND_PALETTE_MATERIAL_DOMAIN selects family exclusion policy; off disables that optional exclusion. It does not change the driver-selected crossfade contract."
+    },
+    {
+      "path": "godot/scripts/palette_shader_selector.gd",
+      "lines": [
+        8,
+        10,
+        68,
+        71,
+        74,
+        79,
+        89,
+        93
+      ],
+      "finding": "ANGLE_DRIVER_NAME is opengl3_angle. for_current_renderer routes to palette_for_driver and _variant_for_driver(...,false). code_for_driver prefixes #define CYBER_BOUNDED_CROSSFADE for ANGLE. Other drivers return the original source."
+    },
+    {
+      "path": "godot/scripts/palette_shader_selector.gd",
+      "lines": [
+        25,
+        30
+      ],
+      "finding": "An absent-family mask of zero or a refused source/mask returns palette_for_driver(source,driver_name), retaining the complete selected ANGLE program and bounded crossfade."
+    },
+    {
+      "path": "godot/shaders/material_palette.gdshader",
+      "lines": [
+        3485,
+        3500
+      ],
+      "finding": "The current full material_colour invocation is at3496, under the original finish_needed/side-transport conditional structure."
+    },
+    {
+      "path": "godot/shaders/material_palette.gdshader",
+      "lines": [
+        3504,
+        3545
+      ],
+      "finding": "Original previous-side work requires inside_view, snapshot_blend!=1, different displayed material and temporal smoothing eligibility; transport additionally retains its side-write/available predicates. Under CYBER_BOUNDED_CROSSFADE the previous value is material_base_colour at3536. The second full material_colour at3539 is in the mutually exclusive #else. Original mix(previous_colour,colour,snapshot_blend) is unchanged."
+    }
+  ],
+  "exact_previous_branch": [
+    "#ifdef CYBER_BOUNDED_CROSSFADE",
+    "\t\t\tprevious_colour = material_base_colour(",
+    "\t\t\t\tprevious_material_id, previous_condition, world_pixel, previous_flair);",
+    "#else",
+    "\t\t\tprevious_colour = material_colour(previous_material_id, previous_condition, world_pixel, true);",
+    "#endif"
+  ],
+  "conditional_projection": {
+    "method": "Read exact git show P:godot/shaders/material_palette.gdshader. Interpret only its observed #ifdef, #ifndef, #else and #endif directives with a nested stack; refuse any other directive, duplicate else or unmatched stack. Count call syntax only after void fragment(). Preserve all remaining source bytes. This is a literal source projection, not an engine/compiler result.",
+    "observed_directives": [
+      "#else",
+      "#endif",
+      "#ifdef CYBER_BOUNDED_CROSSFADE",
+      "#ifdef CYBER_FULL_HISTORY_TRANSPORT",
+      "#ifndef CYBER_FULL_HISTORY_TRANSPORT"
+    ],
+    "process_exit_code": 0,
+    "stdout_bytes": 1103,
+    "stdout_sha256": "4348055c48823d9c8a9f02e2cca449e1c94c15a323df22a2eccda1c6dc60115e",
+    "rows": [
+      {
+        "label": "ordinary_angle_complete",
+        "defines": [
+          "CYBER_BOUNDED_CROSSFADE"
+        ],
+        "projected_bytes": 145576,
+        "projected_sha256": "12d9ec8d9fc53b768d167f9be296b0a54074c09dbd10da79a4dfa85e4b97b300",
+        "material_colour_call_sites": 1,
+        "material_base_colour_call_sites": 1,
+        "scope": "Literal conditional-directive source projection, not engine compilation or rendered execution."
+      },
+      {
+        "label": "angle_transport",
+        "defines": [
+          "CYBER_BOUNDED_CROSSFADE",
+          "CYBER_FULL_HISTORY_TRANSPORT"
+        ],
+        "projected_bytes": 151958,
+        "projected_sha256": "a4455003d40532ecd7b763f8ecf800c000c556f8a77f494fb637dc577e335548",
+        "material_colour_call_sites": 1,
+        "material_base_colour_call_sites": 1,
+        "scope": "Literal conditional-directive source projection, not engine compilation or rendered execution."
+      },
+      {
+        "label": "native_opengl",
+        "defines": [],
+        "projected_bytes": 144072,
+        "projected_sha256": "073ba69b8af937779f2c364d4705bf74bd2d7420aa94da27fe7e938b00d7ec38",
+        "material_colour_call_sites": 2,
+        "material_base_colour_call_sites": 0,
+        "scope": "Literal conditional-directive source projection, not engine compilation or rendered execution."
+      }
+    ]
+  },
+  "actual_complete_angle_identity": {
+    "canonical_bytes": 155266,
+    "canonical_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+    "selected_bytes": 155298,
+    "selected_sha256": "eba0fa886aaa011824cb8d9500fe9b3222ce5352a3a18e32a732253a91525268",
+    "selected_prefix": "#define CYBER_BOUNDED_CROSSFADE\n",
+    "retained_receipt": "3f3b7eb2b57cd37e4329b237f900d8a86dd5b2f9",
+    "retained_artifact": {
+      "run_id": 48188171570,
+      "run_attempt": 1,
+      "job_id": 147911297632,
+      "artifact_id": 16234446744,
+      "bytes": 649076,
+      "sha256": "4d93906cbcf565ce0f90ca77596404fa8f545ef60f50bf637bd68768960cf153",
+      "binary_git_blob": "056c0e63af896fb83b49a1f0f288e163b0bb5257"
+    },
+    "original_failure": {
+      "checks": 14,
+      "requested_generation": 2,
+      "submission_seconds": 11.093,
+      "first_return_seconds": 85.113,
+      "fixture_readiness_seconds": 60,
+      "process_seconds": 87.558,
+      "outer_watchdog_seconds": 600,
+      "returncode": 1
+    },
+    "post_cold_diagnostic": {
+      "program_count": 1,
+      "hlsl_bytes": 205232,
+      "hlsl_sha256": "9b371d69a289d2bc5f45b5408bb7ed8be309b3161bf7e189b5c5c3d9d6c35504",
+      "pixel_dxbc_bytes": 589072,
+      "pixel_dxbc_sha256": "ba5fc1af77b824e9e5273132f38803121a87402679e36c356fc584dd84ebac38",
+      "d3dcompile_seconds": 67.1187626,
+      "scope": "Already retained separate post-cold exact-DXBC diagnostic; no new trial and no decomposition of actual Main first draw or joined GPU timing."
+    }
+  },
+  "historical_experiment_scope": {
+    "exact_current_previous_dynamic_loop_prior_execution": "Not established by the bounded historical lookup; absence of a witness is not proof it never existed.",
+    "actual_shared_side_helper_records": [
+      "evidence/publication/candidate-e/ancillary/16187090163/payload/experiment.json",
+      "evidence/publication/candidate-g/ancillary/16194694714/payload/experiment.json"
+    ],
+    "distinction": "Those retained shared-side-helper/transport experiments do not by their names establish this per-fragment loop topology. The explicitly closed dynamic FBM octave loop is also a different operation.",
+    "independent_cross_review": "Specialist1 independently read the same exact P/G call sites and bounded selector, and confirmed ordinary ANGLE has one full material_colour site."
+  },
+  "contract_limits": [
+    "Changing ordinary bounded previous material_base_colour to a full material_colour finish would alter the established previous-colour output contract.",
+    "Looping native OpenGL's two full sites would target a different backend, not the observed ordinary ANGLE Main-OFF failure.",
+    "The ANGLE transport source also retains the bounded prefix; full-history helper resources are a separate explicit transport contract, not permission to substitute ordinary output.",
+    "A source call-site count does not prove the compiler performs no other code duplication internally. It only disproves the proposed duplicate current/previous full-call target in ordinary ANGLE.",
+    "Readiness clocks, both immutable histories, sampling, mix arithmetic, finish_needed/side-write/inside_view/blend predicates, HDR/live controls and all effects remain unchanged."
+  ],
+  "remaining_operation": "Preserve P/Main-OFF failure and finish current source-bound delivery/recovery. Further startup work requires concrete evidence of a different redundant operation in the actually selected ordinary complete program; this receipt establishes no such new correction.",
+  "claims": {
+    "new_application_execution": false,
+    "new_shader_or_compiler_execution": false,
+    "source_mutation": false,
+    "default_change": false,
+    "admission": false,
+    "physical_acceptance": false
+  }
+}

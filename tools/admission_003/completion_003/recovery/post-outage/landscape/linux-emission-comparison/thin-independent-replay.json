@@ -1,0 +1,64 @@
+{
+  "added_metadata": [
+    {
+      "bytes": 133335,
+      "crc32": "f4ecc04f",
+      "path": "readback/original-440-member-authentication.json",
+      "sha256": "33311f0495372557f8abb4fb9b7c96335c1bc6eb23e36a96b023213214f1589d"
+    },
+    {
+      "bytes": 3445,
+      "crc32": "e5970168",
+      "path": "readback/subset-manifest.json",
+      "sha256": "f404ba14ca760bbd96d35732c59758de22d05af1bc7e5576ca9308186cecd180"
+    }
+  ],
+  "all_four_original_pure_readers_reproduced_from_subset_only": true,
+  "all_included_original_member_bytes_crc_sha256_equal": true,
+  "checks": [
+    1884,
+    1886
+  ],
+  "derived_subset_not_original_archive": true,
+  "excluded_members": [
+    {
+      "bytes": 22920461,
+      "crc32": "7b3b3756",
+      "path": "acquired/16242760258-original.zip",
+      "sha256": "d81e83ec2ad02176525d53250bf882104e27ee1d224620373d0f9d53d96aca6c"
+    },
+    {
+      "bytes": 6728272,
+      "crc32": "01ba0207",
+      "path": "acquired/linux-runtime/libcybersand_native.linux.x86_64.so",
+      "sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c"
+    },
+    {
+      "bytes": 117219088,
+      "crc32": "8d57be87",
+      "path": "acquired/linux-runtime/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+    }
+  ],
+  "included_original_bytes": 95881621,
+  "included_original_members": 437,
+  "no_new_application_execution": true,
+  "no_original_outer_reconstruction_claim": true,
+  "observer": "f612c037d59aba8bb307487cab8fa9bbbeaa3e33",
+  "original_artifact": 16245255179,
+  "original_outer_bytes": 50099797,
+  "original_outer_sha256": "ae9be36e2f4bc31996e5c20a30f1bf2054779cf3cd5025f53d33f589bbaacc82",
+  "original_process_seconds": [
+    781.954,
+    781.604
+  ],
+  "original_readback_blob": "5fe122725be6ce170386bee432b2727547d1782f",
+  "original_reader_sha256": "2ebd7430988c2b2b3fa5f55daa06f9255c0ee51aaba216d069b71e0b9c283078",
+  "physical_acceptance": false,
+  "reused_emission_targets": 0,
+  "schema": "cybersand.completion003.linux-emission-thin-independent-replay.v1",
+  "scope": "Only three duplicate runtime payload members are excluded. Every original metadata, source/custody record, process log, terminal, capture, raw correctness frame and retained packet remains byte-identical. The full original ZIP was independently authenticated before this reduction; this derived ZIP deliberately has a separate identity.",
+  "source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+  "subset_bytes": 4541840,
+  "subset_sha256": "2ac98e6bdc27fb91a50e04b6742b587ac75a6dfe736d9c36e499593d86b04dfd"
+}

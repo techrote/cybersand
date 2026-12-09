@@ -1,0 +1,20 @@
+{
+  "schema": "cybersand.s1.fixed-phase-accounting-evidence.v1",
+  "source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+  "observer": "dabb036364f1e9fd6d7a79b58a585acac304a2a8",
+  "scope": "Read-only arithmetic from authenticated completed original observations; no new app run, normalization, causal reclassification or principal change.",
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/windows-original-mature-fixed-phase-accounting.json",
+      "blob_sha": "634d451192ddb8b53c9999e449b4a571cd198d50",
+      "bytes": 33332,
+      "sha256": "0f5df36422267fce5b290ba0961fb4f75ef58c00f8c79cad34d9c99e0502c44b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/attribute-windows-original-mature-fixed-phases.py",
+      "blob_sha": "195914bd621b5cc7dace47415e2614b3efd66a4d",
+      "bytes": 12984,
+      "sha256": "486970088481b5a12d288e725c4d60eaf572557410d305540f7f2a33952a25f1"
+    }
+  ]
+}

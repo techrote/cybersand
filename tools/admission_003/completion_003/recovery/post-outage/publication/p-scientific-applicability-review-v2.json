@@ -1,0 +1,1532 @@
+{
+  "schema": "cybersand-scientific-applicability-review-v2",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "tree": "f22108570a1da921814793ddae503590a213b89d",
+  "reviewer": "publication_qualification",
+  "kind": "read-only requirements and source registration review",
+  "source_mutated": false,
+  "diagnostic_rerun": false,
+  "original_verdicts_changed": false,
+  "conclusion": {
+    "original_p5_population": "Actual P5 source8a1c235842dc52fdd2929f631d81820d4d37348d/run47641769461/attempt1 has104 unique jobs in complete100+4 pages,97success/4failure/3skip. Neither the dated Wave pair nor standalone spill47 is in that population or its Native twenty-command registration. P5 already has exactly the198material/16liquid catalogue retained byte-for-byte at source9 and P.",
+    "dated_pair_registration": "wave-flow.yml lines69-80 explicitly scopes this job to workflow_dispatch or non-Draft PR618/631. At PR966 ready_for_review the job condition is false; for our actual manual P dispatch it is true and its failed verdict must remain failed. The original introduction and follow-up commits both deliberately retain this source-bound scope.",
+    "spill_registration": "The unchanged standalone spill47 is a real focused regression: Makefile registers three modes and run_suite includes it. Its two failed predicates remain literal failures. Canonical Wave's corresponding paragraph is explicitly the dated Draft/HOLD Waterwall branch stacked on PR661, with pins from that source. The mission-created exact-column audit preserves those controls and their rejecting aggregate; it does not itself add an owner requirement for old complete-identity pins to pass after a catalogue-domain change. AGENTS classifies docs/audits as historical evidence, not current instructions.",
+    "conflict": "The two unchanged spill fixtures compare current full physical identities to literal historical-domain pins (c7386cfb and pre-stream-draw68e0db19). The dated pair likewise requires policy_hash equality against fixed018bd095. Current canonical policy binds the complete catalogue/capability digests and every normalized assignment; changed digests are intentionally a changed policy and stale old envelopes are refused. Therefore unchanged numerical behavior across catalogue expansion cannot satisfy these old complete-identity equalities.",
+    "not_a_waiver": "No located original P5/current Native registration or canonical rule makes132material/11liquid complete policy identity an unconditional acceptance condition for P's198material/16liquid domain. This finding does not mark any manual pair or spill run passed, omit original rows, change required scientific behavior, or waive a current gate. The M11 distinction is evidence of explicit source scoping, not a blanket permission to exempt Wave controls.",
+    "smallest_admissible_operation": "Record the explicit applicability decision with original P5 population, dated workflow condition, historical fixture-source scope and unchanged canonical policy contract, retaining every failed raw result. Preserve current catalogue-matched baseline/candidate/literal full-physical scientific qualification as its own evidence. No additional diagnostic run or production change is needed to establish this scope. If the owner explicitly intends the historical complete-policy pins as a mandatory current cross-catalogue condition, that conflicts with the current policy contract and remains blocking until openly reconciled; do not solve it by normalizing hashes, swapping the fixed baseline, or dropping the two checks.",
+    "admission": "This review does not declare overall scientific admission or change Draft/HOLD. Current Mature repeatability, complete-domain Main startup and physical owner obligations independently remain unresolved."
+  },
+  "registration_facts": [
+    {
+      "path": ".github/workflows/wave-flow.yml",
+      "lines": [
+        69,
+        80
+      ],
+      "fact": "Dated job comment and exact event/PR predicate; BASELINE_SHA018bd095."
+    },
+    {
+      "path": ".github/workflows/wave-flow.yml",
+      "lines": [
+        27,
+        59
+      ],
+      "fact": "Ordinary native Wave normal/ASan/TSan uses unchanged wave-flow targets, separately from dated pair."
+    },
+    {
+      "path": "tools/ci/native_execution_policy.py",
+      "lines": [
+        16,
+        65
+      ],
+      "fact": "Original twenty invocations plus additive presentation-domain; no wave-spill invocation."
+    },
+    {
+      "path": "Makefile",
+      "lines": [
+        47,
+        47
+      ],
+      "fact": "Main native TEST_SOURCES excludes standalone test_wave_spill.cpp (separate main)."
+    },
+    {
+      "path": "Makefile",
+      "lines": [
+        235,
+        260
+      ],
+      "fact": "Standalone spill normal/sanitizer targets compile current unmodified sources."
+    },
+    {
+      "path": "tools/simulation_qualification/run_suite.py",
+      "lines": [
+        9,
+        11
+      ],
+      "fact": "BASE explicitly includes test_wave_spill."
+    },
+    {
+      "path": "tools/simulation_qualification/run_suite.py",
+      "lines": [
+        74,
+        87
+      ],
+      "fact": "All actual fixture verdicts contribute to unmodified summary and nonzero failure."
+    },
+    {
+      "path": "docs/architecture/wave-flow-v1.md",
+      "lines": [
+        328,
+        336
+      ],
+      "fact": "Canonical current document retains a dated experimental Waterwall section and12base-law physical/state/content pins from661."
+    },
+    {
+      "path": "docs/architecture/wave-flow-v1.md",
+      "lines": [
+        273,
+        282
+      ],
+      "fact": "Current accepted-baseline native differential must compare complete physical/state hashes, not material images alone."
+    },
+    {
+      "path": "docs/audits/cumulative-foundation-performance-closure-002/2026-12-08-wave-column-source-admission.md",
+      "lines": [
+        92,
+        96
+      ],
+      "fact": "Current mission record preserves all spill controls and rejecting aggregate; source admission grants no scientific acceptance."
+    },
+    {
+      "path": "native/tests/test_wave_spill.cpp",
+      "lines": [
+        136,
+        184
+      ],
+      "fact": "Literal12 base-law hashes are labelled c7386cfb and required by complete physical/state/content equality."
+    },
+    {
+      "path": "tools/wave_mt/run_default_off_pair.py",
+      "lines": [
+        31,
+        31
+      ],
+      "fact": "Fixed historical accepted-main source018bd095."
+    },
+    {
+      "path": "tools/wave_mt/run_default_off_pair.py",
+      "lines": [
+        180,
+        187
+      ],
+      "fact": "Policy and complete checkpoint state/work equality required; first unequal policy_hash rejects."
+    },
+    {
+      "path": "docs/architecture/liquid-solver-family-policy.md",
+      "lines": [
+        579,
+        586
+      ],
+      "fact": "Both source and reviewed capability facts deliberately enter digests."
+    },
+    {
+      "path": "docs/architecture/liquid-solver-family-policy.md",
+      "lines": [
+        622,
+        642
+      ],
+      "fact": "Canonical policy bytes bind both digests and all normalized assignments; equal policy iff canonical bytes equal."
+    },
+    {
+      "path": "docs/architecture/liquid-solver-family-policy.md",
+      "lines": [
+        650,
+        653
+      ],
+      "fact": "Running build refuses stale digest before catalogue-dependent interpretation."
+    },
+    {
+      "path": "native/include/cybersand/liquid_solver_policy.hpp",
+      "lines": [
+        300,
+        319
+      ],
+      "fact": "Actual canonical hash implements those complete inputs."
+    },
+    {
+      "path": "native/src/world_pressure.inc",
+      "lines": [
+        2328,
+        2332
+      ],
+      "fact": "Actual full physical hash includes policy identity."
+    },
+    {
+      "path": "docs/operations/current-and-historical-validation.md",
+      "lines": [
+        13,
+        32
+      ],
+      "fact": "M11-specific current/historical distinction preserves strict legacy drift failure; no general automatic exemption."
+    },
+    {
+      "path": "AGENTS.md",
+      "lines": [
+        51,
+        56
+      ],
+      "fact": "Ready transition requires exact-head applicable gates, not every historical tool merely present in tree."
+    },
+    {
+      "path": "AGENTS.md",
+      "lines": [
+        3,
+        10
+      ],
+      "fact": "docs/history and docs/audits are evidence, not current instructions; mission-created source record cannot alone create new owner admission obligations."
+    }
+  ],
+  "historical_workflow_origin": [
+    {
+      "commit": "4127c6926f84dacb8d841ffeedc11d5d6d30c0eb",
+      "url": "https://github.com/techrote/cybersand/commit/4127c6926f84dacb8d841ffeedc11d5d6d30c0eb",
+      "finding": "Introduced dated pair specifically for PR618 and explicit campaigns; comments exclude every later native edit from full performance campaign."
+    },
+    {
+      "commit": "14217442c0093ab39d20efe289101b0937cc89dc",
+      "url": "https://github.com/techrote/cybersand/commit/14217442c0093ab39d20efe289101b0937cc89dc",
+      "finding": "Added only PR631 handoff to dated condition, still excluding ordinary unrelated PRs."
+    }
+  ],
+  "operative_checkpoint": {
+    "comment": 7513719919,
+    "url": "https://github.com/techrote/cybersand/pull/966#issuecomment-7513719919",
+    "finding": "Original104/P5 and expanded108 populations retained; no standalone47 or datedpair universal declaration. Current user separately requires all applicable scientific obligations, which this review does not waive."
+  },
+  "existing_causal_evidence": {
+    "original_status": "45/47 retained in all three modes;24 datedpolicy mismatches retained",
+    "historical_policy_sha256": "4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a",
+    "current_policy_sha256": "a278664c10302a61f6b564344ef36e085a8ccdc77e4907e40629d9af4e9cccb8",
+    "old_registry": "132 materials /11liquids",
+    "current_registry": "198materials /16liquids",
+    "retained_input_blob": "489c01530b75977c7182c200406288cc7fa4169a",
+    "retained_16pin_diagnostic_receipt": "f8738acfec7b58bdc3a8ff5577c4718519a96a61",
+    "scope": "Earlier diagnostic-only policy substitution, source-controlled restoration and per-byte oracle prove cause; no production old-policy substitution or current gate pass."
+  },
+  "sources": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "923c3ed8ef25e22ec0f6a689608dd657fd7e8bee46e019eb905a1fe0f68a3950",
+      "characters": 10287,
+      "url": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/AGENTS.md"
+    },
+    {
+      "path": ".github/workflows/wave-flow.yml",
+      "sha256": "42716639eb49bcf2c28ace447101d46797ee650a1e364099497e30834f347acb",
+      "characters": 10155,
+      "url": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/.github/workflows/wave-flow.yml"
+    },
+    {
+      "path": ".github/workflows/native.yml",
+      "sha256": "4f7ca780adfc88497c8d234fcf506eed5d933cba001e33e0f01d850756b4a542",
+      "characters": 12176,
+      "url": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/.github/workflows/native.yml"
+    },
+    {
+      "path": ".github/workflows/cumulative-foundation-full-002.yml",
+      "sha256": "a1acb9cae364b19591ffc95b672b4e0426a78498c1db5848ca524092a7680f08",
+      "characters": 10987,
+      "url": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/.github/workflows/cumulative-foundation-full-002.yml"
+    },
+    {
+      "path": ".github/workflows/simulation-derived-state.yml",
+      "sha256": "d441d2b724fb1667bbc1b7c26d06a2b0ad802a2c5ef9276871ba40669bcd58b9",
+      "characters": 12883,
+      "url": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/.github/workflows/simulation-derived-state.yml"
+    },
+    {
+      "path": "tools/ci/run_native_family.sh",
+      "sha256": "5b3f3d9118ff81cbefe7fd79ddca5de11492384d05e365b29a954839baeb9205",
+      "characters": 4867,
+      "url": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/tools/ci/run_native_family.sh"
+    },
+    {
+      "path": "tools/ci/native_execution_policy.py",
+      "sha256": "2bb4e8addff8c6351cad8d15666f9df4e9c628142ba72ac2930400a811a87b6d",
+      "characters": 7467,
+      "url": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/tools/ci/native_execution_policy.py"
+    },
+    {
+      "path": "Makefile",
+      "sha256": "6a4d3917eb6f040255e58838c0a48c1eac303fef9fa6a91af6caec61209cf242",
+      "characters": 65951,
+      "url": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/Makefile"
+    },
+    {
+      "path": "tools/simulation_qualification/run_suite.py",
+      "sha256": "4d248908bdb80af59ef6ce8a75066ab58870975a1a72792d647f82b7df975e02",
+      "characters": 4225,
+      "url": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/tools/simulation_qualification/run_suite.py"
+    },
+    {
+      "path": "tools/simulation_qualification/README.md",
+      "sha256": "5924432489fdf39afe66292d142818f74621eeb8366aff1e3aa51527b07f6f25",
+      "characters": 5145,
+      "url": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/tools/simulation_qualification/README.md"
+    },
+    {
+      "path": "tools/wave_mt/run_default_off_pair.py",
+      "sha256": "f9097cdb7d1ff14e4f2a795580e4dffa25785437fc98d195fffc8d8aa75be04d",
+      "characters": 19189,
+      "url": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/tools/wave_mt/run_default_off_pair.py"
+    },
+    {
+      "path": "native/tests/test_wave_spill.cpp",
+      "sha256": "d354b7430d9cf492b02443f467cee3cbb2e5fc2b656f73855a09e168d8c32deb",
+      "characters": 112734,
+      "url": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/native/tests/test_wave_spill.cpp"
+    },
+    {
+      "path": "native/include/cybersand/liquid_solver_policy.hpp",
+      "sha256": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e",
+      "characters": 36727,
+      "url": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/native/include/cybersand/liquid_solver_policy.hpp"
+    },
+    {
+      "path": "native/src/world_pressure.inc",
+      "sha256": "0ffe9af55532fde62d45f6c994be72a3ccaaec211c125c92beb67bbaefa12a33",
+      "characters": 182905,
+      "url": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/native/src/world_pressure.inc"
+    },
+    {
+      "path": "docs/operations/current-and-historical-validation.md",
+      "sha256": "37d75f33ea23ef837d0661df3ce81324ba07941181cd506ebd1d502e81317b0c",
+      "characters": 7537,
+      "url": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/docs/operations/current-and-historical-validation.md"
+    },
+    {
+      "path": "docs/architecture/wave-flow-v1.md",
+      "sha256": "a88189bce6c9691ebca698a778e4625b4d6141d773bff76ee6e371f4da3b56dd",
+      "characters": 54278,
+      "url": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/docs/architecture/wave-flow-v1.md"
+    },
+    {
+      "path": "docs/architecture/liquid-solver-family-policy.md",
+      "sha256": "826b8454abdb75620120736c005a65a5b993c742846e0fe7985edf2c08f3005d",
+      "characters": 66151,
+      "url": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/docs/architecture/liquid-solver-family-policy.md"
+    },
+    {
+      "path": "docs/audits/cumulative-foundation-performance-closure-002/2026-12-08-wave-column-source-admission.md",
+      "sha256": "f6eb39071770b391eed7aac70a728bbc852d7b8866907df5f7a04b6092a5c9d4",
+      "characters": 6377,
+      "url": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/docs/audits/cumulative-foundation-performance-closure-002/2026-12-08-wave-column-source-admission.md"
+    },
+    {
+      "path": "docs/audits/cumulative-foundation-performance-closure-002/p4q-original-104-population.json",
+      "sha256": "249f82988d33d3ca06d749d5b5839e25d8e578a8bf19a1976d56548aa468f4c6",
+      "characters": 96678,
+      "url": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/docs/audits/cumulative-foundation-performance-closure-002/p4q-original-104-population.json"
+    },
+    {
+      "path": "docs/audits/2026-11-17-wave-waterwall-001.md",
+      "sha256": "1d6bc74f055f5a9d650efa69aa7b7da7d19708e347f7778a0b70f43a126d74d6",
+      "characters": 17027,
+      "url": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/docs/audits/2026-11-17-wave-waterwall-001.md"
+    }
+  ],
+  "refines_preliminary_blob": "88f5b820eb7dfd7ac0c1b48c6db6b386a2f23671",
+  "refinement": "Authenticate actual P5 source and both job pages; distinguish preserving failed controls from inventing a new owner condition that historical identity pins must pass under a different catalogue. No actual verdict is reclassified.",
+  "p5_original_jobs": {
+    "run": 47641769461,
+    "attempt": 1,
+    "total": 104,
+    "page_counts": [
+      100,
+      4
+    ],
+    "unique_ids": 104,
+    "counts": {
+      "success": 97,
+      "skipped": 3,
+      "failure": 4
+    },
+    "native_jobs": [
+      {
+        "id": 146057534725,
+        "name": "native-windows-source",
+        "conclusion": "success"
+      },
+      {
+        "id": 146057535061,
+        "name": "literal-native-material",
+        "conclusion": "success"
+      },
+      {
+        "id": 146057535322,
+        "name": "full-native / Native evidence and provider policy",
+        "conclusion": "success"
+      },
+      {
+        "id": 146057536510,
+        "name": "full-native / ready validation scope",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 146057865981,
+        "name": "full-native / Native family / native-normal",
+        "conclusion": "success"
+      },
+      {
+        "id": 146057865984,
+        "name": "full-native / Native family / soliding-asan",
+        "conclusion": "success"
+      },
+      {
+        "id": 146057866025,
+        "name": "full-native / Native family / asan-ubsan",
+        "conclusion": "success"
+      },
+      {
+        "id": 146057866076,
+        "name": "full-native / Native family / soliding-normal",
+        "conclusion": "success"
+      },
+      {
+        "id": 146057866098,
+        "name": "full-native / Native family / tsan",
+        "conclusion": "success"
+      },
+      {
+        "id": 146057866288,
+        "name": "full-native / Native family / worldgen",
+        "conclusion": "success"
+      },
+      {
+        "id": 146068067073,
+        "name": "full-native / native",
+        "conclusion": "success"
+      }
+    ],
+    "wave_or_spill_named_jobs": [],
+    "jobs": [
+      {
+        "id": 146057534725,
+        "name": "native-windows-source",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146057535061,
+        "name": "literal-native-material",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146057535181,
+        "name": "full-godot / linux build x86_64",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146057535186,
+        "name": "full-godot / windows x86_64",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146057535216,
+        "name": "full-godot / complete execution budgets",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146057535322,
+        "name": "full-native / Native evidence and provider policy",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146057536027,
+        "name": "full-godot / ready validation scope",
+        "conclusion": "skipped",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146057536227,
+        "name": "full-godot / physical-actor-stress",
+        "conclusion": "skipped",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146057536510,
+        "name": "full-native / ready validation scope",
+        "conclusion": "skipped",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146057865981,
+        "name": "full-native / Native family / native-normal",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146057865984,
+        "name": "full-native / Native family / soliding-asan",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146057866025,
+        "name": "full-native / Native family / asan-ubsan",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146057866076,
+        "name": "full-native / Native family / soliding-normal",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146057866098,
+        "name": "full-native / Native family / tsan",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146057866288,
+        "name": "full-native / Native family / worldgen",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059619440,
+        "name": "full-godot / windows regression shard 4",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059619454,
+        "name": "full-godot / windows regression shard 3",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059619467,
+        "name": "full-godot / windows regression shard 6",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059619471,
+        "name": "full-godot / windows regression shard 2",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059619473,
+        "name": "full-godot / windows regression shard 5",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059619481,
+        "name": "full-godot / windows regression shard 0",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059619482,
+        "name": "full-godot / windows regression shard 11",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059619483,
+        "name": "full-godot / windows regression shard 1",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059619485,
+        "name": "full-godot / windows regression shard 10",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059619487,
+        "name": "full-godot / windows regression shard 9",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059619508,
+        "name": "full-godot / windows regression shard 16",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059619522,
+        "name": "full-godot / windows regression shard 8",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059619523,
+        "name": "full-godot / windows regression shard 7",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059619535,
+        "name": "full-godot / windows regression shard 13",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059619539,
+        "name": "full-godot / windows regression shard 14",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059619555,
+        "name": "full-godot / windows regression shard 17",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059619572,
+        "name": "full-godot / windows regression shard 12",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059619620,
+        "name": "full-godot / windows regression shard 15",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059620713,
+        "name": "full-godot / windows regression shard 18",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059620760,
+        "name": "full-godot / windows regression shard 22",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059620770,
+        "name": "full-godot / windows regression shard 21",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059620779,
+        "name": "full-godot / windows regression shard 20",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059620827,
+        "name": "full-godot / windows regression shard 19",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059620838,
+        "name": "full-godot / windows regression shard 24",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059620864,
+        "name": "full-godot / windows regression shard 26",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059620867,
+        "name": "full-godot / windows regression shard 23",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059620875,
+        "name": "full-godot / windows regression shard 25",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059620924,
+        "name": "full-godot / windows regression shard 27",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059622013,
+        "name": "full-godot / windows regression shard 28",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059622038,
+        "name": "full-godot / windows regression shard 29",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059622092,
+        "name": "full-godot / windows regression shard 30",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059622124,
+        "name": "full-godot / windows regression shard 32",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059622175,
+        "name": "full-godot / windows regression shard 34",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059622191,
+        "name": "full-godot / windows regression shard 31",
+        "conclusion": "failure",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059622212,
+        "name": "full-godot / windows regression shard 35",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059622234,
+        "name": "full-godot / windows regression shard 33",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059622414,
+        "name": "full-godot / windows regression shard 37",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059622443,
+        "name": "full-godot / windows regression shard 36",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059623125,
+        "name": "full-godot / windows regression shard 38",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059623162,
+        "name": "full-godot / windows regression shard 40",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146059623168,
+        "name": "full-godot / windows regression shard 39",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060428465,
+        "name": "full-godot / art workbench graphical smoke",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060428949,
+        "name": "full-godot / linux regression shard 5",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060428969,
+        "name": "full-godot / linux regression shard 9",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060428973,
+        "name": "full-godot / linux regression shard 14",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060428975,
+        "name": "full-godot / linux regression shard 6",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060428976,
+        "name": "full-godot / linux regression shard 7",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060428979,
+        "name": "full-godot / linux regression shard 1",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060428986,
+        "name": "full-godot / linux regression shard 0",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060428991,
+        "name": "full-godot / linux regression shard 15",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060428993,
+        "name": "full-godot / linux regression shard 8",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060429004,
+        "name": "full-godot / linux regression shard 10",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060429015,
+        "name": "full-godot / linux regression shard 12",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060429017,
+        "name": "full-godot / linux regression shard 11",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060429035,
+        "name": "full-godot / linux regression shard 17",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060429052,
+        "name": "full-godot / linux regression shard 13",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060429053,
+        "name": "full-godot / linux regression shard 2",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060429055,
+        "name": "full-godot / linux regression shard 16",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060429082,
+        "name": "full-godot / linux regression shard 3",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060429093,
+        "name": "full-godot / linux regression shard 4",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060430071,
+        "name": "full-godot / linux regression shard 18",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060430092,
+        "name": "full-godot / linux regression shard 19",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060430100,
+        "name": "full-godot / linux regression shard 20",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060430111,
+        "name": "full-godot / linux regression shard 21",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060430140,
+        "name": "full-godot / linux regression shard 22",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060430184,
+        "name": "full-godot / linux regression shard 23",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060430234,
+        "name": "full-godot / linux regression shard 24",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060430241,
+        "name": "full-godot / linux regression shard 25",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060430273,
+        "name": "full-godot / linux regression shard 26",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060430886,
+        "name": "full-godot / linux regression shard 27",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060431094,
+        "name": "full-godot / linux regression shard 28",
+        "conclusion": "failure",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060431107,
+        "name": "full-godot / linux regression shard 29",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060431162,
+        "name": "full-godot / linux regression shard 30",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060431237,
+        "name": "full-godot / linux regression shard 31",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060431251,
+        "name": "full-godot / linux regression shard 33",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060431262,
+        "name": "full-godot / linux regression shard 34",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060431288,
+        "name": "full-godot / linux regression shard 35",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060431295,
+        "name": "full-godot / linux regression shard 36",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060431302,
+        "name": "full-godot / linux regression shard 32",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060431905,
+        "name": "full-godot / linux regression shard 37",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060432234,
+        "name": "full-godot / linux regression shard 39",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060432264,
+        "name": "full-godot / linux regression shard 38",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060432356,
+        "name": "full-godot / linux regression shard 42",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060432384,
+        "name": "full-godot / linux regression shard 41",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146060432451,
+        "name": "full-godot / linux regression shard 40",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146068067073,
+        "name": "full-native / native",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146073570660,
+        "name": "full-godot / linux x86_64",
+        "conclusion": "failure",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146074021476,
+        "name": "full-godot / retained execution and physical timing history",
+        "conclusion": "success",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      },
+      {
+        "id": 146074021485,
+        "name": "full-godot / windows sharded execution coverage",
+        "conclusion": "failure",
+        "status": "completed",
+        "run_attempt": 1,
+        "head_sha": "8a1c235842dc52fdd2929f631d81820d4d37348d"
+      }
+    ]
+  },
+  "p5_and_source9_input_comparison": {
+    "actual_p5": [
+      {
+        "ref": "8a1c235842dc52fdd2929f631d81820d4d37348d",
+        "path": "native/include/cybersand/liquid_policy_catalogue.hpp",
+        "sha256": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5",
+        "characters": 4188,
+        "matches": [
+          {
+            "n": 32,
+            "s": "inline constexpr std::uint16_t kMaterialDescriptorCount = 198;"
+          },
+          {
+            "n": 33,
+            "s": "inline constexpr std::array<LiquidRow, 16> kLiquidRows{{"
+          }
+        ]
+      },
+      {
+        "ref": "8a1c235842dc52fdd2929f631d81820d4d37348d",
+        "path": "tools/ci/run_native_family.sh",
+        "sha256": "34e5d9da827a02b8846ad27c5b85277dcf4e419bd9483cf599359221e300a607",
+        "characters": 4305,
+        "matches": []
+      },
+      {
+        "ref": "8a1c235842dc52fdd2929f631d81820d4d37348d",
+        "path": ".github/workflows/wave-flow.yml",
+        "sha256": "2f6094dbaa71cd631883d0cbd56577d563321f824d5bcade5b117a3f77aca7aa",
+        "characters": 9982,
+        "matches": [
+          {
+            "n": 71,
+            "s": "    # This dated accepted-main control belongs to PR618, its PR631 handoff and explicit campaigns."
+          },
+          {
+            "n": 74,
+            "s": "      (github.event_name == 'pull_request' && (github.event.pull_request.number == 618 || github.event.pull_request.number == 631) &&"
+          },
+          {
+            "n": 125,
+            "s": "        scene: ${{ fromJSON((github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (github.event.pull_request.number == 618 || github.event.pull_request.number == 631) && github.event.pull_request.draft == false)) && '[\"dam\",\"wave\",\"sparse\",\"idle\"]' || '[\"correctness\"]') }}"
+          },
+          {
+            "n": 156,
+            "s": "          (github.event_name == 'pull_request' && (github.event.pull_request.number == 618 || github.event.pull_request.number == 631) &&"
+          },
+          {
+            "n": 170,
+            "s": "          (github.event_name == 'pull_request' && (github.event.pull_request.number == 618 || github.event.pull_request.number == 631) &&"
+          }
+        ]
+      },
+      {
+        "ref": "8a1c235842dc52fdd2929f631d81820d4d37348d",
+        "path": ".github/workflows/cumulative-foundation-full-002.yml",
+        "sha256": "313fd74a695f920100605add50933369e9671cba5cbb06ce584e3a33c1dc3f91",
+        "characters": 8545,
+        "matches": [
+          {
+            "n": 26,
+            "s": "    uses: ./.github/workflows/native.yml"
+          },
+          {
+            "n": 28,
+            "s": "    uses: ./.github/workflows/gdextension.yml"
+          }
+        ]
+      }
+    ],
+    "prior_selected_Q_and_source9_and_P": [
+      {
+        "ref": "72cbe312f2dbb7b979719e94571031677084a03c",
+        "path": "native/include/cybersand/liquid_policy_catalogue.hpp",
+        "sha256": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5",
+        "characters": 4188,
+        "selected": [
+          {
+            "n": 28,
+            "s": "inline constexpr std::array<std::uint8_t, 32> kCatalogueDigest{"
+          },
+          {
+            "n": 30,
+            "s": "inline constexpr std::array<std::uint8_t, 32> kCapabilityMatrixDigest{"
+          },
+          {
+            "n": 32,
+            "s": "inline constexpr std::uint16_t kMaterialDescriptorCount = 198;"
+          },
+          {
+            "n": 33,
+            "s": "inline constexpr std::array<LiquidRow, 16> kLiquidRows{{"
+          }
+        ]
+      },
+      {
+        "ref": "72cbe312f2dbb7b979719e94571031677084a03c",
+        "path": "tools/ci/run_native_family.sh",
+        "sha256": "34e5d9da827a02b8846ad27c5b85277dcf4e419bd9483cf599359221e300a607",
+        "characters": 4305,
+        "selected": []
+      },
+      {
+        "ref": "72cbe312f2dbb7b979719e94571031677084a03c",
+        "path": ".github/workflows/wave-flow.yml",
+        "sha256": "2f6094dbaa71cd631883d0cbd56577d563321f824d5bcade5b117a3f77aca7aa",
+        "characters": 9982,
+        "selected": [
+          {
+            "n": 24,
+            "s": "  group: wave-flow-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}"
+          },
+          {
+            "n": 71,
+            "s": "    # This dated accepted-main control belongs to PR618, its PR631 handoff and explicit campaigns."
+          },
+          {
+            "n": 74,
+            "s": "      (github.event_name == 'pull_request' && (github.event.pull_request.number == 618 || github.event.pull_request.number == 631) &&"
+          },
+          {
+            "n": 125,
+            "s": "        scene: ${{ fromJSON((github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (github.event.pull_request.number == 618 || github.event.pull_request.number == 631) && github.event.pull_request.draft == false)) && '[\"dam\",\"wave\",\"sparse\",\"idle\"]' || '[\"correctness\"]') }}"
+          },
+          {
+            "n": 153,
+            "s": "        # scoped to PR618/PR631 or an explicit dispatch, not every later native edit."
+          },
+          {
+            "n": 156,
+            "s": "          (github.event_name == 'pull_request' && (github.event.pull_request.number == 618 || github.event.pull_request.number == 631) &&"
+          },
+          {
+            "n": 170,
+            "s": "          (github.event_name == 'pull_request' && (github.event.pull_request.number == 618 || github.event.pull_request.number == 631) &&"
+          }
+        ]
+      },
+      {
+        "ref": "2546da10b4e31f233830f92a7cbf91b79a1f2ecc",
+        "path": "native/include/cybersand/liquid_policy_catalogue.hpp",
+        "sha256": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5",
+        "characters": 4188,
+        "selected": [
+          {
+            "n": 28,
+            "s": "inline constexpr std::array<std::uint8_t, 32> kCatalogueDigest{"
+          },
+          {
+            "n": 30,
+            "s": "inline constexpr std::array<std::uint8_t, 32> kCapabilityMatrixDigest{"
+          },
+          {
+            "n": 32,
+            "s": "inline constexpr std::uint16_t kMaterialDescriptorCount = 198;"
+          },
+          {
+            "n": 33,
+            "s": "inline constexpr std::array<LiquidRow, 16> kLiquidRows{{"
+          }
+        ]
+      },
+      {
+        "ref": "2546da10b4e31f233830f92a7cbf91b79a1f2ecc",
+        "path": "tools/ci/run_native_family.sh",
+        "sha256": "5b3f3d9118ff81cbefe7fd79ddca5de11492384d05e365b29a954839baeb9205",
+        "characters": 4867,
+        "selected": []
+      },
+      {
+        "ref": "2546da10b4e31f233830f92a7cbf91b79a1f2ecc",
+        "path": ".github/workflows/wave-flow.yml",
+        "sha256": "2f6094dbaa71cd631883d0cbd56577d563321f824d5bcade5b117a3f77aca7aa",
+        "characters": 9982,
+        "selected": [
+          {
+            "n": 24,
+            "s": "  group: wave-flow-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}"
+          },
+          {
+            "n": 71,
+            "s": "    # This dated accepted-main control belongs to PR618, its PR631 handoff and explicit campaigns."
+          },
+          {
+            "n": 74,
+            "s": "      (github.event_name == 'pull_request' && (github.event.pull_request.number == 618 || github.event.pull_request.number == 631) &&"
+          },
+          {
+            "n": 125,
+            "s": "        scene: ${{ fromJSON((github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (github.event.pull_request.number == 618 || github.event.pull_request.number == 631) && github.event.pull_request.draft == false)) && '[\"dam\",\"wave\",\"sparse\",\"idle\"]' || '[\"correctness\"]') }}"
+          },
+          {
+            "n": 153,
+            "s": "        # scoped to PR618/PR631 or an explicit dispatch, not every later native edit."
+          },
+          {
+            "n": 156,
+            "s": "          (github.event_name == 'pull_request' && (github.event.pull_request.number == 618 || github.event.pull_request.number == 631) &&"
+          },
+          {
+            "n": 170,
+            "s": "          (github.event_name == 'pull_request' && (github.event.pull_request.number == 618 || github.event.pull_request.number == 631) &&"
+          }
+        ]
+      },
+      {
+        "ref": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "path": "native/include/cybersand/liquid_policy_catalogue.hpp",
+        "sha256": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5",
+        "characters": 4188,
+        "selected": [
+          {
+            "n": 28,
+            "s": "inline constexpr std::array<std::uint8_t, 32> kCatalogueDigest{"
+          },
+          {
+            "n": 30,
+            "s": "inline constexpr std::array<std::uint8_t, 32> kCapabilityMatrixDigest{"
+          },
+          {
+            "n": 32,
+            "s": "inline constexpr std::uint16_t kMaterialDescriptorCount = 198;"
+          },
+          {
+            "n": 33,
+            "s": "inline constexpr std::array<LiquidRow, 16> kLiquidRows{{"
+          }
+        ]
+      },
+      {
+        "ref": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "path": "tools/ci/run_native_family.sh",
+        "sha256": "5b3f3d9118ff81cbefe7fd79ddca5de11492384d05e365b29a954839baeb9205",
+        "characters": 4867,
+        "selected": []
+      },
+      {
+        "ref": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "path": ".github/workflows/wave-flow.yml",
+        "sha256": "42716639eb49bcf2c28ace447101d46797ee650a1e364099497e30834f347acb",
+        "characters": 10155,
+        "selected": [
+          {
+            "n": 24,
+            "s": "  group: wave-flow-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}"
+          },
+          {
+            "n": 71,
+            "s": "    # This dated accepted-main control belongs to PR618, its PR631 handoff and explicit campaigns."
+          },
+          {
+            "n": 74,
+            "s": "      (github.event_name == 'pull_request' && (github.event.pull_request.number == 618 || github.event.pull_request.number == 631) &&"
+          },
+          {
+            "n": 125,
+            "s": "        scene: ${{ fromJSON((github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (github.event.pull_request.number == 618 || github.event.pull_request.number == 631) && github.event.pull_request.draft == false)) && '[\"dam\",\"wave\",\"sparse\",\"idle\"]' || '[\"correctness\"]') }}"
+          },
+          {
+            "n": 157,
+            "s": "        # scoped to PR618/PR631 or an explicit dispatch, not every later native edit."
+          },
+          {
+            "n": 160,
+            "s": "          (github.event_name == 'pull_request' && (github.event.pull_request.number == 618 || github.event.pull_request.number == 631) &&"
+          },
+          {
+            "n": 174,
+            "s": "          (github.event_name == 'pull_request' && (github.event.pull_request.number == 618 || github.event.pull_request.number == 631) &&"
+          }
+        ]
+      }
+    ],
+    "finding": "P5/source9/P policy catalogue identical SHA643d682a with198materials/16liquids; Q72cbe is explicitly a separate prior selected anchor, not labelled P5."
+  },
+  "direct_links": {
+    "actual_P5_native_commands": "https://github.com/techrote/cybersand/blob/8a1c235842dc52fdd2929f631d81820d4d37348d/tools/ci/run_native_family.sh",
+    "actual_P5_full_registration": "https://github.com/techrote/cybersand/blob/8a1c235842dc52fdd2929f631d81820d4d37348d/.github/workflows/cumulative-foundation-full-002.yml",
+    "actual_P5_catalogue": "https://github.com/techrote/cybersand/blob/8a1c235842dc52fdd2929f631d81820d4d37348d/native/include/cybersand/liquid_policy_catalogue.hpp",
+    "current_dated_pair_predicate": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/.github/workflows/wave-flow.yml#L69-L80",
+    "current_canonical_waterwall_scope": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/docs/architecture/wave-flow-v1.md#L328-L336",
+    "current_policy_identity_contract": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/docs/architecture/liquid-solver-family-policy.md#L622-L653",
+    "actual_P5_run": "https://github.com/techrote/cybersand/actions/runs/47641769461",
+    "current_mission_source_record": "https://github.com/techrote/cybersand/blob/4ef3b80abec9ffb29186467ba11258abb538ef3b/docs/audits/cumulative-foundation-performance-closure-002/2026-12-08-wave-column-source-admission.md"
+  }
+}
