@@ -13,6 +13,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[4]
 SELF = "tools/admission_003/completion_004/startup/prepare_angle_diagnostic.py"
 sys.path[:0] = [str(ROOT / "tools/admission_003/material_domain"),
+               str(ROOT / "tools/admission_003/completion_002/qualification"),
                str(ROOT / "tools/ci"), str(ROOT / "tools/rapier_production")]
 import angle_program_probe as probe
 import run_godot_regressions as runner
