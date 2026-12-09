@@ -1610,6 +1610,13 @@ var _workbench_sample_idle_waits: int = 0 # Mutex-owned readback, never physical
 var _workbench_sample_idle_usec: int = 0
 var _workbench_sample_idle_last_wake: String = ""
 var _workbench_sample_idle_active: bool = false
+# Isolated diagnostic only. A healthy completed paused cell-only publication
+# grants no simulation work. Commands and owner retirement interrupt this wait.
+var _paused_publication_idle_enabled := OS.get_environment("CYBERSAND_DIAG_PAUSED_PUBLICATION_IDLE") == "1"
+var _paused_publication_idle_waits := 0
+var _paused_publication_idle_usec := 0
+var _paused_publication_idle_polls := 0
+var _paused_publication_idle_wakes := {}
 var _snapshot_serial: int = 0
 var _snapshot_cells: PackedByteArray = PackedByteArray()
 var _snapshot_world_revision: int = -1
@@ -2045,6 +2052,11 @@ func stop_worker() -> void:
 		_resident_prefetch_thread = null
 	_persistent_finish_stopped_prefetch()
 	_actor_session.set_suspended(true)
+	if _paused_publication_idle_enabled:
+		print("CYBERSAND_PAUSED_PUBLICATION_IDLE ",JSON.stringify({"schema":"cybersand.completion005.paused-publication-idle.v1",
+			"waits":_paused_publication_idle_waits,"wait_usec":_paused_publication_idle_usec,
+			"polls":_paused_publication_idle_polls,"wakes":_paused_publication_idle_wakes,
+			"heartbeat_usec":100000,"poll_usec":1000,"native_tick_credit":0,"owner_joined":true}))
 
 
 func _persistent_finish_stopped_prefetch() -> void:
@@ -2338,6 +2350,78 @@ func _wait_for_completed_workbench_sample(pause_request: bool, settings_revision
 				trace_generation)
 	_mutex.unlock()
 	return true
+
+func _paused_publication_inputs_idle_locked() -> bool:
+	return _running and _paused and _frame_command_paused \
+		and not _mechanical_lease_active and not _mechanical_replacement_required \
+		and not _persistent_lease and not _persistent_mode and _persistent_request.is_empty() \
+		and _resident_prefetch_request.is_empty() and _resident_prefetch_thread == null \
+		and _paused_step_intent.is_empty() and _lab_request.is_empty() \
+		and not _reset_requested and not _reset_actor_prototype_request and not _world_change_inflight \
+		and _pending_physical_liquid.is_empty() and not _render_full_refresh_requested \
+		and not _render_cadence_trace_active and not _participation_sampling_enabled \
+		and _paused_step_inputs_idle_locked()
+
+
+func _wait_for_completed_paused_publication(pause_request: bool,
+		settings_revision: int, paint_epoch: int, art_epoch: int,
+		pixel_interval_usec: int, render_interval_usec: int,
+		interest_center: Vector2i, view_origin: Vector2i) -> bool:
+	# Exclusive worker owner only, after the original complete publication. The
+	# running60Hz loop, native tick, image producer and Step ticket are unchanged.
+	# No renderer/consumer is awaited; the same immutable image remains available.
+	if not _paused_publication_idle_enabled or not pause_request or _simulation_failed \
+			or _lockstep_enabled or not _paused_step_cell_only() \
+			or _world.has_failed() or not _workbench_refusal.is_empty() \
+			or _pending_render_recovery_required or _world.revision != _snapshot_world_revision:
+		return false
+	_mutex.lock()
+	var snapshot: CyberSimulationSnapshot = _published_snapshot
+	var admitted: bool = _paused_publication_inputs_idle_locked() and snapshot != null \
+		and snapshot.paused and not snapshot.simulation_failed \
+		and snapshot.physics_world_generation == _world_generation \
+		and snapshot.render_world_generation == _world_generation \
+		and snapshot.simulation_world_revision == snapshot.world_revision \
+		and snapshot.tick_index == int(_world.tick_index) \
+		and snapshot.lab_context.get("paused_step_cell_only",false) \
+		and int(snapshot.lab_context.get("workbench_pause_ack_serial",-1)) >= _workbench_pause_request_serial
+	var serial := snapshot.serial if snapshot != null else -1
+	var body_epoch := _physical_effect_epoch
+	var rigid_epoch := _rigid_body_epoch
+	var sample_wake := _engine_lab_sample_wake
+	_mutex.unlock()
+	if not admitted: return false
+	var began := Time.get_ticks_usec()
+	var deadline := began+100000
+	var polls := 0
+	var reason := "heartbeat"
+	while Time.get_ticks_usec() < deadline:
+		_mutex.lock()
+		var changed: bool = not _paused_publication_inputs_idle_locked() \
+			or _published_snapshot == null or _published_snapshot.serial != serial \
+			or _construction_settings_revision != settings_revision \
+			or _paint_epoch != paint_epoch or _art_epoch != art_epoch \
+			or _engine_lab_pixel_interval_usec != pixel_interval_usec \
+			or _engine_lab_sample_wake != sample_wake \
+			or _physical_effect_epoch != body_epoch or _rigid_body_epoch != rigid_epoch \
+			or _render_snapshot_interval_usec != render_interval_usec \
+			or _interest_center != interest_center or _view_origin != view_origin \
+			or (_published_snapshot != null and (_acknowledged_render_snapshot_serial > _published_snapshot.render_acknowledged_serial \
+				or int(_published_snapshot.lab_context.get("workbench_pause_ack_serial",-1)) < _workbench_pause_request_serial \
+				or _engine_lab_ack_gated_publication != _published_snapshot.render_publication_ack_gated))
+		_mutex.unlock()
+		if changed:
+			reason = "owner_work_or_identity"
+			break
+		polls += 1
+		CyberNativeCellWorld.precise_delay_usec(1000)
+	if polls == 0: return false
+	_paused_publication_idle_waits += 1
+	_paused_publication_idle_usec += Time.get_ticks_usec()-began
+	_paused_publication_idle_polls += polls
+	_paused_publication_idle_wakes[reason] = int(_paused_publication_idle_wakes.get(reason,0))+1
+	return true
+
 
 func set_workbench_sample(value: Dictionary) -> Dictionary:
 	# Body masks and ACT-005 geometry are one copied publication. The worker
@@ -4766,6 +4850,12 @@ func _worker_loop() -> void:
 
 		if lockstep_ticked:
 			# Main's publications pace a fenced owner; no wall-clock deadline.
+			next_tick_usec = Time.get_ticks_usec()
+			continue
+		if _wait_for_completed_paused_publication(local_pause_request,
+				local_settings_revision,local_paint_epoch,local_art_epoch,
+				local_pixel_interval_usec,local_render_snapshot_interval_usec,
+				local_interest_center,local_view_origin):
 			next_tick_usec = Time.get_ticks_usec()
 			continue
 		if local_sample_wake and _wait_for_completed_workbench_sample(local_pause_request,
