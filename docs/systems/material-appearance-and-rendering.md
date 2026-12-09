@@ -4,7 +4,7 @@ document-kind: contract
 canonical-for: [material-visual-projection, palette-program-appearance, render-upload-cost]
 status: Current
 scope: Native RG8 presentation, palette/program LUTs, shader flair, temporal smoothing, glow, and current GPU upload limitation
-last-reviewed: 2026-12-08
+last-reviewed: 2026-12-09
 related-documents: [material-visual-pattern-library.md, ../reference/material-effects-register.md, themed-construction-materials.md, materials-and-rule-kernels.md, ../architecture/rendering-and-gameplay-bridges.md, ../architecture/item-authored-material-programs.md]
 ---
 
@@ -44,6 +44,23 @@ passes the original four-row smoke and complete 24-row byte-equality populations
 physical ANGLE; startup improvement is unestablished for this correction.
 Original numerical, portable90s/60s, mature1200s and exact-source gates remain
 independently required. Experimental / Draft / HOLD continues.
+
+The [9 December cellular traversal candidate](../audits/cumulative-foundation-definitive-admission-003/2026-12-09-cellular-loop-closure.md)
+supplies the selected ANGLE cellular loop with an immutable flat vertex value
+of exactly one. The existing outer-y/inner-x traversal still evaluates all nine
+sites, in the same order, with the original arithmetic and strict tie rules.
+Every vertex supplies the same value; no uniform or live control can alter the
+work count. The vertex function leaves position, UV and colour untouched.
+Native OpenGL retains a literal bound of one, and the three explicit noise
+octaves remain unchanged. This compiler boundary applies to both the complete
+and material-domain programs. It changes no shader-selection policy, history,
+HDR precision, effect or static-region eligibility.
+
+The isolated candidate passed three original complete-shader Main-OFF and three
+default Main repetitions on hosted Windows ANGLE. Those source-bound executions
+do not establish a physical GPU result or qualify a later source. The dated
+record retains the exact shader identity, separate readiness/process clocks,
+independent numerical requirements and final-source admission boundaries.
 
 The palette cache is initialized after both production vapour-history targets.
 Godot's sibling viewport order then lets the cache sample the history generated
