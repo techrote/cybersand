@@ -70,6 +70,18 @@ def validate_observations(observations, script_sha, fixture_sha, complete):
                     and state.get("palette_domain_active") is True
                     and state.get("palette_domain_absent_families") == 7,
                     "Diagnostic observer lost original botanical domain")
+            publication = state.get("material_publication", {})
+            require(publication.get("backend") == "full" and publication.get("full_image_slots") == 2,
+                    "Original full two-slot publication changed")
+            for key in ("image_patch_usec", "content_cache_usec", "backend_submit_usec"):
+                require(type(publication.get(key)) in (int, float) and math.isfinite(publication[key])
+                        and publication[key] >= 0, "Missing/nonfinite publication phase timer")
+            domain = publication.get("palette_material_domain", {})
+            require(domain.get("active") is True and domain.get("absent_families") == 7,
+                    "Publication-specific material-domain identity differs")
+            for key in ("classification_usec", "classified_bytes", "publication_count", "retained_publications", "region_capture_usec"):
+                require(type(domain.get(key)) is int and domain[key] >= 0,
+                        "Missing/nonintegral domain publication counter")
             proof, timing = state.get("physics_priority_proof", {}), state.get("physics_script_loop", {})
             require(proof.get("supported_at_boundary") is True
                     and proof.get("separate_process_groups") == []

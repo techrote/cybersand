@@ -1,8 +1,8 @@
-name: Completion005 original Mature script and viewport timings
+name: Completion005 original Mature publication phase timings
 'on':
   push:
     branches:
-      - codex/admission-003-completion-005-phase-timings
+      - codex/admission-003-completion-005-publication-timings
     paths:
       - .github/workflows/admission-003-completion-005-mature-step-boundaries.yml
       - tools/admission_003/completion_005/performance/*mature_step_boundaries*
@@ -10,7 +10,7 @@ name: Completion005 original Mature script and viewport timings
 permissions:
   contents: read
 concurrency:
-  group: completion005-mature-phase-timings-${{ github.run_id }}
+  group: completion005-mature-publication-timings-${{ github.run_id }}
   cancel-in-progress: false
 env:
   GIT_LFS_SKIP_SMUDGE: '1'

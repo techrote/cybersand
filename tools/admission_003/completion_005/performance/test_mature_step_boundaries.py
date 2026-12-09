@@ -18,6 +18,10 @@ def sample(index=0, phase="mature-before-cut"):
             "physics_script_loop":{"callbacks":10+offset,"total_script_usec":50+offset,"same_frame":True,
                 "started_physics_frame":10+offset,"completed_physics_frame":10+offset},
             "physics_priority_proof":{"supported_at_boundary":True,"separate_process_groups":[],"thread":1,"main_thread":1},
+            "material_publication":{"backend":"full","full_image_slots":2,"image_patch_usec":1,
+                "content_cache_usec":2,"backend_submit_usec":3,"palette_material_domain":{"active":True,
+                "absent_families":7,"classification_usec":1,"classified_bytes":2048,"publication_count":4,
+                "retained_publications":2,"region_capture_usec":0}},
             "viewports":[{"last_draw_cpu_ms":0.0,"last_draw_gpu_ms":0.0} for _ in range(2)]})
     return row
 
@@ -92,6 +96,20 @@ class Boundaries(unittest.TestCase):
             row=sample();row["after"]["viewports"][0]["last_draw_gpu_ms"]=value
             with self.subTest(value=value), self.assertRaises(ValueError):self.check_rows([row])
         row=sample();row["after"]["viewports"].pop()
+        with self.assertRaises(ValueError):self.check_rows([row])
+
+    def test_missing_or_invalid_publication_phase_refused(self):
+        for key in ("image_patch_usec", "content_cache_usec", "backend_submit_usec"):
+            for value in (None, -1, True, float("nan"), float("inf"), "0"):
+                row=sample();row["after"]["material_publication"][key]=value
+                with self.subTest(key=key,value=value), self.assertRaises(ValueError):self.check_rows([row])
+        for key in ("classification_usec", "classified_bytes", "publication_count", "retained_publications", "region_capture_usec"):
+            row=sample();del row["after"]["material_publication"]["palette_material_domain"][key]
+            with self.subTest(key=key), self.assertRaises(ValueError):self.check_rows([row])
+        for key, value in (("backend", "blit"), ("full_image_slots", 3)):
+            row=sample();row["after"]["material_publication"][key]=value
+            with self.subTest(key=key), self.assertRaises(ValueError):self.check_rows([row])
+        row=sample();del row["after"]["material_publication"]
         with self.assertRaises(ValueError):self.check_rows([row])
 
 
