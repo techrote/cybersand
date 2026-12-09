@@ -226,29 +226,21 @@ int sampled_material_id(vec2 pixel, bool previous_snapshot) {
 }
 
 bool is_relief_solid(int material_id) {
-	return material_id == 1
-		|| material_id == 7
-		|| material_id == 9
-		|| material_id == 13
-		|| material_id == 28
-		|| material_id == 29
-		|| material_id == 31
-		|| material_id == 35
-		|| (material_id >= 38 && material_id <= LAST_MATERIAL_ID);
+	// Preserve the original inclusive high range and its unknown-ID fallback.
+	if (material_id >= 38) return material_id <= LAST_MATERIAL_ID;
+	// Fixed membership for 1,7,9,13,28,29,31,35. Negative IDs fail the
+	// unsigned bound. Mask the shift independently of short-circuit behavior.
+	uint bit = uint(material_id);
+	uint members = bit < uint(32) ? uint(0xb0002282) : uint(0x00000008);
+	return bit < uint(38) && ((members >> (bit & uint(31))) & uint(1)) != uint(0);
 }
 
 bool is_liquid_surface(int material_id) {
-	return material_id == 3
-		|| material_id == 8
-		|| material_id == 12
-		|| material_id == 16
-		|| material_id == 20
-		|| material_id == 21
-		|| material_id == 24
-		|| material_id == 30
-		|| material_id == 32
-		|| material_id == 33
-		|| material_id == 36;
+	// The original eleven IDs, with no floating-point classification work.
+	// Every possible input uses a defined0..31 shift; unknown IDs remain false.
+	uint bit = uint(material_id);
+	uint members = bit < uint(32) ? uint(0x41311108) : uint(0x00000013);
+	return bit <= uint(36) && ((members >> (bit & uint(31))) & uint(1)) != uint(0);
 }
 
 float boundary_strength(int material_id, int neighbour_id) {
