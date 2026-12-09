@@ -29,7 +29,7 @@ BRANCH = "integration/cumulative-foundation-performance-closure-002"
 RELAY_BRANCH = "codex/admission-003-exact-source-relay"
 WORKFLOW = ".github/workflows/cumulative-runtime-delivery-001.yml"
 SELECTION = "tools/cumulative_mechanical/runtime-selection.json"
-PHASES = {"candidate", "selection", "published", "full-history", "stage-lfs", "native-science", "fresh-runtime", "wave-checkout", "column-proof", "derived-state", "candidate-spill", "scoped"}
+PHASES = {"candidate", "selection", "published", "full-history", "stage-lfs", "native-science", "fresh-runtime", "wave-checkout", "column-proof", "derived-state", "candidate-spill", "scoped", "palette-backend", "gentek2048", "desktop-packet"}
 SCIENTIFIC_WORKFLOWS = ("wave-flow.yml", "simulation-derived-state.yml")
 REQUIRED_JOBS = {"linux", "windows", "windows-original-retained-water", "windows-evaluator",
     "windows-independent-archive-review", "windows-independent-registry", "windows-cold-portable-readback"}
@@ -462,6 +462,12 @@ def dispatch_fresh_runtime(request, root, output):
 # candidate and its eight-path runtime publication child. A different workflow
 # requires independent review, never a request-controlled command or input.
 FIXED_SCIENTIFIC = {
+    "palette-backend": ("palette-shader-qualification.yml",
+        "ef7265005410e2929f288b4435f64e27197da56b37482985f4f9cb30fa0fb461"),
+    "gentek2048": ("gentek2048-qualification.yml",
+        "11d7248c38f5bb2a71689732a7b48b80b53afe51d1e3e615068caa3797100911"),
+    "desktop-packet": ("play-desktop-packet.yml",
+        "624f6c4fd98a5bd4a83c001fba68b570cabc922db3b339e00baa415c198fc9d3"),
     "scoped": ("admission-003-completion-002.yml",
         "04b4a556fb45232c09a2014e55ae47877e946f38a8a3ead4a348a0d9b154c6f3"),
     "column-proof": ("admission-003-wave-column-qualification.yml",
@@ -481,7 +487,7 @@ def fixed_scientific_inputs(phase, raw, source):
     require(isinstance(parsed, dict) and isinstance(parsed.get("on"), dict)
         and "workflow_dispatch" in parsed["on"], "Original scientific manual route is absent")
     manual = parsed["on"]["workflow_dispatch"]
-    if phase in {"derived-state", "scoped"}:
+    if phase in {"derived-state", "scoped", "palette-backend", "gentek2048", "desktop-packet"}:
         require(manual in (None, "", {}), "Original no-input workflow gained manual inputs")
         return {}
     require(isinstance(manual, dict) and set(manual) == {"inputs"}
@@ -522,7 +528,7 @@ def validate_scientific_inventory(rows, workflow, workflow_id):
 
 
 def dispatch_fixed_scientific(request, root, output):
-    """One frozen original scoped/column/derived dispatch, with two full inventories."""
+    """One frozen original dispatch, with two full inventories and exact leases."""
     validate_request(request)
     phase = request["phase"]
     require(phase in FIXED_SCIENTIFIC, "Fixed scientific dispatch is not requested")

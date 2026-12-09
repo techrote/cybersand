@@ -217,6 +217,12 @@ class OriginalWorkflowInputs(unittest.TestCase):
 
     def test_actual_original_workflow_hash_seals_are_frozen(self):
         self.assertEqual(relay.FIXED_SCIENTIFIC, {
+            "palette-backend": ("palette-shader-qualification.yml",
+                "ef7265005410e2929f288b4435f64e27197da56b37482985f4f9cb30fa0fb461"),
+            "gentek2048": ("gentek2048-qualification.yml",
+                "11d7248c38f5bb2a71689732a7b48b80b53afe51d1e3e615068caa3797100911"),
+            "desktop-packet": ("play-desktop-packet.yml",
+                "624f6c4fd98a5bd4a83c001fba68b570cabc922db3b339e00baa415c198fc9d3"),
             "scoped": ("admission-003-completion-002.yml",
                 "04b4a556fb45232c09a2014e55ae47877e946f38a8a3ead4a348a0d9b154c6f3"),
             "column-proof": ("admission-003-wave-column-qualification.yml",

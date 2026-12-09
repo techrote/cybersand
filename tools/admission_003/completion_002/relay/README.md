@@ -105,3 +105,27 @@ This relay extension is prepared without a request file. Publishing the helper
 alone therefore executes no application campaign. A parent-reviewed request
 for the final published source must be committed separately or with the helper.
 The phase grants no acceptance, publication, Ready or merge credit.
+# Additional unchanged original manual routes
+
+The `palette-backend`, `gentek2048` and `desktop-packet` phases dispatch only
+their fixed original workflows, with the exact reviewed file SHA256 and no
+inputs. They reuse the existing fixed-workflow dispatcher, its pristine source
+and tree checks, open Draft principal leases, two complete paginated inventories,
+duplicate-source refusal, recorded single write boundary and fail-closed
+readback. A request cannot supply a workflow, command, input or publication
+authority. The original application readers, populations and clocks are not
+changed. Absence of a request still arms nothing.
+
+The palette backend workflow contains its original 19 cases (10 Linux and nine
+Windows) in six cohorts plus plan and genuine aggregate. This is a distinct
+original Ready/manual route, not credit from the supplementary eight-job
+numerical experiment. Gentek2048 retains both original platforms' contract,
+existing UI, 2048-square authoring and independent reopen. The desktop-packet
+workflow retains its plan and both platform preparation/identity populations;
+its success does not represent physical owner execution.
+
+These routes were recovered by comparing the complete PR source diff with the
+registered filters. They may be run manually at a reviewed final source without
+changing PR state. They do not declare any pre-Ready mission gate satisfied or
+waive the resulting exact-head Ready checks. Existing outcomes at the same source
+must be consumed; the dispatcher refuses a duplicate regardless of outcome.

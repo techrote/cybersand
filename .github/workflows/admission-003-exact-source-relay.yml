@@ -51,7 +51,7 @@ jobs:
 
   dispatch:
     needs: request
-    if: contains(fromJSON('["candidate","selection","published","full-history","native-science","fresh-runtime","wave-checkout","column-proof","derived-state","scoped"]'), needs.request.outputs.phase)
+    if: contains(fromJSON('["candidate","selection","published","full-history","native-science","fresh-runtime","wave-checkout","column-proof","derived-state","scoped","palette-backend","gentek2048","desktop-packet"]'), needs.request.outputs.phase)
     permissions:
       contents: read
       actions: write
