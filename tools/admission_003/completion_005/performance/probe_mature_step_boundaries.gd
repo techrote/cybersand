@@ -2,18 +2,11 @@ extends "res://tests/test_megaflora_performance_app.gd"
 
 # Read-only boundary observer. The original Step implementation, complete
 # fixture, checks, native work, rendering, and natural shutdown are inherited.
-# Frame pre/post callbacks describe CPU-visible render return, not GPU timing
-# or physical presentation. No force_draw, wait, extra Step, or early ACK.
+# No render callbacks are connected: foreign frame_pre_draw listeners revoke
+# the original material-domain certificate. Existing counters are read only.
+# No force_draw, wait, extra Step, early ACK, or GPU/physical timing claim.
 var _boundary_file: FileAccess
 var _boundary_index := 0
-var _boundary_active := false
-var _draw_started_usec := -1
-var _draw_count := 0
-var _draw_span_usec := 0
-var _draw_max_usec := 0
-var _first_draw_usec := -1
-var _last_draw_return_usec := -1
-var _callback_read_usec := 0
 var _observer_sha := ""
 var _fixture_sha := ""
 
@@ -23,34 +16,15 @@ func _initialize() -> void:
 	_fixture_sha = FileAccess.get_sha256("res://tests/test_megaflora_performance_app.gd")
 	if not evidence.is_empty():
 		_boundary_file = FileAccess.open(evidence.path_join("step-boundaries.jsonl"),FileAccess.WRITE)
-	RenderingServer.frame_pre_draw.connect(_boundary_draw_begin)
-	RenderingServer.frame_post_draw.connect(_boundary_draw_end)
 	print("CYBERSAND_STEP_BOUNDARY_OBSERVER ",JSON.stringify({"source":OS.get_environment("MEGAFLORA_SOURCE_SHA"),
 		"observer_sha256":_observer_sha,"original_fixture_sha256":_fixture_sha,
 		"maximum_rows":4610,"process_id":OS.get_process_id(),"original_acceptance":false,
 		"physical_acceptance":false,"file_opened":_boundary_file!=null}))
 
-func _boundary_draw_begin() -> void:
-	if not _boundary_active: return
-	var began := Time.get_ticks_usec()
-	_draw_started_usec = began
-	if _first_draw_usec<0: _first_draw_usec = began
-	_callback_read_usec += Time.get_ticks_usec()-began
-
-func _boundary_draw_end() -> void:
-	if not _boundary_active or _draw_started_usec<0: return
-	var began := Time.get_ticks_usec()
-	var duration := began-_draw_started_usec
-	_draw_count += 1
-	_draw_span_usec += duration
-	_draw_max_usec = maxi(_draw_max_usec,duration)
-	_last_draw_return_usec = began
-	_draw_started_usec = -1
-	_callback_read_usec += Time.get_ticks_usec()-began
-
 func _boundary_values() -> Dictionary:
 	var snapshot: Variant = host.latest_snapshot
 	var state: Dictionary = worker.paint_state()
+	var domain: Dictionary = host._palette_domain_certificate.status()
 	return {"tick":int(snapshot.tick_index),"native_tick":int(state.tick),
 		"snapshot_serial":int(snapshot.serial),"simulation_generation":int(snapshot.physics_world_generation),
 		"simulation_revision":int(snapshot.simulation_world_revision),"render_revision":int(snapshot.world_revision),
@@ -75,24 +49,19 @@ func _boundary_values() -> Dictionary:
 		"memory_static_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),
 		"last_upload_ms":host.upload_time_ms,"current_content_id":host._presentation_current_content_id,
 		"previous_content_id":host._presentation_previous_content_id,
+		"palette_domain_reason":domain.reason,"palette_domain_active":domain.active,
+		"palette_domain_absent_families":domain.absent_families,
+		"palette_domain_owner_supported":host._palette_domain_owner_supported(),
+		"shader_instance_id":host.world_shader.shader.get_instance_id(),
 		"paused_step_disposition":state.get("paused_step_disposition",{}).duplicate(true)}
 
 func literal_step(phase: String, require_rest: bool = false) -> bool:
 	var read_began := Time.get_ticks_usec()
 	var before := _boundary_values()
 	var observer_read_usec := Time.get_ticks_usec()-read_began
-	_draw_started_usec = -1
-	_draw_count = 0
-	_draw_span_usec = 0
-	_draw_max_usec = 0
-	_first_draw_usec = -1
-	_last_draw_return_usec = -1
-	_callback_read_usec = 0
-	_boundary_active = true
 	var requested_usec := Time.get_ticks_usec()
 	var accepted := await super.literal_step(phase,require_rest)
 	var observed_usec := Time.get_ticks_usec()
-	_boundary_active = false
 	read_began = Time.get_ticks_usec()
 	var after := _boundary_values()
 	observer_read_usec += Time.get_ticks_usec()-read_began
@@ -102,9 +71,6 @@ func literal_step(phase: String, require_rest: bool = false) -> bool:
 		"original_step_ok":accepted,"required_rest":require_rest,
 		"requested_usec":requested_usec,"observed_usec":observed_usec,
 		"elapsed_usec":observed_usec-requested_usec,"observer_read_usec":observer_read_usec,
-		"callback_read_usec":_callback_read_usec,"draw_callbacks":_draw_count,
-		"draw_callback_span_total_usec":_draw_span_usec,"draw_callback_span_max_usec":_draw_max_usec,
-		"first_draw_callback_usec":_first_draw_usec,"last_draw_callback_return_usec":_last_draw_return_usec,
 		"before":before,"after":after,"original_acceptance":false,"physical_acceptance":false}
 	if _boundary_index<4610 and _boundary_file!=null:
 		var write_began := Time.get_ticks_usec()

@@ -73,7 +73,7 @@ def validate_observations(observations, script_sha, fixture_sha, complete):
                     "Complete original rest population missing")
     return {"observations": len(observations), "original_acceptance": False,
             "physical_acceptance": False,
-            "scope": "Same-process monotonic boundaries and existing copied counters; callback span is not GPU or physical presentation time"}
+            "scope": "Whole original literal_step call boundaries and existing copied counters; no GPU, rendering-return, or physical presentation time claim"}
 
 
 def main(argv=None):
@@ -99,7 +99,7 @@ def main(argv=None):
         "source_expected":{"commit":SOURCE,"tree":TREE}, "cases":[], "errors":[],
         "run_id":os.environ.get("GITHUB_RUN_ID"), "attempt":os.environ.get("GITHUB_RUN_ATTEMPT"),
         "original_acceptance":False, "full_qualification":False, "physical_acceptance":False,
-        "scope":"Additive Step-boundary observer inherits all original Mature work; existing optional CPU timers and read-only callbacks grant no original admission credit",
+        "scope":"Additive Step-boundary observer inherits all original Mature work; existing optional CPU timers and counter reads grant no original admission credit",
         "cache_coldness":"unverified; fresh seven-variable profiles are not cold driver/GPU caches"}
     target = output / "mature-step-boundaries-run.json"
     runner.write_json(target,report)

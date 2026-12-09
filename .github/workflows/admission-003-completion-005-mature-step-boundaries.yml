@@ -10,8 +10,8 @@ name: Completion005 bounded Mature Step boundary observation
 permissions:
   contents: read
 concurrency:
-  group: completion005-mature-step-boundaries-${{ github.run_id }}
-  cancel-in-progress: false
+  group: completion005-mature-step-boundaries-48401008824
+  cancel-in-progress: true
 env:
   GIT_LFS_SKIP_SMUDGE: '1'
   PYTHONUTF8: '1'
@@ -20,7 +20,7 @@ env:
   CANDIDATE_TREE: 20ab9a6ac9f48d7e437bf476e2f62f9fd65105f0
 jobs:
   observe:
-    name: Read-only Step and rendering boundaries during unchanged Mature work
+    name: Read-only Step boundaries without foreign render callbacks
     runs-on: windows-2022
     timeout-minutes: 115
     defaults:
