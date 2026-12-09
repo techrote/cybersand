@@ -1,0 +1,315 @@
+{
+  "schema": "cybersand.p.column.independent.readback.v1",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "tree": "f22108570a1da921814793ddae503590a213b89d",
+  "original_reader_sha256": "0d1c04f19220515bb010da58b78e1657dc850704a7cf7f98dea9213220170771",
+  "compiled_flags_root": "/home/runner/work/cybersand/cybersand",
+  "compiled_flags_root_scope": "Only the original pure build-receipt validator receives the retained hosted checkout path; every actual source input independently joins immutable local Git at exact P. No predicate or source file changes.",
+  "reports": [
+    {
+      "artifact_id": 16233333599,
+      "outer_bytes": 3474773,
+      "outer_sha256": "8eeab01ebc84b8aa616451f7950ffe8fa733d031a76dfbde09854ee1305ebf7c",
+      "all_crc_pass": true,
+      "receipt_sha256": "b40ef5f7037cddad5f45dcffe3ed4316911038da995618c67cd9c664d2261716",
+      "source_inputs": 120,
+      "source_before_after_and_immutable_git_exact": true,
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "builds": [
+        {
+          "mode": "normal",
+          "source_inputs": 118,
+          "binary_sha256": "0c3abb8b869cf21723c62d62726866a40db520c58823315df9c8e741f83c89a7",
+          "manifest_sha256": "dc3569c235f888bbed36cdd6d6ddd38890e35c546d03c24de40f0cfb74724829",
+          "original_flags_exact_at_retained_host_root": true
+        },
+        {
+          "mode": "column-literal",
+          "source_inputs": 118,
+          "binary_sha256": "a6dba5d6c9bb16bb051c7902d891a2f4be439b3c78ee52fae341cbb86d5f057d",
+          "manifest_sha256": "7939b6c4b4d2e0790e4fd0b30b4a52f2133b00639be31649b0adffb5d0a42654",
+          "original_flags_exact_at_retained_host_root": true
+        }
+      ],
+      "cases": [
+        {
+          "mode": "normal",
+          "workers": 1,
+          "rows": 1264,
+          "seconds": 12.802992709000023,
+          "natural_completion": true,
+          "stdout_sha256": "251c2ec40db8fc90b83e099b3eff38a8090bd2add5b7a10f7526f7bc9a6cfa53",
+          "stderr_bytes": 0,
+          "size_wet_rows": {
+            "(32, 0)": 158,
+            "(32, 1)": 158,
+            "(64, 0)": 158,
+            "(64, 1)": 158,
+            "(128, 0)": 158,
+            "(128, 1)": 158,
+            "(256, 0)": 158,
+            "(256, 1)": 158
+          }
+        },
+        {
+          "mode": "normal",
+          "workers": 4,
+          "rows": 1264,
+          "seconds": 12.116691687000014,
+          "natural_completion": true,
+          "stdout_sha256": "251c2ec40db8fc90b83e099b3eff38a8090bd2add5b7a10f7526f7bc9a6cfa53",
+          "stderr_bytes": 0,
+          "size_wet_rows": {
+            "(32, 0)": 158,
+            "(32, 1)": 158,
+            "(64, 0)": 158,
+            "(64, 1)": 158,
+            "(128, 0)": 158,
+            "(128, 1)": 158,
+            "(256, 0)": 158,
+            "(256, 1)": 158
+          }
+        },
+        {
+          "mode": "normal",
+          "workers": 12,
+          "rows": 1264,
+          "seconds": 12.192123942999984,
+          "natural_completion": true,
+          "stdout_sha256": "251c2ec40db8fc90b83e099b3eff38a8090bd2add5b7a10f7526f7bc9a6cfa53",
+          "stderr_bytes": 0,
+          "size_wet_rows": {
+            "(32, 0)": 158,
+            "(32, 1)": 158,
+            "(64, 0)": 158,
+            "(64, 1)": 158,
+            "(128, 0)": 158,
+            "(128, 1)": 158,
+            "(256, 0)": 158,
+            "(256, 1)": 158
+          }
+        },
+        {
+          "mode": "column-literal",
+          "workers": 1,
+          "rows": 1264,
+          "seconds": 15.127259663000018,
+          "natural_completion": true,
+          "stdout_sha256": "251c2ec40db8fc90b83e099b3eff38a8090bd2add5b7a10f7526f7bc9a6cfa53",
+          "stderr_bytes": 0,
+          "size_wet_rows": {
+            "(32, 0)": 158,
+            "(32, 1)": 158,
+            "(64, 0)": 158,
+            "(64, 1)": 158,
+            "(128, 0)": 158,
+            "(128, 1)": 158,
+            "(256, 0)": 158,
+            "(256, 1)": 158
+          }
+        },
+        {
+          "mode": "column-literal",
+          "workers": 4,
+          "rows": 1264,
+          "seconds": 13.486018505999994,
+          "natural_completion": true,
+          "stdout_sha256": "251c2ec40db8fc90b83e099b3eff38a8090bd2add5b7a10f7526f7bc9a6cfa53",
+          "stderr_bytes": 0,
+          "size_wet_rows": {
+            "(32, 0)": 158,
+            "(32, 1)": 158,
+            "(64, 0)": 158,
+            "(64, 1)": 158,
+            "(128, 0)": 158,
+            "(128, 1)": 158,
+            "(256, 0)": 158,
+            "(256, 1)": 158
+          }
+        },
+        {
+          "mode": "column-literal",
+          "workers": 12,
+          "rows": 1264,
+          "seconds": 13.664642893000007,
+          "natural_completion": true,
+          "stdout_sha256": "251c2ec40db8fc90b83e099b3eff38a8090bd2add5b7a10f7526f7bc9a6cfa53",
+          "stderr_bytes": 0,
+          "size_wet_rows": {
+            "(32, 0)": 158,
+            "(32, 1)": 158,
+            "(64, 0)": 158,
+            "(64, 1)": 158,
+            "(128, 0)": 158,
+            "(128, 1)": 158,
+            "(256, 0)": 158,
+            "(256, 1)": 158
+          }
+        }
+      ]
+    },
+    {
+      "artifact_id": 16233652914,
+      "outer_bytes": 9591484,
+      "outer_sha256": "d23befd2b12aad3ac72ac1e51d6fc376636af2d59bc751874a6b714680c50f91",
+      "all_crc_pass": true,
+      "receipt_sha256": "9087d161cf46ae0c37450a098badf9f1be13316a56c18a5d4e7bebb737debf8e",
+      "source_inputs": 120,
+      "source_before_after_and_immutable_git_exact": true,
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "builds": [
+        {
+          "mode": "asan",
+          "source_inputs": 118,
+          "binary_sha256": "664e94f75e5c0b9d7c0b7364658778c09c79726b1cfa5b72263d4cf149b544cf",
+          "manifest_sha256": "e33ff5fa362e6bce43ce9f57dba3f5b64bf0952a3de98e2da220573b8e55319a",
+          "original_flags_exact_at_retained_host_root": true
+        }
+      ],
+      "cases": [
+        {
+          "mode": "asan",
+          "workers": 1,
+          "rows": 1264,
+          "seconds": 67.256616805,
+          "natural_completion": true,
+          "stdout_sha256": "251c2ec40db8fc90b83e099b3eff38a8090bd2add5b7a10f7526f7bc9a6cfa53",
+          "stderr_bytes": 0,
+          "size_wet_rows": {
+            "(32, 0)": 158,
+            "(32, 1)": 158,
+            "(64, 0)": 158,
+            "(64, 1)": 158,
+            "(128, 0)": 158,
+            "(128, 1)": 158,
+            "(256, 0)": 158,
+            "(256, 1)": 158
+          }
+        },
+        {
+          "mode": "asan",
+          "workers": 4,
+          "rows": 1264,
+          "seconds": 59.578190208999956,
+          "natural_completion": true,
+          "stdout_sha256": "251c2ec40db8fc90b83e099b3eff38a8090bd2add5b7a10f7526f7bc9a6cfa53",
+          "stderr_bytes": 0,
+          "size_wet_rows": {
+            "(32, 0)": 158,
+            "(32, 1)": 158,
+            "(64, 0)": 158,
+            "(64, 1)": 158,
+            "(128, 0)": 158,
+            "(128, 1)": 158,
+            "(256, 0)": 158,
+            "(256, 1)": 158
+          }
+        },
+        {
+          "mode": "asan",
+          "workers": 12,
+          "rows": 1264,
+          "seconds": 59.445358317,
+          "natural_completion": true,
+          "stdout_sha256": "251c2ec40db8fc90b83e099b3eff38a8090bd2add5b7a10f7526f7bc9a6cfa53",
+          "stderr_bytes": 0,
+          "size_wet_rows": {
+            "(32, 0)": 158,
+            "(32, 1)": 158,
+            "(64, 0)": 158,
+            "(64, 1)": 158,
+            "(128, 0)": 158,
+            "(128, 1)": 158,
+            "(256, 0)": 158,
+            "(256, 1)": 158
+          }
+        }
+      ]
+    },
+    {
+      "artifact_id": 16234624168,
+      "outer_bytes": 1913744,
+      "outer_sha256": "7b9e972e1c3002665ef0237c71bfee2fbf23b2160a5269de81dc45f201eefc23",
+      "all_crc_pass": true,
+      "receipt_sha256": "12f00a7d530d45a49d9afee7329ea35d78f48c6b2213cbb95e68e36d78f8c519",
+      "source_inputs": 120,
+      "source_before_after_and_immutable_git_exact": true,
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "builds": [
+        {
+          "mode": "tsan",
+          "source_inputs": 118,
+          "binary_sha256": "49ba411b1d46aa7fe0507b075b95ced2701f1ce841b134b0976cb643305ae495",
+          "manifest_sha256": "84bc4b81584fb8633ec2c483b9eeab639902d6f1d43c7502ad03a6c24e510666",
+          "original_flags_exact_at_retained_host_root": true
+        }
+      ],
+      "cases": [
+        {
+          "mode": "tsan",
+          "workers": 1,
+          "rows": 1264,
+          "seconds": 117.01173981700003,
+          "natural_completion": true,
+          "stdout_sha256": "251c2ec40db8fc90b83e099b3eff38a8090bd2add5b7a10f7526f7bc9a6cfa53",
+          "stderr_bytes": 0,
+          "size_wet_rows": {
+            "(32, 0)": 158,
+            "(32, 1)": 158,
+            "(64, 0)": 158,
+            "(64, 1)": 158,
+            "(128, 0)": 158,
+            "(128, 1)": 158,
+            "(256, 0)": 158,
+            "(256, 1)": 158
+          }
+        },
+        {
+          "mode": "tsan",
+          "workers": 4,
+          "rows": 1264,
+          "seconds": 144.76551239799994,
+          "natural_completion": true,
+          "stdout_sha256": "251c2ec40db8fc90b83e099b3eff38a8090bd2add5b7a10f7526f7bc9a6cfa53",
+          "stderr_bytes": 0,
+          "size_wet_rows": {
+            "(32, 0)": 158,
+            "(32, 1)": 158,
+            "(64, 0)": 158,
+            "(64, 1)": 158,
+            "(128, 0)": 158,
+            "(128, 1)": 158,
+            "(256, 0)": 158,
+            "(256, 1)": 158
+          }
+        },
+        {
+          "mode": "tsan",
+          "workers": 12,
+          "rows": 1264,
+          "seconds": 141.24929489299996,
+          "natural_completion": true,
+          "stdout_sha256": "251c2ec40db8fc90b83e099b3eff38a8090bd2add5b7a10f7526f7bc9a6cfa53",
+          "stderr_bytes": 0,
+          "size_wet_rows": {
+            "(32, 0)": 158,
+            "(32, 1)": 158,
+            "(64, 0)": 158,
+            "(64, 1)": 158,
+            "(128, 0)": 158,
+            "(128, 1)": 158,
+            "(256, 0)": 158,
+            "(256, 1)": 158
+          }
+        }
+      ]
+    }
+  ],
+  "total_raw_rows": 15168,
+  "normal_literal_all_workers_exact": true,
+  "each_mode_all_workers_exact": true,
+  "cross_mode_rows_exact": true,
+  "original_spill_acceptance": false,
+  "application_acceptance": false,
+  "physical_acceptance": false
+}

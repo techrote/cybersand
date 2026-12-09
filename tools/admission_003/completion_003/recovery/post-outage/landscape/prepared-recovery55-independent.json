@@ -1,0 +1,17 @@
+{
+  "schema": "cybersand.completion003.prepared-recovery55-independent-replay.v1",
+  "observed_at": "2026-12-09 01:07:53 UTC",
+  "source": "5c385779ec94a657b01869df2e942171d068d4ad",
+  "tree": "2c68b44404fa6ba10e6bfa9884be062ed661a04c",
+  "source_files": {
+    "pack_post_outage.py": "504a7eb14b222f026bdb0aa35aba798b30ff818541310f11cfa89bcd2401c550",
+    "test_pack_post_outage.py": "fa693ffa1186f4c28f5392178a72b59dd7e28a1b4c41e9e49c5a61eff964c8cc"
+  },
+  "tests": 55,
+  "returncode": 0,
+  "seconds": 5.582,
+  "raw_log_sha256": "51c32ca0b2a6041dba026779b413ea618fadf5491b56958b2e961ee1db7c239b",
+  "package_generation": false,
+  "hosted_package_or_review_credit": false,
+  "scope": "Exact prepared source extracted read-only from Git; all original55 adversaries executed on restored executor. Final same-source hosted controls and actual package/reviewer remain required."
+}

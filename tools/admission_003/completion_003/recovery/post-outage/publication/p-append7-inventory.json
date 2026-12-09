@@ -1,0 +1,132 @@
+{
+  "schema": "cybersand.completion003.publication-append7-inventory.v1",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "tree": "f22108570a1da921814793ddae503590a213b89d",
+  "scope": "Already sealed immutable evidence; earlier append6 entries may be exact duplicates and must not be rewritten. Subsequent campaign/LIFE010/registry readbacks are not implied.",
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-fresh-linux-native-readback.json",
+      "blob_sha": "5922d3f4d3d11dc5f3c11feaf05d8cedad8f35b6",
+      "bytes": 7011,
+      "sha256": "578df3a7a8f01f21476a5e13060309c59e4e270d5c266f14116f87772af27014"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-original-liquid-wave-archive-readback.json",
+      "blob_sha": "49f39f09eac107ca801f7bf8d2e532a4ed1e8d27",
+      "bytes": 11811,
+      "sha256": "5b6837a7b4334e109bc37035a374f2b7210ad94c2d20483ded6d0bd0163c89c5"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-column-proof-independent-readback.json",
+      "blob_sha": "ab98eb9ddc2a16dd9b3ab9a34a8df6aebb62aad8",
+      "bytes": 11100,
+      "sha256": "d6216da01d8f9dac6cd11a84ba676b4c0e8ba298889e7ec9daa1111f3d62789b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-wave-default-off-pair-independent-readback.json",
+      "blob_sha": "7712010ccb8fd702427ed397a6b03dac87c29586",
+      "bytes": 3524,
+      "sha256": "70122dadf21332bfc1fc361afd1f72965560dc4ffbc6f3601143a9cc6e6913b8"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-evaluator-library-delivery.json",
+      "blob_sha": "1cb3934507bd7b3676fd80e13037996dc0928cfb",
+      "bytes": 4259,
+      "sha256": "5342bab9ddc387d13937ebd0d6e9471088696458ba1057c8a9da4cfe13013504"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-fresh-terminal-provider.json",
+      "blob_sha": "1c94ba29628d137ff4cd1aa307b2f4f965af3491",
+      "bytes": 64559,
+      "sha256": "126f11f04fb973f8b0423514d481afe97803e1e664608786cfaa4ac611f58e0e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-original-147911297947.log",
+      "blob_sha": "1821f4fd15ab36d63af1be14c3ba7520ef847bee",
+      "bytes": 447924,
+      "sha256": "3536388a7ff715b5af9c78169391f45c26a5dafc8d1f66b00cdd6716b48aa122"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-original-147911297612.log",
+      "blob_sha": "a82a45da29b974ec99259fec52f491b885e37b62",
+      "bytes": 354947,
+      "sha256": "c80c598bdfa4f4f980ccad3c02dca115a82ef4085bc0967e64779d275a92969c"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-original-147911297601.log",
+      "blob_sha": "2285c983347a59c43c08bc22250ad14ed6b997b0",
+      "bytes": 357457,
+      "sha256": "e475d6e171239b1cb9b97a330e70ed4083b95752014f3f9649263b0aed2a668b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-original-147911977829.log",
+      "blob_sha": "7f26efde206860e4f3170ce27513a93ac96106de",
+      "bytes": 162540,
+      "sha256": "c65155f13bb47c845db443fad411202f15c5209811d24b4c8ef2f6d2b4126a2d"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-original-147911977831.log",
+      "blob_sha": "2db66acafa359fd296aa8abe8fe638e994a8850a",
+      "bytes": 164678,
+      "sha256": "259c72fae031d5c4931c790fc5cf137e45df33f0250c3e7c90d9625bb5b96909"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-original-liquid-wave-provider-readback.json",
+      "blob_sha": "80563e5d18663c7c1e0ee886ef32c3e4808fe951",
+      "bytes": 39207,
+      "sha256": "7e38260c5afc0f5ef3a1a6dad43c469bbf38335300ca288bacbe4e8df00856b2"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-wave-default-off-pair.log",
+      "blob_sha": "0c40ee4f3f4fa5650431a87485a905b66fbdd033",
+      "bytes": 209678,
+      "sha256": "de97f483940bd9fc3931096b5a42d32afee3b19b61d919d91b0a63f68a8301eb"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-execution-plan-provider.log",
+      "blob_sha": "0b0299bda988dcf85f6ba51298296adb44ea71a4",
+      "bytes": 27037,
+      "sha256": "e2ead981b75ab4de9130c290112e0b2e334b262e2dcea48b1790ba7b846902c0"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-original-liquid-wave-inventory.json",
+      "blob_sha": "53a25e9f4e982b84c2e8bd5fcd0604a427fec83e",
+      "bytes": 2446,
+      "sha256": "64fc8afd0041ef6a52ef5e3342df6968599d4d7fdcf65941c43153dea6c7c867"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-selected-evaluator-independent-readback.json",
+      "blob_sha": "789df9760cc9a2043092da94dba9fa6f3e010e5e",
+      "bytes": 6292,
+      "sha256": "ef25aca8a3d48e6dd53578ff9a6bd6fde20fc6952ba863e7d24c43f4e6f6f9f1"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-portable-six-routes-independent-readback.json",
+      "blob_sha": "f4d4bc6f3238a89320ea8aea6ad7efcd7093978a",
+      "bytes": 10432,
+      "sha256": "c557ee8dc77af4d210a8514ef75da98b6978718e79eb6859e9a617de717e7c55"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-selected-terminal-provider.json",
+      "blob_sha": "3c8665e6da490bc36374f5d362aeb0f46c148c81",
+      "bytes": 55682,
+      "sha256": "9333ca227a6e87f8cfc5af7b595637a2ebf9f88f0a05641a5618e266b1f50ff4"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-original-spill-independent-readback.json",
+      "blob_sha": "1a25106b61f512d2f1d138ecbd3e4c513ba3cb9f",
+      "bytes": 9516,
+      "sha256": "9e88ea016b65db4d8460a0962b0a84dcfa4b27e9090daed4741c16cf9a9e9947"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/emission-original-mature-independent-review.json",
+      "blob_sha": "659e34563841d94cee7390041752732eecba15b1",
+      "bytes": 3127,
+      "sha256": "34c4d5b4c7707db8a5f9ce8fc967712a4c62c88ce1c24e1c729b6c581cec1fe4"
+    }
+  ],
+  "count": 20,
+  "total_bytes": 1953227,
+  "physical_acceptance": false,
+  "merge_authorized_by_this_record": false
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "cybersand.completion003.emission-step-camera-independent-review.v1",
+  "reviewer": "landscape_startup",
+  "observed_at": "2026-12-09 01:00:05 UTC",
+  "fixture": {
+    "blob": "1995f7813c541c58761dc49797e6ebc9e3214eed",
+    "bytes": 19374,
+    "sha256": "8c5222ff8e1bec4123f3e5a1955e0892a7865ff263b629af23c0498db23e46a3",
+    "prior_blob": "f5f98e3f088dc430dbb06458652c507aee97ab12",
+    "projection_to_prior_byte_exact": true
+  },
+  "reader": {
+    "blob": "1d429457a79f96483cab2eee3cb08a4f02db0172",
+    "bytes": 43278,
+    "sha256": "ca1fd19888d3458f0d9b415fe51da0d154f50478a8e23a7f06118455dbdbfaff",
+    "prior_blob": "c97e2dbca1221b07170ad4cc811d275308e2b711",
+    "all_prior_function_asts_unchanged_except": "read_step",
+    "read_step_change": "Calls the new mandatory camera reader and retains its receipt; all original assertions unchanged.",
+    "added_function": "read_step_camera"
+  },
+  "tests": {
+    "blob": "b18dc03ac83700170bcadbbc39fa50fc22bbf484",
+    "bytes": 30031,
+    "sha256": "a9b6c9e00b8289a803d3be89e81d4914fc066b8028075b93252fef0ed217d217",
+    "independent_actual_count": 53,
+    "independent_returncode": 0,
+    "independent_seconds": 0.888,
+    "initial_setup_failure": "Direct script invocation lacked run_candidate_controls on PYTHONPATH; no test executed. Corrected only invocation to the existing original support paths supplied by author."
+  },
+  "source_findings": [
+    "Only ordinary Main cycle_view_size invokes the four frozen presets; palette requested policy remains enabled and original cache cost/capacity guard chooses direct rendering.",
+    "First actual install must expose exactly the original plain grid TextureRect consumer. Unknown, wrapped or deferred callbacks refuse; no production callback authority changes.",
+    "All four preconditions bind actual current/previous texture identities, both image hashes and generation/tick/revisions/extent. Camera cycles cannot occur while the native claim is held.",
+    "Reset camera precondition is entered only after the inherited ordinary reset owner returned and before stale packet delivery.",
+    "At most four exact next presets are permitted; the final real cache reason must be direct_path_cheaper_or_capacity with the actual grid consumer detached.",
+    "Nine original target lifetime rows, actual retained packet hashes, both real cancellation gates, original clocks and every previous HDR/source/ownership predicate remain required."
+  ],
+  "disposition": "Source review and 53 synthetic reader controls PASS; actual graphical listener mechanism, native lifetime and returned HDR/reuse remain hosted-required.",
+  "application_execution_performed": false,
+  "performance_qualification": false,
+  "physical_acceptance": false
+}

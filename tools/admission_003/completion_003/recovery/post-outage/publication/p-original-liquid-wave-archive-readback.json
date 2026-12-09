@@ -1,0 +1,295 @@
+{
+  "schema": "cybersand.p.original.liquid.wave.archive.readback.v1",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "tree": "f22108570a1da921814793ddae503590a213b89d",
+  "original_controls_sha256": "7a8b2ad34367bb4b6d6dbbf562c3b87bd5aa023fc203a8332235868e7daba9a3",
+  "original_runner_sha256": "2058e5c4ef3a5497f3fd1deab184dca5c2c618e2e0887a005448f1f82808e78b",
+  "rows": [
+    {
+      "artifact_id": 16231384196,
+      "outer_bytes": 132332,
+      "outer_sha256": "64431177990826117718d59f8ee43b38e83156620036727c3a56362009d99887",
+      "all_member_crc_pass": true,
+      "platform": "windows",
+      "group": "wave",
+      "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "tree": "f22108570a1da921814793ddae503590a213b89d",
+      "captured_input_count": 2002,
+      "captured_source_drift": false,
+      "all_original_registrations_exact": true,
+      "all_fixture_git_hashes_exact": true,
+      "all_logs_independently_rehashed": true,
+      "all_original_processes_natural": true,
+      "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+      "cases": [
+        {
+          "name": "import",
+          "repetition": 1,
+          "seconds": 12.406,
+          "original_watchdog_seconds": 1200.0,
+          "natural_completion": true,
+          "returncode": 0,
+          "log_sha256": "b68518aac9c84a23a304b5b4cc458549f587f1cea08ea2ebb5617357dc31ca02"
+        },
+        {
+          "name": "test_workbench_wave",
+          "repetition": 1,
+          "seconds": 18.178,
+          "original_watchdog_seconds": 3940.0,
+          "natural_completion": true,
+          "returncode": 0,
+          "log_sha256": "3019052d128aee269a12fd4dedf60ed189360b2071ea7ae12c25f75b735960dd",
+          "immutable_fixture_sha256": "e393bfb652b2b28049b4e7af004fefd25f5aa2992de8b7c4b0ff35624e7ca812",
+          "assertions": 1274,
+          "failures": 0,
+          "native_ticks": 35
+        },
+        {
+          "name": "test_workbench_step_material_completion",
+          "repetition": 1,
+          "seconds": 6.6,
+          "original_watchdog_seconds": 1200.0,
+          "natural_completion": true,
+          "returncode": 0,
+          "log_sha256": "685e6bddfa0131e80a3054e7c4143eab7f0806358864a383c13afe2394208b9b",
+          "immutable_fixture_sha256": "3bf92bdc00692c30e3bf7dec29ecb90b6adb942e8be50c4c981b8ced471175f5",
+          "checks": 33,
+          "failures": 0,
+          "observations": 6
+        }
+      ],
+      "raw_receipt_sha256": "7b2e3a7f2bdc08dd00324758f6d8cb22c19fe8632e544bc5cae40165cd08db55"
+    },
+    {
+      "artifact_id": 16233609605,
+      "outer_bytes": 124121,
+      "outer_sha256": "b0bbb50f5e32ce8a6790e4d9eb8e15bc40ce6d45125a0b93a854ea786b78d009",
+      "all_member_crc_pass": true,
+      "platform": "windows",
+      "group": "liquid",
+      "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "tree": "f22108570a1da921814793ddae503590a213b89d",
+      "captured_input_count": 2002,
+      "captured_source_drift": false,
+      "all_original_registrations_exact": true,
+      "all_fixture_git_hashes_exact": true,
+      "all_logs_independently_rehashed": true,
+      "all_original_processes_natural": true,
+      "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+      "cases": [
+        {
+          "name": "import",
+          "repetition": 1,
+          "seconds": 14.593,
+          "original_watchdog_seconds": 1200.0,
+          "natural_completion": true,
+          "returncode": 0,
+          "log_sha256": "b68518aac9c84a23a304b5b4cc458549f587f1cea08ea2ebb5617357dc31ca02"
+        },
+        {
+          "name": "test_liquid_default_resource_lifetime",
+          "repetition": 1,
+          "seconds": 2.826,
+          "original_watchdog_seconds": 3940.0,
+          "natural_completion": true,
+          "returncode": 0,
+          "log_sha256": "fe224891500cc995a6de283d5696493e4ff612b963b62d0cf492ed5d6ec3cad8",
+          "immutable_fixture_sha256": "2869e8c51acc5a81154eda2ce3003e7907cca9af9a1a3308267ded7d4f9bbedf",
+          "assertions": 11,
+          "failures": 0
+        },
+        {
+          "name": "test_liquid_desktop_default_host",
+          "repetition": 1,
+          "seconds": 13.412,
+          "original_watchdog_seconds": 3940.0,
+          "natural_completion": true,
+          "returncode": 0,
+          "log_sha256": "d15fb501f58f8f03737c928c1b42afb6f9565cabb49c49e241d6789832f58a5a",
+          "immutable_fixture_sha256": "1ed8926bb0d529fdc962801252fe8a2aacd53020799bdb0b17e8e9a7fa1b7507",
+          "original_reader": {
+            "assertions": 86,
+            "failures": 0,
+            "natural_zero_exit": true
+          }
+        }
+      ],
+      "raw_receipt_sha256": "eda7b36544f72f9adce661b081ef30553b2a9a149e8a453a6127b3d5ecd71aa2"
+    },
+    {
+      "artifact_id": 16235705344,
+      "outer_bytes": 124771,
+      "outer_sha256": "451414651ee1de26a2dba3a78e60411a12b56a3848f78221895317fc7a279824",
+      "all_member_crc_pass": true,
+      "platform": "windows",
+      "group": "liquid-repeat",
+      "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "tree": "f22108570a1da921814793ddae503590a213b89d",
+      "captured_input_count": 2002,
+      "captured_source_drift": false,
+      "all_original_registrations_exact": true,
+      "all_fixture_git_hashes_exact": true,
+      "all_logs_independently_rehashed": true,
+      "all_original_processes_natural": true,
+      "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+      "cases": [
+        {
+          "name": "import",
+          "repetition": 1,
+          "seconds": 15.306,
+          "original_watchdog_seconds": 1200.0,
+          "natural_completion": true,
+          "returncode": 0,
+          "log_sha256": "b68518aac9c84a23a304b5b4cc458549f587f1cea08ea2ebb5617357dc31ca02"
+        },
+        {
+          "name": "test_liquid_desktop_default_host",
+          "repetition": 1,
+          "seconds": 13.127,
+          "original_watchdog_seconds": 3940.0,
+          "natural_completion": true,
+          "returncode": 0,
+          "log_sha256": "ecba737c31e51fa10f80e1f489e71e3ac2e385ff9b14df42172dcd49e6e5a9aa",
+          "immutable_fixture_sha256": "1ed8926bb0d529fdc962801252fe8a2aacd53020799bdb0b17e8e9a7fa1b7507",
+          "original_reader": {
+            "assertions": 86,
+            "failures": 0,
+            "natural_zero_exit": true
+          }
+        },
+        {
+          "name": "test_liquid_desktop_default_host",
+          "repetition": 2,
+          "seconds": 13.118,
+          "original_watchdog_seconds": 3940.0,
+          "natural_completion": true,
+          "returncode": 0,
+          "log_sha256": "f3f910770036e4107f1d64bd75f57f4963e415a7846b21209dcb8a844427b457",
+          "immutable_fixture_sha256": "1ed8926bb0d529fdc962801252fe8a2aacd53020799bdb0b17e8e9a7fa1b7507",
+          "original_reader": {
+            "assertions": 86,
+            "failures": 0,
+            "natural_zero_exit": true
+          }
+        }
+      ],
+      "raw_receipt_sha256": "d62cba6e3ce9229d1854f95335482ced601627202749819aee1e790e7ae3b4f5"
+    },
+    {
+      "artifact_id": 16231909551,
+      "outer_bytes": 108407,
+      "outer_sha256": "4febafa4b27c2e61583be53628ef32ed332c37aaa40d9ee32349d801a1d0ec74",
+      "all_member_crc_pass": true,
+      "platform": "linux",
+      "group": "liquid",
+      "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "tree": "f22108570a1da921814793ddae503590a213b89d",
+      "captured_input_count": 2002,
+      "captured_source_drift": false,
+      "all_original_registrations_exact": true,
+      "all_fixture_git_hashes_exact": true,
+      "all_logs_independently_rehashed": true,
+      "all_original_processes_natural": true,
+      "native_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+      "cases": [
+        {
+          "name": "import",
+          "repetition": 1,
+          "seconds": 11.257,
+          "original_watchdog_seconds": 1200.0,
+          "natural_completion": true,
+          "returncode": 0,
+          "log_sha256": "9810cba2bfb922adf5a2744759e954ee4416785fe57fd0578fbd1220c6839596"
+        },
+        {
+          "name": "test_liquid_default_resource_lifetime",
+          "repetition": 1,
+          "seconds": 1.571,
+          "original_watchdog_seconds": 3940.0,
+          "natural_completion": true,
+          "returncode": 0,
+          "log_sha256": "b82452f8bcb92e090fcb7a3761a28f944393f61596e8d1c350b6b9f2e4aa0bdc",
+          "immutable_fixture_sha256": "2869e8c51acc5a81154eda2ce3003e7907cca9af9a1a3308267ded7d4f9bbedf",
+          "assertions": 11,
+          "failures": 0
+        },
+        {
+          "name": "test_liquid_desktop_default_host",
+          "repetition": 1,
+          "seconds": 10.713,
+          "original_watchdog_seconds": 3940.0,
+          "natural_completion": true,
+          "returncode": 0,
+          "log_sha256": "7f46714b4d0e24b2b4e728108812f68194f9f7cc0dfdece4fc703683e68a83a2",
+          "immutable_fixture_sha256": "1ed8926bb0d529fdc962801252fe8a2aacd53020799bdb0b17e8e9a7fa1b7507",
+          "original_reader": {
+            "assertions": 86,
+            "failures": 0,
+            "natural_zero_exit": true
+          }
+        }
+      ],
+      "raw_receipt_sha256": "99e7758b6efa922096b0bb89f37bef07b468085e731a1ab12a92319d552defa9"
+    },
+    {
+      "artifact_id": 16233561857,
+      "outer_bytes": 109014,
+      "outer_sha256": "101fec1daac2a66dd5ee1ac41e64a53183d53b2c326f82916715542eac4b9c97",
+      "all_member_crc_pass": true,
+      "platform": "linux",
+      "group": "liquid-repeat",
+      "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "tree": "f22108570a1da921814793ddae503590a213b89d",
+      "captured_input_count": 2002,
+      "captured_source_drift": false,
+      "all_original_registrations_exact": true,
+      "all_fixture_git_hashes_exact": true,
+      "all_logs_independently_rehashed": true,
+      "all_original_processes_natural": true,
+      "native_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+      "cases": [
+        {
+          "name": "import",
+          "repetition": 1,
+          "seconds": 10.419,
+          "original_watchdog_seconds": 1200.0,
+          "natural_completion": true,
+          "returncode": 0,
+          "log_sha256": "9810cba2bfb922adf5a2744759e954ee4416785fe57fd0578fbd1220c6839596"
+        },
+        {
+          "name": "test_liquid_desktop_default_host",
+          "repetition": 1,
+          "seconds": 10.716,
+          "original_watchdog_seconds": 3940.0,
+          "natural_completion": true,
+          "returncode": 0,
+          "log_sha256": "3ae0324599c26d4eb6af1d0d6ef885951a290e2b1aefcb8c731a02a27eaa965d",
+          "immutable_fixture_sha256": "1ed8926bb0d529fdc962801252fe8a2aacd53020799bdb0b17e8e9a7fa1b7507",
+          "original_reader": {
+            "assertions": 86,
+            "failures": 0,
+            "natural_zero_exit": true
+          }
+        },
+        {
+          "name": "test_liquid_desktop_default_host",
+          "repetition": 2,
+          "seconds": 10.814,
+          "original_watchdog_seconds": 3940.0,
+          "natural_completion": true,
+          "returncode": 0,
+          "log_sha256": "17fbcc8ae422d63d28c544fc5e248f51facf447644c5b4202a7df6a370b55c42",
+          "immutable_fixture_sha256": "1ed8926bb0d529fdc962801252fe8a2aacd53020799bdb0b17e8e9a7fa1b7507",
+          "original_reader": {
+            "assertions": 86,
+            "failures": 0,
+            "natural_zero_exit": true
+          }
+        }
+      ],
+      "raw_receipt_sha256": "2e6648e936f076a617e8fcad9457fe771267e400cb166e7e68ee3aaaa2b7f893"
+    }
+  ],
+  "scope": "Original scoped populations and process clocks; original full campaign and LIFE010 registrations remain independent. No physical acceptance."
+}

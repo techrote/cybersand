@@ -1,0 +1,244 @@
+{
+  "attempt": 1,
+  "historical_failures_waived": false,
+  "original_reader_sha256": "57292dc5322cf31a4e95630fd4b10b1c8fbed1e0f47730f67e4430226f77fddf",
+  "physical_acceptance": false,
+  "reader_scope": "Exact AST-extracted pure verdict function; no original predicate modified; actual compiler/log and all244 immutable Git inputs separately checked",
+  "rows": [
+    {
+      "artifact": {
+        "all_member_crc_pass": true,
+        "members": [
+          {
+            "bytes": 249,
+            "path": "compiler.txt"
+          },
+          {
+            "bytes": 8467,
+            "path": "native.log"
+          },
+          {
+            "bytes": 60919,
+            "path": "original-native-spill.json"
+          }
+        ],
+        "outer_bytes": 17003,
+        "outer_sha256": "165159a1739e440708281b473238209f5db1b19ba8ea22e2357ddaa02ec4b9d4",
+        "provider_artifact": {
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16236240135/zip",
+          "created_at": "2026-12-09T00:48:46Z",
+          "digest": "sha256:165159a1739e440708281b473238209f5db1b19ba8ea22e2357ddaa02ec4b9d4",
+          "expired": false,
+          "expires_at": "2027-03-09T00:35:47Z",
+          "id": 16236240135,
+          "name": "original-native-spill-candidate-normal-48197430635-1",
+          "node_id": "MDg6QXJ0aWZhY3QxNjIzNjI0MDEzNQ==",
+          "size_in_bytes": 17003,
+          "updated_at": "2026-12-09T00:48:46Z",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16236240135",
+          "workflow_run": {
+            "head_branch": "codex/admission-003-exact-source-relay",
+            "head_repository_id": 1350077435,
+            "head_sha": "cf9ec75685434f795aa4a75c934abb7d96cd029c",
+            "id": 48197430635,
+            "repository_id": 1350077435
+          }
+        }
+      },
+      "artifact_id": 16236240135,
+      "command": [
+        "timeout",
+        "7200",
+        "make",
+        "CXX=g++-13",
+        "wave-spill-test"
+      ],
+      "log_sha256": "c480040cb4a7853972a02127690b3da11c06be871bcc46d434ffbb59c77a6e4f",
+      "mode": "normal",
+      "original_receipt_sha256": "de40ef00cb3daad968a4f40b93cc46c4b9dfd110814f097d042d3c72d0abc1a1",
+      "original_verdict": {
+        "historical_failure_waived": false,
+        "literal_terminal_rows": [
+          {
+            "failures": 2,
+            "registered": 47,
+            "tests": 47
+          }
+        ],
+        "original_failed_assertions": [
+          "FAIL disabled spill reproduces the base law: spill-disabled Wave diverged from the pinned base law (scene 0, substeps 1, workers 1)",
+          "FAIL stream draw zero is the earlier spill World: stream_draw = 0 diverged from the pinned spill World (ballistic 0, share 0)"
+        ],
+        "partial_population_accepted": false,
+        "returncode": 2,
+        "status": "failed",
+        "timed_out": false
+      },
+      "seconds": 121.07686029000001,
+      "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "source_before_after_identical": true,
+      "source_inputs_independently_joined": 244,
+      "timeout_seconds": 7200,
+      "tree": "f22108570a1da921814793ddae503590a213b89d"
+    },
+    {
+      "artifact": {
+        "all_member_crc_pass": true,
+        "members": [
+          {
+            "bytes": 249,
+            "path": "compiler.txt"
+          },
+          {
+            "bytes": 8526,
+            "path": "native.log"
+          },
+          {
+            "bytes": 60938,
+            "path": "original-native-spill.json"
+          }
+        ],
+        "outer_bytes": 17045,
+        "outer_sha256": "0022c17baf392efd7436fbaf1befa99c15bc4718a178ae3d8ff41c2b42ba199e",
+        "provider_artifact": {
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16235762340/zip",
+          "created_at": "2026-12-09T00:52:09Z",
+          "digest": "sha256:0022c17baf392efd7436fbaf1befa99c15bc4718a178ae3d8ff41c2b42ba199e",
+          "expired": false,
+          "expires_at": "2027-03-09T00:35:47Z",
+          "id": 16235762340,
+          "name": "original-native-spill-candidate-tsan-48197430635-1",
+          "node_id": "MDg6QXJ0aWZhY3QxNjIzNTc2MjM0MA==",
+          "size_in_bytes": 17045,
+          "updated_at": "2026-12-09T00:52:09Z",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16235762340",
+          "workflow_run": {
+            "head_branch": "codex/admission-003-exact-source-relay",
+            "head_repository_id": 1350077435,
+            "head_sha": "cf9ec75685434f795aa4a75c934abb7d96cd029c",
+            "id": 48197430635,
+            "repository_id": 1350077435
+          }
+        }
+      },
+      "artifact_id": 16235762340,
+      "command": [
+        "timeout",
+        "7200",
+        "make",
+        "CXX=g++-13",
+        "wave-spill-thread-sanitize"
+      ],
+      "log_sha256": "05b994deae7da6c05289afbce36c5b6e60a73e86ff89ec9c7f12c772dd71cc64",
+      "mode": "tsan",
+      "original_receipt_sha256": "2abf2ba39bedcf852ae23530b6b7411911de9f91c1f71871873f7035ce7e443b",
+      "original_verdict": {
+        "historical_failure_waived": false,
+        "literal_terminal_rows": [
+          {
+            "failures": 2,
+            "registered": 47,
+            "tests": 47
+          }
+        ],
+        "original_failed_assertions": [
+          "FAIL disabled spill reproduces the base law: spill-disabled Wave diverged from the pinned base law (scene 0, substeps 1, workers 1)",
+          "FAIL stream draw zero is the earlier spill World: stream_draw = 0 diverged from the pinned spill World (ballistic 0, share 0)"
+        ],
+        "partial_population_accepted": false,
+        "returncode": 2,
+        "status": "failed",
+        "timed_out": false
+      },
+      "seconds": 662.3480695139997,
+      "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "source_before_after_identical": true,
+      "source_inputs_independently_joined": 244,
+      "timeout_seconds": 7200,
+      "tree": "f22108570a1da921814793ddae503590a213b89d"
+    },
+    {
+      "artifact": {
+        "all_member_crc_pass": true,
+        "members": [
+          {
+            "bytes": 249,
+            "path": "compiler.txt"
+          },
+          {
+            "bytes": 11396,
+            "path": "native.log"
+          },
+          {
+            "bytes": 60927,
+            "path": "original-native-spill.json"
+          }
+        ],
+        "outer_bytes": 17297,
+        "outer_sha256": "903508c36a71596843b2cab8757897c328b425f659dd939b8c9128bb98dd1861",
+        "provider_artifact": {
+          "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16235663425/zip",
+          "created_at": "2026-12-09T00:56:23Z",
+          "digest": "sha256:903508c36a71596843b2cab8757897c328b425f659dd939b8c9128bb98dd1861",
+          "expired": false,
+          "expires_at": "2027-03-09T00:35:47Z",
+          "id": 16235663425,
+          "name": "original-native-spill-candidate-asan-ubsan-48197430635-1",
+          "node_id": "MDg6QXJ0aWZhY3QxNjIzNTY2MzQyNQ==",
+          "size_in_bytes": 17297,
+          "updated_at": "2026-12-09T00:56:23Z",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16235663425",
+          "workflow_run": {
+            "head_branch": "codex/admission-003-exact-source-relay",
+            "head_repository_id": 1350077435,
+            "head_sha": "cf9ec75685434f795aa4a75c934abb7d96cd029c",
+            "id": 48197430635,
+            "repository_id": 1350077435
+          }
+        }
+      },
+      "artifact_id": 16235663425,
+      "command": [
+        "timeout",
+        "7200",
+        "make",
+        "CXX=g++-13",
+        "wave-spill-sanitize"
+      ],
+      "log_sha256": "a60fdfddb2f4cf824a46768d1d374a8ed63dfbc3648f31c1f8371786e148e940",
+      "mode": "asan-ubsan",
+      "original_receipt_sha256": "bb74e2aba54f3ad634478e785b6527f3f7dbafc98478d2946652a5571a2d3f1f",
+      "original_verdict": {
+        "historical_failure_waived": false,
+        "literal_terminal_rows": [
+          {
+            "failures": 2,
+            "registered": 47,
+            "tests": 47
+          }
+        ],
+        "original_failed_assertions": [
+          "FAIL disabled spill reproduces the base law: spill-disabled Wave diverged from the pinned base law (scene 0, substeps 1, workers 1)",
+          "FAIL stream draw zero is the earlier spill World: stream_draw = 0 diverged from the pinned spill World (ballistic 0, share 0)"
+        ],
+        "partial_population_accepted": false,
+        "returncode": 2,
+        "status": "failed",
+        "timed_out": false
+      },
+      "seconds": 513.409551286,
+      "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "source_before_after_identical": true,
+      "source_inputs_independently_joined": 244,
+      "timeout_seconds": 7200,
+      "tree": "f22108570a1da921814793ddae503590a213b89d"
+    }
+  ],
+  "run_id": 48197430635,
+  "schema": "cybersand.completion003.original-spill-independent-readback.v1",
+  "setup_failure_retained": "Initial independent readback incorrectly expected requested_candidate to be a scalar SHA; corrected only local readback to validate its actual complete request dictionary before any qualification result was emitted.",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "tree": "f22108570a1da921814793ddae503590a213b89d",
+  "verdict": "FAIL",
+  "workflow_head": "cf9ec75685434f795aa4a75c934abb7d96cd029c"
+}

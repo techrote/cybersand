@@ -1,0 +1,58 @@
+{
+  "schema": "cybersand.completion003.emission-original-mature-independent-review.v1",
+  "reviewer": "publication_qualification",
+  "verdict": "PASS-for-unarmed-publication",
+  "application_source": "8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3",
+  "application_tree": "3be25c48774a630eaf2d1db238888ec9dad8639d",
+  "files": [
+    {
+      "name": "helper",
+      "blob_sha": "234e3750e827271ce0adf1f4981cd8bb81ecbb7b",
+      "bytes": 57895,
+      "sha256": "a4571a49ae13e475630b42813417ff7cc3ca108f5e3879370b23250626dbdf0f"
+    },
+    {
+      "name": "tests",
+      "blob_sha": "6bae416dda000d3e28d8eab0115863559cf31840",
+      "bytes": 31470,
+      "sha256": "594a0254327b2bacdf8a7027d819462a7bb98eca2d9d0fe6b3cbdcab512a7bb7"
+    },
+    {
+      "name": "workflow",
+      "blob_sha": "33f1baea14b712540671808af91277a8f2f7d744",
+      "bytes": 12391,
+      "sha256": "e40d20f9ef14b36025696e1ba96db0435214f286df954e06ef0f959498764bd1"
+    },
+    {
+      "name": "intent",
+      "blob_sha": "861139ac1d5eadc2773fb79fe629edd2d21cb45e",
+      "bytes": 371,
+      "sha256": "5ac6a1125608392a4feb4ef0c36e8dc0426e2b32f4d75bf16ca5ba0669aaa742"
+    }
+  ],
+  "independently_fetched_actual_original_inputs": {
+    "runner": "7a8b2ad34367bb4b6d6dbbf562c3b87bd5aa023fc203a8332235868e7daba9a3",
+    "correctness_workflow": "896bbe6f1eec3415d12b4002aecbea9faccbb85dacca39151aa8e2894b871e4e"
+  },
+  "review_findings": [
+    "Exact fixed source and tree, own observer identities, immutable original workflow and runner hashes retained.",
+    "All six successful actual correctness jobs and eight complete original raw correctness child/readers are mandatory before performance acquisition.",
+    "Actual same-head Windows producer and separately genuine Linux generic runtime required; no source marker or runtime manifest fabricated.",
+    "Only explicit opt-in reuse request and equal bounded trace enter original fresh_environment; default production and regional controls stay OFF.",
+    "Original two1200 children per arm, original metadata300/cleanup240/readback300 clocks and complete workload remain; late-natural results refuse success.",
+    "Four Windows ON/OFF/OFF/ON and two Linux default/ON continue independent failed arms only while source/runtime safety holds; all failures retained.",
+    "Actual reuse and native-OpenGL conservative refusal are checked; unobserved history equality and owner physical acceptance are never inferred.",
+    "Actions hard292/150-minute outer envelopes are not natural-case retirement evidence; Windows358<=360/Linux221<=240 declared steps.",
+    "Original780-second shared provider allowance plus two60-second identity checks consumes the15-minute acquisition bound; file/IO overrun must fail the unchanged outer gate.",
+    "Exact unarmed intent contains no producer/correctness pins or active platforms."
+  ],
+  "tests": {
+    "source_author_reports_48_local_tests_passed": true,
+    "reviewer_reexecuted": false,
+    "hosted_tests_mandatory": true,
+    "actionlint_execution_by_reviewer": false
+  },
+  "application_execution": false,
+  "performance_armed": false,
+  "physical_acceptance": false
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "cybersand.emission-step-camera.fixture-correction.v1",
+  "parent": "d35f53a72efa97c03f565bc216c93cd0538c43d0",
+  "parent_tree": "fdc63a34daa1765ad5bf378a4243ebaa93d2baef",
+  "branch": "codex/admission-003-completion-003-emission-combined",
+  "files": [
+    {
+      "path": "godot/tests/probe_emission_target_step.gd",
+      "blob_sha": "1995f7813c541c58761dc49797e6ebc9e3214eed",
+      "bytes": 19374,
+      "sha256": "8c5222ff8e1bec4123f3e5a1955e0892a7865ff263b629af23c0498db23e46a3"
+    },
+    {
+      "path": "tools/admission_003/completion_003/presentation/run_emission_target_controls.py",
+      "blob_sha": "1d429457a79f96483cab2eee3cb08a4f02db0172",
+      "bytes": 43278,
+      "sha256": "ca1fd19888d3458f0d9b415fe51da0d154f50478a8e23a7f06118455dbdbfaff"
+    },
+    {
+      "path": "tools/admission_003/completion_003/presentation/test_emission_target_controls.py",
+      "blob_sha": "b18dc03ac83700170bcadbbc39fa50fc22bbf484",
+      "bytes": 30031,
+      "sha256": "a9b6c9e00b8289a803d3be89e81d4914fc066b8028075b93252fef0ed217d217"
+    }
+  ],
+  "unchanged": [
+    "production Main",
+    "emission reuse helper",
+    "original palette cache",
+    "all shaders",
+    "original domain and vapour certificate callbacks",
+    "original62 Step base",
+    "original source/runtime custody and child clocks",
+    "workflow and original fixture populations",
+    "defaultOFF and regionalOFF"
+  ],
+  "mechanism": {
+    "status": "source-supported; actual observation still mandatory",
+    "first_install_requires": "actual active original grid TextureRect callback on an actual image slot; no unknown callback",
+    "control": "at most four original Main.cycle_view_size presets, only at idle/current/unheld owner frontier",
+    "preserved": "generation/tick/revision/simulation_revision/original512 extent/both copied image hashes",
+    "completion": "original direct_path_cheaper_or_capacity with original grid listener retired by production policy",
+    "native_claims": "unchanged nine actual HDR/lifetime rows; actual reset/stop held claims, stale/duplicate deliveries and terminal retirement"
+  },
+  "validation": {
+    "tests": 53,
+    "original_tests_preserved": 34,
+    "own_elapsed_seconds": 0.898,
+    "independent_elapsed_seconds": 0.888,
+    "own_receipt_blob": "f20f4ec2afbd3313fed513fd6b6aead70bf3ee0b",
+    "own_raw_log_blob": "580af87d0252d56f4f0e0d3beeded2b5e0cf41e0",
+    "independent_review_blob": "2d2826412d2ac0a7717df82086a009ed19da2276",
+    "actual_application_execution": false
+  },
+  "retained_failure": {
+    "run_id": 48191937233,
+    "job_id": 147932822757,
+    "source": "d35f53a72efa97c03f565bc216c93cd0538c43d0",
+    "log_blob": "da4bcda2f01e09081be991ec821a2bcf21686d5f",
+    "receipt_blob": "e1b3f9ac4cc2e13bfa4bd26deb16cb82210ee79d",
+    "artifact_id": 16234346986,
+    "artifact_sha256": "57035b3bd37eed415965b89354851118cf31ab74183af41d01f01fc26cc8d8d4",
+    "step_seconds": 163.007,
+    "step_checks": 20,
+    "step_failures": 4,
+    "step_rows": 0,
+    "actual_claims": 0,
+    "component_checks": 1521,
+    "component_rows": 84,
+    "main_checks": 100
+  },
+  "performance_armed": false,
+  "qualification": "Correctness-only isolated fixture correction; no admission or performance result."
+}

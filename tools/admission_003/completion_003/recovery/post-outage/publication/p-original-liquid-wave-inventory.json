@@ -1,0 +1,53 @@
+{
+  "schema": "cybersand.p.original.logs.inventory.v1",
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-original-147911297947.log",
+      "blob_sha": "1821f4fd15ab36d63af1be14c3ba7520ef847bee",
+      "bytes": 447924,
+      "sha256": "3536388a7ff715b5af9c78169391f45c26a5dafc8d1f66b00cdd6716b48aa122"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-original-147911297612.log",
+      "blob_sha": "a82a45da29b974ec99259fec52f491b885e37b62",
+      "bytes": 354947,
+      "sha256": "c80c598bdfa4f4f980ccad3c02dca115a82ef4085bc0967e64779d275a92969c"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-original-147911297601.log",
+      "blob_sha": "2285c983347a59c43c08bc22250ad14ed6b997b0",
+      "bytes": 357457,
+      "sha256": "e475d6e171239b1cb9b97a330e70ed4083b95752014f3f9649263b0aed2a668b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-original-147911977829.log",
+      "blob_sha": "7f26efde206860e4f3170ce27513a93ac96106de",
+      "bytes": 162540,
+      "sha256": "c65155f13bb47c845db443fad411202f15c5209811d24b4c8ef2f6d2b4126a2d"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-original-147911977831.log",
+      "blob_sha": "2db66acafa359fd296aa8abe8fe638e994a8850a",
+      "bytes": 164678,
+      "sha256": "259c72fae031d5c4931c790fc5cf137e45df33f0250c3e7c90d9625bb5b96909"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-original-liquid-wave-provider-readback.json",
+      "blob_sha": "80563e5d18663c7c1e0ee886ef32c3e4808fe951",
+      "bytes": 39207,
+      "sha256": "7e38260c5afc0f5ef3a1a6dad43c469bbf38335300ca288bacbe4e8df00856b2"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-wave-default-off-pair.log",
+      "blob_sha": "0c40ee4f3f4fa5650431a87485a905b66fbdd033",
+      "bytes": 209678,
+      "sha256": "de97f483940bd9fc3931096b5a42d32afee3b19b61d919d91b0a63f68a8301eb"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-execution-plan-provider.log",
+      "blob_sha": "0b0299bda988dcf85f6ba51298296adb44ea71a4",
+      "bytes": 27037,
+      "sha256": "e2ead981b75ab4de9130c290112e0b2e334b262e2dcea48b1790ba7b846902c0"
+    }
+  ]
+}

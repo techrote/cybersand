@@ -1,0 +1,69 @@
+{
+  "schema": "cybersand.completion003.final-owner-evidence-inventory.v1",
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/final-owner/CyberSand-P-Original-Owner-Batch.zip",
+      "blob_sha": "16d356cb3624b21ea1ef274c8518c6ca172893d9",
+      "bytes": 11436,
+      "sha256": "98f6e0e12c97dd516f2d88bf28267fc83d8a6132854039bed41d7faed11b1a58"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/final-owner/final-delivery-readback.json",
+      "blob_sha": "34a43012bb9838af94bd30f68d96777acdf02397",
+      "bytes": 6530,
+      "sha256": "4f0ebdd993586f8b2c0e39915037ac53fe76c44cc072535ea9695c682d1fe05a"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/final-owner/independent-local-readback.json",
+      "blob_sha": "5715a031d91b48c7deb1eeff539444bd81c2b4cf",
+      "bytes": 13610,
+      "sha256": "095946f64be2fd416e4380205e6b14d9b09a366fc38a8d19b45a47935f9555d2"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/final-owner/preparation.json",
+      "blob_sha": "8b756037b9763ef911a413daf9c9165564f0c086",
+      "bytes": 3284,
+      "sha256": "1fecb560eff1176d5b95a0c17a993b3fc4f10b2d1e91c680863b16e650fecb7c"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/final-owner/independent-owner-review.json",
+      "blob_sha": "b3920a8e6cb8299a8abc52566e7da8d53a3a937d",
+      "bytes": 4898,
+      "sha256": "eaa1311ac7b0f9b105c154d8a7cd4c3b4f4339329ec3bc6c1e5eab0ebdde80f6"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/final-owner/audit-job-147942699212.log",
+      "blob_sha": "9f7d810d43f680706c0bd9ed63356ecefbcd754f",
+      "bytes": 1407226,
+      "sha256": "b556c8e3c6f3aa89bc2f81d24297541ca7e45f0587105e9e371ce9e892142aeb"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/final-owner/prepare-job-147944990923.log",
+      "blob_sha": "09779f2753bfc41f9c3961651ef3411a9f196815",
+      "bytes": 1628154,
+      "sha256": "8cb2babe0ba790f84b6f07d1d1660e24b20e0e8b531f1ed818d8cc63e5dc9d64"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/final-owner/review-job-147946686756.log",
+      "blob_sha": "7bf69256b55aaf9724c5d66d6f8d99dfe3de24e7",
+      "bytes": 1626155,
+      "sha256": "9f7f77619c4f0db111c8e68d1aa9762d12ffe733365644687c9a558713e2be68"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/final-owner/terminal-run.json",
+      "blob_sha": "44b3aadd0e51d7b6adb0c0d75a7dfa6252f32c98",
+      "bytes": 12114,
+      "sha256": "766c7a96c21873ee2405994dbbbd2ca8ee39f64b8aef593dd0a8fc5597247158"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/final-owner/terminal-jobs.json",
+      "blob_sha": "bc0cea02775a476261ea73d71421c4621e5f59bc",
+      "bytes": 10828,
+      "sha256": "64a1e44d577d4bde466d89be1dae8f678ef836ff8ae6e775de4e9296b99b07c6"
+    }
+  ],
+  "total_bytes": 4724235,
+  "application_source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "observer_source": "9cbba9fead58f4016caaaea409eaa0036e8e714d",
+  "physical_acceptance": false
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "cybersand.completion003.emission-original-mature-independent-source-review.v1",
+  "reviewer": "landscape_startup",
+  "observed_at": "2026-12-09 01:18:00 UTC",
+  "helper": {
+    "blob": "234e3750e827271ce0adf1f4981cd8bb81ecbb7b",
+    "bytes": 57895,
+    "sha256": "a4571a49ae13e475630b42813417ff7cc3ca108f5e3879370b23250626dbdf0f"
+  },
+  "tests": {
+    "blob": "6bae416dda000d3e28d8eab0115863559cf31840",
+    "bytes": 31470,
+    "sha256": "594a0254327b2bacdf8a7027d819462a7bb98eca2d9d0fe6b3cbdcab512a7bb7",
+    "authored": 48,
+    "author_reported_actual_pass": 48,
+    "independently_executed_here": false
+  },
+  "application": {
+    "source": "8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3",
+    "tree": "3be25c48774a630eaf2d1db238888ec9dad8639d"
+  },
+  "original_runner_sha256": "7a8b2ad34367bb4b6d6dbbf562c3b87bd5aa023fc203a8332235868e7daba9a3",
+  "findings": [
+    "Actual independent application checkout, original runner bytes and original module ROOT are required. No scientific fixture, simulation code, palette/emission shader or deadline is modified by the adapter.",
+    "The sole temporary original-module substitution wraps fresh_environment, copying its complete result unchanged before adding only explicit cache1/0 (or absent default) and the same bounded trace1. It is restored even on exceptions.",
+    "All four Windows original Mature imports/cases use ON/OFF/OFF/ON. Linux default/ON must show conservative native-OpenGL refusal. Original material-domain default, regionOFF, graphical flag, full fixture and literal1200 remain mandatory.",
+    "Source/runtime drift is a hard stop. Ordinary independent application or readback failures retain subsequent safe arms. Passed natural imports/cases must individually fit literal1200; late return is never promoted.",
+    "Before measurement the exact eight successful correctness processes, literal clocks, all56 unique profiles and four existing raw readers are replayed; actual Main and held-Step cancellation cannot be omitted.",
+    "Actual bounded diagnostic rows bind source/process/owner, original10s/128-row limit, explicit emission request and regionalOFF. Natural Windows ON requires returned reuse hits; default/OFF and Linux ON require zero fills/reuses.",
+    "Retirement summaries precede helper retirement in original Main and are treated accordingly. They are not asserted to be post-retirement helper state.",
+    "Four complete actual results must share engine, adapter, driver, HDR, exact installed runtime/source and distinct seven-variable profiles. Mature/recovered censuses and response work are retained. Any raw timing ratio is explicitly not automatic causal credit, even with equal reported counters."
+  ],
+  "disposition": "Source/workload review PASS; no application or performance outcome inferred. Remains unarmed until genuine same-source correctness/native producer evidence is pinned.",
+  "physical_acceptance": false,
+  "application_execution_performed": false
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "cybersand.p.default.off.pair.independent.readback.v1",
+  "candidate": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "baseline": "018bd09503d7f079ddac52e225c2f7daf8d678bf",
+  "run_id": 48196970945,
+  "job_id": 147939192408,
+  "attempt": 1,
+  "artifact_id": 16234827446,
+  "outer_bytes": 1216850,
+  "outer_sha256": "7089a4592d4d4b926f1612a60a541a289773cc022cd12b065364aa499149cbeb",
+  "all161_member_crc_pass": true,
+  "original_reader_sha256": "f9097cdb7d1ff14e4f2a795580e4dffa25785437fc98d195fffc8d8aa75be04d",
+  "original_summary_replayed_byte_values_exact": true,
+  "all48_native_processes_pass": true,
+  "all48_stdout_and_process_receipts_join": true,
+  "all_original_row_predicates_pass": true,
+  "original_summary": {
+    "status": "failed",
+    "planned_processes": 48,
+    "completed_processes": 48,
+    "errors": [
+      "default-off paired state/work mismatch: policy_hash: (0, 256, 'dam', 1)",
+      "default-off paired state/work mismatch: policy_hash: (0, 256, 'dam', 4)",
+      "default-off paired state/work mismatch: policy_hash: (0, 1024, 'dam', 1)",
+      "default-off paired state/work mismatch: policy_hash: (0, 1024, 'dam', 4)",
+      "default-off paired state/work mismatch: policy_hash: (0, 2048, 'sparse', 1)",
+      "default-off paired state/work mismatch: policy_hash: (0, 2048, 'sparse', 4)",
+      "default-off paired state/work mismatch: policy_hash: (0, 2048, 'idle', 1)",
+      "default-off paired state/work mismatch: policy_hash: (0, 2048, 'idle', 4)",
+      "default-off paired state/work mismatch: policy_hash: (1, 256, 'dam', 1)",
+      "default-off paired state/work mismatch: policy_hash: (1, 256, 'dam', 4)",
+      "default-off paired state/work mismatch: policy_hash: (1, 1024, 'dam', 1)",
+      "default-off paired state/work mismatch: policy_hash: (1, 1024, 'dam', 4)",
+      "default-off paired state/work mismatch: policy_hash: (1, 2048, 'sparse', 1)",
+      "default-off paired state/work mismatch: policy_hash: (1, 2048, 'sparse', 4)",
+      "default-off paired state/work mismatch: policy_hash: (1, 2048, 'idle', 1)",
+      "default-off paired state/work mismatch: policy_hash: (1, 2048, 'idle', 4)",
+      "default-off paired state/work mismatch: policy_hash: (2, 256, 'dam', 1)",
+      "default-off paired state/work mismatch: policy_hash: (2, 256, 'dam', 4)",
+      "default-off paired state/work mismatch: policy_hash: (2, 1024, 'dam', 1)",
+      "default-off paired state/work mismatch: policy_hash: (2, 1024, 'dam', 4)",
+      "default-off paired state/work mismatch: policy_hash: (2, 2048, 'sparse', 1)",
+      "default-off paired state/work mismatch: policy_hash: (2, 2048, 'sparse', 4)",
+      "default-off paired state/work mismatch: policy_hash: (2, 2048, 'idle', 1)",
+      "default-off paired state/work mismatch: policy_hash: (2, 2048, 'idle', 4)"
+    ],
+    "paired_ratios": [],
+    "summary": [],
+    "interpretation": "Ratios above 1 mean slower candidate ticks. Performance is measured, not assigned a pass threshold; state and conservation equality are mandatory."
+  },
+  "supplemental_all_protected_field_differences": {
+    "policy_hash": 24,
+    "start.physical_hash": 24,
+    "warm.physical_hash": 24,
+    "final.physical_hash": 24
+  },
+  "baseline_policy_hashes": [
+    "4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a"
+  ],
+  "candidate_policy_hashes": [
+    "a278664c10302a61f6b564344ef36e085a8ccdc77e4907e40629d9af4e9cccb8"
+  ],
+  "adjudication": "FAIL; no hash, golden, baseline, reader or requirement substitution"
+}

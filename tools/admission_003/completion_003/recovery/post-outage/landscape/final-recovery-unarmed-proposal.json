@@ -1,0 +1,126 @@
+{
+  "schema": "cybersand.completion003.final-recovery-unarmed-proposal.v1",
+  "armed": false,
+  "prepared_source": {
+    "commit": "5c385779ec94a657b01869df2e942171d068d4ad",
+    "tree": "2c68b44404fa6ba10e6bfa9884be062ed661a04c",
+    "packer_sha256": "504a7eb14b222f026bdb0aa35aba798b30ff818541310f11cfa89bcd2401c550",
+    "tests_sha256": "fa693ffa1186f4c28f5392178a72b59dd7e28a1b4c41e9e49c5a61eff964c8cc",
+    "actual_local_tests": 55,
+    "hosted_tests_required": 55
+  },
+  "workflow": {
+    "path": ".github/workflows/admission-003-completion-003-recovery.yml",
+    "blob_sha": "c3f0626fa23a130bf77d1f25f0eaca95da33fdc4",
+    "bytes": 5544,
+    "sha256": "10b462149aeebab32927cff9e38e824fea3e67fdb0580021239b04de02b70b2b"
+  },
+  "workflow_branch": "codex/admission-003-completion-003-recovery-final",
+  "workflow_changes_from_d322": [
+    "display name",
+    "new isolated branch trigger"
+  ],
+  "workflow_actionlint": {
+    "version": "1.7.12",
+    "returncode": 0
+  },
+  "base": {
+    "commit": "42a4b55a0b338343828af2b3d6aa4424dd03cacb",
+    "tree": "caf3582411574edf0676711acf48a93612afc352"
+  },
+  "native_n": {
+    "commit": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+    "tree": "93d62fc4cb7436d8690ed5b91daaa82dd3882b71"
+  },
+  "resolved_heads": {
+    "selection": {
+      "commit": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc"
+    },
+    "fresh_dispatch": {
+      "commit": "6a569410a86e46730b327c9b19a5f890bf8f8adf",
+      "tree": "d2a55752244d6cbac4a69aea08090fe7458e9cec"
+    },
+    "published_candidate": {
+      "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "tree": "f22108570a1da921814793ddae503590a213b89d"
+    },
+    "publication_observer": {
+      "commit": "6c98c99c342cc306cff150f4be4c551c1aeddd2a",
+      "tree": "26d476ded1ea3784a00e74ac841c492aadef64d6"
+    },
+    "publication_activator": {
+      "commit": "7ef038d00a0319e35d7872c1ecc6c7e6db4a16f0",
+      "tree": "30721d05ade960df73bcab87a89f3f57aae19d80"
+    },
+    "owner_delivery": {
+      "commit": "9cbba9fead58f4016caaaea409eaa0036e8e714d",
+      "tree": "ec1d90c3b675dcf879c223f9b329027ee78556d9"
+    },
+    "emission_experiment": {
+      "commit": "8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3",
+      "tree": "3be25c48774a630eaf2d1db238888ec9dad8639d"
+    }
+  },
+  "provisional_emission_head": true,
+  "pending": [
+    "Final cumulative evidence commit/tree/count after actual owner kit and new original results are included",
+    "Parent confirmation of final isolated emission head"
+  ],
+  "observed_evidence_append6": {
+    "commit": "8b0a8b422b573368a446e9fda8402b5214aa1856",
+    "tree": "aad9b75b021b95003e01ee5a1a5d24ea8c2be1d3",
+    "files": 248,
+    "final_pin": false
+  },
+  "previous_successor_delta": {
+    "commit": "d3222bcfe0fdf40bf0c19d59ab043ec1aafdaa1e",
+    "tree": "c18b432c4ae9615d99b72ac1b3fbcaedee68e448",
+    "run_id": 48181488330,
+    "run_attempt": 1,
+    "artifact_id": 16227590783,
+    "bytes": 10024630,
+    "sha256": "48010e67766766f4f7440336a86a233aa1b9b7ad4bec319dacd398e9d6eaf221",
+    "inner_bytes": 9896496,
+    "inner_sha256": "417857f04d541661392915fc39f3967e900be605cacf333e0d9e88b43759eb3f",
+    "manifest_sha256": "57740a455a144a43c0bb8752d43daa978179c10e9c46fafd72b9ee3c17fb0fbe",
+    "included": false,
+    "reauthenticated": false
+  },
+  "owner_kit": {
+    "git_blob": "16d356cb3624b21ea1ef274c8518c6ca172893d9",
+    "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/final-owner/CyberSand-P-Original-Owner-Batch.zip",
+    "bytes": 11436,
+    "sha256": "98f6e0e12c97dd516f2d88bf28267fc83d8a6132854039bed41d7faed11b1a58",
+    "library_file_id": "libfile_8dd9295b3df8819185eae3b9e6c125e3",
+    "physical_acceptance": false
+  },
+  "historical_relay": {
+    "commit": "cf9ec75685434f795aa4a75c934abb7d96cd029c",
+    "tree": "74d692964c8af59ed196b7ceb0186ef0fcaf9646",
+    "export_manifest_blob": "13ca7fe84950bb8ec29f68a01ffe49da90511b60",
+    "g_descendant": false,
+    "bundle_head": false,
+    "exact_public_git_head_remains_prerequisite": true
+  },
+  "unchanged_guards": [
+    "G-only full seed without alternates/promisor/shallow state",
+    "All candidate and native N heads absent before bundle",
+    "Same-source original helper byte identities",
+    "Complete changed-blob/mode inventory and extraction rehash",
+    "Exact retained failed Windows four-arm artifact and unchanged reader",
+    "Same-run successful producer ID/attempt/upload digest and independent reviewer"
+  ],
+  "limits": {
+    "archive_bytes": 268435456,
+    "expanded_bytes": 536870912,
+    "members": 8192,
+    "command_seconds": 900,
+    "package_seconds": 1800,
+    "review_seconds": 1800,
+    "provider_read_seconds": 540
+  },
+  "physical_acceptance": false,
+  "application_execution": false,
+  "native_build": false
+}

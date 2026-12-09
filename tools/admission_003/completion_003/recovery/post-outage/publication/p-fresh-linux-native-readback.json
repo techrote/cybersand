@@ -1,0 +1,178 @@
+{
+  "schema": "cybersand.p.fresh.linux.native.readback.v1",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "tree": "f22108570a1da921814793ddae503590a213b89d",
+  "provider": {
+    "provider_artifact": {
+      "id": 16231770835,
+      "node_id": "MDg6QXJ0aWZhY3QxNjIzMTc3MDgzNQ==",
+      "name": "cumulative-runtime-native-linux-48188525500-1",
+      "size_in_bytes": 2651586,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16231770835",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16231770835/zip",
+      "expired": false,
+      "digest": "sha256:fe5edef924e79f09d4b69e912e6b95dcc36c1e2e5272273f9e82a66ebe3965ea",
+      "created_at": "2026-12-08T23:45:56Z",
+      "updated_at": "2026-12-08T23:45:56Z",
+      "expires_at": "2027-03-08T23:37:53Z",
+      "workflow_run": {
+        "id": 48188525500,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/cumulative-foundation-performance-closure-002",
+        "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b"
+      }
+    },
+    "producer_job": {
+      "id": 147909900516,
+      "run_id": 48188525500,
+      "workflow_name": "Cumulative runtime delivery preflight (candidate only)",
+      "head_branch": "integration/cumulative-foundation-performance-closure-002",
+      "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48188525500",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUHiL-88AAAAicB345A",
+      "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147909900516",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/48188525500/job/147909900516",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-08T23:37:53Z",
+      "started_at": "2026-12-08T23:38:16Z",
+      "completed_at": "2026-12-08T23:46:00Z",
+      "name": "native-build (linux)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-08T23:38:17Z",
+          "completed_at": "2026-12-08T23:38:18Z"
+        },
+        {
+          "name": "Preserve exact native source bytes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-08T23:38:18Z",
+          "completed_at": "2026-12-08T23:38:19Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-08T23:38:19Z",
+          "completed_at": "2026-12-08T23:38:57Z"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-08T23:38:57Z",
+          "completed_at": "2026-12-08T23:38:58Z"
+        },
+        {
+          "name": "Capture exact source and build inputs before compilation",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-08T23:38:58Z",
+          "completed_at": "2026-12-08T23:38:59Z"
+        },
+        {
+          "name": "Prepare pinned native dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-08T23:38:59Z",
+          "completed_at": "2026-12-08T23:39:05Z"
+        },
+        {
+          "name": "Prepare pinned Windows cross compiler",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-12-08T23:39:05Z",
+          "completed_at": "2026-12-08T23:39:05Z"
+        },
+        {
+          "name": "Build exact native candidate and retain compiler custody",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-08T23:39:05Z",
+          "completed_at": "2026-12-08T23:45:54Z"
+        },
+        {
+          "name": "Seal complete input custody against the built runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-08T23:45:54Z",
+          "completed_at": "2026-12-08T23:45:54Z"
+        },
+        {
+          "name": "Preserve original source build artifacts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-08T23:45:54Z",
+          "completed_at": "2026-12-08T23:45:57Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-08T23:45:57Z",
+          "completed_at": "2026-12-08T23:45:57Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-08T23:45:57Z",
+          "completed_at": "2026-12-08T23:45:57Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-08T23:45:57Z",
+          "completed_at": "2026-12-08T23:45:57Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147909900516",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000204488,
+      "runner_name": "GitHub Actions 1000204488",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    "producer_log_sha256": "cf8e31985f326fb80ff80c0795537d1259df4180b78cdc3c74029fc3d80a4511",
+    "upload_identity_join": true
+  },
+  "original_full_163_verifier": {
+    "ok": true,
+    "build_source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "candidate_source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "candidate_tree": "f22108570a1da921814793ddae503590a213b89d",
+    "inputs": 163,
+    "native_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+    "accepted_runtime_publication": false
+  },
+  "original_verifier_sha256": "4ae791790175f809962f595a208be3a85db2a1ad9e4417c012f23caa19dade83",
+  "native": {
+    "path": "/tmp/cybersand-completion003-publication/artifact-16231770835/payload/libcybersand_native.linux.x86_64.so",
+    "bytes": 6728272,
+    "sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c"
+  },
+  "manifest_sha256": "07cf47db35ee9bdfc1676e4435dfbd05939c91897432aa2d6d163a7a8ada448d",
+  "custody_sha256": "67ff590a51a613f3f45c4b125dd000bc829a47baa5ef564bbc9afbc49375b17b"
+}

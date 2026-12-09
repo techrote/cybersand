@@ -1,0 +1,50 @@
+{
+  "schema": "cybersand.completion003.p-full-megaflora-windows-evidence.v1",
+  "application": {
+    "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "tree": "f22108570a1da921814793ddae503590a213b89d"
+  },
+  "run_id": 48188490691,
+  "run_attempt": 1,
+  "job_id": 147912258192,
+  "artifact_id": 16233944365,
+  "original_case_seconds": 921.094,
+  "watchdog_seconds": 1200,
+  "margin_seconds": 278.906,
+  "checks": 1871,
+  "landscapes": 13,
+  "failures": 0,
+  "scope": "Original complete headless Windows Megaflora002 application; no graphical or physical-owner qualification",
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-full-mega-windows/original.zip",
+      "blob_sha": "1b13ba537e372fea2f1ac8da363fa01fd74353ea",
+      "bytes": 332952,
+      "sha256": "e2973a81ec9a80290e5178f44cdb047fad7d2f467f5cd1f971bf3395366b70d0"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-full-mega-windows/job-147912258192.log",
+      "blob_sha": "2f4744338248115a814e3c1fb21799bff6b89f04",
+      "bytes": 1015703,
+      "sha256": "e708e9d8319a7af627666d789b7e5058375a36dd88a943acf27048f43ec98767"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-full-mega-windows/archive-readback.json",
+      "blob_sha": "e3e9724a6cd1f5e3a6810829683c6899a96e5058",
+      "bytes": 5958,
+      "sha256": "abf06bd26f2d52fbf4572d68d7a14bb45e952a91f8a9d545de676b00be4cf3aa"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-full-mega-windows/original-case-reduction.json",
+      "blob_sha": "7101b31bd3ae4395cf4e61fe6c8d32e90198c8b6",
+      "bytes": 10428,
+      "sha256": "03b8d516d0a6f26a5b6e9dfe2acc26f1bcca43c88ffe40026cfe3870323dac17"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-full-mega-windows/source-join-summary.json",
+      "blob_sha": "17d55301f29dfcc085e79bb791403762c6320f3a",
+      "bytes": 1102,
+      "sha256": "7e91fa91bf402f54b58c51b143519a0f892cd4bff3af994072704533554ac6e0"
+    }
+  ]
+}

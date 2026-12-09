@@ -1,0 +1,142 @@
+{
+  "application_executed_here": false,
+  "artifact_id": 16233739155,
+  "attempt": 1,
+  "fresh_build_claimed": false,
+  "inner": {
+    "all_members_crc_sha256_verified": true,
+    "bytes": 110441179,
+    "filename": "CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-4ef3b80abec9ffb29186467ba11258abb538ef3b.zip",
+    "inventory_files": 2895,
+    "manifest_sha256": "6d1e8a05f9e05bf117e46c0f03dfd4b0252afb589e8ed510c0789320c3c8d051",
+    "sha256": "aa31603882665c43d788f9a8a45c8f515d58db4ae33fe7f5db7d24350e015afb"
+  },
+  "local_full_original_archive_reader": "Attempt killed with137 before result; not credited. Original hosted archive reader independently passed at sourceP. This local readback streamed every actual inner member to avoid large in-memory engine-file allocation, retaining original identity/population/runtime/qualification invariants.",
+  "ok": true,
+  "original_downloader_replay_transport": "Read-only adapter supplies actual GitHub artifact-list metadata objects and exact independently downloaded provider ZIPs; unchanged original downloader and all native/backend readers independently enforce identities/bytes. No source/runtime metadata fabricated.",
+  "original_selection_reader": "tools/ci/foundation_portable_readback.py",
+  "original_selection_reader_sha256": "1147d2580b94acc9d005f37ac6cf10a252d6e9522eafebe723866abfeb8c9bd5",
+  "outer": {
+    "all_member_crc_pass": true,
+    "extraction_scope": "text receipts/logs only; selected evaluator retains exact inner ZIP",
+    "members": [
+      {
+        "bytes": 110441179,
+        "path": "CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-4ef3b80abec9ffb29186467ba11258abb538ef3b.zip"
+      },
+      {
+        "bytes": 965,
+        "path": "CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-4ef3b80abec9ffb29186467ba11258abb538ef3b.json"
+      }
+    ],
+    "outer_bytes": 110442780,
+    "outer_sha256": "55f4196000d11266a1f68a52d26eefd5df78baf563e02a680b7ad38699533606",
+    "provider_artifact": {
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16233739155/zip",
+      "created_at": "2026-12-09T00:37:44Z",
+      "digest": "sha256:55f4196000d11266a1f68a52d26eefd5df78baf563e02a680b7ad38699533606",
+      "expired": false,
+      "expires_at": "2027-03-08T23:47:42Z",
+      "id": 16233739155,
+      "name": "cumulative-mechanical-windows-evaluator-48190060308-1",
+      "node_id": "MDg6QXJ0aWZhY3QxNjIzMzczOTE1NQ==",
+      "size_in_bytes": 110442780,
+      "updated_at": "2026-12-09T00:37:44Z",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16233739155",
+      "workflow_run": {
+        "head_branch": "integration/cumulative-foundation-performance-closure-002",
+        "head_repository_id": 1350077435,
+        "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "id": 48190060308,
+        "repository_id": 1350077435
+      }
+    }
+  },
+  "physical_acceptance": false,
+  "retained_api_calls": [
+    {
+      "id": 16206755690,
+      "kind": "actual provider artifact metadata"
+    },
+    {
+      "bytes": 2950734,
+      "id": 16206755690,
+      "kind": "actual independently downloaded original provider ZIP",
+      "sha256": "faedbcf78468eb5536a10baf5fadd440f276d0ccd8e04fcdd457ff268ae0a08c"
+    },
+    {
+      "id": 15663767459,
+      "kind": "actual provider artifact metadata"
+    },
+    {
+      "bytes": 12918822,
+      "id": 15663767459,
+      "kind": "actual independently downloaded original provider ZIP",
+      "sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
+    }
+  ],
+  "run_id": 48190060308,
+  "schema": "cybersand.completion003.selected-evaluator-independent-readback.v1",
+  "selected_validation": {
+    "backend_input_custody": {
+      "build_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "inputs": 17,
+      "ok": true,
+      "original_acquisition": [
+        {
+          "artifact_id": 15663767459,
+          "bytes": 12918822,
+          "files": 643,
+          "name": "rapier-production-backend-windows-46987534903-1",
+          "sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
+        }
+      ],
+      "runtime_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+      "runtime_size": 9985536,
+      "selected_backend": {
+        "artifact_id": 15663767459,
+        "artifact_name": "rapier-production-backend-windows-46987534903-1",
+        "manifest_member": "backend/rapier-build.json",
+        "run_id": 46987534903,
+        "source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+        "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
+      }
+    },
+    "fresh_source_build": false,
+    "native_input_custody": {
+      "accepted_runtime_publication": false,
+      "build_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "candidate_source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "candidate_tree": "f22108570a1da921814793ddae503590a213b89d",
+      "inputs": 163,
+      "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+      "ok": true
+    },
+    "ok": true,
+    "original_acquisition": [
+      {
+        "artifact_id": 16206755690,
+        "bytes": 2950734,
+        "files": 11,
+        "name": "cumulative-runtime-native-windows-48140979426-1",
+        "sha256": "faedbcf78468eb5536a10baf5fadd440f276d0ccd8e04fcdd457ff268ae0a08c"
+      }
+    ],
+    "runtime_selection": {
+      "path": "tools/cumulative_mechanical/runtime-selection.json",
+      "sha256": "ee5fd7dfa0a8675765ce672d716483fb6be84a848712e8e447e51f137ae42c3f"
+    },
+    "schema": "cybersand.foundation.selected-native-cold-inputs.v1",
+    "scope": "Explicit selected-runtime execution with complete unchanged build inputs",
+    "selected_native": {
+      "artifact_id": 16206755690,
+      "artifact_name": "cumulative-runtime-native-windows-48140979426-1",
+      "manifest_member": "native-candidate.json",
+      "run_id": 48140979426,
+      "source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "zip_sha256": "faedbcf78468eb5536a10baf5fadd440f276d0ccd8e04fcdd457ff268ae0a08c"
+    }
+  },
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "tree": "f22108570a1da921814793ddae503590a213b89d"
+}

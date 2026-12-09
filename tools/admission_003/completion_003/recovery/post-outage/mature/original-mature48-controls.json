@@ -1,0 +1,10 @@
+{
+  "returncode": 0,
+  "seconds": 1.2991622120025568,
+  "tests": 48,
+  "source_sha256": "a4571a49ae13e475630b42813417ff7cc3ca108f5e3879370b23250626dbdf0f",
+  "test_sha256": "594a0254327b2bacdf8a7027d819462a7bb98eca2d9d0fe6b3cbdcab512a7bb7",
+  "log_sha256": "4eb263fdaee815df0daa4a5269d17abcf412a36da06b9f0f00c156f5bae85dcb",
+  "scope": "Synthetic source/reader/ownership controls only; no Godot application execution",
+  "prior_run": "Same48 controls passed0.143s before reconnect; prior raw temporary log was lost, this exact-source rerun is independently retained"
+}

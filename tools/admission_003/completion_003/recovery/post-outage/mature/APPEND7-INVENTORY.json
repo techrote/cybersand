@@ -1,0 +1,74 @@
+{
+  "schema": "cybersand.completion003.mature-evidence-append.v1",
+  "previous_inventory_blob": "e73afd022a31200a25eed87524ada0ac60aba267",
+  "scope": "New independently reduced P originals and failed d35 correctness plus reviewed fixture-only successor; no admission or performance claim",
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/p-scoped-other-failures.json",
+      "blob_sha": "9ecf774540e856a8e74f8b288e6c0ad8a6c3df85",
+      "bytes": 55801,
+      "sha256": "10a530e501cbd6d908f06130e0782e687cdd57dff68787a8df5987917136611e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/p-scoped-off-job147911297562.log",
+      "blob_sha": "75dfad6c1d9cab1ba6a200478e47ae56a6dc95bd",
+      "bytes": 566267,
+      "sha256": "22fb842ec304a4d98434a66ad9ff452d264a61ea76747343287ff949f483fef1"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/p-scoped-regional-job147911297563.log",
+      "blob_sha": "c9a71d582ed648e48fb4a4a009246f483506e663",
+      "bytes": 729945,
+      "sha256": "e58af9c489a0ea980f9080787fb007f8f16983b6b834b3a5ab782b93e2d9fb93"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/p-scoped-on-job147911297615.log",
+      "blob_sha": "986f8b7469ea9c18d9d478d81ab04ebd45b195bc",
+      "bytes": 567054,
+      "sha256": "532b2b3e6735c6ae68faf89edb076b61771edd9af42f24e4d2469680d502910d"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/d35-correctness-job147932822757.log",
+      "blob_sha": "da4bcda2f01e09081be991ec821a2bcf21686d5f",
+      "bytes": 615564,
+      "sha256": "d9dc12cdeff54f68a20d3a0af81d6872243263e00d661d190d12616a0514021f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/d35-step-failure-readback.json",
+      "blob_sha": "e1b3f9ac4cc2e13bfa4bd26deb16cb82210ee79d",
+      "bytes": 4874,
+      "sha256": "0bab47bd0b6b670fdef7c55aabae70aa004e458cc588da6b9b4b97a5f67ba369"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/d35-camera-correction-inventory.json",
+      "blob_sha": "1ef1dea4a6296982b894c5dc51fad1e06a9b56d1",
+      "bytes": 3245,
+      "sha256": "d3488a2722e00e4d758a72a87f48012d33d97538402ea4de668f318fbdef1b28"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/d35-camera-reader-validation.json",
+      "blob_sha": "f20f4ec2afbd3313fed513fd6b6aead70bf3ee0b",
+      "bytes": 989,
+      "sha256": "cd5aa89871fa6d2a1cc801f9989f957da3e16cacc8aa330419835ddac36deccf"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/d35-camera-reader-tests.log",
+      "blob_sha": "580af87d0252d56f4f0e0d3beeded2b5e0cf41e0",
+      "bytes": 7585,
+      "sha256": "a0eddfc3eb4b539a10ccb035aa3278309739de1f7cc1b40a0d981323d2d13fc7"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/p-full-windows-mature-job147912255855.log",
+      "blob_sha": "081a9e1c1e488b642dd2e5920c81fe13dfb7a977",
+      "bytes": 1587277,
+      "sha256": "a385fe74f2e0b0ff340d8542b3585560bd850963b2a3b352e68fb2bb8c222b58"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/p-full-windows-mature-readback.json",
+      "blob_sha": "298a07eb74aa21ea43b35eb86ae8381af6a04d49",
+      "bytes": 24792,
+      "sha256": "992be8c275f71f1bcff519ca9688e86d82935df93a3f77360b15030c68b626e4"
+    }
+  ],
+  "note": "The d35 failure receipt preserves raw Step failure; its component terminal shortcut omitted the actual component prefix. The corrective inventory and complete raw log explicitly retain1521/84 component and100-check Main passes, without transfer to Step."
+}

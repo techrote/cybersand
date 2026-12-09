@@ -1,0 +1,692 @@
+{
+  "schema": "cybersand.completion003.original-mature-process-readback.v1",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "tree": "f22108570a1da921814793ddae503590a213b89d",
+  "run_id": "48188490691",
+  "attempt": "1",
+  "job_id": 147912255855,
+  "artifact": {
+    "id": 16232693160,
+    "node_id": "MDg6QXJ0aWZhY3QxNjIzMjY5MzE2MA==",
+    "name": "windows-godot-headless-7-48188490691-1",
+    "size_in_bytes": 1668440,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16232693160",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16232693160/zip",
+    "expired": false,
+    "digest": "sha256:d66088a6827d96b45109a00693906bdda98f216eac0738fde18ff2b226de1e2d",
+    "created_at": "2026-12-09T00:28:53Z",
+    "updated_at": "2026-12-09T00:28:53Z",
+    "expires_at": "2027-01-08T00:28:52Z",
+    "workflow_run": {
+      "id": 48188490691,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "integration/cumulative-foundation-performance-closure-002",
+      "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b"
+    }
+  },
+  "independent_archive_rehash": true,
+  "crc_and_member_hashes": true,
+  "members": [
+    {
+      "name": "acquisition/install.json",
+      "bytes": 808,
+      "sha256": "e38c013abf663a42c16936bad239867d6884014ccd220588e22a566b0ea50381"
+    },
+    {
+      "name": "acquisition/rapier-download.json",
+      "bytes": 663,
+      "sha256": "dd49843750ada4870390b1243608b900cdaf2c37ff7f5726e62a5504a3013a93"
+    },
+    {
+      "name": "acquisition/native-download.json",
+      "bytes": 668,
+      "sha256": "77577c317dd4df4f870f3ecb563aadeb163329c64d783bb8eccbc87e5a046fc2"
+    },
+    {
+      "name": "import.log",
+      "bytes": 86846,
+      "sha256": "b68518aac9c84a23a304b5b4cc458549f587f1cea08ea2ebb5617357dc31ca02"
+    },
+    {
+      "name": "performance.jsonl",
+      "bytes": 88394,
+      "sha256": "0373d5e072cc2831c6c719eb2046214c8578e05443860f832efa3cb8762e1508"
+    },
+    {
+      "name": "runtime-provenance.json",
+      "bytes": 18913,
+      "sha256": "299eecfc675e9bc7d63e0e2c1354464e8a4bee3cbc12ae7866ae592af753df56"
+    },
+    {
+      "name": "test_megaflora_performance_app-artifacts/megaflora-performance-app.json",
+      "bytes": 1436224,
+      "sha256": "855f5670be0bf03b6e28bd4763d18cde75d8f0f3d426064d1e6132d60b1dbe9b"
+    },
+    {
+      "name": "test_megaflora_performance_app-artifacts/performance-cut.png",
+      "bytes": 251268,
+      "sha256": "34637cdf06c0824448e1553e8c7d4950be06c924ffd02acd8fdf993e8fdb9db2"
+    },
+    {
+      "name": "test_megaflora_performance_app-artifacts/performance-live-edit.png",
+      "bytes": 293603,
+      "sha256": "5656b2935d0cb8fa32d76ecd79c05d0baef81390025a8fdc90b5116869c4aa61"
+    },
+    {
+      "name": "test_megaflora_performance_app-artifacts/performance-recovered.png",
+      "bytes": 293573,
+      "sha256": "13e8175ee8a48672213a7dda7e4f5b587c3c807f9db28168bc7566fa83650822"
+    },
+    {
+      "name": "test_megaflora_performance_app-artifacts/performance-reopened.png",
+      "bytes": 56023,
+      "sha256": "a05f56edc3aa5134481a5254e349381b2d2b149c97a345fb1737cc005878add6"
+    },
+    {
+      "name": "test_megaflora_performance_app-artifacts/performance-settled.png",
+      "bytes": 249765,
+      "sha256": "15f630d73fa2ea7fb63abc9952b2aff367dc7a1318d8172a68dedc9c51aae439"
+    },
+    {
+      "name": "test_megaflora_performance_app.log",
+      "bytes": 1059534,
+      "sha256": "c19cf79317eebfb6b4526ea20b9d8ddcd0751f2729bb3f82a782f520be33bebb"
+    },
+    {
+      "name": "test_paint_editor_recovery.log",
+      "bytes": 267,
+      "sha256": "47b8a091e6e8ef30cdfbe0c91087a6185a5316cf41bab60efc44e75e79b19588"
+    },
+    {
+      "name": "test_persistent_area_hot_recovery-artifacts/hot-recovery.json",
+      "bytes": 27089,
+      "sha256": "47a3ec44107d429cfb8870d9a5741a9d56c98b0ff8c94b4c8fddda3c4b6babd6"
+    },
+    {
+      "name": "test_persistent_area_hot_recovery-artifacts/profile-q6371t5g/area-a-1c800c64a4f65a23ec14681602aae9c3.cypa",
+      "bytes": 4899178,
+      "sha256": "e716c9df28220d1e769f1b349bd1dd5188580d8955ee018d5ec3c44e63549fe6"
+    },
+    {
+      "name": "test_persistent_area_hot_recovery-artifacts/profile-q6371t5g/area-a-d7259556ea1added107449b7865cafaa.cypa",
+      "bytes": 4899210,
+      "sha256": "615263f1820af9920aa7cb5efa04a598db99b51a602d35052e956d16ed97ec35"
+    },
+    {
+      "name": "test_persistent_area_hot_recovery-artifacts/profile-q6371t5g/area-b-54417111348fdab31a33a3b4b5f893c1.cypa",
+      "bytes": 4899186,
+      "sha256": "5901f8fcfac6c306a9d95b5bda43488ba67cc15f1d4034c1200ec960b690ccec"
+    },
+    {
+      "name": "test_persistent_area_hot_recovery-artifacts/profile-q6371t5g/area-c-44cb00c8de3aaa39af9da09a58eb3362.cypa",
+      "bytes": 4900394,
+      "sha256": "3deacc001f326e53a650aaeda967c0f39ccf0266132b4c3789e37af740d405a2"
+    },
+    {
+      "name": "test_persistent_area_hot_recovery-artifacts/profile-q6371t5g/area-c-6dda6b9534626036992d11297e8b7679.cypa",
+      "bytes": 4900426,
+      "sha256": "29232d5f6435e93f8a6f3710db50728312c0f77e1cb85cdff6727000c443e316"
+    },
+    {
+      "name": "test_persistent_area_hot_recovery-artifacts/profile-q6371t5g/current.cypm",
+      "bytes": 3010,
+      "sha256": "4b27d752d68febb3c5e263b118574611b6539607c2a9935bc55ceee331641063"
+    },
+    {
+      "name": "test_persistent_area_hot_recovery-artifacts/profile-q6371t5g/previous.cypm",
+      "bytes": 3002,
+      "sha256": "6f1d227f028e5f5384b408e8e2205f919749221486e12fc6cacf024eecd9fa66"
+    },
+    {
+      "name": "test_persistent_area_hot_recovery-artifacts/profile-q6371t5g/profile.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "test_persistent_area_hot_recovery-artifacts/ramcache-write.json",
+      "bytes": 113879,
+      "sha256": "70733168c3264a8fcddedd941a139b5781667844307c65df821a79731111953a"
+    },
+    {
+      "name": "test_persistent_area_hot_recovery.log",
+      "bytes": 7010,
+      "sha256": "b2ceff438e2a3135b2433404a2f8c795fdc42efd744a1731b2e13c9fb92b7533"
+    },
+    {
+      "name": "test_persistent_area_hot_recovery-artifacts/workbench-write.json",
+      "bytes": 113981,
+      "sha256": "50efddb1b6c097b4adda7bcac0118b6e2c8e2c1415a9abf0940dcc81109adeb4"
+    },
+    {
+      "name": "test_persistent_area_resident_storage_recovery-artifacts/expected-reopen.json",
+      "bytes": 1606,
+      "sha256": "6a2a9ebf10ddd9c56d7454cdfa4110b3d6642d28f23afc4165ffe33c60680bee"
+    },
+    {
+      "name": "test_persistent_area_resident_storage_recovery-artifacts/profile-k5humxts/area-a-a5fdd2d984f0373aab318abbf80d30fd.cypa",
+      "bytes": 4899210,
+      "sha256": "bc659035c7770ce6813d51bf9e1f58b55068962cab6af672904e650ec0315d6f"
+    },
+    {
+      "name": "test_persistent_area_resident_storage_recovery-artifacts/profile-k5humxts/area-b-f5b6210610e2f298170b5956a17aa7ce.cypa",
+      "bytes": 4899138,
+      "sha256": "b1c47cedfd6bae38c845781b4b569f62cc7003b058c5235d0f22fc39537f5c99"
+    },
+    {
+      "name": "test_persistent_area_resident_storage_recovery-artifacts/profile-k5humxts/area-c-6e9ad49b15f6b0693b610dccb3737e12.cypa",
+      "bytes": 4900426,
+      "sha256": "bb313eccb6418ef1436dd5256176b8902d3e5b31cda61d3afb2c9a977bc69f17"
+    },
+    {
+      "name": "test_persistent_area_resident_storage_recovery-artifacts/profile-k5humxts/area-c-969a2c67cea4b040fb1a96408864a612.cypa",
+      "bytes": 4900426,
+      "sha256": "d4f048f53d8993812c885078b8ed70dc2b92ca60f815fdc0491ae8fe9c0d2914"
+    },
+    {
+      "name": "test_persistent_area_resident_storage_recovery-artifacts/profile-k5humxts/previous.cypm",
+      "bytes": 3014,
+      "sha256": "120bdda77f4d1761ae0c934a023a35e7a8be261c54759102fdb610b828cebc40"
+    },
+    {
+      "name": "test_persistent_area_resident_storage_recovery-artifacts/profile-k5humxts/profile.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "test_persistent_area_resident_storage_recovery-artifacts/profile-k5humxts/current.cypm",
+      "bytes": 3014,
+      "sha256": "99f015e66607a333e5d744fc701bd1a21ca59b3d80d17a23c8413db26f01597b"
+    },
+    {
+      "name": "test_persistent_area_resident_storage_recovery-artifacts/ramcache-write.json",
+      "bytes": 135591,
+      "sha256": "5f9156c683269027c14552bd36e711eb1d2d31e88e00e5e85e7bbb0db6d7a266"
+    },
+    {
+      "name": "test_persistent_area_resident_storage_recovery-artifacts/resident-storage-recovery-write.json",
+      "bytes": 182178,
+      "sha256": "04c67417bebe486b0c3b5a7d3dbea33cc271fb801a6a0b18418e448fa1b11fbe"
+    },
+    {
+      "name": "test_persistent_area_resident_storage_recovery-artifacts/workbench-write.json",
+      "bytes": 135693,
+      "sha256": "cfb9cb954143b7a3444613559ce35d33763bc0a26ec145961bbe0cb869c496fe"
+    },
+    {
+      "name": "test_persistent_area_resident_storage_recovery.log",
+      "bytes": 8521,
+      "sha256": "7231bb65fa0b16e11e38603d376e75f7de44f88fd166519066a2ee0a1b571ab2"
+    },
+    {
+      "name": "test_player_vehicle_controls.log",
+      "bytes": 655,
+      "sha256": "8e0395d5e807c1b9adac0e8fdc162d79436673fa6932ab5a1adae1edd4cd2ea3"
+    },
+    {
+      "name": "test_play_auto001_shared_course.log",
+      "bytes": 739,
+      "sha256": "66290dc6bbed68b237ee1c88bf5629b764417ed61adf26d0e4ee5867caad17b7"
+    },
+    {
+      "name": "test_play_life009_arcadelander.log",
+      "bytes": 53957,
+      "sha256": "a86e39763c2e5fdd3c175088898ba727803b4e2d221c0acd6ee007619d0948a5"
+    },
+    {
+      "name": "test_rapier_native_roster_lifetime.log",
+      "bytes": 4313,
+      "sha256": "42da7c62eedd2d82f875274dfc59af649a78c0bdfcdaa3f98910bd1dd80ef4d6"
+    },
+    {
+      "name": "test_render_cadence_contract.log",
+      "bytes": 322,
+      "sha256": "52ef4830d081722f86deb5efe801b2bbe96acf5abbee3c96626cf3b8c34767fa"
+    },
+    {
+      "name": "test_workbench_actor_equipment_extent.log",
+      "bytes": 281,
+      "sha256": "9684fd48fbe1d362489e657c2defd16ef6ce6016fec71bc10c96926bd00b10c8"
+    },
+    {
+      "name": "test_workbench_engine_lab_session_native.log",
+      "bytes": 20586,
+      "sha256": "6adf63ab2f9b0e3ab7f86c5194b5b6a52f06023c87b7699ed59856b787adde59"
+    },
+    {
+      "name": "test_thunderbowl_arena.log",
+      "bytes": 554,
+      "sha256": "f6aaa98c0a75739bf76039f73283fbc8de2a31b537d7de2b9c7a3638f0435dcc"
+    },
+    {
+      "name": "test_workbench_host_claim_native.log",
+      "bytes": 4070,
+      "sha256": "8450a1458f1bdb4131bd58a8fbcfbab001067a611b4f957f8bb10722e2b83aaa"
+    },
+    {
+      "name": "test_workbench_maintenance_layout.log",
+      "bytes": 2020,
+      "sha256": "0614688e966eea862fd0b747617cc0898582448d1364f5fb37ff7a7a0facf7b3"
+    },
+    {
+      "name": "test_workbench_mechanical_retirement.log",
+      "bytes": 6188,
+      "sha256": "080c0d3d5378b2b4f9bb5f61110f901dfde886eae29dc42cc716115e0b74601d"
+    },
+    {
+      "name": "test_workbench_paused_step_intent.log",
+      "bytes": 420,
+      "sha256": "99c67cb10e44821efc86f0ee37910c213f4276f1f8ddcd3bab0a9246ddfbf505"
+    },
+    {
+      "name": "windows-execution.json",
+      "bytes": 345665,
+      "sha256": "45394a5410263709b0163a352bd91fd4fdadc29e12150059702b40547b7d12bd"
+    }
+  ],
+  "process": {
+    "capture_error": null,
+    "command": [
+      "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+      "--rendering-method",
+      "gl_compatibility",
+      "--audio-driver",
+      "Dummy",
+      "--rendering-driver",
+      "opengl3_angle",
+      "--path",
+      "D:\\a\\cybersand\\cybersand\\godot",
+      "--script",
+      "res://tests/test_megaflora_performance_app.gd"
+    ],
+    "diagnostic_error": false,
+    "diagnostic_seconds": 0,
+    "diagnostics": null,
+    "engine_process": null,
+    "execution_policy": {
+      "advisories": {
+        "drift_ratio": 1.2,
+        "drift_window": 5,
+        "minimum_baseline_samples": 3,
+        "prominent_ratio": 2,
+        "rolling_window": 10,
+        "warning_ratio": 1.5
+      },
+      "path": "godot/tests/support/ci_execution_policy.json",
+      "policy_id": "github-hosted-complete-execution-v1",
+      "scale": 1,
+      "schema_version": 1,
+      "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+      "watchdogs": {
+        "aggregate_headroom_seconds": 600,
+        "complex_fixture_seconds": 3600,
+        "dependency_prepare_seconds": 1200,
+        "diagnostic_capture_seconds": 30,
+        "godot_import_seconds": 1200,
+        "godot_job_minutes": 360,
+        "godot_metadata_seconds": 900,
+        "godot_setup_seconds": 4200,
+        "graphical_case_seconds": 1200,
+        "hosted_job_minutes": 180,
+        "main_ack_seconds": 600,
+        "native_case_seconds": 3600,
+        "native_compile_seconds": 3600,
+        "native_suite_seconds": 7200,
+        "operation_seconds": 300,
+        "ordinary_case_seconds": 1200,
+        "terminate_grace_seconds": 10
+      }
+    },
+    "last_heartbeat": null,
+    "last_progress": null,
+    "launch_error": null,
+    "log": "test_megaflora_performance_app.log",
+    "log_sha256": "c19cf79317eebfb6b4526ea20b9d8ddcd0751f2729bb3f82a782f520be33bebb",
+    "name": "test_megaflora_performance_app",
+    "natural_completion": true,
+    "pid": 5740,
+    "requires_display": true,
+    "resources": {
+      "available": false,
+      "scope": "direct_process_only"
+    },
+    "returncode": 0,
+    "role": "case",
+    "seconds": 1095.856,
+    "skip_messages": [],
+    "status": "passed",
+    "timeout_diagnostic_error": null,
+    "timeout_diagnostics": null,
+    "timeout_kind": null,
+    "timeout_seconds": 1200
+  },
+  "margin_seconds": 104.144,
+  "margin_percent": 8.678666666666667,
+  "terminal_checks": 1934,
+  "terminal_failures": [],
+  "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+  "source_identity": {
+    "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+    "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+    "display": "Windows",
+    "expected_native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+    "godot": "4.7-stable (official)",
+    "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+    "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+    "megaflora002_app_sha256": "e0662039eadc40f692302581ba63bdc9a28db59492c2de97adef84bbdb11602d",
+    "megaflora002_colony_starts.gd": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+    "megaflora002_fungal_starts.gd": "edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3",
+    "megaflora002_starts.gd": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965",
+    "megaflora002_woody_starts.gd": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+    "megaflora_app_sha256": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+    "megaflora_help.gd": "5bffc62815a6c97037c87f86c1464257a9b0a27bcef01bf8bf687ee5cdea0193",
+    "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+    "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+    "os": "Windows",
+    "performance_app_sha256": "329a9b224f91ff1766d2c7718e39c759e8d30b8731e627d1eca6e04021173c40",
+    "performance_fixture_sha256": "3547eabc6909ea466d3d1274fcf2746927525cab93d8ae8112443b6ec9867864",
+    "selected_scenes": "",
+    "shared_workbench.gd": "1f28dda04fc3fd331a6cf1020049fcc331ba509b220df6243ff329ccdf9d3ae3",
+    "simulation_worker.gd": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7",
+    "source_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+    "workbench_material_audition_scenes.gd": "ee4ffbbe1df0e8ed5767f58c7f801408f29a79f65aadfacc9265b22aea22fd84",
+    "workbench_paint_editor_controller.gd": "63799641dd7e347e6ac76c36ac9e204d7d75bdbbf7c376d528fcb37fa0fbffc3",
+    "workbench_paint_editor_executor.gd": "28d3de0261735be9a483acd8a5db68efe7392ada1e0817fa8a3a7f6e4c2da4ea",
+    "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+    "workbench_setup.gd": "fe42a0816050f838d93e04a1dd95f212c47feec38717d143485f1a12118a2d83"
+  },
+  "play_windows": [
+    {
+      "completed_ticks": 32768,
+      "elapsed_seconds": 719.31871,
+      "first_tick": 0,
+      "frame_ms_max": 520.061,
+      "frame_ms_p50": 198.51,
+      "frame_ms_p95": 247.745,
+      "frames": 3585,
+      "last_tick": 32768,
+      "native_sampling": "latest published tick once per rendered frame",
+      "phase": "growth",
+      "requested_ticks": 32768,
+      "timeout_seconds": 1800
+    }
+  ],
+  "response_steps": 722,
+  "cut_tick": 33025,
+  "natural_shutdown": true,
+  "limits": [
+    "One original case pass; no same-host causal comparison",
+    "Four scoped Windows original timeouts remain failures",
+    "Point-sampled native observations are not complete per-tick or ACK cost distributions"
+  ],
+  "whole_execution_receipt": {
+    "member": "windows-execution.json",
+    "bytes": 345665,
+    "sha256": "45394a5410263709b0163a352bd91fd4fdadc29e12150059702b40547b7d12bd"
+  },
+  "terminal_receipt": {
+    "member": "test_megaflora_performance_app-artifacts/megaflora-performance-app.json",
+    "bytes": 1436224,
+    "sha256": "855f5670be0bf03b6e28bd4763d18cde75d8f0f3d426064d1e6132d60b1dbe9b"
+  },
+  "phases": {
+    "growth": {
+      "count": 72,
+      "first": {
+        "acknowledgement_ms": 0,
+        "elapsed_msec": 68514,
+        "eligible_cores": 0,
+        "moves": 0,
+        "native_ms": 0,
+        "paused": false,
+        "phase": "growth",
+        "phase_elapsed_msec": 0,
+        "process_frames": 13,
+        "publication_serial": 3716,
+        "rendered_frames": 13,
+        "scheduled_jobs": 0,
+        "step_pending": false,
+        "tick": 0,
+        "visited_cells": 0,
+        "worker_failed": false,
+        "world_generation": 3
+      },
+      "last": {
+        "acknowledgement_ms": 0,
+        "elapsed_msec": 785411,
+        "eligible_cores": 0,
+        "moves": 0,
+        "native_ms": 0.0451,
+        "paused": false,
+        "phase": "growth",
+        "phase_elapsed_msec": 716897,
+        "process_frames": 3585,
+        "publication_serial": 36407,
+        "rendered_frames": 3585,
+        "scheduled_jobs": 0,
+        "step_pending": false,
+        "tick": 32682,
+        "visited_cells": 0,
+        "worker_failed": false,
+        "world_generation": 3
+      },
+      "observed_span_seconds": 716.897
+    },
+    "growth-window-ended": {
+      "count": 1,
+      "first": {
+        "acknowledgement_ms": 0,
+        "elapsed_msec": 788609,
+        "eligible_cores": 0,
+        "moves": 0,
+        "native_ms": 0.0424,
+        "paused": true,
+        "phase": "growth-window-ended",
+        "phase_elapsed_msec": 0,
+        "process_frames": 3600,
+        "publication_serial": 36501,
+        "rendered_frames": 3600,
+        "scheduled_jobs": 0,
+        "step_pending": false,
+        "tick": 32768,
+        "visited_cells": 0,
+        "worker_failed": false,
+        "world_generation": 3
+      },
+      "last": {
+        "acknowledgement_ms": 0,
+        "elapsed_msec": 788609,
+        "eligible_cores": 0,
+        "moves": 0,
+        "native_ms": 0.0424,
+        "paused": true,
+        "phase": "growth-window-ended",
+        "phase_elapsed_msec": 0,
+        "process_frames": 3600,
+        "publication_serial": 36501,
+        "rendered_frames": 3600,
+        "scheduled_jobs": 0,
+        "step_pending": false,
+        "tick": 32768,
+        "visited_cells": 0,
+        "worker_failed": false,
+        "world_generation": 3
+      },
+      "observed_span_seconds": 0
+    },
+    "mature-before-cut": {
+      "count": 5,
+      "first": {
+        "acknowledgement_ms": 0,
+        "elapsed_msec": 790213,
+        "eligible_cores": 0,
+        "moves": 0,
+        "native_ms": 0.0515,
+        "paused": true,
+        "phase": "mature-before-cut",
+        "phase_elapsed_msec": 0,
+        "process_frames": 3609,
+        "publication_serial": 36599,
+        "rendered_frames": 3609,
+        "scheduled_jobs": 0,
+        "step_pending": false,
+        "tick": 32769,
+        "visited_cells": 0,
+        "worker_failed": false,
+        "world_generation": 3
+      },
+      "last": {
+        "acknowledgement_ms": 0,
+        "elapsed_msec": 830876,
+        "eligible_cores": 0,
+        "moves": 0,
+        "native_ms": 0.0501,
+        "paused": true,
+        "phase": "mature-before-cut",
+        "phase_elapsed_msec": 40663,
+        "process_frames": 3817,
+        "publication_serial": 38821,
+        "rendered_frames": 3817,
+        "scheduled_jobs": 0,
+        "step_pending": false,
+        "tick": 32977,
+        "visited_cells": 0,
+        "worker_failed": false,
+        "world_generation": 3
+      },
+      "observed_span_seconds": 40.663
+    },
+    "damage-readback": {
+      "count": 1,
+      "first": {
+        "acknowledgement_ms": 0,
+        "elapsed_msec": 841168,
+        "eligible_cores": 0,
+        "moves": 0,
+        "native_ms": 0.0764,
+        "paused": true,
+        "phase": "damage-readback",
+        "phase_elapsed_msec": 0,
+        "process_frames": 3866,
+        "publication_serial": 39288,
+        "rendered_frames": 3866,
+        "scheduled_jobs": 0,
+        "step_pending": false,
+        "tick": 33025,
+        "visited_cells": 0,
+        "worker_failed": false,
+        "world_generation": 3
+      },
+      "last": {
+        "acknowledgement_ms": 0,
+        "elapsed_msec": 841168,
+        "eligible_cores": 0,
+        "moves": 0,
+        "native_ms": 0.0764,
+        "paused": true,
+        "phase": "damage-readback",
+        "phase_elapsed_msec": 0,
+        "process_frames": 3866,
+        "publication_serial": 39288,
+        "rendered_frames": 3866,
+        "scheduled_jobs": 0,
+        "step_pending": false,
+        "tick": 33025,
+        "visited_cells": 0,
+        "worker_failed": false,
+        "world_generation": 3
+      },
+      "observed_span_seconds": 0
+    },
+    "damage-response": {
+      "count": 19,
+      "first": {
+        "acknowledgement_ms": 0,
+        "elapsed_msec": 843194,
+        "eligible_cores": 26,
+        "moves": 8562,
+        "native_ms": 19.6442,
+        "paused": true,
+        "phase": "damage-response",
+        "phase_elapsed_msec": 0,
+        "process_frames": 3877,
+        "publication_serial": 39402,
+        "rendered_frames": 3877,
+        "scheduled_jobs": 26,
+        "step_pending": false,
+        "tick": 33026,
+        "visited_cells": 40420,
+        "worker_failed": false,
+        "world_generation": 3
+      },
+      "last": {
+        "acknowledgement_ms": 0,
+        "elapsed_msec": 1025443,
+        "eligible_cores": 0,
+        "moves": 0,
+        "native_ms": 0.0305,
+        "paused": true,
+        "phase": "damage-response",
+        "phase_elapsed_msec": 182249,
+        "process_frames": 4686,
+        "publication_serial": 48022,
+        "rendered_frames": 4686,
+        "scheduled_jobs": 0,
+        "step_pending": false,
+        "tick": 33721,
+        "visited_cells": 0,
+        "worker_failed": false,
+        "world_generation": 3
+      },
+      "observed_span_seconds": 182.249
+    },
+    "mature-after-cut": {
+      "count": 6,
+      "first": {
+        "acknowledgement_ms": 0,
+        "elapsed_msec": 1033243,
+        "eligible_cores": 0,
+        "moves": 0,
+        "native_ms": 0.0468,
+        "paused": true,
+        "phase": "mature-after-cut",
+        "phase_elapsed_msec": 0,
+        "process_frames": 4722,
+        "publication_serial": 48372,
+        "rendered_frames": 4722,
+        "scheduled_jobs": 0,
+        "step_pending": false,
+        "tick": 33748,
+        "visited_cells": 0,
+        "worker_failed": false,
+        "world_generation": 3
+      },
+      "last": {
+        "acknowledgement_ms": 0,
+        "elapsed_msec": 1083508,
+        "eligible_cores": 0,
+        "moves": 0,
+        "native_ms": 0.0517,
+        "paused": true,
+        "phase": "mature-after-cut",
+        "phase_elapsed_msec": 50265,
+        "process_frames": 4959,
+        "publication_serial": 50661,
+        "rendered_frames": 4959,
+        "scheduled_jobs": 0,
+        "step_pending": false,
+        "tick": 33984,
+        "visited_cells": 0,
+        "worker_failed": false,
+        "world_generation": 3
+      },
+      "observed_span_seconds": 50.265
+    }
+  },
+  "provider_log": {
+    "blob_sha": "081a9e1c1e488b642dd2e5920c81fe13dfb7a977",
+    "bytes": 1587277,
+    "sha256": "a385fe74f2e0b0ff340d8542b3585560bd850963b2a3b352e68fb2bb8c222b58"
+  }
+}

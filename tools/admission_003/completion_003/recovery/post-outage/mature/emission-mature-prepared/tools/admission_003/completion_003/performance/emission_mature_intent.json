@@ -1,0 +1,12 @@
+{
+  "schema": "cybersand.emission-mature-intent.v1",
+  "source": "8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3",
+  "tree": "3be25c48774a630eaf2d1db238888ec9dad8639d",
+  "app_branch": "codex/admission-003-completion-003-emission-combined",
+  "armed": false,
+  "platforms": [],
+  "correctness": {},
+  "producers": {},
+  "production_default": "off",
+  "regional_cache": "off"
+}

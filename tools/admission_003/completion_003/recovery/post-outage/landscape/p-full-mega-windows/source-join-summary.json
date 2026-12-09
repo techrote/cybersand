@@ -1,0 +1,21 @@
+{
+  "attributes": {
+    ".gitattributes": "fbc4afc8931ef95bc6810ebb68da5d729fc2e96ce5bdc6780baf1eb09b8a3aa4",
+    "godot/batch_lab/prompts/.gitattributes": "3a780a40a48e2051cd6b67324a5f63d2c01a4986c5bbb0316ec5e179265afaa8"
+  },
+  "canonical_native_inputs": 153,
+  "counts": {
+    "canonical": 1890,
+    "committed_lfs_oid": 2,
+    "exact_windows_git_projection": 110
+  },
+  "full_replay_bytes": 608112,
+  "full_replay_sha256": "eec2780e04b27322275925d99a571aae1404309f5e82bda8194d2b7405fa369b",
+  "git_version": "git version 2.56.1",
+  "observed_at": "2026-12-09T01:02:48.817501+00:00",
+  "schema": "cybersand.original-full-source-join.v1",
+  "scope": "Read-only replay of already-recorded exact P source hashes; Git applies immutable applicable attributes and explicit original Windows checkout representation. LFS rows join committed object IDs; loaded native identity is separately reported by original application. Original manifests and predicates unchanged.",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "tested_inputs": 2002,
+  "tree": "f22108570a1da921814793ddae503590a213b89d"
+}

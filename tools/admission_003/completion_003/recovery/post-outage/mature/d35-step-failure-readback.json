@@ -1,0 +1,93 @@
+{
+  "schema": "cybersand.emission-d35.actual-failed-step.v1",
+  "source": "d35f53a72efa97c03f565bc216c93cd0538c43d0",
+  "tree": "fdc63a34daa1765ad5bf378a4243ebaa93d2baef",
+  "run_id": 48191937233,
+  "attempt": 1,
+  "job_id": 147932822757,
+  "status": "failed",
+  "performance_armed": false,
+  "original_main_125_executed": false,
+  "actual_step_process": {
+    "seconds": 163.007,
+    "timeout_seconds": 1200,
+    "returncode": 1,
+    "natural_shutdown": true
+  },
+  "results": {
+    "EMISSION_TARGET_MAIN_RESULT": {
+      "schema": "cybersand.emission-target-main.correctness.v1",
+      "checks": 100,
+      "ok": true,
+      "failures": [],
+      "rows": 2,
+      "natural_shutdown": true,
+      "retired_status": {
+        "active": false,
+        "default_enabled": false,
+        "fills": 2,
+        "guarded_reuses": 14,
+        "invalidations": 2,
+        "pending_draw": false,
+        "program_valid": false,
+        "reason": "retired",
+        "retired": true,
+        "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+      },
+      "source": "d35f53a72efa97c03f565bc216c93cd0538c43d0"
+    },
+    "EMISSION_TARGET_STEP_RESULT": {
+      "schema": "cybersand.emission-target-step.correctness.v1",
+      "checks": 20,
+      "failures": [
+        "install_1 did not observe actual returned emission reuse: { \"reason\": \"foreign_publication_callback\", \"retired\": false, \"fills\": 0, \"guarded_reuses\": 0, \"invalidations\": 0, \"pending_draw\": false, \"active\": false, \"program_valid\": true, \"default_enabled\": false, \"scope\": \"returned literal nonanimated emission; both immutable histories and private live program; composite unchanged\" }",
+        "install_2 did not observe actual returned emission reuse: { \"reason\": \"foreign_publication_callback\", \"retired\": false, \"fills\": 0, \"guarded_reuses\": 0, \"invalidations\": 0, \"pending_draw\": false, \"active\": false, \"program_valid\": true, \"default_enabled\": false, \"scope\": \"returned literal nonanimated emission; both immutable histories and private live program; composite unchanged\" }",
+        "normal stop releases bounded seam and rejects claim without ticking",
+        "stopped real Step has a cancelled terminal disposition"
+      ],
+      "rows": 0,
+      "natural_shutdown": true,
+      "retired_status": {
+        "active": false,
+        "default_enabled": false,
+        "fills": 0,
+        "guarded_reuses": 0,
+        "invalidations": 0,
+        "pending_draw": false,
+        "program_valid": false,
+        "reason": "retired",
+        "retired": true,
+        "scope": "returned literal nonanimated emission; both immutable histories and private live program; composite unchanged"
+      },
+      "source": "d35f53a72efa97c03f565bc216c93cd0538c43d0",
+      "actual_claims": []
+    },
+    "REAL_STEP_LIFETIME_RESULT": {
+      "schema": "cybersand.real-step-lifetime.v1",
+      "checks": 20,
+      "failures": [
+        "install_1 did not observe actual returned emission reuse: { \"reason\": \"foreign_publication_callback\", \"retired\": false, \"fills\": 0, \"guarded_reuses\": 0, \"invalidations\": 0, \"pending_draw\": false, \"active\": false, \"program_valid\": true, \"default_enabled\": false, \"scope\": \"returned literal nonanimated emission; both immutable histories and private live program; composite unchanged\" }",
+        "install_2 did not observe actual returned emission reuse: { \"reason\": \"foreign_publication_callback\", \"retired\": false, \"fills\": 0, \"guarded_reuses\": 0, \"invalidations\": 0, \"pending_draw\": false, \"active\": false, \"program_valid\": true, \"default_enabled\": false, \"scope\": \"returned literal nonanimated emission; both immutable histories and private live program; composite unchanged\" }",
+        "normal stop releases bounded seam and rejects claim without ticking",
+        "stopped real Step has a cancelled terminal disposition"
+      ],
+      "actual_claims": []
+    }
+  },
+  "raw_log": {
+    "blob_sha": "da4bcda2f01e09081be991ec821a2bcf21686d5f",
+    "bytes": 615564,
+    "sha256": "d9dc12cdeff54f68a20d3a0af81d6872243263e00d661d190d12616a0514021f"
+  },
+  "artifact": {
+    "id": 16234346986,
+    "bytes": 380010,
+    "sha256": "57035b3bd37eed415965b89354851118cf31ab74183af41d01f01fc26cc8d8d4",
+    "scope": "Provider/upload identity supplied by independent parent; independent ZIP rehash pending"
+  },
+  "interpretation": {
+    "component_and_seed_main": "Actual passing subsets remain separate from the failed combined gate; no transferred correctness or performance admission",
+    "step": "No actual returned reuse rows or held claims were reached; the two stop assertions follow the failed installation sequence",
+    "next": "Identify actual refused listener without widening production callback authority"
+  }
+}

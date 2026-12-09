@@ -1,0 +1,85 @@
+{
+  "schema": "cybersand.emission-mature.unarmed-source-review.v1",
+  "application": {
+    "source": "8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3",
+    "tree": "3be25c48774a630eaf2d1db238888ec9dad8639d",
+    "branch": "codex/admission-003-completion-003-emission-combined"
+  },
+  "observer_branch": "codex/admission-003-completion-003-emission-mature",
+  "files": [
+    {
+      "path": "tools/admission_003/completion_003/performance/emission_mature_comparison.py",
+      "blob_sha": "234e3750e827271ce0adf1f4981cd8bb81ecbb7b",
+      "bytes": 57895,
+      "sha256": "a4571a49ae13e475630b42813417ff7cc3ca108f5e3879370b23250626dbdf0f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/performance/test_emission_mature_comparison.py",
+      "blob_sha": "6bae416dda000d3e28d8eab0115863559cf31840",
+      "bytes": 31470,
+      "sha256": "594a0254327b2bacdf8a7027d819462a7bb98eca2d9d0fe6b3cbdcab512a7bb7"
+    },
+    {
+      "path": ".github/workflows/admission-003-emission-mature-comparison.yml",
+      "blob_sha": "33f1baea14b712540671808af91277a8f2f7d744",
+      "bytes": 12391,
+      "sha256": "e40d20f9ef14b36025696e1ba96db0435214f286df954e06ef0f959498764bd1"
+    },
+    {
+      "path": "tools/admission_003/completion_003/performance/emission_mature_intent.json",
+      "blob_sha": "861139ac1d5eadc2773fb79fe629edd2d21cb45e",
+      "bytes": 371,
+      "sha256": "5ac6a1125608392a4feb4ef0c36e8dc0426e2b32f4d75bf16ca5ba0669aaa742"
+    }
+  ],
+  "previous_reviewed_helper_blob": "5ad76cf93afb5d7fa50cdbdaab2b6ade092eae13",
+  "changes_from_previous_helper": [
+    "Actual corrected8f50/tree3be25 fixed source",
+    "Positive provider IDs and every correctness job run/attempt join",
+    "Explicit finite nonnegative <= literal clocks for all8 correctness children plus original Mature/import",
+    "Remove redundant per-arm parent source scans; child immediate and original post-run guards preserved, plus final parent guard",
+    "Document additional hardActions292/150 bounds and distinguish provider cleanup from natural case retirement",
+    "Retain unequal work and explicitly withhold causal-gain/selection qualification"
+  ],
+  "execution": {
+    "armed": false,
+    "platforms": [],
+    "producer_pins": {},
+    "correctness_pins": {},
+    "prerequisite": "All6 actual corrected correctness jobs and exact8child original replay must pass; no execution inputs exist yet",
+    "windows_order": [
+      "on",
+      "off",
+      "off",
+      "on"
+    ],
+    "linux_order": [
+      "default",
+      "on"
+    ],
+    "original_watchdog_seconds": 1200,
+    "windows_declared_minutes": 358,
+    "windows_job_minutes": 360,
+    "windows_execution_step_minutes": 292,
+    "linux_declared_minutes": 221,
+    "linux_job_minutes": 240,
+    "linux_execution_step_minutes": 150,
+    "production_default": "off",
+    "regional_default": "off"
+  },
+  "tests": {
+    "count": 48,
+    "returncode": 0,
+    "receipt_blob": "ee4e9888c39916e00b5a3986d218215714bf0b4c",
+    "receipt_sha256": "1e3b5d168f125fd4ee88ada148d8460f7895e548cd690d8d8b4415b7a7b73846",
+    "raw_log_blob": "e857561683438fcfe53a16d2b0ef1b38a0fc80ab",
+    "raw_log_bytes": 7904,
+    "raw_log_sha256": "4eb263fdaee815df0daa4a5269d17abcf412a36da06b9f0f00c156f5bae85dcb",
+    "scope": "Synthetic independent failure/custody/clock/loop controls; no Godot execution",
+    "prior_temporary_log_loss": true
+  },
+  "application_execution": false,
+  "automatic_promotion": false,
+  "original_mature_qualification": false,
+  "physical_acceptance": false
+}

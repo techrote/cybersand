@@ -1,0 +1,1831 @@
+﻿2026-12-09T00:15:51.8260337Z Current runner version: '2.338.2'
+2026-12-09T00:15:51.8286046Z ##[group]Runner Image Provisioner
+2026-12-09T00:15:51.8287055Z Hosted Compute Agent
+2026-12-09T00:15:51.8287688Z Version: 20261111.635
+2026-12-09T00:15:51.8288334Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T00:15:51.8289213Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T00:15:51.8289969Z Worker ID: {7efebb3d-6c32-472d-b22e-f2a82e4ffd5c}
+2026-12-09T00:15:51.8290755Z Region: westus
+2026-12-09T00:15:51.8291321Z Cloud: Azure
+2026-12-09T00:15:51.8291860Z ##[endgroup]
+2026-12-09T00:15:51.8293791Z ##[group]Operating System
+2026-12-09T00:15:51.8294506Z Ubuntu
+2026-12-09T00:15:51.8295121Z 24.04.5
+2026-12-09T00:15:51.8295668Z LTS
+2026-12-09T00:15:51.8296198Z ##[endgroup]
+2026-12-09T00:15:51.8296831Z ##[group]Runner Image
+2026-12-09T00:15:51.8297520Z Image: ubuntu-24.04
+2026-12-09T00:15:51.8298134Z Version: 20261129.29.1
+2026-12-09T00:15:51.8299433Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-09T00:15:51.8301067Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-09T00:15:51.8302372Z ##[endgroup]
+2026-12-09T00:15:51.8303774Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T00:15:51.8305766Z Actions: read
+2026-12-09T00:15:51.8306480Z Contents: read
+2026-12-09T00:15:51.8307143Z Metadata: read
+2026-12-09T00:15:51.8307722Z ##[endgroup]
+2026-12-09T00:15:51.8309933Z Secret source: Actions
+2026-12-09T00:15:51.8310942Z Cache mode: write
+2026-12-09T00:15:51.8311779Z Prepare workflow directory
+2026-12-09T00:15:51.8786343Z Prepare all required actions
+2026-12-09T00:15:51.8862512Z Getting action download info
+2026-12-09T00:15:52.2305118Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-09T00:15:52.4058477Z Download action repository 'actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-09T00:15:52.7911121Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-09T00:15:52.9923670Z Complete job name: Linux original liquid
+2026-12-09T00:15:53.0940257Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-09T00:15:53.0941373Z with:
+2026-12-09T00:15:53.0941869Z   ref: 4ef3b80abec9ffb29186467ba11258abb538ef3b
+2026-12-09T00:15:53.0942775Z   lfs: false
+2026-12-09T00:15:53.0943223Z   persist-credentials: false
+2026-12-09T00:15:53.0943764Z   repository: techrote/cybersand
+2026-12-09T00:15:53.0948011Z   token: ***
+2026-12-09T00:15:53.0948466Z   ssh-strict: true
+2026-12-09T00:15:53.0948913Z   ssh-user: git
+2026-12-09T00:15:53.0949341Z   clean: true
+2026-12-09T00:15:53.0949803Z   sparse-checkout-cone-mode: true
+2026-12-09T00:15:53.0950398Z   fetch-depth: 1
+2026-12-09T00:15:53.0950838Z   fetch-tags: false
+2026-12-09T00:15:53.0951290Z   show-progress: true
+2026-12-09T00:15:53.0951790Z   submodules: false
+2026-12-09T00:15:53.0952457Z   set-safe-directory: true
+2026-12-09T00:15:53.0953358Z env:
+2026-12-09T00:15:53.0953796Z   GIT_LFS_SKIP_SMUDGE: 1
+2026-12-09T00:15:53.0954303Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T00:15:53.0955357Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-09T00:15:53.0956616Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-09T00:15:53.0957463Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-09T00:15:53.0958161Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-09T00:15:53.0959365Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-09T00:15:53.0960726Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-09T00:15:53.0961541Z   LIBGL_ALWAYS_SOFTWARE: 1
+2026-12-09T00:15:53.0962682Z   GALLIVM_PERF: nopt
+2026-12-09T00:15:53.0963170Z   GODOT_SILENCE_ROOT_WARNING: 1
+2026-12-09T00:15:53.0963667Z ##[endgroup]
+2026-12-09T00:15:53.3623984Z Syncing repository: techrote/cybersand
+2026-12-09T00:15:53.3625934Z ##[group]Getting Git version info
+2026-12-09T00:15:53.3626747Z Working directory is '/home/runner/work/cybersand/cybersand'
+2026-12-09T00:15:53.3627985Z [command]/usr/bin/git version
+2026-12-09T00:15:53.3835775Z git version 2.56.1
+2026-12-09T00:15:53.3871917Z ##[endgroup]
+2026-12-09T00:15:53.3887740Z Temporarily overriding HOME='/home/runner/work/_temp/7ce54363-cd9e-4edd-9bc4-cae5a65c297d' before making global git config changes
+2026-12-09T00:15:53.3899076Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T00:15:53.3901946Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-09T00:15:53.3953330Z Deleting the contents of '/home/runner/work/cybersand/cybersand'
+2026-12-09T00:15:53.3963913Z ##[group]Initializing the repository
+2026-12-09T00:15:53.3965496Z [command]/usr/bin/git init /home/runner/work/cybersand/cybersand
+2026-12-09T00:15:53.4084553Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T00:15:53.4086266Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T00:15:53.4087350Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T00:15:53.4088475Z hint: call:
+2026-12-09T00:15:53.4088924Z hint:
+2026-12-09T00:15:53.4089479Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T00:15:53.4090149Z hint:
+2026-12-09T00:15:53.4090775Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T00:15:53.4092658Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T00:15:53.4093987Z hint:
+2026-12-09T00:15:53.4094666Z hint: 	git branch -m <name>
+2026-12-09T00:15:53.4095482Z hint:
+2026-12-09T00:15:53.4096330Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T00:15:53.4097639Z Initialized empty Git repository in /home/runner/work/cybersand/cybersand/.git/
+2026-12-09T00:15:53.4113026Z [command]/usr/bin/git remote add origin https://github.com/techrote/cybersand
+2026-12-09T00:15:53.4200247Z ##[endgroup]
+2026-12-09T00:15:53.4201481Z ##[group]Disabling automatic garbage collection
+2026-12-09T00:15:53.4204612Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T00:15:53.4249330Z ##[endgroup]
+2026-12-09T00:15:53.4250842Z ##[group]Setting up auth
+2026-12-09T00:15:53.4256693Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T00:15:53.4310455Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T00:15:53.4746046Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T00:15:53.4795903Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T00:15:53.5063296Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T00:15:53.5115886Z ##[endgroup]
+2026-12-09T00:15:53.5116848Z ##[group]Fetching the repository
+2026-12-09T00:15:53.5129260Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 4ef3b80abec9ffb29186467ba11258abb538ef3b
+2026-12-09T00:16:21.0081782Z From https://github.com/techrote/cybersand
+2026-12-09T00:16:21.0083743Z  * branch            4ef3b80abec9ffb29186467ba11258abb538ef3b -> FETCH_HEAD
+2026-12-09T00:16:21.0087947Z ##[endgroup]
+2026-12-09T00:16:21.0088916Z ##[group]Determining the checkout info
+2026-12-09T00:16:21.0089803Z ##[endgroup]
+2026-12-09T00:16:21.0098321Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T00:16:21.0175833Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T00:16:21.0217263Z ##[group]Checking out the ref
+2026-12-09T00:16:21.0222349Z [command]/usr/bin/git checkout --progress --force 4ef3b80abec9ffb29186467ba11258abb538ef3b
+2026-12-09T00:16:22.0906575Z Updating files:  21% (3207/15089)
+2026-12-09T00:16:22.1571121Z Updating files:  22% (3320/15089)
+2026-12-09T00:16:22.1810442Z Updating files:  23% (3471/15089)
+2026-12-09T00:16:22.2156515Z Updating files:  24% (3622/15089)
+2026-12-09T00:16:22.2431322Z Updating files:  25% (3773/15089)
+2026-12-09T00:16:22.2801504Z Updating files:  26% (3924/15089)
+2026-12-09T00:16:22.3080270Z Updating files:  27% (4075/15089)
+2026-12-09T00:16:22.4422912Z Updating files:  28% (4225/15089)
+2026-12-09T00:16:22.4535540Z Updating files:  29% (4376/15089)
+2026-12-09T00:16:22.4662269Z Updating files:  30% (4527/15089)
+2026-12-09T00:16:22.4781920Z Updating files:  31% (4678/15089)
+2026-12-09T00:16:22.4959015Z Updating files:  32% (4829/15089)
+2026-12-09T00:16:22.5782435Z Updating files:  33% (4980/15089)
+2026-12-09T00:16:22.6092952Z Updating files:  34% (5131/15089)
+2026-12-09T00:16:22.6226752Z Updating files:  35% (5282/15089)
+2026-12-09T00:16:22.6505439Z Updating files:  36% (5433/15089)
+2026-12-09T00:16:22.6625672Z Updating files:  37% (5583/15089)
+2026-12-09T00:16:22.6901005Z Updating files:  38% (5734/15089)
+2026-12-09T00:16:22.7030603Z Updating files:  39% (5885/15089)
+2026-12-09T00:16:22.7498989Z Updating files:  40% (6036/15089)
+2026-12-09T00:16:22.7839093Z Updating files:  41% (6187/15089)
+2026-12-09T00:16:22.8027616Z Updating files:  42% (6338/15089)
+2026-12-09T00:16:22.8427354Z Updating files:  43% (6489/15089)
+2026-12-09T00:16:22.8927581Z Updating files:  44% (6640/15089)
+2026-12-09T00:16:22.9682609Z Updating files:  45% (6791/15089)
+2026-12-09T00:16:23.0325394Z Updating files:  46% (6941/15089)
+2026-12-09T00:16:23.0521596Z Updating files:  47% (7092/15089)
+2026-12-09T00:16:23.0818823Z Updating files:  47% (7156/15089)
+2026-12-09T00:16:23.1129646Z Updating files:  48% (7243/15089)
+2026-12-09T00:16:23.1447802Z Updating files:  49% (7394/15089)
+2026-12-09T00:16:23.1582326Z Updating files:  50% (7545/15089)
+2026-12-09T00:16:23.1706747Z Updating files:  51% (7696/15089)
+2026-12-09T00:16:23.1852434Z Updating files:  52% (7847/15089)
+2026-12-09T00:16:23.2162339Z Updating files:  53% (7998/15089)
+2026-12-09T00:16:23.2261461Z Updating files:  54% (8149/15089)
+2026-12-09T00:16:23.2491555Z Updating files:  55% (8299/15089)
+2026-12-09T00:16:23.2602708Z Updating files:  56% (8450/15089)
+2026-12-09T00:16:23.2790064Z Updating files:  57% (8601/15089)
+2026-12-09T00:16:23.3018025Z Updating files:  58% (8752/15089)
+2026-12-09T00:16:23.3200306Z Updating files:  59% (8903/15089)
+2026-12-09T00:16:23.3535895Z Updating files:  60% (9054/15089)
+2026-12-09T00:16:23.6150370Z Updating files:  61% (9205/15089)
+2026-12-09T00:16:23.6551834Z Updating files:  62% (9356/15089)
+2026-12-09T00:16:23.7963717Z Updating files:  63% (9507/15089)
+2026-12-09T00:16:23.9489270Z Updating files:  64% (9657/15089)
+2026-12-09T00:16:23.9703151Z Updating files:  65% (9808/15089)
+2026-12-09T00:16:23.9889956Z Updating files:  66% (9959/15089)
+2026-12-09T00:16:24.0395461Z Updating files:  67% (10110/15089)
+2026-12-09T00:16:24.0521674Z Updating files:  68% (10261/15089)
+2026-12-09T00:16:24.0586762Z Updating files:  68% (10357/15089)
+2026-12-09T00:16:24.2926956Z Updating files:  69% (10412/15089)
+2026-12-09T00:16:24.4498388Z Updating files:  70% (10563/15089)
+2026-12-09T00:16:24.4863705Z Updating files:  71% (10714/15089)
+2026-12-09T00:16:24.5380483Z Updating files:  72% (10865/15089)
+2026-12-09T00:16:25.2570386Z Updating files:  73% (11015/15089)
+2026-12-09T00:16:25.2756762Z Updating files:  73% (11061/15089)
+2026-12-09T00:16:25.2906079Z Updating files:  74% (11166/15089)
+2026-12-09T00:16:25.3048685Z Updating files:  75% (11317/15089)
+2026-12-09T00:16:25.3204873Z Updating files:  76% (11468/15089)
+2026-12-09T00:16:25.3350705Z Updating files:  77% (11619/15089)
+2026-12-09T00:16:25.3470512Z Updating files:  78% (11770/15089)
+2026-12-09T00:16:25.3587922Z Updating files:  79% (11921/15089)
+2026-12-09T00:16:25.3716925Z Updating files:  80% (12072/15089)
+2026-12-09T00:16:25.3845164Z Updating files:  81% (12223/15089)
+2026-12-09T00:16:25.3945546Z Updating files:  82% (12373/15089)
+2026-12-09T00:16:25.4076556Z Updating files:  83% (12524/15089)
+2026-12-09T00:16:25.4257991Z Updating files:  84% (12675/15089)
+2026-12-09T00:16:25.4411852Z Updating files:  85% (12826/15089)
+2026-12-09T00:16:25.4601619Z Updating files:  86% (12977/15089)
+2026-12-09T00:16:25.4799196Z Updating files:  87% (13128/15089)
+2026-12-09T00:16:25.5106725Z Updating files:  88% (13279/15089)
+2026-12-09T00:16:25.5227998Z Updating files:  89% (13430/15089)
+2026-12-09T00:16:25.5360420Z Updating files:  90% (13581/15089)
+2026-12-09T00:16:25.5496384Z Updating files:  91% (13731/15089)
+2026-12-09T00:16:25.5778341Z Updating files:  92% (13882/15089)
+2026-12-09T00:16:25.5930356Z Updating files:  93% (14033/15089)
+2026-12-09T00:16:25.6063128Z Updating files:  94% (14184/15089)
+2026-12-09T00:16:25.6187135Z Updating files:  95% (14335/15089)
+2026-12-09T00:16:25.6328713Z Updating files:  96% (14486/15089)
+2026-12-09T00:16:25.6451640Z Updating files:  97% (14637/15089)
+2026-12-09T00:16:25.6823954Z Updating files:  98% (14788/15089)
+2026-12-09T00:16:25.6939044Z Updating files:  99% (14939/15089)
+2026-12-09T00:16:25.6939727Z Updating files: 100% (15089/15089)
+2026-12-09T00:16:25.6940196Z Updating files: 100% (15089/15089), done.
+2026-12-09T00:16:25.7109440Z Note: switching to '4ef3b80abec9ffb29186467ba11258abb538ef3b'.
+2026-12-09T00:16:25.7109902Z 
+2026-12-09T00:16:25.7110243Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T00:16:25.7111062Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T00:16:25.7111892Z state without impacting any branches by switching back to a branch.
+2026-12-09T00:16:25.7112536Z 
+2026-12-09T00:16:25.7112862Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T00:16:25.7113562Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T00:16:25.7113988Z 
+2026-12-09T00:16:25.7114400Z   git switch -c <new-branch-name>
+2026-12-09T00:16:25.7114690Z 
+2026-12-09T00:16:25.7114855Z Or undo this operation with:
+2026-12-09T00:16:25.7115107Z 
+2026-12-09T00:16:25.7115253Z   git switch -
+2026-12-09T00:16:25.7115447Z 
+2026-12-09T00:16:25.7115797Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T00:16:25.7116309Z 
+2026-12-09T00:16:25.7116761Z HEAD is now at 4ef3b80 runtime: publish verified cumulative native and Rapier custody for source75
+2026-12-09T00:16:25.8333397Z ##[endgroup]
+2026-12-09T00:16:25.8391266Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T00:16:25.8438509Z 4ef3b80abec9ffb29186467ba11258abb538ef3b
+2026-12-09T00:16:25.8451339Z ##[group]Removing auth
+2026-12-09T00:16:25.8455507Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T00:16:25.8500676Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T00:16:25.8772013Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T00:16:25.8809058Z http.https://github.com/.extraheader
+2026-12-09T00:16:25.8823148Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T00:16:25.8866455Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T00:16:25.9130623Z ##[endgroup]
+2026-12-09T00:16:25.9378573Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-09T00:16:25.9379018Z with:
+2026-12-09T00:16:25.9379422Z   artifact-ids: 16231031072
+2026-12-09T00:16:25.9382271Z   github-token: ***
+2026-12-09T00:16:25.9382506Z   run-id: 48188171570
+2026-12-09T00:16:25.9382726Z   merge-multiple: true
+2026-12-09T00:16:25.9382961Z   path: build/linux-runtime
+2026-12-09T00:16:25.9383209Z   repository: techrote/cybersand
+2026-12-09T00:16:25.9383449Z env:
+2026-12-09T00:16:25.9383633Z   GIT_LFS_SKIP_SMUDGE: 1
+2026-12-09T00:16:25.9383865Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T00:16:25.9384396Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-09T00:16:25.9385114Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-09T00:16:25.9385550Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-09T00:16:25.9385949Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-09T00:16:25.9386601Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-09T00:16:25.9387352Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-09T00:16:25.9387776Z   LIBGL_ALWAYS_SOFTWARE: 1
+2026-12-09T00:16:25.9388002Z   GALLIVM_PERF: nopt
+2026-12-09T00:16:25.9388220Z   GODOT_SILENCE_ROOT_WARNING: 1
+2026-12-09T00:16:25.9388456Z ##[endgroup]
+2026-12-09T00:16:26.0958943Z Downloading artifacts by ID
+2026-12-09T00:16:26.0965319Z Fetching artifact list for workflow run 48188171570 in repository techrote/cybersand
+2026-12-09T00:16:26.1060470Z (node:2329) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T00:16:26.1061303Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T00:16:26.1351791Z (node:2329) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T00:16:26.4073399Z Found 19 artifact(s)
+2026-12-09T00:16:26.4074558Z Preparing to download the following artifacts:
+2026-12-09T00:16:26.4075851Z - linux-runtime-48188171570-1 (ID: 16231031072, Size: 22883095, Expected Digest: sha256:a31608c258d7b86357154cce55c57aa06f69ecb86aec2c9de3d60a5d349f66cd)
+2026-12-09T00:16:26.4116664Z Downloading artifact '16231031072' from 'techrote/cybersand'
+2026-12-09T00:16:26.6868134Z Redirecting to blob download url: https://productionresultssa18.blob.core.windows.net/actions-results/c89051f7-892a-8099-a8c7-79af951fcd7e/workflow-job-run-468cd97d-344d-51b0-b47f-cf32f353ffad/artifacts/b6fa2d9cbfa8bf1eaab81f9048c765e2421d4289e7c52b69886128543fe2eb57.zip
+2026-12-09T00:16:26.6869878Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/linux-runtime
+2026-12-09T00:16:27.0361684Z (node:2329) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-09T00:16:29.1447920Z SHA256 digest of downloaded artifact is a31608c258d7b86357154cce55c57aa06f69ecb86aec2c9de3d60a5d349f66cd
+2026-12-09T00:16:29.1448790Z Artifact download completed successfully.
+2026-12-09T00:16:29.1449138Z Total of 1 artifact(s) downloaded
+2026-12-09T00:16:29.1453787Z Download artifact has finished successfully
+2026-12-09T00:16:29.2839499Z ##[group]Run set -euo pipefail
+2026-12-09T00:16:29.2839919Z [36;1mset -euo pipefail[0m
+2026-12-09T00:16:29.2840296Z [36;1mtest "$(cat build/linux-runtime/source-sha.txt)" = "$GITHUB_SHA"[0m
+2026-12-09T00:16:29.2840825Z [36;1m(cd build/linux-runtime && sha256sum --check --strict runtime.sha256)[0m
+2026-12-09T00:16:29.2841434Z [36;1mcp build/linux-runtime/libcybersand_native.linux.x86_64.so godot/addons/cybersand_native/bin/[0m
+2026-12-09T00:16:29.2842408Z [36;1mcp build/linux-runtime/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so godot/addons/godot-rapier2d/bin/[0m
+2026-12-09T00:16:29.2843075Z [36;1mtools/check_linux_runtime_floor.sh[0m
+2026-12-09T00:16:29.2890123Z shell: /usr/bin/bash -e {0}
+2026-12-09T00:16:29.2890393Z env:
+2026-12-09T00:16:29.2890592Z   GIT_LFS_SKIP_SMUDGE: 1
+2026-12-09T00:16:29.2890831Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T00:16:29.2891423Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-09T00:16:29.2892304Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-09T00:16:29.2892743Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-09T00:16:29.2893095Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-09T00:16:29.2893744Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-09T00:16:29.2894479Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-09T00:16:29.2894901Z   LIBGL_ALWAYS_SOFTWARE: 1
+2026-12-09T00:16:29.2895135Z   GALLIVM_PERF: nopt
+2026-12-09T00:16:29.2895347Z   GODOT_SILENCE_ROOT_WARNING: 1
+2026-12-09T00:16:29.2895589Z ##[endgroup]
+2026-12-09T00:16:29.3403571Z libcybersand_native.linux.x86_64.so: OK
+2026-12-09T00:16:29.4244720Z libgodot_rapier.linux.x86_64-unknown-linux-gnu.so: OK
+2026-12-09T00:16:30.5976918Z Linux runtime floor passed: GLIBC_2.34 bundle (CyberSand GLIBC_2.33, GLIBCXX_3.4.30, CXXABI_1.3.9; Rapier2D GLIBC_2.34)
+2026-12-09T00:16:30.6391198Z ##[group]Run set -euo pipefail
+2026-12-09T00:16:30.6391566Z [36;1mset -euo pipefail[0m
+2026-12-09T00:16:30.6392742Z [36;1mtimeout 1200 curl --fail --location --retry 3 --output "$RUNNER_TEMP/godot.zip" "$GODOT_URL"[0m
+2026-12-09T00:16:30.6393935Z [36;1mecho "$GODOT_SHA256  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict[0m
+2026-12-09T00:16:30.6394907Z [36;1munzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"[0m
+2026-12-09T00:16:30.6395393Z [36;1mchmod +x "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"[0m
+2026-12-09T00:16:30.6395992Z [36;1mtest "$("$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" --version)" = "$GODOT_VERSION"[0m
+2026-12-09T00:16:30.6396534Z [36;1mbash tools/ci/prepare_linux_display.sh[0m
+2026-12-09T00:16:30.6451024Z shell: /usr/bin/bash -e {0}
+2026-12-09T00:16:30.6451276Z env:
+2026-12-09T00:16:30.6451485Z   GIT_LFS_SKIP_SMUDGE: 1
+2026-12-09T00:16:30.6452048Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T00:16:30.6453225Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-09T00:16:30.6453938Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-09T00:16:30.6454377Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-09T00:16:30.6454724Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-09T00:16:30.6455370Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-09T00:16:30.6456133Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-09T00:16:30.6456851Z   LIBGL_ALWAYS_SOFTWARE: 1
+2026-12-09T00:16:30.6457087Z   GALLIVM_PERF: nopt
+2026-12-09T00:16:30.6457313Z   GODOT_SILENCE_ROOT_WARNING: 1
+2026-12-09T00:16:30.6457770Z ##[endgroup]
+2026-12-09T00:16:30.6956628Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-12-09T00:16:30.6957343Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-12-09T00:16:30.6957832Z 
+2026-12-09T00:16:30.8736690Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-09T00:16:30.8737558Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-09T00:16:31.1320805Z 
+2026-12-09T00:16:31.1501979Z  93 72.1M   93 67.4M    0     0   154M      0 --:--:-- --:--:-- --:--:--  154M
+2026-12-09T00:16:31.1503127Z 100 72.1M  100 72.1M    0     0   158M      0 --:--:-- --:--:-- --:--:--  260M
+2026-12-09T00:16:31.2106821Z /home/runner/work/_temp/godot.zip: OK
+2026-12-09T00:16:32.5845001Z Display packages already installed; no package-mirror request needed.
+2026-12-09T00:16:32.5927948Z ##[group]Run domain=off
+2026-12-09T00:16:32.5928233Z [36;1mdomain=off[0m
+2026-12-09T00:16:32.5928439Z [36;1mregion=off[0m
+2026-12-09T00:16:32.5928706Z [36;1mif [[ 'liquid' == 'region-render-controls' ]]; then[0m
+2026-12-09T00:16:32.5929032Z [36;1m  domain=default[0m
+2026-12-09T00:16:32.5929258Z [36;1m  region=on[0m
+2026-12-09T00:16:32.5929461Z [36;1mfi[0m
+2026-12-09T00:16:32.5929819Z [36;1mxvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24 -nolisten tcp" \[0m
+2026-12-09T00:16:32.5930454Z [36;1m  python3 tools/admission_003/completion_002/qualification/run_candidate_controls.py \[0m
+2026-12-09T00:16:32.5931254Z [36;1m  --platform linux --group 'liquid' --material-domain "$domain" --static-region-cache "$region" --expected-source "$GITHUB_SHA" \[0m
+2026-12-09T00:16:32.5932326Z [36;1m  --runtime-artifact build/linux-runtime --godot "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" \[0m
+2026-12-09T00:16:32.5933140Z [36;1m  --godot-archive "$RUNNER_TEMP/godot.zip" --output build/completion-002-linux-liquid[0m
+2026-12-09T00:16:32.5974853Z shell: /usr/bin/bash -e {0}
+2026-12-09T00:16:32.5975099Z env:
+2026-12-09T00:16:32.5975299Z   GIT_LFS_SKIP_SMUDGE: 1
+2026-12-09T00:16:32.5975538Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T00:16:32.5976085Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-09T00:16:32.5976784Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-09T00:16:32.5977218Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-09T00:16:32.5977561Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-09T00:16:32.5978210Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-09T00:16:32.5978946Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-09T00:16:32.5979378Z   LIBGL_ALWAYS_SOFTWARE: 1
+2026-12-09T00:16:32.5979604Z   GALLIVM_PERF: nopt
+2026-12-09T00:16:32.5979813Z   GODOT_SILENCE_ROOT_WARNING: 1
+2026-12-09T00:16:32.5980039Z ##[endgroup]
+2026-12-09T00:16:35.3651240Z Running import, timeout 1200.0s: ['/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64', '--headless', '--path', '/home/runner/work/cybersand/cybersand/godot', '--editor', '--quit']
+2026-12-09T00:16:46.6226445Z Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)
+2026-12-09T00:16:46.6227946Z Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+2026-12-09T00:16:46.6228615Z 
+2026-12-09T00:16:46.6229184Z [92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+2026-12-09T00:16:46.6230125Z [   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+2026-12-09T00:16:46.6230852Z [   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+2026-12-09T00:16:46.6231547Z [  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+2026-12-09T00:16:46.6232585Z [  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+2026-12-09T00:16:46.6233250Z [  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+2026-12-09T00:16:46.6233884Z [  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+2026-12-09T00:16:46.6234491Z [  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+2026-12-09T00:16:46.6234998Z [92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+2026-12-09T00:16:46.6235337Z [0m
+2026-12-09T00:16:46.6235863Z [   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (1351 steps)[39m[0m
+2026-12-09T00:16:46.6236600Z [   0% ] [90m[1mupdate_scripts_classes[22m | RapierAnimatableBody2D[39m[0m
+2026-12-09T00:16:46.6237179Z [   0% ] [90m[1mupdate_scripts_classes[22m | RapierArea2D[39m[0m
+2026-12-09T00:16:46.6238286Z [   0% ] [90m[1mupdate_scripts_classes[22m | RapierCharacterBody2D[39m[0m
+2026-12-09T00:16:46.6238857Z [   0% ] [90m[1mupdate_scripts_classes[22m | RapierDampedSpringJoint2D[39m[0m
+2026-12-09T00:16:46.6239387Z [   0% ] [90m[1mupdate_scripts_classes[22m | RapierFixedJoint2D[39m[0m
+2026-12-09T00:16:46.6239886Z [   0% ] [90m[1mupdate_scripts_classes[22m | RapierGrooveJoint2D[39m[0m
+2026-12-09T00:16:46.6240386Z [   0% ] [90m[1mupdate_scripts_classes[22m | RapierPhysicalBone2D[39m[0m
+2026-12-09T00:16:46.6240869Z [   0% ] [90m[1mupdate_scripts_classes[22m | RapierPinJoint2D[39m[0m
+2026-12-09T00:16:46.6241345Z [   0% ] [90m[1mupdate_scripts_classes[22m | RapierRigidBody2D[39m[0m
+2026-12-09T00:16:46.6241815Z [   0% ] [90m[1mupdate_scripts_classes[22m | RapierRopeJoint2D[39m[0m
+2026-12-09T00:16:46.6242619Z [   0% ] [90m[1mupdate_scripts_classes[22m | RapierStaticBody2D[39m[0m
+2026-12-09T00:16:46.6243088Z [   0% ] [90m[1mupdate_scripts_classes[22m | Faucet2D[39m[0m
+2026-12-09T00:16:46.6243485Z [   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6243851Z [   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6244255Z [   1% ] [90m[1mupdate_scripts_classes[22m | Fluid2DRenderer[39m[0m
+2026-12-09T00:16:46.6244739Z [   1% ] [90m[1mupdate_scripts_classes[22m | Fluid2DShaderRenderer[39m[0m
+2026-12-09T00:16:46.6245164Z [   1% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6245512Z [   1% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6245869Z [   1% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6246213Z [   1% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6246806Z [   1% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6247241Z [   1% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6247594Z [   1% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6247970Z [   1% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6248326Z [   1% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6248676Z [   1% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6249023Z [   1% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6249393Z [   1% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6249750Z [   2% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6250105Z [   2% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6250452Z [   2% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6250795Z [   2% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6251236Z [   2% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6271560Z [   2% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6272000Z [   2% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6272797Z [   2% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6273186Z [   2% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6273554Z [   2% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6273906Z [   2% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6274252Z [   2% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6274614Z [   2% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6274963Z [   3% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6275318Z [   3% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6275660Z [   3% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6276004Z [   3% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6276350Z [   3% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6276915Z [   3% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6277394Z [   3% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6277749Z [   3% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6278099Z [   3% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6278470Z [   3% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6278821Z [   3% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6279163Z [   3% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6279506Z [   3% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6279846Z [   3% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6280189Z [   4% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6280534Z [   4% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6280876Z [   4% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6281228Z [   4% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6281583Z [   4% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6281928Z [   4% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6282634Z [   4% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6282994Z [   4% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6283340Z [   4% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6283691Z [   4% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6284034Z [   4% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6284378Z [   4% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6284730Z [   4% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6285079Z [   5% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6285421Z [   5% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6285770Z [   5% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6286119Z [   5% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6286466Z [   5% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6286818Z [   5% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6287165Z [   5% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6287510Z [   5% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6287860Z [   5% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6288203Z [   5% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6288545Z [   5% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6288888Z [   5% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6289236Z [   5% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6289579Z [   5% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6289928Z [   6% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6290272Z [   6% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6290636Z [   6% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6290982Z [   6% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6291329Z [   6% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6291676Z [   6% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6292021Z [   6% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6292761Z [   6% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6293121Z [   6% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6293471Z [   6% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6293826Z [   6% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6294334Z [   6% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6294788Z [   6% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6295141Z [   7% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6295490Z [   7% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6295837Z [   7% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6296185Z [   7% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6296530Z [   7% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6296875Z [   7% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6297223Z [   7% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6297568Z [   7% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6297912Z [   7% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6298255Z [   7% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6298604Z [   7% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6298954Z [   7% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6299306Z [   7% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6299648Z [   7% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6299994Z [   8% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6300339Z [   8% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6300679Z [   8% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6301026Z [   8% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6301375Z [   8% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6301716Z [   8% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6302261Z [   8% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6302762Z [   8% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6303117Z [   8% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6303466Z [   8% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6303811Z [   8% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6304156Z [   8% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6304508Z [   8% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6304862Z [   9% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6305208Z [   9% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6305555Z [   9% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6305917Z [   9% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6306272Z [   9% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6306620Z [   9% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6306964Z [   9% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6307320Z [   9% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6307670Z [   9% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6308206Z [   9% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6308564Z [   9% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6309063Z [   9% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6309418Z [   9% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6309995Z [   9% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6310476Z [  10% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6310964Z [  10% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6311332Z [  10% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6311806Z [  10% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6312795Z [  10% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6313603Z [  10% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6314252Z [  10% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6314863Z [  10% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6315474Z [  10% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6316083Z [  10% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6316696Z [  10% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6317448Z [  10% ] [90m[1mupdate_scripts_classes[22m | CyberDepthCompositor[39m[0m
+2026-12-09T00:16:46.6318212Z [  10% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6318973Z [  11% ] [90m[1mupdate_scripts_classes[22m | CyberDepthLabFixture[39m[0m
+2026-12-09T00:16:46.6319843Z [  11% ] [90m[1mupdate_scripts_classes[22m | CyberDepthLayerRuntime[39m[0m
+2026-12-09T00:16:46.6320699Z [  11% ] [90m[1mupdate_scripts_classes[22m | CyberDepthLayerSurface[39m[0m
+2026-12-09T00:16:46.6321396Z [  11% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6322429Z [  11% ] [90m[1mupdate_scripts_classes[22m | CyberSemanticPlaneRuntime[39m[0m
+2026-12-09T00:16:46.6323192Z [  11% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6323807Z [  11% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6324417Z [  11% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6325043Z [  11% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6325659Z [  11% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6326271Z [  11% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6326868Z [  11% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6327494Z [  11% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6328121Z [  11% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6328770Z [  12% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6329393Z [  12% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6330008Z [  12% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6330628Z [  12% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6331240Z [  12% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6331850Z [  12% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6332616Z [  12% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6333228Z [  12% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6333836Z [  12% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6334441Z [  12% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6335050Z [  12% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6335668Z [  12% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6336295Z [  12% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6336925Z [  13% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6337534Z [  13% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6338144Z [  13% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6338760Z [  13% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6339382Z [  13% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6340182Z [  13% ] [90m[1mupdate_scripts_classes[22m | CyberDeepworksArchitecture[39m[0m
+2026-12-09T00:16:46.6341130Z [  13% ] [90m[1mupdate_scripts_classes[22m | CyberDeepworksExhibits[39m[0m
+2026-12-09T00:16:46.6342021Z [  13% ] [90m[1mupdate_scripts_classes[22m | CyberDeepworksMap[39m[0m
+2026-12-09T00:16:46.6343215Z [  13% ] [90m[1mupdate_scripts_classes[22m | CyberDeepworksRuntime[39m[0m
+2026-12-09T00:16:46.6344361Z [  13% ] [90m[1mupdate_scripts_classes[22m | CyberPixelFlyersFlightModel[39m[0m
+2026-12-09T00:16:46.6345307Z [  13% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6346065Z [  13% ] [90m[1mupdate_scripts_classes[22m | CyberActorPrototype[39m[0m
+2026-12-09T00:16:46.6346978Z [  13% ] [90m[1mupdate_scripts_classes[22m | CyberActorPrototypeOverlay[39m[0m
+2026-12-09T00:16:46.6347931Z [  13% ] [90m[1mupdate_scripts_classes[22m | CyberActorPrototypePanel[39m[0m
+2026-12-09T00:16:46.6348863Z [  14% ] [90m[1mupdate_scripts_classes[22m | CyberActorPrototypeSession[39m[0m
+2026-12-09T00:16:46.6349789Z [  14% ] [90m[1mupdate_scripts_classes[22m | CyberActorRigActuation[39m[0m
+2026-12-09T00:16:46.6350700Z [  14% ] [90m[1mupdate_scripts_classes[22m | CyberActorRigCatalog[39m[0m
+2026-12-09T00:16:46.6351481Z [  14% ] [90m[1mupdate_scripts_classes[22m | CyberActorRigEffects[39m[0m
+2026-12-09T00:16:46.6352391Z [  14% ] [90m[1mupdate_scripts_classes[22m | CyberActorRigMotor[39m[0m
+2026-12-09T00:16:46.6353212Z [  14% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6353888Z [  14% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6354507Z [  14% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6355098Z [  14% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6355689Z [  14% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6356284Z [  14% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6356870Z [  14% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6357457Z [  14% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6358052Z [  15% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6358638Z [  15% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6359227Z [  15% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6359823Z [  15% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6360410Z [  15% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6361000Z [  15% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6361661Z [  15% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6479410Z [  15% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6480130Z [  15% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6480759Z [  15% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6481366Z [  15% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6481967Z [  15% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6482741Z [  15% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6483324Z [  15% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6484027Z [  16% ] [90m[1mupdate_scripts_classes[22m | CyberBlacksiteNine[39m[0m
+2026-12-09T00:16:46.6484870Z [  16% ] [90m[1mupdate_scripts_classes[22m | CyberBlacksiteNineArt[39m[0m
+2026-12-09T00:16:46.6485741Z [  16% ] [90m[1mupdate_scripts_classes[22m | CyberBlacksiteNineDepths[39m[0m
+2026-12-09T00:16:46.6486619Z [  16% ] [90m[1mupdate_scripts_classes[22m | CyberBlacksiteNineLayout[39m[0m
+2026-12-09T00:16:46.6487507Z [  16% ] [90m[1mupdate_scripts_classes[22m | CyberBlacksiteNineMidworks[39m[0m
+2026-12-09T00:16:46.6488447Z [  16% ] [90m[1mupdate_scripts_classes[22m | CyberBlacksiteNinePresentation[39m[0m
+2026-12-09T00:16:46.6489373Z [  16% ] [90m[1mupdate_scripts_classes[22m | CyberBlacksiteNineSurface[39m[0m
+2026-12-09T00:16:46.6490260Z [  16% ] [90m[1mupdate_scripts_classes[22m | CyberBlitMaterialPublisher[39m[0m
+2026-12-09T00:16:46.6491086Z [  16% ] [90m[1mupdate_scripts_classes[22m | CyberCellWorld[39m[0m
+2026-12-09T00:16:46.6491764Z [  16% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6492548Z [  16% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6493685Z [  16% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6494392Z [  16% ] [90m[1mupdate_scripts_classes[22m | CyberDemoSaveCodec[39m[0m
+2026-12-09T00:16:46.6495186Z [  17% ] [90m[1mupdate_scripts_classes[22m | CyberDemoWorlds[39m[0m
+2026-12-09T00:16:46.6496047Z [  17% ] [90m[1mupdate_scripts_classes[22m | CyberEngineLabReferenceFixture[39m[0m
+2026-12-09T00:16:46.6496818Z [  17% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6497526Z [  17% ] [90m[1mupdate_scripts_classes[22m | CyberExperimentTower[39m[0m
+2026-12-09T00:16:46.6498245Z [  17% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6498841Z [  17% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6499600Z [  17% ] [90m[1mupdate_scripts_classes[22m | CyberFullImageRingPublisher[39m[0m
+2026-12-09T00:16:46.6500357Z [  17% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6500969Z [  17% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6501579Z [  17% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6502655Z [  17% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6503668Z [  17% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6504631Z [  17% ] [90m[1mupdate_scripts_classes[22m | CyberIndustrialUnderswamp[39m[0m
+2026-12-09T00:16:46.6505213Z [  17% ] [90m[1mupdate_scripts_classes[22m | CyberInteractionPolicy[39m[0m
+2026-12-09T00:16:46.6505768Z [  18% ] [90m[1mupdate_scripts_classes[22m | CyberInteractionPolicyProbe[39m[0m
+2026-12-09T00:16:46.6506344Z [  18% ] [90m[1mupdate_scripts_classes[22m | CyberLiquidComparisonPanel[39m[0m
+2026-12-09T00:16:46.6506821Z [  18% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6507185Z [  18% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6507533Z [  18% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6507889Z [  18% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6508351Z [  18% ] [90m[1mupdate_scripts_classes[22m | CyberMaterialAppearanceLut[39m[0m
+2026-12-09T00:16:46.6508798Z [  18% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6509142Z [  18% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6509486Z [  18% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6509829Z [  18% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6510273Z [  18% ] [90m[1mupdate_scripts_classes[22m | CyberMaterialLabCatalogue[39m[0m
+2026-12-09T00:16:46.6510824Z [  18% ] [90m[1mupdate_scripts_classes[22m | CyberMaterialLabExperiment[39m[0m
+2026-12-09T00:16:46.6511264Z [  19% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6511612Z [  19% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6511980Z [  19% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6512687Z [  19% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6513045Z [  19% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6513545Z [  19% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6513893Z [  19% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6514391Z [  19% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6514742Z [  19% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6515226Z [  19% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6515577Z [  19% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6516056Z [  19% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6516568Z [  19% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6517410Z [  19% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6518469Z [  20% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6519262Z [  20% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6519818Z [  20% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6520268Z [  20% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6520711Z [  20% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6521156Z [  20% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6521566Z [  20% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6521994Z [  20% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6522897Z [  20% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6523292Z [  20% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6523876Z [  20% ] [90m[1mupdate_scripts_classes[22m | CyberMicroScenarioCatalogue[39m[0m
+2026-12-09T00:16:46.6524618Z [  20% ] [90m[1mupdate_scripts_classes[22m | CyberMicroScenarioComparison[39m[0m
+2026-12-09T00:16:46.6525349Z [  20% ] [90m[1mupdate_scripts_classes[22m | CyberMicroScenarioContract[39m[0m
+2026-12-09T00:16:46.6526041Z [  21% ] [90m[1mupdate_scripts_classes[22m | CyberMicroScenarioHost[39m[0m
+2026-12-09T00:16:46.6526721Z [  21% ] [90m[1mupdate_scripts_classes[22m | CyberMicroScenarioIdentity[39m[0m
+2026-12-09T00:16:46.6527367Z [  21% ] [90m[1mupdate_scripts_classes[22m | CyberMicroScenarioPanel[39m[0m
+2026-12-09T00:16:46.6527945Z [  21% ] [90m[1mupdate_scripts_classes[22m | CyberMicroScenarioReferencePack[39m[0m
+2026-12-09T00:16:46.6528684Z [  21% ] [90m[1mupdate_scripts_classes[22m | CyberMicroScenarioTelemetry[39m[0m
+2026-12-09T00:16:46.6529370Z [  21% ] [90m[1mupdate_scripts_classes[22m | CyberMicroScenarioWorkbench[39m[0m
+2026-12-09T00:16:46.6530189Z [  21% ] [90m[1mupdate_scripts_classes[22m | CyberMiddleCyberberbia[39m[0m
+2026-12-09T00:16:46.6531045Z [  21% ] [90m[1mupdate_scripts_classes[22m | CyberNeonReliquary[39m[0m
+2026-12-09T00:16:46.6531748Z [  21% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6532417Z [  21% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6532902Z [  21% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6533411Z [  21% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6533768Z [  21% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6534331Z [  21% ] [90m[1mupdate_scripts_classes[22m | CyberPaletteShader[39m[0m
+2026-12-09T00:16:46.6534843Z [  22% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6535269Z [  22% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6535697Z [  22% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6536119Z [  22% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6536598Z [  22% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6536980Z [  22% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6537471Z [  22% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6537834Z [  22% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6538320Z [  22% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6538687Z [  22% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6539180Z [  22% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6539537Z [  22% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6540189Z [  22% ] [90m[1mupdate_scripts_classes[22m | CyberPhysicalActorArena[39m[0m
+2026-12-09T00:16:46.6540860Z [  23% ] [90m[1mupdate_scripts_classes[22m | CyberPhysicalActorCatalog[39m[0m
+2026-12-09T00:16:46.6541453Z [  23% ] [90m[1mupdate_scripts_classes[22m | CyberPhysicalActorEffects[39m[0m
+2026-12-09T00:16:46.6542450Z [  23% ] [90m[1mupdate_scripts_classes[22m | CyberPhysicalActorOverlay[39m[0m
+2026-12-09T00:16:46.6543501Z [  23% ] [90m[1mupdate_scripts_classes[22m | CyberPhysicalActorRig[39m[0m
+2026-12-09T00:16:46.6544230Z [  23% ] [90m[1mupdate_scripts_classes[22m | CyberPhysicalActorScript[39m[0m
+2026-12-09T00:16:46.6544912Z [  23% ] [90m[1mupdate_scripts_classes[22m | CyberPhysicalActorSession[39m[0m
+2026-12-09T00:16:46.6545389Z [  23% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6545996Z [  23% ] [90m[1mupdate_scripts_classes[22m | CyberPhysicalFlightController[39m[0m
+2026-12-09T00:16:46.6546707Z [  23% ] [90m[1mupdate_scripts_classes[22m | CyberPhysicalFlightCourse[39m[0m
+2026-12-09T00:16:46.6547396Z [  23% ] [90m[1mupdate_scripts_classes[22m | CyberPhysicalFlightCourseView[39m[0m
+2026-12-09T00:16:46.6547874Z [  23% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6548470Z [  23% ] [90m[1mupdate_scripts_classes[22m | CyberPhysicalFlightEpisode[39m[0m
+2026-12-09T00:16:46.6548930Z [  23% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6549603Z [  23% ] [90m[1mupdate_scripts_classes[22m | CyberPhysicalFlightObservationAdapter[39m[0m
+2026-12-09T00:16:46.6550795Z [  24% ] [90m[1mupdate_scripts_classes[22m | CyberPhysicalFlightProfile[39m[0m
+2026-12-09T00:16:46.6551702Z [  24% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6553475Z [  24% ] [90m[1mupdate_scripts_classes[22m | CyberPhysicalFlightTeacher[39m[0m
+2026-12-09T00:16:46.6554189Z [  24% ] [90m[1mupdate_scripts_classes[22m | CyberPhysicalUsableCourse[39m[0m
+2026-12-09T00:16:46.6554982Z [  24% ] [90m[1mupdate_scripts_classes[22m | CyberPhysicalUsableEquipment[39m[0m
+2026-12-09T00:16:46.6555734Z [  24% ] [90m[1mupdate_scripts_classes[22m | CyberPhysicalUsableLoadouts[39m[0m
+2026-12-09T00:16:46.6556467Z [  24% ] [90m[1mupdate_scripts_classes[22m | CyberPhysicalUsableRuntime[39m[0m
+2026-12-09T00:16:46.6557164Z [  24% ] [90m[1mupdate_scripts_classes[22m | CyberPhysicalUsableScript[39m[0m
+2026-12-09T00:16:46.6557758Z [  24% ] [90m[1mupdate_scripts_classes[22m | CyberPhysicsCharacterisation[39m[0m
+2026-12-09T00:16:46.6558454Z [  24% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6558996Z [  24% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6559460Z [  24% ] [90m[1mupdate_scripts_classes[22m | CyberPixelCameraTransform[39m[0m
+2026-12-09T00:16:46.6560045Z [  24% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6560644Z [  25% ] [90m[1mupdate_scripts_classes[22m | CyberPlayableCourseLap[39m[0m
+2026-12-09T00:16:46.6561120Z [  25% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6561675Z [  25% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6562710Z [  25% ] [90m[1mupdate_scripts_classes[22m | CyberPlayerAcrobatController[39m[0m
+2026-12-09T00:16:46.6563774Z [  25% ] [90m[1mupdate_scripts_classes[22m | CyberPlayerActorCatalog[39m[0m
+2026-12-09T00:16:46.6564433Z [  25% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6564931Z [  25% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6565400Z [  25% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6566045Z [  25% ] [90m[1mupdate_scripts_classes[22m | CyberPlayerPlaygroundCourse[39m[0m
+2026-12-09T00:16:46.6566958Z [  25% ] [90m[1mupdate_scripts_classes[22m | CyberPlayerPlaygroundInput[39m[0m
+2026-12-09T00:16:46.6567598Z [  25% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6568112Z [  25% ] [90m[1mupdate_scripts_classes[22m | CyberPlayerPlaygroundRuntime[39m[0m
+2026-12-09T00:16:46.6568844Z [  25% ] [90m[1mupdate_scripts_classes[22m | CyberPlayerRepresentation[39m[0m
+2026-12-09T00:16:46.6569563Z [  25% ] [90m[1mupdate_scripts_classes[22m | CyberPlayerVehicleController[39m[0m
+2026-12-09T00:16:46.6570158Z [  26% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6570988Z [  26% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6571828Z [  26% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6572533Z [  26% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6573226Z [  26% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6573889Z [  26% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6574330Z [  26% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6575043Z [  26% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6575658Z [  26% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6576553Z [  26% ] [90m[1mupdate_scripts_classes[22m | CyberRapierOwnedSession[39m[0m
+2026-12-09T00:16:46.6577409Z [  26% ] [90m[1mupdate_scripts_classes[22m | CyberRapierPhysicsBridge[39m[0m
+2026-12-09T00:16:46.6577998Z [  26% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6578545Z [  26% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6579011Z [  26% ] [90m[1mupdate_scripts_classes[22m | CyberRigidBodyCoupling[39m[0m
+2026-12-09T00:16:46.6579669Z [  27% ] [90m[1mupdate_scripts_classes[22m | CyberSampledCharacter[39m[0m
+2026-12-09T00:16:46.6580313Z [  27% ] [90m[1mupdate_scripts_classes[22m | CyberSewertechAlley[39m[0m
+2026-12-09T00:16:46.6580749Z [  27% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6581335Z [  27% ] [90m[1mupdate_scripts_classes[22m | CyberShowcasePresentation[39m[0m
+2026-12-09T00:16:46.6581995Z [  27% ] [90m[1mupdate_scripts_classes[22m | CyberShowcaseTiles[39m[0m
+2026-12-09T00:16:46.6582752Z [  27% ] [90m[1mupdate_scripts_classes[22m | CyberSimulationSnapshot[39m[0m
+2026-12-09T00:16:46.6583419Z [  27% ] [90m[1mupdate_scripts_classes[22m | CyberSimulationWorker[39m[0m
+2026-12-09T00:16:46.6583935Z [  27% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6584416Z [  27% ] [90m[1mupdate_scripts_classes[22m | CyberThunderbowlArena[39m[0m
+2026-12-09T00:16:46.6585081Z [  27% ] [90m[1mupdate_scripts_classes[22m | CyberThunderbowlContract[39m[0m
+2026-12-09T00:16:46.6585722Z [  27% ] [90m[1mupdate_scripts_classes[22m | CyberTickFailureProbe[39m[0m
+2026-12-09T00:16:46.6586215Z [  27% ] [90m[1mupdate_scripts_classes[22m | CyberTowerPanel[39m[0m
+2026-12-09T00:16:46.6586843Z [  27% ] [90m[1mupdate_scripts_classes[22m | CyberTransportProbe[39m[0m
+2026-12-09T00:16:46.6587573Z [  28% ] [90m[1mupdate_scripts_classes[22m | CyberTransportProfiles[39m[0m
+2026-12-09T00:16:46.6588238Z [  28% ] [90m[1mupdate_scripts_classes[22m | CyberTransportProfilePanel[39m[0m
+2026-12-09T00:16:46.6588819Z [  28% ] [90m[1mupdate_scripts_classes[22m | CyberUsableCatalog[39m[0m
+2026-12-09T00:16:46.6589707Z [  28% ] [90m[1mupdate_scripts_classes[22m | CyberUsableOverlay[39m[0m
+2026-12-09T00:16:46.6590356Z [  28% ] [90m[1mupdate_scripts_classes[22m | CyberUsableRuntime[39m[0m
+2026-12-09T00:16:46.6590869Z [  28% ] [90m[1mupdate_scripts_classes[22m | CyberUsableSession[39m[0m
+2026-12-09T00:16:46.6591617Z [  28% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6592618Z [  28% ] [90m[1mupdate_scripts_classes[22m | CyberWaterExperimentBlind[39m[0m
+2026-12-09T00:16:46.6593576Z [  28% ] [90m[1mupdate_scripts_classes[22m | CyberWaterExperimentContract[39m[0m
+2026-12-09T00:16:46.6594615Z [  28% ] [90m[1mupdate_scripts_classes[22m | CyberWaterExperimentPanel[39m[0m
+2026-12-09T00:16:46.6595637Z [  28% ] [90m[1mupdate_scripts_classes[22m | CyberWaterExperimentProfiles[39m[0m
+2026-12-09T00:16:46.6596369Z [  28% ] [90m[1mupdate_scripts_classes[22m | CyberWaterFeelScenarios[39m[0m
+2026-12-09T00:16:46.6596985Z [  28% ] [90m[1mupdate_scripts_classes[22m | CyberWaterFeelWebProbe[39m[0m
+2026-12-09T00:16:46.6597598Z [  28% ] [90m[1mupdate_scripts_classes[22m | CyberWaterPresentationModel[39m[0m
+2026-12-09T00:16:46.6598205Z [  29% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6599078Z [  29% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6599671Z [  29% ] [90m[1mupdate_scripts_classes[22m | CyberWebCapabilities[39m[0m
+2026-12-09T00:16:46.6600122Z [  29% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6600686Z [  29% ] [90m[1mupdate_scripts_classes[22m | CyberWebDemoMenu[39m[0m
+2026-12-09T00:16:46.6601277Z [  29% ] [90m[1mupdate_scripts_classes[22m | CyberWebRapierProbe[39m[0m
+2026-12-09T00:16:46.6601806Z [  29% ] [90m[1mupdate_scripts_classes[22m | CyberWebWorkerProbe[39m[0m
+2026-12-09T00:16:46.6602517Z [  29% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6603023Z [  29% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6603396Z [  29% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6603892Z [  29% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6604248Z [  29% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6605122Z [  29% ] [90m[1mupdate_scripts_classes[22m | CyberWorkbenchActorManipulator[39m[0m
+2026-12-09T00:16:46.6605846Z [  30% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6606220Z [  30% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6606711Z [  30% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6607397Z [  30% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6607941Z [  30% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6608388Z [  30% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6608910Z [  30% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6609460Z [  30% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6609820Z [  30% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6610311Z [  30% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6610999Z [  30% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6611676Z [  30% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6612329Z [  30% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6612934Z [  30% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6613297Z [  31% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6613805Z [  31% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6614159Z [  31% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6614515Z [  31% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6614864Z [  31% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6615213Z [  31% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6615562Z [  31% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6615909Z [  31% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6616266Z [  31% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6616624Z [  31% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6616968Z [  31% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6617315Z [  31% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6617666Z [  31% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6618011Z [  32% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6618355Z [  32% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6618710Z [  32% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6619053Z [  32% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6619399Z [  32% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6619755Z [  32% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6620100Z [  32% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6620742Z [  32% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6621103Z [  32% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6621454Z [  32% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6621807Z [  32% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6622418Z [  32% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6622812Z [  32% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6623161Z [  32% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6623514Z [  33% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6623859Z [  33% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6624526Z [  33% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6624934Z [  33% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6625459Z [  33% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6625824Z [  33% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6626172Z [  33% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6626779Z [  33% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6627587Z [  33% ] [90m[1mupdate_scripts_classes[22m | CyberWorkerBenchmark[39m[0m
+2026-12-09T00:16:46.6628604Z [  33% ] [90m[1mupdate_scripts_classes[22m | CyberWorldGenerationPreview[39m[0m
+2026-12-09T00:16:46.6629460Z [  33% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6630117Z [  33% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6630964Z [  33% ] [90m[1mupdate_scripts_classes[22m | CyberWorldGenerationWorkbench[39m[0m
+2026-12-09T00:16:46.6631873Z [  34% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6632731Z [  34% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6633439Z [  34% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6634103Z [  34% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6634773Z [  34% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6635455Z [  34% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6636153Z [  34% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6636631Z [  34% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6637185Z [  34% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6637599Z [  34% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6638055Z [  34% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6638477Z [  34% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6638914Z [  34% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6639355Z [  34% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6639803Z [  35% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6640286Z [  35% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6640660Z [  35% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6641138Z [  35% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6641498Z [  35% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6641974Z [  35% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6642755Z [  35% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6643407Z [  35% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6644071Z [  35% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6644712Z [  35% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6645343Z [  35% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6645965Z [  35% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6646835Z [  35% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6647630Z [  36% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6648281Z [  36% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6648929Z [  36% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6649616Z [  36% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6650248Z [  36% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6650857Z [  36% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6651470Z [  36% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6652241Z [  36% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6652873Z [  36% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6653484Z [  36% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6654093Z [  36% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6654753Z [  36% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6655396Z [  36% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6656016Z [  36% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6656625Z [  37% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6657277Z [  37% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6657928Z [  37% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6658595Z [  37% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6659213Z [  37% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6659832Z [  37% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6660450Z [  37% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6661071Z [  37% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6661779Z [  37% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6662560Z [  37% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6663168Z [  37% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6663778Z [  37% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6664381Z [  37% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6664976Z [  38% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6665605Z [  38% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6666206Z [  38% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6666832Z [  38% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6667461Z [  38% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6668083Z [  38% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6668710Z [  38% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6669325Z [  38% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6669943Z [  38% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6670553Z [  38% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6671154Z [  38% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6671761Z [  38% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6672548Z [  38% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6673364Z [  38% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6674166Z [  39% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6675038Z [  39% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6675862Z [  39% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6676579Z [  39% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6677251Z [  39% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6678146Z [  39% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6679021Z [  39% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6679733Z [  39% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6680319Z [  39% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6680985Z [  39% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6681369Z [  39% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6681868Z [  39% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6682561Z [  39% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6682972Z [  40% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6683486Z [  40% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6683843Z [  40% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6684335Z [  40% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6684718Z [  40% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6685214Z [  40% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6685612Z [  40% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6686072Z [  40% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6686631Z [  40% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6687277Z [  40% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6687839Z [  40% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6688200Z [  40% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6688719Z [  40% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6689081Z [  40% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6689616Z [  41% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6690312Z [  41% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6690688Z [  41% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6691197Z [  41% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6691558Z [  41% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6692046Z [  41% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6692658Z [  41% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6693093Z [  41% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6693517Z [  41% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6693957Z [  41% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6694562Z [  41% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6695174Z [  41% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6695775Z [  41% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6696258Z [  42% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6696888Z [  42% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6697422Z [  42% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6697930Z [  42% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6698411Z [  42% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6698813Z [  42% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6699314Z [  42% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6699673Z [  42% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6700245Z [  42% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6700663Z [  42% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6701437Z [  42% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6702223Z [  42% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6703129Z [  42% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6703899Z [  42% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6704666Z [  43% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6705311Z [  43% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6705726Z [  43% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6706231Z [  43% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6706599Z [  43% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6707092Z [  43% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6707453Z [  43% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6707805Z [  43% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6708397Z [  43% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6708890Z [  43% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6709256Z [  43% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6709777Z [  43% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6710133Z [  43% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6710483Z [  44% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6710842Z [  44% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6711190Z [  44% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6711598Z [  44% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6712044Z [  44% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6712586Z [  44% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6712938Z [  44% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6713287Z [  44% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6713642Z [  44% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6713994Z [  44% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6714341Z [  44% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6714688Z [  44% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6715037Z [  44% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6715778Z [  44% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6716615Z [  45% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6717441Z [  45% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6718266Z [  45% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6719123Z [  45% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6719964Z [  45% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6720827Z [  45% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6721743Z [  45% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6722798Z [  45% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6723636Z [  45% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6724467Z [  45% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6725296Z [  45% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6726125Z [  45% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6726594Z [  45% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6726948Z [  46% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6727296Z [  46% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6727642Z [  46% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6727990Z [  46% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6728344Z [  46% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6728895Z [  46% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6729385Z [  46% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6729750Z [  46% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6730104Z [  46% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6730453Z [  46% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6730805Z [  46% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6731155Z [  46% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6731509Z [  46% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6731996Z [  46% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6732685Z [  47% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6733118Z [  47% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6733552Z [  47% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6733921Z [  47% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6734275Z [  47% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6734623Z [  47% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6734969Z [  47% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6735317Z [  47% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6735680Z [  47% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6736170Z [  47% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6736522Z [  47% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6736871Z [  47% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6737578Z [  47% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6738217Z [  48% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6739251Z [  48% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6740235Z [  48% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6741032Z [  48% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6741742Z [  48% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6742634Z [  48% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6743310Z [  48% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6743976Z [  48% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6744632Z [  48% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6745282Z [  48% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6746092Z [  48% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6746743Z [  48% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6747395Z [  48% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6748079Z [  48% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6748763Z [  49% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6749410Z [  49% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6750077Z [  49% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6750733Z [  49% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6751385Z [  49% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6752355Z [  49% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6753184Z [  49% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6754093Z [  49% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6754887Z [  49% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6755634Z [  49% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6756507Z [  49% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6757490Z [  49% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6758656Z [  49% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6759478Z [  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6760294Z [  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6761133Z [  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6761983Z [  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6762980Z [  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6763852Z [  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6764660Z [  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6765543Z [  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6766454Z [  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6767202Z [  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6768073Z [  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6783558Z [  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6784248Z [  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6784890Z [  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6785521Z [  51% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6786137Z [  51% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6786764Z [  51% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6787388Z [  51% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6788000Z [  51% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6788560Z [  51% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6788991Z [  51% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6789357Z [  51% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6789722Z [  51% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6790080Z [  51% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6790433Z [  51% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6790779Z [  51% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6791130Z [  51% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6791478Z [  51% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6791825Z [  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6792433Z [  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6792972Z [  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6793359Z [  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6793722Z [  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6794079Z [  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6794430Z [  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6794779Z [  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6795127Z [  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6795479Z [  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6795831Z [  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6796187Z [  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6796540Z [  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6796896Z [  53% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6797245Z [  53% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6797595Z [  53% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6797946Z [  53% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6798544Z [  53% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6799009Z [  53% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6799378Z [  53% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6799727Z [  53% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6800078Z [  53% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6800439Z [  53% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6800789Z [  53% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6801137Z [  53% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6801484Z [  53% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6801829Z [  53% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6802399Z [  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6802947Z [  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6803615Z [  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6804223Z [  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6804910Z [  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6805401Z [  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6805778Z [  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6806313Z [  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6806751Z [  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6807103Z [  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6807451Z [  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6807800Z [  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6808150Z [  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6808509Z [  55% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6808864Z [  55% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6809213Z [  55% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6809560Z [  55% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6809906Z [  55% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6810254Z [  55% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6810603Z [  55% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6810977Z [  55% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6811326Z [  55% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6811704Z [  55% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6812056Z [  55% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6812671Z [  55% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6813190Z [  55% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6813900Z [  55% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6814375Z [  56% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6814729Z [  56% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6815078Z [  56% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6815711Z [  56% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6816371Z [  56% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6817010Z [  56% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6817622Z [  56% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6818231Z [  56% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6818845Z [  56% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6819453Z [  56% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6820281Z [  56% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6821025Z [  56% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6821637Z [  56% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6822429Z [  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6823044Z [  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6823649Z [  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6824259Z [  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6824864Z [  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6825464Z [  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6826066Z [  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6826670Z [  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6827272Z [  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6827879Z [  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6828488Z [  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6829098Z [  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6829705Z [  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6830305Z [  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6830904Z [  58% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6831503Z [  58% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6832304Z [  58% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6832946Z [  58% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6833569Z [  58% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6834189Z [  58% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6834807Z [  58% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6835440Z [  58% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6836066Z [  58% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6836693Z [  58% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6837314Z [  58% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6837935Z [  58% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6838554Z [  58% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6839183Z [  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6839802Z [  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6840423Z [  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6841047Z [  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6841668Z [  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6842437Z [  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6843074Z [  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6843696Z [  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6844322Z [  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6844942Z [  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6845565Z [  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6846185Z [  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6846811Z [  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6847431Z [  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6848049Z [  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6848678Z [  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6849298Z [  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6850106Z [  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6850874Z [  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6851503Z [  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6852278Z [  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6852927Z [  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6853552Z [  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6854172Z [  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6854793Z [  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6855416Z [  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6856036Z [  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6856660Z [  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6857278Z [  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6857909Z [  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6858548Z [  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6859178Z [  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6859798Z [  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6860419Z [  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6861042Z [  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6861742Z [  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6862515Z [  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6863136Z [  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6863762Z [  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6864391Z [  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6865008Z [  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6865635Z [  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6866261Z [  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6866902Z [  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6867522Z [  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6868144Z [  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6868769Z [  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6869390Z [  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6870017Z [  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6870637Z [  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6871256Z [  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6871877Z [  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6872711Z [  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6873347Z [  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6873969Z [  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6874588Z [  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6875208Z [  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6875835Z [  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6876454Z [  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6877072Z [  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6877692Z [  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6878311Z [  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6878938Z [  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6879560Z [  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6880365Z [  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6881137Z [  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6881778Z [  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6882565Z [  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6883194Z [  64% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6883816Z [  64% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6884438Z [  64% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6885122Z [  64% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6885732Z [  64% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6886336Z [  64% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6886938Z [  64% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6887555Z [  64% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6888169Z [  64% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6888781Z [  64% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6889383Z [  64% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6889987Z [  64% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6890586Z [  64% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6891188Z [  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6891786Z [  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6892546Z [  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6893156Z [  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6893757Z [  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6894367Z [  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6894964Z [  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6895569Z [  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6896173Z [  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6896773Z [  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6897374Z [  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6897980Z [  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6898601Z [  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6899202Z [  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6899811Z [  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6900421Z [  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6901038Z [  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6901654Z [  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6902433Z [  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6903071Z [  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6903698Z [  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6904328Z [  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6904948Z [  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6905567Z [  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6906187Z [  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6906807Z [  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6907429Z [  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6908051Z [  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6908671Z [  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6909298Z [  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6910134Z [  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6910910Z [  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6911543Z [  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6912310Z [  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6912944Z [  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6913568Z [  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6914191Z [  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6914812Z [  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6915436Z [  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6916069Z [  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6916690Z [  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6917307Z [  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6917935Z [  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6918565Z [  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6919193Z [  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6919815Z [  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6920432Z [  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6921051Z [  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6921684Z [  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6922455Z [  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6923080Z [  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6923703Z [  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6924324Z [  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6924944Z [  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6925570Z [  69% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6926197Z [  69% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6926815Z [  69% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6927442Z [  69% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6928064Z [  69% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6928686Z [  69% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6929313Z [  69% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6929933Z [  69% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6930556Z [  69% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6931177Z [  69% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6931799Z [  69% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6932566Z [  69% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6933203Z [  69% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6933827Z [  69% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6934449Z [  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6935074Z [  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6935698Z [  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6936318Z [  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6936939Z [  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6937560Z [  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6938179Z [  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6938827Z [  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6939458Z [  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6940081Z [  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6941020Z [  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6941655Z [  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6942538Z [  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6943168Z [  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6943789Z [  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6944415Z [  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6945044Z [  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6945663Z [  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6946283Z [  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6946917Z [  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6947537Z [  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6948163Z [  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6948787Z [  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6949411Z [  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6950035Z [  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6950661Z [  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6951283Z [  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6951904Z [  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6952739Z [  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6953402Z [  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6954039Z [  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6954660Z [  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6955287Z [  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6955963Z [  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6956531Z [  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6957050Z [  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6957453Z [  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6957818Z [  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6958534Z [  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6958970Z [  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6959455Z [  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6960048Z [  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6960429Z [  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6960975Z [  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6961573Z [  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6961936Z [  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6962793Z [  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6963256Z [  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6963721Z [  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6964367Z [  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6964986Z [  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6965349Z [  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6965964Z [  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6966626Z [  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6967016Z [  74% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6967536Z [  74% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6968102Z [  74% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6968877Z [  74% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6969539Z [  74% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6969940Z [  74% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6970572Z [  74% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6970944Z [  74% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6971323Z [  74% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6971992Z [  74% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6972819Z [  74% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6973127Z [  74% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6973419Z [  74% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6973593Z [  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6973761Z [  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6973918Z [  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6974197Z [  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6974499Z [  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6974777Z [  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6974952Z [  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6975113Z [  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6975270Z [  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6975525Z [  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6975837Z [  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6976111Z [  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6976282Z [  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6976446Z [  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6976607Z [  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6976898Z [  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6977283Z [  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6977513Z [  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6977672Z [  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6977831Z [  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6977983Z [  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6978224Z [  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6978537Z [  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6978811Z [  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6978986Z [  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6979146Z [  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6979358Z [  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6979697Z [  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6980034Z [  77% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6980406Z [  77% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6980692Z [  77% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6980971Z [  77% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6981301Z [  77% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6981621Z [  77% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6981924Z [  77% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6982376Z [  77% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6982665Z [  77% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6983175Z [  77% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6983590Z [  77% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6983885Z [  77% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6984218Z [  77% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6984536Z [  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6984733Z [  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6985006Z [  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6985175Z [  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6985335Z [  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6985490Z [  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6985648Z [  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6985815Z [  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6985973Z [  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6986129Z [  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6986279Z [  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6986435Z [  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6986586Z [  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6986743Z [  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6986900Z [  79% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6987051Z [  79% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6987208Z [  79% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6987362Z [  79% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6987520Z [  79% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6987677Z [  79% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6987839Z [  79% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6987993Z [  79% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6988140Z [  79% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6988296Z [  79% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6988447Z [  79% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6988602Z [  79% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6988753Z [  79% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6988908Z [  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6989064Z [  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6989214Z [  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6989379Z [  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6989537Z [  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6989695Z [  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6989848Z [  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6990005Z [  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6990162Z [  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6990312Z [  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6990468Z [  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6990630Z [  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6990793Z [  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6990946Z [  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6991102Z [  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6991262Z [  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6991591Z [  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6991827Z [  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6991984Z [  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6992375Z [  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6992565Z [  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6992721Z [  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6992877Z [  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6993028Z [  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6993182Z [  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6993331Z [  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6993490Z [  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6993645Z [  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6993807Z [  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6993963Z [  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6994113Z [  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6994268Z [  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6994421Z [  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6994579Z [  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6994735Z [  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6994887Z [  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6995041Z [  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6995191Z [  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6995348Z [  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6995501Z [  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6995661Z [  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6995817Z [  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6995970Z [  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6996127Z [  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6996280Z [  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6996435Z [  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6996587Z [  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6996744Z [  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6996901Z [  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6997052Z [  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6997207Z [  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6997366Z [  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6997533Z [  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6997684Z [  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6997840Z [  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6997999Z [  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6998150Z [  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6998307Z [  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6998459Z [  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6998616Z [  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6998767Z [  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6998924Z [  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6999079Z [  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6999377Z [  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6999635Z [  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6999793Z [  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.6999950Z [  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7000103Z [  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7000260Z [  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7000417Z [  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7000569Z [  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7000735Z [  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7000889Z [  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7001044Z [  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7001200Z [  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7001364Z [  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7001522Z [  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7001675Z [  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7001829Z [  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7001980Z [  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7002366Z [  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7002535Z [  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7002733Z [  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7002890Z [  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7003041Z [  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7003196Z [  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7003352Z [  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7003518Z [  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7003675Z [  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7003825Z [  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7003981Z [  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7004135Z [  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7004302Z [  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7004458Z [  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7004618Z [  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7004777Z [  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7004928Z [  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7005084Z [  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7005238Z [  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7005397Z [  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7005548Z [  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7005705Z [  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7005862Z [  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7006014Z [  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7006171Z [  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7006321Z [  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7006478Z [  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7006628Z [  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7006784Z [  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7006941Z [  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7007229Z [  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7007491Z [  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7007648Z [  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7007806Z [  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7007958Z [  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7008116Z [  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7008275Z [  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7008426Z [  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7008585Z [  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7008737Z [  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7008892Z [  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7009053Z [  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7009214Z [  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7009377Z [  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7009529Z [  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7009688Z [  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7009839Z [  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7009995Z [  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7010147Z [  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7010304Z [  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7010460Z [  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7010611Z [  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7010769Z [  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7010924Z [  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7011084Z [  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7011236Z [  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7011395Z [  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7011552Z [  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7011704Z [  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7011862Z [  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7012012Z [  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7012407Z [  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7012577Z [  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7012740Z [  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7012901Z [  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7013058Z [  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7013229Z [  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7013388Z [  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7013548Z [  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7013707Z [  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7013860Z [  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7014019Z [  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7014171Z [  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7014326Z [  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7014478Z [  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7014640Z [  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7014798Z [  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7015086Z [  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7015344Z [  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7015502Z [  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7015659Z [  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7015811Z [  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7015969Z [  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7016128Z [  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7016284Z [  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7016441Z [  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7016593Z [  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7016750Z [  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7016902Z [  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7017067Z [  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7017227Z [  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7017378Z [  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7017534Z [  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7017684Z [  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7017841Z [  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7017994Z [  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7018161Z [  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7018324Z [  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7018477Z [  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7018634Z [  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7018784Z [  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7018947Z [  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7019099Z [  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7019256Z [  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7019412Z [  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7019563Z [  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7019722Z [  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7019871Z [  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7020026Z [  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7020176Z [  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7020335Z [  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7020489Z [  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7020643Z [  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7020802Z [  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7020954Z [  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7021112Z [  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7021263Z [  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7021420Z [  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7021577Z [  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7021729Z [  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7021888Z [  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7022040Z [  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7022331Z [  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7022488Z [  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7022773Z [  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7023031Z [  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7023188Z [  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7023345Z [  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7023496Z [  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7023653Z [  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7023807Z [  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7023964Z [  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7024120Z [  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7024271Z [  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7024429Z [  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7024581Z [  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7024741Z [  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7024909Z [  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7025063Z [  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7025221Z [  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7025372Z [  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7025530Z [  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7025682Z [  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7025840Z [  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7025997Z [  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7026149Z [  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7026306Z [  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7026458Z [  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7026622Z [  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7026775Z [  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7026933Z [  97% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7027091Z [  97% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7027242Z [  97% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7027401Z [  97% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7027552Z [  97% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7027715Z [  97% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7027867Z [  97% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7028025Z [  97% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7028181Z [  97% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7028336Z [  97% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7028496Z [  97% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7028647Z [  97% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7028804Z [  97% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7028963Z [  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7029120Z [  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7029275Z [  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7029424Z [  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7029582Z [  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7029732Z [  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7029896Z [  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7030054Z [  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7030304Z [  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7030539Z [  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7030695Z [  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7030856Z [  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7031008Z [  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7031164Z [  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7031314Z [  99% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7031471Z [  99% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7031632Z [  99% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7031784Z [  99% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7031942Z [  99% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7032295Z [  99% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7032512Z [  99% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7032673Z [  99% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7032832Z [  99% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7032991Z [  99% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7033167Z [  99% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7033329Z [  99% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+2026-12-09T00:16:46.7033487Z [92m[ DONE ][39m [1mupdate_scripts_classes[22m
+2026-12-09T00:16:46.7033581Z [0m
+2026-12-09T00:16:46.7033874Z [   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (10 steps)[39m[0m
+2026-12-09T00:16:46.7034075Z [   0% ] [90m[1m_update_scan_actions[22m | Fluid2D.svg[39m[0m
+2026-12-09T00:16:46.7034297Z [   9% ] [90m[1m_update_scan_actions[22m | StateManager2D.svg[39m[0m
+2026-12-09T00:16:46.7034521Z [  18% ] [90m[1m_update_scan_actions[22m | logo_square_2d.png[39m[0m
+2026-12-09T00:16:46.7034727Z [  27% ] [90m[1m_update_scan_actions[22m | Radial2D.svg[39m[0m
+2026-12-09T00:16:46.7034933Z [  36% ] [90m[1m_update_scan_actions[22m | alpha-cutout.png[39m[0m
+2026-12-09T00:16:46.7035143Z [  45% ] [90m[1m_update_scan_actions[22m | left-half-mask.png[39m[0m
+2026-12-09T00:16:46.7035419Z [  54% ] [90m[1m_update_scan_actions[22m | asteroid-service-gallery.mask.png[39m[0m
+2026-12-09T00:16:46.7035671Z [  63% ] [90m[1m_update_scan_actions[22m | asteroid-service-gallery.png[39m[0m
+2026-12-09T00:16:46.7035916Z [  72% ] [90m[1m_update_scan_actions[22m | rocket-hangar-frame.mask.png[39m[0m
+2026-12-09T00:16:46.7036146Z [  81% ] [90m[1m_update_scan_actions[22m | rocket-hangar-frame.png[39m[0m
+2026-12-09T00:16:46.7036302Z [92m[ DONE ][39m [1m_update_scan_actions[22m
+2026-12-09T00:16:46.7036389Z [0m
+2026-12-09T00:16:46.7036641Z [   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (10 steps)[39m[0m
+2026-12-09T00:16:46.7036858Z [   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+2026-12-09T00:16:46.7037065Z [   9% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+2026-12-09T00:16:46.7037272Z [  18% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+2026-12-09T00:16:46.7037691Z [  27% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+2026-12-09T00:16:46.7037904Z [  36% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+2026-12-09T00:16:46.7038271Z [  45% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+2026-12-09T00:16:46.7038572Z [  54% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+2026-12-09T00:16:46.7038823Z [  63% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+2026-12-09T00:16:46.7039058Z [  72% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+2026-12-09T00:16:46.7039305Z [  81% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+2026-12-09T00:16:46.7039794Z [   0% ] [90m[1mreimport[22m | Executing pre-reimport operations...[39m[0m
+2026-12-09T00:16:46.7040504Z [   0% ] [90m[1mreimport[22m | Fluid2D.svg[39m[0m
+2026-12-09T00:16:46.7040994Z [   9% ] [90m[1mreimport[22m | StateManager2D.svg[39m[0m
+2026-12-09T00:16:46.7041419Z [  18% ] [90m[1mreimport[22m | logo_square_2d.png[39m[0m
+2026-12-09T00:16:46.7041775Z [  27% ] [90m[1mreimport[22m | Radial2D.svg[39m[0m
+2026-12-09T00:16:46.7042393Z [  36% ] [90m[1mreimport[22m | alpha-cutout.png[39m[0m
+2026-12-09T00:16:46.7042746Z [  45% ] [90m[1mreimport[22m | left-half-mask.png[39m[0m
+2026-12-09T00:16:46.7042997Z [  54% ] [90m[1mreimport[22m | asteroid-service-gallery.mask.png[39m[0m
+2026-12-09T00:16:46.7043219Z [  63% ] [90m[1mreimport[22m | asteroid-service-gallery.png[39m[0m
+2026-12-09T00:16:46.7043433Z [  72% ] [90m[1mreimport[22m | rocket-hangar-frame.mask.png[39m[0m
+2026-12-09T00:16:46.7043624Z [  81% ] [90m[1mreimport[22m | rocket-hangar-frame.png[39m[0m
+2026-12-09T00:16:46.7043841Z [  90% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
+2026-12-09T00:16:46.7043966Z [92m[ DONE ][39m [1mreimport[22m
+2026-12-09T00:16:46.7044059Z [0m
+2026-12-09T00:16:46.7044302Z [   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (10 steps)[39m[0m
+2026-12-09T00:16:46.7044546Z [   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+2026-12-09T00:16:46.7044671Z [92m[ DONE ][39m [1mreimport[22m
+2026-12-09T00:16:46.7044755Z [0m
+2026-12-09T00:16:46.7045026Z [   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+2026-12-09T00:16:46.7045257Z [   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+2026-12-09T00:16:46.7045477Z [  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+2026-12-09T00:16:46.7045632Z [92m[ DONE ][39m [1mloading_editor_layout[22m
+2026-12-09T00:16:46.7045722Z [0m
+2026-12-09T00:16:47.7400493Z Running test_liquid_default_resource_lifetime, timeout 3940.0s: ['/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64', '--headless', '--path', '/home/runner/work/cybersand/cybersand/godot', '--script', 'res://tests/test_liquid_default_resource_lifetime.gd']
+2026-12-09T00:16:49.3113223Z Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)
+2026-12-09T00:16:49.3114382Z Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+2026-12-09T00:16:49.3114929Z 
+2026-12-09T00:16:49.3115429Z [92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+2026-12-09T00:16:49.3116079Z LIQUID_DEFAULT_RESOURCE_LIFETIME: 11 assertions; 0 failures
+2026-12-09T00:16:49.3153447Z Running test_liquid_desktop_default_host, timeout 3940.0s: ['/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64', '--headless', '--path', '/home/runner/work/cybersand/cybersand/godot', '--script', 'res://tests/test_liquid_desktop_default_host.gd']
+2026-12-09T00:17:00.0279623Z Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)
+2026-12-09T00:17:00.0280354Z Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+2026-12-09T00:17:00.0280674Z 
+2026-12-09T00:17:00.0281044Z [92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+2026-12-09T00:17:00.0282477Z LIQUID_DESKTOP_DEFAULT_PLAY: {"ages":{"0":132,"1":48},"applications":6,"attempted_tick":97,"completed_ticks":97,"contacts":95,"failed":false,"gas":{},"initial_water":628320,"rapier_steps":96,"signed_impulse":[10.4719848632812,-1.35301339626312],"snapshot_failed":false,"variant":"freemass","water":628320}
+2026-12-09T00:17:00.0285147Z LIQUID_DESKTOP_DEFAULT_CAPACITY_REFUSAL: {"actual_receipt_hash":"740343fe89e856391ff04755c25286d8842cab4ade37858058eb5b57cfd18620","attempt_kind":"construction_attempt","error":"Prepared native default demo refused; Liquid solver policy refused; running world preserved: capacity_refused: initial pressure gas compartment capacity exceeds 1024","healthy":true,"retained_receipt_hash":"740343fe89e856391ff04755c25286d8842cab4ade37858058eb5b57cfd18620","tick":0,"variant":"reference"}
+2026-12-09T00:17:00.0288897Z LIQUID_DESKTOP_DEFAULT_CAPACITY_REFUSAL: {"actual_receipt_hash":"740343fe89e856391ff04755c25286d8842cab4ade37858058eb5b57cfd18620","attempt_kind":"construction_attempt","error":"Prepared native default demo refused; Liquid solver policy refused; running world preserved: capacity_refused: initial pressure gas compartment capacity exceeds 1024","healthy":true,"retained_receipt_hash":"740343fe89e856391ff04755c25286d8842cab4ade37858058eb5b57cfd18620","tick":0,"variant":"cached"}
+2026-12-09T00:17:00.0292521Z LIQUID_DESKTOP_DEFAULT_CAPACITY_REFUSAL: {"actual_receipt_hash":"740343fe89e856391ff04755c25286d8842cab4ade37858058eb5b57cfd18620","attempt_kind":"construction_attempt","error":"Prepared native default demo refused; Liquid solver policy refused; running world preserved: capacity_refused: initial pressure gas compartment capacity exceeds 1024","healthy":true,"retained_receipt_hash":"740343fe89e856391ff04755c25286d8842cab4ade37858058eb5b57cfd18620","tick":0,"variant":"cached_dormant"}
+2026-12-09T00:17:00.0295118Z LIQUID_DESKTOP_DEFAULT_PLAY: {"ages":{"0":177,"2":3},"applications":5,"attempted_tick":96,"completed_ticks":96,"contacts":129,"failed":false,"gas":{},"initial_water":628320,"rapier_steps":95,"signed_impulse":[8.88475704193115,-0.581466794013977],"snapshot_failed":false,"variant":"whole","water":628320}
+2026-12-09T00:17:00.0296486Z LIQUID_DESKTOP_DEFAULT_HOST: 86 assertions; 0 failures
+2026-12-09T00:17:00.3072532Z {"status": "passed", "group": "liquid", "errors": []}
+2026-12-09T00:17:00.3320514Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-09T00:17:00.3320965Z with:
+2026-12-09T00:17:00.3321386Z   name: completion-002-linux-liquid-4ef3b80abec9ffb29186467ba11258abb538ef3b-48188171570-1
+2026-12-09T00:17:00.3322630Z   path: build/completion-002-linux-*/
+!build/completion-002-linux-*/profiles/
+build/linux-runtime/source-sha.txt
+build/linux-runtime/runtime.sha256
+build/linux-runtime/toolchain.txt
+
+2026-12-09T00:17:00.3323466Z   if-no-files-found: error
+2026-12-09T00:17:00.3323717Z   retention-days: 90
+2026-12-09T00:17:00.3323955Z   compression-level: 6
+2026-12-09T00:17:00.3324190Z   overwrite: false
+2026-12-09T00:17:00.3324417Z   include-hidden-files: false
+2026-12-09T00:17:00.3324665Z env:
+2026-12-09T00:17:00.3324942Z   GIT_LFS_SKIP_SMUDGE: 1
+2026-12-09T00:17:00.3325308Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T00:17:00.3335513Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-09T00:17:00.3336303Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-09T00:17:00.3336769Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-09T00:17:00.3337122Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-09T00:17:00.3337769Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-09T00:17:00.3338522Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-09T00:17:00.3338944Z   LIBGL_ALWAYS_SOFTWARE: 1
+2026-12-09T00:17:00.3339172Z   GALLIVM_PERF: nopt
+2026-12-09T00:17:00.3339382Z   GODOT_SILENCE_ROOT_WARNING: 1
+2026-12-09T00:17:00.3339612Z ##[endgroup]
+2026-12-09T00:17:00.5094329Z (node:2940) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T00:17:00.5095621Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T00:17:00.5437308Z With the provided path, there will be 10 files uploaded
+2026-12-09T00:17:00.5438910Z Artifact name is valid!
+2026-12-09T00:17:00.5439466Z Root directory input is valid!
+2026-12-09T00:17:00.9777512Z Beginning upload of artifact content to blob storage
+2026-12-09T00:17:01.0238820Z (node:2940) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T00:17:01.5176443Z Uploaded bytes 108407
+2026-12-09T00:17:01.5996525Z Finished uploading artifact content to blob storage!
+2026-12-09T00:17:01.5997409Z SHA256 digest of uploaded artifact zip is 4febafa4b27c2e61583be53628ef32ed332c37aaa40d9ee32349d801a1d0ec74
+2026-12-09T00:17:01.5999690Z Finalizing artifact upload
+2026-12-09T00:17:01.9745503Z Artifact completion-002-linux-liquid-4ef3b80abec9ffb29186467ba11258abb538ef3b-48188171570-1.zip successfully finalized. Artifact ID 16231909551
+2026-12-09T00:17:01.9747375Z Artifact completion-002-linux-liquid-4ef3b80abec9ffb29186467ba11258abb538ef3b-48188171570-1 has been successfully uploaded! Final size is 108407 bytes. Artifact ID is 16231909551
+2026-12-09T00:17:01.9753014Z Artifact download URL: https://github.com/techrote/cybersand/actions/runs/48188171570/artifacts/16231909551
+2026-12-09T00:17:02.0004262Z Post job cleanup.
+2026-12-09T00:17:02.0965067Z [command]/usr/bin/git version
+2026-12-09T00:17:02.1011762Z git version 2.56.1
+2026-12-09T00:17:02.1071338Z Temporarily overriding HOME='/home/runner/work/_temp/b313e867-08dd-46f1-bed8-4461c36c1ecc' before making global git config changes
+2026-12-09T00:17:02.1082597Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T00:17:02.1085780Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-09T00:17:02.1127038Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T00:17:02.1175848Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T00:17:02.1548581Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T00:17:02.1597138Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T00:17:02.2120548Z Cleaning up orphan processes
+2026-12-09T00:17:02.2771361Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

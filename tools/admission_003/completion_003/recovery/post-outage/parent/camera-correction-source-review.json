@@ -1,0 +1,47 @@
+{
+  "schema": "cybersand.parent.emission-camera-review.v1",
+  "application_source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "isolated_head": "8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3",
+  "tree": "3be25c48774a630eaf2d1db238888ec9dad8639d",
+  "parent": "d35f53a72efa97c03f565bc216c93cd0538c43d0",
+  "files": [
+    {
+      "path": "godot/tests/probe_emission_target_step.gd",
+      "blob_sha": "1995f7813c541c58761dc49797e6ebc9e3214eed",
+      "bytes": 19374,
+      "sha256": "8c5222ff8e1bec4123f3e5a1955e0892a7865ff263b629af23c0498db23e46a3"
+    },
+    {
+      "path": "tools/admission_003/completion_003/presentation/run_emission_target_controls.py",
+      "blob_sha": "1d429457a79f96483cab2eee3cb08a4f02db0172",
+      "bytes": 43278,
+      "sha256": "ca1fd19888d3458f0d9b415fe51da0d154f50478a8e23a7f06118455dbdbfaff"
+    },
+    {
+      "path": "tools/admission_003/completion_003/presentation/test_emission_target_controls.py",
+      "blob_sha": "b18dc03ac83700170bcadbbc39fa50fc22bbf484",
+      "bytes": 30031,
+      "sha256": "a9b6c9e00b8289a803d3be89e81d4914fc066b8028075b93252fef0ed217d217"
+    }
+  ],
+  "independent_parent_checks": [
+    "Every source byte/SHA256 independently fetched and verified.",
+    "Exact three-file Git diff; fresh d35 branch lease; no production path changed.",
+    "Reviewed actual callback ownership/wrapper/flags/both-history identities.",
+    "At most4 original camera presets, only unheld/idle current image frontier, unchanged generation/tick/revision/extent/image hashes.",
+    "Original palette cache must retire its own native grid callback through its original direct_path_cheaper_or_capacity policy.",
+    "Mandatory9 literal-vs-retained HDR rows,2 held claims,changedStep,duplicate/stale rejection,replacement,cancellation,stop join and after-exit retirement preserved."
+  ],
+  "previous_failure_preserved": {
+    "run": 48191937233,
+    "job": 147932822757,
+    "reason": "foreign_publication_callback",
+    "step_checks": 20,
+    "step_failures": 4
+  },
+  "actual_new_run": 48202379413,
+  "new_run_pass_claimed": false,
+  "performance_execution": false,
+  "integrated_into_pr": false,
+  "production_default": "off"
+}

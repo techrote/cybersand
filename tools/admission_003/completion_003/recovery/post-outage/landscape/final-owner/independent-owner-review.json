@@ -1,0 +1,130 @@
+{
+  "acquisition": {
+    "archives": {
+      "evaluator": {
+        "downloads": [
+          {
+            "artifact_id": 16233201924,
+            "bytes": 110443149,
+            "files": 2,
+            "name": "cumulative-mechanical-windows-evaluator-48188525500-1",
+            "sha256": "7b6f21343435b2c2e2b309617515cf9c983281b8e9cd0cffaa5442bc7cd61437"
+          }
+        ],
+        "producer_attempt": 1,
+        "producer_job_id": 147929236581,
+        "producer_log_sha256": "e5e05151621557c4283c8325ccb7badf54c79e6b4738ec4ea1ca1f6a2f76bdbb"
+      },
+      "native": {
+        "downloads": [
+          {
+            "artifact_id": 16231371340,
+            "bytes": 2911474,
+            "files": 5,
+            "name": "native-candidate-windows-48188171570-1",
+            "sha256": "25adefd672053a0c7346db58d557e8088ce1adc122dbfc00f3549deb0ef1214f"
+          }
+        ],
+        "producer_attempt": 1,
+        "producer_job_id": 147908652347,
+        "producer_log_sha256": "9b24d0ee9be06d8c0885c2ce352038122b9e9e46c63d8bb65d2364a47c0c24d2"
+      }
+    },
+    "engine_sha256": "02a5312236f4e0209c78bcb2f52135b1963e6b8888c873c9cee81459e60bcd71",
+    "evaluator_sha256": "4859328e7ce60d18d9a9bf37b5af0ec506aacbd269a1b8b57935540a375a399f",
+    "input_files": 8,
+    "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+    "ok": true,
+    "packet_sha256": "acde80928fe8bed912e5837de36a63712dbe3933a4f7b5b22800eb611a2723ad",
+    "physical_acceptance": false,
+    "rapier_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+    "recipe_sha256": "1ba4c3aa5c3abd60628301b61352376c03c3c6c4bda057ac90f3b2e797012095",
+    "schema": "cybersand.admission003.owner-recovery-acquisition.v1",
+    "scope": "Original downloaded bytes and original validators only; no graphical or physical execution",
+    "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "tree": "f22108570a1da921814793ddae503590a213b89d"
+  },
+  "application": {
+    "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "tree": "f22108570a1da921814793ddae503590a213b89d"
+  },
+  "byte_identical_regeneration": true,
+  "inner": {
+    "bytes": 11436,
+    "files": 5,
+    "sha256": "98f6e0e12c97dd516f2d88bf28267fc83d8a6132854039bed41d7faed11b1a58"
+  },
+  "kit": {
+    "files": {
+      "RECOVERY-MANIFEST.json": {
+        "bytes": 778,
+        "sha256": "d849eac9dcc09fdc5dcfb7f0d94360c92febfdcbcf9c3c63bb11e62cefb5d77f"
+      },
+      "Run-Owner-Batch.ps1": {
+        "bytes": 5806,
+        "sha256": "a6faf7ebf276eb2b1f9cafc4b13fd12e1d961ddeafb544ba1fb7037b5d473834"
+      },
+      "owner-acquisition.json": {
+        "bytes": 3050,
+        "sha256": "1ba4c3aa5c3abd60628301b61352376c03c3c6c4bda057ac90f3b2e797012095"
+      },
+      "owner-packet.json": {
+        "bytes": 5123,
+        "sha256": "acde80928fe8bed912e5837de36a63712dbe3933a4f7b5b22800eb611a2723ad"
+      },
+      "recovery_acquire.py": {
+        "bytes": 15658,
+        "sha256": "163e9ba518d798c0a98575d642aea7ad0e469aff01978527fd3ea93095a40a5f"
+      }
+    },
+    "physical_acceptance": false,
+    "routes": 21,
+    "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "tree": "f22108570a1da921814793ddae503590a213b89d"
+  },
+  "observer": {
+    "run_attempt": 1,
+    "run_id": 48197988516,
+    "source": "9cbba9fead58f4016caaaea409eaa0036e8e714d",
+    "tree": "ec1d90c3b675dcf879c223f9b329027ee78556d9"
+  },
+  "ok": true,
+  "outer": {
+    "artifact_id": 16235012503,
+    "bytes": 467861,
+    "files": 17,
+    "name": "completion003-owner-kit-9cbba9fead58f4016caaaea409eaa0036e8e714d-48197988516-1",
+    "sha256": "be82aca276b06eea5b6d0b240cfcd5db5062dc0be856da93252ccfa74d5f01a9"
+  },
+  "package_manifest_sha256": "874f2165108872a3c2fa7c8aa2b6233141e0bcd66732a78c75e9a9276ebe4dbd",
+  "parsing": {
+    "command": [
+      "pwsh",
+      "-NoLogo",
+      "-NoProfile",
+      "-NonInteractive",
+      "-File",
+      "/home/runner/work/_temp/owner-refresh-review/parse-owner-powershell.ps1",
+      "-SourceScript",
+      "/home/runner/work/_temp/owner-refresh-work/regenerated-owner-kit/Run-Owner-Batch.ps1"
+    ],
+    "parser_sha256": "15340a55c29c0119aa0c1c783dd4fa5a16ef83c420ecf4dda7efb0e1bd4c471a",
+    "result": {
+      "errors": 0,
+      "parsed": true,
+      "path": "/home/runner/work/_temp/owner-refresh-work/regenerated-owner-kit/Run-Owner-Batch.ps1",
+      "physicalExecution": false,
+      "tokens": 739
+    },
+    "returncode": 0
+  },
+  "physical_acceptance": false,
+  "producer_observer": {
+    "run_attempt": 1,
+    "run_id": 48197988516,
+    "source": "9cbba9fead58f4016caaaea409eaa0036e8e714d",
+    "tree": "ec1d90c3b675dcf879c223f9b329027ee78556d9"
+  },
+  "schema": "cybersand.admission003.hosted-owner-refresh.v1",
+  "scope": "Independent same-run artifact acquisition, original eight-input replay, five-file regeneration, ZIP hashes and PowerShell parsing; no physical execution"
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "cybersand.emission-step-camera.parser.v1",
+  "command": [
+    "/workspace/scratch/bd765445a1ed/deps/godot47/Godot_v4.7-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--rendering-method",
+    "gl_compatibility",
+    "--path",
+    "/tmp/cybersand-completion003-mature/parser-source/godot",
+    "--check-only",
+    "--script",
+    "res://tests/probe_emission_target_step.gd"
+  ],
+  "returncode": 0,
+  "seconds": 6.109324132004986,
+  "timed_out": false,
+  "fixture_sha256": "8c5222ff8e1bec4123f3e5a1955e0892a7865ff263b629af23c0498db23e46a3",
+  "native_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+  "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+  "scope": "Pinned4.7 Linux headless parser only; no graphical/lifetime/application result",
+  "log_sha256": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8",
+  "inputs": {
+    "godot/scripts/main.gd": "bacb9d262b6a1a765ab1cd5f41d75d53278254eed5d945d4e4e2866d787446b7",
+    "godot/scripts/emission_presentation_reuse.gd": "5a1e095db635157dc6c00c3954aaf689b46323b22e351ac172cf9805687d1df0",
+    "godot/scripts/palette_presentation_cache.gd": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa",
+    "godot/scripts/palette_material_domain_certificate.gd": "c65afd6cdcf15072ea866bb8cbf0c07a364387fcce45fd9a401fb79416c67ace",
+    "godot/scripts/vapour_source_certificate.gd": "94af8736353973f3ca59d05981eef22aae2a9c6388debeea3d6caa8831950534",
+    "godot/shaders/material_emission.gdshader": "35935a4e0d3793abc5e04bfa9b93eafb8f1e33a6ed55d178ee502ebf770fd62d",
+    "godot/shaders/glow_composite.gdshader": "3bf74ea8efbfa90469da2885f8953f3c33d4293e33ad1b8a1ac41b844821a208",
+    "godot/tests/probe_paused_step_lifetime.gd": "8e2175bab3427ca00f4b770adcd03b4c46c9bff076709e01f39cd85c6b813581",
+    "godot/tests/probe_emission_target_step.gd": "8c5222ff8e1bec4123f3e5a1955e0892a7865ff263b629af23c0498db23e46a3"
+  },
+  "resource_discovery": "Copied existing pinned4.7 global class/extension discovery files; no application execution",
+  "initial_setup_failure": "Wrong temporary native-library location godot/bin; corrected to original addons/cybersand_native/bin before execution",
+  "status": "passed"
+}

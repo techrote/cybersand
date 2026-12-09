@@ -1,0 +1,30 @@
+{
+  "schema": "cybersand.emission-step-camera.reader-source.v1",
+  "status": "passed",
+  "tests": 53,
+  "returncode": 0,
+  "elapsed_seconds": 0.898,
+  "sources": {
+    "run_emission_target_controls.py": "ca1fd19888d3458f0d9b415fe51da0d154f50478a8e23a7f06118455dbdbfaff",
+    "test_emission_target_controls.py": "a9b6c9e00b8289a803d3be89e81d4914fc066b8028075b93252fef0ed217d217"
+  },
+  "only_changed_prior_function": "read_step",
+  "new_function": "read_step_camera",
+  "all_other_reader_bytes_restored_exactly": true,
+  "added_separation_newline": 1,
+  "original_34_controls_retained": true,
+  "application_execution": false,
+  "parser_execution": false,
+  "initial_failures": [
+    {
+      "stage": "local reader setup",
+      "cause": "temporary path was too shallow for unchanged ROOT computation"
+    },
+    {
+      "stage": "new reader first actual tests",
+      "cause": "camera check inserted in Main reader; moved to Step reader",
+      "tests": 53,
+      "errors": 38
+    }
+  ]
+}

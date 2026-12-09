@@ -1,0 +1,47 @@
+{
+  "schema": "cybersand.emission-mature.changed-workflow-validation.v1",
+  "workflow_sha256": "e40d20f9ef14b36025696e1ba96db0435214f286df954e06ef0f959498764bd1",
+  "scope": "Only new unarmed workflow; original policy readers unchanged; no application execution",
+  "rows": [
+    {
+      "command": [
+        "/workspace/scratch/bd765445a1ed/deps/actionlint-1.7.12/actionlint",
+        "-shellcheck=",
+        "-pyflakes=",
+        "/tmp/cybersand-completion003-mature/source/.github/workflows/admission-003-emission-mature-comparison.yml"
+      ],
+      "returncode": 0,
+      "seconds": 0.00860706400271738,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "/workspace/scratch/bd765445a1ed/cybersand/tools/ci/check_ci_provider_policy.py",
+        "--root",
+        "/tmp/cybersand-completion003-mature/source"
+      ],
+      "returncode": 0,
+      "seconds": 0.04565903999900911,
+      "stdout": "{\n  \"status\": \"passed\",\n  \"scope\": \"active CI provider and runner routing\",\n  \"errors\": [],\n  \"policy\": {\n    \"routine_provider\": \"GitHub-hosted Actions\",\n    \"external_provider_config\": \"forbidden unless policy is explicitly changed\",\n    \"runner_indirection\": \"forbidden\"\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "/workspace/scratch/bd765445a1ed/cybersand/tools/ci/check_ci_scheduling_policy.py",
+        "--root",
+        "/tmp/cybersand-completion003-mature/source",
+        "--output",
+        "/tmp/cybersand-completion003-mature/emission-comparison-scheduling.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.06971043000521604,
+      "stdout": "{\"status\": \"passed\", \"workflows\": 1, \"errors\": [], \"output\": \"/tmp/cybersand-completion003-mature/emission-comparison-scheduling.json\"}\n",
+      "stderr": ""
+    }
+  ],
+  "passed": true
+}
+
