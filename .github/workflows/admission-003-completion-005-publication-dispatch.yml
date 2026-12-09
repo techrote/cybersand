@@ -1,0 +1,70 @@
+name: Completion005 isolated publication trial original campaigns
+on:
+  push:
+    branches: [codex/admission-003-completion-005-publication-dispatch]
+    paths:
+      - '.github/workflows/admission-003-completion-005-publication-dispatch.yml'
+      - 'tools/admission_003/completion_005/delivery/dispatch_publication_trial.py'
+      - 'tools/admission_003/completion_005/delivery/test_dispatch_publication_trial.py'
+permissions:
+  contents: read
+  actions: write
+  pull-requests: read
+concurrency:
+  group: completion005-isolated-publication-dispatch
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+jobs:
+  dispatch:
+    runs-on: ubuntu-24.04
+    # 38 declared step minutes; original workloads retain their own deadlines.
+    timeout-minutes: 45
+    steps:
+      - name: Preserve exact source text before checkout
+        timeout-minutes: 1
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - name: Check out immutable isolated dispatcher
+        timeout-minutes: 8
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: observer
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Check out exact unselected application
+        timeout-minutes: 8
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 577016580ef67e05b5beb253f3696d7940dee8c3
+          path: application
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Exercise all bounded dispatch refusal controls
+        timeout-minutes: 2
+        run: |
+          python3 -B -m unittest discover -s observer/tools/admission_003/completion_005/delivery -p test_dispatch_publication_trial.py -v
+          python3 -B observer/tools/ci/check_ci_provider_policy.py --root observer
+      - name: Dispatch original scoped34 and focused8 only under exact isolated leases
+        timeout-minutes: 16
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B observer/tools/admission_003/completion_005/delivery/dispatch_publication_trial.py \
+            --observer observer --application application --output "$RUNNER_TEMP/isolated-publication-dispatch"
+      - name: Retain every original response including uncertain failures
+        if: always()
+        timeout-minutes: 3
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: isolated-publication-original-dispatch-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/isolated-publication-dispatch/
+          if-no-files-found: error
+          retention-days: 90
