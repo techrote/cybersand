@@ -1,36 +1,36 @@
 {
   "application": {
-    "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
-    "tree": "f22108570a1da921814793ddae503590a213b89d"
+    "source": "3be9720fdae430086f5cc2b96c4241f6fa57e5d5",
+    "tree": "20ab9a6ac9f48d7e437bf476e2f62f9fd65105f0"
   },
   "artifacts": {
     "evaluator": {
-      "artifact_id": 16233201924,
-      "bytes": 110443149,
+      "artifact_id": 16289208550,
+      "bytes": 110443832,
       "event": "workflow_dispatch",
       "head_branch": "integration/cumulative-foundation-performance-closure-002",
-      "job_id": 147929236581,
+      "job_id": 148337612821,
       "job_name": "windows-evaluator",
-      "name": "cumulative-mechanical-windows-evaluator-48188525500-1",
+      "name": "cumulative-mechanical-windows-evaluator-48309934136-1",
       "run_attempt": 1,
-      "run_id": 48188525500,
-      "sha256": "7b6f21343435b2c2e2b309617515cf9c983281b8e9cd0cffaa5442bc7cd61437",
-      "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "run_id": 48309934136,
+      "sha256": "6f1a4b5328eabd09faa847ef87e8318a792baaabaeab70803d90ebe2941c80a7",
+      "source": "3be9720fdae430086f5cc2b96c4241f6fa57e5d5",
       "workflow_path": ".github/workflows/cumulative-runtime-delivery-001.yml"
     },
     "native": {
-      "artifact_id": 16231371340,
-      "bytes": 2911474,
-      "event": "push",
-      "head_branch": "codex/admission-003-completion-002",
-      "job_id": 147908652347,
-      "job_name": "windows x86_64",
-      "name": "native-candidate-windows-48188171570-1",
+      "artifact_id": 16287839928,
+      "bytes": 2911473,
+      "event": "workflow_dispatch",
+      "head_branch": "integration/cumulative-foundation-performance-closure-002",
+      "job_id": 148323910553,
+      "job_name": "full-godot / windows x86_64",
+      "name": "native-candidate-windows-48309874523-1",
       "run_attempt": 1,
-      "run_id": 48188171570,
-      "sha256": "25adefd672053a0c7346db58d557e8088ce1adc122dbfc00f3549deb0ef1214f",
-      "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
-      "workflow_path": ".github/workflows/admission-003-completion-002.yml"
+      "run_id": 48309874523,
+      "sha256": "35e703c7d43ac933a082b43c5b5a17a872ee57dec368776813c3c2a823b75a9f",
+      "source": "3be9720fdae430086f5cc2b96c4241f6fa57e5d5",
+      "workflow_path": ".github/workflows/cumulative-foundation-full-002.yml"
     }
   },
   "engine": {
