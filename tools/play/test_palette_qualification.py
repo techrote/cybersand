@@ -346,6 +346,76 @@ class InventoryAndIdentity(unittest.TestCase):
                 with self.assertRaises(ValueError): c.file(root, 'link')
 
 
+class OriginalVisualProducerReadback(unittest.TestCase):
+    """Synthetic reader adversaries; these do not claim engine-rendered passes."""
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.directory = Path(self.temp.name)
+        self.guard = c.plan('linux', 'visual')[0]
+        self.material = c.plan('linux', 'visual')[2]
+        self.report = {'shader_hashes': HASHES, 'source_inputs': {
+            'godot/tests/' + case['script']: c.VISUAL_PRODUCERS[case['kind']][0]
+            for case in (self.guard, self.material)}}
+        self.guard_result = {'assertions': 34, 'failures': 0, 'production_variant': shader()}
+        self.material_marker = ('MATERIAL_PRESENTATION_RENDER: actual pixels passed '
+            '(time override, still scenery, anchoring, crossfade endpoints, conditions, all 198 ID slots, '
+            'invalid bounds, growth blockers, vapour footprint, half-resolution single-cell fireworks)\n')
+        Image.new('RGBA', (576, 408), (40, 60, 80, 255)).save(self.directory / 'material-id-slots-000-197.png')
+
+    def guard_log(self, value=None):
+        return ('PALETTE_COMPILE_BOUNDS_RESULT ' + json.dumps(self.guard_result if value is None else value)
+                + '\nPALETTE_COMPILE_BOUNDS: PASS\n')
+
+    def check(self, case, text):
+        c.verify_visual_completion(case, text, self.directory, self.report)
+
+    def test_exact_cumulative_producers_and_complete_inventories(self):
+        self.check(self.guard, self.guard_log())
+        self.check(self.material, self.material_marker)
+        for case in (self.guard, self.material):
+            source = c.ROOT / 'godot/tests' / case['script']
+            self.assertEqual(c.sha(source), c.VISUAL_PRODUCERS[case['kind']][0])
+
+    def test_guard_old_partial_extra_boolean_failed_or_forged_inventory_refuses(self):
+        for value in (0, 27, 31, 33, 35, True, 34.0, '34', None):
+            changed = dict(self.guard_result, assertions=value)
+            with self.subTest(assertions=value), self.assertRaises(ValueError):
+                self.check(self.guard, self.guard_log(changed))
+        for value in (1, True, 0.0, '0', None):
+            with self.subTest(failures=value), self.assertRaises(ValueError):
+                self.check(self.guard, self.guard_log(dict(self.guard_result, failures=value)))
+        changed = copy.deepcopy(self.guard_result); changed['production_variant']['source_bound'] = False
+        with self.assertRaises(ValueError): self.check(self.guard, self.guard_log(changed))
+
+    def test_missing_duplicate_and_incorrect_original_markers_refuse(self):
+        for case, text in ((self.guard, self.guard_log()), (self.material, self.material_marker)):
+            for changed in ('', text + text, text.replace(': PASS', ': FAIL').replace('all 198', 'all 132')):
+                with self.subTest(kind=case['kind'], changed=changed), self.assertRaises(ValueError):
+                    self.check(case, changed)
+        packet = self.guard_log().splitlines()[0] + '\n'
+        with self.assertRaises(ValueError): self.check(self.guard, packet + self.guard_log())
+
+    def test_wrong_material_count_or_unknown_producer_refuses(self):
+        for count in (132, 197, 199):
+            with self.subTest(count=count), self.assertRaises(ValueError):
+                self.check(self.material, self.material_marker.replace('all 198', 'all ' + str(count)))
+        for case, text in ((self.guard, self.guard_log()), (self.material, self.material_marker)):
+            key = 'godot/tests/' + case['script']; original = self.report['source_inputs'][key]
+            self.report['source_inputs'][key] = '0' * 64
+            with self.assertRaises(ValueError): self.check(case, text)
+            self.report['source_inputs'][key] = original
+
+    def test_legacy_filename_or_incomplete_material_image_refuses(self):
+        path = self.directory / 'material-id-slots-000-197.png'
+        path.rename(self.directory / 'material-id-slots-000-131.png')
+        with self.assertRaises(ValueError): self.check(self.material, self.material_marker)
+        for size in ((576, 264), (576, 384), (575, 408), (1, 1)):
+            Image.new('RGBA', size).save(path)
+            with self.subTest(size=size), self.assertRaises(ValueError):
+                self.check(self.material, self.material_marker)
+
+
 class PixelReadback(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)

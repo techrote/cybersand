@@ -1,0 +1,1583 @@
+{
+  "archive_manifest_verification": {
+    "sha256": "f337e25d543bad8acb3b163151d6a49b6e6dfdad5e81ca9de3489746fc23ce11",
+    "record": {
+      "status": "PASS",
+      "archive_bytes": 70938743,
+      "archive_sha256": "a5b6e75511817abbc4d2b6ac36992fb58ee1d86fe8ba032b2acdb89192807ab3",
+      "manifest_sha256": "b224b7863d61e4cdaef8aee9e8a6debf9ff74da5dcea046eabe227acdbdf3dbd",
+      "members": 1743,
+      "member_bytes": 1216615342,
+      "exact_member_set": true,
+      "all_member_hashes_verified": true
+    }
+  },
+  "raw_replay_receipt": {
+    "sha256": "44035bc89d7ec664b283efa398c19d2088b6c989f31e97f630ed96bd755c100e",
+    "record": {
+      "status": "PASS causal replay only",
+      "raw_files": 112,
+      "raw_bytes": 943228592,
+      "source_sha256": "33eeb33b7806ae4e14f077f15e001183822a3b5610c8a6a08aafb6facee20f69",
+      "exe_sha256": "e249085ec4d37a8a398596695d80fc52f2477a87e2a144016d6a25d1e0cb44e0",
+      "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+      "original_dated_reviewer_sha256": "7a9649a457c3f63213d3b6b1230d88c112c7d01456887915d6d44e0962e9ab54",
+      "relocated_dated_reviewer_sha256": "4eea6f3aaed558c70f3772c652fb0425206b7db997367269aa066f64960971db",
+      "path_relocation_only": true,
+      "original_scientific_failures_retained": true,
+      "owner_approval_present": false
+    }
+  },
+  "spill_independent_review": {
+    "sha256": "71d0bdba6c03a90cb60c27aade89df0ba327484a258d75756127c3537d374b7f",
+    "record": {
+      "schema": "cybersand.completion004.independent-scientific-review.v1",
+      "status": "PASS for causal observer only",
+      "current_source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "source_and_build_review": [
+        {
+          "arm": "P",
+          "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+          "tree": "f22108570a1da921814793ddae503590a213b89d",
+          "Git_blob_exact_files": 117,
+          "only_instrumented_paths": [
+            "native/src/world.cpp",
+            "native/src/world_pressure.inc"
+          ],
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "binary_sha256": "19d791fd30f05c08bedb6fc10e6f50928ad8d6048e5e36d9bbef7f4f50a93c8e"
+        },
+        {
+          "arm": "base",
+          "source": "c7386cfb33721e9294d0ec82bbeed9b97bd12414",
+          "tree": "21c32fc8af29df910669851def0f560a3caf61c4",
+          "Git_blob_exact_files": 72,
+          "only_instrumented_paths": [
+            "native/src/world.cpp",
+            "native/src/world_pressure.inc"
+          ],
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "binary_sha256": "714ef68f085df615b2563dcf7f09dd9008cdac45f859f8d04a9fc177cc41d245"
+        },
+        {
+          "arm": "stream",
+          "source": "68e0db19531b1b699e99a7fd564d0dc632c0e6c8",
+          "tree": "45fd55c334593d00ecb403bf0151c1ada0f9e8d6",
+          "Git_blob_exact_files": 72,
+          "only_instrumented_paths": [
+            "native/src/world.cpp",
+            "native/src/world_pressure.inc"
+          ],
+          "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+          "binary_sha256": "c4ce5e784fd74fe477e4349fa095c8f5fdf86b5cab40a7119ed8c8a341f214b8"
+        }
+      ],
+      "families": [
+        {
+          "family": "base",
+          "paired_ticks": 4812,
+          "original_configurations": 12,
+          "actual_current_pins_passed": 0,
+          "actual_historical_pins_passed": 12,
+          "diagnostic_projected_pins_passed": 12
+        },
+        {
+          "family": "stream",
+          "paired_ticks": 484,
+          "original_configurations": 4,
+          "actual_current_pins_passed": 0,
+          "actual_historical_pins_passed": 4,
+          "diagnostic_projected_pins_passed": 4
+        }
+      ],
+      "raw_pair_witnesses": [
+        {
+          "case": "base-s0-sub1-w1",
+          "tick": 0,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "bytes": 1743159,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "base-s0-sub1-w1",
+          "tick": 400,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "bytes": 1921243,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "base-s0-sub1-w4",
+          "tick": 0,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "bytes": 1743159,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "base-s0-sub1-w4",
+          "tick": 400,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "bytes": 1921243,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "base-s0-sub3-w1",
+          "tick": 0,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "bytes": 1743159,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "base-s0-sub3-w1",
+          "tick": 400,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "bytes": 1903887,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "base-s0-sub3-w4",
+          "tick": 0,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "bytes": 1743159,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "base-s0-sub3-w4",
+          "tick": 400,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "bytes": 1903887,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "base-s1-sub1-w1",
+          "tick": 0,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "bytes": 2001152,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "base-s1-sub1-w1",
+          "tick": 400,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "bytes": 2123116,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "base-s1-sub1-w4",
+          "tick": 0,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "bytes": 2001152,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "base-s1-sub1-w4",
+          "tick": 400,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "bytes": 2123116,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "base-s1-sub3-w1",
+          "tick": 0,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "bytes": 2001152,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "base-s1-sub3-w1",
+          "tick": 400,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "bytes": 2102848,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "base-s1-sub3-w4",
+          "tick": 0,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "bytes": 2001152,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "base-s1-sub3-w4",
+          "tick": 400,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "bytes": 2102848,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "base-s2-sub1-w1",
+          "tick": 0,
+          "policy_range": [
+            5990,
+            6022
+          ],
+          "bytes": 2344729,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "base-s2-sub1-w1",
+          "tick": 400,
+          "policy_range": [
+            6022,
+            6054
+          ],
+          "bytes": 2346017,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "base-s2-sub1-w4",
+          "tick": 0,
+          "policy_range": [
+            5990,
+            6022
+          ],
+          "bytes": 2344729,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "base-s2-sub1-w4",
+          "tick": 400,
+          "policy_range": [
+            6022,
+            6054
+          ],
+          "bytes": 2346017,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "base-s2-sub3-w1",
+          "tick": 0,
+          "policy_range": [
+            5990,
+            6022
+          ],
+          "bytes": 2344729,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "base-s2-sub3-w1",
+          "tick": 400,
+          "policy_range": [
+            6022,
+            6054
+          ],
+          "bytes": 2348833,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "base-s2-sub3-w4",
+          "tick": 0,
+          "policy_range": [
+            5990,
+            6022
+          ],
+          "bytes": 2344729,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "base-s2-sub3-w4",
+          "tick": 400,
+          "policy_range": [
+            6022,
+            6054
+          ],
+          "bytes": 2348833,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "stream-b0-share0-w4",
+          "tick": 0,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "bytes": 1518916,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "stream-b0-share0-w4",
+          "tick": 120,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "bytes": 1685117,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "stream-b0-share64-w4",
+          "tick": 0,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "bytes": 1518916,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "stream-b0-share64-w4",
+          "tick": 120,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "bytes": 1685117,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "stream-b1-share0-w4",
+          "tick": 0,
+          "policy_range": [
+            5966,
+            5998
+          ],
+          "bytes": 1519236,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "stream-b1-share0-w4",
+          "tick": 120,
+          "policy_range": [
+            5966,
+            5998
+          ],
+          "bytes": 1734468,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "stream-b1-share64-w4",
+          "tick": 0,
+          "policy_range": [
+            5966,
+            5998
+          ],
+          "bytes": 1519236,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        },
+        {
+          "case": "stream-b1-share64-w4",
+          "tick": 120,
+          "policy_range": [
+            5966,
+            5998
+          ],
+          "bytes": 1706112,
+          "all_non_policy_bytes_exact": true,
+          "independent_FNV_exact": true
+        }
+      ],
+      "prelaunch_seals": [
+        {
+          "arm": "base",
+          "family": "base",
+          "prelaunch_seal_present": false,
+          "run_receipt_sha256": "bb6248b5c3346c7404c5582f434931eb5fac7e1ae6466335beca225447843fac"
+        },
+        {
+          "arm": "P",
+          "family": "base",
+          "prelaunch_seal_present": true,
+          "run_receipt_sha256": "e401b31c8f8ff2e300d0af6c1a0979c3378f037697dedc36897242a28382ec01"
+        },
+        {
+          "arm": "stream",
+          "family": "stream",
+          "prelaunch_seal_present": true,
+          "run_receipt_sha256": "a2bc02ce9993bc710d002e7115f61e595b77d4f7d02d718a6e14b6f9578f83a5"
+        },
+        {
+          "arm": "P",
+          "family": "stream",
+          "prelaunch_seal_present": true,
+          "run_receipt_sha256": "31c2d0d523714376b1d4628ded7911fbb990256cfe5d384eea7631e2fc643348"
+        }
+      ],
+      "paired_ticks": 5296,
+      "raw_pair_count": 32,
+      "first_divergence": "Explicit global liquid_solver_policy.policy_hash field at tick0 before simulation",
+      "policy_ranges": [
+        [
+          5958,
+          5990
+        ],
+        [
+          5966,
+          5998
+        ],
+        [
+          5990,
+          6022
+        ],
+        [
+          6022,
+          6054
+        ]
+      ],
+      "bounds": "Complete physical hash byte stream and reported quantities for these16original configurations. No claim about every possible scene or physical fields deliberately absent from the original hash.",
+      "compiler_scope": "Additional GCC14.2.0 causal replay; historical/current pinned GCC13 original failures remain separate evidence.",
+      "original_47_check_status": "FAIL (45/47); unchanged goldens and predicates",
+      "acceptance_contract_changed": false,
+      "production_changed": false,
+      "automatic_admission": false,
+      "decision": "The dated expected fingerprints bind an earlier global material catalogue/policy identity. Exact field-level reconstruction closes this cause; an owner-authorized acceptance-contract decision remains necessary before treating the literal failed checks as satisfied.",
+      "seconds": 0.45674652000002425
+    }
+  },
+  "dated_independent_review": {
+    "sha256": "b5b8a07da3f4810e72af21dd2bbd1cf682673bd52e6d7fd2b4634b61e5a47fa3",
+    "record": {
+      "schema": "completion004-default-off-causal-independent-review-v1",
+      "reviewer_lane": "rendering",
+      "causal_observer_review": "PASS",
+      "original_acceptance": "FAIL; unchanged",
+      "source_reviews": {
+        "baseline": {
+          "commit": "018bd09503d7f079ddac52e225c2f7daf8d678bf",
+          "tree": "dd4eed8f95cfe21197a98fdc7ef663bee873dc94",
+          "original_native_files": 70,
+          "build_receipt_sha256": "4ad9125da28f8f99b3a9466dfe9c3058674ce2205879bf97c2e17a498ce56078",
+          "observer_executable_sha256": "23c7b1f5b6c57040da2bde6e89bda7943ad6145fafa4b932faf39895eb939d3f",
+          "compiler_version": "g++ (Debian 14.2.0-19) 14.2.0"
+        },
+        "candidate": {
+          "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+          "tree": "f22108570a1da921814793ddae503590a213b89d",
+          "original_native_files": 117,
+          "build_receipt_sha256": "2844d00ec18d32f46d95ef22ee9f769a7c090507be59ae1dc2d104948319fb79",
+          "observer_executable_sha256": "5a388647e720593bb8af27cb4f510ccebf6a3f67ce8795ef7eed0fd220024516",
+          "compiler_version": "g++ (Debian 14.2.0-19) 14.2.0"
+        }
+      },
+      "original_processes": [
+        {
+          "index": 0,
+          "folder": "000-baseline",
+          "configuration": {
+            "repeat": 0,
+            "size": 256,
+            "scene": "dam",
+            "workers": 1,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 1,
+          "folder": "001-candidate",
+          "configuration": {
+            "repeat": 0,
+            "size": 256,
+            "scene": "dam",
+            "workers": 1,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 2,
+          "folder": "002-baseline",
+          "configuration": {
+            "repeat": 0,
+            "size": 256,
+            "scene": "dam",
+            "workers": 4,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 3,
+          "folder": "003-candidate",
+          "configuration": {
+            "repeat": 0,
+            "size": 256,
+            "scene": "dam",
+            "workers": 4,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 4,
+          "folder": "004-baseline",
+          "configuration": {
+            "repeat": 0,
+            "size": 1024,
+            "scene": "dam",
+            "workers": 1,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 5,
+          "folder": "005-candidate",
+          "configuration": {
+            "repeat": 0,
+            "size": 1024,
+            "scene": "dam",
+            "workers": 1,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 6,
+          "folder": "006-baseline",
+          "configuration": {
+            "repeat": 0,
+            "size": 1024,
+            "scene": "dam",
+            "workers": 4,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 7,
+          "folder": "007-candidate",
+          "configuration": {
+            "repeat": 0,
+            "size": 1024,
+            "scene": "dam",
+            "workers": 4,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 8,
+          "folder": "008-baseline",
+          "configuration": {
+            "repeat": 0,
+            "size": 2048,
+            "scene": "sparse",
+            "workers": 1,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 9,
+          "folder": "009-candidate",
+          "configuration": {
+            "repeat": 0,
+            "size": 2048,
+            "scene": "sparse",
+            "workers": 1,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 10,
+          "folder": "010-baseline",
+          "configuration": {
+            "repeat": 0,
+            "size": 2048,
+            "scene": "sparse",
+            "workers": 4,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 11,
+          "folder": "011-candidate",
+          "configuration": {
+            "repeat": 0,
+            "size": 2048,
+            "scene": "sparse",
+            "workers": 4,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 12,
+          "folder": "012-baseline",
+          "configuration": {
+            "repeat": 0,
+            "size": 2048,
+            "scene": "idle",
+            "workers": 1,
+            "warm": 240,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 13,
+          "folder": "013-candidate",
+          "configuration": {
+            "repeat": 0,
+            "size": 2048,
+            "scene": "idle",
+            "workers": 1,
+            "warm": 240,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 14,
+          "folder": "014-baseline",
+          "configuration": {
+            "repeat": 0,
+            "size": 2048,
+            "scene": "idle",
+            "workers": 4,
+            "warm": 240,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 15,
+          "folder": "015-candidate",
+          "configuration": {
+            "repeat": 0,
+            "size": 2048,
+            "scene": "idle",
+            "workers": 4,
+            "warm": 240,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 16,
+          "folder": "016-candidate",
+          "configuration": {
+            "repeat": 1,
+            "size": 256,
+            "scene": "dam",
+            "workers": 1,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 17,
+          "folder": "017-baseline",
+          "configuration": {
+            "repeat": 1,
+            "size": 256,
+            "scene": "dam",
+            "workers": 1,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 18,
+          "folder": "018-candidate",
+          "configuration": {
+            "repeat": 1,
+            "size": 256,
+            "scene": "dam",
+            "workers": 4,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 19,
+          "folder": "019-baseline",
+          "configuration": {
+            "repeat": 1,
+            "size": 256,
+            "scene": "dam",
+            "workers": 4,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 20,
+          "folder": "020-candidate",
+          "configuration": {
+            "repeat": 1,
+            "size": 1024,
+            "scene": "dam",
+            "workers": 1,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 21,
+          "folder": "021-baseline",
+          "configuration": {
+            "repeat": 1,
+            "size": 1024,
+            "scene": "dam",
+            "workers": 1,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 22,
+          "folder": "022-candidate",
+          "configuration": {
+            "repeat": 1,
+            "size": 1024,
+            "scene": "dam",
+            "workers": 4,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 23,
+          "folder": "023-baseline",
+          "configuration": {
+            "repeat": 1,
+            "size": 1024,
+            "scene": "dam",
+            "workers": 4,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 24,
+          "folder": "024-candidate",
+          "configuration": {
+            "repeat": 1,
+            "size": 2048,
+            "scene": "sparse",
+            "workers": 1,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 25,
+          "folder": "025-baseline",
+          "configuration": {
+            "repeat": 1,
+            "size": 2048,
+            "scene": "sparse",
+            "workers": 1,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 26,
+          "folder": "026-candidate",
+          "configuration": {
+            "repeat": 1,
+            "size": 2048,
+            "scene": "sparse",
+            "workers": 4,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 27,
+          "folder": "027-baseline",
+          "configuration": {
+            "repeat": 1,
+            "size": 2048,
+            "scene": "sparse",
+            "workers": 4,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 28,
+          "folder": "028-candidate",
+          "configuration": {
+            "repeat": 1,
+            "size": 2048,
+            "scene": "idle",
+            "workers": 1,
+            "warm": 240,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 29,
+          "folder": "029-baseline",
+          "configuration": {
+            "repeat": 1,
+            "size": 2048,
+            "scene": "idle",
+            "workers": 1,
+            "warm": 240,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 30,
+          "folder": "030-candidate",
+          "configuration": {
+            "repeat": 1,
+            "size": 2048,
+            "scene": "idle",
+            "workers": 4,
+            "warm": 240,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 31,
+          "folder": "031-baseline",
+          "configuration": {
+            "repeat": 1,
+            "size": 2048,
+            "scene": "idle",
+            "workers": 4,
+            "warm": 240,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 32,
+          "folder": "032-baseline",
+          "configuration": {
+            "repeat": 2,
+            "size": 256,
+            "scene": "dam",
+            "workers": 1,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 33,
+          "folder": "033-candidate",
+          "configuration": {
+            "repeat": 2,
+            "size": 256,
+            "scene": "dam",
+            "workers": 1,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 34,
+          "folder": "034-baseline",
+          "configuration": {
+            "repeat": 2,
+            "size": 256,
+            "scene": "dam",
+            "workers": 4,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 35,
+          "folder": "035-candidate",
+          "configuration": {
+            "repeat": 2,
+            "size": 256,
+            "scene": "dam",
+            "workers": 4,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 36,
+          "folder": "036-baseline",
+          "configuration": {
+            "repeat": 2,
+            "size": 1024,
+            "scene": "dam",
+            "workers": 1,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 37,
+          "folder": "037-candidate",
+          "configuration": {
+            "repeat": 2,
+            "size": 1024,
+            "scene": "dam",
+            "workers": 1,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 38,
+          "folder": "038-baseline",
+          "configuration": {
+            "repeat": 2,
+            "size": 1024,
+            "scene": "dam",
+            "workers": 4,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 39,
+          "folder": "039-candidate",
+          "configuration": {
+            "repeat": 2,
+            "size": 1024,
+            "scene": "dam",
+            "workers": 4,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 40,
+          "folder": "040-baseline",
+          "configuration": {
+            "repeat": 2,
+            "size": 2048,
+            "scene": "sparse",
+            "workers": 1,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 41,
+          "folder": "041-candidate",
+          "configuration": {
+            "repeat": 2,
+            "size": 2048,
+            "scene": "sparse",
+            "workers": 1,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 42,
+          "folder": "042-baseline",
+          "configuration": {
+            "repeat": 2,
+            "size": 2048,
+            "scene": "sparse",
+            "workers": 4,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 43,
+          "folder": "043-candidate",
+          "configuration": {
+            "repeat": 2,
+            "size": 2048,
+            "scene": "sparse",
+            "workers": 4,
+            "warm": 30,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 44,
+          "folder": "044-baseline",
+          "configuration": {
+            "repeat": 2,
+            "size": 2048,
+            "scene": "idle",
+            "workers": 1,
+            "warm": 240,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 45,
+          "folder": "045-candidate",
+          "configuration": {
+            "repeat": 2,
+            "size": 2048,
+            "scene": "idle",
+            "workers": 1,
+            "warm": 240,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 46,
+          "folder": "046-baseline",
+          "configuration": {
+            "repeat": 2,
+            "size": 2048,
+            "scene": "idle",
+            "workers": 4,
+            "warm": 240,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        },
+        {
+          "index": 47,
+          "folder": "047-candidate",
+          "configuration": {
+            "repeat": 2,
+            "size": 2048,
+            "scene": "idle",
+            "workers": 4,
+            "warm": 240,
+            "ticks": 180
+          },
+          "matches_all_original_hosted_protected_fields": true
+        }
+      ],
+      "complete_pairs": 24,
+      "original_checkpoint_pairs": 72,
+      "raw_checkpoint_pairs": [
+        {
+          "case": [
+            0,
+            256,
+            "dam",
+            1
+          ],
+          "stage": "start",
+          "tick": 0,
+          "bytes": 559647,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        },
+        {
+          "case": [
+            0,
+            256,
+            "dam",
+            1
+          ],
+          "stage": "warm",
+          "tick": 30,
+          "bytes": 561394,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        },
+        {
+          "case": [
+            0,
+            256,
+            "dam",
+            1
+          ],
+          "stage": "final",
+          "tick": 210,
+          "bytes": 562448,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        },
+        {
+          "case": [
+            0,
+            256,
+            "dam",
+            4
+          ],
+          "stage": "start",
+          "tick": 0,
+          "bytes": 559647,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        },
+        {
+          "case": [
+            0,
+            256,
+            "dam",
+            4
+          ],
+          "stage": "warm",
+          "tick": 30,
+          "bytes": 561394,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        },
+        {
+          "case": [
+            0,
+            256,
+            "dam",
+            4
+          ],
+          "stage": "final",
+          "tick": 210,
+          "bytes": 562448,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        },
+        {
+          "case": [
+            0,
+            1024,
+            "dam",
+            1
+          ],
+          "stage": "start",
+          "tick": 0,
+          "bytes": 8519664,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        },
+        {
+          "case": [
+            0,
+            1024,
+            "dam",
+            1
+          ],
+          "stage": "warm",
+          "tick": 30,
+          "bytes": 8518576,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        },
+        {
+          "case": [
+            0,
+            1024,
+            "dam",
+            1
+          ],
+          "stage": "final",
+          "tick": 210,
+          "bytes": 8529894,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        },
+        {
+          "case": [
+            0,
+            1024,
+            "dam",
+            4
+          ],
+          "stage": "start",
+          "tick": 0,
+          "bytes": 8519664,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        },
+        {
+          "case": [
+            0,
+            1024,
+            "dam",
+            4
+          ],
+          "stage": "warm",
+          "tick": 30,
+          "bytes": 8518576,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        },
+        {
+          "case": [
+            0,
+            1024,
+            "dam",
+            4
+          ],
+          "stage": "final",
+          "tick": 210,
+          "bytes": 8529894,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        },
+        {
+          "case": [
+            0,
+            2048,
+            "sparse",
+            1
+          ],
+          "stage": "start",
+          "tick": 0,
+          "bytes": 5050017,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        },
+        {
+          "case": [
+            0,
+            2048,
+            "sparse",
+            1
+          ],
+          "stage": "warm",
+          "tick": 30,
+          "bytes": 5134231,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        },
+        {
+          "case": [
+            0,
+            2048,
+            "sparse",
+            1
+          ],
+          "stage": "final",
+          "tick": 210,
+          "bytes": 5268247,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        },
+        {
+          "case": [
+            0,
+            2048,
+            "sparse",
+            4
+          ],
+          "stage": "start",
+          "tick": 0,
+          "bytes": 5050017,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        },
+        {
+          "case": [
+            0,
+            2048,
+            "sparse",
+            4
+          ],
+          "stage": "warm",
+          "tick": 30,
+          "bytes": 5134231,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        },
+        {
+          "case": [
+            0,
+            2048,
+            "sparse",
+            4
+          ],
+          "stage": "final",
+          "tick": 210,
+          "bytes": 5268247,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        },
+        {
+          "case": [
+            0,
+            2048,
+            "idle",
+            1
+          ],
+          "stage": "start",
+          "tick": 0,
+          "bytes": 53956265,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        },
+        {
+          "case": [
+            0,
+            2048,
+            "idle",
+            1
+          ],
+          "stage": "warm",
+          "tick": 240,
+          "bytes": 53889591,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        },
+        {
+          "case": [
+            0,
+            2048,
+            "idle",
+            1
+          ],
+          "stage": "final",
+          "tick": 420,
+          "bytes": 53889591,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        },
+        {
+          "case": [
+            0,
+            2048,
+            "idle",
+            4
+          ],
+          "stage": "start",
+          "tick": 0,
+          "bytes": 53956265,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        },
+        {
+          "case": [
+            0,
+            2048,
+            "idle",
+            4
+          ],
+          "stage": "warm",
+          "tick": 240,
+          "bytes": 53889591,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        },
+        {
+          "case": [
+            0,
+            2048,
+            "idle",
+            4
+          ],
+          "stage": "final",
+          "tick": 420,
+          "bytes": 53889591,
+          "policy_range": [
+            5958,
+            5990
+          ],
+          "all_other_bytes_exact": true,
+          "independent_original_fnv_match": true
+        }
+      ],
+      "retained_raw_files": 48,
+      "retained_raw_bytes": 817758260,
+      "finding": "All observed differences are the literal32-byte policy identity at the unchanged canonical hash location. Replacing that field in an external copied byte stream exactly reproduces the historical complete stream and physical hash. Every other protected field matches the original hosted GCC13 outputs.",
+      "limits": [
+        "This separate dated population proves its original three checkpoints only; it does not record intervening tick streams.",
+        "Raw byte streams are retained for all eight scene/worker configurations in repeat0 (24paired checkpoints); repetitions1/2 retain complete stream/prefix/suffix digests and original exact field joins.",
+        "The additive observer was compiled with GCC14.2; original complete protected-field outputs independently match the pinned GCC13 hosted evidence.",
+        "Compiler component hashes are explicitly post-build observations, not retrospective prebuild seals.",
+        "The original dated equality predicate still fails; changing the acceptance contract or golden policy identity requires the owner decision specified by the mission."
+      ],
+      "observer_manifest_sha256": "60e1f5e9eea43d9cbaca55f7ffdecb760fbe0923cdd3c665af959a6f394d9cc2",
+      "observer_inputs_sha256": "8c796d38e0f9fc7cdac913f5f1c48cd6cc68ee3a636d67930781a6867787c789",
+      "comparison_sha256": "cad3de318e0d6fbad8fc405441c05db1630713f93fd1564f35cd20cb25e85566",
+      "independent_fnv_reader_sha256": "33eeb33b7806ae4e14f077f15e001183822a3b5610c8a6a08aafb6facee20f69"
+    }
+  }
+}
