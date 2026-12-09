@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prove four-ID buckets, unioning any original shared case-label chains."""
+"""Prove four-ID buckets with one folded selector for shared114/119."""
 from __future__ import annotations
 import argparse
 import hashlib
@@ -98,7 +98,8 @@ def partition_switch(code: str, selector: str) -> tuple[str, list[str], dict]:
     assert copied_default.split() == default.split()
     # A shared case body is never duplicated, split or reordered. In the
     # original building switch,114/119 joins quotient28 with quotient29.
-    # Both outer labels must therefore select the same unchanged inner group.
+    # Both quotients select one unchanged inner group. Fold29 into28 before
+    # dispatch, leaving one outer label rather than a multi-label branch.
     bucket_size = 4
     parent = {value // bucket_size: value // bucket_size for row in records for value in row["ids"]}
 
@@ -129,14 +130,17 @@ def partition_switch(code: str, selector: str) -> tuple[str, list[str], dict]:
     assert [g[0] for g in groups] == sorted(set(g[0] for g in groups))
 
     def outer_labels(bucket):
-        return "\n\t\t".join("case " + str(label) + ":" for label in components[bucket]) + " {\n"
+        return "case " + str(bucket) + ": {\n"
 
     if selector == "id":
         assert [value for value in components.values() if len(value) > 1] == [(28, 29)]
     else:
         assert all(len(value) == 1 for value in components.values())
     insertions = []
-    start = "#ifdef CYBER_BOUNDED_CROSSFADE\n\t// Four-ID buckets preserve shared case bodies through unioned outer labels.\n\tswitch (" + selector + " / 4) {\n\t\t" + outer_labels(groups[0][0]) + "#endif\n\t"
+    dispatch = "switch (" + selector + " / 4)"
+    if selector == "id":
+        dispatch = "int building_bucket = id / 4;\n\tif (building_bucket == 29) building_bucket = 28;\n\tswitch (building_bucket)"
+    start = "#ifdef CYBER_BOUNDED_CROSSFADE\n\t// Four-ID buckets retain shared114/119 through one folded outer selector.\n\t" + dispatch + " {\n\t\t" + outer_labels(groups[0][0]) + "#endif\n\t"
     insertions.append((0, start))
     for bucket, rows in groups[1:]:
         bridge = "#ifdef CYBER_BOUNDED_CROSSFADE\n\t\t" + copied_default + "\t}\n\t\tbreak;\n\t\t}\n\t\t" + outer_labels(bucket) + "\t\tswitch (" + selector + ") {\n#endif\n\t\t"
@@ -160,13 +164,17 @@ def partition_switch(code: str, selector: str) -> tuple[str, list[str], dict]:
     samples = sorted(set(range(-512, 513)) | {-2147483648, -2147483647, 2147483646, 2147483647})
     for value in samples:
         quotient = abs(value) // bucket_size * (-1 if value < 0 else 1)
+        folded = 28 if selector == "id" and quotient == 29 else quotient
         old = old_map.get(value, sha(default.encode()))
         new = new_map.get(value)
-        observed = new[1] if new is not None and quotient in new[0] else sha(default.encode())
+        observed = new[1] if new is not None and folded == representative(quotient) else sha(default.encode())
         assert observed == old
-    inner_population = [{"outer_labels": list(components[bucket]), "inner_case_ids": [value for row in rows for value in row["ids"]]} for bucket, rows in groups]
-    assert all(len(row["inner_case_ids"]) <= (8 if row["outer_labels"] == [28, 29] else 4) for row in inner_population)
-    proof = {"selector": selector, "bucket_size": bucket_size, "groups": inner_population, "case_ids": list(old_map), "case_body_sha256": old_map, "shared_labels": [row["ids"] for row in records if len(row["ids"]) > 1], "default_sha256": sha(default.encode()), "copied_default_sha256": sha(copied_default.encode()), "copied_default_tokens_identical": True, "sampled_int32_selections": len(samples), "entire_int32_complement_uses_identical_default": True, "division_overflow": False, "all_original_case_bytes_retained": True, "shared_case_bodies_not_duplicated": True}
+    inner_population = [{"outer_labels": [bucket], "covered_quotients": list(components[bucket]), "inner_case_ids": [value for row in rows for value in row["ids"]]} for bucket, rows in groups]
+    assert all(len(row["inner_case_ids"]) <= (8 if row["covered_quotients"] == [28, 29] else 4) for row in inner_population)
+    if selector == "id":
+        assert set(range(116, 120)).issubset(old_map)
+        assert [row["outer_labels"] for row in inner_population if row["covered_quotients"] == [28, 29]] == [[28]]
+    proof = {"selector": selector, "bucket_size": bucket_size, "groups": inner_population, "case_ids": list(old_map), "case_body_sha256": old_map, "shared_labels": [row["ids"] for row in records if len(row["ids"]) > 1], "default_sha256": sha(default.encode()), "copied_default_sha256": sha(copied_default.encode()), "copied_default_tokens_identical": True, "sampled_int32_selections": len(samples), "entire_int32_complement_uses_identical_default": True, "division_overflow": False, "all_original_case_bytes_retained": True, "shared_case_bodies_not_duplicated_in_source": True, "folded_quotient": {"from":29,"to":28,"exact_preimage":[116,117,118,119]} if selector == "id" else None, "compiler_duplication_removed": "NOT YET OBSERVED"}
     return result, [text for _, text in insertions], proof
 
 
@@ -217,7 +225,7 @@ def prove(root: Path, apply: bool = False) -> dict:
         if apply:
             (root / path).write_text(expected)
         assert (root / path).read_text() == expected
-    return {"schema": "cybersand.completion004.bucket-four-switch-source.v1", "status": "PASS_SOURCE_ONLY", "base_source": BASE, "base_tree": BASE_TREE, "hashes": new_hashes, "switches": proofs, "whole_original_shader_reconstructed": True, "native_OpenGL_keeps_original_noncomment_tokens": True, "no_float_operation_or_loop_or_helper_or_default_changes": True, "actual_compiler_renderer_and_workload_qualification": "NOT RUN"}
+    return {"schema": "cybersand.completion004.bucket-four-folded-switch-source.v1", "status": "PASS_SOURCE_ONLY", "base_source": BASE, "base_tree": BASE_TREE, "hashes": new_hashes, "switches": proofs, "whole_original_shader_reconstructed": True, "native_OpenGL_keeps_original_noncomment_tokens": True, "no_float_operation_or_loop_or_helper_or_default_changes": True, "actual_compiler_renderer_and_workload_qualification": "NOT RUN"}
 
 
 def main() -> None:

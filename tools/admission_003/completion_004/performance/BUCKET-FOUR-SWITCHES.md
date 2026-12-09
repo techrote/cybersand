@@ -1,41 +1,43 @@
-# Isolated four-ID grouping of the existing complete-shader switches
+# Isolated folded four-ID switch dispatch
 
-Disposition: Experimental / Draft / HOLD. This source-only candidate is disarmed. It has no actual compiler, original numerical, Main, Mature or physical acceptance credit.
+Disposition: Experimental / Draft / HOLD. This source has no actual compiler, original numerical, Main, Mature or physical acceptance credit.
 
-The candidate starts from published P, commit `4ef3b80abec9ffb29186467ba11258abb538ef3b`, tree `f22108570a1da921814793ddae503590a213b89d`. It contains none of the other experimental shader changes. It tests a narrower grouping of the same existing building-finish and material-flair switches used by the separately measured eight-ID candidate `ea6b6cd628beefeb8913d9821baa5c85a3822dba`.
+This bounded correction follows the published four-ID source `5b719d52c8993f1dbb0985f848314ef7618757f7`, tree `1f584a37b4e2a66b6aa4f4d6dce81073af7edf11`. Its whole shader still reconstructs published P, `4ef3b80abec9ffb29186467ba11258abb538ef3b`, tree `f22108570a1da921814793ddae503590a213b89d`. None of the other experimental shader changes is included.
 
-## Shared labels remain one literal body
+## Actual compiler observation requiring this correction
 
-The ANGLE route adds an outer signed integer `selector / 4` dispatch. Each inner group normally has at most four literal case labels. The original building labels114 and119 share one body and cross quotient28/29. The transform unions those two outer labels:
+Run48287683256 retained all four actual complete programs. Although the prior source shared one inner block between outer labels28 and29, actual FXC output contained two inner switches with the same original112–119 case population. Their token bodies were43,112 and42,972 bytes, not byte-identical. Pixel DXBC grew from589,072 to633,152 bytes and reported instructions from19,312 to20,858. The emitted program therefore did not preserve the source-level expectation of a single shared body.
+
+That diagnostic run failed because the first P live-module observer returned `EnumProcessModulesEx failed (winerror 299)`. Its actual producer completed naturally and its program was extracted, but no corresponding API trial ran. The available C/C/P compile observations were66.1136347,57.8575494 and64.1463243 seconds. They do not establish balanced compiler improvement or superiority over the separately measured eight-ID source. The failure and every original result remain retained.
+
+## Fold the selector before the outer switch
+
+The building dispatch now uses exactly:
 
 ```glsl
-switch (id / 4) {
-    // Other groups retain their own original cases.
-    case 28:
-    case 29: {
+int building_bucket = id / 4;
+if (building_bucket == 29) building_bucket = 28;
+switch (building_bucket) {
+    // Other groups retain their original case bodies.
+    case 28: {
         switch (id) {
-            // The unchanged original112..119 clauses appear here once,
-            // including the original114/119 shared-label chain.
+            // The original112,113,114,119,115,116,117,118 clauses.
         }
         break;
     }
 }
 ```
 
-The unioned group therefore retains eight original labels in their original order. No shared body is copied, split, moved past another original clause or evaluated twice. Original84/85 and flair14/15 remain within their ordinary four-ID groups. The transformation explicitly rejects unexpected noncontiguous group ordering or another unreviewed cross-group chain.
+There is one outer label28 and no outer label29. The original114/119 shared-label chain and the entire original112–119 inner sequence remain byte-identical and occur once in source. The flair dispatch remains the same four-ID grouping, with no selector fold.
 
-Every selected case body, each original break target, the original no-op defaults and all pre/post arithmetic remain literal. The additional outer break exits only the selected outer group. An unknown selector reaches an identical default, whether its quotient selects a known group or not. Signed division by positive four is defined over every signed32 value, including INT32_MIN. No negative selector is converted to unsigned or shifted.
+Signed integer division by positive four is defined for every signed32 value, including INT32_MIN. Quotient29 has exactly the four positive preimages116,117,118 and119. All four were already mapped to the shared original group; folding them to28 therefore changes no selected inner clause. Every other quotient is unchanged. A negative or unknown selector continues to reach an identical no-op default. No unsigned conversion, bit shift or arithmetic overflow is introduced.
 
-## Exact source boundary
+## Preserved source boundary
 
-Only the two existing large switches receive wrappers. The smaller building-cell preparation switch, all float expressions, helper calls, original loops, uniforms, both material histories, transforms, texture access, native source and published binaries are unchanged. No vertex function, varying, cache or production default is added.
+All inserted tokens remain guarded by `CYBER_BOUNDED_CROSSFADE`. Removing the exact inserted blocks reconstructs the complete P shader byte for byte. Every original case body, original break target, original final default, float expression, loop, helper, texture operation, history path and body transform is unchanged. New copies of the no-op default only normalize whitespace. The five source registries contain only exact new canonical, bounded, full-history and mask7 hashes. Native source, published binaries, runtime provenance, production defaults, effects, workload and deadlines are unchanged.
 
-All inserted tokens are inside the existing `CYBER_BOUNDED_CROSSFADE` conditional. Removing those exact blocks reconstructs the complete P shader byte for byte; the non-ANGLE path retains its original source. The newly inserted copies of the no-op default normalize whitespace only; their tokens are identical. The original final defaults and every original case body remain byte-identical. Wrappers start at the existing token boundary without leaving new whitespace-only lines. This corrects the optional whitespace warning observed at the isolated predecessor `aec1d5a4b81a114796d79eaeb93ca84d92e1e0e7`, without changing its shader tokens or altering the independently frozen eight-ID experiment. The five retained source registries change only to exact canonical, bounded, full-history and mask7 hashes.
-
-`verify_bucket_four_switches.py` derives connected quotient groups from the original shared-label chains, retains every original case-body byte, reconstructs the full shader, checks the exact union28/29 exception and verifies all known cases plus representative signed32 boundaries. Its unknown-complement argument relies on the literal inner selector and defaults, with no changed scientific predicate or rendering tolerance.
+`verify_bucket_four_switches.py` derives the original shared-label groups, verifies the one quotient fold and its exact preimage, checks all registered case bodies and representative signed32 boundaries, verifies the unknown-selector complement, and reconstructs the whole source. This proves source selection equivalence; it does not assert that FXC will stop duplicating the body.
 
 ## Required discrimination
 
-The eight-ID candidate has an authenticated same-host complete-DXBC compiler reduction, but its original complete-shader Main still fails on the measured host. That evidence does not transfer to this source. The first useful discriminator for four-ID grouping is actual emitted HLSL/DXBC and balanced same-host compilation against both the proved eight-ID source and P. Original Main attribution and all applicable unchanged numerical populations remain necessary. More switches or shorter source do not establish a faster compiler or fragment path, and an increased instruction or ordinary-material cost must remain visible.
-
-This source changes no watchdog, acceptance threshold, expected hash, authored workload, effect or default. It is not eligible for integration on source proof alone.
+The next compiler observer compares authentic eight-ID source and this folded four-ID source in8/C/C/8 order on one host, using unchanged original helpers and watchdogs. It must inspect actual emitted HLSL/DXBC, preserve every adverse observation and independently authenticate the compiler. Original numerical, Main, Mature and final-source application requirements remain separate. No adoption follows from shorter source, fewer expected joins or an incomplete compiler comparison.

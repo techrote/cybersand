@@ -624,8 +624,10 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 #endif
 	// ---- woods, fibres and combustible polymers (81-97) ----
 	#ifdef CYBER_BOUNDED_CROSSFADE
-	// Four-ID buckets preserve shared case bodies through unioned outer labels.
-	switch (id / 4) {
+	// Four-ID buckets retain shared114/119 through one folded outer selector.
+	int building_bucket = id / 4;
+	if (building_bucket == 29) building_bucket = 28;
+	switch (building_bucket) {
 		case 20: {
 #endif
 	switch (id) {
@@ -1126,8 +1128,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	}
 		break;
 		}
-		case 28:
-		case 29: {
+		case 28: {
 		switch (id) {
 #endif
 		case 112:
@@ -1643,7 +1644,7 @@ vec4 apply_material_flair(
 	{
 
 	#ifdef CYBER_BOUNDED_CROSSFADE
-	// Four-ID buckets preserve shared case bodies through unioned outer labels.
+	// Four-ID buckets retain shared114/119 through one folded outer selector.
 	switch (flair / 4) {
 		case 0: {
 #endif
