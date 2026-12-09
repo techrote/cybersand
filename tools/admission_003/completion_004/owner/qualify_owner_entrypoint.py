@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 import zipfile
 
@@ -26,6 +28,27 @@ $ast = [System.Management.Automation.Language.Parser]::ParseFile($SourceScript,[
 if ($errors.Count -ne 0) { $errors | Out-String | Write-Error; exit 1 }
 @{parsed=$true; errors=$errors.Count; tokens=$tokens.Count; physicalExecution=$false; shellVersion=$PSVersionTable.PSVersion.ToString()} | ConvertTo-Json -Compress
 '''
+
+
+def temporary_path_witness():
+    """Observe the unmodified unit fixture's raw and canonical Windows paths."""
+    with tempfile.TemporaryDirectory() as temporary:
+        raw_root = Path(temporary)
+        raw_work = raw_root / 'work'
+        raw_work.mkdir()
+        child = raw_work / 'partial.log'
+        child.write_bytes(b'original failed process evidence\n')
+        expected = owner.identity(child)
+        actual_bytes = child.resolve(strict=True).read_bytes()
+        actual = {'bytes': len(actual_bytes), 'sha256': hashlib.sha256(actual_bytes).hexdigest()}
+        return {'raw_temporary_root': str(raw_root), 'resolved_temporary_root': str(raw_root.resolve(strict=True)),
+                'raw_work_root': str(raw_work), 'resolved_work_root': str(raw_work.resolve(strict=True)),
+                'raw_child': str(child), 'resolved_child': str(child.resolve(strict=True)),
+                'is_file': child.is_file(), 'is_symlink': child.is_symlink(),
+                'resolved_child_inside_raw_work': child.resolve(strict=True).is_relative_to(raw_work),
+                'resolved_child_inside_resolved_work': child.resolve(strict=True).is_relative_to(raw_work.resolve(strict=True)),
+                'expected_identity': expected, 'independently_recomputed_identity': actual,
+                'scope': 'Diagnostic only; original22 synthetic controls and production path behavior are unchanged.'}
 
 
 def main():
@@ -66,12 +89,14 @@ def main():
         for name, expected in fixture['files'].items():
             owner.require(owner.identity(fixtures / owner.safe_relative(name)) == expected,
                           'Reference fixture changed: ' + name)
+        report['temporary_path_witness'] = temporary_path_witness()
+        owner.write_json(receipt, report)
         suite = unittest.defaultTestLoader.discover(str(HERE), pattern='test_owner_batch_with_body.py')
         with (output / 'adverse-unit-controls.log').open('w', encoding='utf-8') as log:
             result = unittest.TextTestRunner(stream=log, verbosity=2).run(suite)
-        owner.require(result.testsRun == 22 and result.wasSuccessful(), 'Owner adverse controls failed or population differs')
         report['unit_controls'] = {'tests_run': result.testsRun, 'failures': len(result.failures),
                                   'errors': len(result.errors), 'skipped': [reason for _, reason in result.skipped]}
+        owner.require(result.testsRun == 22 and result.wasSuccessful(), 'Owner adverse controls failed or population differs')
         short = output / 'kit-short'
         owner.prepare(argparse.Namespace(repo=application, original_kit=fixtures / 'P-original21',
             pins=fixtures / 'P-owner-refresh-pins.json', output=short))
