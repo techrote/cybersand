@@ -268,7 +268,22 @@ vec4 apply_neighbour_relief(vec4 colour, int material_id, ivec4 neighbours) {
 	int left_id = neighbours.z;
 	int right_id = neighbours.w;
 
-	if (is_relief_solid(material_id)) {
+	// Empty cannot be a solid or a liquid. Its common background path keeps
+	// the same contact-shadow arithmetic without testing either other family.
+	if (material_id == 0) {
+		// A one-cell ambient-contact shadow grounds overhangs without a depth
+		// buffer. It is derived from the same immutable material texture.
+		if (material_id == 0 && is_relief_solid(above_id)) {
+			colour.rgb *= 0.68;
+		}
+		// Soft ambient occlusion from the remaining solid neighbours.
+		if (material_id == 0) {
+			float occluders = float(is_relief_solid(below_id)) + float(is_relief_solid(left_id))
+				+ float(is_relief_solid(right_id));
+			colour.rgb *= 1.0 - occluders * 0.09;
+		}
+		colour = colour;
+	} else if (is_relief_solid(material_id)) {
 		float top_edge = boundary_strength(material_id, above_id);
 		float left_edge = boundary_strength(material_id, left_id);
 		float bottom_edge = boundary_strength(material_id, below_id);
@@ -292,17 +307,6 @@ vec4 apply_neighbour_relief(vec4 colour, int material_id, ivec4 neighbours) {
 		colour = colour;
 	} else {
 
-	// A one-cell ambient-contact shadow grounds overhangs without a depth
-	// buffer. It is derived from the same immutable material texture.
-	if (material_id == 0 && is_relief_solid(above_id)) {
-		colour.rgb *= 0.68;
-	}
-	// Soft ambient occlusion from the remaining solid neighbours.
-	if (material_id == 0) {
-		float occluders = float(is_relief_solid(below_id)) + float(is_relief_solid(left_id))
-			+ float(is_relief_solid(right_id));
-		colour.rgb *= 1.0 - occluders * 0.09;
-	}
 	colour = colour;
 	}
 	return colour;
