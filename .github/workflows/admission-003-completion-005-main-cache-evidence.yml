@@ -1,0 +1,53 @@
+name: Completion005 original Windows Main cache evidence custody
+on:
+  push:
+    branches: [codex/admission-003-completion-005-main-cache-evidence]
+    paths:
+      - '.github/workflows/admission-003-completion-005-main-cache-evidence.yml'
+      - 'tools/admission_003/completion_005/correctness/extract_main_cache.py'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: completion005-main-cache-evidence-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  authenticate-and-extract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Preserve source text bytes
+        timeout-minutes: 1
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          lfs: false
+      - name: Authenticate complete failed original and retain bounded evidence
+        timeout-minutes: 25
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B tools/admission_003/completion_005/correctness/extract_main_cache.py --output build/completion005-main-cache-evidence
+      - name: Retain original processes and complete member inventory
+        if: always()
+        timeout-minutes: 3
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: completion005-main-cache-original-16336037821-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/completion005-main-cache-evidence/original-16336037821/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Retain original run and final extraction receipt
+        if: always()
+        timeout-minutes: 1
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: completion005-main-cache-original-custody-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/completion005-main-cache-evidence/original-run.json
+            build/completion005-main-cache-evidence/extraction-receipt.json
+          if-no-files-found: error
+          retention-days: 90
