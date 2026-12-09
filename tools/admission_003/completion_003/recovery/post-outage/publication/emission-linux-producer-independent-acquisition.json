@@ -1,0 +1,633 @@
+{
+  "schema": "cybersand.fixed-linux-producer-independent-acquisition.v1",
+  "run": {
+    "id": 48212633059,
+    "name": "Fixed application Linux native producer with separate observer custody",
+    "node_id": "WFR_kwLOUHiL-88AAAALObJl4w",
+    "head_branch": "codex/admission-003-completion-003-emission-linux-producer",
+    "head_sha": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+    "path": ".github/workflows/admission-003-emission-linux-producer.yml",
+    "display_title": "ci: build fixed emission Linux runtime with truthful observer custody",
+    "run_number": 1,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 446348023,
+    "check_suite_id": 130333682746,
+    "check_suite_node_id": "CS_kwDOUHiL-88AAAAeWH4sOg",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48212633059",
+    "html_url": "https://github.com/techrote/cybersand/actions/runs/48212633059",
+    "pull_requests": [],
+    "created_at": "2026-12-09T02:23:05Z",
+    "updated_at": "2026-12-09T02:29:18Z",
+    "actor": {
+      "login": "techrote",
+      "id": 261801702,
+      "node_id": "U_kgDOD5rG5g",
+      "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/techrote",
+      "html_url": "https://github.com/techrote",
+      "followers_url": "https://api.github.com/users/techrote/followers",
+      "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+      "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+      "organizations_url": "https://api.github.com/users/techrote/orgs",
+      "repos_url": "https://api.github.com/users/techrote/repos",
+      "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/techrote/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-12-09T02:23:05Z",
+    "triggering_actor": {
+      "login": "techrote",
+      "id": 261801702,
+      "node_id": "U_kgDOD5rG5g",
+      "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/techrote",
+      "html_url": "https://github.com/techrote",
+      "followers_url": "https://api.github.com/users/techrote/followers",
+      "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+      "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+      "organizations_url": "https://api.github.com/users/techrote/orgs",
+      "repos_url": "https://api.github.com/users/techrote/repos",
+      "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/techrote/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48212633059/jobs",
+    "logs_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48212633059/logs",
+    "check_suite_url": "https://api.github.com/repos/techrote/cybersand/check-suites/130333682746",
+    "artifacts_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48212633059/artifacts",
+    "cancel_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48212633059/cancel",
+    "rerun_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48212633059/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/techrote/cybersand/actions/workflows/446348023",
+    "head_commit": {
+      "id": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+      "tree_id": "2ebaa4359b9b9671be25150f9cd89c4adefe3d39",
+      "message": "ci: build fixed emission Linux runtime with truthful observer custody\n\nRun the unchanged original Linux capacity probe at the workflow checkout and\nthe pinned compiler, native builders, staging and controls at the immutable\napplication checkout. Preserve all GITHUB identities and both original\n153-input and 163-input provenance readers. Retain explicit source, runtime,\nprovider and before/after custody receipts without an application cohort.\n\n33 adverse controls, pinned actionlint, provider and scheduling checks pass;\nindependent review confirms original compiler bodies and bounded envelopes.\nThis auxiliary build neither publishes runtimes nor qualifies performance.",
+      "timestamp": "2026-12-09T02:22:52Z",
+      "author": {
+        "name": "tom",
+        "email": "261801702+techrote@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "tom",
+        "email": "261801702+techrote@users.noreply.github.com"
+      }
+    },
+    "repository": {
+      "id": 1350077435,
+      "node_id": "R_kgDOUHiL-w",
+      "name": "cybersand",
+      "full_name": "techrote/cybersand",
+      "private": false,
+      "owner": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/techrote/cybersand",
+      "description": "godot sand physics engine",
+      "fork": false,
+      "url": "https://api.github.com/repos/techrote/cybersand",
+      "forks_url": "https://api.github.com/repos/techrote/cybersand/forks",
+      "keys_url": "https://api.github.com/repos/techrote/cybersand/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/techrote/cybersand/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/techrote/cybersand/teams",
+      "hooks_url": "https://api.github.com/repos/techrote/cybersand/hooks",
+      "issue_events_url": "https://api.github.com/repos/techrote/cybersand/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/techrote/cybersand/events",
+      "assignees_url": "https://api.github.com/repos/techrote/cybersand/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/techrote/cybersand/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/techrote/cybersand/tags",
+      "blobs_url": "https://api.github.com/repos/techrote/cybersand/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/techrote/cybersand/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/techrote/cybersand/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/techrote/cybersand/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/techrote/cybersand/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/techrote/cybersand/languages",
+      "stargazers_url": "https://api.github.com/repos/techrote/cybersand/stargazers",
+      "contributors_url": "https://api.github.com/repos/techrote/cybersand/contributors",
+      "subscribers_url": "https://api.github.com/repos/techrote/cybersand/subscribers",
+      "subscription_url": "https://api.github.com/repos/techrote/cybersand/subscription",
+      "commits_url": "https://api.github.com/repos/techrote/cybersand/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/techrote/cybersand/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/techrote/cybersand/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/techrote/cybersand/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/techrote/cybersand/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/techrote/cybersand/merges",
+      "archive_url": "https://api.github.com/repos/techrote/cybersand/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/techrote/cybersand/downloads",
+      "issues_url": "https://api.github.com/repos/techrote/cybersand/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/techrote/cybersand/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/techrote/cybersand/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/techrote/cybersand/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/techrote/cybersand/labels{/name}",
+      "releases_url": "https://api.github.com/repos/techrote/cybersand/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/techrote/cybersand/deployments"
+    },
+    "head_repository": {
+      "id": 1350077435,
+      "node_id": "R_kgDOUHiL-w",
+      "name": "cybersand",
+      "full_name": "techrote/cybersand",
+      "private": false,
+      "owner": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/techrote/cybersand",
+      "description": "godot sand physics engine",
+      "fork": false,
+      "url": "https://api.github.com/repos/techrote/cybersand",
+      "forks_url": "https://api.github.com/repos/techrote/cybersand/forks",
+      "keys_url": "https://api.github.com/repos/techrote/cybersand/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/techrote/cybersand/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/techrote/cybersand/teams",
+      "hooks_url": "https://api.github.com/repos/techrote/cybersand/hooks",
+      "issue_events_url": "https://api.github.com/repos/techrote/cybersand/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/techrote/cybersand/events",
+      "assignees_url": "https://api.github.com/repos/techrote/cybersand/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/techrote/cybersand/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/techrote/cybersand/tags",
+      "blobs_url": "https://api.github.com/repos/techrote/cybersand/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/techrote/cybersand/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/techrote/cybersand/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/techrote/cybersand/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/techrote/cybersand/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/techrote/cybersand/languages",
+      "stargazers_url": "https://api.github.com/repos/techrote/cybersand/stargazers",
+      "contributors_url": "https://api.github.com/repos/techrote/cybersand/contributors",
+      "subscribers_url": "https://api.github.com/repos/techrote/cybersand/subscribers",
+      "subscription_url": "https://api.github.com/repos/techrote/cybersand/subscription",
+      "commits_url": "https://api.github.com/repos/techrote/cybersand/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/techrote/cybersand/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/techrote/cybersand/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/techrote/cybersand/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/techrote/cybersand/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/techrote/cybersand/merges",
+      "archive_url": "https://api.github.com/repos/techrote/cybersand/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/techrote/cybersand/downloads",
+      "issues_url": "https://api.github.com/repos/techrote/cybersand/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/techrote/cybersand/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/techrote/cybersand/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/techrote/cybersand/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/techrote/cybersand/labels{/name}",
+      "releases_url": "https://api.github.com/repos/techrote/cybersand/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/techrote/cybersand/deployments"
+    }
+  },
+  "jobs": {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 147992431833,
+        "run_id": 48212633059,
+        "workflow_name": "Fixed application Linux native producer with separate observer custody",
+        "head_branch": "codex/admission-003-completion-003-emission-linux-producer",
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48212633059",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUHiL-88AAAAidQlM2Q",
+        "head_sha": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147992431833",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48212633059/job/147992431833",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-09T02:23:06Z",
+        "started_at": "2026-12-09T02:23:08Z",
+        "completed_at": "2026-12-09T02:29:17Z",
+        "name": "linux build x86_64 (fixed application, separate observer)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-09T02:23:09Z",
+            "completed_at": "2026-12-09T02:23:09Z"
+          },
+          {
+            "name": "Check out actual observer workflow source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-09T02:23:09Z",
+            "completed_at": "2026-12-09T02:23:43Z"
+          },
+          {
+            "name": "Check out fixed compiled application source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-09T02:23:43Z",
+            "completed_at": "2026-12-09T02:24:16Z"
+          },
+          {
+            "name": "Install pinned workflow audit dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-09T02:24:16Z",
+            "completed_at": "2026-12-09T02:24:20Z"
+          },
+          {
+            "name": "Execute source custody adversaries before any build",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-09T02:24:20Z",
+            "completed_at": "2026-12-09T02:24:23Z"
+          },
+          {
+            "name": "Bind true provider and capture original complete native inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-09T02:24:23Z",
+            "completed_at": "2026-12-09T02:24:27Z"
+          },
+          {
+            "name": "Fetch Linux Rapier runtime only",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-09T02:24:27Z",
+            "completed_at": "2026-12-09T02:24:35Z"
+          },
+          {
+            "name": "Install pinned SCons",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-09T02:24:35Z",
+            "completed_at": "2026-12-09T02:24:38Z"
+          },
+          {
+            "name": "Check out exact godot-cpp source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-09T02:24:38Z",
+            "completed_at": "2026-12-09T02:24:40Z"
+          },
+          {
+            "name": "Select bounded Linux dependency compilation from actual capacity",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-09T02:24:40Z",
+            "completed_at": "2026-12-09T02:24:40Z"
+          },
+          {
+            "name": "Build Linux godot-cpp and CyberSand extension",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-09T02:24:40Z",
+            "completed_at": "2026-12-09T02:29:03Z"
+          },
+          {
+            "name": "Validate and stage exact Linux runtime",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-09T02:29:03Z",
+            "completed_at": "2026-12-09T02:29:04Z"
+          },
+          {
+            "name": "Create and verify the original source-bound native manifest",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-09T02:29:04Z",
+            "completed_at": "2026-12-09T02:29:04Z"
+          },
+          {
+            "name": "Seal and verify original complete native/build input custody",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-09T02:29:04Z",
+            "completed_at": "2026-12-09T02:29:05Z"
+          },
+          {
+            "name": "Execute the added exhaustive native domain and sanitizer controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-09T02:29:05Z",
+            "completed_at": "2026-12-09T02:29:09Z"
+          },
+          {
+            "name": "Rejoin both unchanged sources and actual runtime bytes",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-09T02:29:09Z",
+            "completed_at": "2026-12-09T02:29:10Z"
+          },
+          {
+            "name": "Publish Linux runtime for isolated regression shards",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-09T02:29:10Z",
+            "completed_at": "2026-12-09T02:29:13Z"
+          },
+          {
+            "name": "Retain compiler process timing and original logs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18,
+            "started_at": "2026-12-09T02:29:13Z",
+            "completed_at": "2026-12-09T02:29:14Z"
+          },
+          {
+            "name": "Post Check out fixed compiled application source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 35,
+            "started_at": "2026-12-09T02:29:14Z",
+            "completed_at": "2026-12-09T02:29:14Z"
+          },
+          {
+            "name": "Post Check out actual observer workflow source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 36,
+            "started_at": "2026-12-09T02:29:14Z",
+            "completed_at": "2026-12-09T02:29:14Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 37,
+            "started_at": "2026-12-09T02:29:14Z",
+            "completed_at": "2026-12-09T02:29:14Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147992431833",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000205838,
+        "runner_name": "GitHub Actions 1000205838",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  },
+  "artifacts": {
+    "total_count": 2,
+    "artifacts": [
+      {
+        "id": 16242760258,
+        "node_id": "MDg6QXJ0aWZhY3QxNjI0Mjc2MDI1OA==",
+        "name": "linux-runtime-48212633059-1",
+        "size_in_bytes": 22920461,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16242760258",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16242760258/zip",
+        "expired": false,
+        "digest": "sha256:d81e83ec2ad02176525d53250bf882104e27ee1d224620373d0f9d53d96aca6c",
+        "created_at": "2026-12-09T02:29:13Z",
+        "updated_at": "2026-12-09T02:29:13Z",
+        "expires_at": "2027-03-09T02:23:05Z",
+        "workflow_run": {
+          "id": 48212633059,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "codex/admission-003-completion-003-emission-linux-producer",
+          "head_sha": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c"
+        }
+      },
+      {
+        "id": 16242352768,
+        "node_id": "MDg6QXJ0aWZhY3QxNjI0MjM1Mjc2OA==",
+        "name": "godot-build-timing-linux-48212633059-1",
+        "size_in_bytes": 65436,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16242352768",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16242352768/zip",
+        "expired": false,
+        "digest": "sha256:a5627cff1e546290c2f3212cf26a6d2800097c9ab3143853cb2604774a706170",
+        "created_at": "2026-12-09T02:29:14Z",
+        "updated_at": "2026-12-09T02:29:14Z",
+        "expires_at": "2027-03-09T02:23:05Z",
+        "workflow_run": {
+          "id": 48212633059,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "codex/admission-003-completion-003-emission-linux-producer",
+          "head_sha": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c"
+        }
+      }
+    ]
+  },
+  "raw_producer_log": {
+    "path": "tools/admission_003/completion_003/recovery/post-outage/publication/emission-linux-producer-job-147992431833.log",
+    "blob_sha": "b826cc4bfa780fc682080c274cdb621d6f86a38b",
+    "bytes": 1781817,
+    "sha256": "d5abc6cf99fcdda55e72185bd89b89655408738087e27b52662df4f2aa500904"
+  },
+  "acquisition": {
+    "artifact_id": 16242760258,
+    "outer_bytes": 22920461,
+    "outer_sha256": "d81e83ec2ad02176525d53250bf882104e27ee1d224620373d0f9d53d96aca6c",
+    "members": [
+      {
+        "path": "input-before.json",
+        "bytes": 38105,
+        "sha256": "d068126c59c1480dcc7bbeb6d372e7b47c5cd79368ea96d2ac5311f801a1c1ad"
+      },
+      {
+        "path": "libcybersand_native.linux.x86_64.so",
+        "bytes": 6728272,
+        "sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c"
+      },
+      {
+        "path": "libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "bytes": 117219088,
+        "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+      },
+      {
+        "path": "native-candidate.json",
+        "bytes": 20131,
+        "sha256": "9dc7d2fb0570048f9cd1f0575a8abc431431115fe29566154eb5220c749817e3"
+      },
+      {
+        "path": "native-input-custody.json",
+        "bytes": 38352,
+        "sha256": "e6185c40399f7e607764ccc2ba4e775e1b8ae718f29eef964f5d490a8332cb67"
+      },
+      {
+        "path": "observer-capacity.json",
+        "bytes": 1068,
+        "sha256": "48d68bd147b28d57fbf75654117f0301ab1060274188c61f5dd8056d0b7619d5"
+      },
+      {
+        "path": "producer-before.json",
+        "bytes": 1822,
+        "sha256": "2049f2895bffdb5b6698bb03f43e2b2d954836ac0afa24f4173d49203cd336e8"
+      },
+      {
+        "path": "producer-identity.json",
+        "bytes": 2827,
+        "sha256": "d73a950d903244d63825a3499fff02a5312affb27bdb302c38de7f868082ddd5"
+      },
+      {
+        "path": "runtime.sha256",
+        "bytes": 218,
+        "sha256": "b91972ea57e2756ccfef1de7900f39031409bffaece061415f76fd35f7bd395d"
+      },
+      {
+        "path": "source-sha.txt",
+        "bytes": 41,
+        "sha256": "7456a3afa58cb12a2a1809de36cb5d34d6e5bc913bfc1f2f0aad8d5b30e93535"
+      },
+      {
+        "path": "toolchain.json",
+        "bytes": 555,
+        "sha256": "96de1b8387087b32c4b1eddf1352087f3164f8f4ead8b6887e725f08f14657d1"
+      },
+      {
+        "path": "toolchain.txt",
+        "bytes": 203,
+        "sha256": "a857b6a8e0a6385e1aeb82531e445eb6f50868c5538d831302ef1d6a4c2b713d"
+      }
+    ],
+    "original_extract_reader_sha256": "24cb1b4a6fcb7022300704cebfea5ce040d155aa40b2c8fbfc3fa02ad465474c",
+    "original_safe_extract_pass": true,
+    "identity": {
+      "accepted_runtime_publication": false,
+      "capacity_observer_sha256": "48d68bd147b28d57fbf75654117f0301ab1060274188c61f5dd8056d0b7619d5",
+      "compiled": {
+        "source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+        "tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5"
+      },
+      "compiled_source_input_count": 153,
+      "complete_native_input_count": 163,
+      "github_environment_overridden": false,
+      "native_input_custody_sha256": "e6185c40399f7e607764ccc2ba4e775e1b8ae718f29eef964f5d490a8332cb67",
+      "native_manifest_sha256": "9dc7d2fb0570048f9cd1f0575a8abc431431115fe29566154eb5220c749817e3",
+      "observer": {
+        "source": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+        "tree": "2ebaa4359b9b9671be25150f9cd89c4adefe3d39"
+      },
+      "observer_files": {
+        ".github/workflows/admission-003-emission-linux-producer.yml": "7bea4014476eca9436dca96684187ad149b32b6a82390a6e05d6c826b1202562",
+        "tools/admission_003/completion_003/performance/linux_native_producer.py": "bcd174d20e1c2946b839c983c52633fa4db4899e80cf7927b3d3c23fcf5c591b",
+        "tools/admission_003/completion_003/performance/test_linux_native_producer.py": "c3fafc5b86afe2d5803fb2c9ffe726102dff3be63b07c296cc8cb983b2b434f5"
+      },
+      "original_generic_manifest_sha256": "b91972ea57e2756ccfef1de7900f39031409bffaece061415f76fd35f7bd395d",
+      "original_source_files": {
+        ".github/workflows/admission-003-completion-002.yml": "04b4a556fb45232c09a2014e55ae47877e946f38a8a3ead4a348a0d9b154c6f3",
+        "godot/tests/support/ci_execution_policy.json": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+        "tools/ci/execution_policy.py": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+        "tools/ci/execution_telemetry.py": "3022c51d9fc08316c840c68f04417108b9b4b91fa644eb2ede1a891ca7f3d137",
+        "tools/ci/native_build_capacity.py": "467456ba00843ecbd15682bda8458e0907be979ee05cb6c906abc18eba90e526"
+      },
+      "provider": {
+        "GITHUB_EVENT_NAME": "push",
+        "GITHUB_JOB": "linux-build",
+        "GITHUB_REF": "refs/heads/codex/admission-003-completion-003-emission-linux-producer",
+        "GITHUB_REPOSITORY": "techrote/cybersand",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_RUN_ID": "48212633059",
+        "GITHUB_SHA": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c"
+      },
+      "runtime": {
+        "libcybersand_native.linux.x86_64.so": {
+          "bytes": 6728272,
+          "sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c"
+        },
+        "libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": {
+          "bytes": 117219088,
+          "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+        }
+      },
+      "schema": "cybersand.fixed-linux-native-producer.v1",
+      "scope": "Original generic Linux producer plus original full input custody; no application or performance qualification.",
+      "selected_scons_jobs": 4,
+      "status": "passed"
+    },
+    "native_manifest_keys": [
+      "accepted_runtime_publication",
+      "artifact",
+      "build_inputs",
+      "platform",
+      "schema",
+      "sha256",
+      "size",
+      "source_commit",
+      "source_inputs",
+      "source_tree",
+      "toolchain"
+    ],
+    "full_custody_keys": [
+      "accepted_runtime_publication",
+      "inputs",
+      "native_manifest_sha256",
+      "native_sha256",
+      "platform",
+      "schema",
+      "scopes",
+      "source_commit",
+      "source_tree"
+    ],
+    "source_input_replay": "pending separate exact-compiled-checkout original reader; no substitution for it"
+  },
+  "deadline_limit": {
+    "actions_step_sum_minutes": 273,
+    "actions_job_minutes": 300,
+    "all_nested_worst_cases_funded": false,
+    "scope": "Declared Actions ceilings are genuine stricter outer limits. Original run_timed_command has operation_seconds=300 source metadata before and after its named child. The 125-minute two-compiler step and paired 11/12-minute metadata steps do not fund all theoretical nested reserves. Actual original commands and every verification completed naturally; no timeout is waived and no retry was dispatched."
+  },
+  "source_input_replay": "Actual hosted original153/full163 readers passed; independent exact-fdeaa replay is separately owned by S1 and pending at this receipt."
+}

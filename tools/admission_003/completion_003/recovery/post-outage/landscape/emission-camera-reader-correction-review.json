@@ -1,0 +1,86 @@
+{
+  "schema": "cybersand.completion003.emission-camera-reader-correction-review.v1",
+  "observed_utc": "2026-12-09 01:39:51 UTC",
+  "reviewer": "landscape_startup",
+  "status": "source-and62-controls-pass",
+  "application": {
+    "commit": "8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3",
+    "tree": "3be25c48774a630eaf2d1db238888ec9dad8639d",
+    "main_blob": "56c1c387ab23345fc428ea8721cbfe698e8e2f14",
+    "main_bytes": 488010,
+    "main_sha256": "bacb9d262b6a1a765ab1cd5f41d75d53278254eed5d945d4e4e2866d787446b7"
+  },
+  "reader": {
+    "blob_sha": "b3a31c30f95df5aa20f8c366dfc98643107d851a",
+    "bytes": 43738,
+    "sha256": "197c930789a2b3cb40e0cfffa6bd9f8bee02ff4ca2a05ae0e573cbd0f7f73355"
+  },
+  "tests": {
+    "blob_sha": "79b736b4ba249ccf79bc4e31f77c79b9c8f17da6",
+    "bytes": 34573,
+    "sha256": "fb3552039feb640e7a6e0b3466c6a8691663f7e691afe87e61874b744154a71b"
+  },
+  "diff_blob": "7db1779fb805bd5b4c7db7fa7264a3bca5ee2fb5",
+  "source_findings": [
+    "Exact8f50 Main retains index0 initialization while ordinary microscenario installation assigns480x270 without updating that cycle index. Every actual cycle increments the prior index and selects exactly its next original preset. Initial480/index0 is valid; the reader still checks every actual transition's index, preset, bounded count, unchanged native frontier and real grid-consumer retirement.",
+    "Pinned Godot ObjectID marks RefCounted with bit63, casts to int64 and defines validity as nonzero. ObjectDB sets that reference bit for RefCounted instances. A positive-only guard rejects genuine certificate/texture identities. The corrected reader preserves exact Python integer precision, signed64 bounds, nonzero object identity, all owner/texture equality and current/previous distinction; bool/float/string/out-of-range identities are refused.",
+    "Only read_step_camera's function AST changes. Every other reader function and all prior53 test ASTs are byte-independent AST-identical. Nine added controls exercise authored view/index divergence, four genuine cycles, incorrect post-cycle preset, adjacent signed identity and zero/type/range/alias refusals.",
+    "Fixture/Main/helper/callback allowlists, original62 lifetime base, native workload, shader pixels and original application clocks are unchanged by this two-file reader correction."
+  ],
+  "primary_engine_sources": [
+    {
+      "repository": "godotengine/godot",
+      "source": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "path": "core/object/object_id.h",
+      "blob_sha": "97d75d8aeebff2b3306483419ac2f8913c581fcc",
+      "bytes": 3624,
+      "sha256": "ef39c28e4f36d3f9f0362e7751eb1a34321f52946eb3faf8290dd16c426a6167"
+    },
+    {
+      "repository": "godotengine/godot",
+      "source": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "path": "core/object/object.cpp",
+      "blob_sha": "d624ba6cfadb0b35d9df93037c716c176233fa7a",
+      "bytes": 76798,
+      "sha256": "aff3d1d3a3852aca6c59a84b737abc6e06e5f97b8e629273bea12ba4f42bf842"
+    },
+    {
+      "repository": "godotengine/godot",
+      "source": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "path": "core/object/object.h",
+      "blob_sha": "451680a32b5550173c9e75c465f32affcd443392",
+      "bytes": 47864,
+      "sha256": "3f5c9222c7ca04734cc0440c5afeb492095429e8c0519ebcf410a10640ac91c9"
+    }
+  ],
+  "independent_tests": {
+    "returncode": 0,
+    "seconds": 0.8399431389989331,
+    "test_count": 62,
+    "old53_ast_identical": true,
+    "reader_functions_changed": [
+      "read_step_camera"
+    ],
+    "sha256": {
+      "run_emission_target_controls.py": "197c930789a2b3cb40e0cfffa6bd9f8bee02ff4ca2a05ae0e573cbd0f7f73355",
+      "test_emission_target_controls.py": "fb3552039feb640e7a6e0b3466c6a8691663f7e691afe87e61874b744154a71b"
+    },
+    "log_bytes": 9121,
+    "log_sha256": "c92081b72ede7a1e565e195e3a080a5a33a73160ef7e64e04a7b14d855f923ef",
+    "log_tail": "callback_must_bind_its_actual_texture (test_emission_target_controls.StepControls.test_publication_callback_must_bind_its_actual_texture) ... ok\ntest_raw_hdr_and_epoch_types_cannot_be_forged (test_emission_target_controls.StepControls.test_raw_hdr_and_epoch_types_cannot_be_forged) ... ok\ntest_real_held_claim_required (test_emission_target_controls.StepControls.test_real_held_claim_required) ... ok\ntest_retained_packet_bytes_are_independently_rehashed (test_emission_target_controls.StepControls.test_retained_packet_bytes_are_independently_rehashed) ... ok\ntest_signed_current_and_previous_objects_must_remain_distinct (test_emission_target_controls.StepControls.test_signed_current_and_previous_objects_must_remain_distinct) ... ok\ntest_signed_refcounted_ids_retain_adjacent_integer_identity (test_emission_target_controls.StepControls.test_signed_refcounted_ids_retain_adjacent_integer_identity) ... ok\ntest_stale_native_delivery_is_refused_before_mutation (test_emission_target_controls.StepControls.test_stale_native_delivery_is_refused_before_mutation) ... ok\ntest_terminal_target_cannot_be_live (test_emission_target_controls.StepControls.test_terminal_target_cannot_be_live) ... ok\ntest_timeout_or_admitted_claim_is_not_cancellation (test_emission_target_controls.StepControls.test_timeout_or_admitted_claim_is_not_cancellation) ... ok\ntest_unknown_callback_is_not_a_camera_precondition (test_emission_target_controls.StepControls.test_unknown_callback_is_not_a_camera_precondition) ... ok\n\n----------------------------------------------------------------------\nRan 62 tests in 0.683s\n\nOK\n",
+    "log": {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/emission-camera-reader-correction62.log",
+      "blob_sha": "1120e6c3cbdc24e5173655ee4369d9971431f631",
+      "bytes": 9121,
+      "sha256": "c92081b72ede7a1e565e195e3a080a5a33a73160ef7e64e04a7b14d855f923ef"
+    }
+  },
+  "limits": [
+    "The earlier8f50 hosted workflow remains FAILED; successful raw frame/cancellation observations do not replace its original whole-run verdict.",
+    "No new graphical/native application was run for this review. The62 controls are the real source-bound Python adverse tests, not physical or GPU qualification.",
+    "S1's separate actual381-member raw replay is not relabelled as S2 execution here. The corrected source must obtain its own required hosted gates before arming performance."
+  ],
+  "production_change": false,
+  "admission": false,
+  "physical_acceptance": false
+}

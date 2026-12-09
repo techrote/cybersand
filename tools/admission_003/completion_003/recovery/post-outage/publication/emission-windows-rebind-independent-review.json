@@ -1,0 +1,1004 @@
+{
+  "schema": "cybersand.emission-windows-rebind-independent-review.v1",
+  "application_source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+  "application_tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5",
+  "helper_blob": "12f2b2f543807cc0734c8a02a334b805964bdb72",
+  "helper_sha256": "973a5c1b17712040def635234b516ff6ac6127b948bce8e6c1df44ecf310888b",
+  "intent_blob": "d5b1b5639476fb70026b237dd44cf3a5ee41cac5",
+  "intent_sha256": "55a56e108fb1f8f649dd3224b0297462e18a0ebe008710ac856a3b281128b505",
+  "only_source_tree_constants_changed": true,
+  "whole_correctness_run": {
+    "id": 48207194891,
+    "name": "Admission 003 combined native and immutable emission correctness",
+    "node_id": "WFR_kwLOUHiL-88AAAALOV9rCw",
+    "head_branch": "codex/admission-003-completion-003-emission-combined",
+    "head_sha": "fdeaa353aa019c051f385111dea1f028a7e89961",
+    "path": ".github/workflows/admission-003-emission-target-controls.yml",
+    "display_title": "test: read actual camera state and signed Godot instance identities",
+    "run_number": 8,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 446189330,
+    "check_suite_id": 130319573269,
+    "check_suite_node_id": "CS_kwDOUHiL-88AAAAeV6bhFQ",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48207194891",
+    "html_url": "https://github.com/techrote/cybersand/actions/runs/48207194891",
+    "pull_requests": [],
+    "created_at": "2026-12-09T01:43:10Z",
+    "updated_at": "2026-12-09T01:58:01Z",
+    "actor": {
+      "login": "techrote",
+      "id": 261801702,
+      "node_id": "U_kgDOD5rG5g",
+      "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/techrote",
+      "html_url": "https://github.com/techrote",
+      "followers_url": "https://api.github.com/users/techrote/followers",
+      "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+      "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+      "organizations_url": "https://api.github.com/users/techrote/orgs",
+      "repos_url": "https://api.github.com/users/techrote/repos",
+      "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/techrote/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-12-09T01:43:10Z",
+    "triggering_actor": {
+      "login": "techrote",
+      "id": 261801702,
+      "node_id": "U_kgDOD5rG5g",
+      "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/techrote",
+      "html_url": "https://github.com/techrote",
+      "followers_url": "https://api.github.com/users/techrote/followers",
+      "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+      "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+      "organizations_url": "https://api.github.com/users/techrote/orgs",
+      "repos_url": "https://api.github.com/users/techrote/repos",
+      "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/techrote/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48207194891/jobs",
+    "logs_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48207194891/logs",
+    "check_suite_url": "https://api.github.com/repos/techrote/cybersand/check-suites/130319573269",
+    "artifacts_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48207194891/artifacts",
+    "cancel_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48207194891/cancel",
+    "rerun_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48207194891/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/techrote/cybersand/actions/workflows/446189330",
+    "head_commit": {
+      "id": "fdeaa353aa019c051f385111dea1f028a7e89961",
+      "tree_id": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5",
+      "message": "test: read actual camera state and signed Godot instance identities\n\nPreserve exact signed64 nonzero ObjectIDs, ownership and binding equality.\nOrdinary installation may set an original view preset without advancing its\ncycle index; every observed cycle still requires the exact next preset.\n\nOnly the new camera reader and nine additive adverse controls change. All53\nprior tests and other readers remain unchanged. All62 controls and replay of\nthe actual336 component,4 Main and18 Step HDR frames passed; the prior failed\nworkflow and unexecuted original125 are retained. Production, fixture, runtime,\nsource authority and original qualification clocks are unchanged.",
+      "timestamp": "2026-12-09T01:42:59Z",
+      "author": {
+        "name": "tom",
+        "email": "261801702+techrote@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "tom",
+        "email": "261801702+techrote@users.noreply.github.com"
+      }
+    },
+    "repository": {
+      "id": 1350077435,
+      "node_id": "R_kgDOUHiL-w",
+      "name": "cybersand",
+      "full_name": "techrote/cybersand",
+      "private": false,
+      "owner": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/techrote/cybersand",
+      "description": "godot sand physics engine",
+      "fork": false,
+      "url": "https://api.github.com/repos/techrote/cybersand",
+      "forks_url": "https://api.github.com/repos/techrote/cybersand/forks",
+      "keys_url": "https://api.github.com/repos/techrote/cybersand/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/techrote/cybersand/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/techrote/cybersand/teams",
+      "hooks_url": "https://api.github.com/repos/techrote/cybersand/hooks",
+      "issue_events_url": "https://api.github.com/repos/techrote/cybersand/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/techrote/cybersand/events",
+      "assignees_url": "https://api.github.com/repos/techrote/cybersand/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/techrote/cybersand/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/techrote/cybersand/tags",
+      "blobs_url": "https://api.github.com/repos/techrote/cybersand/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/techrote/cybersand/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/techrote/cybersand/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/techrote/cybersand/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/techrote/cybersand/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/techrote/cybersand/languages",
+      "stargazers_url": "https://api.github.com/repos/techrote/cybersand/stargazers",
+      "contributors_url": "https://api.github.com/repos/techrote/cybersand/contributors",
+      "subscribers_url": "https://api.github.com/repos/techrote/cybersand/subscribers",
+      "subscription_url": "https://api.github.com/repos/techrote/cybersand/subscription",
+      "commits_url": "https://api.github.com/repos/techrote/cybersand/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/techrote/cybersand/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/techrote/cybersand/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/techrote/cybersand/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/techrote/cybersand/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/techrote/cybersand/merges",
+      "archive_url": "https://api.github.com/repos/techrote/cybersand/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/techrote/cybersand/downloads",
+      "issues_url": "https://api.github.com/repos/techrote/cybersand/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/techrote/cybersand/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/techrote/cybersand/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/techrote/cybersand/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/techrote/cybersand/labels{/name}",
+      "releases_url": "https://api.github.com/repos/techrote/cybersand/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/techrote/cybersand/deployments"
+    },
+    "head_repository": {
+      "id": 1350077435,
+      "node_id": "R_kgDOUHiL-w",
+      "name": "cybersand",
+      "full_name": "techrote/cybersand",
+      "private": false,
+      "owner": {
+        "login": "techrote",
+        "id": 261801702,
+        "node_id": "U_kgDOD5rG5g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/techrote",
+        "html_url": "https://github.com/techrote",
+        "followers_url": "https://api.github.com/users/techrote/followers",
+        "following_url": "https://api.github.com/users/techrote/following{/other_user}",
+        "gists_url": "https://api.github.com/users/techrote/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/techrote/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/techrote/subscriptions",
+        "organizations_url": "https://api.github.com/users/techrote/orgs",
+        "repos_url": "https://api.github.com/users/techrote/repos",
+        "events_url": "https://api.github.com/users/techrote/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/techrote/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/techrote/cybersand",
+      "description": "godot sand physics engine",
+      "fork": false,
+      "url": "https://api.github.com/repos/techrote/cybersand",
+      "forks_url": "https://api.github.com/repos/techrote/cybersand/forks",
+      "keys_url": "https://api.github.com/repos/techrote/cybersand/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/techrote/cybersand/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/techrote/cybersand/teams",
+      "hooks_url": "https://api.github.com/repos/techrote/cybersand/hooks",
+      "issue_events_url": "https://api.github.com/repos/techrote/cybersand/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/techrote/cybersand/events",
+      "assignees_url": "https://api.github.com/repos/techrote/cybersand/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/techrote/cybersand/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/techrote/cybersand/tags",
+      "blobs_url": "https://api.github.com/repos/techrote/cybersand/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/techrote/cybersand/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/techrote/cybersand/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/techrote/cybersand/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/techrote/cybersand/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/techrote/cybersand/languages",
+      "stargazers_url": "https://api.github.com/repos/techrote/cybersand/stargazers",
+      "contributors_url": "https://api.github.com/repos/techrote/cybersand/contributors",
+      "subscribers_url": "https://api.github.com/repos/techrote/cybersand/subscribers",
+      "subscription_url": "https://api.github.com/repos/techrote/cybersand/subscription",
+      "commits_url": "https://api.github.com/repos/techrote/cybersand/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/techrote/cybersand/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/techrote/cybersand/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/techrote/cybersand/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/techrote/cybersand/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/techrote/cybersand/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/techrote/cybersand/merges",
+      "archive_url": "https://api.github.com/repos/techrote/cybersand/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/techrote/cybersand/downloads",
+      "issues_url": "https://api.github.com/repos/techrote/cybersand/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/techrote/cybersand/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/techrote/cybersand/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/techrote/cybersand/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/techrote/cybersand/labels{/name}",
+      "releases_url": "https://api.github.com/repos/techrote/cybersand/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/techrote/cybersand/deployments"
+    }
+  },
+  "complete_six_jobs": [
+    {
+      "id": 147973966740,
+      "run_id": 48207194891,
+      "workflow_name": "Admission 003 combined native and immutable emission correctness",
+      "head_branch": "codex/admission-003-completion-003-emission-combined",
+      "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48207194891",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUHiL-88AAAAic--LlA",
+      "head_sha": "fdeaa353aa019c051f385111dea1f028a7e89961",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147973966740",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/48207194891/job/147973966740",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-09T01:43:10Z",
+      "started_at": "2026-12-09T01:43:13Z",
+      "completed_at": "2026-12-09T01:44:20Z",
+      "name": "Exact reader adversaries and original provider policy",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-09T01:43:14Z",
+          "completed_at": "2026-12-09T01:43:15Z"
+        },
+        {
+          "name": "Check out exact observer source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-09T01:43:15Z",
+          "completed_at": "2026-12-09T01:44:09Z"
+        },
+        {
+          "name": "Select Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-09T01:44:09Z",
+          "completed_at": "2026-12-09T01:44:09Z"
+        },
+        {
+          "name": "Install pinned original audit dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-09T01:44:09Z",
+          "completed_at": "2026-12-09T01:44:10Z"
+        },
+        {
+          "name": "Execute every new reader adversary before any runtime build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-09T01:44:10Z",
+          "completed_at": "2026-12-09T01:44:11Z"
+        },
+        {
+          "name": "Preserve original provider and scheduling policy",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-09T01:44:11Z",
+          "completed_at": "2026-12-09T01:44:15Z"
+        },
+        {
+          "name": "Retain original audit outcomes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-09T01:44:15Z",
+          "completed_at": "2026-12-09T01:44:17Z"
+        },
+        {
+          "name": "Post Select Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-09T01:44:17Z",
+          "completed_at": "2026-12-09T01:44:17Z"
+        },
+        {
+          "name": "Post Check out exact observer source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-09T01:44:17Z",
+          "completed_at": "2026-12-09T01:44:17Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-09T01:44:17Z",
+          "completed_at": "2026-12-09T01:44:17Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147973966740",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000205600,
+      "runner_name": "GitHub Actions 1000205600",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 147974500504,
+      "run_id": 48207194891,
+      "workflow_name": "Admission 003 combined native and immutable emission correctness",
+      "head_branch": "codex/admission-003-completion-003-emission-combined",
+      "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48207194891",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUHiL-88AAAAic_ewmA",
+      "head_sha": "fdeaa353aa019c051f385111dea1f028a7e89961",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147974500504",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/48207194891/job/147974500504",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-09T01:44:20Z",
+      "started_at": "2026-12-09T01:44:23Z",
+      "completed_at": "2026-12-09T01:46:31Z",
+      "name": "Original Windows 44-row emission population",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-09T01:44:24Z",
+          "completed_at": "2026-12-09T01:44:24Z"
+        },
+        {
+          "name": "Preserve source text and allow repository paths",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-09T01:44:24Z",
+          "completed_at": "2026-12-09T01:44:26Z"
+        },
+        {
+          "name": "Check out exact source and historical shader controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-09T01:44:26Z",
+          "completed_at": "2026-12-09T01:45:15Z"
+        },
+        {
+          "name": "Select Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-09T01:45:15Z",
+          "completed_at": "2026-12-09T01:45:15Z"
+        },
+        {
+          "name": "Install pinned original audit dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-09T01:45:15Z",
+          "completed_at": "2026-12-09T01:45:21Z"
+        },
+        {
+          "name": "Download pinned Godot 4.7 archive",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-09T01:45:21Z",
+          "completed_at": "2026-12-09T01:45:22Z"
+        },
+        {
+          "name": "Execute unchanged original complete presentation population",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-09T01:45:22Z",
+          "completed_at": "2026-12-09T01:46:27Z"
+        },
+        {
+          "name": "Retain actual measurements and original failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-09T01:46:27Z",
+          "completed_at": "2026-12-09T01:46:28Z"
+        },
+        {
+          "name": "Post Select Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-09T01:46:28Z",
+          "completed_at": "2026-12-09T01:46:28Z"
+        },
+        {
+          "name": "Post Check out exact source and historical shader controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-09T01:46:28Z",
+          "completed_at": "2026-12-09T01:46:30Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-09T01:46:30Z",
+          "completed_at": "2026-12-09T01:46:30Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147974500504",
+      "labels": [
+        "windows-2022"
+      ],
+      "runner_id": 1000205603,
+      "runner_name": "GitHub Actions 1000205603",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 147974500505,
+      "run_id": 48207194891,
+      "workflow_name": "Admission 003 combined native and immutable emission correctness",
+      "head_branch": "codex/admission-003-completion-003-emission-combined",
+      "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48207194891",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUHiL-88AAAAic_ewmQ",
+      "head_sha": "fdeaa353aa019c051f385111dea1f028a7e89961",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147974500505",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/48207194891/job/147974500505",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-09T01:44:20Z",
+      "started_at": "2026-12-09T01:44:23Z",
+      "completed_at": "2026-12-09T01:57:55Z",
+      "name": "Original experimental full-history 106-row transport control (visual)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-09T01:44:24Z",
+          "completed_at": "2026-12-09T01:44:25Z"
+        },
+        {
+          "name": "Preserve exact source text",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-09T01:44:25Z",
+          "completed_at": "2026-12-09T01:44:26Z"
+        },
+        {
+          "name": "Check out isolated experimental source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-09T01:44:26Z",
+          "completed_at": "2026-12-09T01:45:13Z"
+        },
+        {
+          "name": "Select Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-09T01:45:13Z",
+          "completed_at": "2026-12-09T01:45:13Z"
+        },
+        {
+          "name": "Install pinned original audit dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-09T01:45:13Z",
+          "completed_at": "2026-12-09T01:45:19Z"
+        },
+        {
+          "name": "Download pinned Godot 4.7",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-09T01:45:19Z",
+          "completed_at": "2026-12-09T01:45:21Z"
+        },
+        {
+          "name": "Execute unchanged experimental full-history transport controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-09T01:45:21Z",
+          "completed_at": "2026-12-09T01:57:50Z"
+        },
+        {
+          "name": "Retain successful or failed source-matched experiment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-09T01:57:50Z",
+          "completed_at": "2026-12-09T01:57:52Z"
+        },
+        {
+          "name": "Post Select Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-09T01:57:52Z",
+          "completed_at": "2026-12-09T01:57:52Z"
+        },
+        {
+          "name": "Post Check out isolated experimental source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-09T01:57:52Z",
+          "completed_at": "2026-12-09T01:57:53Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-09T01:57:53Z",
+          "completed_at": "2026-12-09T01:57:53Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147974500505",
+      "labels": [
+        "windows-2022"
+      ],
+      "runner_id": 1000205602,
+      "runner_name": "GitHub Actions 1000205602",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 147974500545,
+      "run_id": 48207194891,
+      "workflow_name": "Admission 003 combined native and immutable emission correctness",
+      "head_branch": "codex/admission-003-completion-003-emission-combined",
+      "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48207194891",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUHiL-88AAAAic_ewwQ",
+      "head_sha": "fdeaa353aa019c051f385111dea1f028a7e89961",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147974500545",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/48207194891/job/147974500545",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-09T01:44:20Z",
+      "started_at": "2026-12-09T01:44:23Z",
+      "completed_at": "2026-12-09T01:51:28Z",
+      "name": "windows x86_64",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-09T01:44:24Z",
+          "completed_at": "2026-12-09T01:44:24Z"
+        },
+        {
+          "name": "Check out exact source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-09T01:44:24Z",
+          "completed_at": "2026-12-09T01:44:47Z"
+        },
+        {
+          "name": "Check focused selector against real registry before expensive compilation",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-09T01:44:47Z",
+          "completed_at": "2026-12-09T01:44:47Z"
+        },
+        {
+          "name": "Acquire exact committed Windows Rapier once for this attempt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-09T01:44:47Z",
+          "completed_at": "2026-12-09T01:44:49Z"
+        },
+        {
+          "name": "Verify required host tools",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-09T01:44:49Z",
+          "completed_at": "2026-12-09T01:44:49Z"
+        },
+        {
+          "name": "Install pinned SCons",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-09T01:44:49Z",
+          "completed_at": "2026-12-09T01:44:55Z"
+        },
+        {
+          "name": "Check out exact godot-cpp source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-09T01:44:55Z",
+          "completed_at": "2026-12-09T01:44:56Z"
+        },
+        {
+          "name": "Prepare exact LLVM-MinGW",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-09T01:44:56Z",
+          "completed_at": "2026-12-09T01:45:03Z"
+        },
+        {
+          "name": "Record bounded Windows dependency compilation capacity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-09T01:45:03Z",
+          "completed_at": "2026-12-09T01:45:03Z"
+        },
+        {
+          "name": "Build Windows godot-cpp and CyberSand extension",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-09T01:45:03Z",
+          "completed_at": "2026-12-09T01:51:22Z"
+        },
+        {
+          "name": "Stage exact-source Windows GDExtension candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-09T01:51:22Z",
+          "completed_at": "2026-12-09T01:51:22Z"
+        },
+        {
+          "name": "Retain source-matched Windows GDExtension candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-09T01:51:22Z",
+          "completed_at": "2026-12-09T01:51:23Z"
+        },
+        {
+          "name": "Retain original Windows Rapier acquisition and exact payload",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-09T01:51:23Z",
+          "completed_at": "2026-12-09T01:51:25Z"
+        },
+        {
+          "name": "Retain compiler process timing and original logs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-09T01:51:25Z",
+          "completed_at": "2026-12-09T01:51:26Z"
+        },
+        {
+          "name": "Post Check out exact source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-09T01:51:26Z",
+          "completed_at": "2026-12-09T01:51:26Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-09T01:51:26Z",
+          "completed_at": "2026-12-09T01:51:26Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147974500545",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000205601,
+      "runner_name": "GitHub Actions 1000205601",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 147977802553,
+      "run_id": 48207194891,
+      "workflow_name": "Admission 003 combined native and immutable emission correctness",
+      "head_branch": "codex/admission-003-completion-003-emission-combined",
+      "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48207194891",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUHiL-88AAAAidCoTOQ",
+      "head_sha": "fdeaa353aa019c051f385111dea1f028a7e89961",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147977802553",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/48207194891/job/147977802553",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-09T01:51:28Z",
+      "started_at": "2026-12-09T01:51:31Z",
+      "completed_at": "2026-12-09T01:57:16Z",
+      "name": "Actual opt-in emission target and Main correctness",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-09T01:51:32Z",
+          "completed_at": "2026-12-09T01:51:34Z"
+        },
+        {
+          "name": "Preserve source text and long paths",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-09T01:51:34Z",
+          "completed_at": "2026-12-09T01:51:35Z"
+        },
+        {
+          "name": "Check out exact candidate and immutable controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-09T01:51:35Z",
+          "completed_at": "2026-12-09T01:52:39Z"
+        },
+        {
+          "name": "Select Python 3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-09T01:52:39Z",
+          "completed_at": "2026-12-09T01:52:39Z"
+        },
+        {
+          "name": "Install pinned original audit dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-09T01:52:39Z",
+          "completed_at": "2026-12-09T01:52:44Z"
+        },
+        {
+          "name": "Download official pinned Windows Godot",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-09T01:52:44Z",
+          "completed_at": "2026-12-09T01:52:46Z"
+        },
+        {
+          "name": "Download exact same-run Windows candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-09T01:52:46Z",
+          "completed_at": "2026-12-09T01:52:48Z"
+        },
+        {
+          "name": "Download exact same-run Rapier payload",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-09T01:52:48Z",
+          "completed_at": "2026-12-09T01:52:49Z"
+        },
+        {
+          "name": "Authenticate source-built native and retained production Rapier",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-09T01:52:49Z",
+          "completed_at": "2026-12-09T01:52:50Z"
+        },
+        {
+          "name": "Execute parser exact HDR lifetime and actual Main controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-09T01:52:50Z",
+          "completed_at": "2026-12-09T01:57:09Z"
+        },
+        {
+          "name": "Retain complete correctness observations and original failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-09T01:57:09Z",
+          "completed_at": "2026-12-09T01:57:12Z"
+        },
+        {
+          "name": "Post Select Python 3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-09T01:57:12Z",
+          "completed_at": "2026-12-09T01:57:12Z"
+        },
+        {
+          "name": "Post Check out exact candidate and immutable controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-09T01:57:12Z",
+          "completed_at": "2026-12-09T01:57:14Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-09T01:57:14Z",
+          "completed_at": "2026-12-09T01:57:14Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147977802553",
+      "labels": [
+        "windows-2022"
+      ],
+      "runner_id": 1000205619,
+      "runner_name": "GitHub Actions 1000205619",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 147980681758,
+      "run_id": 48207194891,
+      "workflow_name": "Admission 003 combined native and immutable emission correctness",
+      "head_branch": "codex/admission-003-completion-003-emission-combined",
+      "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48207194891",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUHiL-88AAAAidFYCHg",
+      "head_sha": "fdeaa353aa019c051f385111dea1f028a7e89961",
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147980681758",
+      "html_url": "https://github.com/techrote/cybersand/actions/runs/48207194891/job/147980681758",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-09T01:57:55Z",
+      "started_at": "2026-12-09T01:57:58Z",
+      "completed_at": "2026-12-09T01:58:01Z",
+      "name": "Exact isolated emission correctness aggregate",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-09T01:57:58Z",
+          "completed_at": "2026-12-09T01:57:58Z"
+        },
+        {
+          "name": "Require every distinct original and opt-in prerequisite",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-09T01:57:58Z",
+          "completed_at": "2026-12-09T01:58:00Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-09T01:58:00Z",
+          "completed_at": "2026-12-09T01:58:00Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147980681758",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000205673,
+      "runner_name": "GitHub Actions 1000205673",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16239622684,
+      "node_id": "MDg6QXJ0aWZhY3QxNjIzOTYyMjY4NA==",
+      "name": "emission-target-controls-fdeaa353aa019c051f385111dea1f028a7e89961-48207194891-1",
+      "size_in_bytes": 650826,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16239622684",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16239622684/zip",
+      "expired": false,
+      "digest": "sha256:0678f066953c8328ea0e312f5ffa407b71361a8af9eb6a1b93eccd16e41c9c75",
+      "created_at": "2026-12-09T01:57:12Z",
+      "updated_at": "2026-12-09T01:57:12Z",
+      "expires_at": "2027-03-09T01:43:10Z",
+      "workflow_run": {
+        "id": 48207194891,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "codex/admission-003-completion-003-emission-combined",
+        "head_sha": "fdeaa353aa019c051f385111dea1f028a7e89961"
+      }
+    },
+    {
+      "id": 16237804423,
+      "node_id": "MDg6QXJ0aWZhY3QxNjIzNzgwNDQyMw==",
+      "name": "windows-lfs-runtime-48207194891-1",
+      "size_in_bytes": 3204409,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16237804423",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16237804423/zip",
+      "expired": false,
+      "digest": "sha256:79ea7a34f7bd382627bccf4288e9858a3e8374fd611854f03b32044c5531720f",
+      "created_at": "2026-12-09T01:51:25Z",
+      "updated_at": "2026-12-09T01:51:25Z",
+      "expires_at": "2027-03-09T01:43:10Z",
+      "workflow_run": {
+        "id": 48207194891,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "codex/admission-003-completion-003-emission-combined",
+        "head_sha": "fdeaa353aa019c051f385111dea1f028a7e89961"
+      }
+    },
+    {
+      "id": 16237719523,
+      "node_id": "MDg6QXJ0aWZhY3QxNjIzNzcxOTUyMw==",
+      "name": "native-candidate-windows-48207194891-1",
+      "size_in_bytes": 2911474,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16237719523",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16237719523/zip",
+      "expired": false,
+      "digest": "sha256:acb46152b3b9ba0df1d87ad2408337a6db931941f57f61dd4099abe8da85fb85",
+      "created_at": "2026-12-09T01:51:23Z",
+      "updated_at": "2026-12-09T01:51:23Z",
+      "expires_at": "2027-03-09T01:43:10Z",
+      "workflow_run": {
+        "id": 48207194891,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "codex/admission-003-completion-003-emission-combined",
+        "head_sha": "fdeaa353aa019c051f385111dea1f028a7e89961"
+      }
+    }
+  ],
+  "raw_upload_joins": [
+    {
+      "job_id": 147974500545,
+      "bytes": 141174,
+      "sha256": "15fce06870d2a3ba38400d7be59137c4fda36d01ceea097d12022c9619c73f2d"
+    },
+    {
+      "job_id": 147977802553,
+      "bytes": 799003,
+      "sha256": "70f39fc725aba2d0685e64c60b777f0b068a8c5d57714d15c5210f915a4ce91b"
+    }
+  ],
+  "windows_only": true,
+  "linux_unarmed": true,
+  "original_eight_child_raw_readback_still_required_before_benchmark": true,
+  "original_four_1200_clocks_and_292_action_envelope_unchanged": true,
+  "qualification_scope": "Source/custody review approves minimal Windows arming only; no performance execution or outcome inferred.",
+  "verdict": "PASS"
+}

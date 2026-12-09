@@ -1,0 +1,38 @@
+test_capacity_changed_source (test_linux_native_producer.CapacityContract.test_capacity_changed_source) ... ok
+test_capacity_foreign_attempt (test_linux_native_producer.CapacityContract.test_capacity_foreign_attempt) ... ok
+test_capacity_predicate_disagrees (test_linux_native_producer.CapacityContract.test_capacity_predicate_disagrees) ... ok
+test_compiled_source_cannot_label_observer_capacity (test_linux_native_producer.CapacityContract.test_compiled_source_cannot_label_observer_capacity) ... ok
+test_true_observer_capacity (test_linux_native_producer.CapacityContract.test_true_observer_capacity) ... ok
+test_expired_budget_refuses_before_git (test_linux_native_producer.MetadataContract.test_expired_budget_refuses_before_git) ... ok
+test_late_zero_exit_still_refuses (test_linux_native_producer.MetadataContract.test_late_zero_exit_still_refuses) ... ok
+test_two_git_calls_share_remaining_budget (test_linux_native_producer.MetadataContract.test_two_git_calls_share_remaining_budget) ... ok
+test_changed_complete_inputs (test_linux_native_producer.NativeContract.test_changed_complete_inputs) ... ok
+test_empty_complete_capture (test_linux_native_producer.NativeContract.test_empty_complete_capture) ... ok
+test_extra_runtime_file (test_linux_native_producer.NativeContract.test_extra_runtime_file) ... ok
+test_false_publication_credit (test_linux_native_producer.NativeContract.test_false_publication_credit) ... ok
+test_foreign_native_source (test_linux_native_producer.NativeContract.test_foreign_native_source) ... ok
+test_original_native_full_generic_joins (test_linux_native_producer.NativeContract.test_original_native_full_generic_joins) ... ok
+test_wrong_backend_bytes (test_linux_native_producer.NativeContract.test_wrong_backend_bytes) ... ok
+test_wrong_manifest_digest (test_linux_native_producer.NativeContract.test_wrong_manifest_digest) ... ok
+test_wrong_native_bytes (test_linux_native_producer.NativeContract.test_wrong_native_bytes) ... ok
+test_wrong_native_size (test_linux_native_producer.NativeContract.test_wrong_native_size) ... ok
+test_actual_two_checkout_source_record_and_untracked_refusal (test_linux_native_producer.RealGitBoundary.test_actual_two_checkout_source_record_and_untracked_refusal) ... ok
+test_duplicate_frontier (test_linux_native_producer.SourceContract.test_duplicate_frontier) ... ok
+test_foreign_compiled_source (test_linux_native_producer.SourceContract.test_foreign_compiled_source) ... ok
+test_foreign_compiled_tree (test_linux_native_producer.SourceContract.test_foreign_compiled_tree) ... ok
+test_malformed_run (test_linux_native_producer.SourceContract.test_malformed_run) ... ok
+test_missing_observer_file (test_linux_native_producer.SourceContract.test_missing_observer_file) ... ok
+test_nonpositive_run_attempt (test_linux_native_producer.SourceContract.test_nonpositive_run_attempt) ... ok
+test_production_frontier_mutation (test_linux_native_producer.SourceContract.test_production_frontier_mutation) ... ok
+test_real_separate_source_contract (test_linux_native_producer.SourceContract.test_real_separate_source_contract) ... ok
+test_source_identity_substitution (test_linux_native_producer.SourceContract.test_source_identity_substitution) ... ok
+test_wrong_actual_provider_sha (test_linux_native_producer.SourceContract.test_wrong_actual_provider_sha) ... ok
+test_wrong_branch (test_linux_native_producer.SourceContract.test_wrong_branch) ... ok
+test_wrong_job (test_linux_native_producer.SourceContract.test_wrong_job) ... ok
+test_wrong_provider_event (test_linux_native_producer.SourceContract.test_wrong_provider_event) ... ok
+test_wrong_repository (test_linux_native_producer.SourceContract.test_wrong_repository) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.158s
+
+OK

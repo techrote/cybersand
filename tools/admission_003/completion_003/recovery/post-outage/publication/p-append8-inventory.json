@@ -1,0 +1,146 @@
+{
+  "schema": "cybersand.publication.append8.inventory.v1",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "base_evidence": "050d5ca8d8f5293c400dbb2b69da7bd2ef66182e",
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-life010-all-ten-independent-readback.json",
+      "blob_sha": "29a4bf528ee9de6d29652b08e57fd258ebb9ad66",
+      "bytes": 52552,
+      "sha256": "b452be0c6e10d01b7cc6b699621e79928289be26140fee7204246fcbcb025dac"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-two-extracted-registries-independent-readback.json",
+      "blob_sha": "2dc2b34b71918d9a805ef290430b90480f363ef2",
+      "bytes": 87284,
+      "sha256": "09b8d6a1507f8d18131f3419a26e975197d1a6f4aac43f0a4fc71e413c1e9446"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-derived-five-independent-readback.json",
+      "blob_sha": "79949546d785080b98aab5ba85a6d9b4fd0784f4",
+      "bytes": 149108,
+      "sha256": "3d486975f7c9fe9ed28b25002ccfbfb160831b00632f8847a25e821f8c6e07c6"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-wave-seven-native-four-matrix-independent-readback.json",
+      "blob_sha": "d6df58eed5e51b7766abeb62f568bb40600956c7",
+      "bytes": 108897,
+      "sha256": "03bb7a1b34273e6aa0364b21d99dc0fab898fb27f3ffdd9229d3a628806e7f15"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-full-terminal-provider.json",
+      "blob_sha": "6f8fba19e4ee63b9ed2fcd7941d52918d80e8c28",
+      "bytes": 662704,
+      "sha256": "1b4f9b950f8544b92be9c0f56f189966de05001551c933d8171f432171d7fa80"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/replay_original_science.py",
+      "blob_sha": "a2b5fa62b98dd32d121ea5a86a66e8fbd4ffd6c5",
+      "bytes": 11808,
+      "sha256": "3022cc3bab3f89727890871ab43c68911d701f4e0ef10c798a676836a7ebb64d"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-science-job-147939192457.log",
+      "blob_sha": "8202293edf486b731e36e01f822ad0db67868790",
+      "bytes": 28953,
+      "sha256": "7806bfd47ccaf6626eebed7d3589fb9f473cf132121d31c26b75c723eaef4433"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-science-job-147939191859.log",
+      "blob_sha": "350e1a649874745d7f2d226ee8b6dba9b91440f5",
+      "bytes": 32337,
+      "sha256": "ff8b16b8a2b9dc961ac8f70b99856730c1f165436b0019ccba0bbc105764f24e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-science-job-147939192551.log",
+      "blob_sha": "5a041416fc85df974cb4fd82eafbbaeb758bb6ba",
+      "bytes": 29055,
+      "sha256": "ca9693469c7309a7971f4dabb400f4bda1d45c7e03906a2d6f358bdce07e3d88"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-science-job-147939192664.log",
+      "blob_sha": "9c787dffab8aab7394e14b84d54fa72a95993016",
+      "bytes": 41612,
+      "sha256": "69440c04254cf2ef8f0d97d8a22fa7407d6063e9ccd10174d31c0fa7d50fa7ca"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-science-job-147939192467.log",
+      "blob_sha": "00356c8d3cee6b9d5fd1a84fe94e94de4b74c9ea",
+      "bytes": 41599,
+      "sha256": "99b38d7207861100b8005cd2bd474d448f50ebe2274489c2b8c9ac54f4b7cd4e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-science-job-147939192589.log",
+      "blob_sha": "ee55ef29e29617b9b5da4122f5a1d9db9e724de6",
+      "bytes": 41416,
+      "sha256": "76d5f390655829b90ee8e5f3090dc7a6c55fc84cc31661b8b2f5c63c8c6c75de"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-science-job-147939192604.log",
+      "blob_sha": "141f2a4bc6044fb635ebcecf27918300e7fb7375",
+      "bytes": 41788,
+      "sha256": "3f2487d1e8cc25286d6ab0ace2a7ebc1b4b9c29e081845b57adb3857aed3f29b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-science-job-147934331196.log",
+      "blob_sha": "5dfa5112dc0f68537a76867e944be227cae8c5e0",
+      "bytes": 44467,
+      "sha256": "02e7244a3ebf426a2cd03e815f2d307cd1d51b090611a7a4d2e441c0e7f4400b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-science-job-147934331118.log",
+      "blob_sha": "e23b71cd2965c0870bcd8684d0ba89fa6e05919a",
+      "bytes": 41562,
+      "sha256": "c3e13f83a522558bc73d2b27e244d1f049635750b03fa2cf85466252666516ae"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-science-job-147934331144.log",
+      "blob_sha": "d24c5eed8a62e5b5c167ef56eecc46c5f5a71d79",
+      "bytes": 44567,
+      "sha256": "a98a9776098daa2c12485e01614699012dda1333acb14279973968678d84e116"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-science-job-147934330652.log",
+      "blob_sha": "826fca7a0cd29f70a507a98a60016d6eb1f0f126",
+      "bytes": 44334,
+      "sha256": "7b7557b90e56736042dd20b258462595be63c83d6d2f8ca5a37ac132c4af6fa2"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-science-job-147934331173.log",
+      "blob_sha": "48b154546fa0f0076411757e488b38cac73bf884",
+      "bytes": 41586,
+      "sha256": "cc96caf2c769298c080eae84f5657c6922498614a99f22e036e1ec538253653b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-full-aggregate-job-147936743090.log",
+      "blob_sha": "2857aa21d3a27de031f61467b46e91a8fdf46087",
+      "bytes": 173044,
+      "sha256": "3eff2e062f1599217b7ae6503502e9d60fce146f416d80267009343d499ff113"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-full-aggregate-job-147963640035.log",
+      "blob_sha": "6d66ff5e59afbe59229b4baada0d2e83578eb3e7",
+      "bytes": 28536,
+      "sha256": "89f556304a1e7714033a38af128dfd9312e53b39a7cb5bd2d2abff39c739186a"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-full-aggregate-job-147969036596.log",
+      "blob_sha": "a3fc3d009c4838cee0109ccd019c4016c72dc986",
+      "bytes": 111585,
+      "sha256": "77e194a0eefc1fbacf20ce1fe4dcf9c29e595559ecb717a67c9ef076215dded8"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-full-aggregate-job-147969036632.log",
+      "blob_sha": "b19236982235c345e8294c37e17d742dd9cbec69",
+      "bytes": 133318,
+      "sha256": "c179aab35b1f0231df7c3958f42e1fe8d27fba77c0e839d1dd951ae9d0fa1c3b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-full-original-terminal-independent-accounting.json",
+      "blob_sha": "93daea72f49604b7f6d694e8ad0b7f79eeec4579",
+      "bytes": 169187,
+      "sha256": "3b7b2518efe23acf67aa55cef218b1f80ff9e82203504f93f53f8328f921ee25"
+    }
+  ],
+  "scope": "Already completed final P raw provider pagination, genuine native/Linux/Windows aggregate outputs, all ten LIFE010148 populations, both extracted99-case registries, five derived-state modes, seven Wave34 jobs and four120-row Windows matrices. Historical/scoped/scientific/physical failures remain HOLD. Later timing backfill/infra and emission candidate work are excluded."
+}

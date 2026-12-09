@@ -1,0 +1,500 @@
+{
+  "schema": "cybersand.completion003.p-complete-startup-bounded-review.v1",
+  "observed_utc": "2026-12-09 01:33:50 UTC",
+  "source": {
+    "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "tree": "f22108570a1da921814793ddae503590a213b89d"
+  },
+  "decision": "No materially distinct semantics-preserving production correction is supported by this bounded source and existing-evidence review. Preserve the original failure and finish the source-bound delivery/recovery; no new shader, compiler, readiness, policy or default change is made.",
+  "ordinary_main": {
+    "run_id": 48188171570,
+    "run_attempt": 1,
+    "job_id": 147911297632,
+    "conclusion": "failure",
+    "label": "Windows main domain-off repeat-1 region-off",
+    "case": {
+      "seconds": 87.558,
+      "returncode": 1,
+      "natural_completion": true,
+      "timeout_seconds": 600,
+      "timeout_kind": null,
+      "failed": true,
+      "source_drift": false
+    },
+    "terminal": {
+      "captures": [],
+      "checks": 14,
+      "display": "Windows",
+      "engine": "4.7-stable (official)",
+      "failures": [
+        "ordinary authored start installs"
+      ],
+      "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+      "ok": false,
+      "platform": "Windows",
+      "records": [],
+      "renderer": "gl_compatibility"
+    },
+    "requested_world_submission_msec": 11093,
+    "requested_world_return_msec": 85113,
+    "requested_submission_to_return_msec": 74020,
+    "clock": "Both stamps are process-relative observations. The original fixture-local60-second readiness predicate is unchanged and actually failed; neither stamp is relabelled as its origin.",
+    "frontier": [
+      {
+        "actor_reset_receipt": 0,
+        "elapsed_msec": 11093,
+        "error": "",
+        "paused": true,
+        "pending_apply": false,
+        "pending_hard_chunks": 0,
+        "pending_physical": false,
+        "phase": "first_requested_world_submission",
+        "physical_owner": false,
+        "physical_terrain_ready": false,
+        "process_id": 3828,
+        "rapier_start_error": 0,
+        "ready_frames": 0,
+        "scene_path": "res://main.tscn",
+        "snapshot_failed": false,
+        "snapshot_serial": 231,
+        "snapshot_world_generation": 2,
+        "uploaded_revision": 2,
+        "uploaded_world_generation": 2,
+        "workbench_exists": true,
+        "workbench_installed": true,
+        "worker_failed": false,
+        "worker_start_error": 0
+      },
+      {
+        "actor_reset_receipt": 0,
+        "elapsed_msec": 85113,
+        "error": "",
+        "paused": true,
+        "pending_apply": false,
+        "pending_hard_chunks": 0,
+        "pending_physical": false,
+        "phase": "first_requested_world_return",
+        "physical_owner": false,
+        "physical_terrain_ready": false,
+        "process_id": 3828,
+        "rapier_start_error": 0,
+        "ready_frames": 0,
+        "scene_path": "res://main.tscn",
+        "snapshot_failed": false,
+        "snapshot_serial": 231,
+        "snapshot_world_generation": 2,
+        "uploaded_revision": 2,
+        "uploaded_world_generation": 2,
+        "workbench_exists": true,
+        "workbench_installed": true,
+        "worker_failed": false,
+        "worker_start_error": 0
+      }
+    ],
+    "interpretation": "Generation2, revision2 and snapshot231 are identical at submission and return. Native replacement/paint/terrain are already installed and no pending apply, physical candidate, hard chunks or worker failure is reported. This isolates the long observed interval to the first requested draw, without individually timing every engine/compiler/driver stage."
+  },
+  "artifact": {
+    "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-main-off-compiler-review/original.zip",
+    "blob_sha": "056c0e63af896fb83b49a1f0f288e163b0bb5257",
+    "bytes": 649076,
+    "sha256": "4d93906cbcf565ce0f90ca77596404fa8f545ef60f50bf637bd68768960cf153",
+    "artifact_id": 16234446744,
+    "artifact_name": "completion-002-main-off-r1-4ef3b80abec9ffb29186467ba11258abb538ef3b-48188171570-1",
+    "provider_digest": "sha256:4d93906cbcf565ce0f90ca77596404fa8f545ef60f50bf637bd68768960cf153",
+    "original_run_source": {
+      "id": 48188171570,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "codex/admission-003-completion-002",
+      "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b"
+    },
+    "independent_crc_all_members": true,
+    "members": [
+      {
+        "path": "completion-002-acquisition/install.json",
+        "bytes": 808,
+        "sha256": "12713e6c117e61bc192b402e5f8c12b52639aeecc8daa6dc1ee3ee3cf4ca49d0"
+      },
+      {
+        "path": "completion-002-main-off-r1/00-import/import.log",
+        "bytes": 86846,
+        "sha256": "b68518aac9c84a23a304b5b4cc458549f587f1cea08ea2ebb5617357dc31ca02"
+      },
+      {
+        "path": "completion-002-main-off-r1/01-test_cumulative_mechanical_workbench/performance.jsonl",
+        "bytes": 3850,
+        "sha256": "70e73f8d87ee8e02a5dbca5cfefbddb0c2f031d0b2a75828f09f5208f5935fe8"
+      },
+      {
+        "path": "completion-002-main-off-r1/00-import/performance.jsonl",
+        "bytes": 2636,
+        "sha256": "a112c29f0b1359fb5d7e4ad77c9f5de25e9abe570e1f24ae081f50bd62d33780"
+      },
+      {
+        "path": "completion-002-main-off-r1/01-test_cumulative_mechanical_workbench/test_cumulative_mechanical_workbench.log",
+        "bytes": 7608,
+        "sha256": "719f1bccfda52ad6158b519299a38f68f906389464d6440324ea1888316e49f7"
+      },
+      {
+        "path": "completion-002-program-off/api/program-0-pixel-0-trial-0/compiled.dxbc",
+        "bytes": 589072,
+        "sha256": "ba5fc1af77b824e9e5273132f38803121a87402679e36c356fc584dd84ebac38"
+      },
+      {
+        "path": "completion-002-program-off/api/program-0-pixel-0-trial-0/stdout.jsonl",
+        "bytes": 1590,
+        "sha256": "bf440827b8ba2a665c05b67aeaefd831c6afcb15a9008627027f4d79f9959bd1"
+      },
+      {
+        "path": "completion-002-main-off-r1/scoped-candidate.json",
+        "bytes": 279788,
+        "sha256": "376c677df48573f1f3627f7b034f9f6e806af478e58ed5d5acd97eddd454decd"
+      },
+      {
+        "path": "completion-002-program-off/api/stages.json",
+        "bytes": 7499,
+        "sha256": "62ea74d1b4168d0f93cd3c749ab17a1d8f97791805e781f791b90667034608d6"
+      },
+      {
+        "path": "completion-002-program-off/build/angle_program_probe.exe",
+        "bytes": 285184,
+        "sha256": "1b0e0133a4f696d4a246a84b0ce39c20653177597a617979f112b02414bb398d"
+      },
+      {
+        "path": "completion-002-program-off/build/angle_program_probe.obj",
+        "bytes": 477830,
+        "sha256": "896c292bac4c770a5ac6b55d9b804c33da7d73f2554b793c1df30e094bdf2bcc"
+      },
+      {
+        "path": "completion-002-program-off/build/build.json",
+        "bytes": 5538,
+        "sha256": "b929a7b1fc258724d24b154ec31aa476133fa195104ad36d4ed6914ede1a2e63"
+      },
+      {
+        "path": "completion-002-program-off/build/build.log",
+        "bytes": 1149,
+        "sha256": "16f6dfbaa65bbfd883ee33dd72c87373464332c8f7dce95682253391b29d9cb5"
+      },
+      {
+        "path": "completion-002-program-off/compiler/compiler.json",
+        "bytes": 5793,
+        "sha256": "5d7f037d1ca65c1bab6644aebfe66df415ad13efd68769bc3d50d0d25f8c275e"
+      },
+      {
+        "path": "completion-002-program-off/compiler-observer.log",
+        "bytes": 126,
+        "sha256": "d4f0368caf193f23c980936a574ebeaf5306e73b77156c48e53950478476fa66"
+      },
+      {
+        "path": "completion-002-program-off/extracted/extraction.json",
+        "bytes": 26976,
+        "sha256": "dfeba75bf7ba2af82b2a50e51c7aa7ba084093bfbc72b057bd8f4298b2a89cb4"
+      },
+      {
+        "path": "completion-002-program-off/extracted/program-000/input.hlsl",
+        "bytes": 205232,
+        "sha256": "9b371d69a289d2bc5f45b5408bb7ed8be309b3161bf7e189b5c5c3d9d6c35504"
+      },
+      {
+        "path": "completion-002-program-off/extracted/program-000/template.hlsl",
+        "bytes": 205071,
+        "sha256": "6d88b1d8b049d3f336435e68dead2edccfc5d61e85899cbf2b8387f824c51fbf"
+      },
+      {
+        "path": "completion-002-program-off/extracted/program-000/pixels-0.dxbc",
+        "bytes": 589072,
+        "sha256": "ba5fc1af77b824e9e5273132f38803121a87402679e36c356fc584dd84ebac38"
+      },
+      {
+        "path": "completion-002-program-off/extracted/program-000/vertices-0.dxbc",
+        "bytes": 4272,
+        "sha256": "6e09c9753e93431e47385d630d99b9b214816c4feb374ec9e44ebd1b6b3fe151"
+      },
+      {
+        "path": "completion-002-program-off/installed-world.json",
+        "bytes": 3739,
+        "sha256": "378b5a3091e0699c448317ff7af6d2bcd19d6c62e683c8451dc9d7d13a20e126"
+      },
+      {
+        "path": "completion-002-program-off/main.log",
+        "bytes": 10228,
+        "sha256": "ef327a8a906dd36a0592a2eecff0ed48343e6f4515462686dec39bbb24c501d1"
+      },
+      {
+        "path": "completion-002-program-off/run.json",
+        "bytes": 2983,
+        "sha256": "8c1ada90148ab946b665b9674e70affa255bbb26f5e4a8aac51ece8fc8c991a9"
+      },
+      {
+        "path": "completion-002-program-off/producer.json",
+        "bytes": 38180,
+        "sha256": "f87bf51972c5e72b3fc2b6e0044f6bfff432f07323910c80974c94dffe6bb097"
+      },
+      {
+        "path": "windows-candidate/candidate-provenance.json",
+        "bytes": 18913,
+        "sha256": "299eecfc675e9bc7d63e0e2c1354464e8a4bee3cbc12ae7866ae592af753df56"
+      },
+      {
+        "path": "windows-candidate/runtime.sha256",
+        "bytes": 102,
+        "sha256": "5df5afc6d3b167e1ff715fe85c093f29208622988e1e43a1468308818f86dd91"
+      },
+      {
+        "path": "windows-candidate/source-sha.txt",
+        "bytes": 41,
+        "sha256": "6bec35ff9d3f0e34ce5191b47fdf0579d1859c1662c33b552778a6b5203455cb"
+      },
+      {
+        "path": "windows-candidate/toolchain.txt",
+        "bytes": 141,
+        "sha256": "f98fdba363587b356edff2f39e9ed1ec133eea37829be352d5737c0a3b869b16"
+      }
+    ],
+    "prior_custody_receipt_blob": "2664ee176254f96b04c6d299a99944a0169a55ea",
+    "reacquisition_scope": "Read only the existing original artifact; no application or API trial was rerun. Actual bytes were reacquired under restored executor, rehashed, all28 members CRC/read-hashed, then reconstructed and independently rehashed in JS before immutable binary upload."
+  },
+  "post_cold_original_probe": {
+    "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "tree": "f22108570a1da921814793ddae503590a213b89d",
+    "status": "observed",
+    "program_count": 1,
+    "angle_source": "aaebda1c5a40",
+    "input_hlsl": {
+      "bytes": 205232,
+      "path": "D:\\a\\cybersand\\cybersand\\build\\completion-002-program-off\\extracted\\program-000\\input.hlsl",
+      "sha256": "9b371d69a289d2bc5f45b5408bb7ed8be309b3161bf7e189b5c5c3d9d6c35504"
+    },
+    "pixel_dxbc": {
+      "bytes": 589072,
+      "chunks": {
+        "ISGN": {
+          "bytes": 272,
+          "sha256": "7926181fed9b08c5e66cf38f428098f1244eeb38cadb5f0ac0aae83c6b29bb70"
+        },
+        "OSGN": {
+          "bytes": 44,
+          "sha256": "8a37e6f36d6091c2ae072d718268bc2ebff691a44fc7b91852a5896e4920d00a"
+        },
+        "RDEF": {
+          "bytes": 4432,
+          "sha256": "02236aff3d128fa1b40979fbceab44bcbeb505a86c6592f6e2e8f9103af6567f"
+        },
+        "SHEX": {
+          "bytes": 584084,
+          "major": 5,
+          "minor": 0,
+          "sha256": "c6b45be620c409d4c28581ff6104e54dca38dd4b210e45cb1dda3c11042bd28c",
+          "stage": "pixel"
+        },
+        "STAT": {
+          "bytes": 148,
+          "instructions": 19312,
+          "sha256": "edc5a8afbc5ca73e8bb5cf01d51a3f3441d2d042266fad6d387fd54a1cad1547"
+        }
+      },
+      "file": "D:\\a\\cybersand\\cybersand\\build\\completion-002-program-off\\extracted\\program-000\\pixels-0.dxbc",
+      "layout": [
+        36064
+      ],
+      "sha256": "ba5fc1af77b824e9e5273132f38803121a87402679e36c356fc584dd84ebac38",
+      "stage": "pixel"
+    },
+    "compiler": {
+      "bytes": 4575232,
+      "path": "C:\\Windows\\System32\\D3DCompiler_47.dll",
+      "sha256": "e37a92636c21318c95894fa24d779db124f8923f4e77b2f35714275cf81a32f7"
+    },
+    "driver_type": "WARP",
+    "engine_adapter_join": "unjoined: engine name and diagnostic DXGI LUID are separately observed; no same-adapter timing claim",
+    "trial": {
+      "watchdog_seconds": 180,
+      "returncode": 0,
+      "timeout": false,
+      "elapsed_seconds": 67.2200042000004,
+      "events": [
+        {
+          "device_flags": 0,
+          "driver_type": "WARP",
+          "entry": "main",
+          "event": "configuration",
+          "expected_bytes": 589072,
+          "flags1": 49152,
+          "flags2": 0,
+          "loaded_compiler": "C:\\Windows\\SYSTEM32\\d3dcompiler_47.dll",
+          "loop_flatten_macro": "1",
+          "scope": "separate own-process API observations, no Main/cold/GPU timing credit",
+          "source_bytes": 205232,
+          "source_name": "fakepath",
+          "target": "ps_5_0"
+        },
+        {
+          "event": "phase_end",
+          "hresult": 0,
+          "phase": "D3DCompile",
+          "process_kernel_seconds": 0.109375,
+          "process_user_seconds": 67.015625,
+          "thread_kernel_seconds": 0.109375,
+          "thread_user_seconds": 67.015625,
+          "wall_seconds": 67.1187626
+        },
+        {
+          "event": "compiler_message",
+          "message": "D:\\a\\cybersand\\cybersand\\build\\completion-002-program-off\\api\\program-0-pixel-0-trial-0\\fakepath(788,1): warning X4000: use of potentially uninitialized variable (f_m_apply_ambient_particles_float4)\n\u0000"
+        },
+        {
+          "bytes": 589072,
+          "equal": true,
+          "event": "entire_dxbc_identity"
+        },
+        {
+          "event": "phase_end",
+          "hresult": 0,
+          "phase": "D3D11CreateDevice",
+          "process_kernel_seconds": 0,
+          "process_user_seconds": 0,
+          "thread_kernel_seconds": 0,
+          "thread_user_seconds": 0,
+          "wall_seconds": 0.0062737
+        },
+        {
+          "description": "Microsoft Basic Render Driver",
+          "device_id": 140,
+          "event": "adapter",
+          "feature_level": 45312,
+          "luid_high": 0,
+          "luid_low": 26182,
+          "revision": 0,
+          "subsystem_id": 0,
+          "vendor_id": 5140
+        },
+        {
+          "event": "phase_end",
+          "hresult": 0,
+          "phase": "CreatePixelShader",
+          "process_kernel_seconds": 0.046875,
+          "process_user_seconds": 0.03125,
+          "thread_kernel_seconds": 0.046875,
+          "thread_user_seconds": 0.03125,
+          "wall_seconds": 0.0690047
+        },
+        {
+          "event": "complete",
+          "exact_dxbc": true,
+          "gpu_execution_measured": false
+        }
+      ]
+    },
+    "scope": "Separate post-cold own-process APIs, not engine intervals or GPU times. Compiler byte identity required. Adapter must be joined explicitly; cache coldness unknown.",
+    "interpretation": "The original post-cold standalone D3DCompile costs67.1187626s and reproduces the entire archived589072-byte DXBC. Device creation0.0062737s and pixel-shader creation0.0690047s are small in that own process. This supports compiler cost as the main engineering lead; it is not a measured decomposition of Main's74.020s interval, a coldness claim, GPU timing, or an independently joined engine-adapter comparison."
+  },
+  "source_files": [
+    {
+      "path": "godot/scripts/main.gd",
+      "git_blob": "abe54e59e92e95228be166a7d817a8f01e0468e4",
+      "bytes": 485742,
+      "sha256": "dac4662748d63901a17630e69a2068789861598c8670af96e81f0d03dbcd98e0"
+    },
+    {
+      "path": "godot/scripts/palette_presentation_cache.gd",
+      "git_blob": "56a17de176d0af7c9f632d0b1713ac9d415013bc",
+      "bytes": 20235,
+      "sha256": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa"
+    },
+    {
+      "path": "godot/scripts/palette_shader_selector.gd",
+      "git_blob": "c9983fcc244c1345da8a091429b0cb6cf338811e",
+      "bytes": 8250,
+      "sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb"
+    },
+    {
+      "path": "godot/scripts/palette_material_domain_certificate.gd",
+      "git_blob": "e96c2421a6dbf13b50f19afc2f5b0be6c2f9b0f1",
+      "bytes": 26444,
+      "sha256": "c65afd6cdcf15072ea866bb8cbf0c07a364387fcce45fd9a401fb79416c67ace"
+    },
+    {
+      "path": "godot/shaders/material_palette.gdshader",
+      "git_blob": "fb60c700c3a3de1b82e788498bcb1fefa76486b6",
+      "bytes": 155266,
+      "sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349"
+    }
+  ],
+  "complete_angle_program": {
+    "canonical_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+    "bounded_sha256": "eba0fa886aaa011824cb8d9500fe9b3222ce5352a3a18e32a732253a91525268",
+    "canonical_bytes": 155266,
+    "bounded_bytes": 155298,
+    "contract": "Ordinary complete ANGLE path; no material-domain family removed. Current full material_colour and ordinary bounded previous material_base_colour remain literal."
+  },
+  "reviewed_constraints": [
+    {
+      "path": "godot/scripts/main.gd",
+      "functions": [
+        "_ready",
+        "_advance_initial_workbench_presentation",
+        "_initial_workbench_frame_submitted",
+        "_initial_workbench_frame_returned"
+      ],
+      "finding": "The generic placeholder is not submitted as the requested-world picture. First real generation installation binds the actual texture and glow, then submission/return checks the same installed generation and drawable. Moving return readiness earlier or using an earlier UI draw would change the original contract."
+    },
+    {
+      "path": "godot/scripts/palette_shader_selector.gd",
+      "functions": [
+        "_variant_for_driver",
+        "source_shader"
+      ],
+      "finding": "One selected Shader is retained per exact source-resource/contract; the code/source comparison replaces it only for a missing or genuinely changed variant. The complete fallback already uses this shared variant. This review found no proven redundant Shader construction to delete."
+    },
+    {
+      "path": "godot/scripts/palette_presentation_cache.gd",
+      "functions": [
+        "shader_for_contract",
+        "_bind_shader",
+        "update"
+      ],
+      "finding": "The ordinary selected contract returns the existing shader; its cache material binds source.shader directly. Side materials share that same shader only for the separately authorized transport. There is no additional independently constructed complete palette program in this source path. Driver-internal variant multiplicity in the original Main frame is not measured by this source proof."
+    },
+    {
+      "path": "godot/scripts/palette_material_domain_certificate.gd",
+      "functions": [
+        "_restore",
+        "bind"
+      ],
+      "finding": "A refused or revoked proof restores the original complete selected resource via the same selector. Unknown callbacks, mutable images, changed owner state and explicit domainOFF are not evidence that any family can be omitted. Enlarging callback trust to avoid fallback would weaken a correctness boundary."
+    },
+    {
+      "path": "godot/scripts/palette_presentation_cache.gd",
+      "functions": [
+        "shader_for_contract",
+        "_update_sides"
+      ],
+      "finding": "Experimental CANONICAL_FULL_HISTORY is a different previous-colour contract. Its extra transport does not remove the complete current finish, and exact blend1 already disables the previous-side work. Its106/212 strict population is not ordinary Main qualification. Existing refusal02530704571b2cd705f368f170d0e520bd4734d3 is retained."
+    },
+    {
+      "path": "godot/scripts/main.gd",
+      "functions": [
+        "setup_glow_pipeline",
+        "set_glow_enabled"
+      ],
+      "finding": "Glow and vapour remain actual first-picture inputs. An output-reuse mechanism must first obtain a returned target; it cannot eliminate the complete palette program's first compile. Disabling those effects or prewarming outside the interval is not authorized."
+    }
+  ],
+  "closed_experiments_not_reopened": [
+    "compiler deployment/optimization-level control and engine fork",
+    "generic Shader/helper sharing and source-text cache",
+    "ambient single-exit rewrite prompted by the same X4000 warning",
+    "time scalar hoist with rejected same-host compiler result",
+    "structured/Megaflora dispatch, cell-owner/state and dead-RGB candidates without supported startup closure",
+    "swirl/common helper rewrites",
+    "experimental full-history substitution for ordinary previous-colour semantics"
+  ],
+  "remaining_limit": "A single passing N OFF observation and passing P Water90/default-domain controls do not establish reliable ordinary complete Main60. A further implementation needs new concrete redundant-work or semantics-preserving compiler construction evidence; none is established here. This is a bounded refusal of unsupported changes, not proof that no possible optimization exists.",
+  "claims": {
+    "new_application_execution": false,
+    "new_compiler_execution": false,
+    "production_change": false,
+    "admission": false,
+    "physical_acceptance": false
+  }
+}

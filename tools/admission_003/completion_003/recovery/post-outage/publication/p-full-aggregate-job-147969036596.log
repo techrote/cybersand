@@ -1,0 +1,877 @@
+﻿2026-12-09T01:32:48.9171064Z Current runner version: '2.338.2'
+2026-12-09T01:32:48.9195743Z ##[group]Runner Image Provisioner
+2026-12-09T01:32:48.9196613Z Hosted Compute Agent
+2026-12-09T01:32:48.9197160Z Version: 20261111.635
+2026-12-09T01:32:48.9197805Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T01:32:48.9198552Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T01:32:48.9199176Z Worker ID: {51a36c94-ade1-4b35-8a21-71eb58f02463}
+2026-12-09T01:32:48.9199933Z Region: eastus3
+2026-12-09T01:32:48.9200436Z Cloud: Azure
+2026-12-09T01:32:48.9201014Z ##[endgroup]
+2026-12-09T01:32:48.9202710Z ##[group]Operating System
+2026-12-09T01:32:48.9203249Z Ubuntu
+2026-12-09T01:32:48.9204217Z 24.04.5
+2026-12-09T01:32:48.9204706Z LTS
+2026-12-09T01:32:48.9205229Z ##[endgroup]
+2026-12-09T01:32:48.9205743Z ##[group]Runner Image
+2026-12-09T01:32:48.9206285Z Image: ubuntu-24.04
+2026-12-09T01:32:48.9206822Z Version: 20261129.29.1
+2026-12-09T01:32:48.9208021Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-09T01:32:48.9209442Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-09T01:32:48.9210327Z ##[endgroup]
+2026-12-09T01:32:48.9211668Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T01:32:48.9214444Z Actions: read
+2026-12-09T01:32:48.9215128Z Contents: read
+2026-12-09T01:32:48.9215653Z Metadata: read
+2026-12-09T01:32:48.9216175Z PullRequests: read
+2026-12-09T01:32:48.9216712Z ##[endgroup]
+2026-12-09T01:32:48.9218905Z Secret source: Actions
+2026-12-09T01:32:48.9219890Z Cache mode: write
+2026-12-09T01:32:48.9220897Z Prepare workflow directory
+2026-12-09T01:32:48.9597700Z Prepare all required actions
+2026-12-09T01:32:48.9669185Z Getting action download info
+2026-12-09T01:32:49.2073821Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-09T01:32:49.3246174Z Download action repository 'actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-09T01:32:49.6717585Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-09T01:32:49.9475219Z Uses: techrote/cybersand/.github/workflows/gdextension.yml@refs/heads/integration/cumulative-foundation-performance-closure-002 (4ef3b80abec9ffb29186467ba11258abb538ef3b)
+2026-12-09T01:32:49.9481891Z ##[group] Inputs
+2026-12-09T01:32:49.9482961Z   custody_job_prefix: full-godot / 
+2026-12-09T01:32:49.9484050Z ##[endgroup]
+2026-12-09T01:32:49.9485413Z Complete job name: full-godot / retained execution and physical timing history
+2026-12-09T01:32:50.0459543Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-09T01:32:50.0461289Z with:
+2026-12-09T01:32:50.0462429Z   repository: techrote/cybersand
+2026-12-09T01:32:50.0470339Z   token: ***
+2026-12-09T01:32:50.0471333Z   ssh-strict: true
+2026-12-09T01:32:50.0472356Z   ssh-user: git
+2026-12-09T01:32:50.0473342Z   persist-credentials: true
+2026-12-09T01:32:50.0474350Z   clean: true
+2026-12-09T01:32:50.0475275Z   sparse-checkout-cone-mode: true
+2026-12-09T01:32:50.0476366Z   fetch-depth: 1
+2026-12-09T01:32:50.0477265Z   fetch-tags: false
+2026-12-09T01:32:50.0478166Z   show-progress: true
+2026-12-09T01:32:50.0479116Z   lfs: false
+2026-12-09T01:32:50.0480020Z   submodules: false
+2026-12-09T01:32:50.0480994Z   set-safe-directory: true
+2026-12-09T01:32:50.0482552Z env:
+2026-12-09T01:32:50.0483425Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T01:32:50.0485562Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-09T01:32:50.0488014Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-09T01:32:50.0489682Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-09T01:32:50.0491029Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-09T01:32:50.0493696Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-09T01:32:50.0496705Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-09T01:32:50.0498283Z ##[endgroup]
+2026-12-09T01:32:50.3045476Z Syncing repository: techrote/cybersand
+2026-12-09T01:32:50.3047841Z ##[group]Getting Git version info
+2026-12-09T01:32:50.3048777Z Working directory is '/home/runner/work/cybersand/cybersand'
+2026-12-09T01:32:50.3050046Z [command]/usr/bin/git version
+2026-12-09T01:32:50.3126243Z git version 2.56.1
+2026-12-09T01:32:50.3147611Z ##[endgroup]
+2026-12-09T01:32:50.3170325Z Temporarily overriding HOME='/home/runner/work/_temp/77796a5b-653a-43c8-b4f0-5781e1646c57' before making global git config changes
+2026-12-09T01:32:50.3172271Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T01:32:50.3176392Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-09T01:32:50.3234184Z Deleting the contents of '/home/runner/work/cybersand/cybersand'
+2026-12-09T01:32:50.3242170Z ##[group]Initializing the repository
+2026-12-09T01:32:50.3245564Z [command]/usr/bin/git init /home/runner/work/cybersand/cybersand
+2026-12-09T01:32:50.3371846Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T01:32:50.3373445Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T01:32:50.3374917Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T01:32:50.3376031Z hint: call:
+2026-12-09T01:32:50.3376915Z hint:
+2026-12-09T01:32:50.3377866Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T01:32:50.3378890Z hint:
+2026-12-09T01:32:50.3379535Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T01:32:50.3380417Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T01:32:50.3381188Z hint:
+2026-12-09T01:32:50.3381941Z hint: 	git branch -m <name>
+2026-12-09T01:32:50.3382738Z hint:
+2026-12-09T01:32:50.3383521Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T01:32:50.3384413Z Initialized empty Git repository in /home/runner/work/cybersand/cybersand/.git/
+2026-12-09T01:32:50.3400145Z [command]/usr/bin/git remote add origin https://github.com/techrote/cybersand
+2026-12-09T01:32:50.3459108Z ##[endgroup]
+2026-12-09T01:32:50.3460650Z ##[group]Disabling automatic garbage collection
+2026-12-09T01:32:50.3464049Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T01:32:50.3508371Z ##[endgroup]
+2026-12-09T01:32:50.3509977Z ##[group]Setting up auth
+2026-12-09T01:32:50.3515472Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T01:32:50.3565939Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T01:32:50.3931237Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T01:32:50.3974302Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T01:32:50.4189072Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T01:32:50.4235959Z ##[endgroup]
+2026-12-09T01:32:50.4237151Z ##[group]Fetching the repository
+2026-12-09T01:32:50.4250311Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4ef3b80abec9ffb29186467ba11258abb538ef3b:refs/remotes/origin/integration/cumulative-foundation-performance-closure-002
+2026-12-09T01:33:11.0939171Z From https://github.com/techrote/cybersand
+2026-12-09T01:33:11.0940318Z  * [new ref]         4ef3b80abec9ffb29186467ba11258abb538ef3b -> origin/integration/cumulative-foundation-performance-closure-002
+2026-12-09T01:33:11.0943699Z ##[endgroup]
+2026-12-09T01:33:11.0944543Z ##[group]Determining the checkout info
+2026-12-09T01:33:11.0955078Z ##[endgroup]
+2026-12-09T01:33:11.0957595Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T01:33:11.1024474Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T01:33:11.1059033Z ##[group]Checking out the ref
+2026-12-09T01:33:11.1065745Z [command]/usr/bin/git checkout --progress --force -B integration/cumulative-foundation-performance-closure-002 refs/remotes/origin/integration/cumulative-foundation-performance-closure-002
+2026-12-09T01:33:12.1618053Z Updating files:  19% (2961/15089)
+2026-12-09T01:33:12.2709495Z Updating files:  20% (3018/15089)
+2026-12-09T01:33:12.3287482Z Updating files:  21% (3169/15089)
+2026-12-09T01:33:12.4023530Z Updating files:  22% (3320/15089)
+2026-12-09T01:33:12.4265339Z Updating files:  23% (3471/15089)
+2026-12-09T01:33:12.4655661Z Updating files:  24% (3622/15089)
+2026-12-09T01:33:12.4933563Z Updating files:  25% (3773/15089)
+2026-12-09T01:33:12.5393411Z Updating files:  26% (3924/15089)
+2026-12-09T01:33:12.5675044Z Updating files:  27% (4075/15089)
+2026-12-09T01:33:12.7475416Z Updating files:  28% (4225/15089)
+2026-12-09T01:33:12.7577975Z Updating files:  29% (4376/15089)
+2026-12-09T01:33:12.7705108Z Updating files:  30% (4527/15089)
+2026-12-09T01:33:12.7817868Z Updating files:  31% (4678/15089)
+2026-12-09T01:33:12.8007609Z Updating files:  32% (4829/15089)
+2026-12-09T01:33:12.9103314Z Updating files:  33% (4980/15089)
+2026-12-09T01:33:12.9443048Z Updating files:  34% (5131/15089)
+2026-12-09T01:33:12.9563084Z Updating files:  35% (5282/15089)
+2026-12-09T01:33:12.9880531Z Updating files:  36% (5433/15089)
+2026-12-09T01:33:12.9983132Z Updating files:  37% (5583/15089)
+2026-12-09T01:33:13.0271922Z Updating files:  38% (5734/15089)
+2026-12-09T01:33:13.0422816Z Updating files:  39% (5885/15089)
+2026-12-09T01:33:13.0998052Z Updating files:  40% (6036/15089)
+2026-12-09T01:33:13.1273513Z Updating files:  41% (6187/15089)
+2026-12-09T01:33:13.1400565Z Updating files:  41% (6202/15089)
+2026-12-09T01:33:13.1560630Z Updating files:  42% (6338/15089)
+2026-12-09T01:33:13.2036097Z Updating files:  43% (6489/15089)
+2026-12-09T01:33:13.2680470Z Updating files:  44% (6640/15089)
+2026-12-09T01:33:13.3635933Z Updating files:  45% (6791/15089)
+2026-12-09T01:33:13.4495847Z Updating files:  46% (6941/15089)
+2026-12-09T01:33:13.5070654Z Updating files:  47% (7092/15089)
+2026-12-09T01:33:13.5395565Z Updating files:  48% (7243/15089)
+2026-12-09T01:33:13.5765451Z Updating files:  49% (7394/15089)
+2026-12-09T01:33:13.5882531Z Updating files:  50% (7545/15089)
+2026-12-09T01:33:13.5987761Z Updating files:  51% (7696/15089)
+2026-12-09T01:33:13.6118991Z Updating files:  52% (7847/15089)
+2026-12-09T01:33:13.6458598Z Updating files:  53% (7998/15089)
+2026-12-09T01:33:13.6539700Z Updating files:  54% (8149/15089)
+2026-12-09T01:33:13.6788907Z Updating files:  55% (8299/15089)
+2026-12-09T01:33:13.6876731Z Updating files:  56% (8450/15089)
+2026-12-09T01:33:13.7063753Z Updating files:  57% (8601/15089)
+2026-12-09T01:33:13.7298345Z Updating files:  58% (8752/15089)
+2026-12-09T01:33:13.7488048Z Updating files:  59% (8903/15089)
+2026-12-09T01:33:13.7875175Z Updating files:  60% (9054/15089)
+2026-12-09T01:33:14.1228968Z Updating files:  61% (9205/15089)
+2026-12-09T01:33:14.1276325Z Updating files:  62% (9356/15089)
+2026-12-09T01:33:14.1715664Z Updating files:  62% (9400/15089)
+2026-12-09T01:33:14.3542405Z Updating files:  63% (9507/15089)
+2026-12-09T01:33:14.5487940Z Updating files:  64% (9657/15089)
+2026-12-09T01:33:14.5692069Z Updating files:  65% (9808/15089)
+2026-12-09T01:33:14.5888471Z Updating files:  66% (9959/15089)
+2026-12-09T01:33:14.6409946Z Updating files:  67% (10110/15089)
+2026-12-09T01:33:14.6572105Z Updating files:  68% (10261/15089)
+2026-12-09T01:33:14.9575757Z Updating files:  69% (10412/15089)
+2026-12-09T01:33:15.1317261Z Updating files:  70% (10563/15089)
+2026-12-09T01:33:15.1530907Z Updating files:  70% (10692/15089)
+2026-12-09T01:33:15.1955553Z Updating files:  71% (10714/15089)
+2026-12-09T01:33:15.2506049Z Updating files:  72% (10865/15089)
+2026-12-09T01:33:15.3349100Z Updating files:  73% (11015/15089)
+2026-12-09T01:33:15.3503688Z Updating files:  74% (11166/15089)
+2026-12-09T01:33:15.3644155Z Updating files:  75% (11317/15089)
+2026-12-09T01:33:15.3790908Z Updating files:  76% (11468/15089)
+2026-12-09T01:33:15.3938648Z Updating files:  77% (11619/15089)
+2026-12-09T01:33:15.4043008Z Updating files:  78% (11770/15089)
+2026-12-09T01:33:15.4143596Z Updating files:  79% (11921/15089)
+2026-12-09T01:33:15.4258836Z Updating files:  80% (12072/15089)
+2026-12-09T01:33:15.4372377Z Updating files:  81% (12223/15089)
+2026-12-09T01:33:15.4449228Z Updating files:  82% (12373/15089)
+2026-12-09T01:33:15.4534892Z Updating files:  83% (12524/15089)
+2026-12-09T01:33:15.4667682Z Updating files:  84% (12675/15089)
+2026-12-09T01:33:15.4798587Z Updating files:  85% (12826/15089)
+2026-12-09T01:33:15.4959904Z Updating files:  86% (12977/15089)
+2026-12-09T01:33:15.5131581Z Updating files:  87% (13128/15089)
+2026-12-09T01:33:15.5481444Z Updating files:  88% (13279/15089)
+2026-12-09T01:33:15.5584814Z Updating files:  89% (13430/15089)
+2026-12-09T01:33:15.5702477Z Updating files:  90% (13581/15089)
+2026-12-09T01:33:15.5820367Z Updating files:  91% (13731/15089)
+2026-12-09T01:33:15.7009967Z Updating files:  92% (13882/15089)
+2026-12-09T01:33:15.7154982Z Updating files:  93% (14033/15089)
+2026-12-09T01:33:15.7275825Z Updating files:  94% (14184/15089)
+2026-12-09T01:33:15.7390903Z Updating files:  95% (14335/15089)
+2026-12-09T01:33:15.7502155Z Updating files:  96% (14486/15089)
+2026-12-09T01:33:15.7608291Z Updating files:  97% (14637/15089)
+2026-12-09T01:33:15.8002947Z Updating files:  98% (14788/15089)
+2026-12-09T01:33:15.8101928Z Updating files:  99% (14939/15089)
+2026-12-09T01:33:15.8102877Z Updating files: 100% (15089/15089)
+2026-12-09T01:33:15.8103399Z Updating files: 100% (15089/15089), done.
+2026-12-09T01:33:15.8947039Z Switched to a new branch 'integration/cumulative-foundation-performance-closure-002'
+2026-12-09T01:33:15.8948851Z branch 'integration/cumulative-foundation-performance-closure-002' set up to track 'origin/integration/cumulative-foundation-performance-closure-002'.
+2026-12-09T01:33:15.9846076Z ##[endgroup]
+2026-12-09T01:33:15.9892843Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T01:33:15.9921372Z 4ef3b80abec9ffb29186467ba11258abb538ef3b
+2026-12-09T01:33:16.0169519Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-09T01:33:16.0170392Z with:
+2026-12-09T01:33:16.0170695Z   pattern: *-godot-*-48188490691-*
+2026-12-09T01:33:16.0173245Z   github-token: ***
+2026-12-09T01:33:16.0173559Z   run-id: 48188490691
+2026-12-09T01:33:16.0173881Z   path: build/physical-timing-input/
+2026-12-09T01:33:16.0174280Z   merge-multiple: false
+2026-12-09T01:33:16.0174598Z   repository: techrote/cybersand
+2026-12-09T01:33:16.0174894Z env:
+2026-12-09T01:33:16.0175214Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T01:33:16.0175852Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-09T01:33:16.0176583Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-09T01:33:16.0177121Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-09T01:33:16.0177525Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-09T01:33:16.0178342Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-09T01:33:16.0179250Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-09T01:33:16.0179771Z ##[endgroup]
+2026-12-09T01:33:16.1696433Z Fetching artifact list for workflow run 48188490691 in repository techrote/cybersand
+2026-12-09T01:33:16.1807799Z (node:2292) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T01:33:16.1809454Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T01:33:16.2041425Z (node:2292) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T01:33:16.5220753Z Found 100 artifact(s)
+2026-12-09T01:33:16.5222914Z Filtering artifacts by pattern '*-godot-*-48188490691-*'
+2026-12-09T01:33:16.5244748Z Preparing to download the following artifacts:
+2026-12-09T01:33:16.5246196Z - linux-godot-shard-37-48188490691-1 (ID: 16238625602, Size: 1260602, Expected Digest: sha256:db0ccc1b90e2dd87e666fa5406a2682637480c379494e70ec043011912971586)
+2026-12-09T01:33:16.5248049Z - linux-godot-shard-40-48188490691-1 (ID: 16238001319, Size: 1662928, Expected Digest: sha256:c30e027f6f39781db4204a9809466820d16842769fc53fe380ddf752355ce0d1)
+2026-12-09T01:33:16.5249871Z - windows-godot-headless-35-48188490691-1 (ID: 16237895324, Size: 3289125, Expected Digest: sha256:2e09c569ebbdfb90d8b967cf874bfca4d310ecfa79ad2df04ad9d0e6828a8566)
+2026-12-09T01:33:16.5251781Z - linux-godot-shard-44-48188490691-1 (ID: 16237785824, Size: 65631, Expected Digest: sha256:e63c91bb9755ef957b4af3011f90d65efb44e5e41e32a61a6a244d77f1613faa)
+2026-12-09T01:33:16.5253563Z - windows-godot-headless-38-48188490691-1 (ID: 16237695559, Size: 771188, Expected Digest: sha256:6486d3dcf4204482d7ea40df7452237f3b851548431da36f966e98aa0d0639bb)
+2026-12-09T01:33:16.5255214Z - linux-godot-shard-35-48188490691-1 (ID: 16237516676, Size: 439847, Expected Digest: sha256:3322fa74afd1970bdfc809f97acf1b0d78d4a40c97575c4844f32cd56f917c30)
+2026-12-09T01:33:16.5256909Z - linux-godot-shard-33-48188490691-1 (ID: 16237480649, Size: 272885, Expected Digest: sha256:82df489a4a3cbf777a48452e7e144981e86b5407f89ad28b3a161a6059538df8)
+2026-12-09T01:33:16.5258488Z - linux-godot-shard-42-48188490691-1 (ID: 16237433661, Size: 92354119, Expected Digest: sha256:8d35b1769ed60bf20c18cb9a93a72e07b6cad2bb7e7d17e130aeba1891fc2d3c)
+2026-12-09T01:33:16.5260205Z - windows-godot-headless-29-48188490691-1 (ID: 16237405885, Size: 691259, Expected Digest: sha256:3868dfec26369cef21ca47c689e9e1afae14f196cdf238221033725cad89e31e)
+2026-12-09T01:33:16.5262125Z - linux-godot-shard-43-48188490691-1 (ID: 16237348633, Size: 54542, Expected Digest: sha256:b7e7c225c9a1397b02dcfd7e13646c2558ccd567d9b5db7cb6d5e3a260672fae)
+2026-12-09T01:33:16.5264428Z - windows-godot-headless-41-48188490691-1 (ID: 16237303614, Size: 143124, Expected Digest: sha256:fb702294abdb42097caad5147f1235c5357e40b0e587810d1b9b01d85fbb203e)
+2026-12-09T01:33:16.5266122Z - linux-godot-shard-34-48188490691-1 (ID: 16237242247, Size: 1251159, Expected Digest: sha256:4bcf692efe9c4fb95cce449ae4c7fbeda366c509dffc422c3f275beab0f1a28b)
+2026-12-09T01:33:16.5267885Z - linux-godot-shard-28-48188490691-1 (ID: 16237215524, Size: 229365, Expected Digest: sha256:a842583889650181324f10d9a0ec41ac17416c942279eb62b394748f0181ef46)
+2026-12-09T01:33:16.5269457Z - linux-godot-shard-39-48188490691-1 (ID: 16237153829, Size: 710273, Expected Digest: sha256:5adddf20244a924810736ceb512cec474a110ec159e162730344bb5b4a3a797c)
+2026-12-09T01:33:16.5270982Z - linux-godot-shard-32-48188490691-1 (ID: 16237077538, Size: 439376, Expected Digest: sha256:4f1dd9b0a6067b333d2009f9fbb67080a6cbbed5fb7191aea3d47a108e353f48)
+2026-12-09T01:33:16.5274948Z - windows-godot-headless-28-48188490691-1 (ID: 16237052347, Size: 381884, Expected Digest: sha256:bc8bf929d4a7daf013fad4de353d5ddd3b9a3e9009c7b979488744935e5f3bdc)
+2026-12-09T01:33:16.5277593Z - windows-godot-headless-37-48188490691-1 (ID: 16236758504, Size: 924542, Expected Digest: sha256:e8c90b08b5d2e504967540b14c4f852a5403619d0ba4572ca4b2f2a86631850e)
+2026-12-09T01:33:16.5279465Z - windows-godot-headless-36-48188490691-1 (ID: 16236738110, Size: 487628, Expected Digest: sha256:241c2dff0700ad8f18bd0ffeb16e8d8642bab81891ec72738f295ad281622d4e)
+2026-12-09T01:33:16.5281215Z - linux-godot-shard-23-48188490691-1 (ID: 16236720737, Size: 161092, Expected Digest: sha256:ecdaf6011944beea999fe8b24bf72a07c721c9c360e7df3ff71f4c678c22ace7)
+2026-12-09T01:33:16.5283425Z - windows-godot-headless-27-48188490691-1 (ID: 16236641394, Size: 8740625, Expected Digest: sha256:06d72ab21d6b0f4ec21a51bba52d87a2fc572ffbb43fb39ec76a310ada06d979)
+2026-12-09T01:33:16.5285216Z - windows-godot-headless-31-48188490691-1 (ID: 16236546936, Size: 247729, Expected Digest: sha256:b6ca53161b009135357ea92414e6e8eaa2de8c05bc56586395c9b9e8bbc52328)
+2026-12-09T01:33:16.5286859Z - linux-godot-shard-22-48188490691-1 (ID: 16236306247, Size: 64886, Expected Digest: sha256:39f38e345b6fedb00a82b0d4711e3f41b0ebe08a6d9187ec60754eff35b13aa5)
+2026-12-09T01:33:16.5288559Z - windows-godot-headless-32-48188490691-1 (ID: 16236257649, Size: 211866, Expected Digest: sha256:d5c11cc398dc413bb4b8cf23f49bd9618b01c0580d5d6b73af81ef13dc5a663a)
+2026-12-09T01:33:16.5290267Z - windows-godot-headless-39-48188490691-1 (ID: 16236174510, Size: 155086, Expected Digest: sha256:1944a22bb7b67dc90f6160611b9ee9a0d4607a5fd59e1671b2860ab5dc758846)
+2026-12-09T01:33:16.5292175Z - linux-godot-shard-30-48188490691-1 (ID: 16236172706, Size: 915993, Expected Digest: sha256:1071bfedd8111567a37fe954bab47375e88419b621e6f941ca808a8c6910124d)
+2026-12-09T01:33:16.5293963Z - windows-godot-headless-24-48188490691-1 (ID: 16236171758, Size: 158165, Expected Digest: sha256:2a48fde912809bd06bd8989aa707ac19b8b0427d5a8cb9ff11d73dcaa4e9941b)
+2026-12-09T01:33:16.5295728Z - windows-godot-headless-33-48188490691-1 (ID: 16236089771, Size: 1245914, Expected Digest: sha256:05512f603b72b61a8b8a43b4271bb148704b8785c20911450502f5ef95bcd279)
+2026-12-09T01:33:16.5297450Z - linux-godot-shard-27-48188490691-1 (ID: 16236011771, Size: 4450436, Expected Digest: sha256:9a4fa4d0eba793fdaefdeaf9b7c14344ba39159af06e512c33e3f4e9c113a9ef)
+2026-12-09T01:33:16.5299093Z - linux-godot-shard-41-48188490691-1 (ID: 16235964851, Size: 201692, Expected Digest: sha256:85ddc7d24a54a511b4a1857ddaf0ea0abae5b7bfd107bd642fdf4754912ac177)
+2026-12-09T01:33:16.5300805Z - linux-godot-shard-31-48188490691-1 (ID: 16235962865, Size: 49705, Expected Digest: sha256:117a889e9f1cefc570b08c587a03885191dc31ed7eb92121a21734bc7fe3796d)
+2026-12-09T01:33:16.5302760Z - windows-godot-headless-40-48188490691-1 (ID: 16235919915, Size: 174754, Expected Digest: sha256:0fc04fed842a27bb8cd6a74815ad6e7f8e8ff17c32a4aad429a67ad580a66814)
+2026-12-09T01:33:16.5304659Z - linux-godot-shard-24-48188490691-1 (ID: 16235867427, Size: 428776, Expected Digest: sha256:fb69924a9ee69433808c9db218a258699589531a729b23cec2e0287523efd7e4)
+2026-12-09T01:33:16.5306282Z - windows-godot-headless-21-48188490691-1 (ID: 16235840950, Size: 497942, Expected Digest: sha256:209e71c91c556cb86b8c9cdb701032997c8412f281e7451724fe8c75a9793346)
+2026-12-09T01:33:16.5309741Z - linux-godot-shard-26-48188490691-1 (ID: 16235821898, Size: 957197, Expected Digest: sha256:948f7e6d7885c0d9d929a130d0e0ec112782adc5a7881302b80a375902002da7)
+2026-12-09T01:33:16.5311395Z - linux-godot-shard-18-48188490691-1 (ID: 16235776440, Size: 4870629, Expected Digest: sha256:8f65a5dcd589dcf01a8fe84d23584f993a70ab4978986bf4b8670173264685db)
+2026-12-09T01:33:16.5313290Z - windows-godot-headless-26-48188490691-1 (ID: 16235769687, Size: 663143, Expected Digest: sha256:d6a841d5518413833abb6f0f812e43ee13d70710afe6733346d26b3fd83b1d2c)
+2026-12-09T01:33:16.5314876Z - linux-godot-shard-19-48188490691-1 (ID: 16235635803, Size: 287968, Expected Digest: sha256:409e9242bc21a3a1e182b9468b704892afe93c6396d216e23d747d441564c57e)
+2026-12-09T01:33:16.5316507Z - windows-godot-headless-34-48188490691-1 (ID: 16235633580, Size: 236983, Expected Digest: sha256:633303c2ac5357a444f8b249840e575004f375e6c6389dd92dd57524d73eb5ca)
+2026-12-09T01:33:16.5318244Z - linux-godot-shard-25-48188490691-1 (ID: 16235607053, Size: 55029, Expected Digest: sha256:3739b7400428189228eec7ed1a3294bd23adbe34996240907ecc820b14e88e01)
+2026-12-09T01:33:16.5319898Z - linux-godot-shard-17-48188490691-1 (ID: 16235596140, Size: 288734, Expected Digest: sha256:9f97bff7c47dadea651e3567d635d1aa6199b91f74379fba78fb3ee69c8c48c2)
+2026-12-09T01:33:16.5321963Z - windows-godot-headless-23-48188490691-1 (ID: 16235551278, Size: 280832, Expected Digest: sha256:30aae27f3a19933740c61b972661f5cd53b34f691c6a93c0ba9c5ddaf73047dc)
+2026-12-09T01:33:16.5323529Z - linux-godot-shard-38-48188490691-1 (ID: 16235368920, Size: 876546, Expected Digest: sha256:df3e590d5026a15e5e707d7e9870eed8aa2a96db5a7d6869860dfb290701f32c)
+2026-12-09T01:33:16.5325374Z - windows-godot-headless-20-48188490691-1 (ID: 16235316677, Size: 1622864, Expected Digest: sha256:4e9f4ed42416837dea2f07bde0a9338e7ceca265833607af9645c6387299d191)
+2026-12-09T01:33:16.5327104Z - linux-godot-shard-36-48188490691-1 (ID: 16235229695, Size: 3889395, Expected Digest: sha256:5e939d669a1f0f471a07aac3f9b4ab4d7e0462acc305db97582a17d2d0b00ee3)
+2026-12-09T01:33:16.5328865Z - linux-godot-shard-29-48188490691-1 (ID: 16235198368, Size: 435502, Expected Digest: sha256:e2ab7f55ea410a44897b60dd46035975a2f5b5ca4c39460fbb9fc404fd7aaa3e)
+2026-12-09T01:33:16.5330513Z - windows-godot-headless-30-48188490691-1 (ID: 16235193688, Size: 505824, Expected Digest: sha256:f1d9cc40785610cce889976b51e5b6c0e6a6ae06c9320f28f344f4e70c93fadc)
+2026-12-09T01:33:16.5332468Z - windows-godot-headless-25-48188490691-1 (ID: 16235068769, Size: 144042, Expected Digest: sha256:b2178a815797cdcec36ee89145ce2bbde70a014d27d83647a8d470ab08399f6e)
+2026-12-09T01:33:16.5334085Z - linux-godot-shard-14-48188490691-1 (ID: 16234971675, Size: 2402385, Expected Digest: sha256:f91d5ed4642293b58e975ddf5db00f5fc2b42762c343417de45c5339e2cb2d87)
+2026-12-09T01:33:16.5338135Z - linux-godot-shard-21-48188490691-1 (ID: 16234969876, Size: 349489, Expected Digest: sha256:b9295b9e158fd5301fde179f79ef785c32c500f7ec6f9e1a1fc0a13e7df1edaa)
+2026-12-09T01:33:16.5339774Z - linux-godot-shard-20-48188490691-1 (ID: 16234889572, Size: 388774, Expected Digest: sha256:54d874a4fc517ce8cfcfcfbe4d2f4697b2d695c67c4a39b466abbf75736d1866)
+2026-12-09T01:33:16.5341394Z - linux-godot-shard-16-48188490691-1 (ID: 16234862652, Size: 951360, Expected Digest: sha256:e256784e0a76d87b79e115c11f16a4c7a94562184b785db9358a3e6de0493520)
+2026-12-09T01:33:16.5343256Z - linux-godot-shard-7-48188490691-1 (ID: 16234680112, Size: 371375, Expected Digest: sha256:fb55b2b0a0bda7b8a5094888f92245a0b5967dc680e0f6a7e7ba95786bd4dc8d)
+2026-12-09T01:33:16.5344838Z - linux-godot-shard-11-48188490691-1 (ID: 16234567570, Size: 3828718, Expected Digest: sha256:8c215fe8522d254303804e56cf7ac7df6514b7cd2c9edc7fdc353d13fbf67b95)
+2026-12-09T01:33:16.5346839Z - linux-godot-shard-8-48188490691-1 (ID: 16234421219, Size: 282565, Expected Digest: sha256:d63fe3a376a9f71361d0efe36d52b484b9a1ad037952837381ccf661e037531b)
+2026-12-09T01:33:16.5348511Z - linux-godot-shard-13-48188490691-1 (ID: 16234343177, Size: 286612, Expected Digest: sha256:5159c44fb6940e8350befff50eaeff9bf2d85c63578fe914d5eca5ebd3868a38)
+2026-12-09T01:33:16.5350266Z - linux-godot-shard-3-48188490691-1 (ID: 16234176281, Size: 1147728, Expected Digest: sha256:eb0aa7b20ac26cfb313d8f8affc22c7f0e41ea2d1040ae60993a07429c4de75e)
+2026-12-09T01:33:16.5352322Z - linux-godot-shard-15-48188490691-1 (ID: 16234083731, Size: 891411, Expected Digest: sha256:17c2c8deb224c1a8200755d822ff14ce2caab364093214ca4c432bf7e22c72b4)
+2026-12-09T01:33:16.5354039Z - windows-godot-headless-17-48188490691-1 (ID: 16233972175, Size: 237357, Expected Digest: sha256:197b6113bbe53ea1aee4c72f06eebcf46a1c424920cd5beb548f585f7313bfcd)
+2026-12-09T01:33:16.5355868Z - windows-godot-headless-18-48188490691-1 (ID: 16233944365, Size: 332952, Expected Digest: sha256:e2973a81ec9a80290e5178f44cdb047fad7d2f467f5cd1f971bf3395366b70d0)
+2026-12-09T01:33:16.5357656Z - linux-godot-shard-10-48188490691-1 (ID: 16233936873, Size: 60583, Expected Digest: sha256:e7a4154cc86a1a62bc154c5867fd39f2277cf1a569326fe5a7ac69bfd12f799c)
+2026-12-09T01:33:16.5359620Z - windows-godot-headless-13-48188490691-1 (ID: 16233908020, Size: 792569, Expected Digest: sha256:e16661364072fe92291acfa3b96fd8b67c76e51c7dd0883297091743055a9078)
+2026-12-09T01:33:16.5361413Z - linux-godot-shard-12-48188490691-1 (ID: 16233863419, Size: 58213, Expected Digest: sha256:7a6bb28a53209b7326836e48d81f0a34ce511a7f5659566e4f0fa0ce4cc457ea)
+2026-12-09T01:33:16.5369848Z - windows-godot-headless-22-48188490691-1 (ID: 16233839962, Size: 1195140, Expected Digest: sha256:7695c025f888358adc8a074861db9c024edfc4784aa6e97a76cb9f2e92275f07)
+2026-12-09T01:33:16.5372016Z - windows-godot-headless-1-48188490691-1 (ID: 16233620314, Size: 11685355, Expected Digest: sha256:33a5c349206738de808cef1908b6bd54e90c4acd1e89a09710b8131b5697b13e)
+2026-12-09T01:33:16.5373764Z - linux-godot-shard-6-48188490691-1 (ID: 16233472231, Size: 53011, Expected Digest: sha256:d02d38c94d26d015bb06d22a6c7334e4b87a93d65eb41fd75b8fb7e167c434ba)
+2026-12-09T01:33:16.5375705Z - linux-godot-shard-4-48188490691-1 (ID: 16233411558, Size: 547387, Expected Digest: sha256:91a49291fbc99a9adf6906bb363731d205a11048cacd3fdfd428cc7f7b5b5d39)
+2026-12-09T01:33:16.5377853Z - windows-godot-headless-16-48188490691-1 (ID: 16233309836, Size: 242852, Expected Digest: sha256:2c12ab45c2de95558d0594393c75658590596a17fe9b5cd0f386cb152c121d57)
+2026-12-09T01:33:16.5380031Z - windows-godot-headless-10-48188490691-1 (ID: 16233125409, Size: 258729, Expected Digest: sha256:d0517bb1c309229d1848ab1a58ad0335983488e7f3389f75fbfdc66bda899dfb)
+2026-12-09T01:33:16.5382403Z - windows-godot-headless-19-48188490691-1 (ID: 16232869083, Size: 237734, Expected Digest: sha256:db92b2a6408f561cc948e442fba30feb001d660a904bf68ce1fd94e1327d708b)
+2026-12-09T01:33:16.5384541Z - linux-godot-shard-1-48188490691-1 (ID: 16232806897, Size: 11612080, Expected Digest: sha256:ab3b4d36ca926509c0a2eede80d8c68f4a0383eda185ab15ba5047bb0ee634d9)
+2026-12-09T01:33:16.5386594Z - windows-godot-headless-9-48188490691-1 (ID: 16232770792, Size: 163372, Expected Digest: sha256:bd6db4e144bd740bb8be916c9aa9fb64ba7c965eb0cfae62a539c24829bbd395)
+2026-12-09T01:33:16.5388508Z - windows-godot-headless-14-48188490691-1 (ID: 16232693212, Size: 154283, Expected Digest: sha256:e463d25abbcba7daa3267bf9b49d8af2391b05096e302bdc73f9e3dbef78cbdb)
+2026-12-09T01:33:16.5390105Z - windows-godot-headless-7-48188490691-1 (ID: 16232693160, Size: 1668440, Expected Digest: sha256:d66088a6827d96b45109a00693906bdda98f216eac0738fde18ff2b226de1e2d)
+2026-12-09T01:33:16.5391931Z - windows-godot-headless-15-48188490691-1 (ID: 16232638473, Size: 378491, Expected Digest: sha256:c082ef437e509c200e829b699782697968bee88274343156f4a5330ed5c37476)
+2026-12-09T01:33:16.5393845Z - linux-godot-shard-2-48188490691-1 (ID: 16232636985, Size: 2142840, Expected Digest: sha256:a18d084414784decddac4a6ec298cd4050b9d5d8348fbcf589a47000bec28d83)
+2026-12-09T01:33:16.5395415Z - windows-godot-headless-11-48188490691-1 (ID: 16232537698, Size: 159291, Expected Digest: sha256:96f6933b5a29c86fedc62e439a5f165e3f1ac15fc5316b9d9a8a560612845cdb)
+2026-12-09T01:33:16.5397327Z - windows-godot-headless-0-48188490691-1 (ID: 16232440591, Size: 2378839, Expected Digest: sha256:7ac50c4ab3e64c4767e1469fefd9c55ba105bf3dc8dc1d7cdfd4bcf6aeb08369)
+2026-12-09T01:33:16.5399000Z - linux-godot-shard-9-48188490691-1 (ID: 16232299796, Size: 549123, Expected Digest: sha256:fa24a5fc854f68d642c86d10caf05736abff382b4f0d9e99dbefed50e2576366)
+2026-12-09T01:33:16.5400724Z - linux-godot-shard-5-48188490691-1 (ID: 16231974682, Size: 65178, Expected Digest: sha256:224b8f59f20c45b435e07d86c409affd6d86c9ee34fb9c23539d589120d4dbbb)
+2026-12-09T01:33:16.5402578Z - windows-godot-headless-5-48188490691-1 (ID: 16231873265, Size: 731334, Expected Digest: sha256:369c56cbbb0236f2457bba394d7cce10f8b50e2d320639aff2adfcdfc06168d3)
+2026-12-09T01:33:16.5404337Z - windows-godot-headless-6-48188490691-1 (ID: 16231818198, Size: 146341, Expected Digest: sha256:8d6ca3e2f458213202552317d379313f819a08eb1945c53b4f332cc8305936f7)
+2026-12-09T01:33:16.5406054Z - windows-godot-headless-8-48188490691-1 (ID: 16231399294, Size: 284812, Expected Digest: sha256:81741e47ec2990cffc57f724e330a4a5d83298604c759dfef1fcbc3b7ff565cd)
+2026-12-09T01:33:16.5407626Z - linux-godot-shard-0-48188490691-1 (ID: 16231084787, Size: 2228383, Expected Digest: sha256:c497cf83a972d56da143111de98c29e19831615ed124f5a035d52c5a617ce2f3)
+2026-12-09T01:33:16.5409652Z - windows-godot-headless-3-48188490691-1 (ID: 16230832289, Size: 812727, Expected Digest: sha256:e85fe2107176bbbd1adc7371132923ff46a5f2d6ba74580b3abb54d9e0b6d864)
+2026-12-09T01:33:16.5442039Z Downloading artifact '16238625602' from 'techrote/cybersand'
+2026-12-09T01:33:16.5471847Z Downloading artifact '16237785824' from 'techrote/cybersand'
+2026-12-09T01:33:16.5538680Z Downloading artifact '16237895324' from 'techrote/cybersand'
+2026-12-09T01:33:16.5613857Z Downloading artifact '16238001319' from 'techrote/cybersand'
+2026-12-09T01:33:16.5715344Z Downloading artifact '16237695559' from 'techrote/cybersand'
+2026-12-09T01:33:16.5780616Z Downloading artifact '16237516676' from 'techrote/cybersand'
+2026-12-09T01:33:16.5810985Z Downloading artifact '16237480649' from 'techrote/cybersand'
+2026-12-09T01:33:16.5851674Z Downloading artifact '16237433661' from 'techrote/cybersand'
+2026-12-09T01:33:16.5933112Z Downloading artifact '16237405885' from 'techrote/cybersand'
+2026-12-09T01:33:16.5962935Z Downloading artifact '16237348633' from 'techrote/cybersand'
+2026-12-09T01:33:16.5994733Z Downloading artifact '16237303614' from 'techrote/cybersand'
+2026-12-09T01:33:16.6032767Z Downloading artifact '16237242247' from 'techrote/cybersand'
+2026-12-09T01:33:16.6064564Z Downloading artifact '16237215524' from 'techrote/cybersand'
+2026-12-09T01:33:16.6107363Z Downloading artifact '16237153829' from 'techrote/cybersand'
+2026-12-09T01:33:16.6143421Z Downloading artifact '16237077538' from 'techrote/cybersand'
+2026-12-09T01:33:16.6227884Z Downloading artifact '16237052347' from 'techrote/cybersand'
+2026-12-09T01:33:16.6262819Z Downloading artifact '16236738110' from 'techrote/cybersand'
+2026-12-09T01:33:16.6282750Z Downloading artifact '16236758504' from 'techrote/cybersand'
+2026-12-09T01:33:16.6314322Z Downloading artifact '16236720737' from 'techrote/cybersand'
+2026-12-09T01:33:16.6345279Z Downloading artifact '16236641394' from 'techrote/cybersand'
+2026-12-09T01:33:16.6379664Z Downloading artifact '16236546936' from 'techrote/cybersand'
+2026-12-09T01:33:16.6464427Z Downloading artifact '16236306247' from 'techrote/cybersand'
+2026-12-09T01:33:16.6490585Z Downloading artifact '16236257649' from 'techrote/cybersand'
+2026-12-09T01:33:16.6514581Z Downloading artifact '16236174510' from 'techrote/cybersand'
+2026-12-09T01:33:16.6537254Z Downloading artifact '16236172706' from 'techrote/cybersand'
+2026-12-09T01:33:16.6559752Z Downloading artifact '16236171758' from 'techrote/cybersand'
+2026-12-09T01:33:16.6581139Z Downloading artifact '16236089771' from 'techrote/cybersand'
+2026-12-09T01:33:16.6701274Z Downloading artifact '16236011771' from 'techrote/cybersand'
+2026-12-09T01:33:16.6791063Z Downloading artifact '16235964851' from 'techrote/cybersand'
+2026-12-09T01:33:16.6882757Z Downloading artifact '16235962865' from 'techrote/cybersand'
+2026-12-09T01:33:16.7011046Z Downloading artifact '16235919915' from 'techrote/cybersand'
+2026-12-09T01:33:16.7093246Z Downloading artifact '16235867427' from 'techrote/cybersand'
+2026-12-09T01:33:16.7094250Z Downloading artifact '16235840950' from 'techrote/cybersand'
+2026-12-09T01:33:16.7122957Z Downloading artifact '16235821898' from 'techrote/cybersand'
+2026-12-09T01:33:16.7152333Z Downloading artifact '16235776440' from 'techrote/cybersand'
+2026-12-09T01:33:16.7163086Z Downloading artifact '16235769687' from 'techrote/cybersand'
+2026-12-09T01:33:16.7183307Z Downloading artifact '16235635803' from 'techrote/cybersand'
+2026-12-09T01:33:16.7213722Z Downloading artifact '16235633580' from 'techrote/cybersand'
+2026-12-09T01:33:16.7236656Z Downloading artifact '16235607053' from 'techrote/cybersand'
+2026-12-09T01:33:16.7262305Z Downloading artifact '16235596140' from 'techrote/cybersand'
+2026-12-09T01:33:16.7287829Z Downloading artifact '16235551278' from 'techrote/cybersand'
+2026-12-09T01:33:16.7313349Z Downloading artifact '16235368920' from 'techrote/cybersand'
+2026-12-09T01:33:16.7338532Z Downloading artifact '16235316677' from 'techrote/cybersand'
+2026-12-09T01:33:16.7367410Z Downloading artifact '16235229695' from 'techrote/cybersand'
+2026-12-09T01:33:16.7392904Z Downloading artifact '16235198368' from 'techrote/cybersand'
+2026-12-09T01:33:16.7421066Z Downloading artifact '16235193688' from 'techrote/cybersand'
+2026-12-09T01:33:16.7446954Z Downloading artifact '16235068769' from 'techrote/cybersand'
+2026-12-09T01:33:16.7546788Z Downloading artifact '16234971675' from 'techrote/cybersand'
+2026-12-09T01:33:16.7572202Z Downloading artifact '16234969876' from 'techrote/cybersand'
+2026-12-09T01:33:16.7599235Z Downloading artifact '16234889572' from 'techrote/cybersand'
+2026-12-09T01:33:16.7625475Z Downloading artifact '16234862652' from 'techrote/cybersand'
+2026-12-09T01:33:16.7654153Z Downloading artifact '16234680112' from 'techrote/cybersand'
+2026-12-09T01:33:16.7678828Z Downloading artifact '16234567570' from 'techrote/cybersand'
+2026-12-09T01:33:16.7704786Z Downloading artifact '16234421219' from 'techrote/cybersand'
+2026-12-09T01:33:16.7731886Z Downloading artifact '16234343177' from 'techrote/cybersand'
+2026-12-09T01:33:16.7757683Z Downloading artifact '16234083731' from 'techrote/cybersand'
+2026-12-09T01:33:16.7784720Z Downloading artifact '16233972175' from 'techrote/cybersand'
+2026-12-09T01:33:16.7810301Z Downloading artifact '16233944365' from 'techrote/cybersand'
+2026-12-09T01:33:16.7837012Z Downloading artifact '16234176281' from 'techrote/cybersand'
+2026-12-09T01:33:16.7997996Z Downloading artifact '16233936873' from 'techrote/cybersand'
+2026-12-09T01:33:16.8016662Z Downloading artifact '16233908020' from 'techrote/cybersand'
+2026-12-09T01:33:16.8038934Z Downloading artifact '16233863419' from 'techrote/cybersand'
+2026-12-09T01:33:16.8059598Z Downloading artifact '16233839962' from 'techrote/cybersand'
+2026-12-09T01:33:16.8081068Z Downloading artifact '16233620314' from 'techrote/cybersand'
+2026-12-09T01:33:16.8100333Z Downloading artifact '16233472231' from 'techrote/cybersand'
+2026-12-09T01:33:16.8121247Z Downloading artifact '16233411558' from 'techrote/cybersand'
+2026-12-09T01:33:16.8141912Z Downloading artifact '16233309836' from 'techrote/cybersand'
+2026-12-09T01:33:16.8163291Z Downloading artifact '16233125409' from 'techrote/cybersand'
+2026-12-09T01:33:16.8183323Z Downloading artifact '16232806897' from 'techrote/cybersand'
+2026-12-09T01:33:16.8203739Z Downloading artifact '16232770792' from 'techrote/cybersand'
+2026-12-09T01:33:16.8223394Z Downloading artifact '16232693212' from 'techrote/cybersand'
+2026-12-09T01:33:16.8243255Z Downloading artifact '16232869083' from 'techrote/cybersand'
+2026-12-09T01:33:16.8262178Z Downloading artifact '16232693160' from 'techrote/cybersand'
+2026-12-09T01:33:16.8282738Z Downloading artifact '16232638473' from 'techrote/cybersand'
+2026-12-09T01:33:16.8311390Z Downloading artifact '16232636985' from 'techrote/cybersand'
+2026-12-09T01:33:16.8337535Z Downloading artifact '16232537698' from 'techrote/cybersand'
+2026-12-09T01:33:16.8362700Z Downloading artifact '16232440591' from 'techrote/cybersand'
+2026-12-09T01:33:16.8389427Z Downloading artifact '16232299796' from 'techrote/cybersand'
+2026-12-09T01:33:16.8415019Z Downloading artifact '16231974682' from 'techrote/cybersand'
+2026-12-09T01:33:16.8442991Z Downloading artifact '16231873265' from 'techrote/cybersand'
+2026-12-09T01:33:16.8469593Z Downloading artifact '16231818198' from 'techrote/cybersand'
+2026-12-09T01:33:16.8494962Z Downloading artifact '16231399294' from 'techrote/cybersand'
+2026-12-09T01:33:16.8524901Z Downloading artifact '16231084787' from 'techrote/cybersand'
+2026-12-09T01:33:16.8550333Z Downloading artifact '16230832289' from 'techrote/cybersand'
+2026-12-09T01:33:16.8789740Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-a5acd73e-74c1-5c4a-8e64-8b66a53aecff/artifacts/0a40c82bb12860c692bca24d4b373aa1102c0ee76e6a655091323ae3d74c4a0d.zip
+2026-12-09T01:33:16.8792364Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-37-48188490691-1
+2026-12-09T01:33:17.1294314Z (node:2292) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-09T01:33:17.1664005Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-01fc630d-49c5-5db5-9fb9-e6a99fbba452/artifacts/22de3efcc38cf64d99ddb25435e598551370230419a2a6099c2fcf0eeeffe827.zip
+2026-12-09T01:33:17.1666357Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-41-48188490691-1
+2026-12-09T01:33:17.1699262Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-2f379e1f-9600-59da-9963-f2dc9c217d39/artifacts/b877a5bf38a8f3808b3fe956a852efa9aed98bebf0d02c3e34a4bad07f8d3b7b.zip
+2026-12-09T01:33:17.1701714Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-32-48188490691-1
+2026-12-09T01:33:17.2073542Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-d2026377-64b5-51b7-b908-1e4e5b47f48b/artifacts/dee3effc4a4b005d5195dfcd23073215a049e5c444caa21bd1dda5f6a1186ff7.zip
+2026-12-09T01:33:17.2076069Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-24-48188490691-1
+2026-12-09T01:33:17.2215972Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-64cb5fda-cea1-566b-b8aa-8897e2552077/artifacts/310f237c7aa585e2d54ecf997b927a439a2247dbe93414da0ac8e4defa933656.zip
+2026-12-09T01:33:17.2218767Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-25-48188490691-1
+2026-12-09T01:33:17.2231870Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-e8f57fbf-c3cc-584b-97b4-415263045458/artifacts/961f99c4d5638190ff023b36f1429d790f9f684298531d786419a0966fc1f622.zip
+2026-12-09T01:33:17.2233846Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-18-48188490691-1
+2026-12-09T01:33:17.2246126Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-13b6e80d-d602-52df-92ad-a04d5accf6ff/artifacts/304006a4707ccbdfcb120666d7f40b7b6ac018ebcd3f0e758a6d077cf32f749b.zip
+2026-12-09T01:33:17.2248413Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-38-48188490691-1
+2026-12-09T01:33:17.2259529Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-fd31e5f7-b3fd-58b4-a26a-8d6f7480fa39/artifacts/22da131e70544f8dc56adac8c23b20c2fb7f82ac997c1330cfb06ea621d192aa.zip
+2026-12-09T01:33:17.2261007Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-25-48188490691-1
+2026-12-09T01:33:17.2271772Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-aa16f730-ab22-5a58-a875-1a5b5d706c17/artifacts/3d6f114c065ba2bbc2a64468700dbc6396f38165285a1f85c051fc5ae0632c17.zip
+2026-12-09T01:33:17.2273170Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-36-48188490691-1
+2026-12-09T01:33:17.2286227Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-fbe1daa3-f9bd-5966-bf57-916dfe4a2ec0/artifacts/73592c2de60de6cb11fe7fd0d6f1271fdfbec27f05f9358e791139fa9a13fdee.zip
+2026-12-09T01:33:17.2288983Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-26-48188490691-1
+2026-12-09T01:33:17.2299671Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-84e65817-770e-5ca3-8a5e-0e98fc4a7fe5/artifacts/8bf9679a3e583634726ecfdc1d7af8a0b690295a3787603b0ae74c9483db3e2d.zip
+2026-12-09T01:33:17.2301089Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-33-48188490691-1
+2026-12-09T01:33:17.2636941Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-d06bc945-a032-5f98-a8db-d0c9618a0ff5/artifacts/afd07ef5eabdb205c2354aa4594ee2405f9dbdaeea464fa8f9c4a710dcebbfdb.zip
+2026-12-09T01:33:17.2638527Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-18-48188490691-1
+2026-12-09T01:33:17.2646743Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-edc0b8fc-c890-5423-acbc-2bd6655ae53e/artifacts/f587678238653220441120e5f19817603ddc4d333117a2a11afa87f07830f67b.zip
+2026-12-09T01:33:17.2648101Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-27-48188490691-1
+2026-12-09T01:33:17.2661370Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-1fe9d328-0b57-576a-86f1-2d936fd11701/artifacts/47e1a1f683a1357f4b110d7d1bcec8b7d6e7a9493163f95e14df712f4dea6914.zip
+2026-12-09T01:33:17.2663419Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-35-48188490691-1
+2026-12-09T01:33:17.2677124Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-360afb45-1496-59b4-8747-a73d914548ee/artifacts/0582857edce395defb09f82b9e1f0abc2576f90718c689a5491861b57b455118.zip
+2026-12-09T01:33:17.2679445Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-26-48188490691-1
+2026-12-09T01:33:17.2689622Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-47190b1c-b554-53c5-bb78-8ba327d2c994/artifacts/a1a1b635c6f7c778c7cfb4dc511d05edf811cfa5f8ba8cd520e3dc90c8ba82e6.zip
+2026-12-09T01:33:17.2692867Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-37-48188490691-1
+2026-12-09T01:33:17.2702635Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-8dd4a641-982a-5fb5-8e83-8d982c680e68/artifacts/c17e6ee7334f490a03e9e8436d7e1debe7c0e1d6fbcf603f86aa587abf824360.zip
+2026-12-09T01:33:17.2704869Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-8-48188490691-1
+2026-12-09T01:33:17.2782033Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-33de1fd8-f1bf-593f-a2e4-f4443e087cfd/artifacts/5fe296a1e27033cbc1694592191660612593fbd1d53c3e8d77c5fa06efbf7d77.zip
+2026-12-09T01:33:17.2784475Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-21-48188490691-1
+2026-12-09T01:33:17.2794288Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-7a4e7853-4a47-5156-ba85-1079d9c4699d/artifacts/dcfe7e309faa69612e2cba0aa1d071c2fd2075d1a498643183547a804930f876.zip
+2026-12-09T01:33:17.2795817Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-24-48188490691-1
+2026-12-09T01:33:17.2806528Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-8bd32883-a92c-5eca-856d-d91b48720069/artifacts/e6934962f428be8a11c65faad7d26837b4428c45af061b486777fd397143f502.zip
+2026-12-09T01:33:17.2808576Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-40-48188490691-1
+2026-12-09T01:33:17.2819982Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-dfe2a0d2-4702-57ee-ac39-d7d09c3d03cc/artifacts/ef481bc13919359d4fefaecde5f0d440357c0a9e3d5827455246cb7d4b014ebc.zip
+2026-12-09T01:33:17.2822614Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-40-48188490691-1
+2026-12-09T01:33:17.2854670Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-d82cf809-f761-5161-a742-acd81e8f8681/artifacts/8c1d72d5bc30fe248c3362e08407db443b357ae6fdc0992d17e68350d51bd123.zip
+2026-12-09T01:33:17.2857577Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-9-48188490691-1
+2026-12-09T01:33:17.2867824Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-821d64f1-7556-586f-aba4-0e5c1ba00083/artifacts/5a0aaa585fbb4e06e701c6d838c411e269a3eebd3661c782d2ecdc67d1bdd999.zip
+2026-12-09T01:33:17.2870266Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-12-48188490691-1
+2026-12-09T01:33:17.2880760Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-32513f48-9680-5e8e-a0d0-6f6d2f3d14e3/artifacts/61ee93a4dc2e68a3cc43ddd4d82c7c7e3161e82bf237c4dca867196ade80cf35.zip
+2026-12-09T01:33:17.2882855Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-29-48188490691-1
+2026-12-09T01:33:17.2890715Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-8edecb0f-6b28-50cf-95f9-bb04378b585c/artifacts/40a9db3d3e74922837d5e9fb4cbe417a24bd1270ca7a400dfbcb4f77d9003b55.zip
+2026-12-09T01:33:17.2892373Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-13-48188490691-1
+2026-12-09T01:33:17.2901831Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-e2af64b7-00da-5f3b-8716-232c5d8ad499/artifacts/0566337bb569ee24158101338aea7c5df730996b07a7f3a757c5f570e862a024.zip
+2026-12-09T01:33:17.2903197Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-44-48188490691-1
+2026-12-09T01:33:17.2912768Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-b9268dc4-ab7d-569e-ac55-0f1a8423ae3b/artifacts/6722638b57846ffc659b4cd50dbdc605ef65068fa6bc8b11cef8dae1857132fd.zip
+2026-12-09T01:33:17.2914183Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-20-48188490691-1
+2026-12-09T01:33:17.2923830Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-9a0e7d7d-d560-5b34-b508-72dfeaa62382/artifacts/ffcc0e80187de6c70439fbc1cd137cedfc9c7d6ee5636c660a908fad89d2db94.zip
+2026-12-09T01:33:17.2925242Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-28-48188490691-1
+2026-12-09T01:33:17.2937676Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-6898c9be-83eb-5468-9fd9-8f0767e785e6/artifacts/94ae51a03d7d6eb9739ccbee648993e8580c26b7758a06f88913846fa1d17f9f.zip
+2026-12-09T01:33:17.2939194Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-17-48188490691-1
+2026-12-09T01:33:17.2949770Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-51ccf4e0-5000-51e3-b9a9-fef15d43e0a1/artifacts/6afa567080a128ba1994b4fa4898e6f8af3286da1352d3e698f2b635c4c13799.zip
+2026-12-09T01:33:17.2952347Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-21-48188490691-1
+2026-12-09T01:33:17.2962992Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-8d28e97b-0e04-54d5-9922-edf4ca61b542/artifacts/e388f004bce04f41c5e179a078075eadadb54658451244ca9b0b63029069c674.zip
+2026-12-09T01:33:17.2965095Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-39-48188490691-1
+2026-12-09T01:33:17.2975257Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-14df37de-1e54-5dd5-9d61-64b52888d4c5/artifacts/bf8a58e923c13e56e81f96c6127bb3d694ffa5d4b4b9c562d233561fdf960dc1.zip
+2026-12-09T01:33:17.2977559Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-1-48188490691-1
+2026-12-09T01:33:17.2986860Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-5881f9fe-c117-52d2-b029-78531bb799a4/artifacts/401d9d17604dd07a1ab5bde188d55ac0e727da848a8a2c198d3570b3f3cbf6de.zip
+2026-12-09T01:33:17.2989217Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-42-48188490691-1
+2026-12-09T01:33:17.2999728Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-10d400b4-951d-5b4b-ba05-3b95013494fd/artifacts/d27fc3840d5eacc02abce98333c8755838518676fb8497e49bc456d20a69b66e.zip
+2026-12-09T01:33:17.3002380Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-16-48188490691-1
+2026-12-09T01:33:17.3088949Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-6a632646-92bb-53b9-a8e1-1787152d294c/artifacts/282280e73c001366e317125e06f737dda2fd814347aeda813a918b5bf1cdde9e.zip
+2026-12-09T01:33:17.3091445Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-20-48188490691-1
+2026-12-09T01:33:17.3102030Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-796f0693-b1af-50d4-9efd-79455f79f6a4/artifacts/e4f65616c7ad2a5fa45aef9f28fa72a3ae7b8f1cb0dc76fccd5ce1b2b7347d3e.zip
+2026-12-09T01:33:17.3104984Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-11-48188490691-1
+2026-12-09T01:33:17.3114125Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-3ee28e98-8d80-5809-a030-593249a80be3/artifacts/29091b6514805b9863705616a091243ad2624f05d641b6f506cdd034bdc7a769.zip
+2026-12-09T01:33:17.3115887Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-4-48188490691-1
+2026-12-09T01:33:17.3139847Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-0433c304-3634-50b0-a722-ba5c54340b33/artifacts/783e0b82138ebdf1897909a558cd74f67847c303a0313042d0b891b7c5531b2b.zip
+2026-12-09T01:33:17.3142610Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-1-48188490691-1
+2026-12-09T01:33:17.3159554Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-54faf7c5-2155-5f91-92b7-31f200338134/artifacts/f2ce3f666e9eddfa62fc8d11831eaf6a6d00194f1b1930c7dff767da81eba5b3.zip
+2026-12-09T01:33:17.3161712Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-34-48188490691-1
+2026-12-09T01:33:17.3170205Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-78f12d30-f9b0-57cb-8a09-96bfff2dcb8b/artifacts/d8a8192dde33b49bd9b632c2b63188a9cf6d5e6caa0c664f8c6eb182b586427d.zip
+2026-12-09T01:33:17.3172213Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-28-48188490691-1
+2026-12-09T01:33:17.3183693Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-b7922483-143d-5502-8f44-5b7c4cddc50f/artifacts/c5aa10350408cb64f623ab4c2413c8fe36116271356accee6ec73dc1a41b127d.zip
+2026-12-09T01:33:17.3186181Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-38-48188490691-1
+2026-12-09T01:33:17.3195603Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-5e50c054-686f-5c4f-a440-0a4720cf3960/artifacts/eeb4ee8fba6cfbc6f618b3e792bc36e605838bbd988f39a9a9078b574dd9611f.zip
+2026-12-09T01:33:17.3197092Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-31-48188490691-1
+2026-12-09T01:33:17.3205078Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-b62b14e3-0bc8-53eb-b9f9-c29b07db837b/artifacts/0875fac9203b2bab62a899183075d9d2ac5d4c1487a5c29b012a179335e581e4.zip
+2026-12-09T01:33:17.3206449Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-2-48188490691-1
+2026-12-09T01:33:17.3218353Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-905ce42b-4086-5ffd-a36a-8fc60f063bc0/artifacts/f81ca311d1304572ccd4ca34db5a3f160f68049ba1fd24d538074ae314f561c5.zip
+2026-12-09T01:33:17.3220646Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-22-48188490691-1
+2026-12-09T01:33:17.3230943Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-cd495ffa-2659-5ae9-8eff-9c71669b32c6/artifacts/769f62397572c666c977ca793748d8994fa603c1e736f2e331501d1ee88404d0.zip
+2026-12-09T01:33:17.3232955Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-33-48188490691-1
+2026-12-09T01:33:17.3242659Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-d182c22b-d2d9-5b2f-b279-6cae12ac625e/artifacts/c3f8d9b275b40bd80bd561b46883ce8dbffe4d56dac9547b0965352466fc0925.zip
+2026-12-09T01:33:17.3245195Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-23-48188490691-1
+2026-12-09T01:33:17.3257582Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-10e84a1b-e14f-5432-a8f5-a7dc0c04ae23/artifacts/f80481cf349cad4fbbc2b2138584f1b51bf6fb497a688c77b89801af121ffa61.zip
+2026-12-09T01:33:17.3259343Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-39-48188490691-1
+2026-12-09T01:33:17.3270185Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-ecd7bda8-ffcf-5e07-a862-0e47f7104edc/artifacts/2472c5c4677a7ea64cf2f6caabbd1a222924776e278488547c203ac88298cf63.zip
+2026-12-09T01:33:17.3271811Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-29-48188490691-1
+2026-12-09T01:33:17.3515717Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-65ebc1f2-8c1e-56bf-b4ec-60f4f1273143/artifacts/f56f627ce535c10ec18318307584c90e7ff1855f7049878ec9515aa606a530cd.zip
+2026-12-09T01:33:17.3517412Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-10-48188490691-1
+2026-12-09T01:33:17.3544787Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-8b108259-4f0f-52cd-a2f8-13d8c7a2c091/artifacts/75c20fe95e0bb06f83045e902afacc044abacdb9013d02964935a93b4c1804f7.zip
+2026-12-09T01:33:17.3546390Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-10-48188490691-1
+2026-12-09T01:33:17.3557049Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-b4f0bb74-1106-5427-a914-728da91ae08b/artifacts/85551dea41907255c25e921f497c96a60115de56a5ce32e327cfaabc6a918c3a.zip
+2026-12-09T01:33:17.3559626Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-30-48188490691-1
+2026-12-09T01:33:17.3571757Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-b93afb45-8995-52f5-9583-c6026047bdcd/artifacts/119f078a1d93a86e75637411f9240cb0286eab2679f76b0d9e9b1c5bdea9fa44.zip
+2026-12-09T01:33:17.3573696Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-16-48188490691-1
+2026-12-09T01:33:17.3582122Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-4247a4df-ac05-50a0-92aa-f57ddfe693d7/artifacts/0da46b5c06e226b5bf4acbed00f49fda361693300d53352957ea14c1c20feb4d.zip
+2026-12-09T01:33:17.3583534Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-43-48188490691-1
+2026-12-09T01:33:17.3592511Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-dd83349f-4586-5a73-8349-900b16b897fa/artifacts/3f760ae39fe5fdf594c2029643191276cdc913569c7fd14a3a6cdb99a1faa906.zip
+2026-12-09T01:33:17.3594076Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-32-48188490691-1
+2026-12-09T01:33:17.3603519Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-d93985a5-3d95-5895-94ed-5213371ad2db/artifacts/652ea1c8a5012428307be0947f9df5549cb511348f7327d395fa393195e871f2.zip
+2026-12-09T01:33:17.3604875Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-17-48188490691-1
+2026-12-09T01:33:17.3634225Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-c439ff7d-9f40-5198-a509-79baad29dc5d/artifacts/e4f81de89ef161a0259a07da9ba6b05935b649be7441663b926af8efde0d1653.zip
+2026-12-09T01:33:17.3635858Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-22-48188490691-1
+2026-12-09T01:33:17.3637804Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-84902a52-5f59-579d-ae31-c5d960d77b15/artifacts/3f804b2c91db6dc430afa88b8223bea3ab06bdb7bad4d86a33ab50eb415222c6.zip
+2026-12-09T01:33:17.3639417Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-15-48188490691-1
+2026-12-09T01:33:17.3653803Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-d8b740bf-a262-580f-b585-67e00a7516d6/artifacts/952bd88fd8da11cd3950bf0f5d5561c5ae2a3ef26b66e8da683b298622e761db.zip
+2026-12-09T01:33:17.3656618Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-3-48188490691-1
+2026-12-09T01:33:17.3660188Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-154a20f0-d208-52d8-8b0f-1b19d5d355fd/artifacts/23bed1ecd299fa92f2cda6361df0314c394024e2634a7e749e85bd24decb8a2c.zip
+2026-12-09T01:33:17.3663115Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-35-48188490691-1
+2026-12-09T01:33:17.3670908Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-5e526908-6d31-59c8-bd21-33fca31bb28e/artifacts/591c8bd6c94cc593f37b8fbb18bbfee1a83e3dedb6182b0163677e01c092daef.zip
+2026-12-09T01:33:17.3672558Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-13-48188490691-1
+2026-12-09T01:33:17.3683566Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-3ac362a2-e83f-5f3d-8783-800b03e915e6/artifacts/15d7ab30fc167238b9bc9a26f9eb0b3dcb6238de4bdf29bd9ccdf28ea5ef2eca.zip
+2026-12-09T01:33:17.3684926Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-7-48188490691-1
+2026-12-09T01:33:17.3694543Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-351f3091-21f7-5010-a4e1-b086fa39fff3/artifacts/cc24fb27b89b17a04827ead80faf7a8ba2f6974a078108ec944ccd5ba766129b.zip
+2026-12-09T01:33:17.3695915Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-6-48188490691-1
+2026-12-09T01:33:17.3706135Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-32a7a015-ade4-52da-9ddd-0405f388f30e/artifacts/5e6f98c4873d0cfdbabb2a6f0de809852011c2933fdcb34035d178e67412eb7f.zip
+2026-12-09T01:33:17.3709461Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-36-48188490691-1
+2026-12-09T01:33:17.3718524Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-e4ff6a58-34c8-5de7-8ef7-8dff3e922a9b/artifacts/65da8308c3bd8ea12ecb25baa82f3709068ca11c75a69b7cb9d90629a2c8468d.zip
+2026-12-09T01:33:17.3720265Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-30-48188490691-1
+2026-12-09T01:33:17.3728990Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-fa10f7fe-9698-5b1c-afa1-1af1f28d8459/artifacts/fd72b33c92f32b459b336fb3d8178c4861fa4a47aa178dcad5db27fd615825a1.zip
+2026-12-09T01:33:17.3730463Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-41-48188490691-1
+2026-12-09T01:33:17.3740034Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-210bd04e-4dde-5a76-890b-dbf23c40fa1b/artifacts/092a019737e42baac17c9e8dea7c2f3f1a97b3e77fca0b1b80032977fa09bd9d.zip
+2026-12-09T01:33:17.3741440Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-14-48188490691-1
+2026-12-09T01:33:17.4188591Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-7e02bba3-0cb0-522e-be19-db92c1e563df/artifacts/100a12c0c993d5d3be8af6420e05a3eaec557030b356094a18326836f90818b4.zip
+2026-12-09T01:33:17.4191107Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-14-48188490691-1
+2026-12-09T01:33:17.4199274Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-964f5d46-8977-51bb-89e9-a30f89087cad/artifacts/e01812d9ff028e67e076e25113329e3eeb470d6bd4c37ffd04416e22c37c1247.zip
+2026-12-09T01:33:17.4200792Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-5-48188490691-1
+2026-12-09T01:33:17.4208855Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-56713e73-f571-50ea-af5b-5bf3ca3e96ae/artifacts/c1f47cc214ccb7dc828dc4575c478afbf3476c52b47e1aedddbafdc036b5ee41.zip
+2026-12-09T01:33:17.4210237Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-31-48188490691-1
+2026-12-09T01:33:17.4218593Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-a5a0853f-fabd-50c7-b4f3-57039ea72e56/artifacts/952d7904b9ced9156acc378eee15560fa60e69842ca682227a4a0418303970e1.zip
+2026-12-09T01:33:17.4219952Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-27-48188490691-1
+2026-12-09T01:33:17.4228301Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-76dde541-2a76-50ab-b674-342b1f026672/artifacts/c7c10b9071e793d2da3534720593054bbe120f8092a8fb4b40847d18aa93e8c4.zip
+2026-12-09T01:33:17.4229634Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-19-48188490691-1
+2026-12-09T01:33:17.4237914Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-0418bdd7-28ae-53d4-9df5-321cad112ce1/artifacts/686353b2ed185e59f05a7e4fdbb651986e382423d1f5068553d50dd7705098b2.zip
+2026-12-09T01:33:17.4239580Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-5-48188490691-1
+2026-12-09T01:33:17.4252129Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-96fe621b-4b8e-5ca9-b2d0-996b4c11320b/artifacts/31b0fbb3d45e5c9eec33b6afa6e34afd73f47eaf0d18dbf86f4b3c5935936f26.zip
+2026-12-09T01:33:17.4254474Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-0-48188490691-1
+2026-12-09T01:33:17.4263336Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-ffcff696-758a-5a0d-98ca-5c3e3df6f5ad/artifacts/3967ad4bac88ba5eae0b1ffbafdbdc24e95f05fe295385114fe99ce57ec65974.zip
+2026-12-09T01:33:17.4265986Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-34-48188490691-1
+2026-12-09T01:33:17.4273875Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-6c73a23a-cd7a-5599-a319-08f4bab2b07a/artifacts/7f1c82a8c694054748af943f190d0a4f47bf3f7bf688b5106b2d43bd63d151f4.zip
+2026-12-09T01:33:17.4277031Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-23-48188490691-1
+2026-12-09T01:33:17.4524612Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-52a9e06d-2d08-5c5a-bc67-123e9d743b8c/artifacts/0292b9b7528e69af73584a42bcf3d475a3b8c5da9347dd4f49d7874ceaf34dbd.zip
+2026-12-09T01:33:17.4527614Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-11-48188490691-1
+2026-12-09T01:33:17.4530505Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-4713fc2e-e818-5f18-88f4-d8d903025f02/artifacts/0f91387547557a6bc77f7638f80b891a1105f24de7170da9dbb702aaef497305.zip
+2026-12-09T01:33:17.4533364Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-7-48188490691-1
+2026-12-09T01:33:17.4535949Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-a0b3667d-1471-5bd3-8c7c-0f293a33ead2/artifacts/dfd9e8dbcd940d36e895a9c10ebcb85e3f6a2533a27903f4329f5efad6c9025e.zip
+2026-12-09T01:33:17.4538531Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-15-48188490691-1
+2026-12-09T01:33:17.4625249Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-a7babdf2-87cb-53d9-9974-af78d3149f17/artifacts/7d378acf495d6e6156e61739e756d7c52e7e15d3f39292d92212e797cb02705e.zip
+2026-12-09T01:33:17.4627563Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-6-48188490691-1
+2026-12-09T01:33:17.4635966Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-3c6859d1-7ba3-54a0-8b1e-d0dae80496c3/artifacts/30ea7cfdc1f84c801020a0cca8ba712f4d93ecb1cf9f6ce639bba3948de97e8b.zip
+2026-12-09T01:33:17.4638634Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-0-48188490691-1
+2026-12-09T01:33:17.4646750Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-85bc7bea-8335-56a7-a6e7-6baf24b2b85f/artifacts/b696ac070d915d57989ac1ec3e8ef11674eda7aa39421938a462d90da4b18187.zip
+2026-12-09T01:33:17.4648113Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-19-48188490691-1
+2026-12-09T01:33:17.4658651Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-a5a821b8-06c0-5ea4-8feb-ca891d6673c8/artifacts/7813148a353083d32cfac5b000b0be5d5ac7436075efd43d4792e2a71b4c4d54.zip
+2026-12-09T01:33:17.4661338Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-3-48188490691-1
+2026-12-09T01:33:17.4669645Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-b6dced3e-f76e-5b2e-9985-9297e4e134f8/artifacts/fc13407cacd6c4511993cbe82326072356510e97b1250b07b05c8f4c345b3102.zip
+2026-12-09T01:33:17.4671393Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/linux-godot-shard-9-48188490691-1
+2026-12-09T01:33:17.4979767Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-ac6c08f6-7da5-5bdf-b456-880333363a17/artifacts/68f8bca9bad8465c37cf0a029654547789beea31a5e4c5ef2f506114e797bad3.zip
+2026-12-09T01:33:17.4982033Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/physical-timing-input/windows-godot-headless-8-48188490691-1
+2026-12-09T01:33:18.8428218Z SHA256 digest of downloaded artifact is e7a4154cc86a1a62bc154c5867fd39f2277cf1a569326fe5a7ac69bfd12f799c
+2026-12-09T01:33:18.8429134Z Artifact download completed successfully.
+2026-12-09T01:33:18.8835022Z SHA256 digest of downloaded artifact is 3739b7400428189228eec7ed1a3294bd23adbe34996240907ecc820b14e88e01
+2026-12-09T01:33:18.8835792Z Artifact download completed successfully.
+2026-12-09T01:33:18.9682517Z SHA256 digest of downloaded artifact is 82df489a4a3cbf777a48452e7e144981e86b5407f89ad28b3a161a6059538df8
+2026-12-09T01:33:18.9683741Z Artifact download completed successfully.
+2026-12-09T01:33:18.9900272Z SHA256 digest of downloaded artifact is fb69924a9ee69433808c9db218a258699589531a729b23cec2e0287523efd7e4
+2026-12-09T01:33:18.9900950Z Artifact download completed successfully.
+2026-12-09T01:33:18.9921159Z SHA256 digest of downloaded artifact is 7a6bb28a53209b7326836e48d81f0a34ce511a7f5659566e4f0fa0ce4cc457ea
+2026-12-09T01:33:18.9922343Z Artifact download completed successfully.
+2026-12-09T01:33:19.0559413Z SHA256 digest of downloaded artifact is e63c91bb9755ef957b4af3011f90d65efb44e5e41e32a61a6a244d77f1613faa
+2026-12-09T01:33:19.0560564Z Artifact download completed successfully.
+2026-12-09T01:33:19.0856943Z SHA256 digest of downloaded artifact is 117a889e9f1cefc570b08c587a03885191dc31ed7eb92121a21734bc7fe3796d
+2026-12-09T01:33:19.0858074Z Artifact download completed successfully.
+2026-12-09T01:33:19.1003913Z SHA256 digest of downloaded artifact is b7e7c225c9a1397b02dcfd7e13646c2558ccd567d9b5db7cb6d5e3a260672fae
+2026-12-09T01:33:19.1005100Z Artifact download completed successfully.
+2026-12-09T01:33:19.1006556Z SHA256 digest of downloaded artifact is d02d38c94d26d015bb06d22a6c7334e4b87a93d65eb41fd75b8fb7e167c434ba
+2026-12-09T01:33:19.1007663Z Artifact download completed successfully.
+2026-12-09T01:33:19.1113683Z SHA256 digest of downloaded artifact is 39f38e345b6fedb00a82b0d4711e3f41b0ebe08a6d9187ec60754eff35b13aa5
+2026-12-09T01:33:19.1115358Z Artifact download completed successfully.
+2026-12-09T01:33:19.1283227Z SHA256 digest of downloaded artifact is 224b8f59f20c45b435e07d86c409affd6d86c9ee34fb9c23539d589120d4dbbb
+2026-12-09T01:33:19.1313620Z Artifact download completed successfully.
+2026-12-09T01:33:19.1314989Z SHA256 digest of downloaded artifact is 1071bfedd8111567a37fe954bab47375e88419b621e6f941ca808a8c6910124d
+2026-12-09T01:33:19.1316293Z Artifact download completed successfully.
+2026-12-09T01:33:19.1317588Z SHA256 digest of downloaded artifact is ecdaf6011944beea999fe8b24bf72a07c721c9c360e7df3ff71f4c678c22ace7
+2026-12-09T01:33:19.1318661Z Artifact download completed successfully.
+2026-12-09T01:33:19.1385577Z SHA256 digest of downloaded artifact is fb702294abdb42097caad5147f1235c5357e40b0e587810d1b9b01d85fbb203e
+2026-12-09T01:33:19.1386581Z Artifact download completed successfully.
+2026-12-09T01:33:19.1520891Z SHA256 digest of downloaded artifact is 2a48fde912809bd06bd8989aa707ac19b8b0427d5a8cb9ff11d73dcaa4e9941b
+2026-12-09T01:33:19.1522391Z Artifact download completed successfully.
+2026-12-09T01:33:19.1572048Z SHA256 digest of downloaded artifact is b2178a815797cdcec36ee89145ce2bbde70a014d27d83647a8d470ab08399f6e
+2026-12-09T01:33:19.1573745Z Artifact download completed successfully.
+2026-12-09T01:33:19.1575800Z SHA256 digest of downloaded artifact is bd6db4e144bd740bb8be916c9aa9fb64ba7c965eb0cfae62a539c24829bbd395
+2026-12-09T01:33:19.1576849Z Artifact download completed successfully.
+2026-12-09T01:33:19.1619922Z SHA256 digest of downloaded artifact is 96f6933b5a29c86fedc62e439a5f165e3f1ac15fc5316b9d9a8a560612845cdb
+2026-12-09T01:33:19.1622989Z Artifact download completed successfully.
+2026-12-09T01:33:19.1624448Z SHA256 digest of downloaded artifact is 0fc04fed842a27bb8cd6a74815ad6e7f8e8ff17c32a4aad429a67ad580a66814
+2026-12-09T01:33:19.1625478Z Artifact download completed successfully.
+2026-12-09T01:33:19.1629073Z SHA256 digest of downloaded artifact is 1944a22bb7b67dc90f6160611b9ee9a0d4607a5fd59e1671b2860ab5dc758846
+2026-12-09T01:33:19.1631118Z Artifact download completed successfully.
+2026-12-09T01:33:19.1992818Z SHA256 digest of downloaded artifact is 4f1dd9b0a6067b333d2009f9fbb67080a6cbbed5fb7191aea3d47a108e353f48
+2026-12-09T01:33:19.1993911Z Artifact download completed successfully.
+2026-12-09T01:33:19.2163144Z SHA256 digest of downloaded artifact is 30aae27f3a19933740c61b972661f5cd53b34f691c6a93c0ba9c5ddaf73047dc
+2026-12-09T01:33:19.2207390Z Artifact download completed successfully.
+2026-12-09T01:33:19.2283883Z SHA256 digest of downloaded artifact is 2c12ab45c2de95558d0594393c75658590596a17fe9b5cd0f386cb152c121d57
+2026-12-09T01:33:19.2285264Z Artifact download completed successfully.
+2026-12-09T01:33:19.2303655Z SHA256 digest of downloaded artifact is 197b6113bbe53ea1aee4c72f06eebcf46a1c424920cd5beb548f585f7313bfcd
+2026-12-09T01:33:19.2304675Z Artifact download completed successfully.
+2026-12-09T01:33:19.2305685Z SHA256 digest of downloaded artifact is 3322fa74afd1970bdfc809f97acf1b0d78d4a40c97575c4844f32cd56f917c30
+2026-12-09T01:33:19.2306657Z Artifact download completed successfully.
+2026-12-09T01:33:19.2307682Z SHA256 digest of downloaded artifact is e463d25abbcba7daa3267bf9b49d8af2391b05096e302bdc73f9e3dbef78cbdb
+2026-12-09T01:33:19.2308510Z Artifact download completed successfully.
+2026-12-09T01:33:19.2309331Z SHA256 digest of downloaded artifact is e2ab7f55ea410a44897b60dd46035975a2f5b5ca4c39460fbb9fc404fd7aaa3e
+2026-12-09T01:33:19.2310195Z Artifact download completed successfully.
+2026-12-09T01:33:19.2311248Z SHA256 digest of downloaded artifact is 8d6ca3e2f458213202552317d379313f819a08eb1945c53b4f332cc8305936f7
+2026-12-09T01:33:19.2314534Z Artifact download completed successfully.
+2026-12-09T01:33:19.2352611Z SHA256 digest of downloaded artifact is db92b2a6408f561cc948e442fba30feb001d660a904bf68ce1fd94e1327d708b
+2026-12-09T01:33:19.2356529Z Artifact download completed successfully.
+2026-12-09T01:33:19.2643334Z SHA256 digest of downloaded artifact is 17c2c8deb224c1a8200755d822ff14ce2caab364093214ca4c432bf7e22c72b4
+2026-12-09T01:33:19.2644697Z Artifact download completed successfully.
+2026-12-09T01:33:19.3353812Z SHA256 digest of downloaded artifact is e16661364072fe92291acfa3b96fd8b67c76e51c7dd0883297091743055a9078
+2026-12-09T01:33:19.3371273Z Artifact download completed successfully.
+2026-12-09T01:33:19.3387221Z SHA256 digest of downloaded artifact is 6486d3dcf4204482d7ea40df7452237f3b851548431da36f966e98aa0d0639bb
+2026-12-09T01:33:19.3388343Z Artifact download completed successfully.
+2026-12-09T01:33:19.3454233Z SHA256 digest of downloaded artifact is 241c2dff0700ad8f18bd0ffeb16e8d8642bab81891ec72738f295ad281622d4e
+2026-12-09T01:33:19.3469208Z Artifact download completed successfully.
+2026-12-09T01:33:19.3470152Z SHA256 digest of downloaded artifact is 54d874a4fc517ce8cfcfcfbe4d2f4697b2d695c67c4a39b466abbf75736d1866
+2026-12-09T01:33:19.3470992Z Artifact download completed successfully.
+2026-12-09T01:33:19.3492683Z SHA256 digest of downloaded artifact is e8c90b08b5d2e504967540b14c4f852a5403619d0ba4572ca4b2f2a86631850e
+2026-12-09T01:33:19.3497346Z Artifact download completed successfully.
+2026-12-09T01:33:19.3517524Z SHA256 digest of downloaded artifact is b9295b9e158fd5301fde179f79ef785c32c500f7ec6f9e1a1fc0a13e7df1edaa
+2026-12-09T01:33:19.3519969Z Artifact download completed successfully.
+2026-12-09T01:33:19.3530345Z SHA256 digest of downloaded artifact is 9f97bff7c47dadea651e3567d635d1aa6199b91f74379fba78fb3ee69c8c48c2
+2026-12-09T01:33:19.3531122Z Artifact download completed successfully.
+2026-12-09T01:33:19.3565808Z SHA256 digest of downloaded artifact is 369c56cbbb0236f2457bba394d7cce10f8b50e2d320639aff2adfcdfc06168d3
+2026-12-09T01:33:19.3567148Z Artifact download completed successfully.
+2026-12-09T01:33:19.3568333Z SHA256 digest of downloaded artifact is d5c11cc398dc413bb4b8cf23f49bd9618b01c0580d5d6b73af81ef13dc5a663a
+2026-12-09T01:33:19.3569392Z Artifact download completed successfully.
+2026-12-09T01:33:19.3702914Z SHA256 digest of downloaded artifact is b6ca53161b009135357ea92414e6e8eaa2de8c05bc56586395c9b9e8bbc52328
+2026-12-09T01:33:19.3704492Z Artifact download completed successfully.
+2026-12-09T01:33:19.3705809Z SHA256 digest of downloaded artifact is 409e9242bc21a3a1e182b9468b704892afe93c6396d216e23d747d441564c57e
+2026-12-09T01:33:19.3706643Z Artifact download completed successfully.
+2026-12-09T01:33:19.3742213Z SHA256 digest of downloaded artifact is a842583889650181324f10d9a0ec41ac17416c942279eb62b394748f0181ef46
+2026-12-09T01:33:19.3746192Z Artifact download completed successfully.
+2026-12-09T01:33:19.3747286Z SHA256 digest of downloaded artifact is 633303c2ac5357a444f8b249840e575004f375e6c6389dd92dd57524d73eb5ca
+2026-12-09T01:33:19.3748271Z Artifact download completed successfully.
+2026-12-09T01:33:19.4154596Z SHA256 digest of downloaded artifact is f1d9cc40785610cce889976b51e5b6c0e6a6ae06c9320f28f344f4e70c93fadc
+2026-12-09T01:33:19.4155511Z Artifact download completed successfully.
+2026-12-09T01:33:19.7236776Z SHA256 digest of downloaded artifact is 7ac50c4ab3e64c4767e1469fefd9c55ba105bf3dc8dc1d7cdfd4bcf6aeb08369
+2026-12-09T01:33:19.7237865Z Artifact download completed successfully.
+2026-12-09T01:33:19.7583780Z SHA256 digest of downloaded artifact is 5adddf20244a924810736ceb512cec474a110ec159e162730344bb5b4a3a797c
+2026-12-09T01:33:19.7584817Z Artifact download completed successfully.
+2026-12-09T01:33:19.7901302Z SHA256 digest of downloaded artifact is 2e09c569ebbdfb90d8b967cf874bfca4d310ecfa79ad2df04ad9d0e6828a8566
+2026-12-09T01:33:19.7912818Z Artifact download completed successfully.
+2026-12-09T01:33:19.8024208Z SHA256 digest of downloaded artifact is a18d084414784decddac4a6ec298cd4050b9d5d8348fbcf589a47000bec28d83
+2026-12-09T01:33:19.8026201Z Artifact download completed successfully.
+2026-12-09T01:33:19.8105318Z SHA256 digest of downloaded artifact is c497cf83a972d56da143111de98c29e19831615ed124f5a035d52c5a617ce2f3
+2026-12-09T01:33:19.8145126Z Artifact download completed successfully.
+2026-12-09T01:33:20.0321374Z SHA256 digest of downloaded artifact is f91d5ed4642293b58e975ddf5db00f5fc2b42762c343417de45c5339e2cb2d87
+2026-12-09T01:33:20.0324329Z Artifact download completed successfully.
+2026-12-09T01:33:20.0725418Z SHA256 digest of downloaded artifact is 05512f603b72b61a8b8a43b4271bb148704b8785c20911450502f5ef95bcd279
+2026-12-09T01:33:20.0726557Z Artifact download completed successfully.
+2026-12-09T01:33:20.1886780Z SHA256 digest of downloaded artifact is 948f7e6d7885c0d9d929a130d0e0ec112782adc5a7881302b80a375902002da7
+2026-12-09T01:33:20.1888089Z Artifact download completed successfully.
+2026-12-09T01:33:20.1889211Z SHA256 digest of downloaded artifact is e2973a81ec9a80290e5178f44cdb047fad7d2f467f5cd1f971bf3395366b70d0
+2026-12-09T01:33:20.1890349Z Artifact download completed successfully.
+2026-12-09T01:33:20.1935754Z SHA256 digest of downloaded artifact is fb55b2b0a0bda7b8a5094888f92245a0b5967dc680e0f6a7e7ba95786bd4dc8d
+2026-12-09T01:33:20.1937044Z Artifact download completed successfully.
+2026-12-09T01:33:20.2013089Z SHA256 digest of downloaded artifact is 81741e47ec2990cffc57f724e330a4a5d83298604c759dfef1fcbc3b7ff565cd
+2026-12-09T01:33:20.2042853Z Artifact download completed successfully.
+2026-12-09T01:33:20.2253428Z SHA256 digest of downloaded artifact is eb0aa7b20ac26cfb313d8f8affc22c7f0e41ea2d1040ae60993a07429c4de75e
+2026-12-09T01:33:20.2273239Z Artifact download completed successfully.
+2026-12-09T01:33:20.2282936Z SHA256 digest of downloaded artifact is d0517bb1c309229d1848ab1a58ad0335983488e7f3389f75fbfdc66bda899dfb
+2026-12-09T01:33:20.2288109Z Artifact download completed successfully.
+2026-12-09T01:33:20.2288938Z SHA256 digest of downloaded artifact is 209e71c91c556cb86b8c9cdb701032997c8412f281e7451724fe8c75a9793346
+2026-12-09T01:33:20.2289500Z Artifact download completed successfully.
+2026-12-09T01:33:20.2314554Z SHA256 digest of downloaded artifact is 85ddc7d24a54a511b4a1857ddaf0ea0abae5b7bfd107bd642fdf4754912ac177
+2026-12-09T01:33:20.2333163Z Artifact download completed successfully.
+2026-12-09T01:33:20.2448934Z SHA256 digest of downloaded artifact is db0ccc1b90e2dd87e666fa5406a2682637480c379494e70ec043011912971586
+2026-12-09T01:33:20.2450676Z Artifact download completed successfully.
+2026-12-09T01:33:20.3085916Z SHA256 digest of downloaded artifact is e256784e0a76d87b79e115c11f16a4c7a94562184b785db9358a3e6de0493520
+2026-12-09T01:33:20.3086738Z Artifact download completed successfully.
+2026-12-09T01:33:20.3363270Z SHA256 digest of downloaded artifact is df3e590d5026a15e5e707d7e9870eed8aa2a96db5a7d6869860dfb290701f32c
+2026-12-09T01:33:20.3385518Z Artifact download completed successfully.
+2026-12-09T01:33:20.3619661Z SHA256 digest of downloaded artifact is bc8bf929d4a7daf013fad4de353d5ddd3b9a3e9009c7b979488744935e5f3bdc
+2026-12-09T01:33:20.3621411Z Artifact download completed successfully.
+2026-12-09T01:33:20.3640517Z SHA256 digest of downloaded artifact is 5159c44fb6940e8350befff50eaeff9bf2d85c63578fe914d5eca5ebd3868a38
+2026-12-09T01:33:20.3641960Z Artifact download completed successfully.
+2026-12-09T01:33:20.3647500Z SHA256 digest of downloaded artifact is e85fe2107176bbbd1adc7371132923ff46a5f2d6ba74580b3abb54d9e0b6d864
+2026-12-09T01:33:20.3648843Z Artifact download completed successfully.
+2026-12-09T01:33:20.3649474Z SHA256 digest of downloaded artifact is d66088a6827d96b45109a00693906bdda98f216eac0738fde18ff2b226de1e2d
+2026-12-09T01:33:20.3650051Z Artifact download completed successfully.
+2026-12-09T01:33:20.3650863Z SHA256 digest of downloaded artifact is d63fe3a376a9f71361d0efe36d52b484b9a1ad037952837381ccf661e037531b
+2026-12-09T01:33:20.3652243Z Artifact download completed successfully.
+2026-12-09T01:33:20.3726335Z SHA256 digest of downloaded artifact is d6a841d5518413833abb6f0f812e43ee13d70710afe6733346d26b3fd83b1d2c
+2026-12-09T01:33:20.3727290Z Artifact download completed successfully.
+2026-12-09T01:33:20.3727952Z SHA256 digest of downloaded artifact is c082ef437e509c200e829b699782697968bee88274343156f4a5330ed5c37476
+2026-12-09T01:33:20.3728754Z Artifact download completed successfully.
+2026-12-09T01:33:20.3740979Z SHA256 digest of downloaded artifact is 91a49291fbc99a9adf6906bb363731d205a11048cacd3fdfd428cc7f7b5b5d39
+2026-12-09T01:33:20.3742031Z Artifact download completed successfully.
+2026-12-09T01:33:20.3744360Z SHA256 digest of downloaded artifact is 3868dfec26369cef21ca47c689e9e1afae14f196cdf238221033725cad89e31e
+2026-12-09T01:33:20.3748124Z Artifact download completed successfully.
+2026-12-09T01:33:20.3757528Z SHA256 digest of downloaded artifact is fa24a5fc854f68d642c86d10caf05736abff382b4f0d9e99dbefed50e2576366
+2026-12-09T01:33:20.3758628Z Artifact download completed successfully.
+2026-12-09T01:33:20.3769834Z SHA256 digest of downloaded artifact is 7695c025f888358adc8a074861db9c024edfc4784aa6e97a76cb9f2e92275f07
+2026-12-09T01:33:20.3770573Z Artifact download completed successfully.
+2026-12-09T01:33:20.4083525Z SHA256 digest of downloaded artifact is c30e027f6f39781db4204a9809466820d16842769fc53fe380ddf752355ce0d1
+2026-12-09T01:33:20.4084738Z Artifact download completed successfully.
+2026-12-09T01:33:20.4096021Z SHA256 digest of downloaded artifact is 4bcf692efe9c4fb95cce449ae4c7fbeda366c509dffc422c3f275beab0f1a28b
+2026-12-09T01:33:20.4097886Z Artifact download completed successfully.
+2026-12-09T01:33:20.5110248Z SHA256 digest of downloaded artifact is 5e939d669a1f0f471a07aac3f9b4ab4d7e0462acc305db97582a17d2d0b00ee3
+2026-12-09T01:33:20.5111834Z Artifact download completed successfully.
+2026-12-09T01:33:20.5557752Z SHA256 digest of downloaded artifact is 4e9f4ed42416837dea2f07bde0a9338e7ceca265833607af9645c6387299d191
+2026-12-09T01:33:20.5562762Z Artifact download completed successfully.
+2026-12-09T01:33:20.6286451Z SHA256 digest of downloaded artifact is 8f65a5dcd589dcf01a8fe84d23584f993a70ab4978986bf4b8670173264685db
+2026-12-09T01:33:20.6296535Z Artifact download completed successfully.
+2026-12-09T01:33:20.7996555Z SHA256 digest of downloaded artifact is 8c215fe8522d254303804e56cf7ac7df6514b7cd2c9edc7fdc353d13fbf67b95
+2026-12-09T01:33:20.7998052Z Artifact download completed successfully.
+2026-12-09T01:33:20.8964158Z SHA256 digest of downloaded artifact is 9a4fa4d0eba793fdaefdeaf9b7c14344ba39159af06e512c33e3f4e9c113a9ef
+2026-12-09T01:33:20.8965339Z Artifact download completed successfully.
+2026-12-09T01:33:21.0225556Z SHA256 digest of downloaded artifact is 06d72ab21d6b0f4ec21a51bba52d87a2fc572ffbb43fb39ec76a310ada06d979
+2026-12-09T01:33:21.0226554Z Artifact download completed successfully.
+2026-12-09T01:33:21.2461057Z SHA256 digest of downloaded artifact is 33a5c349206738de808cef1908b6bd54e90c4acd1e89a09710b8131b5697b13e
+2026-12-09T01:33:21.2462558Z Artifact download completed successfully.
+2026-12-09T01:33:21.2866853Z SHA256 digest of downloaded artifact is ab3b4d36ca926509c0a2eede80d8c68f4a0383eda185ab15ba5047bb0ee634d9
+2026-12-09T01:33:21.2868055Z Artifact download completed successfully.
+2026-12-09T01:33:22.0009927Z SHA256 digest of downloaded artifact is 8d35b1769ed60bf20c18cb9a93a72e07b6cad2bb7e7d17e130aeba1891fc2d3c
+2026-12-09T01:33:22.0011216Z Artifact download completed successfully.
+2026-12-09T01:33:22.0011983Z Total of 84 artifact(s) downloaded
+2026-12-09T01:33:22.0018135Z Download artifact has finished successfully
+2026-12-09T01:33:22.0564364Z ##[group]Run python3 tools/ci/physical_timing_report.py \
+2026-12-09T01:33:22.0564972Z [36;1mpython3 tools/ci/physical_timing_report.py \[0m
+2026-12-09T01:33:22.0565398Z [36;1m  --root build/physical-timing-input \[0m
+2026-12-09T01:33:22.0565853Z [36;1m  --output build/physical-timing-report \[0m
+2026-12-09T01:33:22.0566266Z [36;1m  --run-id "48188490691" \[0m
+2026-12-09T01:33:22.0566734Z [36;1m  --attempt "1" --source-sha "4ef3b80abec9ffb29186467ba11258abb538ef3b"[0m
+2026-12-09T01:33:22.0599585Z shell: /usr/bin/bash -e {0}
+2026-12-09T01:33:22.0599978Z env:
+2026-12-09T01:33:22.0600284Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T01:33:22.0600952Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-09T01:33:22.0601871Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-09T01:33:22.0602355Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-09T01:33:22.0603134Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-09T01:33:22.0603996Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-09T01:33:22.0604838Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-09T01:33:22.0605302Z ##[endgroup]
+2026-12-09T01:33:22.3259939Z Physical timing: 57 observations from 84 JSON sources
+2026-12-09T01:33:22.3418592Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-09T01:33:22.3419068Z with:
+2026-12-09T01:33:22.3419404Z   pattern: godot-build-timing-*-48188490691-*
+2026-12-09T01:33:22.3422053Z   github-token: ***
+2026-12-09T01:33:22.3422356Z   run-id: 48188490691
+2026-12-09T01:33:22.3422669Z   path: build/compiler-timing-input/
+2026-12-09T01:33:22.3423103Z   merge-multiple: false
+2026-12-09T01:33:22.3423455Z   repository: techrote/cybersand
+2026-12-09T01:33:22.3423793Z env:
+2026-12-09T01:33:22.3424097Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T01:33:22.3424681Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-09T01:33:22.3425452Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-09T01:33:22.3425984Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-09T01:33:22.3426467Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-09T01:33:22.3427217Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-09T01:33:22.3428012Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-09T01:33:22.3428473Z ##[endgroup]
+2026-12-09T01:33:22.4941426Z Fetching artifact list for workflow run 48188490691 in repository techrote/cybersand
+2026-12-09T01:33:22.5043609Z (node:2310) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T01:33:22.5044557Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T01:33:22.5255507Z (node:2310) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T01:33:22.8108541Z Found 100 artifact(s)
+2026-12-09T01:33:22.8109771Z Filtering artifacts by pattern 'godot-build-timing-*-48188490691-*'
+2026-12-09T01:33:22.8129446Z Preparing to download the following artifacts:
+2026-12-09T01:33:22.8130716Z - godot-build-timing-linux-48188490691-1 (ID: 16231985590, Size: 26824, Expected Digest: sha256:5f42b4e210dde4fb7156172c79d6bc44f4ef94e11b185bc2f787e2e09ac825fb)
+2026-12-09T01:33:22.8164804Z Downloading artifact '16231985590' from 'techrote/cybersand'
+2026-12-09T01:33:23.0749280Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-1cf51516-0838-5f3b-9836-400cf93e31c3/artifacts/91e6cf330fbc34097770139799c2770e9a8e4a887b6687ca8f131ae319a4d74a.zip
+2026-12-09T01:33:23.0752493Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/compiler-timing-input/godot-build-timing-linux-48188490691-1
+2026-12-09T01:33:23.9417016Z (node:2310) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-09T01:33:23.9698623Z SHA256 digest of downloaded artifact is 5f42b4e210dde4fb7156172c79d6bc44f4ef94e11b185bc2f787e2e09ac825fb
+2026-12-09T01:33:23.9699546Z Artifact download completed successfully.
+2026-12-09T01:33:23.9700130Z Total of 1 artifact(s) downloaded
+2026-12-09T01:33:23.9704801Z Download artifact has finished successfully
+2026-12-09T01:33:24.0154859Z ##[group]Run python3 tools/ci/performance_history.py --current build/physical-timing-input --current build/compiler-timing-input --output build/execution-performance --include-jobs
+2026-12-09T01:33:24.0156281Z [36;1mpython3 tools/ci/performance_history.py --current build/physical-timing-input --current build/compiler-timing-input --output build/execution-performance --include-jobs[0m
+2026-12-09T01:33:24.0183601Z shell: /usr/bin/bash -e {0}
+2026-12-09T01:33:24.0183992Z env:
+2026-12-09T01:33:24.0184308Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T01:33:24.0184918Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-09T01:33:24.0185684Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-09T01:33:24.0186180Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-09T01:33:24.0186597Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-09T01:33:24.0187456Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-09T01:33:24.0188273Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-09T01:33:24.0190732Z   GITHUB_TOKEN: ***
+2026-12-09T01:33:24.0191022Z ##[endgroup]
+2026-12-09T01:33:56.9371982Z PERFORMANCE_HISTORY advisory-only current=1499 history=0 status=unavailable
+2026-12-09T01:33:56.9575725Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-09T01:33:56.9576181Z with:
+2026-12-09T01:33:56.9576517Z   name: execution-performance-godot-48188490691-1
+2026-12-09T01:33:56.9576931Z   path: build/execution-performance/
+2026-12-09T01:33:56.9577293Z   if-no-files-found: warn
+2026-12-09T01:33:56.9577617Z   retention-days: 90
+2026-12-09T01:33:56.9577920Z   compression-level: 6
+2026-12-09T01:33:56.9578226Z   overwrite: false
+2026-12-09T01:33:56.9578521Z   include-hidden-files: false
+2026-12-09T01:33:56.9578841Z env:
+2026-12-09T01:33:56.9579137Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T01:33:56.9579690Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-09T01:33:56.9580465Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-09T01:33:56.9580938Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-09T01:33:56.9581592Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-09T01:33:56.9582270Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-09T01:33:56.9583025Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-09T01:33:56.9583485Z ##[endgroup]
+2026-12-09T01:33:57.1228691Z (node:2331) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T01:33:57.1229499Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T01:33:57.1299156Z With the provided path, there will be 3 files uploaded
+2026-12-09T01:33:57.1305964Z Artifact name is valid!
+2026-12-09T01:33:57.1333185Z Root directory input is valid!
+2026-12-09T01:33:57.3978395Z Beginning upload of artifact content to blob storage
+2026-12-09T01:33:57.5623782Z (node:2331) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T01:33:57.7934216Z Uploaded bytes 946384
+2026-12-09T01:33:57.8214966Z Finished uploading artifact content to blob storage!
+2026-12-09T01:33:57.8216222Z SHA256 digest of uploaded artifact zip is 6e0dfce015974adecd24927ee30107451b72cba6d8f84ac9d863e36645e8b32f
+2026-12-09T01:33:57.8217317Z Finalizing artifact upload
+2026-12-09T01:33:58.1788884Z Artifact execution-performance-godot-48188490691-1.zip successfully finalized. Artifact ID 16239525195
+2026-12-09T01:33:58.1790771Z Artifact execution-performance-godot-48188490691-1 has been successfully uploaded! Final size is 946384 bytes. Artifact ID is 16239525195
+2026-12-09T01:33:58.1796682Z Artifact download URL: https://github.com/techrote/cybersand/actions/runs/48188490691/artifacts/16239525195
+2026-12-09T01:33:58.1936844Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-09T01:33:58.1937382Z with:
+2026-12-09T01:33:58.1937714Z   name: physical-timing-48188490691-1
+2026-12-09T01:33:58.1938194Z   path: build/physical-timing-report/
+2026-12-09T01:33:58.1938574Z   if-no-files-found: warn
+2026-12-09T01:33:58.1938899Z   retention-days: 90
+2026-12-09T01:33:58.1939211Z   compression-level: 6
+2026-12-09T01:33:58.1939535Z   overwrite: false
+2026-12-09T01:33:58.1939917Z   include-hidden-files: false
+2026-12-09T01:33:58.1940249Z env:
+2026-12-09T01:33:58.1940530Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T01:33:58.1941167Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-09T01:33:58.1942229Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-09T01:33:58.1942764Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-09T01:33:58.1943303Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-09T01:33:58.1944040Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-09T01:33:58.1944783Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-09T01:33:58.1945258Z ##[endgroup]
+2026-12-09T01:33:58.3608577Z (node:2344) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T01:33:58.3609391Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T01:33:58.3702843Z With the provided path, there will be 3 files uploaded
+2026-12-09T01:33:58.3703970Z Artifact name is valid!
+2026-12-09T01:33:58.3704450Z Root directory input is valid!
+2026-12-09T01:33:58.6098722Z Beginning upload of artifact content to blob storage
+2026-12-09T01:33:58.6316080Z (node:2344) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T01:33:58.7197802Z Uploaded bytes 4400
+2026-12-09T01:33:58.7484742Z Finished uploading artifact content to blob storage!
+2026-12-09T01:33:58.7486416Z SHA256 digest of uploaded artifact zip is 1998d9ac9c843e09036abb38f3b65ba65331cd3a4d61baa241ec5b105f363896
+2026-12-09T01:33:58.7487908Z Finalizing artifact upload
+2026-12-09T01:33:59.0752030Z Artifact physical-timing-48188490691-1.zip successfully finalized. Artifact ID 16237926814
+2026-12-09T01:33:59.0753546Z Artifact physical-timing-48188490691-1 has been successfully uploaded! Final size is 4400 bytes. Artifact ID is 16237926814
+2026-12-09T01:33:59.0758460Z Artifact download URL: https://github.com/techrote/cybersand/actions/runs/48188490691/artifacts/16237926814
+2026-12-09T01:33:59.0942814Z Post job cleanup.
+2026-12-09T01:33:59.1795572Z [command]/usr/bin/git version
+2026-12-09T01:33:59.1834310Z git version 2.56.1
+2026-12-09T01:33:59.1870201Z Temporarily overriding HOME='/home/runner/work/_temp/cc222808-62cf-409e-8472-14da665ef1d6' before making global git config changes
+2026-12-09T01:33:59.1874964Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T01:33:59.1876230Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-09T01:33:59.1921105Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T01:33:59.1955836Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T01:33:59.2200394Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T01:33:59.2224617Z http.https://github.com/.extraheader
+2026-12-09T01:33:59.2248077Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T01:33:59.2281307Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T01:33:59.2752117Z Cleaning up orphan processes
+2026-12-09T01:33:59.3077667Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

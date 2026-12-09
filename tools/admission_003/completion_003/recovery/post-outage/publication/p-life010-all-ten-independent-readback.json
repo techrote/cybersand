@@ -1,0 +1,1525 @@
+{
+  "attempt": 1,
+  "complete_population": true,
+  "completed_populations": 10,
+  "physical_acceptance": false,
+  "remaining": [],
+  "required_populations": 10,
+  "rows": [
+    {
+      "artifact_id": 16238001319,
+      "assertions": 148,
+      "deadline_seconds": 3940,
+      "member_crc_all_pass": true,
+      "original_reader_returncode": 0,
+      "original_reader_sha256": "9a9e9f4648f2b01597826b0dab303b6314351e941dc276ee1cb8436044cfde2a",
+      "outer_bytes": 1662928,
+      "outer_sha256": "c30e027f6f39781db4204a9809466820d16842769fc53fe380ddf752355ce0d1",
+      "platform": "linux",
+      "process_seconds": 4.736,
+      "rig": "acrobat",
+      "verified": {
+        "adverse_controls": [
+          {
+            "name": "source",
+            "rejected_for": "source_identity"
+          },
+          {
+            "name": "late_main_ack",
+            "rejected_for": "first_main_deadline"
+          },
+          {
+            "name": "duplicate_main_ack",
+            "rejected_for": "first_main_lifetime_binding"
+          },
+          {
+            "name": "swapped_main_acks",
+            "rejected_for": "first_main_lifetime_binding"
+          },
+          {
+            "name": "expired_lease",
+            "rejected_for": "cancel_lease_expired"
+          },
+          {
+            "name": "timeout",
+            "rejected_for": "operation_deadline"
+          },
+          {
+            "name": "missing_delivery",
+            "rejected_for": "delivery_inventory"
+          },
+          {
+            "name": "stale_body",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "stale_terrain",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "stale_lap",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "missing_physics",
+            "rejected_for": "no_completed_progress"
+          },
+          {
+            "name": "neutral_equipment",
+            "rejected_for": "input_edges"
+          },
+          {
+            "name": "blocked_physics",
+            "rejected_for": "pending_request_no_physics"
+          },
+          {
+            "name": "extracted_lease_expired",
+            "rejected_for": "cancel_lease_expired"
+          },
+          {
+            "name": "native_counter_only",
+            "rejected_for": "native_receipt_count"
+          },
+          {
+            "name": "cancelled_effect",
+            "rejected_for": "cancelled_effect_applied"
+          },
+          {
+            "name": "worker_unjoined",
+            "rejected_for": "incomplete_teardown"
+          },
+          {
+            "name": "wrong_negative",
+            "rejected_for": "negative_wrong_reason"
+          },
+          {
+            "name": "altered_packet",
+            "rejected_for": "packet_digest"
+          },
+          {
+            "name": "receipt_without_step",
+            "rejected_for": "receipt_without_completed_step"
+          },
+          {
+            "name": "receipt_stale_generation",
+            "rejected_for": "receipt_step_owner"
+          }
+        ],
+        "assertions": 148,
+        "elapsed_usec": 2948340,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "failures": 0,
+        "fixture_sha256": "7adc0937c69b3cf4057a85de4fcaf0a6831117a041a7b7134cb2c42f59aed866",
+        "lease_valid_cancellations": 1,
+        "log_sha256": "5c9b6b1673c52ef97eada097fa0d53a82c010105a121079f99fa7d6eec6759b9",
+        "native_commits": 2,
+        "packets": 5,
+        "process_sha256": "a52433da1a8ff0f7b6b6ed8a441228cd9710f242c52ef5b8bb75bbec08836015",
+        "real_lifetimes": 2,
+        "rejected_deliveries": 5,
+        "result_sha256": "eb72a75a24a875ada42b45ef4f326097c023f90bce3cfeb775aba0d49f3e6003",
+        "rig": "acrobat",
+        "serial_bypass_negative": "consumer_serial_regressed",
+        "source_revision": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "worker_sha256": "258c836227140e2408f3e39cc8cc7f603db2df056b3994a0b83763d8fa7c9c81"
+      }
+    },
+    {
+      "artifact_id": 16233411558,
+      "assertions": 148,
+      "deadline_seconds": 3940.0,
+      "member_crc_all_pass": true,
+      "original_reader_returncode": 0,
+      "original_reader_sha256": "9a9e9f4648f2b01597826b0dab303b6314351e941dc276ee1cb8436044cfde2a",
+      "outer_bytes": 547387,
+      "outer_sha256": "91a49291fbc99a9adf6906bb363731d205a11048cacd3fdfd428cc7f7b5b5d39",
+      "platform": "linux",
+      "process_seconds": 5.489,
+      "rig": "arcadelander",
+      "verified": {
+        "adverse_controls": [
+          {
+            "name": "source",
+            "rejected_for": "source_identity"
+          },
+          {
+            "name": "late_main_ack",
+            "rejected_for": "first_main_deadline"
+          },
+          {
+            "name": "duplicate_main_ack",
+            "rejected_for": "first_main_lifetime_binding"
+          },
+          {
+            "name": "swapped_main_acks",
+            "rejected_for": "first_main_lifetime_binding"
+          },
+          {
+            "name": "expired_lease",
+            "rejected_for": "cancel_lease_expired"
+          },
+          {
+            "name": "timeout",
+            "rejected_for": "operation_deadline"
+          },
+          {
+            "name": "missing_delivery",
+            "rejected_for": "delivery_inventory"
+          },
+          {
+            "name": "stale_body",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "stale_terrain",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "stale_lap",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "missing_physics",
+            "rejected_for": "no_completed_progress"
+          },
+          {
+            "name": "neutral_equipment",
+            "rejected_for": "input_edges"
+          },
+          {
+            "name": "blocked_physics",
+            "rejected_for": "pending_request_no_physics"
+          },
+          {
+            "name": "extracted_lease_expired",
+            "rejected_for": "cancel_lease_expired"
+          },
+          {
+            "name": "native_counter_only",
+            "rejected_for": "native_receipt_count"
+          },
+          {
+            "name": "cancelled_effect",
+            "rejected_for": "cancelled_effect_applied"
+          },
+          {
+            "name": "worker_unjoined",
+            "rejected_for": "incomplete_teardown"
+          },
+          {
+            "name": "wrong_negative",
+            "rejected_for": "negative_wrong_reason"
+          },
+          {
+            "name": "altered_packet",
+            "rejected_for": "packet_digest"
+          },
+          {
+            "name": "receipt_without_step",
+            "rejected_for": "receipt_without_completed_step"
+          },
+          {
+            "name": "receipt_stale_generation",
+            "rejected_for": "receipt_step_owner"
+          }
+        ],
+        "assertions": 148,
+        "elapsed_usec": 3399088,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "failures": 0,
+        "fixture_sha256": "7adc0937c69b3cf4057a85de4fcaf0a6831117a041a7b7134cb2c42f59aed866",
+        "lease_valid_cancellations": 1,
+        "log_sha256": "67506d90322218251b0351f60d6d57b8e3f39a2b6cf07347910f1f0e8dd52b23",
+        "native_commits": 2,
+        "packets": 5,
+        "process_sha256": "4228d050e8541adb019a89721d22bacdf1fb5492f0e339c3916681de1e0c6ac3",
+        "real_lifetimes": 2,
+        "rejected_deliveries": 5,
+        "result_sha256": "3f943cf54cc3915fff074b368bb29fc64dd8f5afd6f118086262ab47d4391115",
+        "rig": "arcadelander",
+        "serial_bypass_negative": "consumer_serial_regressed",
+        "source_revision": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "worker_sha256": "258c836227140e2408f3e39cc8cc7f603db2df056b3994a0b83763d8fa7c9c81"
+      }
+    },
+    {
+      "artifact_id": 16234421219,
+      "assertions": 148,
+      "deadline_seconds": 3940.0,
+      "member_crc_all_pass": true,
+      "original_reader_returncode": 0,
+      "original_reader_sha256": "9a9e9f4648f2b01597826b0dab303b6314351e941dc276ee1cb8436044cfde2a",
+      "outer_bytes": 282565,
+      "outer_sha256": "d63fe3a376a9f71361d0efe36d52b484b9a1ad037952837381ccf661e037531b",
+      "platform": "linux",
+      "process_seconds": 5.489,
+      "rig": "jetbarrel",
+      "verified": {
+        "adverse_controls": [
+          {
+            "name": "source",
+            "rejected_for": "source_identity"
+          },
+          {
+            "name": "late_main_ack",
+            "rejected_for": "first_main_deadline"
+          },
+          {
+            "name": "duplicate_main_ack",
+            "rejected_for": "first_main_lifetime_binding"
+          },
+          {
+            "name": "swapped_main_acks",
+            "rejected_for": "first_main_lifetime_binding"
+          },
+          {
+            "name": "expired_lease",
+            "rejected_for": "cancel_lease_expired"
+          },
+          {
+            "name": "timeout",
+            "rejected_for": "operation_deadline"
+          },
+          {
+            "name": "missing_delivery",
+            "rejected_for": "delivery_inventory"
+          },
+          {
+            "name": "stale_body",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "stale_terrain",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "stale_lap",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "missing_physics",
+            "rejected_for": "no_completed_progress"
+          },
+          {
+            "name": "neutral_equipment",
+            "rejected_for": "input_edges"
+          },
+          {
+            "name": "blocked_physics",
+            "rejected_for": "pending_request_no_physics"
+          },
+          {
+            "name": "extracted_lease_expired",
+            "rejected_for": "cancel_lease_expired"
+          },
+          {
+            "name": "native_counter_only",
+            "rejected_for": "native_receipt_count"
+          },
+          {
+            "name": "cancelled_effect",
+            "rejected_for": "cancelled_effect_applied"
+          },
+          {
+            "name": "worker_unjoined",
+            "rejected_for": "incomplete_teardown"
+          },
+          {
+            "name": "wrong_negative",
+            "rejected_for": "negative_wrong_reason"
+          },
+          {
+            "name": "altered_packet",
+            "rejected_for": "packet_digest"
+          },
+          {
+            "name": "receipt_without_step",
+            "rejected_for": "receipt_without_completed_step"
+          },
+          {
+            "name": "receipt_stale_generation",
+            "rejected_for": "receipt_step_owner"
+          }
+        ],
+        "assertions": 148,
+        "elapsed_usec": 3367875,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "failures": 0,
+        "fixture_sha256": "7adc0937c69b3cf4057a85de4fcaf0a6831117a041a7b7134cb2c42f59aed866",
+        "lease_valid_cancellations": 1,
+        "log_sha256": "1544717d55575e39b17634ae0d140d05210ab00000d5191966096f86dc3b3c4e",
+        "native_commits": 2,
+        "packets": 5,
+        "process_sha256": "7e6ec796c98f6f34c338808cf8ec4399f305c1ceff49ac3a20e06780a212521e",
+        "real_lifetimes": 2,
+        "rejected_deliveries": 5,
+        "result_sha256": "4e3e080beb37ae7d127484c046457a40fad088feff119b3ea0b68c1fbc3773fa",
+        "rig": "jetbarrel",
+        "serial_bypass_negative": "consumer_serial_regressed",
+        "source_revision": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "worker_sha256": "258c836227140e2408f3e39cc8cc7f603db2df056b3994a0b83763d8fa7c9c81"
+      }
+    },
+    {
+      "artifact_id": 16232299796,
+      "assertions": 148,
+      "deadline_seconds": 3940.0,
+      "member_crc_all_pass": true,
+      "original_reader_returncode": 0,
+      "original_reader_sha256": "9a9e9f4648f2b01597826b0dab303b6314351e941dc276ee1cb8436044cfde2a",
+      "outer_bytes": 549123,
+      "outer_sha256": "fa24a5fc854f68d642c86d10caf05736abff382b4f0d9e99dbefed50e2576366",
+      "platform": "linux",
+      "process_seconds": 5.59,
+      "rig": "stuntbuggy",
+      "verified": {
+        "adverse_controls": [
+          {
+            "name": "source",
+            "rejected_for": "source_identity"
+          },
+          {
+            "name": "late_main_ack",
+            "rejected_for": "first_main_deadline"
+          },
+          {
+            "name": "duplicate_main_ack",
+            "rejected_for": "first_main_lifetime_binding"
+          },
+          {
+            "name": "swapped_main_acks",
+            "rejected_for": "first_main_lifetime_binding"
+          },
+          {
+            "name": "expired_lease",
+            "rejected_for": "cancel_lease_expired"
+          },
+          {
+            "name": "timeout",
+            "rejected_for": "operation_deadline"
+          },
+          {
+            "name": "missing_delivery",
+            "rejected_for": "delivery_inventory"
+          },
+          {
+            "name": "stale_body",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "stale_terrain",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "stale_lap",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "missing_physics",
+            "rejected_for": "no_completed_progress"
+          },
+          {
+            "name": "neutral_equipment",
+            "rejected_for": "input_edges"
+          },
+          {
+            "name": "blocked_physics",
+            "rejected_for": "pending_request_no_physics"
+          },
+          {
+            "name": "extracted_lease_expired",
+            "rejected_for": "cancel_lease_expired"
+          },
+          {
+            "name": "native_counter_only",
+            "rejected_for": "native_receipt_count"
+          },
+          {
+            "name": "cancelled_effect",
+            "rejected_for": "cancelled_effect_applied"
+          },
+          {
+            "name": "worker_unjoined",
+            "rejected_for": "incomplete_teardown"
+          },
+          {
+            "name": "wrong_negative",
+            "rejected_for": "negative_wrong_reason"
+          },
+          {
+            "name": "altered_packet",
+            "rejected_for": "packet_digest"
+          },
+          {
+            "name": "receipt_without_step",
+            "rejected_for": "receipt_without_completed_step"
+          },
+          {
+            "name": "receipt_stale_generation",
+            "rejected_for": "receipt_step_owner"
+          }
+        ],
+        "assertions": 148,
+        "elapsed_usec": 3452088,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "failures": 0,
+        "fixture_sha256": "7adc0937c69b3cf4057a85de4fcaf0a6831117a041a7b7134cb2c42f59aed866",
+        "lease_valid_cancellations": 1,
+        "log_sha256": "65b9c708e10a6925476e8e15d101fbd3f2bbb0c01865416970efdf9886088d94",
+        "native_commits": 2,
+        "packets": 5,
+        "process_sha256": "507a8898a82b4b34e7d8b41a7614c725d6d9d7ab3a484febf9b7b73be20ef946",
+        "real_lifetimes": 2,
+        "rejected_deliveries": 5,
+        "result_sha256": "1366bc384b93762989f1b22be801fdc86659060ced580b1b590913cebc3d6bcc",
+        "rig": "stuntbuggy",
+        "serial_bypass_negative": "consumer_serial_regressed",
+        "source_revision": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "worker_sha256": "258c836227140e2408f3e39cc8cc7f603db2df056b3994a0b83763d8fa7c9c81"
+      }
+    },
+    {
+      "artifact_id": 16234343177,
+      "assertions": 148,
+      "deadline_seconds": 3940.0,
+      "member_crc_all_pass": true,
+      "original_reader_returncode": 0,
+      "original_reader_sha256": "9a9e9f4648f2b01597826b0dab303b6314351e941dc276ee1cb8436044cfde2a",
+      "outer_bytes": 286612,
+      "outer_sha256": "5159c44fb6940e8350befff50eaeff9bf2d85c63578fe914d5eca5ebd3868a38",
+      "platform": "linux",
+      "process_seconds": 6.631,
+      "rig": "trialsbike",
+      "verified": {
+        "adverse_controls": [
+          {
+            "name": "source",
+            "rejected_for": "source_identity"
+          },
+          {
+            "name": "late_main_ack",
+            "rejected_for": "first_main_deadline"
+          },
+          {
+            "name": "duplicate_main_ack",
+            "rejected_for": "first_main_lifetime_binding"
+          },
+          {
+            "name": "swapped_main_acks",
+            "rejected_for": "first_main_lifetime_binding"
+          },
+          {
+            "name": "expired_lease",
+            "rejected_for": "cancel_lease_expired"
+          },
+          {
+            "name": "timeout",
+            "rejected_for": "operation_deadline"
+          },
+          {
+            "name": "missing_delivery",
+            "rejected_for": "delivery_inventory"
+          },
+          {
+            "name": "stale_body",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "stale_terrain",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "stale_lap",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "missing_physics",
+            "rejected_for": "no_completed_progress"
+          },
+          {
+            "name": "neutral_equipment",
+            "rejected_for": "input_edges"
+          },
+          {
+            "name": "blocked_physics",
+            "rejected_for": "pending_request_no_physics"
+          },
+          {
+            "name": "extracted_lease_expired",
+            "rejected_for": "cancel_lease_expired"
+          },
+          {
+            "name": "native_counter_only",
+            "rejected_for": "native_receipt_count"
+          },
+          {
+            "name": "cancelled_effect",
+            "rejected_for": "cancelled_effect_applied"
+          },
+          {
+            "name": "worker_unjoined",
+            "rejected_for": "incomplete_teardown"
+          },
+          {
+            "name": "wrong_negative",
+            "rejected_for": "negative_wrong_reason"
+          },
+          {
+            "name": "altered_packet",
+            "rejected_for": "packet_digest"
+          },
+          {
+            "name": "receipt_without_step",
+            "rejected_for": "receipt_without_completed_step"
+          },
+          {
+            "name": "receipt_stale_generation",
+            "rejected_for": "receipt_step_owner"
+          }
+        ],
+        "assertions": 148,
+        "elapsed_usec": 4181966,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "failures": 0,
+        "fixture_sha256": "7adc0937c69b3cf4057a85de4fcaf0a6831117a041a7b7134cb2c42f59aed866",
+        "lease_valid_cancellations": 1,
+        "log_sha256": "a740c67eccc9869b9bf447cfc29c0da9702a52d5dc513a3d4a5447f73dd68a7b",
+        "native_commits": 2,
+        "packets": 5,
+        "process_sha256": "b8fceabd96c4a4c85946c0cabec9e705f223fa3012aced353f4d6a3930eb5915",
+        "real_lifetimes": 2,
+        "rejected_deliveries": 5,
+        "result_sha256": "8be092a164682e0656efaec378d59616a8b26dbd3e6bb19454022c734db1e0e8",
+        "rig": "trialsbike",
+        "serial_bypass_negative": "consumer_serial_regressed",
+        "source_revision": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "worker_sha256": "258c836227140e2408f3e39cc8cc7f603db2df056b3994a0b83763d8fa7c9c81"
+      }
+    },
+    {
+      "artifact_id": 16232638473,
+      "assertions": 148,
+      "deadline_seconds": 3940.0,
+      "member_crc_all_pass": true,
+      "original_reader_returncode": 0,
+      "original_reader_sha256": "9a9e9f4648f2b01597826b0dab303b6314351e941dc276ee1cb8436044cfde2a",
+      "outer_bytes": 378491,
+      "outer_sha256": "c082ef437e509c200e829b699782697968bee88274343156f4a5330ed5c37476",
+      "platform": "windows",
+      "process_seconds": 8.004,
+      "rig": "acrobat",
+      "verified": {
+        "adverse_controls": [
+          {
+            "name": "source",
+            "rejected_for": "source_identity"
+          },
+          {
+            "name": "late_main_ack",
+            "rejected_for": "first_main_deadline"
+          },
+          {
+            "name": "duplicate_main_ack",
+            "rejected_for": "first_main_lifetime_binding"
+          },
+          {
+            "name": "swapped_main_acks",
+            "rejected_for": "first_main_lifetime_binding"
+          },
+          {
+            "name": "expired_lease",
+            "rejected_for": "cancel_lease_expired"
+          },
+          {
+            "name": "timeout",
+            "rejected_for": "operation_deadline"
+          },
+          {
+            "name": "missing_delivery",
+            "rejected_for": "delivery_inventory"
+          },
+          {
+            "name": "stale_body",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "stale_terrain",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "stale_lap",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "missing_physics",
+            "rejected_for": "no_completed_progress"
+          },
+          {
+            "name": "neutral_equipment",
+            "rejected_for": "input_edges"
+          },
+          {
+            "name": "blocked_physics",
+            "rejected_for": "pending_request_no_physics"
+          },
+          {
+            "name": "extracted_lease_expired",
+            "rejected_for": "cancel_lease_expired"
+          },
+          {
+            "name": "native_counter_only",
+            "rejected_for": "native_receipt_count"
+          },
+          {
+            "name": "cancelled_effect",
+            "rejected_for": "cancelled_effect_applied"
+          },
+          {
+            "name": "worker_unjoined",
+            "rejected_for": "incomplete_teardown"
+          },
+          {
+            "name": "wrong_negative",
+            "rejected_for": "negative_wrong_reason"
+          },
+          {
+            "name": "altered_packet",
+            "rejected_for": "packet_digest"
+          },
+          {
+            "name": "receipt_without_step",
+            "rejected_for": "receipt_without_completed_step"
+          },
+          {
+            "name": "receipt_stale_generation",
+            "rejected_for": "receipt_step_owner"
+          }
+        ],
+        "assertions": 148,
+        "elapsed_usec": 4826402,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "failures": 0,
+        "fixture_sha256": "7adc0937c69b3cf4057a85de4fcaf0a6831117a041a7b7134cb2c42f59aed866",
+        "lease_valid_cancellations": 1,
+        "log_sha256": "a1b0c37a3e8a404fb3e20a72c3c0816cbb2fcee5a5e5cf245a034c8c27cd173b",
+        "native_commits": 2,
+        "packets": 5,
+        "process_sha256": "8e9aa39ed642c57097096b5e6fee2368181799ee9ccff2fa068af837681f62c6",
+        "real_lifetimes": 2,
+        "rejected_deliveries": 5,
+        "result_sha256": "0c29972ca1a031c98206595133d217437330b0f159e3921cccd60ae611b33012",
+        "rig": "acrobat",
+        "serial_bypass_negative": "consumer_serial_regressed",
+        "source_revision": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "worker_sha256": "258c836227140e2408f3e39cc8cc7f603db2df056b3994a0b83763d8fa7c9c81"
+      }
+    },
+    {
+      "artifact_id": 16233839962,
+      "assertions": 148,
+      "deadline_seconds": 3940.0,
+      "member_crc_all_pass": true,
+      "original_reader_returncode": 0,
+      "original_reader_sha256": "9a9e9f4648f2b01597826b0dab303b6314351e941dc276ee1cb8436044cfde2a",
+      "outer_bytes": 1195140,
+      "outer_sha256": "7695c025f888358adc8a074861db9c024edfc4784aa6e97a76cb9f2e92275f07",
+      "platform": "windows",
+      "process_seconds": 6.879,
+      "rig": "arcadelander",
+      "verified": {
+        "adverse_controls": [
+          {
+            "name": "source",
+            "rejected_for": "source_identity"
+          },
+          {
+            "name": "late_main_ack",
+            "rejected_for": "first_main_deadline"
+          },
+          {
+            "name": "duplicate_main_ack",
+            "rejected_for": "first_main_lifetime_binding"
+          },
+          {
+            "name": "swapped_main_acks",
+            "rejected_for": "first_main_lifetime_binding"
+          },
+          {
+            "name": "expired_lease",
+            "rejected_for": "cancel_lease_expired"
+          },
+          {
+            "name": "timeout",
+            "rejected_for": "operation_deadline"
+          },
+          {
+            "name": "missing_delivery",
+            "rejected_for": "delivery_inventory"
+          },
+          {
+            "name": "stale_body",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "stale_terrain",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "stale_lap",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "missing_physics",
+            "rejected_for": "no_completed_progress"
+          },
+          {
+            "name": "neutral_equipment",
+            "rejected_for": "input_edges"
+          },
+          {
+            "name": "blocked_physics",
+            "rejected_for": "pending_request_no_physics"
+          },
+          {
+            "name": "extracted_lease_expired",
+            "rejected_for": "cancel_lease_expired"
+          },
+          {
+            "name": "native_counter_only",
+            "rejected_for": "native_receipt_count"
+          },
+          {
+            "name": "cancelled_effect",
+            "rejected_for": "cancelled_effect_applied"
+          },
+          {
+            "name": "worker_unjoined",
+            "rejected_for": "incomplete_teardown"
+          },
+          {
+            "name": "wrong_negative",
+            "rejected_for": "negative_wrong_reason"
+          },
+          {
+            "name": "altered_packet",
+            "rejected_for": "packet_digest"
+          },
+          {
+            "name": "receipt_without_step",
+            "rejected_for": "receipt_without_completed_step"
+          },
+          {
+            "name": "receipt_stale_generation",
+            "rejected_for": "receipt_step_owner"
+          }
+        ],
+        "assertions": 148,
+        "elapsed_usec": 4157639,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "failures": 0,
+        "fixture_sha256": "7adc0937c69b3cf4057a85de4fcaf0a6831117a041a7b7134cb2c42f59aed866",
+        "lease_valid_cancellations": 1,
+        "log_sha256": "d87fd3131bd412d48ded5b6f684e39a56bdba6c0b7ce39c7a299634920e11859",
+        "native_commits": 2,
+        "packets": 5,
+        "process_sha256": "15bca9760603227745c5c6b11cd10d82d0a467acf2226433920a45385da13422",
+        "real_lifetimes": 2,
+        "rejected_deliveries": 5,
+        "result_sha256": "8ed064a461a37931236bfcaabf3b0b86590a8cbb805182888ed12d2a49cb055d",
+        "rig": "arcadelander",
+        "serial_bypass_negative": "consumer_serial_regressed",
+        "source_revision": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "worker_sha256": "258c836227140e2408f3e39cc8cc7f603db2df056b3994a0b83763d8fa7c9c81"
+      }
+    },
+    {
+      "artifact_id": 16235769687,
+      "assertions": 148,
+      "deadline_seconds": 3940.0,
+      "member_crc_all_pass": true,
+      "original_reader_returncode": 0,
+      "original_reader_sha256": "9a9e9f4648f2b01597826b0dab303b6314351e941dc276ee1cb8436044cfde2a",
+      "outer_bytes": 663143,
+      "outer_sha256": "d6a841d5518413833abb6f0f812e43ee13d70710afe6733346d26b3fd83b1d2c",
+      "platform": "windows",
+      "process_seconds": 7.066,
+      "rig": "jetbarrel",
+      "verified": {
+        "adverse_controls": [
+          {
+            "name": "source",
+            "rejected_for": "source_identity"
+          },
+          {
+            "name": "late_main_ack",
+            "rejected_for": "first_main_deadline"
+          },
+          {
+            "name": "duplicate_main_ack",
+            "rejected_for": "first_main_lifetime_binding"
+          },
+          {
+            "name": "swapped_main_acks",
+            "rejected_for": "first_main_lifetime_binding"
+          },
+          {
+            "name": "expired_lease",
+            "rejected_for": "cancel_lease_expired"
+          },
+          {
+            "name": "timeout",
+            "rejected_for": "operation_deadline"
+          },
+          {
+            "name": "missing_delivery",
+            "rejected_for": "delivery_inventory"
+          },
+          {
+            "name": "stale_body",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "stale_terrain",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "stale_lap",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "missing_physics",
+            "rejected_for": "no_completed_progress"
+          },
+          {
+            "name": "neutral_equipment",
+            "rejected_for": "input_edges"
+          },
+          {
+            "name": "blocked_physics",
+            "rejected_for": "pending_request_no_physics"
+          },
+          {
+            "name": "extracted_lease_expired",
+            "rejected_for": "cancel_lease_expired"
+          },
+          {
+            "name": "native_counter_only",
+            "rejected_for": "native_receipt_count"
+          },
+          {
+            "name": "cancelled_effect",
+            "rejected_for": "cancelled_effect_applied"
+          },
+          {
+            "name": "worker_unjoined",
+            "rejected_for": "incomplete_teardown"
+          },
+          {
+            "name": "wrong_negative",
+            "rejected_for": "negative_wrong_reason"
+          },
+          {
+            "name": "altered_packet",
+            "rejected_for": "packet_digest"
+          },
+          {
+            "name": "receipt_without_step",
+            "rejected_for": "receipt_without_completed_step"
+          },
+          {
+            "name": "receipt_stale_generation",
+            "rejected_for": "receipt_step_owner"
+          }
+        ],
+        "assertions": 148,
+        "elapsed_usec": 4241899,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "failures": 0,
+        "fixture_sha256": "7adc0937c69b3cf4057a85de4fcaf0a6831117a041a7b7134cb2c42f59aed866",
+        "lease_valid_cancellations": 1,
+        "log_sha256": "784ae66b3880df889d407a2ed13249da58ba7795adadc4b231f0af3802060bbf",
+        "native_commits": 2,
+        "packets": 5,
+        "process_sha256": "2a16f70bdc0059f91931f938542928f1c16eb05c7552f3e346005fcf7192ed78",
+        "real_lifetimes": 2,
+        "rejected_deliveries": 5,
+        "result_sha256": "fb57d3b2e12e038d347a6caa6bb7fdbdb43380e1f32b06050a5d7f5711931a53",
+        "rig": "jetbarrel",
+        "serial_bypass_negative": "consumer_serial_regressed",
+        "source_revision": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "worker_sha256": "258c836227140e2408f3e39cc8cc7f603db2df056b3994a0b83763d8fa7c9c81"
+      }
+    },
+    {
+      "artifact_id": 16237052347,
+      "assertions": 148,
+      "deadline_seconds": 3940.0,
+      "member_crc_all_pass": true,
+      "original_reader_returncode": 0,
+      "original_reader_sha256": "9a9e9f4648f2b01597826b0dab303b6314351e941dc276ee1cb8436044cfde2a",
+      "outer_bytes": 381884,
+      "outer_sha256": "bc8bf929d4a7daf013fad4de353d5ddd3b9a3e9009c7b979488744935e5f3bdc",
+      "platform": "windows",
+      "process_seconds": 8.769,
+      "rig": "stuntbuggy",
+      "verified": {
+        "adverse_controls": [
+          {
+            "name": "source",
+            "rejected_for": "source_identity"
+          },
+          {
+            "name": "late_main_ack",
+            "rejected_for": "first_main_deadline"
+          },
+          {
+            "name": "duplicate_main_ack",
+            "rejected_for": "first_main_lifetime_binding"
+          },
+          {
+            "name": "swapped_main_acks",
+            "rejected_for": "first_main_lifetime_binding"
+          },
+          {
+            "name": "expired_lease",
+            "rejected_for": "cancel_lease_expired"
+          },
+          {
+            "name": "timeout",
+            "rejected_for": "operation_deadline"
+          },
+          {
+            "name": "missing_delivery",
+            "rejected_for": "delivery_inventory"
+          },
+          {
+            "name": "stale_body",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "stale_terrain",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "stale_lap",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "missing_physics",
+            "rejected_for": "no_completed_progress"
+          },
+          {
+            "name": "neutral_equipment",
+            "rejected_for": "input_edges"
+          },
+          {
+            "name": "blocked_physics",
+            "rejected_for": "pending_request_no_physics"
+          },
+          {
+            "name": "extracted_lease_expired",
+            "rejected_for": "cancel_lease_expired"
+          },
+          {
+            "name": "native_counter_only",
+            "rejected_for": "native_receipt_count"
+          },
+          {
+            "name": "cancelled_effect",
+            "rejected_for": "cancelled_effect_applied"
+          },
+          {
+            "name": "worker_unjoined",
+            "rejected_for": "incomplete_teardown"
+          },
+          {
+            "name": "wrong_negative",
+            "rejected_for": "negative_wrong_reason"
+          },
+          {
+            "name": "altered_packet",
+            "rejected_for": "packet_digest"
+          },
+          {
+            "name": "receipt_without_step",
+            "rejected_for": "receipt_without_completed_step"
+          },
+          {
+            "name": "receipt_stale_generation",
+            "rejected_for": "receipt_step_owner"
+          }
+        ],
+        "assertions": 148,
+        "elapsed_usec": 5252299,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "failures": 0,
+        "fixture_sha256": "7adc0937c69b3cf4057a85de4fcaf0a6831117a041a7b7134cb2c42f59aed866",
+        "lease_valid_cancellations": 1,
+        "log_sha256": "3b625964e039537296207852bb34c658748b21887d26d9f9a88966128062d346",
+        "native_commits": 2,
+        "packets": 5,
+        "process_sha256": "b418897717eddd6538509b2ec7c5dcb62a2db3ef481c2d191bee817ebba5622f",
+        "real_lifetimes": 2,
+        "rejected_deliveries": 5,
+        "result_sha256": "927dab7bdd83936a6f62e037b9eaee587a78ea7807c5e26035ab79ba97ecb229",
+        "rig": "stuntbuggy",
+        "serial_bypass_negative": "consumer_serial_regressed",
+        "source_revision": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "worker_sha256": "258c836227140e2408f3e39cc8cc7f603db2df056b3994a0b83763d8fa7c9c81"
+      }
+    },
+    {
+      "artifact_id": 16237405885,
+      "assertions": 148,
+      "deadline_seconds": 3940.0,
+      "member_crc_all_pass": true,
+      "original_reader_returncode": 0,
+      "original_reader_sha256": "9a9e9f4648f2b01597826b0dab303b6314351e941dc276ee1cb8436044cfde2a",
+      "outer_bytes": 691259,
+      "outer_sha256": "3868dfec26369cef21ca47c689e9e1afae14f196cdf238221033725cad89e31e",
+      "platform": "windows",
+      "process_seconds": 8.291,
+      "rig": "trialsbike",
+      "verified": {
+        "adverse_controls": [
+          {
+            "name": "source",
+            "rejected_for": "source_identity"
+          },
+          {
+            "name": "late_main_ack",
+            "rejected_for": "first_main_deadline"
+          },
+          {
+            "name": "duplicate_main_ack",
+            "rejected_for": "first_main_lifetime_binding"
+          },
+          {
+            "name": "swapped_main_acks",
+            "rejected_for": "first_main_lifetime_binding"
+          },
+          {
+            "name": "expired_lease",
+            "rejected_for": "cancel_lease_expired"
+          },
+          {
+            "name": "timeout",
+            "rejected_for": "operation_deadline"
+          },
+          {
+            "name": "missing_delivery",
+            "rejected_for": "delivery_inventory"
+          },
+          {
+            "name": "stale_body",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "stale_terrain",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "stale_lap",
+            "rejected_for": "stale_consumer_mutation"
+          },
+          {
+            "name": "missing_physics",
+            "rejected_for": "no_completed_progress"
+          },
+          {
+            "name": "neutral_equipment",
+            "rejected_for": "input_edges"
+          },
+          {
+            "name": "blocked_physics",
+            "rejected_for": "pending_request_no_physics"
+          },
+          {
+            "name": "extracted_lease_expired",
+            "rejected_for": "cancel_lease_expired"
+          },
+          {
+            "name": "native_counter_only",
+            "rejected_for": "native_receipt_count"
+          },
+          {
+            "name": "cancelled_effect",
+            "rejected_for": "cancelled_effect_applied"
+          },
+          {
+            "name": "worker_unjoined",
+            "rejected_for": "incomplete_teardown"
+          },
+          {
+            "name": "wrong_negative",
+            "rejected_for": "negative_wrong_reason"
+          },
+          {
+            "name": "altered_packet",
+            "rejected_for": "packet_digest"
+          },
+          {
+            "name": "receipt_without_step",
+            "rejected_for": "receipt_without_completed_step"
+          },
+          {
+            "name": "receipt_stale_generation",
+            "rejected_for": "receipt_step_owner"
+          }
+        ],
+        "assertions": 148,
+        "elapsed_usec": 4975834,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "failures": 0,
+        "fixture_sha256": "7adc0937c69b3cf4057a85de4fcaf0a6831117a041a7b7134cb2c42f59aed866",
+        "lease_valid_cancellations": 1,
+        "log_sha256": "108df268e53f07f6d9ed473fdebbda18d1a07eb1d1f976c0efaf982a0aa04740",
+        "native_commits": 2,
+        "packets": 5,
+        "process_sha256": "b1687d8049d0842d453979bc4c9930eb7dd76d707ade138b77711526e2f0b6a1",
+        "real_lifetimes": 2,
+        "rejected_deliveries": 5,
+        "result_sha256": "9e319bfe0f7c7582f0ac75e3fb1830664602ff5ee44249ff19a288aea555c94b",
+        "rig": "trialsbike",
+        "serial_bypass_negative": "consumer_serial_regressed",
+        "source_revision": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "worker_sha256": "258c836227140e2408f3e39cc8cc7f603db2df056b3994a0b83763d8fa7c9c81"
+      }
+    }
+  ],
+  "run_id": 48188490691,
+  "schema": "cybersand.p-life010-all-ten-independent-readback.v1",
+  "scope": "Unchanged original CLI reader and adverse controls independently replayed using exact immutable source readers and original result/log/process/packet bytes. No Godot execution performed.",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "tree": "f22108570a1da921814793ddae503590a213b89d"
+}

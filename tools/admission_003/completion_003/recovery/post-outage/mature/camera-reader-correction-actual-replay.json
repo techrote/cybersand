@@ -1,0 +1,73 @@
+{
+  "schema": "cybersand.emission-camera-reader-correction-replay.v1",
+  "source": "8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3",
+  "tree": "3be25c48774a630eaf2d1db238888ec9dad8639d",
+  "native": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+  "original_supervisor_status": "failed",
+  "original_errors": [
+    "ValueError: Camera observation is not the ordinary unheld owner policy"
+  ],
+  "original_reader_sha256": "ca1fd19888d3458f0d9b415fe51da0d154f50478a8e23a7f06118455dbdbfaff",
+  "corrected_reader_sha256": "197c930789a2b3cb40e0cfffa6bd9f8bee02ff4ca2a05ae0e573cbd0f7f73355",
+  "original125_executed": false,
+  "application_rerun": false,
+  "qualification_pass": false,
+  "original_reader_reproduced": {
+    "type": "ValueError",
+    "message": "Camera observation is not the ordinary unheld owner policy"
+  },
+  "component": {
+    "status": "passed",
+    "keys": [
+      "status",
+      "rows",
+      "raw_frames",
+      "hdr_transport",
+      "raw_log_sha256",
+      "original_mature_qualification",
+      "performance_qualification",
+      "physical_acceptance"
+    ],
+    "rows": 84,
+    "raw_frames": 336,
+    "camera_preconditions": 0
+  },
+  "main": {
+    "status": "passed",
+    "keys": [
+      "status",
+      "rows",
+      "raw_frames",
+      "hdr_transport",
+      "raw_log_sha256",
+      "original_mature_qualification",
+      "performance_qualification",
+      "physical_acceptance"
+    ],
+    "rows": 2,
+    "raw_frames": 4,
+    "camera_preconditions": 0
+  },
+  "step": {
+    "status": "passed",
+    "keys": [
+      "status",
+      "rows",
+      "raw_frames",
+      "hdr_transport",
+      "camera_preconditions",
+      "original_base",
+      "retired_packet",
+      "raw_log_sha256",
+      "completed_step_route",
+      "pending_reset_and_stop_claims",
+      "original_mature_qualification",
+      "performance_qualification",
+      "physical_acceptance"
+    ],
+    "rows": 9,
+    "raw_frames": 18,
+    "camera_preconditions": 4
+  },
+  "reader_seconds": 4.1124077569984365
+}

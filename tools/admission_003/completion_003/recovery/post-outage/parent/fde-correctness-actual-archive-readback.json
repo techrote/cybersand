@@ -1,0 +1,2334 @@
+{
+  "schema": "cybersand.parent.actual-raw-archive.v1",
+  "source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+  "tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5",
+  "run": 48207194891,
+  "attempt": 1,
+  "job": 147977802553,
+  "artifact_id": 16239622684,
+  "bytes": 650826,
+  "sha256": "0678f066953c8328ea0e312f5ffa407b71361a8af9eb6a1b93eccd16e41c9c75",
+  "git_blob": "94857e62ea3fe0b122c295654a2fa66974216dd3",
+  "members": [
+    {
+      "path": "emission-target-controls/00-import/import.log",
+      "bytes": 87141,
+      "sha256": "1ae50e4e1b421653eaa52dff68e51c3ecbb39fb2825cc6627120f1f39427988e",
+      "crc": 1031794151
+    },
+    {
+      "path": "emission-target-controls/00-import/performance.jsonl",
+      "bytes": 2632,
+      "sha256": "603a48d7595208da95dd17c09294c8901e631dfb6f8c545fae22e27db85231b9",
+      "crc": 4065048665
+    },
+    {
+      "path": "emission-target-controls/01-parse-emission-target/parse-emission-target.log",
+      "bytes": 224,
+      "sha256": "21a186e0c91d055410b55afc9984333d25a1cdb6b9c73b6e7f9df28e9c7d7aa6",
+      "crc": 438540818
+    },
+    {
+      "path": "emission-target-controls/01-parse-emission-target/performance.jsonl",
+      "bytes": 2655,
+      "sha256": "4915edbd91c21f9be274bcce61c82cf9468b2a9932798ad9f963a6844848d927",
+      "crc": 3944277122
+    },
+    {
+      "path": "emission-target-controls/02-parse-emission-main/parse-emission-main.log",
+      "bytes": 224,
+      "sha256": "21a186e0c91d055410b55afc9984333d25a1cdb6b9c73b6e7f9df28e9c7d7aa6",
+      "crc": 438540818
+    },
+    {
+      "path": "emission-target-controls/02-parse-emission-main/performance.jsonl",
+      "bytes": 2651,
+      "sha256": "a4c4645050545444df2c547c77d16ab1612ea90fafc199ea2707dd373bdc3d05",
+      "crc": 3775342013
+    },
+    {
+      "path": "emission-target-controls/03-parse-emission-step/parse-emission-step.log",
+      "bytes": 224,
+      "sha256": "21a186e0c91d055410b55afc9984333d25a1cdb6b9c73b6e7f9df28e9c7d7aa6",
+      "crc": 438540818
+    },
+    {
+      "path": "emission-target-controls/03-parse-emission-step/performance.jsonl",
+      "bytes": 2651,
+      "sha256": "1401d4fd5ae3f3c7fef132bc52c88edaffa7738d11fd91e7b7e7c66a1bc49f57",
+      "crc": 1326708862
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/emission-target.log",
+      "bytes": 223113,
+      "sha256": "bdc73de786518d4a0291dfa516f05aa07f0a45e5fffef7493ae74970914c4469",
+      "crc": 4176967945
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/performance.jsonl",
+      "bytes": 3723,
+      "sha256": "01e10f46a6fb06f58d09af7bfa96534278cacc95360e0b2d85ce2ac93d716ece",
+      "crc": 209383741
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-animated_127-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "c461346a9bfd3b76f41f47b6b9b8496ffc84738909c3a8f1e512f36376b72eec",
+      "crc": 3371860071
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-animated_127-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "c461346a9bfd3b76f41f47b6b9b8496ffc84738909c3a8f1e512f36376b72eec",
+      "crc": 3371860071
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-animated_127-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "c461346a9bfd3b76f41f47b6b9b8496ffc84738909c3a8f1e512f36376b72eec",
+      "crc": 3371860071
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-animated_127-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "c461346a9bfd3b76f41f47b6b9b8496ffc84738909c3a8f1e512f36376b72eec",
+      "crc": 3371860071
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-animated_flair-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "bbdfed2ed98cba679e7d2e47c5b2b2864639df987aa6d0d79623e4d5d7282479",
+      "crc": 1327846615
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-animated_flair-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "bbdfed2ed98cba679e7d2e47c5b2b2864639df987aa6d0d79623e4d5d7282479",
+      "crc": 1327846615
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-animated_flair-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "bbdfed2ed98cba679e7d2e47c5b2b2864639df987aa6d0d79623e4d5d7282479",
+      "crc": 1327846615
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-animated_flair-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "bbdfed2ed98cba679e7d2e47c5b2b2864639df987aa6d0d79623e4d5d7282479",
+      "crc": 1327846615
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-animated_zero_colour-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "crc": 3639908756
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-animated_zero_colour-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "crc": 3639908756
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-animated_zero_colour-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "crc": 3639908756
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-animated_zero_colour-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "crc": 3639908756
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-callback_disconnected-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1",
+      "crc": 2920233906
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-callback_disconnected-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1",
+      "crc": 2920233906
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-callback_disconnected-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1",
+      "crc": 2920233906
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-callback_disconnected-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1",
+      "crc": 2920233906
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-camera_and_radius-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "3eff9dc3389bf735feaa0d041ae28adfb804bb7338f1e07edfbb15b4b02633d2",
+      "crc": 83128958
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-camera_and_radius-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "3eff9dc3389bf735feaa0d041ae28adfb804bb7338f1e07edfbb15b4b02633d2",
+      "crc": 83128958
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-camera_and_radius-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "3eff9dc3389bf735feaa0d041ae28adfb804bb7338f1e07edfbb15b4b02633d2",
+      "crc": 83128958
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-certificate_retired-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-camera_and_radius-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "3eff9dc3389bf735feaa0d041ae28adfb804bb7338f1e07edfbb15b4b02633d2",
+      "crc": 83128958
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-certificate_retired-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-certificate_retired-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-certificate_retired-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-consumer_detached-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-consumer_detached-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-consumer_detached-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-consumer_detached-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-cull_hidden-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "crc": 3639908756
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-cull_hidden-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "crc": 3639908756
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-cull_hidden-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "crc": 3639908756
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-cull_hidden-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "crc": 3639908756
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-cull_restored-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-cull_restored-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-cull_restored-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-cull_restored-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-disabled-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-disabled-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-disabled-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-disabled-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-disabled_publication-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-disabled_publication-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-disabled_publication-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-disabled_publication-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-foreign_frame_callback-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-foreign_frame_callback-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-foreign_frame_callback-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-foreign_frame_callback-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-foreign_shader-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-foreign_shader-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-foreign_shader-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-foreign_shader-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-foreign_texture_callback-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1",
+      "crc": 2920233906
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-foreign_texture_callback-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1",
+      "crc": 2920233906
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-foreign_texture_callback-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1",
+      "crc": 2920233906
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-foreign_texture_callback-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1",
+      "crc": 2920233906
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-frame_callback_disconnected-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-frame_callback_disconnected-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-frame_callback_disconnected-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-frame_callback_disconnected-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-geometry_changed-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9d92c28f33dbd88438185638fb701e71d57c33f533089319e0b0d93a28eb9908",
+      "crc": 3886312128
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-geometry_changed-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9d92c28f33dbd88438185638fb701e71d57c33f533089319e0b0d93a28eb9908",
+      "crc": 3886312128
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-geometry_changed-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9d92c28f33dbd88438185638fb701e71d57c33f533089319e0b0d93a28eb9908",
+      "crc": 3886312128
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-geometry_changed-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9d92c28f33dbd88438185638fb701e71d57c33f533089319e0b0d93a28eb9908",
+      "crc": 3886312128
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-geometry_restored-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-geometry_restored-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-geometry_restored-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-geometry_restored-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-inactive_nonfinite_program-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-inactive_nonfinite_program-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-inactive_nonfinite_program-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-invalid_curve_program-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-inactive_nonfinite_program-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-invalid_curve_program-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-invalid_curve_program-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-invalid_curve_program-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-live_hdr_owned_program-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b",
+      "crc": 1390679714
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-live_hdr_owned_program-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b",
+      "crc": 1390679714
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-live_hdr_owned_program-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b",
+      "crc": 1390679714
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-live_hdr_owned_program-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b",
+      "crc": 1390679714
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-owned_current_publication-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1",
+      "crc": 2920233906
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-owned_current_publication-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1",
+      "crc": 2920233906
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-owned_current_publication-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1",
+      "crc": 2920233906
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-owned_current_publication-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1",
+      "crc": 2920233906
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-previous_only_127-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1",
+      "crc": 2920233906
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-previous_only_127-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1",
+      "crc": 2920233906
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-previous_only_127-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1",
+      "crc": 2920233906
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-previous_only_127-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1",
+      "crc": 2920233906
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-previous_restored-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1",
+      "crc": 2920233906
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-previous_restored-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1",
+      "crc": 2920233906
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-previous_restored-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1",
+      "crc": 2920233906
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-previous_restored-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "7530d3ea78ef892fa44357fd9618792b9a2fb9b8fcced7b8abd5cc812970b8d1",
+      "crc": 2920233906
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-program_in_place-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0",
+      "crc": 451874769
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-program_in_place-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0",
+      "crc": 451874769
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-program_in_place-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0",
+      "crc": 451874769
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-program_in_place-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0",
+      "crc": 451874769
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-program_recreated-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0",
+      "crc": 451874769
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-program_recreated-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0",
+      "crc": 451874769
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-program_recreated-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0",
+      "crc": 451874769
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-program_recreated-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0",
+      "crc": 451874769
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-program_restored-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-program_restored-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-program_restored-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-program_restored-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-projection_one-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b",
+      "crc": 1390679714
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-projection_one-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b",
+      "crc": 1390679714
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-projection_one-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b",
+      "crc": 1390679714
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-projection_one-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b",
+      "crc": 1390679714
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-projection_zero-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b",
+      "crc": 1390679714
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-projection_zero-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b",
+      "crc": 1390679714
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-projection_zero-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b",
+      "crc": 1390679714
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-projection_zero-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b",
+      "crc": 1390679714
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-reenabled-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-reenabled-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-reenabled-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-reenabled-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-resized-literal-first.rgbaf",
+      "bytes": 10368,
+      "sha256": "19dde5380a162ef95b4764d932b274620f4685461d139fdcc94ac5bb876bb82d",
+      "crc": 2945562845
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-resized-literal-steady.rgbaf",
+      "bytes": 10368,
+      "sha256": "19dde5380a162ef95b4764d932b274620f4685461d139fdcc94ac5bb876bb82d",
+      "crc": 2945562845
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-resized-reuse-first.rgbaf",
+      "bytes": 10368,
+      "sha256": "19dde5380a162ef95b4764d932b274620f4685461d139fdcc94ac5bb876bb82d",
+      "crc": 2945562845
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-resized-reuse-steady.rgbaf",
+      "bytes": 10368,
+      "sha256": "19dde5380a162ef95b4764d932b274620f4685461d139fdcc94ac5bb876bb82d",
+      "crc": 2945562845
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-resize_restored-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-resize_restored-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-resize_restored-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-resize_restored-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-second_texture_consumer-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-second_texture_consumer-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-second_texture_consumer-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-second_texture_consumer-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-shader_restored-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-shader_restored-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-shader_restored-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-shader_restored-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-source_layer_hidden-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "crc": 3639908756
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-source_layer_hidden-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "crc": 3639908756
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-source_layer_hidden-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "crc": 3639908756
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-source_layer_hidden-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "crc": 3639908756
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-source_layer_restored-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-source_layer_restored-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-source_layer_restored-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-source_layer_restored-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "95c722bc2324670829d525fd3c0d65212eeb7f57c9921c5c93dd98404e2249ac",
+      "crc": 898405669
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-static_nonzero-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-static_nonzero-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-static_nonzero-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-static_nonzero-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-static_restored-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-static_restored-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-static_restored-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-static_restored-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-target_recreated-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-target_recreated-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-target_recreated-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-target_recreated-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-time_only-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-time_only-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-time_only-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-time_only-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-wrapped_callback_detached-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-wrapped_callback_detached-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-wrapped_callback_detached-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-wrapped_callback_detached-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-wrapped_texture_callback-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-wrapped_texture_callback-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-wrapped_texture_callback-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-wrong_size_program-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0",
+      "crc": 451874769
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-wrapped_texture_callback-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "e75e27c50edf01f3d0479dadf470e64a05c5ece7c2eb938d6b8a0da67027ddcc",
+      "crc": 3266244822
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-wrong_size_program-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0",
+      "crc": 451874769
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-wrong_size_program-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0",
+      "crc": 451874769
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/2-wrong_size_program-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "23b4c3ce6d197a16b7cf470eaf8aa2cadd388bc10dbb946628549c908cac63f0",
+      "crc": 451874769
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-animated_127-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "dbf3235ce6c453e6acd442cf4eb519593dea26f2330dd33eacd502df4c805f8c",
+      "crc": 2632360977
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-animated_127-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "dbf3235ce6c453e6acd442cf4eb519593dea26f2330dd33eacd502df4c805f8c",
+      "crc": 2632360977
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-animated_127-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "dbf3235ce6c453e6acd442cf4eb519593dea26f2330dd33eacd502df4c805f8c",
+      "crc": 2632360977
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-animated_flair-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "99db443d0aae7599a4183d1bf378310dc1c8baa9b067cfc35eb4a0eb774348af",
+      "crc": 92225932
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-animated_127-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "dbf3235ce6c453e6acd442cf4eb519593dea26f2330dd33eacd502df4c805f8c",
+      "crc": 2632360977
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-animated_flair-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "99db443d0aae7599a4183d1bf378310dc1c8baa9b067cfc35eb4a0eb774348af",
+      "crc": 92225932
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-animated_flair-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "99db443d0aae7599a4183d1bf378310dc1c8baa9b067cfc35eb4a0eb774348af",
+      "crc": 92225932
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-animated_flair-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "99db443d0aae7599a4183d1bf378310dc1c8baa9b067cfc35eb4a0eb774348af",
+      "crc": 92225932
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-animated_zero_colour-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "cdbe4e06969162068b9a606c8f57a362dae6a192f56c3b10813080c626156015",
+      "crc": 840037846
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-animated_zero_colour-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "cdbe4e06969162068b9a606c8f57a362dae6a192f56c3b10813080c626156015",
+      "crc": 840037846
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-animated_zero_colour-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "cdbe4e06969162068b9a606c8f57a362dae6a192f56c3b10813080c626156015",
+      "crc": 840037846
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-animated_zero_colour-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "cdbe4e06969162068b9a606c8f57a362dae6a192f56c3b10813080c626156015",
+      "crc": 840037846
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-callback_disconnected-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70",
+      "crc": 49748776
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-callback_disconnected-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70",
+      "crc": 49748776
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-callback_disconnected-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70",
+      "crc": 49748776
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-callback_disconnected-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70",
+      "crc": 49748776
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-camera_and_radius-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "02a995f68e1f40e10286a6d238eb3af971992c212b8d70b22efb678653d3f345",
+      "crc": 120215377
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-camera_and_radius-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "02a995f68e1f40e10286a6d238eb3af971992c212b8d70b22efb678653d3f345",
+      "crc": 120215377
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-camera_and_radius-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "02a995f68e1f40e10286a6d238eb3af971992c212b8d70b22efb678653d3f345",
+      "crc": 120215377
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-camera_and_radius-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "02a995f68e1f40e10286a6d238eb3af971992c212b8d70b22efb678653d3f345",
+      "crc": 120215377
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-certificate_retired-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-certificate_retired-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-certificate_retired-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-certificate_retired-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-consumer_detached-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-consumer_detached-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-consumer_detached-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-consumer_detached-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-cull_hidden-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "crc": 3639908756
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-cull_hidden-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "crc": 3639908756
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-cull_hidden-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "crc": 3639908756
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-cull_restored-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-cull_hidden-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "crc": 3639908756
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-cull_restored-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-cull_restored-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-cull_restored-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-disabled-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-disabled-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-disabled-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-disabled-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-disabled_publication-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-disabled_publication-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-disabled_publication-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-disabled_publication-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-foreign_frame_callback-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-foreign_frame_callback-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-foreign_frame_callback-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-foreign_frame_callback-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-foreign_shader-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-foreign_shader-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-foreign_shader-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-foreign_texture_callback-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70",
+      "crc": 49748776
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-foreign_shader-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-foreign_texture_callback-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70",
+      "crc": 49748776
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-foreign_texture_callback-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70",
+      "crc": 49748776
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-foreign_texture_callback-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70",
+      "crc": 49748776
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-frame_callback_disconnected-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-frame_callback_disconnected-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-frame_callback_disconnected-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-frame_callback_disconnected-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-geometry_changed-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "46b4ba17e0f77ebb68578840cff42e20072b00ddafbc0f90e4cc43b764ca4d6a",
+      "crc": 1306422770
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-geometry_changed-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "46b4ba17e0f77ebb68578840cff42e20072b00ddafbc0f90e4cc43b764ca4d6a",
+      "crc": 1306422770
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-geometry_changed-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "46b4ba17e0f77ebb68578840cff42e20072b00ddafbc0f90e4cc43b764ca4d6a",
+      "crc": 1306422770
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-geometry_changed-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "46b4ba17e0f77ebb68578840cff42e20072b00ddafbc0f90e4cc43b764ca4d6a",
+      "crc": 1306422770
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-geometry_restored-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-geometry_restored-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-geometry_restored-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-geometry_restored-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-inactive_nonfinite_program-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-inactive_nonfinite_program-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-inactive_nonfinite_program-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-inactive_nonfinite_program-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-invalid_curve_program-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-invalid_curve_program-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-invalid_curve_program-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-invalid_curve_program-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-live_hdr_owned_program-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "1cfe73711220de4b685904cb8817db6ff8a156df6c014dd8f651d43d73c62ab3",
+      "crc": 528464797
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-live_hdr_owned_program-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "1cfe73711220de4b685904cb8817db6ff8a156df6c014dd8f651d43d73c62ab3",
+      "crc": 528464797
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-live_hdr_owned_program-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "1cfe73711220de4b685904cb8817db6ff8a156df6c014dd8f651d43d73c62ab3",
+      "crc": 528464797
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-live_hdr_owned_program-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "1cfe73711220de4b685904cb8817db6ff8a156df6c014dd8f651d43d73c62ab3",
+      "crc": 528464797
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-owned_current_publication-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70",
+      "crc": 49748776
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-owned_current_publication-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70",
+      "crc": 49748776
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-owned_current_publication-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70",
+      "crc": 49748776
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-owned_current_publication-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70",
+      "crc": 49748776
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-previous_only_127-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70",
+      "crc": 49748776
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-previous_only_127-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70",
+      "crc": 49748776
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-previous_only_127-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70",
+      "crc": 49748776
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-previous_only_127-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70",
+      "crc": 49748776
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-previous_restored-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70",
+      "crc": 49748776
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-previous_restored-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70",
+      "crc": 49748776
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-previous_restored-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70",
+      "crc": 49748776
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-previous_restored-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "6b8f9b02bfaf4eda4bc0fce7e7aa9acc445fa08442a339cb4ab0a0fa92223b70",
+      "crc": 49748776
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-program_in_place-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf",
+      "crc": 1666074995
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-program_in_place-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf",
+      "crc": 1666074995
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-program_in_place-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf",
+      "crc": 1666074995
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-program_in_place-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf",
+      "crc": 1666074995
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-program_recreated-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf",
+      "crc": 1666074995
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-program_recreated-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf",
+      "crc": 1666074995
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-program_recreated-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf",
+      "crc": 1666074995
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-program_recreated-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf",
+      "crc": 1666074995
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-program_restored-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-program_restored-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-program_restored-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-program_restored-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-projection_one-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "1cfe73711220de4b685904cb8817db6ff8a156df6c014dd8f651d43d73c62ab3",
+      "crc": 528464797
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-projection_one-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "1cfe73711220de4b685904cb8817db6ff8a156df6c014dd8f651d43d73c62ab3",
+      "crc": 528464797
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-projection_one-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "1cfe73711220de4b685904cb8817db6ff8a156df6c014dd8f651d43d73c62ab3",
+      "crc": 528464797
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-projection_one-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "1cfe73711220de4b685904cb8817db6ff8a156df6c014dd8f651d43d73c62ab3",
+      "crc": 528464797
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-projection_zero-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b",
+      "crc": 1390679714
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-projection_zero-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b",
+      "crc": 1390679714
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-projection_zero-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b",
+      "crc": 1390679714
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-projection_zero-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "b43825f13cfeab1242ea5e0434c045eb07678c59c2eb2e24ad76109092ab501b",
+      "crc": 1390679714
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-reenabled-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-reenabled-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-reenabled-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-reenabled-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-resized-literal-first.rgbaf",
+      "bytes": 10368,
+      "sha256": "fff838bfb80869ae1aac2b496a46f149660f12e380d3c8ce60f658ad5e14fa49",
+      "crc": 3277616068
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-resized-literal-steady.rgbaf",
+      "bytes": 10368,
+      "sha256": "fff838bfb80869ae1aac2b496a46f149660f12e380d3c8ce60f658ad5e14fa49",
+      "crc": 3277616068
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-resized-reuse-first.rgbaf",
+      "bytes": 10368,
+      "sha256": "fff838bfb80869ae1aac2b496a46f149660f12e380d3c8ce60f658ad5e14fa49",
+      "crc": 3277616068
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-resized-reuse-steady.rgbaf",
+      "bytes": 10368,
+      "sha256": "fff838bfb80869ae1aac2b496a46f149660f12e380d3c8ce60f658ad5e14fa49",
+      "crc": 3277616068
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-resize_restored-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-resize_restored-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-resize_restored-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-resize_restored-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-second_texture_consumer-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-second_texture_consumer-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-second_texture_consumer-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-second_texture_consumer-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-shader_restored-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-shader_restored-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-shader_restored-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-shader_restored-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-source_layer_hidden-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "crc": 3639908756
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-source_layer_hidden-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "crc": 3639908756
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-source_layer_hidden-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "crc": 3639908756
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-source_layer_hidden-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "crc": 3639908756
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-source_layer_restored-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-source_layer_restored-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-source_layer_restored-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-source_layer_restored-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "9aec93c4095133bf9c576f8433d1da111844813c73b4f1c9991e4c1df3cd6370",
+      "crc": 3797031181
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-static_nonzero-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-static_nonzero-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-static_nonzero-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-static_nonzero-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-static_restored-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-static_restored-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-static_restored-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-static_restored-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-target_recreated-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-target_recreated-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-target_recreated-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-target_recreated-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-time_only-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-time_only-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-time_only-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-time_only-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-wrapped_callback_detached-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-wrapped_callback_detached-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-wrapped_callback_detached-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-wrapped_callback_detached-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-wrapped_texture_callback-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-wrapped_texture_callback-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-wrapped_texture_callback-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-wrapped_texture_callback-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "828389966f63e64cf48bf82537cd1fb4fcc86dc0e1f83694046eab2380a02b4b",
+      "crc": 3843748067
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-wrong_size_program-literal-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf",
+      "crc": 1666074995
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-wrong_size_program-literal-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf",
+      "crc": 1666074995
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-wrong_size_program-reuse-first.rgbaf",
+      "bytes": 8192,
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf",
+      "crc": 1666074995
+    },
+    {
+      "path": "emission-target-controls/04-emission-target/raw/3-wrong_size_program-reuse-steady.rgbaf",
+      "bytes": 8192,
+      "sha256": "d135bb7066c832b0eac4f2bf5b9b9fd7d36fcb93d194fa842457c643227abacf",
+      "crc": 1666074995
+    },
+    {
+      "path": "emission-target-controls/05-emission-main/emission-main.log",
+      "bytes": 23279,
+      "sha256": "9563978258b86395c0b86d45edaeacb613b1c2ed23bbf05112beb018ab56602a",
+      "crc": 3668502249
+    },
+    {
+      "path": "emission-target-controls/05-emission-main/performance.jsonl",
+      "bytes": 3309,
+      "sha256": "b3d23c45b459866302dcde2a7bbc24b1211523f5c886aa8c640ac68aa0e671d0",
+      "crc": 3991845466
+    },
+    {
+      "path": "emission-target-controls/05-emission-main/raw/emission-target-main.json",
+      "bytes": 25929,
+      "sha256": "3777d1c7a3d72b4506c0ec126b00033affb23802a5732880f3aa8e343b6edaec",
+      "crc": 2893169280
+    },
+    {
+      "path": "emission-target-controls/05-emission-main/raw/ordinary_world_replacement-literal.rgbaf",
+      "bytes": 8660880,
+      "sha256": "a0e6c1c6a584f5b251028ff8782a71530b8cea0f19a6772e7aa60ec010ed9066",
+      "crc": 2611645410
+    },
+    {
+      "path": "emission-target-controls/05-emission-main/raw/ordinary_world_replacement-retained.rgbaf",
+      "bytes": 8660880,
+      "sha256": "a0e6c1c6a584f5b251028ff8782a71530b8cea0f19a6772e7aa60ec010ed9066",
+      "crc": 2611645410
+    },
+    {
+      "path": "emission-target-controls/05-emission-main/raw/original_seed_installation-literal.rgbaf",
+      "bytes": 8660880,
+      "sha256": "a0e6c1c6a584f5b251028ff8782a71530b8cea0f19a6772e7aa60ec010ed9066",
+      "crc": 2611645410
+    },
+    {
+      "path": "emission-target-controls/05-emission-main/raw/original_seed_installation-retained.rgbaf",
+      "bytes": 8660880,
+      "sha256": "a0e6c1c6a584f5b251028ff8782a71530b8cea0f19a6772e7aa60ec010ed9066",
+      "crc": 2611645410
+    },
+    {
+      "path": "emission-target-controls/06-emission-step/emission-step.log",
+      "bytes": 169057,
+      "sha256": "6d2aada2850a5d04a8669df678887dc053c10cdb7e731decea4fc3f5ee03ce32",
+      "crc": 3556631484
+    },
+    {
+      "path": "emission-target-controls/06-emission-step/performance.jsonl",
+      "bytes": 186823,
+      "sha256": "5d1049b45784e8948a767e0425ab52311e65137a8f284894cbdfe2b1afcb3af7",
+      "crc": 1887612173
+    },
+    {
+      "path": "emission-target-controls/06-emission-step/raw/changed_step_complete-literal.rgbaf",
+      "bytes": 2207536,
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b",
+      "crc": 2707013401
+    },
+    {
+      "path": "emission-target-controls/06-emission-step/raw/changed_step_complete-retained.rgbaf",
+      "bytes": 2207536,
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b",
+      "crc": 2707013401
+    },
+    {
+      "path": "emission-target-controls/06-emission-step/raw/duplicate_completion_same_world-literal.rgbaf",
+      "bytes": 2207536,
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b",
+      "crc": 2707013401
+    },
+    {
+      "path": "emission-target-controls/06-emission-step/raw/duplicate_completion_same_world-retained.rgbaf",
+      "bytes": 2207536,
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b",
+      "crc": 2707013401
+    },
+    {
+      "path": "emission-target-controls/06-emission-step/raw/held_reset_before_native_claim-literal.rgbaf",
+      "bytes": 2207536,
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b",
+      "crc": 2707013401
+    },
+    {
+      "path": "emission-target-controls/06-emission-step/raw/held_reset_before_native_claim-retained.rgbaf",
+      "bytes": 2207536,
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b",
+      "crc": 2707013401
+    },
+    {
+      "path": "emission-target-controls/06-emission-step/raw/held_stop_before_native_claim-literal.rgbaf",
+      "bytes": 2207536,
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b",
+      "crc": 2707013401
+    },
+    {
+      "path": "emission-target-controls/06-emission-step/raw/held_stop_before_native_claim-retained.rgbaf",
+      "bytes": 2207536,
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b",
+      "crc": 2707013401
+    },
+    {
+      "path": "emission-target-controls/06-emission-step/raw/install_1-literal.rgbaf",
+      "bytes": 2207536,
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b",
+      "crc": 2707013401
+    },
+    {
+      "path": "emission-target-controls/06-emission-step/raw/install_1-retained.rgbaf",
+      "bytes": 2207536,
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b",
+      "crc": 2707013401
+    },
+    {
+      "path": "emission-target-controls/06-emission-step/raw/install_2-literal.rgbaf",
+      "bytes": 2207536,
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b",
+      "crc": 2707013401
+    },
+    {
+      "path": "emission-target-controls/06-emission-step/raw/install_2-retained.rgbaf",
+      "bytes": 2207536,
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b",
+      "crc": 2707013401
+    },
+    {
+      "path": "emission-target-controls/06-emission-step/raw/install_3-literal.rgbaf",
+      "bytes": 2207536,
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b",
+      "crc": 2707013401
+    },
+    {
+      "path": "emission-target-controls/06-emission-step/raw/install_3-retained.rgbaf",
+      "bytes": 2207536,
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b",
+      "crc": 2707013401
+    },
+    {
+      "path": "emission-target-controls/06-emission-step/raw/late_completion_after_replacement-literal.rgbaf",
+      "bytes": 2207536,
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b",
+      "crc": 2707013401
+    },
+    {
+      "path": "emission-target-controls/06-emission-step/raw/late_completion_after_replacement-retained.rgbaf",
+      "bytes": 2207536,
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b",
+      "crc": 2707013401
+    },
+    {
+      "path": "emission-target-controls/06-emission-step/raw/real-step-lifetime-packet-00.bin",
+      "bytes": 577240,
+      "sha256": "2b89d1d1b0649e4d8b452733bfcbc0e75ff1d3cf2ab48ccf4386c159a4f0c199",
+      "crc": 2993656590
+    },
+    {
+      "path": "emission-target-controls/06-emission-step/raw/real-step-lifetime-packet-00.json",
+      "bytes": 1668089,
+      "sha256": "41e6db09672bd0d5ae8e6d6cc835b7c332781487f43a8249acc78cb67a4ff7e4",
+      "crc": 1227669147
+    },
+    {
+      "path": "emission-target-controls/06-emission-step/raw/reset_completed-literal.rgbaf",
+      "bytes": 2207536,
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b",
+      "crc": 2707013401
+    },
+    {
+      "path": "emission-target-controls/06-emission-step/raw/reset_completed-retained.rgbaf",
+      "bytes": 2207536,
+      "sha256": "ea3d8cd29f30af1c88cf009ddf72eb24f5b0880d34c2d98b1bbfdf59305ff76b",
+      "crc": 2707013401
+    },
+    {
+      "path": "emission-target-controls/07-test_cumulative_mechanical_workbench/captures/cumulative-mechanical-authoring.png",
+      "bytes": 88013,
+      "sha256": "414e24d2b78bd6a0a9da386f7e58c4ff56e9f8741f691fa63fdde9cb6dbdc2b5",
+      "crc": 3435912060
+    },
+    {
+      "path": "emission-target-controls/07-test_cumulative_mechanical_workbench/captures/cumulative-mechanical-fragments.png",
+      "bytes": 88032,
+      "sha256": "79ffe0664546acae44774a8b58f40106cad9f8de5243c1a32b77a1ffe1452a1b",
+      "crc": 2635554582
+    },
+    {
+      "path": "emission-target-controls/07-test_cumulative_mechanical_workbench/installed-world.json",
+      "bytes": 4588,
+      "sha256": "c66339951ad1db60d20c40eb750e8aa103b456063acb347b245a79f594d2b8b9",
+      "crc": 3983789457
+    },
+    {
+      "path": "emission-target-controls/07-test_cumulative_mechanical_workbench/performance.jsonl",
+      "bytes": 7207,
+      "sha256": "998b06f8965f37941a2fe034af5aa0dd79c1bfd85150858bc7c7356fc0dfbe80",
+      "crc": 3708084078
+    },
+    {
+      "path": "emission-target-controls/07-test_cumulative_mechanical_workbench/test_cumulative_mechanical_workbench.log",
+      "bytes": 22042,
+      "sha256": "e8214dde72a156fbe9c952b757318545b6fa6958cf9fb9ced739162593dbf777",
+      "crc": 821562621
+    },
+    {
+      "path": "emission-target-controls/supervisor.json",
+      "bytes": 465055,
+      "sha256": "eec9167b9f45191a148e7097998c2665974ff890ef82fed8054c109f26dcefcc",
+      "crc": 2549258209
+    },
+    {
+      "path": "emission-target-acquisition/install.json",
+      "bytes": 808,
+      "sha256": "c44aac172fac423e18a20c1b8a5cc5370cef5d60d6a898635640f93c16ed274d",
+      "crc": 680273614
+    },
+    {
+      "path": "windows-candidate/candidate-provenance.json",
+      "bytes": 18913,
+      "sha256": "3bbdead310f63767b502d136d2481f44486063dc6b181fdbf9ba0a83630180f8",
+      "crc": 3868061133
+    },
+    {
+      "path": "windows-candidate/source-sha.txt",
+      "bytes": 41,
+      "sha256": "7456a3afa58cb12a2a1809de36cb5d34d6e5bc913bfc1f2f0aad8d5b30e93535",
+      "crc": 1089985982
+    },
+    {
+      "path": "windows-candidate/toolchain.txt",
+      "bytes": 141,
+      "sha256": "f98fdba363587b356edff2f39e9ed1ec133eea37829be352d5737c0a3b869b16",
+      "crc": 3084462428
+    },
+    {
+      "path": "windows-candidate/runtime.sha256",
+      "bytes": 102,
+      "sha256": "5df5afc6d3b167e1ff715fe85c093f29208622988e1e43a1468308818f86dd91",
+      "crc": 3905886821
+    }
+  ],
+  "parent_actual_download": true,
+  "all_members_crc_and_sha256": true,
+  "physical_acceptance": false,
+  "original_reader_replay_performed_here": false
+}

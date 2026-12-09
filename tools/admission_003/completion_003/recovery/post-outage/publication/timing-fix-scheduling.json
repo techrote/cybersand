@@ -1,0 +1,275 @@
+{
+  "errors": [],
+  "interpretation": "Counts precede job conditions; dynamic expressions and reusable descendants require their actual plans. Per-matrix slot bounds are not an account-wide cap.",
+  "schema": "cybersand-workflow-inventory-v1",
+  "status": "passed",
+  "workflow_count": 1,
+  "workflows": [
+    {
+      "concurrency": {
+        "cancel-in-progress": "${{ github.event_name == 'pull_request' }}",
+        "group": "gdextension-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}"
+      },
+      "file": ".github/workflows/gdextension.yml",
+      "jobs": [
+        {
+          "concurrency": null,
+          "id": "physical-actor-stress",
+          "if": "github.event_name == 'workflow_dispatch' && inputs.physical_actor_stress == true",
+          "literal_matrix_jobs": 1,
+          "matrix_job_count_known": true,
+          "name": "physical-actor-stress",
+          "needs": [],
+          "reusable_workflow": "./.github/workflows/physical-actor-stress.yml",
+          "runner_slots_upper_bound": null,
+          "runs_on": null,
+          "strategy": {},
+          "timeout_minutes": null
+        },
+        {
+          "concurrency": null,
+          "id": "ready_scope",
+          "if": "github.event_name == 'pull_request' && github.event.action == 'ready_for_review'",
+          "literal_matrix_jobs": 1,
+          "matrix_job_count_known": true,
+          "name": "ready validation scope",
+          "needs": [],
+          "reusable_workflow": null,
+          "runner_slots_upper_bound": 1,
+          "runs_on": "ubuntu-24.04",
+          "strategy": {},
+          "timeout_minutes": "10"
+        },
+        {
+          "concurrency": null,
+          "id": "execution-plan",
+          "if": "always() && inputs.physical_actor_stress != true && (github.event_name != 'pull_request' ||\n (github.event.pull_request.draft == false &&\n  (github.event.action != 'ready_for_review' ||\n   needs.ready_scope.outputs.required == 'true')))",
+          "literal_matrix_jobs": 1,
+          "matrix_job_count_known": true,
+          "name": "complete execution budgets",
+          "needs": [
+            "ready_scope"
+          ],
+          "reusable_workflow": null,
+          "runner_slots_upper_bound": 1,
+          "runs_on": "ubuntu-24.04",
+          "strategy": {},
+          "timeout_minutes": "60"
+        },
+        {
+          "concurrency": null,
+          "id": "linux-build",
+          "if": "always() && inputs.physical_actor_stress != true && (github.event_name != 'pull_request' ||\n (github.event.pull_request.draft == false &&\n  (github.event.action != 'ready_for_review' ||\n   needs.ready_scope.outputs.required == 'true')))",
+          "literal_matrix_jobs": 1,
+          "matrix_job_count_known": true,
+          "name": "linux build x86_64",
+          "needs": [
+            "ready_scope"
+          ],
+          "reusable_workflow": null,
+          "runner_slots_upper_bound": 1,
+          "runs_on": "ubuntu-24.04",
+          "strategy": {},
+          "timeout_minutes": "240"
+        },
+        {
+          "concurrency": null,
+          "id": "windows-build",
+          "if": "always() && inputs.physical_actor_stress != true && (github.event_name != 'pull_request' ||\n (github.event.pull_request.draft == false &&\n  (github.event.action != 'ready_for_review' ||\n   needs.ready_scope.outputs.required == 'true')))",
+          "literal_matrix_jobs": 1,
+          "matrix_job_count_known": true,
+          "name": "windows x86_64",
+          "needs": [
+            "ready_scope"
+          ],
+          "reusable_workflow": null,
+          "runner_slots_upper_bound": 1,
+          "runs_on": "ubuntu-24.04",
+          "strategy": {},
+          "timeout_minutes": "255"
+        },
+        {
+          "concurrency": null,
+          "id": "windows-regression",
+          "if": "always() && inputs.physical_actor_stress != true && needs.execution-plan.result == 'success' && needs.windows-build.result == 'success' && (github.event_name != 'pull_request' ||\n (github.event.pull_request.draft == false &&\n  (github.event.action != 'ready_for_review' ||\n   needs.ready_scope.outputs.required == 'true')))",
+          "literal_matrix_jobs": null,
+          "matrix_job_count_known": false,
+          "name": "windows regression shard ${{ matrix.shard }}",
+          "needs": [
+            "ready_scope",
+            "execution-plan",
+            "windows-build"
+          ],
+          "reusable_workflow": null,
+          "runner_slots_upper_bound": 8,
+          "runs_on": "windows-2022",
+          "strategy": {
+            "fail-fast": "false",
+            "matrix": "${{ fromJSON(needs.execution-plan.outputs.windows_matrix) }}",
+            "max-parallel": "8"
+          },
+          "timeout_minutes": "${{ fromJSON(needs.execution-plan.outputs.windows_job_minutes) }}"
+        },
+        {
+          "concurrency": null,
+          "id": "windows-coverage",
+          "if": "always() && inputs.physical_actor_stress != true && (github.event_name != 'pull_request' ||\n (github.event.pull_request.draft == false &&\n  (github.event.action != 'ready_for_review' ||\n   needs.ready_scope.outputs.required == 'true' ||\n   needs.ready_scope.result != 'success')))",
+          "literal_matrix_jobs": 1,
+          "matrix_job_count_known": true,
+          "name": "windows sharded execution coverage",
+          "needs": [
+            "ready_scope",
+            "execution-plan",
+            "windows-regression"
+          ],
+          "reusable_workflow": null,
+          "runner_slots_upper_bound": 1,
+          "runs_on": "ubuntu-24.04",
+          "strategy": {},
+          "timeout_minutes": "180"
+        },
+        {
+          "concurrency": null,
+          "id": "art-graphical-smoke",
+          "if": "always() && inputs.physical_actor_stress != true && needs.linux-build.result == 'success'",
+          "literal_matrix_jobs": 1,
+          "matrix_job_count_known": true,
+          "name": "art workbench graphical smoke",
+          "needs": [
+            "linux-build"
+          ],
+          "reusable_workflow": null,
+          "runner_slots_upper_bound": 1,
+          "runs_on": "ubuntu-24.04",
+          "strategy": {},
+          "timeout_minutes": "75"
+        },
+        {
+          "concurrency": null,
+          "id": "linux-regression",
+          "if": "always() && inputs.physical_actor_stress != true && needs.linux-build.result == 'success' && needs.execution-plan.result == 'success' && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)",
+          "literal_matrix_jobs": null,
+          "matrix_job_count_known": false,
+          "name": "linux regression shard ${{ matrix.shard }}",
+          "needs": [
+            "linux-build",
+            "execution-plan"
+          ],
+          "reusable_workflow": null,
+          "runner_slots_upper_bound": 8,
+          "runs_on": "ubuntu-24.04",
+          "strategy": {
+            "fail-fast": "false",
+            "matrix": "${{ fromJSON(needs.execution-plan.outputs.linux_matrix) }}",
+            "max-parallel": "8"
+          },
+          "timeout_minutes": "${{ fromJSON(needs.execution-plan.outputs.linux_job_minutes) }}"
+        },
+        {
+          "concurrency": null,
+          "id": "linux-regression-gate",
+          "if": "always() && inputs.physical_actor_stress != true && (github.event_name != 'pull_request' ||\n (github.event.pull_request.draft == false &&\n  (github.event.action != 'ready_for_review' ||\n   needs.ready_scope.outputs.required == 'true' ||\n   needs.ready_scope.result != 'success')))",
+          "literal_matrix_jobs": 1,
+          "matrix_job_count_known": true,
+          "name": "linux x86_64",
+          "needs": [
+            "ready_scope",
+            "execution-plan",
+            "linux-regression",
+            "art-graphical-smoke"
+          ],
+          "reusable_workflow": null,
+          "runner_slots_upper_bound": 1,
+          "runs_on": "ubuntu-24.04",
+          "strategy": {},
+          "timeout_minutes": "180"
+        },
+        {
+          "concurrency": null,
+          "id": "physical-timing",
+          "if": "always() && (needs.linux-regression.result != 'skipped' ||\n needs.windows-regression.result != 'skipped')",
+          "literal_matrix_jobs": 1,
+          "matrix_job_count_known": true,
+          "name": "retained execution and physical timing history",
+          "needs": [
+            "linux-regression",
+            "windows-regression",
+            "linux-build",
+            "windows-build"
+          ],
+          "reusable_workflow": null,
+          "runner_slots_upper_bound": 1,
+          "runs_on": "ubuntu-24.04",
+          "strategy": {},
+          "timeout_minutes": "60"
+        }
+      ],
+      "known_job_instances_before_conditions": 9,
+      "name": "GDExtension build and current Godot regression",
+      "triggers": {
+        "pull_request": {
+          "paths-ignore": [
+            ".github/workflows/**",
+            "docs/**",
+            "AGENTS.md",
+            ".github/pull_request_template.md",
+            "tools/ci/check_ci_provider_policy.py",
+            "tools/ci/test_ci_provider_policy.py"
+          ],
+          "types": [
+            "opened",
+            "synchronize",
+            "reopened",
+            "ready_for_review",
+            "converted_to_draft"
+          ]
+        },
+        "push": {
+          "branches": [
+            "main",
+            "codex/wb-art-paint-integrated-20261111",
+            "qualification/ci-renaissance-gdextension-001",
+            "integration/production-convergence-closeout-001",
+            "preflight/cumulative-production-convergence-completion-002"
+          ],
+          "paths-ignore": [
+            ".github/workflows/**",
+            "docs/**",
+            "AGENTS.md",
+            ".github/pull_request_template.md",
+            "tools/ci/check_ci_provider_policy.py",
+            "tools/ci/test_ci_provider_policy.py"
+          ]
+        },
+        "workflow_call": {
+          "inputs": {
+            "custody_job_prefix": {
+              "default": "",
+              "description": "Exact caller prefix in reusable-workflow job names",
+              "required": "false",
+              "type": "string"
+            }
+          }
+        },
+        "workflow_dispatch": {
+          "inputs": {
+            "physical_actor_stress": {
+              "default": "false",
+              "description": "Run the isolated physical actor timeout campaign",
+              "type": "boolean"
+            },
+            "rapier_bvh_pair": {
+              "default": "false",
+              "description": "Build and stress paired Rapier control/patched runtimes (requires physical_actor_stress)",
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "unresolved_matrix_jobs": [
+        "windows-regression",
+        "linux-regression"
+      ]
+    }
+  ]
+}

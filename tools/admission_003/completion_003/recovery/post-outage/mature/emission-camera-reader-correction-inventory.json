@@ -1,0 +1,121 @@
+{
+  "schema": "cybersand.emission-camera-reader-correction-inventory.v1",
+  "base_source": "8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3",
+  "base_tree": "3be25c48774a630eaf2d1db238888ec9dad8639d",
+  "files": [
+    {
+      "path": "tools/admission_003/completion_003/presentation/run_emission_target_controls.py",
+      "bytes": 43738,
+      "sha256": "197c930789a2b3cb40e0cfffa6bd9f8bee02ff4ca2a05ae0e573cbd0f7f73355",
+      "blob_sha": "b3a31c30f95df5aa20f8c366dfc98643107d851a"
+    },
+    {
+      "path": "tools/admission_003/completion_003/presentation/test_emission_target_controls.py",
+      "bytes": 34573,
+      "sha256": "fb3552039feb640e7a6e0b3466c6a8691663f7e691afe87e61874b744154a71b",
+      "blob_sha": "79b736b4ba249ccf79bc4e31f77c79b9c8f17da6"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "reader-correction-test.json",
+      "bytes": 954,
+      "sha256": "7584a6087d83f6b2452f207030abcc765b73328eec52d3567b8becd77006e789",
+      "blob_sha": "532a59688aa055950236b1f86b1bc92a338e3815"
+    },
+    {
+      "path": "reader-correction-test.log",
+      "bytes": 9121,
+      "sha256": "ecc01269494a7069d20d70b50b6c534e61ce343268c4b7308aab51d4db3c5163",
+      "blob_sha": "e653548ab544dae3037c6377a5be9b501c6c7fe2"
+    },
+    {
+      "path": "reader-correction-actual-replay.json",
+      "bytes": 2013,
+      "sha256": "14d468a20833943aef85139c9226f4e3c05d5c9bfd53b47a4725801ae4ed7ad8",
+      "blob_sha": "d613bd4df123c874b8fdcb4beea091aae1a26ba7"
+    },
+    {
+      "path": "reader-correction.patch",
+      "bytes": 3114,
+      "sha256": "8f5e3a4dbe6c353da5b695c6cd44e111cff9050c1f0e93d73a6fa4dd933fc399",
+      "blob_sha": "7db1779fb805bd5b4c7db7fa7264a3bca5ee2fb5"
+    }
+  ],
+  "changed_scope": "Only read_step_camera and nine additive Python reader adversaries. Every prior53 test AST and every other reader function AST unchanged.",
+  "source_proof": [
+    "Original Main installation sets current_view_size480x270 without changing view_size_index; each actual cycle still must increment index modulo4 and select its exact preset.",
+    "Pinned Godot ObjectID is uint64 with RefCounted bit63 and an int64 conversion; original nonzero validity is preserved through exact Python signed64 types/range/equality."
+  ],
+  "retained_failure": {
+    "run_id": 48202379413,
+    "attempt": 1,
+    "source": "8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3",
+    "job_id": 147964674407,
+    "conclusion": "failure",
+    "artifact": {
+      "id": 16236839554,
+      "bytes": 470373,
+      "sha256": "61fb58533e9596ea3521d8e8d074543daa7c254c0dfb2fa2dcdebed2c004b69c",
+      "independently_downloaded_rehashed_crc_checked": true,
+      "members": 381
+    },
+    "decoded_log": {
+      "blob_sha": "99305eed1b77a81447863b4f3e481cbe39bc609c",
+      "bytes": 775253,
+      "sha256": "20820fa424ca10203789eaed4bca43446a3e1c109c1038c3358679d55c4a4aeb"
+    },
+    "reason": "Original camera reader falsely required initial view/index equality; positive RefCounted ObjectID check also contradicts actual signed64 identity."
+  },
+  "actual_retained_subsets": {
+    "component": {
+      "checks": 1521,
+      "rows": 84,
+      "raw_frames": 336
+    },
+    "main": {
+      "checks": 100,
+      "rows": 2,
+      "raw_frames": 4,
+      "natural_retirement": true
+    },
+    "step": {
+      "checks": 264,
+      "failures": 0,
+      "rows": 9,
+      "raw_frames": 18,
+      "seconds": 60.883,
+      "natural": true,
+      "actual_camera_transitions": [
+        3,
+        4,
+        4,
+        4
+      ],
+      "held_reset_and_stop": true,
+      "retired": true,
+      "guarded_reuses": 71
+    },
+    "original125_executed": false
+  },
+  "validation": {
+    "tests": 62,
+    "passed": true,
+    "original53_unchanged": true,
+    "new_adversaries": 9,
+    "actual_raw_reader_replay_passed": true,
+    "old_reader_failure_reproduced": true,
+    "initial_dependency_setup_failures": [
+      "Missing exact original ci_execution_policy.json; no tests executed.",
+      "Missing exact original tools.wb_ergonomics import; no tests executed."
+    ],
+    "dependency_fix": "Materialized immutable8f50 original Python dependencies/policy; no source stub or guard change."
+  },
+  "production_changed": false,
+  "fixture_changed": false,
+  "runtime_changed": false,
+  "workflow_changed": false,
+  "source_qualified": false,
+  "performance_armed": false,
+  "required_next": "Independent exact-diff review, then actual six-job correctness sequence at the new committed reader source; original125 remains required."
+}

@@ -1,0 +1,43 @@
+--- 8f50/run_emission_target_controls.py
++++ correction/run_emission_target_controls.py
+@@ -281,6 +281,11 @@
+             and all(isinstance(row, dict) for row in rows)
+             and [row.get("label") for row in rows] == CAMERA_LABELS,
+             "Actual bounded ordinary camera preconditions are missing")
++    def instance_id(value, allow_zero=False):
++        # Godot marks RefCounted ObjectIDs with bit63, then exposes int64.
++        return (type(value) is int and -(1 << 63) <= value < (1 << 63)
++                and (allow_zero or value != 0))
++
+     def state(value):
+         require(isinstance(value, dict) and value.get("palette_requested") is True
+                 and value.get("held_claim") is False and type(value.get("grid_active")) is bool
+@@ -288,10 +293,12 @@
+                 and type(value.get("view_index")) is int and 0 <= value["view_index"] < 4
+                 and isinstance(value.get("view"), list) and len(value["view"]) == 2
+                 and all(type(x) is int and x > 0 for x in value["view"])
+-                and value["view"] == CAMERA_PRESETS[value["view_index"]],
++                # Ordinary installation sets 480x270 without changing the cycle
++                # index. Every actual cycle below must still select its preset.
++                and value["view"] in CAMERA_PRESETS,
+                 "Camera observation is not the ordinary unheld owner policy")
+         owners = ("grid_drawable_id", "main_drawable_id", "certificate_id", "companion_id")
+-        require(all(type(value.get(key)) is int and value[key] > 0 for key in owners)
++        require(all(instance_id(value.get(key)) for key in owners)
+                 and len({value[key] for key in owners}) == 4, "Camera callback owner identities differ")
+         frontier = value.get("frontier", {})
+         require(isinstance(frontier, dict) and all(type(frontier.get(key)) is int and frontier[key] >= 0
+@@ -313,9 +320,10 @@
+             require((slot, kind) in count and type(callback.get("flags")) is int and callback["flags"] == 0
+                     and type(callback.get("custom")) is bool and type(callback.get("scripted")) is bool
+                     and all(type(callback.get(key)) is int and callback[key] >= 0
+-                            for key in ("bound", "unbound", "bound_texture_id"))
+-                    and all(type(callback.get(key)) is int and callback[key] > 0
+-                            for key in ("object_id", "texture_id", "texture_rid")),
++                            for key in ("bound", "unbound"))
++                    and instance_id(callback.get("bound_texture_id"), allow_zero=True)
++                    and all(instance_id(callback.get(key)) for key in ("object_id", "texture_id"))
++                    and type(callback.get("texture_rid")) is int and callback["texture_rid"] > 0,
+                     "Unknown, deferred or wrapped publication observer is not a camera precondition")
+             identity = (callback["texture_id"], callback["texture_rid"])
+             require(slot not in identities or identities[slot] == identity, "Callback texture alias differs")

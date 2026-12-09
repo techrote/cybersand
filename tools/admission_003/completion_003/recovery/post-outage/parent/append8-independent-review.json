@@ -1,0 +1,84 @@
+{
+  "schema": "cybersand.completion003.parent-append8-review.v1",
+  "recorded_utc": "2026-12-09 02:37:32 UTC",
+  "principal": {
+    "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "tree": "f22108570a1da921814793ddae503590a213b89d",
+    "draft": true,
+    "merged": false
+  },
+  "base_evidence": {
+    "commit": "050d5ca8d8f5293c400dbb2b69da7bd2ef66182e",
+    "tree": "e105ec8c161d9841493be55b6dfc552817352cc0",
+    "file_count": 317
+  },
+  "parent_checks": {
+    "text_blobs_fetched_independently": 67,
+    "all_text_bytes_and_sha256_match": true,
+    "prior_records_preserved": true,
+    "original_provider_full_campaign": {
+      "run": 48188490691,
+      "attempt": 1,
+      "jobs": 109,
+      "success": 106,
+      "failure": 0,
+      "legitimate_skips": 3,
+      "receipt_blob": "ea3a53941f6612a7431d3770596651346249ff93"
+    },
+    "original_binary_downloads": {
+      "windows_mature": "905da8ef6eb3f5976d1928474906aad57df2552e",
+      "windows_megaflora": "13ea0c8ae5d0cf3669000a049ca1b9cd98d079f0",
+      "linux_megaflora": "3dbcf448753758c4a68c0df8513fb1dc60c3da3a",
+      "fde_correctness": "43866ab3411dbaea60af48b01739d3c784fe189a"
+    },
+    "binary_scope": "Parent independently downloaded, hashed and CRC/member-checked the four named archives. Other retained originals have explicit specialist acquisition and binary Git custody receipts. Parent does not claim to have re-executed original application readers solely from ZIP integrity checks."
+  },
+  "emission_correctness": {
+    "source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+    "tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5",
+    "run": 48207194891,
+    "attempt": 1,
+    "success_jobs": 6,
+    "original_125_executed": true,
+    "production_selection": false,
+    "reader_correction_review": "Only two reader/test files changed from 8f50. Signed nonzero 64-bit ObjectIDs checked against pinned Godot header. Original fixture view initialization independently accepts existing presets; actual cycle order and all other reader predicates remain unchanged. All raw large IDs are preserved in Python integer readers.",
+    "windows_observer": {
+      "source": "dabb036364f1e9fd6d7a79b58a585acac304a2a8",
+      "tree": "588ff59baa39b2ba58f1840e2421f61db848a4a0",
+      "parents": [
+        "e58d4b89dff20283e926d8137ef6909de44fc890",
+        "fdeaa353aa019c051f385111dea1f028a7e89961"
+      ],
+      "run": 48210500648,
+      "attempt": 1,
+      "measurement_job": 147985610711,
+      "observation": "Four original cases in progress at latest API readback; no performance outcome asserted.",
+      "tree_recreated_from_fde_and_exact_four_observer_files": true,
+      "original_runner_sha256": "7a8b2ad34367bb4b6d6dbbf562c3b87bd5aa023fc203a8332235868e7daba9a3",
+      "linux_explicitly_skipped": true
+    }
+  },
+  "linux_producer_review": {
+    "observer": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+    "compiled_source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+    "reviewed_exact_three_files": true,
+    "source_and_provider_identities_distinct": true,
+    "no_GITHUB_identity_overrides": true,
+    "original_builder_and_custody_CLIs": true,
+    "declared_step_sum_minutes": 273,
+    "job_limit_minutes": 300,
+    "limitation": "The declared sum does not fund all nested metadata worst-case reserves. This is a stricter workflow envelope, not permission to lengthen any original child clock or ignore timeout. Actual producer natural result is documented separately by its owner."
+  },
+  "admission": {
+    "status": "Experimental / Draft / HOLD",
+    "merge_authorized_now": false,
+    "remaining": [
+      "Four P scoped Windows Mature timeouts; repeatable original performance remains open.",
+      "P complete-shader domain-OFF original Main60 failure.",
+      "Current P standalone47 and policy-pair failures against historical identity predicates.",
+      "Physical owner execution unavailable and not claimed."
+    ],
+    "original_and_scoped_failures_preserved": true,
+    "experimental_correctness_not_transferred_to_principal": true
+  }
+}

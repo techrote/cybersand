@@ -1,0 +1,2232 @@
+﻿2026-12-09T00:34:06.2908423Z Current runner version: '2.338.2'
+2026-12-09T00:34:06.2925843Z ##[group]Runner Image Provisioner
+2026-12-09T00:34:06.2926635Z Hosted Compute Agent
+2026-12-09T00:34:06.2927057Z Version: 20261111.635
+2026-12-09T00:34:06.2927495Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T00:34:06.2928050Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T00:34:06.2928581Z Worker ID: {a2526e3f-8290-42e0-ab0e-d24f795b4fa2}
+2026-12-09T00:34:06.2929117Z Region: us-west-2
+2026-12-09T00:34:06.2929515Z Cloud: AWS
+2026-12-09T00:34:06.2929881Z ##[endgroup]
+2026-12-09T00:34:06.2930888Z ##[group]Operating System
+2026-12-09T00:34:06.2931338Z Ubuntu
+2026-12-09T00:34:06.2931718Z 24.04.5
+2026-12-09T00:34:06.2932083Z LTS
+2026-12-09T00:34:06.2932451Z ##[endgroup]
+2026-12-09T00:34:06.2932857Z ##[group]Runner Image
+2026-12-09T00:34:06.2933381Z Image: ubuntu-24.04
+2026-12-09T00:34:06.2933830Z Version: 20261129.29.1
+2026-12-09T00:34:06.2934717Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-09T00:34:06.2935972Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-09T00:34:06.2936685Z ##[endgroup]
+2026-12-09T00:34:06.2938216Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T00:34:06.2939936Z Actions: read
+2026-12-09T00:34:06.2940354Z Contents: read
+2026-12-09T00:34:06.2940763Z Metadata: read
+2026-12-09T00:34:06.2941145Z PullRequests: read
+2026-12-09T00:34:06.2941544Z ##[endgroup]
+2026-12-09T00:34:06.2943023Z Secret source: Actions
+2026-12-09T00:34:06.2943703Z Cache mode: write
+2026-12-09T00:34:06.2944230Z Prepare workflow directory
+2026-12-09T00:34:06.3205341Z Prepare all required actions
+2026-12-09T00:34:06.3256027Z Getting action download info
+2026-12-09T00:34:06.7070327Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-09T00:34:08.6628969Z Download action repository 'actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-09T00:34:09.0506117Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-09T00:34:09.3640956Z Uses: techrote/cybersand/.github/workflows/native.yml@refs/heads/integration/cumulative-foundation-performance-closure-002 (4ef3b80abec9ffb29186467ba11258abb538ef3b)
+2026-12-09T00:34:09.3644195Z Complete job name: full-native / native
+2026-12-09T00:34:09.4205237Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-09T00:34:09.4206253Z with:
+2026-12-09T00:34:09.4206549Z   repository: techrote/cybersand
+2026-12-09T00:34:09.4208537Z   token: ***
+2026-12-09T00:34:09.4208789Z   ssh-strict: true
+2026-12-09T00:34:09.4209060Z   ssh-user: git
+2026-12-09T00:34:09.4209385Z   persist-credentials: true
+2026-12-09T00:34:09.4209657Z   clean: true
+2026-12-09T00:34:09.4210000Z   sparse-checkout-cone-mode: true
+2026-12-09T00:34:09.4210315Z   fetch-depth: 1
+2026-12-09T00:34:09.4210610Z   fetch-tags: false
+2026-12-09T00:34:09.4210879Z   show-progress: true
+2026-12-09T00:34:09.4211139Z   lfs: false
+2026-12-09T00:34:09.4211407Z   submodules: false
+2026-12-09T00:34:09.4211663Z   set-safe-directory: true
+2026-12-09T00:34:09.4212026Z env:
+2026-12-09T00:34:09.4212301Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T00:34:09.4212576Z ##[endgroup]
+2026-12-09T00:34:12.6864765Z Syncing repository: techrote/cybersand
+2026-12-09T00:34:12.6866562Z ##[group]Getting Git version info
+2026-12-09T00:34:12.6866976Z Working directory is '/home/runner/work/cybersand/cybersand'
+2026-12-09T00:34:12.6867639Z [command]/usr/bin/git version
+2026-12-09T00:34:12.8452888Z git version 2.56.1
+2026-12-09T00:34:12.8466060Z ##[endgroup]
+2026-12-09T00:34:12.8477809Z Temporarily overriding HOME='/home/runner/work/_temp/5da71f07-7255-4082-87e2-d14fe7bba80e' before making global git config changes
+2026-12-09T00:34:12.8478681Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T00:34:12.8481523Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-09T00:34:12.8916234Z Deleting the contents of '/home/runner/work/cybersand/cybersand'
+2026-12-09T00:34:12.8919077Z ##[group]Initializing the repository
+2026-12-09T00:34:12.8923052Z [command]/usr/bin/git init /home/runner/work/cybersand/cybersand
+2026-12-09T00:34:12.9088837Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T00:34:12.9089553Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T00:34:12.9090140Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T00:34:12.9090560Z hint: call:
+2026-12-09T00:34:12.9090825Z hint:
+2026-12-09T00:34:12.9091182Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T00:34:12.9091573Z hint:
+2026-12-09T00:34:12.9091943Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T00:34:12.9092418Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T00:34:12.9092826Z hint:
+2026-12-09T00:34:12.9093079Z hint: 	git branch -m <name>
+2026-12-09T00:34:12.9093401Z hint:
+2026-12-09T00:34:12.9093797Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T00:34:12.9103393Z Initialized empty Git repository in /home/runner/work/cybersand/cybersand/.git/
+2026-12-09T00:34:12.9110476Z [command]/usr/bin/git remote add origin https://github.com/techrote/cybersand
+2026-12-09T00:34:12.9160123Z ##[endgroup]
+2026-12-09T00:34:12.9160835Z ##[group]Disabling automatic garbage collection
+2026-12-09T00:34:12.9162060Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T00:34:12.9184634Z ##[endgroup]
+2026-12-09T00:34:12.9185220Z ##[group]Setting up auth
+2026-12-09T00:34:12.9189039Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T00:34:12.9217897Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T00:34:13.1597273Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T00:34:13.1622566Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T00:34:13.1769732Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T00:34:13.1800403Z ##[endgroup]
+2026-12-09T00:34:13.1800877Z ##[group]Fetching the repository
+2026-12-09T00:34:13.1808981Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4ef3b80abec9ffb29186467ba11258abb538ef3b:refs/remotes/origin/integration/cumulative-foundation-performance-closure-002
+2026-12-09T00:34:38.3083289Z From https://github.com/techrote/cybersand
+2026-12-09T00:34:38.3084235Z  * [new ref]         4ef3b80abec9ffb29186467ba11258abb538ef3b -> origin/integration/cumulative-foundation-performance-closure-002
+2026-12-09T00:34:38.3087533Z ##[endgroup]
+2026-12-09T00:34:38.3088185Z ##[group]Determining the checkout info
+2026-12-09T00:34:38.3089847Z ##[endgroup]
+2026-12-09T00:34:38.3094597Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T00:34:38.3162306Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T00:34:38.3182951Z ##[group]Checking out the ref
+2026-12-09T00:34:38.3186741Z [command]/usr/bin/git checkout --progress --force -B integration/cumulative-foundation-performance-closure-002 refs/remotes/origin/integration/cumulative-foundation-performance-closure-002
+2026-12-09T00:34:39.3747001Z Updating files:  22% (3346/15089)
+2026-12-09T00:34:39.3953586Z Updating files:  23% (3471/15089)
+2026-12-09T00:34:39.4264793Z Updating files:  24% (3622/15089)
+2026-12-09T00:34:39.4480742Z Updating files:  25% (3773/15089)
+2026-12-09T00:34:39.4846259Z Updating files:  26% (3924/15089)
+2026-12-09T00:34:39.5067092Z Updating files:  27% (4075/15089)
+2026-12-09T00:34:39.6534642Z Updating files:  28% (4225/15089)
+2026-12-09T00:34:39.6616213Z Updating files:  29% (4376/15089)
+2026-12-09T00:34:39.6712708Z Updating files:  30% (4527/15089)
+2026-12-09T00:34:39.6807426Z Updating files:  31% (4678/15089)
+2026-12-09T00:34:39.6952395Z Updating files:  32% (4829/15089)
+2026-12-09T00:34:39.7820878Z Updating files:  33% (4980/15089)
+2026-12-09T00:34:39.8088677Z Updating files:  34% (5131/15089)
+2026-12-09T00:34:39.8178565Z Updating files:  35% (5282/15089)
+2026-12-09T00:34:39.8428241Z Updating files:  36% (5433/15089)
+2026-12-09T00:34:39.8506768Z Updating files:  37% (5583/15089)
+2026-12-09T00:34:39.8734844Z Updating files:  38% (5734/15089)
+2026-12-09T00:34:39.8828839Z Updating files:  39% (5885/15089)
+2026-12-09T00:34:39.9271188Z Updating files:  40% (6036/15089)
+2026-12-09T00:34:39.9588506Z Updating files:  41% (6187/15089)
+2026-12-09T00:34:39.9712369Z Updating files:  42% (6338/15089)
+2026-12-09T00:34:40.0099984Z Updating files:  43% (6489/15089)
+2026-12-09T00:34:40.0614006Z Updating files:  44% (6640/15089)
+2026-12-09T00:34:40.1378364Z Updating files:  45% (6791/15089)
+2026-12-09T00:34:40.2051595Z Updating files:  46% (6941/15089)
+2026-12-09T00:34:40.2503155Z Updating files:  47% (7092/15089)
+2026-12-09T00:34:40.2760069Z Updating files:  48% (7243/15089)
+2026-12-09T00:34:40.3051449Z Updating files:  49% (7394/15089)
+2026-12-09T00:34:40.3144093Z Updating files:  50% (7545/15089)
+2026-12-09T00:34:40.3224757Z Updating files:  51% (7696/15089)
+2026-12-09T00:34:40.3326343Z Updating files:  52% (7847/15089)
+2026-12-09T00:34:40.3360393Z Updating files:  53% (7998/15089)
+2026-12-09T00:34:40.3608458Z Updating files:  53% (8095/15089)
+2026-12-09T00:34:40.3671417Z Updating files:  54% (8149/15089)
+2026-12-09T00:34:40.3865795Z Updating files:  55% (8299/15089)
+2026-12-09T00:34:40.3933325Z Updating files:  56% (8450/15089)
+2026-12-09T00:34:40.4097737Z Updating files:  57% (8601/15089)
+2026-12-09T00:34:40.4288198Z Updating files:  58% (8752/15089)
+2026-12-09T00:34:40.4432569Z Updating files:  59% (8903/15089)
+2026-12-09T00:34:40.4739320Z Updating files:  60% (9054/15089)
+2026-12-09T00:34:40.7335320Z Updating files:  61% (9205/15089)
+2026-12-09T00:34:40.7723684Z Updating files:  62% (9356/15089)
+2026-12-09T00:34:40.9213404Z Updating files:  63% (9507/15089)
+2026-12-09T00:34:41.0771869Z Updating files:  64% (9657/15089)
+2026-12-09T00:34:41.0932201Z Updating files:  65% (9808/15089)
+2026-12-09T00:34:41.1088457Z Updating files:  66% (9959/15089)
+2026-12-09T00:34:41.1524385Z Updating files:  67% (10110/15089)
+2026-12-09T00:34:41.1652416Z Updating files:  68% (10261/15089)
+2026-12-09T00:34:41.3525319Z Updating files:  69% (10412/15089)
+2026-12-09T00:34:41.4077831Z Updating files:  69% (10522/15089)
+2026-12-09T00:34:41.5620846Z Updating files:  70% (10563/15089)
+2026-12-09T00:34:41.5950756Z Updating files:  71% (10714/15089)
+2026-12-09T00:34:41.6381909Z Updating files:  72% (10865/15089)
+2026-12-09T00:34:42.6021889Z Updating files:  73% (11015/15089)
+2026-12-09T00:34:42.6138451Z Updating files:  73% (11061/15089)
+2026-12-09T00:34:42.6257607Z Updating files:  74% (11166/15089)
+2026-12-09T00:34:42.6363080Z Updating files:  75% (11317/15089)
+2026-12-09T00:34:42.6478253Z Updating files:  76% (11468/15089)
+2026-12-09T00:34:42.6586701Z Updating files:  77% (11619/15089)
+2026-12-09T00:34:42.6672145Z Updating files:  78% (11770/15089)
+2026-12-09T00:34:42.6762676Z Updating files:  79% (11921/15089)
+2026-12-09T00:34:42.6869550Z Updating files:  80% (12072/15089)
+2026-12-09T00:34:42.6974083Z Updating files:  81% (12223/15089)
+2026-12-09T00:34:42.7042424Z Updating files:  82% (12373/15089)
+2026-12-09T00:34:42.7108227Z Updating files:  83% (12524/15089)
+2026-12-09T00:34:42.7209991Z Updating files:  84% (12675/15089)
+2026-12-09T00:34:42.7300647Z Updating files:  85% (12826/15089)
+2026-12-09T00:34:42.7424486Z Updating files:  86% (12977/15089)
+2026-12-09T00:34:42.7552477Z Updating files:  87% (13128/15089)
+2026-12-09T00:34:42.7827604Z Updating files:  88% (13279/15089)
+2026-12-09T00:34:42.7907553Z Updating files:  89% (13430/15089)
+2026-12-09T00:34:42.7994637Z Updating files:  90% (13581/15089)
+2026-12-09T00:34:42.8086501Z Updating files:  91% (13731/15089)
+2026-12-09T00:34:42.8336526Z Updating files:  92% (13882/15089)
+2026-12-09T00:34:42.8446856Z Updating files:  93% (14033/15089)
+2026-12-09T00:34:42.8538953Z Updating files:  94% (14184/15089)
+2026-12-09T00:34:42.8622448Z Updating files:  95% (14335/15089)
+2026-12-09T00:34:42.8705021Z Updating files:  96% (14486/15089)
+2026-12-09T00:34:42.8785051Z Updating files:  97% (14637/15089)
+2026-12-09T00:34:42.9090551Z Updating files:  98% (14788/15089)
+2026-12-09T00:34:42.9162081Z Updating files:  99% (14939/15089)
+2026-12-09T00:34:42.9162398Z Updating files: 100% (15089/15089)
+2026-12-09T00:34:42.9298932Z Updating files: 100% (15089/15089), done.
+2026-12-09T00:34:42.9299429Z Switched to a new branch 'integration/cumulative-foundation-performance-closure-002'
+2026-12-09T00:34:42.9300531Z branch 'integration/cumulative-foundation-performance-closure-002' set up to track 'origin/integration/cumulative-foundation-performance-closure-002'.
+2026-12-09T00:34:42.9972541Z ##[endgroup]
+2026-12-09T00:34:43.0001711Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T00:34:43.0019744Z 4ef3b80abec9ffb29186467ba11258abb538ef3b
+2026-12-09T00:34:43.0207177Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-09T00:34:43.0207597Z with:
+2026-12-09T00:34:43.0207816Z   pattern: native-shard-*-48188490691-1
+2026-12-09T00:34:43.0208088Z   path: build/native-evidence
+2026-12-09T00:34:43.0208359Z   merge-multiple: false
+2026-12-09T00:34:43.0208606Z   repository: techrote/cybersand
+2026-12-09T00:34:43.0208869Z   run-id: 48188490691
+2026-12-09T00:34:43.0209075Z env:
+2026-12-09T00:34:43.0209282Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T00:34:43.0209533Z ##[endgroup]
+2026-12-09T00:34:43.1953241Z (node:2223) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T00:34:43.1953852Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T00:34:43.6730265Z Found 50 artifact(s)
+2026-12-09T00:34:43.6730860Z Filtering artifacts by pattern 'native-shard-*-48188490691-1'
+2026-12-09T00:34:43.6746101Z Preparing to download the following artifacts:
+2026-12-09T00:34:43.6746849Z - native-shard-worldgen-48188490691-1 (ID: 16234761773, Size: 181223, Expected Digest: sha256:5244bfdf5d61b4a618317ce26ad24525f6b2f2c724913c3bfae72f90e7cf1023)
+2026-12-09T00:34:43.6747690Z - native-shard-tsan-48188490691-1 (ID: 16232316521, Size: 32809, Expected Digest: sha256:81f99d7a8473bedf88db49866c68c32214188c08b01f49605e2dcc53597047d2)
+2026-12-09T00:34:43.6748481Z - native-shard-native-normal-48188490691-1 (ID: 16232074931, Size: 49268, Expected Digest: sha256:077c4532badf2305110ec95cd982f171986dafbbb794a59cfd418d88f1a3ae5d)
+2026-12-09T00:34:43.6749920Z - native-shard-asan-ubsan-48188490691-1 (ID: 16232023923, Size: 34459, Expected Digest: sha256:58b93211864d75ee2a4b3c00af9f6d13716304a051503b6f015be25ecdee2be4)
+2026-12-09T00:34:43.6750824Z - native-shard-soliding-asan-48188490691-1 (ID: 16231597044, Size: 22462, Expected Digest: sha256:c7cf3fe8e09a67cbf7fafdedd9b4cf07568a2b89cf22bcc53ef6c7f208b2f827)
+2026-12-09T00:34:43.6751782Z - native-shard-soliding-normal-48188490691-1 (ID: 16230681468, Size: 85720, Expected Digest: sha256:c28eebe5913f9ff19804707b09f357ab72c5b022f6f13be03bf6b14048348079)
+2026-12-09T00:34:43.6752682Z - native-shard-presentation-domain-48188490691-1 (ID: 16229949244, Size: 12850, Expected Digest: sha256:af678ecdd5284bfa16fa58cbe1e52939f9e3dd8f7dda68927e270754af9a4688)
+2026-12-09T00:34:44.0867486Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-a7c1400d-5c41-510f-89e4-9fac7052f093/artifacts/72e6384083e485bbb1829f3a4801f8a2f6bde48a9db445833a4d7aa1c480a6a6.zip
+2026-12-09T00:34:44.0868806Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/native-evidence/native-shard-asan-ubsan-48188490691-1
+2026-12-09T00:34:44.2028402Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-5df03b7d-020c-5c6b-b7ee-747c3f3c5f4c/artifacts/68722af2c3b82425f8f8f50de066d29d3d9af978ba42c9e13b4bf3ea60702f1d.zip
+2026-12-09T00:34:44.2029798Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/native-evidence/native-shard-native-normal-48188490691-1
+2026-12-09T00:34:44.2060429Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-3a733762-56de-51ac-abc8-75a37c42448a/artifacts/5e19959b329bf8cb3af7c5e577a67ff5fd1136c4556e8a3e5c9030b44cc275c7.zip
+2026-12-09T00:34:44.2061764Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/native-evidence/native-shard-soliding-normal-48188490691-1
+2026-12-09T00:34:44.2242910Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-5ee7205c-a215-5ce1-b96e-f1655b3a3179/artifacts/939869ce6c34d98e4876ceff361453e4fac9efb9189475ed5b4f7a089063450d.zip
+2026-12-09T00:34:44.2244677Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/native-evidence/native-shard-worldgen-48188490691-1
+2026-12-09T00:34:44.2364179Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-9b8e0be3-8b48-59a7-b19f-2f98234cef0b/artifacts/678d33bed8d0fa649cc84df25d8107864499b4cf22557fd9a83ef8c3560632e4.zip
+2026-12-09T00:34:44.2365369Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/native-evidence/native-shard-presentation-domain-48188490691-1
+2026-12-09T00:34:44.2526695Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-e689fa07-cf08-5938-a740-07ce5324daf5/artifacts/42dda62529bbea803a884685a536e42461d5e45b2f5a885d94bacbcb02805db2.zip
+2026-12-09T00:34:44.2527802Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/native-evidence/native-shard-tsan-48188490691-1
+2026-12-09T00:34:44.2550361Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/b3126e08-3a60-4233-b22d-1c75e08c3a03/workflow-job-run-f8d4d184-a5b5-5492-ab84-65f1c5ce4b8a/artifacts/6950189d8e5c846b2e8d104af5364295d7a8d0bd70fb4e0126356f6d227909c8.zip
+2026-12-09T00:34:44.2551585Z Starting download of artifact to: /home/runner/work/cybersand/cybersand/build/native-evidence/native-shard-soliding-asan-48188490691-1
+2026-12-09T00:34:44.4309050Z (node:2223) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-09T00:34:44.5119099Z SHA256 digest of downloaded artifact is 58b93211864d75ee2a4b3c00af9f6d13716304a051503b6f015be25ecdee2be4
+2026-12-09T00:34:44.5119801Z Artifact download completed successfully.
+2026-12-09T00:34:44.5763669Z SHA256 digest of downloaded artifact is af678ecdd5284bfa16fa58cbe1e52939f9e3dd8f7dda68927e270754af9a4688
+2026-12-09T00:34:44.5764377Z Artifact download completed successfully.
+2026-12-09T00:34:44.6194945Z SHA256 digest of downloaded artifact is 077c4532badf2305110ec95cd982f171986dafbbb794a59cfd418d88f1a3ae5d
+2026-12-09T00:34:44.6195802Z Artifact download completed successfully.
+2026-12-09T00:34:44.6754541Z SHA256 digest of downloaded artifact is 81f99d7a8473bedf88db49866c68c32214188c08b01f49605e2dcc53597047d2
+2026-12-09T00:34:44.6755079Z Artifact download completed successfully.
+2026-12-09T00:34:44.6777745Z SHA256 digest of downloaded artifact is c7cf3fe8e09a67cbf7fafdedd9b4cf07568a2b89cf22bcc53ef6c7f208b2f827
+2026-12-09T00:34:44.6778504Z Artifact download completed successfully.
+2026-12-09T00:34:44.7114037Z SHA256 digest of downloaded artifact is c28eebe5913f9ff19804707b09f357ab72c5b022f6f13be03bf6b14048348079
+2026-12-09T00:34:44.7114565Z Artifact download completed successfully.
+2026-12-09T00:34:44.8384516Z SHA256 digest of downloaded artifact is 5244bfdf5d61b4a618317ce26ad24525f6b2f2c724913c3bfae72f90e7cf1023
+2026-12-09T00:34:44.8385815Z Artifact download completed successfully.
+2026-12-09T00:34:44.8386505Z Total of 7 artifact(s) downloaded
+2026-12-09T00:34:44.8392381Z Download artifact has finished successfully
+2026-12-09T00:34:44.8517025Z ##[group]Run python3 tools/ci/verify_native_shards.py verify \
+2026-12-09T00:34:44.8517544Z [36;1mpython3 tools/ci/verify_native_shards.py verify \[0m
+2026-12-09T00:34:44.8518032Z [36;1m  --directory build/native-evidence \[0m
+2026-12-09T00:34:44.8518425Z [36;1m  --source-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \[0m
+2026-12-09T00:34:44.8518885Z [36;1m  --run-attempt "$GITHUB_RUN_ATTEMPT" \[0m
+2026-12-09T00:34:44.8519297Z [36;1m  --policy-result "$POLICY_RESULT" --matrix-result "$MATRIX_RESULT" \[0m
+2026-12-09T00:34:44.8519813Z [36;1m  --output build/native-qualification/aggregate.json[0m
+2026-12-09T00:34:45.8592186Z shell: /usr/bin/bash -e {0}
+2026-12-09T00:34:45.8592731Z env:
+2026-12-09T00:34:45.8593039Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T00:34:45.8593381Z   POLICY_RESULT: success
+2026-12-09T00:34:45.8593704Z   MATRIX_RESULT: success
+2026-12-09T00:34:45.8594027Z ##[endgroup]
+2026-12-09T00:34:46.2796887Z {
+2026-12-09T00:34:46.2798013Z   "errors": [],
+2026-12-09T00:34:46.2798594Z   "expected_native_case_count": 198,
+2026-12-09T00:34:46.2799121Z   "expected_presentation_domain_checks_per_execution": 66354,
+2026-12-09T00:34:46.2799670Z   "expected_presentation_domain_executions": 2,
+2026-12-09T00:34:46.2800137Z   "expected_suites": [
+2026-12-09T00:34:46.2800568Z     "asan-ubsan",
+2026-12-09T00:34:46.2800914Z     "native-normal",
+2026-12-09T00:34:46.2801257Z     "presentation-domain",
+2026-12-09T00:34:46.2801631Z     "soliding-asan",
+2026-12-09T00:34:46.2802145Z     "soliding-normal",
+2026-12-09T00:34:46.2802532Z     "tsan",
+2026-12-09T00:34:46.2802904Z     "worldgen"
+2026-12-09T00:34:46.2803196Z   ],
+2026-12-09T00:34:46.2803567Z   "matrix_result": "success",
+2026-12-09T00:34:46.2803942Z   "original_evidence": [
+2026-12-09T00:34:46.2804340Z     {
+2026-12-09T00:34:46.2804664Z       "command_outputs": {
+2026-12-09T00:34:46.2805169Z         "commands/build-tests-sanitized/command.log": {
+2026-12-09T00:34:46.2805878Z           "bytes": 28835,
+2026-12-09T00:34:46.2806422Z           "sha256": "21045af4eff8656ce5a8c07c0e1eb1870414cab833e615ddf79265d954eee794"
+2026-12-09T00:34:46.2806922Z         },
+2026-12-09T00:34:46.2807342Z         "commands/build-tests-sanitized/performance.jsonl": {
+2026-12-09T00:34:46.2807757Z           "bytes": 2754,
+2026-12-09T00:34:46.2808182Z           "sha256": "37f87d1cc0cd55cd2d9253914db85b94439199bfe8e6279688e74fec8177514e"
+2026-12-09T00:34:46.2808557Z         },
+2026-12-09T00:34:46.2808852Z         "commands/build-tests-sanitized/receipt.json": {
+2026-12-09T00:34:46.2809154Z           "bytes": 2129,
+2026-12-09T00:34:46.2809509Z           "sha256": "c7781bbe7e1867dc4057236e78283016d742058152d1b933fd9946253d7fbf0c"
+2026-12-09T00:34:46.2809876Z         },
+2026-12-09T00:34:46.2810175Z         "commands/tests-sanitized/command.log": {
+2026-12-09T00:34:46.2810480Z           "bytes": 15444,
+2026-12-09T00:34:46.2810839Z           "sha256": "aa4ca3bf1ce1f74598112d5524198af7c97ba57e7c5476f19a6b6d39f20bf57c"
+2026-12-09T00:34:46.2811250Z         },
+2026-12-09T00:34:46.2811617Z         "commands/tests-sanitized/performance.jsonl": {
+2026-12-09T00:34:46.2811969Z           "bytes": 2746,
+2026-12-09T00:34:46.2812338Z           "sha256": "d050ca5977cc8d1584a32aa88e5975a2f0bde49d3ec54dcf244654fa72d0c159"
+2026-12-09T00:34:46.2812713Z         },
+2026-12-09T00:34:46.2812979Z         "commands/tests-sanitized/receipt.json": {
+2026-12-09T00:34:46.2813518Z           "bytes": 2217,
+2026-12-09T00:34:46.2813884Z           "sha256": "c0bd454ba247f1792b863eb83d389ebf7c0151b26eef7c156cb33af68f657218"
+2026-12-09T00:34:46.2814268Z         },
+2026-12-09T00:34:46.2814505Z         "family/command.log": {
+2026-12-09T00:34:46.2814848Z           "bytes": 44421,
+2026-12-09T00:34:46.2815221Z           "sha256": "e01dfcf00dd3e8b1fe74b6b3b1e4d7e5f80811f2d91fdf5337ad3b409b0d8140"
+2026-12-09T00:34:46.2815786Z         },
+2026-12-09T00:34:46.2816053Z         "family/performance.jsonl": {
+2026-12-09T00:34:46.2816369Z           "bytes": 2745,
+2026-12-09T00:34:46.2816864Z           "sha256": "172742c9bb02776a1e8407b4ff177fbad0d1fe1a60b434f9d1c30ac1a9236759"
+2026-12-09T00:34:46.2817277Z         },
+2026-12-09T00:34:46.2817516Z         "family/receipt.json": {
+2026-12-09T00:34:46.2817826Z           "bytes": 2186,
+2026-12-09T00:34:46.2818228Z           "sha256": "57949d025c69792faa95add76652a9a5bfc94acf4dcd8ed17e84375b715a0813"
+2026-12-09T00:34:46.2818615Z         }
+2026-12-09T00:34:46.2818837Z       },
+2026-12-09T00:34:46.2819104Z       "exit_code_sha256": {
+2026-12-09T00:34:46.2819475Z         "family": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+2026-12-09T00:34:46.2819984Z         "log_capture": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+2026-12-09T00:34:46.2820364Z       },
+2026-12-09T00:34:46.2820940Z       "exit_codes": {
+2026-12-09T00:34:46.2821180Z         "family": 0,
+2026-12-09T00:34:46.2821454Z         "log_capture": 0
+2026-12-09T00:34:46.2821710Z       },
+2026-12-09T00:34:46.2822091Z       "log": "native-shard-asan-ubsan-48188490691-1/native-parallel/asan-ubsan/run.log",
+2026-12-09T00:34:46.2822488Z       "log_bytes": 44672,
+2026-12-09T00:34:46.2822875Z       "log_sha256": "ef20ca8f2544674490be1c9ae267eaca591cb9c5f28e5a1033d88383164acc3c",
+2026-12-09T00:34:46.2823311Z       "presentation_domain_checks_per_execution": null,
+2026-12-09T00:34:46.2823667Z       "presentation_domain_executions": 0,
+2026-12-09T00:34:46.2824102Z       "receipt": "native-shard-asan-ubsan-48188490691-1/native-parallel/asan-ubsan/receipt.json",
+2026-12-09T00:34:46.2824689Z       "receipt_sha256": "e053bd12f84fdd03322002c6702a5f7f7164032377bcc95f2628a9fb6483c195",
+2026-12-09T00:34:46.2825113Z       "scientific_outputs": {},
+2026-12-09T00:34:46.2825409Z       "source_case_passes": 198,
+2026-12-09T00:34:46.2825919Z       "suite": "asan-ubsan"
+2026-12-09T00:34:46.2826191Z     },
+2026-12-09T00:34:46.2826436Z     {
+2026-12-09T00:34:46.2826681Z       "command_outputs": {
+2026-12-09T00:34:46.2826974Z         "commands/benchmark/command.log": {
+2026-12-09T00:34:46.2827286Z           "bytes": 539,
+2026-12-09T00:34:46.2827662Z           "sha256": "5b74fd6bd80ba283ce78340817f18910716c57b80e06586fb99ff5568ad7332a"
+2026-12-09T00:34:46.2828066Z         },
+2026-12-09T00:34:46.2828378Z         "commands/benchmark/performance.jsonl": {
+2026-12-09T00:34:46.2828703Z           "bytes": 2742,
+2026-12-09T00:34:46.2829067Z           "sha256": "9d9ede6440225fe818a64e7d7302719e305eb5aee588bd04c1bf80d05eb9f66a"
+2026-12-09T00:34:46.2829437Z         },
+2026-12-09T00:34:46.2829704Z         "commands/benchmark/receipt.json": {
+2026-12-09T00:34:46.2830122Z           "bytes": 2101,
+2026-12-09T00:34:46.2830503Z           "sha256": "c37175db5c9c58c1755d2d8912725cca52ebf844b872bca648ab82b1608aa204"
+2026-12-09T00:34:46.2830876Z         },
+2026-12-09T00:34:46.2831157Z         "commands/build-benchmark/command.log": {
+2026-12-09T00:34:46.2831510Z           "bytes": 4468,
+2026-12-09T00:34:46.2831889Z           "sha256": "82bb7baee45a7e2af64d3e503684504d3c8f8af8d9132c68becfa2f69b75ffda"
+2026-12-09T00:34:46.2832273Z         },
+2026-12-09T00:34:46.2832564Z         "commands/build-benchmark/performance.jsonl": {
+2026-12-09T00:34:46.2832914Z           "bytes": 2751,
+2026-12-09T00:34:46.2833275Z           "sha256": "9a6f5a0760d74114a450647a2b059d64f6c67da517dc29cdd51cc270cdababc4"
+2026-12-09T00:34:46.2833641Z         },
+2026-12-09T00:34:46.2833956Z         "commands/build-benchmark/receipt.json": {
+2026-12-09T00:34:46.2834399Z           "bytes": 2120,
+2026-12-09T00:34:46.2834776Z           "sha256": "f57ece659e92e7365b9d190c26dc066a36be468ef3e992d76e40eab83baa62fa"
+2026-12-09T00:34:46.2835128Z         },
+2026-12-09T00:34:46.2835423Z         "commands/build-tests/command.log": {
+2026-12-09T00:34:46.2835873Z           "bytes": 15890,
+2026-12-09T00:34:46.2836267Z           "sha256": "a9809af99be25359e62e62b58b3aed871caacfbf530df2f610e971bb1dfeca7e"
+2026-12-09T00:34:46.2836633Z         },
+2026-12-09T00:34:46.2836936Z         "commands/build-tests/performance.jsonl": {
+2026-12-09T00:34:46.2837236Z           "bytes": 2743,
+2026-12-09T00:34:46.2837714Z           "sha256": "e47b7abff59f244153ff4d7521e69a3efcc208e7c7adeead43500b15fff7a551"
+2026-12-09T00:34:46.2838107Z         },
+2026-12-09T00:34:46.2838366Z         "commands/build-tests/receipt.json": {
+2026-12-09T00:34:46.2838669Z           "bytes": 2108,
+2026-12-09T00:34:46.2839027Z           "sha256": "9778998e575d506b66ef2c8f9a6694b88aac9deda39df7a90b6f4a6ffb11eab2"
+2026-12-09T00:34:46.2839440Z         },
+2026-12-09T00:34:46.2839702Z         "commands/c-header-check/command.log": {
+2026-12-09T00:34:46.2840011Z           "bytes": 101,
+2026-12-09T00:34:46.2840363Z           "sha256": "faae0c301255a0637135dc95fc6c41a7d68b97de4d3c5a24e681e89d3c3493a6"
+2026-12-09T00:34:46.2840749Z         },
+2026-12-09T00:34:46.2841022Z         "commands/c-header-check/performance.jsonl": {
+2026-12-09T00:34:46.2841368Z           "bytes": 2749,
+2026-12-09T00:34:46.2841737Z           "sha256": "c22bb8d9f09eae68f39e0b074992a4f11a4a954970e0dcd7dc87a3dc0f537337"
+2026-12-09T00:34:46.2842161Z         },
+2026-12-09T00:34:46.2842424Z         "commands/c-header-check/receipt.json": {
+2026-12-09T00:34:46.2842746Z           "bytes": 2117,
+2026-12-09T00:34:46.2843121Z           "sha256": "20ce7aec1ddd41cf3bf1d69aadaeebccf9ac040cf6e1e52a9160e9a202127953"
+2026-12-09T00:34:46.2843512Z         },
+2026-12-09T00:34:46.2843757Z         "commands/shared/command.log": {
+2026-12-09T00:34:46.2844073Z           "bytes": 4538,
+2026-12-09T00:34:46.2844441Z           "sha256": "bd3c85843b64202d64f997ee2caf312fb6f50a1f1791c802c893d592591645b4"
+2026-12-09T00:34:46.2844851Z         },
+2026-12-09T00:34:46.2845109Z         "commands/shared/performance.jsonl": {
+2026-12-09T00:34:46.2845422Z           "bytes": 2742,
+2026-12-09T00:34:46.2845963Z           "sha256": "2afa818ce914274e7ed04bcdedcaa7f3ec08ec3fdf166331b488a312e140c9a1"
+2026-12-09T00:34:46.2846363Z         },
+2026-12-09T00:34:46.2846619Z         "commands/shared/receipt.json": {
+2026-12-09T00:34:46.2846939Z           "bytes": 2102,
+2026-12-09T00:34:46.2847317Z           "sha256": "6cd6e0ea45fbdef7f82925114a997e79192323195415e93b25eddc381e6a4b90"
+2026-12-09T00:34:46.2847720Z         },
+2026-12-09T00:34:46.2847974Z         "commands/tests/command.log": {
+2026-12-09T00:34:46.2848330Z           "bytes": 15444,
+2026-12-09T00:34:46.2848683Z           "sha256": "d36866f43bb91d07fae82ddd5b71825b2867ea94dbf4a9c751732ceff871220d"
+2026-12-09T00:34:46.2849096Z         },
+2026-12-09T00:34:46.2849350Z         "commands/tests/performance.jsonl": {
+2026-12-09T00:34:46.2849702Z           "bytes": 2735,
+2026-12-09T00:34:46.2850052Z           "sha256": "56aa836cc1df26c4105764f6d63d3de47b850bd0cb5f7d01a9db16039a800294"
+2026-12-09T00:34:46.2850450Z         },
+2026-12-09T00:34:46.2850690Z         "commands/tests/receipt.json": {
+2026-12-09T00:34:46.2851028Z           "bytes": 2090,
+2026-12-09T00:34:46.2851369Z           "sha256": "45c726a8b408308988823d10a2027c4ff7516200789e36ff46506b2a4ed1191a"
+2026-12-09T00:34:46.2851790Z         },
+2026-12-09T00:34:46.2852048Z         "family/command.log": {
+2026-12-09T00:34:46.2852364Z           "bytes": 41369,
+2026-12-09T00:34:46.2852760Z           "sha256": "71f5b74eda946bfff3711e43add56de8137fc3630756f62ad59b9fd7b6915370"
+2026-12-09T00:34:46.2853147Z         },
+2026-12-09T00:34:46.2853399Z         "family/performance.jsonl": {
+2026-12-09T00:34:46.2853716Z           "bytes": 2745,
+2026-12-09T00:34:46.2854167Z           "sha256": "3fb81a0e8c10a604702c4df6c75d830ebf0b7a55b49978bbe588f71303f4b9ad"
+2026-12-09T00:34:46.2854552Z         },
+2026-12-09T00:34:46.2854824Z         "family/receipt.json": {
+2026-12-09T00:34:46.2855178Z           "bytes": 2192,
+2026-12-09T00:34:46.2855727Z           "sha256": "db2d71a418ca8862b2c151656a499edd9bd4320d4565d3738baf5d6ba330d3e8"
+2026-12-09T00:34:46.2856116Z         }
+2026-12-09T00:34:46.2856398Z       },
+2026-12-09T00:34:46.2856646Z       "exit_code_sha256": {
+2026-12-09T00:34:46.2857038Z         "family": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+2026-12-09T00:34:46.2857693Z         "log_capture": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+2026-12-09T00:34:46.2858206Z       },
+2026-12-09T00:34:46.2858503Z       "exit_codes": {
+2026-12-09T00:34:46.2858853Z         "family": 0,
+2026-12-09T00:34:46.2859212Z         "log_capture": 0
+2026-12-09T00:34:46.2859639Z       },
+2026-12-09T00:34:46.2860150Z       "log": "native-shard-native-normal-48188490691-1/native-parallel/native-normal/run.log",
+2026-12-09T00:34:46.2860732Z       "log_bytes": 41629,
+2026-12-09T00:34:46.2861246Z       "log_sha256": "b93a4997d3a18ccae96f2c24c23185ec05618aa6de1223da2725700e981263c8",
+2026-12-09T00:34:46.2861741Z       "presentation_domain_checks_per_execution": null,
+2026-12-09T00:34:46.2862101Z       "presentation_domain_executions": 0,
+2026-12-09T00:34:46.2862571Z       "receipt": "native-shard-native-normal-48188490691-1/native-parallel/native-normal/receipt.json",
+2026-12-09T00:34:46.2863224Z       "receipt_sha256": "d18504d77024538cd4b90154cc81e5033407378791cdbb8807973de51825dc88",
+2026-12-09T00:34:46.2863643Z       "scientific_outputs": {},
+2026-12-09T00:34:46.2863980Z       "source_case_passes": 198,
+2026-12-09T00:34:46.2864269Z       "suite": "native-normal"
+2026-12-09T00:34:46.2864597Z     },
+2026-12-09T00:34:46.2864824Z     {
+2026-12-09T00:34:46.2865100Z       "command_outputs": {
+2026-12-09T00:34:46.2865526Z         "commands/presentation-domain-sanitize/command.log": {
+2026-12-09T00:34:46.2866143Z           "bytes": 430,
+2026-12-09T00:34:46.2866508Z           "sha256": "25d0cc52d54067af67e639ce0fb98dcbd9e590cbe6a1320589409e3f30c62927"
+2026-12-09T00:34:46.2866935Z         },
+2026-12-09T00:34:46.2867269Z         "commands/presentation-domain-sanitize/performance.jsonl": {
+2026-12-09T00:34:46.2867690Z           "bytes": 2766,
+2026-12-09T00:34:46.2868103Z           "sha256": "389e129926c09be3821e4e24e405d515db4af4d9c2da5f09f4a9c34fe3c7a7cf"
+2026-12-09T00:34:46.2868495Z         },
+2026-12-09T00:34:46.2868826Z         "commands/presentation-domain-sanitize/receipt.json": {
+2026-12-09T00:34:46.2869192Z           "bytes": 2254,
+2026-12-09T00:34:46.2869558Z           "sha256": "0534b6c03bfa5900b277391a3f3fdf82d2697dca5d26b9a3586b48c209d8a314"
+2026-12-09T00:34:46.2870045Z         },
+2026-12-09T00:34:46.2870422Z         "commands/presentation-domain-test/command.log": {
+2026-12-09T00:34:46.2870783Z           "bytes": 334,
+2026-12-09T00:34:46.2871217Z           "sha256": "48fa17cc664c697eb4b4ceb09eebc4e7d9fb7a0151daa4af058e9557019295a7"
+2026-12-09T00:34:46.2871668Z         },
+2026-12-09T00:34:46.2872001Z         "commands/presentation-domain-test/performance.jsonl": {
+2026-12-09T00:34:46.2872354Z           "bytes": 2764,
+2026-12-09T00:34:46.2872757Z           "sha256": "46dad85b96f3b945a6e2f9b46d6dddf26a021ee31a23f1c071b122afdc05d036"
+2026-12-09T00:34:46.2873155Z         },
+2026-12-09T00:34:46.2873458Z         "commands/presentation-domain-test/receipt.json": {
+2026-12-09T00:34:46.2873798Z           "bytes": 2142,
+2026-12-09T00:34:46.2874170Z           "sha256": "0de831ad1530c6e91978275b703b14c4f966076ea5c77368bb10b18d75846257"
+2026-12-09T00:34:46.2874563Z         },
+2026-12-09T00:34:46.2874837Z         "family/command.log": {
+2026-12-09T00:34:46.2875148Z           "bytes": 936,
+2026-12-09T00:34:46.2875529Z           "sha256": "18fd21aa65fa8f2b4cd9087e3c0abee020607fe259c21a8fe862805d9aef228b"
+2026-12-09T00:34:46.2876139Z         },
+2026-12-09T00:34:46.2876421Z         "family/performance.jsonl": {
+2026-12-09T00:34:46.2876852Z           "bytes": 2753,
+2026-12-09T00:34:46.2877264Z           "sha256": "3989604182bfb4bd12ceda1b98d2141d0742cecbb038e769389413283a8e3c8b"
+2026-12-09T00:34:46.2877637Z         },
+2026-12-09T00:34:46.2877900Z         "family/receipt.json": {
+2026-12-09T00:34:46.2878189Z           "bytes": 2212,
+2026-12-09T00:34:46.2878584Z           "sha256": "ac811944262dcaf9277e6b8aad01ce923623a0cc6e67c09f4224b5c7002fb31a"
+2026-12-09T00:34:46.2878980Z         }
+2026-12-09T00:34:46.2879234Z       },
+2026-12-09T00:34:46.2879466Z       "exit_code_sha256": {
+2026-12-09T00:34:46.2879925Z         "family": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+2026-12-09T00:34:46.2880420Z         "log_capture": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+2026-12-09T00:34:46.2880838Z       },
+2026-12-09T00:34:46.2881127Z       "exit_codes": {
+2026-12-09T00:34:46.2881417Z         "family": 0,
+2026-12-09T00:34:46.2881724Z         "log_capture": 0
+2026-12-09T00:34:46.2882000Z       },
+2026-12-09T00:34:46.2882476Z       "log": "native-shard-presentation-domain-48188490691-1/native-parallel/presentation-domain/run.log",
+2026-12-09T00:34:46.2882956Z       "log_bytes": 1211,
+2026-12-09T00:34:46.2883340Z       "log_sha256": "703f611b45363e5ae55d2cb30f2fda5c5acb4f1e1ab353a95fdfdedd4eaf9692",
+2026-12-09T00:34:46.2883801Z       "presentation_domain_checks_per_execution": 66354,
+2026-12-09T00:34:46.2884169Z       "presentation_domain_executions": 2,
+2026-12-09T00:34:46.2884716Z       "receipt": "native-shard-presentation-domain-48188490691-1/native-parallel/presentation-domain/receipt.json",
+2026-12-09T00:34:46.2885347Z       "receipt_sha256": "622630ff7bcd136e064ca47e82097454faffac37a5876ded3f654e2d0bc2c82b",
+2026-12-09T00:34:46.2885958Z       "scientific_outputs": {},
+2026-12-09T00:34:46.2886314Z       "source_case_passes": 0,
+2026-12-09T00:34:46.2886624Z       "suite": "presentation-domain"
+2026-12-09T00:34:46.2886937Z     },
+2026-12-09T00:34:46.2887188Z     {
+2026-12-09T00:34:46.2887457Z       "command_outputs": {
+2026-12-09T00:34:46.2887810Z         "commands/build-settled-regions-sanitized/command.log": {
+2026-12-09T00:34:46.2888191Z           "bytes": 1001,
+2026-12-09T00:34:46.2888604Z           "sha256": "39b3f6a42f158a5893013b0eec08462a08d08478ec02361bffaf61826064dbaf"
+2026-12-09T00:34:46.2889003Z         },
+2026-12-09T00:34:46.2889332Z         "commands/build-settled-regions-sanitized/performance.jsonl": {
+2026-12-09T00:34:46.2889720Z           "bytes": 2756,
+2026-12-09T00:34:46.2890103Z           "sha256": "688b1e267786c64eccd7b562a5021656ccec23fb587613e81bd501dfcb535471"
+2026-12-09T00:34:46.2890497Z         },
+2026-12-09T00:34:46.2890809Z         "commands/build-settled-regions-sanitized/receipt.json": {
+2026-12-09T00:34:46.2891180Z           "bytes": 2186,
+2026-12-09T00:34:46.2891559Z           "sha256": "f6650a978b646cad9e44834f346983410a365b1731189d03f62580216cb4240a"
+2026-12-09T00:34:46.2892012Z         },
+2026-12-09T00:34:46.2892296Z         "commands/build-soliding-sanitized/command.log": {
+2026-12-09T00:34:46.2892677Z           "bytes": 12632,
+2026-12-09T00:34:46.2893032Z           "sha256": "340163b02f4beb3347ae41e426e2ec2aee368b344807509b977133feee851449"
+2026-12-09T00:34:46.2893433Z         },
+2026-12-09T00:34:46.2893731Z         "commands/build-soliding-sanitized/performance.jsonl": {
+2026-12-09T00:34:46.2894124Z           "bytes": 2746,
+2026-12-09T00:34:46.2894483Z           "sha256": "1aac1b5eab879277e2edf8f8fa1f2fd41b47b9f8b9766efaad61a304ab52d089"
+2026-12-09T00:34:46.2894894Z         },
+2026-12-09T00:34:46.2895175Z         "commands/build-soliding-sanitized/receipt.json": {
+2026-12-09T00:34:46.2895725Z           "bytes": 2521,
+2026-12-09T00:34:46.2896118Z           "sha256": "9e34c9a2541618d2d762bfc407051d3a893c12f54ca2e04526e2e7faf702d702"
+2026-12-09T00:34:46.2896502Z         },
+2026-12-09T00:34:46.2896782Z         "commands/soliding-sanitize/command.log": {
+2026-12-09T00:34:46.2897128Z           "bytes": 1155,
+2026-12-09T00:34:46.2897619Z           "sha256": "b9af8c5bd901855725910fcabadf639a5f82de531f3733b3ccd9dee2fb349a7d"
+2026-12-09T00:34:46.2898003Z         },
+2026-12-09T00:34:46.2898313Z         "commands/soliding-sanitize/performance.jsonl": {
+2026-12-09T00:34:46.2898653Z           "bytes": 2744,
+2026-12-09T00:34:46.2899015Z           "sha256": "5586aaa18f79f9d69f53a98fda28bb58247fd108d94098af32c59828d6af53c5"
+2026-12-09T00:34:46.2899423Z         },
+2026-12-09T00:34:46.2899734Z         "commands/soliding-sanitize/receipt.json": {
+2026-12-09T00:34:46.2900051Z           "bytes": 2230,
+2026-12-09T00:34:46.2900526Z           "sha256": "665fe2582b282562ca1eadfc3a3525dc3732d4fbb1df9e05be1126957a29472b"
+2026-12-09T00:34:46.2900910Z         },
+2026-12-09T00:34:46.2901191Z         "family/command.log": {
+2026-12-09T00:34:46.2901472Z           "bytes": 15026,
+2026-12-09T00:34:46.2901850Z           "sha256": "9383a6d5e234d7cbe7d7e4f172d0e5f5a97fd519be5f44fa5d937f669aeba7dc"
+2026-12-09T00:34:46.2902245Z         },
+2026-12-09T00:34:46.2902523Z         "family/performance.jsonl": {
+2026-12-09T00:34:46.2902820Z           "bytes": 2739,
+2026-12-09T00:34:46.2903209Z           "sha256": "748c38d54f899a33d326f09127985690ba8193cf68509ef0164010359aa295e6"
+2026-12-09T00:34:46.2903597Z         },
+2026-12-09T00:34:46.2903862Z         "family/receipt.json": {
+2026-12-09T00:34:46.2904151Z           "bytes": 2195,
+2026-12-09T00:34:46.2904529Z           "sha256": "478bccea17b31b9689411df1aae608f3a31eab27ee9a0faee37af4fbcdf81f5a"
+2026-12-09T00:34:46.2904921Z         }
+2026-12-09T00:34:46.2905169Z       },
+2026-12-09T00:34:46.2905411Z       "exit_code_sha256": {
+2026-12-09T00:34:46.2906010Z         "family": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+2026-12-09T00:34:46.2906529Z         "log_capture": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+2026-12-09T00:34:46.2906973Z       },
+2026-12-09T00:34:46.2907201Z       "exit_codes": {
+2026-12-09T00:34:46.2907502Z         "family": 0,
+2026-12-09T00:34:46.2907750Z         "log_capture": 0
+2026-12-09T00:34:46.2908039Z       },
+2026-12-09T00:34:46.2908406Z       "log": "native-shard-soliding-asan-48188490691-1/native-parallel/soliding-asan/run.log",
+2026-12-09T00:34:46.2908876Z       "log_bytes": 15285,
+2026-12-09T00:34:46.2909244Z       "log_sha256": "2ad3dd6a5ca4beb0f746fa8ec094020a82971ee6e0d892e4591d22ec1f764910",
+2026-12-09T00:34:46.2909710Z       "presentation_domain_checks_per_execution": null,
+2026-12-09T00:34:46.2910153Z       "presentation_domain_executions": 0,
+2026-12-09T00:34:46.2910715Z       "receipt": "native-shard-soliding-asan-48188490691-1/native-parallel/soliding-asan/receipt.json",
+2026-12-09T00:34:46.2911311Z       "receipt_sha256": "bfb51a1ea8ace0eb780a3287ad7945c31b75bba7a7a356c9cb60aa184d44b3f1",
+2026-12-09T00:34:46.2911751Z       "scientific_outputs": {},
+2026-12-09T00:34:46.2912082Z       "source_case_passes": 0,
+2026-12-09T00:34:46.2912404Z       "suite": "soliding-asan"
+2026-12-09T00:34:46.2912741Z     },
+2026-12-09T00:34:46.2912994Z     {
+2026-12-09T00:34:46.2913253Z       "command_outputs": {
+2026-12-09T00:34:46.2913646Z         "commands/soliding-benchmark-smoke/command.log": {
+2026-12-09T00:34:46.2914036Z           "bytes": 2449,
+2026-12-09T00:34:46.2914438Z           "sha256": "39394c85d38e576fe02be752c1b7f6a9c6352c9fdd44876a65200587389eaeb5"
+2026-12-09T00:34:46.2914845Z         },
+2026-12-09T00:34:46.2915150Z         "commands/soliding-benchmark-smoke/performance.jsonl": {
+2026-12-09T00:34:46.2915510Z           "bytes": 3388,
+2026-12-09T00:34:46.2916099Z           "sha256": "868a4adf3a17c448cae9054d31e4a28b0c3a7097275da54e88d8f65d635cee1a"
+2026-12-09T00:34:46.2916524Z         },
+2026-12-09T00:34:46.2916823Z         "commands/soliding-benchmark-smoke/receipt.json": {
+2026-12-09T00:34:46.2917175Z           "bytes": 2139,
+2026-12-09T00:34:46.2917539Z           "sha256": "3f5b5d3947fdd2b1afb5a55014bc621064ba03f4ec7de652232d631ed2582188"
+2026-12-09T00:34:46.2917967Z         },
+2026-12-09T00:34:46.2918260Z         "commands/soliding-stage3-cost-smoke/command.log": {
+2026-12-09T00:34:46.2918766Z           "bytes": 6842,
+2026-12-09T00:34:46.2919149Z           "sha256": "fcefcb53e4611f6abb526cfb833e7683051388bd981331ad9facea235f379f52"
+2026-12-09T00:34:46.2919543Z         },
+2026-12-09T00:34:46.2919857Z         "commands/soliding-stage3-cost-smoke/performance.jsonl": {
+2026-12-09T00:34:46.2920262Z           "bytes": 3464,
+2026-12-09T00:34:46.2920638Z           "sha256": "4ef1e88299b4752c7ff32ea85ffcb8680d2de57c9fd2e57da823a40e0aa856cd"
+2026-12-09T00:34:46.2921029Z         },
+2026-12-09T00:34:46.2921329Z         "commands/soliding-stage3-cost-smoke/receipt.json": {
+2026-12-09T00:34:46.2921712Z           "bytes": 2140,
+2026-12-09T00:34:46.2922116Z           "sha256": "e89a87fe72a5915731851833b4935836ff096a40c2992aaae38581976d182624"
+2026-12-09T00:34:46.2922561Z         },
+2026-12-09T00:34:46.2922886Z         "commands/soliding-stage3b-validation-apparatus-test/command.log": {
+2026-12-09T00:34:46.2923294Z           "bytes": 604,
+2026-12-09T00:34:46.2923660Z           "sha256": "e7f4678bd1c11843f8f455afbfda0e7372f2757c72d58875030c1b4e05558578"
+2026-12-09T00:34:46.2924064Z         },
+2026-12-09T00:34:46.2924410Z         "commands/soliding-stage3b-validation-apparatus-test/performance.jsonl": {
+2026-12-09T00:34:46.2924857Z           "bytes": 2770,
+2026-12-09T00:34:46.2925213Z           "sha256": "d6eb32a5e4ce202560fad377633c535cc6d7dee9687065f3cfbc550da65a6eba"
+2026-12-09T00:34:46.2925798Z         },
+2026-12-09T00:34:46.2926191Z         "commands/soliding-stage3b-validation-apparatus-test/receipt.json": {
+2026-12-09T00:34:46.2926599Z           "bytes": 2175,
+2026-12-09T00:34:46.2926970Z           "sha256": "dd1622cea66ec7d15b672c0066332258d102a404a62f4543a51ed5c20e24b0dc"
+2026-12-09T00:34:46.2927346Z         },
+2026-12-09T00:34:46.2927619Z         "commands/soliding-test/command.log": {
+2026-12-09T00:34:46.2927955Z           "bytes": 8189,
+2026-12-09T00:34:46.2928311Z           "sha256": "1c453853463f54fd411d82c6c7ba54b20a1fbac0a9a073538b5b91a037fd6cf8"
+2026-12-09T00:34:46.2928701Z         },
+2026-12-09T00:34:46.2929020Z         "commands/soliding-test/performance.jsonl": {
+2026-12-09T00:34:46.2929400Z           "bytes": 2741,
+2026-12-09T00:34:46.2929779Z           "sha256": "83fe67c27a45e4e875ae7cfedc90c542763e41f4dddd23bb2e1d9084f084e250"
+2026-12-09T00:34:46.2930162Z         },
+2026-12-09T00:34:46.2930464Z         "commands/soliding-test/receipt.json": {
+2026-12-09T00:34:46.2930777Z           "bytes": 2117,
+2026-12-09T00:34:46.2931144Z           "sha256": "50e15d881748f041df753530455a6bc188faa8c20ceccd3b26eb2f9a677425a2"
+2026-12-09T00:34:46.2931516Z         },
+2026-12-09T00:34:46.2931791Z         "family/command.log": {
+2026-12-09T00:34:46.2932085Z           "bytes": 18415,
+2026-12-09T00:34:46.2932467Z           "sha256": "69c8d122852a688396766bf146d90dc153b3b41d171ef8cf8933cfe68b43420a"
+2026-12-09T00:34:46.2932868Z         },
+2026-12-09T00:34:46.2933201Z         "family/performance.jsonl": {
+2026-12-09T00:34:46.2933493Z           "bytes": 4092,
+2026-12-09T00:34:46.2933872Z           "sha256": "33ca029f0af695520fcb36f1d1c14151a41adcbb45dc4d516c821060d17695f6"
+2026-12-09T00:34:46.2934249Z         },
+2026-12-09T00:34:46.2934553Z         "family/receipt.json": {
+2026-12-09T00:34:46.2934849Z           "bytes": 2201,
+2026-12-09T00:34:46.2935223Z           "sha256": "6a370112f2df9f55a35e0a9462d842c420cc2d97024221c7b224e8f6a00cdbc7"
+2026-12-09T00:34:46.2935738Z         }
+2026-12-09T00:34:46.2936041Z       },
+2026-12-09T00:34:46.2936298Z       "exit_code_sha256": {
+2026-12-09T00:34:46.2936728Z         "family": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+2026-12-09T00:34:46.2937243Z         "log_capture": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+2026-12-09T00:34:46.2937667Z       },
+2026-12-09T00:34:46.2937905Z       "exit_codes": {
+2026-12-09T00:34:46.2938206Z         "family": 0,
+2026-12-09T00:34:46.2938476Z         "log_capture": 0
+2026-12-09T00:34:46.2938763Z       },
+2026-12-09T00:34:46.2939144Z       "log": "native-shard-soliding-normal-48188490691-1/native-parallel/soliding-normal/run.log",
+2026-12-09T00:34:46.2939704Z       "log_bytes": 18679,
+2026-12-09T00:34:46.2940182Z       "log_sha256": "b169a5b36faabdc6fd063daf8cee824020b3c68fe2508af88c8701c08bd1e38f",
+2026-12-09T00:34:46.2940638Z       "presentation_domain_checks_per_execution": null,
+2026-12-09T00:34:46.2940986Z       "presentation_domain_executions": 0,
+2026-12-09T00:34:46.2941854Z       "receipt": "native-shard-soliding-normal-48188490691-1/native-parallel/soliding-normal/receipt.json",
+2026-12-09T00:34:46.2942445Z       "receipt_sha256": "773395132270ea2d974cb9146701cc3974d4cb8c4c5929fd9a9ee73944e06484",
+2026-12-09T00:34:46.2942918Z       "scientific_outputs": {
+2026-12-09T00:34:46.2943263Z         "stage3b-validation-plan-smoke.json": {
+2026-12-09T00:34:46.2943608Z           "bytes": 331774,
+2026-12-09T00:34:46.2943996Z           "sha256": "b7703e7553581cbfb5d9bf8323ac38ccbb94fe343dcc32719e9e7ad31ac06ee8"
+2026-12-09T00:34:46.2944425Z         },
+2026-12-09T00:34:46.2944733Z         "stage3b-validation-synthetic-smoke.json": {
+2026-12-09T00:34:46.2945070Z           "bytes": 873588,
+2026-12-09T00:34:46.2945443Z           "sha256": "2dba6d5d73b1d2ed07d7cdaa32ee9b9ee1af35abf181913a3520bcd1b0c5f82f"
+2026-12-09T00:34:46.2946055Z         }
+2026-12-09T00:34:46.2946291Z       },
+2026-12-09T00:34:46.2946559Z       "source_case_passes": 0,
+2026-12-09T00:34:46.2946859Z       "suite": "soliding-normal"
+2026-12-09T00:34:46.2947174Z     },
+2026-12-09T00:34:46.2947409Z     {
+2026-12-09T00:34:46.2947670Z       "command_outputs": {
+2026-12-09T00:34:46.2948004Z         "commands/build-tests-tsan/command.log": {
+2026-12-09T00:34:46.2948360Z           "bytes": 15936,
+2026-12-09T00:34:46.2948727Z           "sha256": "4cb4112822749155b5455566ab84b666951251202c8beec4fc99e1be99962e1b"
+2026-12-09T00:34:46.2949143Z         },
+2026-12-09T00:34:46.2949436Z         "commands/build-tests-tsan/performance.jsonl": {
+2026-12-09T00:34:46.2949793Z           "bytes": 2734,
+2026-12-09T00:34:46.2950245Z           "sha256": "ed7824f7313087d5adc5a9b1355fb379740ff042363c9d8e901d67660f9c51b7"
+2026-12-09T00:34:46.2950659Z         },
+2026-12-09T00:34:46.2950942Z         "commands/build-tests-tsan/receipt.json": {
+2026-12-09T00:34:46.2951305Z           "bytes": 2113,
+2026-12-09T00:34:46.2951687Z           "sha256": "1f7a49cbfaf6f95e5ec9530d4035906e7fcde265c09479c1188b72b3b6768510"
+2026-12-09T00:34:46.2952100Z         },
+2026-12-09T00:34:46.2952375Z         "commands/tests-tsan/command.log": {
+2026-12-09T00:34:46.2952722Z           "bytes": 15444,
+2026-12-09T00:34:46.2953095Z           "sha256": "277060a43a438214dde7820a837960e085c87df11b56b49c4859864a62ebb27a"
+2026-12-09T00:34:46.2953495Z         },
+2026-12-09T00:34:46.2953772Z         "commands/tests-tsan/performance.jsonl": {
+2026-12-09T00:34:46.2954162Z           "bytes": 2734,
+2026-12-09T00:34:46.2954513Z           "sha256": "73f9fed9df9f1d31c832c279866dea89c559e8f45d72686bc2fe91a0f77e4d2b"
+2026-12-09T00:34:46.2954952Z         },
+2026-12-09T00:34:46.2955270Z         "commands/tests-tsan/receipt.json": {
+2026-12-09T00:34:46.2955829Z           "bytes": 2150,
+2026-12-09T00:34:46.2956227Z           "sha256": "86bf4c134cefc850c81f09170658a8d8c83b94e94925d6e338aed12d5f47f01c"
+2026-12-09T00:34:46.2956773Z         },
+2026-12-09T00:34:46.2957060Z         "family/command.log": {
+2026-12-09T00:34:46.2957360Z           "bytes": 31501,
+2026-12-09T00:34:46.2957754Z           "sha256": "c95e913f9721121a4072ec6caca91e88efe4007b9dde60bb81c3ab4e6f16d645"
+2026-12-09T00:34:46.2958151Z         },
+2026-12-09T00:34:46.2958432Z         "family/performance.jsonl": {
+2026-12-09T00:34:46.2958748Z           "bytes": 2726,
+2026-12-09T00:34:46.2959225Z           "sha256": "eb2b0a6ac769cdfda140902175ac1bb38275369fb00ae8421b4018e8451fc330"
+2026-12-09T00:34:46.2959630Z         },
+2026-12-09T00:34:46.2959905Z         "family/receipt.json": {
+2026-12-09T00:34:46.2960201Z           "bytes": 2164,
+2026-12-09T00:34:46.2960593Z           "sha256": "60735b43c19114f887ebb1812aefe7906afd871f52740ba5d252684232d13c7d"
+2026-12-09T00:34:46.2961073Z         }
+2026-12-09T00:34:46.2961327Z       },
+2026-12-09T00:34:46.2961577Z       "exit_code_sha256": {
+2026-12-09T00:34:46.2961968Z         "family": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+2026-12-09T00:34:46.2962480Z         "log_capture": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+2026-12-09T00:34:46.2962933Z       },
+2026-12-09T00:34:46.2963170Z       "exit_codes": {
+2026-12-09T00:34:46.2963465Z         "family": 0,
+2026-12-09T00:34:46.2963723Z         "log_capture": 0
+2026-12-09T00:34:46.2963993Z       },
+2026-12-09T00:34:46.2964413Z       "log": "native-shard-tsan-48188490691-1/native-parallel/tsan/run.log",
+2026-12-09T00:34:46.2964823Z       "log_bytes": 31734,
+2026-12-09T00:34:46.2965207Z       "log_sha256": "defe31545fe0d1596f809c68cf6b38bb04b5faf385de86791f9a560cf5668a0b",
+2026-12-09T00:34:46.2965810Z       "presentation_domain_checks_per_execution": null,
+2026-12-09T00:34:46.2966166Z       "presentation_domain_executions": 0,
+2026-12-09T00:34:46.2966664Z       "receipt": "native-shard-tsan-48188490691-1/native-parallel/tsan/receipt.json",
+2026-12-09T00:34:46.2967178Z       "receipt_sha256": "4cfa18362dda8ba9a896cfa99ec39c934554d240651e7fb464b9a6ce50415493",
+2026-12-09T00:34:46.2967628Z       "scientific_outputs": {},
+2026-12-09T00:34:46.2967928Z       "source_case_passes": 198,
+2026-12-09T00:34:46.2968244Z       "suite": "tsan"
+2026-12-09T00:34:46.2968491Z     },
+2026-12-09T00:34:46.2968775Z     {
+2026-12-09T00:34:46.2969022Z       "command_outputs": {
+2026-12-09T00:34:46.2969396Z         "commands/physics-characterisation-sanitize/command.log": {
+2026-12-09T00:34:46.2969747Z           "bytes": 7333,
+2026-12-09T00:34:46.2970142Z           "sha256": "b9a5cb6ad734eb40cc6f2e638c0776c196fcfc6f39969a2a4424a7aaa1ae846c"
+2026-12-09T00:34:46.2970574Z         },
+2026-12-09T00:34:46.2970917Z         "commands/physics-characterisation-sanitize/performance.jsonl": {
+2026-12-09T00:34:46.2971333Z           "bytes": 2760,
+2026-12-09T00:34:46.2971712Z           "sha256": "852efa7bc8013a4d74297de53ba15823d31ccb8c8cc6c43f15d44a329640fd38"
+2026-12-09T00:34:46.2972112Z         },
+2026-12-09T00:34:46.2972439Z         "commands/physics-characterisation-sanitize/receipt.json": {
+2026-12-09T00:34:46.2972804Z           "bytes": 2272,
+2026-12-09T00:34:46.2973177Z           "sha256": "cf65e89a88c7b16db6d4384d8d992a409c41381db18de1beb035c45bad1cb0a1"
+2026-12-09T00:34:46.2973580Z         },
+2026-12-09T00:34:46.2973860Z         "commands/worldgen-sanitize/command.log": {
+2026-12-09T00:34:46.2974217Z           "bytes": 45216,
+2026-12-09T00:34:46.2974608Z           "sha256": "cc587ec5fceaa55beb21a1e9718ccf08035c72ed512fc6fc65ba6274b669d83e"
+2026-12-09T00:34:46.2975002Z         },
+2026-12-09T00:34:46.2975293Z         "commands/worldgen-sanitize/performance.jsonl": {
+2026-12-09T00:34:46.2975776Z           "bytes": 2743,
+2026-12-09T00:34:46.2976172Z           "sha256": "2e6e9d27b548989c6c392c95a6a2aa92f386db65655980bd2ef071219e882481"
+2026-12-09T00:34:46.2976578Z         },
+2026-12-09T00:34:46.2976855Z         "commands/worldgen-sanitize/receipt.json": {
+2026-12-09T00:34:46.2977214Z           "bytes": 2290,
+2026-12-09T00:34:46.2977654Z           "sha256": "029980ab572710e9bdaa87a7a42494e27aaf0a775b047342cdb9b6897059891f"
+2026-12-09T00:34:46.2978049Z         },
+2026-12-09T00:34:46.2978298Z         "commands/worldgen-test/command.log": {
+2026-12-09T00:34:46.2978658Z           "bytes": 26580,
+2026-12-09T00:34:46.2979016Z           "sha256": "00f2b50cde79f052f1db5f1fc9ade6150a1e7e37a32a1eeec8384abb624f40cb"
+2026-12-09T00:34:46.2979429Z         },
+2026-12-09T00:34:46.2979698Z         "commands/worldgen-test/performance.jsonl": {
+2026-12-09T00:34:46.2980065Z           "bytes": 2738,
+2026-12-09T00:34:46.2980414Z           "sha256": "44f2cab64b1e01449b8ea2bad2e5e70351caa3110ade81111bd55c8d0927a865"
+2026-12-09T00:34:46.2980817Z         },
+2026-12-09T00:34:46.2981115Z         "commands/worldgen-test/receipt.json": {
+2026-12-09T00:34:46.2981455Z           "bytes": 2175,
+2026-12-09T00:34:46.2981919Z           "sha256": "410c24065a93c29dee82feed6b130bdad265c9c6432eb26df75d2e052c5c6a87"
+2026-12-09T00:34:46.2982306Z         },
+2026-12-09T00:34:46.2982571Z         "family/command.log": {
+2026-12-09T00:34:46.2982891Z           "bytes": 79646,
+2026-12-09T00:34:46.2983259Z           "sha256": "bfe01942c8970f6140abcd9852cfd5dd30a954fb965f586d47a2b6199e04f7ec"
+2026-12-09T00:34:46.2983644Z         },
+2026-12-09T00:34:46.2983925Z         "family/performance.jsonl": {
+2026-12-09T00:34:46.2984231Z           "bytes": 2740,
+2026-12-09T00:34:46.2984628Z           "sha256": "1b166429c6b0c2cdd19cb6817a0c4697888c806ba072e57ee426d37a8af07352"
+2026-12-09T00:34:46.2985049Z         },
+2026-12-09T00:34:46.2985357Z         "family/receipt.json": {
+2026-12-09T00:34:46.2985806Z           "bytes": 2177,
+2026-12-09T00:34:46.2986214Z           "sha256": "24ce11cc5b552d079db6fc6bf382caeca01d140776cd6c3aadc4896cb2353b40"
+2026-12-09T00:34:46.2986596Z         }
+2026-12-09T00:34:46.2986863Z       },
+2026-12-09T00:34:46.2987114Z       "exit_code_sha256": {
+2026-12-09T00:34:46.2987502Z         "family": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+2026-12-09T00:34:46.2988019Z         "log_capture": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+2026-12-09T00:34:46.2988458Z       },
+2026-12-09T00:34:46.2988695Z       "exit_codes": {
+2026-12-09T00:34:46.2988970Z         "family": 0,
+2026-12-09T00:34:46.2989246Z         "log_capture": 0
+2026-12-09T00:34:46.2989521Z       },
+2026-12-09T00:34:46.2989944Z       "log": "native-shard-worldgen-48188490691-1/native-parallel/worldgen/run.log",
+2026-12-09T00:34:46.2990381Z       "log_bytes": 79891,
+2026-12-09T00:34:46.2990790Z       "log_sha256": "cd7e59c40551a575af7dbf068912cab60f8475ee458b5af01f173d673e70d8b1",
+2026-12-09T00:34:46.2991288Z       "presentation_domain_checks_per_execution": null,
+2026-12-09T00:34:46.2991637Z       "presentation_domain_executions": 0,
+2026-12-09T00:34:46.2992111Z       "receipt": "native-shard-worldgen-48188490691-1/native-parallel/worldgen/receipt.json",
+2026-12-09T00:34:46.2992710Z       "receipt_sha256": "6b6e2eae39795ec6f57230a826c357315617d2f07edfa06f994ce5aeb87ae956",
+2026-12-09T00:34:46.2993168Z       "scientific_outputs": {
+2026-12-09T00:34:46.2993539Z         "physics-cli-validation/sanitized/invalid-0-lower.jsonl": {
+2026-12-09T00:34:46.2993938Z           "bytes": 0,
+2026-12-09T00:34:46.2994290Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.2994698Z         },
+2026-12-09T00:34:46.2995021Z         "physics-cli-validation/sanitized/invalid-0-lower.stderr.log": {
+2026-12-09T00:34:46.2995434Z           "bytes": 24,
+2026-12-09T00:34:46.2996021Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.2996476Z         },
+2026-12-09T00:34:46.2996800Z         "physics-cli-validation/sanitized/invalid-0-upper.jsonl": {
+2026-12-09T00:34:46.2997176Z           "bytes": 0,
+2026-12-09T00:34:46.2997564Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.2997949Z         },
+2026-12-09T00:34:46.2998274Z         "physics-cli-validation/sanitized/invalid-0-upper.stderr.log": {
+2026-12-09T00:34:46.2998655Z           "bytes": 24,
+2026-12-09T00:34:46.2999017Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.2999411Z         },
+2026-12-09T00:34:46.2999775Z         "physics-cli-validation/sanitized/invalid-1-lower.jsonl": {
+2026-12-09T00:34:46.3000119Z           "bytes": 0,
+2026-12-09T00:34:46.3000521Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3000899Z         },
+2026-12-09T00:34:46.3001247Z         "physics-cli-validation/sanitized/invalid-1-lower.stderr.log": {
+2026-12-09T00:34:46.3001611Z           "bytes": 24,
+2026-12-09T00:34:46.3001984Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3002455Z         },
+2026-12-09T00:34:46.3002809Z         "physics-cli-validation/sanitized/invalid-1-upper.jsonl": {
+2026-12-09T00:34:46.3003164Z           "bytes": 0,
+2026-12-09T00:34:46.3003573Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3003951Z         },
+2026-12-09T00:34:46.3004303Z         "physics-cli-validation/sanitized/invalid-1-upper.stderr.log": {
+2026-12-09T00:34:46.3004704Z           "bytes": 24,
+2026-12-09T00:34:46.3005080Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3005473Z         },
+2026-12-09T00:34:46.3006091Z         "physics-cli-validation/sanitized/invalid-10-lower.jsonl": {
+2026-12-09T00:34:46.3006454Z           "bytes": 0,
+2026-12-09T00:34:46.3006829Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3007225Z         },
+2026-12-09T00:34:46.3007594Z         "physics-cli-validation/sanitized/invalid-10-lower.stderr.log": {
+2026-12-09T00:34:46.3007953Z           "bytes": 24,
+2026-12-09T00:34:46.3008339Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3008723Z         },
+2026-12-09T00:34:46.3009065Z         "physics-cli-validation/sanitized/invalid-10-upper.jsonl": {
+2026-12-09T00:34:46.3009406Z           "bytes": 0,
+2026-12-09T00:34:46.3009788Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3010166Z         },
+2026-12-09T00:34:46.3010520Z         "physics-cli-validation/sanitized/invalid-10-upper.stderr.log": {
+2026-12-09T00:34:46.3010924Z           "bytes": 24,
+2026-12-09T00:34:46.3011310Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3011715Z         },
+2026-12-09T00:34:46.3012030Z         "physics-cli-validation/sanitized/invalid-11-lower.jsonl": {
+2026-12-09T00:34:46.3012378Z           "bytes": 0,
+2026-12-09T00:34:46.3012754Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3013140Z         },
+2026-12-09T00:34:46.3013470Z         "physics-cli-validation/sanitized/invalid-11-lower.stderr.log": {
+2026-12-09T00:34:46.3013841Z           "bytes": 24,
+2026-12-09T00:34:46.3014223Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3014678Z         },
+2026-12-09T00:34:46.3014983Z         "physics-cli-validation/sanitized/invalid-11-upper.jsonl": {
+2026-12-09T00:34:46.3015350Z           "bytes": 0,
+2026-12-09T00:34:46.3015859Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3016264Z         },
+2026-12-09T00:34:46.3016590Z         "physics-cli-validation/sanitized/invalid-11-upper.stderr.log": {
+2026-12-09T00:34:46.3016989Z           "bytes": 24,
+2026-12-09T00:34:46.3017350Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3017746Z         },
+2026-12-09T00:34:46.3018052Z         "physics-cli-validation/sanitized/invalid-12-lower.jsonl": {
+2026-12-09T00:34:46.3018457Z           "bytes": 0,
+2026-12-09T00:34:46.3018805Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3019191Z         },
+2026-12-09T00:34:46.3019510Z         "physics-cli-validation/sanitized/invalid-12-lower.stderr.log": {
+2026-12-09T00:34:46.3019912Z           "bytes": 24,
+2026-12-09T00:34:46.3020265Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3020683Z         },
+2026-12-09T00:34:46.3020997Z         "physics-cli-validation/sanitized/invalid-12-upper.jsonl": {
+2026-12-09T00:34:46.3021374Z           "bytes": 0,
+2026-12-09T00:34:46.3021722Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3022134Z         },
+2026-12-09T00:34:46.3022446Z         "physics-cli-validation/sanitized/invalid-12-upper.stderr.log": {
+2026-12-09T00:34:46.3022933Z           "bytes": 24,
+2026-12-09T00:34:46.3023282Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3023688Z         },
+2026-12-09T00:34:46.3023999Z         "physics-cli-validation/sanitized/invalid-13-lower.jsonl": {
+2026-12-09T00:34:46.3024372Z           "bytes": 0,
+2026-12-09T00:34:46.3024711Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3025111Z         },
+2026-12-09T00:34:46.3025483Z         "physics-cli-validation/sanitized/invalid-13-lower.stderr.log": {
+2026-12-09T00:34:46.3026077Z           "bytes": 24,
+2026-12-09T00:34:46.3026481Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3026887Z         },
+2026-12-09T00:34:46.3027206Z         "physics-cli-validation/sanitized/invalid-13-upper.jsonl": {
+2026-12-09T00:34:46.3027563Z           "bytes": 0,
+2026-12-09T00:34:46.3027926Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3028329Z         },
+2026-12-09T00:34:46.3028654Z         "physics-cli-validation/sanitized/invalid-13-upper.stderr.log": {
+2026-12-09T00:34:46.3029031Z           "bytes": 24,
+2026-12-09T00:34:46.3029464Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3029940Z         },
+2026-12-09T00:34:46.3030289Z         "physics-cli-validation/sanitized/invalid-14-lower.jsonl": {
+2026-12-09T00:34:46.3030649Z           "bytes": 0,
+2026-12-09T00:34:46.3031030Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3031431Z         },
+2026-12-09T00:34:46.3031774Z         "physics-cli-validation/sanitized/invalid-14-lower.stderr.log": {
+2026-12-09T00:34:46.3032148Z           "bytes": 24,
+2026-12-09T00:34:46.3032531Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3032968Z         },
+2026-12-09T00:34:46.3033314Z         "physics-cli-validation/sanitized/invalid-14-upper.jsonl": {
+2026-12-09T00:34:46.3033656Z           "bytes": 0,
+2026-12-09T00:34:46.3034033Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3034401Z         },
+2026-12-09T00:34:46.3034734Z         "physics-cli-validation/sanitized/invalid-14-upper.stderr.log": {
+2026-12-09T00:34:46.3035103Z           "bytes": 24,
+2026-12-09T00:34:46.3035513Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3036108Z         },
+2026-12-09T00:34:46.3036452Z         "physics-cli-validation/sanitized/invalid-15-lower.jsonl": {
+2026-12-09T00:34:46.3036823Z           "bytes": 0,
+2026-12-09T00:34:46.3037220Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3037589Z         },
+2026-12-09T00:34:46.3037932Z         "physics-cli-validation/sanitized/invalid-15-lower.stderr.log": {
+2026-12-09T00:34:46.3038290Z           "bytes": 24,
+2026-12-09T00:34:46.3038686Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3039058Z         },
+2026-12-09T00:34:46.3039394Z         "physics-cli-validation/sanitized/invalid-15-upper.jsonl": {
+2026-12-09T00:34:46.3039730Z           "bytes": 0,
+2026-12-09T00:34:46.3040123Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3040526Z         },
+2026-12-09T00:34:46.3040851Z         "physics-cli-validation/sanitized/invalid-15-upper.stderr.log": {
+2026-12-09T00:34:46.3041276Z           "bytes": 24,
+2026-12-09T00:34:46.3041637Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3042023Z         },
+2026-12-09T00:34:46.3042338Z         "physics-cli-validation/sanitized/invalid-16-lower.jsonl": {
+2026-12-09T00:34:46.3042708Z           "bytes": 0,
+2026-12-09T00:34:46.3043148Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3043535Z         },
+2026-12-09T00:34:46.3043866Z         "physics-cli-validation/sanitized/invalid-16-lower.stderr.log": {
+2026-12-09T00:34:46.3044325Z           "bytes": 24,
+2026-12-09T00:34:46.3044679Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3045081Z         },
+2026-12-09T00:34:46.3045403Z         "physics-cli-validation/sanitized/invalid-16-upper.jsonl": {
+2026-12-09T00:34:46.3045916Z           "bytes": 0,
+2026-12-09T00:34:46.3046334Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3046730Z         },
+2026-12-09T00:34:46.3047066Z         "physics-cli-validation/sanitized/invalid-16-upper.stderr.log": {
+2026-12-09T00:34:46.3047453Z           "bytes": 24,
+2026-12-09T00:34:46.3047838Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3048250Z         },
+2026-12-09T00:34:46.3048562Z         "physics-cli-validation/sanitized/invalid-17-lower.jsonl": {
+2026-12-09T00:34:46.3048928Z           "bytes": 0,
+2026-12-09T00:34:46.3049281Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3049684Z         },
+2026-12-09T00:34:46.3050007Z         "physics-cli-validation/sanitized/invalid-17-lower.stderr.log": {
+2026-12-09T00:34:46.3050398Z           "bytes": 24,
+2026-12-09T00:34:46.3050758Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3051167Z         },
+2026-12-09T00:34:46.3051493Z         "physics-cli-validation/sanitized/invalid-17-upper.jsonl": {
+2026-12-09T00:34:46.3051867Z           "bytes": 0,
+2026-12-09T00:34:46.3052208Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3052621Z         },
+2026-12-09T00:34:46.3052915Z         "physics-cli-validation/sanitized/invalid-17-upper.stderr.log": {
+2026-12-09T00:34:46.3053384Z           "bytes": 24,
+2026-12-09T00:34:46.3053733Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3054151Z         },
+2026-12-09T00:34:46.3054452Z         "physics-cli-validation/sanitized/invalid-18-lower.jsonl": {
+2026-12-09T00:34:46.3054861Z           "bytes": 0,
+2026-12-09T00:34:46.3055250Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3055763Z         },
+2026-12-09T00:34:46.3056107Z         "physics-cli-validation/sanitized/invalid-18-lower.stderr.log": {
+2026-12-09T00:34:46.3056490Z           "bytes": 6,
+2026-12-09T00:34:46.3056873Z           "sha256": "ebfa9aaf1fd7252153d4ec6af4a3f621a97fc622869a796a51de4928fd27c0ee"
+2026-12-09T00:34:46.3057262Z         },
+2026-12-09T00:34:46.3057579Z         "physics-cli-validation/sanitized/invalid-18-upper.jsonl": {
+2026-12-09T00:34:46.3057935Z           "bytes": 0,
+2026-12-09T00:34:46.3058344Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3058751Z         },
+2026-12-09T00:34:46.3059082Z         "physics-cli-validation/sanitized/invalid-18-upper.stderr.log": {
+2026-12-09T00:34:46.3059447Z           "bytes": 6,
+2026-12-09T00:34:46.3059833Z           "sha256": "ebfa9aaf1fd7252153d4ec6af4a3f621a97fc622869a796a51de4928fd27c0ee"
+2026-12-09T00:34:46.3060221Z         },
+2026-12-09T00:34:46.3060551Z         "physics-cli-validation/sanitized/invalid-19-lower.jsonl": {
+2026-12-09T00:34:46.3060921Z           "bytes": 0,
+2026-12-09T00:34:46.3061287Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3061661Z         },
+2026-12-09T00:34:46.3062001Z         "physics-cli-validation/sanitized/invalid-19-lower.stderr.log": {
+2026-12-09T00:34:46.3062405Z           "bytes": 6,
+2026-12-09T00:34:46.3062772Z           "sha256": "ebfa9aaf1fd7252153d4ec6af4a3f621a97fc622869a796a51de4928fd27c0ee"
+2026-12-09T00:34:46.3063237Z         },
+2026-12-09T00:34:46.3063569Z         "physics-cli-validation/sanitized/invalid-19-upper.jsonl": {
+2026-12-09T00:34:46.3063943Z           "bytes": 0,
+2026-12-09T00:34:46.3064340Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3064720Z         },
+2026-12-09T00:34:46.3065057Z         "physics-cli-validation/sanitized/invalid-19-upper.stderr.log": {
+2026-12-09T00:34:46.3065440Z           "bytes": 6,
+2026-12-09T00:34:46.3065997Z           "sha256": "ebfa9aaf1fd7252153d4ec6af4a3f621a97fc622869a796a51de4928fd27c0ee"
+2026-12-09T00:34:46.3066374Z         },
+2026-12-09T00:34:46.3066804Z         "physics-cli-validation/sanitized/invalid-2-lower.jsonl": {
+2026-12-09T00:34:46.3067143Z           "bytes": 0,
+2026-12-09T00:34:46.3067517Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3067884Z         },
+2026-12-09T00:34:46.3068244Z         "physics-cli-validation/sanitized/invalid-2-lower.stderr.log": {
+2026-12-09T00:34:46.3068601Z           "bytes": 24,
+2026-12-09T00:34:46.3068982Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3069355Z         },
+2026-12-09T00:34:46.3069733Z         "physics-cli-validation/sanitized/invalid-2-upper.jsonl": {
+2026-12-09T00:34:46.3070202Z           "bytes": 0,
+2026-12-09T00:34:46.3070583Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3070988Z         },
+2026-12-09T00:34:46.3071329Z         "physics-cli-validation/sanitized/invalid-2-upper.stderr.log": {
+2026-12-09T00:34:46.3071711Z           "bytes": 24,
+2026-12-09T00:34:46.3072091Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3072515Z         },
+2026-12-09T00:34:46.3072832Z         "physics-cli-validation/sanitized/invalid-20-lower.jsonl": {
+2026-12-09T00:34:46.3073217Z           "bytes": 0,
+2026-12-09T00:34:46.3073608Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3074012Z         },
+2026-12-09T00:34:46.3074331Z         "physics-cli-validation/sanitized/invalid-20-lower.stderr.log": {
+2026-12-09T00:34:46.3074706Z           "bytes": 24,
+2026-12-09T00:34:46.3075062Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3075468Z         },
+2026-12-09T00:34:46.3075904Z         "physics-cli-validation/sanitized/invalid-20-upper.jsonl": {
+2026-12-09T00:34:46.3076277Z           "bytes": 0,
+2026-12-09T00:34:46.3076634Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3077108Z         },
+2026-12-09T00:34:46.3077428Z         "physics-cli-validation/sanitized/invalid-20-upper.stderr.log": {
+2026-12-09T00:34:46.3077803Z           "bytes": 24,
+2026-12-09T00:34:46.3078174Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3078576Z         },
+2026-12-09T00:34:46.3078882Z         "physics-cli-validation/sanitized/invalid-21-lower.jsonl": {
+2026-12-09T00:34:46.3079256Z           "bytes": 0,
+2026-12-09T00:34:46.3079704Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3080091Z         },
+2026-12-09T00:34:46.3080412Z         "physics-cli-validation/sanitized/invalid-21-lower.stderr.log": {
+2026-12-09T00:34:46.3080816Z           "bytes": 24,
+2026-12-09T00:34:46.3081178Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3081585Z         },
+2026-12-09T00:34:46.3081884Z         "physics-cli-validation/sanitized/invalid-21-upper.jsonl": {
+2026-12-09T00:34:46.3082257Z           "bytes": 0,
+2026-12-09T00:34:46.3082611Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3083006Z         },
+2026-12-09T00:34:46.3083315Z         "physics-cli-validation/sanitized/invalid-21-upper.stderr.log": {
+2026-12-09T00:34:46.3083805Z           "bytes": 24,
+2026-12-09T00:34:46.3084159Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3084600Z         },
+2026-12-09T00:34:46.3084930Z         "physics-cli-validation/sanitized/invalid-22-lower.jsonl": {
+2026-12-09T00:34:46.3085539Z           "bytes": 0,
+2026-12-09T00:34:46.3086054Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3086443Z         },
+2026-12-09T00:34:46.3086772Z         "physics-cli-validation/sanitized/invalid-22-lower.stderr.log": {
+2026-12-09T00:34:46.3087217Z           "bytes": 24,
+2026-12-09T00:34:46.3087583Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3087978Z         },
+2026-12-09T00:34:46.3088331Z         "physics-cli-validation/sanitized/invalid-22-upper.jsonl": {
+2026-12-09T00:34:46.3088722Z           "bytes": 0,
+2026-12-09T00:34:46.3089090Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3089459Z         },
+2026-12-09T00:34:46.3089816Z         "physics-cli-validation/sanitized/invalid-22-upper.stderr.log": {
+2026-12-09T00:34:46.3090182Z           "bytes": 24,
+2026-12-09T00:34:46.3090554Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3090931Z         },
+2026-12-09T00:34:46.3091277Z         "physics-cli-validation/sanitized/invalid-23-lower.jsonl": {
+2026-12-09T00:34:46.3091625Z           "bytes": 0,
+2026-12-09T00:34:46.3092027Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3092414Z         },
+2026-12-09T00:34:46.3092751Z         "physics-cli-validation/sanitized/invalid-23-lower.stderr.log": {
+2026-12-09T00:34:46.3093117Z           "bytes": 6,
+2026-12-09T00:34:46.3093489Z           "sha256": "ebfa9aaf1fd7252153d4ec6af4a3f621a97fc622869a796a51de4928fd27c0ee"
+2026-12-09T00:34:46.3093891Z         },
+2026-12-09T00:34:46.3094234Z         "physics-cli-validation/sanitized/invalid-23-upper.jsonl": {
+2026-12-09T00:34:46.3094583Z           "bytes": 0,
+2026-12-09T00:34:46.3094949Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3095341Z         },
+2026-12-09T00:34:46.3095846Z         "physics-cli-validation/sanitized/invalid-23-upper.stderr.log": {
+2026-12-09T00:34:46.3096211Z           "bytes": 6,
+2026-12-09T00:34:46.3096606Z           "sha256": "ebfa9aaf1fd7252153d4ec6af4a3f621a97fc622869a796a51de4928fd27c0ee"
+2026-12-09T00:34:46.3096994Z         },
+2026-12-09T00:34:46.3097650Z         "physics-cli-validation/sanitized/invalid-3-lower.jsonl": {
+2026-12-09T00:34:46.3097983Z           "bytes": 0,
+2026-12-09T00:34:46.3098361Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3098741Z         },
+2026-12-09T00:34:46.3099089Z         "physics-cli-validation/sanitized/invalid-3-lower.stderr.log": {
+2026-12-09T00:34:46.3099446Z           "bytes": 24,
+2026-12-09T00:34:46.3099872Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3100264Z         },
+2026-12-09T00:34:46.3100577Z         "physics-cli-validation/sanitized/invalid-3-upper.jsonl": {
+2026-12-09T00:34:46.3100973Z           "bytes": 0,
+2026-12-09T00:34:46.3101351Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3101732Z         },
+2026-12-09T00:34:46.3102062Z         "physics-cli-validation/sanitized/invalid-3-upper.stderr.log": {
+2026-12-09T00:34:46.3102458Z           "bytes": 24,
+2026-12-09T00:34:46.3102840Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3103257Z         },
+2026-12-09T00:34:46.3103568Z         "physics-cli-validation/sanitized/invalid-4-lower.jsonl": {
+2026-12-09T00:34:46.3103927Z           "bytes": 0,
+2026-12-09T00:34:46.3104369Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3104757Z         },
+2026-12-09T00:34:46.3105075Z         "physics-cli-validation/sanitized/invalid-4-lower.stderr.log": {
+2026-12-09T00:34:46.3105466Z           "bytes": 24,
+2026-12-09T00:34:46.3105975Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3106392Z         },
+2026-12-09T00:34:46.3106704Z         "physics-cli-validation/sanitized/invalid-4-upper.jsonl": {
+2026-12-09T00:34:46.3107112Z           "bytes": 0,
+2026-12-09T00:34:46.3107524Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3107917Z         },
+2026-12-09T00:34:46.3108235Z         "physics-cli-validation/sanitized/invalid-4-upper.stderr.log": {
+2026-12-09T00:34:46.3108648Z           "bytes": 24,
+2026-12-09T00:34:46.3109009Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3109400Z         },
+2026-12-09T00:34:46.3109724Z         "physics-cli-validation/sanitized/invalid-5-lower.jsonl": {
+2026-12-09T00:34:46.3110252Z           "bytes": 0,
+2026-12-09T00:34:46.3110619Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3111057Z         },
+2026-12-09T00:34:46.3111393Z         "physics-cli-validation/sanitized/invalid-5-lower.stderr.log": {
+2026-12-09T00:34:46.3111794Z           "bytes": 24,
+2026-12-09T00:34:46.3112144Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3112558Z         },
+2026-12-09T00:34:46.3112880Z         "physics-cli-validation/sanitized/invalid-5-upper.jsonl": {
+2026-12-09T00:34:46.3113264Z           "bytes": 0,
+2026-12-09T00:34:46.3113621Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3114031Z         },
+2026-12-09T00:34:46.3114409Z         "physics-cli-validation/sanitized/invalid-5-upper.stderr.log": {
+2026-12-09T00:34:46.3114777Z           "bytes": 24,
+2026-12-09T00:34:46.3115138Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3115534Z         },
+2026-12-09T00:34:46.3116087Z         "physics-cli-validation/sanitized/invalid-6-lower.jsonl": {
+2026-12-09T00:34:46.3116452Z           "bytes": 0,
+2026-12-09T00:34:46.3116812Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3117213Z         },
+2026-12-09T00:34:46.3117543Z         "physics-cli-validation/sanitized/invalid-6-lower.stderr.log": {
+2026-12-09T00:34:46.3117918Z           "bytes": 24,
+2026-12-09T00:34:46.3118320Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3118713Z         },
+2026-12-09T00:34:46.3119034Z         "physics-cli-validation/sanitized/invalid-6-upper.jsonl": {
+2026-12-09T00:34:46.3119382Z           "bytes": 0,
+2026-12-09T00:34:46.3119756Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3120150Z         },
+2026-12-09T00:34:46.3120476Z         "physics-cli-validation/sanitized/invalid-6-upper.stderr.log": {
+2026-12-09T00:34:46.3121343Z           "bytes": 24,
+2026-12-09T00:34:46.3121718Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3122114Z         },
+2026-12-09T00:34:46.3122461Z         "physics-cli-validation/sanitized/invalid-7-lower.jsonl": {
+2026-12-09T00:34:46.3122806Z           "bytes": 0,
+2026-12-09T00:34:46.3123190Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3123560Z         },
+2026-12-09T00:34:46.3123893Z         "physics-cli-validation/sanitized/invalid-7-lower.stderr.log": {
+2026-12-09T00:34:46.3124250Z           "bytes": 24,
+2026-12-09T00:34:46.3124636Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3125097Z         },
+2026-12-09T00:34:46.3125436Z         "physics-cli-validation/sanitized/invalid-7-upper.jsonl": {
+2026-12-09T00:34:46.3125921Z           "bytes": 0,
+2026-12-09T00:34:46.3126338Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3126703Z         },
+2026-12-09T00:34:46.3127054Z         "physics-cli-validation/sanitized/invalid-7-upper.stderr.log": {
+2026-12-09T00:34:46.3127404Z           "bytes": 24,
+2026-12-09T00:34:46.3127800Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3128163Z         },
+2026-12-09T00:34:46.3128557Z         "physics-cli-validation/sanitized/invalid-8-lower.jsonl": {
+2026-12-09T00:34:46.3128910Z           "bytes": 0,
+2026-12-09T00:34:46.3129291Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3129722Z         },
+2026-12-09T00:34:46.3130048Z         "physics-cli-validation/sanitized/invalid-8-lower.stderr.log": {
+2026-12-09T00:34:46.3130431Z           "bytes": 24,
+2026-12-09T00:34:46.3130800Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3131187Z         },
+2026-12-09T00:34:46.3131507Z         "physics-cli-validation/sanitized/invalid-8-upper.jsonl": {
+2026-12-09T00:34:46.3131876Z           "bytes": 0,
+2026-12-09T00:34:46.3132229Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3132638Z         },
+2026-12-09T00:34:46.3132981Z         "physics-cli-validation/sanitized/invalid-8-upper.stderr.log": {
+2026-12-09T00:34:46.3133382Z           "bytes": 24,
+2026-12-09T00:34:46.3133738Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3134129Z         },
+2026-12-09T00:34:46.3134447Z         "physics-cli-validation/sanitized/invalid-9-lower.jsonl": {
+2026-12-09T00:34:46.3134815Z           "bytes": 0,
+2026-12-09T00:34:46.3135174Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3135684Z         },
+2026-12-09T00:34:46.3136031Z         "physics-cli-validation/sanitized/invalid-9-lower.stderr.log": {
+2026-12-09T00:34:46.3136416Z           "bytes": 24,
+2026-12-09T00:34:46.3136783Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3137207Z         },
+2026-12-09T00:34:46.3137529Z         "physics-cli-validation/sanitized/invalid-9-upper.jsonl": {
+2026-12-09T00:34:46.3137893Z           "bytes": 0,
+2026-12-09T00:34:46.3138245Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3138658Z         },
+2026-12-09T00:34:46.3138975Z         "physics-cli-validation/sanitized/invalid-9-upper.stderr.log": {
+2026-12-09T00:34:46.3139346Z           "bytes": 24,
+2026-12-09T00:34:46.3139706Z           "sha256": "c1155dfd322d72c16acbedf1653189ead9151aae146fc2c4d0df1d0e6dbbab67"
+2026-12-09T00:34:46.3140119Z         },
+2026-12-09T00:34:46.3140451Z         "physics-cli-validation/sanitized/material-100-lower.jsonl": {
+2026-12-09T00:34:46.3140840Z           "bytes": 2201,
+2026-12-09T00:34:46.3141193Z           "sha256": "1f54f975511e8e9945e2f362f757a55c48ca6e0a15860a0b51591add838cef77"
+2026-12-09T00:34:46.3141609Z         },
+2026-12-09T00:34:46.3141929Z         "physics-cli-validation/sanitized/material-100-lower.stderr.log": {
+2026-12-09T00:34:46.3142325Z           "bytes": 0,
+2026-12-09T00:34:46.3142667Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3143091Z         },
+2026-12-09T00:34:46.3143403Z         "physics-cli-validation/sanitized/material-100-upper.jsonl": {
+2026-12-09T00:34:46.3143791Z           "bytes": 2207,
+2026-12-09T00:34:46.3144201Z           "sha256": "5e2f0b0e546bd0ebf407612add680c43f440c50b7e8fc48ddb646332bd844bbe"
+2026-12-09T00:34:46.3144611Z         },
+2026-12-09T00:34:46.3144943Z         "physics-cli-validation/sanitized/material-100-upper.stderr.log": {
+2026-12-09T00:34:46.3145405Z           "bytes": 0,
+2026-12-09T00:34:46.3145988Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3146379Z         },
+2026-12-09T00:34:46.3146699Z         "physics-cli-validation/sanitized/material-101-lower.jsonl": {
+2026-12-09T00:34:46.3147073Z           "bytes": 2201,
+2026-12-09T00:34:46.3147498Z           "sha256": "1be5fa930eee6cea77d662eb9cdc2246b3f8a63523d3c4ab5cc7e548cbd07cf7"
+2026-12-09T00:34:46.3147886Z         },
+2026-12-09T00:34:46.3148315Z         "physics-cli-validation/sanitized/material-101-lower.stderr.log": {
+2026-12-09T00:34:46.3148705Z           "bytes": 0,
+2026-12-09T00:34:46.3149129Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3149513Z         },
+2026-12-09T00:34:46.3149914Z         "physics-cli-validation/sanitized/material-101-upper.jsonl": {
+2026-12-09T00:34:46.3150308Z           "bytes": 2207,
+2026-12-09T00:34:46.3150715Z           "sha256": "d1136f7f5f3fd72e720cf588d703202002a230aa3ddb0ccca1862a2cf4725b11"
+2026-12-09T00:34:46.3151110Z         },
+2026-12-09T00:34:46.3151462Z         "physics-cli-validation/sanitized/material-101-upper.stderr.log": {
+2026-12-09T00:34:46.3151887Z           "bytes": 0,
+2026-12-09T00:34:46.3152262Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3152647Z         },
+2026-12-09T00:34:46.3153011Z         "physics-cli-validation/sanitized/material-102-lower.jsonl": {
+2026-12-09T00:34:46.3153392Z           "bytes": 2201,
+2026-12-09T00:34:46.3153790Z           "sha256": "5f076ba9b7a58a19861b3ef3989681f56e2634ed9bfb6c2d2095f5bff521b630"
+2026-12-09T00:34:46.3154180Z         },
+2026-12-09T00:34:46.3154549Z         "physics-cli-validation/sanitized/material-102-lower.stderr.log": {
+2026-12-09T00:34:46.3154928Z           "bytes": 0,
+2026-12-09T00:34:46.3155310Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3155921Z         },
+2026-12-09T00:34:46.3156304Z         "physics-cli-validation/sanitized/material-102-upper.jsonl": {
+2026-12-09T00:34:46.3156664Z           "bytes": 2207,
+2026-12-09T00:34:46.3157065Z           "sha256": "4c432efaa30046d2b6d35e22e469fcbbb626784b3409aea639d15baf7bdb3050"
+2026-12-09T00:34:46.3157442Z         },
+2026-12-09T00:34:46.3157818Z         "physics-cli-validation/sanitized/material-102-upper.stderr.log": {
+2026-12-09T00:34:46.3158186Z           "bytes": 0,
+2026-12-09T00:34:46.3158568Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3158946Z         },
+2026-12-09T00:34:46.3159351Z         "physics-cli-validation/sanitized/material-103-lower.jsonl": {
+2026-12-09T00:34:46.3159724Z           "bytes": 2200,
+2026-12-09T00:34:46.3160105Z           "sha256": "0110259b9cb08a4b0331bb0a4f5380aff0c77560ecae1371668ce6db5abf16cd"
+2026-12-09T00:34:46.3160492Z         },
+2026-12-09T00:34:46.3160856Z         "physics-cli-validation/sanitized/material-103-lower.stderr.log": {
+2026-12-09T00:34:46.3161243Z           "bytes": 0,
+2026-12-09T00:34:46.3161615Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3162030Z         },
+2026-12-09T00:34:46.3162369Z         "physics-cli-validation/sanitized/material-103-upper.jsonl": {
+2026-12-09T00:34:46.3162736Z           "bytes": 2207,
+2026-12-09T00:34:46.3163134Z           "sha256": "e601a5bd781f93574ad6324939a86b8a1690e69392cef50191199e2f6b739e65"
+2026-12-09T00:34:46.3163537Z         },
+2026-12-09T00:34:46.3163868Z         "physics-cli-validation/sanitized/material-103-upper.stderr.log": {
+2026-12-09T00:34:46.3164247Z           "bytes": 0,
+2026-12-09T00:34:46.3164598Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3165002Z         },
+2026-12-09T00:34:46.3165310Z         "physics-cli-validation/sanitized/material-104-lower.jsonl": {
+2026-12-09T00:34:46.3165886Z           "bytes": 2201,
+2026-12-09T00:34:46.3166271Z           "sha256": "08d120c844a77ea4396ab3c6316ce2d6c65b3889edabe8a1776f8b4aa991b022"
+2026-12-09T00:34:46.3166688Z         },
+2026-12-09T00:34:46.3167010Z         "physics-cli-validation/sanitized/material-104-lower.stderr.log": {
+2026-12-09T00:34:46.3167398Z           "bytes": 0,
+2026-12-09T00:34:46.3168629Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3169047Z         },
+2026-12-09T00:34:46.3169365Z         "physics-cli-validation/sanitized/material-104-upper.jsonl": {
+2026-12-09T00:34:46.3169807Z           "bytes": 2203,
+2026-12-09T00:34:46.3170187Z           "sha256": "598d6d1f99086d9d380474b5ab36e57cf57e1bbe393b182a0cbb3abe728967a8"
+2026-12-09T00:34:46.3170576Z         },
+2026-12-09T00:34:46.3170909Z         "physics-cli-validation/sanitized/material-104-upper.stderr.log": {
+2026-12-09T00:34:46.3171331Z           "bytes": 0,
+2026-12-09T00:34:46.3171675Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3172071Z         },
+2026-12-09T00:34:46.3172371Z         "physics-cli-validation/sanitized/material-105-lower.jsonl": {
+2026-12-09T00:34:46.3172768Z           "bytes": 2201,
+2026-12-09T00:34:46.3173121Z           "sha256": "bb400107fd419d11fc99fd62de55ad8970aebf576b3609411fb1ff4fb7f81e82"
+2026-12-09T00:34:46.3173523Z         },
+2026-12-09T00:34:46.3173843Z         "physics-cli-validation/sanitized/material-105-lower.stderr.log": {
+2026-12-09T00:34:46.3174325Z           "bytes": 0,
+2026-12-09T00:34:46.3174739Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3175118Z         },
+2026-12-09T00:34:46.3175458Z         "physics-cli-validation/sanitized/material-105-upper.jsonl": {
+2026-12-09T00:34:46.3175941Z           "bytes": 2204,
+2026-12-09T00:34:46.3176325Z           "sha256": "0f85db56099cd31c61e0d36042aa06d25edce476bda05649ce097eafb5f89ebd"
+2026-12-09T00:34:46.3176712Z         },
+2026-12-09T00:34:46.3177067Z         "physics-cli-validation/sanitized/material-105-upper.stderr.log": {
+2026-12-09T00:34:46.3177433Z           "bytes": 0,
+2026-12-09T00:34:46.3177828Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3178205Z         },
+2026-12-09T00:34:46.3178575Z         "physics-cli-validation/sanitized/material-106-lower.jsonl": {
+2026-12-09T00:34:46.3178922Z           "bytes": 2201,
+2026-12-09T00:34:46.3179313Z           "sha256": "9c78dd2f741b9f739823f7ab278b7c9c8d7e0918c6afd8b44f76f12d6d2c021a"
+2026-12-09T00:34:46.3179676Z         },
+2026-12-09T00:34:46.3180047Z         "physics-cli-validation/sanitized/material-106-lower.stderr.log": {
+2026-12-09T00:34:46.3180401Z           "bytes": 0,
+2026-12-09T00:34:46.3180775Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3181140Z         },
+2026-12-09T00:34:46.3181492Z         "physics-cli-validation/sanitized/material-106-upper.jsonl": {
+2026-12-09T00:34:46.3181844Z           "bytes": 2206,
+2026-12-09T00:34:46.3182264Z           "sha256": "fa3a46224bf01ffc5f0587fc578bee8fff8b4b924e2ebb8a9515ae762dcc3bbd"
+2026-12-09T00:34:46.3182664Z         },
+2026-12-09T00:34:46.3182999Z         "physics-cli-validation/sanitized/material-106-upper.stderr.log": {
+2026-12-09T00:34:46.3183393Z           "bytes": 0,
+2026-12-09T00:34:46.3183746Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3184139Z         },
+2026-12-09T00:34:46.3184459Z         "physics-cli-validation/sanitized/material-107-lower.jsonl": {
+2026-12-09T00:34:46.3184822Z           "bytes": 2198,
+2026-12-09T00:34:46.3185194Z           "sha256": "89ffab5955c6daf777a179d9c662435c638ea41a054d17c315cda26f8ef460f4"
+2026-12-09T00:34:46.3185791Z         },
+2026-12-09T00:34:46.3186149Z         "physics-cli-validation/sanitized/material-107-lower.stderr.log": {
+2026-12-09T00:34:46.3186251Z           "bytes": 0,
+2026-12-09T00:34:46.3186575Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3186684Z         },
+2026-12-09T00:34:46.3186890Z         "physics-cli-validation/sanitized/material-107-upper.jsonl": {
+2026-12-09T00:34:46.3186993Z           "bytes": 2207,
+2026-12-09T00:34:46.3187226Z           "sha256": "63409cf3e81d06dfde0070e7804aa1eccb735f0a4821927c557b86e218d09d9e"
+2026-12-09T00:34:46.3187333Z         },
+2026-12-09T00:34:46.3187538Z         "physics-cli-validation/sanitized/material-107-upper.stderr.log": {
+2026-12-09T00:34:46.3187638Z           "bytes": 0,
+2026-12-09T00:34:46.3187908Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3188034Z         },
+2026-12-09T00:34:46.3188224Z         "physics-cli-validation/sanitized/material-108-lower.jsonl": {
+2026-12-09T00:34:46.3188370Z           "bytes": 2201,
+2026-12-09T00:34:46.3188589Z           "sha256": "19e3f16e0f714eff6384cbb27d7b77e9c527d7fe4b738d1cb3c6410b982e8b84"
+2026-12-09T00:34:46.3188696Z         },
+2026-12-09T00:34:46.3188896Z         "physics-cli-validation/sanitized/material-108-lower.stderr.log": {
+2026-12-09T00:34:46.3189029Z           "bytes": 0,
+2026-12-09T00:34:46.3189260Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3189368Z         },
+2026-12-09T00:34:46.3189558Z         "physics-cli-validation/sanitized/material-108-upper.jsonl": {
+2026-12-09T00:34:46.3189679Z           "bytes": 2207,
+2026-12-09T00:34:46.3189968Z           "sha256": "dcaf201eb8f2232c111cc6fef0ab17245a925d21e6f42e8446562f6409ffa8ca"
+2026-12-09T00:34:46.3190088Z         },
+2026-12-09T00:34:46.3190293Z         "physics-cli-validation/sanitized/material-108-upper.stderr.log": {
+2026-12-09T00:34:46.3190425Z           "bytes": 0,
+2026-12-09T00:34:46.3190663Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3190776Z         },
+2026-12-09T00:34:46.3190985Z         "physics-cli-validation/sanitized/material-109-lower.jsonl": {
+2026-12-09T00:34:46.3191134Z           "bytes": 2201,
+2026-12-09T00:34:46.3191349Z           "sha256": "3eeb8516e12d9c1281709825cd14a702dcc7ecce8a1ff21a9e45d7de7a4ef77a"
+2026-12-09T00:34:46.3191460Z         },
+2026-12-09T00:34:46.3191645Z         "physics-cli-validation/sanitized/material-109-lower.stderr.log": {
+2026-12-09T00:34:46.3191832Z           "bytes": 0,
+2026-12-09T00:34:46.3192040Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3192151Z         },
+2026-12-09T00:34:46.3192330Z         "physics-cli-validation/sanitized/material-109-upper.jsonl": {
+2026-12-09T00:34:46.3192471Z           "bytes": 2207,
+2026-12-09T00:34:46.3192679Z           "sha256": "0818f1881d3720a679fe8b04789cc2bb7cf39c0edf200b24cd6d5bb7214fd416"
+2026-12-09T00:34:46.3192796Z         },
+2026-12-09T00:34:46.3192989Z         "physics-cli-validation/sanitized/material-109-upper.stderr.log": {
+2026-12-09T00:34:46.3193152Z           "bytes": 0,
+2026-12-09T00:34:46.3193405Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3193542Z         },
+2026-12-09T00:34:46.3193735Z         "physics-cli-validation/sanitized/material-110-lower.jsonl": {
+2026-12-09T00:34:46.3193859Z           "bytes": 2201,
+2026-12-09T00:34:46.3194065Z           "sha256": "f9a13fc8a9cdf85b034a91f141810d0adbe765285bffa3b943270b3d4cd24441"
+2026-12-09T00:34:46.3194172Z         },
+2026-12-09T00:34:46.3194368Z         "physics-cli-validation/sanitized/material-110-lower.stderr.log": {
+2026-12-09T00:34:46.3194503Z           "bytes": 0,
+2026-12-09T00:34:46.3194709Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3194814Z         },
+2026-12-09T00:34:46.3195004Z         "physics-cli-validation/sanitized/material-110-upper.jsonl": {
+2026-12-09T00:34:46.3195128Z           "bytes": 2207,
+2026-12-09T00:34:46.3195331Z           "sha256": "e22e03ae611f763c05c8fefb440289954cc414790bf6bffebd5cfa9d12464eb7"
+2026-12-09T00:34:46.3195486Z         },
+2026-12-09T00:34:46.3195991Z         "physics-cli-validation/sanitized/material-110-upper.stderr.log": {
+2026-12-09T00:34:46.3196152Z           "bytes": 0,
+2026-12-09T00:34:46.3196358Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3196439Z         },
+2026-12-09T00:34:46.3196720Z         "physics-cli-validation/sanitized/material-111-lower.jsonl": {
+2026-12-09T00:34:46.3196834Z           "bytes": 2201,
+2026-12-09T00:34:46.3197113Z           "sha256": "ffe9a533cabda812e691c908ba7f415a43fab1b6cd8e90f63773294001f51b03"
+2026-12-09T00:34:46.3197208Z         },
+2026-12-09T00:34:46.3197431Z         "physics-cli-validation/sanitized/material-111-lower.stderr.log": {
+2026-12-09T00:34:46.3197543Z           "bytes": 0,
+2026-12-09T00:34:46.3197744Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3197842Z         },
+2026-12-09T00:34:46.3198051Z         "physics-cli-validation/sanitized/material-111-upper.jsonl": {
+2026-12-09T00:34:46.3198164Z           "bytes": 2207,
+2026-12-09T00:34:46.3198387Z           "sha256": "80017a814b7ddb06f2c39dc5f02879ebb70940617c7df24716cd38f3ff77bcf7"
+2026-12-09T00:34:46.3198483Z         },
+2026-12-09T00:34:46.3198734Z         "physics-cli-validation/sanitized/material-111-upper.stderr.log": {
+2026-12-09T00:34:46.3198847Z           "bytes": 0,
+2026-12-09T00:34:46.3199051Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3199164Z         },
+2026-12-09T00:34:46.3199361Z         "physics-cli-validation/sanitized/material-112-lower.jsonl": {
+2026-12-09T00:34:46.3199493Z           "bytes": 2201,
+2026-12-09T00:34:46.3199700Z           "sha256": "d76ce5f687b977f7d83de53fefb8ff73a3809b046fab0634592b23d022fb436b"
+2026-12-09T00:34:46.3199810Z         },
+2026-12-09T00:34:46.3200013Z         "physics-cli-validation/sanitized/material-112-lower.stderr.log": {
+2026-12-09T00:34:46.3200128Z           "bytes": 0,
+2026-12-09T00:34:46.3200328Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3200439Z         },
+2026-12-09T00:34:46.3200634Z         "physics-cli-validation/sanitized/material-112-upper.jsonl": {
+2026-12-09T00:34:46.3200765Z           "bytes": 2207,
+2026-12-09T00:34:46.3200966Z           "sha256": "133d778424fd91b777c472776c793e6d104a8ac91ce24e00b9f6d9e20e07d34a"
+2026-12-09T00:34:46.3201117Z         },
+2026-12-09T00:34:46.3201310Z         "physics-cli-validation/sanitized/material-112-upper.stderr.log": {
+2026-12-09T00:34:46.3201426Z           "bytes": 0,
+2026-12-09T00:34:46.3201622Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3201762Z         },
+2026-12-09T00:34:46.3201958Z         "physics-cli-validation/sanitized/material-113-lower.jsonl": {
+2026-12-09T00:34:46.3202073Z           "bytes": 2201,
+2026-12-09T00:34:46.3202276Z           "sha256": "8f3d53ad7e59cfae74a574b1fd8a54cb90edebf235ac1799980b398f7671fac8"
+2026-12-09T00:34:46.3202409Z         },
+2026-12-09T00:34:46.3202605Z         "physics-cli-validation/sanitized/material-113-lower.stderr.log": {
+2026-12-09T00:34:46.3202718Z           "bytes": 0,
+2026-12-09T00:34:46.3202908Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3203041Z         },
+2026-12-09T00:34:46.3203239Z         "physics-cli-validation/sanitized/material-113-upper.jsonl": {
+2026-12-09T00:34:46.3203379Z           "bytes": 2206,
+2026-12-09T00:34:46.3203641Z           "sha256": "6d93dad5dd702c179f697055335bf45dd04d8b0c610743775fc15fe3c7cf2376"
+2026-12-09T00:34:46.3203755Z         },
+2026-12-09T00:34:46.3203949Z         "physics-cli-validation/sanitized/material-113-upper.stderr.log": {
+2026-12-09T00:34:46.3204060Z           "bytes": 0,
+2026-12-09T00:34:46.3204277Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3204493Z         },
+2026-12-09T00:34:46.3204676Z         "physics-cli-validation/sanitized/material-114-lower.jsonl": {
+2026-12-09T00:34:46.3204789Z           "bytes": 2198,
+2026-12-09T00:34:46.3204999Z           "sha256": "2153cc0337fcae675e290872e0becac3de4a17e21a3848e778043c0c692a05c0"
+2026-12-09T00:34:46.3205111Z         },
+2026-12-09T00:34:46.3205303Z         "physics-cli-validation/sanitized/material-114-lower.stderr.log": {
+2026-12-09T00:34:46.3205415Z           "bytes": 0,
+2026-12-09T00:34:46.3205784Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3205965Z         },
+2026-12-09T00:34:46.3206177Z         "physics-cli-validation/sanitized/material-114-upper.jsonl": {
+2026-12-09T00:34:46.3206277Z           "bytes": 2206,
+2026-12-09T00:34:46.3206513Z           "sha256": "a4ad1c91d088b4d17e4058bf5a597f5b64bac9abb8b64e94858fc8cff9055bce"
+2026-12-09T00:34:46.3206618Z         },
+2026-12-09T00:34:46.3206816Z         "physics-cli-validation/sanitized/material-114-upper.stderr.log": {
+2026-12-09T00:34:46.3206914Z           "bytes": 0,
+2026-12-09T00:34:46.3207157Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3207263Z         },
+2026-12-09T00:34:46.3207446Z         "physics-cli-validation/sanitized/material-115-lower.jsonl": {
+2026-12-09T00:34:46.3207548Z           "bytes": 2201,
+2026-12-09T00:34:46.3207776Z           "sha256": "beb78b21f5660107db8b451a4591b25e68ac58e50fa136a40997682e5818d277"
+2026-12-09T00:34:46.3207885Z         },
+2026-12-09T00:34:46.3208080Z         "physics-cli-validation/sanitized/material-115-lower.stderr.log": {
+2026-12-09T00:34:46.3208195Z           "bytes": 0,
+2026-12-09T00:34:46.3208451Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3208557Z         },
+2026-12-09T00:34:46.3208742Z         "physics-cli-validation/sanitized/material-115-upper.jsonl": {
+2026-12-09T00:34:46.3208863Z           "bytes": 2207,
+2026-12-09T00:34:46.3209078Z           "sha256": "30d09287806ab5138bf37cbab87bcbf1395faa6004dc6264fe736774af4c2c2a"
+2026-12-09T00:34:46.3209184Z         },
+2026-12-09T00:34:46.3209395Z         "physics-cli-validation/sanitized/material-115-upper.stderr.log": {
+2026-12-09T00:34:46.3209526Z           "bytes": 0,
+2026-12-09T00:34:46.3209734Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3209843Z         },
+2026-12-09T00:34:46.3210024Z         "physics-cli-validation/sanitized/material-116-lower.jsonl": {
+2026-12-09T00:34:46.3210142Z           "bytes": 2201,
+2026-12-09T00:34:46.3210362Z           "sha256": "bdc691850d701215876443f57b9ee9bf8551cf7aee380b3f7b79c5035d9593e8"
+2026-12-09T00:34:46.3210468Z         },
+2026-12-09T00:34:46.3210679Z         "physics-cli-validation/sanitized/material-116-lower.stderr.log": {
+2026-12-09T00:34:46.3210832Z           "bytes": 0,
+2026-12-09T00:34:46.3211034Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3211141Z         },
+2026-12-09T00:34:46.3211314Z         "physics-cli-validation/sanitized/material-116-upper.jsonl": {
+2026-12-09T00:34:46.3211455Z           "bytes": 2207,
+2026-12-09T00:34:46.3211653Z           "sha256": "1df75948514e2824e3482194f02a85b1e04034ab1dea3162e5a0c3bdc9f355ba"
+2026-12-09T00:34:46.3211773Z         },
+2026-12-09T00:34:46.3211955Z         "physics-cli-validation/sanitized/material-116-upper.stderr.log": {
+2026-12-09T00:34:46.3212089Z           "bytes": 0,
+2026-12-09T00:34:46.3212294Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3212400Z         },
+2026-12-09T00:34:46.3212569Z         "physics-cli-validation/sanitized/material-117-lower.jsonl": {
+2026-12-09T00:34:46.3212711Z           "bytes": 2200,
+2026-12-09T00:34:46.3212914Z           "sha256": "ec6a1068998bd0218277a47ad9753c563a8cfff78e85ad2dbba5ffcb5d6caafd"
+2026-12-09T00:34:46.3213079Z         },
+2026-12-09T00:34:46.3213305Z         "physics-cli-validation/sanitized/material-117-lower.stderr.log": {
+2026-12-09T00:34:46.3213422Z           "bytes": 0,
+2026-12-09T00:34:46.3213621Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3213728Z         },
+2026-12-09T00:34:46.3213969Z         "physics-cli-validation/sanitized/material-117-upper.jsonl": {
+2026-12-09T00:34:46.3214094Z           "bytes": 2207,
+2026-12-09T00:34:46.3214318Z           "sha256": "fe74c559bfe431d29d840d6fc3afb04dc4d6c868488694f496f88a93f96a2e88"
+2026-12-09T00:34:46.3214426Z         },
+2026-12-09T00:34:46.3214678Z         "physics-cli-validation/sanitized/material-117-upper.stderr.log": {
+2026-12-09T00:34:46.3214798Z           "bytes": 0,
+2026-12-09T00:34:46.3214999Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3215106Z         },
+2026-12-09T00:34:46.3215296Z         "physics-cli-validation/sanitized/material-118-lower.jsonl": {
+2026-12-09T00:34:46.3215436Z           "bytes": 2201,
+2026-12-09T00:34:46.3215794Z           "sha256": "e7e7059c4ead62f57750800c3c091e7925d48ef0611a6c275e53bd0b8b88fd42"
+2026-12-09T00:34:46.3215894Z         },
+2026-12-09T00:34:46.3216129Z         "physics-cli-validation/sanitized/material-118-lower.stderr.log": {
+2026-12-09T00:34:46.3216240Z           "bytes": 0,
+2026-12-09T00:34:46.3216446Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3216544Z         },
+2026-12-09T00:34:46.3216775Z         "physics-cli-validation/sanitized/material-118-upper.jsonl": {
+2026-12-09T00:34:46.3216890Z           "bytes": 2204,
+2026-12-09T00:34:46.3217103Z           "sha256": "ab6178bba0e91e5c6f5ed0d230a95d57d76205cfe8b1ced8c028d7c9fd184718"
+2026-12-09T00:34:46.3217202Z         },
+2026-12-09T00:34:46.3217442Z         "physics-cli-validation/sanitized/material-118-upper.stderr.log": {
+2026-12-09T00:34:46.3217554Z           "bytes": 0,
+2026-12-09T00:34:46.3217758Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3217852Z         },
+2026-12-09T00:34:46.3218080Z         "physics-cli-validation/sanitized/material-119-lower.jsonl": {
+2026-12-09T00:34:46.3218221Z           "bytes": 2201,
+2026-12-09T00:34:46.3218428Z           "sha256": "08b7937f989ab7bc3643d5153d884e4d6a15ad7e0abf6352060af2bd4d254d4f"
+2026-12-09T00:34:46.3218539Z         },
+2026-12-09T00:34:46.3218744Z         "physics-cli-validation/sanitized/material-119-lower.stderr.log": {
+2026-12-09T00:34:46.3218854Z           "bytes": 0,
+2026-12-09T00:34:46.3219060Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3219173Z         },
+2026-12-09T00:34:46.3219388Z         "physics-cli-validation/sanitized/material-119-upper.jsonl": {
+2026-12-09T00:34:46.3219505Z           "bytes": 2207,
+2026-12-09T00:34:46.3219711Z           "sha256": "7915c7beac9b510cbbf868415d743541ced260c7496e6047cf8120ebc2d68fc3"
+2026-12-09T00:34:46.3219826Z         },
+2026-12-09T00:34:46.3220028Z         "physics-cli-validation/sanitized/material-119-upper.stderr.log": {
+2026-12-09T00:34:46.3220142Z           "bytes": 0,
+2026-12-09T00:34:46.3220344Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3220508Z         },
+2026-12-09T00:34:46.3220694Z         "physics-cli-validation/sanitized/material-120-lower.jsonl": {
+2026-12-09T00:34:46.3220807Z           "bytes": 2200,
+2026-12-09T00:34:46.3221003Z           "sha256": "8c590f170e642e8dd76b462e67f425512dac7dfde2eb15f8b3fb19035e35896a"
+2026-12-09T00:34:46.3221135Z         },
+2026-12-09T00:34:46.3221331Z         "physics-cli-validation/sanitized/material-120-lower.stderr.log": {
+2026-12-09T00:34:46.3221445Z           "bytes": 0,
+2026-12-09T00:34:46.3221634Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3221789Z         },
+2026-12-09T00:34:46.3221971Z         "physics-cli-validation/sanitized/material-120-upper.jsonl": {
+2026-12-09T00:34:46.3222140Z           "bytes": 2207,
+2026-12-09T00:34:46.3222331Z           "sha256": "96b59e483d5b0642f55207550e49af421be510321b83556eb6d84e0ec491194a"
+2026-12-09T00:34:46.3222484Z         },
+2026-12-09T00:34:46.3222679Z         "physics-cli-validation/sanitized/material-120-upper.stderr.log": {
+2026-12-09T00:34:46.3222793Z           "bytes": 0,
+2026-12-09T00:34:46.3223042Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3223158Z         },
+2026-12-09T00:34:46.3223381Z         "physics-cli-validation/sanitized/material-121-lower.jsonl": {
+2026-12-09T00:34:46.3223492Z           "bytes": 2201,
+2026-12-09T00:34:46.3223706Z           "sha256": "6514f41cdcb2f73fcab0a17a100fcf2a9392598430baf41f775f42edb0be80ee"
+2026-12-09T00:34:46.3223824Z         },
+2026-12-09T00:34:46.3224036Z         "physics-cli-validation/sanitized/material-121-lower.stderr.log": {
+2026-12-09T00:34:46.3224151Z           "bytes": 0,
+2026-12-09T00:34:46.3224406Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3224520Z         },
+2026-12-09T00:34:46.3224704Z         "physics-cli-validation/sanitized/material-121-upper.jsonl": {
+2026-12-09T00:34:46.3224819Z           "bytes": 2207,
+2026-12-09T00:34:46.3225031Z           "sha256": "773e24b5b805e06726cf9ce1e679ec62a41f13db4dd1f90a713021c4fb5eb78b"
+2026-12-09T00:34:46.3225146Z         },
+2026-12-09T00:34:46.3225354Z         "physics-cli-validation/sanitized/material-121-upper.stderr.log": {
+2026-12-09T00:34:46.3225480Z           "bytes": 0,
+2026-12-09T00:34:46.3225927Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3226035Z         },
+2026-12-09T00:34:46.3226219Z         "physics-cli-validation/sanitized/material-122-lower.jsonl": {
+2026-12-09T00:34:46.3226322Z           "bytes": 2201,
+2026-12-09T00:34:46.3226557Z           "sha256": "81a93ed6b5c75b250cb80a2edc500c3fe53b9aa9896f7fc8288137ef7a3a2bed"
+2026-12-09T00:34:46.3226680Z         },
+2026-12-09T00:34:46.3226874Z         "physics-cli-validation/sanitized/material-122-lower.stderr.log": {
+2026-12-09T00:34:46.3226973Z           "bytes": 0,
+2026-12-09T00:34:46.3227204Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3227306Z         },
+2026-12-09T00:34:46.3227485Z         "physics-cli-validation/sanitized/material-122-upper.jsonl": {
+2026-12-09T00:34:46.3227587Z           "bytes": 2207,
+2026-12-09T00:34:46.3227842Z           "sha256": "b99a3477931af27e25b11132e053db652841ee99bed7bc2ab005f31670ec481c"
+2026-12-09T00:34:46.3227993Z         },
+2026-12-09T00:34:46.3228187Z         "physics-cli-validation/sanitized/material-122-upper.stderr.log": {
+2026-12-09T00:34:46.3228304Z           "bytes": 0,
+2026-12-09T00:34:46.3228515Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3228619Z         },
+2026-12-09T00:34:46.3228802Z         "physics-cli-validation/sanitized/material-123-lower.jsonl": {
+2026-12-09T00:34:46.3228919Z           "bytes": 2201,
+2026-12-09T00:34:46.3229149Z           "sha256": "ff029312714a60c3d46951df9a73b49a7e1f101644be1fa30d22c35f80397fa1"
+2026-12-09T00:34:46.3229256Z         },
+2026-12-09T00:34:46.3229451Z         "physics-cli-validation/sanitized/material-123-lower.stderr.log": {
+2026-12-09T00:34:46.3229567Z           "bytes": 0,
+2026-12-09T00:34:46.3229777Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3229962Z         },
+2026-12-09T00:34:46.3230165Z         "physics-cli-validation/sanitized/material-123-upper.jsonl": {
+2026-12-09T00:34:46.3230310Z           "bytes": 2206,
+2026-12-09T00:34:46.3230574Z           "sha256": "bbe3ab072c52c95d480ad625d488d906f73020ec6c6db2270b7058667f42a8a7"
+2026-12-09T00:34:46.3230683Z         },
+2026-12-09T00:34:46.3230872Z         "physics-cli-validation/sanitized/material-123-upper.stderr.log": {
+2026-12-09T00:34:46.3231079Z           "bytes": 0,
+2026-12-09T00:34:46.3231284Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3231394Z         },
+2026-12-09T00:34:46.3231568Z         "physics-cli-validation/sanitized/material-124-lower.jsonl": {
+2026-12-09T00:34:46.3231727Z           "bytes": 2201,
+2026-12-09T00:34:46.3231936Z           "sha256": "7913109cbbf4f1798f7bcdf6f3dfa4c946515a7800aa9198734749dcf3391aab"
+2026-12-09T00:34:46.3232046Z         },
+2026-12-09T00:34:46.3232230Z         "physics-cli-validation/sanitized/material-124-lower.stderr.log": {
+2026-12-09T00:34:46.3232410Z           "bytes": 0,
+2026-12-09T00:34:46.3232616Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3232736Z         },
+2026-12-09T00:34:46.3232925Z         "physics-cli-validation/sanitized/material-124-upper.jsonl": {
+2026-12-09T00:34:46.3233091Z           "bytes": 2207,
+2026-12-09T00:34:46.3233292Z           "sha256": "472e4277ab61305e98679e8e9c0951dad5d0c68831875b33b2c1b5a9097c132e"
+2026-12-09T00:34:46.3233399Z         },
+2026-12-09T00:34:46.3233598Z         "physics-cli-validation/sanitized/material-124-upper.stderr.log": {
+2026-12-09T00:34:46.3233718Z           "bytes": 0,
+2026-12-09T00:34:46.3233918Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3234041Z         },
+2026-12-09T00:34:46.3234227Z         "physics-cli-validation/sanitized/material-125-lower.jsonl": {
+2026-12-09T00:34:46.3234351Z           "bytes": 2198,
+2026-12-09T00:34:46.3234556Z           "sha256": "90663da430d62cde6bcf02fcd84546b8b45d9b91445013ad722b8a987d5ed1f5"
+2026-12-09T00:34:46.3234712Z         },
+2026-12-09T00:34:46.3234912Z         "physics-cli-validation/sanitized/material-125-lower.stderr.log": {
+2026-12-09T00:34:46.3235031Z           "bytes": 0,
+2026-12-09T00:34:46.3235233Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3235359Z         },
+2026-12-09T00:34:46.3235817Z         "physics-cli-validation/sanitized/material-125-upper.jsonl": {
+2026-12-09T00:34:46.3235937Z           "bytes": 2207,
+2026-12-09T00:34:46.3236141Z           "sha256": "fa9a580660ce3fd307c0582026032785125d5d3e8eac411f763a7c0f722f94cc"
+2026-12-09T00:34:46.3236239Z         },
+2026-12-09T00:34:46.3236471Z         "physics-cli-validation/sanitized/material-125-upper.stderr.log": {
+2026-12-09T00:34:46.3236583Z           "bytes": 0,
+2026-12-09T00:34:46.3236804Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3236901Z         },
+2026-12-09T00:34:46.3237117Z         "physics-cli-validation/sanitized/material-126-lower.jsonl": {
+2026-12-09T00:34:46.3237231Z           "bytes": 2201,
+2026-12-09T00:34:46.3237435Z           "sha256": "a6170e2b883c53ee15552733f29fe020b25bfcf401c524e6dd192bea2444fc99"
+2026-12-09T00:34:46.3237534Z         },
+2026-12-09T00:34:46.3237756Z         "physics-cli-validation/sanitized/material-126-lower.stderr.log": {
+2026-12-09T00:34:46.3237869Z           "bytes": 0,
+2026-12-09T00:34:46.3238120Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3342376Z         },
+2026-12-09T00:34:46.3342783Z         "physics-cli-validation/sanitized/material-126-upper.jsonl": {
+2026-12-09T00:34:46.3342864Z           "bytes": 2207,
+2026-12-09T00:34:46.3343061Z           "sha256": "7fdf7b1cc49ba0a0d68b2602a066504abef4e5a64c8d3a69a419f2df00fe16bc"
+2026-12-09T00:34:46.3343127Z         },
+2026-12-09T00:34:46.3343295Z         "physics-cli-validation/sanitized/material-126-upper.stderr.log": {
+2026-12-09T00:34:46.3343386Z           "bytes": 0,
+2026-12-09T00:34:46.3343557Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3343620Z         },
+2026-12-09T00:34:46.3343767Z         "physics-cli-validation/sanitized/material-127-lower.jsonl": {
+2026-12-09T00:34:46.3343842Z           "bytes": 2198,
+2026-12-09T00:34:46.3344172Z           "sha256": "a620fc82dc13ee5ccf074d7d1bb501f73d836b03736f0fee67dfecd2eb3ede86"
+2026-12-09T00:34:46.3344238Z         },
+2026-12-09T00:34:46.3344403Z         "physics-cli-validation/sanitized/material-127-lower.stderr.log": {
+2026-12-09T00:34:46.3344477Z           "bytes": 0,
+2026-12-09T00:34:46.3344650Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3344717Z         },
+2026-12-09T00:34:46.3344864Z         "physics-cli-validation/sanitized/material-127-upper.jsonl": {
+2026-12-09T00:34:46.3344933Z           "bytes": 2207,
+2026-12-09T00:34:46.3345147Z           "sha256": "7e0fccbc02ec18819bb46d4089fc6683f6b907dd381738d5128f5a1028f80f87"
+2026-12-09T00:34:46.3345218Z         },
+2026-12-09T00:34:46.3345375Z         "physics-cli-validation/sanitized/material-127-upper.stderr.log": {
+2026-12-09T00:34:46.3345466Z           "bytes": 0,
+2026-12-09T00:34:46.3345868Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3345948Z         },
+2026-12-09T00:34:46.3346090Z         "physics-cli-validation/sanitized/material-128-lower.jsonl": {
+2026-12-09T00:34:46.3346159Z           "bytes": 2201,
+2026-12-09T00:34:46.3346327Z           "sha256": "8facaca6300c0e1ac9eb0e1e0e42835c9991ce22e564017288c20c784a1442db"
+2026-12-09T00:34:46.3346387Z         },
+2026-12-09T00:34:46.3346539Z         "physics-cli-validation/sanitized/material-128-lower.stderr.log": {
+2026-12-09T00:34:46.3346605Z           "bytes": 0,
+2026-12-09T00:34:46.3346772Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3346839Z         },
+2026-12-09T00:34:46.3346982Z         "physics-cli-validation/sanitized/material-128-upper.jsonl": {
+2026-12-09T00:34:46.3347053Z           "bytes": 2207,
+2026-12-09T00:34:46.3347216Z           "sha256": "8fa975c840ea544c3867347b7ea333bedd20d28f7a07280f4a4fe423a0f5d824"
+2026-12-09T00:34:46.3347281Z         },
+2026-12-09T00:34:46.3347444Z         "physics-cli-validation/sanitized/material-128-upper.stderr.log": {
+2026-12-09T00:34:46.3347517Z           "bytes": 0,
+2026-12-09T00:34:46.3347680Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3347751Z         },
+2026-12-09T00:34:46.3347893Z         "physics-cli-validation/sanitized/material-129-lower.jsonl": {
+2026-12-09T00:34:46.3347967Z           "bytes": 2201,
+2026-12-09T00:34:46.3348128Z           "sha256": "733794c607089cf92cb9594d55b36adace15edb168fe81264e48decf1aef3585"
+2026-12-09T00:34:46.3348191Z         },
+2026-12-09T00:34:46.3348349Z         "physics-cli-validation/sanitized/material-129-lower.stderr.log": {
+2026-12-09T00:34:46.3348422Z           "bytes": 0,
+2026-12-09T00:34:46.3348583Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3348651Z         },
+2026-12-09T00:34:46.3348791Z         "physics-cli-validation/sanitized/material-129-upper.jsonl": {
+2026-12-09T00:34:46.3348865Z           "bytes": 2207,
+2026-12-09T00:34:46.3349035Z           "sha256": "766dabab837ca3debffccfbd29ac0edfd868bed22cbcdae2dd5be0213116edba"
+2026-12-09T00:34:46.3349097Z         },
+2026-12-09T00:34:46.3349254Z         "physics-cli-validation/sanitized/material-129-upper.stderr.log": {
+2026-12-09T00:34:46.3349325Z           "bytes": 0,
+2026-12-09T00:34:46.3349490Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3349576Z         },
+2026-12-09T00:34:46.3349737Z         "physics-cli-validation/sanitized/material-130-lower.jsonl": {
+2026-12-09T00:34:46.3349911Z           "bytes": 2201,
+2026-12-09T00:34:46.3350113Z           "sha256": "7e15d650eefe567f7f092768e6cf523f8dbdc144da8adf62574be1e4d4af0962"
+2026-12-09T00:34:46.3350185Z         },
+2026-12-09T00:34:46.3350347Z         "physics-cli-validation/sanitized/material-130-lower.stderr.log": {
+2026-12-09T00:34:46.3350424Z           "bytes": 0,
+2026-12-09T00:34:46.3350588Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3350714Z         },
+2026-12-09T00:34:46.3350866Z         "physics-cli-validation/sanitized/material-130-upper.jsonl": {
+2026-12-09T00:34:46.3350952Z           "bytes": 2207,
+2026-12-09T00:34:46.3351116Z           "sha256": "d0706e2cd12477e02df90f35bd171a0581ebda1b8b2bce3bc923107b85d1839f"
+2026-12-09T00:34:46.3351180Z         },
+2026-12-09T00:34:46.3351337Z         "physics-cli-validation/sanitized/material-130-upper.stderr.log": {
+2026-12-09T00:34:46.3351412Z           "bytes": 0,
+2026-12-09T00:34:46.3351621Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3351688Z         },
+2026-12-09T00:34:46.3351831Z         "physics-cli-validation/sanitized/material-131-lower.jsonl": {
+2026-12-09T00:34:46.3351908Z           "bytes": 2201,
+2026-12-09T00:34:46.3352074Z           "sha256": "7e289f1e58f21f65b597d9a3db81042bc148f03448cec3709572f57ef5b826ed"
+2026-12-09T00:34:46.3352145Z         },
+2026-12-09T00:34:46.3352301Z         "physics-cli-validation/sanitized/material-131-lower.stderr.log": {
+2026-12-09T00:34:46.3352376Z           "bytes": 0,
+2026-12-09T00:34:46.3352540Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3352609Z         },
+2026-12-09T00:34:46.3352746Z         "physics-cli-validation/sanitized/material-131-upper.jsonl": {
+2026-12-09T00:34:46.3352819Z           "bytes": 2207,
+2026-12-09T00:34:46.3352997Z           "sha256": "a50e31a788a328a824d3816fe292c3cecc8d04a41fcc4d96d79eb8c39925bfdc"
+2026-12-09T00:34:46.3353063Z         },
+2026-12-09T00:34:46.3353221Z         "physics-cli-validation/sanitized/material-131-upper.stderr.log": {
+2026-12-09T00:34:46.3353289Z           "bytes": 0,
+2026-12-09T00:34:46.3353450Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3353514Z         },
+2026-12-09T00:34:46.3353653Z         "physics-cli-validation/sanitized/material-132-lower.jsonl": {
+2026-12-09T00:34:46.3353729Z           "bytes": 2332,
+2026-12-09T00:34:46.3353889Z           "sha256": "147cdc372f856cb60209cb617ae28d455ee8ea4a218034cc0fd37c4604f01dc2"
+2026-12-09T00:34:46.3353949Z         },
+2026-12-09T00:34:46.3354103Z         "physics-cli-validation/sanitized/material-132-lower.stderr.log": {
+2026-12-09T00:34:46.3354169Z           "bytes": 0,
+2026-12-09T00:34:46.3354327Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3354392Z         },
+2026-12-09T00:34:46.3354531Z         "physics-cli-validation/sanitized/material-132-upper.jsonl": {
+2026-12-09T00:34:46.3354618Z           "bytes": 2346,
+2026-12-09T00:34:46.3354787Z           "sha256": "489ea0b78758d20cdbee7245d7cd6e5b875e4c58f0636d27e9a6c8f15a953787"
+2026-12-09T00:34:46.3354853Z         },
+2026-12-09T00:34:46.3355008Z         "physics-cli-validation/sanitized/material-132-upper.stderr.log": {
+2026-12-09T00:34:46.3355080Z           "bytes": 0,
+2026-12-09T00:34:46.3355245Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3355310Z         },
+2026-12-09T00:34:46.3355447Z         "physics-cli-validation/sanitized/material-197-lower.jsonl": {
+2026-12-09T00:34:46.3355515Z           "bytes": 2201,
+2026-12-09T00:34:46.3355904Z           "sha256": "d24f6dbb42ea5f5c8f4c22dc0537d5bbddda49f359a02412a705265ae6d6cccf"
+2026-12-09T00:34:46.3355979Z         },
+2026-12-09T00:34:46.3356138Z         "physics-cli-validation/sanitized/material-197-lower.stderr.log": {
+2026-12-09T00:34:46.3356209Z           "bytes": 0,
+2026-12-09T00:34:46.3356373Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3356441Z         },
+2026-12-09T00:34:46.3356582Z         "physics-cli-validation/sanitized/material-197-upper.jsonl": {
+2026-12-09T00:34:46.3356658Z           "bytes": 2221,
+2026-12-09T00:34:46.3356833Z           "sha256": "37bd2deaf3804b9137d14f34a6f3ce541818ae9fd8bad425765b7b2f82755502"
+2026-12-09T00:34:46.3356957Z         },
+2026-12-09T00:34:46.3357107Z         "physics-cli-validation/sanitized/material-197-upper.stderr.log": {
+2026-12-09T00:34:46.3357176Z           "bytes": 0,
+2026-12-09T00:34:46.3357335Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3357397Z         },
+2026-12-09T00:34:46.3357535Z         "physics-cli-validation/sanitized/material-2-lower.jsonl": {
+2026-12-09T00:34:46.3357605Z           "bytes": 2279,
+2026-12-09T00:34:46.3357761Z           "sha256": "d009150cfe4548132d0d6e188f2f94b6693451d50b7490c43c023cb8d38990df"
+2026-12-09T00:34:46.3357830Z         },
+2026-12-09T00:34:46.3358026Z         "physics-cli-validation/sanitized/material-2-lower.stderr.log": {
+2026-12-09T00:34:46.3358099Z           "bytes": 0,
+2026-12-09T00:34:46.3358261Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3358324Z         },
+2026-12-09T00:34:46.3358463Z         "physics-cli-validation/sanitized/material-2-upper.jsonl": {
+2026-12-09T00:34:46.3358535Z           "bytes": 2287,
+2026-12-09T00:34:46.3358698Z           "sha256": "a9c9c22490a1f70576f69c91ca687c09b6a8ae92eef3850647d765e39498a914"
+2026-12-09T00:34:46.3358771Z         },
+2026-12-09T00:34:46.3358927Z         "physics-cli-validation/sanitized/material-2-upper.stderr.log": {
+2026-12-09T00:34:46.3359000Z           "bytes": 0,
+2026-12-09T00:34:46.3359171Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3359264Z         },
+2026-12-09T00:34:46.3359407Z         "physics-cli-validation/sanitized/material-80-lower.jsonl": {
+2026-12-09T00:34:46.3359480Z           "bytes": 2201,
+2026-12-09T00:34:46.3359664Z           "sha256": "af1831e0cc06620c9ce9ca54aa4d278d9b8b01ed0aa2dbf0bec0afdb5bef3f42"
+2026-12-09T00:34:46.3359727Z         },
+2026-12-09T00:34:46.3359881Z         "physics-cli-validation/sanitized/material-80-lower.stderr.log": {
+2026-12-09T00:34:46.3359957Z           "bytes": 0,
+2026-12-09T00:34:46.3360116Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3360179Z         },
+2026-12-09T00:34:46.3360319Z         "physics-cli-validation/sanitized/material-80-upper.jsonl": {
+2026-12-09T00:34:46.3360388Z           "bytes": 2207,
+2026-12-09T00:34:46.3360550Z           "sha256": "00eb8e408f36dd8f8d42ce55cf68360c545997234fc8e7cd79dcc0bcc25e91d4"
+2026-12-09T00:34:46.3360619Z         },
+2026-12-09T00:34:46.3360771Z         "physics-cli-validation/sanitized/material-80-upper.stderr.log": {
+2026-12-09T00:34:46.3360839Z           "bytes": 0,
+2026-12-09T00:34:46.3360999Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3361063Z         },
+2026-12-09T00:34:46.3361206Z         "physics-cli-validation/sanitized/material-81-lower.jsonl": {
+2026-12-09T00:34:46.3361276Z           "bytes": 2201,
+2026-12-09T00:34:46.3361440Z           "sha256": "4aa8b33a6151399053a9d94019ec9d35f4acddefc957d74d1a4a865aef116ceb"
+2026-12-09T00:34:46.3361511Z         },
+2026-12-09T00:34:46.3361663Z         "physics-cli-validation/sanitized/material-81-lower.stderr.log": {
+2026-12-09T00:34:46.3361728Z           "bytes": 0,
+2026-12-09T00:34:46.3361887Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3361954Z         },
+2026-12-09T00:34:46.3362091Z         "physics-cli-validation/sanitized/material-81-upper.jsonl": {
+2026-12-09T00:34:46.3362165Z           "bytes": 2207,
+2026-12-09T00:34:46.3362331Z           "sha256": "e61ea5b6f9480035b337700a3431a9d0e2f8dfeb3fa632d551cf9c22a6b968c9"
+2026-12-09T00:34:46.3362403Z         },
+2026-12-09T00:34:46.3362563Z         "physics-cli-validation/sanitized/material-81-upper.stderr.log": {
+2026-12-09T00:34:46.3362636Z           "bytes": 0,
+2026-12-09T00:34:46.3362794Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3362862Z         },
+2026-12-09T00:34:46.3363039Z         "physics-cli-validation/sanitized/material-82-lower.jsonl": {
+2026-12-09T00:34:46.3363116Z           "bytes": 2201,
+2026-12-09T00:34:46.3363283Z           "sha256": "f850c6b9eab41c1f478a58a97d376fc4f7c19cb920a724c1285f614196f2e414"
+2026-12-09T00:34:46.3363355Z         },
+2026-12-09T00:34:46.3363508Z         "physics-cli-validation/sanitized/material-82-lower.stderr.log": {
+2026-12-09T00:34:46.3363581Z           "bytes": 0,
+2026-12-09T00:34:46.3363743Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3363814Z         },
+2026-12-09T00:34:46.3363986Z         "physics-cli-validation/sanitized/material-82-upper.jsonl": {
+2026-12-09T00:34:46.3364065Z           "bytes": 2206,
+2026-12-09T00:34:46.3364234Z           "sha256": "34ed5eb0603ee73eb90f4f4b283d6193b6eced911896629e8efea1122d4bb4b4"
+2026-12-09T00:34:46.3364301Z         },
+2026-12-09T00:34:46.3364456Z         "physics-cli-validation/sanitized/material-82-upper.stderr.log": {
+2026-12-09T00:34:46.3364528Z           "bytes": 0,
+2026-12-09T00:34:46.3364682Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3364748Z         },
+2026-12-09T00:34:46.3364884Z         "physics-cli-validation/sanitized/material-83-lower.jsonl": {
+2026-12-09T00:34:46.3364951Z           "bytes": 2201,
+2026-12-09T00:34:46.3365109Z           "sha256": "d3f3d677cde9f854b25adfe8d05a0c662546749d0e8740f23d741a897bb4b0bd"
+2026-12-09T00:34:46.3365172Z         },
+2026-12-09T00:34:46.3365320Z         "physics-cli-validation/sanitized/material-83-lower.stderr.log": {
+2026-12-09T00:34:46.3365389Z           "bytes": 0,
+2026-12-09T00:34:46.3365757Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3365844Z         },
+2026-12-09T00:34:46.3365992Z         "physics-cli-validation/sanitized/material-83-upper.jsonl": {
+2026-12-09T00:34:46.3366063Z           "bytes": 2207,
+2026-12-09T00:34:46.3366224Z           "sha256": "6f367f81c87da789472dbd87f5fa89f8e6e0d19dc336f222278447725c31028d"
+2026-12-09T00:34:46.3366292Z         },
+2026-12-09T00:34:46.3366441Z         "physics-cli-validation/sanitized/material-83-upper.stderr.log": {
+2026-12-09T00:34:46.3366513Z           "bytes": 0,
+2026-12-09T00:34:46.3366670Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3366733Z         },
+2026-12-09T00:34:46.3366874Z         "physics-cli-validation/sanitized/material-84-lower.jsonl": {
+2026-12-09T00:34:46.3366947Z           "bytes": 2201,
+2026-12-09T00:34:46.3367119Z           "sha256": "8a220a84a2bea8208f2e5413bf4bc095bcc2aaf1cce0e88df6d130c79dcd6e2a"
+2026-12-09T00:34:46.3367188Z         },
+2026-12-09T00:34:46.3367340Z         "physics-cli-validation/sanitized/material-84-lower.stderr.log": {
+2026-12-09T00:34:46.3367407Z           "bytes": 0,
+2026-12-09T00:34:46.3367564Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3367626Z         },
+2026-12-09T00:34:46.3367766Z         "physics-cli-validation/sanitized/material-84-upper.jsonl": {
+2026-12-09T00:34:46.3367834Z           "bytes": 2204,
+2026-12-09T00:34:46.3367994Z           "sha256": "f122f344c0ecfc4e0909ae121cbecaae33b6730280c87c14d092b57190c1787b"
+2026-12-09T00:34:46.3368059Z         },
+2026-12-09T00:34:46.3368208Z         "physics-cli-validation/sanitized/material-84-upper.stderr.log": {
+2026-12-09T00:34:46.3368273Z           "bytes": 0,
+2026-12-09T00:34:46.3368432Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3368495Z         },
+2026-12-09T00:34:46.3368636Z         "physics-cli-validation/sanitized/material-85-lower.jsonl": {
+2026-12-09T00:34:46.3368704Z           "bytes": 2201,
+2026-12-09T00:34:46.3368870Z           "sha256": "dc55aa301b50bfa5877daa428b01b19769dcb606b1edac43cdfc07d1d63061e6"
+2026-12-09T00:34:46.3368932Z         },
+2026-12-09T00:34:46.3369083Z         "physics-cli-validation/sanitized/material-85-lower.stderr.log": {
+2026-12-09T00:34:46.3369220Z           "bytes": 0,
+2026-12-09T00:34:46.3369377Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3369441Z         },
+2026-12-09T00:34:46.3369583Z         "physics-cli-validation/sanitized/material-85-upper.jsonl": {
+2026-12-09T00:34:46.3369650Z           "bytes": 2206,
+2026-12-09T00:34:46.3369812Z           "sha256": "65863fa99d172e3c9159a56a037899db4773ba4231ebf2b0b722a24afaea54d0"
+2026-12-09T00:34:46.3369874Z         },
+2026-12-09T00:34:46.3370025Z         "physics-cli-validation/sanitized/material-85-upper.stderr.log": {
+2026-12-09T00:34:46.3370133Z           "bytes": 0,
+2026-12-09T00:34:46.3370300Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3370362Z         },
+2026-12-09T00:34:46.3370499Z         "physics-cli-validation/sanitized/material-86-lower.jsonl": {
+2026-12-09T00:34:46.3370569Z           "bytes": 2201,
+2026-12-09T00:34:46.3370740Z           "sha256": "f8007f5ec05bbceb0cdb79413cf28a9f882ba94d00b4efa1cc4728db84973130"
+2026-12-09T00:34:46.3370804Z         },
+2026-12-09T00:34:46.3370955Z         "physics-cli-validation/sanitized/material-86-lower.stderr.log": {
+2026-12-09T00:34:46.3371026Z           "bytes": 0,
+2026-12-09T00:34:46.3371186Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3371249Z         },
+2026-12-09T00:34:46.3371385Z         "physics-cli-validation/sanitized/material-86-upper.jsonl": {
+2026-12-09T00:34:46.3371454Z           "bytes": 2207,
+2026-12-09T00:34:46.3371611Z           "sha256": "1d444195e9dec3bc027e591294b255e61919682581b1a7ec9913551a0bdab850"
+2026-12-09T00:34:46.3371674Z         },
+2026-12-09T00:34:46.3371821Z         "physics-cli-validation/sanitized/material-86-upper.stderr.log": {
+2026-12-09T00:34:46.3371889Z           "bytes": 0,
+2026-12-09T00:34:46.3372063Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3372137Z         },
+2026-12-09T00:34:46.3372279Z         "physics-cli-validation/sanitized/material-87-lower.jsonl": {
+2026-12-09T00:34:46.3372352Z           "bytes": 2198,
+2026-12-09T00:34:46.3372516Z           "sha256": "03125e885b6a6ede369fb8352a169ebd576bb69ca5e12543c013b6ccb50cdbc3"
+2026-12-09T00:34:46.3372585Z         },
+2026-12-09T00:34:46.3372738Z         "physics-cli-validation/sanitized/material-87-lower.stderr.log": {
+2026-12-09T00:34:46.3372808Z           "bytes": 0,
+2026-12-09T00:34:46.3372968Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3373035Z         },
+2026-12-09T00:34:46.3373181Z         "physics-cli-validation/sanitized/material-87-upper.jsonl": {
+2026-12-09T00:34:46.3373255Z           "bytes": 2207,
+2026-12-09T00:34:46.3373420Z           "sha256": "7b0e62ff38243a95c0b22a4f1617bbb45a186ac0f7b5d6c7341abe93523f607a"
+2026-12-09T00:34:46.3373490Z         },
+2026-12-09T00:34:46.3373643Z         "physics-cli-validation/sanitized/material-87-upper.stderr.log": {
+2026-12-09T00:34:46.3373720Z           "bytes": 0,
+2026-12-09T00:34:46.3373885Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3373951Z         },
+2026-12-09T00:34:46.3374094Z         "physics-cli-validation/sanitized/material-88-lower.jsonl": {
+2026-12-09T00:34:46.3374165Z           "bytes": 2201,
+2026-12-09T00:34:46.3374321Z           "sha256": "08e7345498e1796e05438624213c77c92bc4137bed20b203cdf935d80bbb3efa"
+2026-12-09T00:34:46.3374386Z         },
+2026-12-09T00:34:46.3374537Z         "physics-cli-validation/sanitized/material-88-lower.stderr.log": {
+2026-12-09T00:34:46.3374610Z           "bytes": 0,
+2026-12-09T00:34:46.3374772Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3374837Z         },
+2026-12-09T00:34:46.3374979Z         "physics-cli-validation/sanitized/material-88-upper.jsonl": {
+2026-12-09T00:34:46.3375052Z           "bytes": 2204,
+2026-12-09T00:34:46.3375247Z           "sha256": "bc3bb8441d827e6fc341cc811c847bf4d562e787dc167bba556481d644766b21"
+2026-12-09T00:34:46.3375317Z         },
+2026-12-09T00:34:46.3375471Z         "physics-cli-validation/sanitized/material-88-upper.stderr.log": {
+2026-12-09T00:34:46.3375690Z           "bytes": 0,
+2026-12-09T00:34:46.3375864Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3375941Z         },
+2026-12-09T00:34:46.3376086Z         "physics-cli-validation/sanitized/material-89-lower.jsonl": {
+2026-12-09T00:34:46.3376163Z           "bytes": 2201,
+2026-12-09T00:34:46.3376380Z           "sha256": "59ded180658fb639e1a0925f36d56f361b57e3d6393a9a2a863a393c9abf9ea8"
+2026-12-09T00:34:46.3376452Z         },
+2026-12-09T00:34:46.3376607Z         "physics-cli-validation/sanitized/material-89-lower.stderr.log": {
+2026-12-09T00:34:46.3376679Z           "bytes": 0,
+2026-12-09T00:34:46.3376840Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3376912Z         },
+2026-12-09T00:34:46.3377053Z         "physics-cli-validation/sanitized/material-89-upper.jsonl": {
+2026-12-09T00:34:46.3377129Z           "bytes": 2207,
+2026-12-09T00:34:46.3377291Z           "sha256": "80c978790d04801f56114c2d844e2507c856ccc3bb4a0f7cc619d2c065de155c"
+2026-12-09T00:34:46.3377360Z         },
+2026-12-09T00:34:46.3377515Z         "physics-cli-validation/sanitized/material-89-upper.stderr.log": {
+2026-12-09T00:34:46.3377588Z           "bytes": 0,
+2026-12-09T00:34:46.3377749Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3377827Z         },
+2026-12-09T00:34:46.3377970Z         "physics-cli-validation/sanitized/material-90-lower.jsonl": {
+2026-12-09T00:34:46.3378044Z           "bytes": 2201,
+2026-12-09T00:34:46.3378209Z           "sha256": "70662c5fe11fc79f88e9ead341a6628175802819d14ee20bc378d04f029a32b9"
+2026-12-09T00:34:46.3378278Z         },
+2026-12-09T00:34:46.3378436Z         "physics-cli-validation/sanitized/material-90-lower.stderr.log": {
+2026-12-09T00:34:46.3378509Z           "bytes": 0,
+2026-12-09T00:34:46.3378669Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3378739Z         },
+2026-12-09T00:34:46.3378884Z         "physics-cli-validation/sanitized/material-90-upper.jsonl": {
+2026-12-09T00:34:46.3378960Z           "bytes": 2207,
+2026-12-09T00:34:46.3379118Z           "sha256": "3412397d55c6af39c61151c1601386760996309055f76de37f5532f90d704e8b"
+2026-12-09T00:34:46.3379186Z         },
+2026-12-09T00:34:46.3379346Z         "physics-cli-validation/sanitized/material-90-upper.stderr.log": {
+2026-12-09T00:34:46.3379419Z           "bytes": 0,
+2026-12-09T00:34:46.3379580Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3379652Z         },
+2026-12-09T00:34:46.3379803Z         "physics-cli-validation/sanitized/material-91-lower.jsonl": {
+2026-12-09T00:34:46.3379881Z           "bytes": 2201,
+2026-12-09T00:34:46.3380046Z           "sha256": "08c4133ce1263dfa2eebc12ff8d1a2d77cd5438259782c209a5d0c40b8baa48e"
+2026-12-09T00:34:46.3380115Z         },
+2026-12-09T00:34:46.3380268Z         "physics-cli-validation/sanitized/material-91-lower.stderr.log": {
+2026-12-09T00:34:46.3380341Z           "bytes": 0,
+2026-12-09T00:34:46.3380501Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3380569Z         },
+2026-12-09T00:34:46.3380712Z         "physics-cli-validation/sanitized/material-91-upper.jsonl": {
+2026-12-09T00:34:46.3380784Z           "bytes": 2207,
+2026-12-09T00:34:46.3380956Z           "sha256": "cb231584df5b221da9e71dde4ded5edacbc0b176c8c2c44971d73fe0098dca70"
+2026-12-09T00:34:46.3381024Z         },
+2026-12-09T00:34:46.3381179Z         "physics-cli-validation/sanitized/material-91-upper.stderr.log": {
+2026-12-09T00:34:46.3381246Z           "bytes": 0,
+2026-12-09T00:34:46.3381405Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3381512Z         },
+2026-12-09T00:34:46.3381662Z         "physics-cli-validation/sanitized/material-92-lower.jsonl": {
+2026-12-09T00:34:46.3381737Z           "bytes": 2201,
+2026-12-09T00:34:46.3381901Z           "sha256": "f5411b5b0548a529f161ea21d32db2863c64eeafaaaf82a6c2193c3e7c056625"
+2026-12-09T00:34:46.3381967Z         },
+2026-12-09T00:34:46.3382119Z         "physics-cli-validation/sanitized/material-92-lower.stderr.log": {
+2026-12-09T00:34:46.3382192Z           "bytes": 0,
+2026-12-09T00:34:46.3382412Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3382480Z         },
+2026-12-09T00:34:46.3382620Z         "physics-cli-validation/sanitized/material-92-upper.jsonl": {
+2026-12-09T00:34:46.3382693Z           "bytes": 2207,
+2026-12-09T00:34:46.3382862Z           "sha256": "c2a268ad16bf67fac170c0ba1df31bb2dfa5538d8cf36b2d114f9101aa6360d5"
+2026-12-09T00:34:46.3382930Z         },
+2026-12-09T00:34:46.3383088Z         "physics-cli-validation/sanitized/material-92-upper.stderr.log": {
+2026-12-09T00:34:46.3383159Z           "bytes": 0,
+2026-12-09T00:34:46.3383321Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3383390Z         },
+2026-12-09T00:34:46.3383530Z         "physics-cli-validation/sanitized/material-93-lower.jsonl": {
+2026-12-09T00:34:46.3383610Z           "bytes": 2201,
+2026-12-09T00:34:46.3383774Z           "sha256": "1fc06998aa2f9f37ed414362a02d04b61631aebaaa368ca83da500dc2fe6948d"
+2026-12-09T00:34:46.3383844Z         },
+2026-12-09T00:34:46.3384001Z         "physics-cli-validation/sanitized/material-93-lower.stderr.log": {
+2026-12-09T00:34:46.3384072Z           "bytes": 0,
+2026-12-09T00:34:46.3384230Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3384294Z         },
+2026-12-09T00:34:46.3384432Z         "physics-cli-validation/sanitized/material-93-upper.jsonl": {
+2026-12-09T00:34:46.3384509Z           "bytes": 2207,
+2026-12-09T00:34:46.3384675Z           "sha256": "39efa1aa2c3061a65b050d266e6708cb1b06feee89c7f25a92b62d67559cc241"
+2026-12-09T00:34:46.3384744Z         },
+2026-12-09T00:34:46.3384900Z         "physics-cli-validation/sanitized/material-93-upper.stderr.log": {
+2026-12-09T00:34:46.3384975Z           "bytes": 0,
+2026-12-09T00:34:46.3385137Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3385205Z         },
+2026-12-09T00:34:46.3385348Z         "physics-cli-validation/sanitized/material-94-lower.jsonl": {
+2026-12-09T00:34:46.3385427Z           "bytes": 2201,
+2026-12-09T00:34:46.3385769Z           "sha256": "c7c89b1ca6e870283ff5e35fe02fc1de65c47e04ca605aa51477807829b11eb4"
+2026-12-09T00:34:46.3385854Z         },
+2026-12-09T00:34:46.3386016Z         "physics-cli-validation/sanitized/material-94-lower.stderr.log": {
+2026-12-09T00:34:46.3386092Z           "bytes": 0,
+2026-12-09T00:34:46.3386257Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3386327Z         },
+2026-12-09T00:34:46.3386470Z         "physics-cli-validation/sanitized/material-94-upper.jsonl": {
+2026-12-09T00:34:46.3386546Z           "bytes": 2207,
+2026-12-09T00:34:46.3386717Z           "sha256": "e0f2fcaf1cca3dbb9227658d3705c5c0cfdce4cdc1c6739ae5514eaf9a918838"
+2026-12-09T00:34:46.3386787Z         },
+2026-12-09T00:34:46.3386939Z         "physics-cli-validation/sanitized/material-94-upper.stderr.log": {
+2026-12-09T00:34:46.3387011Z           "bytes": 0,
+2026-12-09T00:34:46.3387178Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3387246Z         },
+2026-12-09T00:34:46.3387387Z         "physics-cli-validation/sanitized/material-95-lower.jsonl": {
+2026-12-09T00:34:46.3387460Z           "bytes": 2201,
+2026-12-09T00:34:46.3387634Z           "sha256": "8fd15f4925c42f3f057ca4e6fa583eeadf5b87425d78d4437e746a5045802a52"
+2026-12-09T00:34:46.3387760Z         },
+2026-12-09T00:34:46.3387915Z         "physics-cli-validation/sanitized/material-95-lower.stderr.log": {
+2026-12-09T00:34:46.3387985Z           "bytes": 0,
+2026-12-09T00:34:46.3388145Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3388209Z         },
+2026-12-09T00:34:46.3388351Z         "physics-cli-validation/sanitized/material-95-upper.jsonl": {
+2026-12-09T00:34:46.3388427Z           "bytes": 2207,
+2026-12-09T00:34:46.3388599Z           "sha256": "5ade5bd60d739f093a55ec6b5bbd9c01bbf30a23f424458dec58ff4ef18756f5"
+2026-12-09T00:34:46.3388666Z         },
+2026-12-09T00:34:46.3388853Z         "physics-cli-validation/sanitized/material-95-upper.stderr.log": {
+2026-12-09T00:34:46.3388928Z           "bytes": 0,
+2026-12-09T00:34:46.3389090Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3389156Z         },
+2026-12-09T00:34:46.3389298Z         "physics-cli-validation/sanitized/material-96-lower.jsonl": {
+2026-12-09T00:34:46.3389374Z           "bytes": 2198,
+2026-12-09T00:34:46.3389539Z           "sha256": "c10ae6913c584c9b002277d5a6cb85a1335c7aa47b58ed8ffb5e2e42fcbdfe20"
+2026-12-09T00:34:46.3389613Z         },
+2026-12-09T00:34:46.3389767Z         "physics-cli-validation/sanitized/material-96-lower.stderr.log": {
+2026-12-09T00:34:46.3389912Z           "bytes": 0,
+2026-12-09T00:34:46.3390091Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3390162Z         },
+2026-12-09T00:34:46.3390311Z         "physics-cli-validation/sanitized/material-96-upper.jsonl": {
+2026-12-09T00:34:46.3390394Z           "bytes": 2207,
+2026-12-09T00:34:46.3390564Z           "sha256": "9b281e2955c3ae8679b91587278b2b27532ce8035635eb3c4c8d5df697feaa0e"
+2026-12-09T00:34:46.3390636Z         },
+2026-12-09T00:34:46.3390794Z         "physics-cli-validation/sanitized/material-96-upper.stderr.log": {
+2026-12-09T00:34:46.3390869Z           "bytes": 0,
+2026-12-09T00:34:46.3391039Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3391107Z         },
+2026-12-09T00:34:46.3391251Z         "physics-cli-validation/sanitized/material-97-lower.jsonl": {
+2026-12-09T00:34:46.3391329Z           "bytes": 2201,
+2026-12-09T00:34:46.3391498Z           "sha256": "4e24a0ffb7c9294e70f12688f4f75221f65af6dc53345d8d77798ef692ddd3fb"
+2026-12-09T00:34:46.3391579Z         },
+2026-12-09T00:34:46.3391737Z         "physics-cli-validation/sanitized/material-97-lower.stderr.log": {
+2026-12-09T00:34:46.3391809Z           "bytes": 0,
+2026-12-09T00:34:46.3391980Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3392049Z         },
+2026-12-09T00:34:46.3392195Z         "physics-cli-validation/sanitized/material-97-upper.jsonl": {
+2026-12-09T00:34:46.3392272Z           "bytes": 2207,
+2026-12-09T00:34:46.3392480Z           "sha256": "777386fb392cbf86173aacce5081298aef677100efa2abfc6f3ee958df5df3b5"
+2026-12-09T00:34:46.3392557Z         },
+2026-12-09T00:34:46.3392711Z         "physics-cli-validation/sanitized/material-97-upper.stderr.log": {
+2026-12-09T00:34:46.3392785Z           "bytes": 0,
+2026-12-09T00:34:46.3392946Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3393012Z         },
+2026-12-09T00:34:46.3393145Z         "physics-cli-validation/sanitized/material-98-lower.jsonl": {
+2026-12-09T00:34:46.3393213Z           "bytes": 2201,
+2026-12-09T00:34:46.3393374Z           "sha256": "fbd23dbfb991eaf788a386a528f009eb851834234c9e6cfb4f8dec641362c98d"
+2026-12-09T00:34:46.3393437Z         },
+2026-12-09T00:34:46.3393592Z         "physics-cli-validation/sanitized/material-98-lower.stderr.log": {
+2026-12-09T00:34:46.3393659Z           "bytes": 0,
+2026-12-09T00:34:46.3393821Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3393890Z         },
+2026-12-09T00:34:46.3394077Z         "physics-cli-validation/sanitized/material-98-upper.jsonl": {
+2026-12-09T00:34:46.3394154Z           "bytes": 2207,
+2026-12-09T00:34:46.3394314Z           "sha256": "20063912826a505275c0a8df170968d2e09c8a8f832584f0091490a70f994093"
+2026-12-09T00:34:46.3394382Z         },
+2026-12-09T00:34:46.3394534Z         "physics-cli-validation/sanitized/material-98-upper.stderr.log": {
+2026-12-09T00:34:46.3394607Z           "bytes": 0,
+2026-12-09T00:34:46.3394767Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3394835Z         },
+2026-12-09T00:34:46.3395007Z         "physics-cli-validation/sanitized/material-99-lower.jsonl": {
+2026-12-09T00:34:46.3395082Z           "bytes": 2201,
+2026-12-09T00:34:46.3395246Z           "sha256": "d74d237deba462c29414fe4130f87aa0be85a4f117e35a82272c5375106fc7e9"
+2026-12-09T00:34:46.3395315Z         },
+2026-12-09T00:34:46.3395463Z         "physics-cli-validation/sanitized/material-99-lower.stderr.log": {
+2026-12-09T00:34:46.3395679Z           "bytes": 0,
+2026-12-09T00:34:46.3395884Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3395956Z         },
+2026-12-09T00:34:46.3396103Z         "physics-cli-validation/sanitized/material-99-upper.jsonl": {
+2026-12-09T00:34:46.3396180Z           "bytes": 2207,
+2026-12-09T00:34:46.3396342Z           "sha256": "a9c98f1d863e5af36535b6579e7288888f3532de354fde37eb33f31f455bb133"
+2026-12-09T00:34:46.3396411Z         },
+2026-12-09T00:34:46.3396569Z         "physics-cli-validation/sanitized/material-99-upper.stderr.log": {
+2026-12-09T00:34:46.3396643Z           "bytes": 0,
+2026-12-09T00:34:46.3396810Z           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-09T00:34:46.3396881Z         },
+2026-12-09T00:34:46.3397010Z         "physics-cli-validation/sanitized/results.json": {
+2026-12-09T00:34:46.3397088Z           "bytes": 116591,
+2026-12-09T00:34:46.3397254Z           "sha256": "5b9ac221f2666c4d680d6f625dad91ae5ffc397e9e6674de246a8966dc6de7aa"
+2026-12-09T00:34:46.3397322Z         },
+2026-12-09T00:34:46.3397434Z         "physics-cli-validation/validation.log": {
+2026-12-09T00:34:46.3397506Z           "bytes": 7417,
+2026-12-09T00:34:46.3397674Z           "sha256": "29d8f9bed285277ab183a84f3ce914f93080a1760229b4553d161f549fd6568a"
+2026-12-09T00:34:46.3397742Z         },
+2026-12-09T00:34:46.3397879Z         "worldgen-showcase-logs/test_interlaced_viaduct.log": {
+2026-12-09T00:34:46.3397954Z           "bytes": 622,
+2026-12-09T00:34:46.3398122Z           "sha256": "938bed8fabd41749d03bee75c10c726edfe6887dfc887c034a0873e4f474a8fe"
+2026-12-09T00:34:46.3398191Z         },
+2026-12-09T00:34:46.3398348Z         "worldgen-showcase-logs/test_interlaced_viaduct_sanitized.log": {
+2026-12-09T00:34:46.3398424Z           "bytes": 632,
+2026-12-09T00:34:46.3398586Z           "sha256": "d6113e6fb5b87fa092a542f18a21d5ec09306441c324a6fac4aa0cb095944d82"
+2026-12-09T00:34:46.3398654Z         },
+2026-12-09T00:34:46.3398790Z         "worldgen-showcase-logs/test_interlock_brutalism.log": {
+2026-12-09T00:34:46.3398867Z           "bytes": 697,
+2026-12-09T00:34:46.3399024Z           "sha256": "3943d6aa44e2534ee4c006b85233ae41529033e761f669584147038566a32920"
+2026-12-09T00:34:46.3399091Z         },
+2026-12-09T00:34:46.3399244Z         "worldgen-showcase-logs/test_interlock_brutalism_sanitized.log": {
+2026-12-09T00:34:46.3399316Z           "bytes": 707,
+2026-12-09T00:34:46.3399487Z           "sha256": "9cb58f8ac13097a1febbfa51f787c832b9ebf70791cfd92d1f3d7899e616f305"
+2026-12-09T00:34:46.3399552Z         },
+2026-12-09T00:34:46.3399684Z         "worldgen-showcase-logs/test_megatruss_station.log": {
+2026-12-09T00:34:46.3399763Z           "bytes": 1214,
+2026-12-09T00:34:46.3399931Z           "sha256": "34c295bd2bb4749947bad3c935afae92e11462043bd11ad75ccd31e2ed3de18b"
+2026-12-09T00:34:46.3400000Z         },
+2026-12-09T00:34:46.3400151Z         "worldgen-showcase-logs/test_megatruss_station_sanitized.log": {
+2026-12-09T00:34:46.3400227Z           "bytes": 1224,
+2026-12-09T00:34:46.3400457Z           "sha256": "60f930b24f4b516dabdb6e672f92e828e653ac4c150ea41cefa6422875c76886"
+2026-12-09T00:34:46.3400526Z         },
+2026-12-09T00:34:46.3400658Z         "worldgen-showcase-logs/test_metabolist_spine.log": {
+2026-12-09T00:34:46.3400732Z           "bytes": 732,
+2026-12-09T00:34:46.3400894Z           "sha256": "6912348a880c30852e2b12557917b1cde5a8c58de83b40860a83ec255436242c"
+2026-12-09T00:34:46.3400963Z         },
+2026-12-09T00:34:46.3401113Z         "worldgen-showcase-logs/test_metabolist_spine_sanitized.log": {
+2026-12-09T00:34:46.3401188Z           "bytes": 742,
+2026-12-09T00:34:46.3401398Z           "sha256": "45db5445d96a07ec8cb51179348278c1d18ca57bebcbfd6fe420af2b00717e34"
+2026-12-09T00:34:46.3401478Z         },
+2026-12-09T00:34:46.3401617Z         "worldgen-showcase-logs/test_rosework_gatehouse.log": {
+2026-12-09T00:34:46.3401692Z           "bytes": 4939,
+2026-12-09T00:34:46.3401860Z           "sha256": "5887a1a8b8638bd3cca33b72ec3c715ba430fe5faca5b1ebf404f60c8f528618"
+2026-12-09T00:34:46.3401933Z         },
+2026-12-09T00:34:46.3402087Z         "worldgen-showcase-logs/test_rosework_gatehouse_sanitized.log": {
+2026-12-09T00:34:46.3402163Z           "bytes": 4949,
+2026-12-09T00:34:46.3402330Z           "sha256": "bc0fffdb964fa6305e1c965b6ac429562727afa7768ea1f44d7e30d998cb6c24"
+2026-12-09T00:34:46.3402398Z         },
+2026-12-09T00:34:46.3402542Z         "worldgen-showcase-logs/test_seeded_typology_megablock.log": {
+2026-12-09T00:34:46.3402618Z           "bytes": 275,
+2026-12-09T00:34:46.3402783Z           "sha256": "c18146a123cbd49f40c878989fb0e3f0faf40a6c6f689e6a3cf59c9725d296ac"
+2026-12-09T00:34:46.3402851Z         },
+2026-12-09T00:34:46.3403019Z         "worldgen-showcase-logs/test_seeded_typology_megablock_sanitized.log": {
+2026-12-09T00:34:46.3403092Z           "bytes": 285,
+2026-12-09T00:34:46.3403254Z           "sha256": "7ed6196e06a9467bbf7300b8d77f1b93e033c921e8e5374bd44b832ad3a6123f"
+2026-12-09T00:34:46.3403320Z         },
+2026-12-09T00:34:46.3403462Z         "worldgen-showcase-logs/test_suspended_arcology.log": {
+2026-12-09T00:34:46.3403537Z           "bytes": 685,
+2026-12-09T00:34:46.3403701Z           "sha256": "0fff97e819f8f0ad71e6b8c6e2e77384f018b20643e1044c1d914b68d7f0a9d1"
+2026-12-09T00:34:46.3403769Z         },
+2026-12-09T00:34:46.3403918Z         "worldgen-showcase-logs/test_suspended_arcology_sanitized.log": {
+2026-12-09T00:34:46.3403992Z           "bytes": 695,
+2026-12-09T00:34:46.3404159Z           "sha256": "1cbb0921aa8a4cf5a9cd53771e6f841afde288d6b7371489202d37a41359d147"
+2026-12-09T00:34:46.3404228Z         }
+2026-12-09T00:34:46.3404298Z       },
+2026-12-09T00:34:46.3404403Z       "source_case_passes": 0,
+2026-12-09T00:34:46.3404485Z       "suite": "worldgen"
+2026-12-09T00:34:46.3404553Z     }
+2026-12-09T00:34:46.3404621Z   ],
+2026-12-09T00:34:46.3404694Z   "outcomes": {
+2026-12-09T00:34:46.3404778Z     "asan-ubsan": "success",
+2026-12-09T00:34:46.3404863Z     "native-normal": "success",
+2026-12-09T00:34:46.3404956Z     "presentation-domain": "success",
+2026-12-09T00:34:46.3405043Z     "soliding-asan": "success",
+2026-12-09T00:34:46.3405129Z     "soliding-normal": "success",
+2026-12-09T00:34:46.3405204Z     "tsan": "success",
+2026-12-09T00:34:46.3405280Z     "worldgen": "success"
+2026-12-09T00:34:46.3405348Z   },
+2026-12-09T00:34:46.3405431Z   "policy_result": "success",
+2026-12-09T00:34:46.3405506Z   "received_suites": [
+2026-12-09T00:34:46.3405773Z     "asan-ubsan",
+2026-12-09T00:34:46.3405862Z     "native-normal",
+2026-12-09T00:34:46.3405951Z     "presentation-domain",
+2026-12-09T00:34:46.3406028Z     "soliding-asan",
+2026-12-09T00:34:46.3406107Z     "soliding-normal",
+2026-12-09T00:34:46.3406183Z     "tsan",
+2026-12-09T00:34:46.3406259Z     "worldgen"
+2026-12-09T00:34:46.3406330Z   ],
+2026-12-09T00:34:46.3406409Z   "run_attempt": 1,
+2026-12-09T00:34:46.3406486Z   "run_id": 48188490691,
+2026-12-09T00:34:46.3406607Z   "schema": "cybersand-native-qualification-v2",
+2026-12-09T00:34:46.3406693Z   "source_fingerprints": {
+2026-12-09T00:34:46.3406938Z     "command_runner": "f9d8d2979335c7a59e2b3d47e8956e1c157f8c7d74bf74b57bb9cfd1c56663da",
+2026-12-09T00:34:46.3407138Z     "execution_policy": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+2026-12-09T00:34:46.3407325Z     "makefile": "6a4d3917eb6f040255e58838c0a48c1eac303fef9fa6a91af6caec61209cf242",
+2026-12-09T00:34:46.3407545Z     "native_execution_policy": "2bb4e8addff8c6351cad8d15666f9df4e9c628142ba72ac2930400a811a87b6d",
+2026-12-09T00:34:46.3407733Z     "native_family": "5b3f3d9118ff81cbefe7fd79ddca5de11492384d05e365b29a954839baeb9205",
+2026-12-09T00:34:46.3407975Z     "native_watchdog_tests": "3209d9e6ea0b714fa89ecb701decda6aca03f81ce4355e84b340c279a65d8e6b",
+2026-12-09T00:34:46.3408170Z     "physics_cli": "ea019a21e44cdce3a81fbbfd5faaddbcdb38065dbc60143c8c5d413aeb457908",
+2026-12-09T00:34:46.3408388Z     "presentation_domain_header": "c34174d0fa8e1f31c94b9efc80f729983428b1439ac19917d731883940ece552",
+2026-12-09T00:34:46.3408604Z     "presentation_domain_test": "4547c21b0d690d8b4b822642aaaf4714fc65d6440f9d7ea9300cb7f1755a679a",
+2026-12-09T00:34:46.3408802Z     "test_registry": "b8c3f1d84dcc974986a1bd966fb56800d43699f10ba2badd057307e2bf7f73b9",
+2026-12-09T00:34:46.3408981Z     "verifier": "04584f824feab6c9ba6ef3216f250e5d2f29abef88c3099f3653db501413dd50",
+2026-12-09T00:34:46.3409183Z     "verifier_tests": "ffaf34a99e4d5ad24aaa7ca74cfa3a411ee95745a45d845de60cfe1d0b40bd00",
+2026-12-09T00:34:46.3409382Z     "watchdog_policy": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+2026-12-09T00:34:46.3409564Z     "workflow": "4f7ca780adfc88497c8d234fcf506eed5d933cba001e33e0f01d850756b4a542",
+2026-12-09T00:34:46.3409768Z     "worldgen_inventory": "1721d6d885d185c0a9556b2070c801694b4e1e2db9f17bdcdf1f7efe7d6683a7"
+2026-12-09T00:34:46.3409849Z   },
+2026-12-09T00:34:46.3409984Z   "source_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T00:34:46.3410115Z   "source_tree": "f22108570a1da921814793ddae503590a213b89d",
+2026-12-09T00:34:46.3410199Z   "status": "passed"
+2026-12-09T00:34:46.3410278Z }
+2026-12-09T00:34:46.3460805Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-09T00:34:46.3460897Z with:
+2026-12-09T00:34:46.3461005Z   name: native-qualification-48188490691-1
+2026-12-09T00:34:46.3461101Z   path: build/native-qualification/
+2026-12-09T00:34:46.3461187Z   if-no-files-found: error
+2026-12-09T00:34:46.3461270Z   retention-days: 90
+2026-12-09T00:34:46.3461361Z   compression-level: 6
+2026-12-09T00:34:46.3461438Z   overwrite: false
+2026-12-09T00:34:46.3461526Z   include-hidden-files: false
+2026-12-09T00:34:46.3461594Z env:
+2026-12-09T00:34:46.3461680Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T00:34:46.3461753Z ##[endgroup]
+2026-12-09T00:34:46.4655736Z (node:2285) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T00:34:46.4656431Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T00:34:46.4707747Z With the provided path, there will be 1 file uploaded
+2026-12-09T00:34:46.4711658Z Artifact name is valid!
+2026-12-09T00:34:46.4712043Z Root directory input is valid!
+2026-12-09T00:34:47.1196801Z Beginning upload of artifact content to blob storage
+2026-12-09T00:34:47.1331089Z (node:2285) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T00:34:47.5040399Z Uploaded bytes 13222
+2026-12-09T00:34:47.6008530Z Finished uploading artifact content to blob storage!
+2026-12-09T00:34:47.6009110Z SHA256 digest of uploaded artifact zip is 452e6c3b98981c8c41d7381a9dc7168c8329c771bda6bf7520c8a5d34698da52
+2026-12-09T00:34:47.6010264Z Finalizing artifact upload
+2026-12-09T00:34:48.0426733Z Artifact native-qualification-48188490691-1.zip successfully finalized. Artifact ID 16232693889
+2026-12-09T00:34:48.0427671Z Artifact native-qualification-48188490691-1 has been successfully uploaded! Final size is 13222 bytes. Artifact ID is 16232693889
+2026-12-09T00:34:48.0432911Z Artifact download URL: https://github.com/techrote/cybersand/actions/runs/48188490691/artifacts/16232693889
+2026-12-09T00:34:48.0565448Z ##[group]Run python3 tools/ci/performance_history.py --current build/native-evidence --output build/execution-performance --include-jobs
+2026-12-09T00:34:48.0566443Z [36;1mpython3 tools/ci/performance_history.py --current build/native-evidence --output build/execution-performance --include-jobs[0m
+2026-12-09T00:34:48.0594904Z shell: /usr/bin/bash -e {0}
+2026-12-09T00:34:48.0595147Z env:
+2026-12-09T00:34:48.0595338Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T00:34:48.0597528Z   GITHUB_TOKEN: ***
+2026-12-09T00:34:48.0597732Z ##[endgroup]
+2026-12-09T00:34:57.2577981Z PERFORMANCE_HISTORY advisory-only current=36 history=0 status=unavailable
+2026-12-09T00:34:57.2736915Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-09T00:34:57.2737271Z with:
+2026-12-09T00:34:57.2737515Z   name: execution-performance-native-48188490691-1
+2026-12-09T00:34:57.2737810Z   path: build/execution-performance/
+2026-12-09T00:34:57.2738054Z   if-no-files-found: warn
+2026-12-09T00:34:57.2738257Z   retention-days: 90
+2026-12-09T00:34:57.2738456Z   compression-level: 6
+2026-12-09T00:34:57.2738660Z   overwrite: false
+2026-12-09T00:34:57.2738858Z   include-hidden-files: false
+2026-12-09T00:34:57.2739071Z env:
+2026-12-09T00:34:57.2739247Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T00:34:57.2739463Z ##[endgroup]
+2026-12-09T00:34:57.3979263Z (node:2300) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T00:34:57.3979961Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T00:34:57.4068274Z With the provided path, there will be 3 files uploaded
+2026-12-09T00:34:57.4069039Z Artifact name is valid!
+2026-12-09T00:34:57.4069485Z Root directory input is valid!
+2026-12-09T00:34:57.7997201Z Beginning upload of artifact content to blob storage
+2026-12-09T00:34:57.8169831Z (node:2300) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T00:34:58.1551844Z Uploaded bytes 12864
+2026-12-09T00:34:58.2470807Z Finished uploading artifact content to blob storage!
+2026-12-09T00:34:58.2471425Z SHA256 digest of uploaded artifact zip is 30bf2b0522ea89d574902eab333baaed29fde95c3cb7bfc130394bdc205179b7
+2026-12-09T00:34:58.2472405Z Finalizing artifact upload
+2026-12-09T00:34:58.6389341Z Artifact execution-performance-native-48188490691-1.zip successfully finalized. Artifact ID 16232344421
+2026-12-09T00:34:58.6390404Z Artifact execution-performance-native-48188490691-1 has been successfully uploaded! Final size is 12864 bytes. Artifact ID is 16232344421
+2026-12-09T00:34:58.6394647Z Artifact download URL: https://github.com/techrote/cybersand/actions/runs/48188490691/artifacts/16232344421
+2026-12-09T00:34:58.6534547Z Post job cleanup.
+2026-12-09T00:34:58.7147014Z [command]/usr/bin/git version
+2026-12-09T00:34:58.7175900Z git version 2.56.1
+2026-12-09T00:34:58.7200759Z Temporarily overriding HOME='/home/runner/work/_temp/df0dcef7-d0e6-4c41-9900-5188cfc83fad' before making global git config changes
+2026-12-09T00:34:58.7201837Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T00:34:58.7203947Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-09T00:34:58.7231739Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T00:34:58.7255217Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T00:34:58.7464924Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T00:34:58.7480790Z http.https://github.com/.extraheader
+2026-12-09T00:34:58.7488817Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T00:34:58.7512115Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T00:34:58.7806330Z Cleaning up orphan processes
+2026-12-09T00:34:58.8072184Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

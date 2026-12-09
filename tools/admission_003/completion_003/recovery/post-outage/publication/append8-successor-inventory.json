@@ -1,0 +1,98 @@
+{
+  "schema": "cybersand.completion003.publication.incremental-evidence.v1",
+  "scope": "Actual Linux auxiliary producer and independent artifact custody; explicit nested-envelope limit; original timing partial preserved and exact current-row backfill; no principal change.",
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/emission-linux-producer-publication.json",
+      "blob_sha": "163c68e087cbb7762a282774cf5fc47ec28803cf",
+      "bytes": 3621,
+      "sha256": "565d5abbb898bc9bbae3a8c1c5c5180535dc47c6217612107865ff506c308690"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/emission-linux-producer-job-147992431833.log",
+      "blob_sha": "b826cc4bfa780fc682080c274cdb621d6f86a38b",
+      "bytes": 1781817,
+      "sha256": "d5abc6cf99fcdda55e72185bd89b89655408738087e27b52662df4f2aa500904"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/emission-linux-producer-independent-acquisition.json",
+      "blob_sha": "f0ef435f73cb5507741daa5153586c63290720a0",
+      "bytes": 31146,
+      "sha256": "7b06ac38ca43d489b2de9587f25b6a240d4423813508400cfd82b0f143a73130"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-transport-fix-source-manifest.json",
+      "blob_sha": "8760a37be01e925de7b22aa1a8b3b10fd542d52e",
+      "bytes": 983,
+      "sha256": "ef61e0aa8d429e9b75e25c5bf57e83824726c3664e63e6a0e97684715212d5f6"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-timing-backfill-job-147912255674.log",
+      "blob_sha": "0a24b1d8a42cab92e13e1c2f94f83d507be405dd",
+      "bytes": 398445,
+      "sha256": "7d651b33e10a3c14fc3ba72942a4aeab711d42dc61f4b3b647faeb5edc55169d"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-timing-backfill-job-147912255819.log",
+      "blob_sha": "09ef9b5055a61998d8a271357600fa331f5e2d41",
+      "bytes": 422137,
+      "sha256": "022dfc7c8d1a2d6648ac02dd9c8ead3a3b67db03adc380fae230ad57c3f8b18d"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-timing-backfill-job-147912256083.log",
+      "blob_sha": "0458ace63430b8229b0982fb5b37dc6a488e7752",
+      "bytes": 458798,
+      "sha256": "05d44d33fceb5c621c8ffd2d6784e0a8894ffbbae630ba41588d68a414c29b60"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-timing-backfill-job-147909779331.log",
+      "blob_sha": "a79b0ff37a88bf36dc778805095a5ce8a642039e",
+      "bytes": 142686,
+      "sha256": "f309f884c683038ed24a6946771887bfc3a1f184fdcdbea0721cec921180c72b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-timing-artifact-backfill.json",
+      "blob_sha": "ad5532eed71bef8f350c6e73275fff03679d76ce",
+      "bytes": 122183,
+      "sha256": "e943a0c39d1654db443f4fd5a344c5eaa2c6bc0fe311af6ff54aa89459b9d93e"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-fix-actual-P-selection.json",
+      "blob_sha": "1358a86a5b61363f219413973af99b349e6f0dfe",
+      "bytes": 39753,
+      "sha256": "4d7e06762addfa3d244206a460a1484223705ea4abc06284b3a568d1d19e381d"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-fix-verification.json",
+      "blob_sha": "9992f128a48a4254084df1058937b11d75fb6c84",
+      "bytes": 2163,
+      "sha256": "c7086431eb10741da867ee2ebb5c9aad32ceeb80725071e346e37ac6f8be000c"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-fix-unit28.log",
+      "blob_sha": "1cbed956efff46df85cdf59570f888b897cdd43b",
+      "bytes": 3861,
+      "sha256": "59dc4ed56c3ac110195082ee3d908338a25f3318ac404bc8d19976d53dbd8c3c"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-fix-provider.log",
+      "blob_sha": "b18f91cb69a32e065670915c3cf596597102a145",
+      "bytes": 280,
+      "sha256": "4e64d073155dc5a1655bf13eb2060b8f9930ba169e749c6ec486ba2248b1618f"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/timing-fix-scheduling.json",
+      "blob_sha": "d02f3cd87cfa378408e7808a92a0d09f00e98546",
+      "bytes": 10935,
+      "sha256": "f5d9d339d0f87b5254a099c7a83aedbda26c25621120b7b2ed73482e2e9b4025"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/publication/emission-windows-rebind-independent-review.json",
+      "blob_sha": "7976b34a34a2a7ff53a990fecccbb986346e8d16",
+      "bytes": 43316,
+      "sha256": "fbc84e7e3ce0e36cc749310fc7a0090a81e3dba632ee854bf4d982aa9ebbbd8d"
+    }
+  ],
+  "entry_count": 15,
+  "total_payload_bytes": 3462124
+}

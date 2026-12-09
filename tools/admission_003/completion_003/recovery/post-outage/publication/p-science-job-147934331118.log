@@ -1,0 +1,444 @@
+﻿2026-12-09T00:31:52.6715273Z Current runner version: '2.338.2'
+2026-12-09T00:31:52.6735785Z ##[group]Runner Image Provisioner
+2026-12-09T00:31:52.6736461Z Hosted Compute Agent
+2026-12-09T00:31:52.6736932Z Version: 20261111.635
+2026-12-09T00:31:52.6737571Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T00:31:52.6738129Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T00:31:52.6738664Z Worker ID: {f7ac7623-c8cb-4971-b387-44c55182ffaf}
+2026-12-09T00:31:52.6739196Z Region: us-east-1
+2026-12-09T00:31:52.6739591Z Cloud: AWS
+2026-12-09T00:31:52.6740048Z ##[endgroup]
+2026-12-09T00:31:52.6741314Z ##[group]Operating System
+2026-12-09T00:31:52.6741744Z Ubuntu
+2026-12-09T00:31:52.6742140Z 24.04.5
+2026-12-09T00:31:52.6742505Z LTS
+2026-12-09T00:31:52.6743327Z ##[endgroup]
+2026-12-09T00:31:52.6743766Z ##[group]Runner Image
+2026-12-09T00:31:52.6744210Z Image: ubuntu-24.04
+2026-12-09T00:31:52.6744643Z Version: 20261129.29.1
+2026-12-09T00:31:52.6745555Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-09T00:31:52.6746692Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-09T00:31:52.6747382Z ##[endgroup]
+2026-12-09T00:31:52.6748276Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T00:31:52.6750100Z Contents: read
+2026-12-09T00:31:52.6750553Z Metadata: read
+2026-12-09T00:31:52.6750964Z ##[endgroup]
+2026-12-09T00:31:52.6752717Z Secret source: Actions
+2026-12-09T00:31:52.6753720Z Cache mode: write
+2026-12-09T00:31:52.6754498Z Prepare workflow directory
+2026-12-09T00:31:52.7100944Z Prepare all required actions
+2026-12-09T00:31:52.7153805Z Getting action download info
+2026-12-09T00:31:52.8657788Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-09T00:31:54.7407533Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-09T00:31:55.2596307Z Complete job name: Derived-state invariants / verify
+2026-12-09T00:31:55.3313096Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-09T00:31:55.3314661Z with:
+2026-12-09T00:31:55.3315422Z   persist-credentials: false
+2026-12-09T00:31:55.3316327Z   repository: techrote/cybersand
+2026-12-09T00:31:55.3323675Z   token: ***
+2026-12-09T00:31:55.3324437Z   ssh-strict: true
+2026-12-09T00:31:55.3325208Z   ssh-user: git
+2026-12-09T00:31:55.3325964Z   clean: true
+2026-12-09T00:31:55.3326871Z   sparse-checkout-cone-mode: true
+2026-12-09T00:31:55.3327796Z   fetch-depth: 1
+2026-12-09T00:31:55.3328561Z   fetch-tags: false
+2026-12-09T00:31:55.3329370Z   show-progress: true
+2026-12-09T00:31:55.3330210Z   lfs: false
+2026-12-09T00:31:55.3330935Z   submodules: false
+2026-12-09T00:31:55.3331696Z   set-safe-directory: true
+2026-12-09T00:31:55.3332909Z env:
+2026-12-09T00:31:55.3333669Z   GIT_LFS_SKIP_SMUDGE: 1
+2026-12-09T00:31:55.3334492Z   CXX: g++-13
+2026-12-09T00:31:55.3335709Z   ASAN_OPTIONS: detect_leaks=1:halt_on_error=1:strict_string_checks=1
+2026-12-09T00:31:55.3337143Z   UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+2026-12-09T00:31:55.3338203Z   TSAN_OPTIONS: halt_on_error=1
+2026-12-09T00:31:55.3339078Z   MODE: verify
+2026-12-09T00:31:55.3339804Z ##[endgroup]
+2026-12-09T00:31:59.1958882Z Syncing repository: techrote/cybersand
+2026-12-09T00:31:59.1960200Z ##[group]Getting Git version info
+2026-12-09T00:31:59.1960595Z Working directory is '/home/runner/work/cybersand/cybersand'
+2026-12-09T00:31:59.1961200Z [command]/usr/bin/git version
+2026-12-09T00:31:59.5692534Z git version 2.56.1
+2026-12-09T00:31:59.5707931Z ##[endgroup]
+2026-12-09T00:31:59.5719492Z Temporarily overriding HOME='/home/runner/work/_temp/b21f9a3e-3b90-42f8-a87b-878044c7bdb3' before making global git config changes
+2026-12-09T00:31:59.5720409Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T00:31:59.5724217Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-09T00:31:59.6117087Z Deleting the contents of '/home/runner/work/cybersand/cybersand'
+2026-12-09T00:31:59.6119979Z ##[group]Initializing the repository
+2026-12-09T00:31:59.6123587Z [command]/usr/bin/git init /home/runner/work/cybersand/cybersand
+2026-12-09T00:31:59.7190502Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T00:31:59.7191376Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T00:31:59.7191818Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T00:31:59.7192198Z hint: call:
+2026-12-09T00:31:59.7192435Z hint:
+2026-12-09T00:31:59.7192745Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T00:31:59.7193221Z hint:
+2026-12-09T00:31:59.7193518Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T00:31:59.7193906Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T00:31:59.7194267Z hint:
+2026-12-09T00:31:59.7194579Z hint: 	git branch -m <name>
+2026-12-09T00:31:59.7194824Z hint:
+2026-12-09T00:31:59.7195119Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T00:31:59.7204343Z Initialized empty Git repository in /home/runner/work/cybersand/cybersand/.git/
+2026-12-09T00:31:59.7213276Z [command]/usr/bin/git remote add origin https://github.com/techrote/cybersand
+2026-12-09T00:31:59.7262071Z ##[endgroup]
+2026-12-09T00:31:59.7262701Z ##[group]Disabling automatic garbage collection
+2026-12-09T00:31:59.7264764Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T00:31:59.7289743Z ##[endgroup]
+2026-12-09T00:31:59.7290234Z ##[group]Setting up auth
+2026-12-09T00:31:59.7294468Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T00:31:59.7322032Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T00:32:00.1942254Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T00:32:00.1967784Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T00:32:00.2122204Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T00:32:00.2150507Z ##[endgroup]
+2026-12-09T00:32:00.2151501Z ##[group]Fetching the repository
+2026-12-09T00:32:00.2166296Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4ef3b80abec9ffb29186467ba11258abb538ef3b:refs/remotes/origin/integration/cumulative-foundation-performance-closure-002
+2026-12-09T00:32:15.7462314Z From https://github.com/techrote/cybersand
+2026-12-09T00:32:15.7465928Z  * [new ref]         4ef3b80abec9ffb29186467ba11258abb538ef3b -> origin/integration/cumulative-foundation-performance-closure-002
+2026-12-09T00:32:15.7468290Z ##[endgroup]
+2026-12-09T00:32:15.7469000Z ##[group]Determining the checkout info
+2026-12-09T00:32:15.7469572Z ##[endgroup]
+2026-12-09T00:32:15.7474074Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T00:32:15.7548634Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T00:32:15.7572095Z ##[group]Checking out the ref
+2026-12-09T00:32:15.7576616Z [command]/usr/bin/git checkout --progress --force -B integration/cumulative-foundation-performance-closure-002 refs/remotes/origin/integration/cumulative-foundation-performance-closure-002
+2026-12-09T00:32:16.8212280Z Updating files:  22% (3345/15089)
+2026-12-09T00:32:16.8401548Z Updating files:  23% (3471/15089)
+2026-12-09T00:32:16.8707611Z Updating files:  24% (3622/15089)
+2026-12-09T00:32:16.8926467Z Updating files:  25% (3773/15089)
+2026-12-09T00:32:16.9294448Z Updating files:  26% (3924/15089)
+2026-12-09T00:32:16.9516880Z Updating files:  27% (4075/15089)
+2026-12-09T00:32:17.1005592Z Updating files:  28% (4225/15089)
+2026-12-09T00:32:17.1086104Z Updating files:  29% (4376/15089)
+2026-12-09T00:32:17.1182192Z Updating files:  30% (4527/15089)
+2026-12-09T00:32:17.1271814Z Updating files:  31% (4678/15089)
+2026-12-09T00:32:17.1421026Z Updating files:  32% (4829/15089)
+2026-12-09T00:32:17.2301655Z Updating files:  33% (4980/15089)
+2026-12-09T00:32:17.2573808Z Updating files:  34% (5131/15089)
+2026-12-09T00:32:17.2663986Z Updating files:  35% (5282/15089)
+2026-12-09T00:32:17.2918784Z Updating files:  36% (5433/15089)
+2026-12-09T00:32:17.2998364Z Updating files:  37% (5583/15089)
+2026-12-09T00:32:17.3228631Z Updating files:  38% (5734/15089)
+2026-12-09T00:32:17.3323440Z Updating files:  39% (5885/15089)
+2026-12-09T00:32:17.3767906Z Updating files:  40% (6036/15089)
+2026-12-09T00:32:17.4088447Z Updating files:  41% (6187/15089)
+2026-12-09T00:32:17.4214020Z Updating files:  42% (6338/15089)
+2026-12-09T00:32:17.4608561Z Updating files:  43% (6489/15089)
+2026-12-09T00:32:17.5134410Z Updating files:  44% (6640/15089)
+2026-12-09T00:32:17.5900727Z Updating files:  45% (6791/15089)
+2026-12-09T00:32:17.6574933Z Updating files:  46% (6941/15089)
+2026-12-09T00:32:17.7032660Z Updating files:  47% (7092/15089)
+2026-12-09T00:32:17.7290594Z Updating files:  48% (7243/15089)
+2026-12-09T00:32:17.7585843Z Updating files:  49% (7394/15089)
+2026-12-09T00:32:17.7679070Z Updating files:  50% (7545/15089)
+2026-12-09T00:32:17.7762026Z Updating files:  51% (7696/15089)
+2026-12-09T00:32:17.7785678Z Updating files:  52% (7847/15089)
+2026-12-09T00:32:17.7865223Z Updating files:  52% (7880/15089)
+2026-12-09T00:32:17.8148202Z Updating files:  53% (7998/15089)
+2026-12-09T00:32:17.8218736Z Updating files:  54% (8149/15089)
+2026-12-09T00:32:17.8419120Z Updating files:  55% (8299/15089)
+2026-12-09T00:32:17.8492662Z Updating files:  56% (8450/15089)
+2026-12-09T00:32:17.8636396Z Updating files:  57% (8601/15089)
+2026-12-09T00:32:17.8826107Z Updating files:  58% (8752/15089)
+2026-12-09T00:32:17.8973452Z Updating files:  59% (8903/15089)
+2026-12-09T00:32:17.9284861Z Updating files:  60% (9054/15089)
+2026-12-09T00:32:18.1890423Z Updating files:  61% (9205/15089)
+2026-12-09T00:32:18.2282388Z Updating files:  62% (9356/15089)
+2026-12-09T00:32:18.3775936Z Updating files:  63% (9507/15089)
+2026-12-09T00:32:18.5341992Z Updating files:  64% (9657/15089)
+2026-12-09T00:32:18.5505511Z Updating files:  65% (9808/15089)
+2026-12-09T00:32:18.5661820Z Updating files:  66% (9959/15089)
+2026-12-09T00:32:18.6097799Z Updating files:  67% (10110/15089)
+2026-12-09T00:32:18.6225137Z Updating files:  68% (10261/15089)
+2026-12-09T00:32:18.7802183Z Updating files:  69% (10412/15089)
+2026-12-09T00:32:18.8721421Z Updating files:  69% (10520/15089)
+2026-12-09T00:32:19.0341772Z Updating files:  70% (10563/15089)
+2026-12-09T00:32:19.0670966Z Updating files:  71% (10714/15089)
+2026-12-09T00:32:19.1141154Z Updating files:  72% (10865/15089)
+2026-12-09T00:32:19.9095838Z Updating files:  73% (11015/15089)
+2026-12-09T00:32:19.9212316Z Updating files:  73% (11061/15089)
+2026-12-09T00:32:19.9316577Z Updating files:  74% (11166/15089)
+2026-12-09T00:32:19.9417878Z Updating files:  75% (11317/15089)
+2026-12-09T00:32:19.9528169Z Updating files:  76% (11468/15089)
+2026-12-09T00:32:19.9628024Z Updating files:  77% (11619/15089)
+2026-12-09T00:32:19.9706563Z Updating files:  78% (11770/15089)
+2026-12-09T00:32:19.9783652Z Updating files:  79% (11921/15089)
+2026-12-09T00:32:19.9869222Z Updating files:  80% (12072/15089)
+2026-12-09T00:32:19.9954503Z Updating files:  81% (12223/15089)
+2026-12-09T00:32:20.0012663Z Updating files:  82% (12373/15089)
+2026-12-09T00:32:20.0077942Z Updating files:  83% (12524/15089)
+2026-12-09T00:32:20.0181963Z Updating files:  84% (12675/15089)
+2026-12-09T00:32:20.0275724Z Updating files:  85% (12826/15089)
+2026-12-09T00:32:20.0399062Z Updating files:  86% (12977/15089)
+2026-12-09T00:32:20.0526869Z Updating files:  87% (13128/15089)
+2026-12-09T00:32:20.0810020Z Updating files:  88% (13279/15089)
+2026-12-09T00:32:20.0889316Z Updating files:  89% (13430/15089)
+2026-12-09T00:32:20.0978619Z Updating files:  90% (13581/15089)
+2026-12-09T00:32:20.1067953Z Updating files:  91% (13731/15089)
+2026-12-09T00:32:20.1332551Z Updating files:  92% (13882/15089)
+2026-12-09T00:32:20.1445155Z Updating files:  93% (14033/15089)
+2026-12-09T00:32:20.1536684Z Updating files:  94% (14184/15089)
+2026-12-09T00:32:20.1619085Z Updating files:  95% (14335/15089)
+2026-12-09T00:32:20.1703872Z Updating files:  96% (14486/15089)
+2026-12-09T00:32:20.1782296Z Updating files:  97% (14637/15089)
+2026-12-09T00:32:20.2099458Z Updating files:  98% (14788/15089)
+2026-12-09T00:32:20.2170443Z Updating files:  99% (14939/15089)
+2026-12-09T00:32:20.2171265Z Updating files: 100% (15089/15089)
+2026-12-09T00:32:20.2172056Z Updating files: 100% (15089/15089), done.
+2026-12-09T00:32:20.2326103Z Switched to a new branch 'integration/cumulative-foundation-performance-closure-002'
+2026-12-09T00:32:20.2327223Z branch 'integration/cumulative-foundation-performance-closure-002' set up to track 'origin/integration/cumulative-foundation-performance-closure-002'.
+2026-12-09T00:32:20.3011398Z ##[endgroup]
+2026-12-09T00:32:20.3045652Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T00:32:20.3066574Z 4ef3b80abec9ffb29186467ba11258abb538ef3b
+2026-12-09T00:32:20.3074456Z ##[group]Removing auth
+2026-12-09T00:32:20.3077638Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T00:32:20.3106470Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T00:32:20.3278928Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T00:32:20.3297735Z http.https://github.com/.extraheader
+2026-12-09T00:32:20.3302511Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T00:32:20.3331165Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T00:32:20.3496781Z ##[endgroup]
+2026-12-09T00:32:20.3654027Z ##[group]Run set -euo pipefail
+2026-12-09T00:32:20.3654525Z [36;1mset -euo pipefail[0m
+2026-12-09T00:32:20.3654864Z [36;1mmkdir -p build/simulation-derived-state[0m
+2026-12-09T00:32:20.3655194Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-09T00:32:20.3655505Z [36;1mpython3 - <<'PY'[0m
+2026-12-09T00:32:20.3655792Z [36;1mimport hashlib, json, os, subprocess, sys[0m
+2026-12-09T00:32:20.3656306Z [36;1mfrom pathlib import Path[0m
+2026-12-09T00:32:20.3656619Z [36;1msys.path.insert(0, "tools/simulation_qualification")[0m
+2026-12-09T00:32:20.3656954Z [36;1mfrom run_suite import commands, timeout_seconds[0m
+2026-12-09T00:32:20.3657252Z [36;1m[0m
+2026-12-09T00:32:20.3657499Z [36;1mroot = Path("build/simulation-derived-state")[0m
+2026-12-09T00:32:20.3657819Z [36;1mmode = os.environ["MODE"][0m
+2026-12-09T00:32:20.3658171Z [36;1m# Existing Native gates retain the full flow/spill/body fixtures.[0m
+2026-12-09T00:32:20.3658641Z [36;1m# This lane adds the new invariant regressions without rebuilding[0m
+2026-12-09T00:32:20.3659045Z [36;1m# the same World translation unit separately for each executable.[0m
+2026-12-09T00:32:20.3659431Z [36;1mexcluded = {"test_wave_flow", "test_wave_spill", "test_wave_body_boundary"}[0m
+2026-12-09T00:32:20.3660001Z [36;1mselected = [(label, command) for label, command in commands((root / "bin").resolve())[0m
+2026-12-09T00:32:20.3660421Z [36;1m            if label not in excluded][0m
+2026-12-09T00:32:20.3660699Z [36;1massert len(selected) == 21[0m
+2026-12-09T00:32:20.3661046Z [36;1massert all(timeout_seconds(label, mode) == 600 for label, _ in selected)[0m
+2026-12-09T00:32:20.3661476Z [36;1mtargets = sorted({Path(command[0]).name for _, command in selected})[0m
+2026-12-09T00:32:20.3661974Z [36;1massert len(targets) == 6[0m
+2026-12-09T00:32:20.3662312Z [36;1m(root / "cases.txt").write_text("".join(label + "\n" for label, _ in selected))[0m
+2026-12-09T00:32:20.3662743Z [36;1m(root / "targets.txt").write_text("".join(target + "\n" for target in targets))[0m
+2026-12-09T00:32:20.3663811Z [36;1m(root / "selection.json").write_text(json.dumps({[0m
+2026-12-09T00:32:20.3664233Z [36;1m    "mode": mode, "cases": [{"label": label, "command": command} for label, command in selected],[0m
+2026-12-09T00:32:20.3664731Z [36;1m    "targets": targets, "case_timeout_seconds": 600, "build_timeout_seconds": 3600,[0m
+2026-12-09T00:32:20.3665148Z [36;1m    "suite_timeout_seconds": 13200, "helper_timeout_seconds": 1200,[0m
+2026-12-09T00:32:20.3665533Z [36;1m    "preparation_capture_seconds": 1800, "job_timeout_minutes": 360,[0m
+2026-12-09T00:32:20.3665868Z [36;1m}, indent=2) + "\n")[0m
+2026-12-09T00:32:20.3666121Z [36;1mpaths = [[0m
+2026-12-09T00:32:20.3666442Z [36;1m    ".github/workflows/simulation-derived-state.yml", "Makefile",[0m
+2026-12-09T00:32:20.3666895Z [36;1m    "tools/simulation_qualification/build.py", "tools/simulation_qualification/run_suite.py",[0m
+2026-12-09T00:32:20.3667427Z [36;1m    "godot/native_extension/worker_poll_wait.hpp", "native/tests/test_worker_poll_wait.cpp",[0m
+2026-12-09T00:32:20.3667990Z [36;1m    "native/tests/test_worker_poll_wait_win32.cpp", "native/tests/support/worker_poll_win32/windows.h",[0m
+2026-12-09T00:32:20.3668390Z [36;1m][0m
+2026-12-09T00:32:20.3668609Z [36;1msource = {[0m
+2026-12-09T00:32:20.3668924Z [36;1m    "source_sha": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"],[0m
+2026-12-09T00:32:20.3669375Z [36;1m    "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"], "event": os.environ["GITHUB_EVENT_NAME"],[0m
+2026-12-09T00:32:20.3669819Z [36;1m    "ref": os.environ["GITHUB_REF"], "mode": mode,[0m
+2026-12-09T00:32:20.3670226Z [36;1m    "compiler": subprocess.check_output([os.environ["CXX"], "--version"], text=True),[0m
+2026-12-09T00:32:20.3670752Z [36;1m    "inputs": {path: hashlib.sha256(Path(path).read_bytes()).hexdigest() for path in paths},[0m
+2026-12-09T00:32:20.3671116Z [36;1m}[0m
+2026-12-09T00:32:20.3671502Z [36;1m(root / "source.json").write_text(json.dumps(source, indent=2) + "\n")[0m
+2026-12-09T00:32:20.3671921Z [36;1mprint(json.dumps({"source_sha": source["source_sha"], "mode": mode,[0m
+2026-12-09T00:32:20.3672318Z [36;1m                  "cases": len(selected), "targets": targets}), flush=True)[0m
+2026-12-09T00:32:20.3672661Z [36;1mPY[0m
+2026-12-09T00:32:20.3673200Z [36;1mpython3 tools/ci/check_ci_provider_policy.py > build/simulation-derived-state/provider-policy.json[0m
+2026-12-09T00:32:20.3673818Z [36;1mpython3 -m unittest discover -s tools/simulation_qualification -p 'test_*.py' > build/simulation-derived-state/harness-tests.log 2>&1[0m
+2026-12-09T00:32:20.9398126Z shell: /usr/bin/bash -e {0}
+2026-12-09T00:32:20.9398685Z env:
+2026-12-09T00:32:20.9398920Z   GIT_LFS_SKIP_SMUDGE: 1
+2026-12-09T00:32:20.9399205Z   CXX: g++-13
+2026-12-09T00:32:20.9399504Z   ASAN_OPTIONS: detect_leaks=1:halt_on_error=1:strict_string_checks=1
+2026-12-09T00:32:20.9399897Z   UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+2026-12-09T00:32:20.9400288Z   TSAN_OPTIONS: halt_on_error=1
+2026-12-09T00:32:20.9400532Z   MODE: verify
+2026-12-09T00:32:20.9400738Z ##[endgroup]
+2026-12-09T00:32:20.9872476Z {"source_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b", "mode": "verify", "cases": 21, "targets": ["test_epoch_wrap", "test_persistent_area_continuation", "test_persistent_area_residency_lifetime", "test_stage3b_sparse_activity_deadline", "test_wave_empty_derived", "test_wave_mask_extremes"]}
+2026-12-09T00:32:21.7246144Z ##[group]Run set -euo pipefail
+2026-12-09T00:32:21.7246620Z [36;1mset -euo pipefail[0m
+2026-12-09T00:32:21.7246945Z [36;1mmapfile -t targets < build/simulation-derived-state/targets.txt[0m
+2026-12-09T00:32:21.7247285Z [36;1mstatus=0[0m
+2026-12-09T00:32:21.7247632Z [36;1mtimeout --kill-after=30s 3600 python3 tools/simulation_qualification/build.py \[0m
+2026-12-09T00:32:21.7248195Z [36;1m  --cxx "$CXX" --mode "$MODE" --out build/simulation-derived-state/bin \[0m
+2026-12-09T00:32:21.7248653Z [36;1m  --targets "${targets[@]}" > build/simulation-derived-state/build.log 2>&1 || status=$?[0m
+2026-12-09T00:32:21.7249209Z [36;1mprintf '%s\n' "$status" > build/simulation-derived-state/build-exit-code.txt[0m
+2026-12-09T00:32:21.7249657Z [36;1mif [ "$status" -ne 0 ]; then tail -n 80 build/simulation-derived-state/build.log || true; fi[0m
+2026-12-09T00:32:21.7250035Z [36;1mexit "$status"[0m
+2026-12-09T00:32:21.7278068Z shell: /usr/bin/bash -e {0}
+2026-12-09T00:32:21.7278467Z env:
+2026-12-09T00:32:21.7278705Z   GIT_LFS_SKIP_SMUDGE: 1
+2026-12-09T00:32:21.7278932Z   CXX: g++-13
+2026-12-09T00:32:21.7279204Z   ASAN_OPTIONS: detect_leaks=1:halt_on_error=1:strict_string_checks=1
+2026-12-09T00:32:21.7279590Z   UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+2026-12-09T00:32:21.7279872Z   TSAN_OPTIONS: halt_on_error=1
+2026-12-09T00:32:21.7280122Z   MODE: verify
+2026-12-09T00:32:21.7280338Z ##[endgroup]
+2026-12-09T00:33:04.1692548Z ##[group]Run set -euo pipefail
+2026-12-09T00:33:04.1693368Z [36;1mset -euo pipefail[0m
+2026-12-09T00:33:04.1693731Z [36;1mmapfile -t cases < build/simulation-derived-state/cases.txt[0m
+2026-12-09T00:33:04.1694069Z [36;1mstatus=0[0m
+2026-12-09T00:33:04.1694438Z [36;1mtimeout --kill-after=30s 13200 python3 tools/simulation_qualification/run_suite.py \[0m
+2026-12-09T00:33:04.1694885Z [36;1m  build/simulation-derived-state/bin --only "${cases[@]}" \[0m
+2026-12-09T00:33:04.1695434Z [36;1m  --out build/simulation-derived-state/results > build/simulation-derived-state/suite.log 2>&1 || status=$?[0m
+2026-12-09T00:33:04.1695967Z [36;1mprintf '%s\n' "$status" > build/simulation-derived-state/suite-exit-code.txt[0m
+2026-12-09T00:33:04.1696339Z [36;1mcapture=0[0m
+2026-12-09T00:33:04.1696674Z [36;1mcat build/simulation-derived-state/suite.log || capture=$?[0m
+2026-12-09T00:33:04.1697047Z [36;1mif [ "$status" -ne 0 ]; then exit "$status"; fi[0m
+2026-12-09T00:33:04.1697445Z [36;1mexit "$capture"[0m
+2026-12-09T00:33:04.1726038Z shell: /usr/bin/bash -e {0}
+2026-12-09T00:33:04.1726397Z env:
+2026-12-09T00:33:04.1726614Z   GIT_LFS_SKIP_SMUDGE: 1
+2026-12-09T00:33:04.1726883Z   CXX: g++-13
+2026-12-09T00:33:04.1727204Z   ASAN_OPTIONS: detect_leaks=1:halt_on_error=1:strict_string_checks=1
+2026-12-09T00:33:04.1727567Z   UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+2026-12-09T00:33:04.1727867Z   TSAN_OPTIONS: halt_on_error=1
+2026-12-09T00:33:04.1728114Z   MODE: verify
+2026-12-09T00:33:04.1728336Z ##[endgroup]
+2026-12-09T00:33:49.2195694Z {"label": "test_persistent_area_continuation", "command": ["/home/runner/work/cybersand/cybersand/build/simulation-derived-state/bin/test_persistent_area_continuation"], "returncode": 0, "error": null, "timeout_seconds": 600, "passed": true, "log_sha256": "0ba025fcf462aa76a751466a4244209c434f65ada9626f857cc29828a75de0ab"}
+2026-12-09T00:33:49.2197841Z {"label": "test_persistent_area_residency_lifetime", "command": ["/home/runner/work/cybersand/cybersand/build/simulation-derived-state/bin/test_persistent_area_residency_lifetime"], "returncode": 0, "error": null, "timeout_seconds": 600, "passed": true, "log_sha256": "82f5c2ae2224c5872e032d87ae6bc8338aaf25c930ccec0dc671386b5907e4bb"}
+2026-12-09T00:33:49.2199555Z {"label": "test_stage3b_sparse_activity_deadline", "command": ["/home/runner/work/cybersand/cybersand/build/simulation-derived-state/bin/test_stage3b_sparse_activity_deadline"], "returncode": 0, "error": null, "timeout_seconds": 600, "passed": true, "log_sha256": "6807ca0873aff5f23aef8f79c81470bdbdf707659097c2cd0c40cd689a9b4ddb"}
+2026-12-09T00:33:49.2200925Z {"label": "empty-1", "command": ["/home/runner/work/cybersand/cybersand/build/simulation-derived-state/bin/test_wave_empty_derived", "1"], "returncode": 0, "error": null, "timeout_seconds": 600, "passed": true, "log_sha256": "8136baa763be188bad6f2c8b4816067888079a51f17e4cece2639f69c24dc30c"}
+2026-12-09T00:33:49.2202402Z {"label": "limits-1", "command": ["/home/runner/work/cybersand/cybersand/build/simulation-derived-state/bin/test_wave_mask_extremes", "120", "1"], "returncode": 0, "error": null, "timeout_seconds": 600, "passed": true, "log_sha256": "e5f9999e576078f6346a3ac8ca7af0fe004f6f9623f90823cc987991145b7658"}
+2026-12-09T00:33:49.2203956Z {"label": "epoch-dense-1", "command": ["/home/runner/work/cybersand/cybersand/build/simulation-derived-state/bin/test_epoch_wrap", "800", "1", "dense"], "returncode": 0, "error": null, "timeout_seconds": 600, "passed": true, "log_sha256": "9118d73f801b25753810f6daa7c54ae18879830909107f8966d97e2dcd1a74f2"}
+2026-12-09T00:33:49.2205253Z {"label": "epoch-sparse-1", "command": ["/home/runner/work/cybersand/cybersand/build/simulation-derived-state/bin/test_epoch_wrap", "800", "1", "sparse"], "returncode": 0, "error": null, "timeout_seconds": 600, "passed": true, "log_sha256": "9118d73f801b25753810f6daa7c54ae18879830909107f8966d97e2dcd1a74f2"}
+2026-12-09T00:33:49.2206760Z {"label": "epoch-small-1", "command": ["/home/runner/work/cybersand/cybersand/build/simulation-derived-state/bin/test_epoch_wrap", "800", "1", "small"], "returncode": 0, "error": null, "timeout_seconds": 600, "passed": true, "log_sha256": "9118d73f801b25753810f6daa7c54ae18879830909107f8966d97e2dcd1a74f2"}
+2026-12-09T00:33:49.2208133Z {"label": "epoch-none-1", "command": ["/home/runner/work/cybersand/cybersand/build/simulation-derived-state/bin/test_epoch_wrap", "800", "1", "none"], "returncode": 0, "error": null, "timeout_seconds": 600, "passed": true, "log_sha256": "9118d73f801b25753810f6daa7c54ae18879830909107f8966d97e2dcd1a74f2"}
+2026-12-09T00:33:49.2209440Z {"label": "empty-4", "command": ["/home/runner/work/cybersand/cybersand/build/simulation-derived-state/bin/test_wave_empty_derived", "4"], "returncode": 0, "error": null, "timeout_seconds": 600, "passed": true, "log_sha256": "0e44c6ad3ed224b819966f2b8272f5de69af05e684edc9e859cb4e1c3da8d5ba"}
+2026-12-09T00:33:49.2210740Z {"label": "limits-4", "command": ["/home/runner/work/cybersand/cybersand/build/simulation-derived-state/bin/test_wave_mask_extremes", "120", "4"], "returncode": 0, "error": null, "timeout_seconds": 600, "passed": true, "log_sha256": "e5f9999e576078f6346a3ac8ca7af0fe004f6f9623f90823cc987991145b7658"}
+2026-12-09T00:33:49.2212056Z {"label": "epoch-dense-4", "command": ["/home/runner/work/cybersand/cybersand/build/simulation-derived-state/bin/test_epoch_wrap", "800", "4", "dense"], "returncode": 0, "error": null, "timeout_seconds": 600, "passed": true, "log_sha256": "9118d73f801b25753810f6daa7c54ae18879830909107f8966d97e2dcd1a74f2"}
+2026-12-09T00:33:49.2213556Z {"label": "epoch-sparse-4", "command": ["/home/runner/work/cybersand/cybersand/build/simulation-derived-state/bin/test_epoch_wrap", "800", "4", "sparse"], "returncode": 0, "error": null, "timeout_seconds": 600, "passed": true, "log_sha256": "9118d73f801b25753810f6daa7c54ae18879830909107f8966d97e2dcd1a74f2"}
+2026-12-09T00:33:49.2214900Z {"label": "epoch-small-4", "command": ["/home/runner/work/cybersand/cybersand/build/simulation-derived-state/bin/test_epoch_wrap", "800", "4", "small"], "returncode": 0, "error": null, "timeout_seconds": 600, "passed": true, "log_sha256": "9118d73f801b25753810f6daa7c54ae18879830909107f8966d97e2dcd1a74f2"}
+2026-12-09T00:33:49.2216246Z {"label": "epoch-none-4", "command": ["/home/runner/work/cybersand/cybersand/build/simulation-derived-state/bin/test_epoch_wrap", "800", "4", "none"], "returncode": 0, "error": null, "timeout_seconds": 600, "passed": true, "log_sha256": "9118d73f801b25753810f6daa7c54ae18879830909107f8966d97e2dcd1a74f2"}
+2026-12-09T00:33:49.2217559Z {"label": "empty-12", "command": ["/home/runner/work/cybersand/cybersand/build/simulation-derived-state/bin/test_wave_empty_derived", "12"], "returncode": 0, "error": null, "timeout_seconds": 600, "passed": true, "log_sha256": "2de4ebe5b3c6cbfafea8d976233ede51e4374404aeaa8d0dab36968109053008"}
+2026-12-09T00:33:49.2218857Z {"label": "limits-12", "command": ["/home/runner/work/cybersand/cybersand/build/simulation-derived-state/bin/test_wave_mask_extremes", "120", "12"], "returncode": 0, "error": null, "timeout_seconds": 600, "passed": true, "log_sha256": "e5f9999e576078f6346a3ac8ca7af0fe004f6f9623f90823cc987991145b7658"}
+2026-12-09T00:33:49.2220317Z {"label": "epoch-dense-12", "command": ["/home/runner/work/cybersand/cybersand/build/simulation-derived-state/bin/test_epoch_wrap", "800", "12", "dense"], "returncode": 0, "error": null, "timeout_seconds": 600, "passed": true, "log_sha256": "9118d73f801b25753810f6daa7c54ae18879830909107f8966d97e2dcd1a74f2"}
+2026-12-09T00:33:49.2221808Z {"label": "epoch-sparse-12", "command": ["/home/runner/work/cybersand/cybersand/build/simulation-derived-state/bin/test_epoch_wrap", "800", "12", "sparse"], "returncode": 0, "error": null, "timeout_seconds": 600, "passed": true, "log_sha256": "9118d73f801b25753810f6daa7c54ae18879830909107f8966d97e2dcd1a74f2"}
+2026-12-09T00:33:49.2223679Z {"label": "epoch-small-12", "command": ["/home/runner/work/cybersand/cybersand/build/simulation-derived-state/bin/test_epoch_wrap", "800", "12", "small"], "returncode": 0, "error": null, "timeout_seconds": 600, "passed": true, "log_sha256": "9118d73f801b25753810f6daa7c54ae18879830909107f8966d97e2dcd1a74f2"}
+2026-12-09T00:33:49.2225698Z {"label": "epoch-none-12", "command": ["/home/runner/work/cybersand/cybersand/build/simulation-derived-state/bin/test_epoch_wrap", "800", "12", "none"], "returncode": 0, "error": null, "timeout_seconds": 600, "passed": true, "log_sha256": "9118d73f801b25753810f6daa7c54ae18879830909107f8966d97e2dcd1a74f2"}
+2026-12-09T00:33:49.2281430Z ##[group]Run python3 - <<'PY'
+2026-12-09T00:33:49.2281824Z [36;1mpython3 - <<'PY'[0m
+2026-12-09T00:33:49.2282080Z [36;1mimport hashlib, json, os[0m
+2026-12-09T00:33:49.2282331Z [36;1mfrom pathlib import Path[0m
+2026-12-09T00:33:49.2282572Z [36;1m[0m
+2026-12-09T00:33:49.2283016Z [36;1mroot = Path("build/simulation-derived-state")[0m
+2026-12-09T00:33:49.2283400Z [36;1mroot.mkdir(parents=True, exist_ok=True)[0m
+2026-12-09T00:33:49.2283705Z [36;1mmode = os.environ["MODE"][0m
+2026-12-09T00:33:49.2284076Z [36;1moutcomes = {key.lower(): os.environ[key + "_OUTCOME"] for key in ("PREPARE", "BUILD", "SUITE", "POLL")}[0m
+2026-12-09T00:33:49.2284599Z [36;1merrors = [key + " outcome: " + outcomes[key] for key in ("prepare", "build", "suite")[0m
+2026-12-09T00:33:49.2284960Z [36;1m          if outcomes[key] != "success"][0m
+2026-12-09T00:33:49.2285282Z [36;1mpoll_required = mode in ("normal", "asan", "tsan")[0m
+2026-12-09T00:33:49.2285739Z [36;1mif outcomes["poll"] != ("success" if poll_required else "skipped"):[0m
+2026-12-09T00:33:49.2286128Z [36;1m    errors.append("poll outcome: " + outcomes["poll"])[0m
+2026-12-09T00:33:49.2286597Z [36;1mexecutable_hashes = {}[0m
+2026-12-09T00:33:49.2286820Z [36;1mtry:[0m
+2026-12-09T00:33:49.2287131Z [36;1m    selection = json.loads((root / "selection.json").read_text())[0m
+2026-12-09T00:33:49.2287514Z [36;1m    source = json.loads((root / "source.json").read_text())[0m
+2026-12-09T00:33:49.2287918Z [36;1m    build = json.loads((root / "bin/build.json").read_text())[0m
+2026-12-09T00:33:49.2288293Z [36;1m    suite = json.loads((root / "results/summary.json").read_text())[0m
+2026-12-09T00:33:49.2288758Z [36;1m    assert source["source_sha"] == build["source_commit"] == build["harness_commit"] == os.environ["GITHUB_SHA"][0m
+2026-12-09T00:33:49.2289283Z [36;1m    assert build["mode"] == suite["mode"] == selection["mode"] == mode[0m
+2026-12-09T00:33:49.2289688Z [36;1m    assert build["status"] == "passed" and build["source_worktree_status"] == ""[0m
+2026-12-09T00:33:49.2290096Z [36;1m    assert build["targets"] == selection["targets"][0m
+2026-12-09T00:33:49.2290440Z [36;1m    assert suite["complete"] is True and suite["passed"] is True[0m
+2026-12-09T00:33:49.2290786Z [36;1m    assert len(suite["results"]) == len(selection["cases"]) == 21[0m
+2026-12-09T00:33:49.2291191Z [36;1m    for result, expected in zip(suite["results"], selection["cases"]):[0m
+2026-12-09T00:33:49.2291705Z [36;1m        assert result["label"] == expected["label"] and result["command"] == expected["command"][0m
+2026-12-09T00:33:49.2292190Z [36;1m        assert result["passed"] is True and result["returncode"] == 0 and result["error"] is None[0m
+2026-12-09T00:33:49.2292588Z [36;1m        assert result["timeout_seconds"] == 600[0m
+2026-12-09T00:33:49.2293095Z [36;1m        log = root / "results" / (result["label"] + ".log")[0m
+2026-12-09T00:33:49.2293539Z [36;1m        assert hashlib.sha256(log.read_bytes()).hexdigest() == result["log_sha256"][0m
+2026-12-09T00:33:49.2293925Z [36;1m    for path, expected in source["inputs"].items():[0m
+2026-12-09T00:33:49.2294286Z [36;1m        assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == expected[0m
+2026-12-09T00:33:49.2294680Z [36;1m    for target, expected in build["executables"].items():[0m
+2026-12-09T00:33:49.2295064Z [36;1m        actual = hashlib.sha256((root / "bin" / target).read_bytes()).hexdigest()[0m
+2026-12-09T00:33:49.2295472Z [36;1m        assert actual == expected[0m
+2026-12-09T00:33:49.2295758Z [36;1m        executable_hashes[target] = actual[0m
+2026-12-09T00:33:49.2296110Z [36;1mexcept (AssertionError, KeyError, OSError, ValueError) as error:[0m
+2026-12-09T00:33:49.2296548Z [36;1m    errors.append("Incomplete or inconsistent native evidence: " + repr(error))[0m
+2026-12-09T00:33:49.2296907Z [36;1mif poll_required:[0m
+2026-12-09T00:33:49.2297239Z [36;1m    suffix = {"normal": "", "asan": "_sanitized", "tsan": "_tsan"}[mode][0m
+2026-12-09T00:33:49.2297713Z [36;1m    for stem in ("test_worker_poll_wait", "test_worker_poll_wait_win32"):[0m
+2026-12-09T00:33:49.2298099Z [36;1m        binary = root / "helpers" / (stem + suffix)[0m
+2026-12-09T00:33:49.2298398Z [36;1m        if binary.is_file():[0m
+2026-12-09T00:33:49.2298788Z [36;1m            executable_hashes[binary.name] = hashlib.sha256(binary.read_bytes()).hexdigest()[0m
+2026-12-09T00:33:49.2299171Z [36;1m        else:[0m
+2026-12-09T00:33:49.2299467Z [36;1m            errors.append("Missing polling executable: " + str(binary))[0m
+2026-12-09T00:33:49.2299783Z [36;1mreceipt = {[0m
+2026-12-09T00:33:49.2300102Z [36;1m    "schema": 1, "source_sha": os.environ["GITHUB_SHA"], "mode": mode,[0m
+2026-12-09T00:33:49.2300569Z [36;1m    "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],[0m
+2026-12-09T00:33:49.2300997Z [36;1m    "outcomes": outcomes, "passed": not errors, "errors": errors,[0m
+2026-12-09T00:33:49.2301334Z [36;1m    "executables": executable_hashes,[0m
+2026-12-09T00:33:49.2301736Z [36;1m    "evidence_sha256": {path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()[0m
+2026-12-09T00:33:49.2302220Z [36;1m                        for path in sorted(root.rglob("*")) if path.is_file()[0m
+2026-12-09T00:33:49.2302594Z [36;1m                        and path.suffix in (".log", ".json", ".txt")},[0m
+2026-12-09T00:33:49.2303099Z [36;1m}[0m
+2026-12-09T00:33:49.2303392Z [36;1m(root / "attempt.json").write_text(json.dumps(receipt, indent=2) + "\n")[0m
+2026-12-09T00:33:49.2303816Z [36;1mprint(json.dumps({"mode": mode, "passed": not errors, "errors": errors}), flush=True)[0m
+2026-12-09T00:33:49.2304207Z [36;1mraise SystemExit(bool(errors))[0m
+2026-12-09T00:33:49.2304475Z [36;1mPY[0m
+2026-12-09T00:33:49.2332371Z shell: /usr/bin/bash -e {0}
+2026-12-09T00:33:49.2332650Z env:
+2026-12-09T00:33:49.2333131Z   GIT_LFS_SKIP_SMUDGE: 1
+2026-12-09T00:33:49.2333390Z   CXX: g++-13
+2026-12-09T00:33:49.2333700Z   ASAN_OPTIONS: detect_leaks=1:halt_on_error=1:strict_string_checks=1
+2026-12-09T00:33:49.2334064Z   UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+2026-12-09T00:33:49.2334356Z   TSAN_OPTIONS: halt_on_error=1
+2026-12-09T00:33:49.2334640Z   MODE: verify
+2026-12-09T00:33:49.2334864Z   PREPARE_OUTCOME: success
+2026-12-09T00:33:49.2335108Z   BUILD_OUTCOME: success
+2026-12-09T00:33:49.2335349Z   SUITE_OUTCOME: success
+2026-12-09T00:33:49.2335585Z   POLL_OUTCOME: skipped
+2026-12-09T00:33:49.2335867Z ##[endgroup]
+2026-12-09T00:33:49.2845197Z {"mode": "verify", "passed": true, "errors": []}
+2026-12-09T00:33:49.2955815Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-09T00:33:49.2956187Z with:
+2026-12-09T00:33:49.2956583Z   name: simulation-derived-state-verify-4ef3b80abec9ffb29186467ba11258abb538ef3b-48195567362-1
+2026-12-09T00:33:49.2957438Z   path: build/simulation-derived-state/*.log
+build/simulation-derived-state/*.json
+build/simulation-derived-state/*.txt
+build/simulation-derived-state/bin/build.json
+build/simulation-derived-state/results/
+
+2026-12-09T00:33:49.2958134Z   if-no-files-found: error
+2026-12-09T00:33:49.2958374Z   retention-days: 90
+2026-12-09T00:33:49.2958606Z   compression-level: 6
+2026-12-09T00:33:49.2958877Z   overwrite: false
+2026-12-09T00:33:49.2959120Z   include-hidden-files: false
+2026-12-09T00:33:49.2959357Z env:
+2026-12-09T00:33:49.2959563Z   GIT_LFS_SKIP_SMUDGE: 1
+2026-12-09T00:33:49.2959779Z   CXX: g++-13
+2026-12-09T00:33:49.2960070Z   ASAN_OPTIONS: detect_leaks=1:halt_on_error=1:strict_string_checks=1
+2026-12-09T00:33:49.2960508Z   UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+2026-12-09T00:33:49.2960817Z   TSAN_OPTIONS: halt_on_error=1
+2026-12-09T00:33:49.2961050Z   MODE: verify
+2026-12-09T00:33:49.2961264Z ##[endgroup]
+2026-12-09T00:33:49.4284111Z (node:2919) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T00:33:49.4284929Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T00:33:49.4385752Z With the provided path, there will be 34 files uploaded
+2026-12-09T00:33:49.4386675Z Artifact name is valid!
+2026-12-09T00:33:49.4387337Z Root directory input is valid!
+2026-12-09T00:33:49.8635688Z Beginning upload of artifact content to blob storage
+2026-12-09T00:33:49.9484862Z (node:2919) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T00:33:50.0117431Z Uploaded bytes 152932
+2026-12-09T00:33:50.0294669Z Finished uploading artifact content to blob storage!
+2026-12-09T00:33:50.0295381Z SHA256 digest of uploaded artifact zip is 33d1487cb8bf509677fa9c822da883748647760844714956e78a1f37a5169ec3
+2026-12-09T00:33:50.0296306Z Finalizing artifact upload
+2026-12-09T00:33:50.6317764Z Artifact simulation-derived-state-verify-4ef3b80abec9ffb29186467ba11258abb538ef3b-48195567362-1.zip successfully finalized. Artifact ID 16234009733
+2026-12-09T00:33:50.6319329Z Artifact simulation-derived-state-verify-4ef3b80abec9ffb29186467ba11258abb538ef3b-48195567362-1 has been successfully uploaded! Final size is 152932 bytes. Artifact ID is 16234009733
+2026-12-09T00:33:50.6323865Z Artifact download URL: https://github.com/techrote/cybersand/actions/runs/48195567362/artifacts/16234009733
+2026-12-09T00:33:50.6496844Z Post job cleanup.
+2026-12-09T00:33:50.7137482Z [command]/usr/bin/git version
+2026-12-09T00:33:50.7166157Z git version 2.56.1
+2026-12-09T00:33:50.7192283Z Temporarily overriding HOME='/home/runner/work/_temp/77a759a8-739e-43ae-8025-f1c0f754cb68' before making global git config changes
+2026-12-09T00:33:50.7193496Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T00:33:50.7195228Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-09T00:33:50.7223196Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T00:33:50.7247219Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T00:33:50.7432265Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T00:33:50.7458441Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T00:33:50.7780562Z Cleaning up orphan processes
+2026-12-09T00:33:50.8084557Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,84 @@
+{
+  "schema": "cybersand.completion003.linux-fixed-producer-publication.v1",
+  "scope": "Auxiliary genuine Linux native production only; no application or performance result.",
+  "observer": {
+    "source": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+    "tree": "2ebaa4359b9b9671be25150f9cd89c4adefe3d39",
+    "branch": "codex/admission-003-completion-003-emission-linux-producer"
+  },
+  "compiled": {
+    "source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+    "tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5"
+  },
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/performance/linux_native_producer.py",
+      "blob_sha": "157b55ad8be8667d90f6c2373e2195b3612a4c52",
+      "bytes": 12650,
+      "sha256": "bcd174d20e1c2946b839c983c52633fa4db4899e80cf7927b3d3c23fcf5c591b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/performance/test_linux_native_producer.py",
+      "blob_sha": "2c4632d8ace5109301820c11be0b1aea257ba01c",
+      "bytes": 10791,
+      "sha256": "c3fafc5b86afe2d5803fb2c9ffe726102dff3be63b07c296cc8cb983b2b434f5"
+    },
+    {
+      "path": ".github/workflows/admission-003-emission-linux-producer.yml",
+      "blob_sha": "4ced4e79c522c730a0c5fe5ad0d17e5a23ec217d",
+      "bytes": 12258,
+      "sha256": "7bea4014476eca9436dca96684187ad149b32b6a82390a6e05d6c826b1202562"
+    }
+  ],
+  "review_manifest": {
+    "blob_sha": "ab21a0cc7d0074dd313f954bc146dd6f4d77460f",
+    "bytes": 5216,
+    "sha256": "e6701099d319098382b306f8796eaa85ced008ad75ee783436794f19288bdf9f"
+  },
+  "independent_review": {
+    "blob_sha": "aff5d339ade65bfbc0bf20da4a141b13b7e01776",
+    "bytes": 4552,
+    "sha256": "e40d524e90679541e89d8cd8247236cc331ebca29d3d791b4f857979ddafa5fe",
+    "actual_controls": 33
+  },
+  "local_tree": {
+    "chunk_id": "3ba2bc",
+    "wall_time_seconds": 2.817218132,
+    "exit_code": 0,
+    "original_token_count": 89,
+    "output": "{\"base\": \"fdeaa353aa019c051f385111dea1f028a7e89961\", \"tree\": \"2ebaa4359b9b9671be25150f9cd89c4adefe3d39\", \"changes\": \"A\\t.github/workflows/admission-003-emission-linux-producer.yml\\nA\\ttools/admission_003/completion_003/performance/linux_native_producer.py\\nA\\ttools/admission_003/completion_003/performance/test_linux_native_producer.py\", \"entries\": 3}\n"
+  },
+  "parent_approved": true,
+  "source_tree_diff": [
+    {
+      "path": ".github/workflows/admission-003-emission-linux-producer.yml",
+      "blob_sha": "4ced4e79c522c730a0c5fe5ad0d17e5a23ec217d",
+      "status": "added"
+    },
+    {
+      "path": "tools/admission_003/completion_003/performance/linux_native_producer.py",
+      "blob_sha": "157b55ad8be8667d90f6c2373e2195b3612a4c52",
+      "status": "added"
+    },
+    {
+      "path": "tools/admission_003/completion_003/performance/test_linux_native_producer.py",
+      "blob_sha": "2c4632d8ace5109301820c11be0b1aea257ba01c",
+      "status": "added"
+    }
+  ],
+  "absent_before_create": "NOT_FOUND",
+  "ref_after": {
+    "ref": "refs/heads/codex/admission-003-completion-003-emission-linux-producer",
+    "node_id": "REF_kwDOUHiL-9oARXJlZnMvaGVhZHMvY29kZXgvYWRtaXNzaW9uLTAwMy1jb21wbGV0aW9uLTAwMy1lbWlzc2lvbi1saW51eC1wcm9kdWNlcg",
+    "url": "https://api.github.com/repos/techrote/cybersand/git/refs/heads/codex/admission-003-completion-003-emission-linux-producer",
+    "object": {
+      "sha": "a21e645b8464d02bb2aed8d7d629ef789ed30f7c",
+      "type": "commit",
+      "url": "https://api.github.com/repos/techrote/cybersand/git/commits/a21e645b8464d02bb2aed8d7d629ef789ed30f7c"
+    }
+  },
+  "initial_push_inventory": {
+    "workflow_runs": []
+  },
+  "production_or_principal_mutation": false
+}

@@ -1,0 +1,1886 @@
+{
+  "case_count_per_route": 99,
+  "imports_per_route": 1,
+  "ok": true,
+  "physical_acceptance": false,
+  "plan_sha256": "e82ec3e2b61f28d1fea8a4d7e2137c28a7068d0e724a39c9503e5add5d6db237",
+  "rows": [
+    {
+      "all_member_crc_pass": true,
+      "artifact_id": 16232994271,
+      "count": 100,
+      "harness_sha256": "00ac49e42f204f642707246ebcf505357cd6e29ef3dba14a7e3e26640af3484d",
+      "input": {
+        "archive_bytes": 110443149,
+        "archive_sha256": "7b6f21343435b2c2e2b309617515cf9c983281b8e9cd0cffaa5442bc7cd61437",
+        "artifact_id": 16233201924,
+        "artifact_name": "cumulative-mechanical-windows-evaluator-48188525500-1",
+        "backend_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+        "case_count": 99,
+        "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "delivery_sha256": "03912e2960b460f9dc9158feafba08b201103a4bcdb4674567bdfde6f1446e6f",
+        "gui_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "inner_bytes": 110441548,
+        "inner_name": "CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-4ef3b80abec9ffb29186467ba11258abb538ef3b.zip",
+        "inner_sha256": "4859328e7ce60d18d9a9bf37b5af0ec506aacbd269a1b8b57935540a375a399f",
+        "manifest_sha256": "7ee07a3b649cc73e4eeaef65355cd407516f2c2c6ea6df08bbc7a4dae1b275fb",
+        "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+        "payload_count": 2895,
+        "plan_sha256": "e82ec3e2b61f28d1fea8a4d7e2137c28a7068d0e724a39c9503e5add5d6db237",
+        "qualification_sha256": "189c481c9cad37ca862822a54eab7cdf81b3631ab9b11050e8dc67d9fe831488",
+        "run_id": 48188525500,
+        "schema": "cybersand.production-extracted-replay-input.v1",
+        "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "ok": true,
+      "outer_bytes": 680819,
+      "outer_sha256": "73dcc2e8c52a0862e674efb2b4c1a6284f4238d33bbf59a58dc4eab4320608f7",
+      "raw_replay_sha256": "e088dc74c455a4aa609ac21bce5ebe72bdec87fa42901a2d4c0a32cebda41f68",
+      "rows": [
+        {
+          "label": "import",
+          "log_sha256": "44ebc4f458fd601a48afdc8acfac730145cd3e0792990fbfaf5e64778fe01633",
+          "original_terminal_reader_passed": true,
+          "owned": null,
+          "process_receipt_sha256": "330011b0e886b5b88d69f76c096f6f4356816c497f53f31e0a8abf8b162e1865",
+          "seconds": 12.031000000000006,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-workshop-navigation",
+          "log_sha256": "1d01922bdb6cbbe83737179987b18c1d8c1e4da971f4c6370d8c16939b3e4952",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "7eed1d38210af356be72c47371b2a093ca83b16b98506bf5994c98343c1b265b",
+          "seconds": 2.25,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-segment-collision",
+          "log_sha256": "d307aa25362d390875d16d0d6c1d5e8f7bf63b39f0461a89f84c20e3d708cae0",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "f705d7496bca76a2bc42ca19eabe4d57351bcb5058570327b40a24cbc04ccf43",
+          "seconds": 3.0,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-dynamic-roster",
+          "log_sha256": "11875dc81d49a6fd8ccb749dc79a612817bf9d726f1379c9b9b63e8081d295da",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "1389ccdcd4e5dfa019ccc507698764cc93a7eed7b5d7224574f8cb8487066ae7",
+          "seconds": 0.45300000000000296,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-mechanical-interval",
+          "log_sha256": "1263e300f836a3a15bebe0b16630d9057157ca0c09bded37ffa481f3cf52d33e",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "7dd21f326ebb1a9c66261d6f3310654f17e3bee87034dd98f87cf68075e16083",
+          "seconds": 0.5629999999999882,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "objectshard-owned-continuity",
+          "log_sha256": "4b2f2fcd51a6c0bf2cd704668faa0871128dd40d2e27e49611ed3738e4780c23",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "9fd64d94be7ff7a907a446ee596eecb5d3e7e4d747f3a8d822944ee43b6efc0c",
+          "seconds": 1.8440000000000225,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "objectshard-owned-chemistry",
+          "log_sha256": "cd52ee8d72aa290f6617b1707a7485ee4c62ebb1606056ea3ab16dfa606e076f",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "e23c5cadac0e2eff770dbaf95b3f8a668c2957ddd8659d8a5806703ee3f88d17",
+          "seconds": 2.9679999999999893,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "objectshard-owned-lifecycle",
+          "log_sha256": "18c2a4105563c163d2c113347a0cb5af69a4deb29de87bd0be19529329c25151",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "bb2b7425cc85d56766696099fb521d8592ac1612cb16fb363235b62287b3b355",
+          "seconds": 1.2959999999999923,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "objectshard-native-cancellation",
+          "log_sha256": "b02a8c79253b14080b79c6d69c0acc452434bf3db5299b59bf7dc4b097bdd175",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "3c1666a606a28d0ab8832a5907269cbacf70e3caf9c3222490d49686ac2f5b0e",
+          "seconds": 0.546999999999997,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "objectshard-material-populations",
+          "log_sha256": "dfb1482f809c336c8cf032860919c3d8e3fbbfce7534d16c4f4e1e4d32d116c6",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "c6392c32d492e92d42aff9f95d729b8a665775b00ba29f03508cd1a27fd4a5c2",
+          "seconds": 35.014999999999986,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-interval-lifecycle",
+          "log_sha256": "a6658e9f23349896033f8d3cb6f96d8431848d3b03935052e42fe093a7d81fd2",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "3e0a578cadf0e8766d1c9b1ff4d0911c1a1bbf5410c9e4ccb6b5d183b75ee2db",
+          "seconds": 0.7339999999999804,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-consumer-binding",
+          "log_sha256": "e635c52fa4beb7c2e50ec491b0bc4236071ab8fcfd5cc8cb7cc132345d82e4a9",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "8be887bc2a59163c557a434b5d4f93f6540f1d5d73b4ee4d3defdb876ad3c080",
+          "seconds": 0.5619999999999834,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-consumer-segments",
+          "log_sha256": "a8f9138bde898f45236957d6cda831380b5acc50ca04060633e5827bc0db7e62",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "4621f4fbd73b9f8465d8010da5b785fe02ebeb267499b1eb1f3f3ccb3b9167b7",
+          "seconds": 0.6409999999999911,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-consumer-delivery",
+          "log_sha256": "f0a0ded0508cb3559470986ab0fcee690b88ba92b47acb920dde7bd8f2e12837",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "1f5908d00f779e4b9c8442cedf01522e3bbe6cf8c975ed04700c149394901e52",
+          "seconds": 11.719000000000023,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-finite-actuators",
+          "log_sha256": "50361cf5423f5017a6af2cf3e6a477468bb65728681b3176d5af7ce73c9060f5",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "e4e2535ea458612118e669a17b23bbc4f99c3000a4a44803cc29ea8afdfe344f",
+          "seconds": 2.031000000000006,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-fixed-pivot",
+          "log_sha256": "8552658549a6107b6a701847c1b0713dcd00c10f957b03892b476345680f1e5e",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "33159d559a4cf348beacd0df418bd46483f366640d59b432024998354ff1e197",
+          "seconds": 3.5320000000000107,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-native-boom",
+          "log_sha256": "6ffb52f4eaaeab9ea9dd1cfc7696ac75bd492ba7c963f4176171ae8178122bb1",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "113421bf6b9f64a3f0bd23746b9b462e279ac6132ed857dd1d44fbef41d385c4",
+          "seconds": 7.140999999999991,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-material-flight",
+          "log_sha256": "4dad72191853573bf7d3a356b844caac36bf5da4bfd70fcee4f711706cc75259",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "fc046c74ec7ea7db611d56bc92552ee11d52d206934952eb7a466b540e403e4c",
+          "seconds": 27.843999999999994,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-vehicle-forces",
+          "log_sha256": "b08fe62b9ad0b864bf7d750b4fde2b855884e2591879b7b060c26baf11443b45",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "ac6a2564538424d73f86523a09f8d6e1a3a41522ded12995f7a2436cc2f1ac08",
+          "seconds": 1.2040000000000077,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-consumer-specimens",
+          "log_sha256": "26b20930aba76ce440fe77d362d1cbfcfd3829660fae6fc03ea8156052382cf8",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "f6cc23e16841123991b043288250f645c37d9d07d20f002a3c95c60726e81895",
+          "seconds": 4.8279999999999745,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-consumer-workshop",
+          "log_sha256": "94ffd42098cf9942bcb47979d50876e4d8f3d86e631d31cd9c3aaf53ce7d907f",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "303ea603b9a4a988f82b660634d46fd34936a267108837329df9f20ce9df7c6c",
+          "seconds": 9.125,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "objectshard-workshop",
+          "log_sha256": "c3f65394e089523e6e98bb684b048a36a924ea1155b0caab933ee61d298e26e2",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "8c69fed9c8dd83fc8a421fa7fa127270eb76984d70c4793262018e77bfa38ef0",
+          "seconds": 2.4069999999999823,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-host-evidence",
+          "log_sha256": "70c483b20e202c18c0de0b75eecee758ef54d2860916bdffd904fdf35b94e7aa",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "9eeed6d0131ae1715dc8c15812164335ce70ac23bfc529dedf5a3312c93392f5",
+          "seconds": 1.3910000000000196,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "consumer-vehicle-wrenches",
+          "log_sha256": "050e681c3c31f6632d29d2c05fc7e5a5c6045f117dce2811da756860381dba0a",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "0b28ea6c0cfb30473c92e3afbd1bd7f497647d72b3063b544280772442537695",
+          "seconds": 0.35899999999998045,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "consumer-objectshard-boundary",
+          "log_sha256": "77dcf3785364ef70e895827b100096d4402496aa56c983eea62a1e93830deb4d",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "6fc065f81bca61017e85d1cdf34d12e44fdfd5f0ebe4e3239a481767fe2035d9",
+          "seconds": 0.375,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "owned-contract",
+          "log_sha256": "259ac993d50162b4b8693c5bc01144c91f6877f644514e08b80f262212efa024",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "577e3fd347462e8809af6ec09ec7f68d129cd3d869948599d1161c6a4fdfedf5",
+          "seconds": 0.3590000000000373,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "leases",
+          "log_sha256": "128b08ec9a795801011d4bf471f1f64ee473cbe8b6483da59e7fcda1fe332f51",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "501643af1314f50dcde05e20d42a2a8e7fbeb85707462d501159c7b0c626fb77",
+          "seconds": 0.375,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "compatibility-retirement",
+          "log_sha256": "1d1eaae2fc915c566ccac940cd9019572c251803fb7c866f833c161dca090187",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "e9452112bad1dfa7363a9ebf3b68cda8124796436a0e45ad97675eda0ec3b170",
+          "seconds": 0.35899999999998045,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "shared-space-retirement",
+          "log_sha256": "7e3d806fd04dba1b9cde6223e75d4f8fc78c5dba6af794982956e8b3d9f0ebe3",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "3772ff18c7ea2c396c0dbc6506a9c814b70bdf1d21133f6c23704e9d35a158e1",
+          "seconds": 1.0160000000000196,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "continuity-controls",
+          "log_sha256": "9defe856ea63f87073da92414ddd1503cb4fa38ff81e3ac8567272966ba3f9c3",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "9852520ec1ae4ff8c5a26f3d932b2f41960488379d375fb0c1928235da0c7939",
+          "seconds": 1.1089999999999804,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "reconstruction-frontiers",
+          "log_sha256": "c26e71ad040b7a0a9dfd3028fceb28174bf57e3e131a3bf3b2eba92266e118ec",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "27bd6e288be52267289e77200f25ed22d99129097a96b7d817ebcf765d73b96d",
+          "seconds": 0.46800000000001774,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "structural-transactions",
+          "log_sha256": "1c883cd6898558e20ac0a5fd66bc15ff38ed25d8aaff8fe18cc31764a24fe416",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "29dc755c290eb4d15cfdefaf3818f2b1857e7bd035b78a9520b0949aeb32b006",
+          "seconds": 0.4530000000000314,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "structural-native-continuation",
+          "log_sha256": "110368e4959c789585480c0ecf54b7913f5a6945437d18b254ee9b00eb96a21b",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "83efeb64ed385f7583a9892f7796a8a8c5e29a0542878bd7ed5857b42817e9d8",
+          "seconds": 3.906000000000006,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "semantic-cleanup",
+          "log_sha256": "6e1c6f4fc4ca2b8632bd8388a02f3b5e4a9e6b53f7b1e1e731a4083c57210b2b",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "0eb8720762e1d3d4291f06bc7eb5cd5e0d70180145d4ba3326e9138ef72b5ed9",
+          "seconds": 0.46800000000001774,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "configuration-capture",
+          "log_sha256": "f6a6a2ab032b895bd163a9c2e61f25f415584ba1d6a68590e090b154e9034b0d",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "37a37bd2549e0a3aa901e515fc1512d7711aaaee8084427acb875a83ba8e9588",
+          "seconds": 0.46800000000001774,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "publication-frontier",
+          "log_sha256": "b364c8fc2b495581de5fa323b8b87ba7ac1c4e03abd35c380b5c334489376a66",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "f4359a97f906d3942962febaa11071afe2396ff258ba9fe0e1a921bced42fcb7",
+          "seconds": 0.375,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "observation-demand",
+          "log_sha256": "4b03f49259b30680f3fbcc7afa690a7af6d891b46d2c0a7d1b5f3de2fa3315b8",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "9e99caa942c792c4c2eb9b0d087c3e56896aebaca35391c789a27e1240cfefa5",
+          "seconds": 0.375,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "membership",
+          "log_sha256": "d57d668743e3c7e85756ea61892bf68bd7f41c3873afeb9181922c08279034b6",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "b0c45b8cbf7b288bf104625caa89e05c0ec88f5dd0450c9fa4ef939e48e3572d",
+          "seconds": 0.35899999999998045,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-property-frontier",
+          "log_sha256": "f636f873ed52a22de2ca58c0cf421ec219750d63b38983fc1ee16683d7158a30",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "5c38a6e57b484cae8bb721277eea2a57f00f9b8a9056f803853fc447674deed8",
+          "seconds": 1.4840000000000373,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-body-roster-bounds",
+          "log_sha256": "3f958d76db079284ff75b3ca98df4e4198f8903d9bfa3bf66669f6eab361d847",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "57bbdab2614a9cbc21d8abe07d11a72c749902c53aca2b956815e1b61c80332b",
+          "seconds": 0.375,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "workbench-roster-bounds",
+          "log_sha256": "8de45497a45315f0d468064e3856c42a169f6aa1665e6995fd0d5c076c2c67be",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "450c9818a7fa7c25e3c2fd645fdff339d00ab3e0bb7d1d06aaa22b7a883f93c6",
+          "seconds": 0.6560000000000059,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "prepared-roster-frontier",
+          "log_sha256": "b89ac10ad5d9d49d420a5ec2885b1e5b4462657dc3f407c208f1763dcc0ff337",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "d94281da8ee72eaeda6ebbabd903045189efd62de2b8d9d1fcf34856098769a6",
+          "seconds": 0.6409999999999627,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-roster-admission",
+          "log_sha256": "3d4f0cdc87f6aaf4bba5ff4f8f141a592e5730404a7baae52961f46ab9512f39",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "b8cccf2b224bc59586e6349d576cbe1982d972560c93c34f57e31bca628fb66d",
+          "seconds": 1.1090000000000373,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-roster-lifetime",
+          "log_sha256": "42da7c62eedd2d82f875274dfc59af649a78c0bdfcdaa3f98910bd1dd80ef4d6",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "417a96ab91b716489139cb9783b7cabd722308c4c3a1d2b9f5b924c3ee3b37ba",
+          "seconds": 1.2180000000000177,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-space-authority",
+          "log_sha256": "0e50ff031676cbace38173b257ad48e5f3487fc1f92002dbdc4d1616c6a35056",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "7195d21a4fea041a1e2b5a1e83584fe78cf9de0399d1b80ff0fbf0f87a9ca9a3",
+          "seconds": 0.6560000000000059,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mass-publication",
+          "log_sha256": "77551d639ad069f3c6c4fabe2bc1f08624fa8b90cbb41a296fb8749e809e78ba",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "bb63a4728d68ef91ebb23cfc5fdda31472c82e3ff4ea8b16f22a66d642f9abdd",
+          "seconds": 0.375,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "production-evaluator",
+          "log_sha256": "c46c0ef9a309f3b2a00d4592c17c042038827ddde6461265d3dd11299092f6ea",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "1ffe4761f013ab27a008662bd0c2708f418cdfbe9e0b28de8bd879646cdfaa65",
+          "seconds": 0.45299999999997453,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "collision-evaluator",
+          "log_sha256": "bc2d7bee6f3125f4329448e82b357dfdbe94276ebae0a69c5515dd30785d8dc5",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "35fc7f9e2c2b43878b6c4c41454b9347726a925cb56bc23425924f612f37f26d",
+          "seconds": 0.5469999999999686,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "collision-entry",
+          "log_sha256": "789de78b682e4b8d3d4f99626823c368f6cde12f71cfd0af2c0e13bc9ce62fa7",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "21ad0fbfaf10d6cbc259cb6ea6dcaa64dccd040bf01f7c4bf9016641ffa029d0",
+          "seconds": 0.4689999999999941,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "workshop-response-refusal",
+          "log_sha256": "5d119eecf57eec3829adbbe6f802ffc76c3889a17039271d1c5731ab36391447",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "3e7a484c295d700c2e4c7c32ebad4e6cb0adef686cb84f126ed5fb52ad6a592b",
+          "seconds": 1.8589999999999804,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "evaluator-retirement",
+          "log_sha256": "8a04e52808d43d0e8aea7d502108f412e6ac15a53ad0bc50b22c520b09a5606c",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "d3fe1168cf7e6df10d10a9e95c0dc0710fb612ae7fc85816c5e9e819435e8f99",
+          "seconds": 2.109999999999957,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-application-points",
+          "log_sha256": "26950662f929d043191f8a47e7439ad30f7db254d9599c3c1b9c86ba93250452",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "779cdd39a8e362e5cbc757159bdec4c344fba1843a25eaa680efbd9be5ecffc1",
+          "seconds": 1.4839999999999804,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-geometry-admission",
+          "log_sha256": "b7e8ae66bb1564a999713160cbd6cf20967d65cf5a1ac3e559d9bae6cb4b3e5e",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "6138ddda5ccc833c3dfd5f954576b4bbba7d74dbc13d0f1d1afd1068775b780a",
+          "seconds": 2.3279999999999745,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-com-response",
+          "log_sha256": "67769f48d229772a389ecc62db027f11faeef5ffa870daa18bda96a5362bcc96",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "405155abfdce996f54102e193c94e07f60f76db2a3c424680b14783a04811e1d",
+          "seconds": 1.9529999999999745,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-replacement-legacy",
+          "log_sha256": "d875d4f45c93f871bae8e07f8d54d51d82ce2f1a1ac17f27cf06681be8a2c703",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "55fd7d617e52c903e2462d52d78996dd96fe7562ead88f2964699b5d73f73fe7",
+          "seconds": 7.9839999999999804,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-replacement-owned",
+          "log_sha256": "7be8ddf766caeceab9937f48ae5e675659ad6ef73b0dd84fc5397d9e644788fa",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "fada502fbac287b1b36d967bf76628c3ba487d6f0c06b5de390da000b86fde91",
+          "seconds": 7.421999999999969,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-origin-precision",
+          "log_sha256": "39f249c4043ab67a12abee4632da1d1cc470fab98ff4740e0ffcc6987d11cab6",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "5eac52e252871efd827a6be520435d3aa1abe74d0d5fbf33fadadabc3b76ab44",
+          "seconds": 2.687000000000012,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "consumed-origin-identity",
+          "log_sha256": "d88dee66b424ba932da4d2a745fe4302492152d57b48245aeb5bd923c8465afd",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "73ac92a4c41e98777ab8de00c7a016e9e864922f41147bf8bb253689257c98b4",
+          "seconds": 2.593999999999994,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "application-retirement-legacy",
+          "log_sha256": "c5340d8389d4133d22458f070ffea62080c25128efe2b825a3b3e1ae5a1a6761",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "cc243dad27889ac59b2584c7c1c8c4bf5725a172d32eef6b96cd7f83d33ea8e3",
+          "seconds": 6.218999999999994,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "application-retirement-owned",
+          "log_sha256": "319fc0623cfe900b13db2b717c31ae2e2aaf234a39ec577d0d5519b05b9a3870",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "ad3e55221843ec79fc55fe97c3ecd107fd09cd028019e9fbcbc2da65196a2700",
+          "seconds": 6.312999999999988,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "preparation-retirement-legacy",
+          "log_sha256": "95d6672b1890aa8a9bb627df50f33a195179a58dd534d8a8308f6fb70dee66f1",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "5d060e52dd904851dd5a2eb3f857436700a5050f5073c427872365146eae1e98",
+          "seconds": 6.312000000000012,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "preparation-retirement-owned",
+          "log_sha256": "7245513d3d31d931ed40d5af9c2cc0cc7ebfdce0d4a1d01444b3220aba32317c",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "77c6ad7acbc5b84663e201151ce3786190ca303a8e81f119cac7a28b6c1126b5",
+          "seconds": 6.312999999999988,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "reference-trial-retirement",
+          "log_sha256": "ac5c383ced8027a952a6cb4904539f8fb1e26d0055a7fe6c8f0cc87ba7f26b4c",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "94e81f0f5bd3ef3df05b4431e3fbadeaf89b65d6c46224ced1070b5cf16067a2",
+          "seconds": 2.781000000000006,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "reference-body-poses",
+          "log_sha256": "032696a3f2d873737aaab652d28f84e00b2f4191b9d90566354c7e64b176d2e5",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "12c2e0d02b4a707c848b12dfb404949fa25e3f7cbffb299b2e257124b7dd076e",
+          "seconds": 2.9840000000000373,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "prepared-trial-continuation",
+          "log_sha256": "1234c35abab63ac689b673ee83a94a91a65f584aa3e720985a5cb3a36387833c",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "f88d0aee5774e8f9993479bf59a595a6f818924f1ea0d3dc85a3af8099e9fc40",
+          "seconds": 14.781999999999982,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "ownership",
+          "log_sha256": "63b789302c9944a7350cbaaedae249666d3f8994cbe79a46bb385324d72d2f9b",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "8735c187a7d43adc68964c2e3719934920d059a20a0687c04ec95e09c5008e4e",
+          "seconds": 0.45400000000000773,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "actual-wrench",
+          "log_sha256": "0f179fb15c4e49d11f07d622f2064ea11902d8f15fc8fec461615a67c5c8c821",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "c3407cdb4dbb69252e7ae56584a4e112d0fb83e9868dea3f7bc1fec56740380e",
+          "seconds": 0.36000000000001364,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "semantic",
+          "log_sha256": "4c2b14fac63c356aa9c4edef2158afdf3de89d0da7597df67ea04cbcd08eef3c",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "a3c16f63bc9a94e54120e07b33284652acdd404ce86ff41b59da0e2473f9ff67",
+          "seconds": 0.5620000000000118,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "capture",
+          "log_sha256": "e029a9d3f188016063bcf63260830b8fc3dd5092a0a561d67b8c2b50e148dafd",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "0937815c9eba7d9d2d1b573049ca2908d7ba1cc3b5930f5d09b0006d81ebbc41",
+          "seconds": 4.921999999999969,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "evaluator",
+          "log_sha256": "a78fa2e0c040a53ffcca17db16ecf2a43811a9133dfe7cb97b0edf0b03bb2660",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "aee46abfed43172fd8ee8c57438c23f280eec675e64ef248b4a7dc4f716b9203",
+          "seconds": 2.687000000000012,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "workbench-legacy",
+          "log_sha256": "0b1b4a77e1966719d8a772b514bc659828a8a55938aa3fd4d1db90b30d13d09b",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "b29566b38d3595d430878eef9797ac5093979a2da285f7edaa26bd1a26d2cc8f",
+          "seconds": 7.046999999999969,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "workbench-owned",
+          "log_sha256": "945195ed7599e1d9034aace62d2c85dccc005b558c2db32fa102863cc46505c8",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "56321319db4a523a492590e4957c8f7edf650230bf1af0661596ef910c6fa3d1",
+          "seconds": 7.045999999999992,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "response-retirement-legacy",
+          "log_sha256": "e5eec1ac3c731ba53bb3ba046df19e1d152d60b383bb7999717cffa992fb118a",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "dcc00afe57cb6baf9fe1fc175ef5f19319ca7feaab2baecd1d47bfcb0e321fc3",
+          "seconds": 4.937999999999988,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "response-retirement-owned",
+          "log_sha256": "6a545dad49816209e66bdbdc15d53c16d272654df1e00818725b64a3479d4423",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "1f8752aaba5f1c8953b3da183da07da10373f2473d613969f5f69282bbdafc76",
+          "seconds": 4.9220000000000255,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "composition-legacy",
+          "log_sha256": "d384e20fac6d6090022a4f39e214d960231d1237c1c9a74aa9583b7b967da8f9",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "9a9580c5caa092640caa37a1cb272aead953671fafee022e4b76f2e157fe6f01",
+          "seconds": 1.1100000000000136,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "composition-owned",
+          "log_sha256": "d384e20fac6d6090022a4f39e214d960231d1237c1c9a74aa9583b7b967da8f9",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "b4fb760c50486547ea835f6d11c7710f2aab722d4a3ef0dad1f40290edfd6d37",
+          "seconds": 1.125,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "fleet-legacy",
+          "log_sha256": "634f905ac03e58d4737bde7eb8adf6ec8d661ce01f04c9b26bb3fe581f4a3724",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "b7141ca90e2ed06ecf7cf8a17e11b205dffb025ed702884e8b041a9fd8241aff",
+          "seconds": 1.0149999999999864,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "fleet-owned",
+          "log_sha256": "634f905ac03e58d4737bde7eb8adf6ec8d661ce01f04c9b26bb3fe581f4a3724",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "a2fb2c6628b3e863ffc327d734db81d132d16af85266b4f31c2d11d000fdca8d",
+          "seconds": 1.0159999999999627,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "actuation-owned",
+          "log_sha256": "39656f43e59196a46e95ce2b3d1aadde7512ecb36b87c11a6fd991999458bc4f",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "3630a5e2be6e1b45429efe930734dbc1edf1c1c1dae4bbedc6c2bd1540a2b331",
+          "seconds": 1.3899999999999864,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "terrain",
+          "log_sha256": "783fca1a5db90cbd63940108f3f79256d4e7c4f6dd9f12d4020c61923dc81821",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "083c2eef183f480708aae7a104f55c8e303a8f5f57774f55c32aeed03a2d31c3",
+          "seconds": 0.7339999999999804,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "material-delivery-owned",
+          "log_sha256": "445df47f9e932e7711a84fb4e7ac8ad583273323faf0a5e4d4f24de81a42a92a",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "58e97a4fb27927debd7831bfe033e392072ffa131484f14b8239bc6436051541",
+          "seconds": 6.046999999999969,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "publication-owned",
+          "log_sha256": "4b9040d18a5a22981da38c55efece2d9390d7d2e69f42da9d8b719ee8e9e3903",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "89f1c8a69f32fa6119f868cc32f21c7b6328ae5b9044cd158ed72861fac79d53",
+          "seconds": 7.3279999999999745,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-material-view-isolation",
+          "log_sha256": "204bd42e938faa37c46fd5ff28b50d582c4c2b34645280e28412104fa2310d73",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "a677fdd19bb2a4a7b1e77374e48d74b02e1fcdb59e66084e391786dede115ed3",
+          "seconds": 0.5629999999999882,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-worker-lease",
+          "log_sha256": "4de78fb4bac3a03cbf92279f4212f1499b54a24e0b70e508ddf9068b0c0575ee",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "5a25f6fae89d9f5a6a9460b03825d5c94407a1a86ccde0a2923b79015a73c1e4",
+          "seconds": 3.7040000000000077,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-material-continuity",
+          "log_sha256": "c35927a099aaec9a4832f9338f5c95a8bc30c3de9aa7464de72635aa95254f8e",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "063794f2e7805cfce90c40d3c47f7e27c5089c62a0b3d1860279edaac74c3da9",
+          "seconds": 0.9379999999999882,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-ordinary-workbench",
+          "log_sha256": "a73ee98f32107b81cb15e690ea69c6f7b1b7fb8910acb3ede6298b8e09d3c0cb",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "143eb7b9a3d3f74471262f7752ef0869fc2938359ab2ce01c72c76d078e17138",
+          "seconds": 7.2339999999999804,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-material-retirement",
+          "log_sha256": "080c0d3d5378b2b4f9bb5f61110f901dfde886eae29dc42cc716115e0b74601d",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "8a909a02cd73050d464e9ede1fd55f866ce945ed605b0274da2219a19b7e7d72",
+          "seconds": 0.5470000000000255,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-material-ecosystem",
+          "log_sha256": "3443134e8ae6d239851d89a8a4dfb40cebd93881ac5edd52fa0b33a7db1cab1b",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "17d9ff51453e3199d5bda72d8fa8ec7352cf19073e0b9739e3d4de7f84548ccf",
+          "seconds": 0.75,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-callback-exit",
+          "log_sha256": "8ab62dc8bf92978e783714383121125b2b79ce7ff51bba3160a95d0277740a7d",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "40312184594384587468e01c93c9e0d4c2021de295d971b8d8e079d104ddda93",
+          "seconds": 7.7029999999999745,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-ordinary-gallery",
+          "log_sha256": "ef66e2cd4af1181789c73235834797bc3a1a09e11317d5082acbced6737cdcac",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "aea610f50bd34f82aab99457955fcf71463ec5c926e3bf9ca9dffddbee34036b",
+          "seconds": 22.625,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-scene-lifecycle",
+          "log_sha256": "ccaf8bdbfec48329cf2fec4d1edf1f0dfaf6297e75f220adb6ddad07c865874c",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "a42206ec41433b1a6e403a24479e354ebd2f9ea773adfe96723f2deebc9590fa",
+          "seconds": 14.75,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-navigation-recovery",
+          "log_sha256": "29de59a2b54d5cae23b8fdcd569c2a0b5e1a630a1380f66b48af80e09713889a",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "58553a52e3fedbfd09bb7e6957014466b21565e2a5d3ff83ca28e99f448adddc",
+          "seconds": 6.5,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-session-timers",
+          "log_sha256": "4f7b6b6518cd006bc9c7f7164182230e916827f08eab28581407a6dc6d2d092f",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "dfa4875a0f5ddf27114761a1a5baa8eadb35420b41c60fdd99ee14ba18752bc0",
+          "seconds": 0.46899999999993724,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-session-preferences",
+          "log_sha256": "6ed3bbea618e048ba38761c6b9f503fa83479015a66c924718b2b3ecddfe625c",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "7414e252c28b2d4cab18bf127b1643a556b721338e2f9b519cc2b93eb0e583b3",
+          "seconds": 4.907000000000039,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-session-native",
+          "log_sha256": "95d0202923bfa8dc343967b6146a0bee4e5fb79be2a37cb1f6b9ebb20c22716a",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "ac8e951d776e6ca49ed258cea0ecfc8bcbc635c48cf002b0e79570fda861bcf3",
+          "seconds": 26.625,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-session-navigation",
+          "log_sha256": "20a394f3ad29633f4d35a0ed8b493913c788be9470c9ed90a5e18a51a308508c",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "82210fc51e16206b1a7aedd2d862df7d7f2a63b050740b91887aef2e67ab75fb",
+          "seconds": 6.780999999999949,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-navigation-status",
+          "log_sha256": "940e45db327feb398255a63469490d3274fe48bda9b14f8e96c02c7015ddbbc2",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "1f51856ef9862701433f0b43dd9d5f25d4fa7b73c229526190fbcd6b026811e3",
+          "seconds": 5.844000000000051,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-instance-selection",
+          "log_sha256": "a187d5707179a1e40706822fd568118648c01725ed62dbd78dade6b7d0a8b0e1",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "c47497d2dfb750f81944b2eadc84acbc053b290ec422feadc0524422d16a862a",
+          "seconds": 7.234000000000037,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-mixed-consumer-frontier",
+          "log_sha256": "77caf1d4e9e5a6f76bbfc53a4d779fe3f3f43d189874f43462b2958a2727170d",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "527e6e4be0e04e396ecf8a121bae7a7079832ace4ce45d7e77c6a87096d7dcab",
+          "seconds": 1.0319999999999254,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-material-cache-comparison",
+          "log_sha256": "7abb4e6d1f22945e4a633577b74511aacce7f94fa4fd0d0a538ae78f35cd503f",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "cca57c31a899437a7371b039bc5dcf3711a396193f508073189ba271bbaf434e",
+          "seconds": 9.922000000000025,
+          "timeout_seconds": 600
+        }
+      ],
+      "runtime_mode": "fresh-same-source"
+    },
+    {
+      "all_member_crc_pass": true,
+      "artifact_id": 16235779663,
+      "count": 100,
+      "harness_sha256": "00ac49e42f204f642707246ebcf505357cd6e29ef3dba14a7e3e26640af3484d",
+      "input": {
+        "archive_bytes": 110442780,
+        "archive_sha256": "55f4196000d11266a1f68a52d26eefd5df78baf563e02a680b7ad38699533606",
+        "artifact_id": 16233739155,
+        "artifact_name": "cumulative-mechanical-windows-evaluator-48190060308-1",
+        "backend_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+        "case_count": 99,
+        "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "delivery_sha256": "d7b25583545422c52a4dcf6097e8a41ebef701f9110f7d8123e6f17be2d5fa4a",
+        "gui_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "inner_bytes": 110441179,
+        "inner_name": "CyberSand-Cumulative-Production-Admission-Recovery-002-Windows-4ef3b80abec9ffb29186467ba11258abb538ef3b.zip",
+        "inner_sha256": "aa31603882665c43d788f9a8a45c8f515d58db4ae33fe7f5db7d24350e015afb",
+        "manifest_sha256": "6d1e8a05f9e05bf117e46c0f03dfd4b0252afb589e8ed510c0789320c3c8d051",
+        "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+        "payload_count": 2895,
+        "plan_sha256": "e82ec3e2b61f28d1fea8a4d7e2137c28a7068d0e724a39c9503e5add5d6db237",
+        "qualification_sha256": "a76c3ed48c424e2fb8cdce24981a1c6e9c057981519fbccb808d6508dcf3e33b",
+        "run_id": 48190060308,
+        "schema": "cybersand.production-extracted-replay-input.v1",
+        "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "ok": true,
+      "outer_bytes": 689644,
+      "outer_sha256": "5ae1965a2281c373dcf7c030cca7c4520f078dabc7a637fa8235b5b399901080",
+      "raw_replay_sha256": "f99b76cebd702d2106df279f97224d77d6afac5240667885369a42a89c8279d5",
+      "rows": [
+        {
+          "label": "import",
+          "log_sha256": "44ebc4f458fd601a48afdc8acfac730145cd3e0792990fbfaf5e64778fe01633",
+          "original_terminal_reader_passed": true,
+          "owned": null,
+          "process_receipt_sha256": "2d865c57a0751a06d3d679304578b37676d0f521491bf71d33de2a00a97e1edc",
+          "seconds": 15.280999999999949,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-workshop-navigation",
+          "log_sha256": "1d01922bdb6cbbe83737179987b18c1d8c1e4da971f4c6370d8c16939b3e4952",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "db95d64ea35ec81a43bd91cee1f76dc2d2b25338a376c3cc78f0be44922bf7a3",
+          "seconds": 2.7970000000000255,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-segment-collision",
+          "log_sha256": "d307aa25362d390875d16d0d6c1d5e8f7bf63b39f0461a89f84c20e3d708cae0",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "6662fd12e91af8226f61a840566974442829d9098dffbb073495c19e7eb6347b",
+          "seconds": 3.1720000000000255,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-dynamic-roster",
+          "log_sha256": "11875dc81d49a6fd8ccb749dc79a612817bf9d726f1379c9b9b63e8081d295da",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "eb5e50b84e0adaaf34757753581d0755e150eb96247608b02adebceac7de6017",
+          "seconds": 0.5779999999999745,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-mechanical-interval",
+          "log_sha256": "1263e300f836a3a15bebe0b16630d9057157ca0c09bded37ffa481f3cf52d33e",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "c133dfc212a19b153771102bfd48b2b9e64fa9dde498cf6f4cf7d35d4d71268d",
+          "seconds": 0.6570000000000391,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "objectshard-owned-continuity",
+          "log_sha256": "98bded99a8bc8652e56abf19942ce427b1075dab67131559f30bb58794ed9ac0",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "8fddf84c87e3f0a92e6473d49ca8d5346b12449b9f84c36e43ca205f6bd2b03e",
+          "seconds": 2.3279999999999745,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "objectshard-owned-chemistry",
+          "log_sha256": "51704bd815cf7ebecca937dac67b8b7eec3ef2487f77fc1fc4333e4046e1f49d",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "1b4634c3b2ad721e5b33b06d5d088cce87b359d59b64ffbdfecf43bdae65e182",
+          "seconds": 4.030999999999949,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "objectshard-owned-lifecycle",
+          "log_sha256": "18c2a4105563c163d2c113347a0cb5af69a4deb29de87bd0be19529329c25151",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "acbb0c20ada7eae5663b954e1369a0d4123e607ccf2232a509ee19642cd0d14b",
+          "seconds": 1.7030000000000882,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "objectshard-native-cancellation",
+          "log_sha256": "b02a8c79253b14080b79c6d69c0acc452434bf3db5299b59bf7dc4b097bdd175",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "2e166dbb6d83f1583617d594a1c7aa6d52bb32f96d2ab72212c6edff3039f7e2",
+          "seconds": 0.6559999999999491,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "objectshard-material-populations",
+          "log_sha256": "ef0338a087ca0226bb2a82c32751c53fcf2db7368172e58c89772a28f46dcb9e",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "e2c4ba4500095eb3e10258526f9d3fca466d1043ff9af775e363966c0b56fdbf",
+          "seconds": 46.656999999999925,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-interval-lifecycle",
+          "log_sha256": "a6658e9f23349896033f8d3cb6f96d8431848d3b03935052e42fe093a7d81fd2",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "57fa6a99e4a34e552ab8de7f45773929f47f18b9dd11d1e7be28e129212699e5",
+          "seconds": 0.8440000000000509,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-consumer-binding",
+          "log_sha256": "e635c52fa4beb7c2e50ec491b0bc4236071ab8fcfd5cc8cb7cc132345d82e4a9",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "2e8ac7fa1cefe28a2edd1538ce41a386fd16c3b42356794aca240adb0dc1727c",
+          "seconds": 0.6720000000000255,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-consumer-segments",
+          "log_sha256": "a8f9138bde898f45236957d6cda831380b5acc50ca04060633e5827bc0db7e62",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "298043cec89db34e623669217fee75af73519542d039269337e878deb770802c",
+          "seconds": 0.8440000000000509,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-consumer-delivery",
+          "log_sha256": "506eb990775c40d05db31f1dba166ea7324613274152e4ddfbbfba747e39807d",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "e2be20b24ca2aeb7b09af0042692585ade516e2b739dad8cd2512dc8462a9f6c",
+          "seconds": 16.577999999999975,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-finite-actuators",
+          "log_sha256": "50361cf5423f5017a6af2cf3e6a477468bb65728681b3176d5af7ce73c9060f5",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "c7e203326dc8c0796cef104f8c33841b142f0d673efa69ea4f9b034a0a73200f",
+          "seconds": 2.8910000000000764,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-fixed-pivot",
+          "log_sha256": "8552658549a6107b6a701847c1b0713dcd00c10f957b03892b476345680f1e5e",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "335f614d18c90736debb65a1d115d6d3142c145f207f89ab234fa835640e7ae0",
+          "seconds": 5.312000000000012,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-native-boom",
+          "log_sha256": "6ffb52f4eaaeab9ea9dd1cfc7696ac75bd492ba7c963f4176171ae8178122bb1",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "2f866ad4a50c5deb5b9dcb9747b7957b0c04f2714935d2f26b8aac76853167b0",
+          "seconds": 9.860000000000014,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-material-flight",
+          "log_sha256": "10802b287b1fbfa889e386f0afdc59f50d846d5da3ef6e08ab5188def9afa10f",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "138019809d3dedf099721149375a2f9cabe0abecb372419abe402c0420b21a11",
+          "seconds": 39.21899999999994,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-vehicle-forces",
+          "log_sha256": "b08fe62b9ad0b864bf7d750b4fde2b855884e2591879b7b060c26baf11443b45",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "5503260c0932221d6147d91d26916e7e0a94f2fb3cf07a30a48569df3af1c3ea",
+          "seconds": 1.6879999999999882,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-consumer-specimens",
+          "log_sha256": "26b20930aba76ce440fe77d362d1cbfcfd3829660fae6fc03ea8156052382cf8",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "59390e2d82ea18db5d7faad34979f291c07d135141eec2f8d296b93cc5da546b",
+          "seconds": 6.234000000000037,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-consumer-workshop",
+          "log_sha256": "94ffd42098cf9942bcb47979d50876e4d8f3d86e631d31cd9c3aaf53ce7d907f",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "87a5d3d7613d1c56a374e20391a24c414538c74625c9a5f8db4a2c356721d04b",
+          "seconds": 12.453000000000088,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "objectshard-workshop",
+          "log_sha256": "c3f65394e089523e6e98bb684b048a36a924ea1155b0caab933ee61d298e26e2",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "8cd01359d23bc325ccd0598abefcc2b3fd37babfee10936690ccde140f2af670",
+          "seconds": 3.094000000000051,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-host-evidence",
+          "log_sha256": "70c483b20e202c18c0de0b75eecee758ef54d2860916bdffd904fdf35b94e7aa",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "a4c22e0616712345e3efe52a2f1933cf05d47d471732e1aefd6acfc5867c8366",
+          "seconds": 1.6870000000000118,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "consumer-vehicle-wrenches",
+          "log_sha256": "050e681c3c31f6632d29d2c05fc7e5a5c6045f117dce2811da756860381dba0a",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "ce1a8ecddc9822a68e4264ddb423345341391a01ebe50c89d2445b81d0715ad6",
+          "seconds": 0.48500000000001364,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "consumer-objectshard-boundary",
+          "log_sha256": "77dcf3785364ef70e895827b100096d4402496aa56c983eea62a1e93830deb4d",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "c1d9c9f8b6facb8e6394feaf398eaf43ecdbdfeff20a622b3332d095f70e79c4",
+          "seconds": 0.48499999999989996,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "owned-contract",
+          "log_sha256": "259ac993d50162b4b8693c5bc01144c91f6877f644514e08b80f262212efa024",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "3ae46758223e9ca7f0d2fb1104fd72ebec9489bdaecdf964ff8bfaf856c6070c",
+          "seconds": 0.4680000000000746,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "leases",
+          "log_sha256": "09f6aa038912d0d04492cfaf2f0767cf2b977491aa28c91f768364f192e41a1c",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "137a1ac0a2c4054c761082fe069f7dcf4fd4644c902903c3c51c25800853e815",
+          "seconds": 0.46900000000005093,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "compatibility-retirement",
+          "log_sha256": "1d1eaae2fc915c566ccac940cd9019572c251803fb7c866f833c161dca090187",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "0b598a8ca016d234676859b8d198443cb8ff5a1a13bcc1025fb2decabcb04b1e",
+          "seconds": 0.46899999999993724,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "shared-space-retirement",
+          "log_sha256": "7e3d806fd04dba1b9cde6223e75d4f8fc78c5dba6af794982956e8b3d9f0ebe3",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "d70e1976161ab764cd13654be2d35c85ab3f504aefa658c3d4065b32cfa7ca2b",
+          "seconds": 1.217999999999961,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "continuity-controls",
+          "log_sha256": "9defe856ea63f87073da92414ddd1503cb4fa38ff81e3ac8567272966ba3f9c3",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "5456f430560cb46cc89d7b0b73814c47d257374cfb9fdb66732ececcca611ff1",
+          "seconds": 1.125,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "reconstruction-frontiers",
+          "log_sha256": "c26e71ad040b7a0a9dfd3028fceb28174bf57e3e131a3bf3b2eba92266e118ec",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "42048806a452060b5ebd330479a285b8b7e64034418d4417f287a02aef730b7d",
+          "seconds": 0.5629999999999882,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "structural-transactions",
+          "log_sha256": "1c883cd6898558e20ac0a5fd66bc15ff38ed25d8aaff8fe18cc31764a24fe416",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "69a7b7d137192229ef23d4d939a1ca010ac45314b31571d5ab840c53844d747c",
+          "seconds": 0.5789999999999509,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "structural-native-continuation",
+          "log_sha256": "110368e4959c789585480c0ecf54b7913f5a6945437d18b254ee9b00eb96a21b",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "73e69aceea53489b45255f88ea74b61bfab21fd1680d98db2b2667788847f3a1",
+          "seconds": 5.219000000000051,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "semantic-cleanup",
+          "log_sha256": "6e1c6f4fc4ca2b8632bd8388a02f3b5e4a9e6b53f7b1e1e731a4083c57210b2b",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "99e487d335e899e6dc69b61c19bb250394c899c0f45bde467ce6c83692583b94",
+          "seconds": 0.46899999999993724,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "configuration-capture",
+          "log_sha256": "f6a6a2ab032b895bd163a9c2e61f25f415584ba1d6a68590e090b154e9034b0d",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "2cb1b66fb0baf233a5af9763f45e74f9b1584d1159c4dae1090c28cd22a6fdee",
+          "seconds": 0.5779999999999745,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "publication-frontier",
+          "log_sha256": "b364c8fc2b495581de5fa323b8b87ba7ac1c4e03abd35c380b5c334489376a66",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "ad74e04065629b2e8dacd64e2d5b331c7a227a0f8a7bfcc1034ea0b7cdf0d711",
+          "seconds": 0.46899999999993724,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "observation-demand",
+          "log_sha256": "4b03f49259b30680f3fbcc7afa690a7af6d891b46d2c0a7d1b5f3de2fa3315b8",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "a95da319f8ce415cc057345c65f0bc4721ad60bb36bde95ce7970293ae1982f4",
+          "seconds": 0.4680000000000746,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "membership",
+          "log_sha256": "738f9114a294bdab81c67b89aed53dff05f324a91bc27235a9d9eedc520e5da1",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "a68fa83efa5c62e47257f88f3b2195677fb98311078c107c8c84a477b16b2abf",
+          "seconds": 0.4840000000000373,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-property-frontier",
+          "log_sha256": "f636f873ed52a22de2ca58c0cf421ec219750d63b38983fc1ee16683d7158a30",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "65e8fa90396db49f7d916928cf2aa0ba2240360988bb4143887698c1912afdec",
+          "seconds": 1.6870000000000118,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-body-roster-bounds",
+          "log_sha256": "3f958d76db079284ff75b3ca98df4e4198f8903d9bfa3bf66669f6eab361d847",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "57bbdab2614a9cbc21d8abe07d11a72c749902c53aca2b956815e1b61c80332b",
+          "seconds": 0.375,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "workbench-roster-bounds",
+          "log_sha256": "8de45497a45315f0d468064e3856c42a169f6aa1665e6995fd0d5c076c2c67be",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "cff2a340dbf736ae52db3ea4a0274b54717be2ca6b58713c04677aaf0bb74a40",
+          "seconds": 0.75,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "prepared-roster-frontier",
+          "log_sha256": "b89ac10ad5d9d49d420a5ec2885b1e5b4462657dc3f407c208f1763dcc0ff337",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "8960707ab2ba5879fddf83ac42928c05b61a4b90ed424d588548bfca7c54bb3f",
+          "seconds": 0.7659999999999627,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-roster-admission",
+          "log_sha256": "3d4f0cdc87f6aaf4bba5ff4f8f141a592e5730404a7baae52961f46ab9512f39",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "dfb6d7c4be3ee2377a86d0a5b24c151fc283a1255f54f8ceddfc8f1e1beb10a1",
+          "seconds": 1.2960000000000491,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-roster-lifetime",
+          "log_sha256": "42da7c62eedd2d82f875274dfc59af649a78c0bdfcdaa3f98910bd1dd80ef4d6",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "6f190d1c18d51e02eaf1fbe745bdd914634c151e89fc58234153ae453e0c4616",
+          "seconds": 1.4220000000000255,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-space-authority",
+          "log_sha256": "0e50ff031676cbace38173b257ad48e5f3487fc1f92002dbdc4d1616c6a35056",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "8f92acb8a90c78c97ff704029c6ebb5870f9be032e0bb85a896c6aad19da7732",
+          "seconds": 0.7659999999999627,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mass-publication",
+          "log_sha256": "77551d639ad069f3c6c4fabe2bc1f08624fa8b90cbb41a296fb8749e809e78ba",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "6c09acdb6196a1d7b24d4cc76c9128b3d955e59cd03436661fa0069e6d33f913",
+          "seconds": 0.46899999999993724,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "production-evaluator",
+          "log_sha256": "a5a4dcc555ea0d00553f7d8af7dc07eb8cb0c900be5e8fa05e662ea3751fda2e",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "748c8f863a5993aae48d1096e044038d054dc3e545c12bce07dae92fb751564e",
+          "seconds": 0.6710000000000491,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "collision-evaluator",
+          "log_sha256": "bc2d7bee6f3125f4329448e82b357dfdbe94276ebae0a69c5515dd30785d8dc5",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "cc8d7da7d4785549043d28ec8ef88839b26ae32640f627f155094cb1c843383d",
+          "seconds": 0.6559999999999491,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "collision-entry",
+          "log_sha256": "789de78b682e4b8d3d4f99626823c368f6cde12f71cfd0af2c0e13bc9ce62fa7",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "292c86df5c239861d66f3e29a0fe1e443bee6daebbc7fa8c301e0e6185cf3323",
+          "seconds": 0.5620000000000118,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "workshop-response-refusal",
+          "log_sha256": "5d119eecf57eec3829adbbe6f802ffc76c3889a17039271d1c5731ab36391447",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "540570080b400703f5ee31504a87ad98d106be5fba7dcf51b2a93aef608b5530",
+          "seconds": 2.3439999999999372,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "evaluator-retirement",
+          "log_sha256": "8a04e52808d43d0e8aea7d502108f412e6ac15a53ad0bc50b22c520b09a5606c",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "08b47c598ebdafe41471e80c24e3adcacbb0253ff7bddacf66ae2519bc0f64a7",
+          "seconds": 2.328000000000088,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-application-points",
+          "log_sha256": "26950662f929d043191f8a47e7439ad30f7db254d9599c3c1b9c86ba93250452",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "14ca7ad3132694a4eeaf1bdbca18f240c3cf59d9c89ebe5604122b8555fd3500",
+          "seconds": 1.6879999999999882,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-geometry-admission",
+          "log_sha256": "b7e8ae66bb1564a999713160cbd6cf20967d65cf5a1ac3e559d9bae6cb4b3e5e",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "243689a55efef7eadacc0f5908865b722c1432849baca44d65276fbfde8054ec",
+          "seconds": 2.5,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-com-response",
+          "log_sha256": "67769f48d229772a389ecc62db027f11faeef5ffa870daa18bda96a5362bcc96",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "32845e27f5fe46f69791d8e72657b700e63e40bc0da7d350bc814793d0b2ba10",
+          "seconds": 2.1560000000000628,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-replacement-legacy",
+          "log_sha256": "d875d4f45c93f871bae8e07f8d54d51d82ce2f1a1ac17f27cf06681be8a2c703",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "a3ec217e00c2b0bf45ce66c7136b0bf196ad124f7e24c0776c9300b7fcfd658b",
+          "seconds": 9.67100000000005,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-replacement-owned",
+          "log_sha256": "7be8ddf766caeceab9937f48ae5e675659ad6ef73b0dd84fc5397d9e644788fa",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "b989bf3e52f8fc638cdeca39a4760650540377fc133c90a7df72ab4daf3f3e24",
+          "seconds": 9.655999999999949,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "native-origin-precision",
+          "log_sha256": "39f249c4043ab67a12abee4632da1d1cc470fab98ff4740e0ffcc6987d11cab6",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "505d3ddfd4e8cb877217ca6fd327fb1124969667742569e4d60a4a3dd3a2d29b",
+          "seconds": 3.2649999999999864,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "consumed-origin-identity",
+          "log_sha256": "d88dee66b424ba932da4d2a745fe4302492152d57b48245aeb5bd923c8465afd",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "c698627e7a62513968cb600ac8d4d44572cccad35e5b59913210b3ad46ed46c5",
+          "seconds": 3.25,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "application-retirement-legacy",
+          "log_sha256": "5698520347d546bb358b7a00baa9805a81259dd939a7c0cf24ae8e7defbf4639",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "af1ff6d0d274c73347af62406d3acdad84eb840fd775b1cddb5c7628446fd2c3",
+          "seconds": 8.110000000000014,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "application-retirement-owned",
+          "log_sha256": "7b1dee7a5d7a5169dd1d906031905850ab8c2c125a26f2b743314119d140ff58",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "d0d132816124b671a35a5f0440cafe6f9a5b8879744cce5bd6b9b9dbd82bc808",
+          "seconds": 8.29600000000005,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "preparation-retirement-legacy",
+          "log_sha256": "95d6672b1890aa8a9bb627df50f33a195179a58dd534d8a8308f6fb70dee66f1",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "0c814fbbcc1b9f11cfd3f333f93c55a4cc181188aa3af4b30be7febd2b410c3d",
+          "seconds": 8.109000000000151,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "preparation-retirement-owned",
+          "log_sha256": "95d6672b1890aa8a9bb627df50f33a195179a58dd534d8a8308f6fb70dee66f1",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "863d3c8844db041bdd39a83c47294f2567a1c8624efe305c6f4b5cdf3be91195",
+          "seconds": 7.905999999999949,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "reference-trial-retirement",
+          "log_sha256": "ac5c383ced8027a952a6cb4904539f8fb1e26d0055a7fe6c8f0cc87ba7f26b4c",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "76648b73902d8eef9906a081a2fb21b6eada2cad31fbcbce32795b9dfb31f614",
+          "seconds": 3.6560000000001764,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "reference-body-poses",
+          "log_sha256": "032696a3f2d873737aaab652d28f84e00b2f4191b9d90566354c7e64b176d2e5",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "0369b1042c6a1bd3dc5cd46d0053057cddbf5777c467cbdd17e198c51ac842d9",
+          "seconds": 3.7339999999999236,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "prepared-trial-continuation",
+          "log_sha256": "b9fcf590f04a7b31051db24c4bb0adf1488de79e054665fd5a26ba7792a536e6",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "4b92fe5323b544d99f7f9eb646f17015cc7865f9f5bb8c98420fdcd1161ac675",
+          "seconds": 18.42100000000005,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "ownership",
+          "log_sha256": "63b789302c9944a7350cbaaedae249666d3f8994cbe79a46bb385324d72d2f9b",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "c338fe81aad139f9d72f35837dd721c5d6a89b39042c83b8c3c3f33023ac79ed",
+          "seconds": 0.48499999999989996,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "actual-wrench",
+          "log_sha256": "0f179fb15c4e49d11f07d622f2064ea11902d8f15fc8fec461615a67c5c8c821",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "6e5495a4fff6fbc7ba7fcab65f8a381ac1d4fd9c16713f7e04c65da11841713a",
+          "seconds": 0.46899999999982356,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "semantic",
+          "log_sha256": "4c2b14fac63c356aa9c4edef2158afdf3de89d0da7597df67ea04cbcd08eef3c",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "62cb087efaba65dbc5cf5ceb805a3799064b210da100f965fb54b93cd4f1ea75",
+          "seconds": 0.6569999999999254,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "capture",
+          "log_sha256": "e029a9d3f188016063bcf63260830b8fc3dd5092a0a561d67b8c2b50e148dafd",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "6c680fd5ec4900e41f40e536efa31ab7d57ab6a72221453eb594fda65a0ff0df",
+          "seconds": 6.515999999999849,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "evaluator",
+          "log_sha256": "8f172c26b9e2c601084c0cbe34e0cc2943a7b73ba20bd8adb8b356b536f5b3c6",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "53e2bd331ff82aa66d2328b1afc28a240f5ac73131e5a7fd5c41faf4b8aedca1",
+          "seconds": 3.4529999999999745,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "workbench-legacy",
+          "log_sha256": "7d6e3182aa3a21762c57be4af90f9ccc68e8626de9e72065d8eee15afc460e25",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "0eb89b2e2235aa39599915c3831cb7b61238f35c996e246b3964ac86434d4881",
+          "seconds": 8.936999999999898,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "workbench-owned",
+          "log_sha256": "29c3d5b320f49316811f723797a3f35b83f40cf8c033784ce8802a93a9492451",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "7ea6c034cbfbb7ecf947fbe3848481c814e5b7ae55f31ceeeb16a2697289e3ce",
+          "seconds": 8.952999999999975,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "response-retirement-legacy",
+          "log_sha256": "1af5cf06bc9e05683a91d009f38ccd137ef6698667e63ff36f94bc91bce7eb79",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "51f64c428191a7e9cdc3e915b54bc85f72f7eb13340997e8756d86916b9c2ad9",
+          "seconds": 6.421000000000049,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "response-retirement-owned",
+          "log_sha256": "d09123aa438da67b1103cecb0e9bcfb3650273bd8b5b75760d5cca299a8e67ff",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "c541c6b5563d2f1ad83d5b0f8fb6fd921de0c1a23dd6c67bc267eb3e16f6e267",
+          "seconds": 6.4370000000001255,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "composition-legacy",
+          "log_sha256": "d384e20fac6d6090022a4f39e214d960231d1237c1c9a74aa9583b7b967da8f9",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "c87c5bd526459d905d25a295ec803362a406d3dddeeda30d52c17384724a1737",
+          "seconds": 1.5,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "composition-owned",
+          "log_sha256": "d384e20fac6d6090022a4f39e214d960231d1237c1c9a74aa9583b7b967da8f9",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "b7274d85a0a67cc90bfdd1b8ecec311e80d792c92c389ee47352ddc6026c53fc",
+          "seconds": 1.4060000000001764,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "fleet-legacy",
+          "log_sha256": "634f905ac03e58d4737bde7eb8adf6ec8d661ce01f04c9b26bb3fe581f4a3724",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "2a9455984e4959e3ad2a52ef64f377112feb0aececdd26e82022e90a464a174a",
+          "seconds": 1.3279999999999745,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "fleet-owned",
+          "log_sha256": "634f905ac03e58d4737bde7eb8adf6ec8d661ce01f04c9b26bb3fe581f4a3724",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "2924046aedcb8a57d259f2809b10dafa55451da961cc8e83ef218022ad62b93b",
+          "seconds": 1.3129999999998745,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "actuation-owned",
+          "log_sha256": "39656f43e59196a46e95ce2b3d1aadde7512ecb36b87c11a6fd991999458bc4f",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "7dee0667d058e7aba7e887b928d3ed7605ef46fc83f7aa1465527152ae995a0c",
+          "seconds": 1.969000000000051,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "terrain",
+          "log_sha256": "783fca1a5db90cbd63940108f3f79256d4e7c4f6dd9f12d4020c61923dc81821",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "e5a2a2d15d8b39c6e4ce2906736a9e2c2a4faf3554ef000ea77bb4eda01353a7",
+          "seconds": 0.9379999999998745,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "material-delivery-owned",
+          "log_sha256": "445df47f9e932e7711a84fb4e7ac8ad583273323faf0a5e4d4f24de81a42a92a",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "258a7f1f4ebcf9f724c6908f58f83257a779ec2d39549819a5099dc7857fb91d",
+          "seconds": 7.7349999999999,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "publication-owned",
+          "log_sha256": "8a3945909ac47fd8dec77d6644bd18534475e93c78a58579e44da1c0c0b5d109",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "417c43fed605192b41b760e341364b72e8789a30b6bb2b6db824155dcc5096a2",
+          "seconds": 9.094000000000051,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "mechanical-material-view-isolation",
+          "log_sha256": "204bd42e938faa37c46fd5ff28b50d582c4c2b34645280e28412104fa2310d73",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "d466be3d78b54bb00a2d1f0c489d63a34d0a97a2a3387d8fb9fe1a8646c6f94d",
+          "seconds": 0.6720000000000255,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-worker-lease",
+          "log_sha256": "620267857caf5db7c460b7e048bb79cc4d8b1c937cca333114a0fb72e0dd8d48",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "2dacb47e5af5b392915a4919f6b6c4d036f1699310748ceea021e6365f440b8e",
+          "seconds": 4.5629999999998745,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-material-continuity",
+          "log_sha256": "c35927a099aaec9a4832f9338f5c95a8bc30c3de9aa7464de72635aa95254f8e",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "ca226465cb992c4320c5a51fe227722ff4706e8fc7402c5c3a12e1f3aa814586",
+          "seconds": 1.125,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-ordinary-workbench",
+          "log_sha256": "a73ee98f32107b81cb15e690ea69c6f7b1b7fb8910acb3ede6298b8e09d3c0cb",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "05c6452f3202c62dfe18b939b4350df6a9a4c7a99d47c06aed3c3ef111097f2f",
+          "seconds": 9.219000000000051,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-material-retirement",
+          "log_sha256": "080c0d3d5378b2b4f9bb5f61110f901dfde886eae29dc42cc716115e0b74601d",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "34e23b5622869bf984e3170f53664eea17fce8437eaaf4104eb2865709fa4501",
+          "seconds": 0.6559999999999491,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-material-ecosystem",
+          "log_sha256": "3443134e8ae6d239851d89a8a4dfb40cebd93881ac5edd52fa0b33a7db1cab1b",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "b50ff60deb5596086666dce5d1df75e2f935602da9b36c3eb392ec710826aeda",
+          "seconds": 0.9379999999998745,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-callback-exit",
+          "log_sha256": "895c946f912232c73bb023475618f9e9f3209635dc44e2e866092336e3d8403c",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "fe1d2ae9aee57f412607a5ddaf607db521bc5166a064f0d6d94d9c913e00068e",
+          "seconds": 9.672000000000025,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-ordinary-gallery",
+          "log_sha256": "647d39b32bf346e887abe2e5f9ca6b1589dc3236e53be9d50f1b3b20fbcf9ffd",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "c0eac454b7555c91a13ce721a143890781e57949aab20722813f4e9004a5b206",
+          "seconds": 26.84400000000005,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-scene-lifecycle",
+          "log_sha256": "ccaf8bdbfec48329cf2fec4d1edf1f0dfaf6297e75f220adb6ddad07c865874c",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "469265caf65a7e23c914c764a4d383bb9d700cea6bc0180b6a53f234af3c6d88",
+          "seconds": 18.608999999999924,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-navigation-recovery",
+          "log_sha256": "29de59a2b54d5cae23b8fdcd569c2a0b5e1a630a1380f66b48af80e09713889a",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "df21add67a6b55dc6b6042b89e10ac35cf32ced298dfd7f909acc84e31ad9563",
+          "seconds": 8.358999999999924,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-session-timers",
+          "log_sha256": "4f7b6b6518cd006bc9c7f7164182230e916827f08eab28581407a6dc6d2d092f",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "8400ccc262fbf46aa85f9cbbffbea34683d711c016cbd58dc80b943ee464c8d1",
+          "seconds": 0.5780000000002019,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-session-preferences",
+          "log_sha256": "6ed3bbea618e048ba38761c6b9f503fa83479015a66c924718b2b3ecddfe625c",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "bc3e19944df1e2cf15733e33aab96dff28177dbf6829e427fa44fc786843b5a0",
+          "seconds": 5.4849999999999,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-session-native",
+          "log_sha256": "059c95e39bfe8cec278715bb1d96fb95509e310bd9bbd1d1f736fbdbacfee68a",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "b0b4dc58cb6fae8cee98fb1c1a78e14157bdd5f7ba07e13b9405f1e35e254504",
+          "seconds": 28.25,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-session-navigation",
+          "log_sha256": "50a797388449dcc85326b9b7786e97b88aa4d2588be4c9e4fb5f0c3346cc222f",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "5cc2355bd554695b40e81547704a4412516660aea9a1d431a0cf746da3dc81f0",
+          "seconds": 8.766000000000076,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-navigation-status",
+          "log_sha256": "19d4d98bd3e25dfaa0f14cc52bb0dbfb2831bae8c970f055e8d5a6bf16ce2b96",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "ce3d6bb0b21ffad2412aa1d692f01ad3118523930e69c6c40529d267b47aa5cc",
+          "seconds": 7.641000000000076,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-instance-selection",
+          "log_sha256": "a187d5707179a1e40706822fd568118648c01725ed62dbd78dade6b7d0a8b0e1",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "131d0a8e55e42a1a8dade74be0e721b7e67e6b30639877aa42d2edd6dd3ee695",
+          "seconds": 9.125,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-mixed-consumer-frontier",
+          "log_sha256": "27573a8342871ed71bbc1747d7f6f848b7786e877a66751bdb3872868c4ce2e2",
+          "original_terminal_reader_passed": true,
+          "owned": true,
+          "process_receipt_sha256": "423eb32b8895b004b433a0e44f5e4cb8cf7e363e0a11a78eee86f766478506af",
+          "seconds": 1.3279999999999745,
+          "timeout_seconds": 600
+        },
+        {
+          "label": "cumulative-material-cache-comparison",
+          "log_sha256": "72b4721df2e2818fd424866fdd1ac9f469f3e55772c968172b089574483b3bbf",
+          "original_terminal_reader_passed": true,
+          "owned": false,
+          "process_receipt_sha256": "164a0bfd324dbf92ee71d02e6254383442c49dea9366a9b76171614d83bcbccc",
+          "seconds": 13.3900000000001,
+          "timeout_seconds": 600
+        }
+      ],
+      "runtime_mode": "committed-selection"
+    }
+  ],
+  "schema": "cybersand.completion003.two-extracted-registries-independent-readback.v1",
+  "scope": "Independent raw replay of all198 actual headless installed application cases plus2 imports, using original terminal/command/objectshard readers and exact immutable source-owned registry. Archive identities separately independently authenticated. No application was rerun locally and no graphical or physical credit.",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "source_owned_original_terminal_command_and_objectshard_readers_unchanged": true,
+  "tree": "f22108570a1da921814793ddae503590a213b89d"
+}

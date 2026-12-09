@@ -1,0 +1,185 @@
+{
+  "schema": "cybersand.emission-windows-original-mature-armed-publication.v1",
+  "observer": {
+    "source": "dabb036364f1e9fd6d7a79b58a585acac304a2a8",
+    "tree": "588ff59baa39b2ba58f1840e2421f61db848a4a0",
+    "parents": [
+      "e58d4b89dff20283e926d8137ef6909de44fc890",
+      "fdeaa353aa019c051f385111dea1f028a7e89961"
+    ],
+    "branch": "codex/admission-003-completion-003-emission-mature",
+    "run_id": 48210500648,
+    "attempt": 1
+  },
+  "application": {
+    "source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+    "tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5"
+  },
+  "source_changes": {
+    "helper_blob": "12f2b2f543807cc0734c8a02a334b805964bdb72",
+    "exact_two_constants_only": true,
+    "intent_blob": "d5b1b5639476fb70026b237dd44cf3a5ee41cac5",
+    "test_blob_unchanged": "6bae416dda000d3e28d8eab0115863559cf31840",
+    "workflow_blob_unchanged": "33f1baea14b712540671808af91277a8f2f7d744"
+  },
+  "actual_correctness_run": 48207194891,
+  "actual_correctness_jobs": [
+    {
+      "id": 147973966740,
+      "name": "Exact reader adversaries and original provider policy",
+      "head_sha": "fdeaa353aa019c051f385111dea1f028a7e89961",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147974500504,
+      "name": "Original Windows 44-row emission population",
+      "head_sha": "fdeaa353aa019c051f385111dea1f028a7e89961",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147974500505,
+      "name": "Original experimental full-history 106-row transport control (visual)",
+      "head_sha": "fdeaa353aa019c051f385111dea1f028a7e89961",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147974500545,
+      "name": "windows x86_64",
+      "head_sha": "fdeaa353aa019c051f385111dea1f028a7e89961",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147977802553,
+      "name": "Actual opt-in emission target and Main correctness",
+      "head_sha": "fdeaa353aa019c051f385111dea1f028a7e89961",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147980681758,
+      "name": "Exact isolated emission correctness aggregate",
+      "head_sha": "fdeaa353aa019c051f385111dea1f028a7e89961",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "actual_control_footer_populations": {
+    "component_checks": 1521,
+    "component_rows": 84,
+    "main_checks": 100,
+    "main_rows": 2,
+    "step_checks": 264,
+    "step_rows": 9,
+    "original_main_checks": 125,
+    "all_failures_empty": true,
+    "main_and_step_natural_retirement": true
+  },
+  "intent": {
+    "schema": "cybersand.emission-mature-intent.v1",
+    "source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+    "tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5",
+    "app_branch": "codex/admission-003-completion-003-emission-combined",
+    "armed": true,
+    "platforms": [
+      "windows"
+    ],
+    "correctness": {
+      "run_id": 48207194891,
+      "attempt": 1,
+      "job_id": 147977802553,
+      "artifact": {
+        "id": 16239622684,
+        "bytes": 650826,
+        "sha256": "0678f066953c8328ea0e312f5ffa407b71361a8af9eb6a1b93eccd16e41c9c75"
+      }
+    },
+    "producers": {
+      "windows": {
+        "run_id": 48207194891,
+        "attempt": 1,
+        "job_id": 147974500545,
+        "artifacts": {
+          "native-candidate-windows": {
+            "id": 16237719523,
+            "bytes": 2911474,
+            "sha256": "acb46152b3b9ba0df1d87ad2408337a6db931941f57f61dd4099abe8da85fb85"
+          },
+          "windows-lfs-runtime": {
+            "id": 16237804423,
+            "bytes": 3204409,
+            "sha256": "79ea7a34f7bd382627bccf4288e9858a3e8374fd611854f03b32044c5531720f"
+          }
+        }
+      }
+    },
+    "production_default": "off",
+    "regional_cache": "off"
+  },
+  "provider_logs": [
+    {
+      "path": "mature/fdeaa-correctness-provider.log",
+      "blob_sha": "e12e0bea75af513c8fd773b28c6e5f769aa13d5b",
+      "bytes": 799003,
+      "sha256": "70f39fc725aba2d0685e64c60b777f0b068a8c5d57714d15c5210f915a4ce91b"
+    },
+    {
+      "path": "mature/fdeaa-native-producer.log",
+      "blob_sha": "4c502ea49e246db024855a421f6cfadd39147169",
+      "bytes": 141174,
+      "sha256": "15fce06870d2a3ba38400d7be59137c4fda36d01ceea097d12022c9619c73f2d"
+    }
+  ],
+  "local_rebound48": {
+    "path": "mature/fde-performance48.json",
+    "blob_sha": "7c7ab0f023b48df4a537301321633b633a152952",
+    "bytes": 1128,
+    "sha256": "467ac3d750620dc406895b3ac93e52e1fdf83ba13f3edb524631cf99de8e6116"
+  },
+  "current_observer_jobs": [
+    {
+      "id": 147985185249,
+      "name": "Exact unarmed intent and original boundary adversaries",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 147985610711,
+      "name": "Original Windows Mature ON OFF OFF ON",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 147985613878,
+      "name": "Original Linux Mature default and explicit conservative fallback",
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  ],
+  "mandatory_before_measurement": [
+    "Hosted48 source adversaries",
+    "Exact genuine archives through original custody downloader/validators",
+    "All8 original bounded correctness children and raw336+4+18 HDR/native lifetime readers",
+    "Unchanged original application/runtime/source guards"
+  ],
+  "windows_order": [
+    "on",
+    "off",
+    "off",
+    "on"
+  ],
+  "original_case_watchdog_seconds": 1200,
+  "linux_armed": false,
+  "production_default": "off",
+  "regional_cache": "off",
+  "full_admission": false,
+  "performance_result_observed": false,
+  "causal_gain_qualified": false,
+  "limits": [
+    "Original8f50 failed reader verdict remains unchanged.",
+    "No comparative result or promotion follows from correct-source publication or successful controls."
+  ]
+}

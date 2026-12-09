@@ -1,0 +1,1686 @@
+{
+  "schema": "cybersand.parent.actual-raw-archive.v1",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "tree": "f22108570a1da921814793ddae503590a213b89d",
+  "run": 48188490691,
+  "attempt": 1,
+  "job": 147913076425,
+  "artifact_id": 16238625602,
+  "bytes": 1260602,
+  "sha256": "db0ccc1b90e2dd87e666fa5406a2682637480c379494e70ec043011912971586",
+  "git_blob": "449a7e2787e56652a29cc1c5fc9288c5e75f74f9",
+  "members": [
+    {
+      "path": "godot-regressions/shard-37/4ly003-independent-readback.json",
+      "bytes": 947,
+      "sha256": "db31a9e53558cd8b505498ef7de0430bdedde2a05b5075c51a8f404d1dd11056",
+      "crc": 3225619260
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/cases.json",
+      "bytes": 507161,
+      "sha256": "8fc4a8c2c26d2d71bab1907ff9c4a213bdcb98c98cca8eeb04a30785a5000c19",
+      "crc": 677088170
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/alternating-lattice-truss.json",
+      "bytes": 20649,
+      "sha256": "9395c98e65ef95eddce84cbaa63e0c1210d688e5c011c6c4504a963f064e0f45",
+      "crc": 2938352124
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/asymmetric-cable-gallery.json",
+      "bytes": 13930,
+      "sha256": "a1b4695f18322b599bffb69ad70a534e3119e8b110ed60a39da28d223c9ace86",
+      "crc": 1260681742
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/buttressed-column.json",
+      "bytes": 7270,
+      "sha256": "3f718277dcd87f00464a8dc6de36ce949755ff115f8fedd3c9f7145aad54d0a5",
+      "crc": 2689812268
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/cantilever-bracket.json",
+      "bytes": 12912,
+      "sha256": "669b87cb8afbea64bc995aa5fcdc97f56b674db90e0614d8a161d3844948e336",
+      "crc": 2090005192
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/ceiling-service-tray.json",
+      "bytes": 9973,
+      "sha256": "42d587990e386d88f3b796810191648aa6c9d6e76fa5e52e91dbd5afcf5e85dd",
+      "crc": 2111095587
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/deep-box-girder.json",
+      "bytes": 12238,
+      "sha256": "2675f1e23093ceb119082b8f83ead3e28f988b2a034074f59a06fa06a7fd7d2d",
+      "crc": 3734572405
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/diagonal-transfer-spine.json",
+      "bytes": 17173,
+      "sha256": "e4bd1fd5b589229c5b8808d8342f4619f4fb110dc9b895bea4ef38c31d5e4157",
+      "crc": 2272026095
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/double-deck-frame.json",
+      "bytes": 12011,
+      "sha256": "68e9a3d34006592dfd91dbef4a8413ed9936e361160da9ca037933d2ebda49bd",
+      "crc": 1673681179
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/forked-column.json",
+      "bytes": 15876,
+      "sha256": "14ca168b8aae924825ddf91c303b8de62ad0b07dd52effa8730cbe20a5cd1107",
+      "crc": 2690651753
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/fractured-wall-transition.json",
+      "bytes": 16747,
+      "sha256": "9a04c0cfb4f935f252795c62d4cab1f3841770fb752396f4cb7ba58a560eb4d6",
+      "crc": 800413658
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/framed-vent-grille.json",
+      "bytes": 8608,
+      "sha256": "906a8131e65afad4a353a2364e0f3e248cbd823343a870e0e6a5a4828f4789ee",
+      "crc": 1927861928
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/instrument-rack.json",
+      "bytes": 10645,
+      "sha256": "ca8535996741cba0c72d5a54296b01e515bb065030a61c0a62a9f6c842fc52e9",
+      "crc": 1045415879
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/louvered-shutter-bay.json",
+      "bytes": 11818,
+      "sha256": "3ad1f9956833d9784e8d9139ef9ba3661c43138f4769530dcbfa28aa8f958d93",
+      "crc": 569031659
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/machine-housing.json",
+      "bytes": 7773,
+      "sha256": "8ce26c0639898565f075f357477182209d58907bbd20402e2e8eb9549bdbe175",
+      "crc": 1392400611
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/narrow-pressure-bulkhead.json",
+      "bytes": 9557,
+      "sha256": "4e03a7ca7349091d8d5a41146f9396d5769ef1d93b5ad5755777dd9f81c7df87",
+      "crc": 2879973455
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/offset-buttress.json",
+      "bytes": 10945,
+      "sha256": "6cf4e8afa5aeafc3ed81e5898d404e98daaa8a8731e2159269a6819a13211b5f",
+      "crc": 3091741678
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/offset-half-landing.json",
+      "bytes": 9499,
+      "sha256": "614df5b2393beab994bc9e541f4bac7c86ba9b4d8d8f4adff21a4ec33563277e",
+      "crc": 1240514014
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/offset-manifold.json",
+      "bytes": 13694,
+      "sha256": "c40ad32c320f3e04f8260414713be3bc3900028b08a7ce6e9e3e18994f260820",
+      "crc": 732955994
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/paired-window-facade.json",
+      "bytes": 16467,
+      "sha256": "cc1bb9ded071fe832480b138d2539ec013c563faf91012ea0cf8cade04666621",
+      "crc": 1627324485
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/parabolic-arch-rib.json",
+      "bytes": 25266,
+      "sha256": "a53f2a4f564b01070065ce7c64d0222c487e95a624e76e9c2ad0bbccff60bdee",
+      "crc": 3677711101
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/pipe-cross.json",
+      "bytes": 9526,
+      "sha256": "1bafa739b624b9bc47300fefc1071593787fddf97e3dfad509b179f46beabc24",
+      "crc": 3881120223
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/pipe-elbow.json",
+      "bytes": 7465,
+      "sha256": "3dd47b456252dd5c65fd578797698be9057cb4111c7860012fa697b95957622e",
+      "crc": 1791278694
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/pipe-expansion-loop.json",
+      "bytes": 13144,
+      "sha256": "257ccb6a327137d44647d4058492ebf67e960fb6495324351e2dea46b9d18f85",
+      "crc": 3688058351
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/pipe-tee.json",
+      "bytes": 9085,
+      "sha256": "f49bea81771b1cef93c5e336cd3dfe23bc3abaed1ab51b9732ce64d4b11e9a25",
+      "crc": 1002350428
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/pump-on-plinth.json",
+      "bytes": 11497,
+      "sha256": "52d14119be8aedc40064e8b1b1f66309fbd5290ddf735be271a285e5c6a8af5d",
+      "crc": 2801680314
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/return-pipe.json",
+      "bytes": 8568,
+      "sha256": "3c4d29a762a007739cfc8edd7583a6619102c26d1588349528b72ccb7783cf76",
+      "crc": 3996910395
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/ribbed-floor.json",
+      "bytes": 6309,
+      "sha256": "b9340e8fbf7b34850705110b44edd041300d79ad4838906d02295218ffb18a2e",
+      "crc": 3344512188
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/service-doorway.json",
+      "bytes": 8541,
+      "sha256": "ebd2fbd3b9c3150dfb9826927651c4bed9e8a8a70a311da7d64df627183b448e",
+      "crc": 3453643679
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/service-ladder.json",
+      "bytes": 8044,
+      "sha256": "4d23c0c4ba58c0b3fc75338ff1107091b50441759d31d6c3c8f0e2a348438e1f",
+      "crc": 2442578729
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/shallow-stair-ramp.json",
+      "bytes": 16304,
+      "sha256": "971b5b3a51bcf2e6dbe094ac0a7d8c93ef9ce67edff44d2982d842ad23bc34ae",
+      "crc": 2528515625
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/stepped-foundation.json",
+      "bytes": 6895,
+      "sha256": "a84d46f1cece4f6e2ba45bb6b1e203eb0a9aa8cd503dce0df8d7c0c721041fe7",
+      "crc": 4128848823
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/stepped-transition.json",
+      "bytes": 8557,
+      "sha256": "7e29fac34c5c29858c0ed4b170ee724f32c4fd9951e10782c112267f6258de1c",
+      "crc": 2110796887
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/suspended-gallery.json",
+      "bytes": 9019,
+      "sha256": "5c3b437f90bacba9650f7492cc28e451ae0758d63b34bad3fa96edf0f35c5927",
+      "crc": 300558718
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/tall-blast-door.json",
+      "bytes": 16174,
+      "sha256": "d4d98f39888558c4a4433173e875e155f43cf38b6f24bdabad66bffea937d16a",
+      "crc": 2729481116
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/tapered-pier.json",
+      "bytes": 9052,
+      "sha256": "506e67fea5c518cdfc6342c566daa183f918eaa100112072a600cfe6b3f2d58d",
+      "crc": 1067567780
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/twin-pipe-tray.json",
+      "bytes": 9366,
+      "sha256": "a49383d78a48ad137e2d763d7d2e2cc78226493fd97b20ac2fd7d92e8b4ece0e",
+      "crc": 3269748652
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/valve-chamber.json",
+      "bytes": 10233,
+      "sha256": "9b04ef3e88bce65f1b5f9facf1d094179cfaf9298b0eb63eb2144e324db020df",
+      "crc": 2123818497
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/vaulted-viaduct.json",
+      "bytes": 26596,
+      "sha256": "a38cbf22fd1f709a8ed8073f5a5a69e7830dc7c742fbf2130d42b49b343d532d",
+      "crc": 3151394963
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/warren-beam.json",
+      "bytes": 10124,
+      "sha256": "4556140a9d9ff564c8e963dbfabcb6bd72d74b67f292e9434496560dc6bf29f2",
+      "crc": 3910259190
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/modules/vertical-service-stack.json",
+      "bytes": 10555,
+      "sha256": "a7d8083ed5839b055480170ab95c201acda83e0c4cd313dbb974136dbe049c91",
+      "crc": 2405267578
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-arch-bay-hand_typed-47017.native-material-id.png",
+      "bytes": 685,
+      "sha256": "8ff630606b359cdb8fa9089e7eb258af24946d047209ad995890d0efb14cde3a",
+      "crc": 2091035185
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-arch-bay-hand_typed-47017.result.u16le",
+      "bytes": 98304,
+      "sha256": "b2b541fb429f457dfc5a32a84bb2d4c48839145180ee07a6d7249c918b10cf1c",
+      "crc": 2724651878
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-arch-bay-hand_typed-47051.native-material-id.png",
+      "bytes": 685,
+      "sha256": "8ff630606b359cdb8fa9089e7eb258af24946d047209ad995890d0efb14cde3a",
+      "crc": 2091035185
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-arch-bay-hand_typed-47051.result.u16le",
+      "bytes": 98304,
+      "sha256": "b2b541fb429f457dfc5a32a84bb2d4c48839145180ee07a6d7249c918b10cf1c",
+      "crc": 2724651878
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-arch-bay-random_fitting_modules-47051.result.u16le",
+      "bytes": 98304,
+      "sha256": "1c37e12b4ba1528558bf83d3c8e39473b638bd36d8df2c385ca8257189e41445",
+      "crc": 1256270285
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-arch-bay-random_fitting_modules-47051.native-material-id.png",
+      "bytes": 1081,
+      "sha256": "020c11e03253eddf2694f006668f18f72346e793ee71877ae6e0e9dec98d8f1a",
+      "crc": 1723117019
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-arch-bay-reference_guided-47017.native-material-id.png",
+      "bytes": 721,
+      "sha256": "52a5bf0e805ce6faba9e6ea63c27dddf5e8bc4624fad57840a03858082cef178",
+      "crc": 2809400908
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-arch-bay-reference_guided-47017.result.u16le",
+      "bytes": 98304,
+      "sha256": "8a7490e20ef8b464c85e5bdb710bd14427dee659f73558f9978c4b094ccbe133",
+      "crc": 413482033
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-arch-bay-reference_guided-47051.native-material-id.png",
+      "bytes": 721,
+      "sha256": "52a5bf0e805ce6faba9e6ea63c27dddf5e8bc4624fad57840a03858082cef178",
+      "crc": 2809400908
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-arch-bay-reference_guided-47051.result.u16le",
+      "bytes": 98304,
+      "sha256": "8a7490e20ef8b464c85e5bdb710bd14427dee659f73558f9978c4b094ccbe133",
+      "crc": 413482033
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-arch-bay-retrieval_guided-47017.native-material-id.png",
+      "bytes": 1081,
+      "sha256": "020c11e03253eddf2694f006668f18f72346e793ee71877ae6e0e9dec98d8f1a",
+      "crc": 1723117019
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-arch-bay-retrieval_guided-47017.result.u16le",
+      "bytes": 98304,
+      "sha256": "1c37e12b4ba1528558bf83d3c8e39473b638bd36d8df2c385ca8257189e41445",
+      "crc": 1256270285
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-arch-bay-retrieval_guided-47051.native-material-id.png",
+      "bytes": 1081,
+      "sha256": "020c11e03253eddf2694f006668f18f72346e793ee71877ae6e0e9dec98d8f1a",
+      "crc": 1723117019
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-arch-bay-retrieval_guided-47051.result.u16le",
+      "bytes": 98304,
+      "sha256": "1c37e12b4ba1528558bf83d3c8e39473b638bd36d8df2c385ca8257189e41445",
+      "crc": 1256270285
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-arch-bay.source.u16le",
+      "bytes": 98304,
+      "sha256": "b6db0c7cf989cc01b1d78d66cf1bf988ba44760feae4cd49df364b328a2ab68c",
+      "crc": 2834602936
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-lattice-bay-hand_typed-47017.native-material-id.png",
+      "bytes": 684,
+      "sha256": "f71dcbb9dc60a5901004512ff3fbbda7f523a53eea42dac0e6a3e44e1c2577c7",
+      "crc": 2902986493
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-lattice-bay-hand_typed-47017.result.u16le",
+      "bytes": 98304,
+      "sha256": "8ea78f4a3ca7bd4be5c5fbd840fa63f0859a4cc00d6538af16d3a667c163c545",
+      "crc": 3169921474
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-lattice-bay-hand_typed-47051.native-material-id.png",
+      "bytes": 684,
+      "sha256": "f71dcbb9dc60a5901004512ff3fbbda7f523a53eea42dac0e6a3e44e1c2577c7",
+      "crc": 2902986493
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-lattice-bay-hand_typed-47051.result.u16le",
+      "bytes": 98304,
+      "sha256": "8ea78f4a3ca7bd4be5c5fbd840fa63f0859a4cc00d6538af16d3a667c163c545",
+      "crc": 3169921474
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-lattice-bay-procedural_structure-47017.native-material-id.png",
+      "bytes": 1008,
+      "sha256": "6f83fe5c98b7f906b3b68fff30c11bec408abe6b673dd630bf742c45a44e4ffd",
+      "crc": 3456321818
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-lattice-bay-procedural_structure-47017.result.u16le",
+      "bytes": 98304,
+      "sha256": "2810f5e3d58233f05ce76a05e832dbb2450c2103ce8098ac11741dbe0ec0513a",
+      "crc": 484820558
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-lattice-bay-procedural_structure-47051.native-material-id.png",
+      "bytes": 1008,
+      "sha256": "6f83fe5c98b7f906b3b68fff30c11bec408abe6b673dd630bf742c45a44e4ffd",
+      "crc": 3456321818
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-lattice-bay-procedural_structure-47051.result.u16le",
+      "bytes": 98304,
+      "sha256": "2810f5e3d58233f05ce76a05e832dbb2450c2103ce8098ac11741dbe0ec0513a",
+      "crc": 484820558
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-lattice-bay-random_fitting_modules-47017.native-material-id.png",
+      "bytes": 810,
+      "sha256": "7ca312736cbabfd4f658e53927a72035add629539c80389c8965e6ca2d35d1d2",
+      "crc": 2753488484
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-lattice-bay-random_fitting_modules-47017.result.u16le",
+      "bytes": 98304,
+      "sha256": "1c2ea09f3e934ae807f0282e2fcdf0d59e6f65fc3e791f30996f0afda25a8998",
+      "crc": 2208054156
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-lattice-bay-random_fitting_modules-47051.native-material-id.png",
+      "bytes": 863,
+      "sha256": "edfa86130388e84dac817670b4ed4b8e7d3bc95a2957dc8bdaaae8cccab2da8a",
+      "crc": 1764666320
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-lattice-bay-reference_guided-47017.native-material-id.png",
+      "bytes": 720,
+      "sha256": "2671ba488b404afb41fab6a600c64fe9d1808a915478927ad2a3d6172d7841a4",
+      "crc": 2548255007
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-lattice-bay-random_fitting_modules-47051.result.u16le",
+      "bytes": 98304,
+      "sha256": "1d82d8cc0f0ccc54f387bb849d1957f7b8a1db6a6f995a73e1c9f260b3a3d43c",
+      "crc": 3221199165
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-lattice-bay-reference_guided-47017.result.u16le",
+      "bytes": 98304,
+      "sha256": "756ffa7cd935a352650ed281676e503879758fdc6f091b808d7525499f3654fc",
+      "crc": 806832387
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-lattice-bay-reference_guided-47051.native-material-id.png",
+      "bytes": 720,
+      "sha256": "2671ba488b404afb41fab6a600c64fe9d1808a915478927ad2a3d6172d7841a4",
+      "crc": 2548255007
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-lattice-bay-reference_guided-47051.result.u16le",
+      "bytes": 98304,
+      "sha256": "756ffa7cd935a352650ed281676e503879758fdc6f091b808d7525499f3654fc",
+      "crc": 806832387
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-lattice-bay-retrieval_guided-47017.native-material-id.png",
+      "bytes": 985,
+      "sha256": "2ae34777f09b37789786370308da7cd173092f62cf8c93d9160dac34e71bfc87",
+      "crc": 817602386
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-lattice-bay-retrieval_guided-47017.result.u16le",
+      "bytes": 98304,
+      "sha256": "bcf9b74fffcd97c33b410aad93aeae3782e2334a481a90f3e894e84458d856fd",
+      "crc": 1668658786
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-lattice-bay-retrieval_guided-47051.native-material-id.png",
+      "bytes": 985,
+      "sha256": "2ae34777f09b37789786370308da7cd173092f62cf8c93d9160dac34e71bfc87",
+      "crc": 817602386
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-lattice-bay-retrieval_guided-47051.result.u16le",
+      "bytes": 98304,
+      "sha256": "bcf9b74fffcd97c33b410aad93aeae3782e2334a481a90f3e894e84458d856fd",
+      "crc": 1668658786
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/development-lattice-bay.source.u16le",
+      "bytes": 98304,
+      "sha256": "8aa3572cba8214593a1f8ae1f482adb0bc590be8d281bff909adb3adfc7c338a",
+      "crc": 1225299607
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/held-out-c-pressure-dock.source.u16le",
+      "bytes": 98304,
+      "sha256": "3e8128d3d687cb846caf36ed655c74a796441bd70188567caa9d59af07af45d9",
+      "crc": 4242110013
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/held-out-c-service-bearing-retrieval_guided-47017.native-material-id.png",
+      "bytes": 865,
+      "sha256": "39e31d5646edb3e36bc4d34dab994942c6568e015ed487fb6e5df970e978c73a",
+      "crc": 665654987
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/held-out-c-service-bearing-retrieval_guided-47017.result.u16le",
+      "bytes": 98304,
+      "sha256": "fde3a75b4386d8dd990a07892d42823bca9dd4d7c335a3d27956252d52108f35",
+      "crc": 1879001222
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/held-out-c-service-bearing-retrieval_guided-47051.native-material-id.png",
+      "bytes": 865,
+      "sha256": "39e31d5646edb3e36bc4d34dab994942c6568e015ed487fb6e5df970e978c73a",
+      "crc": 665654987
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/held-out-c-service-bearing-retrieval_guided-47051.result.u16le",
+      "bytes": 98304,
+      "sha256": "fde3a75b4386d8dd990a07892d42823bca9dd4d7c335a3d27956252d52108f35",
+      "crc": 1879001222
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/held-out-c-service-bearing.source.u16le",
+      "bytes": 98304,
+      "sha256": "4852f525caee4f51942668bed937245f7340acee41547d83300a9df010bd506f",
+      "crc": 3523056261
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/heldout-a-offset-service-handoff-retrieval_guided-47017.native-material-id.png",
+      "bytes": 789,
+      "sha256": "6012cf4764c5b7355a23ec052ae62ee6773e0f7c01ab151f99e03d25099515c0",
+      "crc": 851915604
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/heldout-a-offset-service-handoff-retrieval_guided-47017.result.u16le",
+      "bytes": 98304,
+      "sha256": "69b162c43fc8257344caa45b7a524c763024bd1d9e08a740b37a449e2c06eb2e",
+      "crc": 2108128225
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/heldout-a-offset-service-handoff-retrieval_guided-47051.native-material-id.png",
+      "bytes": 789,
+      "sha256": "6012cf4764c5b7355a23ec052ae62ee6773e0f7c01ab151f99e03d25099515c0",
+      "crc": 851915604
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/heldout-a-offset-service-handoff-retrieval_guided-47051.result.u16le",
+      "bytes": 98304,
+      "sha256": "69b162c43fc8257344caa45b7a524c763024bd1d9e08a740b37a449e2c06eb2e",
+      "crc": 2108128225
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/heldout-a-offset-service-handoff.source.u16le",
+      "bytes": 98304,
+      "sha256": "66012dda5340f4d4b22680473fd2bfc4d24149b9160f5a14ab30c9719f6d8218",
+      "crc": 3520836925
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/heldout-a-vault-and-split-crown-retrieval_guided-47017.native-material-id.png",
+      "bytes": 1203,
+      "sha256": "a88b8df0b27ccdbac71af000c56293bf340e72b401ad76c675becbfd0b37340f",
+      "crc": 734750564
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/heldout-a-vault-and-split-crown-retrieval_guided-47017.result.u16le",
+      "bytes": 98304,
+      "sha256": "0402b3c829faf994f93dea691a05138cf115dead94522fd91d60e254eba11247",
+      "crc": 1528697585
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/heldout-a-vault-and-split-crown-retrieval_guided-47051.result.u16le",
+      "bytes": 98304,
+      "sha256": "0402b3c829faf994f93dea691a05138cf115dead94522fd91d60e254eba11247",
+      "crc": 1528697585
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/heldout-a-vault-and-split-crown.source.u16le",
+      "bytes": 98304,
+      "sha256": "60b583f23875fd0c2ed078ae60c141f84618d0e34e8a96148e4b76214dbfa89c",
+      "crc": 2361078853
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/planes/heldout-a-vault-and-split-crown-retrieval_guided-47051.native-material-id.png",
+      "bytes": 1203,
+      "sha256": "a88b8df0b27ccdbac71af000c56293bf340e72b401ad76c675becbfd0b37340f",
+      "crc": 734750564
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/development-arch-bay-hand_typed-47017.json",
+      "bytes": 1634,
+      "sha256": "e3478e0f017638b38fd29b2af7f690f51ebb9fb5745fde2ccb236f819be60c91",
+      "crc": 3123288617
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/development-arch-bay-hand_typed-47051.json",
+      "bytes": 1634,
+      "sha256": "0e67b87dd5deaf0916a91b5b89e7535e5be6479d976ce7f1b8c4865ddfa0bcb7",
+      "crc": 3341265285
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/development-arch-bay-procedural_structure-47017.json",
+      "bytes": 8511,
+      "sha256": "e9a41ff54657952079b8acce27d7ef68d18ccc2fed7f6f41a2513d58c60f468a",
+      "crc": 4234315352
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/development-arch-bay-procedural_structure-47051.json",
+      "bytes": 8511,
+      "sha256": "49c35a27215bf005dee273062384717ffd9e21b814b9a8c3cd1cafc18272e578",
+      "crc": 1976116942
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/development-arch-bay-random_fitting_modules-47017.json",
+      "bytes": 2908,
+      "sha256": "1bbf7b59a352236c00ed45ff8f466b73deb77d087aa41450e8918273bae60f17",
+      "crc": 2879322801
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/development-arch-bay-random_fitting_modules-47051.json",
+      "bytes": 2636,
+      "sha256": "fdb88c27ba99758917654acd3e03c54bf6f2a746ff3cf1bfc98ba8fa05968dc8",
+      "crc": 3105725863
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/development-arch-bay-reference_guided-47017.json",
+      "bytes": 9394,
+      "sha256": "0fc5c6d61f6eff03da1375d2e4363532ca4194745f8cde62b5554ef57834501e",
+      "crc": 359252859
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/development-arch-bay-reference_guided-47051.json",
+      "bytes": 9394,
+      "sha256": "27d557c8673c24fe7f002680bd529d75c345e2bdd2f8c01578ce8dbaa1186577",
+      "crc": 2813635042
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/development-arch-bay-retrieval_guided-47017.json",
+      "bytes": 9886,
+      "sha256": "e777c1360e4de67323a915f01e486b18a349ee0e464dc6d84482ee376abbafde",
+      "crc": 1549219060
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/development-arch-bay-retrieval_guided-47051.json",
+      "bytes": 9886,
+      "sha256": "752b7ac0812f358c3f02cf7e6fb402175df603fa69352c9066907cc067688208",
+      "crc": 4236098167
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/development-lattice-bay-hand_typed-47017.json",
+      "bytes": 1635,
+      "sha256": "65bf7a1149756f7c09dcb39e83b7cec4e10157b9a17b306995fd6e29d6d73934",
+      "crc": 2566435192
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/development-lattice-bay-hand_typed-47051.json",
+      "bytes": 1635,
+      "sha256": "3db1fc617fb3ee8695b26a94c70fc2778b38cb4dab0e0cce676486887d192ab9",
+      "crc": 2438311159
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/development-lattice-bay-procedural_structure-47017.json",
+      "bytes": 8512,
+      "sha256": "82aef1db2762fd6c0724b8bf977e771ef8e33c830e32d0faeeb4a1a0714ba2d7",
+      "crc": 1259552354
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/development-lattice-bay-procedural_structure-47051.json",
+      "bytes": 8512,
+      "sha256": "a4d4459312e8b952bbffc9ed5dbe23b2ae262797d6f917923a105b5c8f087091",
+      "crc": 865618171
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/development-lattice-bay-random_fitting_modules-47017.json",
+      "bytes": 2213,
+      "sha256": "7611b675b8cb2456c0ab6f32b13c35feb21787bd7a0ac6e39157cd207826d887",
+      "crc": 3839237059
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/development-lattice-bay-random_fitting_modules-47051.json",
+      "bytes": 2355,
+      "sha256": "dd4d7f0335b63696e01e9ad7f0f291e78d75d873274028d549d9235d773d6611",
+      "crc": 1017212632
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/development-lattice-bay-reference_guided-47017.json",
+      "bytes": 9395,
+      "sha256": "fdcb440fdfbf7086cb4791e01894a0b07c6eebeb78630c4ef38a4bbd06a3b13e",
+      "crc": 1538161270
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/development-lattice-bay-reference_guided-47051.json",
+      "bytes": 9395,
+      "sha256": "93bea7558d299db4f823621adaafe698510c0e9a43f2d6369d4fee58c41d1705",
+      "crc": 1003473871
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/development-lattice-bay-retrieval_guided-47017.json",
+      "bytes": 10209,
+      "sha256": "453dbe41716ed1975f251646aced7c60086f1909803c6a98411c722a555c7dff",
+      "crc": 2481748345
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/development-lattice-bay-retrieval_guided-47051.json",
+      "bytes": 10209,
+      "sha256": "45b896f667512e5278ad0f886473f449d8e6af3221df0e5cb0ba89a041a84c5b",
+      "crc": 263677729
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/held-out-c-pressure-dock-hand_typed-47017.json",
+      "bytes": 2884,
+      "sha256": "ae84c22acaf524f8dc98a9d28ab1461515aa21f41ddf69a6e0d238f652306916",
+      "crc": 4044008451
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/held-out-c-pressure-dock-hand_typed-47051.json",
+      "bytes": 2884,
+      "sha256": "64174a12d92545d8a89bc98264fb066adb5fed03c3eca44f3a613681b63aca00",
+      "crc": 1639546234
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/held-out-c-pressure-dock-procedural_structure-47017.json",
+      "bytes": 13391,
+      "sha256": "de31c0be2b2b8dc9790b6e39233442dccc11a9e8cd42999b118e079d7a484b04",
+      "crc": 1543475788
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/held-out-c-pressure-dock-procedural_structure-47051.json",
+      "bytes": 13391,
+      "sha256": "fc8afec444e24a9e5ed00e548ce88422dc9c3c7abf6ad14c57f0e276a57a6d8e",
+      "crc": 57743084
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/held-out-c-pressure-dock-random_fitting_modules-47017.json",
+      "bytes": 5141,
+      "sha256": "0d219dc5bbba0b7797ad61242a162b8b5c312e3d4af531269081f85b8b1436d0",
+      "crc": 2788247982
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/held-out-c-pressure-dock-random_fitting_modules-47051.json",
+      "bytes": 4607,
+      "sha256": "869517e3f15cb5c7a8aa6af20289c6d6b98aaa23c03eff6c0a7a097f7b611af6",
+      "crc": 3783719606
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/held-out-c-pressure-dock-reference_guided-47017.json",
+      "bytes": 11157,
+      "sha256": "bf2092eb4834f68ca27a062389b3743916e989882c9c61250cc914bb444c0bad",
+      "crc": 1027921861
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/held-out-c-pressure-dock-reference_guided-47051.json",
+      "bytes": 11157,
+      "sha256": "2be77c9c38adbc7bb8b9441efe34399ac18394efb24662485a53c808c5dc9858",
+      "crc": 2779441437
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/held-out-c-pressure-dock-retrieval_guided-47017.json",
+      "bytes": 13700,
+      "sha256": "7bedbadddf03d1014e0b27633b4516c64739489f41fb8af32d157d66b4161759",
+      "crc": 2530972571
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/held-out-c-pressure-dock-retrieval_guided-47051.json",
+      "bytes": 13700,
+      "sha256": "f95e62bf1e14df4fdab5e31bc6f05d099ae54aa049524f23f9181239caa0000b",
+      "crc": 1959740361
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/held-out-c-service-bearing-hand_typed-47017.json",
+      "bytes": 4226,
+      "sha256": "42da8f151b1fd0a77fa49fb1308d91eb9f343c5b9a35407c9b9e7e36ef6ada6d",
+      "crc": 3598792715
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/held-out-c-service-bearing-hand_typed-47051.json",
+      "bytes": 4226,
+      "sha256": "abe9972ae102930aa7567fe496bf0d0db9f662a3c781a85711f9e8eca7b1f0ab",
+      "crc": 3845968452
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/held-out-c-service-bearing-procedural_structure-47017.json",
+      "bytes": 15118,
+      "sha256": "79fd5a7fc851dd28c328ad0e93a6c7809513b26ce46bcf6d1a91977636e31bf6",
+      "crc": 1577336620
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/held-out-c-service-bearing-procedural_structure-47051.json",
+      "bytes": 15118,
+      "sha256": "ab4c3b500d89d041d4d16f579ef88235d704e2b4a0dd537f4d86f6bbf7267216",
+      "crc": 1368087090
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/held-out-c-service-bearing-random_fitting_modules-47017.json",
+      "bytes": 6416,
+      "sha256": "c976f9ec0a33304b19777cd20558a55fbe1700a1fc5fcd58802b2109cde60f4c",
+      "crc": 1048244897
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/held-out-c-service-bearing-random_fitting_modules-47051.json",
+      "bytes": 6416,
+      "sha256": "c976f9ec0a33304b19777cd20558a55fbe1700a1fc5fcd58802b2109cde60f4c",
+      "crc": 1048244897
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/held-out-c-service-bearing-reference_guided-47017.json",
+      "bytes": 12065,
+      "sha256": "92f18d64d8130504005af3e8b7261336186c9cb8f0bfd705f82a63cf5295aaed",
+      "crc": 3843929855
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/held-out-c-service-bearing-reference_guided-47051.json",
+      "bytes": 12065,
+      "sha256": "e5023b9eac6127e11089a31ebd54f7fd362e6940a4bdbc16f086571c3f181de9",
+      "crc": 27873488
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/held-out-c-service-bearing-retrieval_guided-47017.json",
+      "bytes": 19927,
+      "sha256": "2f0b3e2493a37b470fd8790088e0fc50c1667a6ced37cce3c411a5c7e797bf1f",
+      "crc": 3641050850
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/held-out-c-service-bearing-retrieval_guided-47051.json",
+      "bytes": 19927,
+      "sha256": "c6e10d2e69d4513bd8f90edb2bc5eb92fbbe74cd561958a75e47d7c880665907",
+      "crc": 2911109504
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/heldout-a-offset-service-handoff-hand_typed-47017.json",
+      "bytes": 3744,
+      "sha256": "bbbbef293839554f9ab8e59c18d2d56825af13c1931ea39b1ceeaeed6ad8ce50",
+      "crc": 2894473958
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/heldout-a-offset-service-handoff-hand_typed-47051.json",
+      "bytes": 3744,
+      "sha256": "90a06cfd9f98a19df86e9506d64a8710a39ae5960062f0f8b5c1f915ed610bde",
+      "crc": 2511483237
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/heldout-a-offset-service-handoff-procedural_structure-47017.json",
+      "bytes": 12671,
+      "sha256": "9038d8d83241a56350c0a88b5d164d528576b7f34a11a8790f9773b9bb6d3890",
+      "crc": 1753003780
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/heldout-a-offset-service-handoff-procedural_structure-47051.json",
+      "bytes": 12671,
+      "sha256": "c8f7365ceead24a586b376eecc97d7968082b05e591291de5ddcdb3971cd5b35",
+      "crc": 2044762061
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/heldout-a-offset-service-handoff-random_fitting_modules-47017.json",
+      "bytes": 5178,
+      "sha256": "e9212f412a25686a1c2884239d8accb67d68d62f3670f87760923131c15e8370",
+      "crc": 480287162
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/heldout-a-offset-service-handoff-random_fitting_modules-47051.json",
+      "bytes": 5289,
+      "sha256": "d863a559db37c1d4f653ee1ee2608534dd9350331b539ca1c6c29d0c0e8f83d1",
+      "crc": 1678393147
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/heldout-a-offset-service-handoff-reference_guided-47017.json",
+      "bytes": 12395,
+      "sha256": "3570f3322b194d38da3039f46134fc871dbd22fbe9aa5dcb9b2f6b37ede83098",
+      "crc": 2257406748
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/heldout-a-offset-service-handoff-reference_guided-47051.json",
+      "bytes": 12395,
+      "sha256": "1dba1c85726ce91f41df861fe9d6d79b163359077e544baf28aaf9a7d345cd43",
+      "crc": 1905495020
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/heldout-a-offset-service-handoff-retrieval_guided-47017.json",
+      "bytes": 17924,
+      "sha256": "5a085b7a2df21ac438820f3f46982ccd9339d2053548e7a816aaf10e428438a7",
+      "crc": 4246433333
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/heldout-a-offset-service-handoff-retrieval_guided-47051.json",
+      "bytes": 17924,
+      "sha256": "2edb414af0472aaa9185db2feaeada75591164df09611daefbd1b75c625e3299",
+      "crc": 877904143
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/heldout-a-vault-and-split-crown-hand_typed-47017.json",
+      "bytes": 3029,
+      "sha256": "7717dd2f36b9536e39a3a0476daef8bb5c3fc9124b8a316d60b11c25144f750b",
+      "crc": 3142112241
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/heldout-a-vault-and-split-crown-hand_typed-47051.json",
+      "bytes": 3029,
+      "sha256": "6fa3a3151ae724d032c46609131df6b908e365b253ce41a10d8cd1c00b871cd5",
+      "crc": 1021681267
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/heldout-a-vault-and-split-crown-procedural_structure-47017.json",
+      "bytes": 12957,
+      "sha256": "26bde739acc0ed6bb1ae8bce0ad18d42a5f2abe4ef6afd97358ce49ae2ef150f",
+      "crc": 2775911104
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/heldout-a-vault-and-split-crown-procedural_structure-47051.json",
+      "bytes": 12957,
+      "sha256": "8c386e225baa06d2e579f7ce6e25de203642ac3350e16b32d24375790f5f20cf",
+      "crc": 1546833525
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/heldout-a-vault-and-split-crown-random_fitting_modules-47017.json",
+      "bytes": 4728,
+      "sha256": "4aa4fb3a502688c2550eecf5d62c14858c8532858e4d200b19efd3185cb91874",
+      "crc": 2013083673
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/heldout-a-vault-and-split-crown-random_fitting_modules-47051.json",
+      "bytes": 4453,
+      "sha256": "35ad4518bef326f4398b598242b40b8ed8efa44aedefd2bef2660c14c35acc94",
+      "crc": 2793781679
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/heldout-a-vault-and-split-crown-reference_guided-47017.json",
+      "bytes": 10759,
+      "sha256": "373594fae02fd47878f7eca80ced9603d3f7b9b84e31ff1e4051fad73600df89",
+      "crc": 3927864956
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/heldout-a-vault-and-split-crown-reference_guided-47051.json",
+      "bytes": 10759,
+      "sha256": "42a82e9ff9e29c0c8f699f6f381b075c37fae1df8da6cf401533a5056da39b07",
+      "crc": 3287101209
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/heldout-a-vault-and-split-crown-retrieval_guided-47017.json",
+      "bytes": 14887,
+      "sha256": "ac5ac75be991d466dee179688a83f7be89b0f8cbab0874b9cd374ad8d971a477",
+      "crc": 1721394590
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/programs/heldout-a-vault-and-split-crown-retrieval_guided-47051.json",
+      "bytes": 14887,
+      "sha256": "5446a9b8cc1f3209fc34127649eaaecf402538ac0def45bf9c8deafe96ee3cd1",
+      "crc": 3069531536
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/development-arch-bay-hand_typed-47017.json",
+      "bytes": 288367,
+      "sha256": "cce8d6555baa9b87b553ee072d63591b024a3b7ee6dcf2eb951a042e5ffe95a6",
+      "crc": 4022503229
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/development-arch-bay-hand_typed-47051.json",
+      "bytes": 288367,
+      "sha256": "fc00432ad1b3c03da06d38a06e2e4b3fe538dad8ff0cbf9c4c27ddc440267e6a",
+      "crc": 4169477883
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/development-arch-bay-random_fitting_modules-47051.json",
+      "bytes": 278952,
+      "sha256": "cc9ac4b229e4392eca187cb5f35174e01aa216499b33e652e1db51cd0f469d7c",
+      "crc": 1784278117
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/development-arch-bay-reference_guided-47017.json",
+      "bytes": 310278,
+      "sha256": "f59f84afeed888f742e744266f33483f5c2c6a71ee90de0cbe78ca410fca0518",
+      "crc": 412060375
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/development-arch-bay-reference_guided-47051.json",
+      "bytes": 310278,
+      "sha256": "c583458e47daa2a615e540284b8a3a7a06a4374c93c945336bae055863b9ccf0",
+      "crc": 740609088
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/development-arch-bay-retrieval_guided-47017.json",
+      "bytes": 278952,
+      "sha256": "faa92d7f93c6ee9cf095964fbb12e1d4b4402f0ce4fd02d89f27a666bec85c77",
+      "crc": 1716336102
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/development-arch-bay-retrieval_guided-47051.json",
+      "bytes": 278952,
+      "sha256": "f6b924c551cecd3ae696e9d62eb4ade8aebd5b130937697ea9d200e8da52e7ff",
+      "crc": 2512581272
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/development-arch-bay.source.json",
+      "bytes": 266803,
+      "sha256": "3b0f6e76e91ebffaef251ff3f5b1516b78fcab25f96ce1b15d76813f72149755",
+      "crc": 935209710
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/development-lattice-bay-hand_typed-47017.json",
+      "bytes": 285690,
+      "sha256": "acf400df6b89878f558dfe39f6e9cc7f05cd5493a6366bbda195e2f2317a85ce",
+      "crc": 2718079637
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/development-lattice-bay-hand_typed-47051.json",
+      "bytes": 285690,
+      "sha256": "6e202fc3ec6cb409cc6ceb7640394600f15243f08377c6993d03e849d2e86dad",
+      "crc": 2889439565
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/development-lattice-bay-procedural_structure-47017.json",
+      "bytes": 300136,
+      "sha256": "6c6160a137d18b0b83b977c127050fb1f65f24cab8e3643a9f766806f4b8dc96",
+      "crc": 501721314
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/development-lattice-bay-procedural_structure-47051.json",
+      "bytes": 300136,
+      "sha256": "3881cb0361cd6dc299e4238e63e2e5b8f143a6743c5aabefc8f1071cdabe804d",
+      "crc": 2540008184
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/development-lattice-bay-random_fitting_modules-47017.json",
+      "bytes": 274770,
+      "sha256": "9885fb12a74e548914be26485c436c4aa0380c203b80a038f9782b7aa695af04",
+      "crc": 3130106082
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/development-lattice-bay-random_fitting_modules-47051.json",
+      "bytes": 274997,
+      "sha256": "6b6c055df9f7ca0fd67c4d698ccd625bbf75ebaf64a0465496b32280b15f27cd",
+      "crc": 3122728760
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/development-lattice-bay-reference_guided-47017.json",
+      "bytes": 301755,
+      "sha256": "f591cb4cacaae23b97c15728af21571b61040d4d4bcd669776c59bdc7f196ed9",
+      "crc": 1286764325
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/development-lattice-bay-reference_guided-47051.json",
+      "bytes": 301755,
+      "sha256": "68e1806cd40cc682596483725df0ac94e0c6a765c491b06e3f1ea96564f7ef94",
+      "crc": 1472647286
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/development-lattice-bay-retrieval_guided-47017.json",
+      "bytes": 291043,
+      "sha256": "da40a632461fe0d81c89eb90e7afb4505a0f105498363041b867979975307471",
+      "crc": 3482267226
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/development-lattice-bay-retrieval_guided-47051.json",
+      "bytes": 291044,
+      "sha256": "62b4af118349a09de5ecd9905883006a5e3cfcc01c2b818f0dbadddb6824849f",
+      "crc": 1070105410
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/development-lattice-bay.source.json",
+      "bytes": 266803,
+      "sha256": "184c49e87ccbd29ae09ab99132b12fffb2cf066674d29adb46e046f7043c1064",
+      "crc": 1610939566
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/held-out-c-pressure-dock.source.json",
+      "bytes": 267138,
+      "sha256": "510a5706ed01d1ea7dd549a05b19ec29d7f816265350b11d2bbb9f39fa73a35b",
+      "crc": 2097751922
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/held-out-c-service-bearing-retrieval_guided-47017.json",
+      "bytes": 308829,
+      "sha256": "380812214125fae8e8719356f54f6e77401108e6012602bf36496ef7e6e23459",
+      "crc": 1962671129
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/held-out-c-service-bearing-retrieval_guided-47051.json",
+      "bytes": 308830,
+      "sha256": "eb53d51b79928d88b8e90e1f50318ff87f7efc50d91e392b205ff8e57e1cc4e6",
+      "crc": 2018279060
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/held-out-c-service-bearing.source.json",
+      "bytes": 266978,
+      "sha256": "a3b673a1811d4f7f6ebba2709f7e6d1644f679f1bbd9dbae456162b28fe46e8d",
+      "crc": 1892633700
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/heldout-a-offset-service-handoff-retrieval_guided-47017.json",
+      "bytes": 283369,
+      "sha256": "76e6d466766efd85c6d1c42c2f546b278ad160a814db9120ae9a463be373f81d",
+      "crc": 2397394633
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/heldout-a-offset-service-handoff-retrieval_guided-47051.json",
+      "bytes": 283369,
+      "sha256": "eefb1ce3f92b089deb0f22fad3cec570995d1f4fc9d6ce4ad797572579f2da99",
+      "crc": 248031530
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/heldout-a-offset-service-handoff.source.json",
+      "bytes": 266974,
+      "sha256": "86069e525b7acf46860bcd8dd89bebd6ffda98ee5512d64dfb8f0e42375a895b",
+      "crc": 266118253
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/heldout-a-vault-and-split-crown-retrieval_guided-47017.json",
+      "bytes": 297343,
+      "sha256": "01334f76673056994aeaf40ee5e6235ef22de023d5a608e692e368cd094191bb",
+      "crc": 3304579977
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/heldout-a-vault-and-split-crown-retrieval_guided-47051.json",
+      "bytes": 297344,
+      "sha256": "3143c06197985c0476e755017ff367b393644815073bc0796f05da9b472c44db",
+      "crc": 2654987289
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/heldout-a-vault-and-split-crown.source.json",
+      "bytes": 266986,
+      "sha256": "4c4e53a8911cd7adbf8b2f23526de09922ebbf8e8e1e371152dfefaf1b4575b6",
+      "crc": 1357577279
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-alternating-lattice-truss.json",
+      "bytes": 107529,
+      "sha256": "7c9a57059e42b3611f09f16871de029f98cdba2bfaee525210dcfedf0c599433",
+      "crc": 2408386977
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-buttressed-column.json",
+      "bytes": 27023,
+      "sha256": "60ef70c4de310e7a4fd0906f6fb29d9881edf00f664992d8ea50e1d9936e3bcc",
+      "crc": 2163453409
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-asymmetric-cable-gallery.json",
+      "bytes": 92633,
+      "sha256": "ac4ce984aa0b91e98b75be212a10cbf1aa85c24f8aa00633663f46b294ec9a19",
+      "crc": 3520382485
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-cantilever-bracket.json",
+      "bytes": 98402,
+      "sha256": "710735f536997ce29ef6171facbc044a64cb9b5805b51e1e3adda4c4133838f1",
+      "crc": 74294727
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-ceiling-service-tray.json",
+      "bytes": 92749,
+      "sha256": "1144f87add7f82644bfc526b5ef823600632b9728e55e999d6a3f6335bfc1f34",
+      "crc": 2058884179
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-deep-box-girder.json",
+      "bytes": 92781,
+      "sha256": "83f5b1e514e389e7c41f59e31c6fd3958ae6cb5a2099711664fb4fd36433d613",
+      "crc": 3952300804
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-diagonal-transfer-spine.json",
+      "bytes": 101021,
+      "sha256": "086888e83c56456dd9d6ddd7e9915bf2e347507e9e86ed09f826e69bd5f0dd2f",
+      "crc": 2152478822
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-double-deck-frame.json",
+      "bytes": 91929,
+      "sha256": "ef4184157d31d501ea6d1866e01d9e9d2d1e8a9b7753f723d3fab88214c52aaa",
+      "crc": 2835768940
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-forked-column.json",
+      "bytes": 100635,
+      "sha256": "a668ef5d4b21810e6815084fda04b302c832faae94b8d278f65d997e1733cacc",
+      "crc": 3011332513
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-fractured-wall-transition.json",
+      "bytes": 93264,
+      "sha256": "7f643a93521307f8c04215e2bc484892ffc46edbbfb5380928117600489fbf09",
+      "crc": 3965141659
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-framed-vent-grille.json",
+      "bytes": 93344,
+      "sha256": "815a8dd4e0c57ddd53d269442a4fe458c1694919e425c56f6b376f38ba9308fe",
+      "crc": 3863993883
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-instrument-rack.json",
+      "bytes": 93213,
+      "sha256": "6820ea2be80f274b64d76a575423dfc069fb6acfd37ce4774082c8c62db4f628",
+      "crc": 3738482205
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-louvered-shutter-bay.json",
+      "bytes": 93077,
+      "sha256": "e856110759fafbb1f61d4a6898b89b47cb6fcb0e261895de6128adb53fbc7468",
+      "crc": 2976499322
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-machine-housing.json",
+      "bytes": 27216,
+      "sha256": "6f495c77034ec1bd18d2ef48a68fc62a27e5f260c9b6f5312933482a42de2204",
+      "crc": 2420727650
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-narrow-pressure-bulkhead.json",
+      "bytes": 92613,
+      "sha256": "fd93453e1d11ddaac55c36e852e35a029d3cf8ee0035e2715c59229090d21d92",
+      "crc": 3673499854
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-offset-half-landing.json",
+      "bytes": 92508,
+      "sha256": "079368307deaacae1328c4970de95e05f8cabea7218ea8bee33a108e6b0efb36",
+      "crc": 3665735804
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-offset-buttress.json",
+      "bytes": 92105,
+      "sha256": "cc27e32ec76fae0ad1560ada4c0670861e0caad3bf2ea3c55f449d5fc0580a36",
+      "crc": 3216812404
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-offset-manifold.json",
+      "bytes": 92109,
+      "sha256": "99e870239f11d5ff675480ee40ae22397463a764d91c34d28ef63c9fecb0985e",
+      "crc": 797762706
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-paired-window-facade.json",
+      "bytes": 92791,
+      "sha256": "f999d8bdfa55f22a9455c7a7343f0d55a7f1b1c0fffdcc442c511f79b1f77133",
+      "crc": 621609188
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-parabolic-arch-rib.json",
+      "bytes": 106501,
+      "sha256": "744472b9871f91dfc95f2fa3d69652d77c294911b235f672cdea3080a7cf5c31",
+      "crc": 2491464601
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-pipe-cross.json",
+      "bytes": 91658,
+      "sha256": "628e7f0739cb4c681cc8115d613410ca4560de0963193d459f986fbbd53c5071",
+      "crc": 3782018942
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-pipe-elbow.json",
+      "bytes": 91635,
+      "sha256": "56c93ec7b4ec45c6bbdb0c2da04da7c404af784fcbc9d15af7e02472417ef5c4",
+      "crc": 2500809841
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-pipe-expansion-loop.json",
+      "bytes": 92085,
+      "sha256": "35aa5d8d86004922ac16f192cbef5d533465d1c78ddff56b04279d4f0d9a525b",
+      "crc": 2620369238
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-pipe-tee.json",
+      "bytes": 91641,
+      "sha256": "2f94bee170a71c855e923194793a4103f78fe6b4c4cc6fc899e5f98326b995af",
+      "crc": 3445752593
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-pump-on-plinth.json",
+      "bytes": 92788,
+      "sha256": "48daf94e7b603f61329288820bf6ac3109459a5763726e501efbe742046dbf4d",
+      "crc": 112764854
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-return-pipe.json",
+      "bytes": 26240,
+      "sha256": "0c88675266f824fc5796336331ff601c7595c8370bb8db9cf6ff05080eadb457",
+      "crc": 3341930034
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-ribbed-floor.json",
+      "bytes": 26915,
+      "sha256": "3bcb2c98f076e93179912a7a9caae2932d74df45f710c93d7b6963ad22403ef2",
+      "crc": 1372661365
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-service-doorway.json",
+      "bytes": 26236,
+      "sha256": "d7fc344d2ec999ba97a1c254cb0296419a85682b095ce12d6471a21ed3b60aea",
+      "crc": 2669531618
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-service-ladder.json",
+      "bytes": 92820,
+      "sha256": "c910b32c9cb70622fe45e7d9db603728ced054f8b1c614c8ec4511e7ce384bcb",
+      "crc": 3773775381
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-shallow-stair-ramp.json",
+      "bytes": 98692,
+      "sha256": "44783cda744c69a2053507047a7e90afc8d8beb51ce03e4b44c53a9c0b536da6",
+      "crc": 97039826
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-stepped-foundation.json",
+      "bytes": 91781,
+      "sha256": "b908054a9797eeabda58b83adb88d004cbeef117845b90700dc369d6354f1d85",
+      "crc": 2591841353
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-stepped-transition.json",
+      "bytes": 26253,
+      "sha256": "f4a551a43525cd6215216e0c18ee102d3596900c06028cdbe8dd1328f6e6bc62",
+      "crc": 3158223872
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-suspended-gallery.json",
+      "bytes": 26785,
+      "sha256": "aa088692206ec1a106a6b7ba3f0b4a0995e33c0b37d20b27151b89677348fdaa",
+      "crc": 1615230674
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-tall-blast-door.json",
+      "bytes": 92482,
+      "sha256": "5e0f3de7516c68f0e65f0789c13d54b3a79dc0411184b34b0516b03348dc931a",
+      "crc": 278631397
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-tapered-pier.json",
+      "bytes": 92084,
+      "sha256": "6d2d6491643737e7524d747273eee9fb6a090c693ead581cbdcd5a9d90e673cf",
+      "crc": 25223313
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-twin-pipe-tray.json",
+      "bytes": 92627,
+      "sha256": "fef3815854a8a29dfb6adf01eb6527b698ad8f884aebd96c729f1f57a4f4f1ef",
+      "crc": 2186041281
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-valve-chamber.json",
+      "bytes": 92489,
+      "sha256": "80ea0d393862c8c016fc7a033cf22675dfbc4206546de0b28175a712e8e39843",
+      "crc": 3465471407
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-vaulted-viaduct.json",
+      "bytes": 102528,
+      "sha256": "e670a674199ac3fb19f999443aa04d6880ec919d1b3c772cea8688388946fa04",
+      "crc": 393283345
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-vertical-service-stack.json",
+      "bytes": 92647,
+      "sha256": "77b35330f7b7c39d0a68e23049f08e0af88682c83865e4d48ad8d1ad9226dde2",
+      "crc": 2404290599
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/architecture/collaborative/comparison/records/module-warren-beam.json",
+      "bytes": 32356,
+      "sha256": "90c61c4a47bc6f320ff2fde1bb38a39ecde651e27179fe12e72ed53ea233a421",
+      "crc": 2437878104
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/batch/provider-protocol/provider-session.json",
+      "bytes": 957167,
+      "sha256": "48f7004561548f9809126d4d34af4f5053eafef9fe38625174f88c30dbde8ec4",
+      "crc": 1602857389
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/batch/provider-protocol/provider-summary.json",
+      "bytes": 218,
+      "sha256": "3e3037795d29807ce13c6513cb95bcbeea606fb7e8f9132c58d04fc52c379c69",
+      "crc": 1073052129
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/batch/workbench/workbench.json",
+      "bytes": 214,
+      "sha256": "10d90157cef2790b4af5270f871c32a213f5e6728d3b54117e316cbd541e763e",
+      "crc": 950323761
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/userdata/batch-provider-workbench/xdg-data/godot/app_userdata/Cyber Sand Reference Sandbox/batch-lab-traffic/199e5eec8ade24e118ca5cf6f26c369d.jsonl",
+      "bytes": 7755,
+      "sha256": "0cb51813a1a41b742a2d0e17709270dac0a58c5fadfea28026ac78f7966e1cd9",
+      "crc": 2347594797
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/userdata/batch-provider-workbench/xdg-data/godot/app_userdata/Cyber Sand Reference Sandbox/batch-lab-traffic/293b2c9b62cd33f0a1d16c9ab0b023d3.jsonl",
+      "bytes": 3756,
+      "sha256": "10c200c49425b3f4ec8205877e84c83149d680f455d03fa43ed19fe8b5d61f64",
+      "crc": 206621328
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/userdata/batch-provider-workbench/xdg-data/godot/app_userdata/Cyber Sand Reference Sandbox/batch-lab-traffic/3cd5a2b83bcb6fa2127c22a45adbde51.jsonl",
+      "bytes": 2825,
+      "sha256": "4275ed8d1b733838a6bd6aa670786de92fae891b680470f425dbf9d1fbce3619",
+      "crc": 2766565099
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/userdata/batch-provider-workbench/xdg-data/godot/app_userdata/Cyber Sand Reference Sandbox/batch-lab-traffic/86c423c4104cc04dd7944ddfa079df4b.jsonl",
+      "bytes": 544515,
+      "sha256": "b03805fbe5e06297db265d6564c67fd692fb070b8c0baab6b93ae817325ebf67",
+      "crc": 3586436811
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/userdata/batch-provider-workbench/xdg-data/godot/app_userdata/Cyber Sand Reference Sandbox/batch-lab-traffic/936558ff18a17485628377982b7443a6.jsonl",
+      "bytes": 8488,
+      "sha256": "70618e435300f0504042f191087d8d33ea4721da0f9c440edddaf38477f5f1c6",
+      "crc": 4141199001
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/userdata/batch-provider-workbench/xdg-data/godot/app_userdata/Cyber Sand Reference Sandbox/batch-lab-traffic/a382e87f305de0d805241210694d1b40.jsonl",
+      "bytes": 4944,
+      "sha256": "46811277ef5f780ea9102f1ae35da3c4a8ef93ef74a0a96c91d3762b464b1572",
+      "crc": 3589217123
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/userdata/batch-provider-workbench/xdg-data/godot/app_userdata/Cyber Sand Reference Sandbox/batch-lab-traffic/c60d9086bab8518f8b8444b9d7a264ca.jsonl",
+      "bytes": 5277,
+      "sha256": "ea0c7c89cc39e945112f39a16611c2457aae4968c2ced0a38d7cb5c3e730049c",
+      "crc": 943923577
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/userdata/batch-provider-workbench/xdg-data/godot/app_userdata/Cyber Sand Reference Sandbox/batch-lab-traffic/d4e99a639f3ef1f7e0d158166ba4d772.jsonl",
+      "bytes": 2828,
+      "sha256": "aaac5cb2b663b3e0a7c0cdaf21acf4ca2e04aa52667be554c8e84301eb391e47",
+      "crc": 502354861
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/userdata/batch-provider-workbench/xdg-data/godot/app_userdata/Cyber Sand Reference Sandbox/batch-lab-traffic/e4c3829c33591a57e6d12215b57b25aa.jsonl",
+      "bytes": 3876,
+      "sha256": "739821cffdcc1f3a9b9359d0c19066b3bdaccb51206e5d7661a44584879e2b37",
+      "crc": 1387126508
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/userdata/batch-provider-workbench/xdg-data/godot/app_userdata/Cyber Sand Reference Sandbox/batch-lab-traffic/f0c8d989b0026b9f4e887c56e1990bb3.jsonl",
+      "bytes": 2780,
+      "sha256": "fe4626b6cf5b06713f0b04fe7880676029108c6360322add80fa220488f828d9",
+      "crc": 2303394525
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/userdata/batch-provider-workbench/xdg-data/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log",
+      "bytes": 317,
+      "sha256": "65141e6febbe078c268a93e3969c4b7f600e3691149fc6ab97c6f6b87797697a",
+      "crc": 620409144
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/userdata/batch-provider-workbench/xdg-data/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot2026-12-09T01.12.34.log",
+      "bytes": 8024,
+      "sha256": "ab51a26f628fb3a94ef226cc87ae25a061b6f899cae5527cdb55927210f70a0a",
+      "crc": 3772551998
+    },
+    {
+      "path": "godot-regressions/shard-37/architecture-context/userdata/composition-comparison/xdg-data/godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log",
+      "bytes": 39785,
+      "sha256": "3a2a38137907fce12af49ae68a5f76cc3015ddbce3a99e711ebda06a8555aa66",
+      "crc": 4168613826
+    },
+    {
+      "path": "godot-regressions/shard-37/identity.json",
+      "bytes": 13926,
+      "sha256": "b812ad5d47cf2ba7ad0c893c7a99b003300cf2bbb07e3bf60ac6cdaee625a619",
+      "crc": 4060357245
+    },
+    {
+      "path": "godot-regressions/shard-37/identity.txt",
+      "bytes": 355,
+      "sha256": "6c6b7f45f403b7a7a0981d21fdcfdc72e2bf1794319bd94537b1abd01159ba4d",
+      "crc": 2993242649
+    },
+    {
+      "path": "godot-regressions/shard-37/import.log",
+      "bytes": 85433,
+      "sha256": "9810cba2bfb922adf5a2744759e954ee4416785fe57fd0578fbd1220c6839596",
+      "crc": 515192135
+    },
+    {
+      "path": "godot-regressions/shard-37/performance.jsonl",
+      "bytes": 63068,
+      "sha256": "daa4b4f40f2f86c0e375f1eb291e3f74f949c62c32dda7a3010f4a3548281390",
+      "crc": 4211642702
+    },
+    {
+      "path": "godot-regressions/shard-37/shard-plan.json",
+      "bytes": 216871,
+      "sha256": "82ed8ccbaeb2a48f3e10778de1666a685ce7f303fa535f36fa95d1e8c2c435a1",
+      "crc": 1234973374
+    },
+    {
+      "path": "godot-regressions/shard-37/test_actor_rig_session.log",
+      "bytes": 575,
+      "sha256": "3e246dd67b1a9a5e32e8fa2c57cbf83dffc9f7d98618b87525eae2e06b0a6d46",
+      "crc": 1726190639
+    },
+    {
+      "path": "godot-regressions/shard-37/test_ambient_living_editor.log",
+      "bytes": 2756,
+      "sha256": "97e37af03ddcca8514300e1551d0ff81e7ecfc364c0dccbfc8248733767d3fdb",
+      "crc": 1770052719
+    },
+    {
+      "path": "godot-regressions/shard-37/test_architecture_composition_comparison.log",
+      "bytes": 39899,
+      "sha256": "43bb988d99817e2c768b1b8ac197808519ad744cf252c62795b6cc3ee3d9abf3",
+      "crc": 2299036118
+    },
+    {
+      "path": "godot-regressions/shard-37/test_art_conversation_apply_preparation.log",
+      "bytes": 15081,
+      "sha256": "339b3fdf1a1f8d8e7afec2a365b7695cb7eed376dc9101aea0197eae97fbd95a",
+      "crc": 862084543
+    },
+    {
+      "path": "godot-regressions/shard-37/test_batch_lab_provider.log",
+      "bytes": 8138,
+      "sha256": "3e47e2ed974b980717d2e5764875e8729b20d67f0b2b2fb38a7f56994e4d9915",
+      "crc": 2014092923
+    },
+    {
+      "path": "godot-regressions/shard-37/test_art_workflow_recovery.log",
+      "bytes": 8645,
+      "sha256": "70ec918eaa297eb42624bb3d230c825239d2eed9dee4dfee16dd02c3915ef1ba",
+      "crc": 4266442365
+    },
+    {
+      "path": "godot-regressions/shard-37/test_batch_lab_workbench.log",
+      "bytes": 431,
+      "sha256": "059ab3b21716fba0f0993152f1e1047111e05ad1e2c6a5930cdeb1dd0b4ecb4a",
+      "crc": 2936645105
+    },
+    {
+      "path": "godot-regressions/shard-37/test_deepworks.log",
+      "bytes": 921,
+      "sha256": "831ae0cd26a6d537c0ba6c997e4575e24da9a78746f1a6922c573dc7be142d2e",
+      "crc": 1860334283
+    },
+    {
+      "path": "godot-regressions/shard-37/test_lcb_fixture_manifests.log",
+      "bytes": 270,
+      "sha256": "d9d12625aab0fd9b8ae7a42b2c6bfb7bcf0e89965eb60030829544520d5f1031",
+      "crc": 710531627
+    },
+    {
+      "path": "godot-regressions/shard-37/test_material_convergence_legacy_app-artifacts/megaflora-app-readback.json",
+      "bytes": 49088,
+      "sha256": "9c2fbf76158843ae6d4c4fda40bcd8b17aee0ec23c7f64723531d19768a7f7bb",
+      "crc": 1600032701
+    },
+    {
+      "path": "godot-regressions/shard-37/test_material_convergence_legacy_app.log",
+      "bytes": 82476,
+      "sha256": "9a3053ca5cfc2df1c796e69abcb514156a2b22f63e0b3d9454ea5d348ce95aac",
+      "crc": 1570044603
+    },
+    {
+      "path": "godot-regressions/shard-37/test_megaflora002_app-artifacts/megaflora-app-readback.json",
+      "bytes": 63220,
+      "sha256": "cef1966ee9b74ceb469452e0901cc8cd165792b732b0acd4ed60263a3f7ce212",
+      "crc": 1438405416
+    },
+    {
+      "path": "godot-regressions/shard-37/test_megaflora002_app.log",
+      "bytes": 142700,
+      "sha256": "002c3c2fb71c1f8de2a5b44214053977f84132383d0ff5e1a1039b9001ccc994",
+      "crc": 2394975508
+    },
+    {
+      "path": "godot-regressions/shard-37/test_object_shard_owned_session.log",
+      "bytes": 17595,
+      "sha256": "eb041570e646d6f696b234dea44852545a32a85550cf458dae1af86179724ad5",
+      "crc": 3870871647
+    },
+    {
+      "path": "godot-regressions/shard-37/test_persistent_area_ramcache-artifacts/expected-reopen.json",
+      "bytes": 1641,
+      "sha256": "ed0b707bfef6541c4c2e0b69005684ce12ce598931bfa086fcb985d603eaa07c",
+      "crc": 480018466
+    },
+    {
+      "path": "godot-regressions/shard-37/test_persistent_area_ramcache-artifacts/profile-hqaipa6r/area-a-586b1af64f602063221aae62392909f5.cypa",
+      "bytes": 4899210,
+      "sha256": "91165cc7407d4a2c0051784ff0c61ac89d1f5604833fe10024fdaf9a27cf5401",
+      "crc": 2279435604
+    },
+    {
+      "path": "godot-regressions/shard-37/test_persistent_area_ramcache-artifacts/profile-hqaipa6r/area-a-902b18acc771efd3b6f0eb61fe074463.cypa",
+      "bytes": 4899210,
+      "sha256": "02b5b4c0b73cfc55808a5518544985d13f5c1855a0eb8a6f68c9f8727b060d96",
+      "crc": 2135713383
+    },
+    {
+      "path": "godot-regressions/shard-37/test_persistent_area_ramcache-artifacts/profile-hqaipa6r/area-b-55faa1899e09592b30fa4a75de59a7af.cypa",
+      "bytes": 4899218,
+      "sha256": "15778b3b65ae82a591b87baa93de7c4e1d779af66faf6d7e117a3a931214daf5",
+      "crc": 3881006169
+    },
+    {
+      "path": "godot-regressions/shard-37/test_persistent_area_ramcache-artifacts/profile-hqaipa6r/area-b-cab3b5b847c83df67618cb072a1fb7ce.cypa",
+      "bytes": 4899218,
+      "sha256": "03d95f3403b2b6987bc58ba2dc1644e6d33e24ed1e40ceae6ac11a1c79146400",
+      "crc": 727152742
+    },
+    {
+      "path": "godot-regressions/shard-37/test_persistent_area_ramcache-artifacts/profile-hqaipa6r/area-c-4b4d27c64b82bc6f9622937c483fd9c3.cypa",
+      "bytes": 5422670,
+      "sha256": "d3835a420c97c13b4d2c254c163a4d8fb53593d869cf2e31aee10dcd8b47ef00",
+      "crc": 3891351637
+    },
+    {
+      "path": "godot-regressions/shard-37/test_persistent_area_ramcache-artifacts/profile-hqaipa6r/area-c-d03b2b92fadc695d075aba9e9a006841.cypa",
+      "bytes": 5422670,
+      "sha256": "fabceee2b2ce6a10bacc20f54e561f43a6c8e4f98383ce3a96ef78920737bca6",
+      "crc": 1887146586
+    },
+    {
+      "path": "godot-regressions/shard-37/test_persistent_area_ramcache-artifacts/profile-hqaipa6r/current.cypm",
+      "bytes": 3029,
+      "sha256": "f12737c8e951553aaf50004af65e3cb6d3538e18fd76021435c20e19d308b55d",
+      "crc": 2733095883
+    },
+    {
+      "path": "godot-regressions/shard-37/test_persistent_area_ramcache-artifacts/profile-hqaipa6r/previous.cypm",
+      "bytes": 3029,
+      "sha256": "18191aba328fd3f6dd4fbb24e1655f26bd890e11a253ae1e807f803fe7f2437d",
+      "crc": 3565359329
+    },
+    {
+      "path": "godot-regressions/shard-37/test_persistent_area_ramcache-artifacts/profile-hqaipa6r/profile.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc": 0
+    },
+    {
+      "path": "godot-regressions/shard-37/test_persistent_area_ramcache-artifacts/ramcache-write.json",
+      "bytes": 233833,
+      "sha256": "3e7478263d1003603064969c0b60c4d2691599f9b7f6a6f3ae2b74e544ec6c58",
+      "crc": 4280030156
+    },
+    {
+      "path": "godot-regressions/shard-37/test_persistent_area_ramcache-artifacts/workbench-write.json",
+      "bytes": 210466,
+      "sha256": "2bad7fef0ac15c3c716cdb1a1130f086a6cdb132245ab95fecd4af0e64b8cf0d",
+      "crc": 3436668163
+    },
+    {
+      "path": "godot-regressions/shard-37/test_persistent_area_ramcache.log",
+      "bytes": 7755,
+      "sha256": "8a37af1d099f7ff5ce851302b6e5f31b48c0268f8efa89c6a93385e911f20664",
+      "crc": 4222001281
+    },
+    {
+      "path": "godot-regressions/shard-37/test_physical_usables_admission.log",
+      "bytes": 278,
+      "sha256": "c3000dcf134a28cb1bf39eeae39b7bfd8ec4b3b75d7debffca9236f7ec22ef7c",
+      "crc": 2775831271
+    },
+    {
+      "path": "godot-regressions/shard-37/test_play_life007_failed_session_restart.log",
+      "bytes": 2690,
+      "sha256": "d1037d13ee0f30597b6a73ea75446829df44197f15bcb64b5481ac4c47fd4361",
+      "crc": 2775993977
+    },
+    {
+      "path": "godot-regressions/shard-37/test_play_wait001_stuntbuggy.log",
+      "bytes": 8938,
+      "sha256": "33962c33c609a262fe8ada4da3ea8a6929fc37e3e678610eef7356acf16999ea",
+      "crc": 1089009974
+    },
+    {
+      "path": "godot-regressions/shard-37/timings.json",
+      "bytes": 58263,
+      "sha256": "faa5cd18b96ae17ff9378db262ec7a858279bef067272201712c62cdac293fc5",
+      "crc": 3980196614
+    },
+    {
+      "path": "linux-runtime/source-sha.txt",
+      "bytes": 41,
+      "sha256": "6bec35ff9d3f0e34ce5191b47fdf0579d1859c1662c33b552778a6b5203455cb",
+      "crc": 322619938
+    },
+    {
+      "path": "linux-runtime/runtime.sha256",
+      "bytes": 218,
+      "sha256": "b91972ea57e2756ccfef1de7900f39031409bffaece061415f76fd35f7bd395d",
+      "crc": 2297096852
+    },
+    {
+      "path": "linux-runtime-downloads.json",
+      "bytes": 638,
+      "sha256": "a244b7f51cd353b8ddb3bedf120766001be9c8d6c09cc318eaba6273eac3efd6",
+      "crc": 4292736227
+    }
+  ],
+  "parent_actual_download": true,
+  "all_members_crc_and_sha256": true,
+  "physical_acceptance": false,
+  "original_reader_replay_performed_here": false
+}

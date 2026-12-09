@@ -1,0 +1,25 @@
+{
+  "source_application": "fdeaa353aa019c051f385111dea1f028a7e89961",
+  "returncode": 0,
+  "wall_seconds": 0.3499469140006113,
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/admission_003/completion_003/performance",
+    "-p",
+    "test_emission_mature_comparison.py",
+    "-v"
+  ],
+  "files": {
+    "tools/admission_003/completion_003/performance/emission_mature_comparison.py": "973a5c1b17712040def635234b516ff6ac6127b948bce8e6c1df44ecf310888b",
+    "tools/admission_003/completion_003/performance/test_emission_mature_comparison.py": "594a0254327b2bacdf8a7027d819462a7bb98eca2d9d0fe6b3cbdcab512a7bb7",
+    ".github/workflows/admission-003-emission-mature-comparison.yml": "e40d20f9ef14b36025696e1ba96db0435214f286df954e06ef0f959498764bd1",
+    "tools/admission_003/completion_003/performance/emission_mature_intent.json": "55a56e108fb1f8f649dd3224b0297462e18a0ebe008710ac856a3b281128b505"
+  },
+  "raw_bytes": 7904,
+  "raw_sha256": "0efcc7ca6d9efcbcbf0e45fe3c02f841ba50d8846d7502ddc82bbb630012b4fc",
+  "scope": "source-bound observer adversaries only; no application execution"
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "cybersand.emission-original-mature-unarmed-hosted-readback.v1",
+  "observer_source": "e58d4b89dff20283e926d8137ef6909de44fc890",
+  "observer_tree": "60f23cc9980852c3a6a4615c984882b831ffdadd",
+  "application_source": "8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3",
+  "application_tree": "3be25c48774a630eaf2d1db238888ec9dad8639d",
+  "run": {
+    "id": 48204375483,
+    "attempt": 1,
+    "path": ".github/workflows/admission-003-emission-mature-comparison.yml",
+    "event": "push",
+    "head_branch": "codex/admission-003-completion-003-emission-mature",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/techrote/cybersand/actions/runs/48204375483"
+  },
+  "jobs": [
+    {
+      "id": 147964422086,
+      "name": "Exact unarmed intent and original boundary adversaries",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-09T01:23:11Z",
+      "completed_at": "2026-12-09T01:24:05Z"
+    },
+    {
+      "id": 147964872462,
+      "name": "Exact requested comparison state without admission",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-09T01:24:08Z",
+      "completed_at": "2026-12-09T01:24:14Z"
+    },
+    {
+      "id": 147964874180,
+      "name": "Original Windows Mature ON OFF OFF ON",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-09T01:24:05Z",
+      "completed_at": "2026-12-09T01:24:05Z"
+    },
+    {
+      "id": 147964875718,
+      "name": "Original Linux Mature default and explicit conservative fallback",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-09T01:24:05Z",
+      "completed_at": "2026-12-09T01:24:05Z"
+    }
+  ],
+  "actual_tests": {
+    "count": 48,
+    "passed": true,
+    "raw_summary": [
+      "2026-12-09T01:23:57.2720368Z Ran 48 tests in 0.126s",
+      "2026-12-09T01:23:57.2720570Z OK"
+    ]
+  },
+  "decoded_provider_log": {
+    "blob_sha": "c14403a16833c29f00543e35de4c209c8f21bf05",
+    "bytes": 1404010,
+    "sha256": "32523a305486ab1ed4342800d34584be2b523dc7b5226fbf659d51828b573dd1"
+  },
+  "independent_custody_review": {
+    "blob_sha": "659e34563841d94cee7390041752732eecba15b1",
+    "bytes": 3127,
+    "sha256": "34c4d5b4c7707db8a5f9ce8fc967712a4c62c88ce1c24e1c729b6c581cec1fe4"
+  },
+  "armed": false,
+  "actual_application_execution": false,
+  "performance_claim": false,
+  "admission": false,
+  "limits": [
+    "Whole unarmed observer succeeded; both application jobs were genuinely skipped.",
+    "This is source/audit validation only; actual combined six-job correctness is a separate running prerequisite."
+  ]
+}

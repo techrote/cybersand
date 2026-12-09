@@ -1,0 +1,94 @@
+{
+  "schema": "cybersand.completion003.landscape-append8-inventory.v1",
+  "observed_utc": "2026-12-09 02:06:39 UTC",
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-full-mega-linux/decoded-job.log",
+      "blob_sha": "ac9fd50e7fb495398c638db0193a16c4c219fcd3",
+      "bytes": 814189,
+      "sha256": "4c39c2336f30ebac89b271c467188d6a0f4a2eb506d52c142a04bbc12679d729"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-full-mega-linux/original1871-terminal.json",
+      "blob_sha": "1399af131d2ff49e7eae5c79f3f09bf93e49ecf8",
+      "bytes": 26930,
+      "sha256": "5e35902ff396f448a3d8d4e268857aea42bb6905d0bd8d728af80ac7b1341d6c"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-full-mega-linux/original-case-readback.json",
+      "blob_sha": "ddf94eb39a53facbc98819844a69fe6115f51644",
+      "bytes": 19680,
+      "sha256": "4fbff3cb6475dba85cbdad4caf5407081e606ce4b36e7e15c62907b37747443c"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-main-off-compiler-review/original.zip",
+      "blob_sha": "056c0e63af896fb83b49a1f0f288e163b0bb5257",
+      "bytes": 649076,
+      "sha256": "4d93906cbcf565ce0f90ca77596404fa8f545ef60f50bf637bd68768960cf153"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-main-off-compiler-review/bounded-source-and-phase-review.json",
+      "blob_sha": "3f3b7eb2b57cd37e4329b237f900d8a86dd5b2f9",
+      "bytes": 21380,
+      "sha256": "57a914917ace9af744425f48d16627e7edb2bfd731935c668f58a57495f9f45b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-full-mature-windows/original.zip",
+      "blob_sha": "866fd5b7c7f90731d98716d7f97e1e386b71f8a1",
+      "bytes": 1668440,
+      "sha256": "d66088a6827d96b45109a00693906bdda98f216eac0738fde18ff2b226de1e2d"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/final-recovery317-preparation.json",
+      "blob_sha": "9c55f506084b9a41be76844715f5574d5e91d4f1",
+      "bytes": 6131,
+      "sha256": "5c6644cfb6e2db86f6c2756b32eb076dd7d8e6543806172bc6d4c4e8239b5b36"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/final-recovery317-proposed-pins.json",
+      "blob_sha": "d7bcbacdb145a8ef6b7e90a8a04ee17d2917a45f",
+      "bytes": 8205,
+      "sha256": "4a4486eebf54690e903e7479f602e73ef35ef87cdbad4a3e7b41f652d482d2ed"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/emission-camera-reader-correction-review.json",
+      "blob_sha": "ef471ffe513482d967d60d54c63c301749a7c51a",
+      "bytes": 6418,
+      "sha256": "f82b23bedf871a0439affc4278e704905a9aa3e06269186ba19e749546874b58"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/emission-camera-reader-correction62.log",
+      "blob_sha": "1120e6c3cbdc24e5173655ee4369d9971431f631",
+      "bytes": 9121,
+      "sha256": "c92081b72ede7a1e565e195e3a080a5a33a73160ef7e64e04a7b14d855f923ef"
+    }
+  ],
+  "current_application": {
+    "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "tree": "f22108570a1da921814793ddae503590a213b89d",
+    "owner_kit_unchanged": true,
+    "physical_acceptance": false
+  },
+  "scope_notes": [
+    "P Linux full original Megaflora naturally passed911.373s/1200,1871checks0fail/all13, headless. Its provider log/terminal and transcript-retained case projection are durable here; actual originalZIP1260602B/db0ccc… remains provider-recoverable but had not been uploaded to Git before interruption.",
+    "P OFF existing original archive and separate post-cold compiler probe are preserved. The original Main60 failure remains; no application, compiler trial or production edit was repeated.",
+    "Windows full Mature ZIP866fd5 was independently reassembled/hashed from actual restored original bytes before Git binary upload; parent independently acquired/all51members verified.",
+    "317 preparation/pins are a deliberately historical UNARMED proposal, not current final pins. Latest emission source isfdeaa353aa019c051f385111dea1f028a7e89961/tree2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5; observer rebind/final evidence remain pending.",
+    "Exact corrected62 adverse controls actually passed locally; the prior8f50 workflow remains failed. Parent separately observed new fdeaa48207194891 six successful jobs; this inventory does not manufacture their raw readback."
+  ],
+  "pending_original_binary": {
+    "artifact_id": 16238625602,
+    "run_id": 48188490691,
+    "run_attempt": 1,
+    "job_id": 147913076425,
+    "name": "linux-godot-shard-37-48188490691-1",
+    "bytes": 1260602,
+    "sha256": "db0ccc1b90e2dd87e666fa5406a2682637480c379494e70ec043011912971586",
+    "git_blob": null
+  },
+  "claims": {
+    "admission": false,
+    "physical_acceptance": false,
+    "final_package": false
+  }
+}

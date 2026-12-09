@@ -1,0 +1,25 @@
+{
+  "base_source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "base_tree": "f22108570a1da921814793ddae503590a213b89d",
+  "files": [
+    {
+      "path": "tools/ci/download_timing_artifacts.py",
+      "bytes": 7864,
+      "sha256": "97c25a38a849756c8c1aa00210347e5e64f00c909affcc50aadd0b87802b29d0",
+      "blob_sha": "40b65168a9f20fddef9d7f305cceeb080abc4c10"
+    },
+    {
+      "path": "tools/ci/test_download_timing_artifacts.py",
+      "bytes": 11360,
+      "sha256": "41713f3a25c2ba4ce7ea252b83db68ebfc8e33bcd64570b9fb59f9e70c0de435",
+      "blob_sha": "a9d1478f4b67322c24c230f91ce89ccf150b1f0e"
+    },
+    {
+      "path": ".github/workflows/gdextension.yml",
+      "bytes": 50049,
+      "sha256": "9773e9fa67566f2184c0802c3535621614fa6a9c5361283851eb37384968a780",
+      "blob_sha": "27cd68bc793478d4f93c65f868d01e79f1fe73cd"
+    }
+  ],
+  "scope": "Replace only two first-page timing-download steps; register28 controls; no application/science/aggregate predicate changes."
+}

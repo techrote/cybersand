@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/tmp/cybersand-completion003-mature/reader-correction/tools/admission_003/completion_003/presentation",
+    "-p",
+    "test_emission_target_controls.py",
+    "-v"
+  ],
+  "pythonpath": "/tmp/cybersand-completion003-mature/readback-source/tools/admission_003/completion_002/qualification:/tmp/cybersand-completion003-mature/readback-source/tools/ci:/tmp/cybersand-completion003-mature/readback-source",
+  "returncode": 0,
+  "seconds": 1.4309360519982874,
+  "log_bytes": 9121,
+  "log_sha256": "ecc01269494a7069d20d70b50b6c534e61ce343268c4b7308aab51d4db3c5163",
+  "files": {
+    "test_emission_target_controls.py": "fb3552039feb640e7a6e0b3466c6a8691663f7e691afe87e61874b744154a71b",
+    "run_emission_target_controls.py": "197c930789a2b3cb40e0cfffa6bd9f8bee02ff4ca2a05ae0e573cbd0f7f73355"
+  },
+  "scope": "reader-only synthetic adversaries, no application execution"
+}

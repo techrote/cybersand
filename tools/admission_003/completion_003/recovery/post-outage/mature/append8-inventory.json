@@ -1,0 +1,173 @@
+{
+  "schema": "cybersand.completion003.mature-append8-inventory.v1",
+  "entries": [
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/8f50-failed-correctness-original-16236839554.zip",
+      "blob_sha": "f7911c839189cb422c5171c56679c8d943820dac",
+      "bytes": 470373,
+      "sha256": "61fb58533e9596ea3521d8e8d074543daa7c254c0dfb2fa2dcdebed2c004b69c",
+      "kind": "binary"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/8f50-failed-correctness-provider.log",
+      "blob_sha": "99305eed1b77a81447863b4f3e481cbe39bc609c",
+      "bytes": 775253,
+      "sha256": "20820fa424ca10203789eaed4bca43446a3e1c109c1038c3358679d55c4a4aeb",
+      "kind": "text"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-camera-reader-correction-inventory.json",
+      "blob_sha": "de649157dbb913eace402b959786332ccd73803a",
+      "bytes": 4482,
+      "sha256": "de895203c1118bf7f3a1e2cfc7427cfa1c717477300fb0847188abcc4166bbe6",
+      "kind": "text"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/source-exports/camera-reader-correction.py.txt",
+      "blob_sha": "b3a31c30f95df5aa20f8c366dfc98643107d851a",
+      "bytes": 43738,
+      "sha256": "197c930789a2b3cb40e0cfffa6bd9f8bee02ff4ca2a05ae0e573cbd0f7f73355",
+      "kind": "text"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/source-exports/camera-reader-correction-tests.py.txt",
+      "blob_sha": "79b736b4ba249ccf79bc4e31f77c79b9c8f17da6",
+      "bytes": 34573,
+      "sha256": "fb3552039feb640e7a6e0b3466c6a8691663f7e691afe87e61874b744154a71b",
+      "kind": "text"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/camera-reader-correction.patch",
+      "blob_sha": "7db1779fb805bd5b4c7db7fa7264a3bca5ee2fb5",
+      "bytes": 3114,
+      "sha256": "8f5e3a4dbe6c353da5b695c6cd44e111cff9050c1f0e93d73a6fa4dd933fc399",
+      "kind": "text"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/camera-reader-correction-62.json",
+      "blob_sha": "532a59688aa055950236b1f86b1bc92a338e3815",
+      "bytes": 954,
+      "sha256": "7584a6087d83f6b2452f207030abcc765b73328eec52d3567b8becd77006e789",
+      "kind": "text"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/camera-reader-correction-62.log",
+      "blob_sha": "e653548ab544dae3037c6377a5be9b501c6c7fe2",
+      "bytes": 9121,
+      "sha256": "ecc01269494a7069d20d70b50b6c534e61ce343268c4b7308aab51d4db3c5163",
+      "kind": "text"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/camera-reader-correction-actual-replay.json",
+      "blob_sha": "d613bd4df123c874b8fdcb4beea091aae1a26ba7",
+      "bytes": 2013,
+      "sha256": "14d468a20833943aef85139c9226f4e3c05d5c9bfd53b47a4725801ae4ed7ad8",
+      "kind": "text"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/p-full-linux-original-mature-readback.json",
+      "blob_sha": "585be9f19293a3bd6ca8417de211fc17b082ca18",
+      "bytes": 14665,
+      "sha256": "27c59869ca9c581fc51503c2c0945d7829d0ce72f9f39d5a4176fd13596600c1",
+      "kind": "text"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/p-full-linux-original-mature-and-acrobat-16238001319.zip",
+      "blob_sha": "9c2f7dc217311dfdbaf3f8837f261925ba6a3b68",
+      "bytes": 1662928,
+      "sha256": "c30e027f6f39781db4204a9809466820d16842769fc53fe380ddf752355ce0d1",
+      "kind": "binary"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-original-mature-unarmed-publication.json",
+      "blob_sha": "e40148e04ca439e03950bbe1b0d9810f16e89d48",
+      "bytes": 3895,
+      "sha256": "6c6ba7bd9fae61b3333ef52f8b0936d5f60a9202858259866317958383a2e347",
+      "kind": "text"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-original-mature-unarmed-hosted-readback.json",
+      "blob_sha": "96e085478f0db4a6e409390145ccf9717c16f029",
+      "bytes": 2671,
+      "sha256": "8ea6dd54a7ef20511d3052d05824258f3c77c7be4783d277dd26eb316f1afa89",
+      "kind": "text"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-original-mature-unarmed-hosted-audit.log",
+      "blob_sha": "c14403a16833c29f00543e35de4c209c8f21bf05",
+      "bytes": 1404010,
+      "sha256": "32523a305486ab1ed4342800d34584be2b523dc7b5226fbf659d51828b573dd1",
+      "kind": "text"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/source-exports/fde-performance-helper.py.txt",
+      "blob_sha": "12f2b2f543807cc0734c8a02a334b805964bdb72",
+      "bytes": 57895,
+      "sha256": "973a5c1b17712040def635234b516ff6ac6127b948bce8e6c1df44ecf310888b",
+      "kind": "text"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/source-exports/fde-performance-windows-intent.json",
+      "blob_sha": "d5b1b5639476fb70026b237dd44cf3a5ee41cac5",
+      "bytes": 1132,
+      "sha256": "55a56e108fb1f8f649dd3224b0297462e18a0ebe008710ac856a3b281128b505",
+      "kind": "text"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/fdeaa-correctness-provider.log",
+      "blob_sha": "e12e0bea75af513c8fd773b28c6e5f769aa13d5b",
+      "bytes": 799003,
+      "sha256": "70f39fc725aba2d0685e64c60b777f0b068a8c5d57714d15c5210f915a4ce91b",
+      "kind": "text"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/fdeaa-native-producer.log",
+      "blob_sha": "4c502ea49e246db024855a421f6cfadd39147169",
+      "bytes": 141174,
+      "sha256": "15fce06870d2a3ba38400d7be59137c4fda36d01ceea097d12022c9619c73f2d",
+      "kind": "text"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/fde-performance48.json",
+      "blob_sha": "7c7ab0f023b48df4a537301321633b633a152952",
+      "bytes": 1128,
+      "sha256": "467ac3d750620dc406895b3ac93e52e1fdf83ba13f3edb524631cf99de8e6116",
+      "kind": "text"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/fde-performance48.log",
+      "blob_sha": "d823a18ba82be59ed3e3d7248f44a952cef4155d",
+      "bytes": 7904,
+      "sha256": "0efcc7ca6d9efcbcbf0e45fe3c02f841ba50d8846d7502ddc82bbb630012b4fc",
+      "kind": "text"
+    },
+    {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/mature/emission-windows-original-mature-armed-publication.json",
+      "blob_sha": "9790d75ff2e0d3052af8edaae159b3dbda820e45",
+      "bytes": 5909,
+      "sha256": "4bdf7b39ab4bf853a5bc4b338945d0c37a2689726439f62c684f459d96dc8aca",
+      "kind": "text"
+    }
+  ],
+  "entry_count": 21,
+  "total_bytes": 5445935,
+  "distinct_sources": {
+    "principal": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "failed_correctness": "8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3",
+    "corrected_application": "fdeaa353aa019c051f385111dea1f028a7e89961",
+    "preserved_unarmed_observer": "e58d4b89dff20283e926d8137ef6909de44fc890",
+    "armed_windows_observer": "dabb036364f1e9fd6d7a79b58a585acac304a2a8"
+  },
+  "external_review_refs": {
+    "reader_correction": "ef471ffe513482d967d60d54c63c301749a7c51a",
+    "reader_correction_raw62": "1120e6c3cbdc24e5173655ee4369d9971431f631",
+    "windows_arming_custody": "7976b34a34a2a7ff53a990fecccbb986346e8d16"
+  },
+  "limits": [
+    "The old8f50 whole workflow remains FAILED; its observed successful subsets and corrected-reader replay cannot supply a new-source pass.",
+    "The corrected fdeaa actual six-job run48207194891 succeeded including original125; parent independently acquires its original650826-byte ZIP16239622684 for separate binary retention.",
+    "Windows original four-arm run48210500648/job147985610711 began its execution step02:10:47UTC after source audit/acquisition/raw replay. No arm result or gain was observed at this inventory.",
+    "Linux comparison remains unarmed; P Linux705.169s is a distinct original default-source success.",
+    "No principal/default/admission promotion is implied."
+  ]
+}

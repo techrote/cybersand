@@ -1,0 +1,2992 @@
+{
+  "actual_acquisition": [
+    {
+      "artifact": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16230419812/zip",
+        "created_at": "2026-12-09T00:06:21Z",
+        "digest": "sha256:a9a4e27de7a167ee5836d29836cd68a34950d7cae39e093fc0edd6cb6c740dbb",
+        "expired": false,
+        "expires_at": "2027-01-08T00:06:20Z",
+        "id": 16230419812,
+        "name": "windows-godot-headless-2-48188490691-1",
+        "node_id": "MDg6QXJ0aWZhY3QxNjIzMDQxOTgxMg==",
+        "size_in_bytes": 1078241,
+        "updated_at": "2026-12-09T00:06:21Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16230419812",
+        "workflow_run": {
+          "head_branch": "integration/cumulative-foundation-performance-closure-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+          "id": 48188490691,
+          "repository_id": 1350077435
+        }
+      },
+      "crc_and_member_sha256_verified": true,
+      "downloaded": true,
+      "job": {
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147912255674",
+        "completed_at": "2026-12-09T00:06:24Z",
+        "conclusion": "success",
+        "created_at": "2026-12-08T23:42:13Z",
+        "head_branch": "integration/cumulative-foundation-performance-closure-002",
+        "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48188490691/job/147912255674",
+        "id": 147912255674,
+        "labels": [
+          "windows-2022"
+        ],
+        "name": "full-godot / windows regression shard 2",
+        "node_id": "CR_kwDOUHiL-88AAAAicEHoug",
+        "run_attempt": 1,
+        "run_id": 48188490691,
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48188490691",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000204543,
+        "runner_name": "GitHub Actions 1000204543",
+        "started_at": "2026-12-08T23:43:56Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-08T23:43:58Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-08T23:43:57Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:44:00Z",
+            "conclusion": "success",
+            "name": "Download official Windows Godot archive",
+            "number": 2,
+            "started_at": "2026-12-08T23:43:58Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:44:52Z",
+            "conclusion": "success",
+            "name": "Check out exact tested source",
+            "number": 3,
+            "started_at": "2026-12-08T23:44:00Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:44:52Z",
+            "conclusion": "success",
+            "name": "Select Python 3.12",
+            "number": 4,
+            "started_at": "2026-12-08T23:44:52Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:44:55Z",
+            "conclusion": "success",
+            "name": "Download exact Windows Rapier producer payload",
+            "number": 5,
+            "started_at": "2026-12-08T23:44:52Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:44:56Z",
+            "conclusion": "success",
+            "name": "Verify committed Windows Rapier bytes and producer custody",
+            "number": 6,
+            "started_at": "2026-12-08T23:44:55Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:44:57Z",
+            "conclusion": "success",
+            "name": "Download same-run source-built Windows candidate",
+            "number": 7,
+            "started_at": "2026-12-08T23:44:56Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:44:57Z",
+            "conclusion": "success",
+            "name": "Verify and install candidate without changing retained provenance",
+            "number": 8,
+            "started_at": "2026-12-08T23:44:57Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:44:57Z",
+            "conclusion": "skipped",
+            "name": "Validate Windows execution harness",
+            "number": 9,
+            "started_at": "2026-12-08T23:44:57Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:06:20Z",
+            "conclusion": "success",
+            "name": "Verify retained runtime and execute every applicable Windows case",
+            "number": 10,
+            "started_at": "2026-12-08T23:44:57Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:06:20Z",
+            "conclusion": "skipped",
+            "name": "Prove internal watchdog observes a synchronously blocked Windows main thread",
+            "number": 11,
+            "started_at": "2026-12-09T00:06:20Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:06:21Z",
+            "conclusion": "success",
+            "name": "Retain actual Windows execution evidence",
+            "number": 12,
+            "started_at": "2026-12-09T00:06:20Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:06:21Z",
+            "conclusion": "success",
+            "name": "Post Select Python 3.12",
+            "number": 23,
+            "started_at": "2026-12-09T00:06:21Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:06:23Z",
+            "conclusion": "success",
+            "name": "Post Check out exact tested source",
+            "number": 24,
+            "started_at": "2026-12-09T00:06:21Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:06:23Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 25,
+            "started_at": "2026-12-09T00:06:23Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147912255674",
+        "workflow_name": "Cumulative foundation original complete population"
+      },
+      "log": {
+        "bytes": 398445,
+        "sha256": "7d651b33e10a3c14fc3ba72942a4aeab711d42dc61f4b3b647faeb5edc55169d",
+        "upload_lines": [
+          "2026-12-09T00:06:20.5389990Z   name: windows-godot-headless-2-48188490691-1",
+          "2026-12-09T00:06:21.2862304Z SHA256 digest of uploaded artifact zip is a9a4e27de7a167ee5836d29836cd68a34950d7cae39e093fc0edd6cb6c740dbb",
+          "2026-12-09T00:06:21.6267896Z Artifact windows-godot-headless-2-48188490691-1.zip successfully finalized. Artifact ID 16230419812",
+          "2026-12-09T00:06:21.6268764Z Artifact windows-godot-headless-2-48188490691-1 has been successfully uploaded! Final size is 1078241 bytes. Artifact ID is 16230419812",
+          "2026-12-09T00:06:21.6276975Z Artifact download URL: https://github.com/techrote/cybersand/actions/runs/48188490691/artifacts/16230419812"
+        ]
+      },
+      "members": [
+        {
+          "bytes": 808,
+          "path": "acquisition/install.json",
+          "sha256": "b127ddb76346a3e8fa6f83e98aed1cd4ea6cfe19d7132b8afddb81416b8375d7"
+        },
+        {
+          "bytes": 668,
+          "path": "acquisition/native-download.json",
+          "sha256": "77577c317dd4df4f870f3ecb563aadeb163329c64d783bb8eccbc87e5a046fc2"
+        },
+        {
+          "bytes": 86846,
+          "path": "import.log",
+          "sha256": "b68518aac9c84a23a304b5b4cc458549f587f1cea08ea2ebb5617357dc31ca02"
+        },
+        {
+          "bytes": 663,
+          "path": "acquisition/rapier-download.json",
+          "sha256": "dd49843750ada4870390b1243608b900cdaf2c37ff7f5726e62a5504a3013a93"
+        },
+        {
+          "bytes": 193254,
+          "path": "performance.jsonl",
+          "sha256": "9ef3437795a84a479fa4c860735620f1058587d976570ba752b74f520feea8cb"
+        },
+        {
+          "bytes": 18913,
+          "path": "runtime-provenance.json",
+          "sha256": "299eecfc675e9bc7d63e0e2c1354464e8a4bee3cbc12ae7866ae592af753df56"
+        },
+        {
+          "bytes": 25889,
+          "path": "test_workbench_physics_publication.log",
+          "sha256": "b306aeed526fb42b6c1f9895ad7966c21630c4b9e8b5c33e954a815f6376ecf3"
+        },
+        {
+          "bytes": 2757,
+          "path": "test_material_lab_ui.log",
+          "sha256": "4d0ddeaf62444ef5b588fe31a0dbb3518c1b505903c33c627eedfb6db5f3aeeb"
+        },
+        {
+          "bytes": 278,
+          "path": "test_workbench_presentation_history.log",
+          "sha256": "67a7d8a00538ba5d47926da6d6330a196e5e1e35a2b126df0ceb6462dcb04afa"
+        },
+        {
+          "bytes": 324,
+          "path": "test_workbench_reciprocal_protocol.log",
+          "sha256": "a4558df40c05723b0074399d846a6bd8f1adaa8eb3f452e7223e9acdf2dbee31"
+        },
+        {
+          "bytes": 298,
+          "path": "test_workbench_rectangles_memo.log",
+          "sha256": "70d9c1e73febea916bfd1fc88ab29bd5bdc3eec45df8db39c9d7d61c16117c3d"
+        },
+        {
+          "bytes": 3814,
+          "path": "test_workbench_response_retirement.log",
+          "sha256": "c77b55dcfde8e5dd89bf86a87dcb07663c8e42d6da6ece1eac0b52ed43f226fc"
+        },
+        {
+          "bytes": 284,
+          "path": "test_workbench_retained_pressure.log",
+          "sha256": "407abc85b75d4e8f515b3a9dd886eb9ebe9e945b902bc122f28c814a0e0b0a60"
+        },
+        {
+          "bytes": 389,
+          "path": "test_workbench_retained_water_hold.log",
+          "sha256": "265143242e779ae9cb649dd2bf7db8b0f12139fd5f2cbe7d2fd20e6455868998"
+        },
+        {
+          "bytes": 105075,
+          "path": "test_workbench_retained_water_hold_native-artifacts/held.png",
+          "sha256": "19cf8446d69222bfadb5af421e28e85823d88bb147bc4a52d5cf8cf1f93e57e1"
+        },
+        {
+          "bytes": 98915,
+          "path": "test_workbench_retained_water_hold_native-artifacts/expired.png",
+          "sha256": "df322ce581f24e4c1da7183a8ed1ce2cb4f70e0002568a004f9cd67764559fa4"
+        },
+        {
+          "bytes": 101599,
+          "path": "test_workbench_retained_water_hold_native-artifacts/hidden-control.png",
+          "sha256": "d8066f298817c84f78f2d4181a55d2caf6a2c145a45a92b7b4a6207d8dcace24"
+        },
+        {
+          "bytes": 6626,
+          "path": "test_workbench_retained_water_hold_native-artifacts/receipt.json",
+          "sha256": "e879111b2fd4a47a898d80d82942e5ca39ef35a5fb181cbfaad612e617f303f0"
+        },
+        {
+          "bytes": 102988,
+          "path": "test_workbench_retained_water_hold_native-artifacts/restored.png",
+          "sha256": "5ed919d39c921486fd6c90f32e218ebe22753565df2e69bb81425d45c24be28b"
+        },
+        {
+          "bytes": 441,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log",
+          "sha256": "b3af8a8226c53abf8c2b3a9f413207a512caebb6ff7fbb12024faf81c4705c74"
+        },
+        {
+          "bytes": 106780,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/0863907f6bfc8f10996a37f88d154259f99bdc25.cache",
+          "sha256": "511dbc3a9c0aae7d9c3d77036f6e6c2d46be5da1d5e4b39537e314fd2d658924"
+        },
+        {
+          "bytes": 59756,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/882fd0321e4cbee6935554e42fb47f5fe283a923.cache",
+          "sha256": "4c6feabc2c3521009e99b1876a876ea919e0f4fce2ec2ec809ad67eed445de03"
+        },
+        {
+          "bytes": 32527,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/104b6b2525291e2d53908134c06b63b1ff731d31.cache",
+          "sha256": "6a7ceee8740c1b778ac67cea010ad2389f003fbb2c0070f5389c402f82b25ff8"
+        },
+        {
+          "bytes": 544336,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/c68e206bb1588362efdf04eaba35720f807adcd4.cache",
+          "sha256": "5df4d86681eec883687c52ef4cdf0b270b7105512b89424f61923e976a57d932"
+        },
+        {
+          "bytes": 33233,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/d13977548adc82a58d5850b79b0378e04ca97285.cache",
+          "sha256": "5ee80e8e426e636428ceb8280e8e356fec44d48b3952ab38dd9aff73f0014279"
+        },
+        {
+          "bytes": 52504,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CanvasShaderGLES3/45a350cecb283a355d1d98b87c8c00898257a32d8feff3fc4939e86531e3f851/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+          "sha256": "4ebd23815333a80a4fbb3b925e6c263aa2d4d357bbef307a14c9a508c01fa119"
+        },
+        {
+          "bytes": 118729,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/CopyShaderGLES3/4fc88d68897a50a9605acc30479eff94f46250a44a55c8cc0df5a9854fcf0455/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+          "sha256": "2cd514a26d494c7c4be19b030729e622737444656aacb5aabc99874ae6890d6d"
+        },
+        {
+          "bytes": 43655,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/1R0mNmMTpC_pHlumlFaApF+5mr8=.cache",
+          "sha256": "86f4f670d7be0a908b4bde90426181c22cff7dc499e35cb9fc6f299ed296cdd7"
+        },
+        {
+          "bytes": 2462,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/1z6eBJGw1w0koU1AhU41AhX3d3U=.cache",
+          "sha256": "31ea48b2d9ca7c2da94ba1f349a4cda6a5a661adc250e18a5c23ec3a219c49d5"
+        },
+        {
+          "bytes": 6898,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/4ZF4M5SiTe9vLvGA9V40eryzj8I=.cache",
+          "sha256": "1b12997175cd7085f72eeb5eaf252b8f127270e53c13c02e89c4ac04b799c445"
+        },
+        {
+          "bytes": 15203,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/6U8IpDqwJhesHw7nAQsq1AyVhPE=.cache",
+          "sha256": "fd8bb9636e2c5fc6b1935babef7663d2c82cc8bfadef3ed3a6bcc0f9801d39dd"
+        },
+        {
+          "bytes": 43243,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/8POlCCNihhOG0pwjpMCYhTjFGRw=.cache",
+          "sha256": "fc1bf88a79dc2789dada8808bb69678284d20e46b2f1a6bade28cce78eeff5ef"
+        },
+        {
+          "bytes": 6455,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/9c5LmMURzNsNhL0E4mbg6MQcbJM=.cache",
+          "sha256": "32a8f42ab5c9bc5de8843a315b906602fb7391bdb3585b3087f40b872fc1acd5"
+        },
+        {
+          "bytes": 2855,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/aNmrpbTuPF3F5qSapOpPbFti_k0=.cache",
+          "sha256": "5e6c814b296b3728dea8ef0ed307d6e20d5de91d85f1a2bf6461f3c4a1afbd93"
+        },
+        {
+          "bytes": 1535,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/AV42Cz3Jv8pmrGkLKHBTEzq1oIE=.cache",
+          "sha256": "09a132a4ec21ab1dd24975536e34d397a97908c317a4d3b702d0f3f1e106dcf7"
+        },
+        {
+          "bytes": 2237,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/buqQ5O7H9iOawbE5dH8c+klXvkU=.cache",
+          "sha256": "5e44fbe93e99a1361309effc17c7ec456998e3f32a7bf5eb66f4439568df89e7"
+        },
+        {
+          "bytes": 7720,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/Db7uIBwGDTjnswkle7esOpDKlTw=.cache",
+          "sha256": "88051f24e5afbd76cdc7a063a60f1edf595520aa1bba1ca859694a237f495132"
+        },
+        {
+          "bytes": 4273,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/DjN+1Ql6of6eqrdfKFv1eq5laFE=.cache",
+          "sha256": "76df2b307e1da3dc6877fe51e188b753a9db2f44ed9749d834956a6a891a1cde"
+        },
+        {
+          "bytes": 7566,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/dX5lUByOncqUIyjrY048S92H_MI=.cache",
+          "sha256": "91e02643ee24e44a860e86b680041601eeb76c9cf3a5601028f613c5973fdd75"
+        },
+        {
+          "bytes": 2184,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/E0KSKi78b5Lq4jTAM30tyC3v9nE=.cache",
+          "sha256": "4b8a08761e6fc802801960d4ab11602671184d6bb537f9250fa748bdc04aa50a"
+        },
+        {
+          "bytes": 2966,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/FIjN_V8jvYzipsNuan74x+vfrDc=.cache",
+          "sha256": "38d6fd85759509e9679aedc40268946b104875c90d33985e23297e5cabac2d43"
+        },
+        {
+          "bytes": 2032,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/hba7AO6A6C4hIjgru88INIHWSss=.cache",
+          "sha256": "ac79720c160126bac23a6c0391bb46c593af53af4fe4cd4f8dcd832b1f77f20b"
+        },
+        {
+          "bytes": 2147,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/lFlBkVf_QpyRTxNLno_WJhB9Z+Q=.cache",
+          "sha256": "6ced6159728b8a509f727a0fb5ebdbaecf3b1930a72b68a2175d3a72b86f187d"
+        },
+        {
+          "bytes": 88980,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/m5x6dSvNdJ3n1ylgbpviITYxozs=.cache",
+          "sha256": "b07ebb77ad8a1a34f44ca9ccd99ea48a58ee11c66a050b40ccb11f4ef945d0a1"
+        },
+        {
+          "bytes": 2478,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/MH3eSdY26FHj3u4LU2OJnIhT7Lc=.cache",
+          "sha256": "c654a75de5130124e5db013a620cd5513c912f0ffb62b2c3acfe6bffcefee32d"
+        },
+        {
+          "bytes": 5809,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/MoAiqGJIb4D1lUIVFO5DlcuG1ic=.cache",
+          "sha256": "093c5afc139155cda21013b54f63c7ba82918bb2330f3840bf156fbf3750cfe0"
+        },
+        {
+          "bytes": 2512,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/U0tW8ZPkTGFauMNexgIPR70NUhY=.cache",
+          "sha256": "0bed27f04678803eed24af4c7e916470847e310043f41d50c0e48bdc727d943f"
+        },
+        {
+          "bytes": 5974,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/U3KEKDjjvjt6ETOKMx6qhlgJbQ4=.cache",
+          "sha256": "0a970bbfe20eaa5bf51a4c2d59218143bfd1066d26c6065be1e3449c7408fc5e"
+        },
+        {
+          "bytes": 2381,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/t5YLeacnlqeywXGhIha7eOT9+3s=.cache",
+          "sha256": "a8e13531e86e923b7b8959eaf6beb5cb806178ad807283f29ea6fe99dc9f5134"
+        },
+        {
+          "bytes": 5450,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/uDZjmHY6+fJux3gv94RLMj1ysus=.cache",
+          "sha256": "0a74b3cd86310a3068939e996cfecf7812f6d840ba4719e08de702bebcfac6f6"
+        },
+        {
+          "bytes": 1865,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/vSwwrZdiEYS3M0lb4kgqgSDtwB4=.cache",
+          "sha256": "29db1da32bfdb787cfd1195379e86f1d9d6140cbc01f1e14f435b74ccef08eac"
+        },
+        {
+          "bytes": 2385,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/XMtc58mFGPwjBYjTZQacr3jUKF0=.cache",
+          "sha256": "b55c050b2125912e0376438de48d4cadfdd31d151e055a0733470731d58f14d7"
+        },
+        {
+          "bytes": 7154,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/xZeRpBAf03EipEKc1qfNyOwFofc=.cache",
+          "sha256": "b6d64ba4dfd5d6e4e692331d50d60de3b43b037e8a43ad18666f6d42e449c660"
+        },
+        {
+          "bytes": 2024,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/Yy1sTWPHZbzU6bvFLvbYgdwghgw=.cache",
+          "sha256": "947101bc3ba96531a2fc4a9280207a0802cc5d2232eb847b0b52a107bfa2ee94"
+        },
+        {
+          "bytes": 7872,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/FeedShaderGLES3/f321a92fe6ec82f8f68d477f1368525d75c46087ded233638400be69485ad209/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+          "sha256": "fd63caff637cb139af623dcfb31d4b0dbdb632c4bca18aa1daeb4406a0051d5d"
+        },
+        {
+          "bytes": 15572,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/PostShaderGLES3/4d94a75ab9f2c65a94e886b37bb4d80083b6e77174747cbec9e675287a8d138d/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+          "sha256": "77331d215e201ccc865cd79c171224f5ba0391b6ef1191da7f1b3114d6fc72e2"
+        },
+        {
+          "bytes": 729768,
+          "path": "test_workbench_retained_water_hold_native-artifacts/userdata-0s7tq6b5/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/SceneShaderGLES3/5bdf157992731b4951a3584a99bba7eefedd313e8cebca30d4214abea4d961ae/fa7b62523470356194bdf709eb2639ab149a07cc.cache",
+          "sha256": "2df79cd270b77cb60a322b2c5b7f795d651ba3014265563e6b2d25186188862f"
+        },
+        {
+          "bytes": 561,
+          "path": "test_workbench_retained_water_hold_native.log",
+          "sha256": "a49adcb3f1d06d7d98fdd56e42b863ce7c0c8503d8f8d79766b651d5b882846a"
+        },
+        {
+          "bytes": 5862,
+          "path": "test_workbench_running_workshop-artifacts/userdata-azbbermb/Godot/app_userdata/Cyber Sand Reference Sandbox/logs/godot.log",
+          "sha256": "e8fca46e20283559b0972489d168d551857db526a428ef922c95f616532312a6"
+        },
+        {
+          "bytes": 5981,
+          "path": "test_workbench_running_workshop.log",
+          "sha256": "82e913b8330d42d9a17eb72722b5349f55a0534acde938d528448f7fc639da38"
+        },
+        {
+          "bytes": 5771,
+          "path": "test_workbench_running_workshop-artifacts/workshop.json",
+          "sha256": "0fa029abbd6c1feed425a6849168ac74415aa172d2d0347d50d3f9fe46c607e3"
+        },
+        {
+          "bytes": 429,
+          "path": "test_workbench_same_frame_continuation.log",
+          "sha256": "e33dd6b6502c0ee10f9cd9c8dd7a7089fa9f501639fbd10dc0d5dc09c2b9658a"
+        },
+        {
+          "bytes": 2036,
+          "path": "test_workbench_sample_idle-artifacts/receipt.json",
+          "sha256": "a5fde581cb4ace7210617c122da99afe57e7dda0abc564de98c42e988979f6bb"
+        },
+        {
+          "bytes": 270,
+          "path": "test_workbench_sample_idle.log",
+          "sha256": "71d74ee89198533f8640fd7de363df376db5bcddc42e7af1355800041c9aff81"
+        },
+        {
+          "bytes": 501,
+          "path": "test_workbench_session_preferences.log",
+          "sha256": "d60966a9f83a908466a11a1e02ce1c4ea27a973ef8bc83acb253a57c0afecc42"
+        },
+        {
+          "bytes": 836,
+          "path": "test_workbench_step_completion_admission.log",
+          "sha256": "1439ea027cff39da8783af580e8e25e394f03b142ec665c6f03b6e1590761372"
+        },
+        {
+          "bytes": 424,
+          "path": "test_workbench_strata_document.log",
+          "sha256": "01cdc5a496741bd7aa3c55548fb1919d37a6a046239326d2294840224664e792"
+        },
+        {
+          "bytes": 439,
+          "path": "test_workbench_temporal_contact.log",
+          "sha256": "b10d9bcba374b1a94184f61178f1fb188d486fbfff43dfe05ab34fd4688e0fe4"
+        },
+        {
+          "bytes": 344840,
+          "path": "windows-execution.json",
+          "sha256": "a86876aa4af2e104226b8c26bdd8d2e0f79959291873e01114ecf4f19f2242e4"
+        }
+      ],
+      "path": "/tmp/cybersand-completion003-publication/timing-backfill/16230419812/original.zip"
+    },
+    {
+      "artifact": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16230434255/zip",
+        "created_at": "2026-12-09T00:01:32Z",
+        "digest": "sha256:6fcb11997c1840589cd71251bdd0f287d21e3d94092bfde6a377cd435b9a3d8f",
+        "expired": false,
+        "expires_at": "2027-01-08T00:01:31Z",
+        "id": 16230434255,
+        "name": "windows-godot-headless-4-48188490691-1",
+        "node_id": "MDg6QXJ0aWZhY3QxNjIzMDQzNDI1NQ==",
+        "size_in_bytes": 413782,
+        "updated_at": "2026-12-09T00:01:32Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16230434255",
+        "workflow_run": {
+          "head_branch": "integration/cumulative-foundation-performance-closure-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+          "id": 48188490691,
+          "repository_id": 1350077435
+        }
+      },
+      "crc_and_member_sha256_verified": true,
+      "downloaded": true,
+      "job": {
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147912255819",
+        "completed_at": "2026-12-09T00:01:35Z",
+        "conclusion": "success",
+        "created_at": "2026-12-08T23:42:13Z",
+        "head_branch": "integration/cumulative-foundation-performance-closure-002",
+        "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48188490691/job/147912255819",
+        "id": 147912255819,
+        "labels": [
+          "windows-2022"
+        ],
+        "name": "full-godot / windows regression shard 4",
+        "node_id": "CR_kwDOUHiL-88AAAAicEHpSw",
+        "run_attempt": 1,
+        "run_id": 48188490691,
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48188490691",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000204650,
+        "runner_name": "GitHub Actions 1000204650",
+        "started_at": "2026-12-08T23:55:48Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-08T23:55:50Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-08T23:55:49Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:55:52Z",
+            "conclusion": "success",
+            "name": "Download official Windows Godot archive",
+            "number": 2,
+            "started_at": "2026-12-08T23:55:50Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:56:43Z",
+            "conclusion": "success",
+            "name": "Check out exact tested source",
+            "number": 3,
+            "started_at": "2026-12-08T23:55:52Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:56:44Z",
+            "conclusion": "success",
+            "name": "Select Python 3.12",
+            "number": 4,
+            "started_at": "2026-12-08T23:56:43Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:56:47Z",
+            "conclusion": "success",
+            "name": "Download exact Windows Rapier producer payload",
+            "number": 5,
+            "started_at": "2026-12-08T23:56:44Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:56:47Z",
+            "conclusion": "success",
+            "name": "Verify committed Windows Rapier bytes and producer custody",
+            "number": 6,
+            "started_at": "2026-12-08T23:56:47Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:56:49Z",
+            "conclusion": "success",
+            "name": "Download same-run source-built Windows candidate",
+            "number": 7,
+            "started_at": "2026-12-08T23:56:47Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:56:49Z",
+            "conclusion": "success",
+            "name": "Verify and install candidate without changing retained provenance",
+            "number": 8,
+            "started_at": "2026-12-08T23:56:49Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:56:49Z",
+            "conclusion": "skipped",
+            "name": "Validate Windows execution harness",
+            "number": 9,
+            "started_at": "2026-12-08T23:56:49Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:01:31Z",
+            "conclusion": "success",
+            "name": "Verify retained runtime and execute every applicable Windows case",
+            "number": 10,
+            "started_at": "2026-12-08T23:56:49Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:01:31Z",
+            "conclusion": "skipped",
+            "name": "Prove internal watchdog observes a synchronously blocked Windows main thread",
+            "number": 11,
+            "started_at": "2026-12-09T00:01:31Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:01:32Z",
+            "conclusion": "success",
+            "name": "Retain actual Windows execution evidence",
+            "number": 12,
+            "started_at": "2026-12-09T00:01:31Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:01:32Z",
+            "conclusion": "success",
+            "name": "Post Select Python 3.12",
+            "number": 23,
+            "started_at": "2026-12-09T00:01:32Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:01:33Z",
+            "conclusion": "success",
+            "name": "Post Check out exact tested source",
+            "number": 24,
+            "started_at": "2026-12-09T00:01:32Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:01:34Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 25,
+            "started_at": "2026-12-09T00:01:33Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147912255819",
+        "workflow_name": "Cumulative foundation original complete population"
+      },
+      "log": {
+        "bytes": 422137,
+        "sha256": "022dfc7c8d1a2d6648ac02dd9c8ead3a3b67db03adc380fae230ad57c3f8b18d",
+        "upload_lines": [
+          "2026-12-09T00:01:31.2852754Z   name: windows-godot-headless-4-48188490691-1",
+          "2026-12-09T00:01:32.0885585Z SHA256 digest of uploaded artifact zip is 6fcb11997c1840589cd71251bdd0f287d21e3d94092bfde6a377cd435b9a3d8f",
+          "2026-12-09T00:01:32.4154087Z Artifact windows-godot-headless-4-48188490691-1.zip successfully finalized. Artifact ID 16230434255",
+          "2026-12-09T00:01:32.4155014Z Artifact windows-godot-headless-4-48188490691-1 has been successfully uploaded! Final size is 413782 bytes. Artifact ID is 16230434255",
+          "2026-12-09T00:01:32.4163141Z Artifact download URL: https://github.com/techrote/cybersand/actions/runs/48188490691/artifacts/16230434255"
+        ]
+      },
+      "members": [
+        {
+          "bytes": 808,
+          "path": "acquisition/install.json",
+          "sha256": "dd800035b8f5a166bfdf81eb796b06bb21914196b0caf7d5197b45a0322f5dc5"
+        },
+        {
+          "bytes": 668,
+          "path": "acquisition/native-download.json",
+          "sha256": "77577c317dd4df4f870f3ecb563aadeb163329c64d783bb8eccbc87e5a046fc2"
+        },
+        {
+          "bytes": 663,
+          "path": "acquisition/rapier-download.json",
+          "sha256": "dd49843750ada4870390b1243608b900cdaf2c37ff7f5726e62a5504a3013a93"
+        },
+        {
+          "bytes": 86846,
+          "path": "import.log",
+          "sha256": "b68518aac9c84a23a304b5b4cc458549f587f1cea08ea2ebb5617357dc31ca02"
+        },
+        {
+          "bytes": 99732,
+          "path": "performance.jsonl",
+          "sha256": "21c41fc55d9df670aaaba68e68832ce6327ce7fbc60830e49aed78247bf81cc8"
+        },
+        {
+          "bytes": 417419,
+          "path": "test_persistent_area_advance_recovery-artifacts/advance-recovery-write.json",
+          "sha256": "792981ba8ffe13144ff40ec3f79120748359a6901e0173769aa4c02eb49abc3e"
+        },
+        {
+          "bytes": 1615,
+          "path": "test_persistent_area_advance_recovery-artifacts/expected-reopen.json",
+          "sha256": "0b6584f610fe87a832ca61995aa377e2f8a4a6a8a004706ba4697c44082c8ff7"
+        },
+        {
+          "bytes": 18913,
+          "path": "runtime-provenance.json",
+          "sha256": "299eecfc675e9bc7d63e0e2c1354464e8a4bee3cbc12ae7866ae592af753df56"
+        },
+        {
+          "bytes": 4899098,
+          "path": "test_persistent_area_advance_recovery-artifacts/profile-cy1gwcpe/area-a-5cd9aec079d0174cf3595831aea71781.cypa",
+          "sha256": "519df8219c526a141abb2658d968e0626d4a35ee2834d77e1de9d90688e0be4c"
+        },
+        {
+          "bytes": 4899170,
+          "path": "test_persistent_area_advance_recovery-artifacts/profile-cy1gwcpe/area-a-f028282abb2b8e3248a1198831b7b236.cypa",
+          "sha256": "de22af7fc47bef15412feda1cf1ad32979f8a6f86fc4dd5f32cc63c13fcacb4c"
+        },
+        {
+          "bytes": 4899106,
+          "path": "test_persistent_area_advance_recovery-artifacts/profile-cy1gwcpe/area-b-8479fd8b1bb7436ecc6c030ee8525937.cypa",
+          "sha256": "df0a0cbc6674c7fcdb696f6ed1baec73bf4b165c89f1deac0c07d51a22cd6090"
+        },
+        {
+          "bytes": 4899138,
+          "path": "test_persistent_area_advance_recovery-artifacts/profile-cy1gwcpe/area-b-a0c4091dad1504a56286506573281db6.cypa",
+          "sha256": "dda4b01a3ba6fa8ad3dc266416cbe10fe1be26f11bfa307f527f10b329d687d9"
+        },
+        {
+          "bytes": 4900394,
+          "path": "test_persistent_area_advance_recovery-artifacts/profile-cy1gwcpe/area-c-4d7179371abdea52ba2a15fbceb2da98.cypa",
+          "sha256": "404c50c026d8c3d79bc2cb430a12b7ff8cfe0582ffad5edb07153d48e95f2ce3"
+        },
+        {
+          "bytes": 4900426,
+          "path": "test_persistent_area_advance_recovery-artifacts/profile-cy1gwcpe/area-c-8a58bac5ad6ffa70bbea69aa2153c82b.cypa",
+          "sha256": "91457987879ec3b764098ae17211e3783051f084ac0b379bdbfaa9d0ddab0890"
+        },
+        {
+          "bytes": 3026,
+          "path": "test_persistent_area_advance_recovery-artifacts/profile-cy1gwcpe/current.cypm",
+          "sha256": "012393421008234b58c7bdf95045230d8f24bf9a28fb84dd8edf0f60482f80a2"
+        },
+        {
+          "bytes": 3000,
+          "path": "test_persistent_area_advance_recovery-artifacts/profile-cy1gwcpe/previous.cypm",
+          "sha256": "e5216b3c9149a2ea62a14f66d26f663bc821db87a3490a9b4fc8cae5cc6c43cb"
+        },
+        {
+          "bytes": 0,
+          "path": "test_persistent_area_advance_recovery-artifacts/profile-cy1gwcpe/profile.lock",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 110748,
+          "path": "test_persistent_area_advance_recovery-artifacts/ramcache-write.json",
+          "sha256": "c5e40f9a5f40ff40a66cae6d5b86384ea42e9b2cd1a61e70b9b896c4e249e37d"
+        },
+        {
+          "bytes": 110850,
+          "path": "test_persistent_area_advance_recovery-artifacts/workbench-write.json",
+          "sha256": "e409ca7ee8055dd5255490f10144cfe6cec988493b7ddccf51ce3d7962ae3e73"
+        },
+        {
+          "bytes": 7416,
+          "path": "test_persistent_area_advance_recovery.log",
+          "sha256": "60bb137ab5aa615e69c8907266cc247a57e5ec59b3bdeda7ce53bf7dda91a618"
+        },
+        {
+          "bytes": 2091,
+          "path": "test_play_life002_stuntbuggy.log",
+          "sha256": "ef5a1df7e383f51ffe5a46628c91ea39bafead07051875ec865d577736e229e3"
+        },
+        {
+          "bytes": 533,
+          "path": "test_play_ui004_gamepad_events.log",
+          "sha256": "3c6fd63028dd1156326edd66e90c0072d2d2ce6f7b4584cf241e837a3d773bb2"
+        },
+        {
+          "bytes": 292,
+          "path": "test_pubpres_task_completion_native.log",
+          "sha256": "7bc805c06ed7a38cd2579ca726cbe2756886f3b4276a5bba121dfef77f4f093f"
+        },
+        {
+          "bytes": 16674,
+          "path": "test_rapier_production_native_com.log",
+          "sha256": "67769f48d229772a389ecc62db027f11faeef5ffa870daa18bda96a5362bcc96"
+        },
+        {
+          "bytes": 14511,
+          "path": "test_strata2_actor_route.log",
+          "sha256": "70920b3ee93320c6e513c3143f46b8991858ae09f65bb3660ef3e8399bda8764"
+        },
+        {
+          "bytes": 283,
+          "path": "test_vapour_zero_source_certificate.log",
+          "sha256": "737a0662694e32304f793697da9efc89c77c1f9a32e7e4b4a3f789caebe26483"
+        },
+        {
+          "bytes": 279,
+          "path": "test_workbench_authoring_patch.log",
+          "sha256": "2e1bf74ac4b9df80e45550406b87954c9da80de9df06ceb2c6729de3c95d4278"
+        },
+        {
+          "bytes": 6372,
+          "path": "test_workbench_file_transaction.log",
+          "sha256": "9e3cfb3f0de57f1c7b67d916a8d70536c8b79a5ae277a3feb2f21027676ee3a6"
+        },
+        {
+          "bytes": 303,
+          "path": "test_workbench_material_delivery_timing.log",
+          "sha256": "445df47f9e932e7711a84fb4e7ac8ad583273323faf0a5e4d4f24de81a42a92a"
+        },
+        {
+          "bytes": 285,
+          "path": "test_workbench_lcb_salvage.log",
+          "sha256": "050a816014d19d5154e5d110312bce2fdb5c46510f18b17ef56c7d87c21654b0"
+        },
+        {
+          "bytes": 270,
+          "path": "test_workbench_native_rendezvous.log",
+          "sha256": "a9a7217ca0d8efc1686f216423aee932fca23ee39589eea18996e585c02a1720"
+        },
+        {
+          "bytes": 4448,
+          "path": "test_workbench_pending_roster_bounds.log",
+          "sha256": "8de45497a45315f0d468064e3856c42a169f6aa1665e6995fd0d5c076c2c67be"
+        },
+        {
+          "bytes": 10403,
+          "path": "test_workbench_physics_play.log",
+          "sha256": "de36892c392723254b3493b389462ad720c1ee27cd040796521eafc295fd5699"
+        },
+        {
+          "bytes": 856,
+          "path": "test_workbench_presentation_coherence.log",
+          "sha256": "f25d7439a324abc50d0e6a5483eda6c3b19c7df672c24b013594f3ad0575b064"
+        },
+        {
+          "bytes": 401,
+          "path": "test_workbench_reciprocal_controller.log",
+          "sha256": "d78f1ec55e08b7170242dcf28d6c531e84749c974d148c536f314f7a56b88fd9"
+        },
+        {
+          "bytes": 345045,
+          "path": "windows-execution.json",
+          "sha256": "352192021ceb9fc5d22e768fe975e492469806ad4d91790817c060383847168b"
+        }
+      ],
+      "path": "/tmp/cybersand-completion003-publication/timing-backfill/16230434255/original.zip"
+    },
+    {
+      "artifact": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16230739821/zip",
+        "created_at": "2026-12-09T00:10:27Z",
+        "digest": "sha256:9c0a30cdfe7363a99ff670089951bec0e9c399cfe849cc07eff4722fb1843361",
+        "expired": false,
+        "expires_at": "2027-01-08T00:10:26Z",
+        "id": 16230739821,
+        "name": "windows-godot-headless-12-48188490691-1",
+        "node_id": "MDg6QXJ0aWZhY3QxNjIzMDczOTgyMQ==",
+        "size_in_bytes": 147424,
+        "updated_at": "2026-12-09T00:10:27Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16230739821",
+        "workflow_run": {
+          "head_branch": "integration/cumulative-foundation-performance-closure-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+          "id": 48188490691,
+          "repository_id": 1350077435
+        }
+      },
+      "crc_and_member_sha256_verified": true,
+      "downloaded": true,
+      "job": {
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147912256083",
+        "completed_at": "2026-12-09T00:10:31Z",
+        "conclusion": "success",
+        "created_at": "2026-12-08T23:42:13Z",
+        "head_branch": "integration/cumulative-foundation-performance-closure-002",
+        "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48188490691/job/147912256083",
+        "id": 147912256083,
+        "labels": [
+          "windows-2022"
+        ],
+        "name": "full-godot / windows regression shard 12",
+        "node_id": "CR_kwDOUHiL-88AAAAicEHqUw",
+        "run_attempt": 1,
+        "run_id": 48188490691,
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48188490691",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000204742,
+        "runner_name": "GitHub Actions 1000204742",
+        "started_at": "2026-12-09T00:05:41Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-09T00:05:43Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-09T00:05:42Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:05:46Z",
+            "conclusion": "success",
+            "name": "Download official Windows Godot archive",
+            "number": 2,
+            "started_at": "2026-12-09T00:05:43Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:07:24Z",
+            "conclusion": "success",
+            "name": "Check out exact tested source",
+            "number": 3,
+            "started_at": "2026-12-09T00:05:46Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:07:24Z",
+            "conclusion": "success",
+            "name": "Select Python 3.12",
+            "number": 4,
+            "started_at": "2026-12-09T00:07:24Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:07:28Z",
+            "conclusion": "success",
+            "name": "Download exact Windows Rapier producer payload",
+            "number": 5,
+            "started_at": "2026-12-09T00:07:24Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:07:28Z",
+            "conclusion": "success",
+            "name": "Verify committed Windows Rapier bytes and producer custody",
+            "number": 6,
+            "started_at": "2026-12-09T00:07:28Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:07:30Z",
+            "conclusion": "success",
+            "name": "Download same-run source-built Windows candidate",
+            "number": 7,
+            "started_at": "2026-12-09T00:07:28Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:07:31Z",
+            "conclusion": "success",
+            "name": "Verify and install candidate without changing retained provenance",
+            "number": 8,
+            "started_at": "2026-12-09T00:07:30Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:07:31Z",
+            "conclusion": "skipped",
+            "name": "Validate Windows execution harness",
+            "number": 9,
+            "started_at": "2026-12-09T00:07:31Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:10:26Z",
+            "conclusion": "success",
+            "name": "Verify retained runtime and execute every applicable Windows case",
+            "number": 10,
+            "started_at": "2026-12-09T00:07:31Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:10:26Z",
+            "conclusion": "skipped",
+            "name": "Prove internal watchdog observes a synchronously blocked Windows main thread",
+            "number": 11,
+            "started_at": "2026-12-09T00:10:26Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:10:27Z",
+            "conclusion": "success",
+            "name": "Retain actual Windows execution evidence",
+            "number": 12,
+            "started_at": "2026-12-09T00:10:26Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:10:27Z",
+            "conclusion": "success",
+            "name": "Post Select Python 3.12",
+            "number": 23,
+            "started_at": "2026-12-09T00:10:27Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:10:29Z",
+            "conclusion": "success",
+            "name": "Post Check out exact tested source",
+            "number": 24,
+            "started_at": "2026-12-09T00:10:27Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T00:10:29Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 25,
+            "started_at": "2026-12-09T00:10:29Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147912256083",
+        "workflow_name": "Cumulative foundation original complete population"
+      },
+      "log": {
+        "bytes": 458798,
+        "sha256": "05d44d33fceb5c621c8ffd2d6784e0a8894ffbbae630ba41588d68a414c29b60",
+        "upload_lines": [
+          "2026-12-09T00:10:26.1060704Z   name: windows-godot-headless-12-48188490691-1",
+          "2026-12-09T00:10:27.2948569Z SHA256 digest of uploaded artifact zip is 9c0a30cdfe7363a99ff670089951bec0e9c399cfe849cc07eff4722fb1843361",
+          "2026-12-09T00:10:27.6840851Z Artifact windows-godot-headless-12-48188490691-1.zip successfully finalized. Artifact ID 16230739821",
+          "2026-12-09T00:10:27.6842481Z Artifact windows-godot-headless-12-48188490691-1 has been successfully uploaded! Final size is 147424 bytes. Artifact ID is 16230739821",
+          "2026-12-09T00:10:27.6851378Z Artifact download URL: https://github.com/techrote/cybersand/actions/runs/48188490691/artifacts/16230739821"
+        ]
+      },
+      "members": [
+        {
+          "bytes": 807,
+          "path": "acquisition/install.json",
+          "sha256": "98569ef1215dd98d74d21f9455e6b1ad1c8bd7cde9d9dd0f5bad711f72ac7d9d"
+        },
+        {
+          "bytes": 668,
+          "path": "acquisition/native-download.json",
+          "sha256": "77577c317dd4df4f870f3ecb563aadeb163329c64d783bb8eccbc87e5a046fc2"
+        },
+        {
+          "bytes": 663,
+          "path": "acquisition/rapier-download.json",
+          "sha256": "dd49843750ada4870390b1243608b900cdaf2c37ff7f5726e62a5504a3013a93"
+        },
+        {
+          "bytes": 86846,
+          "path": "import.log",
+          "sha256": "b68518aac9c84a23a304b5b4cc458549f587f1cea08ea2ebb5617357dc31ca02"
+        },
+        {
+          "bytes": 81904,
+          "path": "performance.jsonl",
+          "sha256": "fc9a84134e89a9f83087ceab62ad9b05d9385834cfc8c39532fd20c92723a9f3"
+        },
+        {
+          "bytes": 18913,
+          "path": "runtime-provenance.json",
+          "sha256": "299eecfc675e9bc7d63e0e2c1354464e8a4bee3cbc12ae7866ae592af753df56"
+        },
+        {
+          "bytes": 274,
+          "path": "test_deepworks_controller.log",
+          "sha256": "e4a798650a619fa2221638d6657f715c1fabb174b92a7719d5c2227812bf56c7"
+        },
+        {
+          "bytes": 2203,
+          "path": "test_liquid_feel_census.log",
+          "sha256": "f4a2201250847101b0364859e93050ed3dc4d911c1a5d60d66bfa33d97f60d65"
+        },
+        {
+          "bytes": 329,
+          "path": "test_material_appearance_lut.log",
+          "sha256": "7501cd1167d429b8c96206099daf3806f7f9dd3b25c218d73629c68bcbd5f0ad"
+        },
+        {
+          "bytes": 273,
+          "path": "test_material_lab_readability.log",
+          "sha256": "7f666753a237c832ce2f319a7eb2309f6f33370befcc9672a6fb2b6253ea1693"
+        },
+        {
+          "bytes": 281,
+          "path": "test_microscenario_materials_lab.log",
+          "sha256": "7a89a75a796e5e3ff756fe958faa1eedb143f54f43e4c87a8bc7806c49eb22a3"
+        },
+        {
+          "bytes": 286,
+          "path": "test_palette_fragment_source_contract.log",
+          "sha256": "0ca5c9749c61ead8046287d3d84113db83bade6595d7f8e5cdd29ad9b840783d"
+        },
+        {
+          "bytes": 415,
+          "path": "test_persistent_area_store.log",
+          "sha256": "a83c404604af630cb49df6647b6e16e72d87afee2c74b13969f45b1cb4bf17d7"
+        },
+        {
+          "bytes": 39924,
+          "path": "test_play_input010_acrobat.log",
+          "sha256": "8f13f521ee1f952afc916b83c7e9caa6f3a6c4051c8c9666ad2ef61222957600"
+        },
+        {
+          "bytes": 55946,
+          "path": "test_play_life009_trialsbike.log",
+          "sha256": "4bcdbe0dd32a6ee477c9280b04041db022719df8bf2237af60a264a0e2df4286"
+        },
+        {
+          "bytes": 673,
+          "path": "test_pr593_mask_coherent_dense_budget.log",
+          "sha256": "3474ed26658fcf4f86d2a0166f4d47346e3c966848b0f4b6d43cac41c14d8b00"
+        },
+        {
+          "bytes": 511,
+          "path": "test_rapier_owned_session.log",
+          "sha256": "259ac993d50162b4b8693c5bc01144c91f6877f644514e08b80f262212efa024"
+        },
+        {
+          "bytes": 264,
+          "path": "test_render_patch_handoff_regression.log",
+          "sha256": "325147e1b802ac53e9980a91624e4d3ec2cce2b806c26e44559d9979be49ec75"
+        },
+        {
+          "bytes": 604,
+          "path": "test_transport_profiles.log",
+          "sha256": "b4c53362251a46928a77844c1395247d54bf68d1e5bdc3d78ec4c5b15250f490"
+        },
+        {
+          "bytes": 301,
+          "path": "test_workbench_actor_sandbox.log",
+          "sha256": "7af7ad636ce5db4e6b4313f146146d9b7133d31d69197096841344168f694158"
+        },
+        {
+          "bytes": 268,
+          "path": "test_workbench_failure_recovery.log",
+          "sha256": "092338f404816f7596a3d9d8b518d179c4f8bb54f1f65c4e2d450b91bb9911fa"
+        },
+        {
+          "bytes": 1534,
+          "path": "test_workbench_instance_selection.log",
+          "sha256": "a187d5707179a1e40706822fd568118648c01725ed62dbd78dade6b7d0a8b0e1"
+        },
+        {
+          "bytes": 344254,
+          "path": "windows-execution.json",
+          "sha256": "017d343b2bcc5b96c8bc14f8de44f82d8a4eb70e3e1ea89568282a580efcaa12"
+        }
+      ],
+      "path": "/tmp/cybersand-completion003-publication/timing-backfill/16230739821/original.zip"
+    },
+    {
+      "artifact": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16230631436/zip",
+        "created_at": "2026-12-08T23:42:11Z",
+        "digest": "sha256:dc6957fc5269356c81e8b3b954337ec6085496c37e7c3415277bb89fc5375d06",
+        "expired": false,
+        "expires_at": "2027-03-08T23:37:40Z",
+        "id": 16230631436,
+        "name": "godot-build-timing-windows-48188490691-1",
+        "node_id": "MDg6QXJ0aWZhY3QxNjIzMDYzMTQzNg==",
+        "size_in_bytes": 22751,
+        "updated_at": "2026-12-08T23:42:11Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16230631436",
+        "workflow_run": {
+          "head_branch": "integration/cumulative-foundation-performance-closure-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+          "id": 48188490691,
+          "repository_id": 1350077435
+        }
+      },
+      "crc_and_member_sha256_verified": true,
+      "downloaded": true,
+      "job": {
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147909779331",
+        "completed_at": "2026-12-08T23:42:12Z",
+        "conclusion": "success",
+        "created_at": "2026-12-08T23:37:41Z",
+        "head_branch": "integration/cumulative-foundation-performance-closure-002",
+        "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48188490691/job/147909779331",
+        "id": 147909779331,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "full-godot / windows x86_64",
+        "node_id": "CR_kwDOUHiL-88AAAAicBwfgw",
+        "run_attempt": 1,
+        "run_id": 48188490691,
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48188490691",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000204480,
+        "runner_name": "GitHub Actions 1000204480",
+        "started_at": "2026-12-08T23:37:43Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-08T23:37:45Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-08T23:37:44Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:38:04Z",
+            "conclusion": "success",
+            "name": "Check out source",
+            "number": 2,
+            "started_at": "2026-12-08T23:37:45Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:38:06Z",
+            "conclusion": "success",
+            "name": "Acquire exact committed Windows Rapier once for this attempt",
+            "number": 3,
+            "started_at": "2026-12-08T23:38:04Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:38:06Z",
+            "conclusion": "success",
+            "name": "Verify required host tools",
+            "number": 4,
+            "started_at": "2026-12-08T23:38:06Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:38:11Z",
+            "conclusion": "success",
+            "name": "Install pinned SCons",
+            "number": 5,
+            "started_at": "2026-12-08T23:38:06Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:38:13Z",
+            "conclusion": "success",
+            "name": "Check out exact godot-cpp source",
+            "number": 6,
+            "started_at": "2026-12-08T23:38:11Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:38:18Z",
+            "conclusion": "success",
+            "name": "Prepare exact LLVM-MinGW",
+            "number": 7,
+            "started_at": "2026-12-08T23:38:13Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:38:18Z",
+            "conclusion": "success",
+            "name": "Record bounded Windows dependency compilation capacity",
+            "number": 8,
+            "started_at": "2026-12-08T23:38:18Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:42:08Z",
+            "conclusion": "success",
+            "name": "Build Windows godot-cpp and CyberSand extension",
+            "number": 9,
+            "started_at": "2026-12-08T23:38:18Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:42:08Z",
+            "conclusion": "success",
+            "name": "Stage exact-source Windows GDExtension candidate",
+            "number": 10,
+            "started_at": "2026-12-08T23:42:08Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:42:09Z",
+            "conclusion": "success",
+            "name": "Retain source-matched Windows GDExtension candidate",
+            "number": 11,
+            "started_at": "2026-12-08T23:42:08Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:42:10Z",
+            "conclusion": "success",
+            "name": "Retain original Windows Rapier acquisition and exact payload",
+            "number": 12,
+            "started_at": "2026-12-08T23:42:09Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:42:11Z",
+            "conclusion": "success",
+            "name": "Retain compiler process timing and original logs",
+            "number": 13,
+            "started_at": "2026-12-08T23:42:10Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:42:11Z",
+            "conclusion": "success",
+            "name": "Post Check out source",
+            "number": 26,
+            "started_at": "2026-12-08T23:42:11Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-08T23:42:11Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 27,
+            "started_at": "2026-12-08T23:42:11Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147909779331",
+        "workflow_name": "Cumulative foundation original complete population"
+      },
+      "log": {
+        "bytes": 142686,
+        "sha256": "f309f884c683038ed24a6946771887bfc3a1f184fdcdbea0721cec921180c72b",
+        "upload_lines": [
+          "2026-12-08T23:42:10.5064480Z   name: godot-build-timing-windows-48188490691-1",
+          "2026-12-08T23:42:10.9194929Z SHA256 digest of uploaded artifact zip is dc6957fc5269356c81e8b3b954337ec6085496c37e7c3415277bb89fc5375d06",
+          "2026-12-08T23:42:11.2360691Z Artifact godot-build-timing-windows-48188490691-1.zip successfully finalized. Artifact ID 16230631436",
+          "2026-12-08T23:42:11.2361313Z Artifact godot-build-timing-windows-48188490691-1 has been successfully uploaded! Final size is 22751 bytes. Artifact ID is 16230631436",
+          "2026-12-08T23:42:11.2364784Z Artifact download URL: https://github.com/techrote/cybersand/actions/runs/48188490691/artifacts/16230631436"
+        ]
+      },
+      "members": [
+        {
+          "bytes": 1077,
+          "path": "capacity-windows.json",
+          "sha256": "ede546fa2e706632147417826e60ba994183f225122f6ef1f4ace644aacd557d"
+        },
+        {
+          "bytes": 95,
+          "path": "extension-windows/compilation/compile-000.log",
+          "sha256": "0d8999c950c21cf1e6daebe04935665b9ea0a1475e7fe7f6d54d9c3d08c6d5d7"
+        },
+        {
+          "bytes": 29597,
+          "path": "extension-windows/compilation/compilation.json",
+          "sha256": "28e0b2cb4ba01e6d3982dfd4e03088b04b35c18b3111214a2861169f07133840"
+        },
+        {
+          "bytes": 4588,
+          "path": "extension-windows/command.log",
+          "sha256": "e6a53ab2405ffa2f6868ae9693cc5e052571f3f42c403e6a06572aaad37d80a9"
+        },
+        {
+          "bytes": 95,
+          "path": "extension-windows/compilation/compile-001.log",
+          "sha256": "0d8999c950c21cf1e6daebe04935665b9ea0a1475e7fe7f6d54d9c3d08c6d5d7"
+        },
+        {
+          "bytes": 95,
+          "path": "extension-windows/compilation/compile-002.log",
+          "sha256": "0d8999c950c21cf1e6daebe04935665b9ea0a1475e7fe7f6d54d9c3d08c6d5d7"
+        },
+        {
+          "bytes": 95,
+          "path": "extension-windows/compilation/compile-003.log",
+          "sha256": "0d8999c950c21cf1e6daebe04935665b9ea0a1475e7fe7f6d54d9c3d08c6d5d7"
+        },
+        {
+          "bytes": 95,
+          "path": "extension-windows/compilation/compile-004.log",
+          "sha256": "0d8999c950c21cf1e6daebe04935665b9ea0a1475e7fe7f6d54d9c3d08c6d5d7"
+        },
+        {
+          "bytes": 95,
+          "path": "extension-windows/compilation/compile-005.log",
+          "sha256": "0d8999c950c21cf1e6daebe04935665b9ea0a1475e7fe7f6d54d9c3d08c6d5d7"
+        },
+        {
+          "bytes": 95,
+          "path": "extension-windows/compilation/compile-006.log",
+          "sha256": "0d8999c950c21cf1e6daebe04935665b9ea0a1475e7fe7f6d54d9c3d08c6d5d7"
+        },
+        {
+          "bytes": 95,
+          "path": "extension-windows/compilation/compile-007.log",
+          "sha256": "0d8999c950c21cf1e6daebe04935665b9ea0a1475e7fe7f6d54d9c3d08c6d5d7"
+        },
+        {
+          "bytes": 95,
+          "path": "extension-windows/compilation/compile-008.log",
+          "sha256": "0d8999c950c21cf1e6daebe04935665b9ea0a1475e7fe7f6d54d9c3d08c6d5d7"
+        },
+        {
+          "bytes": 95,
+          "path": "extension-windows/compilation/compile-009.log",
+          "sha256": "0d8999c950c21cf1e6daebe04935665b9ea0a1475e7fe7f6d54d9c3d08c6d5d7"
+        },
+        {
+          "bytes": 95,
+          "path": "extension-windows/compilation/compile-010.log",
+          "sha256": "0d8999c950c21cf1e6daebe04935665b9ea0a1475e7fe7f6d54d9c3d08c6d5d7"
+        },
+        {
+          "bytes": 95,
+          "path": "extension-windows/compilation/compile-011.log",
+          "sha256": "0d8999c950c21cf1e6daebe04935665b9ea0a1475e7fe7f6d54d9c3d08c6d5d7"
+        },
+        {
+          "bytes": 95,
+          "path": "extension-windows/compilation/compile-012.log",
+          "sha256": "0d8999c950c21cf1e6daebe04935665b9ea0a1475e7fe7f6d54d9c3d08c6d5d7"
+        },
+        {
+          "bytes": 95,
+          "path": "extension-windows/compilation/compile-013.log",
+          "sha256": "0d8999c950c21cf1e6daebe04935665b9ea0a1475e7fe7f6d54d9c3d08c6d5d7"
+        },
+        {
+          "bytes": 95,
+          "path": "extension-windows/compilation/compile-014.log",
+          "sha256": "0d8999c950c21cf1e6daebe04935665b9ea0a1475e7fe7f6d54d9c3d08c6d5d7"
+        },
+        {
+          "bytes": 95,
+          "path": "extension-windows/compilation/compile-015.log",
+          "sha256": "0d8999c950c21cf1e6daebe04935665b9ea0a1475e7fe7f6d54d9c3d08c6d5d7"
+        },
+        {
+          "bytes": 95,
+          "path": "extension-windows/compilation/compile-016.log",
+          "sha256": "0d8999c950c21cf1e6daebe04935665b9ea0a1475e7fe7f6d54d9c3d08c6d5d7"
+        },
+        {
+          "bytes": 95,
+          "path": "extension-windows/compilation/compile-017.log",
+          "sha256": "0d8999c950c21cf1e6daebe04935665b9ea0a1475e7fe7f6d54d9c3d08c6d5d7"
+        },
+        {
+          "bytes": 95,
+          "path": "extension-windows/compilation/compile-018.log",
+          "sha256": "0d8999c950c21cf1e6daebe04935665b9ea0a1475e7fe7f6d54d9c3d08c6d5d7"
+        },
+        {
+          "bytes": 0,
+          "path": "extension-windows/compilation/link.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 2728,
+          "path": "extension-windows/performance.jsonl",
+          "sha256": "7bc58d101b9b2897daff4da8236988841dd2bd15b7ccdbcf6810c865cba05bfa"
+        },
+        {
+          "bytes": 2119,
+          "path": "extension-windows/receipt.json",
+          "sha256": "d643ce5a97d8d1fe0aface66f8206e6408f81635820eb076cc803d3761db2e56"
+        },
+        {
+          "bytes": 60046,
+          "path": "godot-cpp-windows/command.log",
+          "sha256": "fb9e1de3eb7baaf4e9c3f11c7968db3e18f9e84459d929befe2973aad0dbbb17"
+        },
+        {
+          "bytes": 2728,
+          "path": "godot-cpp-windows/performance.jsonl",
+          "sha256": "923265b41aa15b3ce232c072c3e3e4f3b97c6cdc9e953f97f6c11ee29251e790"
+        },
+        {
+          "bytes": 2125,
+          "path": "godot-cpp-windows/receipt.json",
+          "sha256": "68955058ea3af119108b32e86d0b62dd995e0c2184736322a68daac2937e0553"
+        }
+      ],
+      "path": "/tmp/cybersand-completion003-publication/timing-backfill/16230631436/original.zip"
+    },
+    {
+      "artifact": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16239525195/zip",
+        "created_at": "2026-12-09T01:33:58Z",
+        "digest": "sha256:6e0dfce015974adecd24927ee30107451b72cba6d8f84ac9d863e36645e8b32f",
+        "expired": false,
+        "expires_at": "2027-03-08T23:37:40Z",
+        "id": 16239525195,
+        "name": "execution-performance-godot-48188490691-1",
+        "node_id": "MDg6QXJ0aWZhY3QxNjIzOTUyNTE5NQ==",
+        "size_in_bytes": 946384,
+        "updated_at": "2026-12-09T01:33:58Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16239525195",
+        "workflow_run": {
+          "head_branch": "integration/cumulative-foundation-performance-closure-002",
+          "head_repository_id": 1350077435,
+          "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+          "id": 48188490691,
+          "repository_id": 1350077435
+        }
+      },
+      "crc_and_member_sha256_verified": true,
+      "downloaded": true,
+      "job": {
+        "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/147969036596",
+        "completed_at": "2026-12-09T01:34:00Z",
+        "conclusion": "success",
+        "created_at": "2026-12-09T01:32:45Z",
+        "head_branch": "integration/cumulative-foundation-performance-closure-002",
+        "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "html_url": "https://github.com/techrote/cybersand/actions/runs/48188490691/job/147969036596",
+        "id": 147969036596,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "full-godot / retained execution and physical timing history",
+        "node_id": "CR_kwDOUHiL-88AAAAic6RRNA",
+        "run_attempt": 1,
+        "run_id": 48188490691,
+        "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/48188490691",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000205550,
+        "runner_name": "GitHub Actions 1000205550",
+        "started_at": "2026-12-09T01:32:48Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-09T01:32:49Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-09T01:32:48Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T01:33:16Z",
+            "conclusion": "success",
+            "name": "Check out timing reducer",
+            "number": 2,
+            "started_at": "2026-12-09T01:32:49Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T01:33:22Z",
+            "conclusion": "success",
+            "name": "Fetch existing per-platform Godot test evidence",
+            "number": 3,
+            "started_at": "2026-12-09T01:33:16Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T01:33:22Z",
+            "conclusion": "success",
+            "name": "Produce source-bound distributions, retaining timeouts",
+            "number": 4,
+            "started_at": "2026-12-09T01:33:22Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T01:33:23Z",
+            "conclusion": "success",
+            "name": "Fetch compiler process evidence",
+            "number": 5,
+            "started_at": "2026-12-09T01:33:22Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T01:33:56Z",
+            "conclusion": "success",
+            "name": "Compare complete observations with matching hosted history",
+            "number": 6,
+            "started_at": "2026-12-09T01:33:23Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T01:33:58Z",
+            "conclusion": "success",
+            "name": "Retain advisory execution performance history",
+            "number": 7,
+            "started_at": "2026-12-09T01:33:56Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T01:33:59Z",
+            "conclusion": "success",
+            "name": "Retain physical regression timing history for this run",
+            "number": 8,
+            "started_at": "2026-12-09T01:33:58Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T01:33:59Z",
+            "conclusion": "success",
+            "name": "Post Check out timing reducer",
+            "number": 16,
+            "started_at": "2026-12-09T01:33:59Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-09T01:33:59Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 17,
+            "started_at": "2026-12-09T01:33:59Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/147969036596",
+        "workflow_name": "Cumulative foundation original complete population"
+      },
+      "log": {
+        "bytes": 111585,
+        "sha256": "77e194a0eefc1fbacf20ce1fe4dcf9c29e595559ecb717a67c9ef076215dded8",
+        "upload_lines": [
+          "2026-12-09T01:33:56.9576517Z   name: execution-performance-godot-48188490691-1",
+          "2026-12-09T01:33:57.8216222Z SHA256 digest of uploaded artifact zip is 6e0dfce015974adecd24927ee30107451b72cba6d8f84ac9d863e36645e8b32f",
+          "2026-12-09T01:33:58.1788884Z Artifact execution-performance-godot-48188490691-1.zip successfully finalized. Artifact ID 16239525195",
+          "2026-12-09T01:33:58.1790771Z Artifact execution-performance-godot-48188490691-1 has been successfully uploaded! Final size is 946384 bytes. Artifact ID is 16239525195",
+          "2026-12-09T01:33:58.1796682Z Artifact download URL: https://github.com/techrote/cybersand/actions/runs/48188490691/artifacts/16239525195"
+        ]
+      },
+      "members": [
+        {
+          "bytes": 11662289,
+          "path": "current.jsonl",
+          "sha256": "128607ca14412e5dd92251dd0453c697dce799e1377483e759a4300e5a021db8"
+        },
+        {
+          "bytes": 1833617,
+          "path": "summary.json",
+          "sha256": "755290e8cbaba6f8196f68ca1ecb7ae40df510b3822abd1c3565c8dc9ccdfdd9"
+        },
+        {
+          "bytes": 572,
+          "path": "summary.md",
+          "sha256": "476bfeb46a239e4a66a1583998eebb7197c06777e6068f5d2f9a390d32d3d3ec"
+        }
+      ],
+      "path": "/tmp/cybersand-completion003-publication/timing-backfill/16239525195/original.zip"
+    }
+  ],
+  "actual_original_transport": {
+    "complete_terminal_inventory": 112,
+    "job_id": 147969036596,
+    "listed_artifacts": 100,
+    "original_application_rows": 1328,
+    "original_current_rows": 1499,
+    "original_status": "Incomplete advisory inventory; original output is retained unchanged. The1328 observation count is coincidental and does not redefine the executed1376 descriptors."
+  },
+  "added_records": [
+    {
+      "fixture": "import",
+      "natural_completion": true,
+      "phase": "preflight",
+      "raw_log": "import.log",
+      "record_sha256": "05f369e96f9f9ecc607aaa028829a3c4416e5df155713defe31b116250ef5a70",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "24ccd8aa5f26d3398d1e23e748f2fad108711979a450c7aa0117c63a7794b233",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 14.851,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_material_lab_ui",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_material_lab_ui.log",
+      "record_sha256": "055b57837f086d7f93ca6bd7d8d472c9a7fda518e84d856a4da8a9bac6e1794f",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "24ccd8aa5f26d3398d1e23e748f2fad108711979a450c7aa0117c63a7794b233",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 1104.623,
+      "watchdog_reached": false,
+      "watchdog_seconds": 3940.0
+    },
+    {
+      "fixture": "test_workbench_physics_publication",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_physics_publication.log",
+      "record_sha256": "b1aeca49c8b456688168f15864ef4baa4031a533525f4ab5d920eb432e0bc795",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "24ccd8aa5f26d3398d1e23e748f2fad108711979a450c7aa0117c63a7794b233",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 9.734,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_workbench_presentation_history",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_presentation_history.log",
+      "record_sha256": "e4a9ef8e42f7d2ccd1a96007b717032860272fb9a4a23e4e93e502cba62279d9",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "24ccd8aa5f26d3398d1e23e748f2fad108711979a450c7aa0117c63a7794b233",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 0.303,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_workbench_reciprocal_protocol",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_reciprocal_protocol.log",
+      "record_sha256": "0f61d843f7bd8365db96319029b97b05990b614e647ab1b1fb6134e6aa6293ef",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "24ccd8aa5f26d3398d1e23e748f2fad108711979a450c7aa0117c63a7794b233",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 0.674,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_workbench_rectangles_memo",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_rectangles_memo.log",
+      "record_sha256": "84a09f68ad18710cdce2e728b562202777410e202b4ac986818a91b0f4df4695",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "24ccd8aa5f26d3398d1e23e748f2fad108711979a450c7aa0117c63a7794b233",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 8.481,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_workbench_response_retirement",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_response_retirement.log",
+      "record_sha256": "1350be8315189be50f362ef235ecd817050d3f90bf4cb9a2b6ab52b954b050d8",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "24ccd8aa5f26d3398d1e23e748f2fad108711979a450c7aa0117c63a7794b233",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 6.719,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_workbench_retained_pressure",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_retained_pressure.log",
+      "record_sha256": "83c05795579b923a062cfb41eeb478ba17a44e71203337ae2b75d4459041ae2e",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "24ccd8aa5f26d3398d1e23e748f2fad108711979a450c7aa0117c63a7794b233",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 0.956,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_workbench_retained_water_hold",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_retained_water_hold.log",
+      "record_sha256": "ce72f05ee360dc4a72734f7eaee96c6132afc8c1cf00a4bf62eb30d0db4de20e",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "24ccd8aa5f26d3398d1e23e748f2fad108711979a450c7aa0117c63a7794b233",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 3.371,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_workbench_retained_water_hold_native",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_retained_water_hold_native.log",
+      "record_sha256": "fbc58cc8aab03e479dc0d1e0e4f628f32486b29b5e6c6c051ed5960431b52cd2",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "24ccd8aa5f26d3398d1e23e748f2fad108711979a450c7aa0117c63a7794b233",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 52.111,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_workbench_running_workshop",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_running_workshop.log",
+      "record_sha256": "ed4c21296c8672bce87822f1dcb912de7af1cdb8610102fedad37bdcb030762f",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "24ccd8aa5f26d3398d1e23e748f2fad108711979a450c7aa0117c63a7794b233",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 28.559,
+      "watchdog_reached": false,
+      "watchdog_seconds": 3940.0
+    },
+    {
+      "fixture": "test_workbench_same_frame_continuation",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_same_frame_continuation.log",
+      "record_sha256": "59b034418d9a6d36f2cd8779f7532ec40f9d1408fe8bf101eaf02e08873f336e",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "24ccd8aa5f26d3398d1e23e748f2fad108711979a450c7aa0117c63a7794b233",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 0.304,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_workbench_sample_idle",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_sample_idle.log",
+      "record_sha256": "b0e8f06cb0e0db9149aa93f78ff275c2fdef7b78b67da86c34ee0c49f24f0a08",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "24ccd8aa5f26d3398d1e23e748f2fad108711979a450c7aa0117c63a7794b233",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 9.969,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_workbench_session_preferences",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_session_preferences.log",
+      "record_sha256": "749edb95ddf8c252bffa8a3f6f5f610373fe7e99c661790864826a6dc7a22100",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "24ccd8aa5f26d3398d1e23e748f2fad108711979a450c7aa0117c63a7794b233",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 5.782,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_workbench_step_completion_admission",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_step_completion_admission.log",
+      "record_sha256": "66dc33936e30a9191f13c8d476794f2f36e6bfcf7182f123beef2cbfb0936bac",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "24ccd8aa5f26d3398d1e23e748f2fad108711979a450c7aa0117c63a7794b233",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 9.601,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_workbench_strata_document",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_strata_document.log",
+      "record_sha256": "55084aa9fe8dfe7dd20c3cf983438a75c5e38f9d119e757367f20ad26fa57c10",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "24ccd8aa5f26d3398d1e23e748f2fad108711979a450c7aa0117c63a7794b233",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 1.328,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_workbench_temporal_contact",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_temporal_contact.log",
+      "record_sha256": "ab42c92caf8c9ce2ee3cf243de19d484cc9c0de022dd1e462fdc4e8fee942dd2",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "24ccd8aa5f26d3398d1e23e748f2fad108711979a450c7aa0117c63a7794b233",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 13.858,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "import",
+      "natural_completion": true,
+      "phase": "preflight",
+      "raw_log": "import.log",
+      "record_sha256": "769488548bd4dc5e5f27b948c95e650b86c5e90c50840dbef41d1324217ce461",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "195e11e36b5bc77d75df09c9eb32c28e35627f2649722843e44d437b63649cae",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 14.671,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_persistent_area_advance_recovery",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_persistent_area_advance_recovery.log",
+      "record_sha256": "d8daf215d395cb627ae669ea1854fc21b3556ef158214ec6c60ecdb1d8650f1f",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "195e11e36b5bc77d75df09c9eb32c28e35627f2649722843e44d437b63649cae",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 142.701,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_play_life002_stuntbuggy",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_play_life002_stuntbuggy.log",
+      "record_sha256": "1c748d03d9f847147fc668cb1beb69784b7ae82f3470f237aa12e524276dbb39",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "195e11e36b5bc77d75df09c9eb32c28e35627f2649722843e44d437b63649cae",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 5.607,
+      "watchdog_reached": false,
+      "watchdog_seconds": 3940.0
+    },
+    {
+      "fixture": "test_play_ui004_gamepad_events",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_play_ui004_gamepad_events.log",
+      "record_sha256": "8b9d989b7b3f256c10f9bb74a1e170bff2f985d221642ef15f4a9533d9d432c5",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "195e11e36b5bc77d75df09c9eb32c28e35627f2649722843e44d437b63649cae",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 3.659,
+      "watchdog_reached": false,
+      "watchdog_seconds": 3940.0
+    },
+    {
+      "fixture": "test_pubpres_task_completion_native",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_pubpres_task_completion_native.log",
+      "record_sha256": "43279afcd8ea7f0d70ef3842b8f9a45d629a313a9a887c792115cba04f266d36",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "195e11e36b5bc77d75df09c9eb32c28e35627f2649722843e44d437b63649cae",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 1.885,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_rapier_production_native_com",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_rapier_production_native_com.log",
+      "record_sha256": "7bb402d8ee0858167dbf2f2a7d3bfd0ac37487801920a4a60ded75f5f63020b3",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "195e11e36b5bc77d75df09c9eb32c28e35627f2649722843e44d437b63649cae",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 2.999,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_strata2_actor_route",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_strata2_actor_route.log",
+      "record_sha256": "94696162d01a90e1be72dee99b1e6007614fa6465277dddce98afa3d5caf9d31",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "195e11e36b5bc77d75df09c9eb32c28e35627f2649722843e44d437b63649cae",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 9.316,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_vapour_zero_source_certificate",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_vapour_zero_source_certificate.log",
+      "record_sha256": "c806c473f6d71e9c3511fce32d4d73a27a708a4e41548c2920e0389516cfceb3",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "195e11e36b5bc77d75df09c9eb32c28e35627f2649722843e44d437b63649cae",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 3.472,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_workbench_authoring_patch",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_authoring_patch.log",
+      "record_sha256": "281dda692a700bec9fc99dab8f479b62cd623e31b0481fd21154dda851241043",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "195e11e36b5bc77d75df09c9eb32c28e35627f2649722843e44d437b63649cae",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 1.515,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_workbench_file_transaction",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_file_transaction.log",
+      "record_sha256": "1e80c43b78d9461facba01587b23fa8de4d2ef931b1163560011cbcfe0597a75",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "195e11e36b5bc77d75df09c9eb32c28e35627f2649722843e44d437b63649cae",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 0.771,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_workbench_lcb_salvage",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_lcb_salvage.log",
+      "record_sha256": "d9d0ce9ae227bccfa286bd97575bc0caa3a3bc605f33dcd456fb4e346c6dff81",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "195e11e36b5bc77d75df09c9eb32c28e35627f2649722843e44d437b63649cae",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 35.71,
+      "watchdog_reached": false,
+      "watchdog_seconds": 3940.0
+    },
+    {
+      "fixture": "test_workbench_material_delivery_timing",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_material_delivery_timing.log",
+      "record_sha256": "fe6b5b5eea57814019c6b1509a99f103de2b700b0482dea52effe73ea8153c96",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "195e11e36b5bc77d75df09c9eb32c28e35627f2649722843e44d437b63649cae",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 8.306,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_workbench_native_rendezvous",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_native_rendezvous.log",
+      "record_sha256": "f400286695f6b6ce151e03187502c68856436c6d9149c1827801224e084d55f8",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "195e11e36b5bc77d75df09c9eb32c28e35627f2649722843e44d437b63649cae",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 2.54,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_workbench_pending_roster_bounds",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_pending_roster_bounds.log",
+      "record_sha256": "130bc2f1039ffcfaf265d92ea2711fb0bf53ad9ac9ec6453053413eb73f7a15f",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "195e11e36b5bc77d75df09c9eb32c28e35627f2649722843e44d437b63649cae",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 1.054,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_workbench_physics_play",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_physics_play.log",
+      "record_sha256": "086051989c7e30cbe5ef6cfdb4825cc6ea1626500d7cf565ba5a229445864a27",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "195e11e36b5bc77d75df09c9eb32c28e35627f2649722843e44d437b63649cae",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 26.319,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_workbench_presentation_coherence",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_presentation_coherence.log",
+      "record_sha256": "54b9d99d533854a3f26da27da748df23541f16f59f17bf69a461d02cc419ae41",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "195e11e36b5bc77d75df09c9eb32c28e35627f2649722843e44d437b63649cae",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 0.398,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_workbench_reciprocal_controller",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_reciprocal_controller.log",
+      "record_sha256": "088ad6c075c6812fc65105002a3c9c0d67f4cd226bd0f38b4844aa2efe0add2e",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "195e11e36b5bc77d75df09c9eb32c28e35627f2649722843e44d437b63649cae",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 9.226,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "import",
+      "natural_completion": true,
+      "phase": "preflight",
+      "raw_log": "import.log",
+      "record_sha256": "64b291935ecf3874d25b6fb537f1131b31dd4bccf066636f0648df262c2462dc",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "ec6afc9c33f51c4ff52c4526e90d6a1c8307492a9701e374910bb5577d4d71c7",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 14.94,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_deepworks_controller",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_deepworks_controller.log",
+      "record_sha256": "84797cf1aa581b42ae0d13af377b433542d6bbd716cdc5ccf7e67e9c5afcbee6",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "ec6afc9c33f51c4ff52c4526e90d6a1c8307492a9701e374910bb5577d4d71c7",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 2.062,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_liquid_feel_census",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_liquid_feel_census.log",
+      "record_sha256": "ecac5f3f9daf28d08c499c93b6ac63b305116f53082071cebbfdff50a38f7943",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "ec6afc9c33f51c4ff52c4526e90d6a1c8307492a9701e374910bb5577d4d71c7",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 1.315,
+      "watchdog_reached": false,
+      "watchdog_seconds": 3940.0
+    },
+    {
+      "fixture": "test_material_appearance_lut",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_material_appearance_lut.log",
+      "record_sha256": "a0bf852a074b268b57f30c5591e6ffb44290013c31144d58a12dae38580f50dd",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "ec6afc9c33f51c4ff52c4526e90d6a1c8307492a9701e374910bb5577d4d71c7",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 83.896,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_material_lab_readability",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_material_lab_readability.log",
+      "record_sha256": "488dbb732d04f90e0d4c127f01b132b9c1d492d149cc98992ec4aa3a854e84a5",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "ec6afc9c33f51c4ff52c4526e90d6a1c8307492a9701e374910bb5577d4d71c7",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 1.596,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_microscenario_materials_lab",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_microscenario_materials_lab.log",
+      "record_sha256": "53ab09e20b092a083b30b98314b938b1985dae8e32bebe45dbe80e5a3f9e300c",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "ec6afc9c33f51c4ff52c4526e90d6a1c8307492a9701e374910bb5577d4d71c7",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 9.123,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_palette_fragment_source_contract",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_palette_fragment_source_contract.log",
+      "record_sha256": "391f375fe7ccb60cc328b1b6385b5d9aa4313b326151b3decff0799a1bc493e6",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "ec6afc9c33f51c4ff52c4526e90d6a1c8307492a9701e374910bb5577d4d71c7",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 3.83,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_persistent_area_store",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_persistent_area_store.log",
+      "record_sha256": "54c03154700683961045783628fa21764edf141dfcb204d5bfb973be0db53871",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "ec6afc9c33f51c4ff52c4526e90d6a1c8307492a9701e374910bb5577d4d71c7",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 11.443,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_play_input010_acrobat",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_play_input010_acrobat.log",
+      "record_sha256": "8db3394e2f8d234614fe817cd6066e5301384c3dab15ccfac49fa28bffc56c9a",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "ec6afc9c33f51c4ff52c4526e90d6a1c8307492a9701e374910bb5577d4d71c7",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 4.851,
+      "watchdog_reached": false,
+      "watchdog_seconds": 3940.0
+    },
+    {
+      "fixture": "test_play_life009_trialsbike",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_play_life009_trialsbike.log",
+      "record_sha256": "db668cd4d8fb9372d769b03e6091d0ff99746bd58d4ab0e536c2f03722826134",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "ec6afc9c33f51c4ff52c4526e90d6a1c8307492a9701e374910bb5577d4d71c7",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 4.666,
+      "watchdog_reached": false,
+      "watchdog_seconds": 3940.0
+    },
+    {
+      "fixture": "test_pr593_mask_coherent_dense_budget",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_pr593_mask_coherent_dense_budget.log",
+      "record_sha256": "c2446bf319ce37cd2d00d8c09714588c15a879e9fc7d84219c328d7885c0bf23",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "ec6afc9c33f51c4ff52c4526e90d6a1c8307492a9701e374910bb5577d4d71c7",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 0.387,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_rapier_owned_session",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_rapier_owned_session.log",
+      "record_sha256": "432c53b21956c0b39c31bdf4f5067d52536a1ad498d2d085533228088edfe12f",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "ec6afc9c33f51c4ff52c4526e90d6a1c8307492a9701e374910bb5577d4d71c7",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 0.483,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_render_patch_handoff_regression",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_render_patch_handoff_regression.log",
+      "record_sha256": "ced061b20be2ac83a3dc05a114393ee0dc1bfad255ce5976eabb0f4a94febbc6",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "ec6afc9c33f51c4ff52c4526e90d6a1c8307492a9701e374910bb5577d4d71c7",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 3.268,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_transport_profiles",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_transport_profiles.log",
+      "record_sha256": "18fb1afb723e92d94a8a7abb299875d2f01c4e8d18bfcb53e2f6e3235301d41b",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "ec6afc9c33f51c4ff52c4526e90d6a1c8307492a9701e374910bb5577d4d71c7",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 2.896,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_workbench_actor_sandbox",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_actor_sandbox.log",
+      "record_sha256": "0c8f6d6edd8ad62bcfdc3b3058754321d8bbd1d1c100e901a9df85c7df521a4b",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "ec6afc9c33f51c4ff52c4526e90d6a1c8307492a9701e374910bb5577d4d71c7",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 1.967,
+      "watchdog_reached": false,
+      "watchdog_seconds": 1200.0
+    },
+    {
+      "fixture": "test_workbench_failure_recovery",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_failure_recovery.log",
+      "record_sha256": "c460e172f3dedc3ed4a0d2130b3ab065a0f2aad3ebd3dab54dcdd836b2d60cf6",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "ec6afc9c33f51c4ff52c4526e90d6a1c8307492a9701e374910bb5577d4d71c7",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 8.375,
+      "watchdog_reached": false,
+      "watchdog_seconds": 3940.0
+    },
+    {
+      "fixture": "test_workbench_instance_selection",
+      "natural_completion": true,
+      "phase": "case",
+      "raw_log": "test_workbench_instance_selection.log",
+      "record_sha256": "23683056f301add7327c0c7424894c98fba40aaebe35b0abcf48e39dd0a2def1",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "ec6afc9c33f51c4ff52c4526e90d6a1c8307492a9701e374910bb5577d4d71c7",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 9.03,
+      "watchdog_reached": false,
+      "watchdog_seconds": 3940.0
+    },
+    {
+      "fixture": "extension-windows",
+      "natural_completion": true,
+      "phase": "native-command",
+      "raw_log": "command.log",
+      "record_sha256": "8eb93cc0b77aa15c51333b1533762b88040e81ff83354987f73f1df721a74de9",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-build",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "b71cd3f598cd01ccf5f245867b91c5c2dc9ef6d7e11b2f0690250540022729ab",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 40.63082171300016,
+      "watchdog_reached": false,
+      "watchdog_seconds": 3600.0
+    },
+    {
+      "fixture": "godot-cpp-windows",
+      "natural_completion": true,
+      "phase": "native-command",
+      "raw_log": "command.log",
+      "record_sha256": "5d7ad49e924f279101fe4e413ddab9a0999710a5544f8da7090f85032a72ba99",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-build",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "b71cd3f598cd01ccf5f245867b91c5c2dc9ef6d7e11b2f0690250540022729ab",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 188.6866157920001,
+      "watchdog_reached": false,
+      "watchdog_seconds": 3600.0
+    },
+    {
+      "fixture": "full-godot / windows x86_64",
+      "natural_completion": true,
+      "phase": "hosted-job",
+      "raw_log": null,
+      "record_sha256": "2992395c6a74a777581c3606b9a87de9a2982402f5a6bc637d711e71c7818051",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-build",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "b71cd3f598cd01ccf5f245867b91c5c2dc9ef6d7e11b2f0690250540022729ab",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 269.0,
+      "watchdog_reached": false,
+      "watchdog_seconds": null
+    },
+    {
+      "fixture": "full-godot / windows regression shard 2",
+      "natural_completion": true,
+      "phase": "hosted-job",
+      "raw_log": null,
+      "record_sha256": "59fef2b36d4d3dd13c44a16127d2d996d926d5894c922570dbc8931c18f4d762",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "24ccd8aa5f26d3398d1e23e748f2fad108711979a450c7aa0117c63a7794b233",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 1348.0,
+      "watchdog_reached": false,
+      "watchdog_seconds": null
+    },
+    {
+      "fixture": "full-godot / windows regression shard 4",
+      "natural_completion": true,
+      "phase": "hosted-job",
+      "raw_log": null,
+      "record_sha256": "3489476a8e37c7a3881a375b4ca86816fc69e7f29e2e1e60eef7270f4934aef4",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "195e11e36b5bc77d75df09c9eb32c28e35627f2649722843e44d437b63649cae",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 347.0,
+      "watchdog_reached": false,
+      "watchdog_seconds": null
+    },
+    {
+      "fixture": "full-godot / windows regression shard 12",
+      "natural_completion": true,
+      "phase": "hosted-job",
+      "raw_log": null,
+      "record_sha256": "5cc9f5ed9788dff9807486d96f0f275066d10afc6cdc20d63b4a6dbf30582d99",
+      "result": "passed",
+      "source": {
+        "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+        "job": "windows-regression",
+        "run_attempt": "1",
+        "run_id": "48188490691",
+        "runner_name_sha256": "ec6afc9c33f51c4ff52c4526e90d6a1c8307492a9701e374910bb5577d4d71c7",
+        "tracked_delta_sha256": null,
+        "tree": "f22108570a1da921814793ddae503590a213b89d"
+      },
+      "wall_seconds": 290.0,
+      "watchdog_reached": false,
+      "watchdog_seconds": null
+    }
+  ],
+  "after_counts": [
+    {
+      "count": 705,
+      "host_platform": "Linux",
+      "phase": "case"
+    },
+    {
+      "count": 47,
+      "host_platform": "Linux",
+      "phase": "hosted-job"
+    },
+    {
+      "count": 4,
+      "host_platform": "Linux",
+      "phase": "native-command"
+    },
+    {
+      "count": 45,
+      "host_platform": "Linux",
+      "phase": "preflight"
+    },
+    {
+      "count": 671,
+      "host_platform": "Windows",
+      "phase": "case"
+    },
+    {
+      "count": 42,
+      "host_platform": "Windows",
+      "phase": "hosted-job"
+    },
+    {
+      "count": 42,
+      "host_platform": "Windows",
+      "phase": "preflight"
+    }
+  ],
+  "attempt": 1,
+  "before_counts": [
+    {
+      "count": 705,
+      "host_platform": "Linux",
+      "phase": "case"
+    },
+    {
+      "count": 46,
+      "host_platform": "Linux",
+      "phase": "hosted-job"
+    },
+    {
+      "count": 2,
+      "host_platform": "Linux",
+      "phase": "native-command"
+    },
+    {
+      "count": 45,
+      "host_platform": "Linux",
+      "phase": "preflight"
+    },
+    {
+      "count": 623,
+      "host_platform": "Windows",
+      "phase": "case"
+    },
+    {
+      "count": 39,
+      "host_platform": "Windows",
+      "phase": "hosted-job"
+    },
+    {
+      "count": 39,
+      "host_platform": "Windows",
+      "phase": "preflight"
+    }
+  ],
+  "original_readers": {
+    "paths": [
+      {
+        "bytes": 39499,
+        "path": "tools/ci/performance_history.py",
+        "sha256": "177d408613f7eb342eefc670a7a7307036dc7e16ba3959424e377f6f11de63c8"
+      },
+      {
+        "bytes": 4676,
+        "path": "tools/ci/job_performance.py",
+        "sha256": "0708162282bc7d10013139fcf1d7f3a38852e7b597dc7f1dee591619f8954fb9"
+      },
+      {
+        "bytes": 10712,
+        "path": "tools/ci/execution_telemetry.py",
+        "sha256": "3022c51d9fc08316c840c68f04417108b9b4b91fa644eb2ede1a891ca7f3d137"
+      },
+      {
+        "bytes": 5833,
+        "path": "tools/ci/execution_policy.py",
+        "sha256": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6"
+      },
+      {
+        "bytes": 16829,
+        "path": "tools/ci/godot_attempt_custody.py",
+        "sha256": "b45d094423d560eca538551922fdcf4d50f4a814d9fcfe2e2db2068d7bf2f3ae"
+      },
+      {
+        "bytes": 11306,
+        "path": "tools/ci/download_godot_custody.py",
+        "sha256": "24cb1b4a6fcb7022300704cebfea5ce040d155aa40b2c8fbfc3fa02ad465474c"
+      },
+      {
+        "bytes": 1023,
+        "path": "godot/tests/support/ci_execution_policy.json",
+        "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc"
+      }
+    ],
+    "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b"
+  },
+  "reader_replay": {
+    "input_errors": [],
+    "job_performance.collect": "passed against independently retained complete original109-job API pages",
+    "performance_history.build_report": "passed with no historical comparison rerun",
+    "performance_history.deduplicate": "passed",
+    "performance_history.read_current": "passed",
+    "source_identity_all1556": "exact P/tree/run/attempt"
+  },
+  "recovered_outputs": {
+    "current.jsonl": {
+      "bytes": 12053414,
+      "sha256": "6c9e31d1dfc7340148eaab2efb341b53d129ea8decb2ca85171bb69c42df98d6"
+    },
+    "summary.json": {
+      "bytes": 1903312,
+      "sha256": "dbc23e8003e20ebd4af1404c56026ea2d82ea9ce6e4625be0986c976090e5b62"
+    },
+    "summary.md": {
+      "bytes": 574,
+      "sha256": "cc969649b484143b9dea3a145b0265d90a1b92d3b7794710f00e2cb0ce9367cc"
+    }
+  },
+  "run_id": 48188490691,
+  "schema": "cybersand.original-P-advisory-timing-backfill.v1",
+  "scope": {
+    "application_descriptors": {
+      "linux": 705,
+      "total": 1376,
+      "windows": 671
+    },
+    "applications_reexecuted": false,
+    "history": "The original hosted historical comparisons remain unchanged; the independent backfill report adds current source-bound rows only.",
+    "original_full_campaign": "106success+3legitimate skips, unchanged",
+    "original_functional_status_changed": false,
+    "physical_or_performance_improvement_claim": false
+  },
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "tree": "f22108570a1da921814793ddae503590a213b89d"
+}

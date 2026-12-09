@@ -1,0 +1,80 @@
+{
+  "schema": "cybersand.fixed-linux-native-producer.independent-review.v1",
+  "reviewer": "mature_performance",
+  "status": "source-custody-budget-review-passed",
+  "compiled_source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+  "compiled_tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5",
+  "observer_branch": "codex/admission-003-completion-003-emission-linux-producer",
+  "reviewed_files": [
+    {
+      "path": "tools/admission_003/completion_003/performance/linux_native_producer.py",
+      "blob_sha": "157b55ad8be8667d90f6c2373e2195b3612a4c52",
+      "bytes": 12650,
+      "sha256": "bcd174d20e1c2946b839c983c52633fa4db4899e80cf7927b3d3c23fcf5c591b"
+    },
+    {
+      "path": "tools/admission_003/completion_003/performance/test_linux_native_producer.py",
+      "blob_sha": "2c4632d8ace5109301820c11be0b1aea257ba01c",
+      "bytes": 10791,
+      "sha256": "c3fafc5b86afe2d5803fb2c9ffe726102dff3be63b07c296cc8cb983b2b434f5"
+    },
+    {
+      "path": ".github/workflows/admission-003-emission-linux-producer.yml",
+      "blob_sha": "4ced4e79c522c730a0c5fe5ad0d17e5a23ec217d",
+      "bytes": 12258,
+      "sha256": "7bea4014476eca9436dca96684187ad149b32b6a82390a6e05d6c826b1202562"
+    }
+  ],
+  "original_recipe": {
+    "path": ".github/workflows/admission-003-completion-002.yml",
+    "source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+    "bytes": 40126,
+    "sha256": "04b4a556fb45232c09a2014e55ae47877e946f38a8a3ead4a348a0d9b154c6f3",
+    "mechanical_exact_run_and_env_blocks": [
+      "Install pinned SCons",
+      "Check out exact godot-cpp source",
+      "Build Linux godot-cpp and CyberSand extension",
+      "Validate and stage exact Linux runtime",
+      "Execute the added exhaustive native domain and sanitizer controls"
+    ],
+    "fetch_delta": "Only the original expected-source argument changes from true workflow GITHUB_SHA to the fixed compiled checkout fdeaa. No environment override.",
+    "capacity_scope": "Original capacity CLI executes against the true observer HEAD/GITHUB_SHA; its host-only selection is independently re-evaluated and is not relabelled as the compiled application."
+  },
+  "source_custody_findings": [
+    "Observer is a distinct actual push head with exact three-path frontier, actual source/tree/provider/branch/job/run/attempt and no tracked/untracked source drift before or after.",
+    "Separate compiled checkout must equal literal fdeaa/tree2b185, with only the two legitimate runtime overlays; GITHUB_* remains unchanged.",
+    "Original native_runtime create/verify and full custody capture/seal/verify bind actual compiled source, all exact native/build inputs, actual ELF/library/toolchain bytes and before/after inputs.",
+    "Original two-library generic runtime.sha256 and actual git HEAD source-sha.txt remain the original staging contract. Extra original manifests and observer identity are additive.",
+    "Pinned Rapier SHA is independently required. No runtime publication, application pass, cache gain or Linux eligibility claim is produced."
+  ],
+  "bounds": {
+    "steps": 17,
+    "declared_step_minutes": 273,
+    "job_minutes": 300,
+    "shared_helper_metadata_seconds": 180,
+    "per_git_seconds_max": 30,
+    "original_compile_seconds_each": 3600,
+    "original_dependency_fetch_seconds": 1200,
+    "original_native_metadata_seconds": 300,
+    "original_domain_step_minutes": 10
+  },
+  "actual_independent_tests": {
+    "tests": 33,
+    "returncode": 0,
+    "unittest_seconds": 0.158,
+    "outer_seconds": 0.37205130900110817,
+    "raw_log": {
+      "blob_sha": "7d0fe305196b649246c219478155286b56fd57a9",
+      "bytes": 3791,
+      "sha256": "c9d600ff45ff6ef0dba608f7802aed3574715354c104a809f925d80bc260dc92"
+    }
+  },
+  "normalization": "Final workflow4ced is mechanically the reviewed db506 body with exactly one terminal blank removed. Helper/tests executed at exact declared byte hashes.",
+  "required_before_consumption": [
+    "Actual successful observer producer run/job/artifact identities and raw upload joins.",
+    "Independent archive rehash/CRC/member inventory and exact compiled marker/source/full native custody replay.",
+    "Separate reviewed adapter provider join retaining true observer identity and fixed compiled application source; current Windows-only comparison remains unchanged.",
+    "Linux original cases are conservative fallback observations only, never emission cache performance evidence."
+  ],
+  "execution_scope": "No native build, runtime artifact, application execution or performance result is established by this source review."
+}

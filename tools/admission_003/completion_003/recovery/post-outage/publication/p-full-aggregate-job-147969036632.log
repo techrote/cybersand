@@ -1,0 +1,1852 @@
+﻿2026-12-09T01:32:50.1011785Z Current runner version: '2.338.2'
+2026-12-09T01:32:50.1038910Z ##[group]Runner Image Provisioner
+2026-12-09T01:32:50.1040021Z Hosted Compute Agent
+2026-12-09T01:32:50.1040668Z Version: 20261111.635
+2026-12-09T01:32:50.1041375Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T01:32:50.1042152Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T01:32:50.1042800Z Worker ID: {61571284-7e80-444a-b93e-51b028a39361}
+2026-12-09T01:32:50.1044056Z Region: westus
+2026-12-09T01:32:50.1044612Z Cloud: Azure
+2026-12-09T01:32:50.1045186Z ##[endgroup]
+2026-12-09T01:32:50.1046754Z ##[group]Operating System
+2026-12-09T01:32:50.1047617Z Ubuntu
+2026-12-09T01:32:50.1048287Z 24.04.5
+2026-12-09T01:32:50.1048849Z LTS
+2026-12-09T01:32:50.1049424Z ##[endgroup]
+2026-12-09T01:32:50.1050022Z ##[group]Runner Image
+2026-12-09T01:32:50.1050632Z Image: ubuntu-24.04
+2026-12-09T01:32:50.1051306Z Version: 20261129.29.1
+2026-12-09T01:32:50.1052627Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-09T01:32:50.1054241Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-09T01:32:50.1055193Z ##[endgroup]
+2026-12-09T01:32:50.1056640Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T01:32:50.1059486Z Actions: read
+2026-12-09T01:32:50.1060213Z Contents: read
+2026-12-09T01:32:50.1060796Z Metadata: read
+2026-12-09T01:32:50.1061403Z PullRequests: read
+2026-12-09T01:32:50.1062106Z ##[endgroup]
+2026-12-09T01:32:50.1064638Z Secret source: Actions
+2026-12-09T01:32:50.1065759Z Cache mode: write
+2026-12-09T01:32:50.1066719Z Prepare workflow directory
+2026-12-09T01:32:50.1506673Z Prepare all required actions
+2026-12-09T01:32:50.1584623Z Getting action download info
+2026-12-09T01:32:50.5079525Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-09T01:32:51.1227518Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-09T01:32:51.4206108Z Uses: techrote/cybersand/.github/workflows/gdextension.yml@refs/heads/integration/cumulative-foundation-performance-closure-002 (4ef3b80abec9ffb29186467ba11258abb538ef3b)
+2026-12-09T01:32:51.4211898Z ##[group] Inputs
+2026-12-09T01:32:51.4212528Z   custody_job_prefix: full-godot / 
+2026-12-09T01:32:51.4213149Z ##[endgroup]
+2026-12-09T01:32:51.4213692Z Complete job name: full-godot / linux x86_64
+2026-12-09T01:32:51.5240826Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-09T01:32:51.5242053Z with:
+2026-12-09T01:32:51.5242582Z   repository: techrote/cybersand
+2026-12-09T01:32:51.5246959Z   token: ***
+2026-12-09T01:32:51.5247650Z   ssh-strict: true
+2026-12-09T01:32:51.5248168Z   ssh-user: git
+2026-12-09T01:32:51.5248657Z   persist-credentials: true
+2026-12-09T01:32:51.5249200Z   clean: true
+2026-12-09T01:32:51.5249721Z   sparse-checkout-cone-mode: true
+2026-12-09T01:32:51.5250307Z   fetch-depth: 1
+2026-12-09T01:32:51.5250835Z   fetch-tags: false
+2026-12-09T01:32:51.5251326Z   show-progress: true
+2026-12-09T01:32:51.5251821Z   lfs: false
+2026-12-09T01:32:51.5252287Z   submodules: false
+2026-12-09T01:32:51.5252792Z   set-safe-directory: true
+2026-12-09T01:32:51.5253609Z env:
+2026-12-09T01:32:51.5254100Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T01:32:51.5255252Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-09T01:32:51.5256586Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-09T01:32:51.5257659Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-09T01:32:51.5258419Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-09T01:32:51.5259723Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-09T01:32:51.5261166Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-09T01:32:51.5262407Z ##[endgroup]
+2026-12-09T01:32:54.3463157Z Syncing repository: techrote/cybersand
+2026-12-09T01:32:54.3464925Z ##[group]Getting Git version info
+2026-12-09T01:32:54.3465446Z Working directory is '/home/runner/work/cybersand/cybersand'
+2026-12-09T01:32:54.3466294Z [command]/usr/bin/git version
+2026-12-09T01:32:54.4987000Z git version 2.56.1
+2026-12-09T01:32:54.5011777Z ##[endgroup]
+2026-12-09T01:32:54.5028204Z Temporarily overriding HOME='/home/runner/work/_temp/ac17393d-9079-4328-ae09-601b981620a3' before making global git config changes
+2026-12-09T01:32:54.5029705Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T01:32:54.5035615Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-09T01:32:54.5313486Z Deleting the contents of '/home/runner/work/cybersand/cybersand'
+2026-12-09T01:32:54.5318291Z ##[group]Initializing the repository
+2026-12-09T01:32:54.5323159Z [command]/usr/bin/git init /home/runner/work/cybersand/cybersand
+2026-12-09T01:32:54.6109685Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T01:32:54.6110618Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T01:32:54.6111406Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T01:32:54.6112034Z hint: call:
+2026-12-09T01:32:54.6112338Z hint:
+2026-12-09T01:32:54.6112849Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T01:32:54.6113342Z hint:
+2026-12-09T01:32:54.6113801Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T01:32:54.6114546Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T01:32:54.6115146Z hint:
+2026-12-09T01:32:54.6115466Z hint: 	git branch -m <name>
+2026-12-09T01:32:54.6115829Z hint:
+2026-12-09T01:32:54.6116329Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T01:32:54.6260206Z Initialized empty Git repository in /home/runner/work/cybersand/cybersand/.git/
+2026-12-09T01:32:54.6273845Z [command]/usr/bin/git remote add origin https://github.com/techrote/cybersand
+2026-12-09T01:32:54.6611674Z ##[endgroup]
+2026-12-09T01:32:54.6612456Z ##[group]Disabling automatic garbage collection
+2026-12-09T01:32:54.6616387Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T01:32:54.6668180Z ##[endgroup]
+2026-12-09T01:32:54.6669165Z ##[group]Setting up auth
+2026-12-09T01:32:54.6676883Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T01:32:54.6730043Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T01:32:54.9201829Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T01:32:54.9258778Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T01:32:54.9545484Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T01:32:54.9608341Z ##[endgroup]
+2026-12-09T01:32:54.9609120Z ##[group]Fetching the repository
+2026-12-09T01:32:54.9622913Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4ef3b80abec9ffb29186467ba11258abb538ef3b:refs/remotes/origin/integration/cumulative-foundation-performance-closure-002
+2026-12-09T01:33:17.0109208Z From https://github.com/techrote/cybersand
+2026-12-09T01:33:17.0110007Z  * [new ref]         4ef3b80abec9ffb29186467ba11258abb538ef3b -> origin/integration/cumulative-foundation-performance-closure-002
+2026-12-09T01:33:17.0111273Z ##[endgroup]
+2026-12-09T01:33:17.0111663Z ##[group]Determining the checkout info
+2026-12-09T01:33:17.0112795Z ##[endgroup]
+2026-12-09T01:33:17.0113666Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T01:33:17.0323645Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T01:33:17.0373034Z ##[group]Checking out the ref
+2026-12-09T01:33:17.0381137Z [command]/usr/bin/git checkout --progress --force -B integration/cumulative-foundation-performance-closure-002 refs/remotes/origin/integration/cumulative-foundation-performance-closure-002
+2026-12-09T01:33:18.0685700Z Updating files:  20% (3158/15089)
+2026-12-09T01:33:18.1216581Z Updating files:  21% (3169/15089)
+2026-12-09T01:33:18.1906573Z Updating files:  22% (3320/15089)
+2026-12-09T01:33:18.2149113Z Updating files:  23% (3471/15089)
+2026-12-09T01:33:18.2503642Z Updating files:  24% (3622/15089)
+2026-12-09T01:33:18.2783598Z Updating files:  25% (3773/15089)
+2026-12-09T01:33:18.3161071Z Updating files:  26% (3924/15089)
+2026-12-09T01:33:18.3424766Z Updating files:  27% (4075/15089)
+2026-12-09T01:33:18.4791319Z Updating files:  28% (4225/15089)
+2026-12-09T01:33:18.4906098Z Updating files:  29% (4376/15089)
+2026-12-09T01:33:18.5036569Z Updating files:  30% (4527/15089)
+2026-12-09T01:33:18.5158744Z Updating files:  31% (4678/15089)
+2026-12-09T01:33:18.5334449Z Updating files:  32% (4829/15089)
+2026-12-09T01:33:18.6164890Z Updating files:  33% (4980/15089)
+2026-12-09T01:33:18.6483118Z Updating files:  34% (5131/15089)
+2026-12-09T01:33:18.6618572Z Updating files:  35% (5282/15089)
+2026-12-09T01:33:18.6907857Z Updating files:  36% (5433/15089)
+2026-12-09T01:33:18.7027609Z Updating files:  37% (5583/15089)
+2026-12-09T01:33:18.7293560Z Updating files:  38% (5734/15089)
+2026-12-09T01:33:18.7426304Z Updating files:  39% (5885/15089)
+2026-12-09T01:33:18.7899559Z Updating files:  40% (6036/15089)
+2026-12-09T01:33:18.8258593Z Updating files:  41% (6187/15089)
+2026-12-09T01:33:18.8411695Z Updating files:  42% (6338/15089)
+2026-12-09T01:33:18.8811782Z Updating files:  43% (6489/15089)
+2026-12-09T01:33:18.9318991Z Updating files:  44% (6640/15089)
+2026-12-09T01:33:19.0053612Z Updating files:  45% (6791/15089)
+2026-12-09T01:33:19.0639126Z Updating files:  46% (6941/15089)
+2026-12-09T01:33:19.0704965Z Updating files:  46% (7059/15089)
+2026-12-09T01:33:19.1211965Z Updating files:  47% (7092/15089)
+2026-12-09T01:33:19.1499102Z Updating files:  48% (7243/15089)
+2026-12-09T01:33:19.1828744Z Updating files:  49% (7394/15089)
+2026-12-09T01:33:19.1963500Z Updating files:  50% (7545/15089)
+2026-12-09T01:33:19.2089272Z Updating files:  51% (7696/15089)
+2026-12-09T01:33:19.2235672Z Updating files:  52% (7847/15089)
+2026-12-09T01:33:19.2550374Z Updating files:  53% (7998/15089)
+2026-12-09T01:33:19.2652968Z Updating files:  54% (8149/15089)
+2026-12-09T01:33:19.2885490Z Updating files:  55% (8299/15089)
+2026-12-09T01:33:19.2998732Z Updating files:  56% (8450/15089)
+2026-12-09T01:33:19.3188383Z Updating files:  57% (8601/15089)
+2026-12-09T01:33:19.3420155Z Updating files:  58% (8752/15089)
+2026-12-09T01:33:19.3606660Z Updating files:  59% (8903/15089)
+2026-12-09T01:33:19.3943333Z Updating files:  60% (9054/15089)
+2026-12-09T01:33:19.6628435Z Updating files:  61% (9205/15089)
+2026-12-09T01:33:19.7039046Z Updating files:  62% (9356/15089)
+2026-12-09T01:33:19.8477934Z Updating files:  63% (9507/15089)
+2026-12-09T01:33:19.9984409Z Updating files:  64% (9657/15089)
+2026-12-09T01:33:20.0175311Z Updating files:  65% (9808/15089)
+2026-12-09T01:33:20.0357987Z Updating files:  66% (9959/15089)
+2026-12-09T01:33:20.0648871Z Updating files:  67% (10110/15089)
+2026-12-09T01:33:20.0834604Z Updating files:  67% (10197/15089)
+2026-12-09T01:33:20.1013981Z Updating files:  68% (10261/15089)
+2026-12-09T01:33:20.3436583Z Updating files:  69% (10412/15089)
+2026-12-09T01:33:20.5070248Z Updating files:  70% (10563/15089)
+2026-12-09T01:33:20.5454258Z Updating files:  71% (10714/15089)
+2026-12-09T01:33:20.5986389Z Updating files:  72% (10865/15089)
+2026-12-09T01:33:21.3248207Z Updating files:  73% (11015/15089)
+2026-12-09T01:33:21.3434732Z Updating files:  73% (11061/15089)
+2026-12-09T01:33:21.3585385Z Updating files:  74% (11166/15089)
+2026-12-09T01:33:21.3730623Z Updating files:  75% (11317/15089)
+2026-12-09T01:33:21.3888410Z Updating files:  76% (11468/15089)
+2026-12-09T01:33:21.4034636Z Updating files:  77% (11619/15089)
+2026-12-09T01:33:21.4158467Z Updating files:  78% (11770/15089)
+2026-12-09T01:33:21.4278003Z Updating files:  79% (11921/15089)
+2026-12-09T01:33:21.4408978Z Updating files:  80% (12072/15089)
+2026-12-09T01:33:21.4545946Z Updating files:  81% (12223/15089)
+2026-12-09T01:33:21.4659963Z Updating files:  82% (12373/15089)
+2026-12-09T01:33:21.4788698Z Updating files:  83% (12524/15089)
+2026-12-09T01:33:21.4958887Z Updating files:  84% (12675/15089)
+2026-12-09T01:33:21.5110547Z Updating files:  85% (12826/15089)
+2026-12-09T01:33:21.5308814Z Updating files:  86% (12977/15089)
+2026-12-09T01:33:21.5507920Z Updating files:  87% (13128/15089)
+2026-12-09T01:33:21.5827718Z Updating files:  88% (13279/15089)
+2026-12-09T01:33:21.5953746Z Updating files:  89% (13430/15089)
+2026-12-09T01:33:21.6087730Z Updating files:  90% (13581/15089)
+2026-12-09T01:33:21.6225646Z Updating files:  91% (13731/15089)
+2026-12-09T01:33:21.6513321Z Updating files:  92% (13882/15089)
+2026-12-09T01:33:21.6679126Z Updating files:  93% (14033/15089)
+2026-12-09T01:33:21.6851062Z Updating files:  94% (14184/15089)
+2026-12-09T01:33:21.6984596Z Updating files:  95% (14335/15089)
+2026-12-09T01:33:21.7112327Z Updating files:  96% (14486/15089)
+2026-12-09T01:33:21.7238098Z Updating files:  97% (14637/15089)
+2026-12-09T01:33:21.7621253Z Updating files:  98% (14788/15089)
+2026-12-09T01:33:21.7740219Z Updating files:  99% (14939/15089)
+2026-12-09T01:33:21.7741169Z Updating files: 100% (15089/15089)
+2026-12-09T01:33:21.7741609Z Updating files: 100% (15089/15089), done.
+2026-12-09T01:33:21.7927860Z Switched to a new branch 'integration/cumulative-foundation-performance-closure-002'
+2026-12-09T01:33:21.7929442Z branch 'integration/cumulative-foundation-performance-closure-002' set up to track 'origin/integration/cumulative-foundation-performance-closure-002'.
+2026-12-09T01:33:21.9223188Z ##[endgroup]
+2026-12-09T01:33:21.9282589Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T01:33:21.9325729Z 4ef3b80abec9ffb29186467ba11258abb538ef3b
+2026-12-09T01:33:21.9750975Z ##[group]Run python3 tools/ci/godot_attempt_custody.py --platform linux --shard-count "$SHARD_COUNT" --job-prefix "full-godot / " --output build/linux-custody.json
+2026-12-09T01:33:21.9752467Z [36;1mpython3 tools/ci/godot_attempt_custody.py --platform linux --shard-count "$SHARD_COUNT" --job-prefix "full-godot / " --output build/linux-custody.json[0m
+2026-12-09T01:33:21.9804293Z shell: /usr/bin/bash -e {0}
+2026-12-09T01:33:21.9804640Z env:
+2026-12-09T01:33:21.9804881Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T01:33:21.9805495Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-09T01:33:21.9806264Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-09T01:33:21.9806770Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-09T01:33:21.9807416Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-09T01:33:21.9808249Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-09T01:33:21.9809167Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-09T01:33:21.9813384Z   GITHUB_TOKEN: ***
+2026-12-09T01:33:21.9813638Z   SHARD_COUNT: 45
+2026-12-09T01:33:21.9813867Z ##[endgroup]
+2026-12-09T01:33:26.2762422Z Selected 45 original linux shard artifacts for attempt 1
+2026-12-09T01:33:26.2948886Z ##[group]Run python3 tools/ci/download_godot_custody.py --custody build/linux-custody.json --group shards --destination build/linux-coverage-input
+2026-12-09T01:33:26.2949977Z [36;1mpython3 tools/ci/download_godot_custody.py --custody build/linux-custody.json --group shards --destination build/linux-coverage-input[0m
+2026-12-09T01:33:26.2993672Z shell: /usr/bin/bash -e {0}
+2026-12-09T01:33:26.2993952Z env:
+2026-12-09T01:33:26.2994161Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T01:33:26.2994733Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-09T01:33:26.2995427Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-09T01:33:26.2995885Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-09T01:33:26.2996247Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-09T01:33:26.2996989Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-09T01:33:26.2998107Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-09T01:33:26.3001451Z   GITHUB_TOKEN: ***
+2026-12-09T01:33:26.3001669Z ##[endgroup]
+2026-12-09T01:34:31.8453965Z Downloaded 45 exact shards artifact(s); SHA-256 and ZIP verified
+2026-12-09T01:34:31.8642550Z ##[group]Run python3 tools/ci/download_godot_custody.py --custody build/linux-custody.json --group plan --destination build/coverage-plan
+2026-12-09T01:34:31.8644308Z [36;1mpython3 tools/ci/download_godot_custody.py --custody build/linux-custody.json --group plan --destination build/coverage-plan[0m
+2026-12-09T01:34:31.8699702Z shell: /usr/bin/bash -e {0}
+2026-12-09T01:34:31.8700124Z env:
+2026-12-09T01:34:31.8700466Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T01:34:31.8701201Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-09T01:34:31.8701906Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-09T01:34:31.8702891Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-09T01:34:31.8703482Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-09T01:34:31.8704715Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-09T01:34:31.8706063Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-09T01:34:31.8712145Z   GITHUB_TOKEN: ***
+2026-12-09T01:34:31.8712399Z ##[endgroup]
+2026-12-09T01:34:32.8785589Z Downloaded 1 exact plan artifact(s); SHA-256 and ZIP verified
+2026-12-09T01:34:32.8938744Z ##[group]Run python3 tools/ci/download_godot_custody.py --custody build/linux-custody.json --group runtime --destination build/linux-runtime
+2026-12-09T01:34:32.8939810Z [36;1mpython3 tools/ci/download_godot_custody.py --custody build/linux-custody.json --group runtime --destination build/linux-runtime[0m
+2026-12-09T01:34:32.8982310Z shell: /usr/bin/bash -e {0}
+2026-12-09T01:34:32.8982582Z env:
+2026-12-09T01:34:32.8982798Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T01:34:32.8983368Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-09T01:34:32.8984090Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-09T01:34:32.8984538Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-09T01:34:32.8984892Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-09T01:34:32.8985619Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-09T01:34:32.8986386Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-09T01:34:32.8989891Z   GITHUB_TOKEN: ***
+2026-12-09T01:34:32.8990124Z ##[endgroup]
+2026-12-09T01:34:36.1115911Z Downloaded 1 exact runtime artifact(s); SHA-256 and ZIP verified
+2026-12-09T01:34:36.1286939Z ##[group]Run set -euo pipefail
+2026-12-09T01:34:36.1287613Z [36;1mset -euo pipefail[0m
+2026-12-09T01:34:36.1287869Z [36;1mmkdir -p build[0m
+2026-12-09T01:34:36.1288221Z [36;1mif [[ "$PLAN_RESULT" != success || ! "$SHARD_COUNT" =~ ^[1-9][0-9]*$ ]]; then[0m
+2026-12-09T01:34:36.1289209Z [36;1m  echo "Linux coverage incomplete: execution plan failed or has no valid shard count (plan=$PLAN_RESULT)" | tee build/linux-coverage-verification.log[0m
+2026-12-09T01:34:36.1289852Z [36;1m  exit 1[0m
+2026-12-09T01:34:36.1290050Z [36;1mfi[0m
+2026-12-09T01:34:36.1290372Z [36;1m(cd build/linux-runtime && sha256sum --check --strict runtime.sha256)[0m
+2026-12-09T01:34:36.1290827Z [36;1mpython3 tools/ci/verify_linux_godot_shards.py \[0m
+2026-12-09T01:34:36.1291266Z [36;1m  --root build/linux-coverage-input --runtime build/linux-runtime \[0m
+2026-12-09T01:34:36.1291818Z [36;1m  --source-sha "4ef3b80abec9ffb29186467ba11258abb538ef3b" --run-id "48188490691" \[0m
+2026-12-09T01:34:36.1292310Z [36;1m  --attempt "1" \[0m
+2026-12-09T01:34:36.1292776Z [36;1m  --custody build/linux-custody.json --execution-plan build/coverage-plan/execution-plan.json \[0m
+2026-12-09T01:34:36.1293283Z [36;1m  --shard-count "$SHARD_COUNT" \[0m
+2026-12-09T01:34:36.1293681Z [36;1m  --godot-version "$GODOT_VERSION" --output build/linux-coverage.json[0m
+2026-12-09T01:34:36.1294085Z [36;1mtest "$SHARD_RESULT" = "success"[0m
+2026-12-09T01:34:36.1294380Z [36;1mtest "$ART_SMOKE_RESULT" = "success"[0m
+2026-12-09T01:34:36.1336484Z shell: /usr/bin/bash -e {0}
+2026-12-09T01:34:36.1336735Z env:
+2026-12-09T01:34:36.1336949Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T01:34:36.1337670Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-09T01:34:36.1338373Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-09T01:34:36.1338829Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-09T01:34:36.1339211Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-09T01:34:36.1339880Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-09T01:34:36.1340632Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-09T01:34:36.1341081Z   SHARD_RESULT: success
+2026-12-09T01:34:36.1341328Z   ART_SMOKE_RESULT: success
+2026-12-09T01:34:36.1341565Z   PLAN_RESULT: success
+2026-12-09T01:34:36.1341772Z   SHARD_COUNT: 45
+2026-12-09T01:34:36.1341975Z ##[endgroup]
+2026-12-09T01:34:36.1495421Z libcybersand_native.linux.x86_64.so: OK
+2026-12-09T01:34:36.2336553Z libgodot_rapier.linux.x86_64-unknown-linux-gnu.so: OK
+2026-12-09T01:34:55.4227764Z {
+2026-12-09T01:34:55.4228300Z   "artifact_custody": {
+2026-12-09T01:34:55.4228929Z     "consumer_attempt": "1",
+2026-12-09T01:34:55.4229580Z     "job_prefix": "full-godot / ",
+2026-12-09T01:34:55.4230233Z     "plan": {
+2026-12-09T01:34:55.4230919Z       "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4232154Z       "artifact_digest": "sha256:3b2fd97ca36f3b2737769bc5096116e894cba31acad6b8dbd0f31a966af36721",
+2026-12-09T01:34:55.4233080Z       "artifact_id": 16231090544,
+2026-12-09T01:34:55.4233668Z       "completed_at": "2026-12-08T23:39:01Z",
+2026-12-09T01:34:55.4234075Z       "job_id": 147909779407,
+2026-12-09T01:34:55.4234615Z       "job_name": "full-godot / complete execution budgets",
+2026-12-09T01:34:55.4235440Z       "name": "godot-execution-plan-48188490691-1",
+2026-12-09T01:34:55.4236107Z       "producer_attempt": "1",
+2026-12-09T01:34:55.4236455Z       "started_at": "2026-12-08T23:37:43Z"
+2026-12-09T01:34:55.4236807Z     },
+2026-12-09T01:34:55.4237069Z     "platform": "linux",
+2026-12-09T01:34:55.4237946Z     "read_retries": [],
+2026-12-09T01:34:55.4238244Z     "run_id": "48188490691",
+2026-12-09T01:34:55.4238548Z     "runtime": {
+2026-12-09T01:34:55.4239304Z       "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4240018Z       "artifact_digest": "sha256:49943ff1f355cb6521e2858b4fcde8204d0a6677cdc4670d2f7ec089590acfac",
+2026-12-09T01:34:55.4240563Z       "artifact_id": 16232095342,
+2026-12-09T01:34:55.4240850Z       "completed_at": "2026-12-08T23:43:42Z",
+2026-12-09T01:34:55.4241391Z       "job_id": 147909779271,
+2026-12-09T01:34:55.4241683Z       "job_name": "full-godot / linux build x86_64",
+2026-12-09T01:34:55.4242033Z       "name": "linux-runtime-48188490691-1",
+2026-12-09T01:34:55.4242348Z       "producer_attempt": "1",
+2026-12-09T01:34:55.4242622Z       "started_at": "2026-12-08T23:37:43Z"
+2026-12-09T01:34:55.4242898Z     },
+2026-12-09T01:34:55.4243122Z     "schema": "godot-artifact-custody-v1",
+2026-12-09T01:34:55.4243424Z     "shard_count": 45,
+2026-12-09T01:34:55.4243658Z     "shards": {
+2026-12-09T01:34:55.4243863Z       "0": {
+2026-12-09T01:34:55.4244150Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4244768Z         "artifact_digest": "sha256:c497cf83a972d56da143111de98c29e19831615ed124f5a035d52c5a617ce2f3",
+2026-12-09T01:34:55.4245293Z         "artifact_id": 16231084787,
+2026-12-09T01:34:55.4245581Z         "completed_at": "2026-12-09T00:07:35Z",
+2026-12-09T01:34:55.4245886Z         "job_id": 147913068191,
+2026-12-09T01:34:55.4246199Z         "job_name": "full-godot / linux regression shard 0",
+2026-12-09T01:34:55.4246583Z         "name": "linux-godot-shard-0-48188490691-1",
+2026-12-09T01:34:55.4246916Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4247400Z         "started_at": "2026-12-09T00:02:04Z"
+2026-12-09T01:34:55.4247686Z       },
+2026-12-09T01:34:55.4247875Z       "1": {
+2026-12-09T01:34:55.4248160Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4248757Z         "artifact_digest": "sha256:ab3b4d36ca926509c0a2eede80d8c68f4a0383eda185ab15ba5047bb0ee634d9",
+2026-12-09T01:34:55.4249293Z         "artifact_id": 16232806897,
+2026-12-09T01:34:55.4249590Z         "completed_at": "2026-12-09T00:20:29Z",
+2026-12-09T01:34:55.4249893Z         "job_id": 147913068061,
+2026-12-09T01:34:55.4250208Z         "job_name": "full-godot / linux regression shard 1",
+2026-12-09T01:34:55.4250586Z         "name": "linux-godot-shard-1-48188490691-1",
+2026-12-09T01:34:55.4250893Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4251163Z         "started_at": "2026-12-09T00:11:27Z"
+2026-12-09T01:34:55.4251419Z       },
+2026-12-09T01:34:55.4251591Z       "10": {
+2026-12-09T01:34:55.4251857Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4252384Z         "artifact_digest": "sha256:e7a4154cc86a1a62bc154c5867fd39f2277cf1a569326fe5a7ac69bfd12f799c",
+2026-12-09T01:34:55.4252848Z         "artifact_id": 16233936873,
+2026-12-09T01:34:55.4253117Z         "completed_at": "2026-12-09T00:27:52Z",
+2026-12-09T01:34:55.4253392Z         "job_id": 147913068066,
+2026-12-09T01:34:55.4253682Z         "job_name": "full-godot / linux regression shard 10",
+2026-12-09T01:34:55.4254043Z         "name": "linux-godot-shard-10-48188490691-1",
+2026-12-09T01:34:55.4254345Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4254597Z         "started_at": "2026-12-09T00:24:38Z"
+2026-12-09T01:34:55.4254857Z       },
+2026-12-09T01:34:55.4255052Z       "11": {
+2026-12-09T01:34:55.4255322Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4255853Z         "artifact_digest": "sha256:8c215fe8522d254303804e56cf7ac7df6514b7cd2c9edc7fdc353d13fbf67b95",
+2026-12-09T01:34:55.4256331Z         "artifact_id": 16234567570,
+2026-12-09T01:34:55.4256596Z         "completed_at": "2026-12-09T00:28:44Z",
+2026-12-09T01:34:55.4256870Z         "job_id": 147913068171,
+2026-12-09T01:34:55.4257336Z         "job_name": "full-godot / linux regression shard 11",
+2026-12-09T01:34:55.4257803Z         "name": "linux-godot-shard-11-48188490691-1",
+2026-12-09T01:34:55.4258105Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4258357Z         "started_at": "2026-12-09T00:26:08Z"
+2026-12-09T01:34:55.4258764Z       },
+2026-12-09T01:34:55.4258946Z       "12": {
+2026-12-09T01:34:55.4259204Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4259731Z         "artifact_digest": "sha256:7a6bb28a53209b7326836e48d81f0a34ce511a7f5659566e4f0fa0ce4cc457ea",
+2026-12-09T01:34:55.4260408Z         "artifact_id": 16233863419,
+2026-12-09T01:34:55.4260667Z         "completed_at": "2026-12-09T00:33:36Z",
+2026-12-09T01:34:55.4260936Z         "job_id": 147913068009,
+2026-12-09T01:34:55.4261217Z         "job_name": "full-godot / linux regression shard 12",
+2026-12-09T01:34:55.4261566Z         "name": "linux-godot-shard-12-48188490691-1",
+2026-12-09T01:34:55.4261876Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4262130Z         "started_at": "2026-12-09T00:29:52Z"
+2026-12-09T01:34:55.4262382Z       },
+2026-12-09T01:34:55.4262554Z       "13": {
+2026-12-09T01:34:55.4262818Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4263351Z         "artifact_digest": "sha256:5159c44fb6940e8350befff50eaeff9bf2d85c63578fe914d5eca5ebd3868a38",
+2026-12-09T01:34:55.4263817Z         "artifact_id": 16234343177,
+2026-12-09T01:34:55.4264075Z         "completed_at": "2026-12-09T00:40:26Z",
+2026-12-09T01:34:55.4264347Z         "job_id": 147913068046,
+2026-12-09T01:34:55.4264634Z         "job_name": "full-godot / linux regression shard 13",
+2026-12-09T01:34:55.4264983Z         "name": "linux-godot-shard-13-48188490691-1",
+2026-12-09T01:34:55.4265286Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4265539Z         "started_at": "2026-12-09T00:37:52Z"
+2026-12-09T01:34:55.4265799Z       },
+2026-12-09T01:34:55.4265973Z       "14": {
+2026-12-09T01:34:55.4266227Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4266737Z         "artifact_digest": "sha256:f91d5ed4642293b58e975ddf5db00f5fc2b42762c343417de45c5339e2cb2d87",
+2026-12-09T01:34:55.4267419Z         "artifact_id": 16234971675,
+2026-12-09T01:34:55.4267684Z         "completed_at": "2026-12-09T00:42:12Z",
+2026-12-09T01:34:55.4267952Z         "job_id": 147913068105,
+2026-12-09T01:34:55.4268228Z         "job_name": "full-godot / linux regression shard 14",
+2026-12-09T01:34:55.4268568Z         "name": "linux-godot-shard-14-48188490691-1",
+2026-12-09T01:34:55.4268858Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4269147Z         "started_at": "2026-12-09T00:38:54Z"
+2026-12-09T01:34:55.4269399Z       },
+2026-12-09T01:34:55.4269567Z       "15": {
+2026-12-09T01:34:55.4269815Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4270321Z         "artifact_digest": "sha256:17c2c8deb224c1a8200755d822ff14ce2caab364093214ca4c432bf7e22c72b4",
+2026-12-09T01:34:55.4270774Z         "artifact_id": 16234083731,
+2026-12-09T01:34:55.4271027Z         "completed_at": "2026-12-09T00:45:08Z",
+2026-12-09T01:34:55.4271296Z         "job_id": 147913068169,
+2026-12-09T01:34:55.4271575Z         "job_name": "full-godot / linux regression shard 15",
+2026-12-09T01:34:55.4271918Z         "name": "linux-godot-shard-15-48188490691-1",
+2026-12-09T01:34:55.4272220Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4272464Z         "started_at": "2026-12-09T00:41:10Z"
+2026-12-09T01:34:55.4272714Z       },
+2026-12-09T01:34:55.4272884Z       "16": {
+2026-12-09T01:34:55.4273136Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4273632Z         "artifact_digest": "sha256:e256784e0a76d87b79e115c11f16a4c7a94562184b785db9358a3e6de0493520",
+2026-12-09T01:34:55.4274080Z         "artifact_id": 16234862652,
+2026-12-09T01:34:55.4274333Z         "completed_at": "2026-12-09T00:45:03Z",
+2026-12-09T01:34:55.4274601Z         "job_id": 147913068282,
+2026-12-09T01:34:55.4274875Z         "job_name": "full-godot / linux regression shard 16",
+2026-12-09T01:34:55.4275219Z         "name": "linux-godot-shard-16-48188490691-1",
+2026-12-09T01:34:55.4275513Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4275757Z         "started_at": "2026-12-09T00:41:30Z"
+2026-12-09T01:34:55.4276149Z       },
+2026-12-09T01:34:55.4276329Z       "17": {
+2026-12-09T01:34:55.4276581Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4277092Z         "artifact_digest": "sha256:9f97bff7c47dadea651e3567d635d1aa6199b91f74379fba78fb3ee69c8c48c2",
+2026-12-09T01:34:55.4277934Z         "artifact_id": 16235596140,
+2026-12-09T01:34:55.4278206Z         "completed_at": "2026-12-09T00:45:40Z",
+2026-12-09T01:34:55.4278488Z         "job_id": 147913068242,
+2026-12-09T01:34:55.4278775Z         "job_name": "full-godot / linux regression shard 17",
+2026-12-09T01:34:55.4279126Z         "name": "linux-godot-shard-17-48188490691-1",
+2026-12-09T01:34:55.4279432Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4279687Z         "started_at": "2026-12-09T00:42:52Z"
+2026-12-09T01:34:55.4279948Z       },
+2026-12-09T01:34:55.4280119Z       "18": {
+2026-12-09T01:34:55.4280378Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4280893Z         "artifact_digest": "sha256:8f65a5dcd589dcf01a8fe84d23584f993a70ab4978986bf4b8670173264685db",
+2026-12-09T01:34:55.4281345Z         "artifact_id": 16235776440,
+2026-12-09T01:34:55.4281604Z         "completed_at": "2026-12-09T00:47:53Z",
+2026-12-09T01:34:55.4281871Z         "job_id": 147913070974,
+2026-12-09T01:34:55.4282155Z         "job_name": "full-godot / linux regression shard 18",
+2026-12-09T01:34:55.4282495Z         "name": "linux-godot-shard-18-48188490691-1",
+2026-12-09T01:34:55.4282793Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4283041Z         "started_at": "2026-12-09T00:45:09Z"
+2026-12-09T01:34:55.4283292Z       },
+2026-12-09T01:34:55.4283459Z       "19": {
+2026-12-09T01:34:55.4283710Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4284211Z         "artifact_digest": "sha256:409e9242bc21a3a1e182b9468b704892afe93c6396d216e23d747d441564c57e",
+2026-12-09T01:34:55.4284660Z         "artifact_id": 16235635803,
+2026-12-09T01:34:55.4284917Z         "completed_at": "2026-12-09T00:48:32Z",
+2026-12-09T01:34:55.4285179Z         "job_id": 147913071126,
+2026-12-09T01:34:55.4285453Z         "job_name": "full-godot / linux regression shard 19",
+2026-12-09T01:34:55.4285793Z         "name": "linux-godot-shard-19-48188490691-1",
+2026-12-09T01:34:55.4286091Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4286338Z         "started_at": "2026-12-09T00:45:45Z"
+2026-12-09T01:34:55.4286587Z       },
+2026-12-09T01:34:55.4286757Z       "2": {
+2026-12-09T01:34:55.4287006Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4287645Z         "artifact_digest": "sha256:a18d084414784decddac4a6ec298cd4050b9d5d8348fbcf589a47000bec28d83",
+2026-12-09T01:34:55.4288106Z         "artifact_id": 16232636985,
+2026-12-09T01:34:55.4288361Z         "completed_at": "2026-12-09T00:17:57Z",
+2026-12-09T01:34:55.4288627Z         "job_id": 147913068033,
+2026-12-09T01:34:55.4288908Z         "job_name": "full-godot / linux regression shard 2",
+2026-12-09T01:34:55.4289254Z         "name": "linux-godot-shard-2-48188490691-1",
+2026-12-09T01:34:55.4289549Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4289802Z         "started_at": "2026-12-09T00:10:53Z"
+2026-12-09T01:34:55.4310219Z       },
+2026-12-09T01:34:55.4310437Z       "20": {
+2026-12-09T01:34:55.4310748Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4311657Z         "artifact_digest": "sha256:54d874a4fc517ce8cfcfcfbe4d2f4697b2d695c67c4a39b466abbf75736d1866",
+2026-12-09T01:34:55.4312528Z         "artifact_id": 16234889572,
+2026-12-09T01:34:55.4313006Z         "completed_at": "2026-12-09T00:56:06Z",
+2026-12-09T01:34:55.4313508Z         "job_id": 147913071181,
+2026-12-09T01:34:55.4314030Z         "job_name": "full-godot / linux regression shard 20",
+2026-12-09T01:34:55.4314656Z         "name": "linux-godot-shard-20-48188490691-1",
+2026-12-09T01:34:55.4314974Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4315444Z         "started_at": "2026-12-09T00:52:54Z"
+2026-12-09T01:34:55.4315717Z       },
+2026-12-09T01:34:55.4315892Z       "21": {
+2026-12-09T01:34:55.4316163Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4316705Z         "artifact_digest": "sha256:b9295b9e158fd5301fde179f79ef785c32c500f7ec6f9e1a1fc0a13e7df1edaa",
+2026-12-09T01:34:55.4317604Z         "artifact_id": 16234969876,
+2026-12-09T01:34:55.4317880Z         "completed_at": "2026-12-09T00:58:37Z",
+2026-12-09T01:34:55.4318160Z         "job_id": 147913071280,
+2026-12-09T01:34:55.4318452Z         "job_name": "full-godot / linux regression shard 21",
+2026-12-09T01:34:55.4318830Z         "name": "linux-godot-shard-21-48188490691-1",
+2026-12-09T01:34:55.4319136Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4319392Z         "started_at": "2026-12-09T00:55:57Z"
+2026-12-09T01:34:55.4319647Z       },
+2026-12-09T01:34:55.4319820Z       "22": {
+2026-12-09T01:34:55.4320081Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4320608Z         "artifact_digest": "sha256:39f38e345b6fedb00a82b0d4711e3f41b0ebe08a6d9187ec60754eff35b13aa5",
+2026-12-09T01:34:55.4321074Z         "artifact_id": 16236306247,
+2026-12-09T01:34:55.4321333Z         "completed_at": "2026-12-09T00:58:29Z",
+2026-12-09T01:34:55.4321605Z         "job_id": 147913071556,
+2026-12-09T01:34:55.4321891Z         "job_name": "full-godot / linux regression shard 22",
+2026-12-09T01:34:55.4322235Z         "name": "linux-godot-shard-22-48188490691-1",
+2026-12-09T01:34:55.4322535Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4322783Z         "started_at": "2026-12-09T00:56:26Z"
+2026-12-09T01:34:55.4323031Z       },
+2026-12-09T01:34:55.4323198Z       "23": {
+2026-12-09T01:34:55.4323448Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4323969Z         "artifact_digest": "sha256:ecdaf6011944beea999fe8b24bf72a07c721c9c360e7df3ff71f4c678c22ace7",
+2026-12-09T01:34:55.4324436Z         "artifact_id": 16236720737,
+2026-12-09T01:34:55.4324703Z         "completed_at": "2026-12-09T01:00:24Z",
+2026-12-09T01:34:55.4324975Z         "job_id": 147913071442,
+2026-12-09T01:34:55.4325251Z         "job_name": "full-godot / linux regression shard 23",
+2026-12-09T01:34:55.4325594Z         "name": "linux-godot-shard-23-48188490691-1",
+2026-12-09T01:34:55.4325897Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4326155Z         "started_at": "2026-12-09T00:57:51Z"
+2026-12-09T01:34:55.4326408Z       },
+2026-12-09T01:34:55.4326583Z       "24": {
+2026-12-09T01:34:55.4326847Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4327652Z         "artifact_digest": "sha256:fb69924a9ee69433808c9db218a258699589531a729b23cec2e0287523efd7e4",
+2026-12-09T01:34:55.4328114Z         "artifact_id": 16235867427,
+2026-12-09T01:34:55.4328378Z         "completed_at": "2026-12-09T01:01:58Z",
+2026-12-09T01:34:55.4328645Z         "job_id": 147913071411,
+2026-12-09T01:34:55.4328930Z         "job_name": "full-godot / linux regression shard 24",
+2026-12-09T01:34:55.4329292Z         "name": "linux-godot-shard-24-48188490691-1",
+2026-12-09T01:34:55.4329609Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4329860Z         "started_at": "2026-12-09T00:58:15Z"
+2026-12-09T01:34:55.4330110Z       },
+2026-12-09T01:34:55.4330278Z       "25": {
+2026-12-09T01:34:55.4330539Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4331084Z         "artifact_digest": "sha256:3739b7400428189228eec7ed1a3294bd23adbe34996240907ecc820b14e88e01",
+2026-12-09T01:34:55.4331534Z         "artifact_id": 16235607053,
+2026-12-09T01:34:55.4331790Z         "completed_at": "2026-12-09T01:01:08Z",
+2026-12-09T01:34:55.4332057Z         "job_id": 147913071405,
+2026-12-09T01:34:55.4332333Z         "job_name": "full-godot / linux regression shard 25",
+2026-12-09T01:34:55.4332678Z         "name": "linux-godot-shard-25-48188490691-1",
+2026-12-09T01:34:55.4332976Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4333364Z         "started_at": "2026-12-09T00:58:14Z"
+2026-12-09T01:34:55.4333617Z       },
+2026-12-09T01:34:55.4333795Z       "26": {
+2026-12-09T01:34:55.4334049Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4334556Z         "artifact_digest": "sha256:948f7e6d7885c0d9d929a130d0e0ec112782adc5a7881302b80a375902002da7",
+2026-12-09T01:34:55.4335118Z         "artifact_id": 16235821898,
+2026-12-09T01:34:55.4335385Z         "completed_at": "2026-12-09T01:01:02Z",
+2026-12-09T01:34:55.4335658Z         "job_id": 147913071707,
+2026-12-09T01:34:55.4335942Z         "job_name": "full-godot / linux regression shard 26",
+2026-12-09T01:34:55.4336293Z         "name": "linux-godot-shard-26-48188490691-1",
+2026-12-09T01:34:55.4336594Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4336850Z         "started_at": "2026-12-09T00:58:22Z"
+2026-12-09T01:34:55.4337303Z       },
+2026-12-09T01:34:55.4337530Z       "27": {
+2026-12-09T01:34:55.4337790Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4338326Z         "artifact_digest": "sha256:9a4fa4d0eba793fdaefdeaf9b7c14344ba39159af06e512c33e3f4e9c113a9ef",
+2026-12-09T01:34:55.4338797Z         "artifact_id": 16236011771,
+2026-12-09T01:34:55.4339057Z         "completed_at": "2026-12-09T01:01:34Z",
+2026-12-09T01:34:55.4339328Z         "job_id": 147913071749,
+2026-12-09T01:34:55.4339626Z         "job_name": "full-godot / linux regression shard 27",
+2026-12-09T01:34:55.4339973Z         "name": "linux-godot-shard-27-48188490691-1",
+2026-12-09T01:34:55.4340270Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4340528Z         "started_at": "2026-12-09T00:58:32Z"
+2026-12-09T01:34:55.4340777Z       },
+2026-12-09T01:34:55.4340950Z       "28": {
+2026-12-09T01:34:55.4341204Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4341705Z         "artifact_digest": "sha256:a842583889650181324f10d9a0ec41ac17416c942279eb62b394748f0181ef46",
+2026-12-09T01:34:55.4342148Z         "artifact_id": 16237215524,
+2026-12-09T01:34:55.4342406Z         "completed_at": "2026-12-09T01:02:01Z",
+2026-12-09T01:34:55.4342674Z         "job_id": 147913074015,
+2026-12-09T01:34:55.4342948Z         "job_name": "full-godot / linux regression shard 28",
+2026-12-09T01:34:55.4343290Z         "name": "linux-godot-shard-28-48188490691-1",
+2026-12-09T01:34:55.4343584Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4343827Z         "started_at": "2026-12-09T00:58:31Z"
+2026-12-09T01:34:55.4344072Z       },
+2026-12-09T01:34:55.4344245Z       "29": {
+2026-12-09T01:34:55.4344500Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4345015Z         "artifact_digest": "sha256:e2ab7f55ea410a44897b60dd46035975a2f5b5ca4c39460fbb9fc404fd7aaa3e",
+2026-12-09T01:34:55.4345467Z         "artifact_id": 16235198368,
+2026-12-09T01:34:55.4345721Z         "completed_at": "2026-12-09T01:04:19Z",
+2026-12-09T01:34:55.4345987Z         "job_id": 147913074474,
+2026-12-09T01:34:55.4346313Z         "job_name": "full-godot / linux regression shard 29",
+2026-12-09T01:34:55.4346654Z         "name": "linux-godot-shard-29-48188490691-1",
+2026-12-09T01:34:55.4346946Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4347411Z         "started_at": "2026-12-09T01:01:49Z"
+2026-12-09T01:34:55.4347664Z       },
+2026-12-09T01:34:55.4347832Z       "3": {
+2026-12-09T01:34:55.4348079Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4348594Z         "artifact_digest": "sha256:eb0aa7b20ac26cfb313d8f8affc22c7f0e41ea2d1040ae60993a07429c4de75e",
+2026-12-09T01:34:55.4349066Z         "artifact_id": 16234176281,
+2026-12-09T01:34:55.4349319Z         "completed_at": "2026-12-09T00:25:19Z",
+2026-12-09T01:34:55.4349583Z         "job_id": 147913068462,
+2026-12-09T01:34:55.4349867Z         "job_name": "full-godot / linux regression shard 3",
+2026-12-09T01:34:55.4350204Z         "name": "linux-godot-shard-3-48188490691-1",
+2026-12-09T01:34:55.4350498Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4350877Z         "started_at": "2026-12-09T00:20:18Z"
+2026-12-09T01:34:55.4351138Z       },
+2026-12-09T01:34:55.4351313Z       "30": {
+2026-12-09T01:34:55.4351580Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4352103Z         "artifact_digest": "sha256:1071bfedd8111567a37fe954bab47375e88419b621e6f941ca808a8c6910124d",
+2026-12-09T01:34:55.4352668Z         "artifact_id": 16236172706,
+2026-12-09T01:34:55.4352926Z         "completed_at": "2026-12-09T01:05:10Z",
+2026-12-09T01:34:55.4353193Z         "job_id": 147913074111,
+2026-12-09T01:34:55.4353472Z         "job_name": "full-godot / linux regression shard 30",
+2026-12-09T01:34:55.4353817Z         "name": "linux-godot-shard-30-48188490691-1",
+2026-12-09T01:34:55.4354115Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4354365Z         "started_at": "2026-12-09T01:02:10Z"
+2026-12-09T01:34:55.4354614Z       },
+2026-12-09T01:34:55.4354784Z       "31": {
+2026-12-09T01:34:55.4355042Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4355565Z         "artifact_digest": "sha256:117a889e9f1cefc570b08c587a03885191dc31ed7eb92121a21734bc7fe3796d",
+2026-12-09T01:34:55.4356020Z         "artifact_id": 16235962865,
+2026-12-09T01:34:55.4356278Z         "completed_at": "2026-12-09T01:05:36Z",
+2026-12-09T01:34:55.4356553Z         "job_id": 147913074192,
+2026-12-09T01:34:55.4356830Z         "job_name": "full-godot / linux regression shard 31",
+2026-12-09T01:34:55.4357395Z         "name": "linux-godot-shard-31-48188490691-1",
+2026-12-09T01:34:55.4357802Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4358066Z         "started_at": "2026-12-09T01:03:58Z"
+2026-12-09T01:34:55.4358318Z       },
+2026-12-09T01:34:55.4358495Z       "32": {
+2026-12-09T01:34:55.4358759Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4359283Z         "artifact_digest": "sha256:4f1dd9b0a6067b333d2009f9fbb67080a6cbbed5fb7191aea3d47a108e353f48",
+2026-12-09T01:34:55.4359753Z         "artifact_id": 16237077538,
+2026-12-09T01:34:55.4360016Z         "completed_at": "2026-12-09T01:09:56Z",
+2026-12-09T01:34:55.4360288Z         "job_id": 147913074317,
+2026-12-09T01:34:55.4360574Z         "job_name": "full-godot / linux regression shard 32",
+2026-12-09T01:34:55.4360921Z         "name": "linux-godot-shard-32-48188490691-1",
+2026-12-09T01:34:55.4361226Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4361514Z         "started_at": "2026-12-09T01:04:22Z"
+2026-12-09T01:34:55.4361771Z       },
+2026-12-09T01:34:55.4362033Z       "33": {
+2026-12-09T01:34:55.4362659Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4363552Z         "artifact_digest": "sha256:82df489a4a3cbf777a48452e7e144981e86b5407f89ad28b3a161a6059538df8",
+2026-12-09T01:34:55.4364380Z         "artifact_id": 16237480649,
+2026-12-09T01:34:55.4364688Z         "completed_at": "2026-12-09T01:08:26Z",
+2026-12-09T01:34:55.4364965Z         "job_id": 147913074411,
+2026-12-09T01:34:55.4365263Z         "job_name": "full-godot / linux regression shard 33",
+2026-12-09T01:34:55.4365626Z         "name": "linux-godot-shard-33-48188490691-1",
+2026-12-09T01:34:55.4365932Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4366190Z         "started_at": "2026-12-09T01:05:13Z"
+2026-12-09T01:34:55.4366449Z       },
+2026-12-09T01:34:55.4366628Z       "34": {
+2026-12-09T01:34:55.4366890Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4367717Z         "artifact_digest": "sha256:4bcf692efe9c4fb95cce449ae4c7fbeda366c509dffc422c3f275beab0f1a28b",
+2026-12-09T01:34:55.4368211Z         "artifact_id": 16237242247,
+2026-12-09T01:34:55.4368476Z         "completed_at": "2026-12-09T01:11:34Z",
+2026-12-09T01:34:55.4368753Z         "job_id": 147913074512,
+2026-12-09T01:34:55.4369054Z         "job_name": "full-godot / linux regression shard 34",
+2026-12-09T01:34:55.4369439Z         "name": "linux-godot-shard-34-48188490691-1",
+2026-12-09T01:34:55.4369743Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4370385Z         "started_at": "2026-12-09T01:08:32Z"
+2026-12-09T01:34:55.4370653Z       },
+2026-12-09T01:34:55.4370826Z       "35": {
+2026-12-09T01:34:55.4371080Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4371604Z         "artifact_digest": "sha256:3322fa74afd1970bdfc809f97acf1b0d78d4a40c97575c4844f32cd56f917c30",
+2026-12-09T01:34:55.4372176Z         "artifact_id": 16237516676,
+2026-12-09T01:34:55.4372433Z         "completed_at": "2026-12-09T01:13:52Z",
+2026-12-09T01:34:55.4372710Z         "job_id": 147913076315,
+2026-12-09T01:34:55.4372988Z         "job_name": "full-godot / linux regression shard 35",
+2026-12-09T01:34:55.4373331Z         "name": "linux-godot-shard-35-48188490691-1",
+2026-12-09T01:34:55.4373626Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4373877Z         "started_at": "2026-12-09T01:10:15Z"
+2026-12-09T01:34:55.4374129Z       },
+2026-12-09T01:34:55.4374299Z       "36": {
+2026-12-09T01:34:55.4374558Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4375077Z         "artifact_digest": "sha256:5e939d669a1f0f471a07aac3f9b4ab4d7e0462acc305db97582a17d2d0b00ee3",
+2026-12-09T01:34:55.4375533Z         "artifact_id": 16235229695,
+2026-12-09T01:34:55.4375797Z         "completed_at": "2026-12-09T01:13:28Z",
+2026-12-09T01:34:55.4376069Z         "job_id": 147913076328,
+2026-12-09T01:34:55.4376350Z         "job_name": "full-godot / linux regression shard 36",
+2026-12-09T01:34:55.4376694Z         "name": "linux-godot-shard-36-48188490691-1",
+2026-12-09T01:34:55.4376989Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4377442Z         "started_at": "2026-12-09T01:10:46Z"
+2026-12-09T01:34:55.4377743Z       },
+2026-12-09T01:34:55.4377914Z       "37": {
+2026-12-09T01:34:55.4378166Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4378674Z         "artifact_digest": "sha256:db0ccc1b90e2dd87e666fa5406a2682637480c379494e70ec043011912971586",
+2026-12-09T01:34:55.4379141Z         "artifact_id": 16238625602,
+2026-12-09T01:34:55.4379395Z         "completed_at": "2026-12-09T01:32:45Z",
+2026-12-09T01:34:55.4379658Z         "job_id": 147913076425,
+2026-12-09T01:34:55.4379935Z         "job_name": "full-godot / linux regression shard 37",
+2026-12-09T01:34:55.4380282Z         "name": "linux-godot-shard-37-48188490691-1",
+2026-12-09T01:34:55.4380576Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4380824Z         "started_at": "2026-12-09T01:10:49Z"
+2026-12-09T01:34:55.4381071Z       },
+2026-12-09T01:34:55.4381239Z       "38": {
+2026-12-09T01:34:55.4381490Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4382007Z         "artifact_digest": "sha256:df3e590d5026a15e5e707d7e9870eed8aa2a96db5a7d6869860dfb290701f32c",
+2026-12-09T01:34:55.4382461Z         "artifact_id": 16235368920,
+2026-12-09T01:34:55.4382718Z         "completed_at": "2026-12-09T01:14:41Z",
+2026-12-09T01:34:55.4382983Z         "job_id": 147913076524,
+2026-12-09T01:34:55.4383265Z         "job_name": "full-godot / linux regression shard 38",
+2026-12-09T01:34:55.4383606Z         "name": "linux-godot-shard-38-48188490691-1",
+2026-12-09T01:34:55.4383909Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4384167Z         "started_at": "2026-12-09T01:12:16Z"
+2026-12-09T01:34:55.4384415Z       },
+2026-12-09T01:34:55.4384586Z       "39": {
+2026-12-09T01:34:55.4384848Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4385359Z         "artifact_digest": "sha256:5adddf20244a924810736ceb512cec474a110ec159e162730344bb5b4a3a797c",
+2026-12-09T01:34:55.4385810Z         "artifact_id": 16237153829,
+2026-12-09T01:34:55.4386069Z         "completed_at": "2026-12-09T01:17:53Z",
+2026-12-09T01:34:55.4386334Z         "job_id": 147913076709,
+2026-12-09T01:34:55.4386613Z         "job_name": "full-godot / linux regression shard 39",
+2026-12-09T01:34:55.4386958Z         "name": "linux-godot-shard-39-48188490691-1",
+2026-12-09T01:34:55.4387498Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4387890Z         "started_at": "2026-12-09T01:12:31Z"
+2026-12-09T01:34:55.4388157Z       },
+2026-12-09T01:34:55.4388328Z       "4": {
+2026-12-09T01:34:55.4388579Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4389089Z         "artifact_digest": "sha256:91a49291fbc99a9adf6906bb363731d205a11048cacd3fdfd428cc7f7b5b5d39",
+2026-12-09T01:34:55.4389652Z         "artifact_id": 16233411558,
+2026-12-09T01:34:55.4389903Z         "completed_at": "2026-12-09T00:18:50Z",
+2026-12-09T01:34:55.4390169Z         "job_id": 147913068177,
+2026-12-09T01:34:55.4390445Z         "job_name": "full-godot / linux regression shard 4",
+2026-12-09T01:34:55.4390783Z         "name": "linux-godot-shard-4-48188490691-1",
+2026-12-09T01:34:55.4391081Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4391336Z         "started_at": "2026-12-09T00:14:40Z"
+2026-12-09T01:34:55.4391587Z       },
+2026-12-09T01:34:55.4391759Z       "40": {
+2026-12-09T01:34:55.4392016Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4392520Z         "artifact_digest": "sha256:c30e027f6f39781db4204a9809466820d16842769fc53fe380ddf752355ce0d1",
+2026-12-09T01:34:55.4392967Z         "artifact_id": 16238001319,
+2026-12-09T01:34:55.4393220Z         "completed_at": "2026-12-09T01:29:59Z",
+2026-12-09T01:34:55.4393493Z         "job_id": 147913076972,
+2026-12-09T01:34:55.4393770Z         "job_name": "full-godot / linux regression shard 40",
+2026-12-09T01:34:55.4394109Z         "name": "linux-godot-shard-40-48188490691-1",
+2026-12-09T01:34:55.4394408Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4394659Z         "started_at": "2026-12-09T01:16:09Z"
+2026-12-09T01:34:55.4394909Z       },
+2026-12-09T01:34:55.4395078Z       "41": {
+2026-12-09T01:34:55.4395331Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4395848Z         "artifact_digest": "sha256:85ddc7d24a54a511b4a1857ddaf0ea0abae5b7bfd107bd642fdf4754912ac177",
+2026-12-09T01:34:55.4396312Z         "artifact_id": 16235964851,
+2026-12-09T01:34:55.4396563Z         "completed_at": "2026-12-09T01:19:15Z",
+2026-12-09T01:34:55.4396831Z         "job_id": 147913077106,
+2026-12-09T01:34:55.4397208Z         "job_name": "full-godot / linux regression shard 41",
+2026-12-09T01:34:55.4397680Z         "name": "linux-godot-shard-41-48188490691-1",
+2026-12-09T01:34:55.4397985Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4398234Z         "started_at": "2026-12-09T01:16:46Z"
+2026-12-09T01:34:55.4398480Z       },
+2026-12-09T01:34:55.4398653Z       "42": {
+2026-12-09T01:34:55.4398903Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4399417Z         "artifact_digest": "sha256:8d35b1769ed60bf20c18cb9a93a72e07b6cad2bb7e7d17e130aeba1891fc2d3c",
+2026-12-09T01:34:55.4399879Z         "artifact_id": 16237433661,
+2026-12-09T01:34:55.4400143Z         "completed_at": "2026-12-09T01:21:45Z",
+2026-12-09T01:34:55.4400408Z         "job_id": 147913077059,
+2026-12-09T01:34:55.4400688Z         "job_name": "full-godot / linux regression shard 42",
+2026-12-09T01:34:55.4401027Z         "name": "linux-godot-shard-42-48188490691-1",
+2026-12-09T01:34:55.4401321Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4401566Z         "started_at": "2026-12-09T01:17:50Z"
+2026-12-09T01:34:55.4401853Z       },
+2026-12-09T01:34:55.4402023Z       "43": {
+2026-12-09T01:34:55.4402277Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4402787Z         "artifact_digest": "sha256:b7e7c225c9a1397b02dcfd7e13646c2558ccd567d9b5db7cb6d5e3a260672fae",
+2026-12-09T01:34:55.4403243Z         "artifact_id": 16237348633,
+2026-12-09T01:34:55.4403492Z         "completed_at": "2026-12-09T01:19:45Z",
+2026-12-09T01:34:55.4403752Z         "job_id": 147913076999,
+2026-12-09T01:34:55.4404020Z         "job_name": "full-godot / linux regression shard 43",
+2026-12-09T01:34:55.4404358Z         "name": "linux-godot-shard-43-48188490691-1",
+2026-12-09T01:34:55.4404647Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4405109Z         "started_at": "2026-12-09T01:17:56Z"
+2026-12-09T01:34:55.4405362Z       },
+2026-12-09T01:34:55.4405523Z       "44": {
+2026-12-09T01:34:55.4405766Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4406270Z         "artifact_digest": "sha256:e63c91bb9755ef957b4af3011f90d65efb44e5e41e32a61a6a244d77f1613faa",
+2026-12-09T01:34:55.4406824Z         "artifact_id": 16237785824,
+2026-12-09T01:34:55.4407080Z         "completed_at": "2026-12-09T01:23:43Z",
+2026-12-09T01:34:55.4407614Z         "job_id": 147913077037,
+2026-12-09T01:34:55.4407895Z         "job_name": "full-godot / linux regression shard 44",
+2026-12-09T01:34:55.4408240Z         "name": "linux-godot-shard-44-48188490691-1",
+2026-12-09T01:34:55.4408538Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4408785Z         "started_at": "2026-12-09T01:17:59Z"
+2026-12-09T01:34:55.4409034Z       },
+2026-12-09T01:34:55.4409202Z       "5": {
+2026-12-09T01:34:55.4409459Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4409984Z         "artifact_digest": "sha256:224b8f59f20c45b435e07d86c409affd6d86c9ee34fb9c23539d589120d4dbbb",
+2026-12-09T01:34:55.4410445Z         "artifact_id": 16231974682,
+2026-12-09T01:34:55.4410704Z         "completed_at": "2026-12-09T00:04:48Z",
+2026-12-09T01:34:55.4410980Z         "job_id": 147913068050,
+2026-12-09T01:34:55.4411261Z         "job_name": "full-godot / linux regression shard 5",
+2026-12-09T01:34:55.4411614Z         "name": "linux-godot-shard-5-48188490691-1",
+2026-12-09T01:34:55.4411911Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4412165Z         "started_at": "2026-12-09T00:00:20Z"
+2026-12-09T01:34:55.4412416Z       },
+2026-12-09T01:34:55.4412587Z       "6": {
+2026-12-09T01:34:55.4412836Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4413348Z         "artifact_digest": "sha256:d02d38c94d26d015bb06d22a6c7334e4b87a93d65eb41fd75b8fb7e167c434ba",
+2026-12-09T01:34:55.4413807Z         "artifact_id": 16233472231,
+2026-12-09T01:34:55.4414067Z         "completed_at": "2026-12-09T00:18:28Z",
+2026-12-09T01:34:55.4414338Z         "job_id": 147913068400,
+2026-12-09T01:34:55.4414623Z         "job_name": "full-godot / linux regression shard 6",
+2026-12-09T01:34:55.4414965Z         "name": "linux-godot-shard-6-48188490691-1",
+2026-12-09T01:34:55.4415266Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4415513Z         "started_at": "2026-12-09T00:15:44Z"
+2026-12-09T01:34:55.4415765Z       },
+2026-12-09T01:34:55.4415933Z       "7": {
+2026-12-09T01:34:55.4416179Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4416691Z         "artifact_digest": "sha256:fb55b2b0a0bda7b8a5094888f92245a0b5967dc680e0f6a7e7ba95786bd4dc8d",
+2026-12-09T01:34:55.4417355Z         "artifact_id": 16234680112,
+2026-12-09T01:34:55.4417649Z         "completed_at": "2026-12-09T00:19:41Z",
+2026-12-09T01:34:55.4417924Z         "job_id": 147913068144,
+2026-12-09T01:34:55.4418206Z         "job_name": "full-godot / linux regression shard 7",
+2026-12-09T01:34:55.4418549Z         "name": "linux-godot-shard-7-48188490691-1",
+2026-12-09T01:34:55.4418845Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4419093Z         "started_at": "2026-12-09T00:14:41Z"
+2026-12-09T01:34:55.4419345Z       },
+2026-12-09T01:34:55.4419515Z       "8": {
+2026-12-09T01:34:55.4419765Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4420277Z         "artifact_digest": "sha256:d63fe3a376a9f71361d0efe36d52b484b9a1ad037952837381ccf661e037531b",
+2026-12-09T01:34:55.4420729Z         "artifact_id": 16234421219,
+2026-12-09T01:34:55.4420990Z         "completed_at": "2026-12-09T00:27:24Z",
+2026-12-09T01:34:55.4421255Z         "job_id": 147913068106,
+2026-12-09T01:34:55.4421527Z         "job_name": "full-godot / linux regression shard 8",
+2026-12-09T01:34:55.4421859Z         "name": "linux-godot-shard-8-48188490691-1",
+2026-12-09T01:34:55.4422155Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4422544Z         "started_at": "2026-12-09T00:24:38Z"
+2026-12-09T01:34:55.4422803Z       },
+2026-12-09T01:34:55.4422971Z       "9": {
+2026-12-09T01:34:55.4423219Z         "api_head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4423733Z         "artifact_digest": "sha256:fa24a5fc854f68d642c86d10caf05736abff382b4f0d9e99dbefed50e2576366",
+2026-12-09T01:34:55.4424310Z         "artifact_id": 16232299796,
+2026-12-09T01:34:55.4424566Z         "completed_at": "2026-12-09T00:17:06Z",
+2026-12-09T01:34:55.4424830Z         "job_id": 147913068038,
+2026-12-09T01:34:55.4425101Z         "job_name": "full-godot / linux regression shard 9",
+2026-12-09T01:34:55.4425434Z         "name": "linux-godot-shard-9-48188490691-1",
+2026-12-09T01:34:55.4425730Z         "producer_attempt": "1",
+2026-12-09T01:34:55.4425981Z         "started_at": "2026-12-09T00:12:58Z"
+2026-12-09T01:34:55.4426233Z       }
+2026-12-09T01:34:55.4426406Z     },
+2026-12-09T01:34:55.4426658Z     "source_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4426985Z     "status": "resolved"
+2026-12-09T01:34:55.4427446Z   },
+2026-12-09T01:34:55.4427628Z   "case_count": 705,
+2026-12-09T01:34:55.4427831Z   "cases": [
+2026-12-09T01:34:55.4428055Z     "test_workbench_water_composition_native",
+2026-12-09T01:34:55.4428371Z     "test_architecture_flagships_native",
+2026-12-09T01:34:55.4428656Z     "test_architecture_flagships_render",
+2026-12-09T01:34:55.4428932Z     "test_architecture_gameplay",
+2026-12-09T01:34:55.4429199Z     "test_architecture_gameplay_reopen",
+2026-12-09T01:34:55.4429469Z     "test_experiment_tower",
+2026-12-09T01:34:55.4429703Z     "test_physics_async",
+2026-12-09T01:34:55.4429943Z     "test_tick_failure_regression",
+2026-12-09T01:34:55.4430202Z     "test_water_feel_controller",
+2026-12-09T01:34:55.4430452Z     "test_water_feel_integration",
+2026-12-09T01:34:55.4430697Z     "test_web_rapier",
+2026-12-09T01:34:55.4430920Z     "test_workbench_wave_spill",
+2026-12-09T01:34:55.4431176Z     "test_worldgen_fields",
+2026-12-09T01:34:55.4431411Z     "test_worldgen_planes",
+2026-12-09T01:34:55.4431643Z     "test_worldgen_workbench",
+2026-12-09T01:34:55.4431883Z     "profile_native_world",
+2026-12-09T01:34:55.4432098Z     "scene",
+2026-12-09T01:34:55.4432298Z     "test_lcb_physics_contracts",
+2026-12-09T01:34:55.4432569Z     "test_mechanical_consumer_binding",
+2026-12-09T01:34:55.4432857Z     "test_native_edge_contact_regression",
+2026-12-09T01:34:55.4433140Z     "test_palette_static_region_cache",
+2026-12-09T01:34:55.4433406Z     "test_physical_actor_script",
+2026-12-09T01:34:55.4433655Z     "test_play_life002_acrobat",
+2026-12-09T01:34:55.4433908Z     "test_play_ui004_gamepad_events",
+2026-12-09T01:34:55.4434185Z     "test_rapier_compatibility_retirement",
+2026-12-09T01:34:55.4434475Z     "test_rapier_semantic_cleanup",
+2026-12-09T01:34:55.4434729Z     "test_strata_import_codec",
+2026-12-09T01:34:55.4434998Z     "test_workbench_actor_composition_native",
+2026-12-09T01:34:55.4435303Z     "test_workbench_failure_recovery",
+2026-12-09T01:34:55.4435576Z     "test_workbench_lcb_salvage",
+2026-12-09T01:34:55.4435852Z     "test_workbench_mechanical_biology_return",
+2026-12-09T01:34:55.4436147Z     "test_workbench_owner_deadline",
+2026-12-09T01:34:55.4436410Z     "test_workbench_pilot_ui",
+2026-12-09T01:34:55.4436667Z     "test_mechanical_consumer_delivery",
+2026-12-09T01:34:55.4436957Z     "test_native_fire_presentation_regression",
+2026-12-09T01:34:55.4437362Z     "test_physical_actor_session",
+2026-12-09T01:34:55.4437645Z     "test_physical_flight_teacher_dev_obstacle",
+2026-12-09T01:34:55.4437944Z     "test_play_life002_arcadelander",
+2026-12-09T01:34:55.4438212Z     "test_play_ui005_session_selection",
+2026-12-09T01:34:55.4438485Z     "test_rapier_consumer_boundary",
+2026-12-09T01:34:55.4438754Z     "test_rapier_semantic_reconstruction",
+2026-12-09T01:34:55.4439031Z     "test_strata_optical_profiles",
+2026-12-09T01:34:55.4439302Z     "test_workbench_actor_composition_session",
+2026-12-09T01:34:55.4439725Z     "test_workbench_file_transaction",
+2026-12-09T01:34:55.4439996Z     "test_workbench_liquid_edges",
+2026-12-09T01:34:55.4440259Z     "test_workbench_mechanical_material",
+2026-12-09T01:34:55.4440538Z     "test_workbench_paused_step_adoption",
+2026-12-09T01:34:55.4440815Z     "test_workbench_pose_trace",
+2026-12-09T01:34:55.4441205Z     "test_palette_static_region_cache_domain_render",
+2026-12-09T01:34:55.4441520Z     "test_feature_launch_arguments",
+2026-12-09T01:34:55.4441780Z     "test_liquid_prepared_host",
+2026-12-09T01:34:55.4442031Z     "test_material_appearance_lut",
+2026-12-09T01:34:55.4442294Z     "test_mechanical_consumer_segments",
+2026-12-09T01:34:55.4442568Z     "test_native_mechanical_interval",
+2026-12-09T01:34:55.4442828Z     "test_physical_actor_trial",
+2026-12-09T01:34:55.4443074Z     "test_play_life002_jetbarrel",
+2026-12-09T01:34:55.4443323Z     "test_play_ui007_acrobat",
+2026-12-09T01:34:55.4443560Z     "test_rapier_drop_in",
+2026-12-09T01:34:55.4443801Z     "test_rapier_shared_space_retirement",
+2026-12-09T01:34:55.4444079Z     "test_strata_optical_renderer",
+2026-12-09T01:34:55.4444348Z     "test_workbench_actor_configuration",
+2026-12-09T01:34:55.4444620Z     "test_workbench_flatten",
+2026-12-09T01:34:55.4444868Z     "test_workbench_liquid_equipment",
+2026-12-09T01:34:55.4445162Z     "test_workbench_mechanical_material_ecosystem",
+2026-12-09T01:34:55.4445490Z     "test_palette_static_region_cache_render",
+2026-12-09T01:34:55.4445775Z     "test_depth_layer_runtime",
+2026-12-09T01:34:55.4446027Z     "test_exploratory_actor_selection",
+2026-12-09T01:34:55.4446293Z     "test_liquid_feel_census",
+2026-12-09T01:34:55.4446529Z     "test_material_lab_service",
+2026-12-09T01:34:55.4446781Z     "test_microscenario_materials_lab",
+2026-12-09T01:34:55.4447056Z     "test_palette_crossfade_render",
+2026-12-09T01:34:55.4447431Z     "test_persistent_area_writeback",
+2026-12-09T01:34:55.4447699Z     "test_play_input010_jetbarrel",
+2026-12-09T01:34:55.4447955Z     "test_play_life010_trialsbike",
+2026-12-09T01:34:55.4448231Z     "test_pr593_mask_coherent_edit_crossfade",
+2026-12-09T01:34:55.4448526Z     "test_rapier_preparation_retirement",
+2026-12-09T01:34:55.4448802Z     "test_script_hotpath_native_fill",
+2026-12-09T01:34:55.4449059Z     "test_usable_session",
+2026-12-09T01:34:55.4449293Z     "test_workbench_actor_topology",
+2026-12-09T01:34:55.4449555Z     "test_workbench_hard_placement",
+2026-12-09T01:34:55.4449814Z     "test_workbench_maintenance_layout",
+2026-12-09T01:34:55.4450087Z     "test_depth_surface_render",
+2026-12-09T01:34:55.4450328Z     "test_liquid_host_evidence",
+2026-12-09T01:34:55.4450587Z     "test_material_lab_workbench_integration",
+2026-12-09T01:34:55.4450887Z     "test_microscenario_native_observation",
+2026-12-09T01:34:55.4451180Z     "test_palette_fragment_source_contract",
+2026-12-09T01:34:55.4451469Z     "test_persistent_areas_ordinary_launcher",
+2026-12-09T01:34:55.4451762Z     "test_physical_flight_teacher_dev_free",
+2026-12-09T01:34:55.4452038Z     "test_play_input010_stuntbuggy",
+2026-12-09T01:34:55.4452293Z     "test_play_life011_acrobat",
+2026-12-09T01:34:55.4452548Z     "test_pr593_mask_coherent_production",
+2026-12-09T01:34:55.4452836Z     "test_rapier_prepared_roster_frontier",
+2026-12-09T01:34:55.4453122Z     "test_semantic_depth_render",
+2026-12-09T01:34:55.4453365Z     "test_usables",
+2026-12-09T01:34:55.4453586Z     "test_workbench_authoring_patch",
+2026-12-09T01:34:55.4453856Z     "test_workbench_host_claim_capacity",
+2026-12-09T01:34:55.4454151Z     "test_workbench_maintenance_professional",
+2026-12-09T01:34:55.4454449Z     "test_art_provider_failure_lifecycle",
+2026-12-09T01:34:55.4454713Z     "test_cell_world",
+2026-12-09T01:34:55.4454933Z     "test_feature_launcher",
+2026-12-09T01:34:55.4455177Z     "test_lcb_scenario_catalogue",
+2026-12-09T01:34:55.4455439Z     "test_liquid_pressure_rapier",
+2026-12-09T01:34:55.4455698Z     "test_mechanical_consumer_specimens",
+2026-12-09T01:34:55.4455968Z     "test_native_module",
+2026-12-09T01:34:55.4456327Z     "test_palette_static_region_prefix",
+2026-12-09T01:34:55.4456620Z     "test_physical_flight_gameplay_render",
+2026-12-09T01:34:55.4456905Z     "test_play_life002_stuntbuggy",
+2026-12-09T01:34:55.4457409Z     "test_play_ui007_acrobat_render",
+2026-12-09T01:34:55.4457715Z     "test_rapier_evaluator_retirement",
+2026-12-09T01:34:55.4458152Z     "test_rapier_structural_native_continuation",
+2026-12-09T01:34:55.4458457Z     "test_strata_optical_showcases",
+2026-12-09T01:34:55.4458743Z     "test_workbench_actor_configuration_native",
+2026-12-09T01:34:55.4459056Z     "test_workbench_flatten_owner_failure",
+2026-12-09T01:34:55.4459339Z     "test_art_invalid_local_model_close",
+2026-12-09T01:34:55.4459606Z     "test_batch_lab_reopen",
+2026-12-09T01:34:55.4459870Z     "test_environmental_vehicle_mixed_segmented",
+2026-12-09T01:34:55.4460167Z     "test_liquid_host_web_probe",
+2026-12-09T01:34:55.4460432Z     "test_material_presentation_render",
+2026-12-09T01:34:55.4460714Z     "test_microscenario_reference_pack_ui",
+2026-12-09T01:34:55.4461000Z     "test_palette_full_history_variant",
+2026-12-09T01:34:55.4461275Z     "test_persistent_areas_workbench",
+2026-12-09T01:34:55.4461546Z     "test_play_input010_trialsbike",
+2026-12-09T01:34:55.4461811Z     "test_play_life011_arcadelander",
+2026-12-09T01:34:55.4462070Z     "test_play_pace002_acrobat",
+2026-12-09T01:34:55.4462339Z     "test_prepared_admission_diagnostics",
+2026-12-09T01:34:55.4462624Z     "test_rapier_production_configuration",
+2026-12-09T01:34:55.4462904Z     "test_semantic_planes_examples",
+2026-12-09T01:34:55.4463168Z     "test_vapour_zero_source_certificate",
+2026-12-09T01:34:55.4463446Z     "test_workbench_boundary_retention",
+2026-12-09T01:34:55.4463711Z     "test_art_lazy_traffic",
+2026-12-09T01:34:55.4463947Z     "test_batch_lab_security",
+2026-12-09T01:34:55.4464197Z     "test_explore001_dialog_native_render",
+2026-12-09T01:34:55.4464477Z     "test_liquid_inertial_host",
+2026-12-09T01:34:55.4464732Z     "test_material_publication_deadline",
+2026-12-09T01:34:55.4465007Z     "test_microscenario_stress",
+2026-12-09T01:34:55.4465258Z     "test_palette_material_domain",
+2026-12-09T01:34:55.4465515Z     "test_pf_bulk_workbench_apply",
+2026-12-09T01:34:55.4465768Z     "test_play_input011_acrobat",
+2026-12-09T01:34:55.4466018Z     "test_play_life011_jetbarrel",
+2026-12-09T01:34:55.4466282Z     "test_play_pace002_arcadelander",
+2026-12-09T01:34:55.4466546Z     "test_prepared_physical_owner",
+2026-12-09T01:34:55.4466819Z     "test_rapier_production_consumed_origin",
+2026-12-09T01:34:55.4467276Z     "test_semantic_planes_runtime",
+2026-12-09T01:34:55.4467604Z     "test_vapour_zero_source_render",
+2026-12-09T01:34:55.4467880Z     "test_workbench_combined_authoring",
+2026-12-09T01:34:55.4468148Z     "test_art_local_close",
+2026-12-09T01:34:55.4468382Z     "test_batch_lab_ui",
+2026-12-09T01:34:55.4468640Z     "test_explore001_dialog_native_saved_render",
+2026-12-09T01:34:55.4468937Z     "test_liquid_level_import_host",
+2026-12-09T01:34:55.4469234Z     "test_material_publication_steps",
+2026-12-09T01:34:55.4469509Z     "test_microscenario_workbench",
+2026-12-09T01:34:55.4469769Z     "test_pf_c2048_prepared",
+2026-12-09T01:34:55.4470017Z     "test_play_input011_arcadelander",
+2026-12-09T01:34:55.4470287Z     "test_play_life011_stuntbuggy",
+2026-12-09T01:34:55.4470541Z     "test_play_pace002_jetbarrel",
+2026-12-09T01:34:55.4470801Z     "test_presentation_controls",
+2026-12-09T01:34:55.4471060Z     "test_rapier_production_continuity",
+2026-12-09T01:34:55.4471335Z     "test_showcase_backdrop_render",
+2026-12-09T01:34:55.4471597Z     "test_water_experiment_profiles",
+2026-12-09T01:34:55.4471870Z     "test_workbench_continuous_actor_pick",
+2026-12-09T01:34:55.4472185Z     "test_palette_material_domain_masks_batch1_render",
+2026-12-09T01:34:55.4472499Z     "test_art_manual_audit",
+2026-12-09T01:34:55.4472742Z     "test_batch_lab_ui_lifecycle",
+2026-12-09T01:34:55.4473034Z     "test_explore001_dialog_native_small_render",
+2026-12-09T01:34:55.4473342Z     "test_liquid_level_preparation",
+2026-12-09T01:34:55.4473760Z     "test_material_rectangular_staging_render",
+2026-12-09T01:34:55.4474082Z     "test_microscenario_workbench_lifecycle",
+2026-12-09T01:34:55.4474373Z     "test_physical_actor_actuation",
+2026-12-09T01:34:55.4474637Z     "test_play_input011_jetbarrel",
+2026-12-09T01:34:55.4474897Z     "test_play_life011_trialsbike",
+2026-12-09T01:34:55.4475254Z     "test_play_pace002_stuntbuggy",
+2026-12-09T01:34:55.4475512Z     "test_presentation_material_domain",
+2026-12-09T01:34:55.4475805Z     "test_rapier_production_delivery",
+2026-12-09T01:34:55.4476069Z     "test_showcase_tiles",
+2026-12-09T01:34:55.4476312Z     "test_water_feel_scenarios",
+2026-12-09T01:34:55.4476564Z     "test_workbench_deferred_paint",
+2026-12-09T01:34:55.4476864Z     "test_palette_material_domain_masks_batch2_render",
+2026-12-09T01:34:55.4477369Z     "test_material_lab_ui",
+2026-12-09T01:34:55.4477660Z     "test_microscenario_controllers",
+2026-12-09T01:34:55.4477950Z     "test_workbench_retained_water_hold_native",
+2026-12-09T01:34:55.4478252Z     "test_workbench_sample_idle",
+2026-12-09T01:34:55.4478530Z     "test_workbench_step_completion_admission",
+2026-12-09T01:34:55.4478826Z     "test_workbench_strata_document",
+2026-12-09T01:34:55.4479090Z     "test_workbench_temporal_contact",
+2026-12-09T01:34:55.4479363Z     "test_workbench_temporal_dense",
+2026-12-09T01:34:55.4479641Z     "test_workbench_temporal_presentation",
+2026-12-09T01:34:55.4479931Z     "test_workbench_water_composition",
+2026-12-09T01:34:55.4480197Z     "test_workbench_wave",
+2026-12-09T01:34:55.4480436Z     "test_workbench_wave_render",
+2026-12-09T01:34:55.4480684Z     "test_worker_benchmark",
+2026-12-09T01:34:55.4480929Z     "test_world_design_pack_adapter",
+2026-12-09T01:34:55.4481187Z     "test_worldgen_grammar",
+2026-12-09T01:34:55.4481418Z     "test_worldgen_typed",
+2026-12-09T01:34:55.4481646Z     "test_art_model_roster",
+2026-12-09T01:34:55.4481875Z     "test_blacksite_nine",
+2026-12-09T01:34:55.4482122Z     "test_explore001_dialog_render",
+2026-12-09T01:34:55.4482388Z     "test_liquid_ordinary_demo_host",
+2026-12-09T01:34:55.4482658Z     "test_material_staging_reachability",
+2026-12-09T01:34:55.4482937Z     "test_native_body_roster_bounds",
+2026-12-09T01:34:55.4483198Z     "test_physical_actor_arena",
+2026-12-09T01:34:55.4483454Z     "test_play_input011_legacy_pause",
+2026-12-09T01:34:55.4483721Z     "test_play_pace001_acrobat",
+2026-12-09T01:34:55.4483971Z     "test_play_pace002_trialsbike",
+2026-12-09T01:34:55.4484226Z     "test_pubpres_causal_host",
+2026-12-09T01:34:55.4484481Z     "test_rapier_production_evaluator",
+2026-12-09T01:34:55.4484772Z     "test_simulation_worker_interest_ownership",
+2026-12-09T01:34:55.4485075Z     "test_water_presentation_model",
+2026-12-09T01:34:55.4485336Z     "test_workbench_desktop_interest",
+2026-12-09T01:34:55.4485636Z     "test_palette_material_domain_masks_batch3_render",
+2026-12-09T01:34:55.4485946Z     "test_art_owned_transport",
+2026-12-09T01:34:55.4486194Z     "test_blacksite_nine_integration",
+2026-12-09T01:34:55.4486465Z     "test_explore001_dialog_saved_render",
+2026-12-09T01:34:55.4486738Z     "test_liquid_owner_observation",
+2026-12-09T01:34:55.4486999Z     "test_material_steps_main_history",
+2026-12-09T01:34:55.4487466Z     "test_native_camera_effects_render",
+2026-12-09T01:34:55.4487739Z     "test_physical_actor_catalog",
+2026-12-09T01:34:55.4488006Z     "test_play_input011_stuntbuggy",
+2026-12-09T01:34:55.4488269Z     "test_play_pace001_arcadelander",
+2026-12-09T01:34:55.4488544Z     "test_pubpres_playability_native_probe",
+2026-12-09T01:34:55.4488830Z     "test_rapier_production_leases",
+2026-12-09T01:34:55.4489084Z     "test_strata2_actor_route",
+2026-12-09T01:34:55.4489326Z     "test_transport_probe",
+2026-12-09T01:34:55.4489565Z     "test_water_presentation_render",
+2026-12-09T01:34:55.4489826Z     "test_workbench_edit_ordering",
+2026-12-09T01:34:55.4490124Z     "test_palette_material_domain_masks_batch4_render",
+2026-12-09T01:34:55.4490439Z     "test_architecture_stage_modules",
+2026-12-09T01:34:55.4490851Z     "test_art_redaction_equivalence",
+2026-12-09T01:34:55.4491118Z     "test_ci_execution_policy",
+2026-12-09T01:34:55.4491367Z     "test_feature_worker_preference",
+2026-12-09T01:34:55.4491631Z     "test_liquid_reference_body_poses",
+2026-12-09T01:34:55.4491930Z     "test_liquid_synchronous_water_reference_body",
+2026-12-09T01:34:55.4492349Z     "test_mechanical_consumer_workshop",
+2026-12-09T01:34:55.4492626Z     "test_native_module_catalogue",
+2026-12-09T01:34:55.4492886Z     "test_physical_flight_handling",
+2026-12-09T01:34:55.4493153Z     "test_play_life002_trialsbike",
+2026-12-09T01:34:55.4493410Z     "test_play_ui007_arcadelander",
+2026-12-09T01:34:55.4493666Z     "test_rapier_manual_step",
+2026-12-09T01:34:55.4493935Z     "test_rapier_structural_transactions",
+2026-12-09T01:34:55.4494221Z     "test_strata_optics_configuration",
+2026-12-09T01:34:55.4494507Z     "test_workbench_actor_equipment_extent",
+2026-12-09T01:34:55.4494814Z     "test_palette_static_region_prefix_render",
+2026-12-09T01:34:55.4495122Z     "test_architecture_planning_adapter",
+2026-12-09T01:34:55.4495396Z     "test_art_owner_evaluator",
+2026-12-09T01:34:55.4495647Z     "test_blacksite_nine_render",
+2026-12-09T01:34:55.4495917Z     "test_explore001_dialog_small_render",
+2026-12-09T01:34:55.4496190Z     "test_gen007_qualification",
+2026-12-09T01:34:55.4496454Z     "test_liquid_physical_preparation",
+2026-12-09T01:34:55.4496740Z     "test_material_steps_main_identity",
+2026-12-09T01:34:55.4497016Z     "test_native_detail_catalogue_wear",
+2026-12-09T01:34:55.4497435Z     "test_physical_actor_effect_admission",
+2026-12-09T01:34:55.4497716Z     "test_play_input011_trialsbike",
+2026-12-09T01:34:55.4497976Z     "test_play_pace001_jetbarrel",
+2026-12-09T01:34:55.4498233Z     "test_pubpres_retained_baseline",
+2026-12-09T01:34:55.4498504Z     "test_rapier_production_membership",
+2026-12-09T01:34:55.4498769Z     "test_strata2_authoring_ui",
+2026-12-09T01:34:55.4499006Z     "test_wave_flow",
+2026-12-09T01:34:55.4499267Z     "test_palette_material_domain_masks_batch5_render",
+2026-12-09T01:34:55.4499587Z     "test_architecture_proposal_bridge",
+2026-12-09T01:34:55.4499848Z     "test_art_panel_ui",
+2026-12-09T01:34:55.4500085Z     "test_brush_owner_commands",
+2026-12-09T01:34:55.4500338Z     "test_explore001_generated_workbench",
+2026-12-09T01:34:55.4500614Z     "test_lcb_pressure_reference",
+2026-12-09T01:34:55.4500877Z     "test_liquid_physical_transaction",
+2026-12-09T01:34:55.4501149Z     "test_material_tile_publication",
+2026-12-09T01:34:55.4501413Z     "test_native_detail_contracts",
+2026-12-09T01:34:55.4501677Z     "test_palette_material_domain_render",
+2026-12-09T01:34:55.4501973Z     "test_physical_actor_effect_cancellation",
+2026-12-09T01:34:55.4502261Z     "test_play_life001_acrobat",
+2026-12-09T01:34:55.4502514Z     "test_play_pace001_stuntbuggy",
+2026-12-09T01:34:55.4502780Z     "test_pubpres_task_completion_native",
+2026-12-09T01:34:55.4503061Z     "test_rapier_production_native_com",
+2026-12-09T01:34:55.4503332Z     "test_strata2_mounted_failures",
+2026-12-09T01:34:55.4503594Z     "test_wave_flow_render",
+2026-12-09T01:34:55.4503843Z     "test_architecture_session_views",
+2026-12-09T01:34:55.4504098Z     "test_art_provider",
+2026-12-09T01:34:55.4504612Z     "test_building_material_integration",
+2026-12-09T01:34:55.4505046Z     "test_failed_world_status_survives",
+2026-12-09T01:34:55.4505411Z     "test_liquid_policy_worker",
+2026-12-09T01:34:55.4505859Z     "test_material_vapour_pipeline_render",
+2026-12-09T01:34:55.4506264Z     "test_microscenario_reference_contract",
+2026-12-09T01:34:55.4506685Z     "test_native_detail_jobs",
+2026-12-09T01:34:55.4507205Z     "test_palette_rendering_contract",
+2026-12-09T01:34:55.4507633Z     "test_physical_actor_effects",
+2026-12-09T01:34:55.4508082Z     "test_play_life001_arcadelander",
+2026-12-09T01:34:55.4508452Z     "test_play_pace001_trialsbike",
+2026-12-09T01:34:55.4508860Z     "test_pubpres_transition_history_render",
+2026-12-09T01:34:55.4509312Z     "test_rapier_production_ownership",
+2026-12-09T01:34:55.4509822Z     "test_strata2_reference_native",
+2026-12-09T01:34:55.4510248Z     "test_web_demo_setup",
+2026-12-09T01:34:55.4510584Z     "test_ambient_workbench",
+2026-12-09T01:34:55.4510920Z     "test_architecture_stage_plan",
+2026-12-09T01:34:55.4511377Z     "test_art_request_admission",
+2026-12-09T01:34:55.4511890Z     "test_coupling_lockstep",
+2026-12-09T01:34:55.4512297Z     "test_full_image_ring_main_recovery",
+2026-12-09T01:34:55.4512683Z     "test_liquid_sampled_preparation",
+2026-12-09T01:34:55.4513041Z     "test_mechanical_finite_actuators",
+2026-12-09T01:34:55.4513513Z     "test_native_module_examples",
+2026-12-09T01:34:55.4522424Z     "test_pchar001_player_representations",
+2026-12-09T01:34:55.4522792Z     "test_physical_flight_lab",
+2026-12-09T01:34:55.4523063Z     "test_play_life003_acrobat",
+2026-12-09T01:34:55.4523330Z     "test_play_ui007_arcadelander_render",
+2026-12-09T01:34:55.4523616Z     "test_rapier_mass_publication",
+2026-12-09T01:34:55.4523894Z     "test_rapier_synthesis_evaluator",
+2026-12-09T01:34:55.4524223Z     "test_strata_optics_ui",
+2026-12-09T01:34:55.4524475Z     "profile_scheduler",
+2026-12-09T01:34:55.4524722Z     "test_architecture_comparison",
+2026-12-09T01:34:55.4524989Z     "test_architecture_stage_native",
+2026-12-09T01:34:55.4525257Z     "test_architecture_stage_reopen",
+2026-12-09T01:34:55.4525543Z     "test_architecture_module_compositions",
+2026-12-09T01:34:55.4525833Z     "test_architecture_stage_render",
+2026-12-09T01:34:55.4526091Z     "test_art_collaboration_session",
+2026-12-09T01:34:55.4526338Z     "test_art_undo",
+2026-12-09T01:34:55.4526587Z     "test_cumulative_mechanical_scene_lifecycle",
+2026-12-09T01:34:55.4526887Z     "test_goblin_policies",
+2026-12-09T01:34:55.4527385Z     "test_material_audition_layout",
+2026-12-09T01:34:55.4527714Z     "test_mechanical_vehicle_consumers",
+2026-12-09T01:34:55.4528002Z     "test_object_shard_native_cancellation",
+2026-12-09T01:34:55.4528296Z     "test_persistent_area_owner_adversarial",
+2026-12-09T01:34:55.4528599Z     "test_physical_usable_equipment",
+2026-12-09T01:34:55.4528866Z     "test_play_life004_stuntbuggy",
+2026-12-09T01:34:55.4529119Z     "test_play_wait001_acrobat",
+2026-12-09T01:34:55.4529367Z     "test_architectural_generator",
+2026-12-09T01:34:55.4529620Z     "test_architecture_workflow",
+2026-12-09T01:34:55.4529873Z     "test_art_request_preparation",
+2026-12-09T01:34:55.4530133Z     "test_coupling_lockstep_desktop",
+2026-12-09T01:34:55.4530396Z     "test_full_image_ring_publication",
+2026-12-09T01:34:55.4530668Z     "test_gen007_reactions",
+2026-12-09T01:34:55.4530905Z     "test_liquid_solver_policy",
+2026-12-09T01:34:55.4531154Z     "test_mechanical_fixed_pivot",
+2026-12-09T01:34:55.4531404Z     "test_native_module_v2",
+2026-12-09T01:34:55.4531644Z     "test_penv001_player_environment",
+2026-12-09T01:34:55.4531909Z     "test_physical_flight_lab_scene",
+2026-12-09T01:34:55.4532175Z     "test_play_life003_arcadelander",
+2026-12-09T01:34:55.4532426Z     "test_play_ui007_jetbarrel",
+2026-12-09T01:34:55.4532689Z     "test_rapier_native_application_points",
+2026-12-09T01:34:55.4532983Z     "test_rapier_synthesis_reconstruction",
+2026-12-09T01:34:55.4533265Z     "test_strata_owner_preference",
+2026-12-09T01:34:55.4533531Z     "test_architectural_generator_ui",
+2026-12-09T01:34:55.4533794Z     "test_architecture_workflow_003",
+2026-12-09T01:34:55.4534061Z     "test_art_response_preparation",
+2026-12-09T01:34:55.4534335Z     "test_coupling_lockstep_semantics",
+2026-12-09T01:34:55.4534600Z     "test_gameplay_recorder",
+2026-12-09T01:34:55.4534843Z     "test_gen007_workbench_render",
+2026-12-09T01:34:55.4535117Z     "test_liquid_synchronous_reference_body",
+2026-12-09T01:34:55.4535412Z     "test_mechanical_interval_lifecycle",
+2026-12-09T01:34:55.4535683Z     "test_native_pixel_camera",
+2026-12-09T01:34:55.4535941Z     "test_persistent_area_background_clock",
+2026-12-09T01:34:55.4536223Z     "test_physical_flight_physics",
+2026-12-09T01:34:55.4536478Z     "test_play_life003_jetbarrel",
+2026-12-09T01:34:55.4536910Z     "test_play_ui007_jetbarrel_render",
+2026-12-09T01:34:55.4537431Z     "test_rapier_native_geometry_admission",
+2026-12-09T01:34:55.4537720Z     "test_rapier_vehicle_command_plan",
+2026-12-09T01:34:55.4537987Z     "test_strata_reference_imports",
+2026-12-09T01:34:55.4538252Z     "test_ramcache_strata_boundaries",
+2026-12-09T01:34:55.4538668Z     "test_rapier_production_workbench",
+2026-12-09T01:34:55.4538930Z     "test_strata2_workflow",
+2026-12-09T01:34:55.4539168Z     "test_wex001_water_body_baseline",
+2026-12-09T01:34:55.4539435Z     "test_wex004_decompression",
+2026-12-09T01:34:55.4539678Z     "test_workbench_engine_lab",
+2026-12-09T01:34:55.4539925Z     "test_workbench_host_claim_native",
+2026-12-09T01:34:55.4540185Z     "test_workbench_material_baseline",
+2026-12-09T01:34:55.4540447Z     "test_workbench_native_rendezvous",
+2026-12-09T01:34:55.4540715Z     "test_workbench_physics_causal_trace",
+2026-12-09T01:34:55.4541008Z     "test_workbench_presentation_submission",
+2026-12-09T01:34:55.4541299Z     "test_workbench_reservoir_lab",
+2026-12-09T01:34:55.4541566Z     "test_workbench_running_workshop",
+2026-12-09T01:34:55.4541838Z     "test_workbench_session_navigation",
+2026-12-09T01:34:55.4542128Z     "test_workbench_step_material_completion",
+2026-12-09T01:34:55.4542425Z     "test_workbench_strata_layers",
+2026-12-09T01:34:55.4542699Z     "test_architectural_project_contract",
+2026-12-09T01:34:55.4542985Z     "test_architecture_workflow_controls",
+2026-12-09T01:34:55.4543252Z     "test_art_session_log",
+2026-12-09T01:34:55.4543487Z     "test_creative_plan_review",
+2026-12-09T01:34:55.4543733Z     "test_gen007_inspection",
+2026-12-09T01:34:55.4543967Z     "test_liquid_tower_host",
+2026-12-09T01:34:55.4544197Z     "test_liquid_trial_body",
+2026-12-09T01:34:55.4544438Z     "test_mechanical_material_flight",
+2026-12-09T01:34:55.4544711Z     "test_native_pixel_scrolling_render",
+2026-12-09T01:34:55.4544991Z     "test_persistent_area_cache",
+2026-12-09T01:34:55.4545239Z     "test_physical_flight_pilot",
+2026-12-09T01:34:55.4545492Z     "test_play_life003_stuntbuggy",
+2026-12-09T01:34:55.4545752Z     "test_play_ui007_overlay_render",
+2026-12-09T01:34:55.4546021Z     "test_rapier_native_origin_precision",
+2026-12-09T01:34:55.4546308Z     "test_rapier_workshop_response_refusal",
+2026-12-09T01:34:55.4546585Z     "test_strata_showcases",
+2026-12-09T01:34:55.4546868Z     "test_architectural_retrieval",
+2026-12-09T01:34:55.4547233Z     "test_art_authoring_proposal",
+2026-12-09T01:34:55.4547491Z     "test_art_storage_integrity",
+2026-12-09T01:34:55.4547741Z     "test_creative_workflow_policy",
+2026-12-09T01:34:55.4548012Z     "test_gen007_qualification_render",
+2026-12-09T01:34:55.4548279Z     "test_liquid_water_feel_host",
+2026-12-09T01:34:55.4548534Z     "test_liquid_water_reference_body",
+2026-12-09T01:34:55.4548814Z     "test_mechanical_material_view_isolation",
+2026-12-09T01:34:55.4549111Z     "test_native_render_bridge_regression",
+2026-12-09T01:34:55.4549387Z     "test_persistent_area_clock",
+2026-12-09T01:34:55.4549636Z     "test_physical_flight_profile",
+2026-12-09T01:34:55.4549887Z     "test_play_life003_trialsbike",
+2026-12-09T01:34:55.4550131Z     "test_play_ui007_stuntbuggy",
+2026-12-09T01:34:55.4550385Z     "test_rapier_native_property_frontier",
+2026-12-09T01:34:55.4550667Z     "test_rem002_body_granular",
+2026-12-09T01:34:55.4550918Z     "test_thunderbowl_arena",
+2026-12-09T01:34:55.4551166Z     "test_ambient_default_off_integration",
+2026-12-09T01:34:55.4551440Z     "test_ambient_examples_native",
+2026-12-09T01:34:55.4551702Z     "test_architecture_assembly_recipes",
+2026-12-09T01:34:55.4551968Z     "test_art_batch_native",
+2026-12-09T01:34:55.4552202Z     "test_art_stored_material",
+2026-12-09T01:34:55.4552467Z     "test_cumulative_mechanical_callback_exit",
+2026-12-09T01:34:55.4552751Z     "test_gen007_workbench",
+2026-12-09T01:34:55.4552978Z     "test_material_audition",
+2026-12-09T01:34:55.4553217Z     "test_mechanical_member_roster",
+2026-12-09T01:34:55.4553487Z     "test_native_runtime_file_observation",
+2026-12-09T01:34:55.4553921Z     "test_persistent_area_independent_native_review",
+2026-12-09T01:34:55.4554241Z     "test_physical_flight_selection",
+2026-12-09T01:34:55.4554504Z     "test_play_life004_acrobat",
+2026-12-09T01:34:55.4554759Z     "test_play_ui007_stuntbuggy_render",
+2026-12-09T01:34:55.4555035Z     "test_rapier_native_replacement",
+2026-12-09T01:34:55.4555402Z     "test_render_ack_deadlines",
+2026-12-09T01:34:55.4555651Z     "test_ambient_group_transaction",
+2026-12-09T01:34:55.4555924Z     "test_ambient_living_group_integration",
+2026-12-09T01:34:55.4556212Z     "test_architecture_assembly_workflow",
+2026-12-09T01:34:55.4556488Z     "test_art_batch_native_render",
+2026-12-09T01:34:55.4556738Z     "test_art_traffic_integrity",
+2026-12-09T01:34:55.4556999Z     "test_cumulative_mechanical_gallery",
+2026-12-09T01:34:55.4557372Z     "test_gentek_cathedral_showcase",
+2026-12-09T01:34:55.4557657Z     "test_material_audition_ambient_integration",
+2026-12-09T01:34:55.4557954Z     "test_mechanical_native_boom",
+2026-12-09T01:34:55.4558213Z     "test_native_sha256_paths",
+2026-12-09T01:34:55.4558467Z     "test_persistent_area_metadata_bounds",
+2026-12-09T01:34:55.4558795Z     "test_physical_flight_session",
+2026-12-09T01:34:55.4559054Z     "test_play_life004_arcadelander",
+2026-12-09T01:34:55.4559317Z     "test_play_ui007_trialsbike",
+2026-12-09T01:34:55.4559576Z     "test_rapier_native_roster_admission",
+2026-12-09T01:34:55.4559848Z     "test_render_cadence_contract",
+2026-12-09T01:34:55.4560100Z     "test_ambient_ledge_geometry",
+2026-12-09T01:34:55.4560369Z     "test_architecture_comparison_catalogue",
+2026-12-09T01:34:55.4560670Z     "test_architecture_hierarchy_native",
+2026-12-09T01:34:55.4560947Z     "test_architecture_hierarchy_reopen",
+2026-12-09T01:34:55.4561223Z     "test_architecture_hierarchy_render",
+2026-12-09T01:34:55.4561495Z     "test_art_collaboration_workspace",
+2026-12-09T01:34:55.4561765Z     "test_art_workflow_extension",
+2026-12-09T01:34:55.4562028Z     "test_cumulative_mechanical_workbench",
+2026-12-09T01:34:55.4562304Z     "test_goldmaps_consumer",
+2026-12-09T01:34:55.4562545Z     "test_material_audition_profile",
+2026-12-09T01:34:55.4562812Z     "test_mechanical_workshop_navigation",
+2026-12-09T01:34:55.4563086Z     "test_object_shard_owned_chemistry",
+2026-12-09T01:34:55.4563357Z     "test_persistent_area_owner_timeout",
+2026-12-09T01:34:55.4563633Z     "test_physical_usable_lifecycle",
+2026-12-09T01:34:55.4563886Z     "test_play_life004_trialsbike",
+2026-12-09T01:34:55.4564138Z     "test_play_wait001_arcadelander",
+2026-12-09T01:34:55.4564388Z     "test_ambient_independent",
+2026-12-09T01:34:55.4564632Z     "test_architecture_campaign",
+2026-12-09T01:34:55.4564890Z     "test_art_architecture_workbench",
+2026-12-09T01:34:55.4565151Z     "test_art_collaboration_authority",
+2026-12-09T01:34:55.4565413Z     "test_art_traffic_panel_safety",
+2026-12-09T01:34:55.4565703Z     "test_cumulative_mechanical_navigation_recovery",
+2026-12-09T01:34:55.4565999Z     "test_goblin_contract",
+2026-12-09T01:34:55.4566244Z     "test_material_audition_authored_scenes",
+2026-12-09T01:34:55.4566533Z     "test_mechanical_segment_collision",
+2026-12-09T01:34:55.4566789Z     "test_neon_reliquary",
+2026-12-09T01:34:55.4567020Z     "test_persistent_area_native_bridge",
+2026-12-09T01:34:55.4567559Z     "test_physical_usable_course",
+2026-12-09T01:34:55.4567815Z     "test_play_life004_jetbarrel",
+2026-12-09T01:34:55.4568073Z     "test_play_ui007_trialsbike_render",
+2026-12-09T01:34:55.4568341Z     "test_rapier_native_roster_lifetime",
+2026-12-09T01:34:55.4568608Z     "test_render_cadence_worker",
+2026-12-09T01:34:55.4568856Z     "test_ambient_living_authoring",
+2026-12-09T01:34:55.4569115Z     "test_native_module_catalogue_native",
+2026-12-09T01:34:55.4569417Z     "test_native_module_catalogue_render",
+2026-12-09T01:34:55.4569687Z     "test_architecture_collaborative_ui",
+2026-12-09T01:34:55.4569965Z     "test_architecture_comparison_recipes",
+2026-12-09T01:34:55.4570245Z     "test_art_collaborative_native",
+2026-12-09T01:34:55.4570645Z     "test_art_workflow_mode_comparison",
+2026-12-09T01:34:55.4570932Z     "test_cumulative_mechanical_worker_lease",
+2026-12-09T01:34:55.4571229Z     "test_hard_surface_incremental_packet",
+2026-12-09T01:34:55.4571506Z     "test_material_audition_ui_contract",
+2026-12-09T01:34:55.4571766Z     "test_megablock_project",
+2026-12-09T01:34:55.4572117Z     "test_object_shard_owned_lifecycle",
+2026-12-09T01:34:55.4572404Z     "test_persistent_area_prefetch_concurrency",
+2026-12-09T01:34:55.4572696Z     "test_physical_usable_script",
+2026-12-09T01:34:55.4572947Z     "test_play_life005_failure_recovery",
+2026-12-09T01:34:55.4573209Z     "test_play_wait001_jetbarrel",
+2026-12-09T01:34:55.4573453Z     "test_actor_rig_session",
+2026-12-09T01:34:55.4573686Z     "test_ambient_living_editor",
+2026-12-09T01:34:55.4573955Z     "test_architecture_composition_comparison",
+2026-12-09T01:34:55.4574267Z     "test_art_conversation_apply_preparation",
+2026-12-09T01:34:55.4574549Z     "test_art_workflow_recovery",
+2026-12-09T01:34:55.4574797Z     "test_batch_lab_provider",
+2026-12-09T01:34:55.4575033Z     "test_batch_lab_workbench",
+2026-12-09T01:34:55.4575262Z     "test_deepworks",
+2026-12-09T01:34:55.4575479Z     "test_lcb_fixture_manifests",
+2026-12-09T01:34:55.4575739Z     "test_material_convergence_legacy_app",
+2026-12-09T01:34:55.4576021Z     "test_megaflora002_app",
+2026-12-09T01:34:55.4576117Z     "test_object_shard_owned_session",
+2026-12-09T01:34:55.4576216Z     "test_persistent_area_ramcache",
+2026-12-09T01:34:55.4576308Z     "test_physical_usables_admission",
+2026-12-09T01:34:55.4576420Z     "test_play_life007_failed_session_restart",
+2026-12-09T01:34:55.4576508Z     "test_play_wait001_stuntbuggy",
+2026-12-09T01:34:55.4576591Z     "test_actor_rigs",
+2026-12-09T01:34:55.4576677Z     "test_ambient_living_engine",
+2026-12-09T01:34:55.4576793Z     "test_architecture_compositional_retrieval",
+2026-12-09T01:34:55.4576890Z     "test_art_conversation_clipboard",
+2026-12-09T01:34:55.4576978Z     "test_art_workflow_reentrancy",
+2026-12-09T01:34:55.4577077Z     "test_deepworks_controller",
+2026-12-09T01:34:55.4577391Z     "test_lcb_inertial_adapter",
+2026-12-09T01:34:55.4577504Z     "test_material_deadline_main_history",
+2026-12-09T01:34:55.4577601Z     "test_megaflora002_colony_starts",
+2026-12-09T01:34:55.4577696Z     "test_object_shard_workshop",
+2026-12-09T01:34:55.4577826Z     "test_persistent_area_recoverable_workbench",
+2026-12-09T01:34:55.4577919Z     "test_physical_usables_desktop",
+2026-12-09T01:34:55.4578025Z     "test_play_life008_recovery_navigation",
+2026-12-09T01:34:55.4578116Z     "test_play_wait001_trialsbike",
+2026-12-09T01:34:55.4578206Z     "test_workbench_canvas",
+2026-12-09T01:34:55.4578296Z     "test_workbench_canvas_reopen",
+2026-12-09T01:34:55.4578395Z     "test_actor_usables_integration",
+2026-12-09T01:34:55.4578496Z     "test_ambient_living_examples_native",
+2026-12-09T01:34:55.4578594Z     "test_architecture_connections",
+2026-12-09T01:34:55.4578688Z     "test_art_conversation_paging",
+2026-12-09T01:34:55.4578787Z     "test_auto_worker_policy",
+2026-12-09T01:34:55.4578880Z     "test_deepworks_reactions",
+2026-12-09T01:34:55.4578970Z     "test_lcb_negative_contracts",
+2026-12-09T01:34:55.4579075Z     "test_material_deadline_main_identity",
+2026-12-09T01:34:55.4579166Z     "test_megaflora002_retained",
+2026-12-09T01:34:55.4579259Z     "test_paint_capture_slice",
+2026-12-09T01:34:55.4579357Z     "test_persistent_area_recovery",
+2026-12-09T01:34:55.4579443Z     "test_physical_usables_runtime",
+2026-12-09T01:34:55.4579532Z     "test_play_life009_acrobat",
+2026-12-09T01:34:55.4579616Z     "test_player_acrobat",
+2026-12-09T01:34:55.4579755Z     "test_workbench_maintenance_preferences_restart",
+2026-12-09T01:34:55.4579902Z     "test_workbench_maintenance_preferences_restart_reopen",
+2026-12-09T01:34:55.4580011Z     "test_persistent_area_advance_recovery",
+2026-12-09T01:34:55.4580104Z     "test_play_life010_arcadelander",
+2026-12-09T01:34:55.4580221Z     "test_playval001_selectable_player_fixtures",
+2026-12-09T01:34:55.4580457Z     "test_rapier_native_space_authority",
+2026-12-09T01:34:55.4580549Z     "test_render_full_upload",
+2026-12-09T01:34:55.4580644Z     "test_thunderbowl_controllers",
+2026-12-09T01:34:55.4580739Z     "test_workbench_actor_interaction",
+2026-12-09T01:34:55.4580831Z     "test_workbench_fleet_session",
+2026-12-09T01:34:55.4581027Z     "test_workbench_live_liquid_edit",
+2026-12-09T01:34:55.4581132Z     "test_workbench_mechanical_retirement",
+2026-12-09T01:34:55.4581235Z     "test_workbench_paused_step_intent",
+2026-12-09T01:34:55.4581345Z     "test_workbench_presentation_coherence",
+2026-12-09T01:34:55.4581445Z     "test_workbench_rectangles_memo",
+2026-12-09T01:34:55.4581541Z     "test_workbench_retained_water_hold",
+2026-12-09T01:34:55.4581649Z     "test_workbench_same_frame_integration",
+2026-12-09T01:34:55.4581739Z     "test_workbench_spray_rearm",
+2026-12-09T01:34:55.4581832Z     "test_actor_rig_integration",
+2026-12-09T01:34:55.4581922Z     "test_ambient_engine",
+2026-12-09T01:34:55.4582017Z     "test_ambient_publication_owner",
+2026-12-09T01:34:55.4582115Z     "test_architecture_flagships",
+2026-12-09T01:34:55.4582209Z     "test_art_history_receipt_identity",
+2026-12-09T01:34:55.4582301Z     "test_batch_lab_native_custody",
+2026-12-09T01:34:55.4582379Z     "test_depth_lab",
+2026-12-09T01:34:55.4582471Z     "test_interaction_async",
+2026-12-09T01:34:55.4582570Z     "test_liquid_desktop_default_host",
+2026-12-09T01:34:55.4582666Z     "test_material_lab_readability",
+2026-12-09T01:34:55.4582763Z     "test_megaflora_performance_app",
+2026-12-09T01:34:55.4582850Z     "test_paint_editor_recovery",
+2026-12-09T01:34:55.4582955Z     "test_persistent_area_responsiveness",
+2026-12-09T01:34:55.4583046Z     "test_play_comp002_five_rig_course",
+2026-12-09T01:34:55.4583137Z     "test_play_life010_acrobat",
+2026-12-09T01:34:55.4583225Z     "test_player_vehicle_controls",
+2026-12-09T01:34:55.4583315Z     "test_actor_rig_actuation",
+2026-12-09T01:34:55.4583396Z     "test_ambient_clock",
+2026-12-09T01:34:55.4583491Z     "test_ambient_profile_editor",
+2026-12-09T01:34:55.4583590Z     "test_architecture_detail_controls",
+2026-12-09T01:34:55.4583677Z     "test_art_history_durability",
+2026-12-09T01:34:55.4583764Z     "test_batch_lab_native",
+2026-12-09T01:34:55.4583852Z     "test_depth_dimensions_render",
+2026-12-09T01:34:55.4583960Z     "test_liquid_default_resource_lifetime",
+2026-12-09T01:34:55.4584050Z     "test_material_lab_experiment",
+2026-12-09T01:34:55.4584148Z     "test_megaflora_fungal_appearance",
+2026-12-09T01:34:55.4584235Z     "test_paint_editor_native",
+2026-12-09T01:34:55.4584360Z     "test_persistent_area_resident_storage_recovery",
+2026-12-09T01:34:55.4584463Z     "test_play_comp001_existing_host_spike",
+2026-12-09T01:34:55.4584548Z     "test_play_life009_trialsbike",
+2026-12-09T01:34:55.4584643Z     "test_player_playground_runtime",
+2026-12-09T01:34:55.4584727Z     "test_web_worker_parity",
+2026-12-09T01:34:55.4584816Z     "test_act004_body_capacity",
+2026-12-09T01:34:55.4584909Z     "test_actor_prototype_integration",
+2026-12-09T01:34:55.4584999Z     "test_ambient2_episodes",
+2026-12-09T01:34:55.4585087Z     "test_ambient_native_motion",
+2026-12-09T01:34:55.4585178Z     "test_architecture_context_detail",
+2026-12-09T01:34:55.4585273Z     "test_art_conversation_preparation",
+2026-12-09T01:34:55.4585359Z     "test_batch_lab_experiments",
+2026-12-09T01:34:55.4585451Z     "test_deepworks_render",
+2026-12-09T01:34:55.4585544Z     "test_lcb_pressure_optimization",
+2026-12-09T01:34:55.4585634Z     "test_material_glow_control",
+2026-12-09T01:34:55.4585722Z     "test_megaflora002_starts",
+2026-12-09T01:34:55.4585807Z     "test_paint_editor_executor",
+2026-12-09T01:34:55.4585910Z     "test_persistent_area_residency_memory",
+2026-12-09T01:34:55.4586002Z     "test_physics_characterisation",
+2026-12-09T01:34:55.4586095Z     "test_play_life009_arcadelander",
+2026-12-09T01:34:55.4586185Z     "test_player_acrobat_physics",
+2026-12-09T01:34:55.4586275Z     "test_actor_actuator_session",
+2026-12-09T01:34:55.4586451Z     "test_actor_prototype_session",
+2026-12-09T01:34:55.4586543Z     "test_ambient2_spatial",
+2026-12-09T01:34:55.4586635Z     "test_ambient_perception",
+2026-12-09T01:34:55.4586725Z     "test_architecture_controls",
+2026-12-09T01:34:55.4586813Z     "test_art_creative_cohort",
+2026-12-09T01:34:55.4586905Z     "test_batch_lab_failure_recovery",
+2026-12-09T01:34:55.4587070Z     "test_depth_compositor",
+2026-12-09T01:34:55.4587265Z     "test_liquid_comparison_ui",
+2026-12-09T01:34:55.4587358Z     "test_material_lab_catalogue",
+2026-12-09T01:34:55.4587460Z     "test_megaflora002_woody_starts_native",
+2026-12-09T01:34:55.4587558Z     "test_paint_editor_generated_workbench",
+2026-12-09T01:34:55.4587659Z     "test_persistent_area_residency_native",
+2026-12-09T01:34:55.4587747Z     "test_physics_instrumentation",
+2026-12-09T01:34:55.4587837Z     "test_play_life009_jetbarrel",
+2026-12-09T01:34:55.4587923Z     "test_player_material_field",
+2026-12-09T01:34:55.4588017Z     "test_actor_presentation_bounds",
+2026-12-09T01:34:55.4588105Z     "test_actor_prototypes",
+2026-12-09T01:34:55.4588193Z     "test_ambient_authoring",
+2026-12-09T01:34:55.4588291Z     "test_ambient_personalities_native",
+2026-12-09T01:34:55.4588378Z     "test_architecture_delegation",
+2026-12-09T01:34:55.4588469Z     "test_art_deferred_manual",
+2026-12-09T01:34:55.4588557Z     "test_batch_lab_namespace",
+2026-12-09T01:34:55.4588644Z     "test_depth_dimensions",
+2026-12-09T01:34:55.4588741Z     "test_liquid_default_demo_preparation",
+2026-12-09T01:34:55.4588832Z     "test_material_lab_diagnostics",
+2026-12-09T01:34:55.4588919Z     "test_megaflora_app",
+2026-12-09T01:34:55.4589009Z     "test_paint_editor_history",
+2026-12-09T01:34:55.4589132Z     "test_persistent_area_residency_owner_review",
+2026-12-09T01:34:55.4589223Z     "test_play_auto001_shared_course",
+2026-12-09T01:34:55.4589314Z     "test_play_life009_stuntbuggy",
+2026-12-09T01:34:55.4589404Z     "test_player_playground_course",
+2026-12-09T01:34:55.4589490Z     "test_material_lab_world",
+2026-12-09T01:34:55.4589577Z     "test_play_life001_jetbarrel",
+2026-12-09T01:34:55.4589671Z     "test_play_pace004_capture_buffer",
+2026-12-09T01:34:55.4589776Z     "test_rapier_application_retirement",
+2026-12-09T01:34:55.4589867Z     "test_rapier_publication_frontier",
+2026-12-09T01:34:55.4589956Z     "test_strata_atmosphere",
+2026-12-09T01:34:55.4590048Z     "test_workbench_actor_capacity",
+2026-12-09T01:34:55.4590158Z     "test_workbench_engine_lab_session_native",
+2026-12-09T01:34:55.4590250Z     "test_workbench_independent_clocks",
+2026-12-09T01:34:55.4590360Z     "test_workbench_material_delivery_timing",
+2026-12-09T01:34:55.4590491Z     "test_workbench_native_rendezvous_integration",
+2026-12-09T01:34:55.4590581Z     "test_workbench_physics_pacing",
+2026-12-09T01:34:55.4590683Z     "test_workbench_reciprocal_controller",
+2026-12-09T01:34:55.4590779Z     "test_workbench_response_retirement",
+2026-12-09T01:34:55.4590888Z     "test_workbench_same_frame_continuation",
+2026-12-09T01:34:55.4590983Z     "test_workbench_session_preferences",
+2026-12-09T01:34:55.4591075Z     "test_microscenarios",
+2026-12-09T01:34:55.4591176Z     "test_palette_shader_compile_bounds",
+2026-12-09T01:34:55.4591267Z     "test_physical_actor_integration",
+2026-12-09T01:34:55.4591356Z     "test_play_life001_stuntbuggy",
+2026-12-09T01:34:55.4591439Z     "test_play_ui003_lap_clock",
+2026-12-09T01:34:55.4591533Z     "test_rapier_backend_preflight",
+2026-12-09T01:34:55.4591631Z     "test_rapier_reconstruction_frontiers",
+2026-12-09T01:34:55.4591723Z     "test_strata_authoring_library",
+2026-12-09T01:34:55.4591809Z     "test_workbench_actor_catalog",
+2026-12-09T01:34:55.4591904Z     "test_workbench_engine_lab_sessions",
+2026-12-09T01:34:55.4591988Z     "test_workbench_input",
+2026-12-09T01:34:55.4592083Z     "test_workbench_material_world_blend",
+2026-12-09T01:34:55.4592182Z     "test_workbench_navigation_status",
+2026-12-09T01:34:55.4592270Z     "test_workbench_physics_play",
+2026-12-09T01:34:55.4592368Z     "test_workbench_reciprocal_protocol",
+2026-12-09T01:34:55.4592577Z     "test_workbench_retained_pressure",
+2026-12-09T01:34:55.4592678Z     "test_native_detail_jobs_native",
+2026-12-09T01:34:55.4592791Z     "test_palette_side_alpha_transport_render",
+2026-12-09T01:34:55.4592885Z     "test_persistent_area_hot_recovery",
+2026-12-09T01:34:55.4592977Z     "test_physical_actor_rigs",
+2026-12-09T01:34:55.4593206Z     "test_play_life001_trialsbike",
+2026-12-09T01:34:55.4593299Z     "test_play_ui003_physics_cadence",
+2026-12-09T01:34:55.4593384Z     "test_rapier_collision_bench",
+2026-12-09T01:34:55.4593480Z     "test_rapier_reference_retirement",
+2026-12-09T01:34:55.4593571Z     "test_strata_construction_session",
+2026-12-09T01:34:55.4593665Z     "test_workbench_actor_composition",
+2026-12-09T01:34:55.4593762Z     "test_workbench_failure_containment",
+2026-12-09T01:34:55.4593854Z     "test_workbench_instance_selection",
+2026-12-09T01:34:55.4593972Z     "test_workbench_mechanical_biology_capacity",
+2026-12-09T01:34:55.4594058Z     "test_workbench_numeric_focus",
+2026-12-09T01:34:55.4594158Z     "test_workbench_physics_publication",
+2026-12-09T01:34:55.4594251Z     "test_workbench_reciprocal_runtime",
+2026-12-09T01:34:55.4594338Z     "test_interaction_policy",
+2026-12-09T01:34:55.4594423Z     "test_megaflora_starts",
+2026-12-09T01:34:55.4594506Z     "test_paint_editor_shapes",
+2026-12-09T01:34:55.4594615Z     "test_persistent_area_storage_telemetry",
+2026-12-09T01:34:55.4594703Z     "test_play_input010_acrobat",
+2026-12-09T01:34:55.4594789Z     "test_play_life010_jetbarrel",
+2026-12-09T01:34:55.4594886Z     "test_pr566_mask_coherent_native_world",
+2026-12-09T01:34:55.4594979Z     "test_rapier_observation_demand",
+2026-12-09T01:34:55.4595076Z     "test_render_patch_handoff_regression",
+2026-12-09T01:34:55.4595169Z     "test_transport_profile_reuse",
+2026-12-09T01:34:55.4595269Z     "test_workbench_actor_manipulation",
+2026-12-09T01:34:55.4595364Z     "test_workbench_generator_discovery",
+2026-12-09T01:34:55.4595464Z     "test_workbench_maintenance_commands",
+2026-12-09T01:34:55.4595561Z     "test_workbench_member_presentation",
+2026-12-09T01:34:55.4595661Z     "test_workbench_pending_roster_bounds",
+2026-12-09T01:34:55.4595756Z     "test_workbench_presentation_history",
+2026-12-09T01:34:55.4595853Z     "test_microscenario_flood_control",
+2026-12-09T01:34:55.4595942Z     "test_paint_editor_workbench",
+2026-12-09T01:34:55.4596030Z     "test_persistent_area_store",
+2026-12-09T01:34:55.4596125Z     "test_play_input010_arcadelander",
+2026-12-09T01:34:55.4596210Z     "test_play_life010_stuntbuggy",
+2026-12-09T01:34:55.4596308Z     "test_pr593_mask_coherent_dense_budget",
+2026-12-09T01:34:55.4596395Z     "test_rapier_owned_session",
+2026-12-09T01:34:55.4596481Z     "test_rem003_player_granular",
+2026-12-09T01:34:55.4596571Z     "test_render_world_generation",
+2026-12-09T01:34:55.4596655Z     "test_transport_profiles",
+2026-12-09T01:34:55.4596745Z     "test_workbench_actor_sandbox",
+2026-12-09T01:34:55.4596838Z     "test_workbench_generator_installed",
+2026-12-09T01:34:55.4596937Z     "test_workbench_maintenance_input",
+2026-12-09T01:34:55.4597032Z     "test_workbench_native_render_overlap",
+2026-12-09T01:34:55.4597226Z     "test_workbench_persistent_reflow",
+2026-12-09T01:34:55.4597342Z     "test_workbench_presentation_member_history"
+2026-12-09T01:34:55.4597418Z   ],
+2026-12-09T01:34:55.4597512Z   "execution_policy": {
+2026-12-09T01:34:55.4597589Z     "advisories": {
+2026-12-09T01:34:55.4597675Z       "drift_ratio": 1.2,
+2026-12-09T01:34:55.4597757Z       "drift_window": 5,
+2026-12-09T01:34:55.4597854Z       "minimum_baseline_samples": 3,
+2026-12-09T01:34:55.4597943Z       "prominent_ratio": 2.0,
+2026-12-09T01:34:55.4598037Z       "rolling_window": 10,
+2026-12-09T01:34:55.4598119Z       "warning_ratio": 1.5
+2026-12-09T01:34:55.4598196Z     },
+2026-12-09T01:34:55.4598349Z     "path": "godot/tests/support/ci_execution_policy.json",
+2026-12-09T01:34:55.4598495Z     "policy_id": "github-hosted-complete-execution-v1",
+2026-12-09T01:34:55.4598576Z     "scale": 1.0,
+2026-12-09T01:34:55.4598774Z     "schema_version": 1,
+2026-12-09T01:34:55.4599011Z     "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+2026-12-09T01:34:55.4599090Z     "watchdogs": {
+2026-12-09T01:34:55.4599191Z       "aggregate_headroom_seconds": 600.0,
+2026-12-09T01:34:55.4599285Z       "complex_fixture_seconds": 3600.0,
+2026-12-09T01:34:55.4599486Z       "dependency_prepare_seconds": 1200.0,
+2026-12-09T01:34:55.4599588Z       "diagnostic_capture_seconds": 30.0,
+2026-12-09T01:34:55.4599681Z       "godot_import_seconds": 1200.0,
+2026-12-09T01:34:55.4599774Z       "godot_job_minutes": 360.0,
+2026-12-09T01:34:55.4599868Z       "godot_metadata_seconds": 900.0,
+2026-12-09T01:34:55.4599960Z       "godot_setup_seconds": 4200.0,
+2026-12-09T01:34:55.4600051Z       "graphical_case_seconds": 1200.0,
+2026-12-09T01:34:55.4600144Z       "hosted_job_minutes": 180.0,
+2026-12-09T01:34:55.4600233Z       "main_ack_seconds": 600.0,
+2026-12-09T01:34:55.4600321Z       "native_case_seconds": 3600.0,
+2026-12-09T01:34:55.4600416Z       "native_compile_seconds": 3600.0,
+2026-12-09T01:34:55.4600508Z       "native_suite_seconds": 7200.0,
+2026-12-09T01:34:55.4600601Z       "operation_seconds": 300.0,
+2026-12-09T01:34:55.4600691Z       "ordinary_case_seconds": 1200.0,
+2026-12-09T01:34:55.4600786Z       "terminate_grace_seconds": 10.0
+2026-12-09T01:34:55.4600863Z     }
+2026-12-09T01:34:55.4600932Z   },
+2026-12-09T01:34:55.4601013Z   "originals": [
+2026-12-09T01:34:55.4601082Z     {
+2026-12-09T01:34:55.4601339Z       "path": "linux-godot-shard-0-48188490691-1/godot-regressions/shard-0/timings.json",
+2026-12-09T01:34:55.4601551Z       "sha256": "8939886882c2f48a52626216f5e3ce1fd93cf9affbd57e84665c13172ec1df07",
+2026-12-09T01:34:55.4601637Z       "shard_index": 0
+2026-12-09T01:34:55.4601706Z     },
+2026-12-09T01:34:55.4601779Z     {
+2026-12-09T01:34:55.4602029Z       "path": "linux-godot-shard-1-48188490691-1/godot-regressions/shard-1/timings.json",
+2026-12-09T01:34:55.4602253Z       "sha256": "77cb6648ec6dbcf7c6448f76cd36b9afc62abdafc41cab0d9017132d96e4f340",
+2026-12-09T01:34:55.4602336Z       "shard_index": 1
+2026-12-09T01:34:55.4602405Z     },
+2026-12-09T01:34:55.4602481Z     {
+2026-12-09T01:34:55.4602729Z       "path": "linux-godot-shard-10-48188490691-1/godot-regressions/shard-10/timings.json",
+2026-12-09T01:34:55.4602942Z       "sha256": "9e6ff94f700d55afe8ec4ca146edd41f4c253d25670876034ef90119bbe6fbb2",
+2026-12-09T01:34:55.4603032Z       "shard_index": 10
+2026-12-09T01:34:55.4603101Z     },
+2026-12-09T01:34:55.4603176Z     {
+2026-12-09T01:34:55.4603412Z       "path": "linux-godot-shard-11-48188490691-1/godot-regressions/shard-11/timings.json",
+2026-12-09T01:34:55.4603624Z       "sha256": "611afa57147fa62ab4c4828ac9c3a022f629109c17de43be88f4167adffddbc0",
+2026-12-09T01:34:55.4603703Z       "shard_index": 11
+2026-12-09T01:34:55.4603776Z     },
+2026-12-09T01:34:55.4603845Z     {
+2026-12-09T01:34:55.4604082Z       "path": "linux-godot-shard-12-48188490691-1/godot-regressions/shard-12/timings.json",
+2026-12-09T01:34:55.4604300Z       "sha256": "5df5bc2b480f782816027ae1f4dc1f374ed1cbad7555f52dfdee794a01f6c29f",
+2026-12-09T01:34:55.4604378Z       "shard_index": 12
+2026-12-09T01:34:55.4604450Z     },
+2026-12-09T01:34:55.4604517Z     {
+2026-12-09T01:34:55.4604752Z       "path": "linux-godot-shard-13-48188490691-1/godot-regressions/shard-13/timings.json",
+2026-12-09T01:34:55.4604960Z       "sha256": "6411bfe9ebd04ee901cea7e3af5639d7e0517017c284d137e60513c3f2cd5769",
+2026-12-09T01:34:55.4605044Z       "shard_index": 13
+2026-12-09T01:34:55.4605117Z     },
+2026-12-09T01:34:55.4605187Z     {
+2026-12-09T01:34:55.4605422Z       "path": "linux-godot-shard-14-48188490691-1/godot-regressions/shard-14/timings.json",
+2026-12-09T01:34:55.4605627Z       "sha256": "f79571c1aabbfb004a5bfb28cd44e30213c7be0275311c34d576b26c18971e0c",
+2026-12-09T01:34:55.4605709Z       "shard_index": 14
+2026-12-09T01:34:55.4605776Z     },
+2026-12-09T01:34:55.4605848Z     {
+2026-12-09T01:34:55.4606080Z       "path": "linux-godot-shard-15-48188490691-1/godot-regressions/shard-15/timings.json",
+2026-12-09T01:34:55.4606371Z       "sha256": "94b447ead04314ea2909f164b259baebbc0841125c9c6818889d9ad76c7b0137",
+2026-12-09T01:34:55.4606457Z       "shard_index": 15
+2026-12-09T01:34:55.4606526Z     },
+2026-12-09T01:34:55.4606598Z     {
+2026-12-09T01:34:55.4606828Z       "path": "linux-godot-shard-16-48188490691-1/godot-regressions/shard-16/timings.json",
+2026-12-09T01:34:55.4607263Z       "sha256": "7cad81a636ade16702c4eb97137768b230f263860368aa08c835186bc9635a2d",
+2026-12-09T01:34:55.4607355Z       "shard_index": 16
+2026-12-09T01:34:55.4607425Z     },
+2026-12-09T01:34:55.4607497Z     {
+2026-12-09T01:34:55.4607728Z       "path": "linux-godot-shard-17-48188490691-1/godot-regressions/shard-17/timings.json",
+2026-12-09T01:34:55.4607938Z       "sha256": "4fe16ce9680ef1b588a10e420a55357ea8eeac67c887c45164e93f62c4a79dec",
+2026-12-09T01:34:55.4608016Z       "shard_index": 17
+2026-12-09T01:34:55.4608095Z     },
+2026-12-09T01:34:55.4608163Z     {
+2026-12-09T01:34:55.4608401Z       "path": "linux-godot-shard-18-48188490691-1/godot-regressions/shard-18/timings.json",
+2026-12-09T01:34:55.4608602Z       "sha256": "12d353b994fd0ff85b7012941b2682d9f3d4851f95fcfef5775f212d92fef879",
+2026-12-09T01:34:55.4608679Z       "shard_index": 18
+2026-12-09T01:34:55.4608751Z     },
+2026-12-09T01:34:55.4608818Z     {
+2026-12-09T01:34:55.4609054Z       "path": "linux-godot-shard-19-48188490691-1/godot-regressions/shard-19/timings.json",
+2026-12-09T01:34:55.4609266Z       "sha256": "d55d99edb63ceff19d9910abad4df71e4d94afe862bee93f85f2f7c65374ba88",
+2026-12-09T01:34:55.4609349Z       "shard_index": 19
+2026-12-09T01:34:55.4609423Z     },
+2026-12-09T01:34:55.4609490Z     {
+2026-12-09T01:34:55.4609720Z       "path": "linux-godot-shard-2-48188490691-1/godot-regressions/shard-2/timings.json",
+2026-12-09T01:34:55.4609911Z       "sha256": "54a132504571127a2ca7611c9e2a93074125047f68ae2f38fca4b14c98402655",
+2026-12-09T01:34:55.4609993Z       "shard_index": 2
+2026-12-09T01:34:55.4610062Z     },
+2026-12-09T01:34:55.4610134Z     {
+2026-12-09T01:34:55.4610374Z       "path": "linux-godot-shard-20-48188490691-1/godot-regressions/shard-20/timings.json",
+2026-12-09T01:34:55.4610583Z       "sha256": "e4237d460b475d2cec175ba71b8185a8a9af8993c95e47550bfa776d0d425e75",
+2026-12-09T01:34:55.4610666Z       "shard_index": 20
+2026-12-09T01:34:55.4610734Z     },
+2026-12-09T01:34:55.4610809Z     {
+2026-12-09T01:34:55.4611037Z       "path": "linux-godot-shard-21-48188490691-1/godot-regressions/shard-21/timings.json",
+2026-12-09T01:34:55.4611244Z       "sha256": "7d59450fce05ed4e9e7edbe1496963cfe99e17e1000280a2f7d54826ab29dc32",
+2026-12-09T01:34:55.4611322Z       "shard_index": 21
+2026-12-09T01:34:55.4611393Z     },
+2026-12-09T01:34:55.4611464Z     {
+2026-12-09T01:34:55.4611691Z       "path": "linux-godot-shard-22-48188490691-1/godot-regressions/shard-22/timings.json",
+2026-12-09T01:34:55.4611905Z       "sha256": "7b56ca5dc87e8ec8efa98ba4eb6f74ae2536999e849d5c0b80ceab09ac25b413",
+2026-12-09T01:34:55.4611982Z       "shard_index": 22
+2026-12-09T01:34:55.4612057Z     },
+2026-12-09T01:34:55.4612127Z     {
+2026-12-09T01:34:55.4612359Z       "path": "linux-godot-shard-23-48188490691-1/godot-regressions/shard-23/timings.json",
+2026-12-09T01:34:55.4612565Z       "sha256": "2fba57e471fe882c2f34d0d250e726d7d9b541932241fe691ed2ba2e196175fb",
+2026-12-09T01:34:55.4612644Z       "shard_index": 23
+2026-12-09T01:34:55.4612718Z     },
+2026-12-09T01:34:55.4612784Z     {
+2026-12-09T01:34:55.4613017Z       "path": "linux-godot-shard-24-48188490691-1/godot-regressions/shard-24/timings.json",
+2026-12-09T01:34:55.4613218Z       "sha256": "fb6cd74704d5e470861a12ed54dbd9e8a09460746bb8571c913cad3ac64d8152",
+2026-12-09T01:34:55.4613297Z       "shard_index": 24
+2026-12-09T01:34:55.4613372Z     },
+2026-12-09T01:34:55.4613439Z     {
+2026-12-09T01:34:55.4613671Z       "path": "linux-godot-shard-25-48188490691-1/godot-regressions/shard-25/timings.json",
+2026-12-09T01:34:55.4613879Z       "sha256": "d3df967f7a2d1cb0ec5932fc48d57e537d54c734754ea08dd9972e36f9ac5dc7",
+2026-12-09T01:34:55.4613963Z       "shard_index": 25
+2026-12-09T01:34:55.4614194Z     },
+2026-12-09T01:34:55.4614272Z     {
+2026-12-09T01:34:55.4614503Z       "path": "linux-godot-shard-26-48188490691-1/godot-regressions/shard-26/timings.json",
+2026-12-09T01:34:55.4614716Z       "sha256": "cc8ca1cfa30aea3e59b79028df4d0f67ade3c4844a5d99e124973c4c57f79729",
+2026-12-09T01:34:55.4614906Z       "shard_index": 26
+2026-12-09T01:34:55.4614974Z     },
+2026-12-09T01:34:55.4615047Z     {
+2026-12-09T01:34:55.4615276Z       "path": "linux-godot-shard-27-48188490691-1/godot-regressions/shard-27/timings.json",
+2026-12-09T01:34:55.4615484Z       "sha256": "a755662afe033695aa8f90be5727f0fc28555a5bc0e954172de3c19dddfa4360",
+2026-12-09T01:34:55.4615564Z       "shard_index": 27
+2026-12-09T01:34:55.4615636Z     },
+2026-12-09T01:34:55.4615707Z     {
+2026-12-09T01:34:55.4615935Z       "path": "linux-godot-shard-28-48188490691-1/godot-regressions/shard-28/timings.json",
+2026-12-09T01:34:55.4616139Z       "sha256": "806208b1b9613b2c79fd194679d9d6a543b4f41b08e232e1cad77b6de9e498f0",
+2026-12-09T01:34:55.4616221Z       "shard_index": 28
+2026-12-09T01:34:55.4616293Z     },
+2026-12-09T01:34:55.4616361Z     {
+2026-12-09T01:34:55.4616595Z       "path": "linux-godot-shard-29-48188490691-1/godot-regressions/shard-29/timings.json",
+2026-12-09T01:34:55.4616792Z       "sha256": "2303e79e49a98164ef13262f445671ac437800103fceb5c9b00c480b10ef09c7",
+2026-12-09T01:34:55.4616874Z       "shard_index": 29
+2026-12-09T01:34:55.4616947Z     },
+2026-12-09T01:34:55.4617014Z     {
+2026-12-09T01:34:55.4617736Z       "path": "linux-godot-shard-3-48188490691-1/godot-regressions/shard-3/timings.json",
+2026-12-09T01:34:55.4617971Z       "sha256": "39fb96ccc071328e0285a5774f71a96d55b13f877153dc0ec0af82b21fc663ce",
+2026-12-09T01:34:55.4618059Z       "shard_index": 3
+2026-12-09T01:34:55.4618129Z     },
+2026-12-09T01:34:55.4618208Z     {
+2026-12-09T01:34:55.4618463Z       "path": "linux-godot-shard-30-48188490691-1/godot-regressions/shard-30/timings.json",
+2026-12-09T01:34:55.4618688Z       "sha256": "9a0f010cde96d0d83b0e296d2e2ca81b873e0d3fa88f9b258bc13d984cab4525",
+2026-12-09T01:34:55.4618777Z       "shard_index": 30
+2026-12-09T01:34:55.4618849Z     },
+2026-12-09T01:34:55.4618924Z     {
+2026-12-09T01:34:55.4619164Z       "path": "linux-godot-shard-31-48188490691-1/godot-regressions/shard-31/timings.json",
+2026-12-09T01:34:55.4619375Z       "sha256": "b52e901e2228403a124f780f4fb222479adedeb22ef25791296d3db742467441",
+2026-12-09T01:34:55.4619459Z       "shard_index": 31
+2026-12-09T01:34:55.4619529Z     },
+2026-12-09T01:34:55.4619601Z     {
+2026-12-09T01:34:55.4619835Z       "path": "linux-godot-shard-32-48188490691-1/godot-regressions/shard-32/timings.json",
+2026-12-09T01:34:55.4620041Z       "sha256": "126163d5a872e36d3e4f5e06d61c2682eee6718984de3eb85127b7b9688818eb",
+2026-12-09T01:34:55.4620124Z       "shard_index": 32
+2026-12-09T01:34:55.4620196Z     },
+2026-12-09T01:34:55.4620268Z     {
+2026-12-09T01:34:55.4620503Z       "path": "linux-godot-shard-33-48188490691-1/godot-regressions/shard-33/timings.json",
+2026-12-09T01:34:55.4620716Z       "sha256": "0acc026192bed0aa34e5f84bb116972d6462c516e54814de6bf21f9a57db54f7",
+2026-12-09T01:34:55.4620795Z       "shard_index": 33
+2026-12-09T01:34:55.4620867Z     },
+2026-12-09T01:34:55.4620936Z     {
+2026-12-09T01:34:55.4621177Z       "path": "linux-godot-shard-34-48188490691-1/godot-regressions/shard-34/timings.json",
+2026-12-09T01:34:55.4621403Z       "sha256": "a4530e80d7652f82e4e8f1baeab1cfdc8f5f0df7c25adcb1fbe612493aac4202",
+2026-12-09T01:34:55.4621482Z       "shard_index": 34
+2026-12-09T01:34:55.4621561Z     },
+2026-12-09T01:34:55.4621629Z     {
+2026-12-09T01:34:55.4621864Z       "path": "linux-godot-shard-35-48188490691-1/godot-regressions/shard-35/timings.json",
+2026-12-09T01:34:55.4622065Z       "sha256": "593e842c7ab03155524ba96c4e664802da59c1d56facdc395a6f00ca069ec12d",
+2026-12-09T01:34:55.4622148Z       "shard_index": 35
+2026-12-09T01:34:55.4622217Z     },
+2026-12-09T01:34:55.4622288Z     {
+2026-12-09T01:34:55.4622694Z       "path": "linux-godot-shard-36-48188490691-1/godot-regressions/shard-36/timings.json",
+2026-12-09T01:34:55.4622900Z       "sha256": "465a63f277f5663592c6a7f4f4128aa7971df956f662cce39468aa4d220a47b4",
+2026-12-09T01:34:55.4622983Z       "shard_index": 36
+2026-12-09T01:34:55.4623051Z     },
+2026-12-09T01:34:55.4623122Z     {
+2026-12-09T01:34:55.4623354Z       "path": "linux-godot-shard-37-48188490691-1/godot-regressions/shard-37/timings.json",
+2026-12-09T01:34:55.4623672Z       "sha256": "faa5cd18b96ae17ff9378db262ec7a858279bef067272201712c62cdac293fc5",
+2026-12-09T01:34:55.4623754Z       "shard_index": 37
+2026-12-09T01:34:55.4623822Z     },
+2026-12-09T01:34:55.4623892Z     {
+2026-12-09T01:34:55.4624121Z       "path": "linux-godot-shard-38-48188490691-1/godot-regressions/shard-38/timings.json",
+2026-12-09T01:34:55.4624326Z       "sha256": "b559816365c041c28df7ecf72ba9e80b8902fa10e929b4933d5e64c9af6833fb",
+2026-12-09T01:34:55.4624405Z       "shard_index": 38
+2026-12-09T01:34:55.4624477Z     },
+2026-12-09T01:34:55.4624544Z     {
+2026-12-09T01:34:55.4624787Z       "path": "linux-godot-shard-39-48188490691-1/godot-regressions/shard-39/timings.json",
+2026-12-09T01:34:55.4624991Z       "sha256": "52703a3af8d29f5a7677228a1402dd65734c6d3a8c11931aaf5b72112259bfa1",
+2026-12-09T01:34:55.4625068Z       "shard_index": 39
+2026-12-09T01:34:55.4625142Z     },
+2026-12-09T01:34:55.4625211Z     {
+2026-12-09T01:34:55.4625456Z       "path": "linux-godot-shard-4-48188490691-1/godot-regressions/shard-4/timings.json",
+2026-12-09T01:34:55.4625665Z       "sha256": "db0e0fb318b9b10257233906c92e4b2cf16d214473b9de9ba9549cad8e6ec221",
+2026-12-09T01:34:55.4625750Z       "shard_index": 4
+2026-12-09T01:34:55.4625822Z     },
+2026-12-09T01:34:55.4625892Z     {
+2026-12-09T01:34:55.4626137Z       "path": "linux-godot-shard-40-48188490691-1/godot-regressions/shard-40/timings.json",
+2026-12-09T01:34:55.4626337Z       "sha256": "9ac443760afeb75467655059b53deb549fd6224c6965364ff6be8befc136b20d",
+2026-12-09T01:34:55.4626420Z       "shard_index": 40
+2026-12-09T01:34:55.4626488Z     },
+2026-12-09T01:34:55.4626561Z     {
+2026-12-09T01:34:55.4626803Z       "path": "linux-godot-shard-41-48188490691-1/godot-regressions/shard-41/timings.json",
+2026-12-09T01:34:55.4627008Z       "sha256": "be8f60ea730833553cbe8c26cb0907ffc2ab3c48792c7e3dda24017318c77525",
+2026-12-09T01:34:55.4627093Z       "shard_index": 41
+2026-12-09T01:34:55.4627390Z     },
+2026-12-09T01:34:55.4627475Z     {
+2026-12-09T01:34:55.4627723Z       "path": "linux-godot-shard-42-48188490691-1/godot-regressions/shard-42/timings.json",
+2026-12-09T01:34:55.4627932Z       "sha256": "1a07c401717345a05361520d47dbaa4cbc54a623b8da55a2105577e74ed15d69",
+2026-12-09T01:34:55.4628018Z       "shard_index": 42
+2026-12-09T01:34:55.4628086Z     },
+2026-12-09T01:34:55.4628158Z     {
+2026-12-09T01:34:55.4628395Z       "path": "linux-godot-shard-43-48188490691-1/godot-regressions/shard-43/timings.json",
+2026-12-09T01:34:55.4628609Z       "sha256": "c4fc5ed87257dedbcc057614feb7f9dfb366fee424622fd383164780643045b0",
+2026-12-09T01:34:55.4628691Z       "shard_index": 43
+2026-12-09T01:34:55.4628769Z     },
+2026-12-09T01:34:55.4628836Z     {
+2026-12-09T01:34:55.4629076Z       "path": "linux-godot-shard-44-48188490691-1/godot-regressions/shard-44/timings.json",
+2026-12-09T01:34:55.4629290Z       "sha256": "3e316222ea009b9c179043cfc2f2558dcbcecb177deb210bd96aef4fc59c716b",
+2026-12-09T01:34:55.4629373Z       "shard_index": 44
+2026-12-09T01:34:55.4629446Z     },
+2026-12-09T01:34:55.4629514Z     {
+2026-12-09T01:34:55.4629750Z       "path": "linux-godot-shard-5-48188490691-1/godot-regressions/shard-5/timings.json",
+2026-12-09T01:34:55.4629965Z       "sha256": "bb1bab9e9b6af6a7f509b9c082b6fc7bcfaf8970508871f50adfdd28ac39b353",
+2026-12-09T01:34:55.4630050Z       "shard_index": 5
+2026-12-09T01:34:55.4630122Z     },
+2026-12-09T01:34:55.4630189Z     {
+2026-12-09T01:34:55.4630430Z       "path": "linux-godot-shard-6-48188490691-1/godot-regressions/shard-6/timings.json",
+2026-12-09T01:34:55.4630629Z       "sha256": "5be89e92a8b7484790d0289253c9af7cb44a18a1a678b238a7681df9a7abb30c",
+2026-12-09T01:34:55.4630840Z       "shard_index": 6
+2026-12-09T01:34:55.4630917Z     },
+2026-12-09T01:34:55.4630991Z     {
+2026-12-09T01:34:55.4631221Z       "path": "linux-godot-shard-7-48188490691-1/godot-regressions/shard-7/timings.json",
+2026-12-09T01:34:55.4631432Z       "sha256": "bfd08eed35e399bbb8beb41c92c44e76f59ffb96fd31c8603c02759d1c0c0796",
+2026-12-09T01:34:55.4631622Z       "shard_index": 7
+2026-12-09T01:34:55.4631693Z     },
+2026-12-09T01:34:55.4631765Z     {
+2026-12-09T01:34:55.4631994Z       "path": "linux-godot-shard-8-48188490691-1/godot-regressions/shard-8/timings.json",
+2026-12-09T01:34:55.4632200Z       "sha256": "4f3c48b79523467a14285c9880df219ee791f2c34c8d985e38c8d8a328685c65",
+2026-12-09T01:34:55.4632281Z       "shard_index": 8
+2026-12-09T01:34:55.4632359Z     },
+2026-12-09T01:34:55.4632431Z     {
+2026-12-09T01:34:55.4632656Z       "path": "linux-godot-shard-9-48188490691-1/godot-regressions/shard-9/timings.json",
+2026-12-09T01:34:55.4632860Z       "sha256": "7a3739a9060250d06de011e422728c76a47c8dfbb23522d06d4a49d221836745",
+2026-12-09T01:34:55.4632937Z       "shard_index": 9
+2026-12-09T01:34:55.4633010Z     }
+2026-12-09T01:34:55.4633078Z   ],
+2026-12-09T01:34:55.4633164Z   "run_attempt": "1",
+2026-12-09T01:34:55.4633248Z   "run_id": "48188490691",
+2026-12-09T01:34:55.4633355Z   "schema": "linux-godot-coverage-v1",
+2026-12-09T01:34:55.4633444Z   "shard_count": 45,
+2026-12-09T01:34:55.4633535Z   "source_inputs_verified": 89,
+2026-12-09T01:34:55.4633684Z   "source_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+2026-12-09T01:34:55.4633824Z   "source_tree": "f22108570a1da921814793ddae503590a213b89d",
+2026-12-09T01:34:55.4633909Z   "status": "passed"
+2026-12-09T01:34:55.4633981Z }
+2026-12-09T01:34:55.4694415Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-09T01:34:55.4694521Z with:
+2026-12-09T01:34:55.4694640Z   name: linux-coverage-48188490691-1
+2026-12-09T01:34:55.4695135Z   path: build/linux-custody.json
+build/*-downloads.json
+build/linux-coverage.json
+build/linux-coverage-verification.log
+build/linux-play-readback/
+
+2026-12-09T01:34:55.4695236Z   if-no-files-found: warn
+2026-12-09T01:34:55.4695321Z   retention-days: 90
+2026-12-09T01:34:55.4695415Z   compression-level: 6
+2026-12-09T01:34:55.4695503Z   overwrite: false
+2026-12-09T01:34:55.4695600Z   include-hidden-files: false
+2026-12-09T01:34:55.4695688Z env:
+2026-12-09T01:34:55.4695786Z   CYBERSAND_CI_WATCHDOG_SCALE: 1
+2026-12-09T01:34:55.4696175Z   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+2026-12-09T01:34:55.4696399Z   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+2026-12-09T01:34:55.4696552Z   GODOT_VERSION: 4.7.stable.official.5b4e0cb0f
+2026-12-09T01:34:55.4696699Z   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+2026-12-09T01:34:55.4697351Z   LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+2026-12-09T01:34:55.4697691Z   LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+2026-12-09T01:34:55.4697773Z ##[endgroup]
+2026-12-09T01:34:55.6715972Z (node:2671) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T01:34:55.6716411Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T01:34:55.7023112Z With the provided path, there will be 50 files uploaded
+2026-12-09T01:34:55.7024024Z Artifact name is valid!
+2026-12-09T01:34:55.7024436Z Root directory input is valid!
+2026-12-09T01:34:56.3177226Z Beginning upload of artifact content to blob storage
+2026-12-09T01:34:56.3969093Z (node:2671) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T01:34:56.8610937Z Uploaded bytes 99009
+2026-12-09T01:34:56.9376248Z Finished uploading artifact content to blob storage!
+2026-12-09T01:34:56.9377490Z SHA256 digest of uploaded artifact zip is 826cb8ec6f4459d32427ac5e2d236d51e4d22939a74163a3b475c08fb34827b0
+2026-12-09T01:34:56.9379354Z Finalizing artifact upload
+2026-12-09T01:34:57.3324953Z Artifact linux-coverage-48188490691-1.zip successfully finalized. Artifact ID 16239381251
+2026-12-09T01:34:57.3326412Z Artifact linux-coverage-48188490691-1 has been successfully uploaded! Final size is 99009 bytes. Artifact ID is 16239381251
+2026-12-09T01:34:57.3331883Z Artifact download URL: https://github.com/techrote/cybersand/actions/runs/48188490691/artifacts/16239381251
+2026-12-09T01:34:57.3642825Z Post job cleanup.
+2026-12-09T01:34:57.4504704Z [command]/usr/bin/git version
+2026-12-09T01:34:57.4551846Z git version 2.56.1
+2026-12-09T01:34:57.4592393Z Temporarily overriding HOME='/home/runner/work/_temp/52ae7875-03cd-48c2-b4ab-d9b0387cfdd8' before making global git config changes
+2026-12-09T01:34:57.4593727Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T01:34:57.4598975Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cybersand/cybersand
+2026-12-09T01:34:57.4642149Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T01:34:57.4684088Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T01:34:57.5024922Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T01:34:57.5046170Z http.https://github.com/.extraheader
+2026-12-09T01:34:57.5059687Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T01:34:57.5110549Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T01:34:57.5614970Z Cleaning up orphan processes
+2026-12-09T01:34:57.5999387Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

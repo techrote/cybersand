@@ -1,0 +1,924 @@
+{
+  "schema": "cybersand.completion003.p-linux-mega-restored-exact-readback.v1",
+  "source": {
+    "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "tree": "f22108570a1da921814793ddae503590a213b89d"
+  },
+  "artifact": {
+    "id": 16238625602,
+    "bytes": 1260602,
+    "sha256": "db0ccc1b90e2dd87e666fa5406a2682637480c379494e70ec043011912971586",
+    "git_blob": "449a7e2787e56652a29cc1c5fc9288c5e75f74f9",
+    "all_crc_passed": true
+  },
+  "original_members": {
+    "godot-regressions/shard-37/timings.json": {
+      "bytes": 58263,
+      "sha256": "faa5cd18b96ae17ff9378db262ec7a858279bef067272201712c62cdac293fc5"
+    },
+    "godot-regressions/shard-37/identity.json": {
+      "bytes": 13926,
+      "sha256": "b812ad5d47cf2ba7ad0c893c7a99b003300cf2bbb07e3bf60ac6cdaee625a619"
+    },
+    "godot-regressions/shard-37/test_megaflora002_app.log": {
+      "bytes": 142700,
+      "sha256": "002c3c2fb71c1f8de2a5b44214053977f84132383d0ff5e1a1039b9001ccc994"
+    },
+    "godot-regressions/shard-37/test_megaflora002_app-artifacts/megaflora-app-readback.json": {
+      "bytes": 63220,
+      "sha256": "cef1966ee9b74ceb469452e0901cc8cd165792b732b0acd4ed60263a3f7ce212"
+    }
+  },
+  "case": {
+    "capture_error": null,
+    "command": [
+      "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/home/runner/work/cybersand/cybersand/godot",
+      "--script",
+      "res://tests/test_megaflora002_app.gd"
+    ],
+    "diagnostic_error": false,
+    "diagnostic_seconds": 0,
+    "diagnostics": null,
+    "engine_process": null,
+    "execution_policy": {
+      "advisories": {
+        "drift_ratio": 1.2,
+        "drift_window": 5,
+        "minimum_baseline_samples": 3,
+        "prominent_ratio": 2,
+        "rolling_window": 10,
+        "warning_ratio": 1.5
+      },
+      "path": "godot/tests/support/ci_execution_policy.json",
+      "policy_id": "github-hosted-complete-execution-v1",
+      "scale": 1,
+      "schema_version": 1,
+      "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+      "watchdogs": {
+        "aggregate_headroom_seconds": 600,
+        "complex_fixture_seconds": 3600,
+        "dependency_prepare_seconds": 1200,
+        "diagnostic_capture_seconds": 30,
+        "godot_import_seconds": 1200,
+        "godot_job_minutes": 360,
+        "godot_metadata_seconds": 900,
+        "godot_setup_seconds": 4200,
+        "graphical_case_seconds": 1200,
+        "hosted_job_minutes": 180,
+        "main_ack_seconds": 600,
+        "native_case_seconds": 3600,
+        "native_compile_seconds": 3600,
+        "native_suite_seconds": 7200,
+        "operation_seconds": 300,
+        "ordinary_case_seconds": 1200,
+        "terminate_grace_seconds": 10
+      }
+    },
+    "last_heartbeat": null,
+    "last_progress": null,
+    "launch_error": null,
+    "log": "test_megaflora002_app.log",
+    "log_sha256": "002c3c2fb71c1f8de2a5b44214053977f84132383d0ff5e1a1039b9001ccc994",
+    "name": "test_megaflora002_app",
+    "natural_completion": true,
+    "pid": 3199,
+    "requires_display": false,
+    "resources": {
+      "available": true,
+      "cpu_seconds": 927.08,
+      "peak_rss_bytes": null,
+      "scope": "direct_process_only"
+    },
+    "returncode": 0,
+    "role": "case",
+    "seconds": 911.373,
+    "skip_messages": [],
+    "status": "passed",
+    "timeout_diagnostic_error": null,
+    "timeout_diagnostics": null,
+    "timeout_kind": null,
+    "timeout_seconds": 1200
+  },
+  "case_log_hash_matches_receipt": true,
+  "case_log_terminal_equals_saved_readback": true,
+  "terminal_summary": {
+    "checks": 1871,
+    "failures": [],
+    "landscapes": 13,
+    "play_windows": 13,
+    "display": "headless",
+    "source_identity": {
+      "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+      "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+      "display": "headless",
+      "expected_native_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+      "godot": "4.7-stable (official)",
+      "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+      "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+      "megaflora002_app_sha256": "e0662039eadc40f692302581ba63bdc9a28db59492c2de97adef84bbdb11602d",
+      "megaflora002_colony_starts.gd": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+      "megaflora002_fungal_starts.gd": "edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3",
+      "megaflora002_starts.gd": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965",
+      "megaflora002_woody_starts.gd": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+      "megaflora_app_sha256": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+      "megaflora_help.gd": "5bffc62815a6c97037c87f86c1464257a9b0a27bcef01bf8bf687ee5cdea0193",
+      "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+      "native_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+      "os": "Linux",
+      "selected_scenes": "",
+      "shared_workbench.gd": "1f28dda04fc3fd331a6cf1020049fcc331ba509b220df6243ff329ccdf9d3ae3",
+      "simulation_worker.gd": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7",
+      "source_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+      "workbench_material_audition_scenes.gd": "ee4ffbbe1df0e8ed5767f58c7f801408f29a79f65aadfacc9265b22aea22fd84",
+      "workbench_paint_editor_controller.gd": "63799641dd7e347e6ac76c36ac9e204d7d75bdbbf7c376d528fcb37fa0fbffc3",
+      "workbench_paint_editor_executor.gd": "28d3de0261735be9a483acd8a5db68efe7392ada1e0817fa8a3a7f6e4c2da4ea",
+      "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+      "workbench_setup.gd": "fe42a0816050f838d93e04a1dd95f212c47feec38717d143485f1a12118a2d83"
+    }
+  },
+  "source_replay": {
+    "catalogue_tool_inputs": 89,
+    "terminal_source_inputs": 20,
+    "total_canonical_rows": 109,
+    "rows": [
+      {
+        "path": "materials/catalogue/catalogue.json",
+        "git_blob": "55171d0ca4625d56616da5000b4af6916466328d",
+        "bytes": 231026,
+        "sha256": "d5b359741232c6660858f254a26658545279b1c3f2473e895447a88711d6df0f",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/compatibility-lock.json",
+        "git_blob": "119d94c125fd229c080a21a494647acf924ddbc8",
+        "bytes": 15569,
+        "sha256": "8b4d3351cbe4380e976655d10dc34c4bf9e81d95442719a53770b62d219183dc",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/lab-low-density-sand-world-v1.json",
+        "git_blob": "a99f3fa3f7b934967d533efd0f519f72826b81fc",
+        "bytes": 1076,
+        "sha256": "68ca2e76e347803e874517f3a9f13eee1720149eb5b96c3296057f0400c8e02d",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/lab-metal-charge-world-v2.json",
+        "git_blob": "69b0804c69e5c8a1c7aa0648871ddaaf64323e8f",
+        "bytes": 1564,
+        "sha256": "6a9a0a014f84d1c12d9d5d67e33b9787d9457e6ffc31f9a9c8404467ba624811",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/lab-salt-retain-world-v2.json",
+        "git_blob": "5cba9e220e5d4731a488a5c2601631c4dded2315",
+        "bytes": 1991,
+        "sha256": "1cd5a84fe0f503cfca6d02ca5b18f82cf02a68cbc2198e70b1f63a97c3ef0c5b",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/lab-salt-stone-world-v1.json",
+        "git_blob": "e584fd149447b2d685208719ef545a51c8ef6bbb",
+        "bytes": 1990,
+        "sha256": "df9c60947897409485e62ec4e5b98946d140d71ae8222dac06f10674e4d22af3",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/lab-synthetic-powder-v1.json",
+        "git_blob": "40cc61585384f460f70749196df42700f06f32f8",
+        "bytes": 1116,
+        "sha256": "71b127d1801b46124f9b2a23f16aea801e633a3c22ea4146327243dff9f7684c",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/lab-zero-threshold-quench-v1.json",
+        "git_blob": "52a71bdac8bcefb549f8b9c8c516573849a752f2",
+        "bytes": 7874,
+        "sha256": "6be375f775908ef5f3f055ec6c02cd7681fb254fdd994ede95a56527a0db7fe4",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/megaflora-001/README.md",
+        "git_blob": "e27cc0f0091a055a70b879c4bbbf144ace47ffeb",
+        "bytes": 1047,
+        "sha256": "c6726ed4f242b0640be3293ae32cb3f762ac906be40caf7270c5a09478adf64f",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/megaflora-001/lab-low-density-sand-world-v1.json",
+        "git_blob": "fe968ca227392732cdf322fe13ea8d60eb013624",
+        "bytes": 1076,
+        "sha256": "ac330677c10a02b7488e84b9a8689e44abfe62effe7726e45732d11139e68548",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/megaflora-001/lab-metal-charge-world-v2.json",
+        "git_blob": "c8a6018a183cdc4d6cb87872792566d34c801fb0",
+        "bytes": 1564,
+        "sha256": "ec559cf7d3d52d2b62c421849152566b38a8c51c4d326f18244a72be15683476",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/megaflora-001/lab-salt-retain-world-v2.json",
+        "git_blob": "04a41e3b3607936ddf99505e6b80fbeb1ca746c8",
+        "bytes": 1991,
+        "sha256": "04bc2164574a33b4ef3a4f84c4fc44bcb7b70f908bdec6076d6ff75d55a0cb36",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/megaflora-001/lab-salt-stone-world-v1.json",
+        "git_blob": "15ade11f716281f814c5d361b7eaea64c03821c9",
+        "bytes": 1990,
+        "sha256": "2e331b9f04c39ec2c6355488bace4f1a8785087c016110bfc5ffdeef9e8585e7",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/megaflora-001/lab-synthetic-powder-v1.json",
+        "git_blob": "51a24d78a2977f6892ef39a7593924ca7642f4d7",
+        "bytes": 1116,
+        "sha256": "451d886798c0ebe832127dbce8a4184838fd49f1afbafb45c245ef0d83ea497a",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/megaflora-001/lab-zero-threshold-quench-v1.json",
+        "git_blob": "50ce108e0279ae2143e9f04df2b35cfb361f66a7",
+        "bytes": 7874,
+        "sha256": "137f7a509da4f7f356e5d38a920297636e7f89015671173cc03fc1260c932864",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/megaflora-002/README.md",
+        "git_blob": "5e3e37b0208c43b86ee88f7090e95ca7567ff602",
+        "bytes": 1263,
+        "sha256": "9668fcbcd0da50f7b7923e958fcd0defd67adc76d224d4b988ab9b352a8f5bbf",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/megaflora-002/lab-low-density-sand-world-v1.json",
+        "git_blob": "ebb1079a25ddb5eff8ffe1321f292782e64c738a",
+        "bytes": 1076,
+        "sha256": "1e9f9f964f93b0ccac4ecbaff191a0b100386332d52554fbf8cde83f2bc4b776",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/megaflora-002/lab-metal-charge-world-v2.json",
+        "git_blob": "70bc83a531db1684d85640133e3bf7fbde82c93b",
+        "bytes": 1564,
+        "sha256": "218704ddd74b99caea0101e55766871bfc95bcaddd11f8395d245056821e26ba",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/megaflora-002/lab-salt-retain-world-v2.json",
+        "git_blob": "e062beb61b387e39ef695bd93264c1faf18b69f4",
+        "bytes": 1991,
+        "sha256": "ff89cb4a72444e567b9b499c6a5bfb56489b745ab9355288d4de1c32026b31a0",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/megaflora-002/lab-salt-stone-world-v1.json",
+        "git_blob": "b16599e06a51b6bbafe5896f877c89d091d6e51a",
+        "bytes": 1990,
+        "sha256": "1564523da24c67668acbca87f900edf40a5bac7bbd00791e5d86debda90aba28",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/megaflora-002/lab-synthetic-powder-v1.json",
+        "git_blob": "f63ccb821d6aa702587a00fd724e039926d52b98",
+        "bytes": 1116,
+        "sha256": "f14143de28413bbdc839c52528e40cb545f2997c45cf92d105c06ec37440a935",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/megaflora-002/lab-zero-threshold-quench-v1.json",
+        "git_blob": "a33acae2ebf2aff68acb324206a410d6be1d3cd0",
+        "bytes": 7874,
+        "sha256": "eaeedf11be1ed7952d47eea544ee93141798148d8d7e6e28b08f2e39a8d8c4af",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/renaissance-002/lab-low-density-sand-world-v1.json",
+        "git_blob": "5331eb6c69542de840521dface2ca0fbfa3aff28",
+        "bytes": 1076,
+        "sha256": "60364628544140db9324dbef56c9ddd6f7c827707582edaaef738481ce224abd",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/renaissance-002/lab-metal-charge-world-v2.json",
+        "git_blob": "8d8da1a3fb2affea3952a1eca84161e2b3ed7366",
+        "bytes": 1564,
+        "sha256": "d520d0e43dcd1e31850b2d409b5a83523614f405e50da6441a0d409cdf6b09a1",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/renaissance-002/lab-salt-retain-world-v2.json",
+        "git_blob": "3b2524d9c9d15675e28da252a00f9bde7316f0c3",
+        "bytes": 1991,
+        "sha256": "d561406503aaf3a593f96636fa24a6ad2dbd407376607bdca501484b5af5d9e5",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/renaissance-002/lab-salt-stone-world-v1.json",
+        "git_blob": "97af89c5b74e49e37779b0af744e54e729f9c100",
+        "bytes": 1990,
+        "sha256": "a0a01c05cfd4dd3c9718fd91df4b5c83df222c60bd8d992b94a4bef44bcfb5c0",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/renaissance-002/lab-synthetic-powder-v1.json",
+        "git_blob": "c0d4b05f3cbe67ad96740035b62d58d4ad0d3266",
+        "bytes": 1116,
+        "sha256": "5ee892c1637279ee31721889936a40c14924ca5a7c5d5d307bafb0af025d9369",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/renaissance-002/lab-zero-threshold-quench-v1.json",
+        "git_blob": "5fa3ec5e9a2630b614fab8cf8a859536a0d4eb10",
+        "bytes": 7874,
+        "sha256": "72beb70a9cd97eefc890ad34553e636c6515288cf6c611ca87295394c9ff73a5",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/renaissance/lab-low-density-sand-world-v1.json",
+        "git_blob": "ed8bf5915d76131c0104514f2599f029632c6f52",
+        "bytes": 1076,
+        "sha256": "d4feae499037a905ec79d382cb4933ebc90378675119f0b037c531549bb65c18",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/renaissance/lab-metal-charge-world-v2.json",
+        "git_blob": "71887d4cc33bf4feda1c38440fc59f9a062e4a1e",
+        "bytes": 1564,
+        "sha256": "83b0d2dc3823ad4c9a60477f754b909a994b05bc61de491ea1b8924018804b5d",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/renaissance/lab-salt-retain-world-v2.json",
+        "git_blob": "03e6e995fe7d81be5ce7e6e8c7ec02d71c2b431e",
+        "bytes": 1991,
+        "sha256": "89a1129f67dd252c96be0b2911e213b3796ccc41800b6d274812b598315d986e",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/renaissance/lab-salt-stone-world-v1.json",
+        "git_blob": "6cf0e97c5700310c8715949f3c74c01691670f9b",
+        "bytes": 1990,
+        "sha256": "de7825ea78ab08643516a5e0de034c25719feb248ff9e7dcca7d2866f9cfc2de",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/renaissance/lab-synthetic-powder-v1.json",
+        "git_blob": "fe8b991a3748579fd3307a64a56740d2d83b166d",
+        "bytes": 1116,
+        "sha256": "c9ba50467b900033ead874acbf370a36a851d8dce8b0fdc47401a720ca6d2dc3",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/fixtures/renaissance/lab-zero-threshold-quench-v1.json",
+        "git_blob": "909fae3a774c2e647e0d574c024b09edb73f94b9",
+        "bytes": 7874,
+        "sha256": "8cf67165c813c870ec3703edecc3c46e802e53229446c4980727c515a2b0962b",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/generated/catalogue.shadow.hpp",
+        "git_blob": "3c2abd982f6f8c0eea62eb7fd5a19380228a6d61",
+        "bytes": 60669,
+        "sha256": "89d8d55fa4e4cf5822c2e3602889e7067fdffd27ea06afa9799677e8742d3824",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/generated/catalogue_shadow.gd",
+        "git_blob": "0cad7a669b2a4e0729f036d574efb14d0921ec41",
+        "bytes": 212381,
+        "sha256": "a083ea9631dbc24ee322200371b18b23902bb849f9909c6fef71e3254c01edef",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/generated/inspection.json",
+        "git_blob": "26e422d59e57270177afdd33c8af905289fefa03",
+        "bytes": 255887,
+        "sha256": "b4ac7e35aa6216f872e51d2d9e84dde330680c92782249477a40cb9f3d8d2097",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "materials/catalogue/generated/manifest.json",
+        "git_blob": "78a2604e3480e3bcaa1ac86429fc38015a950294",
+        "bytes": 877,
+        "sha256": "ac2c694b42fa060c72340049ff45132973e79f3f7ba17c950f9acc5b54b8a9c1",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/ci/_architecture_campaign_context.py",
+        "git_blob": "f789c5a0355d36ff0a60619d053c6c69647a8467",
+        "bytes": 9502,
+        "sha256": "bcae13e3462963a54d0f3402fbe065cecffc36b1b450749ce99a19a4ba818ca2",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/ci/run_art_local_close.py",
+        "git_blob": "4e21b7ced4d7471306d60e1cf4ec24bec198683b",
+        "bytes": 4970,
+        "sha256": "2bbaa0a3a0bfa2ace6af2ddb0f36da37ffbdb49dab16fa353366c61880546dc0",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/ci/windows_process_reader.py",
+        "git_blob": "e6dceb55494769ace8ff6f71a8f99bf039d2ae9b",
+        "bytes": 3967,
+        "sha256": "455df4ba78d9dbadbd424b82fa5d386d7b68f74185a2fa3a7da30fcdc6ccc3d2",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/ci/workbench_restart_context.py",
+        "git_blob": "5c6f7b0cea4bc8cd1005d79ffb31b36d573fc60d",
+        "bytes": 11581,
+        "sha256": "9162024f2d749da68f02ea41941be90733b713c808cb7d050022d22c75075fd3",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/benchmark_capability_transition.py",
+        "git_blob": "e088e5169cd716a4c144424ed0dbef3babf82a27",
+        "bytes": 5812,
+        "sha256": "02f23cf9ed02bb09557945f3ae2dc04a9dbeb2b4c4c7462f8431de938b47c2f4",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/botanical_optimizations.py",
+        "git_blob": "c63c3227b7ac1b0d4ade740895eec19ca8974413",
+        "bytes": 44315,
+        "sha256": "15f23b445e165ecb4de77f8e376dc02adcba60d40d95c852d4b3dd8d1b27b5ab",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/botanical_successor.py",
+        "git_blob": "3236133c4ebc8e78090445ab47154fabf120dbcc",
+        "bytes": 15745,
+        "sha256": "d2aac7fd2364ffaf160dd8e3e4974b2747ae50936438ac59619181f9763d8e69",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/capability_benchmark.cpp",
+        "git_blob": "b2d3b3f08ffc9b906089878080254b70c1290e4d",
+        "bytes": 1140,
+        "sha256": "8845e9c54492ddbe6375c0b3a59800d8ca7b8a2cac428518aba9875f26a9195b",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/capability_world_probe.cpp",
+        "git_blob": "6653e9cb8e71844102139da659565ce0f463c5b0",
+        "bytes": 7365,
+        "sha256": "65e9225698c3fcac701b8d4b865f442363257c936f2201be79045aeeedd3e999",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/check_capability_transition.py",
+        "git_blob": "df56dbe5beea65b530f0bd05d664123da7e50d2a",
+        "bytes": 10627,
+        "sha256": "26c374066d75f8fe4c05e2239cafa86e33c923dad6cb46512fbefad8bfc98894",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/check_gdscript_shadow.py",
+        "git_blob": "95d4620ed954f7bca63ddde841265b7ce4827354",
+        "bytes": 10709,
+        "sha256": "be9c8542a9bfc1b6725474b8719a640909b1f42b551b6e1a208ecd555a5d7b10",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/check_mechanical_world_transition.py",
+        "git_blob": "c773dc2d7b19cc6c1c2ab5df141aff9dd6a83818",
+        "bytes": 8566,
+        "sha256": "a9e195b168cbbb62ee4dfd93620ffd5ba87eb3afb0996d8d5cb4b804056a9722",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/check_native_parity.py",
+        "git_blob": "e043ae73752a61c550d01183cc7884cb70c84e3a",
+        "bytes": 29377,
+        "sha256": "a6e0dda74051a29c1e510faf4f95dc44deccf094f7bb579a064bc8b3410039f6",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/compatibility.py",
+        "git_blob": "857774c1f10d84dc5359111c0a6f6b90d97bf125",
+        "bytes": 134176,
+        "sha256": "62063a279c5aa35c25e34414ea94396875cf7e4cf0e54695a49f55b03bf6927c",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/compiler.py",
+        "git_blob": "0d9b719cfc79c45fa6763856310702e41e048183",
+        "bytes": 48235,
+        "sha256": "0ecf5db60ace5d1793315be317760bab89ca7cfb6a42b322b1ded72da821b748",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/lab.py",
+        "git_blob": "8914c975292027b205c18d8285d8cf078a0af7d0",
+        "bytes": 48699,
+        "sha256": "a1ad7490edf35c262be27d860fcff13f41db4e8b7466b6e6a76f3688aa79038b",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/lab_effects_probe.hpp",
+        "git_blob": "69e6aa9af26c009ea04ef349a55f6067f7d439bf",
+        "bytes": 10545,
+        "sha256": "5a9085010ed9630a52036943175e981607a1639ebfdb2aed66f0db14c1d52647",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/lab_native_probe.cpp",
+        "git_blob": "aad0a7214fd076e79b19b9e448744ce52f5f708e",
+        "bytes": 16609,
+        "sha256": "566c3c870a92a2f276e55d27b3bd63938a6e40fe0120a873bb8071e5f1584861",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/lab_world_probe.cpp",
+        "git_blob": "d1b76ce39303d4e669108ebf175e1f1c1e2063b8",
+        "bytes": 22273,
+        "sha256": "e8b59cdbec2ea52c521a28145b182dc824ebc8b1a16a42451aca68adcbac3676",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/native_capabilities.py",
+        "git_blob": "546db3d3ee6695e9b17059cf8a3c2e3cd62308ca",
+        "bytes": 5313,
+        "sha256": "1b20bd467e62e5f64c293ee7cb3f087c3d386a577a62a3bd669fbf857d8a3ccf",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/native_oracle.cpp",
+        "git_blob": "4d4af4a3dff0f3cdc7e74f708b8f1243f5f381d9",
+        "bytes": 24293,
+        "sha256": "029707972647f6e43ea1b1b57bf818c8625d90242a175277d2a746c66c290c51",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/palette_source_review.py",
+        "git_blob": "00745c62c6685e422f6b71ea9629d0de2259e5cb",
+        "bytes": 13894,
+        "sha256": "93dbfa3cd9aadc3ea9febb05ad04c3459c59f988ddad4a004fe00b4122da629f",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/process_owner.py",
+        "git_blob": "976827a637b3cf372128623aed022877957acde4",
+        "bytes": 6461,
+        "sha256": "69d118e55582c6e8d639abf272835758a11e82861dbf7e91bef3406b1abfb22a",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/reaction_effects.py",
+        "git_blob": "d1924f322cf66d85613f4c9b02c524b77cc4ce0e",
+        "bytes": 16294,
+        "sha256": "fedc3c8afd3ef0c1679873c203bb437659eec8bbc4dd357a5c8dd963cbb7092d",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/test_botanical_optimizations.py",
+        "git_blob": "4e6fccd3cac5982907ef64618c48481d899cebac",
+        "bytes": 33793,
+        "sha256": "f57899740977d83e17ea8042ba8cf9199f7f1d383b292b07de91bc3f0f01215b",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/test_botanical_successor.py",
+        "git_blob": "cd10c2af4661c79e75869c111e5f22cd47adb243",
+        "bytes": 7304,
+        "sha256": "1858c21ab7cdb32bd26ef2bfb35d0ebed92a5f0ffefea2381c00caab33fa1a88",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/test_catalogue_successor.py",
+        "git_blob": "d3406757397be0a75a6562972a3cf4f391f5a65b",
+        "bytes": 15962,
+        "sha256": "63225eef2a8ba09d8e43f9558c6eda1a18e6dc6d472750c1c34e70540c5ecebc",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/test_compatibility.py",
+        "git_blob": "c6d56d81f19ea412c8dc8e57684ec022336a6fdf",
+        "bytes": 25866,
+        "sha256": "c97d868822e8a929db259c3b539a9827e7bc2269561561130a082139d754a8bf",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/test_compiler.py",
+        "git_blob": "e7fc391069479450ffb36af98c26154cb53b6b8a",
+        "bytes": 34206,
+        "sha256": "9a50d4859983e6693b7b9afe755a5b8ae52fe61d1788078614c41eb13425858b",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/test_fallback_successor.py",
+        "git_blob": "e941fe06eb9bd0a273dfd285edd0f205d731f737",
+        "bytes": 4128,
+        "sha256": "333cc3e81195c624c9c3d37e208dc63114b8d5b248bff079fdbc7af69eb3ba27",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/test_gdscript_shadow.py",
+        "git_blob": "4c9cea8c005a44d6cb0b6a0c9dd9e946d70e3f1a",
+        "bytes": 13646,
+        "sha256": "c7f7757a62d8172fdba0a9145d80f614135005bfba8bc5d97348362c70aea158",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/test_lab.py",
+        "git_blob": "58d15ae0ed5a9229f96e0fba913115f1619f1af1",
+        "bytes": 45960,
+        "sha256": "d8ca8e1c8c96a6bfa04685c53ac75b15d79bbea7ac00ab4d4edc6a8cf6e01932",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/test_laboratory_successor.py",
+        "git_blob": "9a33b2a929a5faec747a165146d099913957e387",
+        "bytes": 14721,
+        "sha256": "f91aaa57bdabbf59d5976798cd0801ed3c4bf8ac79241acf7672299cefa7b896",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/test_megaflora_fallback.py",
+        "git_blob": "9c53c308d8aa4f07faa196795ee44de19c458e60",
+        "bytes": 4586,
+        "sha256": "75bf5a2dcff52b17f2fbb1801e4333754eb5f57bc1d6882cef977bd112cb04cf",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/test_megaflora_successor.py",
+        "git_blob": "ab8de90d478948fda6d0bf91d60278589f740d8c",
+        "bytes": 19147,
+        "sha256": "01167d392311653e43a8c0bad994422420bd4f55d1cb6011848d15f28a1782a0",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/test_native_capabilities.py",
+        "git_blob": "55a5336e692471803b0b54922f421c4d023b48c9",
+        "bytes": 7250,
+        "sha256": "f3a2f235275f8dfa99512285d20c1e68b3661655b1a2f53536af71211ce02d97",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/test_native_capability_guard.py",
+        "git_blob": "2c60327947b8e4f8a6300066d5c9eb6804d8ac09",
+        "bytes": 6388,
+        "sha256": "55a7d20716c5ae08bf2fc06aafbbaa2f5dba4e44084d93a8f76fa97517d46cfd",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/test_native_parity_schema.py",
+        "git_blob": "40659c328d5efbf886e8922651ce722af7f3c0bf",
+        "bytes": 7298,
+        "sha256": "8880bc76e920c6f4a094b152647deb856026a09da8a52f44b7bd8fd9cf63d05b",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/test_palette_source_review.py",
+        "git_blob": "ddcaaeec2a8a8d83058aac7d8f75011ab934bf92",
+        "bytes": 7064,
+        "sha256": "a6946b603db7c2ea752d1959c63c2210754c41dbd90a602d18a39e6ed72c2563",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/test_parity_tools.py",
+        "git_blob": "f4ef6f681cc7765846ff26b0aa9041a2c7eecda8",
+        "bytes": 10810,
+        "sha256": "b7729168d54b438d3d6e1358b649cef5ada7e8fc82b15e725296e60bad34a57a",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/test_portable_linker.py",
+        "git_blob": "bd7dc63a5d11a06adc39ff09391b16457f359797",
+        "bytes": 6837,
+        "sha256": "c0337be7a5c99fab4bd30438b9c36c47f8245ee147475415431c03649ca7d001",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/test_process_owner.py",
+        "git_blob": "05777bc3542c2707d39f70f357faf10a910254c0",
+        "bytes": 6359,
+        "sha256": "14dc4805c1587a33cc7744975acc3ff4b9b24cb01e50e5d3dd228c6fd78ce27e",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/test_reaction_effects.py",
+        "git_blob": "1d8222de01e76a1bcfddb34d9db14ad0ab11a716",
+        "bytes": 18712,
+        "sha256": "cd97a1845a5ee37d39490144801298682b55cd158728e1bfc6ffc716f8fb7ffc",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/test_world_candidate.py",
+        "git_blob": "616daaf757fbc047b52f0808f114fdb091f80232",
+        "bytes": 21869,
+        "sha256": "6309b8fd2f0234752bb26b86cc6ec9f17e643989446ce4a28f3fe95a272b126f",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/test_world_case.py",
+        "git_blob": "ac450195de35bb8d9dc66c77697d4dd19865a01f",
+        "bytes": 8588,
+        "sha256": "6ea57708083d6bd8fb68479500077e8f538fcb6edb3cb3a0c8068a9156874f18",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/world_candidate.py",
+        "git_blob": "580226d0a40b39195f4bf3bdf8c798ee8324e73f",
+        "bytes": 24884,
+        "sha256": "f9dc506b208f3b36ac965985fb6d47e20dc76be8f17aa9550e90ac20aa597648",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/world_case.py",
+        "git_blob": "3dbca6efd225ee27b1b7c6e4dbc81ad0d12a5ab0",
+        "bytes": 4963,
+        "sha256": "4150d948277370fd1ad2ec51eb1a7f09428f4c9048c2998ac1b404cd17e2a9a3",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/material_catalogue/world_transition_probe.cpp",
+        "git_blob": "e044c38110afd043bf22a3a79ac181b3f1598b34",
+        "bytes": 5093,
+        "sha256": "e83f0ce22739f4b8cb35171d8423459c3099162a9bb9db3e9debedf8bbe1c835",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/pubpres_mainline/common.py",
+        "git_blob": "84af1341893cfd4f9b08f2bfa8db1570c2002f07",
+        "bytes": 9302,
+        "sha256": "0028c4ce80c1e7f75dde7e2d8224ca30d62f851ae1debf5f24628f9917e39ace",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/wb_ergonomics/common.py",
+        "git_blob": "92fbaf1dc64a6224d8d302801075364e3b6f3fc0",
+        "bytes": 9195,
+        "sha256": "ff9d271e20cdd3f3b8f112194b8d7e6f565a03bb9076fadcf079d0beec8fde6d",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "tools/wb_ergonomics/qualification_maintenance.py",
+        "git_blob": "91992ade279ad13b903759255e1914936dd4566b",
+        "bytes": 27189,
+        "sha256": "51725dcef39eb143d8e9778136e6313d3cd74ce54bd5f046cbc0a9124de3a78e",
+        "scope": "catalogue-tool-input"
+      },
+      {
+        "path": "godot/scripts/art_batch_executor.gd",
+        "git_blob": "6f2d1d97fd84d83846196bb4c51bbe2257c8189a",
+        "bytes": 12927,
+        "sha256": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+        "scope": "terminal-source"
+      },
+      {
+        "path": "godot/scripts/art_batch_panel.gd",
+        "git_blob": "a7e42f1434ddd8081c2f44bfd226e16e6b2313b5",
+        "bytes": 109973,
+        "sha256": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+        "scope": "terminal-source"
+      },
+      {
+        "path": "godot/scripts/material_appearance_lut.gd",
+        "git_blob": "4cfc6d088773371819580b43a00061a8bdf80887",
+        "bytes": 29669,
+        "sha256": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+        "scope": "terminal-source"
+      },
+      {
+        "path": "godot/scripts/material_renaissance_help.gd",
+        "git_blob": "b4a76b3ed43234d87859f7fc3e40a4349d6726d2",
+        "bytes": 9452,
+        "sha256": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+        "scope": "terminal-source"
+      },
+      {
+        "path": "godot/scripts/megaflora002_colony_starts.gd",
+        "git_blob": "79c02e65c81a787707ca98aff678e1705ee57a97",
+        "bytes": 7585,
+        "sha256": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+        "scope": "terminal-source"
+      },
+      {
+        "path": "godot/scripts/megaflora002_fungal_starts.gd",
+        "git_blob": "207f41eb28b84d4f8ff8f53e43815f7c6f320226",
+        "bytes": 7662,
+        "sha256": "edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3",
+        "scope": "terminal-source"
+      },
+      {
+        "path": "godot/scripts/megaflora002_starts.gd",
+        "git_blob": "b27db93bd029256d87d465a465564c98dbc59a75",
+        "bytes": 5133,
+        "sha256": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965",
+        "scope": "terminal-source"
+      },
+      {
+        "path": "godot/scripts/megaflora002_woody_starts.gd",
+        "git_blob": "e8ad881a5044544aef99f99de8db89444963b9ba",
+        "bytes": 6360,
+        "sha256": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+        "scope": "terminal-source"
+      },
+      {
+        "path": "godot/scripts/megaflora_help.gd",
+        "git_blob": "2e689f0339b48c3782765ceac1791d54de72cee5",
+        "bytes": 8710,
+        "sha256": "5bffc62815a6c97037c87f86c1464257a9b0a27bcef01bf8bf687ee5cdea0193",
+        "scope": "terminal-source"
+      },
+      {
+        "path": "godot/scripts/megaflora_starts.gd",
+        "git_blob": "ca897d057dfe1bb612ef86685ad477b82ec3c38f",
+        "bytes": 12846,
+        "sha256": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+        "scope": "terminal-source"
+      },
+      {
+        "path": "godot/scripts/shared_workbench.gd",
+        "git_blob": "e5881848c62ac5b8c4ac434e3533842ca41108e6",
+        "bytes": 129919,
+        "sha256": "1f28dda04fc3fd331a6cf1020049fcc331ba509b220df6243ff329ccdf9d3ae3",
+        "scope": "terminal-source"
+      },
+      {
+        "path": "godot/scripts/simulation_worker.gd",
+        "git_blob": "89867049a2a04a4a864409bfa2d331ecd47283bd",
+        "bytes": 291797,
+        "sha256": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7",
+        "scope": "terminal-source"
+      },
+      {
+        "path": "godot/scripts/workbench_material_audition_scenes.gd",
+        "git_blob": "525e604c2837a48a80d83885eb5e30f76af4add8",
+        "bytes": 10366,
+        "sha256": "ee4ffbbe1df0e8ed5767f58c7f801408f29a79f65aadfacc9265b22aea22fd84",
+        "scope": "terminal-source"
+      },
+      {
+        "path": "godot/scripts/workbench_paint_editor_controller.gd",
+        "git_blob": "d9044b7cfbb61b034a9faafeee719e1c7dbecabe",
+        "bytes": 48161,
+        "sha256": "63799641dd7e347e6ac76c36ac9e204d7d75bdbbf7c376d528fcb37fa0fbffc3",
+        "scope": "terminal-source"
+      },
+      {
+        "path": "godot/scripts/workbench_paint_editor_executor.gd",
+        "git_blob": "ec32cde08eea595c57cad1e936c0798dc602a35c",
+        "bytes": 13566,
+        "sha256": "28d3de0261735be9a483acd8a5db68efe7392ada1e0817fa8a3a7f6e4c2da4ea",
+        "scope": "terminal-source"
+      },
+      {
+        "path": "godot/scripts/workbench_paint_editor_history.gd",
+        "git_blob": "61293b15ad1b6a25343aa77337f4a2f593339463",
+        "bytes": 6876,
+        "sha256": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+        "scope": "terminal-source"
+      },
+      {
+        "path": "godot/scripts/workbench_setup.gd",
+        "git_blob": "b3349c411fefab73b9b4cd7f794f307999ab4e1b",
+        "bytes": 42789,
+        "sha256": "fe42a0816050f838d93e04a1dd95f212c47feec38717d143485f1a12118a2d83",
+        "scope": "terminal-source"
+      },
+      {
+        "path": "godot/tests/test_art_undo.gd",
+        "git_blob": "b58244b0edca80fd96724d143306df4c75d852e9",
+        "bytes": 24388,
+        "sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+        "scope": "terminal-source"
+      },
+      {
+        "path": "godot/tests/test_megaflora_app.gd",
+        "git_blob": "8796d463264b2847f9074a98b28c190f041cdc57",
+        "bytes": 16294,
+        "sha256": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+        "scope": "terminal-source"
+      },
+      {
+        "path": "godot/tests/test_megaflora002_app.gd",
+        "git_blob": "0f1d511b04bf0d1c40e3b90c750e3c421a1c8574",
+        "bytes": 1863,
+        "sha256": "e0662039eadc40f692302581ba63bdc9a28db59492c2de97adef84bbdb11602d",
+        "scope": "terminal-source"
+      }
+    ],
+    "stderr": ""
+  },
+  "shard": {
+    "status": "passed",
+    "completed": true,
+    "assigned": 16,
+    "source_drift": []
+  },
+  "new_application_execution": false,
+  "physical_acceptance": false,
+  "observed_utc": "2026-12-09 02:11:50 UTC",
+  "scope": "Read-only exact-original-archive replay after restoration; closes the earlier transient raw/source-inventory gap without rerunning an application. Parent separately retains all278 member hashes; this record independently verifies the actual case log/terminal/timing joins and all109 source hashes against immutableP."
+}

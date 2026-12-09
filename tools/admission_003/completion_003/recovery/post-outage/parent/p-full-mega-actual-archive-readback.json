@@ -1,0 +1,209 @@
+{
+  "schema": "cybersand.parent.actual-p-original-archive.v1",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "tree": "f22108570a1da921814793ddae503590a213b89d",
+  "run_id": 48188490691,
+  "attempt": 1,
+  "artifact_id": 16233944365,
+  "bytes": 332952,
+  "sha256": "e2973a81ec9a80290e5178f44cdb047fad7d2f467f5cd1f971bf3395366b70d0",
+  "git_blob": "1b13ba537e372fea2f1ac8da363fa01fd74353ea",
+  "members": [
+    {
+      "path": "acquisition/install.json",
+      "bytes": 808,
+      "sha256": "dd800035b8f5a166bfdf81eb796b06bb21914196b0caf7d5197b45a0322f5dc5",
+      "crc": 3745804164
+    },
+    {
+      "path": "acquisition/rapier-download.json",
+      "bytes": 663,
+      "sha256": "dd49843750ada4870390b1243608b900cdaf2c37ff7f5726e62a5504a3013a93",
+      "crc": 3433715929
+    },
+    {
+      "path": "acquisition/native-download.json",
+      "bytes": 668,
+      "sha256": "77577c317dd4df4f870f3ecb563aadeb163329c64d783bb8eccbc87e5a046fc2",
+      "crc": 1709122532
+    },
+    {
+      "path": "import.log",
+      "bytes": 86846,
+      "sha256": "b68518aac9c84a23a304b5b4cc458549f587f1cea08ea2ebb5617357dc31ca02",
+      "crc": 1237991063
+    },
+    {
+      "path": "performance.jsonl",
+      "bytes": 90401,
+      "sha256": "10d491941abdbd6ee5dc550d076e419cade2a8ab5f43d88d3e9afb99c9ae7a56",
+      "crc": 2020109761
+    },
+    {
+      "path": "runtime-provenance.json",
+      "bytes": 18913,
+      "sha256": "299eecfc675e9bc7d63e0e2c1354464e8a4bee3cbc12ae7866ae592af753df56",
+      "crc": 986031743
+    },
+    {
+      "path": "test_art_collaboration_session.log",
+      "bytes": 16433,
+      "sha256": "8786e4a6296eac550cde83e699947ec056b07562392446abe4cbca6cc888681b",
+      "crc": 1642313316
+    },
+    {
+      "path": "test_art_stored_material.log",
+      "bytes": 7147,
+      "sha256": "ac4ad5386d1fc13bd04c129f6eb0e0f13ab5c62522e7436ee0f45c9235fb1367",
+      "crc": 479722752
+    },
+    {
+      "path": "test_cumulative_mechanical_callback_exit.log",
+      "bytes": 1236,
+      "sha256": "fa22c28209f3f8f9ea38038424ccad36ac49d1818b416d8b9e738397568c6ce1",
+      "crc": 3153394578
+    },
+    {
+      "path": "test_lcb_inertial_adapter.log",
+      "bytes": 4944,
+      "sha256": "88222d8da80a0d2c9d48731d7290de3c42b6e6ca8f1941d49ed44ff71bd8a7db",
+      "crc": 593670813
+    },
+    {
+      "path": "test_material_audition_profile.log",
+      "bytes": 308,
+      "sha256": "4d418285c90b3b0eec041e93d37a244612a2cde211ad085d22acdb87a361f1f7",
+      "crc": 398606661
+    },
+    {
+      "path": "test_megaflora002_app-artifacts/megaflora-app-readback.json",
+      "bytes": 63230,
+      "sha256": "a5392125d7f6df318f86e9462fb864f5b35fc3ccda19f63d6b91f25b9684ce18",
+      "crc": 2059108703
+    },
+    {
+      "path": "test_megaflora002_app.log",
+      "bytes": 144585,
+      "sha256": "42ad83496d87de6e4a165b19c6a15cd30a96081d8cab245a0d759b7c9310563b",
+      "crc": 3043259660
+    },
+    {
+      "path": "test_object_shard_owned_lifecycle.log",
+      "bytes": 8977,
+      "sha256": "18c2a4105563c163d2c113347a0cb5af69a4deb29de87bd0be19529329c25151",
+      "crc": 879085579
+    },
+    {
+      "path": "test_persistent_area_owner_timeout-artifacts/owner-timeout.json",
+      "bytes": 60785,
+      "sha256": "4164e3a7b7e811fed25526c6dcc3e8be5dee55e75b563338652d8d52479a47ed",
+      "crc": 2385168088
+    },
+    {
+      "path": "test_persistent_area_owner_timeout-artifacts/profile-z156yyer/area-a-63c9e9d685ae0e5b151150bfdaa8ecb7.cypa",
+      "bytes": 4899138,
+      "sha256": "ad866a79ad0881b331743df83dac15a5644f50c1bb50cd000d4afe601012eec5",
+      "crc": 1046916152
+    },
+    {
+      "path": "test_persistent_area_owner_timeout-artifacts/profile-z156yyer/area-a-6f3e88a11317070f20f945f953340bd4.cypa",
+      "bytes": 4899138,
+      "sha256": "4910d0fc4486df9dfb5046faa08c9e298fbbe124ef1084509252159eb2f682fa",
+      "crc": 2724504960
+    },
+    {
+      "path": "test_persistent_area_owner_timeout-artifacts/profile-z156yyer/area-b-3de98640eda3ec30cdb530b0c6fb5668.cypa",
+      "bytes": 4899106,
+      "sha256": "ea1c8552fbf69a9d10c45127712c1715c7f87d8ce1aad321179c96b98b69a614",
+      "crc": 3721510771
+    },
+    {
+      "path": "test_persistent_area_owner_timeout-artifacts/profile-z156yyer/current.cypm",
+      "bytes": 3000,
+      "sha256": "7458e205832a726b207b58632c75f8893da8bdb160d79bf3a082aa8b50121a27",
+      "crc": 3246399173
+    },
+    {
+      "path": "test_persistent_area_owner_timeout-artifacts/profile-z156yyer/area-c-d806423cf465bb7f56590fa223c552bd.cypa",
+      "bytes": 4900394,
+      "sha256": "e1d13d6fa32ba072d35411eac7863c123a86e327b109060a0d142040f9fcf1ec",
+      "crc": 1368509930
+    },
+    {
+      "path": "test_persistent_area_owner_timeout-artifacts/profile-z156yyer/previous.cypm",
+      "bytes": 3000,
+      "sha256": "6bef356d5b9aed0e3a9089d059b8273aa67cf06cc5ed53166496fcefb5baeed2",
+      "crc": 2342018681
+    },
+    {
+      "path": "test_persistent_area_owner_timeout-artifacts/profile-z156yyer/profile.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc": 0
+    },
+    {
+      "path": "test_persistent_area_owner_timeout.log",
+      "bytes": 1516,
+      "sha256": "8db2d527e230d0f05a85d1a9f89f7b5c0dea66328cb26bbb9260713252a68a8a",
+      "crc": 860627124
+    },
+    {
+      "path": "test_play_life004_acrobat.log",
+      "bytes": 2438,
+      "sha256": "63b4f3fd7059bff8d52496dd984c6b6e3fd3dc6b1f781ee7de30acb456361704",
+      "crc": 3670537207
+    },
+    {
+      "path": "test_physical_usable_course.log",
+      "bytes": 19669,
+      "sha256": "c895f2fcda2e4b9bcc4804d95b9ab45f5430a74555a99dfc8532264c45cff4eb",
+      "crc": 23982733
+    },
+    {
+      "path": "test_play_pace002_jetbarrel.log",
+      "bytes": 351184,
+      "sha256": "5752b06867e2c5234d37e8cd6f4c763e5efb68f0f4440b4cc951ccafc7455b38",
+      "crc": 1030146546
+    },
+    {
+      "path": "test_play_wait001_acrobat.log",
+      "bytes": 8935,
+      "sha256": "5299fd9dba6c143a66497fb7318bbe3572f06932c34c71054547a954c793d06f",
+      "crc": 1726683446
+    },
+    {
+      "path": "test_rapier_semantic_reconstruction.log",
+      "bytes": 2589,
+      "sha256": "4675b31f98c7a9c62a708c1208962d930f7aacb498615de83e2aad91aa4d1b14",
+      "crc": 143106870
+    },
+    {
+      "path": "test_rapier_drop_in.log",
+      "bytes": 269,
+      "sha256": "010ff5caf9c1ca3c51cd9308dbef3dc69960ee5d567357ba1a72db86d5e864e0",
+      "crc": 3658950415
+    },
+    {
+      "path": "test_strata_construction_session.log",
+      "bytes": 392,
+      "sha256": "2e90a2d738bb8da4b8f422c6782d1b2be55be88bb19ffd9c3461a2ea9126b412",
+      "crc": 2352414531
+    },
+    {
+      "path": "test_workbench_actor_capacity.log",
+      "bytes": 21679,
+      "sha256": "b8ee3f7e52a50301c3078da3a120a7fd1dcefc36589a597fecbe234b3ee1aa52",
+      "crc": 246047838
+    },
+    {
+      "path": "windows-execution.json",
+      "bytes": 344918,
+      "sha256": "56f0535d0d5ba135160290bab1edc830e3683cb8fcaab7751f941e278e440b38",
+      "crc": 474639302
+    }
+  ],
+  "parent_actual_download": true,
+  "all_members_crc_and_sha256": true,
+  "physical_acceptance": false,
+  "qualification_transfer": false
+}

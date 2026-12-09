@@ -1,0 +1,2975 @@
+{
+  "all_five_original_modes_pass": true,
+  "attempt": 1,
+  "historical_47_spill_and_dated_policy_failures": "Separate, unchanged failures; no waiver or credit from this derived-state suite.",
+  "no_test_process_executed_during_readback": true,
+  "original_cases_per_mode": 21,
+  "original_run_suite_sha256": "4d248908bdb80af59ef6ce8a75066ab58870975a1a72792d647f82b7df975e02",
+  "records": [
+    {
+      "all_attempt_evidence_hashes_match": true,
+      "all_result_log_hashes_match": true,
+      "artifact_id": 16234749726,
+      "artifact_name": "simulation-derived-state-normal-4ef3b80abec9ffb29186467ba11258abb538ef3b-48195567362-1",
+      "attempt_sha256": "3676db0742e9a0e0956ddd0cecccbe9cdb0e4bf28f12b97ee4a186309d5a5df4",
+      "binary_hash_scope": "Original producer binary hashes retained; archive does not contain executable bytes, so no independent binary-byte rehash claimed.",
+      "build_flags": [
+        "-std=c++20",
+        "-pthread",
+        "-Wall",
+        "-Wextra",
+        "-I/home/runner/work/cybersand/cybersand/native/include",
+        "-O2",
+        "-g1"
+      ],
+      "case_watchdog_seconds": 600,
+      "cases": 21,
+      "compiled_inputs": {
+        "counts": {
+          "canonical": 123,
+          "git_windows_checkout_projection": 0
+        },
+        "entries": {
+          "harness:native/tests/test_epoch_wrap.cpp": {
+            "representation": "canonical",
+            "sha256": "1020f1c7b7c764428d32e0f4313de860e25bcc2c3ccc0c34f83c05b4d71fd8eb"
+          },
+          "harness:native/tests/test_persistent_area_continuation.cpp": {
+            "representation": "canonical",
+            "sha256": "6de4e5a0a47692a367f03933153dbb0eb0e2f28d0fb0cd447de72c7e5762be47"
+          },
+          "harness:native/tests/test_persistent_area_residency_lifetime.cpp": {
+            "representation": "canonical",
+            "sha256": "f5f219cdae1307d0daeb4de00cfd368d041b77e7c8246de295bc2c467f390358"
+          },
+          "harness:native/tests/test_stage3b_sparse_activity_deadline.cpp": {
+            "representation": "canonical",
+            "sha256": "36aa5a207be6d4b83d85dd2035b523ce815dd85be702db507dd77e80569cd9c9"
+          },
+          "harness:native/tests/test_wave_empty_derived.cpp": {
+            "representation": "canonical",
+            "sha256": "cb16776697e265cd06c4b7b86e4f19a10fe3e2a921c8360213c2a98555ccbf97"
+          },
+          "harness:native/tests/test_wave_mask_extremes.cpp": {
+            "representation": "canonical",
+            "sha256": "6bb30099f5fbef0fde324412b469575d87d27b9a35e487e1543c9e562ec45813"
+          },
+          "native/include/cybersand/ballistic_water.hpp": {
+            "representation": "canonical",
+            "sha256": "a278129b53d3fe5d67f8fcfc73af6b40d5603fbdda32ddacef27a9460ae2d534"
+          },
+          "native/include/cybersand/bit_rows.hpp": {
+            "representation": "canonical",
+            "sha256": "a377778188b20365e9f2df14b72df9f1f66f165dd47085fbb4c5512723840b08"
+          },
+          "native/include/cybersand/botanical_noop_cache.hpp": {
+            "representation": "canonical",
+            "sha256": "4c01cd94b23fee9f69a6f06aa606ea53a62f30e60b1a49e2bbb1d8b1513ee939"
+          },
+          "native/include/cybersand/bounded_ordered_index.hpp": {
+            "representation": "canonical",
+            "sha256": "79105fd5fe6f3a7f1bda463984aec01b2d067400957c60f88e38db86cc180147"
+          },
+          "native/include/cybersand/c_api.h": {
+            "representation": "canonical",
+            "sha256": "2b92b5b79176ffc92d9d7e67f0ee087cd7200586d9024caa4e8dc46b0b600b45"
+          },
+          "native/include/cybersand/default_demo_recipe.hpp": {
+            "representation": "canonical",
+            "sha256": "1ca54bd4939c2e7e458279fbd928c700cf835be5f72772472f7f01e911c69df4"
+          },
+          "native/include/cybersand/demo_snapshot.hpp": {
+            "representation": "canonical",
+            "sha256": "d0110a269002fcc001619bb363c9ca83ec36de4e45517eebe525f40a46ffbc8d"
+          },
+          "native/include/cybersand/fnv_zero_run.hpp": {
+            "representation": "canonical",
+            "sha256": "ea548915fbb67ebb7b6532d40dafbc7ae80525d7fd7ec272a99c3163693dea2d"
+          },
+          "native/include/cybersand/generation_fields.hpp": {
+            "representation": "canonical",
+            "sha256": "e405c49a96e912ce07535c57fc42467849384eddb43d405718bbefa98356da79"
+          },
+          "native/include/cybersand/generation_grammar.hpp": {
+            "representation": "canonical",
+            "sha256": "c44524b7523b93f403fb5e8cf751040197e7689850c980fe21bb9dd8a8c922a0"
+          },
+          "native/include/cybersand/generation_numeric.hpp": {
+            "representation": "canonical",
+            "sha256": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a"
+          },
+          "native/include/cybersand/generation_planes.hpp": {
+            "representation": "canonical",
+            "sha256": "b0a2cf2c045664cff32818f0e3a6a36b64e95a61d52923091fe1201673968947"
+          },
+          "native/include/cybersand/generation_spatial.hpp": {
+            "representation": "canonical",
+            "sha256": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2"
+          },
+          "native/include/cybersand/generation_typed_fields.hpp": {
+            "representation": "canonical",
+            "sha256": "012dc286192086b134b1b0e21811aac25ca4cb62b20fd742895698c90d13f151"
+          },
+          "native/include/cybersand/granular_contact_response.hpp": {
+            "representation": "canonical",
+            "sha256": "32877bbd6fc7eb85feabab5452250f4a318388cd7b5e7a64b93576123c7caedb"
+          },
+          "native/include/cybersand/hard_surface_rectangles.hpp": {
+            "representation": "canonical",
+            "sha256": "6e77815c67ebe893902fe5e753378427e80142b0c19f612c77b75f44cc154123"
+          },
+          "native/include/cybersand/inertial_cellular.hpp": {
+            "representation": "canonical",
+            "sha256": "826af4e7b9c8d3d2ba0f7d7a6be98e4bbb7575bc12525fc6e7818f499a6c44f8"
+          },
+          "native/include/cybersand/interaction_policy.hpp": {
+            "representation": "canonical",
+            "sha256": "d959a2ef74afee0f9c2f794ef5ee5362f1d8cfe6fc86a733acf2a17fec54d5ff"
+          },
+          "native/include/cybersand/interaction_rules.hpp": {
+            "representation": "canonical",
+            "sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5"
+          },
+          "native/include/cybersand/liquid_comparison.hpp": {
+            "representation": "canonical",
+            "sha256": "9212e0833cd5d2ff07ec37584a1579440991e87bcba7ee4aae88e4fc798e3105"
+          },
+          "native/include/cybersand/liquid_construction_refusal.hpp": {
+            "representation": "canonical",
+            "sha256": "542db1338fc6bb86abf8d7b5c9eda664a4f172e19c99c94c9ee0da737d9f0c61"
+          },
+          "native/include/cybersand/liquid_policy_catalogue.hpp": {
+            "representation": "canonical",
+            "sha256": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5"
+          },
+          "native/include/cybersand/liquid_run_receipt.hpp": {
+            "representation": "canonical",
+            "sha256": "0279b397afef4363122e67ffe3f4f543559b60d140232f7e188722c23498ac5c"
+          },
+          "native/include/cybersand/liquid_run_receipt_native_capture.hpp": {
+            "representation": "canonical",
+            "sha256": "df2682b5e37aafe6b5a54ce9a807b47c45d36f7d61e2235be7866551e8c86bde"
+          },
+          "native/include/cybersand/liquid_solver_policy.hpp": {
+            "representation": "canonical",
+            "sha256": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e"
+          },
+          "native/include/cybersand/material.hpp": {
+            "representation": "canonical",
+            "sha256": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc"
+          },
+          "native/include/cybersand/material_appearance.hpp": {
+            "representation": "canonical",
+            "sha256": "19fc28cfb6d3b3b613b0f969c32f6231f84654366e4847bc02c4dea6db63333e"
+          },
+          "native/include/cybersand/material_audition.hpp": {
+            "representation": "canonical",
+            "sha256": "5377b662cb43788fa614f2097a09639717130648c371428969806fee2b2ea2a3"
+          },
+          "native/include/cybersand/material_baseline.hpp": {
+            "representation": "canonical",
+            "sha256": "f30727779d12bdcf7dd00f7fb7dc126b2c4d69ad9f289e3c94d4cf65398bc345"
+          },
+          "native/include/cybersand/material_capabilities.hpp": {
+            "representation": "canonical",
+            "sha256": "30b9a2feea79f1cce96763064c41111f7fafe2311647185d8ff7660949963797"
+          },
+          "native/include/cybersand/material_lifecycle.hpp": {
+            "representation": "canonical",
+            "sha256": "abe4316aff966a4053e509c07540a2ec248a2c40599a177aec6d0f6fe0a9ff75"
+          },
+          "native/include/cybersand/material_rules.hpp": {
+            "representation": "canonical",
+            "sha256": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362"
+          },
+          "native/include/cybersand/megaflora.hpp": {
+            "representation": "canonical",
+            "sha256": "9320aa365363c8d3abb3b36da99f4496f077e17027afefd98f6cf7ccf3472be4"
+          },
+          "native/include/cybersand/megaflora_colonies.hpp": {
+            "representation": "canonical",
+            "sha256": "4ec85227d49118dee5659be907062f0ebae6c61d5e85ac3bcadd0a63254e374b"
+          },
+          "native/include/cybersand/megaflora_fungal.hpp": {
+            "representation": "canonical",
+            "sha256": "e3cfbb8b2984504e535df343c815c7edf06b23290f14cf1d98afd8008bbae604"
+          },
+          "native/include/cybersand/megaflora_woody.hpp": {
+            "representation": "canonical",
+            "sha256": "ba10bd1c14243b6cfaa59ddd562b6a7399bca52fa851303349c0ee6f8059f469"
+          },
+          "native/include/cybersand/megaflora_work_census.hpp": {
+            "representation": "canonical",
+            "sha256": "0161b028a47038e08b8c9300486459977dced1f122ea0d2adfe297a16b59a558"
+          },
+          "native/include/cybersand/native_work_profile.hpp": {
+            "representation": "canonical",
+            "sha256": "68257ed730aacf62a5fbab6b475ff2b1935db3c7b08ada173b609d8abfa24441"
+          },
+          "native/include/cybersand/object_shard.hpp": {
+            "representation": "canonical",
+            "sha256": "6dce507e2a4d3bc94c747fc7128c95fdf7c3f930211ba41a19a5a08968629b33"
+          },
+          "native/include/cybersand/object_shard_contact.hpp": {
+            "representation": "canonical",
+            "sha256": "6f29516a817c4cd4faa230513b0c998a51c96949f020646e8c06379303aec3dc"
+          },
+          "native/include/cybersand/object_shard_coordinator.hpp": {
+            "representation": "canonical",
+            "sha256": "c04b930bfb7ebab313987c5fed97e2f0d9a1c11f043c33dd8f9749b384187065"
+          },
+          "native/include/cybersand/object_shard_discovery.hpp": {
+            "representation": "canonical",
+            "sha256": "2ef57ef4c560601a4fecffdcab7d2ce8171b097b858fcd1cf9e12ab6762a40cd"
+          },
+          "native/include/cybersand/object_shard_m4_mutable_adapter.hpp": {
+            "representation": "canonical",
+            "sha256": "1238a0f75df1eddae08f703093db5d5c1d21e369df9e9cb2dd6e5d6a08c26da3"
+          },
+          "native/include/cybersand/object_shard_mutation.hpp": {
+            "representation": "canonical",
+            "sha256": "1530346baef7d9eaa2859a8e14055518e4828f9afa97179ad9aab454f20e3266"
+          },
+          "native/include/cybersand/paint_fill_planner.hpp": {
+            "representation": "canonical",
+            "sha256": "6cee526ec45aa6b42bd1dacd165ce2bc2904f057b5c731476bc3c92026e55c2e"
+          },
+          "native/include/cybersand/persistent_area_continuation.hpp": {
+            "representation": "canonical",
+            "sha256": "a20d29b7dfb9c33d7b050e875ba5f6a25c7aabcedbf8658b512cf14e7d82e043"
+          },
+          "native/include/cybersand/physics_diagnostics.hpp": {
+            "representation": "canonical",
+            "sha256": "f027346b04b12ca67a1d38d1e772ff3992ab0a1807f710ca4b709631dac7f0e4"
+          },
+          "native/include/cybersand/precision_storage.hpp": {
+            "representation": "canonical",
+            "sha256": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266"
+          },
+          "native/include/cybersand/prepared_setup_identity.hpp": {
+            "representation": "canonical",
+            "sha256": "fa148cf086d4f2aaa6ce67465eba5d3deea6ecc9f45095b8fda244defc1bcb8e"
+          },
+          "native/include/cybersand/prepared_world.hpp": {
+            "representation": "canonical",
+            "sha256": "01e7e2fe73b9d1b981ea50606d11ba86a32346eecda113095e34a0770b444311"
+          },
+          "native/include/cybersand/pressure_flow.hpp": {
+            "representation": "canonical",
+            "sha256": "50ef83f62acdf257111150c69d1af81d8bc286a6986e9e163c7c1b60e909731d"
+          },
+          "native/include/cybersand/pressure_optimization.hpp": {
+            "representation": "canonical",
+            "sha256": "be152aebec6790d9e7b902c6a951ce8624cffe88b05551b84bff16b0a34413fd"
+          },
+          "native/include/cybersand/pressure_setup_capacity.hpp": {
+            "representation": "canonical",
+            "sha256": "051e62b3fe90c0172c2399799136325d67b0a569fb885c6d9da6ee67fcb7f461"
+          },
+          "native/include/cybersand/quantity_ledger.hpp": {
+            "representation": "canonical",
+            "sha256": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79"
+          },
+          "native/include/cybersand/render_snapshot.hpp": {
+            "representation": "canonical",
+            "sha256": "2b7cefd96ab65aced44d117682ca560f5530bf02fdb6ef4e21150c6ef9a456fb"
+          },
+          "native/include/cybersand/scheduler_geometry.hpp": {
+            "representation": "canonical",
+            "sha256": "69ad265aa5cb9823131b46c533a511c71fe089c2f2e3cae3d9950086f6f51460"
+          },
+          "native/include/cybersand/settled_discovery.hpp": {
+            "representation": "canonical",
+            "sha256": "e98d772de9ed42397da48b30dc20cd8527ef1100a71757cf0b8a0a6811b150c3"
+          },
+          "native/include/cybersand/settled_regions.hpp": {
+            "representation": "canonical",
+            "sha256": "05577c38da9e7fa6f2bbf1e6d589ee104dba71a840974843ff582326900493a1"
+          },
+          "native/include/cybersand/settled_world_discovery.hpp": {
+            "representation": "canonical",
+            "sha256": "ab71dc2e0e13b0cc580ba3ce981a321f36b7b83d7904dd899f8746fd0e8d7138"
+          },
+          "native/include/cybersand/sha256.hpp": {
+            "representation": "canonical",
+            "sha256": "0671d03ca8943ec8a66b06531eb6a3b92e03f2fbc93800c0be95c5fb8892e7d1"
+          },
+          "native/include/cybersand/soliding_lifecycle.hpp": {
+            "representation": "canonical",
+            "sha256": "044335712b4bfcec62a239a57092f11bc5598cc1b9a2427ef0ddbaf1d1d214cd"
+          },
+          "native/include/cybersand/transport_policy.hpp": {
+            "representation": "canonical",
+            "sha256": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29"
+          },
+          "native/include/cybersand/water_cellular_yield.hpp": {
+            "representation": "canonical",
+            "sha256": "64166e69983a5373a5d61539126e813d7797a69b61abd2d314f723bedd4fdd85"
+          },
+          "native/include/cybersand/water_experiment_policy.hpp": {
+            "representation": "canonical",
+            "sha256": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf"
+          },
+          "native/include/cybersand/water_normalization.hpp": {
+            "representation": "canonical",
+            "sha256": "0256d21a1439620fb0c0d5837f790265adad62c1a459b743f5b74a6e5dcb3b21"
+          },
+          "native/include/cybersand/wave_flow.hpp": {
+            "representation": "canonical",
+            "sha256": "4166f4622ce64ced588afc7bac8e4c6c52aa68134d4bc983e28a8cd56341200b"
+          },
+          "native/include/cybersand/workbench_authoring_patch.hpp": {
+            "representation": "canonical",
+            "sha256": "ac2b359e9b4daba1d6ef57fa65e813475d247dddb49cc634b0104262f0517314"
+          },
+          "native/include/cybersand/world.hpp": {
+            "representation": "canonical",
+            "sha256": "177ec06e2255911945f6a7c2d63cf725d7bb9443c6cc91175e63d5b06847dde6"
+          },
+          "native/include/cybersand/world_generation.hpp": {
+            "representation": "canonical",
+            "sha256": "48df4a3434ea9253527c8df3a315c5b52909aedc7ca95d2c827d63ba3c4d8d4d"
+          },
+          "native/src/c_api.cpp": {
+            "representation": "canonical",
+            "sha256": "b5be05c36810bbb08268e81d1ecd093dd5970288a51346dd36ba3c6048dc1344"
+          },
+          "native/src/generation_architecture_classic.inc": {
+            "representation": "canonical",
+            "sha256": "ae2ce0a5540619d3d81dfb6f6d075d11c13822d36d8e2848047adcf238937c6a"
+          },
+          "native/src/generation_architecture_megablock.inc": {
+            "representation": "canonical",
+            "sha256": "d623a38d484c6b4a6d252c3404854a58f8297dfb7d5878bd226b5ac8b68da8b8"
+          },
+          "native/src/generation_architecture_metabolist.inc": {
+            "representation": "canonical",
+            "sha256": "82c8431eb007ff864b8b56408d63f7ec42afb2f02728f756b7e5d7aab5cf2101"
+          },
+          "native/src/generation_architecture_modules.inc": {
+            "representation": "canonical",
+            "sha256": "3bab22d7ab5430d083991c6dcfdafc2ae74fff64f57b042ccd04c4f4ba6fb732"
+          },
+          "native/src/generation_architecture_rosework.inc": {
+            "representation": "canonical",
+            "sha256": "9782c6c9b5e7f90a74f0282c467c2206c50ceac93211d5f34435665dd8ea3823"
+          },
+          "native/src/generation_fields.cpp": {
+            "representation": "canonical",
+            "sha256": "0f4139421792d9e17c069b542620356a2978a09f7254bc4f11c1b725729a4df3"
+          },
+          "native/src/generation_grammar.cpp": {
+            "representation": "canonical",
+            "sha256": "9c0367c885f1107c00cc143334c57b49617bb7b0e7a02f5373fdd4d4bdf40453"
+          },
+          "native/src/generation_interlaced_viaduct.inc": {
+            "representation": "canonical",
+            "sha256": "b5e48c47fced9c916b62334ba8805d5a3f291900d17d58f0c1c1c6c68c001986"
+          },
+          "native/src/generation_interlock_brutalism.inc": {
+            "representation": "canonical",
+            "sha256": "83ef2033d7ac84f77a16aae871c23144f841836f46210a0402c51f1c655cec03"
+          },
+          "native/src/generation_megablock_programme.hpp": {
+            "representation": "canonical",
+            "sha256": "578100da73227831b1da418bed63ef6e4931565cd56cc04971926aa73b3cb369"
+          },
+          "native/src/generation_planes.cpp": {
+            "representation": "canonical",
+            "sha256": "fde22fa3495dacefc779a6187dd954289c9e0fc4c5ba83036a036f42d537a7cb"
+          },
+          "native/src/generation_spatial.cpp": {
+            "representation": "canonical",
+            "sha256": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961"
+          },
+          "native/src/generation_suspended_arcology.inc": {
+            "representation": "canonical",
+            "sha256": "e4210a8e9401621c8aa12c2781218dc77842dcaa4d50afcf05ca0b72aed12258"
+          },
+          "native/src/generation_typed_fields.cpp": {
+            "representation": "canonical",
+            "sha256": "c3d2c2767cd0a10af967e8c975f11cbad9761e2b819d013fc5f7cf91bd832f5d"
+          },
+          "native/src/material_renaissance002_artistic.inc": {
+            "representation": "canonical",
+            "sha256": "62471bf24efd1cc12c3de8c7b1a9bd19c894bb526efaa42495eda2e1cd94977a"
+          },
+          "native/src/material_renaissance002_living.inc": {
+            "representation": "canonical",
+            "sha256": "a5d057be069d25e5659dd85ff5bac18e3234d980739bca64bf366704a6666f85"
+          },
+          "native/src/material_renaissance_exotic.inc": {
+            "representation": "canonical",
+            "sha256": "2b487d4e9ead80329773b452f09ef1d4b154a43d002fc3e614bcaeaa9ede1ac8"
+          },
+          "native/src/material_rules.cpp": {
+            "representation": "canonical",
+            "sha256": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d"
+          },
+          "native/src/object_shard.cpp": {
+            "representation": "canonical",
+            "sha256": "34123096e28b665d4a8d20f2ee52393236d551c9818a103141025a9467525311"
+          },
+          "native/src/object_shard_coordinator.cpp": {
+            "representation": "canonical",
+            "sha256": "2936142721df8588fefea108c8876317a75a90b511bed0334059eb5db5d3ab38"
+          },
+          "native/src/object_shard_fire.inc": {
+            "representation": "canonical",
+            "sha256": "bf66fab341bcf1583bb52edca34952b14f47c5286ec16bdc63d7404b599e1f20"
+          },
+          "native/src/object_shard_lava.inc": {
+            "representation": "canonical",
+            "sha256": "3ba601b4fc5fd46413bbe6c9134939bec20bee4eda83c85ce501d2a7396f15aa"
+          },
+          "native/src/persistent_worker_pool.hpp": {
+            "representation": "canonical",
+            "sha256": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c"
+          },
+          "native/src/render_snapshot.cpp": {
+            "representation": "canonical",
+            "sha256": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c"
+          },
+          "native/src/render_snapshot_internal.hpp": {
+            "representation": "canonical",
+            "sha256": "c36e3b4f41db0f4ac96788a74f66b92407690dccc8609951428ec7b54c292998"
+          },
+          "native/src/scheduler_geometry.cpp": {
+            "representation": "canonical",
+            "sha256": "6ddfd5c5601a63edbcc1a8c430dcfe6332cbe54109c6b1d3763f933a6be38764"
+          },
+          "native/src/settled_world_discovery.cpp": {
+            "representation": "canonical",
+            "sha256": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6"
+          },
+          "native/src/world.cpp": {
+            "representation": "canonical",
+            "sha256": "3288381112cd4ca8e9d89a560e1727935f1b6c08b3960390a4dae40b730f5d58"
+          },
+          "native/src/world_ballistic.inc": {
+            "representation": "canonical",
+            "sha256": "bea3f3c3f61bb20df5083ec7dca56848995cf2a5d3661dfdf9007c871a7aac11"
+          },
+          "native/src/world_base_kernels.inc": {
+            "representation": "canonical",
+            "sha256": "a840189039f4700b5781d0701347b4f177842be0c90ce119b016e41334f841df"
+          },
+          "native/src/world_generation.cpp": {
+            "representation": "canonical",
+            "sha256": "9d9d6e672f689b5824ab8869232070aa2bef61cd8c42869cc41430bc2f67cb52"
+          },
+          "native/src/world_inertial.inc": {
+            "representation": "canonical",
+            "sha256": "1f45bca862309f5892ebd3416358fce5b8d7967f9448bf1593e25dacaa65a231"
+          },
+          "native/src/world_living_kernels.inc": {
+            "representation": "canonical",
+            "sha256": "1e0d4f83704da27334ef139815ab98c3c7acdbc6b6073d5c700c350c2276095a"
+          },
+          "native/src/world_material_audition.inc": {
+            "representation": "canonical",
+            "sha256": "d9651d0d651c0b4272be4530303e2cec13478438ae241c170c5a19d2cecfb2fd"
+          },
+          "native/src/world_megaflora.inc": {
+            "representation": "canonical",
+            "sha256": "e101034d3416dd35bd504633cd3e0ea807cfae5a3377120d5dc6b2ce96933f12"
+          },
+          "native/src/world_pair_reaction.inc": {
+            "representation": "canonical",
+            "sha256": "0aef8af2eb4ae09c1aea80fb2c0ac2102f3cca5ab2a887c1aa6ba9604128c9d5"
+          },
+          "native/src/world_pressure.inc": {
+            "representation": "canonical",
+            "sha256": "0ffe9af55532fde62d45f6c994be72a3ccaaec211c125c92beb67bbaefa12a33"
+          },
+          "native/src/world_pressure_bulk.inc": {
+            "representation": "canonical",
+            "sha256": "fcd57f4bbf8843b99346a6da2518de03729c148a35d863bacf0104742f10e126"
+          },
+          "native/src/world_pressure_cache.inc": {
+            "representation": "canonical",
+            "sha256": "714b9fbfce2ce41512a5df7680b63e5b55916f80931c94b7a17ae725a41dada5"
+          },
+          "native/src/world_pressure_cache_state.inc": {
+            "representation": "canonical",
+            "sha256": "6265060ce37414462d8fa4d51f5fe78ea200eea1c2ec6a9371a43f6fedf45230"
+          },
+          "native/src/world_pressure_column_failure.inc": {
+            "representation": "canonical",
+            "sha256": "103cd884f1fd1ed6ca279be47aa6b8ba9f848f1c1205c632fa176c02e182a268"
+          },
+          "native/src/world_pressure_gas_cache.inc": {
+            "representation": "canonical",
+            "sha256": "f35039c5a9367f9353d525de84d5bc7b9b18fb05fb59ee3315a9c728798687f7"
+          },
+          "native/src/world_pressure_state.inc": {
+            "representation": "canonical",
+            "sha256": "78871ef85e12d7f78db2421c72be8b8392698bdafbb6ca696f0c304bc5744324"
+          },
+          "native/src/world_quantity.inc": {
+            "representation": "canonical",
+            "sha256": "297657f95c80289890f8506145e64c862cb40e2e9a0190ef7a2665a9b88d03a1"
+          },
+          "native/src/world_rule_prelude.inc": {
+            "representation": "canonical",
+            "sha256": "d3ddfa25d15377239c8ac8bfc7ab90f668a4728badfa9704ee110a3e1b588478"
+          },
+          "native/src/world_water_rule.inc": {
+            "representation": "canonical",
+            "sha256": "e47cd4e9c6afd995909f9cc3490e63020984ab6ba766defc98f930787fa2cd70"
+          },
+          "native/src/world_wave.inc": {
+            "representation": "canonical",
+            "sha256": "29122ed96b1c0d263ae69f8482ca1155175bdee5190a51d9108fa3ef1343e1e1"
+          }
+        }
+      },
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "executables": {
+        "test_epoch_wrap": "e0536626ac37822b8223fde89776bb0266c1a90a7683ad6da82c35f4e94c957d",
+        "test_persistent_area_continuation": "4dddb19b9ba3ff8fcf74da6c4c62c1420171f4e72c1e4606fa6fb2d3f74199c4",
+        "test_persistent_area_residency_lifetime": "b0fd83f102fec5704ec3fe4074159eba124e40cfb724865ef94cca6b3a190aeb",
+        "test_stage3b_sparse_activity_deadline": "c7f5e5cfef8e5c10945e65b224c93fa843847dbbc2fecbea3e74b2609c6768e2",
+        "test_wave_empty_derived": "0bfe66095cecaa8ca9934c9b2dede2ff252f22ba5b5b027463d0f4633b18f96e",
+        "test_wave_mask_extremes": "d4abde0201a6f952623f7981ec8d808a1dc51221ee710e6f9bc447c0dbc24428",
+        "test_worker_poll_wait": "92c5e459acfb3b6cc46c5570af17282d5d8fcde2145d6250c46180e90e636f21",
+        "test_worker_poll_wait_win32": "c145df250279385950cd44b52dbbd7a39185d986f17407fd981a8ee37cb57299"
+      },
+      "harness_terminal": [
+        "Ran 7 tests in 0.954s",
+        "OK"
+      ],
+      "job_id": 147934331196,
+      "mode": "normal",
+      "natural_case_returns": 21,
+      "outer_bytes": 153439,
+      "outer_sha256": "60f45c23d2bde84eb3ddfdfc20ad312a2df553f04285e1b3546a78872e29543d",
+      "poll_outcome": "success",
+      "source_inputs": {
+        "counts": {
+          "canonical": 8,
+          "git_windows_checkout_projection": 0
+        },
+        "entries": {
+          ".github/workflows/simulation-derived-state.yml": {
+            "representation": "canonical",
+            "sha256": "d441d2b724fb1667bbc1b7c26d06a2b0ad802a2c5ef9276871ba40669bcd58b9"
+          },
+          "Makefile": {
+            "representation": "canonical",
+            "sha256": "6a4d3917eb6f040255e58838c0a48c1eac303fef9fa6a91af6caec61209cf242"
+          },
+          "godot/native_extension/worker_poll_wait.hpp": {
+            "representation": "canonical",
+            "sha256": "397a336b05e51c98b56cd39ea504887ab77e01f302995c95c10c03a98868328b"
+          },
+          "native/tests/support/worker_poll_win32/windows.h": {
+            "representation": "canonical",
+            "sha256": "d8d6f35999093b2abd5b0c9e2f51cdec54afbb36358d6e662a4f5ad0956f1fa2"
+          },
+          "native/tests/test_worker_poll_wait.cpp": {
+            "representation": "canonical",
+            "sha256": "39c034d7fe17098b5f3361e602008a7cd53df8cb0b9e8a143bf4d7941305e55e"
+          },
+          "native/tests/test_worker_poll_wait_win32.cpp": {
+            "representation": "canonical",
+            "sha256": "31494c19b48a230890064886bc3d8f0662027392d609bcd7cd529c8a751319bd"
+          },
+          "tools/simulation_qualification/build.py": {
+            "representation": "canonical",
+            "sha256": "b20eff5ae022aefccca268853ca9a4133ca41a229f67453ad474ca856566a247"
+          },
+          "tools/simulation_qualification/run_suite.py": {
+            "representation": "canonical",
+            "sha256": "4d248908bdb80af59ef6ce8a75066ab58870975a1a72792d647f82b7df975e02"
+          }
+        }
+      },
+      "summary_sha256": "bcef7e964fac83c13250cd70739365a81c2f45d5668a29591042247442d5d55e",
+      "provider_job_log": {
+        "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-science-job-147934331196.log",
+        "blob_sha": "5dfa5112dc0f68537a76867e944be227cae8c5e0",
+        "bytes": 44467,
+        "sha256": "02e7244a3ebf426a2cd03e815f2d307cd1d51b090611a7a4d2e441c0e7f4400b"
+      },
+      "provider_upload_id_name_digest_independently_joined": true
+    },
+    {
+      "all_attempt_evidence_hashes_match": true,
+      "all_result_log_hashes_match": true,
+      "artifact_id": 16234009733,
+      "artifact_name": "simulation-derived-state-verify-4ef3b80abec9ffb29186467ba11258abb538ef3b-48195567362-1",
+      "attempt_sha256": "2fbcdeec3964a590a5ac704d8ef707372fc0a251051d1470c6ca73c4a0a107fd",
+      "binary_hash_scope": "Original producer binary hashes retained; archive does not contain executable bytes, so no independent binary-byte rehash claimed.",
+      "build_flags": [
+        "-std=c++20",
+        "-pthread",
+        "-Wall",
+        "-Wextra",
+        "-I/home/runner/work/cybersand/cybersand/native/include",
+        "-O2",
+        "-g1",
+        "-DCYBERSAND_WAVE_VERIFY_NOWET",
+        "-DCYBERSAND_WAVE_VERIFY_EMPTY_DERIVED",
+        "-DCYBERSAND_EPOCH_CLEAR_VERIFY",
+        "-DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES",
+        "-DCYBERSAND_VERIFY_RESIDENT_ORDER"
+      ],
+      "case_watchdog_seconds": 600,
+      "cases": 21,
+      "compiled_inputs": {
+        "counts": {
+          "canonical": 123,
+          "git_windows_checkout_projection": 0
+        },
+        "entries": {
+          "harness:native/tests/test_epoch_wrap.cpp": {
+            "representation": "canonical",
+            "sha256": "1020f1c7b7c764428d32e0f4313de860e25bcc2c3ccc0c34f83c05b4d71fd8eb"
+          },
+          "harness:native/tests/test_persistent_area_continuation.cpp": {
+            "representation": "canonical",
+            "sha256": "6de4e5a0a47692a367f03933153dbb0eb0e2f28d0fb0cd447de72c7e5762be47"
+          },
+          "harness:native/tests/test_persistent_area_residency_lifetime.cpp": {
+            "representation": "canonical",
+            "sha256": "f5f219cdae1307d0daeb4de00cfd368d041b77e7c8246de295bc2c467f390358"
+          },
+          "harness:native/tests/test_stage3b_sparse_activity_deadline.cpp": {
+            "representation": "canonical",
+            "sha256": "36aa5a207be6d4b83d85dd2035b523ce815dd85be702db507dd77e80569cd9c9"
+          },
+          "harness:native/tests/test_wave_empty_derived.cpp": {
+            "representation": "canonical",
+            "sha256": "cb16776697e265cd06c4b7b86e4f19a10fe3e2a921c8360213c2a98555ccbf97"
+          },
+          "harness:native/tests/test_wave_mask_extremes.cpp": {
+            "representation": "canonical",
+            "sha256": "6bb30099f5fbef0fde324412b469575d87d27b9a35e487e1543c9e562ec45813"
+          },
+          "native/include/cybersand/ballistic_water.hpp": {
+            "representation": "canonical",
+            "sha256": "a278129b53d3fe5d67f8fcfc73af6b40d5603fbdda32ddacef27a9460ae2d534"
+          },
+          "native/include/cybersand/bit_rows.hpp": {
+            "representation": "canonical",
+            "sha256": "a377778188b20365e9f2df14b72df9f1f66f165dd47085fbb4c5512723840b08"
+          },
+          "native/include/cybersand/botanical_noop_cache.hpp": {
+            "representation": "canonical",
+            "sha256": "4c01cd94b23fee9f69a6f06aa606ea53a62f30e60b1a49e2bbb1d8b1513ee939"
+          },
+          "native/include/cybersand/bounded_ordered_index.hpp": {
+            "representation": "canonical",
+            "sha256": "79105fd5fe6f3a7f1bda463984aec01b2d067400957c60f88e38db86cc180147"
+          },
+          "native/include/cybersand/c_api.h": {
+            "representation": "canonical",
+            "sha256": "2b92b5b79176ffc92d9d7e67f0ee087cd7200586d9024caa4e8dc46b0b600b45"
+          },
+          "native/include/cybersand/default_demo_recipe.hpp": {
+            "representation": "canonical",
+            "sha256": "1ca54bd4939c2e7e458279fbd928c700cf835be5f72772472f7f01e911c69df4"
+          },
+          "native/include/cybersand/demo_snapshot.hpp": {
+            "representation": "canonical",
+            "sha256": "d0110a269002fcc001619bb363c9ca83ec36de4e45517eebe525f40a46ffbc8d"
+          },
+          "native/include/cybersand/fnv_zero_run.hpp": {
+            "representation": "canonical",
+            "sha256": "ea548915fbb67ebb7b6532d40dafbc7ae80525d7fd7ec272a99c3163693dea2d"
+          },
+          "native/include/cybersand/generation_fields.hpp": {
+            "representation": "canonical",
+            "sha256": "e405c49a96e912ce07535c57fc42467849384eddb43d405718bbefa98356da79"
+          },
+          "native/include/cybersand/generation_grammar.hpp": {
+            "representation": "canonical",
+            "sha256": "c44524b7523b93f403fb5e8cf751040197e7689850c980fe21bb9dd8a8c922a0"
+          },
+          "native/include/cybersand/generation_numeric.hpp": {
+            "representation": "canonical",
+            "sha256": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a"
+          },
+          "native/include/cybersand/generation_planes.hpp": {
+            "representation": "canonical",
+            "sha256": "b0a2cf2c045664cff32818f0e3a6a36b64e95a61d52923091fe1201673968947"
+          },
+          "native/include/cybersand/generation_spatial.hpp": {
+            "representation": "canonical",
+            "sha256": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2"
+          },
+          "native/include/cybersand/generation_typed_fields.hpp": {
+            "representation": "canonical",
+            "sha256": "012dc286192086b134b1b0e21811aac25ca4cb62b20fd742895698c90d13f151"
+          },
+          "native/include/cybersand/granular_contact_response.hpp": {
+            "representation": "canonical",
+            "sha256": "32877bbd6fc7eb85feabab5452250f4a318388cd7b5e7a64b93576123c7caedb"
+          },
+          "native/include/cybersand/hard_surface_rectangles.hpp": {
+            "representation": "canonical",
+            "sha256": "6e77815c67ebe893902fe5e753378427e80142b0c19f612c77b75f44cc154123"
+          },
+          "native/include/cybersand/inertial_cellular.hpp": {
+            "representation": "canonical",
+            "sha256": "826af4e7b9c8d3d2ba0f7d7a6be98e4bbb7575bc12525fc6e7818f499a6c44f8"
+          },
+          "native/include/cybersand/interaction_policy.hpp": {
+            "representation": "canonical",
+            "sha256": "d959a2ef74afee0f9c2f794ef5ee5362f1d8cfe6fc86a733acf2a17fec54d5ff"
+          },
+          "native/include/cybersand/interaction_rules.hpp": {
+            "representation": "canonical",
+            "sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5"
+          },
+          "native/include/cybersand/liquid_comparison.hpp": {
+            "representation": "canonical",
+            "sha256": "9212e0833cd5d2ff07ec37584a1579440991e87bcba7ee4aae88e4fc798e3105"
+          },
+          "native/include/cybersand/liquid_construction_refusal.hpp": {
+            "representation": "canonical",
+            "sha256": "542db1338fc6bb86abf8d7b5c9eda664a4f172e19c99c94c9ee0da737d9f0c61"
+          },
+          "native/include/cybersand/liquid_policy_catalogue.hpp": {
+            "representation": "canonical",
+            "sha256": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5"
+          },
+          "native/include/cybersand/liquid_run_receipt.hpp": {
+            "representation": "canonical",
+            "sha256": "0279b397afef4363122e67ffe3f4f543559b60d140232f7e188722c23498ac5c"
+          },
+          "native/include/cybersand/liquid_run_receipt_native_capture.hpp": {
+            "representation": "canonical",
+            "sha256": "df2682b5e37aafe6b5a54ce9a807b47c45d36f7d61e2235be7866551e8c86bde"
+          },
+          "native/include/cybersand/liquid_solver_policy.hpp": {
+            "representation": "canonical",
+            "sha256": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e"
+          },
+          "native/include/cybersand/material.hpp": {
+            "representation": "canonical",
+            "sha256": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc"
+          },
+          "native/include/cybersand/material_appearance.hpp": {
+            "representation": "canonical",
+            "sha256": "19fc28cfb6d3b3b613b0f969c32f6231f84654366e4847bc02c4dea6db63333e"
+          },
+          "native/include/cybersand/material_audition.hpp": {
+            "representation": "canonical",
+            "sha256": "5377b662cb43788fa614f2097a09639717130648c371428969806fee2b2ea2a3"
+          },
+          "native/include/cybersand/material_baseline.hpp": {
+            "representation": "canonical",
+            "sha256": "f30727779d12bdcf7dd00f7fb7dc126b2c4d69ad9f289e3c94d4cf65398bc345"
+          },
+          "native/include/cybersand/material_capabilities.hpp": {
+            "representation": "canonical",
+            "sha256": "30b9a2feea79f1cce96763064c41111f7fafe2311647185d8ff7660949963797"
+          },
+          "native/include/cybersand/material_lifecycle.hpp": {
+            "representation": "canonical",
+            "sha256": "abe4316aff966a4053e509c07540a2ec248a2c40599a177aec6d0f6fe0a9ff75"
+          },
+          "native/include/cybersand/material_rules.hpp": {
+            "representation": "canonical",
+            "sha256": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362"
+          },
+          "native/include/cybersand/megaflora.hpp": {
+            "representation": "canonical",
+            "sha256": "9320aa365363c8d3abb3b36da99f4496f077e17027afefd98f6cf7ccf3472be4"
+          },
+          "native/include/cybersand/megaflora_colonies.hpp": {
+            "representation": "canonical",
+            "sha256": "4ec85227d49118dee5659be907062f0ebae6c61d5e85ac3bcadd0a63254e374b"
+          },
+          "native/include/cybersand/megaflora_fungal.hpp": {
+            "representation": "canonical",
+            "sha256": "e3cfbb8b2984504e535df343c815c7edf06b23290f14cf1d98afd8008bbae604"
+          },
+          "native/include/cybersand/megaflora_woody.hpp": {
+            "representation": "canonical",
+            "sha256": "ba10bd1c14243b6cfaa59ddd562b6a7399bca52fa851303349c0ee6f8059f469"
+          },
+          "native/include/cybersand/megaflora_work_census.hpp": {
+            "representation": "canonical",
+            "sha256": "0161b028a47038e08b8c9300486459977dced1f122ea0d2adfe297a16b59a558"
+          },
+          "native/include/cybersand/native_work_profile.hpp": {
+            "representation": "canonical",
+            "sha256": "68257ed730aacf62a5fbab6b475ff2b1935db3c7b08ada173b609d8abfa24441"
+          },
+          "native/include/cybersand/object_shard.hpp": {
+            "representation": "canonical",
+            "sha256": "6dce507e2a4d3bc94c747fc7128c95fdf7c3f930211ba41a19a5a08968629b33"
+          },
+          "native/include/cybersand/object_shard_contact.hpp": {
+            "representation": "canonical",
+            "sha256": "6f29516a817c4cd4faa230513b0c998a51c96949f020646e8c06379303aec3dc"
+          },
+          "native/include/cybersand/object_shard_coordinator.hpp": {
+            "representation": "canonical",
+            "sha256": "c04b930bfb7ebab313987c5fed97e2f0d9a1c11f043c33dd8f9749b384187065"
+          },
+          "native/include/cybersand/object_shard_discovery.hpp": {
+            "representation": "canonical",
+            "sha256": "2ef57ef4c560601a4fecffdcab7d2ce8171b097b858fcd1cf9e12ab6762a40cd"
+          },
+          "native/include/cybersand/object_shard_m4_mutable_adapter.hpp": {
+            "representation": "canonical",
+            "sha256": "1238a0f75df1eddae08f703093db5d5c1d21e369df9e9cb2dd6e5d6a08c26da3"
+          },
+          "native/include/cybersand/object_shard_mutation.hpp": {
+            "representation": "canonical",
+            "sha256": "1530346baef7d9eaa2859a8e14055518e4828f9afa97179ad9aab454f20e3266"
+          },
+          "native/include/cybersand/paint_fill_planner.hpp": {
+            "representation": "canonical",
+            "sha256": "6cee526ec45aa6b42bd1dacd165ce2bc2904f057b5c731476bc3c92026e55c2e"
+          },
+          "native/include/cybersand/persistent_area_continuation.hpp": {
+            "representation": "canonical",
+            "sha256": "a20d29b7dfb9c33d7b050e875ba5f6a25c7aabcedbf8658b512cf14e7d82e043"
+          },
+          "native/include/cybersand/physics_diagnostics.hpp": {
+            "representation": "canonical",
+            "sha256": "f027346b04b12ca67a1d38d1e772ff3992ab0a1807f710ca4b709631dac7f0e4"
+          },
+          "native/include/cybersand/precision_storage.hpp": {
+            "representation": "canonical",
+            "sha256": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266"
+          },
+          "native/include/cybersand/prepared_setup_identity.hpp": {
+            "representation": "canonical",
+            "sha256": "fa148cf086d4f2aaa6ce67465eba5d3deea6ecc9f45095b8fda244defc1bcb8e"
+          },
+          "native/include/cybersand/prepared_world.hpp": {
+            "representation": "canonical",
+            "sha256": "01e7e2fe73b9d1b981ea50606d11ba86a32346eecda113095e34a0770b444311"
+          },
+          "native/include/cybersand/pressure_flow.hpp": {
+            "representation": "canonical",
+            "sha256": "50ef83f62acdf257111150c69d1af81d8bc286a6986e9e163c7c1b60e909731d"
+          },
+          "native/include/cybersand/pressure_optimization.hpp": {
+            "representation": "canonical",
+            "sha256": "be152aebec6790d9e7b902c6a951ce8624cffe88b05551b84bff16b0a34413fd"
+          },
+          "native/include/cybersand/pressure_setup_capacity.hpp": {
+            "representation": "canonical",
+            "sha256": "051e62b3fe90c0172c2399799136325d67b0a569fb885c6d9da6ee67fcb7f461"
+          },
+          "native/include/cybersand/quantity_ledger.hpp": {
+            "representation": "canonical",
+            "sha256": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79"
+          },
+          "native/include/cybersand/render_snapshot.hpp": {
+            "representation": "canonical",
+            "sha256": "2b7cefd96ab65aced44d117682ca560f5530bf02fdb6ef4e21150c6ef9a456fb"
+          },
+          "native/include/cybersand/scheduler_geometry.hpp": {
+            "representation": "canonical",
+            "sha256": "69ad265aa5cb9823131b46c533a511c71fe089c2f2e3cae3d9950086f6f51460"
+          },
+          "native/include/cybersand/settled_discovery.hpp": {
+            "representation": "canonical",
+            "sha256": "e98d772de9ed42397da48b30dc20cd8527ef1100a71757cf0b8a0a6811b150c3"
+          },
+          "native/include/cybersand/settled_regions.hpp": {
+            "representation": "canonical",
+            "sha256": "05577c38da9e7fa6f2bbf1e6d589ee104dba71a840974843ff582326900493a1"
+          },
+          "native/include/cybersand/settled_world_discovery.hpp": {
+            "representation": "canonical",
+            "sha256": "ab71dc2e0e13b0cc580ba3ce981a321f36b7b83d7904dd899f8746fd0e8d7138"
+          },
+          "native/include/cybersand/sha256.hpp": {
+            "representation": "canonical",
+            "sha256": "0671d03ca8943ec8a66b06531eb6a3b92e03f2fbc93800c0be95c5fb8892e7d1"
+          },
+          "native/include/cybersand/soliding_lifecycle.hpp": {
+            "representation": "canonical",
+            "sha256": "044335712b4bfcec62a239a57092f11bc5598cc1b9a2427ef0ddbaf1d1d214cd"
+          },
+          "native/include/cybersand/transport_policy.hpp": {
+            "representation": "canonical",
+            "sha256": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29"
+          },
+          "native/include/cybersand/water_cellular_yield.hpp": {
+            "representation": "canonical",
+            "sha256": "64166e69983a5373a5d61539126e813d7797a69b61abd2d314f723bedd4fdd85"
+          },
+          "native/include/cybersand/water_experiment_policy.hpp": {
+            "representation": "canonical",
+            "sha256": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf"
+          },
+          "native/include/cybersand/water_normalization.hpp": {
+            "representation": "canonical",
+            "sha256": "0256d21a1439620fb0c0d5837f790265adad62c1a459b743f5b74a6e5dcb3b21"
+          },
+          "native/include/cybersand/wave_flow.hpp": {
+            "representation": "canonical",
+            "sha256": "4166f4622ce64ced588afc7bac8e4c6c52aa68134d4bc983e28a8cd56341200b"
+          },
+          "native/include/cybersand/workbench_authoring_patch.hpp": {
+            "representation": "canonical",
+            "sha256": "ac2b359e9b4daba1d6ef57fa65e813475d247dddb49cc634b0104262f0517314"
+          },
+          "native/include/cybersand/world.hpp": {
+            "representation": "canonical",
+            "sha256": "177ec06e2255911945f6a7c2d63cf725d7bb9443c6cc91175e63d5b06847dde6"
+          },
+          "native/include/cybersand/world_generation.hpp": {
+            "representation": "canonical",
+            "sha256": "48df4a3434ea9253527c8df3a315c5b52909aedc7ca95d2c827d63ba3c4d8d4d"
+          },
+          "native/src/c_api.cpp": {
+            "representation": "canonical",
+            "sha256": "b5be05c36810bbb08268e81d1ecd093dd5970288a51346dd36ba3c6048dc1344"
+          },
+          "native/src/generation_architecture_classic.inc": {
+            "representation": "canonical",
+            "sha256": "ae2ce0a5540619d3d81dfb6f6d075d11c13822d36d8e2848047adcf238937c6a"
+          },
+          "native/src/generation_architecture_megablock.inc": {
+            "representation": "canonical",
+            "sha256": "d623a38d484c6b4a6d252c3404854a58f8297dfb7d5878bd226b5ac8b68da8b8"
+          },
+          "native/src/generation_architecture_metabolist.inc": {
+            "representation": "canonical",
+            "sha256": "82c8431eb007ff864b8b56408d63f7ec42afb2f02728f756b7e5d7aab5cf2101"
+          },
+          "native/src/generation_architecture_modules.inc": {
+            "representation": "canonical",
+            "sha256": "3bab22d7ab5430d083991c6dcfdafc2ae74fff64f57b042ccd04c4f4ba6fb732"
+          },
+          "native/src/generation_architecture_rosework.inc": {
+            "representation": "canonical",
+            "sha256": "9782c6c9b5e7f90a74f0282c467c2206c50ceac93211d5f34435665dd8ea3823"
+          },
+          "native/src/generation_fields.cpp": {
+            "representation": "canonical",
+            "sha256": "0f4139421792d9e17c069b542620356a2978a09f7254bc4f11c1b725729a4df3"
+          },
+          "native/src/generation_grammar.cpp": {
+            "representation": "canonical",
+            "sha256": "9c0367c885f1107c00cc143334c57b49617bb7b0e7a02f5373fdd4d4bdf40453"
+          },
+          "native/src/generation_interlaced_viaduct.inc": {
+            "representation": "canonical",
+            "sha256": "b5e48c47fced9c916b62334ba8805d5a3f291900d17d58f0c1c1c6c68c001986"
+          },
+          "native/src/generation_interlock_brutalism.inc": {
+            "representation": "canonical",
+            "sha256": "83ef2033d7ac84f77a16aae871c23144f841836f46210a0402c51f1c655cec03"
+          },
+          "native/src/generation_megablock_programme.hpp": {
+            "representation": "canonical",
+            "sha256": "578100da73227831b1da418bed63ef6e4931565cd56cc04971926aa73b3cb369"
+          },
+          "native/src/generation_planes.cpp": {
+            "representation": "canonical",
+            "sha256": "fde22fa3495dacefc779a6187dd954289c9e0fc4c5ba83036a036f42d537a7cb"
+          },
+          "native/src/generation_spatial.cpp": {
+            "representation": "canonical",
+            "sha256": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961"
+          },
+          "native/src/generation_suspended_arcology.inc": {
+            "representation": "canonical",
+            "sha256": "e4210a8e9401621c8aa12c2781218dc77842dcaa4d50afcf05ca0b72aed12258"
+          },
+          "native/src/generation_typed_fields.cpp": {
+            "representation": "canonical",
+            "sha256": "c3d2c2767cd0a10af967e8c975f11cbad9761e2b819d013fc5f7cf91bd832f5d"
+          },
+          "native/src/material_renaissance002_artistic.inc": {
+            "representation": "canonical",
+            "sha256": "62471bf24efd1cc12c3de8c7b1a9bd19c894bb526efaa42495eda2e1cd94977a"
+          },
+          "native/src/material_renaissance002_living.inc": {
+            "representation": "canonical",
+            "sha256": "a5d057be069d25e5659dd85ff5bac18e3234d980739bca64bf366704a6666f85"
+          },
+          "native/src/material_renaissance_exotic.inc": {
+            "representation": "canonical",
+            "sha256": "2b487d4e9ead80329773b452f09ef1d4b154a43d002fc3e614bcaeaa9ede1ac8"
+          },
+          "native/src/material_rules.cpp": {
+            "representation": "canonical",
+            "sha256": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d"
+          },
+          "native/src/object_shard.cpp": {
+            "representation": "canonical",
+            "sha256": "34123096e28b665d4a8d20f2ee52393236d551c9818a103141025a9467525311"
+          },
+          "native/src/object_shard_coordinator.cpp": {
+            "representation": "canonical",
+            "sha256": "2936142721df8588fefea108c8876317a75a90b511bed0334059eb5db5d3ab38"
+          },
+          "native/src/object_shard_fire.inc": {
+            "representation": "canonical",
+            "sha256": "bf66fab341bcf1583bb52edca34952b14f47c5286ec16bdc63d7404b599e1f20"
+          },
+          "native/src/object_shard_lava.inc": {
+            "representation": "canonical",
+            "sha256": "3ba601b4fc5fd46413bbe6c9134939bec20bee4eda83c85ce501d2a7396f15aa"
+          },
+          "native/src/persistent_worker_pool.hpp": {
+            "representation": "canonical",
+            "sha256": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c"
+          },
+          "native/src/render_snapshot.cpp": {
+            "representation": "canonical",
+            "sha256": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c"
+          },
+          "native/src/render_snapshot_internal.hpp": {
+            "representation": "canonical",
+            "sha256": "c36e3b4f41db0f4ac96788a74f66b92407690dccc8609951428ec7b54c292998"
+          },
+          "native/src/scheduler_geometry.cpp": {
+            "representation": "canonical",
+            "sha256": "6ddfd5c5601a63edbcc1a8c430dcfe6332cbe54109c6b1d3763f933a6be38764"
+          },
+          "native/src/settled_world_discovery.cpp": {
+            "representation": "canonical",
+            "sha256": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6"
+          },
+          "native/src/world.cpp": {
+            "representation": "canonical",
+            "sha256": "3288381112cd4ca8e9d89a560e1727935f1b6c08b3960390a4dae40b730f5d58"
+          },
+          "native/src/world_ballistic.inc": {
+            "representation": "canonical",
+            "sha256": "bea3f3c3f61bb20df5083ec7dca56848995cf2a5d3661dfdf9007c871a7aac11"
+          },
+          "native/src/world_base_kernels.inc": {
+            "representation": "canonical",
+            "sha256": "a840189039f4700b5781d0701347b4f177842be0c90ce119b016e41334f841df"
+          },
+          "native/src/world_generation.cpp": {
+            "representation": "canonical",
+            "sha256": "9d9d6e672f689b5824ab8869232070aa2bef61cd8c42869cc41430bc2f67cb52"
+          },
+          "native/src/world_inertial.inc": {
+            "representation": "canonical",
+            "sha256": "1f45bca862309f5892ebd3416358fce5b8d7967f9448bf1593e25dacaa65a231"
+          },
+          "native/src/world_living_kernels.inc": {
+            "representation": "canonical",
+            "sha256": "1e0d4f83704da27334ef139815ab98c3c7acdbc6b6073d5c700c350c2276095a"
+          },
+          "native/src/world_material_audition.inc": {
+            "representation": "canonical",
+            "sha256": "d9651d0d651c0b4272be4530303e2cec13478438ae241c170c5a19d2cecfb2fd"
+          },
+          "native/src/world_megaflora.inc": {
+            "representation": "canonical",
+            "sha256": "e101034d3416dd35bd504633cd3e0ea807cfae5a3377120d5dc6b2ce96933f12"
+          },
+          "native/src/world_pair_reaction.inc": {
+            "representation": "canonical",
+            "sha256": "0aef8af2eb4ae09c1aea80fb2c0ac2102f3cca5ab2a887c1aa6ba9604128c9d5"
+          },
+          "native/src/world_pressure.inc": {
+            "representation": "canonical",
+            "sha256": "0ffe9af55532fde62d45f6c994be72a3ccaaec211c125c92beb67bbaefa12a33"
+          },
+          "native/src/world_pressure_bulk.inc": {
+            "representation": "canonical",
+            "sha256": "fcd57f4bbf8843b99346a6da2518de03729c148a35d863bacf0104742f10e126"
+          },
+          "native/src/world_pressure_cache.inc": {
+            "representation": "canonical",
+            "sha256": "714b9fbfce2ce41512a5df7680b63e5b55916f80931c94b7a17ae725a41dada5"
+          },
+          "native/src/world_pressure_cache_state.inc": {
+            "representation": "canonical",
+            "sha256": "6265060ce37414462d8fa4d51f5fe78ea200eea1c2ec6a9371a43f6fedf45230"
+          },
+          "native/src/world_pressure_column_failure.inc": {
+            "representation": "canonical",
+            "sha256": "103cd884f1fd1ed6ca279be47aa6b8ba9f848f1c1205c632fa176c02e182a268"
+          },
+          "native/src/world_pressure_gas_cache.inc": {
+            "representation": "canonical",
+            "sha256": "f35039c5a9367f9353d525de84d5bc7b9b18fb05fb59ee3315a9c728798687f7"
+          },
+          "native/src/world_pressure_state.inc": {
+            "representation": "canonical",
+            "sha256": "78871ef85e12d7f78db2421c72be8b8392698bdafbb6ca696f0c304bc5744324"
+          },
+          "native/src/world_quantity.inc": {
+            "representation": "canonical",
+            "sha256": "297657f95c80289890f8506145e64c862cb40e2e9a0190ef7a2665a9b88d03a1"
+          },
+          "native/src/world_rule_prelude.inc": {
+            "representation": "canonical",
+            "sha256": "d3ddfa25d15377239c8ac8bfc7ab90f668a4728badfa9704ee110a3e1b588478"
+          },
+          "native/src/world_water_rule.inc": {
+            "representation": "canonical",
+            "sha256": "e47cd4e9c6afd995909f9cc3490e63020984ab6ba766defc98f930787fa2cd70"
+          },
+          "native/src/world_wave.inc": {
+            "representation": "canonical",
+            "sha256": "29122ed96b1c0d263ae69f8482ca1155175bdee5190a51d9108fa3ef1343e1e1"
+          }
+        }
+      },
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "executables": {
+        "test_epoch_wrap": "e81cbc263a1e1185f6507bf6811428be6659b4b9faafa285a6c92a114f54af8c",
+        "test_persistent_area_continuation": "aa1efadcc6d244779c0a4261e775f8604102922528974b06b5d57b9c698bfa72",
+        "test_persistent_area_residency_lifetime": "0d2129d2b4dbe737cc2f3ac7f8c8e68b3104ab00084dd22636e7d9b940d892bd",
+        "test_stage3b_sparse_activity_deadline": "9cbf25988b913fbc734f3c6f8805d502337d628eba5a6b153485d113be8e0e46",
+        "test_wave_empty_derived": "74129153713454600a391b1e8c112a06dd9d53190ec2a885428eb358d170ebab",
+        "test_wave_mask_extremes": "18418ff45e0b4a862add81c139ebc1e3f3ed1d0eb35efca96581835447ce672a"
+      },
+      "harness_terminal": [
+        "Ran 7 tests in 0.371s",
+        "OK"
+      ],
+      "job_id": 147934331118,
+      "mode": "verify",
+      "natural_case_returns": 21,
+      "outer_bytes": 152932,
+      "outer_sha256": "33d1487cb8bf509677fa9c822da883748647760844714956e78a1f37a5169ec3",
+      "poll_outcome": "skipped",
+      "source_inputs": {
+        "counts": {
+          "canonical": 8,
+          "git_windows_checkout_projection": 0
+        },
+        "entries": {
+          ".github/workflows/simulation-derived-state.yml": {
+            "representation": "canonical",
+            "sha256": "d441d2b724fb1667bbc1b7c26d06a2b0ad802a2c5ef9276871ba40669bcd58b9"
+          },
+          "Makefile": {
+            "representation": "canonical",
+            "sha256": "6a4d3917eb6f040255e58838c0a48c1eac303fef9fa6a91af6caec61209cf242"
+          },
+          "godot/native_extension/worker_poll_wait.hpp": {
+            "representation": "canonical",
+            "sha256": "397a336b05e51c98b56cd39ea504887ab77e01f302995c95c10c03a98868328b"
+          },
+          "native/tests/support/worker_poll_win32/windows.h": {
+            "representation": "canonical",
+            "sha256": "d8d6f35999093b2abd5b0c9e2f51cdec54afbb36358d6e662a4f5ad0956f1fa2"
+          },
+          "native/tests/test_worker_poll_wait.cpp": {
+            "representation": "canonical",
+            "sha256": "39c034d7fe17098b5f3361e602008a7cd53df8cb0b9e8a143bf4d7941305e55e"
+          },
+          "native/tests/test_worker_poll_wait_win32.cpp": {
+            "representation": "canonical",
+            "sha256": "31494c19b48a230890064886bc3d8f0662027392d609bcd7cd529c8a751319bd"
+          },
+          "tools/simulation_qualification/build.py": {
+            "representation": "canonical",
+            "sha256": "b20eff5ae022aefccca268853ca9a4133ca41a229f67453ad474ca856566a247"
+          },
+          "tools/simulation_qualification/run_suite.py": {
+            "representation": "canonical",
+            "sha256": "4d248908bdb80af59ef6ce8a75066ab58870975a1a72792d647f82b7df975e02"
+          }
+        }
+      },
+      "summary_sha256": "2f9cd6a705acab145592da63257de2aabd3f43053eb2d11455f36e1fd5784ade",
+      "provider_job_log": {
+        "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-science-job-147934331118.log",
+        "blob_sha": "e23b71cd2965c0870bcd8684d0ba89fa6e05919a",
+        "bytes": 41562,
+        "sha256": "c3e13f83a522558bc73d2b27e244d1f049635750b03fa2cf85466252666516ae"
+      },
+      "provider_upload_id_name_digest_independently_joined": true
+    },
+    {
+      "all_attempt_evidence_hashes_match": true,
+      "all_result_log_hashes_match": true,
+      "artifact_id": 16233314297,
+      "artifact_name": "simulation-derived-state-asan-4ef3b80abec9ffb29186467ba11258abb538ef3b-48195567362-1",
+      "attempt_sha256": "9fd12b1354a26e24882b24f6aa55d0b4a576eaf5997b68765871f45f31f507d5",
+      "binary_hash_scope": "Original producer binary hashes retained; archive does not contain executable bytes, so no independent binary-byte rehash claimed.",
+      "build_flags": [
+        "-std=c++20",
+        "-pthread",
+        "-Wall",
+        "-Wextra",
+        "-I/home/runner/work/cybersand/cybersand/native/include",
+        "-O1",
+        "-g1",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-DCYBERSAND_WAVE_VERIFY_EMPTY_DERIVED",
+        "-DCYBERSAND_EPOCH_CLEAR_VERIFY",
+        "-DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES",
+        "-DCYBERSAND_VERIFY_RESIDENT_ORDER"
+      ],
+      "case_watchdog_seconds": 600,
+      "cases": 21,
+      "compiled_inputs": {
+        "counts": {
+          "canonical": 123,
+          "git_windows_checkout_projection": 0
+        },
+        "entries": {
+          "harness:native/tests/test_epoch_wrap.cpp": {
+            "representation": "canonical",
+            "sha256": "1020f1c7b7c764428d32e0f4313de860e25bcc2c3ccc0c34f83c05b4d71fd8eb"
+          },
+          "harness:native/tests/test_persistent_area_continuation.cpp": {
+            "representation": "canonical",
+            "sha256": "6de4e5a0a47692a367f03933153dbb0eb0e2f28d0fb0cd447de72c7e5762be47"
+          },
+          "harness:native/tests/test_persistent_area_residency_lifetime.cpp": {
+            "representation": "canonical",
+            "sha256": "f5f219cdae1307d0daeb4de00cfd368d041b77e7c8246de295bc2c467f390358"
+          },
+          "harness:native/tests/test_stage3b_sparse_activity_deadline.cpp": {
+            "representation": "canonical",
+            "sha256": "36aa5a207be6d4b83d85dd2035b523ce815dd85be702db507dd77e80569cd9c9"
+          },
+          "harness:native/tests/test_wave_empty_derived.cpp": {
+            "representation": "canonical",
+            "sha256": "cb16776697e265cd06c4b7b86e4f19a10fe3e2a921c8360213c2a98555ccbf97"
+          },
+          "harness:native/tests/test_wave_mask_extremes.cpp": {
+            "representation": "canonical",
+            "sha256": "6bb30099f5fbef0fde324412b469575d87d27b9a35e487e1543c9e562ec45813"
+          },
+          "native/include/cybersand/ballistic_water.hpp": {
+            "representation": "canonical",
+            "sha256": "a278129b53d3fe5d67f8fcfc73af6b40d5603fbdda32ddacef27a9460ae2d534"
+          },
+          "native/include/cybersand/bit_rows.hpp": {
+            "representation": "canonical",
+            "sha256": "a377778188b20365e9f2df14b72df9f1f66f165dd47085fbb4c5512723840b08"
+          },
+          "native/include/cybersand/botanical_noop_cache.hpp": {
+            "representation": "canonical",
+            "sha256": "4c01cd94b23fee9f69a6f06aa606ea53a62f30e60b1a49e2bbb1d8b1513ee939"
+          },
+          "native/include/cybersand/bounded_ordered_index.hpp": {
+            "representation": "canonical",
+            "sha256": "79105fd5fe6f3a7f1bda463984aec01b2d067400957c60f88e38db86cc180147"
+          },
+          "native/include/cybersand/c_api.h": {
+            "representation": "canonical",
+            "sha256": "2b92b5b79176ffc92d9d7e67f0ee087cd7200586d9024caa4e8dc46b0b600b45"
+          },
+          "native/include/cybersand/default_demo_recipe.hpp": {
+            "representation": "canonical",
+            "sha256": "1ca54bd4939c2e7e458279fbd928c700cf835be5f72772472f7f01e911c69df4"
+          },
+          "native/include/cybersand/demo_snapshot.hpp": {
+            "representation": "canonical",
+            "sha256": "d0110a269002fcc001619bb363c9ca83ec36de4e45517eebe525f40a46ffbc8d"
+          },
+          "native/include/cybersand/fnv_zero_run.hpp": {
+            "representation": "canonical",
+            "sha256": "ea548915fbb67ebb7b6532d40dafbc7ae80525d7fd7ec272a99c3163693dea2d"
+          },
+          "native/include/cybersand/generation_fields.hpp": {
+            "representation": "canonical",
+            "sha256": "e405c49a96e912ce07535c57fc42467849384eddb43d405718bbefa98356da79"
+          },
+          "native/include/cybersand/generation_grammar.hpp": {
+            "representation": "canonical",
+            "sha256": "c44524b7523b93f403fb5e8cf751040197e7689850c980fe21bb9dd8a8c922a0"
+          },
+          "native/include/cybersand/generation_numeric.hpp": {
+            "representation": "canonical",
+            "sha256": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a"
+          },
+          "native/include/cybersand/generation_planes.hpp": {
+            "representation": "canonical",
+            "sha256": "b0a2cf2c045664cff32818f0e3a6a36b64e95a61d52923091fe1201673968947"
+          },
+          "native/include/cybersand/generation_spatial.hpp": {
+            "representation": "canonical",
+            "sha256": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2"
+          },
+          "native/include/cybersand/generation_typed_fields.hpp": {
+            "representation": "canonical",
+            "sha256": "012dc286192086b134b1b0e21811aac25ca4cb62b20fd742895698c90d13f151"
+          },
+          "native/include/cybersand/granular_contact_response.hpp": {
+            "representation": "canonical",
+            "sha256": "32877bbd6fc7eb85feabab5452250f4a318388cd7b5e7a64b93576123c7caedb"
+          },
+          "native/include/cybersand/hard_surface_rectangles.hpp": {
+            "representation": "canonical",
+            "sha256": "6e77815c67ebe893902fe5e753378427e80142b0c19f612c77b75f44cc154123"
+          },
+          "native/include/cybersand/inertial_cellular.hpp": {
+            "representation": "canonical",
+            "sha256": "826af4e7b9c8d3d2ba0f7d7a6be98e4bbb7575bc12525fc6e7818f499a6c44f8"
+          },
+          "native/include/cybersand/interaction_policy.hpp": {
+            "representation": "canonical",
+            "sha256": "d959a2ef74afee0f9c2f794ef5ee5362f1d8cfe6fc86a733acf2a17fec54d5ff"
+          },
+          "native/include/cybersand/interaction_rules.hpp": {
+            "representation": "canonical",
+            "sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5"
+          },
+          "native/include/cybersand/liquid_comparison.hpp": {
+            "representation": "canonical",
+            "sha256": "9212e0833cd5d2ff07ec37584a1579440991e87bcba7ee4aae88e4fc798e3105"
+          },
+          "native/include/cybersand/liquid_construction_refusal.hpp": {
+            "representation": "canonical",
+            "sha256": "542db1338fc6bb86abf8d7b5c9eda664a4f172e19c99c94c9ee0da737d9f0c61"
+          },
+          "native/include/cybersand/liquid_policy_catalogue.hpp": {
+            "representation": "canonical",
+            "sha256": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5"
+          },
+          "native/include/cybersand/liquid_run_receipt.hpp": {
+            "representation": "canonical",
+            "sha256": "0279b397afef4363122e67ffe3f4f543559b60d140232f7e188722c23498ac5c"
+          },
+          "native/include/cybersand/liquid_run_receipt_native_capture.hpp": {
+            "representation": "canonical",
+            "sha256": "df2682b5e37aafe6b5a54ce9a807b47c45d36f7d61e2235be7866551e8c86bde"
+          },
+          "native/include/cybersand/liquid_solver_policy.hpp": {
+            "representation": "canonical",
+            "sha256": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e"
+          },
+          "native/include/cybersand/material.hpp": {
+            "representation": "canonical",
+            "sha256": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc"
+          },
+          "native/include/cybersand/material_appearance.hpp": {
+            "representation": "canonical",
+            "sha256": "19fc28cfb6d3b3b613b0f969c32f6231f84654366e4847bc02c4dea6db63333e"
+          },
+          "native/include/cybersand/material_audition.hpp": {
+            "representation": "canonical",
+            "sha256": "5377b662cb43788fa614f2097a09639717130648c371428969806fee2b2ea2a3"
+          },
+          "native/include/cybersand/material_baseline.hpp": {
+            "representation": "canonical",
+            "sha256": "f30727779d12bdcf7dd00f7fb7dc126b2c4d69ad9f289e3c94d4cf65398bc345"
+          },
+          "native/include/cybersand/material_capabilities.hpp": {
+            "representation": "canonical",
+            "sha256": "30b9a2feea79f1cce96763064c41111f7fafe2311647185d8ff7660949963797"
+          },
+          "native/include/cybersand/material_lifecycle.hpp": {
+            "representation": "canonical",
+            "sha256": "abe4316aff966a4053e509c07540a2ec248a2c40599a177aec6d0f6fe0a9ff75"
+          },
+          "native/include/cybersand/material_rules.hpp": {
+            "representation": "canonical",
+            "sha256": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362"
+          },
+          "native/include/cybersand/megaflora.hpp": {
+            "representation": "canonical",
+            "sha256": "9320aa365363c8d3abb3b36da99f4496f077e17027afefd98f6cf7ccf3472be4"
+          },
+          "native/include/cybersand/megaflora_colonies.hpp": {
+            "representation": "canonical",
+            "sha256": "4ec85227d49118dee5659be907062f0ebae6c61d5e85ac3bcadd0a63254e374b"
+          },
+          "native/include/cybersand/megaflora_fungal.hpp": {
+            "representation": "canonical",
+            "sha256": "e3cfbb8b2984504e535df343c815c7edf06b23290f14cf1d98afd8008bbae604"
+          },
+          "native/include/cybersand/megaflora_woody.hpp": {
+            "representation": "canonical",
+            "sha256": "ba10bd1c14243b6cfaa59ddd562b6a7399bca52fa851303349c0ee6f8059f469"
+          },
+          "native/include/cybersand/megaflora_work_census.hpp": {
+            "representation": "canonical",
+            "sha256": "0161b028a47038e08b8c9300486459977dced1f122ea0d2adfe297a16b59a558"
+          },
+          "native/include/cybersand/native_work_profile.hpp": {
+            "representation": "canonical",
+            "sha256": "68257ed730aacf62a5fbab6b475ff2b1935db3c7b08ada173b609d8abfa24441"
+          },
+          "native/include/cybersand/object_shard.hpp": {
+            "representation": "canonical",
+            "sha256": "6dce507e2a4d3bc94c747fc7128c95fdf7c3f930211ba41a19a5a08968629b33"
+          },
+          "native/include/cybersand/object_shard_contact.hpp": {
+            "representation": "canonical",
+            "sha256": "6f29516a817c4cd4faa230513b0c998a51c96949f020646e8c06379303aec3dc"
+          },
+          "native/include/cybersand/object_shard_coordinator.hpp": {
+            "representation": "canonical",
+            "sha256": "c04b930bfb7ebab313987c5fed97e2f0d9a1c11f043c33dd8f9749b384187065"
+          },
+          "native/include/cybersand/object_shard_discovery.hpp": {
+            "representation": "canonical",
+            "sha256": "2ef57ef4c560601a4fecffdcab7d2ce8171b097b858fcd1cf9e12ab6762a40cd"
+          },
+          "native/include/cybersand/object_shard_m4_mutable_adapter.hpp": {
+            "representation": "canonical",
+            "sha256": "1238a0f75df1eddae08f703093db5d5c1d21e369df9e9cb2dd6e5d6a08c26da3"
+          },
+          "native/include/cybersand/object_shard_mutation.hpp": {
+            "representation": "canonical",
+            "sha256": "1530346baef7d9eaa2859a8e14055518e4828f9afa97179ad9aab454f20e3266"
+          },
+          "native/include/cybersand/paint_fill_planner.hpp": {
+            "representation": "canonical",
+            "sha256": "6cee526ec45aa6b42bd1dacd165ce2bc2904f057b5c731476bc3c92026e55c2e"
+          },
+          "native/include/cybersand/persistent_area_continuation.hpp": {
+            "representation": "canonical",
+            "sha256": "a20d29b7dfb9c33d7b050e875ba5f6a25c7aabcedbf8658b512cf14e7d82e043"
+          },
+          "native/include/cybersand/physics_diagnostics.hpp": {
+            "representation": "canonical",
+            "sha256": "f027346b04b12ca67a1d38d1e772ff3992ab0a1807f710ca4b709631dac7f0e4"
+          },
+          "native/include/cybersand/precision_storage.hpp": {
+            "representation": "canonical",
+            "sha256": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266"
+          },
+          "native/include/cybersand/prepared_setup_identity.hpp": {
+            "representation": "canonical",
+            "sha256": "fa148cf086d4f2aaa6ce67465eba5d3deea6ecc9f45095b8fda244defc1bcb8e"
+          },
+          "native/include/cybersand/prepared_world.hpp": {
+            "representation": "canonical",
+            "sha256": "01e7e2fe73b9d1b981ea50606d11ba86a32346eecda113095e34a0770b444311"
+          },
+          "native/include/cybersand/pressure_flow.hpp": {
+            "representation": "canonical",
+            "sha256": "50ef83f62acdf257111150c69d1af81d8bc286a6986e9e163c7c1b60e909731d"
+          },
+          "native/include/cybersand/pressure_optimization.hpp": {
+            "representation": "canonical",
+            "sha256": "be152aebec6790d9e7b902c6a951ce8624cffe88b05551b84bff16b0a34413fd"
+          },
+          "native/include/cybersand/pressure_setup_capacity.hpp": {
+            "representation": "canonical",
+            "sha256": "051e62b3fe90c0172c2399799136325d67b0a569fb885c6d9da6ee67fcb7f461"
+          },
+          "native/include/cybersand/quantity_ledger.hpp": {
+            "representation": "canonical",
+            "sha256": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79"
+          },
+          "native/include/cybersand/render_snapshot.hpp": {
+            "representation": "canonical",
+            "sha256": "2b7cefd96ab65aced44d117682ca560f5530bf02fdb6ef4e21150c6ef9a456fb"
+          },
+          "native/include/cybersand/scheduler_geometry.hpp": {
+            "representation": "canonical",
+            "sha256": "69ad265aa5cb9823131b46c533a511c71fe089c2f2e3cae3d9950086f6f51460"
+          },
+          "native/include/cybersand/settled_discovery.hpp": {
+            "representation": "canonical",
+            "sha256": "e98d772de9ed42397da48b30dc20cd8527ef1100a71757cf0b8a0a6811b150c3"
+          },
+          "native/include/cybersand/settled_regions.hpp": {
+            "representation": "canonical",
+            "sha256": "05577c38da9e7fa6f2bbf1e6d589ee104dba71a840974843ff582326900493a1"
+          },
+          "native/include/cybersand/settled_world_discovery.hpp": {
+            "representation": "canonical",
+            "sha256": "ab71dc2e0e13b0cc580ba3ce981a321f36b7b83d7904dd899f8746fd0e8d7138"
+          },
+          "native/include/cybersand/sha256.hpp": {
+            "representation": "canonical",
+            "sha256": "0671d03ca8943ec8a66b06531eb6a3b92e03f2fbc93800c0be95c5fb8892e7d1"
+          },
+          "native/include/cybersand/soliding_lifecycle.hpp": {
+            "representation": "canonical",
+            "sha256": "044335712b4bfcec62a239a57092f11bc5598cc1b9a2427ef0ddbaf1d1d214cd"
+          },
+          "native/include/cybersand/transport_policy.hpp": {
+            "representation": "canonical",
+            "sha256": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29"
+          },
+          "native/include/cybersand/water_cellular_yield.hpp": {
+            "representation": "canonical",
+            "sha256": "64166e69983a5373a5d61539126e813d7797a69b61abd2d314f723bedd4fdd85"
+          },
+          "native/include/cybersand/water_experiment_policy.hpp": {
+            "representation": "canonical",
+            "sha256": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf"
+          },
+          "native/include/cybersand/water_normalization.hpp": {
+            "representation": "canonical",
+            "sha256": "0256d21a1439620fb0c0d5837f790265adad62c1a459b743f5b74a6e5dcb3b21"
+          },
+          "native/include/cybersand/wave_flow.hpp": {
+            "representation": "canonical",
+            "sha256": "4166f4622ce64ced588afc7bac8e4c6c52aa68134d4bc983e28a8cd56341200b"
+          },
+          "native/include/cybersand/workbench_authoring_patch.hpp": {
+            "representation": "canonical",
+            "sha256": "ac2b359e9b4daba1d6ef57fa65e813475d247dddb49cc634b0104262f0517314"
+          },
+          "native/include/cybersand/world.hpp": {
+            "representation": "canonical",
+            "sha256": "177ec06e2255911945f6a7c2d63cf725d7bb9443c6cc91175e63d5b06847dde6"
+          },
+          "native/include/cybersand/world_generation.hpp": {
+            "representation": "canonical",
+            "sha256": "48df4a3434ea9253527c8df3a315c5b52909aedc7ca95d2c827d63ba3c4d8d4d"
+          },
+          "native/src/c_api.cpp": {
+            "representation": "canonical",
+            "sha256": "b5be05c36810bbb08268e81d1ecd093dd5970288a51346dd36ba3c6048dc1344"
+          },
+          "native/src/generation_architecture_classic.inc": {
+            "representation": "canonical",
+            "sha256": "ae2ce0a5540619d3d81dfb6f6d075d11c13822d36d8e2848047adcf238937c6a"
+          },
+          "native/src/generation_architecture_megablock.inc": {
+            "representation": "canonical",
+            "sha256": "d623a38d484c6b4a6d252c3404854a58f8297dfb7d5878bd226b5ac8b68da8b8"
+          },
+          "native/src/generation_architecture_metabolist.inc": {
+            "representation": "canonical",
+            "sha256": "82c8431eb007ff864b8b56408d63f7ec42afb2f02728f756b7e5d7aab5cf2101"
+          },
+          "native/src/generation_architecture_modules.inc": {
+            "representation": "canonical",
+            "sha256": "3bab22d7ab5430d083991c6dcfdafc2ae74fff64f57b042ccd04c4f4ba6fb732"
+          },
+          "native/src/generation_architecture_rosework.inc": {
+            "representation": "canonical",
+            "sha256": "9782c6c9b5e7f90a74f0282c467c2206c50ceac93211d5f34435665dd8ea3823"
+          },
+          "native/src/generation_fields.cpp": {
+            "representation": "canonical",
+            "sha256": "0f4139421792d9e17c069b542620356a2978a09f7254bc4f11c1b725729a4df3"
+          },
+          "native/src/generation_grammar.cpp": {
+            "representation": "canonical",
+            "sha256": "9c0367c885f1107c00cc143334c57b49617bb7b0e7a02f5373fdd4d4bdf40453"
+          },
+          "native/src/generation_interlaced_viaduct.inc": {
+            "representation": "canonical",
+            "sha256": "b5e48c47fced9c916b62334ba8805d5a3f291900d17d58f0c1c1c6c68c001986"
+          },
+          "native/src/generation_interlock_brutalism.inc": {
+            "representation": "canonical",
+            "sha256": "83ef2033d7ac84f77a16aae871c23144f841836f46210a0402c51f1c655cec03"
+          },
+          "native/src/generation_megablock_programme.hpp": {
+            "representation": "canonical",
+            "sha256": "578100da73227831b1da418bed63ef6e4931565cd56cc04971926aa73b3cb369"
+          },
+          "native/src/generation_planes.cpp": {
+            "representation": "canonical",
+            "sha256": "fde22fa3495dacefc779a6187dd954289c9e0fc4c5ba83036a036f42d537a7cb"
+          },
+          "native/src/generation_spatial.cpp": {
+            "representation": "canonical",
+            "sha256": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961"
+          },
+          "native/src/generation_suspended_arcology.inc": {
+            "representation": "canonical",
+            "sha256": "e4210a8e9401621c8aa12c2781218dc77842dcaa4d50afcf05ca0b72aed12258"
+          },
+          "native/src/generation_typed_fields.cpp": {
+            "representation": "canonical",
+            "sha256": "c3d2c2767cd0a10af967e8c975f11cbad9761e2b819d013fc5f7cf91bd832f5d"
+          },
+          "native/src/material_renaissance002_artistic.inc": {
+            "representation": "canonical",
+            "sha256": "62471bf24efd1cc12c3de8c7b1a9bd19c894bb526efaa42495eda2e1cd94977a"
+          },
+          "native/src/material_renaissance002_living.inc": {
+            "representation": "canonical",
+            "sha256": "a5d057be069d25e5659dd85ff5bac18e3234d980739bca64bf366704a6666f85"
+          },
+          "native/src/material_renaissance_exotic.inc": {
+            "representation": "canonical",
+            "sha256": "2b487d4e9ead80329773b452f09ef1d4b154a43d002fc3e614bcaeaa9ede1ac8"
+          },
+          "native/src/material_rules.cpp": {
+            "representation": "canonical",
+            "sha256": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d"
+          },
+          "native/src/object_shard.cpp": {
+            "representation": "canonical",
+            "sha256": "34123096e28b665d4a8d20f2ee52393236d551c9818a103141025a9467525311"
+          },
+          "native/src/object_shard_coordinator.cpp": {
+            "representation": "canonical",
+            "sha256": "2936142721df8588fefea108c8876317a75a90b511bed0334059eb5db5d3ab38"
+          },
+          "native/src/object_shard_fire.inc": {
+            "representation": "canonical",
+            "sha256": "bf66fab341bcf1583bb52edca34952b14f47c5286ec16bdc63d7404b599e1f20"
+          },
+          "native/src/object_shard_lava.inc": {
+            "representation": "canonical",
+            "sha256": "3ba601b4fc5fd46413bbe6c9134939bec20bee4eda83c85ce501d2a7396f15aa"
+          },
+          "native/src/persistent_worker_pool.hpp": {
+            "representation": "canonical",
+            "sha256": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c"
+          },
+          "native/src/render_snapshot.cpp": {
+            "representation": "canonical",
+            "sha256": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c"
+          },
+          "native/src/render_snapshot_internal.hpp": {
+            "representation": "canonical",
+            "sha256": "c36e3b4f41db0f4ac96788a74f66b92407690dccc8609951428ec7b54c292998"
+          },
+          "native/src/scheduler_geometry.cpp": {
+            "representation": "canonical",
+            "sha256": "6ddfd5c5601a63edbcc1a8c430dcfe6332cbe54109c6b1d3763f933a6be38764"
+          },
+          "native/src/settled_world_discovery.cpp": {
+            "representation": "canonical",
+            "sha256": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6"
+          },
+          "native/src/world.cpp": {
+            "representation": "canonical",
+            "sha256": "3288381112cd4ca8e9d89a560e1727935f1b6c08b3960390a4dae40b730f5d58"
+          },
+          "native/src/world_ballistic.inc": {
+            "representation": "canonical",
+            "sha256": "bea3f3c3f61bb20df5083ec7dca56848995cf2a5d3661dfdf9007c871a7aac11"
+          },
+          "native/src/world_base_kernels.inc": {
+            "representation": "canonical",
+            "sha256": "a840189039f4700b5781d0701347b4f177842be0c90ce119b016e41334f841df"
+          },
+          "native/src/world_generation.cpp": {
+            "representation": "canonical",
+            "sha256": "9d9d6e672f689b5824ab8869232070aa2bef61cd8c42869cc41430bc2f67cb52"
+          },
+          "native/src/world_inertial.inc": {
+            "representation": "canonical",
+            "sha256": "1f45bca862309f5892ebd3416358fce5b8d7967f9448bf1593e25dacaa65a231"
+          },
+          "native/src/world_living_kernels.inc": {
+            "representation": "canonical",
+            "sha256": "1e0d4f83704da27334ef139815ab98c3c7acdbc6b6073d5c700c350c2276095a"
+          },
+          "native/src/world_material_audition.inc": {
+            "representation": "canonical",
+            "sha256": "d9651d0d651c0b4272be4530303e2cec13478438ae241c170c5a19d2cecfb2fd"
+          },
+          "native/src/world_megaflora.inc": {
+            "representation": "canonical",
+            "sha256": "e101034d3416dd35bd504633cd3e0ea807cfae5a3377120d5dc6b2ce96933f12"
+          },
+          "native/src/world_pair_reaction.inc": {
+            "representation": "canonical",
+            "sha256": "0aef8af2eb4ae09c1aea80fb2c0ac2102f3cca5ab2a887c1aa6ba9604128c9d5"
+          },
+          "native/src/world_pressure.inc": {
+            "representation": "canonical",
+            "sha256": "0ffe9af55532fde62d45f6c994be72a3ccaaec211c125c92beb67bbaefa12a33"
+          },
+          "native/src/world_pressure_bulk.inc": {
+            "representation": "canonical",
+            "sha256": "fcd57f4bbf8843b99346a6da2518de03729c148a35d863bacf0104742f10e126"
+          },
+          "native/src/world_pressure_cache.inc": {
+            "representation": "canonical",
+            "sha256": "714b9fbfce2ce41512a5df7680b63e5b55916f80931c94b7a17ae725a41dada5"
+          },
+          "native/src/world_pressure_cache_state.inc": {
+            "representation": "canonical",
+            "sha256": "6265060ce37414462d8fa4d51f5fe78ea200eea1c2ec6a9371a43f6fedf45230"
+          },
+          "native/src/world_pressure_column_failure.inc": {
+            "representation": "canonical",
+            "sha256": "103cd884f1fd1ed6ca279be47aa6b8ba9f848f1c1205c632fa176c02e182a268"
+          },
+          "native/src/world_pressure_gas_cache.inc": {
+            "representation": "canonical",
+            "sha256": "f35039c5a9367f9353d525de84d5bc7b9b18fb05fb59ee3315a9c728798687f7"
+          },
+          "native/src/world_pressure_state.inc": {
+            "representation": "canonical",
+            "sha256": "78871ef85e12d7f78db2421c72be8b8392698bdafbb6ca696f0c304bc5744324"
+          },
+          "native/src/world_quantity.inc": {
+            "representation": "canonical",
+            "sha256": "297657f95c80289890f8506145e64c862cb40e2e9a0190ef7a2665a9b88d03a1"
+          },
+          "native/src/world_rule_prelude.inc": {
+            "representation": "canonical",
+            "sha256": "d3ddfa25d15377239c8ac8bfc7ab90f668a4728badfa9704ee110a3e1b588478"
+          },
+          "native/src/world_water_rule.inc": {
+            "representation": "canonical",
+            "sha256": "e47cd4e9c6afd995909f9cc3490e63020984ab6ba766defc98f930787fa2cd70"
+          },
+          "native/src/world_wave.inc": {
+            "representation": "canonical",
+            "sha256": "29122ed96b1c0d263ae69f8482ca1155175bdee5190a51d9108fa3ef1343e1e1"
+          }
+        }
+      },
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "executables": {
+        "test_epoch_wrap": "203a04b9e82ecfbb9b9e4cad5c339a891ce0f17bb418ac5971a920d719d0e91d",
+        "test_persistent_area_continuation": "eeb89cf8bff4d4efb2e6ec6add74b02eb0a7cddb114b14097713f5df9e44fa37",
+        "test_persistent_area_residency_lifetime": "2de6506d426c83742db7daf4295b9776a8672646f3f44b6d6048774aa591f879",
+        "test_stage3b_sparse_activity_deadline": "d87c0626d635431d614ac08e829b62696d6cb4e2b93cf5b0c7312f6e7698ff7f",
+        "test_wave_empty_derived": "6c75bfdb335388bb856d40796900c5e8965a8f12377a3daab59468e465008ab7",
+        "test_wave_mask_extremes": "c49f676600fb590a859d67c3139c2a7ba8bcf4096b8c486bd92c0c2128844a1c",
+        "test_worker_poll_wait_sanitized": "5574dd6c96f65250c7c4c2f55f8895ba19e523a3109b3ec8a4cd046fa8ad3ae0",
+        "test_worker_poll_wait_win32_sanitized": "511300ce68796ef92da647eff6c9748102f0045c1141fed720264798fd5661bc"
+      },
+      "harness_terminal": [
+        "Ran 7 tests in 0.117s",
+        "OK"
+      ],
+      "job_id": 147934331144,
+      "mode": "asan",
+      "natural_case_returns": 21,
+      "outer_bytes": 153682,
+      "outer_sha256": "ccc5830a8c4b48908d4e9292b34d150165c098d9699dda86fc68d8874b95c1b8",
+      "poll_outcome": "success",
+      "source_inputs": {
+        "counts": {
+          "canonical": 8,
+          "git_windows_checkout_projection": 0
+        },
+        "entries": {
+          ".github/workflows/simulation-derived-state.yml": {
+            "representation": "canonical",
+            "sha256": "d441d2b724fb1667bbc1b7c26d06a2b0ad802a2c5ef9276871ba40669bcd58b9"
+          },
+          "Makefile": {
+            "representation": "canonical",
+            "sha256": "6a4d3917eb6f040255e58838c0a48c1eac303fef9fa6a91af6caec61209cf242"
+          },
+          "godot/native_extension/worker_poll_wait.hpp": {
+            "representation": "canonical",
+            "sha256": "397a336b05e51c98b56cd39ea504887ab77e01f302995c95c10c03a98868328b"
+          },
+          "native/tests/support/worker_poll_win32/windows.h": {
+            "representation": "canonical",
+            "sha256": "d8d6f35999093b2abd5b0c9e2f51cdec54afbb36358d6e662a4f5ad0956f1fa2"
+          },
+          "native/tests/test_worker_poll_wait.cpp": {
+            "representation": "canonical",
+            "sha256": "39c034d7fe17098b5f3361e602008a7cd53df8cb0b9e8a143bf4d7941305e55e"
+          },
+          "native/tests/test_worker_poll_wait_win32.cpp": {
+            "representation": "canonical",
+            "sha256": "31494c19b48a230890064886bc3d8f0662027392d609bcd7cd529c8a751319bd"
+          },
+          "tools/simulation_qualification/build.py": {
+            "representation": "canonical",
+            "sha256": "b20eff5ae022aefccca268853ca9a4133ca41a229f67453ad474ca856566a247"
+          },
+          "tools/simulation_qualification/run_suite.py": {
+            "representation": "canonical",
+            "sha256": "4d248908bdb80af59ef6ce8a75066ab58870975a1a72792d647f82b7df975e02"
+          }
+        }
+      },
+      "summary_sha256": "3b8838964344cd4fff40e3a26378a66cda6ced36dd24ce639b5e2ec9d75fd102",
+      "provider_job_log": {
+        "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-science-job-147934331144.log",
+        "blob_sha": "d24c5eed8a62e5b5c167ef56eecc46c5f5a71d79",
+        "bytes": 44567,
+        "sha256": "a98a9776098daa2c12485e01614699012dda1333acb14279973968678d84e116"
+      },
+      "provider_upload_id_name_digest_independently_joined": true
+    },
+    {
+      "all_attempt_evidence_hashes_match": true,
+      "all_result_log_hashes_match": true,
+      "artifact_id": 16232968680,
+      "artifact_name": "simulation-derived-state-tsan-4ef3b80abec9ffb29186467ba11258abb538ef3b-48195567362-1",
+      "attempt_sha256": "cf880159712adade911f12f36997e94115995154493906e4fd69a342d541d007",
+      "binary_hash_scope": "Original producer binary hashes retained; archive does not contain executable bytes, so no independent binary-byte rehash claimed.",
+      "build_flags": [
+        "-std=c++20",
+        "-pthread",
+        "-Wall",
+        "-Wextra",
+        "-I/home/runner/work/cybersand/cybersand/native/include",
+        "-O1",
+        "-g1",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=thread",
+        "-DCYBERSAND_WAVE_VERIFY_EMPTY_DERIVED",
+        "-DCYBERSAND_EPOCH_CLEAR_VERIFY",
+        "-DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES",
+        "-DCYBERSAND_VERIFY_RESIDENT_ORDER"
+      ],
+      "case_watchdog_seconds": 600,
+      "cases": 21,
+      "compiled_inputs": {
+        "counts": {
+          "canonical": 123,
+          "git_windows_checkout_projection": 0
+        },
+        "entries": {
+          "harness:native/tests/test_epoch_wrap.cpp": {
+            "representation": "canonical",
+            "sha256": "1020f1c7b7c764428d32e0f4313de860e25bcc2c3ccc0c34f83c05b4d71fd8eb"
+          },
+          "harness:native/tests/test_persistent_area_continuation.cpp": {
+            "representation": "canonical",
+            "sha256": "6de4e5a0a47692a367f03933153dbb0eb0e2f28d0fb0cd447de72c7e5762be47"
+          },
+          "harness:native/tests/test_persistent_area_residency_lifetime.cpp": {
+            "representation": "canonical",
+            "sha256": "f5f219cdae1307d0daeb4de00cfd368d041b77e7c8246de295bc2c467f390358"
+          },
+          "harness:native/tests/test_stage3b_sparse_activity_deadline.cpp": {
+            "representation": "canonical",
+            "sha256": "36aa5a207be6d4b83d85dd2035b523ce815dd85be702db507dd77e80569cd9c9"
+          },
+          "harness:native/tests/test_wave_empty_derived.cpp": {
+            "representation": "canonical",
+            "sha256": "cb16776697e265cd06c4b7b86e4f19a10fe3e2a921c8360213c2a98555ccbf97"
+          },
+          "harness:native/tests/test_wave_mask_extremes.cpp": {
+            "representation": "canonical",
+            "sha256": "6bb30099f5fbef0fde324412b469575d87d27b9a35e487e1543c9e562ec45813"
+          },
+          "native/include/cybersand/ballistic_water.hpp": {
+            "representation": "canonical",
+            "sha256": "a278129b53d3fe5d67f8fcfc73af6b40d5603fbdda32ddacef27a9460ae2d534"
+          },
+          "native/include/cybersand/bit_rows.hpp": {
+            "representation": "canonical",
+            "sha256": "a377778188b20365e9f2df14b72df9f1f66f165dd47085fbb4c5512723840b08"
+          },
+          "native/include/cybersand/botanical_noop_cache.hpp": {
+            "representation": "canonical",
+            "sha256": "4c01cd94b23fee9f69a6f06aa606ea53a62f30e60b1a49e2bbb1d8b1513ee939"
+          },
+          "native/include/cybersand/bounded_ordered_index.hpp": {
+            "representation": "canonical",
+            "sha256": "79105fd5fe6f3a7f1bda463984aec01b2d067400957c60f88e38db86cc180147"
+          },
+          "native/include/cybersand/c_api.h": {
+            "representation": "canonical",
+            "sha256": "2b92b5b79176ffc92d9d7e67f0ee087cd7200586d9024caa4e8dc46b0b600b45"
+          },
+          "native/include/cybersand/default_demo_recipe.hpp": {
+            "representation": "canonical",
+            "sha256": "1ca54bd4939c2e7e458279fbd928c700cf835be5f72772472f7f01e911c69df4"
+          },
+          "native/include/cybersand/demo_snapshot.hpp": {
+            "representation": "canonical",
+            "sha256": "d0110a269002fcc001619bb363c9ca83ec36de4e45517eebe525f40a46ffbc8d"
+          },
+          "native/include/cybersand/fnv_zero_run.hpp": {
+            "representation": "canonical",
+            "sha256": "ea548915fbb67ebb7b6532d40dafbc7ae80525d7fd7ec272a99c3163693dea2d"
+          },
+          "native/include/cybersand/generation_fields.hpp": {
+            "representation": "canonical",
+            "sha256": "e405c49a96e912ce07535c57fc42467849384eddb43d405718bbefa98356da79"
+          },
+          "native/include/cybersand/generation_grammar.hpp": {
+            "representation": "canonical",
+            "sha256": "c44524b7523b93f403fb5e8cf751040197e7689850c980fe21bb9dd8a8c922a0"
+          },
+          "native/include/cybersand/generation_numeric.hpp": {
+            "representation": "canonical",
+            "sha256": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a"
+          },
+          "native/include/cybersand/generation_planes.hpp": {
+            "representation": "canonical",
+            "sha256": "b0a2cf2c045664cff32818f0e3a6a36b64e95a61d52923091fe1201673968947"
+          },
+          "native/include/cybersand/generation_spatial.hpp": {
+            "representation": "canonical",
+            "sha256": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2"
+          },
+          "native/include/cybersand/generation_typed_fields.hpp": {
+            "representation": "canonical",
+            "sha256": "012dc286192086b134b1b0e21811aac25ca4cb62b20fd742895698c90d13f151"
+          },
+          "native/include/cybersand/granular_contact_response.hpp": {
+            "representation": "canonical",
+            "sha256": "32877bbd6fc7eb85feabab5452250f4a318388cd7b5e7a64b93576123c7caedb"
+          },
+          "native/include/cybersand/hard_surface_rectangles.hpp": {
+            "representation": "canonical",
+            "sha256": "6e77815c67ebe893902fe5e753378427e80142b0c19f612c77b75f44cc154123"
+          },
+          "native/include/cybersand/inertial_cellular.hpp": {
+            "representation": "canonical",
+            "sha256": "826af4e7b9c8d3d2ba0f7d7a6be98e4bbb7575bc12525fc6e7818f499a6c44f8"
+          },
+          "native/include/cybersand/interaction_policy.hpp": {
+            "representation": "canonical",
+            "sha256": "d959a2ef74afee0f9c2f794ef5ee5362f1d8cfe6fc86a733acf2a17fec54d5ff"
+          },
+          "native/include/cybersand/interaction_rules.hpp": {
+            "representation": "canonical",
+            "sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5"
+          },
+          "native/include/cybersand/liquid_comparison.hpp": {
+            "representation": "canonical",
+            "sha256": "9212e0833cd5d2ff07ec37584a1579440991e87bcba7ee4aae88e4fc798e3105"
+          },
+          "native/include/cybersand/liquid_construction_refusal.hpp": {
+            "representation": "canonical",
+            "sha256": "542db1338fc6bb86abf8d7b5c9eda664a4f172e19c99c94c9ee0da737d9f0c61"
+          },
+          "native/include/cybersand/liquid_policy_catalogue.hpp": {
+            "representation": "canonical",
+            "sha256": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5"
+          },
+          "native/include/cybersand/liquid_run_receipt.hpp": {
+            "representation": "canonical",
+            "sha256": "0279b397afef4363122e67ffe3f4f543559b60d140232f7e188722c23498ac5c"
+          },
+          "native/include/cybersand/liquid_run_receipt_native_capture.hpp": {
+            "representation": "canonical",
+            "sha256": "df2682b5e37aafe6b5a54ce9a807b47c45d36f7d61e2235be7866551e8c86bde"
+          },
+          "native/include/cybersand/liquid_solver_policy.hpp": {
+            "representation": "canonical",
+            "sha256": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e"
+          },
+          "native/include/cybersand/material.hpp": {
+            "representation": "canonical",
+            "sha256": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc"
+          },
+          "native/include/cybersand/material_appearance.hpp": {
+            "representation": "canonical",
+            "sha256": "19fc28cfb6d3b3b613b0f969c32f6231f84654366e4847bc02c4dea6db63333e"
+          },
+          "native/include/cybersand/material_audition.hpp": {
+            "representation": "canonical",
+            "sha256": "5377b662cb43788fa614f2097a09639717130648c371428969806fee2b2ea2a3"
+          },
+          "native/include/cybersand/material_baseline.hpp": {
+            "representation": "canonical",
+            "sha256": "f30727779d12bdcf7dd00f7fb7dc126b2c4d69ad9f289e3c94d4cf65398bc345"
+          },
+          "native/include/cybersand/material_capabilities.hpp": {
+            "representation": "canonical",
+            "sha256": "30b9a2feea79f1cce96763064c41111f7fafe2311647185d8ff7660949963797"
+          },
+          "native/include/cybersand/material_lifecycle.hpp": {
+            "representation": "canonical",
+            "sha256": "abe4316aff966a4053e509c07540a2ec248a2c40599a177aec6d0f6fe0a9ff75"
+          },
+          "native/include/cybersand/material_rules.hpp": {
+            "representation": "canonical",
+            "sha256": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362"
+          },
+          "native/include/cybersand/megaflora.hpp": {
+            "representation": "canonical",
+            "sha256": "9320aa365363c8d3abb3b36da99f4496f077e17027afefd98f6cf7ccf3472be4"
+          },
+          "native/include/cybersand/megaflora_colonies.hpp": {
+            "representation": "canonical",
+            "sha256": "4ec85227d49118dee5659be907062f0ebae6c61d5e85ac3bcadd0a63254e374b"
+          },
+          "native/include/cybersand/megaflora_fungal.hpp": {
+            "representation": "canonical",
+            "sha256": "e3cfbb8b2984504e535df343c815c7edf06b23290f14cf1d98afd8008bbae604"
+          },
+          "native/include/cybersand/megaflora_woody.hpp": {
+            "representation": "canonical",
+            "sha256": "ba10bd1c14243b6cfaa59ddd562b6a7399bca52fa851303349c0ee6f8059f469"
+          },
+          "native/include/cybersand/megaflora_work_census.hpp": {
+            "representation": "canonical",
+            "sha256": "0161b028a47038e08b8c9300486459977dced1f122ea0d2adfe297a16b59a558"
+          },
+          "native/include/cybersand/native_work_profile.hpp": {
+            "representation": "canonical",
+            "sha256": "68257ed730aacf62a5fbab6b475ff2b1935db3c7b08ada173b609d8abfa24441"
+          },
+          "native/include/cybersand/object_shard.hpp": {
+            "representation": "canonical",
+            "sha256": "6dce507e2a4d3bc94c747fc7128c95fdf7c3f930211ba41a19a5a08968629b33"
+          },
+          "native/include/cybersand/object_shard_contact.hpp": {
+            "representation": "canonical",
+            "sha256": "6f29516a817c4cd4faa230513b0c998a51c96949f020646e8c06379303aec3dc"
+          },
+          "native/include/cybersand/object_shard_coordinator.hpp": {
+            "representation": "canonical",
+            "sha256": "c04b930bfb7ebab313987c5fed97e2f0d9a1c11f043c33dd8f9749b384187065"
+          },
+          "native/include/cybersand/object_shard_discovery.hpp": {
+            "representation": "canonical",
+            "sha256": "2ef57ef4c560601a4fecffdcab7d2ce8171b097b858fcd1cf9e12ab6762a40cd"
+          },
+          "native/include/cybersand/object_shard_m4_mutable_adapter.hpp": {
+            "representation": "canonical",
+            "sha256": "1238a0f75df1eddae08f703093db5d5c1d21e369df9e9cb2dd6e5d6a08c26da3"
+          },
+          "native/include/cybersand/object_shard_mutation.hpp": {
+            "representation": "canonical",
+            "sha256": "1530346baef7d9eaa2859a8e14055518e4828f9afa97179ad9aab454f20e3266"
+          },
+          "native/include/cybersand/paint_fill_planner.hpp": {
+            "representation": "canonical",
+            "sha256": "6cee526ec45aa6b42bd1dacd165ce2bc2904f057b5c731476bc3c92026e55c2e"
+          },
+          "native/include/cybersand/persistent_area_continuation.hpp": {
+            "representation": "canonical",
+            "sha256": "a20d29b7dfb9c33d7b050e875ba5f6a25c7aabcedbf8658b512cf14e7d82e043"
+          },
+          "native/include/cybersand/physics_diagnostics.hpp": {
+            "representation": "canonical",
+            "sha256": "f027346b04b12ca67a1d38d1e772ff3992ab0a1807f710ca4b709631dac7f0e4"
+          },
+          "native/include/cybersand/precision_storage.hpp": {
+            "representation": "canonical",
+            "sha256": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266"
+          },
+          "native/include/cybersand/prepared_setup_identity.hpp": {
+            "representation": "canonical",
+            "sha256": "fa148cf086d4f2aaa6ce67465eba5d3deea6ecc9f45095b8fda244defc1bcb8e"
+          },
+          "native/include/cybersand/prepared_world.hpp": {
+            "representation": "canonical",
+            "sha256": "01e7e2fe73b9d1b981ea50606d11ba86a32346eecda113095e34a0770b444311"
+          },
+          "native/include/cybersand/pressure_flow.hpp": {
+            "representation": "canonical",
+            "sha256": "50ef83f62acdf257111150c69d1af81d8bc286a6986e9e163c7c1b60e909731d"
+          },
+          "native/include/cybersand/pressure_optimization.hpp": {
+            "representation": "canonical",
+            "sha256": "be152aebec6790d9e7b902c6a951ce8624cffe88b05551b84bff16b0a34413fd"
+          },
+          "native/include/cybersand/pressure_setup_capacity.hpp": {
+            "representation": "canonical",
+            "sha256": "051e62b3fe90c0172c2399799136325d67b0a569fb885c6d9da6ee67fcb7f461"
+          },
+          "native/include/cybersand/quantity_ledger.hpp": {
+            "representation": "canonical",
+            "sha256": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79"
+          },
+          "native/include/cybersand/render_snapshot.hpp": {
+            "representation": "canonical",
+            "sha256": "2b7cefd96ab65aced44d117682ca560f5530bf02fdb6ef4e21150c6ef9a456fb"
+          },
+          "native/include/cybersand/scheduler_geometry.hpp": {
+            "representation": "canonical",
+            "sha256": "69ad265aa5cb9823131b46c533a511c71fe089c2f2e3cae3d9950086f6f51460"
+          },
+          "native/include/cybersand/settled_discovery.hpp": {
+            "representation": "canonical",
+            "sha256": "e98d772de9ed42397da48b30dc20cd8527ef1100a71757cf0b8a0a6811b150c3"
+          },
+          "native/include/cybersand/settled_regions.hpp": {
+            "representation": "canonical",
+            "sha256": "05577c38da9e7fa6f2bbf1e6d589ee104dba71a840974843ff582326900493a1"
+          },
+          "native/include/cybersand/settled_world_discovery.hpp": {
+            "representation": "canonical",
+            "sha256": "ab71dc2e0e13b0cc580ba3ce981a321f36b7b83d7904dd899f8746fd0e8d7138"
+          },
+          "native/include/cybersand/sha256.hpp": {
+            "representation": "canonical",
+            "sha256": "0671d03ca8943ec8a66b06531eb6a3b92e03f2fbc93800c0be95c5fb8892e7d1"
+          },
+          "native/include/cybersand/soliding_lifecycle.hpp": {
+            "representation": "canonical",
+            "sha256": "044335712b4bfcec62a239a57092f11bc5598cc1b9a2427ef0ddbaf1d1d214cd"
+          },
+          "native/include/cybersand/transport_policy.hpp": {
+            "representation": "canonical",
+            "sha256": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29"
+          },
+          "native/include/cybersand/water_cellular_yield.hpp": {
+            "representation": "canonical",
+            "sha256": "64166e69983a5373a5d61539126e813d7797a69b61abd2d314f723bedd4fdd85"
+          },
+          "native/include/cybersand/water_experiment_policy.hpp": {
+            "representation": "canonical",
+            "sha256": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf"
+          },
+          "native/include/cybersand/water_normalization.hpp": {
+            "representation": "canonical",
+            "sha256": "0256d21a1439620fb0c0d5837f790265adad62c1a459b743f5b74a6e5dcb3b21"
+          },
+          "native/include/cybersand/wave_flow.hpp": {
+            "representation": "canonical",
+            "sha256": "4166f4622ce64ced588afc7bac8e4c6c52aa68134d4bc983e28a8cd56341200b"
+          },
+          "native/include/cybersand/workbench_authoring_patch.hpp": {
+            "representation": "canonical",
+            "sha256": "ac2b359e9b4daba1d6ef57fa65e813475d247dddb49cc634b0104262f0517314"
+          },
+          "native/include/cybersand/world.hpp": {
+            "representation": "canonical",
+            "sha256": "177ec06e2255911945f6a7c2d63cf725d7bb9443c6cc91175e63d5b06847dde6"
+          },
+          "native/include/cybersand/world_generation.hpp": {
+            "representation": "canonical",
+            "sha256": "48df4a3434ea9253527c8df3a315c5b52909aedc7ca95d2c827d63ba3c4d8d4d"
+          },
+          "native/src/c_api.cpp": {
+            "representation": "canonical",
+            "sha256": "b5be05c36810bbb08268e81d1ecd093dd5970288a51346dd36ba3c6048dc1344"
+          },
+          "native/src/generation_architecture_classic.inc": {
+            "representation": "canonical",
+            "sha256": "ae2ce0a5540619d3d81dfb6f6d075d11c13822d36d8e2848047adcf238937c6a"
+          },
+          "native/src/generation_architecture_megablock.inc": {
+            "representation": "canonical",
+            "sha256": "d623a38d484c6b4a6d252c3404854a58f8297dfb7d5878bd226b5ac8b68da8b8"
+          },
+          "native/src/generation_architecture_metabolist.inc": {
+            "representation": "canonical",
+            "sha256": "82c8431eb007ff864b8b56408d63f7ec42afb2f02728f756b7e5d7aab5cf2101"
+          },
+          "native/src/generation_architecture_modules.inc": {
+            "representation": "canonical",
+            "sha256": "3bab22d7ab5430d083991c6dcfdafc2ae74fff64f57b042ccd04c4f4ba6fb732"
+          },
+          "native/src/generation_architecture_rosework.inc": {
+            "representation": "canonical",
+            "sha256": "9782c6c9b5e7f90a74f0282c467c2206c50ceac93211d5f34435665dd8ea3823"
+          },
+          "native/src/generation_fields.cpp": {
+            "representation": "canonical",
+            "sha256": "0f4139421792d9e17c069b542620356a2978a09f7254bc4f11c1b725729a4df3"
+          },
+          "native/src/generation_grammar.cpp": {
+            "representation": "canonical",
+            "sha256": "9c0367c885f1107c00cc143334c57b49617bb7b0e7a02f5373fdd4d4bdf40453"
+          },
+          "native/src/generation_interlaced_viaduct.inc": {
+            "representation": "canonical",
+            "sha256": "b5e48c47fced9c916b62334ba8805d5a3f291900d17d58f0c1c1c6c68c001986"
+          },
+          "native/src/generation_interlock_brutalism.inc": {
+            "representation": "canonical",
+            "sha256": "83ef2033d7ac84f77a16aae871c23144f841836f46210a0402c51f1c655cec03"
+          },
+          "native/src/generation_megablock_programme.hpp": {
+            "representation": "canonical",
+            "sha256": "578100da73227831b1da418bed63ef6e4931565cd56cc04971926aa73b3cb369"
+          },
+          "native/src/generation_planes.cpp": {
+            "representation": "canonical",
+            "sha256": "fde22fa3495dacefc779a6187dd954289c9e0fc4c5ba83036a036f42d537a7cb"
+          },
+          "native/src/generation_spatial.cpp": {
+            "representation": "canonical",
+            "sha256": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961"
+          },
+          "native/src/generation_suspended_arcology.inc": {
+            "representation": "canonical",
+            "sha256": "e4210a8e9401621c8aa12c2781218dc77842dcaa4d50afcf05ca0b72aed12258"
+          },
+          "native/src/generation_typed_fields.cpp": {
+            "representation": "canonical",
+            "sha256": "c3d2c2767cd0a10af967e8c975f11cbad9761e2b819d013fc5f7cf91bd832f5d"
+          },
+          "native/src/material_renaissance002_artistic.inc": {
+            "representation": "canonical",
+            "sha256": "62471bf24efd1cc12c3de8c7b1a9bd19c894bb526efaa42495eda2e1cd94977a"
+          },
+          "native/src/material_renaissance002_living.inc": {
+            "representation": "canonical",
+            "sha256": "a5d057be069d25e5659dd85ff5bac18e3234d980739bca64bf366704a6666f85"
+          },
+          "native/src/material_renaissance_exotic.inc": {
+            "representation": "canonical",
+            "sha256": "2b487d4e9ead80329773b452f09ef1d4b154a43d002fc3e614bcaeaa9ede1ac8"
+          },
+          "native/src/material_rules.cpp": {
+            "representation": "canonical",
+            "sha256": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d"
+          },
+          "native/src/object_shard.cpp": {
+            "representation": "canonical",
+            "sha256": "34123096e28b665d4a8d20f2ee52393236d551c9818a103141025a9467525311"
+          },
+          "native/src/object_shard_coordinator.cpp": {
+            "representation": "canonical",
+            "sha256": "2936142721df8588fefea108c8876317a75a90b511bed0334059eb5db5d3ab38"
+          },
+          "native/src/object_shard_fire.inc": {
+            "representation": "canonical",
+            "sha256": "bf66fab341bcf1583bb52edca34952b14f47c5286ec16bdc63d7404b599e1f20"
+          },
+          "native/src/object_shard_lava.inc": {
+            "representation": "canonical",
+            "sha256": "3ba601b4fc5fd46413bbe6c9134939bec20bee4eda83c85ce501d2a7396f15aa"
+          },
+          "native/src/persistent_worker_pool.hpp": {
+            "representation": "canonical",
+            "sha256": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c"
+          },
+          "native/src/render_snapshot.cpp": {
+            "representation": "canonical",
+            "sha256": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c"
+          },
+          "native/src/render_snapshot_internal.hpp": {
+            "representation": "canonical",
+            "sha256": "c36e3b4f41db0f4ac96788a74f66b92407690dccc8609951428ec7b54c292998"
+          },
+          "native/src/scheduler_geometry.cpp": {
+            "representation": "canonical",
+            "sha256": "6ddfd5c5601a63edbcc1a8c430dcfe6332cbe54109c6b1d3763f933a6be38764"
+          },
+          "native/src/settled_world_discovery.cpp": {
+            "representation": "canonical",
+            "sha256": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6"
+          },
+          "native/src/world.cpp": {
+            "representation": "canonical",
+            "sha256": "3288381112cd4ca8e9d89a560e1727935f1b6c08b3960390a4dae40b730f5d58"
+          },
+          "native/src/world_ballistic.inc": {
+            "representation": "canonical",
+            "sha256": "bea3f3c3f61bb20df5083ec7dca56848995cf2a5d3661dfdf9007c871a7aac11"
+          },
+          "native/src/world_base_kernels.inc": {
+            "representation": "canonical",
+            "sha256": "a840189039f4700b5781d0701347b4f177842be0c90ce119b016e41334f841df"
+          },
+          "native/src/world_generation.cpp": {
+            "representation": "canonical",
+            "sha256": "9d9d6e672f689b5824ab8869232070aa2bef61cd8c42869cc41430bc2f67cb52"
+          },
+          "native/src/world_inertial.inc": {
+            "representation": "canonical",
+            "sha256": "1f45bca862309f5892ebd3416358fce5b8d7967f9448bf1593e25dacaa65a231"
+          },
+          "native/src/world_living_kernels.inc": {
+            "representation": "canonical",
+            "sha256": "1e0d4f83704da27334ef139815ab98c3c7acdbc6b6073d5c700c350c2276095a"
+          },
+          "native/src/world_material_audition.inc": {
+            "representation": "canonical",
+            "sha256": "d9651d0d651c0b4272be4530303e2cec13478438ae241c170c5a19d2cecfb2fd"
+          },
+          "native/src/world_megaflora.inc": {
+            "representation": "canonical",
+            "sha256": "e101034d3416dd35bd504633cd3e0ea807cfae5a3377120d5dc6b2ce96933f12"
+          },
+          "native/src/world_pair_reaction.inc": {
+            "representation": "canonical",
+            "sha256": "0aef8af2eb4ae09c1aea80fb2c0ac2102f3cca5ab2a887c1aa6ba9604128c9d5"
+          },
+          "native/src/world_pressure.inc": {
+            "representation": "canonical",
+            "sha256": "0ffe9af55532fde62d45f6c994be72a3ccaaec211c125c92beb67bbaefa12a33"
+          },
+          "native/src/world_pressure_bulk.inc": {
+            "representation": "canonical",
+            "sha256": "fcd57f4bbf8843b99346a6da2518de03729c148a35d863bacf0104742f10e126"
+          },
+          "native/src/world_pressure_cache.inc": {
+            "representation": "canonical",
+            "sha256": "714b9fbfce2ce41512a5df7680b63e5b55916f80931c94b7a17ae725a41dada5"
+          },
+          "native/src/world_pressure_cache_state.inc": {
+            "representation": "canonical",
+            "sha256": "6265060ce37414462d8fa4d51f5fe78ea200eea1c2ec6a9371a43f6fedf45230"
+          },
+          "native/src/world_pressure_column_failure.inc": {
+            "representation": "canonical",
+            "sha256": "103cd884f1fd1ed6ca279be47aa6b8ba9f848f1c1205c632fa176c02e182a268"
+          },
+          "native/src/world_pressure_gas_cache.inc": {
+            "representation": "canonical",
+            "sha256": "f35039c5a9367f9353d525de84d5bc7b9b18fb05fb59ee3315a9c728798687f7"
+          },
+          "native/src/world_pressure_state.inc": {
+            "representation": "canonical",
+            "sha256": "78871ef85e12d7f78db2421c72be8b8392698bdafbb6ca696f0c304bc5744324"
+          },
+          "native/src/world_quantity.inc": {
+            "representation": "canonical",
+            "sha256": "297657f95c80289890f8506145e64c862cb40e2e9a0190ef7a2665a9b88d03a1"
+          },
+          "native/src/world_rule_prelude.inc": {
+            "representation": "canonical",
+            "sha256": "d3ddfa25d15377239c8ac8bfc7ab90f668a4728badfa9704ee110a3e1b588478"
+          },
+          "native/src/world_water_rule.inc": {
+            "representation": "canonical",
+            "sha256": "e47cd4e9c6afd995909f9cc3490e63020984ab6ba766defc98f930787fa2cd70"
+          },
+          "native/src/world_wave.inc": {
+            "representation": "canonical",
+            "sha256": "29122ed96b1c0d263ae69f8482ca1155175bdee5190a51d9108fa3ef1343e1e1"
+          }
+        }
+      },
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "executables": {
+        "test_epoch_wrap": "40f000a8b4569028b5581d09de3bdf6f13f9cc4b3b8fb26d05862338984b0954",
+        "test_persistent_area_continuation": "016d1188bda88f360efa42d9f6bcac5fb4faaa30d2b62d432b33f12a4420c339",
+        "test_persistent_area_residency_lifetime": "df0b49df8dc91f58b5f51c0c258e6a4eca04774798cd49572628c9b1caccea50",
+        "test_stage3b_sparse_activity_deadline": "3fc56d673ad9bc6acdcbb6d207b24c66260ed761994197e067f6edb3dff19ad4",
+        "test_wave_empty_derived": "3c8b39ad76fe6db228ae18db866c63a29ecfd2139c4bc4c37474c4e31fa0d3d7",
+        "test_wave_mask_extremes": "58242bd2c80273d325a54c0fefdf1ad9dd8fa5bb90718aa62567905f7e9b3215",
+        "test_worker_poll_wait_tsan": "a32fa70923992707ad3fd836bc016c8bee6f25498379727e1872547e18f5e474",
+        "test_worker_poll_wait_win32_tsan": "ad586d8ad03626bf3ead4e84a7b64b7cd30d8618234719e8b127e236123867fb"
+      },
+      "harness_terminal": [
+        "Ran 7 tests in 0.349s",
+        "OK"
+      ],
+      "job_id": 147934330652,
+      "mode": "tsan",
+      "natural_case_returns": 21,
+      "outer_bytes": 153669,
+      "outer_sha256": "b1cde207936ef57eb85f2c99f60751867e352580b88aa1253c1cfae86ba5e351",
+      "poll_outcome": "success",
+      "source_inputs": {
+        "counts": {
+          "canonical": 8,
+          "git_windows_checkout_projection": 0
+        },
+        "entries": {
+          ".github/workflows/simulation-derived-state.yml": {
+            "representation": "canonical",
+            "sha256": "d441d2b724fb1667bbc1b7c26d06a2b0ad802a2c5ef9276871ba40669bcd58b9"
+          },
+          "Makefile": {
+            "representation": "canonical",
+            "sha256": "6a4d3917eb6f040255e58838c0a48c1eac303fef9fa6a91af6caec61209cf242"
+          },
+          "godot/native_extension/worker_poll_wait.hpp": {
+            "representation": "canonical",
+            "sha256": "397a336b05e51c98b56cd39ea504887ab77e01f302995c95c10c03a98868328b"
+          },
+          "native/tests/support/worker_poll_win32/windows.h": {
+            "representation": "canonical",
+            "sha256": "d8d6f35999093b2abd5b0c9e2f51cdec54afbb36358d6e662a4f5ad0956f1fa2"
+          },
+          "native/tests/test_worker_poll_wait.cpp": {
+            "representation": "canonical",
+            "sha256": "39c034d7fe17098b5f3361e602008a7cd53df8cb0b9e8a143bf4d7941305e55e"
+          },
+          "native/tests/test_worker_poll_wait_win32.cpp": {
+            "representation": "canonical",
+            "sha256": "31494c19b48a230890064886bc3d8f0662027392d609bcd7cd529c8a751319bd"
+          },
+          "tools/simulation_qualification/build.py": {
+            "representation": "canonical",
+            "sha256": "b20eff5ae022aefccca268853ca9a4133ca41a229f67453ad474ca856566a247"
+          },
+          "tools/simulation_qualification/run_suite.py": {
+            "representation": "canonical",
+            "sha256": "4d248908bdb80af59ef6ce8a75066ab58870975a1a72792d647f82b7df975e02"
+          }
+        }
+      },
+      "summary_sha256": "0936090dabfef6c22eb11c561602eb72433a75f9ef7001512076eb07c7948e04",
+      "provider_job_log": {
+        "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-science-job-147934330652.log",
+        "blob_sha": "826fca7a0cd29f70a507a98a60016d6eb1f0f126",
+        "bytes": 44334,
+        "sha256": "7b7557b90e56736042dd20b258462595be63c83d6d2f8ca5a37ac132c4af6fa2"
+      },
+      "provider_upload_id_name_digest_independently_joined": true
+    },
+    {
+      "all_attempt_evidence_hashes_match": true,
+      "all_result_log_hashes_match": true,
+      "artifact_id": 16232649685,
+      "artifact_name": "simulation-derived-state-fallback-4ef3b80abec9ffb29186467ba11258abb538ef3b-48195567362-1",
+      "attempt_sha256": "36f32acd01a4fb6774c1b906b92f1f05ee5cb64c4f6f6a078696ab1145cb59d1",
+      "binary_hash_scope": "Original producer binary hashes retained; archive does not contain executable bytes, so no independent binary-byte rehash claimed.",
+      "build_flags": [
+        "-std=c++20",
+        "-pthread",
+        "-Wall",
+        "-Wextra",
+        "-I/home/runner/work/cybersand/cybersand/native/include",
+        "-O2",
+        "-g1",
+        "-DCYBERSAND_WAVE_VERIFY_NOWET",
+        "-DCYBERSAND_WAVE_VERIFY_EMPTY_DERIVED",
+        "-DCYBERSAND_EPOCH_CLEAR_VERIFY",
+        "-DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES",
+        "-DCYBERSAND_VERIFY_RESIDENT_ORDER",
+        "-DCYBERSAND_WAVE_FORCE_RECTANGULAR_MASK"
+      ],
+      "case_watchdog_seconds": 600,
+      "cases": 21,
+      "compiled_inputs": {
+        "counts": {
+          "canonical": 123,
+          "git_windows_checkout_projection": 0
+        },
+        "entries": {
+          "harness:native/tests/test_epoch_wrap.cpp": {
+            "representation": "canonical",
+            "sha256": "1020f1c7b7c764428d32e0f4313de860e25bcc2c3ccc0c34f83c05b4d71fd8eb"
+          },
+          "harness:native/tests/test_persistent_area_continuation.cpp": {
+            "representation": "canonical",
+            "sha256": "6de4e5a0a47692a367f03933153dbb0eb0e2f28d0fb0cd447de72c7e5762be47"
+          },
+          "harness:native/tests/test_persistent_area_residency_lifetime.cpp": {
+            "representation": "canonical",
+            "sha256": "f5f219cdae1307d0daeb4de00cfd368d041b77e7c8246de295bc2c467f390358"
+          },
+          "harness:native/tests/test_stage3b_sparse_activity_deadline.cpp": {
+            "representation": "canonical",
+            "sha256": "36aa5a207be6d4b83d85dd2035b523ce815dd85be702db507dd77e80569cd9c9"
+          },
+          "harness:native/tests/test_wave_empty_derived.cpp": {
+            "representation": "canonical",
+            "sha256": "cb16776697e265cd06c4b7b86e4f19a10fe3e2a921c8360213c2a98555ccbf97"
+          },
+          "harness:native/tests/test_wave_mask_extremes.cpp": {
+            "representation": "canonical",
+            "sha256": "6bb30099f5fbef0fde324412b469575d87d27b9a35e487e1543c9e562ec45813"
+          },
+          "native/include/cybersand/ballistic_water.hpp": {
+            "representation": "canonical",
+            "sha256": "a278129b53d3fe5d67f8fcfc73af6b40d5603fbdda32ddacef27a9460ae2d534"
+          },
+          "native/include/cybersand/bit_rows.hpp": {
+            "representation": "canonical",
+            "sha256": "a377778188b20365e9f2df14b72df9f1f66f165dd47085fbb4c5512723840b08"
+          },
+          "native/include/cybersand/botanical_noop_cache.hpp": {
+            "representation": "canonical",
+            "sha256": "4c01cd94b23fee9f69a6f06aa606ea53a62f30e60b1a49e2bbb1d8b1513ee939"
+          },
+          "native/include/cybersand/bounded_ordered_index.hpp": {
+            "representation": "canonical",
+            "sha256": "79105fd5fe6f3a7f1bda463984aec01b2d067400957c60f88e38db86cc180147"
+          },
+          "native/include/cybersand/c_api.h": {
+            "representation": "canonical",
+            "sha256": "2b92b5b79176ffc92d9d7e67f0ee087cd7200586d9024caa4e8dc46b0b600b45"
+          },
+          "native/include/cybersand/default_demo_recipe.hpp": {
+            "representation": "canonical",
+            "sha256": "1ca54bd4939c2e7e458279fbd928c700cf835be5f72772472f7f01e911c69df4"
+          },
+          "native/include/cybersand/demo_snapshot.hpp": {
+            "representation": "canonical",
+            "sha256": "d0110a269002fcc001619bb363c9ca83ec36de4e45517eebe525f40a46ffbc8d"
+          },
+          "native/include/cybersand/fnv_zero_run.hpp": {
+            "representation": "canonical",
+            "sha256": "ea548915fbb67ebb7b6532d40dafbc7ae80525d7fd7ec272a99c3163693dea2d"
+          },
+          "native/include/cybersand/generation_fields.hpp": {
+            "representation": "canonical",
+            "sha256": "e405c49a96e912ce07535c57fc42467849384eddb43d405718bbefa98356da79"
+          },
+          "native/include/cybersand/generation_grammar.hpp": {
+            "representation": "canonical",
+            "sha256": "c44524b7523b93f403fb5e8cf751040197e7689850c980fe21bb9dd8a8c922a0"
+          },
+          "native/include/cybersand/generation_numeric.hpp": {
+            "representation": "canonical",
+            "sha256": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a"
+          },
+          "native/include/cybersand/generation_planes.hpp": {
+            "representation": "canonical",
+            "sha256": "b0a2cf2c045664cff32818f0e3a6a36b64e95a61d52923091fe1201673968947"
+          },
+          "native/include/cybersand/generation_spatial.hpp": {
+            "representation": "canonical",
+            "sha256": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2"
+          },
+          "native/include/cybersand/generation_typed_fields.hpp": {
+            "representation": "canonical",
+            "sha256": "012dc286192086b134b1b0e21811aac25ca4cb62b20fd742895698c90d13f151"
+          },
+          "native/include/cybersand/granular_contact_response.hpp": {
+            "representation": "canonical",
+            "sha256": "32877bbd6fc7eb85feabab5452250f4a318388cd7b5e7a64b93576123c7caedb"
+          },
+          "native/include/cybersand/hard_surface_rectangles.hpp": {
+            "representation": "canonical",
+            "sha256": "6e77815c67ebe893902fe5e753378427e80142b0c19f612c77b75f44cc154123"
+          },
+          "native/include/cybersand/inertial_cellular.hpp": {
+            "representation": "canonical",
+            "sha256": "826af4e7b9c8d3d2ba0f7d7a6be98e4bbb7575bc12525fc6e7818f499a6c44f8"
+          },
+          "native/include/cybersand/interaction_policy.hpp": {
+            "representation": "canonical",
+            "sha256": "d959a2ef74afee0f9c2f794ef5ee5362f1d8cfe6fc86a733acf2a17fec54d5ff"
+          },
+          "native/include/cybersand/interaction_rules.hpp": {
+            "representation": "canonical",
+            "sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5"
+          },
+          "native/include/cybersand/liquid_comparison.hpp": {
+            "representation": "canonical",
+            "sha256": "9212e0833cd5d2ff07ec37584a1579440991e87bcba7ee4aae88e4fc798e3105"
+          },
+          "native/include/cybersand/liquid_construction_refusal.hpp": {
+            "representation": "canonical",
+            "sha256": "542db1338fc6bb86abf8d7b5c9eda664a4f172e19c99c94c9ee0da737d9f0c61"
+          },
+          "native/include/cybersand/liquid_policy_catalogue.hpp": {
+            "representation": "canonical",
+            "sha256": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5"
+          },
+          "native/include/cybersand/liquid_run_receipt.hpp": {
+            "representation": "canonical",
+            "sha256": "0279b397afef4363122e67ffe3f4f543559b60d140232f7e188722c23498ac5c"
+          },
+          "native/include/cybersand/liquid_run_receipt_native_capture.hpp": {
+            "representation": "canonical",
+            "sha256": "df2682b5e37aafe6b5a54ce9a807b47c45d36f7d61e2235be7866551e8c86bde"
+          },
+          "native/include/cybersand/liquid_solver_policy.hpp": {
+            "representation": "canonical",
+            "sha256": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e"
+          },
+          "native/include/cybersand/material.hpp": {
+            "representation": "canonical",
+            "sha256": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc"
+          },
+          "native/include/cybersand/material_appearance.hpp": {
+            "representation": "canonical",
+            "sha256": "19fc28cfb6d3b3b613b0f969c32f6231f84654366e4847bc02c4dea6db63333e"
+          },
+          "native/include/cybersand/material_audition.hpp": {
+            "representation": "canonical",
+            "sha256": "5377b662cb43788fa614f2097a09639717130648c371428969806fee2b2ea2a3"
+          },
+          "native/include/cybersand/material_baseline.hpp": {
+            "representation": "canonical",
+            "sha256": "f30727779d12bdcf7dd00f7fb7dc126b2c4d69ad9f289e3c94d4cf65398bc345"
+          },
+          "native/include/cybersand/material_capabilities.hpp": {
+            "representation": "canonical",
+            "sha256": "30b9a2feea79f1cce96763064c41111f7fafe2311647185d8ff7660949963797"
+          },
+          "native/include/cybersand/material_lifecycle.hpp": {
+            "representation": "canonical",
+            "sha256": "abe4316aff966a4053e509c07540a2ec248a2c40599a177aec6d0f6fe0a9ff75"
+          },
+          "native/include/cybersand/material_rules.hpp": {
+            "representation": "canonical",
+            "sha256": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362"
+          },
+          "native/include/cybersand/megaflora.hpp": {
+            "representation": "canonical",
+            "sha256": "9320aa365363c8d3abb3b36da99f4496f077e17027afefd98f6cf7ccf3472be4"
+          },
+          "native/include/cybersand/megaflora_colonies.hpp": {
+            "representation": "canonical",
+            "sha256": "4ec85227d49118dee5659be907062f0ebae6c61d5e85ac3bcadd0a63254e374b"
+          },
+          "native/include/cybersand/megaflora_fungal.hpp": {
+            "representation": "canonical",
+            "sha256": "e3cfbb8b2984504e535df343c815c7edf06b23290f14cf1d98afd8008bbae604"
+          },
+          "native/include/cybersand/megaflora_woody.hpp": {
+            "representation": "canonical",
+            "sha256": "ba10bd1c14243b6cfaa59ddd562b6a7399bca52fa851303349c0ee6f8059f469"
+          },
+          "native/include/cybersand/megaflora_work_census.hpp": {
+            "representation": "canonical",
+            "sha256": "0161b028a47038e08b8c9300486459977dced1f122ea0d2adfe297a16b59a558"
+          },
+          "native/include/cybersand/native_work_profile.hpp": {
+            "representation": "canonical",
+            "sha256": "68257ed730aacf62a5fbab6b475ff2b1935db3c7b08ada173b609d8abfa24441"
+          },
+          "native/include/cybersand/object_shard.hpp": {
+            "representation": "canonical",
+            "sha256": "6dce507e2a4d3bc94c747fc7128c95fdf7c3f930211ba41a19a5a08968629b33"
+          },
+          "native/include/cybersand/object_shard_contact.hpp": {
+            "representation": "canonical",
+            "sha256": "6f29516a817c4cd4faa230513b0c998a51c96949f020646e8c06379303aec3dc"
+          },
+          "native/include/cybersand/object_shard_coordinator.hpp": {
+            "representation": "canonical",
+            "sha256": "c04b930bfb7ebab313987c5fed97e2f0d9a1c11f043c33dd8f9749b384187065"
+          },
+          "native/include/cybersand/object_shard_discovery.hpp": {
+            "representation": "canonical",
+            "sha256": "2ef57ef4c560601a4fecffdcab7d2ce8171b097b858fcd1cf9e12ab6762a40cd"
+          },
+          "native/include/cybersand/object_shard_m4_mutable_adapter.hpp": {
+            "representation": "canonical",
+            "sha256": "1238a0f75df1eddae08f703093db5d5c1d21e369df9e9cb2dd6e5d6a08c26da3"
+          },
+          "native/include/cybersand/object_shard_mutation.hpp": {
+            "representation": "canonical",
+            "sha256": "1530346baef7d9eaa2859a8e14055518e4828f9afa97179ad9aab454f20e3266"
+          },
+          "native/include/cybersand/paint_fill_planner.hpp": {
+            "representation": "canonical",
+            "sha256": "6cee526ec45aa6b42bd1dacd165ce2bc2904f057b5c731476bc3c92026e55c2e"
+          },
+          "native/include/cybersand/persistent_area_continuation.hpp": {
+            "representation": "canonical",
+            "sha256": "a20d29b7dfb9c33d7b050e875ba5f6a25c7aabcedbf8658b512cf14e7d82e043"
+          },
+          "native/include/cybersand/physics_diagnostics.hpp": {
+            "representation": "canonical",
+            "sha256": "f027346b04b12ca67a1d38d1e772ff3992ab0a1807f710ca4b709631dac7f0e4"
+          },
+          "native/include/cybersand/precision_storage.hpp": {
+            "representation": "canonical",
+            "sha256": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266"
+          },
+          "native/include/cybersand/prepared_setup_identity.hpp": {
+            "representation": "canonical",
+            "sha256": "fa148cf086d4f2aaa6ce67465eba5d3deea6ecc9f45095b8fda244defc1bcb8e"
+          },
+          "native/include/cybersand/prepared_world.hpp": {
+            "representation": "canonical",
+            "sha256": "01e7e2fe73b9d1b981ea50606d11ba86a32346eecda113095e34a0770b444311"
+          },
+          "native/include/cybersand/pressure_flow.hpp": {
+            "representation": "canonical",
+            "sha256": "50ef83f62acdf257111150c69d1af81d8bc286a6986e9e163c7c1b60e909731d"
+          },
+          "native/include/cybersand/pressure_optimization.hpp": {
+            "representation": "canonical",
+            "sha256": "be152aebec6790d9e7b902c6a951ce8624cffe88b05551b84bff16b0a34413fd"
+          },
+          "native/include/cybersand/pressure_setup_capacity.hpp": {
+            "representation": "canonical",
+            "sha256": "051e62b3fe90c0172c2399799136325d67b0a569fb885c6d9da6ee67fcb7f461"
+          },
+          "native/include/cybersand/quantity_ledger.hpp": {
+            "representation": "canonical",
+            "sha256": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79"
+          },
+          "native/include/cybersand/render_snapshot.hpp": {
+            "representation": "canonical",
+            "sha256": "2b7cefd96ab65aced44d117682ca560f5530bf02fdb6ef4e21150c6ef9a456fb"
+          },
+          "native/include/cybersand/scheduler_geometry.hpp": {
+            "representation": "canonical",
+            "sha256": "69ad265aa5cb9823131b46c533a511c71fe089c2f2e3cae3d9950086f6f51460"
+          },
+          "native/include/cybersand/settled_discovery.hpp": {
+            "representation": "canonical",
+            "sha256": "e98d772de9ed42397da48b30dc20cd8527ef1100a71757cf0b8a0a6811b150c3"
+          },
+          "native/include/cybersand/settled_regions.hpp": {
+            "representation": "canonical",
+            "sha256": "05577c38da9e7fa6f2bbf1e6d589ee104dba71a840974843ff582326900493a1"
+          },
+          "native/include/cybersand/settled_world_discovery.hpp": {
+            "representation": "canonical",
+            "sha256": "ab71dc2e0e13b0cc580ba3ce981a321f36b7b83d7904dd899f8746fd0e8d7138"
+          },
+          "native/include/cybersand/sha256.hpp": {
+            "representation": "canonical",
+            "sha256": "0671d03ca8943ec8a66b06531eb6a3b92e03f2fbc93800c0be95c5fb8892e7d1"
+          },
+          "native/include/cybersand/soliding_lifecycle.hpp": {
+            "representation": "canonical",
+            "sha256": "044335712b4bfcec62a239a57092f11bc5598cc1b9a2427ef0ddbaf1d1d214cd"
+          },
+          "native/include/cybersand/transport_policy.hpp": {
+            "representation": "canonical",
+            "sha256": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29"
+          },
+          "native/include/cybersand/water_cellular_yield.hpp": {
+            "representation": "canonical",
+            "sha256": "64166e69983a5373a5d61539126e813d7797a69b61abd2d314f723bedd4fdd85"
+          },
+          "native/include/cybersand/water_experiment_policy.hpp": {
+            "representation": "canonical",
+            "sha256": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf"
+          },
+          "native/include/cybersand/water_normalization.hpp": {
+            "representation": "canonical",
+            "sha256": "0256d21a1439620fb0c0d5837f790265adad62c1a459b743f5b74a6e5dcb3b21"
+          },
+          "native/include/cybersand/wave_flow.hpp": {
+            "representation": "canonical",
+            "sha256": "4166f4622ce64ced588afc7bac8e4c6c52aa68134d4bc983e28a8cd56341200b"
+          },
+          "native/include/cybersand/workbench_authoring_patch.hpp": {
+            "representation": "canonical",
+            "sha256": "ac2b359e9b4daba1d6ef57fa65e813475d247dddb49cc634b0104262f0517314"
+          },
+          "native/include/cybersand/world.hpp": {
+            "representation": "canonical",
+            "sha256": "177ec06e2255911945f6a7c2d63cf725d7bb9443c6cc91175e63d5b06847dde6"
+          },
+          "native/include/cybersand/world_generation.hpp": {
+            "representation": "canonical",
+            "sha256": "48df4a3434ea9253527c8df3a315c5b52909aedc7ca95d2c827d63ba3c4d8d4d"
+          },
+          "native/src/c_api.cpp": {
+            "representation": "canonical",
+            "sha256": "b5be05c36810bbb08268e81d1ecd093dd5970288a51346dd36ba3c6048dc1344"
+          },
+          "native/src/generation_architecture_classic.inc": {
+            "representation": "canonical",
+            "sha256": "ae2ce0a5540619d3d81dfb6f6d075d11c13822d36d8e2848047adcf238937c6a"
+          },
+          "native/src/generation_architecture_megablock.inc": {
+            "representation": "canonical",
+            "sha256": "d623a38d484c6b4a6d252c3404854a58f8297dfb7d5878bd226b5ac8b68da8b8"
+          },
+          "native/src/generation_architecture_metabolist.inc": {
+            "representation": "canonical",
+            "sha256": "82c8431eb007ff864b8b56408d63f7ec42afb2f02728f756b7e5d7aab5cf2101"
+          },
+          "native/src/generation_architecture_modules.inc": {
+            "representation": "canonical",
+            "sha256": "3bab22d7ab5430d083991c6dcfdafc2ae74fff64f57b042ccd04c4f4ba6fb732"
+          },
+          "native/src/generation_architecture_rosework.inc": {
+            "representation": "canonical",
+            "sha256": "9782c6c9b5e7f90a74f0282c467c2206c50ceac93211d5f34435665dd8ea3823"
+          },
+          "native/src/generation_fields.cpp": {
+            "representation": "canonical",
+            "sha256": "0f4139421792d9e17c069b542620356a2978a09f7254bc4f11c1b725729a4df3"
+          },
+          "native/src/generation_grammar.cpp": {
+            "representation": "canonical",
+            "sha256": "9c0367c885f1107c00cc143334c57b49617bb7b0e7a02f5373fdd4d4bdf40453"
+          },
+          "native/src/generation_interlaced_viaduct.inc": {
+            "representation": "canonical",
+            "sha256": "b5e48c47fced9c916b62334ba8805d5a3f291900d17d58f0c1c1c6c68c001986"
+          },
+          "native/src/generation_interlock_brutalism.inc": {
+            "representation": "canonical",
+            "sha256": "83ef2033d7ac84f77a16aae871c23144f841836f46210a0402c51f1c655cec03"
+          },
+          "native/src/generation_megablock_programme.hpp": {
+            "representation": "canonical",
+            "sha256": "578100da73227831b1da418bed63ef6e4931565cd56cc04971926aa73b3cb369"
+          },
+          "native/src/generation_planes.cpp": {
+            "representation": "canonical",
+            "sha256": "fde22fa3495dacefc779a6187dd954289c9e0fc4c5ba83036a036f42d537a7cb"
+          },
+          "native/src/generation_spatial.cpp": {
+            "representation": "canonical",
+            "sha256": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961"
+          },
+          "native/src/generation_suspended_arcology.inc": {
+            "representation": "canonical",
+            "sha256": "e4210a8e9401621c8aa12c2781218dc77842dcaa4d50afcf05ca0b72aed12258"
+          },
+          "native/src/generation_typed_fields.cpp": {
+            "representation": "canonical",
+            "sha256": "c3d2c2767cd0a10af967e8c975f11cbad9761e2b819d013fc5f7cf91bd832f5d"
+          },
+          "native/src/material_renaissance002_artistic.inc": {
+            "representation": "canonical",
+            "sha256": "62471bf24efd1cc12c3de8c7b1a9bd19c894bb526efaa42495eda2e1cd94977a"
+          },
+          "native/src/material_renaissance002_living.inc": {
+            "representation": "canonical",
+            "sha256": "a5d057be069d25e5659dd85ff5bac18e3234d980739bca64bf366704a6666f85"
+          },
+          "native/src/material_renaissance_exotic.inc": {
+            "representation": "canonical",
+            "sha256": "2b487d4e9ead80329773b452f09ef1d4b154a43d002fc3e614bcaeaa9ede1ac8"
+          },
+          "native/src/material_rules.cpp": {
+            "representation": "canonical",
+            "sha256": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d"
+          },
+          "native/src/object_shard.cpp": {
+            "representation": "canonical",
+            "sha256": "34123096e28b665d4a8d20f2ee52393236d551c9818a103141025a9467525311"
+          },
+          "native/src/object_shard_coordinator.cpp": {
+            "representation": "canonical",
+            "sha256": "2936142721df8588fefea108c8876317a75a90b511bed0334059eb5db5d3ab38"
+          },
+          "native/src/object_shard_fire.inc": {
+            "representation": "canonical",
+            "sha256": "bf66fab341bcf1583bb52edca34952b14f47c5286ec16bdc63d7404b599e1f20"
+          },
+          "native/src/object_shard_lava.inc": {
+            "representation": "canonical",
+            "sha256": "3ba601b4fc5fd46413bbe6c9134939bec20bee4eda83c85ce501d2a7396f15aa"
+          },
+          "native/src/persistent_worker_pool.hpp": {
+            "representation": "canonical",
+            "sha256": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c"
+          },
+          "native/src/render_snapshot.cpp": {
+            "representation": "canonical",
+            "sha256": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c"
+          },
+          "native/src/render_snapshot_internal.hpp": {
+            "representation": "canonical",
+            "sha256": "c36e3b4f41db0f4ac96788a74f66b92407690dccc8609951428ec7b54c292998"
+          },
+          "native/src/scheduler_geometry.cpp": {
+            "representation": "canonical",
+            "sha256": "6ddfd5c5601a63edbcc1a8c430dcfe6332cbe54109c6b1d3763f933a6be38764"
+          },
+          "native/src/settled_world_discovery.cpp": {
+            "representation": "canonical",
+            "sha256": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6"
+          },
+          "native/src/world.cpp": {
+            "representation": "canonical",
+            "sha256": "3288381112cd4ca8e9d89a560e1727935f1b6c08b3960390a4dae40b730f5d58"
+          },
+          "native/src/world_ballistic.inc": {
+            "representation": "canonical",
+            "sha256": "bea3f3c3f61bb20df5083ec7dca56848995cf2a5d3661dfdf9007c871a7aac11"
+          },
+          "native/src/world_base_kernels.inc": {
+            "representation": "canonical",
+            "sha256": "a840189039f4700b5781d0701347b4f177842be0c90ce119b016e41334f841df"
+          },
+          "native/src/world_generation.cpp": {
+            "representation": "canonical",
+            "sha256": "9d9d6e672f689b5824ab8869232070aa2bef61cd8c42869cc41430bc2f67cb52"
+          },
+          "native/src/world_inertial.inc": {
+            "representation": "canonical",
+            "sha256": "1f45bca862309f5892ebd3416358fce5b8d7967f9448bf1593e25dacaa65a231"
+          },
+          "native/src/world_living_kernels.inc": {
+            "representation": "canonical",
+            "sha256": "1e0d4f83704da27334ef139815ab98c3c7acdbc6b6073d5c700c350c2276095a"
+          },
+          "native/src/world_material_audition.inc": {
+            "representation": "canonical",
+            "sha256": "d9651d0d651c0b4272be4530303e2cec13478438ae241c170c5a19d2cecfb2fd"
+          },
+          "native/src/world_megaflora.inc": {
+            "representation": "canonical",
+            "sha256": "e101034d3416dd35bd504633cd3e0ea807cfae5a3377120d5dc6b2ce96933f12"
+          },
+          "native/src/world_pair_reaction.inc": {
+            "representation": "canonical",
+            "sha256": "0aef8af2eb4ae09c1aea80fb2c0ac2102f3cca5ab2a887c1aa6ba9604128c9d5"
+          },
+          "native/src/world_pressure.inc": {
+            "representation": "canonical",
+            "sha256": "0ffe9af55532fde62d45f6c994be72a3ccaaec211c125c92beb67bbaefa12a33"
+          },
+          "native/src/world_pressure_bulk.inc": {
+            "representation": "canonical",
+            "sha256": "fcd57f4bbf8843b99346a6da2518de03729c148a35d863bacf0104742f10e126"
+          },
+          "native/src/world_pressure_cache.inc": {
+            "representation": "canonical",
+            "sha256": "714b9fbfce2ce41512a5df7680b63e5b55916f80931c94b7a17ae725a41dada5"
+          },
+          "native/src/world_pressure_cache_state.inc": {
+            "representation": "canonical",
+            "sha256": "6265060ce37414462d8fa4d51f5fe78ea200eea1c2ec6a9371a43f6fedf45230"
+          },
+          "native/src/world_pressure_column_failure.inc": {
+            "representation": "canonical",
+            "sha256": "103cd884f1fd1ed6ca279be47aa6b8ba9f848f1c1205c632fa176c02e182a268"
+          },
+          "native/src/world_pressure_gas_cache.inc": {
+            "representation": "canonical",
+            "sha256": "f35039c5a9367f9353d525de84d5bc7b9b18fb05fb59ee3315a9c728798687f7"
+          },
+          "native/src/world_pressure_state.inc": {
+            "representation": "canonical",
+            "sha256": "78871ef85e12d7f78db2421c72be8b8392698bdafbb6ca696f0c304bc5744324"
+          },
+          "native/src/world_quantity.inc": {
+            "representation": "canonical",
+            "sha256": "297657f95c80289890f8506145e64c862cb40e2e9a0190ef7a2665a9b88d03a1"
+          },
+          "native/src/world_rule_prelude.inc": {
+            "representation": "canonical",
+            "sha256": "d3ddfa25d15377239c8ac8bfc7ab90f668a4728badfa9704ee110a3e1b588478"
+          },
+          "native/src/world_water_rule.inc": {
+            "representation": "canonical",
+            "sha256": "e47cd4e9c6afd995909f9cc3490e63020984ab6ba766defc98f930787fa2cd70"
+          },
+          "native/src/world_wave.inc": {
+            "representation": "canonical",
+            "sha256": "29122ed96b1c0d263ae69f8482ca1155175bdee5190a51d9108fa3ef1343e1e1"
+          }
+        }
+      },
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "executables": {
+        "test_epoch_wrap": "a93480bb8ee4d78f30e06914cdee567263cae17ab251e8a8725cdde4499579c5",
+        "test_persistent_area_continuation": "f2489ce817b78a3b31e75586be4e02dd24dd95911ae2ca69d086044a7be40ec6",
+        "test_persistent_area_residency_lifetime": "22fab611c229ed2a691bad7fc688372bfc0075f6582cbb9b190e756d16e42084",
+        "test_stage3b_sparse_activity_deadline": "bcdbbd600511195eca4e2f87b8d7897437d55bffec2ef858e3ef0b99662b0927",
+        "test_wave_empty_derived": "ee73fe9539abf19788f9b222c2d4c4db84266b8b440d047573f7a2d17213d7f1",
+        "test_wave_mask_extremes": "1e762fce8767c54ad125cd09189fa6758c6bcdd583ea06400e0a110c89843b2e"
+      },
+      "harness_terminal": [
+        "Ran 7 tests in 0.601s",
+        "OK"
+      ],
+      "job_id": 147934331173,
+      "mode": "fallback",
+      "natural_case_returns": 21,
+      "outer_bytes": 152967,
+      "outer_sha256": "dfd172a034757d6cbabb88f12d70a01c5403862c6f668af46d853d67b8257380",
+      "poll_outcome": "skipped",
+      "source_inputs": {
+        "counts": {
+          "canonical": 8,
+          "git_windows_checkout_projection": 0
+        },
+        "entries": {
+          ".github/workflows/simulation-derived-state.yml": {
+            "representation": "canonical",
+            "sha256": "d441d2b724fb1667bbc1b7c26d06a2b0ad802a2c5ef9276871ba40669bcd58b9"
+          },
+          "Makefile": {
+            "representation": "canonical",
+            "sha256": "6a4d3917eb6f040255e58838c0a48c1eac303fef9fa6a91af6caec61209cf242"
+          },
+          "godot/native_extension/worker_poll_wait.hpp": {
+            "representation": "canonical",
+            "sha256": "397a336b05e51c98b56cd39ea504887ab77e01f302995c95c10c03a98868328b"
+          },
+          "native/tests/support/worker_poll_win32/windows.h": {
+            "representation": "canonical",
+            "sha256": "d8d6f35999093b2abd5b0c9e2f51cdec54afbb36358d6e662a4f5ad0956f1fa2"
+          },
+          "native/tests/test_worker_poll_wait.cpp": {
+            "representation": "canonical",
+            "sha256": "39c034d7fe17098b5f3361e602008a7cd53df8cb0b9e8a143bf4d7941305e55e"
+          },
+          "native/tests/test_worker_poll_wait_win32.cpp": {
+            "representation": "canonical",
+            "sha256": "31494c19b48a230890064886bc3d8f0662027392d609bcd7cd529c8a751319bd"
+          },
+          "tools/simulation_qualification/build.py": {
+            "representation": "canonical",
+            "sha256": "b20eff5ae022aefccca268853ca9a4133ca41a229f67453ad474ca856566a247"
+          },
+          "tools/simulation_qualification/run_suite.py": {
+            "representation": "canonical",
+            "sha256": "4d248908bdb80af59ef6ce8a75066ab58870975a1a72792d647f82b7df975e02"
+          }
+        }
+      },
+      "summary_sha256": "cb87566f95e1ce93b85479dd47c0c0e1c4ddbd607bc6f5a00b73dc2d5aba7e8b",
+      "provider_job_log": {
+        "path": "tools/admission_003/completion_003/recovery/post-outage/publication/p-science-job-147934331173.log",
+        "blob_sha": "48b154546fa0f0076411757e488b38cac73bf884",
+        "bytes": 41586,
+        "sha256": "cc96caf2c769298c080eae84f5657c6922498614a99f22e036e1ec538253653b"
+      },
+      "provider_upload_id_name_digest_independently_joined": true
+    }
+  ],
+  "run_id": 48195567362,
+  "schema": "cybersand.p-derived-original-independent-readback.v1",
+  "source": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+  "total_case_processes": 105,
+  "tree": "f22108570a1da921814793ddae503590a213b89d",
+  "unchanged_original_commands_and_timeout_functions_replayed": true
+}

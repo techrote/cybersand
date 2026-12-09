@@ -1,0 +1,143 @@
+{
+  "schema": "cybersand.completion003.final-recovery-preparation.v2",
+  "observed_utc": "2026-12-09 01:27:07 UTC",
+  "armed": false,
+  "publication": false,
+  "package_execution": false,
+  "pins": {
+    "path": "tools/admission_003/completion_003/recovery/post_outage_pins.json",
+    "blob_sha": "d7bcbacdb145a8ef6b7e90a8a04ee17d2917a45f",
+    "bytes": 8205,
+    "sha256": "4a4486eebf54690e903e7479f602e73ef35ef87cdbad4a3e7b41f652d482d2ed"
+  },
+  "frozen_evidence": {
+    "commit": "050d5ca8d8f5293c400dbb2b69da7bd2ef66182e",
+    "tree": "e105ec8c161d9841493be55b6dfc552817352cc0"
+  },
+  "evidence_files": 317,
+  "evidence_blob_bytes": 57068861,
+  "evidence_tree_truncated": false,
+  "heads": {
+    "selection": {
+      "commit": "75d74b9fe66c85b546d4a29d2137280f036b4fdc",
+      "tree": "009cde4ce9ccbf78ab95c74090cb088d5d1276bc"
+    },
+    "fresh_dispatch": {
+      "commit": "6a569410a86e46730b327c9b19a5f890bf8f8adf",
+      "tree": "d2a55752244d6cbac4a69aea08090fe7458e9cec"
+    },
+    "evidence": {
+      "commit": "050d5ca8d8f5293c400dbb2b69da7bd2ef66182e",
+      "tree": "e105ec8c161d9841493be55b6dfc552817352cc0"
+    },
+    "published_candidate": {
+      "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "tree": "f22108570a1da921814793ddae503590a213b89d"
+    },
+    "publication_observer": {
+      "commit": "6c98c99c342cc306cff150f4be4c551c1aeddd2a",
+      "tree": "26d476ded1ea3784a00e74ac841c492aadef64d6"
+    },
+    "publication_activator": {
+      "commit": "7ef038d00a0319e35d7872c1ecc6c7e6db4a16f0",
+      "tree": "30721d05ade960df73bcab87a89f3f57aae19d80"
+    },
+    "owner_delivery": {
+      "commit": "9cbba9fead58f4016caaaea409eaa0036e8e714d",
+      "tree": "ec1d90c3b675dcf879c223f9b329027ee78556d9"
+    },
+    "emission_experiment": {
+      "commit": "8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3",
+      "tree": "3be25c48774a630eaf2d1db238888ec9dad8639d"
+    },
+    "emission_mature_observer": {
+      "commit": "e58d4b89dff20283e926d8137ef6909de44fc890",
+      "tree": "60f23cc9980852c3a6a4615c984882b831ffdadd"
+    }
+  },
+  "support": {
+    "packer": {
+      "blob_sha": "af319df0bc59b4947bac9ba2ecfd8dcbd31149a7",
+      "bytes": 69613,
+      "sha256": "504a7eb14b222f026bdb0aa35aba798b30ff818541310f11cfa89bcd2401c550"
+    },
+    "tests": {
+      "blob_sha": "e43d670ab621d0cc739069cfe57b45681d382243",
+      "bytes": 38862,
+      "sha256": "fa693ffa1186f4c28f5392178a72b59dd7e28a1b4c41e9e49c5a61eff964c8cc"
+    },
+    "workflow": {
+      "blob_sha": "c3f0626fa23a130bf77d1f25f0eaca95da33fdc4",
+      "bytes": 5544,
+      "sha256": "10b462149aeebab32927cff9e38e824fea3e67fdb0580021239b04de02b70b2b"
+    }
+  },
+  "changes": "Pins only. Prepared 5c helper and tests remain byte-identical; reviewed workflow changes only title and isolated push branch relative to d322. Nine explicit G-descendant heads remain within the original sixteen-head bound. No new framework or acquisition reader.",
+  "ancestry": {
+    "observed_chain": [
+      {
+        "commit": "6d8874094796133ad9bb8547da2a47504718ff8d",
+        "tree": "47ad24250276c9e5c156b89f675a84201a9a6dcc"
+      },
+      {
+        "commit": "50bb2efa7fac5fa355a514e905212fe6446b3725",
+        "tree": "08639cadcc8ef951ee7b862b705da9e3b5e53397"
+      },
+      {
+        "commit": "4674cecb822c6ff9ee61498464bdcd955e5a968c",
+        "tree": "c7ac8389536250b6874e5eed6dbab41a1961ca97"
+      },
+      {
+        "commit": "15f0a871786babe15c127e78a031ff22af0b37dc",
+        "tree": "fb26f11396cb12cb6266985358025e7bba89ff25"
+      },
+      {
+        "commit": "3d218c67f290a64d972921e93b6ac4159c118687",
+        "tree": "766c8e6e553d8855f8735b78677af7cd67210223"
+      },
+      {
+        "commit": "e2bee614d00d2b8b7f551f75fd4d17bb7ab53ca1",
+        "tree": "385fa4a79d92fba1626f44277bdbafebd51df390"
+      },
+      {
+        "commit": "8b0a8b422b573368a446e9fda8402b5214aa1856",
+        "tree": "aad9b75b021b95003e01ee5a1a5d24ea8c2be1d3"
+      },
+      {
+        "commit": "050d5ca8d8f5293c400dbb2b69da7bd2ef66182e",
+        "tree": "e105ec8c161d9841493be55b6dfc552817352cc0"
+      }
+    ],
+    "observer_parent": "8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3",
+    "historical_relays": "Exact exported files/receipts only; cf9 is excluded from G-descendant bundle heads and its actual public commit remains a prerequisite."
+  },
+  "binary_evidence": [
+    {
+      "path": "landscape/final-owner/CyberSand-P-Original-Owner-Batch.zip",
+      "blob_sha": "16d356cb3624b21ea1ef274c8518c6ca172893d9",
+      "bytes": 11436,
+      "sha256": "98f6e0e12c97dd516f2d88bf28267fc83d8a6132854039bed41d7faed11b1a58",
+      "prior_custody": "S2 original artifact/ZIP/member verification, independent hosted regeneration and Library materialization; parent independently decoded both success carriers and reproduced exact Git blob."
+    },
+    {
+      "path": "landscape/p-full-mega-windows/original.zip",
+      "blob_sha": "1b13ba537e372fea2f1ac8da363fa01fd74353ea",
+      "bytes": 332952,
+      "sha256": "e2973a81ec9a80290e5178f44cdb047fad7d2f467f5cd1f971bf3395366b70d0",
+      "prior_custody": "S2 actual exact-ID download, outer SHA/CRC/all32 member hashes and original source/run/upload join. Parent's UTF8-only blob reader cannot independently read this binary."
+    }
+  ],
+  "required_before_final_delivery": [
+    "Final source/evidence/isolated-head freeze after pending original full and corrected emission controls; do not label this intermediate317 snapshot final.",
+    "Both actual hosted55-test prerequisites, package/extraction/full member SHA checks, G-only missing-candidate seed, bundle verify/offline recovery and independent same-run exact-ID review.",
+    "Independently rehash the binary owner and Mega evidence bytes during hosted source export/extraction; no credit solely from API metadata.",
+    "Parent saves the verified final recovery artifact; Recovery J and frozen067/d322 remain separately scoped and are not reauthenticated or reconstructed."
+  ],
+  "claims": {
+    "application_execution": false,
+    "native_build": false,
+    "admission": false,
+    "physical_acceptance": false,
+    "owner_generation_preparation_only": true
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "cybersand.emission-mature-intent.v1",
+  "source": "fdeaa353aa019c051f385111dea1f028a7e89961",
+  "tree": "2b18586f759f61e62e3c5a30c4bfef1a2a7b0dd5",
+  "app_branch": "codex/admission-003-completion-003-emission-combined",
+  "armed": true,
+  "platforms": [
+    "windows"
+  ],
+  "correctness": {
+    "run_id": 48207194891,
+    "attempt": 1,
+    "job_id": 147977802553,
+    "artifact": {
+      "id": 16239622684,
+      "bytes": 650826,
+      "sha256": "0678f066953c8328ea0e312f5ffa407b71361a8af9eb6a1b93eccd16e41c9c75"
+    }
+  },
+  "producers": {
+    "windows": {
+      "run_id": 48207194891,
+      "attempt": 1,
+      "job_id": 147974500545,
+      "artifacts": {
+        "native-candidate-windows": {
+          "id": 16237719523,
+          "bytes": 2911474,
+          "sha256": "acb46152b3b9ba0df1d87ad2408337a6db931941f57f61dd4099abe8da85fb85"
+        },
+        "windows-lfs-runtime": {
+          "id": 16237804423,
+          "bytes": 3204409,
+          "sha256": "79ea7a34f7bd382627bccf4288e9858a3e8374fd611854f03b32044c5531720f"
+        }
+      }
+    }
+  },
+  "production_default": "off",
+  "regional_cache": "off"
+}

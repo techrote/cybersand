@@ -1,0 +1,111 @@
+{
+  "schema": "cybersand.emission-original-mature-unarmed-publication.v1",
+  "repository": "techrote/cybersand",
+  "branch": "codex/admission-003-completion-003-emission-mature",
+  "observer_source": "e58d4b89dff20283e926d8137ef6909de44fc890",
+  "observer_tree": "60f23cc9980852c3a6a4615c984882b831ffdadd",
+  "sole_parent": "8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3",
+  "application_source": "8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3",
+  "application_tree": "3be25c48774a630eaf2d1db238888ec9dad8639d",
+  "files": [
+    {
+      "path": "tools/admission_003/completion_003/performance/emission_mature_comparison.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "234e3750e827271ce0adf1f4981cd8bb81ecbb7b",
+      "status": "added"
+    },
+    {
+      "path": "tools/admission_003/completion_003/performance/test_emission_mature_comparison.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6bae416dda000d3e28d8eab0115863559cf31840",
+      "status": "added"
+    },
+    {
+      "path": ".github/workflows/admission-003-emission-mature-comparison.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33f1baea14b712540671808af91277a8f2f7d744",
+      "status": "added"
+    },
+    {
+      "path": "tools/admission_003/completion_003/performance/emission_mature_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "861139ac1d5eadc2773fb79fe629edd2d21cb45e",
+      "status": "added"
+    }
+  ],
+  "source_inventory": {
+    "blob_sha": "05213a3433b116237d4a0a08750cbffefd7f58df",
+    "bytes": 3507,
+    "sha256": "eb8769e188e6f60238059233eef521f087123213b0ef83760672411a9f4893ad"
+  },
+  "validations": {
+    "adverse_tests": {
+      "count": 48,
+      "passed": true,
+      "receipt": "ee4e9888c39916e00b5a3986d218215714bf0b4c",
+      "raw": "e857561683438fcfe53a16d2b0ef1b38a0fc80ab"
+    },
+    "workflow": {
+      "passed": true,
+      "receipt": "5727c944e5cb202188aba89027440faa331d5db9",
+      "scope": "new workflow only; pinned actionlint1.7.12 and original provider/scheduling readers"
+    },
+    "independent_original_workload_review": {
+      "passed": true,
+      "blob_sha": "0fd92f9d186558d56a41e1282ca51f8f34c8cee6",
+      "bytes": 2974,
+      "sha256": "27b5a52a15d8712e6c7f5d1140b2a9964d7a191aee76e5f5c0f6d359f65ce9e2",
+      "scope": "source only"
+    },
+    "independent_custody_budget_review": {
+      "passed": true,
+      "receipt_pending": true,
+      "scope": "source only; reviewed exact four blobs"
+    }
+  },
+  "publication_readback": {
+    "base_commit_and_tree": true,
+    "empty_new_ref_before": true,
+    "exact_four_added_blob_paths": true,
+    "sole_parent": true,
+    "empty_unarmed_intent": true,
+    "public_ref": true
+  },
+  "setup_refusal": {
+    "operation": "update_ref on an absent new branch",
+    "http_status": 422,
+    "message": "Reference does not exist",
+    "no_ref_changed": true,
+    "correction": "re-read absent ref, then use dedicated create_branch tool"
+  },
+  "armed": false,
+  "requested_platforms": [],
+  "actual_application_execution": false,
+  "full_admission": false,
+  "production_default_changed": false,
+  "meaningful_performance_gain": false,
+  "current_correctness_prerequisite": {
+    "run_id": 48202379413,
+    "attempt": 1,
+    "source": "8f50ab53d8e017ed4b12ef51fc6192da5fbb9df3",
+    "whole_success": false,
+    "observed_success": [
+      "source audit",
+      "original44"
+    ],
+    "observed_running": [
+      "own-head Windows producer",
+      "original experimental full-history106"
+    ],
+    "step_execution_observed": false
+  },
+  "limits": [
+    "All six exact-source correctness jobs and all eight raw children/readers are mandatory before arming.",
+    "No genuine same-source Linux generic runtime has yet been acquired; P native identity cannot substitute.",
+    "Publication of this unarmed observer establishes no application pass or performance result."
+  ]
+}

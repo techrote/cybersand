@@ -1,0 +1,552 @@
+{
+  "schema": "cybersand.completion003.p-linux-megaflora-original-readback.v1",
+  "observed_utc": "2026-12-09 02:05:53 UTC",
+  "source": {
+    "commit": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "tree": "f22108570a1da921814793ddae503590a213b89d"
+  },
+  "provider": {
+    "run_id": 48188490691,
+    "attempt": 1,
+    "run_status": "completed",
+    "run_conclusion": "success",
+    "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+    "workflow_path": ".github/workflows/cumulative-foundation-full-002.yml",
+    "event": "workflow_dispatch",
+    "job_id": 147913076425,
+    "job_name": "full-godot / linux regression shard 37",
+    "job_status": "completed",
+    "job_conclusion": "success",
+    "job_started_at": "2026-12-09T01:10:49Z",
+    "job_completed_at": "2026-12-09T01:32:45Z",
+    "provider_duration_scope": "Job start/end is an envelope for16 original cases/setup/readback/upload, not the Megaflora case clock."
+  },
+  "artifact": {
+    "id": 16238625602,
+    "name": "linux-godot-shard-37-48188490691-1",
+    "bytes": 1260602,
+    "sha256": "db0ccc1b90e2dd87e666fa5406a2682637480c379494e70ec043011912971586",
+    "workflow_run": {
+      "id": 48188490691,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "integration/cumulative-foundation-performance-closure-002",
+      "head_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b"
+    },
+    "upload_log_artifact_id": 16238625602,
+    "upload_log_bytes": 1260602,
+    "upload_log_sha256": "db0ccc1b90e2dd87e666fa5406a2682637480c379494e70ec043011912971586"
+  },
+  "original_case": {
+    "name": "test_megaflora002_app",
+    "source_member": "godot-regressions/shard-37/timings.json",
+    "command": [
+      "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/home/runner/work/cybersand/cybersand/godot",
+      "--script",
+      "res://tests/test_megaflora002_app.gd"
+    ],
+    "status": "passed",
+    "seconds": 911.373,
+    "timeout_seconds": 1200,
+    "remaining_seconds": 288.627,
+    "returncode": 0,
+    "natural_completion": true,
+    "timeout_kind": null,
+    "launch_error": null,
+    "capture_error": null,
+    "diagnostic_error": false,
+    "pid": 3199,
+    "requires_display": false,
+    "log": "test_megaflora002_app.log",
+    "log_sha256": "002c3c2fb71c1f8de2a5b44214053977f84132383d0ff5e1a1039b9001ccc994",
+    "resources": {
+      "available": true,
+      "cpu_seconds": 927.08,
+      "peak_rss_bytes": null,
+      "scope": "direct_process_only"
+    },
+    "execution_policy": {
+      "policy_id": "github-hosted-complete-execution-v1",
+      "scale": 1,
+      "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc"
+    },
+    "provenance": "Literal fields independently read from the actual downloaded original timings.json before the executor interruption. This normalized projection is preserved from the retained tool transcript; it is not presented as a newly rehashed original timings.json byte sequence."
+  },
+  "terminal": {
+    "entry": {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-full-mega-linux/original1871-terminal.json",
+      "blob_sha": "1399af131d2ff49e7eae5c79f3f09bf93e49ecf8",
+      "bytes": 26930,
+      "sha256": "5e35902ff396f448a3d8d4e268857aea42bb6905d0bd8d728af80ac7b1341d6c"
+    },
+    "checks": 1871,
+    "failures": [],
+    "ok": true,
+    "display": "headless",
+    "godot": "4.7-stable (official)",
+    "native_backend": true,
+    "disposition": "Draft/HOLD",
+    "physical_owner_acceptance": false,
+    "landscapes": 13,
+    "play_windows": 13,
+    "selected_scenes": "",
+    "source_identity": {
+      "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+      "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+      "display": "headless",
+      "expected_native_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+      "godot": "4.7-stable (official)",
+      "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+      "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+      "megaflora002_app_sha256": "e0662039eadc40f692302581ba63bdc9a28db59492c2de97adef84bbdb11602d",
+      "megaflora002_colony_starts.gd": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+      "megaflora002_fungal_starts.gd": "edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3",
+      "megaflora002_starts.gd": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965",
+      "megaflora002_woody_starts.gd": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+      "megaflora_app_sha256": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+      "megaflora_help.gd": "5bffc62815a6c97037c87f86c1464257a9b0a27bcef01bf8bf687ee5cdea0193",
+      "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+      "native_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+      "os": "Linux",
+      "selected_scenes": "",
+      "shared_workbench.gd": "1f28dda04fc3fd331a6cf1020049fcc331ba509b220df6243ff329ccdf9d3ae3",
+      "simulation_worker.gd": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7",
+      "source_sha": "4ef3b80abec9ffb29186467ba11258abb538ef3b",
+      "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+      "workbench_material_audition_scenes.gd": "ee4ffbbe1df0e8ed5767f58c7f801408f29a79f65aadfacc9265b22aea22fd84",
+      "workbench_paint_editor_controller.gd": "63799641dd7e347e6ac76c36ac9e204d7d75bdbbf7c376d528fcb37fa0fbffc3",
+      "workbench_paint_editor_executor.gd": "28d3de0261735be9a483acd8a5db68efe7392ada1e0817fa8a3a7f6e4c2da4ea",
+      "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+      "workbench_setup.gd": "fe42a0816050f838d93e04a1dd95f212c47feec38717d143485f1a12118a2d83"
+    }
+  },
+  "play_windows": [
+    {
+      "completed_window": true,
+      "elapsed_seconds": 90.985498,
+      "frame_ms_max": 10.96,
+      "frame_ms_p50": 6.9,
+      "frame_ms_p95": 7.071,
+      "frames": 13188,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-redwood-forest",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 4096,
+      "semantic_ticks_per_second": 45.0181632242096,
+      "target_semantic_ticks": 4096,
+      "timeout_seconds": 600
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 68.269691,
+      "frame_ms_max": 9.579,
+      "frame_ms_p50": 6.902,
+      "frame_ms_p95": 7.045,
+      "frames": 9896,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-tree-sanctuary",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 4096,
+      "semantic_ticks_per_second": 59.9973420122848,
+      "target_semantic_ticks": 4096,
+      "timeout_seconds": 600
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 68.271002,
+      "frame_ms_max": 8.861,
+      "frame_ms_p50": 6.898,
+      "frame_ms_p95": 7.049,
+      "frames": 9896,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-temperate-woodland",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 4096,
+      "semantic_ticks_per_second": 59.9961898904018,
+      "target_semantic_ticks": 4096,
+      "timeout_seconds": 600
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 97.588947,
+      "frame_ms_max": 8.913,
+      "frame_ms_p50": 6.899,
+      "frame_ms_p95": 7.061,
+      "frames": 14145,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-tropical-megaforest",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 4096,
+      "semantic_ticks_per_second": 41.9719663539355,
+      "target_semantic_ticks": 4096,
+      "timeout_seconds": 600
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 34.143371,
+      "frame_ms_max": 7.495,
+      "frame_ms_p50": 6.9,
+      "frame_ms_p95": 7.066,
+      "frames": 4950,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-prehistoric-understory",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2048,
+      "semantic_ticks_per_second": 59.9823608512469,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 41.222967,
+      "frame_ms_max": 10.649,
+      "frame_ms_p50": 6.898,
+      "frame_ms_p95": 7.075,
+      "frames": 5976,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-overgrown-cloister",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2048,
+      "semantic_ticks_per_second": 49.6810430942537,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 61.391592,
+      "frame_ms_max": 9.739,
+      "frame_ms_p50": 6.9,
+      "frame_ms_p95": 7.053,
+      "frames": 8899,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-wetland-mosaic",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2048,
+      "semantic_ticks_per_second": 33.3596170628708,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 112.624859,
+      "frame_ms_max": 9.386,
+      "frame_ms_p50": 6.899,
+      "frame_ms_p95": 7.054,
+      "frames": 16324,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-shoreline-kelp",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2048,
+      "semantic_ticks_per_second": 18.1842624992765,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 50.813831,
+      "frame_ms_max": 11.388,
+      "frame_ms_p50": 6.898,
+      "frame_ms_p95": 7.075,
+      "frames": 7366,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-fungal-undercity",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2048,
+      "semantic_ticks_per_second": 40.3039873140051,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 48.481706,
+      "frame_ms_max": 9.449,
+      "frame_ms_p50": 6.899,
+      "frame_ms_p95": 7.07,
+      "frames": 7028,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-alien-biosphere",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2048,
+      "semantic_ticks_per_second": 42.2427379102542,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 44.362172,
+      "frame_ms_max": 8.881,
+      "frame_ms_p50": 6.899,
+      "frame_ms_p95": 7.059,
+      "frames": 6431,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-lantern-grotto",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2048,
+      "semantic_ticks_per_second": 46.1654582647576,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 129.428252,
+      "frame_ms_max": 11.889,
+      "frame_ms_p50": 6.899,
+      "frame_ms_p95": 7.073,
+      "frames": 18759,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-megatransect",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2048,
+      "semantic_ticks_per_second": 15.8234386106057,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 1200
+    },
+    {
+      "completed_window": true,
+      "elapsed_seconds": 34.129539,
+      "frame_ms_max": 9.705,
+      "frame_ms_p50": 6.9,
+      "frame_ms_p95": 7.03,
+      "frames": 4948,
+      "physical_owner_acceptance": false,
+      "scene": "megaflora002-recovery-nursery",
+      "scope": "ordinary Workbench Play; hosted observation",
+      "semantic_ticks": 2048,
+      "semantic_ticks_per_second": 60.0066704680658,
+      "target_semantic_ticks": 2048,
+      "timeout_seconds": 480
+    }
+  ],
+  "landscape_work": [
+    {
+      "scene": "megaflora002-redwood-forest",
+      "extent": [
+        2048,
+        1024
+      ],
+      "first_tick": 0,
+      "last_tick": 4097,
+      "target_semantic_ticks": 4096,
+      "world_generation": 5,
+      "native_backend": "CyberNativeCellWorld",
+      "ordinary_workbench": true,
+      "seed_edits": 28
+    },
+    {
+      "scene": "megaflora002-tree-sanctuary",
+      "extent": [
+        1024,
+        1024
+      ],
+      "first_tick": 0,
+      "last_tick": 4096,
+      "target_semantic_ticks": 4096,
+      "world_generation": 6,
+      "native_backend": "CyberNativeCellWorld",
+      "ordinary_workbench": true,
+      "seed_edits": 7
+    },
+    {
+      "scene": "megaflora002-temperate-woodland",
+      "extent": [
+        1024,
+        1024
+      ],
+      "first_tick": 0,
+      "last_tick": 4096,
+      "target_semantic_ticks": 4096,
+      "world_generation": 7,
+      "native_backend": "CyberNativeCellWorld",
+      "ordinary_workbench": true,
+      "seed_edits": 15
+    },
+    {
+      "scene": "megaflora002-tropical-megaforest",
+      "extent": [
+        2048,
+        1024
+      ],
+      "first_tick": 0,
+      "last_tick": 4097,
+      "target_semantic_ticks": 4096,
+      "world_generation": 8,
+      "native_backend": "CyberNativeCellWorld",
+      "ordinary_workbench": true,
+      "seed_edits": 36
+    },
+    {
+      "scene": "megaflora002-prehistoric-understory",
+      "extent": [
+        2048,
+        1024
+      ],
+      "first_tick": 0,
+      "last_tick": 2048,
+      "target_semantic_ticks": 2048,
+      "world_generation": 9,
+      "native_backend": "CyberNativeCellWorld",
+      "ordinary_workbench": true,
+      "seed_edits": 61
+    },
+    {
+      "scene": "megaflora002-overgrown-cloister",
+      "extent": [
+        2048,
+        1024
+      ],
+      "first_tick": 0,
+      "last_tick": 2048,
+      "target_semantic_ticks": 2048,
+      "world_generation": 10,
+      "native_backend": "CyberNativeCellWorld",
+      "ordinary_workbench": true,
+      "seed_edits": 60
+    },
+    {
+      "scene": "megaflora002-wetland-mosaic",
+      "extent": [
+        2048,
+        1024
+      ],
+      "first_tick": 0,
+      "last_tick": 2049,
+      "target_semantic_ticks": 2048,
+      "world_generation": 11,
+      "native_backend": "CyberNativeCellWorld",
+      "ordinary_workbench": true,
+      "seed_edits": 108
+    },
+    {
+      "scene": "megaflora002-shoreline-kelp",
+      "extent": [
+        2048,
+        1024
+      ],
+      "first_tick": 0,
+      "last_tick": 2049,
+      "target_semantic_ticks": 2048,
+      "world_generation": 12,
+      "native_backend": "CyberNativeCellWorld",
+      "ordinary_workbench": true,
+      "seed_edits": 28
+    },
+    {
+      "scene": "megaflora002-fungal-undercity",
+      "extent": [
+        2048,
+        1024
+      ],
+      "first_tick": 0,
+      "last_tick": 2049,
+      "target_semantic_ticks": 2048,
+      "world_generation": 13,
+      "native_backend": "CyberNativeCellWorld",
+      "ordinary_workbench": true,
+      "seed_edits": 84
+    },
+    {
+      "scene": "megaflora002-alien-biosphere",
+      "extent": [
+        2048,
+        1024
+      ],
+      "first_tick": 0,
+      "last_tick": 2049,
+      "target_semantic_ticks": 2048,
+      "world_generation": 14,
+      "native_backend": "CyberNativeCellWorld",
+      "ordinary_workbench": true,
+      "seed_edits": 48
+    },
+    {
+      "scene": "megaflora002-lantern-grotto",
+      "extent": [
+        1024,
+        1024
+      ],
+      "first_tick": 0,
+      "last_tick": 2048,
+      "target_semantic_ticks": 2048,
+      "world_generation": 15,
+      "native_backend": "CyberNativeCellWorld",
+      "ordinary_workbench": true,
+      "seed_edits": 76
+    },
+    {
+      "scene": "megaflora002-megatransect",
+      "extent": [
+        8192,
+        1024
+      ],
+      "first_tick": 0,
+      "last_tick": 2048,
+      "target_semantic_ticks": 2048,
+      "world_generation": 16,
+      "native_backend": "CyberNativeCellWorld",
+      "ordinary_workbench": true,
+      "seed_edits": 71
+    },
+    {
+      "scene": "megaflora002-recovery-nursery",
+      "extent": [
+        1024,
+        512
+      ],
+      "first_tick": 0,
+      "last_tick": 2048,
+      "target_semantic_ticks": 2048,
+      "world_generation": 17,
+      "native_backend": "CyberNativeCellWorld",
+      "ordinary_workbench": true,
+      "seed_edits": 9
+    }
+  ],
+  "shard": {
+    "assigned_cases": 16,
+    "completed": true,
+    "status": "passed",
+    "source_drift": [],
+    "scope": "Original Linux shard37 included a separate1003-check legacy case; the1871 terminal selected here is the original Megaflora002 full13-landscape case."
+  },
+  "independent_completed_before_outage": {
+    "outer_bytes_rehashed": true,
+    "all_278_members_crc_passed": true,
+    "all_278_members_read_and_sha256_computed": true,
+    "source_commit_tree_verified_against_local_git": true,
+    "canonical_catalogue_tool_inputs_replayed": 89,
+    "source_replay_stderr": "",
+    "extra_original_fixture_sha256": {
+      "godot/tests/test_megaflora_app.gd": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+      "godot/tests/test_megaflora002_app.gd": "e0662039eadc40f692302581ba63bdc9a28db59492c2de97adef84bbdb11602d"
+    },
+    "scope": "These read-only operations actually completed in the restored executor. Their full transient per-member/per-input JSON files were not uploaded before interruption; only the explicitly retained transcript projection and original provider artifact are claimed here."
+  },
+  "current_durable_raw": {
+    "decoded_job": {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-full-mega-linux/decoded-job.log",
+      "blob_sha": "ac9fd50e7fb495398c638db0193a16c4c219fcd3",
+      "bytes": 814189,
+      "sha256": "4c39c2336f30ebac89b271c467188d6a0f4a2eb506d52c142a04bbc12679d729"
+    },
+    "terminal": {
+      "path": "tools/admission_003/completion_003/recovery/post-outage/landscape/p-full-mega-linux/original1871-terminal.json",
+      "blob_sha": "1399af131d2ff49e7eae5c79f3f09bf93e49ecf8",
+      "bytes": 26930,
+      "sha256": "5e35902ff396f448a3d8d4e268857aea42bb6905d0bd8d728af80ac7b1341d6c"
+    },
+    "original_zip_git_blob": null,
+    "original_zip_provider_recoverable": true,
+    "original_zip_local_path_before_interruption": "/tmp/cybersand-completion003-landscape/p-linux-mega-16238625602/original.zip"
+  },
+  "limits": [
+    "Headless original scientific/application scope only; zero screenshots and no physical GPU acceptance are inferred.",
+    "No application was rerun for this readback. The original1200 clock,13 populations,all target ticks and1871 checks remain unchanged.",
+    "The original binary ZIP upload had not started before the latest executor outage. No nonexistent Git blob, durable expanded inventory or new hash/extraction execution is claimed.",
+    "Native ELF bytes are not re-downloaded by this shard readback; the exact original file hash4972dd5a… is joined through actual loaded-file terminal and original same-run runtime qualification, with full producer custody separately retained."
+  ],
+  "admission": false,
+  "physical_acceptance": false
+}

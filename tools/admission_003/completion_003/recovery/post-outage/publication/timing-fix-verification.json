@@ -1,0 +1,63 @@
+{
+  "source": "isolated three-file timing transport correction atop P; no application execution",
+  "checks": [
+    {
+      "name": "unit28",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/tmp/cybersand-completion003-publication/timing-fix/tools/ci",
+        "-p",
+        "test_download_timing_artifacts.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.16247331100021256,
+      "bytes": 3861,
+      "sha256": "59dc4ed56c3ac110195082ee3d908338a25f3318ac404bc8d19976d53dbd8c3c"
+    },
+    {
+      "name": "actionlint",
+      "argv": [
+        "/workspace/scratch/bd765445a1ed/deps/actionlint-1.7.12/actionlint",
+        "/tmp/cybersand-completion003-publication/timing-fix/.github/workflows/gdextension.yml"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.012507565996202175,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "provider",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/tmp/cybersand-completion003-publication/linux-producer-draft/policy0.py",
+        "--root",
+        "/tmp/cybersand-completion003-publication/timing-fix"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.03846762800094439,
+      "bytes": 280,
+      "sha256": "4e64d073155dc5a1655bf13eb2060b8f9930ba169e749c6ec486ba2248b1618f"
+    },
+    {
+      "name": "scheduling",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/tmp/cybersand-completion003-publication/linux-producer-draft/policy1.py",
+        "--root",
+        "/tmp/cybersand-completion003-publication/timing-fix",
+        "--output",
+        "/tmp/cybersand-completion003-publication/timing-fix/verification/scheduling.json"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.10241179299919168,
+      "bytes": 145,
+      "sha256": "0e04b89baf1047f7edc5dddfddb2bffa669d6e8b43021c6064ea4b6ae0281750"
+    }
+  ],
+  "all_pass": true
+}
