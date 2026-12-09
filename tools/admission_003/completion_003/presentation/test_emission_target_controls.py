@@ -542,6 +542,94 @@ class StepControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "source or bounded control"):
             self.validate()
 
+    def test_authored_initial_view_can_differ_from_retained_cycle_index(self):
+        self.camera[0]["before"]["view"] = [480, 270]
+        self.assertEqual(self.camera[0]["before"]["view_index"], 0)
+        self.assertEqual(self.validate()["camera_preconditions"], self.camera)
+
+    def test_authored_view_with_last_index_requires_four_genuine_cycles(self):
+        row = self.camera[0]
+        row["before"]["view_index"] = 3
+        row["before"]["view"] = [480, 270]
+        row["transitions"] = []
+        for index in range(4):
+            state = copy.deepcopy(row["before"] if index < 3 else row["after"])
+            state["view_index"] = index
+            state["view"] = list(target.CAMERA_PRESETS[index])
+            row["transitions"].append(state)
+        row["after"] = copy.deepcopy(row["transitions"][-1])
+        self.assertEqual(self.validate()["camera_preconditions"], self.camera)
+
+    def test_every_actual_cycle_still_requires_its_exact_preset(self):
+        self.camera[0]["before"]["view"] = [480, 270]
+        self.camera[0]["transitions"][0]["view"] = [640, 360]
+        with self.assertRaisesRegex(ValueError, "next original preset"):
+            self.validate()
+
+    def signed_camera_ids(self):
+        # Adjacent signed identities are intentionally not representable as
+        # distinct IEEE754 doubles. The reader must preserve Python integers.
+        identities = {103: -9223371933154801923, 104: -9223371933188356352,
+                      201: -9223371625158670001, 202: -9223371625158670000}
+        for row in self.camera:
+            for state in [row["before"], *row["transitions"], row["after"]]:
+                for key in ("certificate_id", "companion_id"):
+                    state[key] = identities.get(state[key], state[key])
+                for callback in state["callbacks"]:
+                    for key in ("object_id", "texture_id", "bound_texture_id"):
+                        callback[key] = identities.get(callback[key], callback[key])
+        return identities
+
+    def test_signed_refcounted_ids_retain_adjacent_integer_identity(self):
+        identities = self.signed_camera_ids()
+        self.assertEqual(identities[202] - identities[201], 1)
+        result = self.validate()
+        callbacks = result["camera_preconditions"][0]["before"]["callbacks"]
+        self.assertEqual(callbacks[0]["texture_id"], identities[201])
+        self.assertEqual(callbacks[1]["texture_id"], identities[202])
+
+    def test_camera_owner_ids_require_nonzero_signed64_integers(self):
+        self.signed_camera_ids()
+        state = self.camera[0]["before"]
+        original = state["certificate_id"]
+        for invalid in (0, True, float(original), str(original), -(1 << 63) - 1, 1 << 63):
+            with self.subTest(value=invalid):
+                state["certificate_id"] = invalid
+                with self.assertRaisesRegex(ValueError, "owner identities"):
+                    self.validate()
+        state["certificate_id"] = original
+
+    def test_callback_ids_require_exact_signed64_types_and_bounds(self):
+        self.signed_camera_ids()
+        callback = self.camera[0]["before"]["callbacks"][0]
+        for key in ("object_id", "texture_id", "bound_texture_id"):
+            original = callback[key]
+            for invalid in (0, True, float(original), str(original), -(1 << 63) - 1, 1 << 63):
+                with self.subTest(field=key, value=invalid):
+                    callback[key] = invalid
+                    with self.assertRaises(ValueError):
+                        self.validate()
+            callback[key] = original
+
+    def test_adjacent_signed_owner_is_not_the_same_certificate(self):
+        self.signed_camera_ids()
+        self.camera[0]["before"]["callbacks"][0]["object_id"] += 1
+        with self.assertRaisesRegex(ValueError, "publication callback binding"):
+            self.validate()
+
+    def test_adjacent_signed_bound_texture_is_not_the_same_history(self):
+        self.signed_camera_ids()
+        self.camera[0]["before"]["callbacks"][0]["bound_texture_id"] += 1
+        with self.assertRaisesRegex(ValueError, "publication callback binding"):
+            self.validate()
+
+    def test_signed_current_and_previous_objects_must_remain_distinct(self):
+        identities = self.signed_camera_ids()
+        callback = self.camera[0]["before"]["callbacks"][1]
+        callback["texture_id"] = callback["bound_texture_id"] = identities[201]
+        with self.assertRaisesRegex(ValueError, "Both genuine publication histories"):
+            self.validate()
+
 
 if __name__ == "__main__":
     unittest.main()
