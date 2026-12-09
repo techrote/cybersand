@@ -6,6 +6,7 @@ import ast
 from dataclasses import replace
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import shutil
@@ -64,6 +65,31 @@ def validate_observations(observations, script_sha, fixture_sha, complete):
                     and after["uploaded_revision"] == after["simulation_revision"]
                     and after["render_revision"] == after["simulation_revision"],
                     "Acknowledged Step does not carry its completed authoritative image")
+        for state in (row["before"], row["after"]):
+            require(state.get("palette_domain_owner_supported") is True
+                    and state.get("palette_domain_active") is True
+                    and state.get("palette_domain_absent_families") == 7,
+                    "Diagnostic observer lost original botanical domain")
+            proof, timing = state.get("physics_priority_proof", {}), state.get("physics_script_loop", {})
+            require(proof.get("supported_at_boundary") is True
+                    and proof.get("separate_process_groups") == []
+                    and proof.get("thread") == proof.get("main_thread")
+                    and timing.get("same_frame") is True
+                    and timing.get("started_physics_frame") == timing.get("completed_physics_frame"),
+                    "Physics callback interval unsupported or crossed frame/thread")
+            require(type(timing.get("callbacks")) is int and timing["callbacks"] >= 0
+                    and type(timing.get("total_script_usec")) is int and timing["total_script_usec"] >= 0,
+                    "Physics callback counters invalid")
+            require(len(state.get("viewports", [])) == 2, "Original root/glow viewport timestamp population missing")
+            for viewport in state["viewports"]:
+                for key in ("last_draw_cpu_ms", "last_draw_gpu_ms"):
+                    require(type(viewport.get(key)) in (int, float) and math.isfinite(viewport[key])
+                            and viewport[key] >= 0, "Invalid engine viewport timestamp")
+        before, after = row["before"], row["after"]
+        require(after["physics_script_loop"]["callbacks"] - before["physics_script_loop"]["callbacks"]
+                == after["physics_frame"] - before["physics_frame"]
+                and after["physics_script_loop"]["total_script_usec"] >= before["physics_script_loop"]["total_script_usec"],
+                "Physics callback population or monotonic timer differs")
         require(row.get("observed_usec", -1) >= row.get("requested_usec", 0)
                 and row.get("observer_read_usec", -1) >= 0,
                 "Observation clocks or cost absent")
@@ -73,7 +99,7 @@ def validate_observations(observations, script_sha, fixture_sha, complete):
                     "Complete original rest population missing")
     return {"observations": len(observations), "original_acceptance": False,
             "physical_acceptance": False,
-            "scope": "Whole original literal_step call boundaries and existing copied counters; no GPU, rendering-return, or physical presentation time claim"}
+            "scope": "Whole original literal_step, regular node physics callback intervals and lagged engine viewport queries; zero queries do not mean zero cost; no physical presentation claim"}
 
 
 def main(argv=None):

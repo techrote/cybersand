@@ -1,8 +1,8 @@
-name: Completion005 original Mature viewport render timing
+name: Completion005 original Mature script and viewport timings
 'on':
   push:
     branches:
-      - codex/admission-003-completion-005-render-timings
+      - codex/admission-003-completion-005-phase-timings
     paths:
       - .github/workflows/admission-003-completion-005-mature-step-boundaries.yml
       - tools/admission_003/completion_005/performance/*mature_step_boundaries*
@@ -10,7 +10,7 @@ name: Completion005 original Mature viewport render timing
 permissions:
   contents: read
 concurrency:
-  group: completion005-mature-render-timings-${{ github.run_id }}
+  group: completion005-mature-phase-timings-${{ github.run_id }}
   cancel-in-progress: false
 env:
   GIT_LFS_SKIP_SMUDGE: '1'
@@ -20,7 +20,7 @@ env:
   CANDIDATE_TREE: 20ab9a6ac9f48d7e437bf476e2f62f9fd65105f0
 jobs:
   observe:
-    name: Original Mature work with engine viewport timestamp queries
+    name: Original Mature work with physics-loop and viewport counters
     runs-on: windows-2022
     timeout-minutes: 115
     defaults:

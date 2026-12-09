@@ -13,9 +13,44 @@ var _observer_sha := ""
 var _fixture_sha := ""
 var _timed_viewports: Array[Viewport] = []
 var _measurement_enabled := false
+var _physics_interval := {"started_usec":0,"completed_usec":0,"callbacks":0,"total_script_usec":0,"max_script_usec":0,"last_script_usec":0,"started_physics_frame":-1,"completed_physics_frame":-1,"same_frame":true}
+var _physics_begin: Node
+var _physics_end: Node
+
+class PhysicsBegin extends Node:
+	var interval: Dictionary
+	func _physics_process(_delta: float) -> void:
+		interval.started_physics_frame = Engine.get_physics_frames()
+		interval.started_usec = Time.get_ticks_usec()
+
+class PhysicsEnd extends Node:
+	var interval: Dictionary
+	func _physics_process(_delta: float) -> void:
+		var now := Time.get_ticks_usec()
+		var elapsed := now-int(interval.started_usec)
+		interval.completed_usec = now
+		interval.completed_physics_frame = Engine.get_physics_frames()
+		interval.same_frame = interval.same_frame and interval.started_physics_frame == interval.completed_physics_frame
+		interval.callbacks += 1
+		interval.total_script_usec += elapsed
+		interval.last_script_usec = elapsed
+		interval.max_script_usec = maxi(int(interval.max_script_usec),elapsed)
 
 func _initialize() -> void:
 	super._initialize()
+	# Two non-canvas observer siblings bracket SceneTree's node physics callbacks.
+	# They do not measure PhysicsServer synchronization/step/query work outside
+	# that loop. No production source, priority, callback or work is replaced.
+	_physics_begin = PhysicsBegin.new()
+	_physics_end = PhysicsEnd.new()
+	_physics_begin.name = "Completion005PhysicsBegin"
+	_physics_end.name = "Completion005PhysicsEnd"
+	_physics_begin.interval = _physics_interval
+	_physics_end.interval = _physics_interval
+	_physics_begin.process_physics_priority = -2147483648
+	_physics_end.process_physics_priority = 2147483647
+	root.add_child(_physics_begin)
+	root.add_child(_physics_end)
 	_observer_sha = FileAccess.get_sha256(get_script().resource_path)
 	_fixture_sha = FileAccess.get_sha256("res://tests/test_megaflora_performance_app.gd")
 	if not evidence.is_empty():
@@ -50,6 +85,25 @@ func _viewport_measurements() -> Array:
 			"update_mode":viewport.render_target_update_mode if viewport is SubViewport else -1})
 	return result
 
+func _physics_priority_proof() -> Dictionary:
+	var stack: Array[Node] = [root]
+	var active: Array = []
+	var supported := true
+	var separate_groups: Array = []
+	while not stack.is_empty():
+		var node: Node = stack.pop_back()
+		for child: Node in node.get_children(): stack.append(child)
+		if node == _physics_begin or node == _physics_end: continue
+		if node.process_thread_group != Node.PROCESS_THREAD_GROUP_INHERIT:
+			supported = false
+			separate_groups.append({"path":str(node.get_path()),"thread_group":node.process_thread_group})
+		if node.is_physics_processing():
+			var priority := node.process_physics_priority
+			supported = supported and priority > _physics_begin.process_physics_priority and priority < _physics_end.process_physics_priority
+			active.append({"path":str(node.get_path()),"priority":priority,"thread_group":node.process_thread_group})
+	return {"supported_at_boundary":supported,"separate_process_groups":separate_groups,"active_script_callbacks":active,"thread":OS.get_thread_caller_id(),"main_thread":OS.get_main_thread_id(),
+		"scope":"regular Node physics callbacks only; excludes engine internal callbacks and PhysicsServer work"}
+
 func _boundary_values() -> Dictionary:
 	var snapshot: Variant = host.latest_snapshot
 	var state: Dictionary = worker.paint_state()
@@ -77,6 +131,11 @@ func _boundary_values() -> Dictionary:
 		"last_process_monitor_seconds":Performance.get_monitor(Performance.TIME_PROCESS),
 		"last_physics_monitor_seconds":Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS),
 		"memory_static_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),
+		"physics_script_loop":_physics_interval.duplicate(),"physics_priority_proof":_physics_priority_proof(),
+		"physics_scope":"counter nodes before/after node callbacks; excludes PhysicsServer step/sync/query boundaries; diagnostic instrumentation only",
+		"root_physics_space_active":PhysicsServer2D.space_is_active(root.world_2d.space),
+		"glow_physics_space_active":PhysicsServer2D.space_is_active(host.glow_viewport.world_2d.space),
+		"glow_space_id":host.glow_viewport.world_2d.space.get_id(),"root_space_id":root.world_2d.space.get_id(),
 		"viewports":viewports,"engine_reported_frame_setup_time_cpu":RenderingServer.get_frame_setup_time_cpu(),
 		"last_upload_ms":host.upload_time_ms,"current_content_id":host._presentation_current_content_id,
 		"previous_content_id":host._presentation_previous_content_id,
