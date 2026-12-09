@@ -298,11 +298,44 @@ class StepControls(unittest.TestCase):
             "retired_status": {"retired": True, "active": False, "pending_draw": False,
                 "program_valid": False, "reason": "retired"}, "rows": self.rows}
 
+        self.camera = []
+        def camera_state(generation, active, view_index):
+            def callback(slot, kind, owner, method, texture_id, texture_rid, bound=0):
+                return {"slot": slot, "kind": kind, "flags": 0, "method": method, "custom": True,
+                    "bound": bound, "unbound": 0, "bound_texture_id": texture_id if bound else 0,
+                    "object_id": owner, "object_class": "TextureRect" if kind in ("main", "grid") else "RefCounted",
+                    "scripted": kind not in ("main", "grid"), "object_path": "",
+                    "texture_id": texture_id, "texture_rid": texture_rid}
+            callbacks = [
+                callback("current", "publication", 103, "_changed", 201, 301, 1),
+                callback("previous", "publication", 103, "_changed", 202, 302, 1),
+                callback("current", "main", 102, "TextureRect::_texture_changed", 201, 301),
+            ]
+            if active:
+                callbacks.append(callback("current", "grid", 101, "TextureRect::_texture_changed", 201, 301))
+            return {"view": list(target.CAMERA_PRESETS[view_index]), "view_index": view_index,
+                "palette_requested": True, "grid_active": active,
+                "grid_reason": "grid_active" if active else "direct_path_cheaper_or_capacity",
+                "grid_drawable_id": 101, "main_drawable_id": 102, "certificate_id": 103,
+                "companion_id": 104, "callbacks": callbacks, "held_claim": False,
+                "frontier": {"generation": generation, "tick": 0, "revision": 1, "simulation_revision": 1,
+                    "extent": [512,512], "current_sha256": f"{generation:064x}", "previous_sha256": "a"*64}}
+        for index, label in enumerate(target.CAMERA_LABELS):
+            before = camera_state(index + 1, index == 0, 0 if index == 0 else 1)
+            after = camera_state(index + 1, False, 1)
+            self.camera.append({"label": label, "before": before, "after": after,
+                "transitions": [copy.deepcopy(after)] if index == 0 else [],
+                "only_ordinary_camera_control": True, "maximum_cycles": 4, "native_frontier_unchanged": True,
+                "original_main_sha256": self.inputs["godot/scripts/main.gd"],
+                "original_cache_sha256": self.inputs["godot/scripts/palette_presentation_cache.gd"]})
+        self.footer["camera_preconditions"] = self.camera
+
     def tearDown(self):
         self.temp.cleanup()
 
     def validate(self):
         self.log.write_text("EMISSION_TARGET_STEP_HDR_CONTROL " + json.dumps(self.control) + "\n" +
+            "".join("EMISSION_TARGET_STEP_CAMERA " + json.dumps(row) + "\n" for row in self.camera) +
             "".join("EMISSION_TARGET_STEP_ROW " + json.dumps(row) + "\n" for row in self.rows) +
             "EMISSION_TARGET_STEP_RESULT " + json.dumps(self.footer) + "\n" +
             "REAL_STEP_LIFETIME_RESULT " + json.dumps(self.base) + "\n", encoding="utf-8")
@@ -384,6 +417,129 @@ class StepControls(unittest.TestCase):
     def test_raw_hdr_and_epoch_types_cannot_be_forged(self):
         self.rows[4]["state"]["tick"] = False
         with self.assertRaisesRegex(ValueError, "epoch field"):
+            self.validate()
+
+
+    def test_actual_grid_camera_preconditions_are_retained(self):
+        self.assertEqual(self.validate()["camera_preconditions"], self.camera)
+
+    def test_camera_observations_cannot_be_missing_or_reordered(self):
+        self.camera[0], self.camera[1] = self.camera[1], self.camera[0]
+        with self.assertRaisesRegex(ValueError, "preconditions"):
+            self.validate()
+
+    def test_first_actual_grid_consumer_must_be_observed(self):
+        self.camera[0]["before"] = copy.deepcopy(self.camera[0]["after"])
+        self.camera[0]["transitions"] = []
+        with self.assertRaisesRegex(ValueError, "grid listener"):
+            self.validate()
+
+    def test_foreign_consumer_cannot_be_named_as_grid(self):
+        callback = self.camera[0]["before"]["callbacks"][-1]
+        for key, value in (("object_id", 999), ("method", "_texture_changed"),
+                           ("scripted", True), ("unbound", 1), ("bound", 1), ("flags", 1)):
+            with self.subTest(field=key):
+                original = callback[key]
+                callback[key] = value
+                with self.assertRaises(ValueError):
+                    self.validate()
+                callback[key] = original
+
+    def test_unknown_callback_is_not_a_camera_precondition(self):
+        self.camera[0]["before"]["callbacks"][-1]["kind"] = "foreign"
+        with self.assertRaisesRegex(ValueError, "Unknown"):
+            self.validate()
+
+    def test_grid_retirement_must_be_real(self):
+        self.camera[0]["after"]["grid_active"] = True
+        with self.assertRaisesRegex(ValueError, "grid consumer"):
+            self.validate()
+
+    def test_ordinary_requested_policy_cannot_be_disabled(self):
+        self.camera[0]["after"]["palette_requested"] = False
+        with self.assertRaisesRegex(ValueError, "ordinary unheld"):
+            self.validate()
+
+    def test_camera_cannot_run_during_held_native_claim(self):
+        for row in self.camera:
+            with self.subTest(label=row["label"]):
+                row["before"]["held_claim"] = True
+                with self.assertRaisesRegex(ValueError, "ordinary unheld"):
+                    self.validate()
+                row["before"]["held_claim"] = False
+
+    def test_every_native_frontier_field_must_stay_exact(self):
+        for key, value in (("generation", 2), ("tick", 1), ("revision", 2),
+                           ("simulation_revision", 2), ("extent", [513,512]),
+                           ("current_sha256", "f"*64), ("previous_sha256", "f"*64)):
+            with self.subTest(field=key):
+                row = self.camera[0]["transitions"][0]["frontier"]
+                original = row[key]
+                row[key] = value
+                with self.assertRaises(ValueError):
+                    self.validate()
+                row[key] = original
+
+    def test_camera_frontier_types_are_not_boolean_or_float_aliases(self):
+        for key, value in (("tick", False), ("extent", [512.0,512])):
+            with self.subTest(field=key):
+                row = self.camera[0]["before"]["frontier"]
+                original = row[key]
+                row[key] = value
+                with self.assertRaisesRegex(ValueError, "frontier"):
+                    self.validate()
+                row[key] = original
+
+    def test_original_next_preset_and_four_cycle_bound_are_required(self):
+        self.camera[0]["transitions"][0]["view_index"] = 3
+        self.camera[0]["transitions"][0]["view"] = [960,540]
+        with self.assertRaisesRegex(ValueError, "next original preset"):
+            self.validate()
+
+    def test_initial_view_must_match_original_preset(self):
+        self.camera[0]["before"]["view"] = [321,180]
+        with self.assertRaisesRegex(ValueError, "ordinary unheld"):
+            self.validate()
+
+    def test_more_than_four_cycles_is_not_a_bounded_precondition(self):
+        self.camera[0]["transitions"] *= 5
+        with self.assertRaisesRegex(ValueError, "four original"):
+            self.validate()
+
+    def test_direct_reason_must_come_from_original_cost_policy(self):
+        self.camera[1]["before"]["grid_reason"] = "disabled_by_test"
+        self.camera[1]["after"]["grid_reason"] = "disabled_by_test"
+        with self.assertRaisesRegex(ValueError, "direct-render policy"):
+            self.validate()
+
+    def test_both_exact_source_hashes_are_required(self):
+        for key in ("original_main_sha256", "original_cache_sha256"):
+            with self.subTest(field=key):
+                original = self.camera[0][key]
+                self.camera[0][key] = "f"*64
+                with self.assertRaisesRegex(ValueError, "source"):
+                    self.validate()
+                self.camera[0][key] = original
+
+    def test_publication_callback_must_bind_its_actual_texture(self):
+        self.camera[0]["before"]["callbacks"][0]["bound_texture_id"] = 202
+        with self.assertRaisesRegex(ValueError, "publication callback"):
+            self.validate()
+
+    def test_current_main_consumer_cannot_be_alias_substituted(self):
+        self.camera[0]["before"]["callbacks"][2]["object_id"] = 101
+        with self.assertRaisesRegex(ValueError, "TextureRect"):
+            self.validate()
+
+    def test_camera_result_cannot_omit_last_transition(self):
+        self.camera[0]["after"]["view_index"] = 2
+        self.camera[0]["after"]["view"] = [640,360]
+        with self.assertRaisesRegex(ValueError, "direct-render policy"):
+            self.validate()
+
+    def test_actual_camera_receipts_are_not_reason_strings_only(self):
+        self.camera[0]["only_ordinary_camera_control"] = False
+        with self.assertRaisesRegex(ValueError, "source or bounded control"):
             self.validate()
 
 

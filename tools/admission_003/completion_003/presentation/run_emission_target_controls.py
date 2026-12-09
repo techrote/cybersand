@@ -31,6 +31,7 @@ INPUTS = (
     "godot/scripts/emission_presentation_reuse.gd", "godot/scripts/main.gd",
     "godot/shaders/material_emission.gdshader", "godot/shaders/glow_composite.gdshader",
     "godot/scripts/palette_material_domain_certificate.gd", "godot/scripts/vapour_source_certificate.gd",
+    "godot/scripts/palette_presentation_cache.gd",
     "godot/tests/probe_emission_target_reuse.gd", "godot/tests/probe_emission_target_main.gd",
     "godot/tests/probe_paused_step_lifetime.gd", "godot/tests/probe_emission_target_step.gd",
     "godot/tests/test_workbench_step_material_completion.gd", "godot/tests/play_life010_live_delivery_worker.gd",
@@ -269,6 +270,112 @@ STEP_LABELS = ["install_1", "changed_step_complete", "duplicate_completion_same_
     "reset_completed", "install_3", "held_stop_before_native_claim"]
 
 
+
+CAMERA_PRESETS = [[320, 180], [480, 270], [640, 360], [960, 540]]
+CAMERA_LABELS = ["install_1", "install_2", "reset_completed", "install_3"]
+
+
+def read_step_camera(log, footer, inputs):
+    rows = log_records(log, "EMISSION_TARGET_STEP_CAMERA ")
+    require(rows == footer.get("camera_preconditions")
+            and all(isinstance(row, dict) for row in rows)
+            and [row.get("label") for row in rows] == CAMERA_LABELS,
+            "Actual bounded ordinary camera preconditions are missing")
+    def state(value):
+        require(isinstance(value, dict) and value.get("palette_requested") is True
+                and value.get("held_claim") is False and type(value.get("grid_active")) is bool
+                and isinstance(value.get("grid_reason"), str)
+                and type(value.get("view_index")) is int and 0 <= value["view_index"] < 4
+                and isinstance(value.get("view"), list) and len(value["view"]) == 2
+                and all(type(x) is int and x > 0 for x in value["view"])
+                and value["view"] == CAMERA_PRESETS[value["view_index"]],
+                "Camera observation is not the ordinary unheld owner policy")
+        owners = ("grid_drawable_id", "main_drawable_id", "certificate_id", "companion_id")
+        require(all(type(value.get(key)) is int and value[key] > 0 for key in owners)
+                and len({value[key] for key in owners}) == 4, "Camera callback owner identities differ")
+        frontier = value.get("frontier", {})
+        require(isinstance(frontier, dict) and all(type(frontier.get(key)) is int and frontier[key] >= 0
+                    for key in ("generation", "tick", "revision", "simulation_revision"))
+                and frontier["generation"] > 0 and frontier["revision"] == frontier["simulation_revision"]
+                and frontier.get("extent") == [512, 512]
+                and all(type(x) is int for x in frontier["extent"])
+                and all(isinstance(frontier.get(key), str) and HEX.fullmatch(frontier[key])
+                        for key in ("current_sha256", "previous_sha256")),
+                "Original512 native image frontier is incomplete")
+        callbacks = value.get("callbacks")
+        require(isinstance(callbacks, list) and 3 <= len(callbacks) <= 8, "Actual callback inventory missing")
+        count = {(slot, kind): 0 for slot in ("current", "previous")
+                 for kind in ("publication", "vapour", "main", "grid")}
+        identities = {}
+        for callback in callbacks:
+            require(isinstance(callback, dict), "Actual callback entry must be a record")
+            slot, kind = callback.get("slot"), callback.get("kind")
+            require((slot, kind) in count and type(callback.get("flags")) is int and callback["flags"] == 0
+                    and type(callback.get("custom")) is bool and type(callback.get("scripted")) is bool
+                    and all(type(callback.get(key)) is int and callback[key] >= 0
+                            for key in ("bound", "unbound", "bound_texture_id"))
+                    and all(type(callback.get(key)) is int and callback[key] > 0
+                            for key in ("object_id", "texture_id", "texture_rid")),
+                    "Unknown, deferred or wrapped publication observer is not a camera precondition")
+            identity = (callback["texture_id"], callback["texture_rid"])
+            require(slot not in identities or identities[slot] == identity, "Callback texture alias differs")
+            identities[slot] = identity
+            count[(slot, kind)] += 1
+            if kind == "publication":
+                require(callback["object_id"] == value["certificate_id"] and callback.get("method") == "_changed"
+                        and callback["bound"] == 1 and callback["unbound"] == 0
+                        and callback["bound_texture_id"] == callback["texture_id"],
+                        "Original publication callback binding differs")
+            elif kind == "vapour":
+                require(callback["object_id"] == value["companion_id"] and callback.get("method") == "_texture_changed"
+                        and callback["bound"] == callback["unbound"] == callback["bound_texture_id"] == 0,
+                        "Original vapour callback differs")
+            else:
+                owner = "main_drawable_id" if kind == "main" else "grid_drawable_id"
+                require(callback["object_id"] == value[owner] and callback.get("object_class") == "TextureRect"
+                        and callback["scripted"] is False and callback["custom"] is True
+                        and callback.get("method") == "TextureRect::_texture_changed"
+                        and callback["bound"] == callback["unbound"] == callback["bound_texture_id"] == 0,
+                        "Actual plain native TextureRect callback differs")
+                if kind == "main": require(slot == "current", "Main drawable no longer owns the current texture")
+        require(set(identities) == {"current", "previous"} and all(identities["current"][index] != identities["previous"][index] for index in range(2))
+                and all(count[(slot, "publication")] == 1 and count[(slot, "vapour")] <= 1
+                        for slot in ("current", "previous"))
+                and count[("current", "main")] == 1 and count[("previous", "main")] == 0,
+                "Both genuine publication histories and current Main consumer are required")
+        grids = count[("current", "grid")] + count[("previous", "grid")]
+        require(grids == int(value["grid_active"]), "Live original grid consumer and active policy disagree")
+        return grids
+
+    for index, row in enumerate(rows):
+        require(row.get("only_ordinary_camera_control") is True and row.get("maximum_cycles") == 4
+                and row.get("native_frontier_unchanged") is True
+                and row.get("original_main_sha256") == inputs["godot/scripts/main.gd"]
+                and row.get("original_cache_sha256") == inputs["godot/scripts/palette_presentation_cache.gd"],
+                "Original camera/cache source or bounded control differs")
+        before, after, transitions = row.get("before"), row.get("after"), row.get("transitions")
+        grids = state(before)
+        state(after)
+        require(isinstance(transitions, list) and len(transitions) <= 4,
+                "Camera precondition exceeded the four original presets")
+        if index == 0:
+            require(grids == 1 and bool(transitions), "First actual small-world grid listener mechanism was not observed")
+        for ordinal, observed in enumerate(transitions):
+            state(observed)
+            expected_index = (before["view_index"] + ordinal + 1) % 4
+            require(observed["view_index"] == expected_index and observed["view"] == CAMERA_PRESETS[expected_index],
+                    "Camera transition did not use the next original preset")
+        for observed in [*transitions, after]:
+            require(observed["frontier"] == before["frontier"]
+                    and all(observed[key] == before[key] for key in
+                            ("grid_drawable_id", "main_drawable_id", "certificate_id", "companion_id")),
+                    "Camera precondition changed native work, immutable images or callback owners")
+        require(after == (transitions[-1] if transitions else before)
+                and after["grid_active"] is False and after["grid_reason"] == "direct_path_cheaper_or_capacity",
+                "Original direct-render policy did not retire its own grid consumer")
+    return rows
+
+
 def read_step(log, root, inputs, source, native):
     control = transport(log, "EMISSION_TARGET_STEP_HDR_CONTROL ")
     base = single(log, "REAL_STEP_LIFETIME_RESULT ")
@@ -296,6 +403,7 @@ def read_step(log, root, inputs, source, native):
             and footer.get("original_mature_qualification") is False
             and footer.get("performance_qualification") is False,
             "Actual graphical Step scope/source/runtime differs")
+    camera_rows = read_step_camera(log, footer, inputs)
     retired = footer.get("retired_status", {})
     require(retired.get("retired") is True and retired.get("active") is False
             and retired.get("pending_draw") is False and retired.get("program_valid") is False
@@ -401,7 +509,7 @@ def read_step(log, root, inputs, source, native):
                 and runner.sha256(path) == packet[digest_key], "Actual retained packet bytes differ")
     require({p.name for p in Path(root).glob("*.rgbaf")} == files, "Step raw frame inventory differs")
     return {"status": "passed", "rows": len(rows), "raw_frames": len(files), "hdr_transport": control,
-            "original_base": base, "retired_packet": packet, "raw_log_sha256": runner.sha256(Path(log)),
+            "camera_preconditions": camera_rows, "original_base": base, "retired_packet": packet, "raw_log_sha256": runner.sha256(Path(log)),
             "completed_step_route": "actual disposition retained; not assumed reserved",
             "pending_reset_and_stop_claims": "genuine reserved claims cancelled before native ticking",
             "original_mature_qualification": False, "performance_qualification": False, "physical_acceptance": False}

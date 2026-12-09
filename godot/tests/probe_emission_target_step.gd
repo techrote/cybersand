@@ -14,6 +14,103 @@ var cache_helper: RefCounted
 var cache_transport: Dictionary = {}
 var cache_last_install: Dictionary = {}
 
+const CameraMain = preload("res://scripts/main.gd")
+const CACHE_VIEW_PRESETS: Array[Vector2i] = [Vector2i(320,180),Vector2i(480,270),Vector2i(640,360),Vector2i(960,540)]
+var cache_camera_rows: Array[Dictionary] = []
+
+func cache_callback_inventory() -> Array[Dictionary]:
+	var rows: Array[Dictionary] = []
+	for index: int in range(2):
+		var value: ImageTexture = host.texture if index==0 else host.previous_texture
+		var record: Dictionary = host._palette_domain_certificate._known(value)
+		for connection: Dictionary in value.changed.get_connections():
+			var callback: Callable = connection.get("callable",Callable())
+			var owner: Object = callback.get_object()
+			var native_plain: bool = callback.is_custom() and callback.get_method()==&"TextureRect::_texture_changed" \
+				and callback.get_bound_arguments_count()==0 and callback.get_unbound_arguments_count()==0 \
+				and is_instance_valid(owner) and owner.get_class()=="TextureRect" and owner.get_script()==null
+			var kind: String = "foreign"
+			if int(connection.get("flags",0))==0:
+				if callback==record.get("callback",Callable()): kind="publication"
+				elif callback==Callable(host._vapour_source_certificate,"_texture_changed"): kind="vapour"
+				elif native_plain and index==0 and owner==host.world_view and host.world_view.texture==value: kind="main"
+				elif native_plain and owner==host._palette_presentation_cache.drawable \
+					and host._palette_presentation_cache.active and owner.texture==value: kind="grid"
+			rows.append({"slot":"current" if index==0 else "previous","kind":kind,
+				"flags":int(connection.get("flags",0)),"method":str(callback.get_method()),"custom":callback.is_custom(),
+				"bound":callback.get_bound_arguments_count(),"unbound":callback.get_unbound_arguments_count(),
+				"object_id":owner.get_instance_id() if is_instance_valid(owner) else 0,
+				"object_class":owner.get_class() if is_instance_valid(owner) else "invalid",
+				"scripted":owner.get_script()!=null if is_instance_valid(owner) else true,
+				"texture_id":value.get_instance_id(),
+				"bound_texture_id":int(callback.get_bound_arguments()[0]) if kind=="publication" and callback.get_bound_arguments_count()==1 else 0,
+				"object_path":str(owner.get_path()) if owner is Node and owner.is_inside_tree() else "",
+				"texture_rid":value.get_rid().get_id()})
+	return rows
+
+func cache_camera_state() -> Dictionary:
+	var snapshot: CyberSimulationSnapshot = host.latest_snapshot
+	var paint: Dictionary = live_worker.paint_state()
+	var extent: Vector2i = paint.get("extent",Vector2i.ZERO)
+	var view: Vector2i = host.current_view_size
+	var gate: Dictionary = live_worker.gate_state()
+	return {"view":[view.x,view.y],"view_index":host.view_size_index,
+		"palette_requested":host._palette_cache_requested,
+		"grid_active":host._palette_presentation_cache.active,"grid_reason":host._palette_presentation_cache.reason,
+		"grid_drawable_id":host._palette_presentation_cache.drawable.get_instance_id(),
+		"main_drawable_id":host.world_view.get_instance_id(),
+		"certificate_id":host._palette_domain_certificate.get_instance_id(),
+		"companion_id":host._vapour_source_certificate.get_instance_id(),
+		"callbacks":cache_callback_inventory(),
+		"held_claim":bool(gate.get("extracted",false)) and not bool(gate.get("returned",false)),
+		"frontier":{"generation":snapshot.render_world_generation,"tick":snapshot.tick_index,
+			"revision":snapshot.world_revision,"simulation_revision":snapshot.simulation_world_revision,
+			"extent":[extent.x,extent.y],"current_sha256":bytes_sha(host._presentation_current_bytes),
+			"previous_sha256":bytes_sha(host._presentation_previous_bytes)}}
+
+func cache_direct_camera(label: String) -> bool:
+	# Only the ordinary camera control changes. The original small Water World,
+	# native work and callback authority remain unchanged. Never cycle while a
+	# real native preclaim is held; reset calls this only after its owner returned.
+	if not require(CameraMain.VIEW_SIZE_PRESETS==CACHE_VIEW_PRESETS,"exact four original camera presets"): return false
+	if not require(idle() and image_current(),"camera precondition starts at the actual paused image frontier"): return false
+	var before: Dictionary = cache_camera_state()
+	if not require(not bool(before.held_claim) and bool(before.palette_requested),
+		"ordinary requested palette policy and unheld native owner before camera precondition"): return false
+	for callback: Dictionary in before.callbacks:
+		if not require(callback.kind!="foreign","camera precondition refuses any unidentified publication callback"): return false
+	var grid_count: int = 0
+	for callback: Dictionary in before.callbacks:
+		if callback.kind=="grid": grid_count+=1
+	if label=="install_1" and not require(bool(before.grid_active) and grid_count>0,
+		"actual first small Water fixture has the original live grid TextureRect consumer"): return false
+	var transitions: Array[Dictionary] = []
+	for index: int in range(CACHE_VIEW_PRESETS.size()):
+		if not host._palette_presentation_cache.active \
+			and host._palette_presentation_cache.reason=="direct_path_cheaper_or_capacity": break
+		if not require(host.cycle_view_size(),"ordinary camera cycle admitted without native work"): return false
+		await process_frame
+		await process_frame
+		var observed: Dictionary = cache_camera_state()
+		if not require(observed.frontier==before.frontier and not bool(observed.held_claim),
+			"ordinary camera cycle preserves native generation/tick/revision and both immutable images"): return false
+		transitions.append(observed)
+	var after: Dictionary = cache_camera_state()
+	if not require(after.frontier==before.frontier and not bool(after.held_claim)
+		and bool(after.palette_requested) and not bool(after.grid_active)
+		and after.grid_reason=="direct_path_cheaper_or_capacity",
+		"original direct-render cost policy reached without changing the native fixture"): return false
+	for callback: Dictionary in after.callbacks:
+		if not require(callback.kind!="foreign" and callback.kind!="grid",
+			"original inactive grid consumer retired before returned emission reuse"): return false
+	var row: Dictionary = {"label":label,"before":before,"transitions":transitions,"after":after,
+		"only_ordinary_camera_control":true,"maximum_cycles":4,"native_frontier_unchanged":true,
+		"original_main_sha256":FileAccess.get_sha256("res://scripts/main.gd"),
+		"original_cache_sha256":FileAccess.get_sha256("res://scripts/palette_presentation_cache.gd")}
+	cache_camera_rows.append(row)
+	print("EMISSION_TARGET_STEP_CAMERA ",JSON.stringify(row))
+	return failures.is_empty()
+
 func cache_target() -> void:
 	var viewport := SubViewport.new()
 	viewport.disable_3d = true
@@ -128,6 +225,7 @@ func install_material_fixture(moving: bool) -> bool:
 		print("EMISSION_TARGET_STEP_HDR_CONTROL ",JSON.stringify(cache_transport))
 		cache_target()
 	cache_installs += 1
+	if not await cache_direct_camera("install_"+str(cache_installs)): return false
 	if not await cache_row("install_"+str(cache_installs)): return false
 	cache_last_install = cache_rows.back().duplicate(true)
 	return failures.is_empty()
@@ -145,6 +243,8 @@ func one_step(label: String,moving: bool) -> bool:
 	return failures.is_empty()
 
 func deliver_completion(label: String) -> bool:
+	if label=="late_completion_after_replacement":
+		if not await cache_direct_camera("reset_completed"): return false
 	# The inherited owner consumes the actual retained packet and proves its
 	# stale/duplicate rejection before any material, Step or publication change.
 	if not await cache_wait_return(label+" before delivery"): return false
@@ -195,7 +295,7 @@ func close_at_real_claim() -> void:
 		await process_frame
 		require(not is_instance_valid(retired_reference),"literal Step target also retires naturally")
 	var result: Dictionary = {"schema":"cybersand.emission-target-step.correctness.v1",
-		"rows":cache_rows,"installs":cache_installs,"checks":checks,"failures":failures,
+		"rows":cache_rows,"camera_preconditions":cache_camera_rows,"installs":cache_installs,"checks":checks,"failures":failures,
 		"retired_status":status,"natural_shutdown":not is_instance_valid(host)
 			and not live_worker._thread.is_started(),"actual_claims":live_worker.gate_history(),
 		"source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
