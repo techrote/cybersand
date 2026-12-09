@@ -11,6 +11,7 @@ loaded byte-for-byte and remain the authority for all eight input files.
 from __future__ import annotations
 
 import argparse
+import base64
 from datetime import datetime, timezone
 import hashlib
 import importlib.util
@@ -673,6 +674,27 @@ def review(args, pins, modules, helpers, observer, scratch):
     return record
 
 
+def print_kit_carrier(path, expected, observer, application):
+    """Expose the verified original ZIP unchanged; no archive is regenerated."""
+    require(path.is_file() and not path.is_symlink(), "Owner carrier requires the original regular ZIP")
+    require(0 < path.stat().st_size <= 256 * 1024, "Owner carrier exceeds the bounded ZIP size")
+    raw = path.read_bytes()
+    require(0 < len(raw) <= 256 * 1024 and len(raw) == expected["bytes"] and sha(raw) == expected["sha256"],
+            "Owner carrier original ZIP identity differs")
+    encoded = base64.b64encode(raw).decode("ascii")
+    chunks = [encoded[index:index + 4096] for index in range(0, len(encoded), 4096)]
+    header = {"schema": "cybersand.owner-kit-log-carrier.v1", "bytes": len(raw),
+        "sha256": sha(raw), "chunks": len(chunks), "chunk_characters": 4096,
+        "observer": observer, "application": application, "physical_acceptance": False}
+    sealed = json.dumps(header, sort_keys=True, allow_nan=False)
+    print("OWNER_KIT_CARRIER_BEGIN " + sealed)
+    for index, value in enumerate(chunks):
+        print("OWNER_KIT_CARRIER_CHUNK " + json.dumps({"index": index, "base64": value},
+            sort_keys=True, allow_nan=False))
+    print("OWNER_KIT_CARRIER_END " + sealed)
+    return header
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("prepare", "review"))
@@ -719,6 +741,8 @@ def main(argv=None):
         summary["outer"] = result["outer"]
         summary["package_manifest_sha256"] = result["package_manifest_sha256"]
         summary["byte_identical_regeneration"] = result["byte_identical_regeneration"]
+    carrier_path = (args.output if args.mode == "prepare" else args.work / "owner-package-original") / "owner-kit.zip"
+    summary["log_carrier"] = print_kit_carrier(carrier_path, result["inner"], observer, pins["application"])
     print("OWNER_REFRESH_RECEIPT " + json.dumps(summary, sort_keys=True, allow_nan=False))
     return 0
 

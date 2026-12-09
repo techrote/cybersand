@@ -1,6 +1,9 @@
 """Focused custody adversaries for hosted preparation, never physical execution."""
 from pathlib import Path
 import copy
+import base64
+import contextlib
+import io
 import json
 import os
 import tempfile
@@ -387,6 +390,68 @@ class SharedMetadataBudgetTests(unittest.TestCase):
             with self.assertRaises(subject.subprocess.TimeoutExpired):
                 subject.git(Path("/repo"), "rev-parse", "HEAD")
             self.assertEqual(subject._METADATA_REMAINING, -0.5)
+
+
+class OriginalZipCarrierTests(unittest.TestCase):
+    def carrier(self, path, expected):
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            header = subject.print_kit_carrier(path, expected, {"source": "a" * 40, "run_attempt": 2},
+                                              {"source": "b" * 40, "tree": "c" * 40})
+        return header, output.getvalue().splitlines()
+
+    def test_exact_multichunk_binary_carrier_reassembles_the_original_zip(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "original.zip"
+            with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_STORED) as archive:
+                archive.writestr("all-byte-values.bin", bytes(range(256)) * 32)
+            raw = path.read_bytes()
+            expected = {"bytes": len(raw), "sha256": subject.sha(raw)}
+            header, lines = self.carrier(path, expected)
+            self.assertEqual(lines[0], "OWNER_KIT_CARRIER_BEGIN " + json.dumps(header, sort_keys=True))
+            self.assertEqual(lines[-1], "OWNER_KIT_CARRIER_END " + json.dumps(header, sort_keys=True))
+            rows = [json.loads(line.removeprefix("OWNER_KIT_CARRIER_CHUNK ")) for line in lines[1:-1]]
+            self.assertGreater(len(rows), 1)
+            self.assertEqual([row["index"] for row in rows], list(range(header["chunks"])))
+            self.assertEqual(len(lines), header["chunks"] + 2)
+            self.assertTrue(all(0 < len(row["base64"]) <= 4096 for row in rows))
+            restored = base64.b64decode("".join(row["base64"] for row in rows), validate=True)
+            self.assertEqual(restored, raw)
+            self.assertEqual(subject.sha(restored), header["sha256"])
+            self.assertEqual(header["bytes"], len(restored))
+            self.assertFalse(header["physical_acceptance"])
+            self.assertEqual(path.read_bytes(), raw)
+
+    def test_changed_original_bytes_or_recorded_size_refuse_before_any_output(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "original.zip"
+            path.write_bytes(b"actual original bytes")
+            for expected in ({"bytes": 21, "sha256": "0" * 64},
+                             {"bytes": 1, "sha256": subject.digest(path)}):
+                output = io.StringIO()
+                with contextlib.redirect_stdout(output), self.assertRaisesRegex(ValueError, "identity"):
+                    subject.print_kit_carrier(path, expected, {}, {})
+                self.assertEqual(output.getvalue(), "")
+
+    def test_empty_and_oversized_originals_are_refused_without_reading(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "original.zip"
+            for raw in (b"", b"x" * (256 * 1024 + 1)):
+                path.write_bytes(raw)
+                with mock.patch.object(Path, "read_bytes", side_effect=AssertionError("must not read")), \
+                        self.assertRaisesRegex(ValueError, "bounded"):
+                    self.carrier(path, {})
+
+    def test_symlink_or_missing_original_is_refused(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            original = root / "original.zip"
+            original.write_bytes(b"original")
+            link = root / "alias.zip"
+            link.symlink_to(original)
+            for path in (link, root / "missing.zip", root):
+                with self.subTest(path=path), self.assertRaisesRegex(ValueError, "regular"):
+                    self.carrier(path, {})
 
 
 if __name__ == "__main__":

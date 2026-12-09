@@ -55,7 +55,7 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/owner-audit"
           "$RUNNER_TEMP/owner-audit/bin/python" -m pip install --require-hashes -r tools/requirements-ci-audit.txt
-      - name: Execute new33, original13 and unchanged auxiliary7 controls
+      - name: Execute new37, original13 and unchanged auxiliary7 controls
         timeout-minutes: 5
         run: |
           python -B -m unittest discover -s tools/admission_003/completion_003/owner_recovery -p test_hosted_refresh.py -v
