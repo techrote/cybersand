@@ -26,6 +26,7 @@ FOUNDATION_PERFORMANCE_CLOSURE_MISSION = "CUMULATIVE-FOUNDATION-PERFORMANCE-CLOS
 FOUNDATION_DEFINITIVE_ADMISSION_MISSION = "CUMULATIVE-FOUNDATION-DEFINITIVE-ADMISSION-003"
 ASTRA_COMPLETION_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-003"
 ASTRA_COLUMN_SUCCESSOR_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-003-EXACT-COLUMN-SUCCESSOR"
+ASTRA_PALETTE_COMPLETION_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-004"
 # This single new path belongs exclusively to the accepted-liquid source join.
 LIQUID_PREFLIGHT_ONLY_PATHS = frozenset(("native/src/world_inertial.inc",))
 # Renderer source admission is exclusive to this later programme. It cannot
@@ -91,6 +92,9 @@ MISSION_PATHS = {
     # Preserve the accepted copy/fresh-gather entries above as their own epoch.
     # Later retained-column invalidation still owns only these two exact files.
     ASTRA_COLUMN_SUCCESSOR_MISSION: frozenset(("native/src/world.cpp", "native/src/world_wave.inc")),
+    # The later palette correction owns only the exact reviewed palette bytes.
+    # It cannot reopen the preceding native, botanical or scientific scopes.
+    ASTRA_PALETTE_COMPLETION_MISSION: PALETTE_ADMISSION_PATHS,
 }
 MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2,
                  NATIVE_CONVERGENCE_MISSION: 3, MECHANICAL_CONVERGENCE_MISSION: 4,
@@ -98,7 +102,8 @@ MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION
                  FOUNDATION_PERFORMANCE_CLOSURE_MISSION: 7,
                  FOUNDATION_DEFINITIVE_ADMISSION_MISSION: 8,
                  ASTRA_COMPLETION_MISSION: 9,
-                 ASTRA_COLUMN_SUCCESSOR_MISSION: 10}
+                 ASTRA_COLUMN_SUCCESSOR_MISSION: 10,
+                 ASTRA_PALETTE_COMPLETION_MISSION: 11}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 
@@ -335,6 +340,18 @@ TRANSITIONS += (
      "to_lf_sha256": "29122ed96b1c0d263ae69f8482ca1155175bdee5190a51d9108fa3ef1343e1e1",
      "record": "docs/audits/cumulative-foundation-performance-closure-002/2026-12-08-wave-column-source-admission.md",
      "mission": ASTRA_COLUMN_SUCCESSOR_MISSION},
+)
+
+
+# The reviewed implementation is already committed in this source ancestry.
+# This source registration preserves every earlier transition and qualification.
+TRANSITIONS += (
+    {"path": "godot/shaders/material_palette.gdshader",
+     "source_commit": "3daa5b2993968993e28444d5d9c4184f08205140",
+     "from_lf_sha256": "8f8c6021b259f9e5eddf2ddbd463796951cf8d13f5295e5b2d8da7b934a67349",
+     "to_lf_sha256": "02351ec1b2cee3f21272c74f6f1952c0152cac1141ec780a00251c7c68fceecf",
+     "record": "docs/audits/cumulative-foundation-definitive-admission-003/2026-12-09-completion004-eight-id-source-admission.md",
+     "mission": ASTRA_PALETTE_COMPLETION_MISSION},
 )
 
 

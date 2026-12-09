@@ -4,7 +4,7 @@ document-kind: contract
 canonical-for: [material-visual-projection, palette-program-appearance, render-upload-cost]
 status: Current
 scope: Native RG8 presentation, palette/program LUTs, shader flair, temporal smoothing, glow, and current GPU upload limitation
-last-reviewed: 2026-12-08
+last-reviewed: 2026-12-09
 related-documents: [material-visual-pattern-library.md, ../reference/material-effects-register.md, themed-construction-materials.md, materials-and-rule-kernels.md, ../architecture/rendering-and-gameplay-bridges.md, ../architecture/item-authored-material-programs.md]
 ---
 
@@ -58,6 +58,27 @@ the immutable-domain certificate still rejects every unknown live observer.
 Ordinary and full-history reactivation bind the exact current/previous planes
 before enabling target updates. A returned regional target remains attached
 while frozen for reuse: `UPDATE_DISABLED` alone is not retirement authority.
+
+### Exact eight-ID finish dispatch candidate
+
+**Experimental / Draft / HOLD:** the Completion004 candidate wraps the two large
+building-finish and material-flair switches with exact integer division-by-eight
+selection on the existing ANGLE path. Original case bodies, shared labels,
+original final default, floating-point expressions, effects, both histories and
+live controls remain unchanged. Native OpenGL retains its original program.
+The bounded source transformer reconstructs the complete P shader by removing
+only its added wrappers; the copied no-op defaults introduce no physical or
+rendering approximation. Default material-domain masks remain31 and7, explicit
+OFF still selects the complete shader, and regional caching remains default-OFF.
+
+The [exact source-admission record](../audits/cumulative-foundation-definitive-admission-003/2026-12-09-completion004-eight-id-source-admission.md)
+binds the real implementation ancestor, palette-only order11 transition and
+separate observed sources. The isolated ea6 compiler comparison improved its
+balanced mean by11.2309964%, while its complete-shader original Main cases still
+failed. Selected numerical/body/regional passes are distinct from final-source
+Mature, complete Linux/Windows application, portable and physical acceptance.
+Authentic native/Rapier builds remain unchanged; changed application provenance
+requires the original successful prerequisites and independent publication review.
 
 ### Exact material-domain construction experiment
 

@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Short onboarding sequence and checkpoint protocol; product intent, source identity and contracts have canonical homes
 canonical-for: [development-onboarding]
-last-reviewed: 2026-12-05
+last-reviewed: 2026-12-09
 related-documents: [source-checkpoint-and-recovery.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, microscenarios-programme.md, development-claims-remediation-programme.md, water-hybrid-pressure-extension-programme.md, github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -19,6 +19,15 @@ correction and source-matched runtime publication. Preserve original gates,
 failures, selected physics laws and runtime pins. Keep Draft/HOLD until actual
 final-source qualification completes; earlier Draft documentation checks skip
 committed-runtime provenance and cannot establish Ready admission.
+
+The [Completion004 eight-ID dispatch candidate](../systems/material-appearance-and-rendering.md#exact-eight-id-finish-dispatch-candidate)
+preserves the original finish bodies and all existing defaults. Its isolated
+compiler result, selected original controls and failed complete-shader startup
+remain separate source-specific evidence. Palette-only ordered registration
+prepares actual final-source qualification; it grants no application, scientific,
+portable, physical or merge acceptance. Preserve original fresh/selected
+application prerequisites and authenticate the later provenance-only frontier
+without relabelling the retained native or Rapier binaries.
 
 ## PressureFlow production reconciliation — 2026-12-04
 

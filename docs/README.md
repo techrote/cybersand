@@ -4,7 +4,7 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-12-06
+last-reviewed: 2026-12-09
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
@@ -46,6 +46,12 @@ The #780/#784 integration prerequisites are complete; this successor's actual
 source, Windows extraction and owner acceptance remain separately recorded.
 
 ## Cumulative presentation performance closure
+
+The [Completion004 exact eight-ID finish candidate](systems/material-appearance-and-rendering.md#exact-eight-id-finish-dispatch-candidate)
+retains complete visual behavior and existing defaults. Its [palette-only source
+registration](audits/cumulative-foundation-definitive-admission-003/2026-12-09-completion004-eight-id-source-admission.md)
+keeps source proof, compiler measurements, original failures and final-source
+qualification separate. PR #966 remains Experimental / Draft / HOLD.
 
 The [completion-002 material-domain candidate](systems/material-appearance-and-rendering.md#exact-material-domain-construction-experiment)
 and [source-guarded qualification tools](../tools/admission_003/completion_002/qualification/README.md)

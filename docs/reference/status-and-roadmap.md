@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-07
+last-reviewed: 2026-12-09
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -31,6 +31,15 @@ authority for those separate candidates.
 
 
 ## Admission 003 rendering contracts — Draft/HOLD
+
+The [Completion004 eight-ID dispatch candidate](../systems/material-appearance-and-rendering.md#exact-eight-id-finish-dispatch-candidate)
+preserves the original finish bodies and all existing defaults. Its isolated
+compiler result, selected original controls and failed complete-shader startup
+remain separate source-specific evidence. Palette-only ordered registration
+prepares actual final-source qualification; it grants no application, scientific,
+portable, physical or merge acceptance. Preserve original fresh/selected
+application prerequisites and authenticate the later provenance-only frontier
+without relabelling the retained native or Rapier binaries.
 
 The [8 December material-domain experiment](../systems/material-appearance-and-rendering.md#exact-material-domain-construction-experiment)
 adds an exact complete-plane dependency proof and a default ANGLE construction
