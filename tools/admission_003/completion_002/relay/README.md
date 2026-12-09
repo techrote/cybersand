@@ -132,18 +132,28 @@ must be consumed; the dispatcher refuses a duplicate regardless of outcome.
 
 ## Completion005 retained-path checkout correction
 
-The three fixed manual routes now admit the exact workflow bytes reviewed at
-`e9c432c54b28c664edb54b3a810526f2e0993006`. Their only operational change prepares
-Git for the original retained long paths before Windows checkout. Palette retains
+The palette and Gentek fixed manual routes admit the exact workflow bytes reviewed
+at `e9c432c54b28c664edb54b3a810526f2e0993006`. The desktop route additionally admits
+the bounded budget correction reviewed at `9eb9e914330cbc9e3fefae8ed61a59ee35fb2ca1`.
+The operational change prepares Git for the original retained long paths before
+Windows checkout. Palette retains
 its exact LF preparation; desktop preparation explicitly uses the existing
 workspace root before either checkout. All original refs, pinned actions, full
 history, LFS behavior, permissions, populations, predicates and clocks remain.
+
+The first f650 desktop execution correctly rejected the new twelfth Windows
+stage because the original packet reader still expected eleven. The reviewed
+successor explicitly budgets the new long-path preparation at two minutes. All
+eleven original stage allowances, ten minutes of aggregate headroom and the
+original 180-minute job remain: Windows stages now total 168 minutes, leaving
+12 minutes. The budget reader rejects configurations without the existing spare
+capacity; it does not extend the original job or any application watchdog.
 
 | Route | Reviewed workflow SHA256 |
 | --- | --- |
 | palette-backend | `20391f7b49095f62afd9b4f8495b5f366510af1d99bd2217260385b057e4949f` |
 | gentek2048 | `48d044b3b5ce575897ee577bae77647f2858bfd02cb7837814eccba6132d1c91` |
-| desktop-packet | `740cd8ee5dcb2f476cdae7636fb30ca299264d3a996a7cce94cd89fe69d79585` |
+| desktop-packet | `2a89936d2f960a7cd4a2e2549853a4ac70e85fa7fadd5722b33a51e8a9f40fba` |
 
 This helper checkpoint is disarmed: the prior Q request is removed. Exact
 principal source/tree leases, duplicate-run rejection, original no-input shapes

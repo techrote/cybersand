@@ -11,7 +11,7 @@ EXPECTED = {
     'gentek2048': ('gentek2048-qualification.yml',
         '48d044b3b5ce575897ee577bae77647f2858bfd02cb7837814eccba6132d1c91'),
     'desktop-packet': ('play-desktop-packet.yml',
-        '740cd8ee5dcb2f476cdae7636fb30ca299264d3a996a7cce94cd89fe69d79585'),
+        '2a89936d2f960a7cd4a2e2549853a4ac70e85fa7fadd5722b33a51e8a9f40fba'),
 }
 
 
