@@ -45,6 +45,14 @@ var _prefix_pair: Dictionary = {}
 var region_prefix_predicates := 0
 var region_prefix_elapsed_usec := 0
 
+# Unselected whole-application candidate: submit the same private Image through
+# the same certificate transaction using a new backing object. Explicit0 retains
+# the original update reference. All publication phase measurements default OFF.
+# Original graphical qualification is required before principal selection.
+var diagnostic_image_replacement := OS.get_environment("CYBERSAND_DIAG_PALETTE_REPLACE_IMAGE") != "0"
+var diagnostic_publication_phases := OS.get_environment("CYBERSAND_DIAG_PALETTE_PUBLICATION_PHASES") == "1"
+var diagnostic_last_publication: Dictionary = {}
+
 
 static func valid_plane(plane: Image) -> bool:
 	if plane == null or plane.get_class() != "Image" or plane.get_script() != null \
@@ -264,6 +272,9 @@ func _can_retain_publication(value: ImageTexture, domain: PackedByteArray, compa
 
 
 func _publish(value: ImageTexture, source: Image, initializing: bool, companion: RefCounted) -> bool:
+	var diagnostic_started := Time.get_ticks_usec() if diagnostic_publication_phases else 0
+	var diagnostic_marks: Array[int] = []
+	if diagnostic_publication_phases: diagnostic_last_publication = {}
 	var record := _known(value)
 	if OS.get_thread_caller_id() != OS.get_main_thread_id() or _active_id != 0 or _restoring \
 			or record.is_empty() or not valid_plane(source) \
@@ -296,8 +307,10 @@ func _publish(value: ImageTexture, source: Image, initializing: bool, companion:
 	var region_preserved: bool = not initializing and not _valid_record(value).is_empty() \
 		and record.region == _capture_region and not region_bytes.is_empty() \
 		and record.region_bytes == region_bytes and record.region_domain == region_domain
+	if diagnostic_publication_phases: diagnostic_marks.append(Time.get_ticks_usec())
 	var retain_binding := not initializing and (not _capture_region.has_area() or region_preserved) \
 		and _can_retain_publication(value, domain, companion)
+	if diagnostic_publication_phases: diagnostic_marks.append(Time.get_ticks_usec())
 	_active_id = value.get_instance_id()
 	_active_epoch = record.epoch
 	_active_poisoned = false
@@ -309,13 +322,20 @@ func _publish(value: ImageTexture, source: Image, initializing: bool, companion:
 	# synchronously revoke through _changed, even when their bytes happen to match.
 	if not retain_binding: _restore("publication_changing")
 	if not region_preserved: _invalidate_region_consumers()
+	if diagnostic_publication_phases: diagnostic_marks.append(Time.get_ticks_usec())
 	# The existing zero-vapour proof observes the very same immutable payload and
 	# synchronous texture epoch. This preserves that independent optimization;
 	# it never receives another mutable source or a substitute queued Image.
 	var companion_token: int = companion.begin_publication(value, source, payload, true, initializing) if companion != null else 0
-	if initializing: value.set_image(payload)
+	if diagnostic_publication_phases: diagnostic_marks.append(Time.get_ticks_usec())
+	# Godot 4.7 set_image replaces backing storage while retaining this resource
+	# and its logical RID. Existing immutable bytes, guards, changed epochs and
+	# companion proof remain authoritative; this is not a third texture slot.
+	if initializing or diagnostic_image_replacement: value.set_image(payload)
 	else: value.update(payload)
+	if diagnostic_publication_phases: diagnostic_marks.append(Time.get_ticks_usec())
 	if companion != null: companion.finish_publication(companion_token, value, source, true)
+	if diagnostic_publication_phases: diagnostic_marks.append(Time.get_ticks_usec())
 	var accepted: bool = not _active_poisoned and record.epoch == _active_epoch + 1 \
 		and value.get_size() == Vector2(record.extent) and value.get_format() == record.format \
 		and domain.size() == VariantSource.MASK_BYTES and value.changed.is_connected(record.callback)
@@ -327,6 +347,7 @@ func _publish(value: ImageTexture, source: Image, initializing: bool, companion:
 	record.region_bytes = region_bytes if record.region.has_area() else PackedByteArray()
 	record.region_domain = region_domain if record.region.has_area() else PackedByteArray()
 	publication_count += 1
+	if diagnostic_publication_phases: diagnostic_marks.append(Time.get_ticks_usec())
 	# A successful full upload remains a successful publication when the optional
 	# proof is unavailable. Only the specialization loses admission.
 	if not accepted:
@@ -339,6 +360,19 @@ func _publish(value: ImageTexture, source: Image, initializing: bool, companion:
 			retained_publications += 1
 		else:
 			_restore("publication_binding_changed")
+	if diagnostic_publication_phases:
+		diagnostic_last_publication = {"initializing":initializing,
+			"replacement_requested":diagnostic_image_replacement, "accepted":accepted,
+			"publication_count":publication_count, "retained_binding":retain_binding,
+			"preparation_usec":diagnostic_marks[0] - diagnostic_started,
+			"binding_before_usec":diagnostic_marks[1] - diagnostic_marks[0],
+			"retirement_usec":diagnostic_marks[2] - diagnostic_marks[1],
+			"companion_begin_usec":diagnostic_marks[3] - diagnostic_marks[2],
+			"image_submit_usec":diagnostic_marks[4] - diagnostic_marks[3],
+			"companion_finish_usec":diagnostic_marks[5] - diagnostic_marks[4],
+			"acceptance_usec":diagnostic_marks[6] - diagnostic_marks[5],
+			"binding_after_usec":Time.get_ticks_usec() - diagnostic_marks[6],
+			"total_usec":Time.get_ticks_usec() - diagnostic_started}
 	return value.get_rid().is_valid()
 
 
@@ -536,4 +570,5 @@ func status() -> Dictionary:
 		"captured_region":_capture_region, "region_capture_usec":region_capture_usec, "region_revision":_region_revision,
 		"region_exact_prefix":_region_exact_prefix, "proved_prefix_region":_prefix_pair.get("region",Rect2i()),
 		"region_prefix_predicates":region_prefix_predicates, "region_prefix_elapsed_usec":region_prefix_elapsed_usec,
+		"diagnostic_publication":diagnostic_last_publication.duplicate(),
 		"scope":"complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"}
