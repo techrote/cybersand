@@ -1,0 +1,40 @@
+{
+  "schema": "cybersand.completion005.successor-scientific-adverse-controls.v1",
+  "source": "927cc44c46c9cfacd5017806d0f2bb51ea079a15",
+  "reader_sha256": "f698e33c73c885ab82265a63bbe12d238fb0b60c0f4a8e02e55d8b1d15a185a9",
+  "controls": [
+    {
+      "name": "missing_input",
+      "rejected": true
+    },
+    {
+      "name": "additional_input",
+      "rejected": true
+    },
+    {
+      "name": "altered_input_sha256",
+      "rejected": true
+    },
+    {
+      "name": "missing_process",
+      "rejected": true
+    },
+    {
+      "name": "changed_work_configuration",
+      "rejected": true
+    },
+    {
+      "name": "changed_physical_result",
+      "rejected": true
+    },
+    {
+      "name": "changed_policy_identity",
+      "rejected": true
+    },
+    {
+      "name": "wrong_executable",
+      "rejected": true
+    }
+  ],
+  "status": "PASS eight actual-input/result mutation controls rejected"
+}
