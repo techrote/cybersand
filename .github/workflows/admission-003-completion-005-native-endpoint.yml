@@ -1,0 +1,93 @@
+name: Completion005 original native endpoint atlas diagnostic
+on:
+  push:
+    branches: [codex/admission-003-completion-005-correctness]
+    paths:
+      - '.github/workflows/admission-003-completion-005-native-endpoint.yml'
+      - 'tools/admission_003/completion_005/correctness/native_endpoint_atlas.py'
+permissions:
+  contents: read
+concurrency:
+  group: completion005-native-endpoint-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  APPLICATION_SOURCE: 3be9720fdae430086f5cc2b96c4241f6fa57e5d5
+  COMPLETION005_OBSERVER_SOURCE: ${{ github.sha }}
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  PYTHONUTF8: '1'
+jobs:
+  original-native-atlas:
+    runs-on: ubuntu-24.04
+    # Five unchanged 20-minute original cases, unchanged import/dependency
+    # allowances and separate acquisition/retention budgets. No case is extended.
+    timeout-minutes: 270
+    steps:
+      - name: Preserve exact source text
+        timeout-minutes: 1
+        run: git config --global core.autocrlf false
+      - name: Check out observer implementation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Retain isolated observer outside application checkout
+        timeout-minutes: 1
+        run: cp tools/admission_003/completion_005/correctness/native_endpoint_atlas.py "$RUNNER_TEMP/native_endpoint_atlas.py"
+      - name: Check out unchanged original Q application and apparatus
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 5
+        with:
+          ref: ${{ env.APPLICATION_SOURCE }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Select original Python version
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        timeout-minutes: 5
+        with:
+          python-version: '3.12'
+      - name: Acquire exact original runtime payload once
+        timeout-minutes: 20
+        run: |
+          python tools/ci/lfs_runtime_artifact.py stage --root . \
+            --expected-source "$APPLICATION_SOURCE" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
+            --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output "$RUNNER_TEMP/endpoint-lfs-runtime" --allowance-seconds 1200
+      - name: Prepare original engine runtime and pixel-reader dependencies
+        timeout-minutes: 65
+        run: |
+          mkdir -p build/completion005-native-endpoint
+          set -o pipefail
+          python tools/play/run_palette_shader_qualification.py --prepare-dependencies \
+            --expected-source-sha "$APPLICATION_SOURCE" --godot-archive "$RUNNER_TEMP/endpoint-godot.zip" \
+            --lfs-artifact "$RUNNER_TEMP/endpoint-lfs-runtime" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
+            --output build/completion005-native-endpoint/dependencies \
+            2>&1 | tee build/completion005-native-endpoint/dependencies.log
+      - name: Execute original raw atlas with matched Q adverse and repeated literal candidate
+        timeout-minutes: 135
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -o pipefail
+          xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24 -nolisten tcp' \
+            python "$RUNNER_TEMP/native_endpoint_atlas.py" --root . --archive "$RUNNER_TEMP/endpoint-godot.zip" \
+            --output build/completion005-native-endpoint/diagnostic \
+            2>&1 | tee build/completion005-native-endpoint/execution.log
+      - name: Retain complete original raw framebuffers and custody
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: completion005-native-endpoint-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/completion005-native-endpoint/
+            !build/completion005-native-endpoint/**/profile/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90

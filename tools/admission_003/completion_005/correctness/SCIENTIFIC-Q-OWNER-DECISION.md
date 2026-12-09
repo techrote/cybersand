@@ -1,6 +1,6 @@
 # Exact historical scientific applicability decision at Q
 
-**Decision requested; no authorization has been applied. Original scientific results remain FAIL, and scientific admission remains HOLD.**
+**The owner authorized this exact bounded applicability decision during COMPLETION-005. The literal question, reply, parent recommendation and limits are retained in `SCIENTIFIC-OWNER-AUTHORIZATION.json`. Original scientific results remain FAIL; only the enumerated historical-domain applicability obligation is closed at Q.**
 
 The requested decision concerns published Q, commit `3be9720fdae430086f5cc2b96c4241f6fa57e5d5`, tree `20ab9a6ac9f48d7e437bf476e2f62f9fd65105f0`. It asks whether the independently reproduced historical-domain evidence and demonstrated policy-byte causality may satisfy only the following historical fingerprint obligations:
 
@@ -30,11 +30,11 @@ The original P and Q dated archives authenticate to their provider hashes. Both 
 
 Q's original [run 48309897539](https://github.com/techrote/cybersand/actions/runs/48309897539), attempt 1, job `148323978248`, [artifact 16289225688](https://github.com/techrote/cybersand/actions/runs/48309897539/artifacts/16289225688), remains **24/24 paired comparisons FAIL**. Its archive SHA256 is `2392e04033ec67160d2d9d0c01a8c7f88df03b2fc595515d27eb4363c853c4b9`. The original spill population has **45 checks passed and 2 failed, out of 47; overall FAIL**. An early-exit reader reports 24 policy mismatches; the evidence also preserves all 72 differing checkpoint physical hashes.
 
-## Exact proposed authorization
+## Exact authorization scope presented to the owner
 
 > I authorize the independently reproduced historical-domain evidence and the demonstrated 32-byte policy-identity causality to satisfy only the sixteen enumerated spill terminal pins, twenty-four dated default-OFF policy equalities and seventy-two dated checkpoint physical-hash equalities at Q identified above. Preserve every original failed result, historical golden, production policy identity, native state field, work population and all other admission obligations. Any later source requires a new authenticated join of every relevant scientific input and result before this bounded applicability decision is considered applicable.
 
-This is an applicability decision. It confers no literal 47/47 pass, successful original dated comparison, successful failed aggregate, broader scientific waiver, numerical tolerance change, rendering approval, physical Windows acceptance or automatic future-source admission. No contradictory non-policy physical difference was found in the authenticated bounded population. If this authorization is withheld or not supplied, the scientific gate remains HOLD while all independent engineering and qualification continue.
+This is an applicability decision. It confers no literal 47/47 pass, successful original dated comparison, successful failed aggregate, broader scientific waiver, numerical tolerance change, rendering approval, physical Windows acceptance or automatic future-source admission. No contradictory non-policy physical difference was found in the authenticated bounded population. The original proposal required HOLD unless this authorization was supplied. It has now been supplied within this literal scope; all independent engineering and qualification continue.
 
 ## Reproduction and evidence
 

@@ -1,0 +1,37 @@
+{
+  "schema": "cybersand.completion005.scientific-owner-authorization.v1",
+  "status": "AUTHORIZED bounded scientific applicability only",
+  "authority": "Owner response to parent exact asynchronous question in active COMPLETION-005 conversation",
+  "source": {
+    "commit": "3be9720fdae430086f5cc2b96c4241f6fa57e5d5",
+    "tree": "20ab9a6ac9f48d7e437bf476e2f62f9fd65105f0"
+  },
+  "reviewed_proposal_commit": "93a622b3b4937191b73baf1701527ebf718e4ab0",
+  "question_literal": "Do you approve the documented scientific applicability decision at Q (3be9720f)? This would allow the independently reproduced historical-domain evidence and demonstrated 32-byte policy-identity cause to satisfy only the 12 + 4 spill terminal pins, 24 dated default-OFF policy equalities and 72 dated checkpoint physical-hash equalities. Original failures, historical goldens, production policy identities, physical fields, work populations and every other admission gate remain unchanged. A later source would require a new authenticated join of all relevant scientific inputs and results; this is no automatic admission or physical Windows approval. Your mission explicitly requires this owner decision.",
+  "owner_reply_literal": "If that's a good and sensible thing to approve then then sure.",
+  "parent_recommendation_and_acknowledgment_literal": "Yes—I recommend that bounded approval based on the independently reproduced evidence. I’ll record your answer as authorization for exactly the documented scientific applicability decision. The original failed results and production fingerprints will remain intact. Any successor source must pass the stated scientific input and result joins before using this decision. It grants no rendering, physical Windows or merge approval.",
+  "parent_observation_utc": "2026-12-09 20:56:18 UTC",
+  "exact_received_timestamp_available": false,
+  "scope": {
+    "disabled_spill_terminal_pins": 12,
+    "stream_draw_zero_terminal_pins": 4,
+    "dated_default_off_policy_equalities": 24,
+    "dated_checkpoint_physical_hash_equalities": 72
+  },
+  "rationale": "Independently authenticated historical reproduction and raw-byte replay isolates only the catalogue-bound 32-byte policy identity; Q is joined to P by all original 163 native-custody inputs, scientific inputs, identical actual original binaries and all 48 protected same-arm process results.",
+  "Q_source_join_sha256": "04cbdb6faeafd44582d68e4f0c169d71435e84acb88d55ad7ce0ab6145599365",
+  "independent_replay_sha256": "5492835d8db88ff70c8b7cf686f655ad95fa07b34292c7a4baa5286fdc29a859",
+  "protected": [
+    "Every original failed result and historical golden",
+    "Complete production policy identity and original physical/state/content fields",
+    "Every original work population and scientific predicate outside these enumerated equalities",
+    "All rendering, publication, physical Windows and repository admission requirements"
+  ],
+  "later_source_condition": "New authenticated join of every relevant scientific input and result; no automatic source transfer or admission",
+  "original_spill_result": "45 checks passed and 2 failed out of 47; overall FAIL",
+  "original_dated_result": "24 paired comparisons FAIL; all 24 policy and 72 physical-hash unequal identities retained",
+  "rendering_approval": false,
+  "physical_windows_approval": false,
+  "merge_approval": false,
+  "production_or_goldens_changed": false
+}
