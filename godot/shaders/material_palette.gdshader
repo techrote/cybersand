@@ -96,6 +96,27 @@ uniform float vapour_trail_strength = 0.0;
 // their own bounded finishes and must not enter building extent/relief probes.
 const int LAST_MATERIAL_ID = 131;
 
+#ifdef CYBER_BOUNDED_CROSSFADE
+// The four live Empty program samples are uniform over this draw. Preserve
+// their full float values across stages; never retain values between draws.
+// Unknown texture dimensions keep every original per-fragment sample.
+varying flat float palette_empty_program_available;
+varying flat vec4 palette_empty_tint;
+varying flat vec4 palette_empty_curve_value;
+varying flat vec4 palette_empty_alpha_emission;
+varying flat vec4 palette_empty_emission_colour;
+
+void vertex() {
+	palette_empty_program_available = float(all(equal(
+		textureSize(material_program_lut, 0), ivec2(4, 256))));
+	float empty_program_v = (float(0) + 0.5) / 256.0;
+	palette_empty_tint = textureLod(material_program_lut, vec2(0.125, empty_program_v), 0.0);
+	palette_empty_curve_value = textureLod(material_program_lut, vec2(0.375, empty_program_v), 0.0);
+	palette_empty_alpha_emission = textureLod(material_program_lut, vec2(0.625, empty_program_v), 0.0);
+	palette_empty_emission_colour = textureLod(material_program_lut, vec2(0.875, empty_program_v), 0.0);
+}
+#endif
+
 float presentation_time() {
 	return presentation_time_override >= 0.0 ? presentation_time_override : TIME;
 }
@@ -3204,10 +3225,28 @@ vec4 material_base_colour(int material_id, float condition, vec2 world_pixel, ou
 	);
 	vec4 colour = textureLod(material_lut, lut_uv, 0.0);
 	float program_v = (float(material_id) + 0.5) / 256.0;
+#ifdef CYBER_BOUNDED_CROSSFADE
+	vec4 tint;
+	vec4 curve_value;
+	vec4 alpha_emission;
+	vec4 emission_colour;
+	if (material_id == 0 && palette_empty_program_available > 0.5) {
+		tint = palette_empty_tint;
+		curve_value = palette_empty_curve_value;
+		alpha_emission = palette_empty_alpha_emission;
+		emission_colour = palette_empty_emission_colour;
+	} else {
+		tint = textureLod(material_program_lut, vec2(0.125, program_v), 0.0);
+		curve_value = textureLod(material_program_lut, vec2(0.375, program_v), 0.0);
+		alpha_emission = textureLod(material_program_lut, vec2(0.625, program_v), 0.0);
+		emission_colour = textureLod(material_program_lut, vec2(0.875, program_v), 0.0);
+	}
+#else
 	vec4 tint = textureLod(material_program_lut, vec2(0.125, program_v), 0.0);
 	vec4 curve_value = textureLod(material_program_lut, vec2(0.375, program_v), 0.0);
 	vec4 alpha_emission = textureLod(material_program_lut, vec2(0.625, program_v), 0.0);
 	vec4 emission_colour = textureLod(material_program_lut, vec2(0.875, program_v), 0.0);
+#endif
 	float response = smoothstep(curve_value.x, curve_value.y, condition);
 	colour.rgb *= mix(curve_value.z, curve_value.w, response);
 	colour.rgb = mix(colour.rgb, tint.rgb, tint.a * response);
