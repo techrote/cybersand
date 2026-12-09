@@ -202,6 +202,11 @@ jobs:
         shell: bash
         working-directory: workspace/source
     steps:
+      - name: Allow the original retained evidence paths before either checkout
+        timeout-minutes: ${{ fromJSON(needs.plan.outputs.setup_minutes) }}
+        shell: pwsh
+        working-directory: ${{ github.workspace }}
+        run: git config --global core.longpaths true
       - name: Check out pinned companion documentation
         timeout-minutes: ${{ fromJSON(needs.plan.outputs.setup_minutes) }}
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683

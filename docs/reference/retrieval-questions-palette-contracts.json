@@ -6,45 +6,111 @@
     {
       "id": "PALETTE-CONTRACT-001",
       "query": "Does ordinary P5 ANGLE rendering automatically select complete canonical previous material history?",
-      "canonical": ["systems/material-appearance-and-rendering.md"],
+      "canonical": [
+        "systems/material-appearance-and-rendering.md"
+      ],
       "facts": [
         "The default SELECTED_SHADER contract preserves P5's bounded previous colour on ANGLE and its existing full previous finish on native OpenGL.",
         "Main selects experimental CANONICAL_FULL_HISTORY only for CYBERSAND_PALETTE_FULL_HISTORY=1; this does not authorize production integration.",
         "Ordinary compilation excludes the full-history side-transport ABI; explicit ANGLE selection uses its separate CYBER_FULL_HISTORY_TRANSPORT variant."
       ],
-      "sources": ["../godot/scripts/palette_presentation_cache.gd", "../godot/scripts/palette_shader_selector.gd", "../godot/scripts/main.gd"]
+      "sources": [
+        "../godot/scripts/palette_presentation_cache.gd",
+        "../godot/scripts/palette_shader_selector.gd",
+        "../godot/scripts/main.gd"
+      ]
     },
     {
       "id": "PALETTE-CONTRACT-002",
       "query": "Which original direct cache comparisons and canonical full history tests must stay separate?",
-      "canonical": ["operations/testing-validation-and-replay.md"],
+      "canonical": [
+        "operations/testing-validation-and-replay.md"
+      ],
       "facts": [
         "Original prepass and viewport history comparisons use the default selected shader contract; direct sampling exact equality is independent of the helper.",
         "New canonical probes explicitly select full history in setup while retaining their frozen oracle, 106-row population, grid and physical transport, and original pixel limits."
       ],
-      "sources": ["../godot/tests/probe_foundation_palette_full_history.gd", "../godot/tests/test_palette_rendering_contract.gd"]
+      "sources": [
+        "../godot/tests/probe_foundation_palette_full_history.gd",
+        "../godot/tests/test_palette_rendering_contract.gd"
+      ]
     },
     {
       "id": "PALETTE-DOMAIN-001",
       "query": "How does the exact material-domain construction experiment preserve current and previous materials and live appearance controls?",
-      "canonical": ["systems/material-appearance-and-rendering.md"],
+      "canonical": [
+        "systems/material-appearance-and-rendering.md"
+      ],
       "facts": [
         "The default ANGLE experiment admits only proved masks31 and7 from exact immutable complete current and previous R8/RG8 material planes, including unknown byte IDs and projected Empty.",
         "Only absent family finish bodies are removed from a sealed canonical shader; all live appearance/LUT arms, precision stages and effects remain.",
         "Custom resources, unsupported contracts and proof-capacity refusal retain ordinary rendering; correct pixels and source size do not establish startup or Mature performance."
       ],
-      "sources": ["../godot/scripts/palette_material_domain_variant.gd", "../godot/scripts/palette_material_domain_certificate.gd", "../godot/scripts/main.gd"]
+      "sources": [
+        "../godot/scripts/palette_material_domain_variant.gd",
+        "../godot/scripts/palette_material_domain_certificate.gd",
+        "../godot/scripts/main.gd"
+      ]
     },
     {
       "id": "PALETTE-DOMAIN-002",
       "query": "What enables CYBERSAND_PALETTE_MATERIAL_DOMAIN and what are its proof capacity limits?",
-      "canonical": ["reference/configuration-reference.md"],
+      "canonical": [
+        "reference/configuration-reference.md"
+      ],
       "facts": [
         "An unset or empty environment value selects only proved masks31 or7; exact 0 disables specialization, exact 1 permits all31 proved masks, and other nonempty values refuse. Explicit full history remains a separate contract.",
         "Capacity is two texture records, 4194304 pixels or 8388608 bytes per plane, and four source identities with at most 31 variants each.",
         "The proof capacities do not change World limits, cadence, image format or the 32768 rectangle cap."
       ],
-      "sources": ["../godot/scripts/palette_material_domain_certificate.gd", "../godot/scripts/palette_shader_selector.gd", "../godot/scripts/main.gd"]
+      "sources": [
+        "../godot/scripts/palette_material_domain_certificate.gd",
+        "../godot/scripts/palette_shader_selector.gd",
+        "../godot/scripts/main.gd"
+      ]
+    },
+    {
+      "id": "PALETTE-EVIDENCE-005",
+      "query": "Why does the cumulative palette evidence reader require 34 assertions and a 198-slot completion marker, and does that establish native atlas equality?",
+      "canonical": [
+        "systems/material-appearance-and-rendering.md"
+      ],
+      "facts": [
+        "Exact producer source hashes bind all original 27 guard assertions plus seven retained additions.",
+        "Exactly one 198-slot completion marker and the complete 576 by 408 pixel image are required; missing, duplicate, stale and foreign evidence is rejected.",
+        "The historical native framebuffer remains byte-exact; successful process exit, PNG tolerance and corrected parsing do not establish an atlas or startup pass."
+      ],
+      "sources": [
+        "../tools/play/palette_qualification_contract.py",
+        "../tools/play/test_palette_qualification.py"
+      ]
+    },
+    {
+      "id": "CI-CHECKOUT-005",
+      "query": "How do the palette, Gentek2048 and desktop packet Windows workflows retain long evidence paths before checkout?",
+      "canonical": [
+        "operations/ci-execution-and-performance.md"
+      ],
+      "facts": [
+        "All affected Windows routes set core.longpaths before checkout; desktop explicitly starts in the already existing github.workspace directory.",
+        "Palette exact LF text, full history, pinned actions, original evidence, permissions, populations and deadlines are preserved.",
+        "Original checkout failures are not application results; final committed-runtime publication still requires exact final application provenance."
+      ],
+      "sources": [
+        "../.github/workflows/palette-shader-qualification.yml",
+        "../.github/workflows/gentek2048-qualification.yml",
+        "../.github/workflows/play-desktop-packet.yml"
+      ]
+    }
+  ],
+  "additions": [
+    {
+      "date": "2026-12-09",
+      "ids": [
+        "PALETTE-EVIDENCE-005",
+        "CI-CHECKOUT-005"
+      ],
+      "scope": "Completion005 apparatus questions; the four earlier and original general questions are unchanged."
     }
   ]
 }

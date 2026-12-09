@@ -80,6 +80,20 @@ Mature, complete Linux/Windows application, portable and physical acceptance.
 Authentic native/Rapier builds remain unchanged; changed application provenance
 requires the original successful prerequisites and independent publication review.
 
+### Actual palette backend evidence inventory
+
+The current qualification reader seals the cumulative guard and material
+producers by their exact source hashes. It requires all 34 guard assertions
+(the original 27 plus seven retained additions), exactly one explicit 198-slot
+material completion marker, and its complete 576 by 408 pixel atlas. This
+corrects stale 27-assertion/132-slot reader expectations while preserving every
+original assertion. Foreign producers, duplicate or absent markers, incorrect
+counts and incomplete captures are rejected. The
+[Completion005 apparatus record](../audits/cumulative-foundation-definitive-admission-003/2026-12-09-completion-005-apparatus.md)
+separates independent readback of Q's retained evidence from resulting-source
+execution. The native full shader still requires byte-exact raw framebuffer
+identity against the original historical atlas; PNG tolerance is not a substitute.
+
 ### Exact material-domain construction experiment
 
 The same immutable publication certificate can optionally prove a bounded

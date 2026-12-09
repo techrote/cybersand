@@ -29,6 +29,17 @@ portable, physical or merge acceptance. Preserve original fresh/selected
 application prerequisites and authenticate the later provenance-only frontier
 without relabelling the retained native or Rapier binaries.
 
+Completion005 resumes published Q `3be9720fdae430086f5cc2b96c4241f6fa57e5d5`.
+The [bounded apparatus correction](../audits/cumulative-foundation-definitive-admission-003/2026-12-09-completion-005-apparatus.md)
+repairs five Windows checkout failures and stale palette producer inventories.
+It changes no application, shader, native implementation or runtime pointer.
+Execute the original affected workflows on the new source; retain Q's complete
+successful campaign separately from its failed scoped, backend and dated
+scientific obligations. Exact final publication, Main60, graphical Mature1200,
+physical owner acceptance and the explicit scientific applicability decision
+remain required. Do not rebuild or relabel Q's authenticated evaluator merely
+to establish its existence.
+
 ## PressureFlow production reconciliation — 2026-12-04
 
 The owner authorized admission of [#920](https://github.com/techrote/cybersand/pull/920)

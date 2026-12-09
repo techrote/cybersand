@@ -4,7 +4,7 @@ status: Current
 document-kind: runbook
 scope: Independent scheduling estimates, Godot and native watchdogs, hosted safety boundaries, retained failures and comparable performance history
 canonical-for: [ci-execution-watchdogs, advisory-performance-history, ci-scheduling]
-last-reviewed: 2026-12-08
+last-reviewed: 2026-12-09
 related-documents: [github-development-and-release.md, profiling-observability-and-performance.md, testing-validation-and-replay.md, ../audits/2026-10-31-execution-watchdog-modernization.md, ../audits/2026-11-03-linux-display-mesa-utils-removal.md]
 ---
 
@@ -133,6 +133,28 @@ logs and required independent PLAY readbacks. The existing Windows coverage
 reader derives its complete plan from the same source.
 
 ## Early Documentation admission
+
+### Completion005 Windows checkout and palette evidence repair
+
+The palette backend, Gentek2048 and desktop packet Windows jobs enable
+`core.longpaths` before their first checkout. The desktop preparation explicitly
+uses the existing `${{ github.workspace }}` directory, before `workspace/source`
+exists. Palette checkout retains its exact LF-byte configuration. Original refs,
+full history, LFS materialization, pinned actions, evidence paths, permissions,
+populations and deadlines remain unchanged. The five Q Windows failures stopped
+at checkout and establish no application result. The
+[9 December corrective record](../audits/cumulative-foundation-definitive-admission-003/2026-12-09-completion-005-apparatus.md)
+retains those failures and the independent bounded review.
+
+The palette reader binds the actual cumulative producer source hashes: all
+27 original compiler/custody assertions plus seven retained additions, exactly
+one 198-slot material completion marker and the complete 198-slot image.
+Missing, duplicated, stale, foreign or incomplete evidence remains rejected.
+Native framebuffer byte equality and all backend populations remain separate
+requirements; successful process exit or corrected evidence parsing grants no
+atlas or startup pass. The committed-runtime publication gate still requires
+exact final application provenance even when these apparatus changes leave the
+163 native build inputs and four runtime pointers unchanged.
 
 ### Cumulative candidate checkout and scheduling repair
 

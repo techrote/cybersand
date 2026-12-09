@@ -4,11 +4,17 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-12-07
+last-reviewed: 2026-12-09
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md]
 ---
 
 # Retrieval question index
+
+Completion005 checkout questions route to the
+[Windows preparation and evidence repair](../operations/ci-execution-and-performance.md#completion005-windows-checkout-and-palette-evidence-repair).
+Questions about 34 guard assertions, 198-slot completion markers and unchanged
+raw atlas equality route to the
+[actual palette evidence contract](../systems/material-appearance-and-rendering.md#actual-palette-backend-evidence-inventory).
 
 For the default ANGLE construction candidate limited to measured masks31 and7, exact
 current/previous ownership, preserved live appearance controls and bounded
@@ -17,7 +23,8 @@ and [configuration capacities](configuration-reference.md#desktop-presentation-a
 The [construction decision](../decisions/ADR-017-exact-material-domain-construction.md)
 explains explicit0 fallback, explicit1 all-mask investigation and unchanged gates.
 The [additive palette questions](retrieval-questions-palette-contracts.json)
-retain the two full-history questions and add two domain-proof questions.
+retain the two full-history and two domain-proof questions, with separately
+identified Completion005 apparatus questions added on 9 December.
 They do not replace the original general or challenge retrieval populations.
 
 ## Which rendering history contract does ordinary P5 use?
