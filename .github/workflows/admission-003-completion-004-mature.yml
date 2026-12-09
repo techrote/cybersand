@@ -1,0 +1,378 @@
+# Additive observer; each original process retains its original deadline.
+# One immutable split-word predicate candidate; the rejected ed6 remains failed.
+# Seven-variable isolation receipts are retained outside excluded profile payloads.
+name: Completion004 split predicate original numerical and Mature qualification
+'on':
+  push:
+    branches:
+    - codex/admission-003-completion-004-predicate-split-qualification
+    paths:
+    - .github/workflows/admission-003-completion-004-mature.yml
+    - tools/admission_003/completion_004/**
+  workflow_dispatch: null
+permissions:
+  contents: read
+concurrency:
+  group: completion004-rendering-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+jobs:
+  full-history:
+    runs-on: windows-2022
+    timeout-minutes: 160
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+        - label: predicate-split
+          source: a7aca74f2117d209de853e8e77122c6b60387407
+          tree: 844d7dc47b94cad80f196acfa4666a91529095d7
+    defaults:
+      run:
+        shell: bash
+    env:
+      CANDIDATE_SOURCE: ${{ matrix.source }}
+      EXPECTED_TREE: ${{ matrix.tree }}
+    name: Original full-history106/212 ${{ matrix.label }}
+    steps:
+    - name: Preserve exact text and long paths
+      timeout-minutes: 2
+      run: |-
+        git config --global core.autocrlf false
+        git config --global core.longpaths true
+    - name: Check out the frozen observer
+      timeout-minutes: 8
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Select Python3.12
+      timeout-minutes: 5
+      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - name: Create exact application worktree with authenticated history
+      timeout-minutes: 8
+      run: |-
+        git worktree add --detach "$RUNNER_TEMP/candidate" "$CANDIDATE_SOURCE"
+        test "$(git -C "$RUNNER_TEMP/candidate" rev-parse HEAD)" = "$CANDIDATE_SOURCE"
+        test "$(git -C "$RUNNER_TEMP/candidate" rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
+        CANDIDATE_TREE=$(git -C "$RUNNER_TEMP/candidate" rev-parse HEAD^{tree})
+        printf "CANDIDATE_TREE=%s\n" "$CANDIDATE_TREE" >> "$GITHUB_ENV"
+        python "$RUNNER_TEMP/candidate/tools/ci/prepare_documentation_companions.py" --output build/completion004/companions.json
+    - name: Acquire the original pinned official engine archive
+      timeout-minutes: 8
+      run: |-
+        curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" \
+          https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+    - name: Execute unchanged106-row212-comparison full-history experiment
+      timeout-minutes: 120
+      run: |-
+        python "$RUNNER_TEMP/candidate/tools/admission_003/completion_002/qualification/isolated_cli.py" \
+          --repo "$RUNNER_TEMP/candidate" --expected-source "$CANDIDATE_SOURCE" --expected-tree "$CANDIDATE_TREE" \
+          --profile-root build/completion004/isolation --script tools/ci/probe_foundation_full_history_visual.py -- \
+          --godot-archive "$RUNNER_TEMP/godot.zip" --expected-source "$CANDIDATE_SOURCE" \
+          --output build/completion004/original
+    - name: Preserve every original receipt and raw failure
+      if: always()
+      timeout-minutes: 5
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: completion004-full-history-${{ matrix.label }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          build/completion004/
+          !build/completion004/**/profiles/
+        if-no-files-found: error
+        retention-days: 90
+  ordinary:
+    runs-on: windows-2022
+    timeout-minutes: 125
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+        - label: predicate-split
+          source: a7aca74f2117d209de853e8e77122c6b60387407
+          tree: 844d7dc47b94cad80f196acfa4666a91529095d7
+          family: palette
+          args: --standalone-palette --candidate-palette
+        - label: predicate-split
+          source: a7aca74f2117d209de853e8e77122c6b60387407
+          tree: 844d7dc47b94cad80f196acfa4666a91529095d7
+          family: prepass
+          args: --cache-probe
+        - label: predicate-split
+          source: a7aca74f2117d209de853e8e77122c6b60387407
+          tree: 844d7dc47b94cad80f196acfa4666a91529095d7
+          family: sampling
+          args: --sampling-probe
+        - label: predicate-split
+          source: a7aca74f2117d209de853e8e77122c6b60387407
+          tree: 844d7dc47b94cad80f196acfa4666a91529095d7
+          family: emission
+          args: --emission-probe
+        - label: predicate-split
+          source: a7aca74f2117d209de853e8e77122c6b60387407
+          tree: 844d7dc47b94cad80f196acfa4666a91529095d7
+          family: history
+          args: --history-probe
+    defaults:
+      run:
+        shell: bash
+    env:
+      CANDIDATE_SOURCE: ${{ matrix.source }}
+      EXPECTED_TREE: ${{ matrix.tree }}
+    name: Original ${{ matrix.family }} numerics ${{ matrix.label }}
+    steps:
+    - name: Preserve exact text and long paths
+      timeout-minutes: 2
+      run: |-
+        git config --global core.autocrlf false
+        git config --global core.longpaths true
+    - name: Check out the frozen observer
+      timeout-minutes: 8
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Select Python3.12
+      timeout-minutes: 5
+      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - name: Create exact application worktree with authenticated history
+      timeout-minutes: 8
+      run: |-
+        git worktree add --detach "$RUNNER_TEMP/candidate" "$CANDIDATE_SOURCE"
+        test "$(git -C "$RUNNER_TEMP/candidate" rev-parse HEAD)" = "$CANDIDATE_SOURCE"
+        test "$(git -C "$RUNNER_TEMP/candidate" rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
+        CANDIDATE_TREE=$(git -C "$RUNNER_TEMP/candidate" rev-parse HEAD^{tree})
+        printf "CANDIDATE_TREE=%s\n" "$CANDIDATE_TREE" >> "$GITHUB_ENV"
+        python "$RUNNER_TEMP/candidate/tools/ci/prepare_documentation_companions.py" --output build/completion004/companions.json
+    - name: Acquire the original pinned official engine archive
+      timeout-minutes: 8
+      run: |-
+        curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" \
+          https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+    - name: Execute original smoke and complete registered numerical population
+      timeout-minutes: 85
+      run: |-
+        python "$RUNNER_TEMP/candidate/tools/admission_003/completion_002/qualification/isolated_cli.py" \
+          --repo "$RUNNER_TEMP/candidate" --expected-source "$CANDIDATE_SOURCE" --expected-tree "$CANDIDATE_TREE" \
+          --profile-root build/completion004/isolation --script tools/ci/probe_foundation_display_split.py -- \
+          --godot-archive "$RUNNER_TEMP/godot.zip" --expected-source "$CANDIDATE_SOURCE" \
+          --output build/completion004/original ${{ matrix.args }}
+    - name: Preserve every original receipt and raw failure
+      if: always()
+      timeout-minutes: 5
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: completion004-${{ matrix.family }}-${{ matrix.label }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          build/completion004/
+          !build/completion004/**/profiles/
+        if-no-files-found: error
+        retention-days: 90
+  domain-render:
+    runs-on: windows-2022
+    timeout-minutes: 225
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+        - label: predicate-split
+          source: a7aca74f2117d209de853e8e77122c6b60387407
+          tree: 844d7dc47b94cad80f196acfa4666a91529095d7
+          part: 1
+        - label: predicate-split
+          source: a7aca74f2117d209de853e8e77122c6b60387407
+          tree: 844d7dc47b94cad80f196acfa4666a91529095d7
+          part: 2
+    defaults:
+      run:
+        shell: bash
+    env:
+      CANDIDATE_SOURCE: ${{ matrix.source }}
+      EXPECTED_TREE: ${{ matrix.tree }}
+    name: Original domain-render part${{ matrix.part }} ${{ matrix.label }}
+    steps:
+    - name: Preserve exact text and long paths
+      timeout-minutes: 2
+      run: |-
+        git config --global core.autocrlf false
+        git config --global core.longpaths true
+    - name: Check out the frozen observer
+      timeout-minutes: 8
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Select Python3.12
+      timeout-minutes: 5
+      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - name: Create exact application worktree with authenticated history
+      timeout-minutes: 8
+      run: |-
+        git worktree add --detach "$RUNNER_TEMP/candidate" "$CANDIDATE_SOURCE"
+        test "$(git -C "$RUNNER_TEMP/candidate" rev-parse HEAD)" = "$CANDIDATE_SOURCE"
+        test "$(git -C "$RUNNER_TEMP/candidate" rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
+        CANDIDATE_TREE=$(git -C "$RUNNER_TEMP/candidate" rev-parse HEAD^{tree})
+        printf "CANDIDATE_TREE=%s\n" "$CANDIDATE_TREE" >> "$GITHUB_ENV"
+        python "$RUNNER_TEMP/candidate/tools/ci/prepare_documentation_companions.py" --output build/completion004/companions.json
+    - name: Acquire the original pinned official engine archive
+      timeout-minutes: 8
+      run: |-
+        curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" \
+          https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+    - name: Materialize exact published runtime once
+      timeout-minutes: 15
+      run: |-
+        python "$RUNNER_TEMP/candidate/tools/ci/materialize_lfs.py" --root "$RUNNER_TEMP/candidate" \
+          --expected-source "$CANDIDATE_SOURCE" --output build/completion004/lfs \
+          --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+          --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+          --include godot/tools/gentek_reciprocal.exe
+    - name: Execute exact4/3 partitions of original seven rendered controls
+      timeout-minutes: 170
+      run: |-
+        python tools/admission_003/completion_004/qualification/run_published_shader_controls.py \
+          --root "$RUNNER_TEMP/candidate" --expected-source "$CANDIDATE_SOURCE" --group render-controls \
+          --render-part ${{ matrix.part }} --godot-archive "$RUNNER_TEMP/godot.zip" \
+          --output build/completion004/original
+    - name: Preserve every original receipt and raw failure
+      if: always()
+      timeout-minutes: 5
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: completion004-domain-part${{ matrix.part }}-${{ matrix.label }}-${{ github.run_id }}-${{ github.run_attempt
+          }}
+        path: |
+          build/completion004/
+          !build/completion004/**/profiles/
+        if-no-files-found: error
+        retention-days: 90
+  numerical-predecessors:
+    name: Genuine complete selected numerical predecessors
+    if: always()
+    needs:
+    - full-history
+    - ordinary
+    - domain-render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+    - name: Require every actual numerical predecessor to succeed
+      timeout-minutes: 2
+      env:
+        RESULTS: ${{ toJSON(needs) }}
+      run: |-
+        python - <<'PYTHON'
+        import json,os
+        r=json.loads(os.environ['RESULTS'])
+        assert set(r)=={'full-history','ordinary','domain-render'}
+        assert all(v['result']=='success' for v in r.values()),r
+        print('The exact predicate application passed all its selected numerical predecessors; this is not full foundation admission.')
+        PYTHON
+  mature-abba:
+    name: Original Mature1200 P ${{ matrix.label }} ${{ matrix.label }} P same host
+    needs:
+    - numerical-predecessors
+    runs-on: windows-2022
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+        - label: predicate-split
+          source: a7aca74f2117d209de853e8e77122c6b60387407
+          tree: 844d7dc47b94cad80f196acfa4666a91529095d7
+    defaults:
+      run:
+        shell: bash
+    env:
+      CANDIDATE_SOURCE: ${{ matrix.source }}
+      CANDIDATE_TREE: ${{ matrix.tree }}
+    steps:
+    - name: Preserve exact text and long paths
+      timeout-minutes: 2
+      run: |-
+        git config --global core.autocrlf false
+        git config --global core.longpaths true
+    - name: Check out the frozen observer
+      timeout-minutes: 8
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Select Python3.12
+      timeout-minutes: 5
+      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - name: Create and authenticate both exact application roots
+      timeout-minutes: 8
+      run: |-
+        git worktree add --detach "$RUNNER_TEMP/candidate" "$CANDIDATE_SOURCE"
+        git worktree add --detach "$RUNNER_TEMP/baseline" 4ef3b80abec9ffb29186467ba11258abb538ef3b
+        test "$(git -C "$RUNNER_TEMP/candidate" rev-parse HEAD^{tree})" = "$CANDIDATE_TREE"
+        test "$(git -C "$RUNNER_TEMP/baseline" rev-parse HEAD^{tree})" = f22108570a1da921814793ddae503590a213b89d
+        python - <<'PYTHON'
+        import os,shutil
+        assert shutil.disk_usage(os.environ['RUNNER_TEMP']).free>=8*1024**3,'Insufficient output space for complete originals'
+        PYTHON
+    - name: Acquire the original pinned official engine archive
+      timeout-minutes: 8
+      run: |-
+        curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" \
+          https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+    - name: Materialize unchanged authenticated binaries in both roots
+      timeout-minutes: 20
+      run: |-
+        for arm in candidate baseline; do
+          source=$(git -C "$RUNNER_TEMP/$arm" rev-parse HEAD)
+          python "$RUNNER_TEMP/$arm/tools/ci/materialize_lfs.py" --root "$RUNNER_TEMP/$arm" \
+            --expected-source "$source" --output "build/completion004/$arm-lfs" \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --include godot/tools/gentek_reciprocal.exe || exit "$?"
+        done
+    - name: Prepare authenticated original historical source dependencies
+      timeout-minutes: 8
+      run: |-
+        python "$RUNNER_TEMP/candidate/tools/ci/prepare_documentation_companions.py" --output build/completion004/candidate-companions.json
+        python "$RUNNER_TEMP/baseline/tools/ci/prepare_documentation_companions.py" --output build/completion004/baseline-companions.json
+    - name: Run four unchanged originals and retain balanced phase observations
+      timeout-minutes: 292
+      run: |-
+        python tools/admission_003/completion_004/performance/run_shader_mature_abba.py \
+          --candidate-root "$RUNNER_TEMP/candidate" --candidate-source "$CANDIDATE_SOURCE" --candidate-tree "$CANDIDATE_TREE" \
+          --baseline-root "$RUNNER_TEMP/baseline" --observer-source "$GITHUB_SHA" \
+          --godot-archive "$RUNNER_TEMP/godot.zip" --output build/completion004/mature-abba
+    - name: Retain all four original successes failures and raw phase samples
+      if: always()
+      timeout-minutes: 5
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: completion004-mature-${{ matrix.label }}-abba-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          build/completion004/
+          !build/completion004/**/profiles/
+        if-no-files-found: error
+        retention-days: 90
