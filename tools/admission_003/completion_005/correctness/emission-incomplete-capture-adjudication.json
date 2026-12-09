@@ -1,0 +1,279 @@
+{
+  "actual_original_checks": 1935,
+  "application_source": "b34946e568027354f531c725fbdef21d7030779b",
+  "application_tree": "3cd25bc2eb57537a2865aa2049ea5b5d5af9257a",
+  "archive_bytes": 1801827,
+  "archive_sha256": "fc4f53a6ca4def4697b0738b06bab8043c329d755e16a5c13bbbe096bf1b91a2",
+  "artifact": 16343727696,
+  "attempt": 1,
+  "corrected_independent_capture_report": {
+    "byte_exact_hdr": false,
+    "capture_usec": 0,
+    "captures": 0,
+    "complete_inputs_equal_within_each_rest": false,
+    "missing_capture_count": 12,
+    "missing_captures": [
+      {
+        "boundary": 0,
+        "phase": "mature-after-cut"
+      },
+      {
+        "boundary": 64,
+        "phase": "mature-after-cut"
+      },
+      {
+        "boundary": 128,
+        "phase": "mature-after-cut"
+      },
+      {
+        "boundary": 192,
+        "phase": "mature-after-cut"
+      },
+      {
+        "boundary": 256,
+        "phase": "mature-after-cut"
+      },
+      {
+        "boundary": 257,
+        "phase": "mature-after-cut"
+      },
+      {
+        "boundary": 0,
+        "phase": "mature-before-cut"
+      },
+      {
+        "boundary": 64,
+        "phase": "mature-before-cut"
+      },
+      {
+        "boundary": 128,
+        "phase": "mature-before-cut"
+      },
+      {
+        "boundary": 192,
+        "phase": "mature-before-cut"
+      },
+      {
+        "boundary": 256,
+        "phase": "mature-before-cut"
+      },
+      {
+        "boundary": 257,
+        "phase": "mature-before-cut"
+      }
+    ],
+    "original_acceptance": false,
+    "physical_acceptance": false,
+    "required_captures": 12,
+    "status": "NOT_ESTABLISHED"
+  },
+  "disposition": "FAIL retained original provider/process-reader; HDR/input equivalence NOT_ESTABLISHED",
+  "fault": "nonexistent Main._presentation_current_image prevents every complete capture record",
+  "natural_process_seconds": 1082.326,
+  "new_reader_sha256": "66d7f8a3fe8f630646f0e070d71f16b8c88e2949716f30a542528b79199b2ecb",
+  "observer": "5fd0a2213fdaeb5670f0d3e2f66bdaa0e3be57ed",
+  "original_application_assertion_failures": [],
+  "original_capture_report_retained_verbatim": {
+    "byte_exact_hdr": true,
+    "capture_usec": 0,
+    "captures": 0,
+    "complete_inputs_equal_within_each_rest": true,
+    "original_acceptance": false,
+    "physical_acceptance": false
+  },
+  "physical_acceptance": false,
+  "run": 48419166922,
+  "schema": "cybersand.completion005.emission-incomplete-capture-adjudication.v1",
+  "script_errors": 12,
+  "selected_optimization": false,
+  "step_population_replayed": 514,
+  "substantive_predicates_ast_unchanged": true,
+  "timing_observations_only": {
+    "blocks": [
+      {
+        "acknowledgement_ms": {
+          "count": 64,
+          "p50": 196.9845,
+          "p95": 253.304,
+          "p99": 264.261,
+          "sum": 12315.45,
+          "worst": 264.261
+        },
+        "arm_transition_usec": 19,
+        "block": 0,
+        "native_ms": {
+          "count": 64,
+          "p50": 0.04525,
+          "p95": 0.0511,
+          "p99": 0.0719,
+          "sum": 2.8705,
+          "worst": 0.0719
+        },
+        "phase": "mature-before-cut",
+        "reuse": false
+      },
+      {
+        "acknowledgement_ms": {
+          "count": 64,
+          "p50": 123.66149999999999,
+          "p95": 224.098,
+          "p99": 239.751,
+          "sum": 8085.58,
+          "worst": 239.751
+        },
+        "arm_transition_usec": 19,
+        "block": 1,
+        "native_ms": {
+          "count": 64,
+          "p50": 0.04555,
+          "p95": 0.0487,
+          "p99": 0.05,
+          "sum": 2.8006,
+          "worst": 0.05
+        },
+        "phase": "mature-before-cut",
+        "reuse": true
+      },
+      {
+        "acknowledgement_ms": {
+          "count": 64,
+          "p50": 123.6865,
+          "p95": 233.233,
+          "p99": 237.498,
+          "sum": 8111.561,
+          "worst": 237.498
+        },
+        "arm_transition_usec": 18,
+        "block": 2,
+        "native_ms": {
+          "count": 64,
+          "p50": 0.04445,
+          "p95": 0.0497,
+          "p99": 0.1003,
+          "sum": 2.804,
+          "worst": 0.1003
+        },
+        "phase": "mature-before-cut",
+        "reuse": true
+      },
+      {
+        "acknowledgement_ms": {
+          "count": 64,
+          "p50": 194.50549999999998,
+          "p95": 242.466,
+          "p99": 262.496,
+          "sum": 11901.304,
+          "worst": 262.496
+        },
+        "arm_transition_usec": 20,
+        "block": 3,
+        "native_ms": {
+          "count": 64,
+          "p50": 0.04245,
+          "p95": 0.055,
+          "p99": 0.071,
+          "sum": 2.61,
+          "worst": 0.071
+        },
+        "phase": "mature-before-cut",
+        "reuse": false
+      },
+      {
+        "acknowledgement_ms": {
+          "count": 64,
+          "p50": 213.0675,
+          "p95": 231.378,
+          "p99": 268.637,
+          "sum": 13118.403,
+          "worst": 268.637
+        },
+        "arm_transition_usec": 18,
+        "block": 0,
+        "native_ms": {
+          "count": 64,
+          "p50": 0.042300000000000004,
+          "p95": 0.0484,
+          "p99": 0.0566,
+          "sum": 2.5036,
+          "worst": 0.0566
+        },
+        "phase": "mature-after-cut",
+        "reuse": false
+      },
+      {
+        "acknowledgement_ms": {
+          "count": 64,
+          "p50": 144.3075,
+          "p95": 269.563,
+          "p99": 285.277,
+          "sum": 9977.117,
+          "worst": 285.277
+        },
+        "arm_transition_usec": 13,
+        "block": 1,
+        "native_ms": {
+          "count": 64,
+          "p50": 0.04075,
+          "p95": 0.0475,
+          "p99": 0.0922,
+          "sum": 2.4533,
+          "worst": 0.0922
+        },
+        "phase": "mature-after-cut",
+        "reuse": true
+      },
+      {
+        "acknowledgement_ms": {
+          "count": 64,
+          "p50": 143.28949999999998,
+          "p95": 277.384,
+          "p99": 286.179,
+          "sum": 9930.533,
+          "worst": 286.179
+        },
+        "arm_transition_usec": 22,
+        "block": 2,
+        "native_ms": {
+          "count": 64,
+          "p50": 0.035500000000000004,
+          "p95": 0.0498,
+          "p99": 0.5072,
+          "sum": 2.8479,
+          "worst": 0.5072
+        },
+        "phase": "mature-after-cut",
+        "reuse": true
+      },
+      {
+        "acknowledgement_ms": {
+          "count": 64,
+          "p50": 211.0115,
+          "p95": 234.138,
+          "p99": 258.787,
+          "sum": 13053.566,
+          "worst": 258.787
+        },
+        "arm_transition_usec": 18,
+        "block": 3,
+        "native_ms": {
+          "count": 64,
+          "p50": 0.0405,
+          "p95": 0.0548,
+          "p99": 0.0901,
+          "sum": 2.4977,
+          "worst": 0.0901
+        },
+        "phase": "mature-after-cut",
+        "reuse": false
+      }
+    ],
+    "counts": {
+      "mature-after-cut": 257,
+      "mature-before-cut": 257
+    },
+    "original_acceptance": false,
+    "physical_acceptance": false,
+    "scope": "Two independent64-Step A/B/B/A fixed-work rest crossovers; original257thStep retained outside balanced estimate; captures and arm-switch overhead retained separately"
+  },
+  "verified_archive_members": 34
+}
