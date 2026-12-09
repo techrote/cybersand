@@ -623,6 +623,11 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 
 #endif
 	// ---- woods, fibres and combustible polymers (81-97) ----
+	#ifdef CYBER_BOUNDED_CROSSFADE
+	// Four-ID buckets preserve shared case bodies through unioned outer labels.
+	switch (id / 4) {
+		case 20: {
+#endif
 	switch (id) {
 		case 81:
 		{ // pine planks: pale boards, tight flowing grain, resin knots
@@ -663,6 +668,18 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	
 			break;
 		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+	colour = colour;
+
+			break;
+		}
+	}
+		break;
+		}
+		case 21: {
+		switch (id) {
+#endif
 		case 84:
 		case 85:
 		{ // walnut / mahogany panels: figured grain, satin lustre
@@ -713,6 +730,18 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	
 			break;
 		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+	colour = colour;
+
+			break;
+		}
+	}
+		break;
+		}
+		case 22: {
+		switch (id) {
+#endif
 		case 88:
 		{ // driftwood: silvered, deeply weathered grain, worm holes
 		float grain = wood_grain(along, across, 0.3, 2.2, 3.2);
@@ -770,6 +799,18 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	
 			break;
 		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+	colour = colour;
+
+			break;
+		}
+	}
+		break;
+		}
+		case 23: {
+		switch (id) {
+#endif
 		case 92:
 		{ // wicker: over/under basket weave of rounded strands
 		vec2 tile = floor(pixel / 4.0);
@@ -818,6 +859,18 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	
 			break;
 		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+	colour = colour;
+
+			break;
+		}
+	}
+		break;
+		}
+		case 24: {
+		switch (id) {
+#endif
 		case 96:
 		{ // acrylic sheet: clear with polished bright edges and inner reflection
 		float inner = smoothstep(0.85, 1.0, 1.0 - triangle_wave((pixel.x - pixel.y * 0.8) / 23.0));
@@ -865,6 +918,18 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	
 			break;
 		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+	colour = colour;
+
+			break;
+		}
+	}
+		break;
+		}
+		case 25: {
+		switch (id) {
+#endif
 		case 100:
 		{ // basalt columns: vertical prisms, faceted shading, cross-fractures
 		float column = floor(pixel.x / 4.0);
@@ -920,6 +985,18 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	
 			break;
 		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+	colour = colour;
+
+			break;
+		}
+	}
+		break;
+		}
+		case 26: {
+		switch (id) {
+#endif
 		case 104:
 		{ // firebrick: pale buff refractory bricks, iron spots, glazed face
 		vec2 block = block_courses(pixel, vec2(8.0, 4.0), 13.0);
@@ -971,6 +1048,18 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	
 			break;
 		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+	colour = colour;
+
+			break;
+		}
+	}
+		break;
+		}
+		case 27: {
+		switch (id) {
+#endif
 		case 108:
 		{ // quicklime: chalky grain with crazed surface cracks
 #ifdef CYBER_BOUNDED_CROSSFADE
@@ -1028,6 +1117,19 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	
 			break;
 		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+	colour = colour;
+
+			break;
+		}
+	}
+		break;
+		}
+		case 28:
+		case 29: {
+		switch (id) {
+#endif
 		case 112:
 		{ // gabion: packed fieldstones behind a bright wire grid
 #ifdef CYBER_BOUNDED_CROSSFADE
@@ -1119,6 +1221,18 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	
 			break;
 		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+	colour = colour;
+
+			break;
+		}
+	}
+		break;
+		}
+		case 30: {
+		switch (id) {
+#endif
 		case 120:
 		{ // glass blocks: rippled lenses in light mortar joints
 		vec2 local = mod(pixel, 6.0) - vec2(2.5);
@@ -1165,6 +1279,18 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	
 			break;
 		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+	colour = colour;
+
+			break;
+		}
+	}
+		break;
+		}
+		case 31: {
+		switch (id) {
+#endif
 		case 124:
 		{ // sugar glass: amber with bubbles and fine stress cracks
 		float crack = 1.0 - smoothstep(0.0, 0.04, abs(value_noise(pixel / 5.0) - 0.5));
@@ -1213,6 +1339,18 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	
 			break;
 		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+	colour = colour;
+
+			break;
+		}
+	}
+		break;
+		}
+		case 32: {
+		switch (id) {
+#endif
 		case 128:
 		{ // polymer panel: moulded ribs, sprue marks and a glossy band
 		float rib = 1.0 - step(1.0, mod(along, 7.0));
@@ -1265,6 +1403,17 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 			break;
 		}
 	}
+#ifdef CYBER_BOUNDED_CROSSFADE
+		break;
+		}
+		default: {
+	colour = colour;
+
+			break;
+		}
+	}
+	// End exact id bucket dispatch.
+#endif
 	if (burn_finish) colour = apply_burn(colour, pixel, condition);
 	return colour;
 }
@@ -1493,6 +1642,11 @@ vec4 apply_material_flair(
 	} else
 	{
 
+	#ifdef CYBER_BOUNDED_CROSSFADE
+	// Four-ID buckets preserve shared case bodies through unioned outer labels.
+	switch (flair / 4) {
+		case 0: {
+#endif
 	switch (flair) {
 		case 0:
 		{colour = colour;
@@ -1538,6 +1692,19 @@ vec4 apply_material_flair(
 	
 			break;
 		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+
+	colour = colour;
+
+			break;
+		}
+	}
+		break;
+		}
+		case 1: {
+		switch (flair) {
+#endif
 		case 4:
 		{ // timber grain and rare knots
 		float lane = floor(pixel.y / 3.0);
@@ -1600,6 +1767,19 @@ vec4 apply_material_flair(
 	
 			break;
 		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+
+	colour = colour;
+
+			break;
+		}
+	}
+		break;
+		}
+		case 2: {
+		switch (flair) {
+#endif
 		case 8:
 		{ // hammered/aged non-ferrous metal
 		float hammer = cheap_hash(floor(pixel / 2.0));
@@ -1646,6 +1826,19 @@ vec4 apply_material_flair(
 	
 			break;
 		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+
+	colour = colour;
+
+			break;
+		}
+	}
+		break;
+		}
+		case 3: {
+		switch (flair) {
+#endif
 		case 12:
 		{ // dry asphalt
 		float grain = cheap_hash(pixel);
@@ -1704,6 +1897,19 @@ vec4 apply_material_flair(
 	
 			break;
 		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+
+	colour = colour;
+
+			break;
+		}
+	}
+		break;
+		}
+		case 4: {
+		switch (flair) {
+#endif
 		case 16:
 		{ // corrugated steel
 		float ridge = triangle_wave(pixel.x / 4.0);
@@ -1753,6 +1959,19 @@ vec4 apply_material_flair(
 	
 			break;
 		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+
+	colour = colour;
+
+			break;
+		}
+	}
+		break;
+		}
+		case 5: {
+		switch (flair) {
+#endif
 		case 20:
 		{ // horizontal pipe highlight and coupling bands
 		float curve = 1.0 - triangle_wave(pixel.y / 8.0);
@@ -1795,6 +2014,19 @@ vec4 apply_material_flair(
 	
 			break;
 		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+
+	colour = colour;
+
+			break;
+		}
+	}
+		break;
+		}
+		case 6: {
+		switch (flair) {
+#endif
 		case 24:
 		{ // colour-coded cable bundle
 		float lane = mod(pixel.y, 5.0);
@@ -1844,6 +2076,19 @@ vec4 apply_material_flair(
 	
 			break;
 		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+
+	colour = colour;
+
+			break;
+		}
+	}
+		break;
+		}
+		case 7: {
+		switch (flair) {
+#endif
 		case 28:
 		{ // LED panel separators and quiet scan
 		vec2 local = mod(pixel, 3.0);
@@ -1921,6 +2166,19 @@ vec4 apply_material_flair(
 	
 			break;
 		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+
+	colour = colour;
+
+			break;
+		}
+	}
+		break;
+		}
+		case 8: {
+		switch (flair) {
+#endif
 		case 32:
 		{ // spark twinkle
 		float seed = cheap_hash(pixel);
@@ -2001,6 +2259,19 @@ vec4 apply_material_flair(
 	
 			break;
 		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+
+	colour = colour;
+
+			break;
+		}
+	}
+		break;
+		}
+		case 9: {
+		switch (flair) {
+#endif
 		case 36:
 		{ // Foam: nested bubble rims driven by remaining lifetime
 		vec2 bubble_cell = floor(pixel / 5.0);
@@ -2095,6 +2366,19 @@ vec4 apply_material_flair(
 	
 			break;
 		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+
+	colour = colour;
+
+			break;
+		}
+	}
+		break;
+		}
+		case 10: {
+		switch (flair) {
+#endif
 		case 40:
 		{ // Mercury: swirling liquid-metal reflections and pin highlights
 		float t = presentation_time();
@@ -2166,6 +2450,19 @@ vec4 apply_material_flair(
 	
 			break;
 		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+
+	colour = colour;
+
+			break;
+		}
+	}
+		break;
+		}
+		case 11: {
+		switch (flair) {
+#endif
 		case 44:
 		{ // Slush: icy granules over a gentle decorative meltwater shimmer
 		float grain = cheap_hash(floor(pixel / 2.0));
@@ -2223,6 +2520,19 @@ vec4 apply_material_flair(
 	
 			break;
 		}
+		#ifdef CYBER_BOUNDED_CROSSFADE
+		default: {
+
+	colour = colour;
+
+			break;
+		}
+	}
+		break;
+		}
+		case 12: {
+		switch (flair) {
+#endif
 		case 48:
 		{ // Fungus: mycelium web, fruiting knots and bioluminescent pulses
 		float t = presentation_time();
@@ -2277,6 +2587,18 @@ vec4 apply_material_flair(
 			break;
 		}
 	}
+#ifdef CYBER_BOUNDED_CROSSFADE
+		break;
+		}
+		default: {
+
+	colour = colour;
+
+			break;
+		}
+	}
+	// End exact flair bucket dispatch.
+#endif
 	}
 	return colour;
 }
