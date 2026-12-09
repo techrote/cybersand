@@ -1,0 +1,8 @@
+{
+  "schema": "cybersand.admission003.exact-source-request.v1",
+  "repository": "techrote/cybersand",
+  "branch": "integration/cumulative-foundation-performance-closure-002",
+  "source": "927cc44c46c9cfacd5017806d0f2bb51ea079a15",
+  "tree": "d0a089b2f2d914bfb599963705f94f2f4524bb14",
+  "phase": "palette-backend"
+}
