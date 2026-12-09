@@ -195,14 +195,17 @@ def source_identity(expected):
     require(git("rev-parse", "HEAD") == expected, "Source differs from expected HEAD")
     scopes = ["godot/scripts", "godot/shaders", "godot/main.tscn", "godot/project.godot",
               "tools/admission_003/material_domain", "tools/play/palette_windows_compiler.py",
-              "tools/ci", "tools/pubpres_playability_build/process_owner.py"]
+              "tools/ci", "tools/pubpres_playability_build/process_owner.py", "tools/rapier_production",
+              "tools/admission_003/completion_002/qualification"]
     require(git("diff", "HEAD", "--", *scopes) == "", "Uncommitted shader or diagnostic source")
     required = ["tools/admission_003/material_domain/angle_program_probe.py",
                 "tools/admission_003/material_domain/angle_program_probe.cpp",
                 "tools/play/palette_windows_compiler.py", "tools/pubpres_playability_build/process_owner.py",
                 "tools/ci/run_windows_godot_regressions.py", "tools/ci/run_godot_regressions.py",
                 "tools/ci/execution_policy.py", "tools/ci/native_candidate_identity.py",
-                "tools/ci/check_repository.py"]
+                "tools/ci/check_repository.py", "tools/rapier_production/runtime_publication.py",
+                "tools/admission_003/completion_002/qualification/isolated_cli.py",
+                "tools/admission_003/completion_002/qualification/owner_cache_custody.py"]
     require(all(git("ls-files", "--", path) == path for path in required), "Diagnostic source must be committed")
     return {"commit": expected, "tree": git("rev-parse", "HEAD^{tree}"),
             "diagnostic_inputs": {path: identity(ROOT / path) for path in required}}
@@ -625,6 +628,33 @@ def poll_observer(owner, record, elapsed):
         record["terminal_observed_seconds"] = elapsed
 
 
+def diagnostic_runtime(windows, *, native_candidate=None, published_runtime=False):
+    """Authenticate one explicit runtime route without relabelling its build.
+
+    Publication validation is a source/runtime custody observation. Its earlier
+    application qualification is not inherited by this separate diagnostic.
+    The original fresh-candidate route remains unchanged.
+    """
+    require((native_candidate is not None) != bool(published_runtime),
+            "Exactly one explicit native candidate or committed publication is required")
+    if native_candidate is not None:
+        return windows.verify_retained_runtime(ROOT, native_candidate=native_candidate.resolve()), None
+    sys.path.insert(0, str(ROOT / "tools/rapier_production"))
+    import runtime_publication as publication
+    runtime = windows.verify_retained_runtime(ROOT)
+    custody = {}
+    for kind in ("native", "backend"):
+        path = publication.PROVENANCE[kind]["windows"]
+        raw = (ROOT / path).read_bytes()
+        require(windows.git(ROOT, "show", "HEAD:" + path) == raw,
+                "Committed publication provenance changed: " + path)
+        verified = publication.verify_provenance(ROOT, json.loads(raw), "windows", kind)
+        require(verified["materialization"] == "materialized and hash-verified",
+                "Published diagnostic runtime bytes were not authenticated")
+        custody[kind] = verified
+    return runtime, custody
+
+
 def run(args):
     """One post-cold ordinary Main, then readback and separate API attribution.
 
@@ -633,6 +663,7 @@ def run(args):
     This diagnostic process has its own 180-frame exit and 180-second watchdog.
     """
     require(os.name == "nt", "Actual Windows required for post-cold ANGLE attribution")
+    published_runtime = getattr(args, "published_runtime", False)
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
     sys.path.insert(0, str(ROOT / "tools/ci"))
@@ -648,7 +679,10 @@ def run(args):
         with windows.metadata_budget():
             source = source_identity(args.expected_source)
             report["source"] = source
-            report["runtime"] = windows.verify_retained_runtime(ROOT, native_candidate=args.native_candidate.resolve())
+            report["runtime"], report["publication_custody"] = diagnostic_runtime(windows,
+                native_candidate=args.native_candidate, published_runtime=published_runtime)
+            report["runtime_mode"] = "committed-publication" if published_runtime else "fresh-candidate"
+            report["historical_application_qualification_inherited"] = False
             godot, report["engine"] = windows.prepare_godot(args.godot_archive.resolve())
         executable = godot.with_name("Godot_v4.7-stable_win64.exe")
         report["engine_executable"] = identity(executable, MAX_BINARY)
@@ -769,7 +803,9 @@ def run(args):
         report["producer_receipt"] = identity(ready_path)
         report["cache_after"] = cache_inventory(root)
         with windows.metadata_budget():
-            require(windows.verify_retained_runtime(ROOT, native_candidate=args.native_candidate.resolve()) == report["runtime"],
+            current_runtime, current_custody = diagnostic_runtime(windows,
+                native_candidate=args.native_candidate, published_runtime=published_runtime)
+            require(current_runtime == report["runtime"] and current_custody == report["publication_custody"],
                     "Native or Rapier runtime changed during producer execution")
         require(source_identity(args.expected_source) == source, "Source changed during producer execution")
         report["status"] = "completed"
@@ -819,7 +855,10 @@ def main(argv=None):
     probe_parser.add_argument("--repetitions", type=int, choices=(1, 2, 3), default=1)
     run_parser = modes.add_parser("run")
     run_parser.add_argument("--godot-archive", type=Path, required=True)
-    run_parser.add_argument("--native-candidate", type=Path, required=True)
+    runtime = run_parser.add_mutually_exclusive_group(required=True)
+    runtime.add_argument("--native-candidate", type=Path)
+    runtime.add_argument("--published-runtime", action="store_true",
+                         help="Authenticate the committed native/backend publication without new application credit")
     run_parser.add_argument("--material-domain", choices=("on", "off"), required=True)
     run_parser.add_argument("--driver-type", choices=("WARP", "HARDWARE"), required=True)
     run_parser.add_argument("--repetitions", type=int, choices=(1, 2, 3), default=1)

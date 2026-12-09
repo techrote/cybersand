@@ -1,0 +1,114 @@
+name: Completion004 balanced emitted ANGLE program attribution
+on:
+  push:
+    branches: [codex/admission-003-completion-004-angle]
+    paths:
+      - '.github/workflows/admission-003-completion-004-angle.yml'
+      - 'tools/admission_003/material_domain/angle_program_probe.py'
+      - 'tools/admission_003/completion_004/startup/prepare_angle_diagnostic.py'
+permissions:
+  contents: read
+concurrency:
+  group: completion004-angle-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  BASELINE_SOURCE: da686421544ad8a1b022532bb39d9abe9cace2ae
+  BASELINE_TREE: 901f0370ce7c0cd449ceeed3e2add4d72bacc55d
+jobs:
+  emitted-programs:
+    name: Same-host P loop loop P emitted complete programs
+    runs-on: windows-2022
+    # Two original imports plus four diagnostic processes and their separate
+    # D3D API trials. No individual original or diagnostic watchdog changes.
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact text and long paths
+        timeout-minutes: 2
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out the exact candidate and observer
+        timeout-minutes: 8
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Select Python 3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Acquire the exact P observer and retain shared Git objects
+        timeout-minutes: 8
+        run: |
+          git fetch origin "$BASELINE_SOURCE"
+          git worktree add --detach "$RUNNER_TEMP/angle-baseline" "$BASELINE_SOURCE"
+          test "$(git -C "$RUNNER_TEMP/angle-baseline" rev-parse HEAD^{tree})" = "$BASELINE_TREE"
+          python - <<'PY'
+          import os,shutil
+          assert shutil.disk_usage(os.environ['RUNNER_TEMP']).free >= 8*1024**3
+          PY
+      - name: Materialize and authenticate unchanged published binaries in both roots
+        timeout-minutes: 20
+        run: |
+          for root in "$GITHUB_WORKSPACE" "$RUNNER_TEMP/angle-baseline"; do
+            source=$(git -C "$root" rev-parse HEAD)
+            python "$root/tools/ci/materialize_lfs.py" --root "$root" --expected-source "$source" \
+              --output "$GITHUB_WORKSPACE/build/completion004-angle/lfs-$source" \
+              --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+              --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+              --include godot/tools/gentek_reciprocal.exe
+          done
+      - name: Acquire the original pinned official engine archive
+        timeout-minutes: 8
+        run: |
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Prepare original source dependencies for both exact roots
+        timeout-minutes: 8
+        run: |
+          python tools/ci/prepare_documentation_companions.py --output build/completion004-angle/candidate-companions.json
+          python "$RUNNER_TEMP/angle-baseline/tools/ci/prepare_documentation_companions.py" \
+            --output build/completion004-angle/baseline-companions.json
+      - name: Complete original bounded imports before separate diagnostics
+        timeout-minutes: 70
+        run: |
+          python tools/admission_003/completion_004/startup/prepare_angle_diagnostic.py \
+            --expected-source "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --output build/completion004-angle/candidate-import
+          python "$RUNNER_TEMP/angle-baseline/tools/admission_003/completion_004/startup/prepare_angle_diagnostic.py" \
+            --expected-source "$BASELINE_SOURCE" --godot-archive "$RUNNER_TEMP/godot.zip" \
+            --output build/completion004-angle/baseline-import
+      - name: Attribute four actual complete programs in P candidate candidate P order
+        timeout-minutes: 220
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b 1
+          set failed=0
+          python "%RUNNER_TEMP%\angle-baseline\tools\admission_003\material_domain\angle_program_probe.py" run --published-runtime --expected-source "%BASELINE_SOURCE%" --godot-archive "%RUNNER_TEMP%\godot.zip" --material-domain off --driver-type WARP --repetitions 1 --output build/completion004-angle/0-baseline
+          if errorlevel 1 set failed=1
+          python tools/admission_003/material_domain/angle_program_probe.py run --published-runtime --expected-source "%GITHUB_SHA%" --godot-archive "%RUNNER_TEMP%\godot.zip" --material-domain off --driver-type WARP --repetitions 1 --output build/completion004-angle/1-candidate
+          if errorlevel 1 set failed=1
+          python tools/admission_003/material_domain/angle_program_probe.py run --published-runtime --expected-source "%GITHUB_SHA%" --godot-archive "%RUNNER_TEMP%\godot.zip" --material-domain off --driver-type WARP --repetitions 1 --output build/completion004-angle/2-candidate
+          if errorlevel 1 set failed=1
+          python "%RUNNER_TEMP%\angle-baseline\tools\admission_003\material_domain\angle_program_probe.py" run --published-runtime --expected-source "%BASELINE_SOURCE%" --godot-archive "%RUNNER_TEMP%\godot.zip" --material-domain off --driver-type WARP --repetitions 1 --output build/completion004-angle/3-baseline
+          if errorlevel 1 set failed=1
+          exit /b %failed%
+      - name: Preserve complete programs raw cache identities and every failed trial
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: completion004-angle-abba-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/completion004-angle/
+          if-no-files-found: error
+          retention-days: 90
