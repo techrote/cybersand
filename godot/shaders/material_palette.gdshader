@@ -3688,7 +3688,11 @@ void fragment() {
 #ifdef CYBER_FULL_HISTORY_TRANSPORT
 		!palette_side_write_enabled &&
 #endif
-		inside_view && snapshot_blend != 1.0) {
+		inside_view
+#ifdef CYBER_BOUNDED_CROSSFADE
+		&& snapshot_blend != 1.0
+#endif
+	) {
 		vec2 previous_cell_sample = textureLod(previous_world_texture, world_uv, 0.0).rg;
 		int previous_stored_material_id = int(floor(previous_cell_sample.r * 255.0 + 0.5));
 		float previous_condition = previous_cell_sample.g;
