@@ -624,9 +624,10 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 #endif
 	// ---- woods, fibres and combustible polymers (81-97) ----
 	#ifdef CYBER_BOUNDED_CROSSFADE
-	// Exact integer buckets bound this existing id switch only.
-	switch (id / 8) {
-		case 10: {
+	// Balanced exact integer ranges; all original inner cases remain.
+	if (id < 104) {
+	if (id < 88) {
+
 #endif
 	switch (id) {
 		case 81:
@@ -719,16 +720,18 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 			break;
 		}
 		#ifdef CYBER_BOUNDED_CROSSFADE
+	// Exact id range leaf 1.
 		default: {
 	colour = colour;
 
 			break;
 		}
 	}
-		break;
-		}
-		case 11: {
-		switch (id) {
+
+	} else {
+	if (id < 96) {
+
+	switch (id) {
 #endif
 		case 88:
 		{ // driftwood: silvered, deeply weathered grain, worm holes
@@ -836,16 +839,17 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 			break;
 		}
 		#ifdef CYBER_BOUNDED_CROSSFADE
+	// Exact id range leaf 2.
 		default: {
 	colour = colour;
 
 			break;
 		}
 	}
-		break;
-		}
-		case 12: {
-		switch (id) {
+
+	} else {
+
+	switch (id) {
 #endif
 		case 96:
 		{ // acrylic sheet: clear with polished bright edges and inner reflection
@@ -950,16 +954,21 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 			break;
 		}
 		#ifdef CYBER_BOUNDED_CROSSFADE
+	// Exact id range leaf 3.
 		default: {
 	colour = colour;
 
 			break;
 		}
 	}
-		break;
-		}
-		case 13: {
-		switch (id) {
+
+	}
+	}
+	} else {
+	if (id < 120) {
+	if (id < 112) {
+
+	switch (id) {
 #endif
 		case 104:
 		{ // firebrick: pale buff refractory bricks, iron spots, glazed face
@@ -1070,16 +1079,17 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 			break;
 		}
 		#ifdef CYBER_BOUNDED_CROSSFADE
+	// Exact id range leaf 4.
 		default: {
 	colour = colour;
 
 			break;
 		}
 	}
-		break;
-		}
-		case 14: {
-		switch (id) {
+
+	} else {
+
+	switch (id) {
 #endif
 		case 112:
 		{ // gabion: packed fieldstones behind a bright wire grid
@@ -1173,16 +1183,19 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 			break;
 		}
 		#ifdef CYBER_BOUNDED_CROSSFADE
+	// Exact id range leaf 5.
 		default: {
 	colour = colour;
 
 			break;
 		}
 	}
-		break;
-		}
-		case 15: {
-		switch (id) {
+
+	}
+	} else {
+	if (id < 128) {
+
+	switch (id) {
 #endif
 		case 120:
 		{ // glass blocks: rippled lenses in light mortar joints
@@ -1279,16 +1292,17 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 			break;
 		}
 		#ifdef CYBER_BOUNDED_CROSSFADE
+	// Exact id range leaf 6.
 		default: {
 	colour = colour;
 
 			break;
 		}
 	}
-		break;
-		}
-		case 16: {
-		switch (id) {
+
+	} else {
+
+	switch (id) {
 #endif
 		case 128:
 		{ // polymer panel: moulded ribs, sprue marks and a glossy band
@@ -1343,15 +1357,11 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 	}
 #ifdef CYBER_BOUNDED_CROSSFADE
-		break;
-		}
-		default: {
-	colour = colour;
 
-			break;
-		}
 	}
-	// End exact id bucket dispatch.
+	}
+	}
+	// End balanced exact id ranges.
 #endif
 	if (burn_finish) colour = apply_burn(colour, pixel, condition);
 	return colour;
@@ -1582,9 +1592,10 @@ vec4 apply_material_flair(
 	{
 
 	#ifdef CYBER_BOUNDED_CROSSFADE
-	// Exact integer buckets bound this existing flair switch only.
-	switch (flair / 8) {
-		case 0: {
+	// Balanced exact integer ranges; all original inner cases remain.
+	if (flair < 24) {
+	if (flair < 8) {
+
 #endif
 	switch (flair) {
 		case 0:
@@ -1694,6 +1705,7 @@ vec4 apply_material_flair(
 			break;
 		}
 		#ifdef CYBER_BOUNDED_CROSSFADE
+	// Exact flair range leaf 1.
 		default: {
 
 	colour = colour;
@@ -1701,10 +1713,11 @@ vec4 apply_material_flair(
 			break;
 		}
 	}
-		break;
-		}
-		case 1: {
-		switch (flair) {
+
+	} else {
+	if (flair < 16) {
+
+	switch (flair) {
 #endif
 		case 8:
 		{ // hammered/aged non-ferrous metal
@@ -1811,6 +1824,7 @@ vec4 apply_material_flair(
 			break;
 		}
 		#ifdef CYBER_BOUNDED_CROSSFADE
+	// Exact flair range leaf 2.
 		default: {
 
 	colour = colour;
@@ -1818,10 +1832,10 @@ vec4 apply_material_flair(
 			break;
 		}
 	}
-		break;
-		}
-		case 2: {
-		switch (flair) {
+
+	} else {
+
+	switch (flair) {
 #endif
 		case 16:
 		{ // corrugated steel
@@ -1915,6 +1929,7 @@ vec4 apply_material_flair(
 			break;
 		}
 		#ifdef CYBER_BOUNDED_CROSSFADE
+	// Exact flair range leaf 3.
 		default: {
 
 	colour = colour;
@@ -1922,10 +1937,14 @@ vec4 apply_material_flair(
 			break;
 		}
 	}
-		break;
-		}
-		case 3: {
-		switch (flair) {
+
+	}
+	}
+	} else {
+	if (flair < 40) {
+	if (flair < 32) {
+
+	switch (flair) {
 #endif
 		case 24:
 		{ // colour-coded cable bundle
@@ -2054,6 +2073,7 @@ vec4 apply_material_flair(
 			break;
 		}
 		#ifdef CYBER_BOUNDED_CROSSFADE
+	// Exact flair range leaf 4.
 		default: {
 
 	colour = colour;
@@ -2061,10 +2081,10 @@ vec4 apply_material_flair(
 			break;
 		}
 	}
-		break;
-		}
-		case 4: {
-		switch (flair) {
+
+	} else {
+
+	switch (flair) {
 #endif
 		case 32:
 		{ // spark twinkle
@@ -2241,6 +2261,7 @@ vec4 apply_material_flair(
 			break;
 		}
 		#ifdef CYBER_BOUNDED_CROSSFADE
+	// Exact flair range leaf 5.
 		default: {
 
 	colour = colour;
@@ -2248,10 +2269,12 @@ vec4 apply_material_flair(
 			break;
 		}
 	}
-		break;
-		}
-		case 5: {
-		switch (flair) {
+
+	}
+	} else {
+	if (flair < 48) {
+
+	switch (flair) {
 #endif
 		case 40:
 		{ // Mercury: swirling liquid-metal reflections and pin highlights
@@ -2382,6 +2405,7 @@ vec4 apply_material_flair(
 			break;
 		}
 		#ifdef CYBER_BOUNDED_CROSSFADE
+	// Exact flair range leaf 6.
 		default: {
 
 	colour = colour;
@@ -2389,10 +2413,10 @@ vec4 apply_material_flair(
 			break;
 		}
 	}
-		break;
-		}
-		case 6: {
-		switch (flair) {
+
+	} else {
+
+	switch (flair) {
 #endif
 		case 48:
 		{ // Fungus: mycelium web, fruiting knots and bioluminescent pulses
@@ -2449,16 +2473,11 @@ vec4 apply_material_flair(
 		}
 	}
 #ifdef CYBER_BOUNDED_CROSSFADE
-		break;
-		}
-		default: {
 
-	colour = colour;
-
-			break;
-		}
 	}
-	// End exact flair bucket dispatch.
+	}
+	}
+	// End balanced exact flair ranges.
 #endif
 	}
 	return colour;
