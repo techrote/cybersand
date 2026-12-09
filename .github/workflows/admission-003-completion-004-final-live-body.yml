@@ -1,19 +1,19 @@
-name: Completion004 final Q original23 live-body shader controls
+name: Completion005 final B original23 live-body shader controls
 
 on:
   push:
-    branches: [codex/admission-003-completion-004-final-live-body]
+    branches: [codex/admission-003-completion-005-final-live-body]
   workflow_dispatch:
     inputs:
       source:
         description: Exact application source commit
         type: string
-        default: '3be9720fdae430086f5cc2b96c4241f6fa57e5d5'
+        default: 'cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f'
         required: true
       tree:
         description: Exact application source tree
         type: string
-        default: '20ab9a6ac9f48d7e437bf476e2f62f9fd65105f0'
+        default: '907bb921f42375afae6b2b909019b5682c7a3ecc'
         required: true
 
 permissions:
@@ -27,8 +27,8 @@ env:
   GIT_LFS_SKIP_SMUDGE: '1'
   PYTHONUTF8: '1'
   CYBERSAND_CI_WATCHDOG_SCALE: '1'
-  APPLICATION_SOURCE: ${{ inputs.source || '3be9720fdae430086f5cc2b96c4241f6fa57e5d5' }}
-  APPLICATION_TREE: ${{ inputs.tree || '20ab9a6ac9f48d7e437bf476e2f62f9fd65105f0' }}
+  APPLICATION_SOURCE: ${{ inputs.source || 'cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f' }}
+  APPLICATION_TREE: ${{ inputs.tree || '907bb921f42375afae6b2b909019b5682c7a3ecc' }}
 
 jobs:
   original-live-body:
