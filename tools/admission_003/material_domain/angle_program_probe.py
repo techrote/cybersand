@@ -195,14 +195,17 @@ def source_identity(expected):
     require(git("rev-parse", "HEAD") == expected, "Source differs from expected HEAD")
     scopes = ["godot/scripts", "godot/shaders", "godot/main.tscn", "godot/project.godot",
               "tools/admission_003/material_domain", "tools/play/palette_windows_compiler.py",
-              "tools/ci", "tools/pubpres_playability_build/process_owner.py", "tools/rapier_production"]
+              "tools/ci", "tools/pubpres_playability_build/process_owner.py", "tools/rapier_production",
+              "tools/admission_003/completion_002/qualification"]
     require(git("diff", "HEAD", "--", *scopes) == "", "Uncommitted shader or diagnostic source")
     required = ["tools/admission_003/material_domain/angle_program_probe.py",
                 "tools/admission_003/material_domain/angle_program_probe.cpp",
                 "tools/play/palette_windows_compiler.py", "tools/pubpres_playability_build/process_owner.py",
                 "tools/ci/run_windows_godot_regressions.py", "tools/ci/run_godot_regressions.py",
                 "tools/ci/execution_policy.py", "tools/ci/native_candidate_identity.py",
-                "tools/ci/check_repository.py", "tools/rapier_production/runtime_publication.py"]
+                "tools/ci/check_repository.py", "tools/rapier_production/runtime_publication.py",
+                "tools/admission_003/completion_002/qualification/isolated_cli.py",
+                "tools/admission_003/completion_002/qualification/owner_cache_custody.py"]
     require(all(git("ls-files", "--", path) == path for path in required), "Diagnostic source must be committed")
     return {"commit": expected, "tree": git("rev-parse", "HEAD^{tree}"),
             "diagnostic_inputs": {path: identity(ROOT / path) for path in required}}

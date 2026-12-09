@@ -63,6 +63,9 @@ def main():
             runtime, custody = probe.diagnostic_runtime(windows, published_runtime=True)
             probe.require(runtime == report["runtime"] and custody == report["publication_custody"],
                           "Runtime changed during import")
+            probe.require(windows.git(ROOT, "show", "HEAD:" + SELF) == Path(__file__).read_bytes()
+                          and hashlib.sha256(Path(__file__).read_bytes()).hexdigest() == report["observer_sha256"],
+                          "Diagnostic preparation helper changed during import")
             probe.require(probe.source_identity(args.expected_source) == report["source"],
                           "Source changed during import")
         report["status"] = "prepared"
