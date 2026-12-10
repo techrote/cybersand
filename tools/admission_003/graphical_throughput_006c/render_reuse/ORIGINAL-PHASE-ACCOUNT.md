@@ -84,10 +84,14 @@ owner intervals rather than being assigned to a graphics hypothesis.
 
 ## Actual work and presentation applicability
 
-Growth completes **32,770 ticks**, including two allowed overshoot ticks beyond
-the unchanged 32,768 target. The measured growth window is approximately
-59.25 native ticks per second. Native samples are latest published ticks once
-per graphical frame, so their 15,308 entries are not a full native timing census.
+The original fixture records **32,770 completed ticks after Pause acknowledgement**,
+against the unchanged 32,768 target. Its separate **553.071515-second elapsed
+value ends before Pause acknowledgement**; those two original fields do not
+share an end boundary and must not be divided into a precise cadence result.
+The observer's inclusive growth operation ends after that acknowledgement at
+553.199601 seconds and includes the full boundary overhead. Native samples are
+latest published ticks once per graphical frame, so their 15,308 entries are
+not a full native timing census. The original measurement fields remain intact.
 
 The seed census contains 62 living cells; the mature census contains 130,711.
 The exact cut erases 2,670 living cells. The original recovery observation finds

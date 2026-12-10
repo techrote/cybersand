@@ -1,0 +1,392 @@
+{
+  "schema": "cybersand.006c.cross-mission-final-review.v1",
+  "status": "SOURCE_REVIEW_ONLY",
+  "initial_observed_at_utc": "2026-12-10 17:06:22 UTC",
+  "reconfirmed_at_utc": "2026-12-10 17:10:10 UTC",
+  "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "heads": {
+    "006A": {
+      "head": "83094cfe2d4b4a3b7ec7e4cdf0ea6240c372d078",
+      "tree": "4982868c3a4b0a271f9aab87e53332c7a234133d",
+      "branch": "renaissance/admission-003-shader-compiler-006a",
+      "pr": 972,
+      "draft": true,
+      "state": "open",
+      "url": "https://github.com/techrote/cybersand/pull/972"
+    },
+    "006B": {
+      "head": "1427526bd08fa991d83e6a7767070341287c826c",
+      "tree": "3dfba57e3c96b1aabb75656e76ae15531d2534e7",
+      "branch": "renaissance/admission-003-native-cadence-006b",
+      "url": "https://github.com/techrote/cybersand/tree/1427526bd08fa991d83e6a7767070341287c826c"
+    },
+    "006C": {
+      "selected_measured_application": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+      "production_sha256": {
+        "godot/scripts/emission_presentation_reuse.gd": "bfdf3a02c144c9bc8c3f93b070aa84733068614fb15ded2203dd08cfa946cc20",
+        "godot/scripts/exact_material_upload.gd": "8ac0d79371b00aa64d0d41e80698c4845d6582e423d2dbc4e72cdfe6844a06aa",
+        "godot/scripts/main.gd": "6b29725318f728fb3cba3967064deae71bc6c6b9cd87c7894ff1874da38b214d",
+        "godot/scripts/palette_material_domain_certificate.gd": "29feb0d05a230242d1f9cc95ffff1cfe652d6ed4dc9be620958802dfee30cf3b",
+        "godot/scripts/vapour_source_certificate.gd": "e201d6d0615c7fd7281cf55f97d213af017d8c5139fbf1715e40b15b3f68dde0"
+      }
+    }
+  },
+  "provider_comparison_observations": {
+    "006A": {
+      "status": "ahead",
+      "ahead_by": 18,
+      "returned_changed_files": 116,
+      "provider_too_large": null,
+      "complete_production_overlap_proof": "Exact root/scripts Git tree chains, not the null compare truncation flag"
+    },
+    "006B": {
+      "status": "ahead",
+      "ahead_by": 17,
+      "returned_changed_files": 152,
+      "provider_too_large": null,
+      "complete_production_overlap_proof": "Exact root/scripts Git tree chains, not the null compare truncation flag"
+    }
+  },
+  "production_changes_observed": {
+    "006A": [],
+    "006B": [
+      "godot/native_extension/cyber_native_cadence_wait.hpp",
+      "godot/native_extension/cyber_native_owner_policy.hpp",
+      "godot/native_extension/register_types.cpp",
+      "godot/native_extension/scheduler_deadline_wait.hpp",
+      "godot/native_extension/worker_owner_priority_scope.hpp",
+      "godot/scripts/simulation_worker.gd"
+    ],
+    "006C": [
+      "godot/scripts/emission_presentation_reuse.gd",
+      "godot/scripts/exact_material_upload.gd",
+      "godot/scripts/main.gd",
+      "godot/scripts/palette_material_domain_certificate.gd",
+      "godot/scripts/vapour_source_certificate.gd"
+    ]
+  },
+  "production_path_overlaps": {
+    "006A_006C": [],
+    "006B_006C": []
+  },
+  "overlap_proof": {
+    "schema": "cybersand.006c.cross-mission-intake-independent.v1",
+    "status": "PASS",
+    "heads": {
+      "A": "83094cfe2d4b4a3b7ec7e4cdf0ea6240c372d078",
+      "B": "1427526bd08fa991d83e6a7767070341287c826c"
+    },
+    "source_payloads": 21,
+    "source_payload_bytes": 1744529,
+    "all_source_SHA256_and_Git_blob_ids_exact": true,
+    "all_four_Git_tree_objects_exact": true,
+    "A_complete_godot_subtree_equals_B": "62cd2cb8f57c4754497c408c7a1bbc1756bdce17",
+    "B_no_C_production_path_change": true,
+    "observations_are_snapshot_not_final_sibling_selection": true,
+    "provider_compare_null_too_large_does_not_prove_completeness": true,
+    "independent_reader_sha256": "3f561c7a0f61975ccebee33ce0ce531d8f61397b78ef84d42cf6999f4adfd387"
+  },
+  "previous_review_retained": "tools/admission_003/graphical_throughput_006c/render_reuse/CROSS-MISSION-REVIEW.json",
+  "previous_observation_at_utc": "2026-12-10 15:14:27 UTC",
+  "source_files": [
+    {
+      "lane": "A",
+      "source_ref": "83094cfe2d4b4a3b7ec7e4cdf0ea6240c372d078",
+      "path": "godot/scripts/main.gd",
+      "archive_path": "source/A/godot/scripts/main.gd",
+      "provider_response": "responses/00.json",
+      "git_blob_sha1": "abe54e59e92e95228be166a7d817a8f01e0468e4",
+      "sha256": "dac4662748d63901a17630e69a2068789861598c8670af96e81f0d03dbcd98e0",
+      "bytes": 485742,
+      "equal_B": true,
+      "B_sha256": "dac4662748d63901a17630e69a2068789861598c8670af96e81f0d03dbcd98e0",
+      "url": "https://github.com/techrote/cybersand/blob/83094cfe2d4b4a3b7ec7e4cdf0ea6240c372d078/godot/scripts/main.gd"
+    },
+    {
+      "lane": "A",
+      "source_ref": "83094cfe2d4b4a3b7ec7e4cdf0ea6240c372d078",
+      "path": "godot/scripts/palette_material_domain_certificate.gd",
+      "archive_path": "source/A/godot/scripts/palette_material_domain_certificate.gd",
+      "provider_response": "responses/01.json",
+      "git_blob_sha1": "e96c2421a6dbf13b50f19afc2f5b0be6c2f9b0f1",
+      "sha256": "c65afd6cdcf15072ea866bb8cbf0c07a364387fcce45fd9a401fb79416c67ace",
+      "bytes": 26444,
+      "equal_B": true,
+      "B_sha256": "c65afd6cdcf15072ea866bb8cbf0c07a364387fcce45fd9a401fb79416c67ace",
+      "url": "https://github.com/techrote/cybersand/blob/83094cfe2d4b4a3b7ec7e4cdf0ea6240c372d078/godot/scripts/palette_material_domain_certificate.gd"
+    },
+    {
+      "lane": "A",
+      "source_ref": "83094cfe2d4b4a3b7ec7e4cdf0ea6240c372d078",
+      "path": "godot/scripts/palette_material_domain_variant.gd",
+      "archive_path": "source/A/godot/scripts/palette_material_domain_variant.gd",
+      "provider_response": "responses/02.json",
+      "git_blob_sha1": "3c9e038215ad35408a7330461229ff156ed9d171",
+      "sha256": "fc8fa8b3b3a85904bedf17aec7052c8697382c68dd3fa8c52474f3c49b57c863",
+      "bytes": 4572,
+      "equal_B": true,
+      "B_sha256": "fc8fa8b3b3a85904bedf17aec7052c8697382c68dd3fa8c52474f3c49b57c863",
+      "url": "https://github.com/techrote/cybersand/blob/83094cfe2d4b4a3b7ec7e4cdf0ea6240c372d078/godot/scripts/palette_material_domain_variant.gd"
+    },
+    {
+      "lane": "A",
+      "source_ref": "83094cfe2d4b4a3b7ec7e4cdf0ea6240c372d078",
+      "path": "godot/scripts/vapour_source_certificate.gd",
+      "archive_path": "source/A/godot/scripts/vapour_source_certificate.gd",
+      "provider_response": "responses/03.json",
+      "git_blob_sha1": "68c8aa652ec041eec08c85ba3ececd3a6e14d92a",
+      "sha256": "d67e3ede4e8c27e831ef59c4347cefcb024037577ee45d2a3168d650d30c38a2",
+      "bytes": 8836,
+      "equal_B": true,
+      "B_sha256": "d67e3ede4e8c27e831ef59c4347cefcb024037577ee45d2a3168d650d30c38a2",
+      "url": "https://github.com/techrote/cybersand/blob/83094cfe2d4b4a3b7ec7e4cdf0ea6240c372d078/godot/scripts/vapour_source_certificate.gd"
+    },
+    {
+      "lane": "A",
+      "source_ref": "83094cfe2d4b4a3b7ec7e4cdf0ea6240c372d078",
+      "path": "godot/scripts/material_appearance_lut.gd",
+      "archive_path": "source/A/godot/scripts/material_appearance_lut.gd",
+      "provider_response": "responses/04.json",
+      "git_blob_sha1": "4cfc6d088773371819580b43a00061a8bdf80887",
+      "sha256": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+      "bytes": 29669,
+      "equal_B": true,
+      "B_sha256": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+      "url": "https://github.com/techrote/cybersand/blob/83094cfe2d4b4a3b7ec7e4cdf0ea6240c372d078/godot/scripts/material_appearance_lut.gd"
+    },
+    {
+      "lane": "A",
+      "source_ref": "83094cfe2d4b4a3b7ec7e4cdf0ea6240c372d078",
+      "path": "godot/shaders/material_palette.gdshader",
+      "archive_path": "source/A/godot/shaders/material_palette.gdshader",
+      "provider_response": "responses/05.json",
+      "git_blob_sha1": "8c5dfec69bc0facff152b287f6791b78da5c1c4d",
+      "sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+      "bytes": 157441,
+      "equal_B": true,
+      "B_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+      "url": "https://github.com/techrote/cybersand/blob/83094cfe2d4b4a3b7ec7e4cdf0ea6240c372d078/godot/shaders/material_palette.gdshader"
+    },
+    {
+      "lane": "A",
+      "source_ref": "83094cfe2d4b4a3b7ec7e4cdf0ea6240c372d078",
+      "path": "godot/shaders/material_emission.gdshader",
+      "archive_path": "source/A/godot/shaders/material_emission.gdshader",
+      "provider_response": "responses/06.json",
+      "git_blob_sha1": "46bcaf010ed394a09feb1035b4efb55419b417b8",
+      "sha256": "35935a4e0d3793abc5e04bfa9b93eafb8f1e33a6ed55d178ee502ebf770fd62d",
+      "bytes": 7109,
+      "equal_B": true,
+      "B_sha256": "35935a4e0d3793abc5e04bfa9b93eafb8f1e33a6ed55d178ee502ebf770fd62d",
+      "url": "https://github.com/techrote/cybersand/blob/83094cfe2d4b4a3b7ec7e4cdf0ea6240c372d078/godot/shaders/material_emission.gdshader"
+    },
+    {
+      "lane": "B",
+      "source_ref": "1427526bd08fa991d83e6a7767070341287c826c",
+      "path": "godot/scripts/main.gd",
+      "archive_path": "source/B/godot/scripts/main.gd",
+      "provider_response": "responses/07.json",
+      "git_blob_sha1": "abe54e59e92e95228be166a7d817a8f01e0468e4",
+      "sha256": "dac4662748d63901a17630e69a2068789861598c8670af96e81f0d03dbcd98e0",
+      "bytes": 485742,
+      "equal_B": true,
+      "B_sha256": "dac4662748d63901a17630e69a2068789861598c8670af96e81f0d03dbcd98e0",
+      "url": "https://github.com/techrote/cybersand/blob/1427526bd08fa991d83e6a7767070341287c826c/godot/scripts/main.gd"
+    },
+    {
+      "lane": "B",
+      "source_ref": "1427526bd08fa991d83e6a7767070341287c826c",
+      "path": "godot/scripts/simulation_worker.gd",
+      "archive_path": "source/B/godot/scripts/simulation_worker.gd",
+      "provider_response": "responses/08.json",
+      "git_blob_sha1": "1fda09c16c33716275d5f82816c093b363451cb9",
+      "sha256": "8550cf763f95976e333d5f65c716af4532762cabf2112ccc2e94a768c859c3c3",
+      "bytes": 310385,
+      "equal_B": false,
+      "B_sha256": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7",
+      "url": "https://github.com/techrote/cybersand/blob/1427526bd08fa991d83e6a7767070341287c826c/godot/scripts/simulation_worker.gd"
+    },
+    {
+      "lane": "B",
+      "source_ref": "1427526bd08fa991d83e6a7767070341287c826c",
+      "path": "godot/native_extension/register_types.cpp",
+      "archive_path": "source/B/godot/native_extension/register_types.cpp",
+      "provider_response": "responses/09.json",
+      "git_blob_sha1": "1a1faec1c26d1e7bf756041701c1381a38ff9d7f",
+      "sha256": "314b5de327cf70bf9f39fd4f20b3497b08f6045c4d27bc120e4cec689f1f46ac",
+      "bytes": 1706,
+      "equal_B": false,
+      "B_sha256": "da84bb0defb433a358e3a9d5c2fbb5ca5975b9451a95da77250e3980584fd40d",
+      "url": "https://github.com/techrote/cybersand/blob/1427526bd08fa991d83e6a7767070341287c826c/godot/native_extension/register_types.cpp"
+    },
+    {
+      "lane": "B",
+      "source_ref": "1427526bd08fa991d83e6a7767070341287c826c",
+      "path": "godot/native_extension/cyber_native_cadence_wait.hpp",
+      "archive_path": "source/B/godot/native_extension/cyber_native_cadence_wait.hpp",
+      "provider_response": "responses/10.json",
+      "git_blob_sha1": "e81c9f24c187c7901ff2d4c73a7ab497f0489edf",
+      "sha256": "0c5f3664057d0d07c4cd01eb99246a3df0ae81efab4863ddec88dc6716eeda80",
+      "bytes": 12292,
+      "equal_B": false,
+      "B_sha256": null,
+      "url": "https://github.com/techrote/cybersand/blob/1427526bd08fa991d83e6a7767070341287c826c/godot/native_extension/cyber_native_cadence_wait.hpp"
+    },
+    {
+      "lane": "B",
+      "source_ref": "1427526bd08fa991d83e6a7767070341287c826c",
+      "path": "godot/native_extension/cyber_native_owner_policy.hpp",
+      "archive_path": "source/B/godot/native_extension/cyber_native_owner_policy.hpp",
+      "provider_response": "responses/11.json",
+      "git_blob_sha1": "c23ae4b94e44c9d3d7448c4055b32ad2fbd2adc2",
+      "sha256": "d0415647a314c6ce0e2e4bf2b7fea6236d8dc3dfa64ec5aa81cf89af0015e20f",
+      "bytes": 6537,
+      "equal_B": false,
+      "B_sha256": null,
+      "url": "https://github.com/techrote/cybersand/blob/1427526bd08fa991d83e6a7767070341287c826c/godot/native_extension/cyber_native_owner_policy.hpp"
+    },
+    {
+      "lane": "B",
+      "source_ref": "1427526bd08fa991d83e6a7767070341287c826c",
+      "path": "godot/native_extension/worker_owner_priority_scope.hpp",
+      "archive_path": "source/B/godot/native_extension/worker_owner_priority_scope.hpp",
+      "provider_response": "responses/12.json",
+      "git_blob_sha1": "be7278472a873ca08b37c8b0adadf6bfd653ea7f",
+      "sha256": "e13e237710a5cf9549aa4949db01afc10182372654b64674c40eee9fc19dd488",
+      "bytes": 17592,
+      "equal_B": false,
+      "B_sha256": null,
+      "url": "https://github.com/techrote/cybersand/blob/1427526bd08fa991d83e6a7767070341287c826c/godot/native_extension/worker_owner_priority_scope.hpp"
+    },
+    {
+      "lane": "B",
+      "source_ref": "1427526bd08fa991d83e6a7767070341287c826c",
+      "path": "godot/native_extension/scheduler_deadline_wait.hpp",
+      "archive_path": "source/B/godot/native_extension/scheduler_deadline_wait.hpp",
+      "provider_response": "responses/13.json",
+      "git_blob_sha1": "69acffe9595c145e23ba0d61f3d9c0c1657e1819",
+      "sha256": "c6a41cc2e144d9a376e33e1ecb6a531f7c825b6b459d7f861184891108dc9d2c",
+      "bytes": 26738,
+      "equal_B": false,
+      "B_sha256": null,
+      "url": "https://github.com/techrote/cybersand/blob/1427526bd08fa991d83e6a7767070341287c826c/godot/native_extension/scheduler_deadline_wait.hpp"
+    },
+    {
+      "lane": "B",
+      "source_ref": "1427526bd08fa991d83e6a7767070341287c826c",
+      "path": "godot/scripts/shared_workbench.gd",
+      "archive_path": "source/B/godot/scripts/shared_workbench.gd",
+      "provider_response": "responses/14.json",
+      "git_blob_sha1": "e5881848c62ac5b8c4ac434e3533842ca41108e6",
+      "sha256": "1f28dda04fc3fd331a6cf1020049fcc331ba509b220df6243ff329ccdf9d3ae3",
+      "bytes": 129919,
+      "equal_B": true,
+      "B_sha256": "1f28dda04fc3fd331a6cf1020049fcc331ba509b220df6243ff329ccdf9d3ae3",
+      "url": "https://github.com/techrote/cybersand/blob/1427526bd08fa991d83e6a7767070341287c826c/godot/scripts/shared_workbench.gd"
+    },
+    {
+      "lane": "B",
+      "source_ref": "1427526bd08fa991d83e6a7767070341287c826c",
+      "path": "godot/addons/cybersand_native/cybersand_native.gdextension",
+      "archive_path": "source/B/godot/addons/cybersand_native/cybersand_native.gdextension",
+      "provider_response": "responses/15.json",
+      "git_blob_sha1": "7c1fe4a2fe94d0e6ef4b23df4c67ecdf2e6e3a71",
+      "sha256": "9f02ab03e73abbe65eed39c55dd6af9bd7c35953893165067e0dcafa570297c7",
+      "bytes": 899,
+      "equal_B": true,
+      "B_sha256": "9f02ab03e73abbe65eed39c55dd6af9bd7c35953893165067e0dcafa570297c7",
+      "url": "https://github.com/techrote/cybersand/blob/1427526bd08fa991d83e6a7767070341287c826c/godot/addons/cybersand_native/cybersand_native.gdextension"
+    },
+    {
+      "lane": "B",
+      "source_ref": "1427526bd08fa991d83e6a7767070341287c826c",
+      "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "archive_path": "source/B/godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "provider_response": "responses/16.json",
+      "git_blob_sha1": "f4e04900a4876ef574b867bf9ce255a67a098785",
+      "sha256": "7a90bc1ab2d995f1f89b65ceb61955821f235f0c3cdde1bf6dd77ca69920308a",
+      "bytes": 132,
+      "equal_B": true,
+      "B_sha256": "7a90bc1ab2d995f1f89b65ceb61955821f235f0c3cdde1bf6dd77ca69920308a",
+      "url": "https://github.com/techrote/cybersand/blob/1427526bd08fa991d83e6a7767070341287c826c/godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so"
+    },
+    {
+      "lane": "B",
+      "source_ref": "1427526bd08fa991d83e6a7767070341287c826c",
+      "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "archive_path": "source/B/godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "provider_response": "responses/17.json",
+      "git_blob_sha1": "128d17ba42657da3faf7bdf545d891d0f1818e60",
+      "sha256": "817ad12a883531d3beb16b4cae4d7b85c03e8f886c74ce5cada3af856015e8a4",
+      "bytes": 132,
+      "equal_B": true,
+      "B_sha256": "817ad12a883531d3beb16b4cae4d7b85c03e8f886c74ce5cada3af856015e8a4",
+      "url": "https://github.com/techrote/cybersand/blob/1427526bd08fa991d83e6a7767070341287c826c/godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
+    },
+    {
+      "lane": "B",
+      "source_ref": "1427526bd08fa991d83e6a7767070341287c826c",
+      "path": "tools/admission_003/native_cadence_006b/scheduler-production-candidate-adjudication.md",
+      "archive_path": "source/B/tools/admission_003/native_cadence_006b/scheduler-production-candidate-adjudication.md",
+      "provider_response": "responses/18.json",
+      "git_blob_sha1": "8dfc3e7841015bcddcb72e6c4580016b37fbbcf7",
+      "sha256": "d51e394e4e32947dd5b88df41cf9d2ec2679d0559fc421800e7034d5d77995a7",
+      "bytes": 12731,
+      "equal_B": false,
+      "B_sha256": null,
+      "url": "https://github.com/techrote/cybersand/blob/1427526bd08fa991d83e6a7767070341287c826c/tools/admission_003/native_cadence_006b/scheduler-production-candidate-adjudication.md"
+    },
+    {
+      "lane": "B",
+      "source_ref": "1427526bd08fa991d83e6a7767070341287c826c",
+      "path": "tools/admission_003/native_cadence_006b/scheduler-quiescence-adjudication.md",
+      "archive_path": "source/B/tools/admission_003/native_cadence_006b/scheduler-quiescence-adjudication.md",
+      "provider_response": "responses/19.json",
+      "git_blob_sha1": "3d053b24abdcc1feaf126aa65fcfa27d16201753",
+      "sha256": "4e58593b06309db15f201cead65887e0eed9cec77ff3e9bc66e9d1f6dd336d4b",
+      "bytes": 12529,
+      "equal_B": false,
+      "B_sha256": null,
+      "url": "https://github.com/techrote/cybersand/blob/1427526bd08fa991d83e6a7767070341287c826c/tools/admission_003/native_cadence_006b/scheduler-quiescence-adjudication.md"
+    },
+    {
+      "lane": "B",
+      "source_ref": "1427526bd08fa991d83e6a7767070341287c826c",
+      "path": "tools/admission_003/native_cadence_006b/production-candidate-design.md",
+      "archive_path": "source/B/tools/admission_003/native_cadence_006b/production-candidate-design.md",
+      "provider_response": "responses/20.json",
+      "git_blob_sha1": "62a39335a51a4d3e4f76c714890bdecd0bbe23fd",
+      "sha256": "354d30dc6a9661af1930351eaa879bdc1a23c88f96d3ca2e0d8fdca1793b1361",
+      "bytes": 7382,
+      "equal_B": false,
+      "B_sha256": null,
+      "url": "https://github.com/techrote/cybersand/blob/1427526bd08fa991d83e6a7767070341287c826c/tools/admission_003/native_cadence_006b/production-candidate-design.md"
+    }
+  ],
+  "findings": [
+    "All seven inspected006A production rendering files and its complete godot subtree at the current head exactly equal publishedB. Its earlier palette/variant/vapour seal modifications are historical; its later experimental shader specimens are not installed production selection.",
+    "Both sibling Main files and inspected006B SharedWorkbench file equal publishedB. No current sibling production filename overlaps the five006C production files: exact tree chains prove B retains the three existing files and lacks the two new C helpers. This does not prove a clean whole-repository merge or combined semantics.",
+    "006B current worker includes separately controlled wait mode and owner-priority experiments plus separate default-OFF CYBERSAND_NATIVE_STEP_QUIESCENCE. The quiescence helper may publish a new metadata serial after exact completed-image fences while preserving render/native work identities; it must not be interpreted as a new tick or permission to skip authoritative image consumption.",
+    "006B checked committed native Linux/Windows LFS pointer bytes and gdextension file still equalB. Its documented tested02ee native artifact is a separate producer output, not authenticated by checking out this head. No new native binary was downloaded or independently qualified in this review.",
+    "006C emission target admission pins exact Godot source and the separate emission shader. A palette-only source change does not automatically invalidate this separate emission proof. Program replacement must revoke and rebuild its private proof from the actual bytes; backing/history changes, camera/parameters and consumer mutations still revoke/rebuild/refuse through existing guards. Unknown emission source refuses optimization.",
+    "The vapour certificate pins three exact palette shader sources. A future006A palette selection outside those seals must retain literal fallback until its absence proof is renewed. Any semantic integration must preserve the006C bitmap scanner and all prior invalidation contracts."
+  ],
+  "sibling_reported_runtime_not_authenticated_here": {
+    "source": "tools/admission_003/native_cadence_006b/scheduler-quiescence-adjudication.md",
+    "compiled_source": "02ee99eb882890301af2946c4566ab8b64e587eb",
+    "linux_artifact": 16424516814,
+    "producer_run": 48586115226,
+    "sha256": "f40a3147e54539359e92b10c0c3f914de0cc91f26eac8b246983892e244ec314"
+  },
+  "required_007_requalification": [
+    "Authenticate actual selected native producer output and compiled inputs, engine/Rapier pins and merged application tree; never attach frozenB runtime evidence to a rebuilt bridge.",
+    "Keep native wait, owner priority and post-Step quiescence explicit/default-OFF pending their own selection; record availability/refusal and exact environment separately from006C controls.",
+    "Run original completed-image one-tick Step and immediate gallery/capture/lifecycle controls on the merged application, including current-ticket and no-ticket refusal cases and generation/replacement/retirement.",
+    "Re-run fixed-work actualMain, botanical and live-body frame/CPU tails plus both formerly failing originals with unchanged work/deadlines. Separate metadata and publication serials from actual physical work.",
+    "For any selected006A shader, rerun nativeGL atlas byte equality, original backend/full-history/HDR/adverse controls and source-seal fallback/reproof. Never infer combined numerical safety or add component speedups."
+  ],
+  "combined_qualification": false,
+  "clean_merge_promised": false,
+  "sibling_selection_awarded": false
+}

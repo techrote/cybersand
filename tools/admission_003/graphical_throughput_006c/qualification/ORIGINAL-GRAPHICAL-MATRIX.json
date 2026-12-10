@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.006c.original-graphical-matrix.v1",
-  "checkpoint_utc": "2026-12-10T15:44:58.048260+00:00",
+  "checkpoint_utc": "2026-12-10T17:17:09.563656+00:00",
   "disposition": "Experimental / Draft / HOLD",
   "fixture": "godot/tests/test_megaflora_performance_app.gd",
   "fixture_sha256": "329a9b224f91ff1766d2c7718e39c759e8d30b8731e627d1eca6e04021173c40",
@@ -150,7 +150,30 @@
         "repeat_observations": 1,
         "artifact": 16419165892,
         "artifact_zip_sha256": "f7837a02475e31e69d21328971f97962774a3529fd37b296573cce24302ae537"
-      }
+      },
+      "candidate_repeats": [
+        {
+          "source": "4e99943bf2dcbca2231965d49ee1b6f90bfb29fe",
+          "run": 48591781179,
+          "job": 149330934293,
+          "independent_status": "FAIL",
+          "case_seconds": 855.869,
+          "checks": 579,
+          "original_failures": [
+            "gallery frame begins at a paused native boundary: performance-settled"
+          ],
+          "growth_ticks": 32776,
+          "pre_cut_rest_steps": 257,
+          "last_tick": 33033,
+          "captured_png_files_verified": 0,
+          "complete_work_population": false,
+          "instantaneous_failure_booleans_recorded": false,
+          "artifact": 16430512632,
+          "artifact_zip_sha256": "67147b8616c80398adf41c89cf8bdc796f26226cdb8cab2634c1c59a4b60f532",
+          "report": "HOSTED-MATURE-DOMAIN-OFF-REPEAT-RESULT.json",
+          "report_sha256": "470134ec8a1da8b11365d9c439509500e391ec1eed07d75314e299fb0d70a98e"
+        }
+      ]
     },
     {
       "route": "focused-megaflora",
@@ -178,17 +201,39 @@
         "repeat_observations": 1,
         "artifact": 16417089196,
         "artifact_zip_sha256": "1d171f65b0e5e0faf14805f6c845a0260d8d85ee1c53015ae73382a7d1cefff5"
-      }
+      },
+      "candidate_repeats": [
+        {
+          "source": "4e99943bf2dcbca2231965d49ee1b6f90bfb29fe",
+          "run": 48591781179,
+          "job": 149330934181,
+          "independent_status": "PASS",
+          "case_seconds": 1131.272,
+          "checks": 1935,
+          "damage_steps": 723,
+          "captured_png_files_verified": 5,
+          "complete_work_population": true,
+          "artifact": 16431367401,
+          "artifact_zip_sha256": "a4dbedf8fce2c4da0b4420fdef96b98d8a86a7e9b882148f7241fc55700e7413",
+          "report": "HOSTED-FOCUSED-MEGAFLORA-REPEAT-RESULT.json",
+          "report_sha256": "4088a392207cd1bac413884c13aad04ae4dfa4bbc9959e63b971eb4b10ede2cd"
+        }
+      ]
     }
   ],
-  "scope": "Five registered routes share one original graphical fixture. A natural pass is an actual original-route outcome; independent fixed-work evidence is required for causal acceleration. Current candidate outcomes are single observations, not repeatability. Original headless populations remain separate.",
+  "scope": "Five registered routes share one original graphical fixture. Every original outcome remains retained across repetitions. Focused now completes naturally twice with722/723damageSteps on different hosts; explicit domainOFF includes one pass and one original assertion failure. Fixed-work evidence is required for causal acceleration. Original headless populations remain separate.",
   "complete_campaign_acceptance": false,
   "same_host_equal_work_application_speedup_claim": false,
   "physical_gpu_acceptance": false,
   "broad_admission_blocked": true,
-  "blocker": "Original mature-default paused-native-boundary assertion failed; original regional-ON Mature timed out. Three other graphical originals completed once; broad admission remains blocked.",
-  "completed_original_route_observations": 5,
-  "natural_passes": 3,
-  "original_assertion_failures": 1,
-  "original_timeouts": 1
+  "blocker": "Original default and repeated explicit domain OFF fail the unchanged first settled-gallery paused-boundary assertion; regional ON times out. Initial original domain OFF/focused passes are retained but repeatable natural completion has not been established.",
+  "completed_original_route_observations": 7,
+  "natural_passes": 4,
+  "original_assertion_failures": 2,
+  "original_timeouts": 1,
+  "repeat_candidate_source": "4e99943bf2dcbca2231965d49ee1b6f90bfb29fe",
+  "repeat_candidate_production_equal_initial": true,
+  "focused_natural_passes": 2,
+  "explicit_domain_off_natural_passes": 1,
+  "explicit_domain_off_original_assertion_failures": 1
 }

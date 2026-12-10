@@ -242,9 +242,12 @@ frame vector, mean or p99; missing quantities are not invented.
 
 At the preserved 60 Hz native cadence, 32,768 requested growth ticks have a
 derived ideal duration of **546.133 seconds**. That lower bound is not a new
-deadline. The additive whole-fixture observation completed 32,770 ticks in
-553.072 seconds, about 59.25 ticks/second. Presentation acceleration cannot
-legitimately remove that physical work.
+deadline. The additive whole-fixture observer recorded a 553.071515-second
+Play loop before the final pause acknowledgement. Its enclosing growth interval
+was 553.199601 seconds and ended at 32,770 completed ticks. The original fixture
+samples elapsed Play time before Pause and completed ticks after Pause; those
+boundaries are distinct. Growth remains close to the preserved cadence, and
+presentation acceleration cannot legitimately remove that physical work.
 
 The phase observer naturally completed in 651.593 seconds, with 1,935 checks,
 five captures, 723 damage Steps, 1,300 nested intervals and 16,733 frame rows.
@@ -314,8 +317,19 @@ profile evidence back only after verified child retirement. Eleven bounded
 controls pass; the original failure is preserved and the actual corrected
 Windows result is reported separately.
 
-Original numerical display, full-history, live-body and native-GL atlas routes
-are source-pinned and retain their original populations and tolerances. The
+Independent replay now passes all six standalone numerical routes: display
+emission/cache/sampling/history with 52/21/28/15 rows; all five full-history
+populations with 106 rows and 212 first/steady comparisons; and original body23
+with 23 rows and 46 comparisons. The render-domain control retains all 85 rows
+(base59 plus all26 additional masks), 5,127 alpha and 26 RGB transport controls.
+Ten coherently altered reader inputs were refused. These original observers
+export complete lossless numerical log rows, not separate framebuffer tapes;
+that custody differs from the new helper controls' retained raw HDR images.
+They are standalone regression gates and do not themselves exercise Main's
+opt-in reuse. [Numerical matrix](qualification/ORIGINAL-NUMERICAL-RESULTS.json).
+
+The native-GL atlas route is source-pinned and retains its original population
+and tolerances. The
 final handoff distinguishes independently replayed raw results from provider
 job success. A large native-GL artifact requires a recovery-only extraction
 of its complete original comparison population; that recovery must not replace
@@ -336,17 +350,32 @@ The all-enabled experimental comparisons are not the default application
 configuration. Regional cache, full-history choice, shader specialization and
 complete-program choice retain their original defaults and fallback behavior.
 
-At the recorded cross-mission source snapshot, 006A modifies the palette shader
-and three palette-program seals in the shared vapour certificate. Integration
-must preserve 006C's scanner while adopting only independently reviewed new
-seal values. Replacing the entire helper with the sibling's B-based file would
-lose this work. An unrecognized emission shader safely refuses reuse.
+The live source refresh, reconfirmed at 17:10:10 UTC on 10 December, binds
+006A to `83094cfe2d4b4a3b7ec7e4cdf0ea6240c372d078` and 006B to
+`1427526bd08fa991d83e6a7767070341287c826c`. A's complete `godot` subtree now
+equals B: its current source has no promoted production shader candidate.
+The earlier A/C vapour-seal conflict is therefore historical and conditional
+on a future shader selection. A later merge must preserve C's scanner and
+renew only independently reviewed seals; an unknown emission shader refuses
+reuse. The old snapshot and all source bytes remain retained.
 
-006B's new native scheduling requires its own genuine compiled binary and
-source/provenance receipts. B's native qualification cannot be relabelled as
-qualification of that new binary. Faster cadence can alter history divergence,
-cache eligibility and whole-fixture work. Individual gains are not additive,
-and no joined 006A/006B/006C runtime is qualified by this mission.
+006B's current Main/SharedWorkbench and relevant scripts-tree paths still
+match B. Its worker includes a separate default-OFF
+`CYBERSAND_NATIVE_STEP_QUIESCENCE` path, relevant to the gallery boundary.
+That path can publish paused owner metadata under completion/generation fences
+while retaining completed image/native identities and the old pause ACK.
+A new metadata serial is neither a native tick nor permission to skip a
+changed image. This is a source-level interface finding, not a combined
+runtime qualification or proof of the hosted failure's missing operands.
+
+006B's current committed native pointers still bind B, while its report names
+a separately produced native artifact at
+`02ee99eb882890301af2946c4566ab8b64e587eb`. Checking out that sibling branch
+alone does not install or authenticate the new binary. 007 must join genuine
+compiled-source/input/runtime receipts and requalify Step, immediate gallery,
+image/resource ownership and replacement/retirement with each scheduling and
+quiescence control recorded separately. Faster cadence can change history
+divergence, cache eligibility and fixture work; gains are not additive.
 
 007 must preserve both histories, HDR, authored effects, immutable snapshots,
 the persistent eight-byte Cell, Wave128/NOWET, main-thread Rapier authority,
@@ -354,7 +383,7 @@ the persistent eight-byte Cell, Wave128/NOWET, main-thread Rapier authority,
 botanical identities, then rerun the affected original and numerical routes on
 the **actual joined source**. Broad admission remains blocked by the original
 default/gallery failure, regional-ON timeout and any further final-repeat
-outcomes. [Exact source compatibility review](render_reuse/CROSS-MISSION-REVIEW.md).
+outcomes. [Current exact source compatibility review](render_reuse/CROSS-MISSION-FINAL-REVIEW.md).
 
 ## Recovery, adverse evidence and practical limits
 

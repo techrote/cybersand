@@ -39,10 +39,12 @@ requires approximately **546.133 seconds**, before initialisation, census,
 rest Steps, cutting, damage, captures, editing and reopening. This is a derived
 ideal cadence bound, not a replacement deadline or permission to skip work.
 
-The full additive candidate phase observation actually completes 32,770 ticks
-in 553.071515 seconds, approximately 59.25 ticks/second. Its growth interval is
-already close to that existing cadence target even though graphical frame
-intervals average 36.141 ms. The native and graphical rates must not be
+The full additive candidate phase observation ends its enclosing growth
+interval after 553.199601 seconds at 32,770 completed ticks. The original
+553.071515-second Play-loop field is sampled before final Pause acknowledgement;
+the completed tick count is sampled after Pause, so those fields are not the
+same boundary. Growth is close to the existing cadence target even though
+graphical frame intervals average 36.141 ms. The native and graphical rates must not be
 confused. A faster presentation loop cannot legitimately collapse nine minutes
 of required 60 Hz growth into a short microbenchmark.
 

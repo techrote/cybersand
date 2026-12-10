@@ -38,6 +38,33 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def side_transport(text, root, source):
+    def terminal(prefix):
+        rows = [strict_json(line[len(prefix) + 1:]) for line in text.splitlines() if line.startswith(prefix + " ")]
+        require(len(rows) == 1, "One complete original transport footer required")
+        return rows[0]
+    alpha, rgb = terminal("PALETTE_SIDE_ALPHA_TRANSPORT"), terminal("PALETTE_SIDE_RGB_TRANSPORT")
+    palette = git(root, "show", source + ":godot/shaders/material_palette.gdshader")
+    start = palette.index(b"float material_side_rgb_component(")
+    finish = palette.index(b"vec4 material_side_colour(", start)
+    require(alpha["failures"] == 0 and alpha["mismatches"] == [] and alpha["values"] == 5127
+            and alpha["production_sha256"] == hashlib.sha256(palette).hexdigest()
+            and alpha["functions_sha256"] == hashlib.sha256(palette[start:finish]).hexdigest()
+            and alpha["driver"] == "opengl3_angle" and alpha["adapter"].startswith("ANGLE ("),
+            "Complete original actual alpha transport or source identity differs")
+    expected = [0x0, 0x80000000, 0x3f800000, 0xbf800000, 0x40846000, 0xc0846000,
+                0x40500000, 0x3f538000, 0x3e59a000, 0x3e88a000, 0x3e95e000, 0x3f52e000,
+                0x3f63c000, 0x477fe000, 0xc77fe000, 0x38800000, 0x33800000, 0x0, 0x34000000,
+                0xb4000000, 0x3f800000, 0x3f804000, 0xbf800000, 0xbf804000, 0x38800000, 0x387f8000]
+    require(rgb["failures"] == 0 and len(rgb["values"]) == len(expected)
+            and all(row["expected_bits"] == row["observed_bits"] == bits
+                    for row, bits in zip(rgb["values"], expected)),
+            "Complete original RGB ties/signed-zero/subnormal/finite/HDR transport differs")
+    return {"alpha": alpha, "rgb": rgb, "alpha_values": 5127, "rgb_values": 26,
+            "raw_framebuffer_bytes_independently_replayed": False,
+            "scope": "Original actual graphics transport footer and complete exported RGB bit rows; separate raw framebuffer tape was not exported by this fixture"}
+
+
 def architecture_evidence(directory, source):
     base = directory / "architecture-context/architecture/collaborative"
     paths = ("flagships/flagships-native.json", "flagships/flagships-render.json",
@@ -227,6 +254,8 @@ def replay(directory, root, source):
                 require("--headless" not in process["command"] and not process.get("skip_messages"), "Skipped original graphical work")
         if index and natural:
             row["original_reader"] = validate_case(case, process, text, folder, source, "windows", ROUTES[route], originals)
+            if case.name == "test_palette_side_alpha_transport_render":
+                row["original_transport"] = side_transport(text, root, source)
             if case.name in ORIGINAL_TERMINALS:
                 prefix, field, count, complete = ORIGINAL_TERMINALS[case.name]
                 terminals = [strict_json(line[len(prefix) + 1:]) for line in text.splitlines()

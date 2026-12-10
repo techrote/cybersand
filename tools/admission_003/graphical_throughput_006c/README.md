@@ -87,9 +87,10 @@ explicitly unattributed.
 
 ## Convergence and preservation
 
-The [cross-mission review](render_reuse/CROSS-MISSION-REVIEW.md) identifies the
-shared vapour-certificate seal merge with 006A and genuine binary/provenance
-requirements for 006B. The [Step/gallery boundary evidence](parent/STEP-GALLERY-BOUNDARY.json)
+The [current cross-mission review](render_reuse/CROSS-MISSION-FINAL-REVIEW.md)
+finds no current A/C production collision, retains conditional seal requirements
+for a later A shader, and records genuine binary/provenance and optional
+post-Step quiescence interfaces for 006B. The [Step/gallery boundary evidence](parent/STEP-GALLERY-BOUNDARY.json)
 reproduces a transient pause-observation window on both B and C without altering
 worker or acknowledgement mechanics. 006B/007 owns any authority correction.
 
