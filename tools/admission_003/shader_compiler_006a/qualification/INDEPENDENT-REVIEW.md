@@ -366,3 +366,44 @@ tolerances, precision and transport controls, source-admission adversaries,
 regional invalidation, Main60 repetitions, separate cold90 and full-history
 visual/natural companions. A faster compiler result alone is insufficient when
 steady-state rendering or substantive history/visual behavior regresses.
+
+## Corrected Water neighbour reuse: bounded positive result
+
+Run `48604079488`, artifact `16434846821`, source
+`969334abb9337fa6a57eea0b4a2c618217abc068` passed the corrected v2 observer.
+Independent replay checked all297 archive members, the external Git source pin,
+committed registry and complete imported source population, exact engine and
+original fixture bytes, process/log joins and the unchanged committed reader.
+Allfive original quick-screen rows and allfour finite full-HD captures are
+byte exact and stable. Actual caches independently decode B and the Water
+neighbour-reuse program. No original admission is inferred from these additive
+component screens.
+
+All512 natural intervals are retained in B/C/C/B order, with128 complete
+post-draw intervals per block after24 warmup frames. The earlier queue-drain
+transient is absent. On this Microsoft Basic Render Driver/ANGLE host, median
+frame intervals are958348.5µs for B and937565.5µs for the candidate, a2.16863%
+reduction. Mean, p95 and p99 improve by2.17828%,1.96020% and1.28245%, respectively.
+Both adjacent ABBA comparisons are positive, while the candidate's maximum
+986107µs is slightly worse than B's984839µs. This is a credible modest software
+component result, not substantial gameplay performance or physical-GPU FPS.
+The p99 tail still contains only three observations per arm. GPU queries remain
+unavailable; delayed viewport CPU timestamps remain auxiliary only.
+
+The shader-only implementation `097fff3b161694bce6f8ab658137e78035f8f13a`, tree
+`739bb6d971ce08c05b27f8a64db7e477d6bc2c76`, reproduces the exact tested candidate
+SHA`93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c`.
+Its immediate shader predecessor is B. Independent source-admission review
+reconstructed every derived bounded/full-history/mask7/mask31 identity and
+verified all eight planned file hashes. Reversing the five registry hash
+substitutions returns exact B bytes; removing the new Main entry returns exact
+B; removing the new transition returns the separately reviewed staged order13
+registry. The fresh audit grants source custody only. Original assertions,
+tolerances, clocks and previous Q/B registrations are preserved.
+
+The selected partial donor remains Draft/HOLD. Original sampling4/24, native
+byte-exact atlas16, original actual-backend and cross-backend populations,
+complete Main60 repetitions and separate cold90 remain independent gates.
+An unaffected v2 component companion is needed to check general overhead.
+Detailed machine-readable evidence and the raw-replay seal are recorded in
+`WATER-REUSE-REVIEW.json`; recovery integrity is separately sealed.

@@ -69,5 +69,14 @@
   "scope": "Completed compiler/startup/pair/material-pixel evidence, includingfirstWaterreusepreflight. Full-HD and laterWater raw belong to successorvolume. This is recovery integrity, not candidate performance/rendering admission.",
   "production_shader_selected": false,
   "source_bundle_claim": false,
-  "candidate_qualification": false
+  "candidate_qualification": false,
+  "persistent_saved_revision_independently_verified": {
+    "library_file_id": "libfile_da9c662d873c81918aad9c8fbdfb769a",
+    "file_id": "file_00000000f95481f48e2029e4569f9615",
+    "version": 1,
+    "bytes": 280267842,
+    "sha256": "2721e6f733d435edb90f50d70321e68a1a7890d6deb7bf8a46cc8ef1f28e679b",
+    "matches_independently_verified_local_archive": true,
+    "receipt_sha256": "638368dbdc491927ef3eef14bced84999c1e841ac4db47b7e6beab24e3b20626"
+  }
 }
