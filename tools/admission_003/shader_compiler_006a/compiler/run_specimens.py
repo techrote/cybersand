@@ -42,15 +42,20 @@ MATRICES = {
                        "staged_loop_hint", "inout_both", "baseline"],
     "structural": ["baseline", "exclusive_building", "fragment_once", "region_once",
                    "region_once", "fragment_once", "exclusive_building", "baseline"],
+    "ambient": ["baseline", "ambient_single_exit", "ablate_ambient", "ablate_growth",
+                "ablate_growth", "ablate_ambient", "ambient_single_exit", "baseline"],
 }
 GENERATOR_PATHS = {
     "bucket_both": ROOT / "tools/admission_003/shader_compiler_006a/build_bucket_specimens.py",
     "inout_both": ROOT / "tools/admission_003/shader_compiler_006a/build_carrier_specimens.py",
     "exclusive_building": ROOT / "tools/admission_003/shader_compiler_006a/build_exclusive_specimen.py",
     "burn_suffix": ROOT / "tools/admission_003/shader_compiler_006a/parent/burn_suffix.py",
+    "ambient_single_exit": ROOT / "tools/admission_003/shader_compiler_006a/build_ambient_specimens.py",
+    "ablate_ambient": ROOT / "tools/admission_003/shader_compiler_006a/build_ambient_specimens.py",
+    "ablate_growth": ROOT / "tools/admission_003/shader_compiler_006a/build_ambient_specimens.py",
 }
 GENERATOR_DEPENDENCIES = {name: [GENERATOR_PATHS["bucket_both"]]
-                          for name in ("inout_both", "exclusive_building")}
+                          for name in ("inout_both", "exclusive_building", "ambient_single_exit", "ablate_ambient", "ablate_growth")}
 
 
 def generate(raw, arm):
@@ -72,6 +77,14 @@ def generate(raw, arm):
     if arm == "burn_suffix":
         content = module.transform_hlsl(raw)
         proof = {"mechanism": "identical legacy flair4/5 suffix joined after dispatch"}
+    elif arm in ("ambient_single_exit", "ablate_ambient", "ablate_growth"):
+        if arm == "ambient_single_exit":
+            text, proof = module.transform(raw.decode("utf-8"), True)
+        else:
+            text, proof = module.ablate(raw.decode("utf-8"), arm)
+            require(proof["application_candidate"] is False and proof["preserves_rendering"] is False,
+                    "Effect-omitting ablation cannot be an application candidate")
+        content = text.encode("utf-8")
     elif arm == "exclusive_building":
         text, proof = module.transform(raw.decode("utf-8"), True)
         content = text.encode("utf-8")
@@ -85,9 +98,10 @@ def generate(raw, arm):
         content = text.encode()
         proof = {"mechanism": "whole-dispatch inout result transport" if arm == "inout_both"
                               else "exact eight-ID bucket helper boundaries", "families": proofs}
-    return content, {"arm": arm, "engine_emitted": False, "application_candidate": True,
+    return content, {"arm": arm, "engine_emitted": False, "application_candidate": proof.get("application_candidate", True),
                      "generator": probe.identity(path), "proof": proof,
-                     "qualification": "NOT RUN: needs actual emission and original rendering/application gates"}
+                     "qualification": ("INELIGIBLE effect-omitting compiler attribution only" if proof.get("application_candidate") is False
+                                       else "NOT RUN: needs actual emission and original rendering/application gates")}
 
 
 def write_json(path, value):
