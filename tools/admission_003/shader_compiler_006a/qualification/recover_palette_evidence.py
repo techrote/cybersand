@@ -160,10 +160,16 @@ def recover(repo: Path, request: dict, population: str, output: Path):
             with archive_log.open('wb') as log:
                 process = subprocess.Popen(['timeout', '--signal=TERM', '--kill-after=5s', '600s',
                     'git', '-C', str(repo), '-c', 'core.autocrlf=false', '-c', 'core.eol=lf',
-                    'archive', '--format=tar', source], stdout=subprocess.PIPE, stderr=log)
+                    'archive', '--format=tar', source], stdout=subprocess.PIPE, stderr=log,
+                    env=os.environ | {'GIT_LFS_SKIP_SMUDGE': '1'})
                 require(process.stdout is not None, 'Git archive stream unavailable')
                 count, value = stream_hash(process.stdout)
                 require(process.wait(timeout=60) == 0, 'Fresh exact Git archive failed')
+            receipt['source_archive_comparison'] = {
+                'original': tar_identity, 'reconstructed_bytes': count, 'reconstructed_sha256': value,
+                'export_environment': {'GIT_LFS_SKIP_SMUDGE': '1'},
+                'matches_original_export_source_environment': True}
+            save()
             require(count == tar_identity['bytes'] and value == tar_identity['sha256'], 'Fresh expected Git source archive differs')
             receipt.update(all_original_members=members, retained_original_members=kept,
                 omitted_source_archive={'path': SOURCE_TAR, 'bytes': count, 'sha256': value,

@@ -1,5 +1,6 @@
 {
   "schema": "cybersand.006a.original-palette-recovery-request.v1",
+  "recovery_revision": 2,
   "original_run": 48609302391,
   "original_attempt": 1,
   "original_source": "e6e1b07202814ded3ceeed15f8175c5a57425201",
