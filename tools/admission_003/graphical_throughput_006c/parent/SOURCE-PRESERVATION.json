@@ -1,9 +1,9 @@
 {
   "schema": "cybersand.006c.source-preservation.v1",
-  "observed_utc": "2026-12-10T15:48:09.800873+00:00",
+  "observed_utc": "2026-12-10T17:41:48.787298+00:00",
   "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
   "production_candidate": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
-  "observed_evidence_head": "9156143f300ee85af190cd4c29720ea7df14de33",
+  "observed_evidence_head": "4df4d03896c5e699bebdf3778693b8ea3ad9cb04",
   "scope": "Exact Git source equality; these checks do not infer runtime correctness or physical performance",
   "production_files": [
     {
@@ -96,5 +96,6 @@
     "Additive observers do not replace original registrations, assertions or deadlines.",
     "Original shader bytes are unchanged; exact GPU product claims require the retained actual readbacks."
   ],
-  "result": "PASS"
+  "result": "PASS",
+  "final_delivery_production_rechecked_by": "Independent final archive reader compares all five production files at exact selected delivery head to af87."
 }

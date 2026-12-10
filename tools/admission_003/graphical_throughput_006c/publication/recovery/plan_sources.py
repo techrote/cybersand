@@ -70,7 +70,9 @@ def hints(row):
         value = occurrence.get('key', '')
         if value.startswith('res://'):
             value = 'godot/' + value[6:]
-        if value.startswith(('godot/', 'native/', 'tools/', 'third_party/', '.github/', 'materials/', 'docs/', 'fixtures/')):
+        if value in {'.gitattributes', 'build_windows_msvc.bat'}:
+            result.add(value)
+        elif value.startswith(('godot/', 'native/', 'tools/', 'third_party/', '.github/', 'materials/', 'docs/', 'fixtures/', 'research/')):
             if '..' not in PurePosixPath(value).parts:
                 result.add(value)
         elif '/' not in value and value.endswith(('.gd', '.gdshader', '.py')):
@@ -163,6 +165,11 @@ def plan(workspace, repo, inventory):
     # Hash only small retained source files, never raw frames, native cells,
     # shader caches, authentication files, or large runtime binaries.
     candidates = set()
+    for row in inventory['extra_source_payloads']:
+        if row['sha256'] in expected and row['sha256'] not in resolved:
+            path = workspace / row['path']
+            assert path.stat().st_size == row['bytes'] and digest(path) == row['sha256']
+            candidates.add(path)
     for root_name in RECEIPT_ROOTS:
         for path in (workspace / root_name).rglob('*'):
             if not path.is_file() or SKIP_PARTS.intersection(path.parts):
@@ -196,9 +203,9 @@ def plan(workspace, repo, inventory):
     # Keep every selected path exact, and list omitted paths rather than calling
     # the snapshot a reconstruction of the full Git tree.
     baseline = git_trees[BASE]
-    used_baseline_docs = {value['path'] for value in resolved.values()
-                         if value.get('commit') == BASE and value.get('path', '').startswith('docs/')}
-    snapshot = [path for path in baseline if not path.startswith(('docs/', 'research/')) or path in used_baseline_docs]
+    used_baseline_reference_sources = {value['path'] for value in resolved.values()
+                         if value.get('commit') == BASE and value.get('path', '').startswith(('docs/', 'research/'))}
+    snapshot = [path for path in baseline if not path.startswith(('docs/', 'research/')) or path in used_baseline_reference_sources]
     result = {'schema': 'cybersand.006c.recovery-source-plan.v1', 'baseline': BASE, 'baseline_tree': BASE_TREE,
         'mode': 'read-only plan; bundle, snapshot, source packet, refs and runtime archive have NOT been built',
         'source_count': len(expected), 'resolved_count': len(resolved),
@@ -209,12 +216,16 @@ def plan(workspace, repo, inventory):
         'preserved_archives': archives,
         'baseline_snapshot': {'selected_paths': snapshot, 'selected_file_count': len(snapshot),
             'omitted_prefixes_except_measured_source_inputs': ['docs/', 'research/'],
-            'included_measured_docs': sorted(used_baseline_docs), 'complete_git_tree_reconstruction': False,
+            'included_measured_docs': sorted(path for path in used_baseline_reference_sources if path.startswith('docs/')),
+            'included_measured_reference_sources': sorted(used_baseline_reference_sources), 'complete_git_tree_reconstruction': False,
             'note': 'Exact source/application snapshot plus commit metadata; full B remains an explicit Git bundle prerequisite.'},
         'commit_targets': [{key: row[key] for key in ['object', 'tree', 'parents', 'proposed_ref', 'role']}
                            for row in inventory['commits'] if row['bundle_target']],
         'extra_source_payloads': inventory['extra_source_payloads'],
         'derived_native_state_sha256': inventory['derived_native_state_sha256'],
+        'authenticated_source_input_payloads': inventory['authenticated_source_input_payloads'],
+        'source_input_reference_declarations': inventory['source_input_reference_declarations'],
+        'source_input_role_boundary': inventory['source_input_role_boundary'],
         'unrecorded_outer_controller': 'Parent whole-original B/C/C/B outer controller was inline and not archived. Do not invent executed code. Its supplemental CPU/RSS is unqualified; use source-pinned run_originals.py case sampler.',
         'required_assessment_path': 'tools/admission_003/graphical_throughput_006c/parent/CRITICAL-PATH-ASSESSMENT.md',
         'notes': ['LF/CRLF variants are accepted only when their complete reconstructed bytes match the measured SHA256 exactly.',

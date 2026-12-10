@@ -7,8 +7,8 @@ observers. It does not select a new runtime or alter native pacing.
 
 ## What the application measurements establish
 
-The source-separated Main B/C/C/B experiment includes construction and sustained
-cost of the candidate proof owners. Its 768 measured publications use the same
+The source-separated Main B/C/C/B experiment measures sustained cost of the
+candidate proof owners after setup and settling. Its 768 measured publications use the same
 native seed World, recovered complete Mature RG8 projection, actual camera,
 sampling, shader, effects and both material histories. All 24 complete GPU
 material readbacks and 12 emission frames match. Mean frame interval falls from
@@ -48,8 +48,10 @@ graphical frame intervals average 36.141 ms. The native and graphical rates must
 confused. A faster presentation loop cannot legitimately collapse nine minutes
 of required 60 Hz growth into a short microbenchmark.
 
-The first untouched-B local original run independently completes 32,769 growth
-ticks in 554.862329 seconds and the whole original case in 660.866 seconds.
+The first untouched-B local original run records 554.862329 seconds of inner
+Play elapsed before the final Pause acknowledgement; its completed growth count
+of 32,769 ticks is sampled after that acknowledgement. The whole original case
+naturally completes in 660.866 seconds.
 It passes 1,889 checks and all five captures with 677 damage Steps. This is one
 local native-GL software-rendered baseline, not a cross-host comparison to
 Windows WARP. All four original B/C/C/B arms naturally completed, with durations

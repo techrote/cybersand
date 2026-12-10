@@ -48,6 +48,16 @@ resolved against their exact B bytes; uncommitted historical reader versions
 must resolve to retained complete payloads. The earlier intermediate count
 continues to describe its recorded population and is not retroactively enlarged.
 
+The authenticated atlas recovery also contains a copy of the executed source
+tree. JSON source/configuration payloads inside that exact prefix are first
+bound by their full bytes to the pinned complete executed-source index. Their
+nested historical/reference declarations are preserved with pointers and role
+counts, rather than treated as newly executed mission receipts. The four actual
+native/Rapier runtime-provenance files remain recursively required; original
+qualification receipts and all actual mission/reader seals remain outside this
+declaration-only role. This is an input-versus-receipt boundary, not a generic
+exception for unknown hashes. The failed broader interpretation is retained.
+
 Two previously incomplete custody paths were recovered by exact full-file
 hash:
 
@@ -253,3 +263,74 @@ The authenticated `intake/final-recovery-index.json` and original source-and-
 decision recovery archive remain the baseline/history custody references.
 The previously independently verified publication, render, and live-body
 archives remain immutable; later source closure supplements them.
+
+## Final Windows-friendly outer archive
+
+`outer_archive.py plan` inventories the explicit evidence roots without building
+an archive. `build` requires exact selected commit/tree arguments, a completed
+source closure with `final_selection: true`, unchanged source-build outputs and
+unchanged inventoried receipts. It exports the HANDOFF and critical-path report
+from that exact Git commit rather than from a possibly edited working file.
+
+The outer container uses Zip64, DEFLATE level 6 for raw/text evidence and stored
+entries for compressed archives/images. Workspace-relative paths remain intact.
+The primary filename is `CYBERSAND-006C-Recovery.zip`. Authenticated long member
+paths are retained: use a short extraction root and a long-path-capable
+extractor. The manifest records observed path-length counts; root reports and
+source summaries remain accessible without opening deep cache paths.
+It includes all requested evidence roots, all four sealed nested archives, the
+final source closure, and the complete historical checkpoint6-v4 source closure
+as a labelled reference for its independent audit. Incomplete source builds,
+host profiles/caches, authentication files and repository state are explicitly
+excluded. The manifest enumerates exclusions and every included payload hash.
+The complete `qualification-intake` root retains original whole ZIPs, including
+authenticated cache/profile members; those original artifact populations are
+never reduced by the transient expanded-profile exclusions. Eleven explicit
+receipt dependencies include the original authored-start fixture JSONs and
+runtime/render archive metadata. Both preflight and final verification require
+every inventoried source receipt's complete bytes in the archive. The readable
+006C report is exported from the exact selected Git commit alongside HANDOFF.
+
+The complete authenticated atlas recovery tree and copied MaterialLab
+profile-evidence tree are exempt from cache/profile/hidden-file filtering.
+Their whole original ZIPs are also retained. The independently reconstructed
+atlas runtime-source addendum is a separate source-packet payload population;
+it does not mutate or relabel the original provider artifact.
+
+The parent-authorized final disk cleanup removed exactly forty additional
+loose `.rgba` duplicates from publication source-BCCB/body-BCCB, after a fresh
+archive/member/local full-hash and identity check. No native/material-history,
+geometry, source, log, JSON, whole-original or phase evidence was removed.
+`publication-evidence/source-body-raw-frame-prune-completion.json` contains every
+original path, sealed nested archive, archive member, byte count and SHA256 in
+`restore_map`. Recover each named member to the mapped original path, refuse
+overwrite, and verify its entire hash before replaying readers that need those
+loose frames. Both complete nested archives remain unchanged and retained.
+
+```sh
+python3 outer_archive.py plan \
+  --workspace /path/to/workspace \
+  --source-closure /path/to/workspace/publication-evidence/source-closure/final \
+  --output /path/to/workspace/final-recovery-inclusion-plan.json
+
+python3 outer_archive.py build \
+  --workspace /path/to/workspace \
+  --repo /path/to/authenticated-repository \
+  --source-closure /path/to/workspace/publication-evidence/source-closure/final \
+  --selected-head EXACT_40_CHARACTER_SELECTED_COMMIT \
+  --selected-tree EXACT_40_CHARACTER_SELECTED_TREE \
+  --output /path/to/workspace/final-recovery
+```
+
+The output directory must be fresh and outside all included evidence roots.
+The writer bounds compressed output and reserves free disk space. Every input
+file is checked before opening, through its opened descriptor, and after it is
+read; the complete file population is checked again before certification.
+The `.zip.partial` name is retained on refusal. A final `.zip` name is installed
+only after a separate full stream verifies every SHA256, size, mode, ZIP CRC,
+selected-source join and immutable nested-archive identity.
+
+The standalone `verify` command uses Python's standard library. Its scope is
+outer integrity and source-identity joins; it does not substitute for the
+separate semantic Git, numerical, performance or runtime qualification records.
+The archive includes its verifier source and readable recovery instructions.

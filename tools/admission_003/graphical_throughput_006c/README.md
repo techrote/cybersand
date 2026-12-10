@@ -75,8 +75,14 @@ passed in 1,076.485 s with a different 677-Step damage population.
 
 Default Mature failed its original immediate gallery paused-boundary assertion;
 regional-ON Mature reached the unchanged 1,200-second deadline. Broad Mature
-admission remains blocked. The bounded repeat run and corrected Material Lab
-result are recorded in the handoff and matrix after raw evidence review.
+admission remains blocked. The bounded focused repeat passes1,131.272s with
+1,935checks/723damageSteps/fivecaptures; explicit-OFF repeats the original
+gallery assertion failure at 855.869s. Corrected MaterialLab independently
+passes all 234/204/97 UI/world/integration assertions with all 350 profile files
+verified. The numerical matrix and native-GL byte-exact atlas independently
+pass their complete affected populations. The final requested-route matrix
+retains 27 PASS and four FAIL observations; both workflow aggregates remain
+failed and cumulative admission remains HOLD.
 
 All four same-host local unchanged original explicit-OFF cases completed with
 five captures each. B used 677 damage Steps and C 722; their similar elapsed

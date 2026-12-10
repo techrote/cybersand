@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.006c.original-numerical-route-matrix.v1",
-  "checkpoint_utc": "2026-12-10T17:11:39.729639+00:00",
+  "checkpoint_utc": "2026-12-10T17:31:05.104191+00:00",
   "disposition": "Experimental / Draft / HOLD",
   "run": 48569238356,
   "aggregate_run_conclusion": "failure",
@@ -537,9 +537,25 @@
   },
   "native_gl_atlas": {
     "provider_status": "success",
-    "independent_raw_replay": "PENDING_ARTIFACT_RECOVERY",
+    "independent_status": "PASS",
+    "original_run": 48569238356,
+    "original_job": 149323110623,
     "original_artifact": 16427257687,
-    "scope": "Complete32atlas and5Water RAW/PNG cohort requested; no partial sample will be promoted"
+    "original_zip_sha256": "9cd00e88df7ef52d838b6eaae06f58707b807a8a7ca32aebf10166d339cd1005",
+    "report": "NATIVE-GL-ATLAS-RESULT.json",
+    "report_sha256": "f6c6f55f3f1c7c0ad344c3d8760848a2dad10b0fb47337b47dbed35b16033ea3",
+    "recovery_artifact": 16432796861,
+    "recovery_artifact_zip_sha256": "dd150cb7a302c59a470210996b86a3490e38a8f0c29748bc2c1fd6b89bfa5328",
+    "original_cases": 4,
+    "complete_atlas_raw_files": 32,
+    "complete_water_raw_files": 5,
+    "native_byte_exact_comparisons": 16,
+    "raw_framebuffer_bytes_independently_replayed": true,
+    "compiled_source_addendum_files": 15,
+    "compiled_source_addendum_bytes": 52202,
+    "complete_backend_suite": false,
+    "physical_gpu_acceptance": false,
+    "scope": "Entire original Linux visual shard1, all four cases and complete37RAW/PNG products. Source recovery and unchanged original case/pixel validators independently replayed. Hosted llvmpipe NativeGL, not physical NVIDIA or six-cohort backend-suite admission."
   },
   "scope": "All original populations and numerical tolerances retained. Full logs and exact staged sources independently replayed with original validators. These standalone shader gates are not actual006CMain helper qualification, full backend-suite admission, whole-application performance, or physical NVIDIA acceptance."
 }

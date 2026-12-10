@@ -1,0 +1,389 @@
+{
+  "schema": "cybersand.006c.independent-original-route.v1",
+  "route": "material-lab",
+  "independent_reader_sha256": "f0b22d55c0360bf111fb73f2c3b46e3a61c4e958ec67dfd78436e42786fed3b7",
+  "status": "PASS",
+  "source": "4e99943bf2dcbca2231965d49ee1b6f90bfb29fe",
+  "tree": "714aef803979aaabb326e452a0b9daab083d4c29",
+  "run": "48591781179",
+  "host": {
+    "job": "originals",
+    "machine": "AMD64",
+    "node": "runnervmoglh7",
+    "platform": "Windows-2022Server-10.0.20348-SP0",
+    "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD"
+  },
+  "receipt_sha256": "c542e77bc23b1641680bbe66817f6e8616d39f2582e52f3d189ddab40df82d99",
+  "configuration": {
+    "CYBERSAND_EMISSION_REUSE_TRACE": "1",
+    "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+    "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+    "CYBERSAND_VAPOUR_NATIVE_SCAN": "1"
+  },
+  "cases": [
+    {
+      "name": "test_material_lab_ui",
+      "status": "PASS",
+      "original_registration": {
+        "estimated_seconds": 405.0,
+        "flags": [
+          "--script",
+          "res://tests/test_material_lab_ui.gd"
+        ],
+        "name": "test_material_lab_ui",
+        "requires_display": false,
+        "timeout_seconds": 3940.0
+      },
+      "actual_command": [
+        "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "D:\\a\\cybersand\\cybersand\\godot",
+        "--script",
+        "res://tests/test_material_lab_ui.gd"
+      ],
+      "case_seconds": 1082.047,
+      "original_watchdog_seconds": 3940.0,
+      "log_sha256": "5602a77bead1aebbb60002064a8ce799ab83132e337cd9f90388fb0c979f9a98",
+      "natural_completion": true,
+      "returncode": 0,
+      "process_status": "passed",
+      "timeout_kind": null,
+      "diagnostic_seconds": 0.0,
+      "diagnostic_error": false,
+      "error_lines": [],
+      "original_fixture_sha256": "374c59aaa77c6cff19f9f93c53eee3342565cc8fecb486136dd2ec7b438dce05",
+      "original_reader": {},
+      "assertions": 234,
+      "original_terminal": "MATERIAL_LAB_UI: 234 assertions; 0 failures; artifacts=D:/a/_temp/cybersand-006c-material-lab-i82ny6bm/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/materials_lab/ui-acceptance-309775",
+      "sampled_process_tree": {
+        "available": true,
+        "observed_cpu_seconds": 201.078125,
+        "peak_observed_tree_rss_bytes": 305565696,
+        "sample_count": 146,
+        "observation_errors": [
+          "pid_reuse_rejected:3856",
+          "process_observation_unavailable:4488:OSError",
+          "pid_reuse_rejected:2388",
+          "process_observation_unavailable:5524:OSError",
+          "process_observation_unavailable:2472:OSError",
+          "pid_reuse_rejected:2436",
+          "pid_reuse_rejected:3952",
+          "pid_reuse_rejected:6248",
+          "pid_reuse_rejected:4996",
+          "pid_reuse_rejected:6376",
+          "pid_reuse_rejected:4144",
+          "process_observation_unavailable:6380:OSError",
+          "process_observation_unavailable:3824:OSError",
+          "pid_reuse_rejected:3208",
+          "observed_process_identity_bound_exceeded",
+          "pid_reuse_rejected:3008",
+          "process_observation_unavailable:4780:OSError",
+          "pid_reuse_rejected:3464",
+          "pid_reuse_rejected:5324",
+          "process_observation_unavailable:2664:OSError",
+          "pid_reuse_rejected:1068",
+          "process_observation_unavailable:888:OSError",
+          "process_observation_unavailable:1904:PermissionError",
+          "process_observation_unavailable:2020:OSError",
+          "pid_reuse_rejected:4668",
+          "process_observation_unavailable:1100:OSError",
+          "process_observation_unavailable:1732:OSError",
+          "pid_reuse_rejected:3896",
+          "pid_reuse_rejected:3472",
+          "pid_reuse_rejected:720",
+          "pid_reuse_rejected:7640",
+          "pid_reuse_rejected:1552"
+        ],
+        "sample_interval_seconds": 3.283333333333333
+      }
+    },
+    {
+      "name": "test_material_lab_world",
+      "status": "PASS",
+      "original_registration": {
+        "estimated_seconds": 210.0,
+        "flags": [
+          "--script",
+          "res://tests/test_material_lab_world.gd"
+        ],
+        "name": "test_material_lab_world",
+        "requires_display": false,
+        "timeout_seconds": 1200.0
+      },
+      "actual_command": [
+        "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "D:\\a\\cybersand\\cybersand\\godot",
+        "--script",
+        "res://tests/test_material_lab_world.gd"
+      ],
+      "case_seconds": 339.523,
+      "original_watchdog_seconds": 1200.0,
+      "log_sha256": "1d194584189ae318d68ac169e775e54efc3dbe5885d5913fe23165ca360407ff",
+      "natural_completion": true,
+      "returncode": 0,
+      "process_status": "passed",
+      "timeout_kind": null,
+      "diagnostic_seconds": 0.0,
+      "diagnostic_error": false,
+      "error_lines": [],
+      "original_fixture_sha256": "a4aee5cef8ac8ef26fa1170b6157f513faec58cccc4e463eae920dc79d28ba51",
+      "original_reader": {},
+      "checks": 204,
+      "original_terminal": "Materials Lab World UI: 204 checks, 0 failures",
+      "sampled_process_tree": {
+        "available": true,
+        "observed_cpu_seconds": 112.9375,
+        "peak_observed_tree_rss_bytes": 1107947520,
+        "sample_count": 337,
+        "observation_errors": [
+          "process_observation_unavailable:6664:PermissionError",
+          "older_process_cannot_be_descendant:6712",
+          "process_observation_unavailable:640:OSError",
+          "pid_reuse_rejected:7004",
+          "process_observation_unavailable:2528:OSError",
+          "process_observation_unavailable:1248:OSError",
+          "pid_reuse_rejected:5868",
+          "process_observation_unavailable:7976:OSError",
+          "pid_reuse_rejected:4508",
+          "pid_reuse_rejected:8096",
+          "pid_reuse_rejected:4888",
+          "pid_reuse_rejected:2040",
+          "pid_reuse_rejected:2184",
+          "pid_reuse_rejected:4164",
+          "pid_reuse_rejected:6272",
+          "pid_reuse_rejected:3056",
+          "pid_reuse_rejected:6652",
+          "pid_reuse_rejected:7756",
+          "pid_reuse_rejected:7580",
+          "pid_reuse_rejected:7668",
+          "pid_reuse_rejected:3848",
+          "pid_reuse_rejected:6448",
+          "pid_reuse_rejected:1952"
+        ],
+        "sample_interval_seconds": 1.0
+      }
+    },
+    {
+      "name": "test_material_lab_workbench_integration",
+      "status": "PASS",
+      "original_registration": {
+        "estimated_seconds": 15.0,
+        "flags": [
+          "--script",
+          "res://tests/test_material_lab_workbench_integration.gd"
+        ],
+        "name": "test_material_lab_workbench_integration",
+        "requires_display": false,
+        "timeout_seconds": 1200.0
+      },
+      "actual_command": [
+        "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "D:\\a\\cybersand\\cybersand\\godot",
+        "--script",
+        "res://tests/test_material_lab_workbench_integration.gd"
+      ],
+      "case_seconds": 171.454,
+      "original_watchdog_seconds": 1200.0,
+      "log_sha256": "e5cc02f742cfe391d60af4c3f43027c8b24155b1808877bff886549f190c9d68",
+      "natural_completion": true,
+      "returncode": 0,
+      "process_status": "passed",
+      "timeout_kind": null,
+      "diagnostic_seconds": 0.0,
+      "diagnostic_error": false,
+      "error_lines": [],
+      "original_fixture_sha256": "dd792b3a266402e3964bcabb344a2c166925b34dfc2a82ff9f434836e5f238bd",
+      "original_reader": {},
+      "checks": 97,
+      "original_terminal": "MAT_WB_INTEGRATION checks=97 failures=0 complete=true",
+      "native_material_witnesses": [
+        {
+          "region": [
+            70,
+            70,
+            1,
+            1
+          ],
+          "sha256": "b01099398ce27bbcb7ed256854acc338ba75af739e9d73d741dcb13dc4cbfb56"
+        },
+        {
+          "region": [
+            64,
+            64,
+            48,
+            24
+          ],
+          "sha256": "c7f901a5194a89e219bf02bb3c2b3de4cc648734248f7db1708eda0b7c69a90a"
+        },
+        {
+          "region": [
+            80,
+            70,
+            8,
+            4
+          ],
+          "sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca"
+        },
+        {
+          "region": [
+            70,
+            70,
+            1,
+            1
+          ],
+          "sha256": "b01099398ce27bbcb7ed256854acc338ba75af739e9d73d741dcb13dc4cbfb56"
+        },
+        {
+          "region": [
+            64,
+            64,
+            48,
+            24
+          ],
+          "sha256": "b2b40df3b7f4f0d6d952dfe3aa206b44b9838fb3ecdee281fd9d9837aa266f14"
+        },
+        {
+          "region": [
+            64,
+            64,
+            48,
+            24
+          ],
+          "sha256": "b2b40df3b7f4f0d6d952dfe3aa206b44b9838fb3ecdee281fd9d9837aa266f14"
+        },
+        {
+          "region": [
+            64,
+            64,
+            48,
+            24
+          ],
+          "sha256": "b2b40df3b7f4f0d6d952dfe3aa206b44b9838fb3ecdee281fd9d9837aa266f14"
+        },
+        {
+          "region": [
+            64,
+            64,
+            48,
+            24
+          ],
+          "sha256": "b2b40df3b7f4f0d6d952dfe3aa206b44b9838fb3ecdee281fd9d9837aa266f14"
+        },
+        {
+          "region": [
+            64,
+            64,
+            48,
+            24
+          ],
+          "sha256": "b2b40df3b7f4f0d6d952dfe3aa206b44b9838fb3ecdee281fd9d9837aa266f14"
+        },
+        {
+          "region": [
+            64,
+            64,
+            48,
+            24
+          ],
+          "sha256": "c7f901a5194a89e219bf02bb3c2b3de4cc648734248f7db1708eda0b7c69a90a"
+        },
+        {
+          "region": [
+            64,
+            64,
+            48,
+            24
+          ],
+          "sha256": "606f558e014930f9c1669f03c71c28945c4631568e39cd308c6c7f4077c7bfb9"
+        },
+        {
+          "region": [
+            64,
+            64,
+            48,
+            24
+          ],
+          "sha256": "b2b40df3b7f4f0d6d952dfe3aa206b44b9838fb3ecdee281fd9d9837aa266f14"
+        }
+      ],
+      "author_flow_complete": true,
+      "sampled_process_tree": {
+        "available": true,
+        "observed_cpu_seconds": 126.28125,
+        "peak_observed_tree_rss_bytes": 1462333440,
+        "sample_count": 171,
+        "observation_errors": [
+          "process_observation_unavailable:4152:OSError",
+          "process_observation_unavailable:5496:OSError",
+          "process_observation_unavailable:7196:OSError",
+          "process_observation_unavailable:4388:OSError",
+          "pid_reuse_rejected:7628",
+          "pid_reuse_rejected:8004",
+          "pid_reuse_rejected:1780",
+          "process_observation_unavailable:8160:OSError",
+          "process_observation_unavailable:1976:OSError",
+          "pid_reuse_rejected:1224",
+          "process_observation_unavailable:4704:OSError",
+          "pid_reuse_rejected:3468"
+        ],
+        "sample_interval_seconds": 1.0
+      }
+    }
+  ],
+  "original_case_count": 3,
+  "original_acceptance_fixture": true,
+  "full_campaign_acceptance": false,
+  "same_host_speedup_claim": false,
+  "physical_gpu_acceptance": false,
+  "profile_evidence": {
+    "status": "PASS",
+    "manifest_sha256": "59b37accc4fc4b7a0b82cca67158dd7b87f8a7c7d1c4ce9785b2c30bb4ddd352",
+    "files": 350,
+    "bytes": 15615202,
+    "external_original_profile": "D:\\a\\_temp\\cybersand-006c-material-lab-i82ny6bm",
+    "cleanup_completed": true,
+    "all_manifest_files_present": true,
+    "hidden_path_components": [],
+    "compiler": {
+      "executable_sha256": "eccc5963340f7b57805b3750efc182c25c6d4eddb828c8cee2b0f974a0d943ac",
+      "original_environment": {
+        "CYBERSAND_LAB_CXX": "C:\\mingw64\\bin\\g++.exe"
+      },
+      "resolved_path": "C:\\mingw64\\bin\\g++.exe",
+      "scope": "Same installed MinGW executable selected by the unchanged original Windows workflow; no compiler or native source modification",
+      "source_workflow": ".github/workflows/gdextension.yml",
+      "source_workflow_sha256": "39c3a65bc69be753ef3347fb7b5b521c765c72d502fcb2cd14e84998dd414165",
+      "version_command": [
+        "C:\\mingw64\\bin\\g++.exe",
+        "--version"
+      ],
+      "version_returncode": 0,
+      "version_stderr": "",
+      "version_stdout": "g++.exe (x86_64-posix-seh-rev2, Built by MinGW-Builds project) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+    },
+    "scope": "All copied original user:// evidence verified; executable response remained external until all original children retired"
+  },
+  "full_independent_report_sha256": "5f8ba0c0e5797ee1f3850637d59096b1a0d45d359eec612a3e3483e991f94026",
+  "artifact": {
+    "id": 16432607212,
+    "run": 48591781179,
+    "attempt": 1,
+    "bytes": 5545778,
+    "sha256": "c37c62779ebff32cabddd942f0c2d9dfa47d17a046f989ca5cabf64e12df583f",
+    "full_zip_hash_and_member_crc_verified": true,
+    "members": 361
+  },
+  "prior_failed_observation": {
+    "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+    "run": 48569238356,
+    "artifact_id": 16423856537,
+    "artifact_sha256": "dd83e3dcedb48ed56c967bbdcf46a53eb2cbcefe0f33718a2d7d80ebfa9a9a79",
+    "cause": "Observer created executable-response profile inside source checkout, where unchanged original helper correctly refused it; observer also failed to retain original Windows MinGW selection. All original failures and1200s world timeout retained."
+  },
+  "scope": "Three unchanged original headless Material Lab descriptors, their original compiler and external response-path safeguard, complete authored requests/responses and completion assertions. No graphical or performance acceleration claim. Process resource observations contain errors and bounded process-identity exclusions; do not interpret CPU/RSS as complete usage."
+}

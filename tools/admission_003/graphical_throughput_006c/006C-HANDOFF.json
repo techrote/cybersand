@@ -1,10 +1,23 @@
 {
   "schema": "cybersand.admission-003.006c.handoff.v1",
-  "checkpoint_utc": "2026-12-10T16:57:00Z",
+  "checkpoint_utc": "2026-12-10T17:41:48.705243+00:00",
   "mission": "ADMISSION-003-GRAPHICAL-THROUGHPUT-RENAISSANCE-006C",
   "disposition": "Experimental / Draft / HOLD",
-  "status": "qualification-in-progress",
-  "selected_donor": null,
+  "status": "selected-experimental-donor; all requested hosted observations reconciled; cumulative admission HOLD",
+  "selected_donor": {
+    "selection": "experimental graphical donor for definitive convergence007",
+    "measured_production_commit": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+    "measured_production_tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+    "final_delivery_identity": "External006C-SELECTED-SOURCE.json binds the enclosing published delivery commit/tree; avoids a self-referential Git commit claim",
+    "selection_basis": "Net real-Main equal-work presentation improvement including proof-owner cost, complete exact resource/adverse controls and original numerical preservation",
+    "exact_material_upload_default": "OFF",
+    "emission_reuse_default": "OFF",
+    "regional_cache_default": "OFF",
+    "universal_application_speedup": false,
+    "full_cumulative_admission": false,
+    "physical_owner_acceptance": false,
+    "rejected_predecessor": "577016580ef67e05b5beb253f3696d7940dee8c3"
+  },
   "repository": "techrote/cybersand",
   "branch": "renaissance/admission-003-graphical-throughput-006c",
   "donor_pr": "https://github.com/techrote/cybersand/pull/973",
@@ -244,12 +257,12 @@
       "exact_case_duration_and_artifact_review": "independently replayed original registration, watchdog, runtime/source identities, all checks and all five PNG hashes/publication witnesses",
       "engineering_target_below_approximately_1000_seconds": false
     },
-    "other_original_and_numerical_routes": "First combined run completed: all other actual jobs provider-success; raw numerical review and oversized native-GL archive recovery ongoing.",
+    "other_original_and_numerical_routes": "All requested sequence2/sequence4 route populations independently reconciled from complete source/runtime/raw or original-log evidence; retained failures are explicit.",
     "original_deadline_seconds": 1200,
     "requested_routes": 27,
     "maximum_concurrent_windows_original_jobs": 2,
     "complete_109_job_campaign": false,
-    "repeatability_of_failed_original_routes": "not established; explicit-domain-OFF first natural pass followed by original gallery assertion failure",
+    "repeatability_of_failed_original_routes": "Focused graphical Megaflora: two natural passes. Explicit-domain-OFF Mature: one natural pass and one original gallery assertion failure; repeatability not established.",
     "combined_mature_default": {
       "job": 149236950607,
       "exact_case_seconds": 856.29,
@@ -302,7 +315,7 @@
     },
     "repeat_request": {
       "sequence": 4,
-      "status": "actual priority original cases executed; explicit-domain-OFF provider failure with original gallery assertion retained; focused and corrected Material Lab still running",
+      "status": "complete; all actual requested observations independently reconciled; workflow aggregate failure preserved",
       "routes": [
         "candidate-controls",
         "mature-domain-off",
@@ -310,7 +323,6 @@
         "material-lab"
       ],
       "production_equal_to": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
-      "original_deadline_seconds": 1200,
       "previous_pending_run": 48583917297,
       "previous_pending_observed_utc": "2026-12-10T16:18:41Z",
       "supersession_observed": true,
@@ -319,14 +331,37 @@
       "actual_source": "4e99943bf2dcbca2231965d49ee1b6f90bfb29fe",
       "actual_tree": "714aef803979aaabb326e452a0b9daab083d4c29",
       "previous_pending_jobs_executed": 0,
-      "independent_review_complete": false,
+      "independent_review_complete": true,
       "mature_domain_off": {
         "job": 149330934293,
-        "provider_conclusion": "failure",
-        "artifact_zip_sha256": "67147b8616c80398adf41c89cf8bdc796f26226cdb8cab2634c1c59a4b60f532",
+        "independent_result": "FAIL",
+        "case_seconds": 855.869,
+        "checks": 579,
+        "captures": 0,
+        "damage_steps": 0,
+        "growth_ticks": 32776,
+        "pre_cut_rest_steps": 257,
         "original_assertion": "gallery frame begins at a paused native boundary: performance-settled",
-        "full_independent_reduction": "pending"
-      }
+        "actual_failing_boolean_values": "not recorded by original fixture",
+        "report": "qualification/HOSTED-MATURE-DOMAIN-OFF-REPEAT-RESULT.json"
+      },
+      "focused_megaflora": {
+        "job": 149330934181,
+        "independent_result": "PASS",
+        "case_seconds": 1131.272,
+        "checks": 1935,
+        "damage_steps": 723,
+        "captures": 5,
+        "growth_ticks": 32770,
+        "report": "qualification/HOSTED-FOCUSED-MEGAFLORA-REPEAT-RESULT.json",
+        "same_host_equal_work_speedup_claim": false
+      },
+      "gates": {
+        "balanced_step": "Independently PASS33checks and6witnesses per each of4B/C/C/B arms; original headless completed-image authority, not graphical execution",
+        "additive_angle": "Independently PASS114publicationchecks/18actualtexture readbacks and86emission cases/362rawHDRframes/6nested drawadversaries",
+        "report": "qualification/HOSTED-REPEAT-GATES-RESULTS.json"
+      },
+      "graphical_original_deadline_seconds": 1200
     },
     "other_completed_original_routes": {
       "wave": "original1274assertions/35ticks plus originalStep33checks; independentlyreplayed",
@@ -334,10 +369,76 @@
       "liquid": "lifetime11assertions plusdesktophost86assertions/96nativeTicks/95RapierSteps/exact628320Water; independentlyreplayed"
     },
     "material_lab": {
-      "status": "unqualified; initial observer setup failure retained",
-      "profile_defect": "Observer places authoring responses inside source repository; unchanged originalLabguard correctly refuses them",
-      "compiler_setup_defect": "Observer omitted originalWindowsMinGW compilerselection",
-      "correction": "Reviewed observer-only external profiles and exact original MinGW compiler selection integrated;11 bounded controls pass; actual original Windows rerun pending"
+      "status": "original corrected observer route independently PASS",
+      "run": 48591781179,
+      "source": "4e99943bf2dcbca2231965d49ee1b6f90bfb29fe",
+      "ui": {
+        "assertions": 234,
+        "seconds": 1082.047,
+        "original_deadline_seconds": 3940
+      },
+      "world": {
+        "checks": 204,
+        "seconds": 339.523,
+        "original_deadline_seconds": 1200
+      },
+      "workbench_integration": {
+        "checks": 97,
+        "seconds": 171.454,
+        "original_deadline_seconds": 1200
+      },
+      "copied_profile_files": 350,
+      "copied_profile_bytes": 15615202,
+      "complete_profile_population_verified": true,
+      "hidden_missing_members": 0,
+      "compiler": "Original MinGW14.2.0 path/executable selection authenticated",
+      "original_response_guard_unchanged": true,
+      "original_headless_registration_retained": true,
+      "earlier_setup_failure_retained": true,
+      "cpu_rss_scope": "Incomplete observed process samples with retained identity/PID-reuse exclusions and observation errors; no full resource usage or performance claim",
+      "report": "qualification/HOSTED-MATERIAL-LAB-CORRECTED-RESULT.json"
+    },
+    "all_observed_original_graphical_outcomes": {
+      "registered_routes": 5,
+      "route_observations": 7,
+      "natural_passes": 4,
+      "original_assertion_failures": 2,
+      "original_timeouts": 1,
+      "broad_admission": false,
+      "scope": "Hosted Windows observations from sequences 2 and 4; excludes separately reported four local original passes"
+    },
+    "final_route_matrix": {
+      "report": "qualification/FINAL-ORIGINAL-QUALIFICATION-MATRIX.json",
+      "requested_route_observations": 31,
+      "independent_pass": 27,
+      "independent_fail": 4,
+      "actual_workflow_aggregate_outcomes": {
+        "48569238356": "failure",
+        "48591781179": "failure"
+      },
+      "all_requested_populations_reviewed": true,
+      "failures": [
+        {
+          "sequence": 2,
+          "route": "mature-default",
+          "kind": "original gallery assertion"
+        },
+        {
+          "sequence": 2,
+          "route": "mature-region-on",
+          "kind": "original1200second timeout"
+        },
+        {
+          "sequence": 2,
+          "route": "material-lab",
+          "kind": "retained observer setup failure; corrected original rerun passes"
+        },
+        {
+          "sequence": 4,
+          "route": "mature-domain-off",
+          "kind": "original gallery assertion"
+        }
+      ]
     }
   },
   "phase_attribution": {
@@ -370,7 +471,12 @@
     "frame_observer_wall_seconds": 1.446899,
     "critical_path_report": "render_reuse/ORIGINAL-PHASE-ACCOUNT.md",
     "strict_reader": "render_reuse/read_phase_evidence.py",
-    "source_bound_result": "render_reuse/phase-observation-01.json"
+    "source_bound_result": "render_reuse/phase-observation-01.json",
+    "original_play_elapsed_before_pause_seconds": 553.071515,
+    "inclusive_growth_interval_seconds": 553.199601,
+    "growth_window_seconds_scope": "original inner Play elapsed sampled before final pause acknowledgement",
+    "growth_completed_ticks_scope": "completed tick count sampled after final pause acknowledgement",
+    "frame_observer_wall_seconds_scope": "measured frame callback overhead only, not all instrumentation overhead"
   },
   "rejected_and_adverse": [
     "Predecessor C remains unselected; different host and physical work did not establish acceleration.",
@@ -441,7 +547,21 @@
       "parent_report": "parent/STEP-GALLERY-BOUNDARY.json",
       "independent_report": "render_reuse/STEP-GALLERY-BOUNDARY-INDEPENDENT-REVIEW.md"
     },
-    "principal_boundary_comment": "https://github.com/techrote/cybersand/pull/966#issuecomment-7591492135"
+    "principal_boundary_comment": "https://github.com/techrote/cybersand/pull/966#issuecomment-7591492135",
+    "latest_source_review": {
+      "observed_utc": "2026-12-10T17:10:10Z",
+      "006A_head": "83094cfe2d4b4a3b7ec7e4cdf0ea6240c372d078",
+      "006A_tree": "4982868c3a4b0a271f9aab87e53332c7a234133d",
+      "006A_production_godot_subtree_equals_B": true,
+      "006B_head": "1427526bd08fa991d83e6a7767070341287c826c",
+      "006B_tree": "3dfba57e3c96b1aabb75656e76ae15531d2534e7",
+      "006B_optional_quiescence": "CYBERSAND_NATIVE_STEP_QUIESCENCE; defaultOFF; new fenced status publication preserves completed image/native identities; no joined qualification",
+      "006B_reported_separate_compiled_source": "02ee99eb882890301af2946c4566ab8b64e587eb",
+      "006B_committed_native_pointers_still_B": true,
+      "current_production_filename_collision": false,
+      "historical_A_palette_seal_merge": "conditional on later A shader selection",
+      "report": "render_reuse/CROSS-MISSION-FINAL-REVIEW.md"
+    }
   },
   "principal_advanced": false,
   "canonical_runtime_pointers_published": false,
@@ -461,8 +581,8 @@
     "zip_bytes": 1296602643,
     "provider_zip_sha256": "9cd00e88df7ef52d838b6eaae06f58707b807a8a7ca32aebf10166d339cd1005",
     "connector_result": "Action failed / UNKNOWN; no signed URL returned",
-    "status": "complete source archive index authenticated; full non-tar numerical cohort repack being prepared",
-    "raw_atlas_independent_review": false,
+    "status": "complete mandatory native-GL raw/source population independently PASS",
+    "raw_atlas_independent_review": true,
     "graphical_workloads_rerun": false,
     "recovery_run": 48599344490,
     "recovery_source": "4524965cc14911c824cb08328cb09d58f46e43e3",
@@ -470,6 +590,98 @@
     "index_zip_bytes": 441703,
     "index_provider_zip_sha256": "72cc0e869b0ae375e8365c447de9fdae2a483e7a2e628fdde370d482aef7ee3d",
     "complete_original_zip_stream_hashed_by_recovery_job": true,
-    "indexed_original_members": 227
+    "indexed_original_members": 227,
+    "corrected_recovery_run": 48602836650,
+    "corrected_recovery_source": "aa84f8f4c8a206c1fa4bc2af16b6a77b8522b606",
+    "corrected_artifact": 16432796861,
+    "corrected_artifact_bytes": 46515185,
+    "corrected_artifact_sha256": "dd150cb7a302c59a470210996b86a3490e38a8f0c29748bc2c1fd6b89bfa5328",
+    "hidden_executed_sources_preserved": true,
+    "whole_original_zip_scope": "Full digest computed by hosted recovery; local full corrected ZIP authenticated, plus entire original source tar independently regenerated/hashed from exact Git"
+  },
+  "numerical_qualification": {
+    "report": "qualification/ORIGINAL-NUMERICAL-RESULTS.json",
+    "standalone_routes": [
+      {
+        "route": "display-emission",
+        "status": "PASS",
+        "rows": 52,
+        "first_and_steady_comparisons": null,
+        "raw_framebuffer_tape": false
+      },
+      {
+        "route": "display-cache",
+        "status": "PASS",
+        "rows": 21,
+        "first_and_steady_comparisons": null,
+        "raw_framebuffer_tape": false
+      },
+      {
+        "route": "display-sampling",
+        "status": "PASS",
+        "rows": 28,
+        "first_and_steady_comparisons": null,
+        "raw_framebuffer_tape": false
+      },
+      {
+        "route": "display-history",
+        "status": "PASS",
+        "rows": 15,
+        "first_and_steady_comparisons": null,
+        "raw_framebuffer_tape": false
+      },
+      {
+        "route": "full-history-visual",
+        "status": "PASS",
+        "rows": 106,
+        "first_and_steady_comparisons": 212,
+        "raw_framebuffer_tape": false
+      },
+      {
+        "route": "live-body-original23",
+        "status": "PASS",
+        "rows": 23,
+        "first_and_steady_comparisons": 46,
+        "raw_framebuffer_tape": false
+      }
+    ],
+    "render_controls": {
+      "status": "PASS",
+      "domain_rows": 85,
+      "additional_masks": 26,
+      "alpha_values": 5127,
+      "rgb_values": 26
+    },
+    "native_gl_atlas": {
+      "status": "PASS",
+      "original_visual_shard": 1,
+      "original_cases": 4,
+      "atlas_raw_images": 32,
+      "atlas_baseline_candidate_comparisons": 16,
+      "water_raw_images": 5,
+      "native_byte_png_rgba_exact": true,
+      "complete_original_manifest_members": 221,
+      "complete_source_tar_bytes": 1584168960,
+      "complete_source_tar_sha256": "56e3653af920a55046fd6d1194769e1b9c998aa18235ca626402e7ad86413806",
+      "tar_members": 16813,
+      "regular_file_hashes": 15135,
+      "direct_required_source_files": 2888,
+      "retained_source_files": 2946,
+      "git_reconstructed_compiled_dependency_files": 15,
+      "git_reconstructed_compiled_dependency_bytes": 52202,
+      "report": "qualification/NATIVE-GL-ATLAS-RESULT.json"
+    },
+    "complete_six_cohort_backend_admission": false,
+    "physical_gpu_acceptance": false,
+    "standalone_numerical_gate_is_main_reuse_efficacy": false
+  },
+  "delivery_contract": {
+    "source_receipt": "006C-SELECTED-SOURCE.json in complete recovery ZIP",
+    "source_bundle": "B-prerequisite measured-source bundle plus exact B-to-delivery patch",
+    "baseline_snapshot": "Compact authenticatedB source; omitted historical payloads explicitly listed; exactB stillrequired",
+    "runtime": "Exact Linux engine/native/Rapier byte segment; Windows pins and original hosted artifacts retained, no portableWindows/physicalacceptance claim",
+    "outer_archive": "CYBERSAND-006C-Recovery.zip",
+    "archive_verification": "External final independent receipt binds complete ZIP and every member; own SHA cannot be embedded recursively",
+    "all_adverse_observations_retained": true
   }
 }

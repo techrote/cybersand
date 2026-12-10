@@ -1,7 +1,7 @@
 # 006C graphical throughput: selection and qualification report
 
-**Disposition: Experimental / Draft / HOLD.** This mission has established a
-useful exact presentation improvement in the real Main application. It has not
+**Selected as an experimental graphical donor for 007; cumulative admission
+remains Draft/HOLD.** This mission has established a useful exact presentation improvement in the real Main application. It has not
 established complete cumulative admission, universal application acceleration,
 or physical NVIDIA 1080p60 acceptance. Final delivery receipts identify the
 published evidence checkpoint separately from the measured production source.
@@ -207,11 +207,19 @@ populations remain a separate baseline qualification.
 First combined run: [48569238356](https://github.com/techrote/cybersand/actions/runs/48569238356).
 A bounded second run, [48591781179](https://github.com/techrote/cybersand/actions/runs/48591781179),
 repeats the two priority routes and candidate controls and repairs the Material
-Lab observer setup. Its explicit-domain-OFF repeat has now failed the original
-gallery pause-boundary assertion; the first pass remains retained, and
-repeatable completion is not established. Its complete final results must be
-read from the handoff and matrix;
-dispatch or provider status alone is never substituted for raw evidence review.
+Lab observer setup. Both priority repeats have been independently reconciled:
+
+| Repeated route | Original outcome | Actual retained work |
+| --- | --- | --- |
+| Focused graphical Megaflora | PASS 1,131.272 s | 1,935 checks, 723 damage Steps, all five captures |
+| Mature explicit domain OFF | FAIL 855.869 s | 579 checks; original first-gallery pause-boundary assertion, zero captures and no cut/damage population |
+
+Focused Megaflora therefore has two natural passes, with different hosts and
+722/723 damage Steps. Those observations do not establish a speed ratio or
+consistent completion below the engineering target. Explicit-domain-OFF has
+one natural pass followed by the original assertion failure; repeatability is
+not established. Dispatch or provider status alone is never substituted for
+raw evidence review.
 [Machine-readable original matrix](qualification/ORIGINAL-GRAPHICAL-MATRIX.json).
 
 ### Balanced complete original cases on the local host
@@ -314,8 +322,16 @@ refuses, and the original Windows MinGW compiler selection was omitted. The
 observer-only correction uses a uniquely owned external profile, restores the
 source-backed compiler path after environment sanitization, and copies complete
 profile evidence back only after verified child retirement. Eleven bounded
-controls pass; the original failure is preserved and the actual corrected
-Windows result is reported separately.
+controls pass. The corrected original Windows route now independently passes:
+UI 234 assertions in 1,082.047 seconds (original 3,940-second budget), world
+204 checks in 339.523 seconds, and Workbench integration 97 checks in 171.454
+seconds (each original 1,200-second budget). All 350 copied profile files,
+15,615,202 bytes, match their manifest; no hidden members are missing. The
+original MinGW14.2.0 compiler selection and unchanged response guard are
+verified. The earlier setup failure remains preserved. Process-sampler
+PID-reuse/observation errors mean its CPU/RSS fields are incomplete observations;
+no Material Lab speed or complete resource-usage claim follows.
+[Corrected Material Lab review](qualification/MATERIAL-LAB-CORRECTED-REVIEW.md).
 
 Independent replay now passes all six standalone numerical routes: display
 emission/cache/sampling/history with 52/21/28/15 rows; all five full-history
@@ -328,14 +344,33 @@ that custody differs from the new helper controls' retained raw HDR images.
 They are standalone regression gates and do not themselves exercise Main's
 opt-in reuse. [Numerical matrix](qualification/ORIGINAL-NUMERICAL-RESULTS.json).
 
-The native-GL atlas route is source-pinned and retains its original population
-and tolerances. The
-final handoff distinguishes independently replayed raw results from provider
-job success. A large native-GL artifact requires a recovery-only extraction
-of its complete original comparison population; that recovery must not replace
-the atlas with a sample. The first combined workflow has 29 actual jobs, not a
-duplicate complete 109-job campaign. Parallel heavy Windows originals are capped
-at two. [Application control report](qualification/HOSTED-APPLICATION-CONTROLS-RESULTS.json).
+The native-GL original visual shard1 now independently passes all four original
+cases, including every 16 baseline/candidate atlas comparison (32 RAW images
+and their PNGs) and all five Water RAW/PNG captures. Every atlas comparison is
+native-byte/PNG/RGBA exact, with no differing tiles. All 221 sealed manifest
+members and all 226 non-tar artifact members remain recovered.
+
+The full original 1,296,602,643-byte ZIP digest was computed by the hosted
+recovery. The local workspace independently authenticated its complete corrected
+46,515,185-byte repack and regenerated the original entire 1,584,168,960-byte
+source tar from exact Git, matching its SHA and every 16,813 logical tar member
+and 15,135 regular-file hash. All 2,888 direct source inputs and 2,946 exported
+source files were checked. Fifteen additional Rapier provenance dependencies,
+52,202 bytes, were reconstructed from exact Git and matched against both the
+original tar index and compiled provenance in a separately labelled addendum.
+No numerical population was sampled or reduced. This closes the affected
+native-GL gate, not the complete six-cohort backend suite or Main performance.
+[Native-GL independent review](qualification/NATIVE-GL-ATLAS-REVIEW.md).
+
+ The first combined workflow has 29 actual jobs and the bounded follow-up six.
+The final requested-route matrix has 31 observations: 27 independently PASS
+and four FAIL, including the retained initial Lab setup failure. Both workflow
+aggregates remain failed. Seven original botanical graphical observations
+comprise four natural passes, two assertion failures and one timeout. These
+counts describe different populations and are not collapsed into one admission
+score. No duplicate complete 109-job campaign was launched; heavy Windows
+original concurrency was capped at two.
+[Final route matrix](qualification/FINAL-ORIGINAL-QUALIFICATION-MATRIX.json).
 
 ## Compatibility, defaults and convergence
 
@@ -407,8 +442,9 @@ derived emission review was detected when checking an intermediate inventory;
 the mismatch is retained and the final inventory is refreshed, not silently
 accepted. Five deliberate bundle/manifest corruptions were rejected.
 
-The local qualification unit set passed 42 tests, and the historical M11 source
-crosswalk passed. The documentation link scan still reports the same six
+The local qualification unit set passed its recorded controls, and the historical
+M11 source crosswalk passed. The final validation receipt records the precise
+executed source and control population. The documentation link scan still reports the same six
 unavailable companion paths present at intake. They are not filled with
 invented files. The exact reports distinguish these historical deficiencies
 from the donor's changes.

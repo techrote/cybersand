@@ -35,9 +35,19 @@ EXTRA_SOURCE_DIRECTORIES = [
     'qualification-evidence/fixed-steps-02-source',
     'qualification-evidence/review-history',
     'qualification-evidence/reader-source-history',
+    'qualification-evidence/atlas-runtime-source-addendum',
     'render-evidence/cross-mission',
     'publication-evidence/recovered-source-blobs',
 ]
+AUTHENTICATED_INPUT_PREFIX = 'qualification-evidence/atlas-recovery-cohort/executed-inputs/'
+AUTHENTICATED_INPUT_INDEX = 'qualification-evidence/atlas-recovery-cohort/complete-executed-source-index.json'
+AUTHENTICATED_INPUT_INDEX_SHA256 = '82b682d84cdf21e62cac902cd73bbddbaf42ab001b7b74f4202aec0f19b7fd73'
+COMPILED_PROVENANCE_INPUTS = {
+    'godot/addons/cybersand_native/runtime-provenance.json',
+    'godot/addons/cybersand_native/runtime-provenance.linux.json',
+    'godot/addons/godot-rapier2d/runtime-provenance.windows.json',
+    'godot/addons/godot-rapier2d/runtime-provenance.linux.json',
+}
 
 
 def clean_environment():
@@ -126,6 +136,13 @@ def deduplicate_occurrences(rows):
 
 def inventory(workspace: Path, repo: Path):
     occurrences, source_hashes, state_hashes, receipts, skipped = {}, {}, {}, [], []
+    input_declarations, input_payloads, authenticated_inputs = {}, [], {}
+    input_index_path = workspace / AUTHENTICATED_INPUT_INDEX
+    if input_index_path.exists():
+        assert digest(input_index_path) == AUTHENTICATED_INPUT_INDEX_SHA256, 'unrecognized authenticated source-input index'
+        input_index = json.loads(input_index_path.read_bytes())
+        assert input_index['schema'] == 'cybersand.006c.complete-executed-source-index.v1'
+        authenticated_inputs = {row['path']: row for row in input_index['members'] if row.get('retained')}
     for root_name in RECEIPT_ROOTS:
         root = workspace / root_name
         for path in sorted(root.rglob('*.json')):
@@ -146,12 +163,33 @@ def inventory(workspace: Path, repo: Path):
             except (ValueError, UnicodeError) as error:
                 skipped.append({'path': relative, 'reason': 'incomplete/unrecognized JSON: ' + str(error)[:160]})
                 continue
-            receipts.append({'path': relative, 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()})
+            raw_sha256 = hashlib.sha256(raw).hexdigest()
+            source_input_role = None
+            if relative.startswith(AUTHENTICATED_INPUT_PREFIX):
+                git_path = relative.removeprefix(AUTHENTICATED_INPUT_PREFIX)
+                expected_input = authenticated_inputs[git_path]
+                assert expected_input['type'] == '0' and expected_input['bytes'] == len(raw)
+                assert expected_input['sha256'] == raw_sha256, 'authenticated source-input bytes changed: ' + relative
+                source_input_role = 'consumed_compiled_runtime_provenance' if git_path in COMPILED_PROVENANCE_INPUTS else 'authenticated_source_or_configuration_payload'
+                input_payloads.append({'path': relative, 'git_path': git_path, 'bytes': len(raw), 'sha256': raw_sha256,
+                    'role': source_input_role, 'authenticated_index_sha256': AUTHENTICATED_INPUT_INDEX_SHA256})
+            receipts.append({'path': relative, 'bytes': len(raw), 'sha256': raw_sha256,
+                             'role': source_input_role or 'mission_evidence_or_review_receipt'})
             for parts, value in walk_values(data):
                 for identity in sorted(set(HEX40.findall(value))):
                     occurrences.setdefault(identity, []).append({'receipt': relative, 'pointer': pointer(parts),
                         'kind': 'exact_scalar' if value == identity else 'embedded_text_reference'})
                 if HEX64.fullmatch(value) and any(str(part) in SOURCE_KEYS for part in parts):
+                    if source_input_role == 'authenticated_source_or_configuration_payload':
+                        # The original source tar contains fixture/configuration
+                        # JSONs. Their nested historical/reference declarations
+                        # are not new006C execution receipts. Preserve them as
+                        # declarations; the source-file bytes remain authenticated
+                        # against the exact original tar+Git index. Genuine
+                        # compiled native/Rapier provenance is explicitly exempt.
+                        input_declarations.setdefault(value, []).append({'receipt': relative,
+                            'pointer': pointer(parts), 'key': str(parts[-1]) if parts else ''})
+                        continue
                     parent = data
                     for part in parts[:-1]:
                         parent = parent[part]
@@ -229,6 +267,14 @@ def inventory(workspace: Path, repo: Path):
             'required_commit_failures': [key for key in REQUIRED_COMMITS if typed[key]['type'] != 'commit'],
             'source_sha256': [{'sha256': key, 'occurrences': deduplicate_occurrences(source_hashes[key])}
                               for key in sorted(source_hashes)],
+            'authenticated_source_input_payloads': input_payloads,
+            'source_input_reference_declarations': [{'sha256': key,
+                'classification': 'declaration inside exact authenticated source/configuration payload; not a new mission execution receipt',
+                'occurrences': deduplicate_occurrences(input_declarations[key])} for key in sorted(input_declarations)],
+            'source_input_role_boundary': {'prefix': AUTHENTICATED_INPUT_PREFIX,
+                'index': AUTHENTICATED_INPUT_INDEX, 'index_sha256': AUTHENTICATED_INPUT_INDEX_SHA256,
+                'compiled_runtime_provenance_inputs_still_required': sorted(COMPILED_PROVENANCE_INPUTS),
+                'actual_original_qualification_and_mission_reader_receipts_unfiltered': True},
             'derived_native_state_sha256': [{'sha256': key,
                 'classification': 'original architecture flagship preview native material-input state; not executable source bytes',
                 'proof_source': 'godot/tests/test_architecture_flagships_native.gd and godot/scripts/batch_lab/architecture_stage_plan.gd at B',

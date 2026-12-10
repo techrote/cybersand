@@ -178,6 +178,8 @@ def external_profile_evidence(directory, value, root):
             "Exact original Windows Material Lab toolchain selection was not restored")
     return {"status": "PASS", "manifest_sha256": sha(path), "files": len(names), "bytes": manifest["total_bytes"],
             "external_original_profile": str(external), "cleanup_completed": True,
+            "all_manifest_files_present": True,
+            "hidden_path_components": sorted(name for name in names if any(part.startswith(".") for part in Path(name).parts)),
             "compiler": toolchain, "scope": "All copied original user:// evidence verified; executable response remained external until all original children retired"}
 
 
@@ -286,6 +288,28 @@ def replay(directory, root, source):
                 footer = "LIQUID_DEFAULT_RESOURCE_LIFETIME: 11 assertions; 0 failures"
                 require(text.splitlines().count(footer) == 1, "Original liquid lifetime terminal missing")
                 row["assertions"] = 11
+            if case.name == "test_material_lab_ui":
+                footers = [line for line in text.splitlines() if line.startswith("MATERIAL_LAB_UI: ")]
+                require(len(footers) == 1 and footers[0].startswith("MATERIAL_LAB_UI: 234 assertions; 0 failures; artifacts="),
+                        "Complete original Material Lab UI terminal is missing")
+                row.update(assertions=234, original_terminal=footers[0])
+            if case.name == "test_material_lab_world":
+                footer = "Materials Lab World UI: 204 checks, 0 failures"
+                require(text.splitlines().count(footer) == 1, "Complete original Material Lab world terminal is missing")
+                row.update(checks=204, original_terminal=footer)
+            if case.name == "test_material_lab_workbench_integration":
+                footer = "MAT_WB_INTEGRATION checks=97 failures=0 complete=true"
+                require(text.splitlines().count(footer) == 1, "Complete original Material Lab integration terminal is missing")
+                terminals = [strict_json(line.split(" ", 1)[1]) for line in text.splitlines()
+                             if line.startswith("MAT_WB_EVIDENCE ")]
+                require(len(terminals) == 1 and terminals[0]["checks"] == 97 and terminals[0]["complete"] is True
+                        and terminals[0]["errors"] == [] and terminals[0]["failures"] == 0
+                        and terminals[0]["source_identity"]["native_sha256"] == value["runtime"]["cybersand_runtime"]["sha256"]
+                        and terminals[0]["source_identity"]["test_sha256"] == row["original_fixture_sha256"],
+                        "Original Material Lab integration evidence is incomplete or has different source/runtime")
+                row.update(checks=97, original_terminal=footer,
+                           native_material_witnesses=terminals[0]["native_material_witnesses"],
+                           author_flow_complete=True)
             if route == "main":
                 terminals = [strict_json(line.split(" ", 1)[1]) for line in text.splitlines()
                              if line.startswith("CUMULATIVE_MECHANICAL_WORKBENCH ")]

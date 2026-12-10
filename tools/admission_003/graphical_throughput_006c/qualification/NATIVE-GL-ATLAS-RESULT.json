@@ -1,0 +1,804 @@
+{
+  "schema": "cybersand.006c.independent-native-gl-atlas.v1",
+  "status": "PASS",
+  "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+  "tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+  "original_run": 48569238356,
+  "original_artifact": 16427257687,
+  "original_zip_sha256": "9cd00e88df7ef52d838b6eaae06f58707b807a8a7ca32aebf10166d339cd1005",
+  "original_zip_hash_scope": "Entire ZIP independently streamed by source-pinned hosted recovery, not downloaded whole to local workspace",
+  "recovery_source": "aa84f8f4c8a206c1fa4bc2af16b6a77b8522b606",
+  "recovery_run": "48602836650",
+  "recovery_receipt_sha256": "d976a2316fe099407d9a63cc59b90ea2ccb779011fc596762b55e461f588d247",
+  "independent_reader_sha256": "7ad2d686aac3c43064f13e33bf05cf671baf6a9bb71e8ba10b5ff322623f769d",
+  "numerical_reader_packages": {
+    "numpy": "2.3.5",
+    "Pillow": "12.3.0"
+  },
+  "original_module_sources": {
+    "tools/ci/execution_policy.py": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6",
+    "tools/ci/play_execution_contract.py": "7429a939d8436bf13b3a3b2b7e35fa653fe622f4f3f11a84d551c5f205c7d4b3",
+    "tools/play/palette_qualification_contract.py": "a595e7237e37cbf810bfdb99f91c7381c0879bbce8ba951023c6624309ba0707",
+    "tools/play/run_palette_shader_qualification.py": "2eb12a27b16b7bbb7a54a09b579271e9c97a3baae30c67558a314ccf1bba604f",
+    "tools/play/compare_pace003_palette_atlas.py": "3690c44f33c6f15069225158a43c61c5b7ca1c78e511a1681c5985b3fe0e333a",
+    "tools/play/palette_checkout_custody.py": "746ee6811f48f85e61431e52b7e888fa007bd17fca52f54a0949cbc2d607229d"
+  },
+  "complete_original_manifest_members": 221,
+  "retained_original_members": 226,
+  "complete_original_source_archive": {
+    "bytes": 1584168960,
+    "sha256": "56e3653af920a55046fd6d1194769e1b9c998aa18235ca626402e7ad86413806",
+    "members": 16813,
+    "regular_files": 15135,
+    "retained_files": 2946,
+    "retained_bytes": 47464217,
+    "required_files": 2888,
+    "seconds": 7.573918877002143,
+    "scope": "Complete independent Git archive byte stream plus every logical member SHA/metadata; exact original tar bytes authenticated without materializing a replacement tar"
+  },
+  "source_inventory": {
+    "source_inputs": 2799,
+    "source_unchanged": true,
+    "permitted_import_rewrites": [],
+    "runtimes": {
+      "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": {
+        "bytes": 6728272,
+        "sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c"
+      },
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": {
+        "bytes": 117219088,
+        "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+      }
+    },
+    "provenance": [
+      {
+        "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "sha256": "cb9942c0d1e37d501405d21b092c1160b8486878c2ca25a16df537d78cc24756",
+        "compiled_inputs": 153
+      },
+      {
+        "path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+        "sha256": "2b8c6f19d6bd6b0438349408b6373f961987b30e3f45b04da6f6026f6770eed9",
+        "compiled_inputs": 17
+      }
+    ],
+    "shader_hashes": {
+      "angle_bounded_crossfade": "6b9ec844787f8595339ce8067f5addd9b58baaf1aa5387030e82cfae36f5dea4",
+      "full_crossfade": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673"
+    },
+    "compiled_dependency_addendum": {
+      "receipt_sha256": "42c47426f996f2cb9a639496c6f2a5b01b29fd94db6883d9cac99323cb4c9287",
+      "files": [
+        {
+          "path": "research/rapier-backend-repair-001/build.py",
+          "bytes": 17432,
+          "sha256": "4545cdc83ec7ba721e5e154b606cfa4b22281b3405b8855d4ca4e827baa53674",
+          "origin": "exact Git blob at executed application source, independently joined to original tar index and compiled provenance"
+        },
+        {
+          "path": "research/rapier-backend-repair-001/core_boundary_probe.rs",
+          "bytes": 3674,
+          "sha256": "59c74ac44fbcb229dd922facd2e8b89177b9876f0d9309b2b3b880b92903b28c",
+          "origin": "exact Git blob at executed application source, independently joined to original tar index and compiled provenance"
+        },
+        {
+          "path": "research/rapier-backend-repair-001/patch-applicability.json",
+          "bytes": 1365,
+          "sha256": "f5fad74d996bc4031bc30965c541f5641bb4ab709b2947477c59224f79276986",
+          "origin": "exact Git blob at executed application source, independently joined to original tar index and compiled provenance"
+        },
+        {
+          "path": "research/rapier-backend-repair-001/patches/addon-0.35.2-authored-mass-readiness.patch",
+          "bytes": 1050,
+          "sha256": "5fa4dc716a5b76adfe8fee55728d433c47a347cedf3003eed7957f3ce3a53491",
+          "origin": "exact Git blob at executed application source, independently joined to original tar index and compiled provenance"
+        },
+        {
+          "path": "research/rapier-backend-repair-001/patches/addon-0.35.2-contact-world-identity.patch",
+          "bytes": 853,
+          "sha256": "d9ed637fe51bf183ae179045136053ca0efd24a9f7be7a7429a3b8190db79f7a",
+          "origin": "exact Git blob at executed application source, independently joined to original tar index and compiled provenance"
+        },
+        {
+          "path": "research/rapier-backend-repair-001/patches/addon-0.35.2-one-way-hook-refresh.patch",
+          "bytes": 2067,
+          "sha256": "7811241ebf4f0f6711469d19f5b16c864b9e5e10b62d77c30d5608db96a2db10",
+          "origin": "exact Git blob at executed application source, independently joined to original tar index and compiled provenance"
+        },
+        {
+          "path": "research/rapier-backend-repair-001/patches/addon-0.35.2-pending-capture-guard.patch",
+          "bytes": 1435,
+          "sha256": "0e7b8f505b7e08e9f9041e7142467d43e9edde9f918433b7cbd0fbfbb330519c",
+          "origin": "exact Git blob at executed application source, independently joined to original tar index and compiled provenance"
+        },
+        {
+          "path": "research/rapier-backend-repair-001/patches/addon-0.35.2-query-view-reuse.patch",
+          "bytes": 1593,
+          "sha256": "85b3459677a04fd8235cd330ef405bd41c7f8fa5d16228d376ada3617f7b3a4e",
+          "origin": "exact Git blob at executed application source, independently joined to original tar index and compiled provenance"
+        },
+        {
+          "path": "research/rapier-backend-repair-001/patches/addon-0.35.2-query-view.patch",
+          "bytes": 13326,
+          "sha256": "569c927ec2ecf11730fd07945fc9a1b9673eaf6298af771bb58f82c0efb483d8",
+          "origin": "exact Git blob at executed application source, independently joined to original tar index and compiled provenance"
+        },
+        {
+          "path": "research/rapier-backend-repair-001/patches/addon-0.35.2-retired-object-shape-owners.patch",
+          "bytes": 1145,
+          "sha256": "33da4dafd016a663caf8156d6c251c51fdc5f9608bcae85c98e4de5877b1d9b5",
+          "origin": "exact Git blob at executed application source, independently joined to original tar index and compiled provenance"
+        },
+        {
+          "path": "research/rapier-backend-repair-001/patches/addon-0.35.2-shape-replacement-ownership.patch",
+          "bytes": 1096,
+          "sha256": "8912eaf3b0bc5a926d0a9782913f5e3b3b168792558dcb131ac3544a2b5103de",
+          "origin": "exact Git blob at executed application source, independently joined to original tar index and compiled provenance"
+        },
+        {
+          "path": "research/rapier-backend-repair-001/patches/addon-0.35.2-solved-contact-publication.patch",
+          "bytes": 3088,
+          "sha256": "2cf5b6bf448f9f067c0d41d3d7e235d9ec8a9b4dc1a89cb0f19fd9d112d815b2",
+          "origin": "exact Git blob at executed application source, independently joined to original tar index and compiled provenance"
+        },
+        {
+          "path": "research/rapier-backend-repair-001/patches/rapier-0.35.1-ccd-invalidation.patch",
+          "bytes": 1117,
+          "sha256": "3627bbfa344b2b79e9ecbfc6aaf9cd787a57b27d4ee65e6794cc4569025e2f11",
+          "origin": "exact Git blob at executed application source, independently joined to original tar index and compiled provenance"
+        },
+        {
+          "path": "research/rapier-backend-repair-001/patches/rapier-0.35.1-pending-island-guard.patch",
+          "bytes": 1205,
+          "sha256": "a4dc15be2f567cab43003ce25e50cd6725156078e8de3cefc3817b0dd5888c48",
+          "origin": "exact Git blob at executed application source, independently joined to original tar index and compiled provenance"
+        },
+        {
+          "path": "research/rapier-backend-repair-001/production-applicability.json",
+          "bytes": 1756,
+          "sha256": "16e5976bc0c1051b1b2d4ab61f1aee660a6a40ab479822bc5362a1b57fb5b58a",
+          "origin": "exact Git blob at executed application source, independently joined to original tar index and compiled provenance"
+        }
+      ],
+      "bytes": 52202,
+      "origin": "Exact cryptographic reconstruction of fifteen compiled-provenance dependencies outside both direct execution inventories. These are not claimed to have been exported as files in the corrected recovery artifact."
+    }
+  },
+  "cases": [
+    {
+      "case": "water-render",
+      "case_seconds": 17.148,
+      "context": {
+        "backend": "opengl3",
+        "cache_state": "visual-cohort",
+        "display_server": "X11",
+        "engine_path": "/home/runner/work/_temp/palette-engine-a0300cdcedb04410b7bd9bc59eb277b8/Godot_v4.7-stable_linux.x86_64",
+        "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "execution_policy": {
+          "ok": true,
+          "path": "res://tests/support/ci_execution_policy.json",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "complex_fixture_seconds": 3600.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "operation_seconds": 300.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "fixture": "res://tests/test_water_presentation_render.gd",
+        "fixture_sha256": "bdc04bd4363f882ed3ad0692f3bc27a332797c86c3b32ed0abd91a34ac4a3af7",
+        "godot": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "nonce": "54b73bbf6d744b51ad4d673c23c7b6d9",
+        "platform": "Linux",
+        "process_id": 3300,
+        "schema": "palette-qualification-context-v1",
+        "shader": {
+          "absent_material_families": 0,
+          "full_history_transport": false,
+          "program_specialization": "none",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+          "variant": "full_crossfade",
+          "variant_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673"
+        },
+        "source_revision": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+        "user_data_dir": "/home/runner/work/cybersand/cybersand/build/006c-native-atlas/original/water-render/isolated-cache/data/godot/app_userdata/Cyber Sand Reference Sandbox",
+        "video_adapter": "llvmpipe (LLVM 20.1.2, 256 bits)"
+      },
+      "reduced": {
+        "retained_images": 5,
+        "coverage_2x": 2,
+        "coverage_4x": 8,
+        "orientation": "right"
+      }
+    },
+    {
+      "case": "water-integration",
+      "case_seconds": 4.085,
+      "context": {
+        "backend": "opengl3",
+        "cache_state": "visual-cohort",
+        "display_server": "headless",
+        "engine_path": "/home/runner/work/_temp/palette-engine-a0300cdcedb04410b7bd9bc59eb277b8/Godot_v4.7-stable_linux.x86_64",
+        "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "execution_policy": {
+          "ok": true,
+          "path": "res://tests/support/ci_execution_policy.json",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "complex_fixture_seconds": 3600.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "operation_seconds": 300.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "fixture": "res://tests/test_water_feel_integration.gd",
+        "fixture_sha256": "8fbac01eb802af30751d2998cbd2ae035909af7f71422169733c77446ee54c9a",
+        "godot": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "nonce": "239efe6b14c04c0b9d8a4505c4a5f469",
+        "platform": "Linux",
+        "process_id": 3353,
+        "schema": "palette-qualification-context-v1",
+        "shader": {
+          "absent_material_families": 0,
+          "full_history_transport": false,
+          "program_specialization": "none",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+          "variant": "full_crossfade",
+          "variant_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673"
+        },
+        "source_revision": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+        "user_data_dir": "/home/runner/work/cybersand/cybersand/build/006c-native-atlas/original/water-integration/isolated-cache/data/godot/app_userdata/Cyber Sand Reference Sandbox",
+        "video_adapter": "headless"
+      },
+      "reduced": {
+        "explicit_completion_marker": true
+      }
+    },
+    {
+      "case": "atlas-baseline-full",
+      "case_seconds": 45.216,
+      "context": {
+        "backend": "opengl3",
+        "cache_state": "isolated-atlas",
+        "display_server": "X11",
+        "engine_path": "/home/runner/work/_temp/palette-engine-a0300cdcedb04410b7bd9bc59eb277b8/Godot_v4.7-stable_linux.x86_64",
+        "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "execution_policy": {
+          "ok": true,
+          "path": "res://tests/support/ci_execution_policy.json",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "complex_fixture_seconds": 3600.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "operation_seconds": 300.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "fixture": "res://tests/play_palette_shader_atlas_probe.gd",
+        "fixture_sha256": "35fb4c8570eb398349706bcacb0f39910c7b81a2e9ddc1544854977779f041a7",
+        "godot": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "nonce": "65479a5025ea4720843bf8671e10f2c3",
+        "platform": "Linux",
+        "process_id": 3903,
+        "schema": "palette-qualification-context-v1",
+        "shader": {},
+        "source_revision": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+        "user_data_dir": "/home/runner/work/cybersand/cybersand/build/006c-native-atlas/original/atlas-baseline-full/isolated-cache/data/godot/app_userdata/Cyber Sand Reference Sandbox",
+        "video_adapter": "llvmpipe (LLVM 20.1.2, 256 bits)"
+      },
+      "reduced": {
+        "frames": 16,
+        "shader_sha256": "3d9ee3b04ce6eee03490ad2c4af1f487f208e9ff0db31e6d514127633c2e0fef",
+        "scope": "NONQUALIFYING isolated shader visual regression; not Main/PACE003"
+      }
+    },
+    {
+      "case": "atlas-candidate-full",
+      "case_seconds": 10.345,
+      "context": {
+        "backend": "opengl3",
+        "cache_state": "isolated-atlas",
+        "display_server": "X11",
+        "engine_path": "/home/runner/work/_temp/palette-engine-a0300cdcedb04410b7bd9bc59eb277b8/Godot_v4.7-stable_linux.x86_64",
+        "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "execution_policy": {
+          "ok": true,
+          "path": "res://tests/support/ci_execution_policy.json",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "complex_fixture_seconds": 3600.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "operation_seconds": 300.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "fixture": "res://tests/play_palette_shader_atlas_probe.gd",
+        "fixture_sha256": "35fb4c8570eb398349706bcacb0f39910c7b81a2e9ddc1544854977779f041a7",
+        "godot": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "nonce": "7290f4444eda4860926e6bbb24075e51",
+        "platform": "Linux",
+        "process_id": 3959,
+        "schema": "palette-qualification-context-v1",
+        "shader": {},
+        "source_revision": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+        "user_data_dir": "/home/runner/work/cybersand/cybersand/build/006c-native-atlas/original/atlas-candidate-full/isolated-cache/data/godot/app_userdata/Cyber Sand Reference Sandbox",
+        "video_adapter": "llvmpipe (LLVM 20.1.2, 256 bits)"
+      },
+      "reduced": {
+        "frames": 16,
+        "shader_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+        "scope": "NONQUALIFYING isolated shader visual regression; not Main/PACE003"
+      }
+    }
+  ],
+  "native_parity": {
+    "schema": "play-pace003-palette-parity-comparison-v1",
+    "scope": "NONQUALIFYING isolated shader visual regression; not Main/PACE003",
+    "baseline_shader_sha256": "3d9ee3b04ce6eee03490ad2c4af1f487f208e9ff0db31e6d514127633c2e0fef",
+    "candidate_shader_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+    "baseline_report_sha256": "549114d7d074d60ea18c9f6e80d67e700af38a4f4d92bec1516f2a581ad30fb8",
+    "candidate_report_sha256": "e88beeef2fdfaf5872c451ff2d70b813a8eba7cad1c5780a996530a27ac2de11",
+    "rgba_tolerance_byte_units": 2,
+    "tolerance_basis": "Existing same-backend material presentation tolerance, fixed before run; alpha included",
+    "native_framebuffer_requirement": "byte-exact; this candidate changes dispatch only, not shader arithmetic",
+    "raw_framebuffer_validity": "RGBA8/RGBAF/RGBAH, exact byte count, finite channels",
+    "material_coverage_requirement": {
+      "material_ids": [
+        1,
+        20,
+        50,
+        81,
+        110,
+        131
+      ],
+      "minimum_interior_pixels_per_tile": 72,
+      "sampled_interior_pixels": 144,
+      "difference_from_empty_moat": "greater than 2/255 in any RGBA channel, PNG and native"
+    },
+    "frames": [
+      {
+        "index": 0,
+        "rgba_exact": true,
+        "native_framebuffer_bytes_exact": true,
+        "png_file_bytes_exact": true,
+        "max_rgba_difference": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rms_rgba_difference": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_pixels": 0,
+        "outside_tolerance_pixels": 0,
+        "differing_material_tiles": [],
+        "passed": true
+      },
+      {
+        "index": 1,
+        "rgba_exact": true,
+        "native_framebuffer_bytes_exact": true,
+        "png_file_bytes_exact": true,
+        "max_rgba_difference": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rms_rgba_difference": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_pixels": 0,
+        "outside_tolerance_pixels": 0,
+        "differing_material_tiles": [],
+        "passed": true
+      },
+      {
+        "index": 2,
+        "rgba_exact": true,
+        "native_framebuffer_bytes_exact": true,
+        "png_file_bytes_exact": true,
+        "max_rgba_difference": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rms_rgba_difference": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_pixels": 0,
+        "outside_tolerance_pixels": 0,
+        "differing_material_tiles": [],
+        "passed": true
+      },
+      {
+        "index": 3,
+        "rgba_exact": true,
+        "native_framebuffer_bytes_exact": true,
+        "png_file_bytes_exact": true,
+        "max_rgba_difference": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rms_rgba_difference": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_pixels": 0,
+        "outside_tolerance_pixels": 0,
+        "differing_material_tiles": [],
+        "passed": true
+      },
+      {
+        "index": 4,
+        "rgba_exact": true,
+        "native_framebuffer_bytes_exact": true,
+        "png_file_bytes_exact": true,
+        "max_rgba_difference": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rms_rgba_difference": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_pixels": 0,
+        "outside_tolerance_pixels": 0,
+        "differing_material_tiles": [],
+        "passed": true
+      },
+      {
+        "index": 5,
+        "rgba_exact": true,
+        "native_framebuffer_bytes_exact": true,
+        "png_file_bytes_exact": true,
+        "max_rgba_difference": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rms_rgba_difference": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_pixels": 0,
+        "outside_tolerance_pixels": 0,
+        "differing_material_tiles": [],
+        "passed": true
+      },
+      {
+        "index": 6,
+        "rgba_exact": true,
+        "native_framebuffer_bytes_exact": true,
+        "png_file_bytes_exact": true,
+        "max_rgba_difference": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rms_rgba_difference": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_pixels": 0,
+        "outside_tolerance_pixels": 0,
+        "differing_material_tiles": [],
+        "passed": true
+      },
+      {
+        "index": 7,
+        "rgba_exact": true,
+        "native_framebuffer_bytes_exact": true,
+        "png_file_bytes_exact": true,
+        "max_rgba_difference": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rms_rgba_difference": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_pixels": 0,
+        "outside_tolerance_pixels": 0,
+        "differing_material_tiles": [],
+        "passed": true
+      },
+      {
+        "index": 8,
+        "rgba_exact": true,
+        "native_framebuffer_bytes_exact": true,
+        "png_file_bytes_exact": true,
+        "max_rgba_difference": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rms_rgba_difference": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_pixels": 0,
+        "outside_tolerance_pixels": 0,
+        "differing_material_tiles": [],
+        "passed": true
+      },
+      {
+        "index": 9,
+        "rgba_exact": true,
+        "native_framebuffer_bytes_exact": true,
+        "png_file_bytes_exact": true,
+        "max_rgba_difference": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rms_rgba_difference": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_pixels": 0,
+        "outside_tolerance_pixels": 0,
+        "differing_material_tiles": [],
+        "passed": true
+      },
+      {
+        "index": 10,
+        "rgba_exact": true,
+        "native_framebuffer_bytes_exact": true,
+        "png_file_bytes_exact": true,
+        "max_rgba_difference": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rms_rgba_difference": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_pixels": 0,
+        "outside_tolerance_pixels": 0,
+        "differing_material_tiles": [],
+        "passed": true
+      },
+      {
+        "index": 11,
+        "rgba_exact": true,
+        "native_framebuffer_bytes_exact": true,
+        "png_file_bytes_exact": true,
+        "max_rgba_difference": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rms_rgba_difference": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_pixels": 0,
+        "outside_tolerance_pixels": 0,
+        "differing_material_tiles": [],
+        "passed": true
+      },
+      {
+        "index": 12,
+        "rgba_exact": true,
+        "native_framebuffer_bytes_exact": true,
+        "png_file_bytes_exact": true,
+        "max_rgba_difference": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rms_rgba_difference": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_pixels": 0,
+        "outside_tolerance_pixels": 0,
+        "differing_material_tiles": [],
+        "passed": true
+      },
+      {
+        "index": 13,
+        "rgba_exact": true,
+        "native_framebuffer_bytes_exact": true,
+        "png_file_bytes_exact": true,
+        "max_rgba_difference": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rms_rgba_difference": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_pixels": 0,
+        "outside_tolerance_pixels": 0,
+        "differing_material_tiles": [],
+        "passed": true
+      },
+      {
+        "index": 14,
+        "rgba_exact": true,
+        "native_framebuffer_bytes_exact": true,
+        "png_file_bytes_exact": true,
+        "max_rgba_difference": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rms_rgba_difference": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_pixels": 0,
+        "outside_tolerance_pixels": 0,
+        "differing_material_tiles": [],
+        "passed": true
+      },
+      {
+        "index": 15,
+        "rgba_exact": true,
+        "native_framebuffer_bytes_exact": true,
+        "png_file_bytes_exact": true,
+        "max_rgba_difference": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rms_rgba_difference": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed_pixels": 0,
+        "outside_tolerance_pixels": 0,
+        "differing_material_tiles": [],
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "complete_atlas_raw_files": 32,
+  "complete_water_raw_files": 5,
+  "raw_framebuffer_bytes_independently_replayed": true,
+  "complete_backend_suite": false,
+  "application_performance_qualification": false,
+  "physical_gpu_acceptance": false,
+  "scope": "Entire original Linux visual shard1, all four cases and complete37RAW/PNG products. Source recovery and unchanged original case/pixel validators independently replayed. Hosted llvmpipe NativeGL, not physical NVIDIA or six-cohort backend-suite admission.",
+  "full_independent_report_sha256": "4ccef6cd32652ad53085f9f9cc6f2a04b7e29d998208fc5065ace2536cc5551b",
+  "recovery_artifact": 16432796861,
+  "recovery_artifact_zip_bytes": 46515185,
+  "recovery_artifact_zip_sha256": "dd150cb7a302c59a470210996b86a3490e38a8f0c29748bc2c1fd6b89bfa5328",
+  "original_comparator_controls": {
+    "tests": 8,
+    "status": "PASS",
+    "log_sha256": "ca13b1794a7ad91aa5e3826a33138cdcc9c9c845c6a5f58ccecdf650a6ceb53e",
+    "source_sha256": "3690c44f33c6f15069225158a43c61c5b7ca1c78e511a1681c5985b3fe0e333a"
+  },
+  "reader_package_install_receipt_sha256": "bcb56a65e9949124fdcf4a12303f4b81f0fc5a5c5030100defbc2eaa2ed2d73e"
+}

@@ -24,6 +24,19 @@ cases, unchanged watchdogs, complete native-input equality and runtime hashes.
 Original production workflow predicates and principal PR disposition are unchanged.
 No observer success alone grants whole-campaign or physical NVIDIA acceptance.
 
+The final [006C report](../../tools/admission_003/graphical_throughput_006c/006C-REPORT.md)
+and machine-readable [handoff](../../tools/admission_003/graphical_throughput_006c/006C-HANDOFF.json)
+select an experimental donor while retaining broad admission HOLD. The recovery
+packet binds the final published commit and tree in `006C-SELECTED-SOURCE.json`;
+this external identity avoids embedding a commit's own hash inside its tree.
+Its compact B prerequisite, exact patch and Git bundle retain measured source
+identities separately from the enclosing delivery commit. Four immutable nested
+archives preserve raw publication, emission, body and Linux runtime evidence.
+The final ZIP is checked independently against all member hashes and the selected
+Git exports. Original failures and earlier refused recovery attempts remain
+classified and recoverable. No new Windows portable evaluator is claimed by this
+graphical donor; joined 007 source and physical owner acceptance remain separate.
+
 ## Admission003 completion002 recovery route — 2026-12-08
 
 The live PR966 head is the authoritative candidate; read it together with its

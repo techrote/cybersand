@@ -106,14 +106,18 @@ active-botanical and body performance regressions; no universal gain is claimed.
 
 All four local original Mature cases naturally pass, but their different
 growth/damage populations prevent an equal-work whole-case speedup claim.
-The first Windows five-route observation has three natural passes, one original
-paused-gallery assertion failure and one regional-ON deadline failure. The
-Step/gallery interface evidence is handed to 006B/007 without changing Step
-authority or the original assertion. A separate observer-only Material Lab
-setup correction restores external response paths and the original MinGW
-selection; its Windows rerun and remaining numerical/backend qualification are
-still required. Original failures and the initial unmatched-history probe remain
-retained. Broad admission and physical NVIDIA acceptance are not established.
+The seven Windows graphical observations retain four natural passes, two original
+paused-gallery assertion failures and one regional-ON deadline failure. Focused
+Megaflora passes twice; domain OFF passes once and then fails the unchanged
+gallery assertion. The Step/gallery interface evidence is handed to 006B/007
+without changing Step authority or the original assertion. Corrected original
+Material Lab UI, world and integration cases all pass; all 350 profile evidence
+files were recovered. The six standalone numerical routes and all 16 atlas
+comparisons in the requested original native-GL cohort independently pass.
+The complete targeted route matrix contains 27 PASS and four FAIL observations;
+both original observation workflows retain aggregate failure. Original failures
+and the initial unmatched-history probe remain retained. Broad admission and
+physical NVIDIA acceptance are not established.
 
 ## Cumulative admission recovery 002 — 2026-12-04, Draft/HOLD
 
