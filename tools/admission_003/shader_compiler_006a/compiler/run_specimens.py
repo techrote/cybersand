@@ -27,6 +27,8 @@ from performance_history import GitHub, strict_json
 from specimens import (B, Q, COMPILER_SHA256, DXBC_SHA256, INPUT_SHA256,
                        generate_hlsl, generate_shader, local_controls, require, sha)
 import once_specimens
+import structured_guards
+import independent_results
 
 ARTIFACT = 16288919309
 RUN = 48309818274
@@ -44,6 +46,8 @@ MATRICES = {
                    "region_once", "fragment_once", "exclusive_building", "baseline"],
     "ambient": ["baseline", "ambient_single_exit", "ablate_ambient", "ablate_growth",
                 "ablate_growth", "ablate_ambient", "ambient_single_exit", "baseline"],
+    "structured": ["baseline", "structured_guards", "structured_results",
+                   "structured_results", "structured_guards", "baseline"],
 }
 GENERATOR_PATHS = {
     "bucket_both": ROOT / "tools/admission_003/shader_compiler_006a/build_bucket_specimens.py",
@@ -59,6 +63,10 @@ GENERATOR_DEPENDENCIES = {name: [GENERATOR_PATHS["bucket_both"]]
 
 
 def generate(raw, arm):
+    if arm == "structured_guards":
+        return structured_guards.generate_hlsl(raw)
+    if arm == "structured_results":
+        return independent_results.generate_hlsl(raw)
     if arm in once_specimens.ARMS:
         return once_specimens.generate_hlsl(raw, arm)
     if arm not in GENERATOR_PATHS:

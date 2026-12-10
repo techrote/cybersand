@@ -17,6 +17,23 @@ emission from either candidate Godot source.
 | `build_bucket_specimens.py` | Each existing eight-ID inner switch moves into one single-exit helper; the outer eight-ID selector remains | Exact inner switch bytes, case labels, arithmetic, default branches and shared building burn tail | Separate flair, building and combined-family specimens |
 | `build_carrier_specimens.py` | The entire existing dispatch body stays together but returns its colour through an internal `inout` parameter | Dispatch graph, expression order, all eight-ID cases, public single exit and shared burn tail | Separate flair, building and combined-family specimens |
 | `build_exclusive_specimen.py` | The original two finish diamonds become an explicit building/else split, with flair followed by structured work inside the else | All finish bodies, extent initialization, per-path operation order, geometry setup and eight-ID dispatch | Separate whole-program CFG discriminator |
+| `build_ambient_specimens.py` | Three early returns become a private completion flag, a spark-loop break and guarded later effect regions | Exact original floating/sample sections, first-hit spark search, effect ordering and native path | Independent single-exit correction plus explicitly nondeployable ambient/growth cost ablations |
+
+`compiler/structured_guards.py` independently partitions three structured-fill
+chains into disjoint integer guards. Its interval proof covers every signed
+32-bit material ID, including negative, unknown and future IDs; explicit
+complements preserve the original default scopes. Every arithmetic block,
+shared geometry, burn tail, single return and eight-ID dispatch stays intact.
+
+The parent's `compiler/independent_results.py` additionally gives each disjoint
+branch an immutable chain-entry colour and a private result before joining the
+selected output. This tests whether removing inter-branch colour dependencies
+helps the compiler after guard flattening. Arithmetic tokens change only through
+a checked bijective colour-identifier rename; added vector operations are value
+copies. The all-ID partition and exact native projection remain required, while
+actual emitted source and original numerical/application gates decide selection.
+These variants are measured independently and are not combined with other
+unsupported mechanisms.
 
 The mechanisms are independent. Combining them requires distinct measured
 justification. Neither removes material families, changes noise sampling,
@@ -55,8 +72,8 @@ The bucket candidate reduced instruction count19386→19322 while increasing
 actual compiler CPU work. This directly refutes instruction count or helper
 boundaries as a sufficient explanation for improvement. Neither isolated bucket
 arm has an independent compiler result, and neither receives acceptance from a
-source proof. The carrier and explicit exclusivity mechanisms remain separate
-experiments until their own measured results arrive.
+source proof. The carrier, explicit exclusivity and ambient mechanisms remain
+separate experiments and receive no acceptance from this first result.
 
 The explicit exclusivity specimen is motivated by the observed HLSL: an
 `!building`-guarded flair region precedes a separate building/structured split.
@@ -64,6 +81,29 @@ It places the building and flair code in explicit opposite branches, retaining
 flair-before-structured order on every nonbuilding path. All32 valuations of the
 five dispatch predicates retain the same finish and geometry operation sequence.
 This is a compiler CFG hypothesis, not a numerical or speed assertion.
+
+The representation population is retained at
+[run48562400550](https://github.com/techrote/cybersand/actions/runs/48562400550),
+observer commit `43a318fe6e6a61f14070f7882dd396caebd40bb8`, tree
+`950047b9a9b6d74fe2cf7a6f72cadad2229ab1ff`, with the same compiler identity and
+flags. B mean wall34.9817588s/thread CPU34.9609375s compared with combined
+inout-carrier wall34.6193805s/thread CPU34.609375s. The approximately1.036%
+mean difference is small beside B's32.782659→37.1808586s within-run drift and
+does not establish useful margin. The carrier remains unselected. Its two
+DXBC outputs were identical to one another, with19370 instructions versus
+B19386; neither establishes rendering equivalence. The nondeployable explicit
+`LOOP`-hinted stage again reached180seconds twice without bytecode.
+
+The ambient candidate addresses a different region: the original ambient
+function returns inside a four-direction spark loop, then early-returns from
+ember and leak cases. The rewrite preserves the exact source sections while
+expressing that same first-hit/effect sequence through a completion flag and
+one final return. Its40 finite control paths agree and native effective tokens
+remain B. The baseline FXC warning about this function is not evidence that it
+dominates cost. Explicit shader-only ambient and growth ablations therefore
+accompany the candidate to probe that contribution; they deliberately omit
+authored effects, are marked nondeployable, and cannot receive runtime credit.
+Optimizer costs are nonlinear, so these are not additive cost bounds.
 
 ## Previously rejected routes screened before implementation
 
