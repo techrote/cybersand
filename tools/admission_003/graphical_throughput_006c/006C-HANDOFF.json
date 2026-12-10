@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.admission-003.006c.handoff.v1",
-  "checkpoint_utc": "2026-12-10T15:08:34.661126+00:00",
+  "checkpoint_utc": "2026-12-10T15:32:54.972389+00:00",
   "mission": "ADMISSION-003-GRAPHICAL-THROUGHPUT-RENAISSANCE-006C",
   "disposition": "Experimental / Draft / HOLD",
   "status": "qualification-in-progress",
@@ -107,7 +107,50 @@
       "independent_reader": "qualification/read_fixed_steps.py",
       "result": "qualification/LOCAL-FIXED-WORK-RESULTS.json"
     },
-    "physical_nvidia_acceptance": false
+    "physical_nvidia_acceptance": false,
+    "live_body_source_comparison": {
+      "order": [
+        "B",
+        "C",
+        "C",
+        "B"
+      ],
+      "checks": 1024,
+      "native_steps": 128,
+      "rapier_manual_steps": 128,
+      "mean_32_step_block_seconds": {
+        "B": 2.9440235,
+        "C": 3.081425
+      },
+      "step_p99_ms": {
+        "B": 185.525,
+        "C": 242.309
+      },
+      "status": "adverse performance; observed active dependencies equal",
+      "native_full_eight_byte_physical_hash_available": false,
+      "all_bound_uniform_bytes_equal": false,
+      "dormant_disabled_texture_differences": 6,
+      "source_scope": "Integrated five production files pinned by exact archived SHA256; child lane source commit is not the complete integrated application tree",
+      "independent_review": true,
+      "report": "publication/live-body-source-bccb-summary.json"
+    },
+    "whole_original_same_host_comparison": {
+      "status": "running",
+      "order": [
+        "B",
+        "C",
+        "C",
+        "B"
+      ],
+      "route": "mature-domain-off",
+      "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "candidate": "bde1651a7f2c596b8236dd5b1b0c444438cef0f2",
+      "original_fixture_deadline_seconds": 1200,
+      "native_runtime": "unchanged B",
+      "renderer": "local native GL software llvmpipe",
+      "performance_claim": false,
+      "purpose": "whole-application matched-host work and cost comparison; retains every assertion/censored/adverse result"
+    }
   },
   "original_qualification_frontier": {
     "scan_only_source": "86a624506da702edd1c18de6d8632fcba4c20c8b",
@@ -145,7 +188,30 @@
     "requested_routes": 27,
     "maximum_concurrent_windows_original_jobs": 2,
     "complete_109_job_campaign": false,
-    "repeatability_of_failed_original_routes": "not yet established"
+    "repeatability_of_failed_original_routes": "not yet established",
+    "combined_mature_default": {
+      "job": 149236950607,
+      "exact_case_seconds": 856.29,
+      "route_wall_including_setup_seconds": 887.031,
+      "observed_terminal": "natural assertion failure before first capture",
+      "checks": 579,
+      "captures": 0,
+      "growth_ticks": 32768,
+      "pre_cut_rest_steps": 257,
+      "damage_steps": 0,
+      "original_assertion": "gallery frame begins at a paused native boundary: performance-settled",
+      "failing_predicate": "host.paused and bool(worker.paint_state().paused)",
+      "actual_failing_boolean_values": "not retained by original fixture; last progress25Steps earlier cannot establish them",
+      "disposition": "blocks broader Mature admission; original fixture/Step/worker authority unchanged"
+    },
+    "combined_mature_domain_on": {
+      "observed_terminal": "independently verified natural pass",
+      "exact_case_seconds": 1076.485,
+      "checks": 1889,
+      "damage_steps": 677,
+      "captures": 5,
+      "work_comparison_scope": "Different damage-step population from OFF/focused722; not an equal-work speed comparison"
+    }
   },
   "phase_attribution": {
     "status": "NATURAL_COMPLETE_ADDITIVE_OBSERVATION",
@@ -187,7 +253,9 @@
     "Initial fixed640 tape is REFUSED because previous histories differed and per-Step image tapes were missing.",
     "Corrected active botanical seed Step mean/median and process CPU regress; no unsupported causal attribution.",
     "A zero-context integration patch failed parsing; it was corrected and its adverse source/log retained.",
-    "The additive live-body observer initially failed type inference; corrected source parsed on exact B and C before measured execution. The initial source and error log remain preserved."
+    "The additive live-body observer initially failed type inference; corrected source parsed on exact B and C before measured execution. The initial source and error log remain preserved.",
+    "Mature default original fails its unchanged immediate gallery paused-boundary assertion after257zero-workrestSteps; no complete-Mature-admission claim.",
+    "Live-body128Step balanced replay retains+4.67%mean32Stepblock and+30.61%Step p99; no body-throughput win claim."
   ],
   "recovery_checkpoints": [
     {
@@ -203,12 +271,37 @@
       "bytes": 2426255,
       "sha256": "741395de4f9930c18f22588bb9d4bbe0e5f40a3971ad03d17164f35294061bed",
       "independently_verified": true
+    },
+    {
+      "name": "publication-body-addendum-1097ac85.tar.gz",
+      "library_file_id": "libfile_60119302047c8191a67c4cc027b80bb7",
+      "bytes": 4968852,
+      "sha256": "a67777595d0d16e9624f061ef996808d37cc82f2d44914bc6357188ef38cfbce",
+      "independently_verified": true
     }
   ],
   "cross_mission_contract": {
     "006A": "Shader arithmetic/compiler architecture is untouched. Emission reuse pins the original emission shader hash; any changed shader safely falls back until independently requalified. Main shader-setup conflicts require explicit integration review.",
     "006B": "Native scheduling, precise waits and Step acknowledgement are untouched. Existing pure-value material-domain helper is reused without World ownership. New native binaries require their own genuine source/input/runtime receipts and original requalification.",
-    "007": "Combine only selected exact donors; preserve defaults, both histories and original predicates. Re-run affected original/numerical gates on the actual joined source; individual results do not qualify the union."
+    "007": "Combine only selected exact donors; preserve defaults, both histories and original predicates. Re-run affected original/numerical gates on the actual joined source; individual results do not qualify the union.",
+    "step_gallery_boundary": {
+      "result": "original predicate transiently false on untouchedB andC after authoritative exactSteps",
+      "steps": 1028,
+      "checks": 3112,
+      "false_counts_BCCB": [
+        92,
+        117,
+        75,
+        51
+      ],
+      "current_ticket_joins": 324,
+      "missing_current_ticket_rows": 11,
+      "actual_hosted_failing_operands": "unknown",
+      "production_authority_changes": false,
+      "owner": "006B /007",
+      "parent_report": "parent/STEP-GALLERY-BOUNDARY.json",
+      "independent_report": "render_reuse/STEP-GALLERY-BOUNDARY-INDEPENDENT-REVIEW.md"
+    }
   },
   "principal_advanced": false,
   "canonical_runtime_pointers_published": false,

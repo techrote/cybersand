@@ -1,0 +1,459 @@
+{
+  "schema": "cybersand.006c.independent-step-gallery-interface-review.v1",
+  "status": "LOCAL_INTERFACE_WINDOW_CONFIRMED_ON_B_AND_C",
+  "reviewer": "render_reuse specialist; independent of observer author",
+  "reviewed_at_utc": "2026-12-10T15:28:36.740514+00:00",
+  "original_acceptance": false,
+  "performance_claim": false,
+  "production_changes": false,
+  "scope": {
+    "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+    "candidate": "a230893d240f0994f1eb0e0621688e40d21341d7",
+    "candidate_tree": "d39613f587df8e88757b522cbdf552c2086204d6",
+    "observer_path": "godot/tests/probe_step_gallery_boundary_006c.gd",
+    "observer_sha256": "05fbb4cd14d161139ed33a9873eda6dba7bc59c6b9f3917c14c96c47fd737cb5",
+    "evidence_relative_to_workspace": "evidence/step-gallery-boundary-bccb",
+    "parent_reader_sha256": "4728f6d796af091c88ba5944f28fab59b7a478d81f8173a4c060886af776ec52",
+    "parent_replay_status": "REPRODUCED_ON_BASELINE_AND_CANDIDATE",
+    "runtime_native_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+    "runtime_engine_hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+    "display": "X11; hosted physical GPU claim unavailable"
+  },
+  "arms": [
+    {
+      "ordinal": 0,
+      "source_arm": "B",
+      "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "steps": 257,
+      "observer_checks": 778,
+      "immediate_gallery_false": 92,
+      "false_with_current_ticket": 89,
+      "false_without_current_ticket": 3,
+      "terminal_gallery_predicate": true,
+      "eventual_pause_diagnostic": {
+        "elapsed_usec": 16,
+        "frames_waited": 0,
+        "paint_paused": true,
+        "scope": "diagnostic after all original immediate predicates; no acceptance repaired",
+        "tick": 257
+      },
+      "process_seconds": 35.606122520999634,
+      "result_sha256": "1710e8c50a72cb613ff0d317bb57be2697fab47988faa6e4260b0a6f4be2cea0",
+      "process_log_sha256": "5c9b3ec1d9eb63eefd12b86bd8500bf93aa430734cf25b457f0c4b5826dafb2d",
+      "launch_sha256": "f518b134885aba8747f3be878aeb592763c7f47349ce35f2adaa3c8971bd34b6"
+    },
+    {
+      "ordinal": 1,
+      "source_arm": "C",
+      "source": "a230893d240f0994f1eb0e0621688e40d21341d7",
+      "steps": 257,
+      "observer_checks": 778,
+      "immediate_gallery_false": 117,
+      "false_with_current_ticket": 114,
+      "false_without_current_ticket": 3,
+      "terminal_gallery_predicate": false,
+      "eventual_pause_diagnostic": {
+        "elapsed_usec": 23540,
+        "frames_waited": 1,
+        "paint_paused": true,
+        "scope": "diagnostic after all original immediate predicates; no acceptance repaired",
+        "tick": 257
+      },
+      "process_seconds": 34.14714605900008,
+      "result_sha256": "01dcbed5394b61e5690f50877470ac140df56d52911c40dd7ecb92e13f391504",
+      "process_log_sha256": "44b4f4d41ca3df0201653564d85d95a1301c1e6a848dfb4b720413315fab3114",
+      "launch_sha256": "53acdd1dfd068a5b1fa48c2c4fb97d6497d72f4afc675afba497d12933fdd101"
+    },
+    {
+      "ordinal": 2,
+      "source_arm": "C",
+      "source": "a230893d240f0994f1eb0e0621688e40d21341d7",
+      "steps": 257,
+      "observer_checks": 778,
+      "immediate_gallery_false": 75,
+      "false_with_current_ticket": 71,
+      "false_without_current_ticket": 4,
+      "terminal_gallery_predicate": true,
+      "eventual_pause_diagnostic": {
+        "elapsed_usec": 17,
+        "frames_waited": 0,
+        "paint_paused": true,
+        "scope": "diagnostic after all original immediate predicates; no acceptance repaired",
+        "tick": 257
+      },
+      "process_seconds": 35.22896915599995,
+      "result_sha256": "edbb625ea2b00ed2cf5c86171dfaa54bcad5985e24e4b078b257b02bb586cc6c",
+      "process_log_sha256": "061b529d8756814d2853b2738421cc45d4cbea8397c668c9999611f771e63657",
+      "launch_sha256": "5d22b7399b0a86fa57328a18412e815e2fce812ca907dac2d227ef4e35abd651"
+    },
+    {
+      "ordinal": 3,
+      "source_arm": "B",
+      "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "steps": 257,
+      "observer_checks": 778,
+      "immediate_gallery_false": 51,
+      "false_with_current_ticket": 50,
+      "false_without_current_ticket": 1,
+      "terminal_gallery_predicate": true,
+      "eventual_pause_diagnostic": {
+        "elapsed_usec": 19,
+        "frames_waited": 0,
+        "paint_paused": true,
+        "scope": "diagnostic after all original immediate predicates; no acceptance repaired",
+        "tick": 257
+      },
+      "process_seconds": 37.73040849899917,
+      "result_sha256": "72131d5535e4889be26d257a0aee2f6c8ac344010b18fd299fec11d05a1aa80b",
+      "process_log_sha256": "08130a0c9cd6b0ae7df093aed3df06c96e15c4bc9f9450d357f72af1be1adaa4",
+      "launch_sha256": "e66ffa125803eab946d53d89ce41acfc4d844ea5266fd0b2aabfea4238ee6f63"
+    }
+  ],
+  "totals": {
+    "steps": 1028,
+    "observer_checks": 3112,
+    "immediate_gallery_false": 335,
+    "current_ticket_joined_false": 324,
+    "false_without_current_ticket": 11
+  },
+  "paused_observations": [
+    {
+      "host_paused": true,
+      "paint_paused": false,
+      "latest_snapshot_paused": false,
+      "count": 335
+    },
+    {
+      "host_paused": true,
+      "paint_paused": true,
+      "latest_snapshot_paused": false,
+      "count": 116
+    },
+    {
+      "host_paused": true,
+      "paint_paused": true,
+      "latest_snapshot_paused": true,
+      "count": 577
+    }
+  ],
+  "source_sha256": {
+    "godot/scripts/main.gd": {
+      "candidate_sha256": "6b29725318f728fb3cba3967064deae71bc6c6b9cd87c7894ff1874da38b214d",
+      "baseline_sha256": "dac4662748d63901a17630e69a2068789861598c8670af96e81f0d03dbcd98e0",
+      "equals_baseline": false
+    },
+    "godot/scripts/shared_workbench.gd": {
+      "candidate_sha256": "1f28dda04fc3fd331a6cf1020049fcc331ba509b220df6243ff329ccdf9d3ae3",
+      "baseline_sha256": "1f28dda04fc3fd331a6cf1020049fcc331ba509b220df6243ff329ccdf9d3ae3",
+      "equals_baseline": true
+    },
+    "godot/scripts/simulation_worker.gd": {
+      "candidate_sha256": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7",
+      "baseline_sha256": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7",
+      "equals_baseline": true
+    },
+    "godot/tests/material_renaissance_002_test.gd": {
+      "candidate_sha256": "e33ba973dd55030cf9c45ddbb45686549162a2e5fb1b97db300ab43fe0d0a917",
+      "baseline_sha256": "e33ba973dd55030cf9c45ddbb45686549162a2e5fb1b97db300ab43fe0d0a917",
+      "equals_baseline": true
+    },
+    "godot/tests/test_workbench_step_material_completion.gd": {
+      "candidate_sha256": "3bf92bdc00692c30e3bf7dec29ecb90b6adb942e8be50c4c981b8ced471175f5",
+      "baseline_sha256": "3bf92bdc00692c30e3bf7dec29ecb90b6adb942e8be50c4c981b8ced471175f5",
+      "equals_baseline": true
+    },
+    "godot/scripts/emission_presentation_reuse.gd": {
+      "candidate_sha256": "bfdf3a02c144c9bc8c3f93b070aa84733068614fb15ded2203dd08cfa946cc20",
+      "baseline_sha256": null,
+      "equals_baseline": false
+    },
+    "godot/scripts/exact_material_upload.gd": {
+      "candidate_sha256": "8ac0d79371b00aa64d0d41e80698c4845d6582e423d2dbc4e72cdfe6844a06aa",
+      "baseline_sha256": null,
+      "equals_baseline": false
+    },
+    "godot/scripts/palette_material_domain_certificate.gd": {
+      "candidate_sha256": "29feb0d05a230242d1f9cc95ffff1cfe652d6ed4dc9be620958802dfee30cf3b",
+      "baseline_sha256": "c65afd6cdcf15072ea866bb8cbf0c07a364387fcce45fd9a401fb79416c67ace",
+      "equals_baseline": false
+    },
+    "godot/scripts/vapour_source_certificate.gd": {
+      "candidate_sha256": "e201d6d0615c7fd7281cf55f97d213af017d8c5139fbf1715e40b15b3f68dde0",
+      "baseline_sha256": "d67e3ede4e8c27e831ef59c4347cefcb024037577ee45d2a3168d650d30c38a2",
+      "equals_baseline": false
+    }
+  },
+  "unchanged_main_authority_functions": {
+    "try_enqueue_paused_workbench_step": {
+      "equals_baseline": true,
+      "function_span_sha256": "6398a3733da2d51cc41f9681792781b47b5dd1ec750c865fd20254379ccb5eaf"
+    },
+    "_adopt_completed_paused_workbench_step": {
+      "equals_baseline": true,
+      "function_span_sha256": "093c6ec2f0c1bff6e47bd958c0593c9f0b91d1bd56a85c49b4eeb2ae82d153e8"
+    },
+    "_complete_physics_callback": {
+      "equals_baseline": true,
+      "function_span_sha256": "25a0a6e32e4686b4a8a00c3c72e9cf17147c33f58a8116804090b96faa12c928"
+    },
+    "consume_worker_snapshot": {
+      "equals_baseline": true,
+      "function_span_sha256": "81bee129f83293ad81f7bda963da7f6aa711f973f2272c691b3ae623d17afccd"
+    },
+    "_consume_worker_snapshot": {
+      "equals_baseline": true,
+      "function_span_sha256": "6adc60dec5e221664680a855392fb8c4f8d9550833c9680a7d9c52d8d4599996"
+    },
+    "_workbench_bound_step": {
+      "equals_baseline": true,
+      "function_span_sha256": "2bf1db5da37414dbe8da373d290f5f98b8333a8e3aa2420760b33e2ea8c776fa"
+    },
+    "_material_step_completed_witness": {
+      "equals_baseline": true,
+      "function_span_sha256": "b08183723f0a37c95a077004ecc2fd6e26a719f50724831bf3ddac17230b6520"
+    },
+    "_offer_material_step_snapshot": {
+      "equals_baseline": true,
+      "function_span_sha256": "0233c7c5bb5ee6caca17d0cfd6e9f1b6ea8e57d18056b67f8325f7dfa450b2b9"
+    },
+    "_drain_material_steps": {
+      "equals_baseline": true,
+      "function_span_sha256": "fb5ea94227f1678eb5b1614ff8787affc6eb1fbaa4ef5b34e0743419e5b0f3af"
+    },
+    "update_worker_frame_state": {
+      "equals_baseline": true,
+      "function_span_sha256": "3c4cc58c7424bcd04d38c2bfb78159c0bb52a838c42370423440917e6dc28eae"
+    },
+    "finish_texture_upload": {
+      "equals_baseline": true,
+      "function_span_sha256": "6f775a535cd9f967b0c07d45383396e0e96c3b6169655a0bf6facf7f12c4ffd0"
+    }
+  },
+  "source_contract_chain": [
+    {
+      "path": "godot/scripts/simulation_worker.gd",
+      "functions": [
+        "thread loop",
+        "_consume_paint"
+      ],
+      "finding": "A Step makes local_paused=false for the executing turn. _consume_paint records paused=local_paused and _paused; desired host pause can remain true while the completed turn is observed as not paused."
+    },
+    {
+      "path": "godot/scripts/simulation_worker.gd",
+      "functions": [
+        "_publish_snapshot",
+        "_publish_paused_step_locked",
+        "_paused_step_completion_matches_locked",
+        "paint_state"
+      ],
+      "finding": "The healthy completion ticket joins an exact immutable publication, generation, tick, revision, Step serial and control epochs. It explicitly does not relabel the ticking turn as paused or advance pause ACK. paint_state exposes only a currently matching ticket; old terminal dispositions may persist without one."
+    },
+    {
+      "path": "godot/scripts/shared_workbench.gd",
+      "functions": [
+        "_capture_native_step_admission",
+        "native_step_completion_matches",
+        "reconcile_step_completion"
+      ],
+      "finding": "A healthy completion may admit a later Step and clear step_pending without requiring paint_state.paused or snapshot.paused. Main adopts that publication through the original consumer; its authority functions and finish_texture_upload are unchanged."
+    },
+    {
+      "path": "godot/tests/material_renaissance_002_test.gd",
+      "functions": [
+        "laboratory_screenshot"
+      ],
+      "finding": "The original gallery requires host.paused and bool(worker.paint_state().paused) immediately, before its separate material-publication wait. This is a stronger instantaneous observation than the completed Step fence."
+    }
+  ],
+  "supported_conclusions": [
+    "The original immediate gallery predicate can be false on untouched published B and on C after an acknowledged exact one-tick Step with the expected uploaded generation/revision. The source supports a preexisting Step-completion versus paused-observation interface window.",
+    "Locally every false row has host_paused=true, paint_paused=false and latest_snapshot_paused=false. 324 have an exact current completion ticket; all 11 others retain an older disposition and remain unassigned to a current-ticket pathway.",
+    "No direct 006C pause, Step, scheduling or acknowledgement mutation was found: worker and SharedWorkbench equal B; selected Main authority functions and finish_texture_upload equal B; changed helper code owns presentation/certification resources and does not call those authority APIs."
+  ],
+  "limitations": [
+    "The triggering hosted original failure did not retain its instantaneous booleans or current completion ticket. Which operand was false there, and whether it is this same pathway, remain unknown.",
+    "This observer overrides the inherited run and installs a static 512x512 wall scene. It uses original Step helpers and the literal gallery predicate, but executes neither the full original completed-image fixture nor actual gallery framebuffer capture nor the Mature workload.",
+    "image_current proves the copied generation/revision fence; unchanged before/after CPU image hashes supplement it. This is not a raw per-Step GPU readback or proof of final gallery image equality.",
+    "paint_state is copied under the worker mutex while host latest_snapshot is read on the main thread. The entire observation is not a single atomic transaction; 116 rows already have paint_paused=true while the retained Main snapshot still says false.",
+    "B false counts 92/51 and C 117/75 are descriptive samples from four serial processes. Presentation cost and observer work can change timing/interleaving. This does not prove equal failure probability, a C scheduling regression, or absence of indirect timing influence.",
+    "The single terminal-false C arm became paused at the same native tick after one diagnostic frame. No delay was inserted before the 257 original predicate samples, and this after-the-fact observation does not repair or pass original acceptance.",
+    "The observer runtime source list omits palette_material_domain_certificate.gd. Its committed bytes were independently reviewed here; this narrow observation does not independently authenticate every runtime presentation dependency.",
+    "No new production fix, wait, ACK relabel, fixture change or timeout change is proposed or performed by this review."
+  ],
+  "false_without_current_ticket_rows": [
+    {
+      "ordinal": 0,
+      "arm": "B",
+      "index": 74,
+      "observed_tick": 75,
+      "retained_disposition": {
+        "completion_authoring_generation": 1,
+        "completion_paint_epoch": 79,
+        "completion_pause_request": 1,
+        "completion_settings_revision": 3,
+        "generation": 3,
+        "reason": "healthy_publication",
+        "serial": 74,
+        "state": "completed",
+        "tick": 73,
+        "token": 76
+      }
+    },
+    {
+      "ordinal": 0,
+      "arm": "B",
+      "index": 93,
+      "observed_tick": 94,
+      "retained_disposition": {
+        "generation": 3,
+        "reason": "healthy_publication",
+        "serial": 92,
+        "state": "completed",
+        "tick": 91,
+        "token": 94
+      }
+    },
+    {
+      "ordinal": 0,
+      "arm": "B",
+      "index": 106,
+      "observed_tick": 107,
+      "retained_disposition": {
+        "generation": 3,
+        "reason": "healthy_publication",
+        "serial": 106,
+        "state": "completed",
+        "tick": 105,
+        "token": 108
+      }
+    },
+    {
+      "ordinal": 1,
+      "arm": "C",
+      "index": 29,
+      "observed_tick": 30,
+      "retained_disposition": {
+        "generation": 3,
+        "reason": "healthy_publication",
+        "serial": 29,
+        "state": "completed",
+        "tick": 28,
+        "token": 31
+      }
+    },
+    {
+      "ordinal": 1,
+      "arm": "C",
+      "index": 62,
+      "observed_tick": 63,
+      "retained_disposition": {
+        "generation": 3,
+        "reason": "healthy_publication",
+        "serial": 62,
+        "state": "completed",
+        "tick": 61,
+        "token": 64
+      }
+    },
+    {
+      "ordinal": 1,
+      "arm": "C",
+      "index": 110,
+      "observed_tick": 111,
+      "retained_disposition": {
+        "completion_authoring_generation": 1,
+        "completion_paint_epoch": 115,
+        "completion_pause_request": 1,
+        "completion_settings_revision": 3,
+        "generation": 3,
+        "reason": "healthy_publication",
+        "serial": 110,
+        "state": "completed",
+        "tick": 109,
+        "token": 112
+      }
+    },
+    {
+      "ordinal": 2,
+      "arm": "C",
+      "index": 59,
+      "observed_tick": 60,
+      "retained_disposition": {
+        "generation": 3,
+        "reason": "healthy_publication",
+        "serial": 59,
+        "state": "completed",
+        "tick": 58,
+        "token": 61
+      }
+    },
+    {
+      "ordinal": 2,
+      "arm": "C",
+      "index": 152,
+      "observed_tick": 153,
+      "retained_disposition": {
+        "generation": 3,
+        "reason": "healthy_publication",
+        "serial": 152,
+        "state": "completed",
+        "tick": 151,
+        "token": 154
+      }
+    },
+    {
+      "ordinal": 2,
+      "arm": "C",
+      "index": 172,
+      "observed_tick": 173,
+      "retained_disposition": {
+        "generation": 3,
+        "reason": "healthy_publication",
+        "serial": 170,
+        "state": "completed",
+        "tick": 169,
+        "token": 172
+      }
+    },
+    {
+      "ordinal": 2,
+      "arm": "C",
+      "index": 176,
+      "observed_tick": 177,
+      "retained_disposition": {
+        "generation": 3,
+        "reason": "healthy_publication",
+        "serial": 176,
+        "state": "completed",
+        "tick": 175,
+        "token": 178
+      }
+    },
+    {
+      "ordinal": 3,
+      "arm": "B",
+      "index": 245,
+      "observed_tick": 246,
+      "retained_disposition": {
+        "generation": 3,
+        "reason": "healthy_publication",
+        "serial": 245,
+        "state": "completed",
+        "tick": 244,
+        "token": 247
+      }
+    }
+  ],
+  "handoff": {
+    "owner": "006B / combined 007",
+    "required": "Reconcile and qualify the completed Step, immutable image and paused gallery boundary together under the unchanged original fixtures. Capture the actual hosted failure operands, source identities and current-ticket relationship before assigning its cause. Retain the original failure until original acceptance naturally succeeds.",
+    "must_preserve": [
+      "exact one-tick work",
+      "completed authoritative image before Step acknowledgement",
+      "generation and current-publication fences",
+      "honest pause acknowledgement",
+      "original gallery predicate/deadline/workload",
+      "no unreviewed 006C authority changes"
+    ]
+  }
+}

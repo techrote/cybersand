@@ -1,13 +1,13 @@
 {
   "schema": "cybersand.006c.original-graphical-matrix.v1",
-  "checkpoint_utc": "2026-12-10T15:10:23.121949+00:00",
+  "checkpoint_utc": "2026-12-10T15:33:09.205815+00:00",
   "disposition": "Experimental / Draft / HOLD",
   "fixture": "godot/tests/test_megaflora_performance_app.gd",
   "fixture_sha256": "329a9b224f91ff1766d2c7718e39c759e8d30b8731e627d1eca6e04021173c40",
   "original_watchdog_seconds": 1200,
   "candidate_tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
   "independent_reader": "read_hosted_mature.py",
-  "reader_sha256": "f1d7e93e5061ecd18e3c191a38c842c5ac513287bc6dd1aa892791eb049097cf",
+  "reader_sha256": "ebc36b7e6849ae2144e1b4ab27d585a103129576e3d3a0a8876aaa08867c6f4d",
   "rows": [
     {
       "route": "mature-default",
@@ -21,8 +21,29 @@
         "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
         "run": 48569238356,
         "job": 149236950607,
-        "provider_status_at_last_observation": "in_progress",
-        "independent_status": "PENDING"
+        "provider_status_at_last_observation": "failure",
+        "independent_status": "FAIL",
+        "case_seconds": 856.29,
+        "checks": 579,
+        "natural_completion": true,
+        "returncode": 1,
+        "original_failures": [
+          "gallery frame begins at a paused native boundary: performance-settled"
+        ],
+        "growth_ticks": 32768,
+        "pre_cut_rest_steps": 257,
+        "captured_png_files_verified": 0,
+        "damage_steps_observed": 0,
+        "complete_work_population": false,
+        "receipt_sha256": "541df20e8a05adccd3f78cda11f7ac096000aba12448ce6d3adafd4cd5589114",
+        "log_sha256": "ac7032bd6d06909caeaf3083c57faca6ffb81e113711dec8c193e7636814f512",
+        "report": "HOSTED-MATURE-DEFAULT-RESULT.json",
+        "report_sha256": "c33e6727b6bc1c45fd6cee3f69b78ee641b0766ff19a43b169057ec91d5d2967",
+        "artifact": 16418279199,
+        "artifact_zip_sha256": "e226586b1af0d0e63ffa1437bb21be0c070959634ff0021c3289f226bd5b6a85",
+        "repeat_observations": 1,
+        "blocking_scope": "Broad admission remains blocked by an unchanged original assertion failure; it is not a 1200-second timeout.",
+        "instantaneous_failure_booleans_recorded": false
       }
     },
     {
@@ -37,7 +58,7 @@
         "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
         "run": 48569238356,
         "job": 149236950724,
-        "provider_status_at_last_observation": "queued",
+        "provider_status_at_last_observation": "in_progress",
         "independent_status": "PENDING"
       }
     },
@@ -53,8 +74,20 @@
         "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
         "run": 48569238356,
         "job": 149236950524,
-        "provider_status_at_last_observation": "in_progress",
-        "independent_status": "PENDING"
+        "provider_status_at_last_observation": "success",
+        "independent_status": "PASS",
+        "case_seconds": 1076.485,
+        "checks": 1889,
+        "damage_steps": 677,
+        "natural_completion": true,
+        "receipt_sha256": "54e63817e342526b04f16fbf8dc984d8ec055b988f7654368e9d6e98130e4930",
+        "log_sha256": "bbcc5a1d3a1923c69ca23205e04a4c713cb6c00c83963e7f7cc9e93aa535608e",
+        "captured_png_files_verified": 5,
+        "report": "HOSTED-MATURE-DOMAIN-ON-RESULT.json",
+        "report_sha256": "7217e7190a4e62d308aa777d89ec71e682d1ff5e540ac52dfe392a2def4348da",
+        "repeat_observations": 1,
+        "artifact": 16420851120,
+        "artifact_zip_sha256": "dd12ab68ea6e6a5ab49967850b8bcf2b9a944808bdffcc9c4e882f2318251e18"
       }
     },
     {
@@ -117,5 +150,7 @@
   "scope": "Five registered routes share one original graphical fixture. A natural pass is an actual original-route outcome; independent fixed-work evidence is required for causal acceleration. Current candidate outcomes are single observations, not repeatability. Original headless populations remain separate.",
   "complete_campaign_acceptance": false,
   "same_host_equal_work_application_speedup_claim": false,
-  "physical_gpu_acceptance": false
+  "physical_gpu_acceptance": false,
+  "broad_admission_blocked": true,
+  "blocker": "mature-default original paused-native-boundary gallery assertion failed after all 257 pre-cut rest Steps; exact failing booleans were not recorded."
 }

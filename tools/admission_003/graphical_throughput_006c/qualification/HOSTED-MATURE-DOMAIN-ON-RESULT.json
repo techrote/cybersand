@@ -1,0 +1,940 @@
+{
+  "schema": "cybersand.006c.independent-hosted-mature.v1",
+  "status": "PASS",
+  "route": "mature-domain-on",
+  "source_commit": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+  "source_tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+  "run": "48569238356",
+  "platform": "windows",
+  "receipt_sha256": "54e63817e342526b04f16fbf8dc984d8ec055b988f7654368e9d6e98130e4930",
+  "log_sha256": "bbcc5a1d3a1923c69ca23205e04a4c713cb6c00c83963e7f7cc9e93aa535608e",
+  "case_seconds": 1076.485,
+  "original_watchdog_seconds": 1200,
+  "route_seconds": 1107.9689999999998,
+  "configuration": {
+    "CYBERSAND_EMISSION_REUSE_TRACE": "1",
+    "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+    "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+    "CYBERSAND_VAPOUR_NATIVE_SCAN": "1"
+  },
+  "host": {
+    "job": "originals",
+    "machine": "AMD64",
+    "node": "runnervmoglh7",
+    "platform": "Windows-2022Server-10.0.20348-SP0",
+    "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD"
+  },
+  "original_registration": {
+    "name": "test_megaflora_performance_app",
+    "timeout_seconds": 1200.0,
+    "estimated_seconds": 15.0,
+    "flags": [
+      "--script",
+      "res://tests/test_megaflora_performance_app.gd"
+    ],
+    "requires_display": true
+  },
+  "process_outcome": {
+    "returncode": 0,
+    "natural_completion": true,
+    "termination": null,
+    "diagnostic_error": false,
+    "capture_error": null,
+    "launch_error": null
+  },
+  "producer_status": "passed",
+  "producer_errors": [],
+  "phase_account": {
+    "schema": "cybersand.006c.original-mature-phase-account.v1",
+    "raw_log_sha256": "bbcc5a1d3a1923c69ca23205e04a4c713cb6c00c83963e7f7cc9e93aa535608e",
+    "provenance": {
+      "source_commit": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "source_tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+      "route": "mature-domain-on",
+      "run": "48569238356",
+      "host": {
+        "job": "originals",
+        "machine": "AMD64",
+        "node": "runnervmoglh7",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD"
+      },
+      "process_seconds": 1076.485,
+      "natural_completion": true
+    },
+    "terminal_present": true,
+    "original_acceptance_claim": false,
+    "physical_owner_acceptance": false,
+    "progress": [
+      {
+        "phase": "growth",
+        "observations": 70,
+        "first_engine_elapsed_ms": 71332,
+        "last_engine_elapsed_ms": 768498,
+        "last_observed_phase_elapsed_ms": 697166,
+        "first": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 71332,
+          "eligible_cores": 0,
+          "moves": 0,
+          "native_ms": 0.0,
+          "paused": false,
+          "phase": "growth",
+          "phase_elapsed_msec": 0,
+          "process_frames": 18,
+          "publication_serial": 3800,
+          "rendered_frames": 18,
+          "scheduled_jobs": 0,
+          "step_pending": false,
+          "tick": 0,
+          "visited_cells": 0,
+          "worker_failed": false,
+          "world_generation": 3
+        },
+        "last": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 768498,
+          "eligible_cores": 0,
+          "moves": 0,
+          "native_ms": 0.0292,
+          "paused": false,
+          "phase": "growth",
+          "phase_elapsed_msec": 697166,
+          "process_frames": 3858,
+          "publication_serial": 36522,
+          "rendered_frames": 3858,
+          "scheduled_jobs": 0,
+          "step_pending": false,
+          "tick": 32693,
+          "visited_cells": 0,
+          "worker_failed": false,
+          "world_generation": 3
+        }
+      },
+      {
+        "phase": "growth-window-ended",
+        "observations": 1,
+        "first_engine_elapsed_ms": 770199,
+        "last_engine_elapsed_ms": 770199,
+        "last_observed_phase_elapsed_ms": 0,
+        "first": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 770199,
+          "eligible_cores": 0,
+          "moves": 0,
+          "native_ms": 0.0305,
+          "paused": true,
+          "phase": "growth-window-ended",
+          "phase_elapsed_msec": 0,
+          "process_frames": 3867,
+          "publication_serial": 36626,
+          "rendered_frames": 3867,
+          "scheduled_jobs": 0,
+          "step_pending": false,
+          "tick": 32769,
+          "visited_cells": 0,
+          "worker_failed": false,
+          "world_generation": 3
+        },
+        "last": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 770199,
+          "eligible_cores": 0,
+          "moves": 0,
+          "native_ms": 0.0305,
+          "paused": true,
+          "phase": "growth-window-ended",
+          "phase_elapsed_msec": 0,
+          "process_frames": 3867,
+          "publication_serial": 36626,
+          "rendered_frames": 3867,
+          "scheduled_jobs": 0,
+          "step_pending": false,
+          "tick": 32769,
+          "visited_cells": 0,
+          "worker_failed": false,
+          "world_generation": 3
+        }
+      },
+      {
+        "phase": "mature-before-cut",
+        "observations": 5,
+        "first_engine_elapsed_ms": 771810,
+        "last_engine_elapsed_ms": 812329,
+        "last_observed_phase_elapsed_ms": 40519,
+        "first": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 771810,
+          "eligible_cores": 0,
+          "moves": 0,
+          "native_ms": 0.0547,
+          "paused": true,
+          "phase": "mature-before-cut",
+          "phase_elapsed_msec": 0,
+          "process_frames": 3877,
+          "publication_serial": 36703,
+          "rendered_frames": 3877,
+          "scheduled_jobs": 0,
+          "step_pending": false,
+          "tick": 32770,
+          "visited_cells": 0,
+          "worker_failed": false,
+          "world_generation": 3
+        },
+        "last": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 812329,
+          "eligible_cores": 0,
+          "moves": 0,
+          "native_ms": 0.0353,
+          "paused": true,
+          "phase": "mature-before-cut",
+          "phase_elapsed_msec": 40519,
+          "process_frames": 4140,
+          "publication_serial": 38802,
+          "rendered_frames": 4140,
+          "scheduled_jobs": 0,
+          "step_pending": false,
+          "tick": 33023,
+          "visited_cells": 0,
+          "worker_failed": false,
+          "world_generation": 3
+        }
+      },
+      {
+        "phase": "damage-readback",
+        "observations": 1,
+        "first_engine_elapsed_ms": 813630,
+        "last_engine_elapsed_ms": 813630,
+        "last_observed_phase_elapsed_ms": 0,
+        "first": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 813630,
+          "eligible_cores": 0,
+          "moves": 0,
+          "native_ms": 0.051,
+          "paused": true,
+          "phase": "damage-readback",
+          "phase_elapsed_msec": 0,
+          "process_frames": 4144,
+          "publication_serial": 38839,
+          "rendered_frames": 4144,
+          "scheduled_jobs": 0,
+          "step_pending": false,
+          "tick": 33026,
+          "visited_cells": 0,
+          "worker_failed": false,
+          "world_generation": 3
+        },
+        "last": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 813630,
+          "eligible_cores": 0,
+          "moves": 0,
+          "native_ms": 0.051,
+          "paused": true,
+          "phase": "damage-readback",
+          "phase_elapsed_msec": 0,
+          "process_frames": 4144,
+          "publication_serial": 38839,
+          "rendered_frames": 4144,
+          "scheduled_jobs": 0,
+          "step_pending": false,
+          "tick": 33026,
+          "visited_cells": 0,
+          "worker_failed": false,
+          "world_generation": 3
+        }
+      },
+      {
+        "phase": "damage-response",
+        "observations": 20,
+        "first_engine_elapsed_ms": 815353,
+        "last_engine_elapsed_ms": 1009227,
+        "last_observed_phase_elapsed_ms": 193874,
+        "first": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 815353,
+          "eligible_cores": 26,
+          "moves": 8662,
+          "native_ms": 124.3875,
+          "paused": true,
+          "phase": "damage-response",
+          "phase_elapsed_msec": 0,
+          "process_frames": 4155,
+          "publication_serial": 38917,
+          "rendered_frames": 4155,
+          "scheduled_jobs": 26,
+          "step_pending": false,
+          "tick": 33027,
+          "visited_cells": 40420,
+          "worker_failed": false,
+          "world_generation": 3
+        },
+        "last": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 1009227,
+          "eligible_cores": 9,
+          "moves": 44,
+          "native_ms": 2.4064,
+          "paused": true,
+          "phase": "damage-response",
+          "phase_elapsed_msec": 193874,
+          "process_frames": 4852,
+          "publication_serial": 48028,
+          "rendered_frames": 4852,
+          "scheduled_jobs": 9,
+          "step_pending": false,
+          "tick": 33658,
+          "visited_cells": 10756,
+          "worker_failed": false,
+          "world_generation": 3
+        }
+      },
+      {
+        "phase": "mature-after-cut",
+        "observations": 5,
+        "first_engine_elapsed_ms": 1020306,
+        "last_engine_elapsed_ms": 1060902,
+        "last_observed_phase_elapsed_ms": 40596,
+        "first": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 1020306,
+          "eligible_cores": 0,
+          "moves": 0,
+          "native_ms": 0.0538,
+          "paused": true,
+          "phase": "mature-after-cut",
+          "phase_elapsed_msec": 0,
+          "process_frames": 4908,
+          "publication_serial": 48579,
+          "rendered_frames": 4908,
+          "scheduled_jobs": 0,
+          "step_pending": false,
+          "tick": 33704,
+          "visited_cells": 0,
+          "worker_failed": false,
+          "world_generation": 3
+        },
+        "last": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 1060902,
+          "eligible_cores": 0,
+          "moves": 0,
+          "native_ms": 0.0544,
+          "paused": true,
+          "phase": "mature-after-cut",
+          "phase_elapsed_msec": 40596,
+          "process_frames": 5136,
+          "publication_serial": 50412,
+          "rendered_frames": 5136,
+          "scheduled_jobs": 0,
+          "step_pending": false,
+          "tick": 33924,
+          "visited_cells": 0,
+          "worker_failed": false,
+          "world_generation": 3
+        }
+      }
+    ],
+    "raw_progress_rows": 102,
+    "unique_progress_rows": 102,
+    "exact_duplicate_progress_rows": 0,
+    "progress_clock_scope": "Engine uptime and bounded sampled frontiers; GitHub timestamps may be buffered and are not phase timings.",
+    "last_observed_frontier": {
+      "acknowledgement_ms": 0.0,
+      "elapsed_msec": 1060902,
+      "eligible_cores": 0,
+      "moves": 0,
+      "native_ms": 0.0544,
+      "paused": true,
+      "phase": "mature-after-cut",
+      "phase_elapsed_msec": 40596,
+      "process_frames": 5136,
+      "publication_serial": 50412,
+      "rendered_frames": 5136,
+      "scheduled_jobs": 0,
+      "step_pending": false,
+      "tick": 33924,
+      "visited_cells": 0,
+      "worker_failed": false,
+      "world_generation": 3
+    },
+    "phases": {
+      "application_startup": {
+        "wall_seconds": null,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "unmeasured"
+      },
+      "world_preparation": {
+        "wall_seconds": null,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "unmeasured"
+      },
+      "installation": {
+        "wall_seconds": null,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "unmeasured"
+      },
+      "growth": {
+        "wall_seconds": 698.272451,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "original Play interval through requested tick frontier; following pause acknowledgement not included",
+        "frame_distribution": {
+          "n": 3847,
+          "p50_ms": 157.331,
+          "p95_ms": 296.435,
+          "worst_ms": 400.042,
+          "p99_ms": null,
+          "mean_ms": null,
+          "missing_reason": "Original footer retains no complete raw frame-interval vector."
+        },
+        "latest_tick_samples": 3818,
+        "all_native_ticks_measured": false
+      },
+      "mature_census": {
+        "wall_seconds": null,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "unmeasured"
+      },
+      "pre_cut_rest": {
+        "wall_seconds": 40.974137999999996,
+        "native_reported_ms": 12.4396,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "sum of complete one-tick acknowledgement intervals; no component separation",
+        "acknowledgement_distribution": {
+          "n": 257,
+          "mean_ms": 159.43244357976653,
+          "p50_ms": 155.728,
+          "p95_ms": 289.763,
+          "p99_ms": 301.281,
+          "worst_ms": 450.378,
+          "sum_ms": 40974.138,
+          "quantile": "nearest_rank"
+        },
+        "native_tick_distribution": {
+          "n": 257,
+          "mean_ms": 0.04840311284046693,
+          "p50_ms": 0.0484,
+          "p95_ms": 0.058,
+          "p99_ms": 0.0725,
+          "worst_ms": 0.0875,
+          "sum_ms": 12.4396,
+          "quantile": "nearest_rank"
+        },
+        "acknowledgement_minus_reported_native_ms": 40961.6984,
+        "residual_category": "unattributed, includes native pacing and graphical/frame observation",
+        "zero_native_work": true
+      },
+      "cutting": {
+        "wall_seconds": 0.510355,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "original edit acknowledgement interval only; surrounding readbacks/census/play are unmeasured"
+      },
+      "damage_response": {
+        "wall_seconds": 203.25126500000002,
+        "native_reported_ms": 10770.0477,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "sum of complete one-tick acknowledgement intervals; no component separation",
+        "acknowledgement_distribution": {
+          "n": 677,
+          "mean_ms": 300.2234342688331,
+          "p50_ms": 289.709,
+          "p95_ms": 458.679,
+          "p99_ms": 628.974,
+          "worst_ms": 717.282,
+          "sum_ms": 203251.265,
+          "quantile": "nearest_rank"
+        },
+        "native_tick_distribution": {
+          "n": 677,
+          "mean_ms": 15.908489955686852,
+          "p50_ms": 12.6026,
+          "p95_ms": 33.9781,
+          "p99_ms": 97.7322,
+          "worst_ms": 124.3875,
+          "sum_ms": 10770.0477,
+          "quantile": "nearest_rank"
+        },
+        "acknowledgement_minus_reported_native_ms": 192481.21730000002,
+        "residual_category": "unattributed, includes native pacing and graphical/frame observation",
+        "zero_native_work": false
+      },
+      "recovery": {
+        "wall_seconds": null,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "unmeasured"
+      },
+      "post_cut_rest": {
+        "wall_seconds": 47.263374000000006,
+        "native_reported_ms": 12.2767,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "sum of complete one-tick acknowledgement intervals; no component separation",
+        "acknowledgement_distribution": {
+          "n": 257,
+          "mean_ms": 183.90417898832686,
+          "p50_ms": 181.317,
+          "p95_ms": 341.32,
+          "p99_ms": 348.652,
+          "worst_ms": 529.336,
+          "sum_ms": 47263.374,
+          "quantile": "nearest_rank"
+        },
+        "native_tick_distribution": {
+          "n": 257,
+          "mean_ms": 0.0477692607003891,
+          "p50_ms": 0.0486,
+          "p95_ms": 0.0567,
+          "p99_ms": 0.0701,
+          "worst_ms": 0.1035,
+          "sum_ms": 12.2767,
+          "quantile": "nearest_rank"
+        },
+        "acknowledgement_minus_reported_native_ms": 47251.0973,
+        "residual_category": "unattributed, includes native pacing and graphical/frame observation",
+        "zero_native_work": true
+      },
+      "live_editing": {
+        "wall_seconds": 1.611321,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "original edit acknowledgement interval only; surrounding readbacks/census/play are unmeasured"
+      },
+      "authored_reopening": {
+        "wall_seconds": null,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "unmeasured",
+        "authored_transitions": [
+          {
+            "applied_request_serial": 2,
+            "native_tick": 0,
+            "previous_generation": 2,
+            "request_applied": true,
+            "request_serial": 2,
+            "scene": "performance-rested-cut",
+            "world_generation": 3
+          },
+          {
+            "applied_request_serial": 3,
+            "native_tick": 0,
+            "previous_generation": 3,
+            "request_applied": true,
+            "request_serial": 3,
+            "scene": "performance-authored-reopen",
+            "world_generation": 4
+          }
+        ],
+        "scope": "Authored seed start, including recorded erasure and Sand paint; not exact live-state continuation."
+      },
+      "gallery_capture": {
+        "wall_seconds": null,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "unmeasured",
+        "captures": [
+          {
+            "name": "performance-settled",
+            "sha256": "e663f1f5242e2b6cff8a2117b3ea33062fda3c5cbace41f5d76fe2e2909f4703",
+            "width": 1600,
+            "height": 900,
+            "publication_witness": {
+              "native_revision": 8293,
+              "native_tick": 33026,
+              "render_serial": 6302,
+              "uploaded_revision": 8293,
+              "uploaded_world_generation": 3,
+              "world_generation": 3
+            }
+          },
+          {
+            "name": "performance-cut",
+            "sha256": "e9aa69f91910127a33fb4ee92ed318699df617317779b8364f782d77cd4107b9",
+            "width": 1600,
+            "height": 900,
+            "publication_witness": {
+              "native_revision": 10963,
+              "native_tick": 33026,
+              "render_serial": 6303,
+              "uploaded_revision": 10963,
+              "uploaded_world_generation": 3,
+              "world_generation": 3
+            }
+          },
+          {
+            "name": "performance-recovered",
+            "sha256": "ac97bb44eb53eb1ba7bf93a98d8e89d0157f55dcbbf6c5260f41a2aa5959c617",
+            "width": 1600,
+            "height": 900,
+            "publication_witness": {
+              "native_revision": 11605,
+              "native_tick": 33960,
+              "render_serial": 6945,
+              "uploaded_revision": 11605,
+              "uploaded_world_generation": 3,
+              "world_generation": 3
+            }
+          },
+          {
+            "name": "performance-live-edit",
+            "sha256": "7805c9786d2273ed99ce2d743d7aea61408cd4da223d2e2c98eaf66654a81fb7",
+            "width": 1600,
+            "height": 900,
+            "publication_witness": {
+              "native_revision": 11674,
+              "native_tick": 34028,
+              "render_serial": 6985,
+              "uploaded_revision": 11674,
+              "uploaded_world_generation": 3,
+              "world_generation": 3
+            }
+          },
+          {
+            "name": "performance-reopened",
+            "sha256": "a05f56edc3aa5134481a5254e349381b2d2b149c97a345fb1737cc005878add6",
+            "width": 1600,
+            "height": 900,
+            "publication_witness": {
+              "native_revision": 11675,
+              "native_tick": 0,
+              "render_serial": 6986,
+              "uploaded_revision": 11675,
+              "uploaded_world_generation": 4,
+              "world_generation": 4
+            }
+          }
+        ],
+        "timing_measured": false
+      },
+      "natural_shutdown": {
+        "wall_seconds": null,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "unmeasured",
+        "completion_observed": true
+      }
+    },
+    "unmeasured_components": [
+      "native_pacing",
+      "snapshot_construction",
+      "projection",
+      "texture_preparation",
+      "actual_upload",
+      "render_submission",
+      "render_completion",
+      "workbench_processing"
+    ],
+    "gpu_execution_timing_available": false,
+    "sampling_caution": "Growth observes latest published tick once per frame; never sum it as all native work. Step acknowledgement includes pacing, image publication, draw/frame observation and other owner work; its residual is not GPU cost.",
+    "source_identity": {
+      "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+      "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+      "display": "Windows",
+      "expected_native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+      "godot": "4.7-stable (official)",
+      "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+      "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+      "megaflora002_app_sha256": "e0662039eadc40f692302581ba63bdc9a28db59492c2de97adef84bbdb11602d",
+      "megaflora002_colony_starts.gd": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+      "megaflora002_fungal_starts.gd": "edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3",
+      "megaflora002_starts.gd": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965",
+      "megaflora002_woody_starts.gd": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+      "megaflora_app_sha256": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+      "megaflora_help.gd": "5bffc62815a6c97037c87f86c1464257a9b0a27bcef01bf8bf687ee5cdea0193",
+      "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+      "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+      "os": "Windows",
+      "performance_app_sha256": "329a9b224f91ff1766d2c7718e39c759e8d30b8731e627d1eca6e04021173c40",
+      "performance_fixture_sha256": "3547eabc6909ea466d3d1274fcf2746927525cab93d8ae8112443b6ec9867864",
+      "selected_scenes": "",
+      "shared_workbench.gd": "1f28dda04fc3fd331a6cf1020049fcc331ba509b220df6243ff329ccdf9d3ae3",
+      "simulation_worker.gd": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7",
+      "source_sha": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+      "workbench_material_audition_scenes.gd": "ee4ffbbe1df0e8ed5767f58c7f801408f29a79f65aadfacc9265b22aea22fd84",
+      "workbench_paint_editor_controller.gd": "63799641dd7e347e6ac76c36ac9e204d7d75bdbbf7c376d528fcb37fa0fbffc3",
+      "workbench_paint_editor_executor.gd": "28d3de0261735be9a483acd8a5db68efe7392ada1e0817fa8a3a7f6e4c2da4ea",
+      "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+      "workbench_setup.gd": "fe42a0816050f838d93e04a1dd95f212c47feec38717d143485f1a12118a2d83"
+    },
+    "checks": 1889,
+    "failures": [],
+    "producer_ok": true,
+    "native_backend": true,
+    "status": "terminal_observed",
+    "natural_shutdown_observed": true,
+    "work": {
+      "growth": {
+        "first_tick": 0,
+        "last_tick": 32769,
+        "completed_ticks": 32769,
+        "requested_ticks": 32768
+      },
+      "manual": {
+        "mature-before-cut": {
+          "steps": 257,
+          "first_tick": 32770,
+          "last_tick": 33026,
+          "counter_sequence_sha256": "7001e4061b06f41b3c18292b585cda3b691cbf0a0a00f94373782d8fa2fa1046",
+          "zero_native_work": true
+        },
+        "damage-response": {
+          "steps": 677,
+          "first_tick": 33027,
+          "last_tick": 33703,
+          "counter_sequence_sha256": "59e255178ab4c23ace9d0cbc76d323fc0e7add1602172f6e3e7d4edd70de23f5",
+          "zero_native_work": false
+        },
+        "mature-after-cut": {
+          "steps": 257,
+          "first_tick": 33704,
+          "last_tick": 33960,
+          "counter_sequence_sha256": "0bff9efeb63f64a2f075b49ccfe54823a261551678e5e40f9d87238e8b5e4eb5",
+          "zero_native_work": true
+        }
+      },
+      "cut_cells": 2670,
+      "live_edit_cells": 13,
+      "cut_tick": 33026,
+      "live_edit_tick": 34028,
+      "capture_population": [
+        "performance-settled",
+        "performance-cut",
+        "performance-recovered",
+        "performance-live-edit",
+        "performance-reopened"
+      ],
+      "recipe_sha256": "e6d4a7a664de9ae02c44ccd72b012181bcf52f926127f8ad4a25677bb909806e",
+      "physical_state_summary_sha256": "9f05e2356ca38161f5760ad58977235d07b87553391255237b19c052764bdb8f",
+      "full_physical_state_identity": null,
+      "identity_limit": "Material census/selected regions are summaries, not complete physical-state identity."
+    },
+    "sum_nonoverlapping_observed_wall_seconds": 991.882904,
+    "remaining_application_wall_seconds": null,
+    "remaining_wall_reason": "No source-bound process receipt has been joined; initial/final work and gaps are unmeasured."
+  },
+  "checks": 1889,
+  "original_failures": [],
+  "same_host_equal_work_speedup_claim": false,
+  "complete_campaign_acceptance": false,
+  "physical_gpu_acceptance": false,
+  "natural_completion": true,
+  "damage_steps": 677,
+  "growth": [
+    {
+      "completed_ticks": 32769,
+      "elapsed_seconds": 698.272451,
+      "first_tick": 0,
+      "frame_ms_max": 400.042,
+      "frame_ms_p50": 157.331,
+      "frame_ms_p95": 296.435,
+      "frames": 3847,
+      "last_tick": 32769,
+      "native_sampling": "latest published tick once per rendered frame",
+      "phase": "growth",
+      "requested_ticks": 32768,
+      "timeout_seconds": 1800
+    }
+  ],
+  "captures": [
+    {
+      "name": "performance-settled",
+      "sha256": "e663f1f5242e2b6cff8a2117b3ea33062fda3c5cbace41f5d76fe2e2909f4703",
+      "bytes": 249760,
+      "publication_witness": {
+        "native_revision": 8293,
+        "native_tick": 33026,
+        "render_serial": 6302,
+        "uploaded_revision": 8293,
+        "uploaded_world_generation": 3,
+        "world_generation": 3
+      }
+    },
+    {
+      "name": "performance-cut",
+      "sha256": "e9aa69f91910127a33fb4ee92ed318699df617317779b8364f782d77cd4107b9",
+      "bytes": 251261,
+      "publication_witness": {
+        "native_revision": 10963,
+        "native_tick": 33026,
+        "render_serial": 6303,
+        "uploaded_revision": 10963,
+        "uploaded_world_generation": 3,
+        "world_generation": 3
+      }
+    },
+    {
+      "name": "performance-recovered",
+      "sha256": "ac97bb44eb53eb1ba7bf93a98d8e89d0157f55dcbbf6c5260f41a2aa5959c617",
+      "bytes": 294154,
+      "publication_witness": {
+        "native_revision": 11605,
+        "native_tick": 33960,
+        "render_serial": 6945,
+        "uploaded_revision": 11605,
+        "uploaded_world_generation": 3,
+        "world_generation": 3
+      }
+    },
+    {
+      "name": "performance-live-edit",
+      "sha256": "7805c9786d2273ed99ce2d743d7aea61408cd4da223d2e2c98eaf66654a81fb7",
+      "bytes": 294165,
+      "publication_witness": {
+        "native_revision": 11674,
+        "native_tick": 34028,
+        "render_serial": 6985,
+        "uploaded_revision": 11674,
+        "uploaded_world_generation": 3,
+        "world_generation": 3
+      }
+    },
+    {
+      "name": "performance-reopened",
+      "sha256": "a05f56edc3aa5134481a5254e349381b2d2b149c97a345fb1737cc005878add6",
+      "bytes": 56023,
+      "publication_witness": {
+        "native_revision": 11675,
+        "native_tick": 0,
+        "render_serial": 6986,
+        "uploaded_revision": 11675,
+        "uploaded_world_generation": 4,
+        "world_generation": 4
+      }
+    }
+  ],
+  "variant_scope": "Installed-world receipt only; later scenes require their own observed domain"
+}

@@ -144,6 +144,47 @@ def reduce_log(raw, provenance=None):
                     "moves", "tick", "world_generation"):
             number(sample.get(key), key)
         by_phase[sample["phase"]].append(sample)
+    if terminal.get("ok") is not True or terminal["failures"]:
+        # A genuine original assertion can terminate before later phases.
+        # Preserve its actual observations rather than calling the evidence
+        # malformed because future damage/recovery/captures never ran.
+        report["status"] = "failed_terminal_observed"
+        manual_work = {}
+        for sample_phase, phase in MANUAL.items():
+            rows = by_phase[sample_phase]
+            if not rows:
+                report["phases"][phase]["availability"] = "no observations before original failure"
+                continue
+            ack = distribution([row["acknowledgement_ms"] for row in rows])
+            native = distribution([row["native_ms"] for row in rows])
+            work = [{key:row[key] for key in ("tick","world_generation","visited_cells","scheduled_jobs","eligible_cores","moves")}
+                    for row in rows]
+            rest = all(all(row[key] == 0 for key in ("visited_cells","scheduled_jobs","eligible_cores","moves")) for row in rows)
+            report["phases"][phase].update(wall_seconds=ack["sum_ms"]/1000,native_reported_ms=native["sum_ms"],
+                acknowledgement_distribution=ack,native_tick_distribution=native,zero_native_work=rest,
+                acknowledgement_minus_reported_native_ms=ack["sum_ms"]-native["sum_ms"],
+                attribution="observed original one-tick intervals before failure; absent future phases remain unmeasured",
+                residual_category="unattributed, includes native pacing and graphical/frame observation")
+            manual_work[sample_phase] = {"steps":len(rows),"first_tick":rows[0]["tick"],"last_tick":rows[-1]["tick"],
+                "counter_sequence_sha256":digest(work),"zero_native_work":rest,
+                "consecutive_same_generation":all(b["tick"] == a["tick"]+1 and b["world_generation"] == a["world_generation"] for a,b in zip(rows,rows[1:]))}
+        windows = terminal.get("play_windows",[])
+        if windows:
+            require(len(windows) == 1 and windows[0]["phase"] == "growth", "original observed growth window identity")
+            growth = windows[0]
+            require(growth["completed_ticks"] == growth["last_tick"]-growth["first_tick"] and
+                    growth["requested_ticks"] == 32768,"original growth observations inconsistent")
+            report["phases"]["growth"].update(wall_seconds=number(growth["elapsed_seconds"],"growth wall interval"),
+                attribution="observed original Play interval before failure",actual_window=growth,
+                latest_tick_samples=len(by_phase["growth"]),all_native_ticks_measured=False)
+        report["phases"]["gallery_capture"].update(captures=terminal.get("frames",[]),timing_measured=False)
+        report["phases"]["natural_shutdown"]["completion_observed"] = performance.get("natural_shutdown") is True
+        report["work"] = {"manual":manual_work,"growth":windows,"population_complete":False,
+                          "full_physical_state_identity":None,"future_work_not_inferred":True}
+        report["sum_nonoverlapping_observed_wall_seconds"] = math.fsum(row["wall_seconds"] for row in report["phases"].values() if row["wall_seconds"] is not None)
+        report["remaining_application_wall_seconds"] = None
+        report["remaining_wall_reason"] = "Original assertion failure ended the exercise; only observed intervals are retained."
+        return report
     manual_work = {}
     for sample_phase, phase in MANUAL.items():
         rows = by_phase[sample_phase]

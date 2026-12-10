@@ -159,6 +159,7 @@ failed original entrypoints:
 | --- | ---: | ---: | ---: | ---: |
 | Focused graphical Megaflora | 869.406 s | 1,934 | 722 | 5 |
 | Mature explicit domain OFF | 1,077.964 s | 1,934 | 722 | 5 |
+| Mature explicit domain ON | 1,076.485 s | 1,889 | 677 | 5 |
 
 Each preserves 32,768 growth ticks, original fixture and runtime identities,
 original watchdog, natural shutdown and all five actual PNG/publication
@@ -177,3 +178,39 @@ All intervals, exact work, nested exclusions and unattributed spans are retained
 It observes substantial exact emission reuse during growth, but does not
 convert stale viewport timings or Step residuals into GPU cost. It is
 instrumented phase evidence, not a substitute original acceptance run.
+
+## Retained original gallery failure and cross-mission boundary
+
+Mature default naturally exits with failure at 856.290 seconds after 579 checks,
+32,768 growth ticks and 257 pre-cut rest Steps. Its unchanged first gallery
+assertion requires both Main's paused control and the worker's copied paused
+state to be true immediately. No capture, cutting or recovery work executes
+after that failure. This blocks broad Mature admission. The original terminal
+does not record either Boolean at the failing instant.
+
+The separate [boundary observation](parent/STEP-GALLERY-BOUNDARY.json) reproduces
+the same predicate window on untouched B and the candidate, using 1,028 exact
+public Steps on a static world. B has 92 and 51 false predicates; C has 117 and
+75. Every local false row retains the completed authoritative image while
+Main is paused and the copied worker state is not paused. Of 335 false rows,
+324 join the current healthy completion ticket; 11 lack a current ticket and
+remain unassigned. Two independent source/readback reviews agree. This
+establishes a preexisting interface window, not the exact hosted failure's
+causality or equal failure probabilities. No original assertion was repaired
+by a wait or relabelled result.
+
+The [independent source review](render_reuse/STEP-GALLERY-BOUNDARY-INDEPENDENT-REVIEW.md)
+confirms unchanged worker, Shared Workbench, original Step/gallery sources and
+11 relevant Main authority functions. 006B/007 owns the combined boundary
+reconciliation and original requalification. [Live sibling compatibility](render_reuse/CROSS-MISSION-REVIEW.md)
+also identifies A's palette-seal edits in the shared vapour certificate: retain
+C's native scan while applying only reviewed A identity literals.
+
+The [live-body comparison](publication/live-body-source-bccb-summary.json) retains
+a separate adverse result: 128 native and 128 Rapier Steps, exact observed
+active input/body/geometry endpoints, but mean 32-Step block time worsens
+2.944024 to 3.081425 seconds and Step p99 worsens 185.525 to 242.309 ms. Six
+disabled cache-texture digests differ, including between B runs; their exact
+original-shader disabled-branch proof is explicit. Full native eight-byte Cell
+hashes are unavailable under the original live-body capture refusal. No body
+throughput improvement or all-bound-texture equality is claimed.

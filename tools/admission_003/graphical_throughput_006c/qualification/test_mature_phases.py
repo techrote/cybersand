@@ -71,6 +71,19 @@ class MaturePhaseTests(unittest.TestCase):
             with self.subTest(data=data[:50]), self.assertRaises(ValueError):
                 reader.reduce_log(data)
 
+    def test_genuine_failed_terminal_keeps_partial_work_without_future_phase_invention(self):
+        value=terminal();value["ok"]=False;value["failures"]=["gallery frame begins at a paused native boundary: performance-settled"]
+        value["samples"]=[r for r in value["samples"] if r["phase"] in ("growth","mature-before-cut")]
+        value["frames"]=[];value["performance"].pop("response_steps")
+        result=reader.reduce_log(raw(value))
+        self.assertEqual(result["status"],"failed_terminal_observed")
+        self.assertFalse(result["producer_ok"])
+        self.assertEqual(result["work"]["manual"]["mature-before-cut"]["steps"],257)
+        self.assertNotIn("damage-response",result["work"]["manual"])
+        self.assertIsNone(result["phases"]["damage_response"]["wall_seconds"])
+        self.assertEqual(result["phases"]["gallery_capture"]["captures"],[])
+        self.assertFalse(result["original_acceptance_claim"])
+
     def test_removed_step_changed_fixture_and_tick_jump_rejected(self):
         for change in ("step", "fixture", "jump", "capture"):
             value = terminal()

@@ -1,8 +1,10 @@
 # 006C bounded live-body comparison plan
 
-Status: source proposal only. The new observer has not been run or parsed by
-Godot. No graphical or heavyweight local execution is authorized while the
-parent's original full phase observer is active.
+Status: executed in four fresh local graphical processes, B/C/C/B, after the
+parent's original full phase observer completed. All 1,024 probe assertions
+passed. The active-dependency evidence reader passed and refused eight corrupted
+receipt controls. The candidate's pooled Step throughput was adverse; this is
+correctness and workload evidence, not a live-body performance win.
 
 ## Population and unchanged authority
 
@@ -67,22 +69,81 @@ If a stronger hash becomes necessary, coordinate an independently reviewed
 owner-thread read-only observer with the native/Step owner. Do not quietly add
 a worker hook or broaden an authority interface in this graphical lane.
 
-## Future execution and reader
+## Execution and reader
 
-Once the parent releases the graphical slot, first parse the additive observer
-against both exact source trees. Run the same observer bytes in fresh
-processes/profiles in B/C/C/B order, with untouched B defaults and explicit
-material-domain OFF; the frozen candidate enables scan/upload/emission options
-only at launch. Expected bounded work is 128 native plus 128 physical Steps
-across four processes, with startup and all endpoint readbacks outside timing.
+The first additive observer failed Godot parsing because a `Variant` result
+needed an explicit Boolean local type. That exact failed source and log are
+retained. The corrected observer also checks every actual PhysicsServer shape
+against the recorded direct collision-shape population and includes the final
+durable-output assertion in its count. It parsed against both source trees
+before execution. Its executed SHA256 is
+`08ffdf0ad13614897042e89fa1c9315868aa108545ff402f13a0dacb3dabfd8f`.
 
-An independent reader must verify exact source/runtime/fixture hashes, all 32
-unique Steps per process, each one-tick/native/Rapier conservation proof,
-complete raw endpoint bytes, camera and uniform dependencies, collision and
-overlay geometry, and the original within-process actor/material identity
-joins. Report p50/p95/p99/worst/mean request and frame intervals, entire-block
-throughput, process CPU/RSS with explicit host units, all refusals and every
-unmatched physical endpoint. There is no performance result at this checkpoint.
+The same observer bytes ran in fresh processes/profiles in B/C/C/B order, with
+untouched B defaults and explicit material-domain OFF; the frozen candidate
+enabled scan/upload/emission options only at launch. All four completed
+naturally with 256 assertions each, exactly 32 native ticks and 32 actual
+Rapier manual Steps. Startup and all endpoint readbacks were outside timing.
+Actual camera origin was `(0, 0)`, view `(512, 512)`, and zoom `1` in every
+compared Step boundary. Every observed native-work counter, complete native
+RG8 material plane, both material histories, body Float64 state, full collision
+geometry, submitted overlay geometry and terrain geometry matched exactly
+across the four processes. No direct physics or native authority call was added.
+
+`read_body_replay.py` verifies exact source/runtime/fixture hashes, all 32 unique
+Steps per process, each one-tick/native/Rapier conservation proof, complete raw
+endpoint bytes, camera and active uniform dependencies, collision and overlay
+geometry, and the original within-process actor/material identity joins.
+`body_reader_adversaries.py` confirms refusal for missing or duplicate Steps,
+different camera, different geometry, enabled cache, corrupt active texture,
+escaping raw-file path, and an unsupported shader source. All eight refused.
+
+| Measurement | B | Integrated 006C | Change |
+|---|---:|---:|---:|
+| Mean complete 32-Step block | 2.944024 s | 3.081425 s | +4.67% |
+| Mean individual Step acknowledgement | 91.472 ms | 95.777 ms | +4.71% |
+| Step p50 | 85.120 ms | 85.766 ms | +0.76% |
+| Step p95 | 120.208 ms | 128.501 ms | +6.90% |
+| Step p99 / worst | 185.525 ms | 242.309 ms | +30.61% |
+| Mean observed frame interval | 30.487 ms | 31.923 ms | +4.71% |
+| Mean process CPU during fixed block | 16.105 s | 16.175 s | +0.43% |
+| Mean boundary RSS | 1,286.879 MB | 1,281.713 MB | -0.40% |
+
+There are 64 individual Step samples and two whole-process observations per
+source, not a large statistical population. The two candidate block times were
+3.534015 and 2.628835 seconds; the B block times were 2.992922 and 2.895125
+seconds. This spread does not support a body-throughput improvement. Both
+candidate runs observed 106 guarded zero-emission reuses, so an exercised cache
+alone does not establish a whole-application benefit. CPU includes all process
+threads on software rendering; frame intervals are not GPU execution timings.
+
+## Dormant-input discrepancy and limits
+
+The first strict reader refused six endpoint comparisons because the unused
+`palette_cache_texture` returned different HDR bytes, including between the
+two untouched B processes. That reader and its refusal output are retained.
+Every raw byte and actual texture identity remains in the final evidence.
+
+The refined reader permits only this demonstrably unread digest to differ.
+All endpoints must use the exact original shader SHA256
+`884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673`,
+whose complete source is archived, and must report both
+`palette_cache_enabled=false` and `palette_cache_write_enabled=false`. This
+source contains no `CYBER_FULL_HISTORY_TRANSPORT` definition, so its side
+texture reads are preprocessed out. Its remaining cache reads are exclusively
+inside the disabled cache branch. Every other uniform value, texture shape,
+active texture byte and source identity join must still match. Any different
+shader or enabled cache refuses rather than inheriting this classification.
+The report explicitly says `all_bound_uniform_bytes_exact=false` and enumerates
+all six dormant differences.
+
+Both endpoint emission images were exact across all processes. The final Main
+image was exact after the 32 Steps but differed before the block; original
+shader time and UI timing were not frozen, so neither observation is promoted
+to frame-by-frame final-image equality. The complete native eight-byte Cell
+hash remains unavailable under the original live-body ownership refusal.
+This is a bounded unpowered body population, not the original full physics-play
+acceptance workload or a physical GPU result.
 
 The separate `live-body-original23` hosted route recovers the original shader
 observer and qualifies its full standalone numerical population. It remains a
