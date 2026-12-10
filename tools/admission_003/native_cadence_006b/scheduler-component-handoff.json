@@ -1,0 +1,101 @@
+{
+  "application_source": "02ee99eb882890301af2946c4566ab8b64e587eb",
+  "application_tree": "8c3a5229c6ff6a66a7dc719cc52637f182871d10",
+  "baseline_source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "default_policy": {
+    "owner": "normal",
+    "scope_trace": false,
+    "wait": "published_poll"
+  },
+  "experimental_owner_policy": "owner_plus_one",
+  "experimental_wait_modes": [
+    "native_inner_poll",
+    "interruptible_sliced_deadline",
+    "interruptible_remaining_deadline"
+  ],
+  "history_is_not_relabelled": [
+    "Published B failures and original raw traces retained",
+    "Previous helper/cap failures remain evidence against naive full waits",
+    "Earlier local Step small effects are not evidence for new owner policy",
+    "New candidate fixture results are not unmodified B results"
+  ],
+  "independent_native_guard_evidence": {
+    "checks": 11442,
+    "concurrent_scope_populations": "1..32; not a claim of physical simulation worker-population coverage",
+    "header_sha256": "e13e237710a5cf9549aa4949db01afc10182372654b64674c40eee9fc19dd488",
+    "receipt": "evidence/qualification/owner-policy-native-qualified/qualification.json",
+    "scope": "portable+Windows-source API controls; actual final header recompiled normal ASan/UBSan TSan"
+  },
+  "local_development_evidence": {
+    "failed_observer_allowlist_preserved": "evidence/scheduler/step-v3-local-smoke/receipt.json",
+    "native_sha256": "e4e4a12cbe323c619f3fc70a614ef5b6a285aec141fe55abd79fd7c47773f6a7",
+    "owner_contract_inapplicable_linux_checks": 73,
+    "owner_contract_normal_checks": 54,
+    "scope": "GCC14 development only; not pinned producer",
+    "step_v3_checks": 126,
+    "step_v3_count_per_phase": 4,
+    "step_v3_smoke": "evidence/scheduler/step-v3-local-smoke-repaired-observer/receipt.json"
+  },
+  "original_body_join": "evidence/scheduler/owner-policy-body-remaining-02ee.json",
+  "pending": [
+    "Genuine frozen producer identities and source-input join",
+    "Actual Windows policy-only/wait-only/combined fixed-work comparison and CPU/frame tradeoffs",
+    "Original72-case numerical/lifecycle candidate population",
+    "Original two graphical routes with four same-host policy arms each and unchanged1200 watchdog",
+    "Full64+64 paused-Step policy comparison with separate observer custody",
+    "Final scientific applicability reconciliation by independent authority"
+  ],
+  "production_components": [
+    {
+      "path": "godot/scripts/simulation_worker.gd",
+      "sha256": "e75895ad2573ce4fe156009617453ab6999ec65f1be7935ab63835ad2428815a"
+    },
+    {
+      "path": "godot/native_extension/cyber_native_cadence_wait.hpp",
+      "sha256": "0c5f3664057d0d07c4cd01eb99246a3df0ae81efab4863ddec88dc6716eeda80"
+    },
+    {
+      "path": "godot/native_extension/cyber_native_owner_policy.hpp",
+      "sha256": "d0415647a314c6ce0e2e4bf2b7fea6236d8dc3dfa64ec5aa81cf89af0015e20f"
+    },
+    {
+      "path": "godot/native_extension/scheduler_deadline_wait.hpp",
+      "sha256": "c6a41cc2e144d9a376e33e1ecb6a531f7c825b6b459d7f861184891108dc9d2c"
+    },
+    {
+      "path": "godot/native_extension/worker_owner_priority_scope.hpp",
+      "sha256": "e13e237710a5cf9549aa4949db01afc10182372654b64674c40eee9fc19dd488"
+    },
+    {
+      "path": "godot/native_extension/register_types.cpp",
+      "sha256": "314b5de327cf70bf9f39fd4f20b3497b08f6045c4d27bc120e4cec689f1f46ac"
+    }
+  ],
+  "protected_interfaces": {
+    "catch_up_policy": "unchanged",
+    "completed_image_acknowledgement": "unchanged native publication, immutable image identity, generation and admission tokens",
+    "deadline_interval_usec": 16667,
+    "debt_reset_intervals": 3,
+    "graphical_sibling_006C": [
+      "No Main/render_resource/texture/composition/presentation edits",
+      "No changes to snapshot or acknowledgement interfaces"
+    ],
+    "mechanical_owner": "unchanged join before Main custody; refusal restart creates a fresh scope serial",
+    "paused_step": "unchanged admission and exact native execution; no new Step wake",
+    "physical_tick_admission": "unchanged owner and generation predicates; wait return codes never authorize a tick",
+    "shader_sibling_006A": "No shader or startup-policy change; graphical timing remains dependent on actual renderer/host policy",
+    "simulation_rate_hz": 60
+  },
+  "readers": {
+    "limitations": "Value controls never substitute for actual source, producer, host and process custody",
+    "original_scope_adverse_rejections": 184,
+    "original_scope_driver_sha256": "ff1cedab7a516d336f650a39aace877f9e6654e80999458a414fa2e7cc354c74",
+    "step_additive_adverse_rejections": 49,
+    "step_original_adverse_rejections": 135,
+    "step_unequal_work_rejections": 6,
+    "step_value_reader_sha256": "0a897ed4502d43e76bce8cfa94a9da492d04fafb45483ef6de0782c896304ace"
+  },
+  "schema": "cybersand.006b.scheduler-component-handoff.v1",
+  "selection": "No production default change selected by this component receipt",
+  "state": "experimental_default_off_hosted_qualification_pending"
+}

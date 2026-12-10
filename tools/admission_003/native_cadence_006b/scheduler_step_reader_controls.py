@@ -129,7 +129,7 @@ def additive_controls(fixtures, reference_identity):
         ("qpc_after", 1, "Invalid paired QPC/Godot witness"),
         ("clock_godot_usec", windows["phases"][0]["initial_physical"]["owner_cpu_before"]["observed_godot_usec"]+1,
          "Invalid paired QPC/Godot witness"),
-        ("schema", "cybersand.native-owner-thread-accounting.v3", "CPU accounting method does not match"),
+        ("schema", "cybersand.native-owner-thread-accounting.v3", "CPU accounting schema changed"),
         ("schema", "cybersand.native-owner-thread-accounting.v1", "CPU accounting schema changed"),
     ):
         reject("v2_"+key+"_"+str(value), windows, change(start+[key], value), reason)
@@ -155,6 +155,76 @@ def additive_controls(fixtures, reference_identity):
            lambda d: [sample.update(schema="cybersand.native-owner-thread-accounting.v1")
                       for sample in accounting_samples(d)],
            "V1 CPU accounting includes unvalidated v2 clock fields")
+
+    # A 500 kHz QPC can produce only even Godot microseconds. Wide
+    # brackets cannot authenticate the odd timestamp between physical ticks.
+    submhz = copy.deepcopy(windows)
+    for sample in accounting_samples(submhz):
+        time = sample["clock_godot_usec"] // 2 * 2
+        sample.update(qpc_frequency=500_000, clock_godot_usec=time,
+                      qpc_before=1_000_000_000+time//2-1, qpc_after=1_000_000_000+time//2+1)
+    positive("windows_v2_submegahertz_representable_bins", submhz)
+    reject("v2_submegahertz_empty_quantization_bin", submhz,
+           change(start+["clock_godot_usec"], accounting_samples(submhz)[0]["clock_godot_usec"]-1),
+           "Godot timestamp has no representable QPC tick")
+
+    modern_linux = copy.deepcopy(linux)
+    modern_windows = copy.deepcopy(windows)
+    for document in (modern_linux, modern_windows):
+        for sample in accounting_samples(document):
+            is_windows = document["platform"] == "Windows"
+            sample.update(schema="cybersand.native-owner-thread-accounting.v3", priority_valid=is_windows,
+                          relative_priority=0, process_priority_class=0x8000 if is_windows else 0,
+                          dynamic_boost_disabled=False, priority_query_error=0,
+                          process_class_query_error=0, boost_query_error=0)
+    positive("linux_v3_inapplicable_policy", modern_linux)
+    positive("windows_v3_normal_policy", modern_windows)
+    modern_one = copy.deepcopy(modern_windows)
+    for sample in accounting_samples(modern_one):
+        sample["relative_priority"] = 1
+    positive("windows_v3_actual_plus_one_policy", modern_one)
+    modern_unavailable = copy.deepcopy(modern_windows)
+    for sample in accounting_samples(modern_unavailable):
+        sample.update(priority_valid=False, relative_priority=0, process_priority_class=0, priority_query_error=5)
+    positive("windows_v3_explicit_policy_query_unavailable", modern_unavailable)
+    for key, value, reason in (
+        ("priority_valid", 1, "Invalid v3 owner policy availability"),
+        ("dynamic_boost_disabled", 0, "Invalid v3 owner policy availability"),
+        ("relative_priority", True, "Invalid integer"),
+        ("relative_priority", 1.0, "Invalid integer"),
+        ("relative_priority", 3, "Invalid actual owner policy witness"),
+        ("process_priority_class", True, "Invalid integer"),
+        ("process_priority_class", 1, "Invalid actual owner policy witness"),
+        ("priority_query_error", False, "Invalid integer"),
+        ("process_class_query_error", 0.0, "Invalid integer"),
+        ("boost_query_error", -1, "Invalid integer"),
+        ("priority_query_error", 5, "Invalid actual owner policy witness"),
+        ("relative_priority", 1, "Actual owner scheduling policy changed"),
+        ("dynamic_boost_disabled", True, "Actual owner scheduling policy changed"),
+        ("process_priority_class", 0x20, "Actual owner scheduling policy changed"),
+    ):
+        reject("v3_"+key+"_"+str(value), modern_windows, change(start+[key], value), reason)
+    reject("v3_unavailable_values", modern_unavailable, change(start+["relative_priority"], 1),
+           "Unavailable owner policy contains fabricated values")
+    reject("v3_missing_policy_field", modern_windows,
+           lambda d: accounting_samples(d)[0].pop("priority_query_error"), "Invalid v3 owner policy availability")
+    reject("v3_availability_changed", modern_windows,
+           lambda d: accounting_samples(d)[0].update(priority_valid=False, process_priority_class=0),
+           "Owner policy availability changed")
+    reject("v3_linux_query_error", modern_linux, change(start+["priority_query_error"], 1),
+           "Linux owner policy contains Windows state")
+    reject("v3_linux_fake_windows_policy", modern_linux,
+           lambda d: accounting_samples(d)[0].update(priority_valid=True, process_priority_class=0x8000),
+           "Invalid actual owner policy witness")
+    for version in (1,2):
+        downgraded = copy.deepcopy(modern_windows)
+        for sample in accounting_samples(downgraded):
+            sample["schema"] = "cybersand.native-owner-thread-accounting.v"+str(version)
+            if version==1:
+                for key in reader.QPC_FIELDS:
+                    sample.pop(key)
+        reject("v3_policy_downgrade_to_v"+str(version), downgraded, lambda d: None,
+               "Legacy CPU accounting includes unvalidated v3 policy fields")
 
     explicit = copy.deepcopy(fixtures["reference"])
     def policies(document):

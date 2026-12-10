@@ -216,7 +216,7 @@ func run() -> void:
 		step_worker.set_render_snapshot_hz(render_hz)
 		var mode: String = str(step_wait_policy().get("mode",""))
 		require(arm=="observation" or (arm=="reference" and mode=="published_poll") \
-			or (arm=="candidate" and mode in ["native_inner_poll","interruptible_sliced_deadline"]),
+			or (arm=="candidate" and mode in ["native_inner_poll","interruptible_sliced_deadline","interruptible_remaining_deadline"]),
 			"requested Step observation arm matches actual wait policy")
 		if await run_step_phase("wall",false,count,workers,render_hz):
 			await run_step_phase("falling_water",true,count,workers,render_hz)

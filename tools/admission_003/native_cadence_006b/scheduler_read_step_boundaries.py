@@ -23,6 +23,8 @@ TUNING = {"substeps": 2, "active_rows": 24, "gain": 48, "gain_confined": 12,
           "empty_pour_shift": 3, "flow_share_shift": 2, "adhesion_shift": 2}
 MODES = {"published_poll", "native_inner_poll", "interruptible_sliced_deadline", "interruptible_remaining_deadline"}
 QPC_FIELDS = {"qpc_valid", "qpc_frequency", "qpc_before", "qpc_after", "clock_godot_usec"}
+OWNER_POLICY_FIELDS = {"priority_valid", "relative_priority", "process_priority_class", "dynamic_boost_disabled",
+                       "priority_query_error", "process_class_query_error", "boost_query_error"}
 
 
 def require(condition, reason):
@@ -187,7 +189,8 @@ def owner_paired_clock(samples, platform):
         require(all(not (QPC_FIELDS & set(sample)) for sample in samples),
                 "V1 CPU accounting includes unvalidated v2 clock fields")
         return None
-    require(schemas == {"cybersand.native-owner-thread-accounting.v2"}, "Unknown CPU accounting schema")
+    require(schemas in ({"cybersand.native-owner-thread-accounting.v2"}, {"cybersand.native-owner-thread-accounting.v3"}),
+            "Unknown CPU accounting schema")
     for sample in samples:
         require(type(sample.get("qpc_valid")) is bool, "Invalid paired QPC availability")
         for key in QPC_FIELDS - {"qpc_valid"}:
@@ -208,6 +211,9 @@ def owner_paired_clock(samples, platform):
     require(all(sample["qpc_frequency"] == frequency for sample in samples)
             and all(a["qpc_after"] < b["qpc_before"] for a, b in zip(samples, samples[1:])),
             "Paired QPC frequency or order changed")
+    require(all((sample["clock_godot_usec"]*frequency+999_999)//1_000_000
+                < ((sample["clock_godot_usec"]+1)*frequency+999_999)//1_000_000 for sample in samples),
+            "Godot timestamp has no representable QPC tick")
     lower = [(sample["qpc_before"]*1_000_000-(sample["clock_godot_usec"]+1)*frequency)//1_000_000+1
              for sample in samples]
     upper = [(sample["qpc_after"]*1_000_000-sample["clock_godot_usec"]*frequency)//1_000_000
@@ -217,6 +223,47 @@ def owner_paired_clock(samples, platform):
     return {"available": True, "frequency": frequency, "godot_qpc_origin_bounds": [origin_low, origin_high],
             "epoch_equated": False,
             "scope": "Four actual owner accounting brackets; Step timing remains in Godot microseconds"}
+
+
+def owner_policy_observation(samples, platform):
+    """Read-only policy witnesses; never infer a scope restoration from samples."""
+    present = [sample for sample in samples if sample.get("reason") != "accounting_binding_unavailable"]
+    if not present:
+        return None
+    modern = samples[0]["schema"] == "cybersand.native-owner-thread-accounting.v3"
+    if not modern:
+        require(all(not (OWNER_POLICY_FIELDS & set(sample)) for sample in samples),
+                "Legacy CPU accounting includes unvalidated v3 policy fields")
+        return None
+    errors = ("priority_query_error", "process_class_query_error", "boost_query_error")
+    for sample in samples:
+        require(OWNER_POLICY_FIELDS <= set(sample)
+                and type(sample["priority_valid"]) is bool and type(sample["dynamic_boost_disabled"]) is bool,
+                "Invalid v3 owner policy availability")
+        integer(sample["relative_priority"], "owner relative priority", -15)
+        integer(sample["process_priority_class"], "owner process class")
+        for key in errors:
+            integer(sample[key], "owner "+key)
+        if sample["priority_valid"]:
+            require(platform == "Windows" and sample["relative_priority"] in (-15,-2,-1,0,1,2,15)
+                    and sample["process_priority_class"] in (0x40,0x4000,0x20,0x8000,0x80,0x100)
+                    and all(sample[key] == 0 for key in errors), "Invalid actual owner policy witness")
+        else:
+            require(sample["relative_priority"] == sample["process_priority_class"] == 0
+                    and sample["dynamic_boost_disabled"] is False,
+                    "Unavailable owner policy contains fabricated values")
+        if platform == "Linux":
+            require(sample["priority_valid"] is False and all(sample[key] == 0 for key in errors),
+                    "Linux owner policy contains Windows state")
+    require(all(sample["priority_valid"] == samples[0]["priority_valid"] for sample in samples),
+            "Owner policy availability changed")
+    if not samples[0]["priority_valid"]:
+        return {"available": False, "query_errors": [{key: sample[key] for key in errors} for sample in samples]}
+    fields = ("relative_priority", "process_priority_class", "dynamic_boost_disabled")
+    require(all(all(sample[key] == samples[0][key] for key in fields) for sample in samples),
+            "Actual owner scheduling policy changed during Step phase")
+    return {"available": True, **{key: samples[0][key] for key in fields},
+            "scope": "Four read-only owner policy samples; native scope and restoration require separate process receipts"}
 
 
 def owner_cpu_window(phase, platform, rows, binding_available):
@@ -235,7 +282,8 @@ def owner_cpu_window(phase, platform, rows, binding_available):
             require(sample["valid"] is False and binding_available is False,
                     "Unavailable CPU binding contradicts actual capability")
             continue
-        require(sample.get("schema") in ("cybersand.native-owner-thread-accounting.v1", "cybersand.native-owner-thread-accounting.v2")
+        require(sample.get("schema") in ("cybersand.native-owner-thread-accounting.v1", "cybersand.native-owner-thread-accounting.v2",
+                                        "cybersand.native-owner-thread-accounting.v3")
                 and sample.get("method") == method, "CPU accounting method does not match the platform")
         integer(sample["thread_id"], "CPU thread identity", 1)
         integer(sample["process_id"], "CPU process identity", 1)
@@ -244,11 +292,14 @@ def owner_cpu_window(phase, platform, rows, binding_available):
                 "Invalid CPU accounting-resolution witness")
         integer(sample["cycles"], "thread cycle counter")
     paired_clock = owner_paired_clock(samples, platform)
+    observed_policy = owner_policy_observation(samples, platform)
     if not all(sample["valid"] for sample in samples):
         result = {"milliseconds": None, "available": False,
                   "reason": "One or more actual owner CPU accounting samples explicitly unavailable"}
         if paired_clock is not None:
             result["paired_clock"] = paired_clock
+        if observed_policy is not None:
+            result["observed_owner_policy"] = observed_policy
         return result
     require(all(all(sample[key] == samples[0][key] for key in ("thread_id", "process_id", "method"))
                 for sample in samples), "CPU owner changed")
@@ -260,6 +311,8 @@ def owner_cpu_window(phase, platform, rows, binding_available):
               "effective_accounting_resolution_known": False}
     if paired_clock is not None:
         result["paired_clock"] = paired_clock
+    if observed_policy is not None:
+        result["observed_owner_policy"] = observed_policy
     return result
 
 
