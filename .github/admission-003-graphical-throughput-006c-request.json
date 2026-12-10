@@ -2,9 +2,22 @@
   "schema": "cybersand.006c.request.v1",
   "branch": "renaissance/admission-003-graphical-throughput-006c",
   "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
-  "sequence": 1,
-  "purpose": "Exact-source original control screening; no complete campaign or runtime publication",
+  "sequence": 2,
+  "purpose": "Integrated default-OFF resource candidate: exact ANGLE ownership gate, original graphical routes and numerical preservation; no complete campaign or runtime publication",
   "balanced_route": "step",
-  "configuration": {"CYBERSAND_VAPOUR_NATIVE_SCAN": "1"},
-  "routes": ["vapour-source", "vapour-render", "step", "source-controls"]
+  "configuration": {
+    "CYBERSAND_VAPOUR_NATIVE_SCAN": "1",
+    "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+    "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+    "CYBERSAND_EMISSION_REUSE_TRACE": "1"
+  },
+  "routes": [
+    "candidate-controls", "mature-domain-off", "focused-megaflora",
+    "mature-default", "mature-domain-on", "mature-region-on",
+    "main", "material-lab", "wave", "step", "liquid", "focused-water",
+    "publication-history", "capture", "architecture", "source-controls",
+    "render-controls", "region-controls", "vapour-source", "vapour-render",
+    "display-emission", "display-cache", "display-sampling", "display-history",
+    "full-history-visual", "live-body-original23", "native-gl-atlas"
+  ]
 }

@@ -1,0 +1,31 @@
+{
+  "schema": "cybersand.006c.emission-independent-replay.v1",
+  "controls": {
+    "status": "PASS",
+    "rows": 86,
+    "raw_frames_replayed": 362,
+    "nested_property_list_draws": 6,
+    "first_and_steady_raw_equality": true,
+    "identity": {
+      "helper_sha256": "bfdf3a02c144c9bc8c3f93b070aa84733068614fb15ded2203dd08cfa946cc20",
+      "certificate_sha256": "29feb0d05a230242d1f9cc95ffff1cfe652d6ed4dc9be620958802dfee30cf3b",
+      "fixture_sha256": "2d994200e644a62d337b7753dfa0ba65d1856d144aaf4d52a0fa1c54a1b3357c",
+      "emission_sha256": "35935a4e0d3793abc5e04bfa9b93eafb8f1e33a6ed55d178ee502ebf770fd62d",
+      "driver": "opengl3",
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "engine": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      }
+    },
+    "log_sha256": "291aa88ae67c4222c2e7566c67d73f7d296fe0d617fe2ef9f0f262f0ccde1144",
+    "scope": "additive render-resource correctness only"
+  }
+}

@@ -35,7 +35,28 @@ PROTECTED = (
     "tools/admission_003/completion_002/qualification/run_candidate_controls.py",
     ".github/workflows/cumulative-foundation-001.yml",
     ".github/workflows/admission-003-completion-002.yml",
+    "tools/ci/probe_foundation_display_split.py",
+    "tools/ci/probe_foundation_full_history_visual.py",
+    "tools/play/run_palette_shader_qualification.py",
+    "tools/play/palette_qualification_contract.py",
+    "godot/tests/probe_foundation_emission_hotpath.gd",
+    "godot/tests/probe_foundation_palette_prepass.gd",
+    "godot/tests/probe_foundation_palette_sampling.gd",
+    "godot/tests/probe_foundation_viewport_history.gd",
+    "godot/tests/probe_foundation_palette_full_history.gd",
 )
+NUMERICAL_ROUTES = {
+    "display-emission": {"platform": "windows", "flag": "--emission-probe", "outer_seconds": 4800},
+    "display-cache": {"platform": "windows", "flag": "--cache-probe", "outer_seconds": 4800},
+    "display-sampling": {"platform": "windows", "flag": "--sampling-probe", "outer_seconds": 4800},
+    "display-history": {"platform": "windows", "flag": "--history-probe", "outer_seconds": 4800},
+    "full-history-visual": {"platform": "windows", "outer_seconds": 7800},
+    "live-body-original23": {"platform": "windows", "outer_seconds": 7680},
+    "native-gl-atlas": {"platform": "linux", "group": "visual", "shard_index": 1, "outer_seconds": 12764},
+}
+ADDITIVE_ROUTES = {"candidate-controls": {"additive": True,
+    "scripts": ("test_exact_material_upload_006c", "probe_graphical_006c_emission_reuse"),
+    "scope": "New 006C resource controls, not original acceptance fixtures"}}
 ROUTES = {
     "mature-default": {"group": "mature", "domain": "default", "region": "off"},
     "mature-domain-off": {"group": "mature", "domain": "off", "region": "off"},
@@ -85,8 +106,15 @@ def load_originals(root: Path):
 
 
 def select(route, platform, originals):
-    require(route in ROUTES, "Unknown 006C route: " + str(route))
     runner, windows, foundation, controls, _ = originals
+    require(route in ROUTES or route in ADDITIVE_ROUTES, "Unknown 006C route: " + str(route))
+    if route in ADDITIVE_ROUTES:
+        scripts = ADDITIVE_ROUTES[route]["scripts"]
+        require(all((runner.ROOT / "godot/tests" / (name + ".gd")).is_file() for name in scripts),
+                "The selected source does not contain both additive candidate controls")
+        backend = ("--rendering-driver", "opengl3_angle") if platform == "windows" else ()
+        return [runner.Case(name, (*backend, "--script", "res://tests/" + name + ".gd"), 1200, 20, True)
+                for name in scripts]
     discovered = runner.discover_cases()
     spec = ROUTES[route]
     if "group" in spec:
@@ -137,6 +165,8 @@ def inventory(root, platform, originals):
             "current_case_counts": {"linux": len(cases), "windows": len(windows)},
             "routes": {name: {"selection": spec, "cases": [runner.case_dict(c) for c in select(name, platform, originals)]}
                        for name, spec in ROUTES.items()},
+            "separate_original_numerical_routes": NUMERICAL_ROUTES,
+            "separate_additive_candidate_routes": ADDITIVE_ROUTES,
             "original_branch_predicates_preserved": True,
             "forwarding_reason": "Original focused workflow restricts recovery jobs to the principal branch. This observer selects unchanged registered cases directly.",
             "complete_109_job_campaign_dispatched": False,
@@ -147,13 +177,21 @@ def request_matrix(value):
     require(value.get("schema") == "cybersand.006c.request.v1", "Wrong request schema")
     require(value.get("baseline") == BASELINE and value.get("branch") == BRANCH, "Wrong source baseline or branch")
     routes = value.get("routes")
-    require(isinstance(routes, list) and 1 <= len(routes) <= len(ROUTES) and len(set(routes)) == len(routes),
+    all_routes = set(ROUTES) | set(NUMERICAL_ROUTES) | set(ADDITIVE_ROUTES)
+    require(isinstance(routes, list) and 1 <= len(routes) <= len(all_routes) and len(set(routes)) == len(routes),
             "Request must select a bounded unique route population")
-    require(all(route in ROUTES for route in routes), "Unknown requested route")
+    require(all(route in all_routes for route in routes), "Unknown requested route")
     pair = value.get("balanced_route")
     require(pair == "step", "Unsupported balanced route")
-    configuration(value.get("configuration", {}))
-    return {"include": [{"route": route} for route in routes]}
+    configured = configuration(value.get("configuration", {}))
+    if "candidate-controls" in routes:
+        require(all(configured.get(key) == "1" for key in
+                    ("CYBERSAND_EXACT_MATERIAL_UPLOAD", "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE")),
+                "Candidate resource controls require explicit enabled upload and emission mechanisms")
+    windows = [route for route in routes if route not in ("native-gl-atlas", "candidate-controls")]
+    require(windows, "At least one bounded Windows original/control is required before the separate native atlas")
+    return {"include": [{"route": route, "kind": "numerical" if route in NUMERICAL_ROUTES else "original"}
+                        for route in windows]}
 
 
 def configuration(value):
@@ -180,6 +218,8 @@ def main(argv=None):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
                 handle.write("matrix=" + json.dumps(result["matrix"], separators=(",", ":")) + "\n")
                 handle.write("balanced_route=" + request["balanced_route"] + "\n")
+                handle.write("native_gl_atlas=" + str("native-gl-atlas" in request["routes"]).lower() + "\n")
+                handle.write("candidate_controls=" + str("candidate-controls" in request["routes"]).lower() + "\n")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({"counts": result["current_case_counts"], "routes": list(result["routes"]), "execution_claim": False}))

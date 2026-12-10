@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -18,7 +19,7 @@ import platform
 import sys
 import time
 
-from original_routes import ROUTES, configuration, load_originals, protected_inputs, request_matrix, require, select
+from original_routes import ADDITIVE_ROUTES, ROUTES, configuration, git, load_originals, protected_inputs, request_matrix, require, select
 
 
 def observer_identity():
@@ -29,6 +30,44 @@ def observer_identity():
 def validate_case(case, process, raw, directory, source, platform_name, spec, originals):
     runner, _windows, _foundation, controls, _runtime = originals
     result = {}
+    if spec.get("additive"):
+        require(case.requires_display and process.get("natural_completion") is True and process.get("returncode") == 0,
+                "Additive candidate control must complete as an actual graphical process")
+        require("--headless" not in process.get("command", []), "Headless candidate control cannot qualify graphical resources")
+        if case.name == "test_exact_material_upload_006c":
+            rows = [json.loads(line.removeprefix("EXACT_MATERIAL_UPLOAD_006C_RESULT "))
+                    for line in raw.splitlines() if line.startswith("EXACT_MATERIAL_UPLOAD_006C_RESULT ")]
+            require(len(rows) == 1, "Additive publication terminal missing or duplicated")
+            row = rows[0]
+            require(row.get("checks") == 114 and row.get("failures") == 0 and row.get("graphical") is True
+                    and row.get("actual_texture_readbacks") == 18 and row.get("native_domain") is True,
+                    "Complete 114-check graphical publication control or 18 actual readbacks missing")
+            require(row.get("backend") == ("opengl3_angle" if platform_name == "windows" else "opengl3")
+                    and row.get("engine", {}).get("hash") == "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+                    "Candidate publication engine/backend differs")
+            result["additive_publication"] = row
+        else:
+            require(case.name == "probe_graphical_006c_emission_reuse", "Unknown additive candidate fixture")
+            relative = "tools/admission_003/graphical_throughput_006c/render_reuse/read_emission_evidence.py"
+            path = runner.ROOT / relative
+            require(path.read_bytes() == git(runner.ROOT, "show", source + ":" + relative),
+                    "Additive raw HDR reader differs from the frozen source")
+            module_spec = importlib.util.spec_from_file_location("source_pinned_emission_reader", path)
+            require(module_spec is not None and module_spec.loader is not None, "Cannot load raw HDR reader")
+            module = importlib.util.module_from_spec(module_spec)
+            module_spec.loader.exec_module(module)
+            # The independent byte reader expects this canonical name. It is
+            # an exact retained copy of the original supervisor's log bytes.
+            canonical = directory / "process.log"
+            canonical.write_bytes((directory / process["log"]).read_bytes())
+            result["additive_emission"] = module.controls(directory, runner.ROOT)
+            require(result["additive_emission"].get("rows") == 86
+                    and result["additive_emission"].get("raw_frames_replayed") == 362,
+                    "Latest both-history forced-draw control population is incomplete")
+            require(result["additive_emission"]["identity"]["driver"] ==
+                    ("opengl3_angle" if platform_name == "windows" else "opengl3"), "Additive emission backend differs")
+            result["raw_hdr_reader_sha256"] = runner.sha256(path)
+        return result
     literal_footers = {
         "test_vapour_zero_source_certificate": "VAPOUR_ZERO_SOURCE_CERTIFICATE: 62 assertions, 0 failures",
         "test_material_glow_control": "MATERIAL_GLOW_CONTROL: 30 assertions, 0 failures",
@@ -95,7 +134,7 @@ def validate_case(case, process, raw, directory, source, platform_name, spec, or
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[4])
-    parser.add_argument("--route", choices=tuple(ROUTES), required=True)
+    parser.add_argument("--route", choices=(*ROUTES, *ADDITIVE_ROUTES), required=True)
     parser.add_argument("--expected-source", required=True)
     parser.add_argument("--platform", choices=("windows", "linux"), required=True)
     parser.add_argument("--godot-archive", type=Path, required=True)
@@ -109,19 +148,21 @@ def main(argv=None):
     output.mkdir(parents=True, exist_ok=False)
     originals = load_originals(root)
     runner, windows, foundation, controls, runtime = originals
-    spec = ROUTES[args.route]
+    spec = (ROUTES | ADDITIVE_ROUTES)[args.route]
     config_source = args.request or args.configuration
     config_bytes = config_source.read_bytes() if config_source else None
     config_value = json.loads(config_bytes) if config_bytes is not None else {}
     if args.request:
         request_matrix(config_value)
+        require(args.route in config_value["routes"], "Route is not present in the sealed request")
         config_value = config_value.get("configuration", {})
     selected_configuration = configuration(config_value)
     report = {"schema": "cybersand.006c.original-observer.v1", "status": "running", "completed": False,
               "route": args.route, "selection": spec, "cases": [], "errors": [],
               "configuration": selected_configuration,
               "configuration_source": {"path": str(config_source.resolve()), "sha256": hashlib.sha256(config_bytes).hexdigest()} if config_source else None,
-              "observer": observer_identity(), "original_acceptance_fixture": True,
+              "observer": observer_identity(), "original_acceptance_fixture": not spec.get("additive", False),
+              "additive_candidate_controls": spec.get("additive", False),
               "runtime_mode": "committed retained binaries after complete current native-input equality",
               "full_campaign_qualification": False, "physical_owner_acceptance": False,
               "run_id": os.environ.get("GITHUB_RUN_ID"), "attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
@@ -169,6 +210,8 @@ def main(argv=None):
                 environment.update(controls.material_domain_environment(spec["domain"]))
                 environment["CYBERSAND_PALETTE_STATIC_REGION_CACHE"] = "1" if spec["region"] == "on" else "0"
             environment.update(selected_configuration)
+            if index and case.name == "probe_graphical_006c_emission_reuse":
+                environment["CYBERSAND_006C_EMISSION_OUTPUT"] = str(directory / "frames")
             if index and spec.get("group") in ("main", "mature"):
                 environment["CYBERSAND_LAUNCH_READY_RECEIPT"] = str(directory / "installed-world.json")
                 environment["CYBERSAND_LAUNCH_QUIT_AFTER_READY"] = "0"

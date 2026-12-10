@@ -1,0 +1,178 @@
+{
+  "schema": "cybersand.006c.emission-independent-replay.v1",
+  "controls": {
+    "status": "PASS",
+    "rows": 70,
+    "raw_frames_replayed": 286,
+    "nested_property_list_draws": 2,
+    "first_and_steady_raw_equality": true,
+    "identity": {
+      "helper_sha256": "21f47172c3c6003337edc1982987147454a0e5e72c9c8b7cfd495c153557345b",
+      "certificate_sha256": "29feb0d05a230242d1f9cc95ffff1cfe652d6ed4dc9be620958802dfee30cf3b",
+      "fixture_sha256": "1251e84dc2e0d24cf258e6128f80820d8ee51e0d251de391eabf5d5a7541b4f7",
+      "emission_sha256": "35935a4e0d3793abc5e04bfa9b93eafb8f1e33a6ed55d178ee502ebf770fd62d",
+      "driver": "opengl3",
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "engine": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      }
+    },
+    "log_sha256": "fbc700525f45eefb87d6c776a58010bebb1fe4d018e94ee13dea18bf27bbac92",
+    "scope": "additive render-resource correctness only"
+  },
+  "benchmark": {
+    "status": "PASS",
+    "rows": 16,
+    "actual_publications": 1024,
+    "raw_frames_replayed": 32,
+    "equal_input_tapes": true,
+    "same_process_abba": true,
+    "identity": {
+      "helper_sha256": "21f47172c3c6003337edc1982987147454a0e5e72c9c8b7cfd495c153557345b",
+      "certificate_sha256": "29feb0d05a230242d1f9cc95ffff1cfe652d6ed4dc9be620958802dfee30cf3b",
+      "fixture_sha256": "e2a91ff5e54e9275ecb3d33bd938995066409f6242cb323de85a56c0b1b8ffb1",
+      "emission_sha256": "35935a4e0d3793abc5e04bfa9b93eafb8f1e33a6ed55d178ee502ebf770fd62d",
+      "driver": "opengl3",
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "engine": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      }
+    },
+    "log_sha256": "b6f5a37cc7f4dc1f6503f787687024203d685638e66fd1e9bc038d0360d08396",
+    "results": {
+      "static_repeat": {
+        "literal": {
+          "n": 128,
+          "mean_ms": 16.720453125,
+          "p50_ms": 13.4195,
+          "p95_ms": 29.881,
+          "p99_ms": 36.191,
+          "worst_ms": 121.031
+        },
+        "reuse": {
+          "n": 128,
+          "mean_ms": 9.825078125,
+          "p50_ms": 7.3405,
+          "p95_ms": 14.62,
+          "p99_ms": 71.877,
+          "worst_ms": 117.822
+        },
+        "mean_improvement_percent": 41.23916348708403,
+        "godot_tracked_static_memory_delta_bytes": {
+          "literal": [
+            4832,
+            4656
+          ],
+          "reuse": [
+            4656,
+            4656
+          ]
+        }
+      },
+      "zero_changing": {
+        "literal": {
+          "n": 128,
+          "mean_ms": 15.499546875,
+          "p50_ms": 13.938,
+          "p95_ms": 26.57,
+          "p99_ms": 31.961,
+          "worst_ms": 84.172
+        },
+        "reuse": {
+          "n": 128,
+          "mean_ms": 8.4285703125,
+          "p50_ms": 7.539,
+          "p95_ms": 12.813,
+          "p99_ms": 17.726,
+          "worst_ms": 52.986
+        },
+        "mean_improvement_percent": 45.620537293933,
+        "godot_tracked_static_memory_delta_bytes": {
+          "literal": [
+            4656,
+            4656
+          ],
+          "reuse": [
+            4656,
+            4656
+          ]
+        }
+      },
+      "static_changing": {
+        "literal": {
+          "n": 128,
+          "mean_ms": 13.670140625,
+          "p50_ms": 11.633,
+          "p95_ms": 21.79,
+          "p99_ms": 25.091,
+          "worst_ms": 100.51
+        },
+        "reuse": {
+          "n": 128,
+          "mean_ms": 15.5373046875,
+          "p50_ms": 13.613,
+          "p95_ms": 24.165,
+          "p99_ms": 43.852,
+          "worst_ms": 72.144
+        },
+        "mean_improvement_percent": -13.658704132752852,
+        "godot_tracked_static_memory_delta_bytes": {
+          "literal": [
+            4656,
+            4656
+          ],
+          "reuse": [
+            4656,
+            4656
+          ]
+        }
+      },
+      "animated_refusal": {
+        "literal": {
+          "n": 128,
+          "mean_ms": 21.1905,
+          "p50_ms": 16.616,
+          "p95_ms": 50.912,
+          "p99_ms": 89.595,
+          "worst_ms": 199.441
+        },
+        "reuse": {
+          "n": 128,
+          "mean_ms": 16.1484609375,
+          "p50_ms": 13.963,
+          "p95_ms": 25.449,
+          "p99_ms": 70.696,
+          "worst_ms": 112.161
+        },
+        "mean_improvement_percent": 23.793865470375874,
+        "godot_tracked_static_memory_delta_bytes": {
+          "literal": [
+            4656,
+            4656
+          ],
+          "reuse": [
+            4656,
+            4656
+          ]
+        }
+      }
+    },
+    "scope": "presentation component; natural wall time includes all frame work/waits; no GPU timing or application acceptance"
+  }
+}

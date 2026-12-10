@@ -507,6 +507,40 @@ and fallback owner checks, the software shader-compiler memory failure and its
 dispatch repair. Software-rendered correctness does not establish target-GPU
 performance or owner visual acceptance.
 
+## 006C exact publication and emission experiments
+
+**Isolated donor / Draft / HOLD:** the two default-OFF
+[launch selectors](../reference/configuration-reference.md#006c-graphical-throughput-candidates)
+have separate contracts. Exact material upload compares every byte against the
+same privately created backing and retains the original notification order.
+It does not reuse the final displayed picture, change either material history,
+grant GPU completion or acknowledge a Step. Changed and uncertain inputs use the
+ordinary update. The bounded two-slot owner retires its proof when resource
+ownership changes; exact content identities are generation fenced.
+
+Emission reuse retains an already returned literal HDR offscreen image. The
+complete original shader computes its first fill and every invalidated fill;
+the glow composite and other rendering continue on every normal frame. A
+private program texture supplies exact nonanimated-domain and zero-endpoint
+proofs. Both material histories, program and shader identities, world generation,
+camera, sampling, geometry, target backing and known observers are checked before
+draw and again after the returned frame. A foreign property-list observer on
+either material history or the program refuses reuse before its possible nested
+draw. Animated flairs and phosphor always use literal rendering. Signed-zero and
+nonfinite cases outside the proof also retain the literal path. Shader arithmetic,
+HDR precision and existing palette specialization policy are unchanged.
+
+Actual Main replay on native OpenGL software rendering demonstrates an isolated
+emission-pass benefit with exact returned emission bytes and unchanged native
+work. It does not establish physical NVIDIA performance or the net proof cost
+against untouched B. The initial native-Step comparison is retained as adverse
+evidence because one arm's initial previous history differed. Qualification must
+establish both histories through ordinary Apply before measuring equal work.
+The [resource ownership contract](../../tools/admission_003/graphical_throughput_006c/publication/OWNERSHIP.md),
+[emission contract and raw readers](../../tools/admission_003/graphical_throughput_006c/render_reuse/README.md)
+and [donor checkpoint](../../tools/admission_003/graphical_throughput_006c/README.md)
+separate exact eligibility from performance and original whole-case acceptance.
+
 ## Dirty bytes versus GPU upload
 
 [CyberNativeCellWorld](../../godot/native_extension/cyber_native_cell_world.cpp)
