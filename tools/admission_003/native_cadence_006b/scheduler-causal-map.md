@@ -104,6 +104,12 @@ notification here would convert today's prompt poll into as much as a
 
 ## Unselected interruptible-deadline design
 
+**Updated after actual Windows discrimination:** the unrestricted remaining-
+deadline policy is rejected as a production choice by the load-four comparison
+below. Correct signaling/resource semantics do not qualify that timing policy.
+The standalone primitive remains outside production while bounded waits and
+actual scheduling evidence are investigated.
+
 The design under consideration introduces a small native synchronization
 object independent of any World, snapshot, Godot scene or Rapier object.
 The existing worker holds it through thread join. An atomic/locked monotonic
@@ -130,6 +136,45 @@ spurious/stale signal without work, stop during waiting, mechanical transfer
 and refusal/restart, new-generation sample rejection, deadline expiry,
 timer/event setup refusal, fallback, and resource release after join.
 
+## Actual Windows evidence rejects unrestricted remaining-deadline waits
+
+The first source-bound hosted specimen campaign
+[48559922890](https://github.com/techrote/cybersand/actions/runs/48559922890)
+uses the unchanged production helper and the original 16,667 microsecond /
+three-interval model, with 180 equal synthetic work ticks in each process.
+It is an actual Windows API specimen, not a CyberSand physical-work pass.
+
+On the reported four-logical-processor host, four controlled CPU load workers
+produced this balanced A/B/B/A result:
+
+| Wait policy | Actual cadence | Backlog resets | p99 start-to-start interval |
+| --- | ---: | ---: | ---: |
+| Original 250 microsecond polls, A1 | 56.508 Hz | 1 | 17.015 ms |
+| Full remaining deadline, B1 | 14.201 Hz | 96 | 189.774 ms |
+| Full remaining deadline, B2 | 13.427 Hz | 70 | 200.285 ms |
+| Original 250 microsecond polls, A2 | 57.574 Hz | 1 | 47.326 ms |
+
+Every regular recorded call used the successfully created high-resolution
+timer path. These rows contain no fallback. All four processes completed the
+same 180 synthetic ticks and terminal synthetic digest
+`11085739549271036160`. The full-deadline B1 process recorded waits near
+188–195 milliseconds even while requesting about 16.664 milliseconds; its
+median wait was 93.954 milliseconds. The original polls mostly returned in
+about 0.528 milliseconds, with rare 142–200 millisecond tails. The wait-duration
+choice therefore changed observed behavior under saturation, contrary to the
+hypothesis that fewer timer transitions necessarily improve cadence.
+
+The specimen does not observe timer expiration or ready-to-running latency.
+Scheduler-scale clustering is not kernel attribution. `GetThreadTimes`
+reported zero accounted CPU for the full-deadline workers despite executed
+work; that result must retain its accounting-resolution limitation and cannot
+be described as literal zero CPU consumption.
+
+Bounded 1/2/4 millisecond waits may be investigated through the independently
+tested signal primitive without changing native deadlines or work authority.
+No such policy is selected by these data. Actual application evidence, timing
+path witnesses, fixed-work equality and CPU controls remain required.
+
 ## Additive observer protocol
 
 The recovered `fe27ca4` wait-boundary patch is retained without deleting or
@@ -151,3 +196,30 @@ state. No weaker replacement reader is required. Instrumented application,
 diagnostic DLL, observer source and uninstrumented candidate identities must
 be recorded separately, and same-binary observer OFF/ON controls must bound
 observer effects.
+
+## Replayed required-pacing calculation
+
+`scheduler_wait_exposure.py` executes both the immutable strict reader and
+its unchanged original reader, then supplements their authenticated original
+three-window trace with a no-body deadline calculation. It accepts only the
+retained trace SHA256 `14d6a1dc0e4e8c0744354fa01c5779b31e7e90dca105e004e59544f144cf1a22`.
+This adds no replacement admission predicates and grants no production credit.
+
+| Original window | Contiguous joins | Precise polls | Required pacing | Complete wait boundaries | Beyond deadline |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Active growth 0 | 515 | 325 | 0.396938 s | 2.560436 s | 2.163498 s |
+| Settled growth 1 | 516 | 9,370 | 7.489014 s | 8.957865 s | 1.468851 s |
+| Settled growth 2 | 516 | 11,688 | 7.569647 s | 8.269661 s | 0.700014 s |
+
+Required pacing is `max(0, previous_deadline + 16667 - wait_entry)` for
+each original contiguous no-body timer interval. Beyond-deadline time is
+`max(0, wait_exit - max(wait_entry, previous_deadline + 16667))`. These
+intervals include diagnostic overhead and descheduling; no direct kernel
+expiration or wake timestamp is available. They are descriptive quantities,
+not a guarantee that every microsecond beyond deadline is recoverable.
+
+For example, settled window 1 requested 2.342500 seconds across its 9,370
+short calls, while those calls spanned 8.926819 seconds. Subtracting those
+numbers would label 6.584319 seconds as excess, despite 7.489014 seconds of
+the complete wait boundaries being required to preserve the existing pace.
+Only the deadline comparison answers the narrower lost-cadence question.

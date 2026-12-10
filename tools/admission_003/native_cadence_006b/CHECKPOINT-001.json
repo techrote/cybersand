@@ -1,0 +1,83 @@
+{
+  "adverse_windows_result": {
+    "decision": "REJECT unrestricted full-deadline wait as selected production behavior",
+    "fullremaining_hz": [
+      14.200912398308079,
+      13.426577891433801
+    ],
+    "host_logical_cpus": 4,
+    "kernel_attribution": false,
+    "load_workers": 4,
+    "poll250_hz": [
+      56.50802979103331,
+      57.57417177624039
+    ],
+    "regular_wait_path": "all high-resolution timer; no fallback",
+    "same_synthetic_work": true
+  },
+  "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "disposition": "Experimental / Draft / HOLD",
+  "exact_three_specialists": [
+    "windows_timing",
+    "worker_scheduler",
+    "independent_qualification"
+  ],
+  "hosted_actual_application_observer_run": 48559922878,
+  "hosted_specimen_run": 48559922890,
+  "interfaces_preserved": [
+    "native Cell and physics inputs",
+    "60Hz and three-interval backlog",
+    "owner predicate and generation fences",
+    "completed image before Step acknowledgement",
+    "render/resource APIs and canonical runtime pointers"
+  ],
+  "native_production_policy_changed": false,
+  "next_discriminations": [
+    "Owned bounded WPR traces at0/4load with loss-aware ETL readback",
+    "Bounded remaining-deadline wait specimens500/1000/2000/4000us",
+    "Actual Main fixed-native-work comparison with independent physical hashes"
+  ],
+  "original_B_application_cohorts": {
+    "engine": "Godot 4.7.stable.official",
+    "import_processes": 1,
+    "native_binary_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+    "selected_case_bodies": 18,
+    "status": "PASS"
+  },
+  "published_diagnostic_source": "252d43123dc40ff81bc16f72d131971c7b714dfa",
+  "published_diagnostic_tree": "dc5fa77f4196e09603236be00576e127918ec48f",
+  "schema": "cybersand.006b.progress.v1",
+  "scientific_join": {
+    "compiled_inputs_unchanged": 163,
+    "dated_failures_retained": 24,
+    "direct_scientific_inputs_unchanged": 85,
+    "original_B_Q_processes": 48,
+    "source": "252d43123dc40ff81bc16f72d131971c7b714dfa",
+    "worker_participation_differences_retained": 4
+  },
+  "selected_production_candidate": null,
+  "source_custody": {
+    "first_linux_artifact_sha256": "895057ed1039a7e0b07684934df9ac7181539320cfbdd1d917ea4ee336e3ced8",
+    "first_windows_artifact_sha256": "aabc929355a9e5680f9a1acfc6903a426a5da5000ddddd331596046c1a622b19",
+    "source_decision_archive_sha256": "f15d2e7711b45ec3690d89f6e78b0249d164a3b1ff7c8fe02264ff968a8eab3b"
+  },
+  "strict_original_wait_reader": {
+    "adverse_controls": 73,
+    "status": "PASS"
+  },
+  "timing_reader": {
+    "adverse_controls": 355,
+    "corrected_reader_local_source": "02cf36ae1cfe70bfd1d509b4b1717627269d65b4",
+    "initial_published_controls": "353/355; two forced-error-code controls rejected only after corrected reader02cf36ae1; actual raw results independently unchanged",
+    "status": "PASS"
+  },
+  "unselected_primitive": {
+    "application_acceptance": false,
+    "asan_ubsan": "PASS with LeakSanitizer disabled for observed host ptrace incompatibility",
+    "normal": "PASS",
+    "portable_checks": 84,
+    "tsan": "PASS",
+    "win32_api_stub_checks": 47
+  },
+  "utc": "2026-12-10T13:54:58.728502+00:00"
+}

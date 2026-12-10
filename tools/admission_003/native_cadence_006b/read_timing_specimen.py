@@ -170,6 +170,12 @@ def read(path):
                 require(s["path"] == expected, "path does not follow actual API outcomes")
                 if h["fault"] != "none":
                     require(s["path"] == "fallback_" + h["fault"], "forced fault did not exercise requested path")
+                    if h["fault"] == "create":
+                        require(w["create_error"] == 50, "forced create error changed")
+                    elif h["fault"] == "set":
+                        require(s["error"] == 87, "forced setup error changed")
+                    else:
+                        require(s["error"] == 6 and s["wait_status"] == 0xffffffff, "forced wait error changed")
                 if s["path"] == "fallback_create":
                     require(s["error"] == (w["create_error"] if s["index"] == 0 else 0), "cached create failure changed")
                 if s["wait_ok"]:

@@ -18,6 +18,7 @@ env:
   PYTHONUTF8: '1'
 jobs:
   windows-specimen:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, '006B-SPECIMEN:')
     runs-on: windows-2022
     timeout-minutes: 35
     steps:
@@ -63,6 +64,7 @@ jobs:
           if-no-files-found: error
           retention-days: 90
   linux-specimen:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, '006B-SPECIMEN:')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:

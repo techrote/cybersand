@@ -1,0 +1,204 @@
+// Independently exercise the UNSELECTED signal's real Windows source branch
+// through API stubs on Linux. This does not observe Windows kernel/timer timing.
+#include <algorithm>
+#include <atomic>
+#include <chrono>
+#include <condition_variable>
+#include <cstdint>
+#include <cstdio>
+#include <functional>
+#include <limits>
+#include <memory>
+#include <mutex>
+#include <system_error>
+#include <thread>
+#include <vector>
+
+#if defined(_WIN32)
+#error This API-stub control is Linux-only.
+#endif
+#define _WIN32 1
+#include "scheduler_deadline_wait.hpp"
+#undef _WIN32
+
+struct Report {
+    bool fail_event_create = false;
+    bool fail_timer_create = false;
+    bool fail_timer_set = false;
+    bool fail_event_set = false;
+    bool fail_multiple_wait = false;
+    int event_creates = 0;
+    int timer_creates = 0;
+    int event_sets = 0;
+    int primary_timer_sets = 0;
+    int fallback_timer_sets = 0;
+    int single_waits = 0;
+    int multiple_waits = 0;
+    int cancels = 0;
+    int closes = 0;
+    int bad_arguments = 0;
+    std::int64_t primary_due = 0;
+    std::int64_t fallback_due = 0;
+    std::function<void()> during_wait;
+};
+struct QualificationWaitHandle {
+    Report* report;
+    bool event;
+    bool primary;
+    bool signaled = false;
+};
+thread_local Report* current_report = nullptr;
+thread_local DWORD last_error = 0;
+std::atomic<int> live_handles{0};
+
+HANDLE CreateEventW(void* attributes, BOOL manual, BOOL initial, const wchar_t* name) {
+    auto& r = *current_report;
+    ++r.event_creates;
+    if (attributes != nullptr || manual != FALSE || initial != FALSE || name != nullptr) ++r.bad_arguments;
+    if (r.fail_event_create) { last_error = 5; return nullptr; }
+    live_handles.fetch_add(1);
+    return new QualificationWaitHandle{&r, true, false};
+}
+BOOL SetEvent(HANDLE event) {
+    auto& r = *event->report;
+    ++r.event_sets;
+    if (!event->event) ++r.bad_arguments;
+    if (r.fail_event_set) { last_error = 6; return 0; }
+    event->signaled = true;
+    return 1;
+}
+DWORD GetLastError() { return last_error; }
+HANDLE CreateWaitableTimerExW(void* attributes, const wchar_t* name, DWORD flags, DWORD access) {
+    auto& r = *current_report;
+    ++r.timer_creates;
+    if (attributes != nullptr || name != nullptr || flags != 2 || access != TIMER_ALL_ACCESS) ++r.bad_arguments;
+    const bool primary = r.timer_creates == 1;
+    if (primary && r.fail_timer_create) { last_error = 50; return nullptr; }
+    live_handles.fetch_add(1);
+    return new QualificationWaitHandle{&r, false, primary};
+}
+BOOL SetWaitableTimer(HANDLE timer, const LARGE_INTEGER* due, long period, void* callback, void* argument, BOOL resume) {
+    auto& r = *timer->report;
+    if (timer->event || period != 0 || callback != nullptr || argument != nullptr || resume != FALSE) ++r.bad_arguments;
+    if (timer->primary) { ++r.primary_timer_sets; r.primary_due = due->QuadPart; }
+    else { ++r.fallback_timer_sets; r.fallback_due = due->QuadPart; }
+    if (timer->primary && r.fail_timer_set) { last_error = 87; return 0; }
+    return 1;
+}
+DWORD WaitForSingleObject(HANDLE timer, DWORD timeout) {
+    auto& r = *timer->report;
+    ++r.single_waits;
+    if (timer->event || timer->primary || timeout != INFINITE) ++r.bad_arguments;
+    return WAIT_OBJECT_0;
+}
+DWORD WaitForMultipleObjects(DWORD count, const HANDLE* handles, BOOL all, DWORD timeout) {
+    auto& r = *current_report;
+    ++r.multiple_waits;
+    if (count != 2 || !handles[0]->event || handles[1]->event || !handles[1]->primary ||
+        all != FALSE || timeout != INFINITE || handles[0]->report != &r || handles[1]->report != &r) ++r.bad_arguments;
+    if (r.during_wait) r.during_wait();
+    if (r.fail_multiple_wait) { last_error = 6; return WAIT_FAILED; }
+    if (handles[0]->signaled) { handles[0]->signaled = false; return WAIT_OBJECT_0; }
+    return WAIT_OBJECT_0 + 1;
+}
+BOOL CancelWaitableTimer(HANDLE timer) {
+    auto& r = *timer->report;
+    ++r.cancels;
+    if (timer->event || !timer->primary) ++r.bad_arguments;
+    return 1;
+}
+BOOL CloseHandle(HANDLE handle) {
+    ++handle->report->closes;
+    live_handles.fetch_sub(1);
+    delete handle;
+    return 1;
+}
+
+int main() {
+    using Signal = cybersand::host::experiment::WorkerDeadlineSignal;
+    using Result = Signal::Result;
+    int checks = 0, failures = 0;
+    const auto expect = [&](bool ok, const char* message) {
+        ++checks;
+        if (!ok) { ++failures; std::fprintf(stderr, "FAIL: %s\n", message); }
+    };
+    const auto run = [](Report& report, auto body) {
+        std::thread owner([&] { current_report = &report; body(report); });
+        owner.join(); // Includes the original helper's TLS timer destruction.
+    };
+    Report normal;
+    run(normal, [&](Report& r) {
+        Signal signal;
+        expect(signal.deadline_wait_available(), "both resources make deadline waiting available");
+        expect(signal.wait_usec(0, signal.sequence()) == Result::deadline && r.primary_timer_sets == 0,
+               "expired deadline arms no timer");
+        for (auto usec : {std::int64_t{1}, std::int64_t{250}, std::numeric_limits<std::int64_t>::max()}) {
+            expect(signal.wait_usec(usec, signal.sequence()) == Result::deadline,
+                   "timer completion returns deadline");
+            expect(r.primary_due == -10 * std::min<std::int64_t>(usec, 1'000'000),
+                   "relative conversion follows clamp before multiplication");
+        }
+        expect(r.cancels == 0, "expired one-shot timer needs no per-wait cancellation");
+    });
+    expect(normal.closes == 2 && normal.cancels == 1 && normal.bad_arguments == 0,
+           "join retires exact event/timer resources and destructor cancels only its timer");
+
+    Report retained;
+    run(retained, [&](Report& r) {
+        Signal signal;
+        const auto prior = signal.sequence();
+        signal.notify();
+        expect(signal.wait_usec(1'000'000, prior) == Result::notification && r.multiple_waits == 0,
+               "notification before wait remains in sequence without arming");
+        expect(signal.wait_usec(250, signal.sequence()) == Result::spurious,
+               "retained old auto-reset event is merely a spurious wake after predicate recheck");
+        expect(r.cancels == 1, "old event return cancels only the newly armed timer");
+        expect(signal.wait_usec(250, signal.sequence()) == Result::deadline,
+               "consumed old event cannot create a repeated immediate wake");
+    });
+    expect(retained.closes == 2 && retained.bad_arguments == 0, "retained-event lifetime closes exactly once");
+
+    Report during;
+    run(during, [&](Report& r) {
+        Signal signal;
+        r.during_wait = [&] { signal.notify(); };
+        expect(signal.wait_usec(1'000'000, signal.sequence()) == Result::notification,
+               "notify between timer arm and wait return is not lost");
+        r.during_wait = {};
+        expect(r.cancels == 1, "notification cancels pending deadline timer");
+    });
+
+    for (int fault = 0; fault < 5; ++fault) {
+        Report failure;
+        failure.fail_event_create = fault == 0;
+        failure.fail_timer_create = fault == 1;
+        failure.fail_timer_set = fault == 2;
+        failure.fail_multiple_wait = fault == 3;
+        failure.fail_event_set = fault == 4;
+        run(failure, [&](Report& r) {
+            Signal signal;
+            if (fault == 0) expect(signal.event_create_error() == 5, "event creation error retained");
+            if (fault == 1) expect(signal.timer_create_error() == 50, "timer creation error retained");
+            if (fault == 4) signal.notify();
+            expect(signal.wait_usec(1'000'000, signal.sequence()) == Result::fallback_poll,
+                   "resource, arm, wait or notification failure returns bounded fallback poll");
+            expect(r.fallback_due == -2500 && r.single_waits == 1,
+                   "fallback uses unchanged helper for no more than250 requested microseconds");
+            if (fault < 2 || fault == 4)
+                expect(!signal.deadline_wait_available(), "unusable persistent resource reports unavailable");
+            if (fault != 3) expect(r.multiple_waits == 0, "no API wait entered without viable resources/arm");
+            r.fail_event_set = false;
+            const auto before = signal.sequence();
+            signal.notify();
+            expect(signal.wait_usec(1'000'000, before) == Result::notification,
+                   "notification sequence remains authoritative even after resource failure");
+        });
+        const int expected_handles = (fault == 0 || fault == 1) ? 2 : 3;
+        expect(failure.closes == expected_handles && failure.bad_arguments == 0,
+               "failed path closes only successfully acquired prototype and fallback resources");
+    }
+    expect(live_handles.load() == 0, "all mocked event and timer resources have retired after owner joins");
+    std::printf("WORKER_DEADLINE_WIN32_CONTRACT checks=%d failures=%d actual_windows_execution=false production_acceptance=false\n",
+                checks, failures);
+    return failures == 0 ? 0 : 1;
+}

@@ -1,0 +1,87 @@
+name: Admission 003 006B bounded Windows scheduler observation
+on:
+  push:
+    branches: [renaissance/admission-003-native-cadence-006b]
+    paths:
+      - .github/workflows/admission-003-native-cadence-006b-etw.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: native-cadence-006b-etw-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+jobs:
+  scheduler-observation:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        load: [0, 4]
+    steps:
+      - name: Preserve exact source bytes
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 8
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        timeout-minutes: 3
+        with:
+          python-version: '3.12'
+      - name: Build actual helper specimen and read-only ETL decoder
+        timeout-minutes: 5
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b %errorlevel%
+          mkdir build\006b-etw
+          cl /nologo /std:c++17 /O2 /EHsc /W4 native\bench\worker_cadence_timing.cpp /Fe:build\006b-etw\timing.exe /Fo:build\006b-etw\timing.obj >build\006b-etw\specimen-build.log 2>&1
+          if errorlevel 1 exit /b %errorlevel%
+          cl /nologo /std:c++17 /O2 /EHsc /W4 tools\admission_003\native_cadence_006b\timing_etw_decode.cpp /Fe:build\006b-etw\decode.exe /Fo:build\006b-etw\decode.obj /link advapi32.lib tdh.lib >build\006b-etw\decoder-build.log 2>&1
+          if errorlevel 1 exit /b %errorlevel%
+      - name: Check attribution reducer controls
+        timeout-minutes: 2
+        shell: bash
+        run: python tools/admission_003/native_cadence_006b/timing_etw_test.py
+      - name: Capture only a fresh owned bounded WPR session
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          python tools/admission_003/native_cadence_006b/timing_wpr.py \
+            --binary build/006b-etw/timing.exe --output build/006b-etw/capture \
+            --ticks 180 --load "${{ matrix.load }}"
+      - name: Decode authenticated scheduler events when available
+        timeout-minutes: 10
+        shell: python
+        run: |
+          import json, pathlib, subprocess, sys
+          root = pathlib.Path('build/006b-etw')
+          capture = root/'capture'/'wpr-capture.json'
+          receipt = json.loads(capture.read_text())
+          if receipt['status'] == 'CAPTURED_UNDECODED':
+              subprocess.run([sys.executable, 'tools/admission_003/native_cadence_006b/timing_etw_read.py',
+                  '--capture', str(capture), '--decoder', str((root/'decode.exe').resolve()),
+                  '--output', str(root/'join')], check=True, timeout=480)
+          else:
+              print(json.dumps({'attribution':'UNAVAILABLE','capture_status':receipt['status'],
+                  'reason':receipt.get('reason'),'timer_expiration_observed':False}))
+      - name: Preserve raw ETL, binary identities, refusals and readback
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: 006b-etw-load${{ matrix.load }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/006b-etw/
+          if-no-files-found: error
+          retention-days: 90
