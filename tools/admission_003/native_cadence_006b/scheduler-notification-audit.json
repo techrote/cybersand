@@ -1,0 +1,891 @@
+{
+  "schema": "cybersand.006b.scheduler-notification-audit.v1",
+  "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "tree": "907bb921f42375afae6b2b909019b5682c7a3ecc",
+  "file": "godot/scripts/simulation_worker.gd",
+  "status": "source-analysis-only",
+  "coverage": "Direct assignment and common in-place mutator scan. This is an audit index; alias mutation and semantic ownership require human review. It is not execution evidence.",
+  "rows": [
+    {
+      "line": 601,
+      "function": "_publish_lab_request_locked",
+      "fields": [
+        "_paint_epoch"
+      ],
+      "source": "_paint_epoch += 1"
+    },
+    {
+      "line": 603,
+      "function": "_publish_lab_request_locked",
+      "fields": [
+        "_lab_request"
+      ],
+      "source": "_lab_request = command.duplicate(true)"
+    },
+    {
+      "line": 606,
+      "function": "_publish_lab_request_locked",
+      "fields": [
+        "_pending_physical_effects"
+      ],
+      "source": "_pending_physical_effects.clear()"
+    },
+    {
+      "line": 608,
+      "function": "_publish_lab_request_locked",
+      "fields": [
+        "_paused"
+      ],
+      "source": "if command.has(\"step\") or command.has(\"reset\") or command.has(\"water_reset\") or command.has(\"scenario_reset\") or command.has(\"default_liquid_reset\") or command.has(\"floor\"): _paused = true"
+    },
+    {
+      "line": 681,
+      "function": "_cancel_queued_paused_step_locked",
+      "fields": [
+        "_lab_request"
+      ],
+      "source": "if _lab_request.get(\"_paused_step_token\",-1)==_paused_step_intent.token: _lab_request = {}"
+    },
+    {
+      "line": 853,
+      "function": "acknowledge_prepared_liquid_configuration",
+      "fields": [
+        "_prepared_physical_frame_hold"
+      ],
+      "source": "_prepared_physical_frame_hold = {}"
+    },
+    {
+      "line": 884,
+      "function": "_retire_prepared_physical_liquid",
+      "fields": [
+        "_prepared_physical_publication"
+      ],
+      "source": "_prepared_physical_publication = {};_prepared_physical_ready = {}"
+    },
+    {
+      "line": 981,
+      "function": "_commit_controlled_liquid_candidate",
+      "fields": [
+        "_prepared_physical_publication"
+      ],
+      "source": "_prepared_physical_publication = values"
+    },
+    {
+      "line": 1020,
+      "function": "_commit_controlled_liquid_candidate",
+      "fields": [
+        "_pending_emissions"
+      ],
+      "source": "_pending_emissions.clear()"
+    },
+    {
+      "line": 1021,
+      "function": "_commit_controlled_liquid_candidate",
+      "fields": [
+        "_pending_cell_emissions"
+      ],
+      "source": "_pending_cell_emissions.clear()"
+    },
+    {
+      "line": 1022,
+      "function": "_commit_controlled_liquid_candidate",
+      "fields": [
+        "_paint_epoch"
+      ],
+      "source": "_paint_epoch += 1"
+    },
+    {
+      "line": 1026,
+      "function": "_commit_controlled_liquid_candidate",
+      "fields": [
+        "_workbench_source_commands"
+      ],
+      "source": "_workbench_source_commands.clear()"
+    },
+    {
+      "line": 1031,
+      "function": "_commit_controlled_liquid_candidate",
+      "fields": [
+        "_workbench_equipment_commands"
+      ],
+      "source": "_workbench_equipment_commands.clear()"
+    },
+    {
+      "line": 1041,
+      "function": "_commit_controlled_liquid_candidate",
+      "fields": [
+        "_workbench_sample"
+      ],
+      "source": "_workbench_sample = command.get(\"controlled_liquid_setup\",{}).get(\"workbench_sample\",{}).duplicate(true)"
+    },
+    {
+      "line": 1047,
+      "function": "_commit_controlled_liquid_candidate",
+      "fields": [
+        "_rigid_body_epoch"
+      ],
+      "source": "if not _workbench_sample.is_empty(): _rigid_body_epoch = _workbench_sample.epoch"
+    },
+    {
+      "line": 1054,
+      "function": "_commit_controlled_liquid_candidate",
+      "fields": [
+        "_rigid_body_epoch"
+      ],
+      "source": "_rigid_body_epoch = int(physical.epoch)"
+    },
+    {
+      "line": 1055,
+      "function": "_commit_controlled_liquid_candidate",
+      "fields": [
+        "_prepared_physical_frame_hold"
+      ],
+      "source": "_prepared_physical_frame_hold = {\"serial\":int(command.get(\"scenario_request_serial\",0)),"
+    },
+    {
+      "line": 1062,
+      "function": "_commit_controlled_liquid_candidate",
+      "fields": [
+        "_view_origin"
+      ],
+      "source": "_view_origin = owner_execution.view_origin"
+    },
+    {
+      "line": 1739,
+      "function": "_configure_sampled_character",
+      "fields": [
+        "_prepared_physical_frame_hold"
+      ],
+      "source": "_prepared_physical_frame_hold = {}"
+    },
+    {
+      "line": 1805,
+      "function": "workbench_mechanical_acquire",
+      "fields": [
+        "_running"
+      ],
+      "source": "_running = false"
+    },
+    {
+      "line": 1809,
+      "function": "workbench_mechanical_acquire",
+      "fields": [
+        "_running"
+      ],
+      "source": "_running = true # Logical owner stays available to the existing edit mailboxes."
+    },
+    {
+      "line": 1832,
+      "function": "workbench_mechanical_acquire",
+      "fields": [
+        "_running"
+      ],
+      "source": "_running = false"
+    },
+    {
+      "line": 1853,
+      "function": "workbench_mechanical_acquire",
+      "fields": [
+        "_workbench_sample"
+      ],
+      "source": "_workbench_sample = {}"
+    },
+    {
+      "line": 1892,
+      "function": "workbench_mechanical_pump",
+      "fields": [
+        "_paused"
+      ],
+      "source": "_paused = paused"
+    },
+    {
+      "line": 1897,
+      "function": "workbench_mechanical_pump",
+      "fields": [
+        "_pending_emissions"
+      ],
+      "source": "_pending_emissions = []"
+    },
+    {
+      "line": 1898,
+      "function": "workbench_mechanical_pump",
+      "fields": [
+        "_pending_cell_emissions"
+      ],
+      "source": "_pending_cell_emissions = []"
+    },
+    {
+      "line": 1979,
+      "function": "workbench_mechanical_release",
+      "fields": [
+        "_running"
+      ],
+      "source": "_running = false"
+    },
+    {
+      "line": 2002,
+      "function": "start_worker",
+      "fields": [
+        "_running"
+      ],
+      "source": "_running = true"
+    },
+    {
+      "line": 2007,
+      "function": "start_worker",
+      "fields": [
+        "_running"
+      ],
+      "source": "_running = false"
+    },
+    {
+      "line": 2018,
+      "function": "stop_worker",
+      "fields": [
+        "_running"
+      ],
+      "source": "_running = false"
+    },
+    {
+      "line": 2022,
+      "function": "stop_worker",
+      "fields": [
+        "_paint_epoch"
+      ],
+      "source": "_paint_epoch += 1"
+    },
+    {
+      "line": 2146,
+      "function": "queue_actor_prototype_reset",
+      "fields": [
+        "_paint_epoch"
+      ],
+      "source": "_paint_epoch += 1"
+    },
+    {
+      "line": 2148,
+      "function": "queue_actor_prototype_reset",
+      "fields": [
+        "_reset_requested"
+      ],
+      "source": "_reset_requested = true"
+    },
+    {
+      "line": 2157,
+      "function": "queue_actor_prototype_reset",
+      "fields": [
+        "_pending_emissions"
+      ],
+      "source": "_pending_emissions.clear()"
+    },
+    {
+      "line": 2158,
+      "function": "queue_actor_prototype_reset",
+      "fields": [
+        "_pending_cell_emissions"
+      ],
+      "source": "_pending_cell_emissions.clear()"
+    },
+    {
+      "line": 2159,
+      "function": "queue_actor_prototype_reset",
+      "fields": [
+        "_pending_physical_effects"
+      ],
+      "source": "_pending_physical_effects.clear()"
+    },
+    {
+      "line": 2193,
+      "function": "set_frame_state",
+      "fields": [
+        "_pending_physical_effects"
+      ],
+      "source": "_pending_physical_effects.clear()"
+    },
+    {
+      "line": 2197,
+      "function": "set_frame_state",
+      "fields": [
+        "_paused"
+      ],
+      "source": "_paused = paused"
+    },
+    {
+      "line": 2202,
+      "function": "set_frame_state",
+      "fields": [
+        "_construction_settings_revision"
+      ],
+      "source": "_construction_settings_revision += 1"
+    },
+    {
+      "line": 2203,
+      "function": "set_frame_state",
+      "fields": [
+        "_interest_center"
+      ],
+      "source": "_interest_center = interest_center"
+    },
+    {
+      "line": 2204,
+      "function": "set_frame_state",
+      "fields": [
+        "_view_origin"
+      ],
+      "source": "_view_origin = view_origin"
+    },
+    {
+      "line": 2377,
+      "function": "set_workbench_sample",
+      "fields": [
+        "_workbench_sample"
+      ],
+      "source": "_workbench_sample = value.duplicate(true)"
+    },
+    {
+      "line": 2380,
+      "function": "set_workbench_sample",
+      "fields": [
+        "_workbench_sample"
+      ],
+      "source": "_workbench_sample.erase(\"equipment_requests\")"
+    },
+    {
+      "line": 2381,
+      "function": "set_workbench_sample",
+      "fields": [
+        "_workbench_sample"
+      ],
+      "source": "_workbench_sample.erase(\"physical_effects\")"
+    },
+    {
+      "line": 2382,
+      "function": "set_workbench_sample",
+      "fields": [
+        "_rigid_body_epoch"
+      ],
+      "source": "_rigid_body_epoch = int(value.epoch)"
+    },
+    {
+      "line": 2441,
+      "function": "_cancel_workbench_emission_locked",
+      "fields": [
+        "_workbench_source_commands"
+      ],
+      "source": "_workbench_source_commands = _workbench_source_commands.filter(func(v: Dictionary) -> bool: return v.command == \"configure\")"
+    },
+    {
+      "line": 2443,
+      "function": "_cancel_workbench_emission_locked",
+      "fields": [
+        "_workbench_source_commands"
+      ],
+      "source": "_workbench_source_commands.append({\"command\":\"stop\",\"origin\":Vector2i.ZERO,\"material\":0})"
+    },
+    {
+      "line": 2448,
+      "function": "queue_water_spray",
+      "fields": [
+        "_water_spray_requests"
+      ],
+      "source": "if ok: _water_spray_requests.append(settings.duplicate(true))"
+    },
+    {
+      "line": 2457,
+      "function": "queue_workbench_source",
+      "fields": [
+        "_workbench_source_commands"
+      ],
+      "source": "if ok: _workbench_source_commands.append({\"command\":command,\"origin\":origin,\"material\":material})"
+    },
+    {
+      "line": 2472,
+      "function": "queue_workbench_equipment",
+      "fields": [
+        "_workbench_equipment_commands"
+      ],
+      "source": "if ok: _workbench_equipment_commands.append(request.duplicate(true))"
+    },
+    {
+      "line": 2563,
+      "function": "_consume_workbench_emissions",
+      "fields": [
+        "_workbench_source_commands"
+      ],
+      "source": "_workbench_source_commands.clear()"
+    },
+    {
+      "line": 2566,
+      "function": "_consume_workbench_emissions",
+      "fields": [
+        "_workbench_equipment_commands"
+      ],
+      "source": "_workbench_equipment_commands.clear()"
+    },
+    {
+      "line": 2570,
+      "function": "_consume_workbench_emissions",
+      "fields": [
+        "_water_spray_requests"
+      ],
+      "source": "_water_spray_requests.clear()"
+    },
+    {
+      "line": 2680,
+      "function": "set_rigid_body_states",
+      "fields": [
+        "_rigid_body_epoch"
+      ],
+      "source": "_rigid_body_epoch = body_epoch"
+    },
+    {
+      "line": 2721,
+      "function": "_queue_physical_effects_locked",
+      "fields": [
+        "_pending_physical_effects"
+      ],
+      "source": "_pending_physical_effects.append({\"request\": effect.duplicate(true),"
+    },
+    {
+      "line": 2805,
+      "function": "_set_physical_usable_state_locked",
+      "fields": [
+        "_rigid_body_epoch"
+      ],
+      "source": "_rigid_body_epoch = int(frame.epoch)"
+    },
+    {
+      "line": 2811,
+      "function": "_set_physical_usable_state_locked",
+      "fields": [
+        "_pending_physical_usables"
+      ],
+      "source": "_pending_physical_usables = _pending_physical_usables.filter(func(request: Dictionary) -> bool:"
+    },
+    {
+      "line": 2844,
+      "function": "_set_physical_usable_state_locked",
+      "fields": [
+        "_pending_physical_usables"
+      ],
+      "source": "_pending_physical_usables.append(copied)"
+    },
+    {
+      "line": 2870,
+      "function": "_cancel_physical_usables_locked",
+      "fields": [
+        "_pending_physical_usables"
+      ],
+      "source": "_pending_physical_usables = _pending_physical_usables.filter(func(request: Dictionary) -> bool:"
+    },
+    {
+      "line": 2927,
+      "function": "_set_physical_actor_epoch_locked",
+      "fields": [
+        "_physical_effect_epoch"
+      ],
+      "source": "_physical_effect_epoch = maxi(0, epoch)"
+    },
+    {
+      "line": 2928,
+      "function": "_set_physical_actor_epoch_locked",
+      "fields": [
+        "_pending_physical_effects"
+      ],
+      "source": "_pending_physical_effects.clear()"
+    },
+    {
+      "line": 2929,
+      "function": "_set_physical_actor_epoch_locked",
+      "fields": [
+        "_pending_physical_usables"
+      ],
+      "source": "_pending_physical_usables.clear()"
+    },
+    {
+      "line": 2956,
+      "function": "cancel_physical_actor_effects",
+      "fields": [
+        "_pending_physical_effects"
+      ],
+      "source": "_pending_physical_effects = _pending_physical_effects.filter(func(packet: Dictionary) -> bool:"
+    },
+    {
+      "line": 3002,
+      "function": "set_engine_lab_pixel_pacing",
+      "fields": [
+        "_engine_lab_pixel_interval_usec"
+      ],
+      "source": "_engine_lab_pixel_interval_usec = maxi(1,roundi(1000000.0/float(_engine_lab_pixel_target_hz)))"
+    },
+    {
+      "line": 3003,
+      "function": "set_engine_lab_pixel_pacing",
+      "fields": [
+        "_engine_lab_sample_wake"
+      ],
+      "source": "_engine_lab_sample_wake = sample_wake"
+    },
+    {
+      "line": 3018,
+      "function": "begin_render_cadence_trace",
+      "fields": [
+        "_render_cadence_trace_generation"
+      ],
+      "source": "_render_cadence_trace_generation += 1"
+    },
+    {
+      "line": 3019,
+      "function": "begin_render_cadence_trace",
+      "fields": [
+        "_render_cadence_trace_active"
+      ],
+      "source": "_render_cadence_trace_active = true"
+    },
+    {
+      "line": 3039,
+      "function": "finish_render_cadence_trace",
+      "fields": [
+        "_render_cadence_trace_active"
+      ],
+      "source": "_render_cadence_trace_active = false"
+    },
+    {
+      "line": 3109,
+      "function": "set_render_snapshot_hz",
+      "fields": [
+        "_render_snapshot_interval_usec"
+      ],
+      "source": "_render_snapshot_interval_usec = maxi(1, roundi(1000000.0 / maxf(float(render_hz), 1.0)))"
+    },
+    {
+      "line": 3303,
+      "function": "_persistent_activate_resident",
+      "fields": [
+        "_view_origin"
+      ],
+      "source": "_view_origin = saved.view_origin; _view_size = saved.view_size"
+    },
+    {
+      "line": 3308,
+      "function": "_persistent_activate_resident",
+      "fields": [
+        "_pending_emissions",
+        "_pending_cell_emissions"
+      ],
+      "source": "_pending_emissions.clear(); _pending_cell_emissions.clear()"
+    },
+    {
+      "line": 3309,
+      "function": "_persistent_activate_resident",
+      "fields": [
+        "_paint_epoch"
+      ],
+      "source": "_paint_epoch += 1"
+    },
+    {
+      "line": 3318,
+      "function": "_persistent_activate_resident",
+      "fields": [
+        "_workbench_sample"
+      ],
+      "source": "_workbench_sample = saved.workbench_sample.duplicate(true)"
+    },
+    {
+      "line": 3319,
+      "function": "_persistent_activate_resident",
+      "fields": [
+        "_rigid_body_epoch"
+      ],
+      "source": "_rigid_body_epoch = int(saved.rigid_body_epoch)"
+    },
+    {
+      "line": 3531,
+      "function": "material_capture_request",
+      "fields": [
+        "_material_capture_request"
+      ],
+      "source": "_material_capture_request = {\"token\":_material_capture_sequence,\"generation\":_world_generation,"
+    },
+    {
+      "line": 3565,
+      "function": "material_capture_finish",
+      "fields": [
+        "_paint_epoch"
+      ],
+      "source": "_paint_epoch += 1"
+    },
+    {
+      "line": 3567,
+      "function": "material_capture_finish",
+      "fields": [
+        "_material_capture_request"
+      ],
+      "source": "_material_capture_request = {}"
+    },
+    {
+      "line": 3568,
+      "function": "material_capture_finish",
+      "fields": [
+        "_material_capture_result"
+      ],
+      "source": "_material_capture_result = {}"
+    },
+    {
+      "line": 3603,
+      "function": "_consume_material_capture",
+      "fields": [
+        "_material_capture_result"
+      ],
+      "source": "_material_capture_result = result if error.is_empty() else {\"ok\":false,\"error\":error}"
+    },
+    {
+      "line": 3607,
+      "function": "_invalidate_art_locked",
+      "fields": [
+        "_art_epoch"
+      ],
+      "source": "_art_epoch += 1"
+    },
+    {
+      "line": 3614,
+      "function": "_invalidate_art_locked",
+      "fields": [
+        "_art_pending"
+      ],
+      "source": "_art_pending.clear()"
+    },
+    {
+      "line": 3651,
+      "function": "queue_emit_disc",
+      "fields": [
+        "_pending_emissions"
+      ],
+      "source": "_pending_emissions.append(emission_command)"
+    },
+    {
+      "line": 3713,
+      "function": "art_queue",
+      "fields": [
+        "_art_pending"
+      ],
+      "source": "_art_pending = {\"points\":points.duplicate(),\"material\":material,\"scope\":scope,\"protected\":protected.duplicate(),\"epoch\":epoch,"
+    },
+    {
+      "line": 3723,
+      "function": "_consume_art",
+      "fields": [
+        "_art_pending"
+      ],
+      "source": "_art_pending = {}"
+    },
+    {
+      "line": 3856,
+      "function": "queue_emit_cells",
+      "fields": [
+        "_pending_cell_emissions"
+      ],
+      "source": "_pending_cell_emissions.append(command)"
+    },
+    {
+      "line": 3915,
+      "function": "paint_queue",
+      "fields": [
+        "_paint_pending"
+      ],
+      "source": "_paint_pending = candidate"
+    },
+    {
+      "line": 3933,
+      "function": "paint_stop",
+      "fields": [
+        "_paint_epoch"
+      ],
+      "source": "_paint_epoch += 1"
+    },
+    {
+      "line": 3959,
+      "function": "_consume_paint",
+      "fields": [
+        "_paint_pending"
+      ],
+      "source": "_paint_pending = {}"
+    },
+    {
+      "line": 4025,
+      "function": "queue_reset",
+      "fields": [
+        "_paint_epoch"
+      ],
+      "source": "_paint_epoch += 1"
+    },
+    {
+      "line": 4027,
+      "function": "queue_reset",
+      "fields": [
+        "_reset_requested"
+      ],
+      "source": "_reset_requested = true"
+    },
+    {
+      "line": 4035,
+      "function": "queue_reset",
+      "fields": [
+        "_pending_emissions"
+      ],
+      "source": "_pending_emissions.clear()"
+    },
+    {
+      "line": 4036,
+      "function": "queue_reset",
+      "fields": [
+        "_pending_cell_emissions"
+      ],
+      "source": "_pending_cell_emissions.clear()"
+    },
+    {
+      "line": 4037,
+      "function": "queue_reset",
+      "fields": [
+        "_pending_physical_effects"
+      ],
+      "source": "_pending_physical_effects.clear()"
+    },
+    {
+      "line": 4096,
+      "function": "queue_player_environment_profile",
+      "fields": [
+        "_construction_settings_revision"
+      ],
+      "source": "_construction_settings_revision += 1"
+    },
+    {
+      "line": 4097,
+      "function": "queue_player_environment_profile",
+      "fields": [
+        "_pending_player_environment_profile"
+      ],
+      "source": "_pending_player_environment_profile = resolved.profile.duplicate(true)"
+    },
+    {
+      "line": 4101,
+      "function": "queue_player_environment_profile",
+      "fields": [
+        "_paused"
+      ],
+      "source": "_paused = true"
+    },
+    {
+      "line": 4156,
+      "function": "acknowledge_render_snapshot",
+      "fields": [
+        "_acknowledged_render_snapshot_serial"
+      ],
+      "source": "_acknowledged_render_snapshot_serial = maxi(_acknowledged_render_snapshot_serial, render_snapshot_serial)"
+    },
+    {
+      "line": 4162,
+      "function": "request_render_full_refresh",
+      "fields": [
+        "_render_full_refresh_requested"
+      ],
+      "source": "_render_full_refresh_requested = true"
+    },
+    {
+      "line": 4312,
+      "function": "_worker_loop",
+      "fields": [
+        "_pending_physical_effects"
+      ],
+      "source": "_pending_physical_effects = []"
+    },
+    {
+      "line": 4317,
+      "function": "_worker_loop",
+      "fields": [
+        "_pending_physical_usables"
+      ],
+      "source": "_pending_physical_usables = []"
+    },
+    {
+      "line": 4321,
+      "function": "_worker_loop",
+      "fields": [
+        "_pending_emissions"
+      ],
+      "source": "_pending_emissions = []"
+    },
+    {
+      "line": 4323,
+      "function": "_worker_loop",
+      "fields": [
+        "_pending_cell_emissions"
+      ],
+      "source": "_pending_cell_emissions = []"
+    },
+    {
+      "line": 4334,
+      "function": "_worker_loop",
+      "fields": [
+        "_reset_requested"
+      ],
+      "source": "_reset_requested = false"
+    },
+    {
+      "line": 4337,
+      "function": "_worker_loop",
+      "fields": [
+        "_pending_player_environment_profile"
+      ],
+      "source": "_pending_player_environment_profile = {}"
+    },
+    {
+      "line": 4342,
+      "function": "_worker_loop",
+      "fields": [
+        "_lab_request"
+      ],
+      "source": "_lab_request = {}"
+    },
+    {
+      "line": 4489,
+      "function": "_worker_loop",
+      "fields": [
+        "_paused"
+      ],
+      "source": "_paused=true"
+    },
+    {
+      "line": 4610,
+      "function": "_worker_loop",
+      "fields": [
+        "_paused"
+      ],
+      "source": "_paused = true"
+    },
+    {
+      "line": 4727,
+      "function": "_worker_loop",
+      "fields": [
+        "_paused"
+      ],
+      "source": "_paused = true"
+    },
+    {
+      "line": 5068,
+      "function": "_publish_snapshot",
+      "fields": [
+        "_render_full_refresh_requested"
+      ],
+      "source": "_render_full_refresh_requested = false"
+    },
+    {
+      "line": 5523,
+      "function": "_publish_failure_snapshot",
+      "fields": [
+        "_pending_emissions"
+      ],
+      "source": "_pending_emissions.clear()"
+    }
+  ]
+}

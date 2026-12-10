@@ -118,6 +118,10 @@ var _engine_lab_sample_wake: bool = true
 var _engine_lab_ack_gated_publication: bool = false
 # Trace state is exchanged only under _mutex. Each capture has a generation so
 # an owner turn begun before finish/restart cannot append to the new capture.
+# Read-only bounded observer. Disabled in every ordinary application route.
+var _cadence_wait_trace_enabled: bool = OS.get_environment("CYBERSAND_DIAG_CADENCE_WAIT_BOUNDARIES") == "1"
+var _cadence_wait_observing: bool = false
+var _cadence_wait_state: Dictionary = {}
 var _render_cadence_trace_active: bool = false
 var _render_cadence_trace_generation: int = 0
 var _render_cadence_trace_events: Array[Dictionary] = []
@@ -2230,6 +2234,7 @@ func _workbench_sample_pending() -> bool:
 func _workbench_owner_work_pending(pause_request: bool, settings_revision: int,
 		paint_epoch: int, art_epoch: int, pixel_interval_usec: int,
 		render_interval_usec: int, rebased_wait: bool) -> bool:
+	var observed_probe_started_usec: int = Time.get_ticks_usec() if _cadence_wait_observing else 0
 	# Wait only on copied owner state. Retirement and already admitted commands
 	# interrupt the same bounded poll as a fresh body sample; no World getter,
 	# main-thread object or second simulation owner participates in this wait.
@@ -2261,6 +2266,11 @@ func _workbench_owner_work_pending(pause_request: bool, settings_revision: int,
 				_acknowledged_render_snapshot_serial > _published_snapshot.render_acknowledged_serial
 				or _engine_lab_ack_gated_publication != _published_snapshot.render_publication_ack_gated)))
 	_mutex.unlock()
+	if observed_probe_started_usec > 0:
+		var observed_probe_usec: int = Time.get_ticks_usec()-observed_probe_started_usec
+		_cadence_wait_state["owner_probe_count"] += 1
+		_cadence_wait_state["owner_probe_total_usec"] += observed_probe_usec
+		_cadence_wait_state["owner_probe_max_usec"] = maxi(int(_cadence_wait_state.owner_probe_max_usec),observed_probe_usec)
 	return pending
 
 
@@ -4191,6 +4201,7 @@ func _worker_loop() -> void:
 	var lockstep_hold_start_usec: int = -1
 	var lockstep_hold_timed_out: bool = false
 	while true:
+		var cadence_loop_entered_usec: int = Time.get_ticks_usec() if _cadence_wait_trace_enabled else 0
 		_completed_workbench_step_publication = false
 		_consume_persistent_prefetch()
 		var persistent_command := _consume_persistent_request()
@@ -4358,6 +4369,7 @@ func _worker_loop() -> void:
 			return
 
 		var step_start_usec: int = Time.get_ticks_usec()
+		_cadence_wait_observing = _cadence_wait_trace_enabled and local_trace_generation > 0
 		if local_lab.has("_paused_step_token") and not _check_paused_step_owner(local_lab,
 			local_reset_requested or not persistent_command.is_empty() \
 			or not local_emissions.is_empty() or not local_cell_emissions.is_empty() \
@@ -4700,6 +4712,10 @@ func _worker_loop() -> void:
 						"sample_wake":local_sample_wake,"deadline_usec":next_tick_usec,
 						"lateness_usec":maxi(0,native_tick_started_usec-next_tick_usec),
 						"scheduler_overruns":_worker_overruns}
+					if _cadence_wait_observing:
+						event["wait_boundaries"] = {"loop_entered_usec":cadence_loop_entered_usec,
+							"entry_latch_completed_usec":step_start_usec,"prior_wait":_cadence_wait_state.duplicate(),
+							"observation_only":true,"production_acceptance":false}
 					if trace_physics and workbench_serial >= 0:
 						event["session"] = local_workbench_sample.get("session",-1)
 						event["rigid_body_epoch"] = local_rigid_body_epoch
@@ -4768,17 +4784,38 @@ func _worker_loop() -> void:
 			# Main's publications pace a fenced owner; no wall-clock deadline.
 			next_tick_usec = Time.get_ticks_usec()
 			continue
+		if _cadence_wait_observing:
+			_cadence_wait_state = {"started_usec":Time.get_ticks_usec(),"ended_usec":0,
+				"tick":int(_world.tick_index),"world_generation":_world_generation,"trace_generation":local_trace_generation,
+				"deadline_before_usec":next_tick_usec,"deadline_after_usec":0,
+				"observer_schema":2,"requested_interval_usec":local_pixel_interval_usec,
+				"paused_request":local_pause_request,"native_ticked_this_turn":native_ticked_this_turn,
+				"workbench_body_sample":workbench_serial,"sample_wake":local_sample_wake,
+				"deadline_remaining_before_wait_usec":0,"deadline_error_after_wait_usec":null,
+				"delay_requested_total_usec":0,"delay_requested_max_usec":0,
+				"delay_excess_total_usec":0,"delay_early_return_count":0,"wake_reason":"no_wait",
+				"owner_probe_count":0,"owner_probe_total_usec":0,"owner_probe_max_usec":0,
+				"delay_count":0,"delay_total_usec":0,"delay_max_usec":0,
+				"delay_max_started_usec":0,"delay_max_ended_usec":0,"os_delay_usec":0,
+				"overruns_before":_worker_overruns,"overruns_after":_worker_overruns,"route":"timer"}
+		else:
+			_cadence_wait_state = {}
 		if local_sample_wake and _wait_for_completed_workbench_sample(local_pause_request,
 				local_settings_revision, local_paint_epoch, local_art_epoch,
 				local_pixel_interval_usec, local_render_snapshot_interval_usec,
 				local_interest_center, local_view_origin, local_rigid_body_epoch,
 				local_idle_trace_generation, local_idle_trace_active):
+			if _cadence_wait_observing:
+				_cadence_wait_state["ended_usec"] = Time.get_ticks_usec()
+				_cadence_wait_state["route"] = "completed_sample"
 			# The completed sample already forbids another tick. When a new sample
 			# or command wakes this wait, immediately run the unchanged owner path.
 			next_tick_usec = Time.get_ticks_usec()
 			continue
 		next_tick_usec += local_pixel_interval_usec
 		var now_usec: int = Time.get_ticks_usec()
+		if _cadence_wait_observing:
+			_cadence_wait_state["deadline_remaining_before_wait_usec"] = maxi(0,next_tick_usec-now_usec)
 		if _workbench_extent != Vector2i.ZERO and not _simulation_failed and local_sample_wake:
 			# Workbench lock-step: Rapier steps only after this worker completes
 			# the published body sample. A free-running timer drifts in phase
@@ -4803,15 +4840,41 @@ func _worker_loop() -> void:
 					local_pause_request, local_settings_revision, local_paint_epoch,
 					local_art_epoch, local_pixel_interval_usec, local_render_snapshot_interval_usec,
 					rebased_wait):
+				var cadence_delay_started_usec: int = Time.get_ticks_usec() if _cadence_wait_observing else 0
 				CyberNativeCellWorld.precise_delay_usec(WORKBENCH_SAMPLE_POLL_USEC)
 				now_usec = Time.get_ticks_usec()
+				if _cadence_wait_observing:
+					var observed_delay_usec: int = now_usec-cadence_delay_started_usec
+					_cadence_wait_state["delay_count"] += 1
+					_cadence_wait_state["delay_total_usec"] += observed_delay_usec
+					_cadence_wait_state["delay_requested_total_usec"] += WORKBENCH_SAMPLE_POLL_USEC
+					_cadence_wait_state["delay_requested_max_usec"] = WORKBENCH_SAMPLE_POLL_USEC
+					_cadence_wait_state["delay_excess_total_usec"] += maxi(0,observed_delay_usec-WORKBENCH_SAMPLE_POLL_USEC)
+					if observed_delay_usec < WORKBENCH_SAMPLE_POLL_USEC:
+						_cadence_wait_state["delay_early_return_count"] += 1
+					if observed_delay_usec > int(_cadence_wait_state.delay_max_usec):
+						_cadence_wait_state["delay_max_usec"] = observed_delay_usec
+						_cadence_wait_state["delay_max_started_usec"] = cadence_delay_started_usec
+						_cadence_wait_state["delay_max_ended_usec"] = now_usec
+			if _cadence_wait_observing:
+				_cadence_wait_state["wake_reason"] = "owner_predicate" if now_usec < next_tick_usec else "deadline"
+				_cadence_wait_state["deadline_error_after_wait_usec"] = now_usec-next_tick_usec
 			next_tick_usec = mini(next_tick_usec, now_usec)
 		var wait_usec: int = next_tick_usec - now_usec
 		if wait_usec > 0:
+			var cadence_os_delay_started_usec: int = Time.get_ticks_usec() if _cadence_wait_observing else 0
 			OS.delay_usec(wait_usec)
+			if _cadence_wait_observing:
+				_cadence_wait_state["os_delay_usec"] = Time.get_ticks_usec()-cadence_os_delay_started_usec
+				_cadence_wait_state["wake_reason"] = "os_deadline"
+				_cadence_wait_state["deadline_error_after_wait_usec"] = Time.get_ticks_usec()-next_tick_usec
 		elif -wait_usec > local_pixel_interval_usec * MAX_BACKLOG_TICKS:
 			_worker_overruns += 1
 			next_tick_usec = now_usec
+		if _cadence_wait_observing:
+			_cadence_wait_state["deadline_after_usec"] = next_tick_usec
+			_cadence_wait_state["overruns_after"] = _worker_overruns
+			_cadence_wait_state["ended_usec"] = Time.get_ticks_usec()
 
 
 func _refresh_hard_surface_snapshot(force_refresh: bool, rigid_body_epoch: int, now_usec: int) -> float:

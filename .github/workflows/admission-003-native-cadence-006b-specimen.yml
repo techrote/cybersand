@@ -1,0 +1,97 @@
+name: Admission 003 006B actual-helper timing specimens
+on:
+  push:
+    branches: [renaissance/admission-003-native-cadence-006b]
+    paths:
+      - .github/workflows/admission-003-native-cadence-006b-specimen.yml
+      - native/bench/worker_cadence_timing.cpp
+      - tools/admission_003/native_cadence_006b/run_timing_specimen.py
+      - tools/admission_003/native_cadence_006b/read_timing_specimen.py
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: native-cadence-006b-specimen-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+jobs:
+  windows-specimen:
+    runs-on: windows-2022
+    timeout-minutes: 35
+    steps:
+      - name: Preserve exact bytes and long paths
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 8
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        timeout-minutes: 3
+        with:
+          python-version: '3.12'
+      - name: Build the unchanged production-header specimen with MSVC
+        timeout-minutes: 5
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b %errorlevel%
+          mkdir build\006b-specimen
+          cl /nologo /std:c++17 /O2 /EHsc /W4 native\bench\worker_cadence_timing.cpp /Fe:build\006b-specimen\timing.exe /Fo:build\006b-specimen\timing.obj >build\006b-specimen\build.log 2>&1
+          if errorlevel 1 exit /b %errorlevel%
+      - name: Observe real timer paths and balanced synthetic cadence
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          python tools/admission_003/native_cadence_006b/run_timing_specimen.py \
+            --binary build/006b-specimen/timing.exe --output build/006b-specimen/observations \
+            --expected-source "$GITHUB_SHA" --loads 0,2,4,8 --ticks 180
+      - name: Retain original Windows observations and build identity
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: 006b-specimen-windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/006b-specimen/
+          if-no-files-found: error
+          retention-days: 90
+  linux-specimen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 8
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+      - name: Build the unchanged production-header specimen with GCC13
+        timeout-minutes: 5
+        run: |
+          mkdir -p build/006b-specimen
+          g++-13 --version > build/006b-specimen/compiler.txt
+          g++-13 -std=c++20 -O2 -pthread -Wall -Wextra -Wpedantic \
+            native/bench/worker_cadence_timing.cpp -o build/006b-specimen/timing \
+            > build/006b-specimen/build.log 2>&1
+      - name: Observe portable wait paths and balanced synthetic cadence
+        timeout-minutes: 10
+        run: |
+          python3 tools/admission_003/native_cadence_006b/run_timing_specimen.py \
+            --binary build/006b-specimen/timing --output build/006b-specimen/observations \
+            --expected-source "$GITHUB_SHA" --loads 0,2,4,8 --ticks 180
+      - name: Retain original Linux observations and build identity
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: 006b-specimen-linux-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/006b-specimen/
+          if-no-files-found: error
+          retention-days: 90
