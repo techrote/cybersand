@@ -561,6 +561,9 @@ var _water_spray_requests: Array = []
 var _water_spray_receipt: Dictionary = {}
 var _workbench_step_serial: int = 0
 var _completed_workbench_step_publication: bool = false # Worker-exclusive, consumed once.
+# Experimental owner-status followup. The completed ticking publication keeps
+# its original flags; an independently fenced quiescent successor is optional.
+var _paused_step_quiescence_enabled: bool = OS.get_environment("CYBERSAND_NATIVE_STEP_QUIESCENCE") == "1"
 var _workbench_completed_sample: int = -1
 var _workbench_result: Dictionary = {}
 var _workbench_consumed_sample: Dictionary = {}
@@ -824,6 +827,77 @@ func _paused_step_completion_matches_locked(snapshot: CyberSimulationSnapshot) -
 		and proof.authoring_generation==_authoring_generation and proof.settings_revision==_construction_settings_revision \
 		and _paint_context.get("generation",-1)==proof.generation and _paint_context.get("tick",-1)==proof.tick \
 		and _paint_context.get("revision",-1)==proof.world_revision
+
+
+func _paused_step_quiescent_successor_locked(snapshot: CyberSimulationSnapshot,
+		completion_cell_only: bool) -> CyberSimulationSnapshot:
+	# This is a separate exclusive-owner status phase after every native getter,
+	# render copy and Step-completion decision has finished. The mailbox mutex
+	# stays held from the completed turn through this check and publication, so
+	# Main cannot acknowledge a ticking-only intermediate while these fences hold.
+	# No command, native tick, render exchange, physical mailbox or pause ACK is
+	# executed here. Refusal preserves the original immutable ticking packet.
+	if not _paused_step_quiescence_enabled or not completion_cell_only \
+			or snapshot == null or snapshot.paused \
+			or not _paused_step_completion_matches_locked(snapshot):
+		return snapshot
+	var proof: Dictionary = _paused_step_completion_ready
+	var idle: bool = not _simulation_failed and _paused_step_intent.is_empty() \
+		and not _mechanical_lease_active and not _mechanical_replacement_required \
+		and not _persistent_lease and not _persistent_mode and _persistent_request.is_empty() \
+		and _resident_prefetch_request.is_empty() and _lab_request.is_empty() \
+		and not _reset_requested and not _world_change_inflight and not _reset_actor_prototype_request \
+		and _workbench_extent != Vector2i.ZERO and _paused_step_inputs_idle_locked()
+	var current: bool = _snapshot_serial == snapshot.serial and _world_generation == proof.generation \
+		and _workbench_step_serial == proof.serial \
+		and _workbench_pause_ack_serial == proof.pause_ack \
+		and _paint_context.get("epoch",-1) == proof.paint_epoch \
+		and _paint_context.get("authoring_generation",-1) == proof.authoring_generation \
+		and _paint_context.get("settings_revision",-1) == proof.settings_revision \
+		and _paused_step_disposition.get("state","") == "completed" \
+		and _paused_step_disposition.get("token",-1) == proof.control_revision \
+		and _paused_step_disposition.get("generation",-1) == proof.generation \
+		and int(_paused_step_disposition.get("tick",-2))+1 == proof.tick \
+		and _paused_step_disposition.get("serial",-1) == proof.serial \
+		and snapshot.lab_context.get("workbench_refusal","") == "" \
+		and snapshot.render_world_generation == snapshot.physics_world_generation \
+		and snapshot.world_revision == snapshot.simulation_world_revision \
+		and snapshot.render_snapshot_serial > 0 \
+		and snapshot.last_native_tick_world_generation == snapshot.physics_world_generation \
+		and snapshot.last_native_tick_started_usec >= 0 \
+		and snapshot.last_native_tick_completed_usec >= snapshot.last_native_tick_started_usec
+	var current_paint_error: String = _paint_context_error_locked()
+	if not idle or not current or not current_paint_error.is_empty(): return snapshot
+	var quiescent := CyberSimulationSnapshot.new()
+	for property: Dictionary in snapshot.get_property_list():
+		if int(property.usage) & PROPERTY_USAGE_SCRIPT_VARIABLE:
+			quiescent.set(property.name,snapshot.get(property.name))
+	# Only metadata is new. Packed render values and native work identities are
+	# the exact completed immutable values; no second image is manufactured.
+	quiescent.lab_context = snapshot.lab_context.duplicate(true)
+	_snapshot_serial += 1
+	quiescent.serial = _snapshot_serial
+	quiescent.published_usec = Time.get_ticks_usec()
+	quiescent.worker_handoff_usec = quiescent.published_usec
+	quiescent.paused = true
+	quiescent.lab_context["paused"] = true
+	quiescent.lab_context["paused_step_cell_only"] = true
+	quiescent.lab_context.erase("paused_step_completion_ready")
+	var status: Dictionary = proof.duplicate()
+	status["completed_publication"] = snapshot.serial
+	status["publication_serial"] = quiescent.serial
+	status["quiescent_usec"] = quiescent.published_usec
+	status.make_read_only()
+	quiescent.lab_context["paused_step_quiescence"] = status
+	# This replaces, rather than mutates, the copied paint status. The prior
+	# ticking phase still owned _world_change_inflight when it copied context;
+	# recompute the same current owner-error policy after that turn has ended.
+	# No historical error is reclassified as success while its condition holds.
+	_paint_context = _paint_context.duplicate(true)
+	_paint_context["paused"] = true
+	_paint_context["error"] = current_paint_error
+	_paused_step_completion_ready = {}
+	return quiescent
 
 # Per-step owner execution settings, applied before the scenario's own
 # apply_interest(). A fixed-interest MicroScenario owns the window flag and
@@ -4034,6 +4108,17 @@ func paint_stop() -> Dictionary:
 	return result
 
 
+func _paint_context_error_locked() -> String:
+	# Copied owner flags only; caller holds the mailbox mutex. Keep the original
+	# order shared by ordinary paint status and the optional quiescent successor.
+	if _simulation_failed: return "The native simulation failed."
+	if _water_lab_active: return "Controlled Water experiments do not admit construction edits."
+	if _world_change_inflight or _reset_requested or not _lab_request.is_empty() or not _prepared_physical_publication.is_empty(): return "The canvas is changing."
+	if _workbench_extent == Vector2i.ZERO: return "The Workbench World was replaced."
+	if not _workbench_refusal.is_empty(): return _workbench_refusal
+	return ""
+
+
 func _consume_paint(local_paused: bool) -> void:
 	# Only the exclusive native owner runs this method: the ordinary worker,
 	# or the main thread after that worker has joined and lent its World.
@@ -4045,11 +4130,7 @@ func _consume_paint(local_paused: bool) -> void:
 		"settings_revision":_construction_settings_revision,"error":"",
 		"paint_allowed":not _micro_active or _scenario_host.allows_tool("paint"),
 		"erase_allowed":not _micro_active or _scenario_host.allows_tool("erase")}
-	if _simulation_failed: context.error = "The native simulation failed."
-	elif _water_lab_active: context.error = "Controlled Water experiments do not admit construction edits."
-	elif _world_change_inflight or _reset_requested or not _lab_request.is_empty() or not _prepared_physical_publication.is_empty(): context.error = "The canvas is changing."
-	elif _workbench_extent == Vector2i.ZERO: context.error = "The Workbench World was replaced."
-	elif not _workbench_refusal.is_empty(): context.error = _workbench_refusal
+	context.error = _paint_context_error_locked()
 	_paint_context = context.duplicate()
 	var candidate: Dictionary = _paint_pending
 	_paint_pending = {}
@@ -5693,7 +5774,7 @@ func _publish_snapshot(
 		if _physics_causal_trace and trace_generation > 0 and _published_physics_snapshot != null:
 			snapshot.physics_handoff_usec = snapshot.worker_handoff_usec
 			_trace_workbench_handoff_locked(snapshot,trace_generation,"combined")
-	_published_snapshot = snapshot
+	_published_snapshot = _paused_step_quiescent_successor_locked(snapshot,completion_cell_only)
 	if commit_publication:
 		_commit_marks["worker_snapshot_published_at_usec"] = Time.get_ticks_usec()
 		_commit_marks_published = _commit_marks.duplicate()
