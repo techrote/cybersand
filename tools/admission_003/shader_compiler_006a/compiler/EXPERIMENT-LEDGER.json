@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.006a.compiler-experiment-ledger.v1",
-  "cutoff": "2026-12-10T14:48:00Z",
+  "cutoff": "2026-12-10T14:56:00Z",
   "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
   "selected_application_candidate": null,
   "scope": "Actual transformed emitted-HLSL compiler specimens. No candidate-specific engine emission or pixel acceptance. Compare arms only within their own balanced same-host matrix. Raw archives and independent reviews retained.",
@@ -657,12 +657,160 @@
           "disposition": "REJECTED: greater compiler cost"
         }
       ]
+    },
+    {
+      "run_id": 48570433227,
+      "provider_url": "https://github.com/techrote/cybersand/actions/runs/48570433227",
+      "artifact_id": 16418657398,
+      "archive_sha256": "fb5e2ef0ec511cf6c24d640388a0b5d992a6bb806d90b026d17fdb6641f64c1d",
+      "archive_bytes": 3464187,
+      "raw_specimens_sha256": "c2ba17cff5b52a3cb5df60bc30db9ccabcaea26d5fe5c2064305953dee5899a7",
+      "observer_commit": "8fdb12abd5029e25dfc8e28b876259cd7015fb9c",
+      "observer_tree": "9cd72ee5d50b4a42a2e0d770772fbb58f5e74dec",
+      "host": {
+        "cpu_count": 4,
+        "machine": "AMD64",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+        "runner": {
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "48570433227",
+          "ImageOS": "win22",
+          "ImageVersion": "20261207.389.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_NAME": "GitHub Actions 1000207246",
+          "RUNNER_OS": "Windows"
+        }
+      },
+      "compiler": {
+        "bytes": 4575232,
+        "sha256": "e37a92636c21318c95894fa24d779db124f8923f4e77b2f35714275cf81a32f7"
+      },
+      "matrix": "leaf-case",
+      "order": [
+        "baseline",
+        "noise_leaf_loop",
+        "noise_leaf_loop_hint",
+        "case_results_both",
+        "case_results_both",
+        "noise_leaf_loop_hint",
+        "noise_leaf_loop",
+        "baseline"
+      ],
+      "api_watchdog_seconds": 180,
+      "arms": [
+        {
+          "arm": "baseline",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342"
+          ],
+          "whole_dxbc_sha256": [
+            "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+          ],
+          "wall_seconds": [
+            60.2862352,
+            62.5542632
+          ],
+          "thread_cpu_seconds": [
+            60.28125,
+            62.546875
+          ],
+          "actual_engine_emission": "B authenticated separately",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 61.4202492,
+          "mean_thread_cpu_seconds": 61.4140625,
+          "wall_change_percent": 0.0,
+          "disposition": "baseline control"
+        },
+        {
+          "arm": "noise_leaf_loop",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "49c0d42a66d4208283cd59154d9098f306137c37d37f13584412f411f5b78d82"
+          ],
+          "whole_dxbc_sha256": [
+            "34b78f3ac2586091270622c004cac82675ec7c9f7fd3c829df2e067987f0f9d9"
+          ],
+          "wall_seconds": [
+            100.3556797,
+            112.2153158
+          ],
+          "thread_cpu_seconds": [
+            100.34375,
+            112.203125
+          ],
+          "actual_engine_emission": "NOT_RUN",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 106.28549774999999,
+          "mean_thread_cpu_seconds": 106.2734375,
+          "wall_change_percent": 73.04634731114051,
+          "disposition": "REJECTED: greater compiler cost"
+        },
+        {
+          "arm": "noise_leaf_loop_hint",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "51da91c0a03e7561f601f14913d159444fb3499e1f2ad01a39cbcbd853881238"
+          ],
+          "whole_dxbc_sha256": [
+            "34b78f3ac2586091270622c004cac82675ec7c9f7fd3c829df2e067987f0f9d9"
+          ],
+          "wall_seconds": [
+            94.9067637,
+            98.0573605
+          ],
+          "thread_cpu_seconds": [
+            94.90625,
+            98.03125
+          ],
+          "actual_engine_emission": "NOT_RUN",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 96.48206210000001,
+          "mean_thread_cpu_seconds": 96.46875,
+          "wall_change_percent": 57.08510362084303,
+          "disposition": "REJECTED: greater compiler cost; explicit hint remains nondeployable"
+        },
+        {
+          "arm": "case_results_both",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "b30774f53894bd935b0c5b877f6a431277475d12629d6f328087f63f1098f185"
+          ],
+          "whole_dxbc_sha256": [
+            "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+          ],
+          "wall_seconds": [
+            55.0184583,
+            56.0385022
+          ],
+          "thread_cpu_seconds": [
+            55.015625,
+            56.03125
+          ],
+          "actual_engine_emission": "NOT_RUN",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 55.52848025,
+          "mean_thread_cpu_seconds": 55.5234375,
+          "wall_change_percent": -9.592551360081425,
+          "disposition": "SHORTLISTED: repeat clean ABBA and authenticate actual emission before interpretation"
+        }
+      ]
     }
   ],
   "active_at_cutoff": {
-    "run_id": 48570433227,
-    "matrix": "leaf-case",
-    "observer_commit": "8fdb12abd5029e25dfc8e28b876259cd7015fb9c",
-    "qualification": "results pending at this checkpoint"
-  }
+    "run_id": 48572953392,
+    "matrix": "partition-bits",
+    "observer_commit": "40d63f87844731a051637dc09cc05b14b2b995c5",
+    "qualification": "results and separate original-compiler profile pending"
+  },
+  "shortlisted_mechanism": "case_results_both"
 }

@@ -53,6 +53,8 @@ MATRICES = {
                   "case_results_both", "noise_leaf_loop_hint", "noise_leaf_loop", "baseline"],
     "partition-bits": ["baseline", "draw_building", "draw_complement", "case_bits_both",
                        "case_bits_both", "draw_complement", "draw_building", "baseline"],
+    "case-confirmation": ["baseline", "case_results_both", "case_results_both", "baseline",
+                          "baseline", "case_results_both", "case_results_both", "baseline"],
 }
 GENERATOR_PATHS = {
     "bucket_both": ROOT / "tools/admission_003/shader_compiler_006a/build_bucket_specimens.py",
@@ -270,7 +272,7 @@ def main():
             elif identities[0]["equal"]:
                 require(code == 0 and sha(output.read_bytes()) == DXBC_SHA256,
                         "Claimed unchanged specimen DXBC differs")
-                trial["interpretation"] = "Compiler eliminated source mechanism to exact original bytecode"
+                trial["interpretation"] = "Entire output bytecode matches the original; compiler input cost is an independent observation"
             else:
                 failures = [e for e in events if e.get("event") == "failure"]
                 require(code == 1 and len(failures) == 1 and failures[0]["reason"] == "Compiler did not reproduce entire actual cache DXBC",
@@ -285,9 +287,10 @@ def main():
         report["means"] = {}
         for arm in dict.fromkeys(order):
             trials = [t for t in report["trials"] if t["arm"] == arm and "compiler_seconds" in t]
-            report["means"][arm] = ({"wall_seconds": sum(t["compiler_seconds"] for t in trials)/2,
-                                      "thread_cpu_seconds": sum(t["compiler_thread_cpu_seconds"] for t in trials)/2}
-                                     if len(trials) == 2 else {"status": "INCOMPLETE compiler population", "completed": len(trials)})
+            expected_trials = order.count(arm)
+            report["means"][arm] = ({"wall_seconds": sum(t["compiler_seconds"] for t in trials)/expected_trials,
+                                      "thread_cpu_seconds": sum(t["compiler_thread_cpu_seconds"] for t in trials)/expected_trials}
+                                     if len(trials) == expected_trials else {"status": "INCOMPLETE compiler population", "completed": len(trials), "required": expected_trials})
         require(source_identity(args.expected_source, order) == source, "Diagnostic source changed during campaign")
         report["status"] = "OBSERVED direct compiler specimens only"
     except Exception as error:
