@@ -1,0 +1,160 @@
+# Original stage allowances total305 minutes. New observer custody adds23;328 <=335.
+name: Completion005 omitted original C focused workloads
+'on':
+  push:
+    branches:
+    - codex/admission-003-completion-005-publication-missing
+    paths:
+    - .github/workflows/admission-003-completion-005-publication-missing.yml
+    - tools/admission_003/completion_005/delivery/prepare_missing_originals.py
+    - tools/admission_003/completion_005/delivery/test_missing_originals.py
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: completion005-publication-missing-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+jobs:
+  original-missing:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        case:
+        - water
+        - megaflora
+        - architecture-repeat
+    name: Forward omitted original ${{ matrix.case }} at fixed C
+    runs-on: windows-2022
+    timeout-minutes: 335
+    defaults:
+      run:
+        shell: bash
+        working-directory: application
+    env:
+      GODOT_WINDOWS_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONUTF8: '1'
+      CYBERSAND_LAB_CXX: C:\mingw64\bin\g++.exe
+      APPLICATION_SOURCE: 577016580ef67e05b5beb253f3696d7940dee8c3
+      PRODUCER_RUN_ID: '48434077574'
+    steps:
+    - name: Download official Windows Godot archive
+      timeout-minutes: 20
+      run: |
+        set -euo pipefail
+        git config --global core.longpaths true
+        git config --global core.autocrlf false
+        git config --global core.eol lf
+        curl --fail --location --retry 3 --connect-timeout 60 --max-time 1200 --output "$RUNNER_TEMP/godot-windows.zip" "$GODOT_WINDOWS_URL"
+      working-directory: ${{ runner.temp }}
+    - name: Check out exact tested source
+      timeout-minutes: 5
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: 577016580ef67e05b5beb253f3696d7940dee8c3
+        lfs: false
+        fetch-depth: 0
+        path: application
+        persist-credentials: false
+    - name: Check out immutable forwarding observer
+      timeout-minutes: 8
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        path: observer
+        fetch-depth: 0
+        lfs: false
+        persist-credentials: false
+    - name: Select Python 3.12
+      timeout-minutes: 5
+      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - name: Download exact Windows Rapier producer payload
+      timeout-minutes: 5
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        artifact-ids: 16349746243
+        github-token: ${{ github.token }}
+        run-id: 48434077574
+        merge-multiple: true
+        path: application/build/windows-lfs-runtime
+    - name: Download same-run source-built Windows candidate
+      timeout-minutes: 5
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        artifact-ids: 16348909192
+        github-token: ${{ github.token }}
+        run-id: 48434077574
+        merge-multiple: true
+        path: application/build/windows-candidate
+    - name: Verify immutable original C producer and unchanged source before runtime installation
+      timeout-minutes: 10
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        python -B -m unittest discover -s ../observer/tools/admission_003/completion_005/delivery -p test_missing_originals.py -v
+        python -B ../observer/tools/admission_003/completion_005/delivery/prepare_missing_originals.py prepare --arm "${{ matrix.case }}" --application . --observer ../observer --output "$RUNNER_TEMP/c-original-custody/${{ matrix.case }}" --native-candidate build/windows-candidate
+    - name: Verify committed Windows Rapier bytes and producer custody
+      timeout-minutes: 5
+      run: |
+        set -euo pipefail
+        python tools/ci/lfs_runtime_artifact.py install --root . \
+          --expected-source "$APPLICATION_SOURCE" --run-id "$PRODUCER_RUN_ID" --attempt "1" \
+          --artifact build/windows-lfs-runtime --allowance-seconds 300 \
+          --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+          --output "build/godot-regressions/foundation-${{ matrix.case }}/acquisition/install.json"
+    - name: Verify and install candidate without changing retained provenance
+      timeout-minutes: 5
+      run: |
+        python tools/ci/native_candidate_identity.py build/windows-candidate
+        cp build/windows-candidate/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/bin/
+    - name: Validate Windows execution harness
+      timeout-minutes: 10
+      run: |
+        set -euo pipefail
+        python tools/ci/test_godot_regression_sharding.py
+        python tools/ci/test_windows_godot_regressions.py
+        python tools/ci/test_native_candidate_identity.py
+        python tools/ci/test_lfs_runtime_artifact.py
+        python tools/ci/test_godot_timeout_diagnostics.py
+        python tools/ci/test_godot_process_monitor.py
+        python tools/ci/test_physical_progress_watchdog.py
+        python tools/ci/test_physical_stress.py
+        python tools/ci/test_rapier_candidate_identity.py
+        python tools/ci/test_rapier_pair.py
+        python tools/ci/test_rapier_same_host.py
+    - name: Execute only omitted original case with unchanged runner and literal watchdog
+      id: original
+      timeout-minutes: 240
+      run: |
+        set -euo pipefail
+        if [[ '${{ matrix.case }}' == 'architecture-repeat' ]]; then
+          python tools/ci/run_windows_godot_regressions.py --native-candidate build/windows-candidate --godot-archive "$RUNNER_TEMP/godot-windows.zip" --expected-source-sha "$APPLICATION_SOURCE" --output build/godot-regressions/architecture-independent-repeat --architecture-arm original --execution-seconds 14000
+        else
+          python tools/ci/run_foundation_regressions.py --platform windows --case "${{ matrix.case }}" --native-candidate build/windows-candidate --godot-archive "$RUNNER_TEMP/godot-windows.zip" --expected-source "$APPLICATION_SOURCE" --output build/godot-regressions/foundation-${{ matrix.case }} --execution-seconds 14000
+        fi
+    - name: Verify source and observer custody after the original process
+      if: always()
+      timeout-minutes: 5
+      run: |
+        if test -f "$RUNNER_TEMP/c-original-custody/${{ matrix.case }}/forwarding-custody.json"; then
+          python -B ../observer/tools/admission_003/completion_005/delivery/prepare_missing_originals.py finish --arm "${{ matrix.case }}" --application . --observer ../observer --output "$RUNNER_TEMP/c-original-custody/${{ matrix.case }}" --native-candidate build/windows-candidate
+        fi
+    - name: Retain actual omitted original receipts including failures
+      timeout-minutes: 5
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: completion005-forwarded-${{ matrix.case }}-577016580ef67e05b5beb253f3696d7940dee8c3-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          application/build/godot-regressions/
+          ${{ runner.temp }}/c-original-custody/${{ matrix.case }}/
+        if-no-files-found: error
+        retention-days: 90
