@@ -1,0 +1,83 @@
+name: Admission 003 partial shader execution controls 006A
+
+on:
+  push:
+    branches: [renaissance/admission-003-shader-compiler-006a]
+    paths: ['.github/shader-followup-006a-request.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+
+jobs:
+  control:
+    name: Corrected natural frames for ${{ matrix.scene }}
+    runs-on: windows-2022
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        scene: [workbench, botanical-large]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source and long paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate exact experimental source and original v2 observation
+        env:
+          EXECUTION_SCENE: ${{ matrix.scene }}
+        run: |
+          python tools/ci/check_ci_provider_policy.py
+          python - <<'PYREQUEST'
+          import hashlib,json,os,pathlib,platform,subprocess
+          assert os.environ['GITHUB_REF_NAME']=='renaissance/admission-003-shader-compiler-006a'
+          request=json.load(open('.github/shader-followup-006a-request.json'))
+          assert request['schema']=='cybersand.006a.execution-followup.v1'
+          assert request['baseline']=='cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f'
+          assert request['candidate']=='water_neighbour_reuse' and request['publish_runtime'] is False
+          assert os.environ['EXECUTION_SCENE'] in request['scenes']==['workbench','botanical-large']
+          assert hashlib.sha256(pathlib.Path('godot/shaders/material_palette.gdshader').read_bytes()).hexdigest()==request['shader_sha256']=='93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c'
+          subprocess.run(['git','merge-base','--is-ancestor',request['shader_implementation'],os.environ['GITHUB_SHA']],check=True)
+          output=pathlib.Path('build/shader-followup-006a');output.mkdir(parents=True,exist_ok=True)
+          query=subprocess.run(['powershell','-NoProfile','-NonInteractive','-Command','Get-CimInstance Win32_Processor | Select-Object Name,Manufacturer,NumberOfCores,NumberOfLogicalProcessors,MaxClockSpeed | ConvertTo-Json -Compress'],capture_output=True,timeout=30,check=False)
+          context={'source':os.environ['GITHUB_SHA'],'request':request,'scene':os.environ['EXECUTION_SCENE'],'platform':platform.platform(),'processor_query':{'exit':query.returncode,'stdout':query.stdout.decode('utf-8',errors='replace'),'stderr':query.stderr.decode('utf-8',errors='replace')},'runner':{k:os.environ.get(k) for k in ('RUNNER_NAME','RUNNER_OS','ImageOS','ImageVersion','GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT')}}
+          (output/'host-context.json').write_text(json.dumps(context,indent=2)+'\n')
+          PYREQUEST
+      - name: Download original pinned Godot archive
+        timeout-minutes: 15
+        run: |
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 840 --output "$RUNNER_TEMP/godot-windows.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Observe unchanged scene with corrected natural full-HD intervals
+        timeout-minutes: 25
+        run: |
+          python tools/admission_003/shader_compiler_006a/qualification/steady_state/run_steady_palette.py --expected-source "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/godot-windows.zip" --candidate-registry tools/admission_003/shader_compiler_006a/execution/candidate-registry.json --candidate water_neighbour_reuse --scene '${{ matrix.scene }}' --history ordinary --driver opengl3_angle --output build/shader-followup-006a/steady
+      - name: Retain complete controls and failures
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shader-followup-006a-${{ matrix.scene }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/shader-followup-006a/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90

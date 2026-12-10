@@ -86,7 +86,11 @@ v2 clock. No mechanisms are combined and no candidate is selected by source
 proof or compiler duration alone. Original sampling24 covers every Water byte;
 that original population remains required for any shortlisted candidate.
 
-The active palette remains B. Eleven completed balanced direct matrices and an
+The isolated experimental palette now carries Water reuse implementation
+`097fff3b161694bce6f8ab658137e78035f8f13a` for original affected qualification.
+Its corrected software-component Water median improved2.1686%, a modest partial
+result with no gameplay or production admission. Principal #966 remains B.
+Eleven completed balanced direct matrices and an
 owned compiler CPU profile are recorded in`compiler/EXPERIMENT-LEDGER.json`.
 The initial private-case gain reversed in a clean synthetic-input repetition;
 the actual application then passed one original Main60 run and failed another.

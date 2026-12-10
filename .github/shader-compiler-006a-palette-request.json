@@ -1,0 +1,10 @@
+{
+  "schema": "cybersand.006a.original-palette-request.v1",
+  "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "shader_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+  "shader_implementation": "097fff3b161694bce6f8ab658137e78035f8f13a",
+  "original_population": "palette-eight-jobs",
+  "full_admission": false,
+  "publish_runtime": false,
+  "selection": "Experimental partial Water execution donor, not substantial gameplay admission"
+}

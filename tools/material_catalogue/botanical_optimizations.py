@@ -377,6 +377,11 @@ TRANSITIONS += (
 )
 
 
+# Exact 006A implementation ancestry; independent runtime gates remain separate.
+TRANSITIONS += (
+    {'path': 'godot/shaders/material_palette.gdshader', 'source_commit': '097fff3b161694bce6f8ab658137e78035f8f13a', 'from_lf_sha256': '884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673', 'to_lf_sha256': '93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c', 'record': 'docs/audits/admission-003-shader-compiler-006a-water-neighbour-reuse-source.md', 'mission': 'ADMISSION-003-SHADER-COMPILER-RENAISSANCE-006A'},
+)
+
 def admitted(root: Path, repository: Path, successor: dict, guard, *, transitions=None) -> dict:
     """Authenticate the complete frozen inventory, then a narrow exact chain."""
     def require(ok, why):
