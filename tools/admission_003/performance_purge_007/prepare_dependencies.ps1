@@ -14,8 +14,9 @@ $capture = Join-Path $PSScriptRoot 'dependency-capture'
 $record = Get-Content (Join-Path $capture 'LICENSE-RECOVERY.json') -Raw | ConvertFrom-Json
 foreach ($entry in $record.files.PSObject.Properties) {
     $encoded = Join-Path $capture ($entry.Name+'.base64')
-    if ((Get-FileHash -Algorithm SHA256 -LiteralPath $encoded).Hash.ToLowerInvariant() -ne $entry.Value.capture_sha256) {
-        throw ('Original licence capture changed: '+$entry.Name)
+    $actualCaptureHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $encoded).Hash.ToLowerInvariant()
+    if ($actualCaptureHash -ne $entry.Value.capture_sha256) {
+        throw ('Original licence capture changed: '+$entry.Name+' actual='+$actualCaptureHash+' expected='+$entry.Value.capture_sha256+' bytes='+(Get-Item $encoded).Length)
     }
     $target = Join-Path $notices $entry.Name
     [IO.File]::WriteAllBytes($target,[Convert]::FromBase64String((Get-Content $encoded -Raw).Trim()))
