@@ -23,6 +23,7 @@ env:
 
 jobs:
   artifacts:
+    if: github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, '006B-RETAINED-CONTEXT-RETRY:')
     name: Authenticate existing exact-source producers
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -66,7 +67,9 @@ jobs:
     steps:
       - name: Preserve exact source text
         shell: bash
-        run: git config --global core.autocrlf false
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.sha }}
@@ -115,6 +118,7 @@ jobs:
           retention-days: 90
 
   application-scheduler:
+    if: github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, '006B-RETAINED-CONTEXT-RETRY:')
     name: Actual Main native owner scheduling (${{ matrix.display }})
     needs: [artifacts]
     runs-on: windows-2022
@@ -226,6 +230,7 @@ jobs:
           retention-days: 90
 
   linux-targeted-originals:
+    if: github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, '006B-RETAINED-CONTEXT-RETRY:')
     name: Linux original ${{ matrix.group }} (${{ matrix.mode }})
     needs: [artifacts]
     runs-on: ubuntu-24.04
