@@ -51,6 +51,8 @@ MATRICES = {
                    "structured_results", "structured_guards", "baseline"],
     "leaf-case": ["baseline", "noise_leaf_loop", "noise_leaf_loop_hint", "case_results_both",
                   "case_results_both", "noise_leaf_loop_hint", "noise_leaf_loop", "baseline"],
+    "partition-bits": ["baseline", "draw_building", "draw_complement", "case_bits_both",
+                       "case_bits_both", "draw_complement", "draw_building", "baseline"],
 }
 GENERATOR_PATHS = {
     "bucket_both": ROOT / "tools/admission_003/shader_compiler_006a/build_bucket_specimens.py",
@@ -61,9 +63,13 @@ GENERATOR_PATHS = {
     "ablate_ambient": ROOT / "tools/admission_003/shader_compiler_006a/build_ambient_specimens.py",
     "ablate_growth": ROOT / "tools/admission_003/shader_compiler_006a/build_ambient_specimens.py",
     "case_results_both": ROOT / "tools/admission_003/shader_compiler_006a/build_case_result_specimens.py",
+    "case_bits_both": ROOT / "tools/admission_003/shader_compiler_006a/parent/bit_join.py",
+    "draw_building": ROOT / "tools/admission_003/shader_compiler_006a/build_draw_partition_specimens.py",
+    "draw_complement": ROOT / "tools/admission_003/shader_compiler_006a/build_draw_partition_specimens.py",
 }
 GENERATOR_DEPENDENCIES = {name: [GENERATOR_PATHS["bucket_both"]]
-                          for name in ("inout_both", "exclusive_building", "ambient_single_exit", "ablate_ambient", "ablate_growth", "case_results_both")}
+                          for name in ("inout_both", "exclusive_building", "ambient_single_exit", "ablate_ambient", "ablate_growth", "case_results_both", "draw_building", "draw_complement")}
+GENERATOR_DEPENDENCIES["case_bits_both"] = [GENERATOR_PATHS["bucket_both"], GENERATOR_PATHS["case_results_both"]]
 
 
 def generate(raw, arm):
@@ -83,11 +89,16 @@ def generate(raw, arm):
     module = importlib.util.module_from_spec(spec)
     # The carrier imports its same-directory token/brace parser. That dependency
     # is separately committed and hashed below, just like the arm constructor.
-    sys.path.insert(0, str(path.parent))
+    import_directories = [str(path.parent), str(ROOT / "tools/admission_003/shader_compiler_006a")]
+    sys.path[:0] = import_directories
     try:
         spec.loader.exec_module(module)
     finally:
-        sys.path.pop(0)
+        del sys.path[:len(import_directories)]
+    if arm in ("draw_building", "draw_complement"):
+        return module.generate_hlsl(raw, arm)
+    if arm == "case_bits_both":
+        return module.generate_hlsl(raw)
     if arm == "burn_suffix":
         content = module.transform_hlsl(raw)
         proof = {"mechanism": "identical legacy flair4/5 suffix joined after dispatch"}

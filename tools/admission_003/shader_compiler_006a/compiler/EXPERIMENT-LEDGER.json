@@ -1,0 +1,668 @@
+{
+  "schema": "cybersand.006a.compiler-experiment-ledger.v1",
+  "cutoff": "2026-12-10T14:48:00Z",
+  "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "selected_application_candidate": null,
+  "scope": "Actual transformed emitted-HLSL compiler specimens. No candidate-specific engine emission or pixel acceptance. Compare arms only within their own balanced same-host matrix. Raw archives and independent reviews retained.",
+  "compiler_flags": {
+    "flags1": 49152,
+    "flags2": 0,
+    "entry": "main",
+    "target": "ps_5_0",
+    "ANGLE_ENABLE_LOOP_FLATTEN": "1"
+  },
+  "matrices": [
+    {
+      "run_id": 48559450868,
+      "provider_url": "https://github.com/techrote/cybersand/actions/runs/48559450868",
+      "artifact_id": 16412414361,
+      "archive_sha256": "4ce4079e9b85113226f49673a59d2e88a413f2eb1053fcb1f47480ca32ae0229",
+      "archive_bytes": 2412699,
+      "raw_specimens_sha256": "682e70940cbeca81da49cbce9a89aee41eda57360c89c5c4f04f28bf99205d7b",
+      "observer_commit": "7e5dfacb0b29137159a270d215ee0c2c2169c7a6",
+      "observer_tree": "b861c04466eea8f2e278a7835af2e93a97556f47",
+      "host": {
+        "cpu_count": 4,
+        "machine": "AMD64",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+        "runner": {
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "48559450868",
+          "ImageOS": "win22",
+          "ImageVersion": "20261207.389.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_NAME": "GitHub Actions 1000207191",
+          "RUNNER_OS": "Windows"
+        }
+      },
+      "compiler": {
+        "bytes": 4575232,
+        "sha256": "e37a92636c21318c95894fa24d779db124f8923f4e77b2f35714275cf81a32f7"
+      },
+      "matrix": "primary",
+      "order": [
+        "baseline",
+        "staged",
+        "bucket_both",
+        "burn_suffix",
+        "burn_suffix",
+        "bucket_both",
+        "staged",
+        "baseline"
+      ],
+      "api_watchdog_seconds": 180,
+      "arms": [
+        {
+          "arm": "baseline",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342"
+          ],
+          "whole_dxbc_sha256": [
+            "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+          ],
+          "wall_seconds": [
+            29.4372475,
+            32.9779644
+          ],
+          "thread_cpu_seconds": [
+            29.40625,
+            32.984375
+          ],
+          "actual_engine_emission": "B authenticated separately",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 31.20760595,
+          "mean_thread_cpu_seconds": 31.1953125,
+          "wall_change_percent": 0.0,
+          "disposition": "baseline control"
+        },
+        {
+          "arm": "staged",
+          "trials": 2,
+          "completed": 0,
+          "timeouts": 2,
+          "input_sha256": [
+            "fdf8b5a5e9aa7967b775db12eed24f55ede41c18e04fde1051e6a5b496e18cb7"
+          ],
+          "whole_dxbc_sha256": [],
+          "wall_seconds": [],
+          "thread_cpu_seconds": [],
+          "actual_engine_emission": "NOT_RUN",
+          "rendering_or_application_admission": false,
+          "disposition": "REJECTED: incomplete compiler population"
+        },
+        {
+          "arm": "bucket_both",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "10d6c3eac40b3c46e289a6bfe6eee04b61d632aad7d600502e3c4e31f60a8384"
+          ],
+          "whole_dxbc_sha256": [
+            "f2169bbb085517a1d74ed4ed57cce591f96852a874ced9303acb41f9b7bd8f97"
+          ],
+          "wall_seconds": [
+            38.3461503,
+            42.4232934
+          ],
+          "thread_cpu_seconds": [
+            38.34375,
+            42.421875
+          ],
+          "actual_engine_emission": "NOT_RUN",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 40.38472185,
+          "mean_thread_cpu_seconds": 40.3828125,
+          "wall_change_percent": 29.406664243016035,
+          "disposition": "REJECTED: greater compiler cost"
+        },
+        {
+          "arm": "burn_suffix",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "b05055c580f0c5fe0abe3dd2732f5652d865e192446e914ed6201b206cb7c2d9"
+          ],
+          "whole_dxbc_sha256": [
+            "2d17363b6d745804fc2f3873b4015980744b22631444ec54ddef065261264cf4"
+          ],
+          "wall_seconds": [
+            37.1768497,
+            38.8824097
+          ],
+          "thread_cpu_seconds": [
+            37.15625,
+            38.875
+          ],
+          "actual_engine_emission": "NOT_RUN",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 38.0296297,
+          "mean_thread_cpu_seconds": 38.015625,
+          "wall_change_percent": 21.860131664473293,
+          "disposition": "REJECTED: greater compiler cost"
+        }
+      ]
+    },
+    {
+      "run_id": 48562400550,
+      "provider_url": "https://github.com/techrote/cybersand/actions/runs/48562400550",
+      "artifact_id": 16412569529,
+      "archive_sha256": "f8d6373cefda4ded8912cabd70b02ae8c1e990946f2f1d528e5acfb5eaf6e869",
+      "archive_bytes": 2559984,
+      "raw_specimens_sha256": "c1c79b352f7c242770c0738c714e9c526b7ccada3fb19bcabc5fe776272c68b6",
+      "observer_commit": "43a318fe6e6a61f14070f7882dd396caebd40bb8",
+      "observer_tree": "950047b9a9b6d74fe2cf7a6f72cadad2229ab1ff",
+      "host": {
+        "cpu_count": 4,
+        "machine": "AMD64",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+        "runner": {
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "48562400550",
+          "ImageOS": "win22",
+          "ImageVersion": "20261207.389.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_NAME": "GitHub Actions 1000207206",
+          "RUNNER_OS": "Windows"
+        }
+      },
+      "compiler": {
+        "bytes": 4575232,
+        "sha256": "e37a92636c21318c95894fa24d779db124f8923f4e77b2f35714275cf81a32f7"
+      },
+      "matrix": "representation",
+      "order": [
+        "baseline",
+        "inout_both",
+        "staged_loop_hint",
+        "staged_loop_hint",
+        "inout_both",
+        "baseline"
+      ],
+      "api_watchdog_seconds": 180,
+      "arms": [
+        {
+          "arm": "baseline",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342"
+          ],
+          "whole_dxbc_sha256": [
+            "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+          ],
+          "wall_seconds": [
+            32.782659,
+            37.1808586
+          ],
+          "thread_cpu_seconds": [
+            32.765625,
+            37.15625
+          ],
+          "actual_engine_emission": "B authenticated separately",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 34.9817588,
+          "mean_thread_cpu_seconds": 34.9609375,
+          "wall_change_percent": 0.0,
+          "disposition": "baseline control"
+        },
+        {
+          "arm": "inout_both",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "d892ae1f2c85b4af34b77df78db6c3bb335496df6f8c217c4f98efbd246d4962"
+          ],
+          "whole_dxbc_sha256": [
+            "5ba8289ef3f32a3bdec883aee3243572642652c3db668d2f7f0d4866777c932d"
+          ],
+          "wall_seconds": [
+            33.8543447,
+            35.3844163
+          ],
+          "thread_cpu_seconds": [
+            33.859375,
+            35.359375
+          ],
+          "actual_engine_emission": "NOT_RUN",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 34.6193805,
+          "mean_thread_cpu_seconds": 34.609375,
+          "wall_change_percent": -1.0359064621988212,
+          "disposition": "REJECTED: insufficient useful improvement"
+        },
+        {
+          "arm": "staged_loop_hint",
+          "trials": 2,
+          "completed": 0,
+          "timeouts": 2,
+          "input_sha256": [
+            "86eb80d3a0fe1025c39625d1416f891458e5a8eefe9d79ad70019c4b9d7010a3"
+          ],
+          "whole_dxbc_sha256": [],
+          "wall_seconds": [],
+          "thread_cpu_seconds": [],
+          "actual_engine_emission": "NOT_RUN",
+          "rendering_or_application_admission": false,
+          "disposition": "REJECTED: incomplete compiler population"
+        }
+      ]
+    },
+    {
+      "run_id": 48564843317,
+      "provider_url": "https://github.com/techrote/cybersand/actions/runs/48564843317",
+      "artifact_id": 16415726721,
+      "archive_sha256": "c2304d1b9064387a94a6beea4d13067b71cedde3c8131026648f03ccc331ac75",
+      "archive_bytes": 3062823,
+      "raw_specimens_sha256": "2fe979a70c907f829b1516b4313b52ab226a9b89793dbf2e58201c16e2c87db2",
+      "observer_commit": "0dc83c4963482632800aa54bdaab2a7823f0012c",
+      "observer_tree": "02f76628409da257db5649c5a30e06aac2ba64dc",
+      "host": {
+        "cpu_count": 4,
+        "machine": "AMD64",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+        "runner": {
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "48564843317",
+          "ImageOS": "win22",
+          "ImageVersion": "20261129.381.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_NAME": "GitHub Actions 1000207221",
+          "RUNNER_OS": "Windows"
+        }
+      },
+      "compiler": {
+        "bytes": 4575232,
+        "sha256": "e37a92636c21318c95894fa24d779db124f8923f4e77b2f35714275cf81a32f7"
+      },
+      "matrix": "structural",
+      "order": [
+        "baseline",
+        "exclusive_building",
+        "fragment_once",
+        "region_once",
+        "region_once",
+        "fragment_once",
+        "exclusive_building",
+        "baseline"
+      ],
+      "api_watchdog_seconds": 180,
+      "arms": [
+        {
+          "arm": "baseline",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342"
+          ],
+          "whole_dxbc_sha256": [
+            "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+          ],
+          "wall_seconds": [
+            48.7132627,
+            44.4657921
+          ],
+          "thread_cpu_seconds": [
+            48.703125,
+            44.453125
+          ],
+          "actual_engine_emission": "B authenticated separately",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 46.5895274,
+          "mean_thread_cpu_seconds": 46.578125,
+          "wall_change_percent": 0.0,
+          "disposition": "baseline control"
+        },
+        {
+          "arm": "exclusive_building",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "042d846b768dad2f0cd8d6fa8096f4a0c9039a30dd01bd1a603f38b846983f3d"
+          ],
+          "whole_dxbc_sha256": [
+            "b766f595c178e5fd68b9d90fc5e38826694fd215dfc17e79c5af6e23cf5d5252"
+          ],
+          "wall_seconds": [
+            50.3934377,
+            47.265722
+          ],
+          "thread_cpu_seconds": [
+            50.390625,
+            47.265625
+          ],
+          "actual_engine_emission": "NOT_RUN",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 48.82957985,
+          "mean_thread_cpu_seconds": 48.828125,
+          "wall_change_percent": 4.808060040548945,
+          "disposition": "REJECTED: greater compiler cost"
+        },
+        {
+          "arm": "fragment_once",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "09c11346e33c10a890391d2f897380938485affe060142e558ccd9c6b1cbb0e5"
+          ],
+          "whole_dxbc_sha256": [
+            "b8237b92e28d3e3788b8e8652c21ff6714010ba9fc62149adde602d5b773a12b"
+          ],
+          "wall_seconds": [
+            104.1978403,
+            99.7139881
+          ],
+          "thread_cpu_seconds": [
+            103.984375,
+            99.71875
+          ],
+          "actual_engine_emission": "NOT_RUN",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 101.9559142,
+          "mean_thread_cpu_seconds": 101.8515625,
+          "wall_change_percent": 118.83869592547099,
+          "disposition": "REJECTED: greater compiler cost"
+        },
+        {
+          "arm": "region_once",
+          "trials": 2,
+          "completed": 0,
+          "timeouts": 2,
+          "input_sha256": [
+            "b71174b73889d72f79120c8632fae9b0c78fb4b18f7384705c0ae819f71bcef6"
+          ],
+          "whole_dxbc_sha256": [],
+          "wall_seconds": [],
+          "thread_cpu_seconds": [],
+          "actual_engine_emission": "NOT_RUN",
+          "rendering_or_application_admission": false,
+          "disposition": "REJECTED: incomplete compiler population"
+        }
+      ]
+    },
+    {
+      "run_id": 48565505749,
+      "provider_url": "https://github.com/techrote/cybersand/actions/runs/48565505749",
+      "artifact_id": 16415317145,
+      "archive_sha256": "d5affec6ab71b2b8690e57ae8c2d390e9efed60537fa3fcb95047c167a536127",
+      "archive_bytes": 3328798,
+      "raw_specimens_sha256": "87899ae7da72655cfacbda2a1ff09b6558525ffff2badaf72851b7765be1ead3",
+      "observer_commit": "c5aa1f394314a75e57cd471618a55feee84e2a2b",
+      "observer_tree": "42edfc76beda0d4239ce5ac0abc859e87978c398",
+      "host": {
+        "cpu_count": 4,
+        "machine": "AMD64",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+        "runner": {
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "48565505749",
+          "ImageOS": "win22",
+          "ImageVersion": "20261129.381.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_NAME": "GitHub Actions 1000207225",
+          "RUNNER_OS": "Windows"
+        }
+      },
+      "compiler": {
+        "bytes": 4575232,
+        "sha256": "e37a92636c21318c95894fa24d779db124f8923f4e77b2f35714275cf81a32f7"
+      },
+      "matrix": "ambient",
+      "order": [
+        "baseline",
+        "ambient_single_exit",
+        "ablate_ambient",
+        "ablate_growth",
+        "ablate_growth",
+        "ablate_ambient",
+        "ambient_single_exit",
+        "baseline"
+      ],
+      "api_watchdog_seconds": 180,
+      "arms": [
+        {
+          "arm": "baseline",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342"
+          ],
+          "whole_dxbc_sha256": [
+            "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+          ],
+          "wall_seconds": [
+            64.8569737,
+            66.9043083
+          ],
+          "thread_cpu_seconds": [
+            64.78125,
+            66.875
+          ],
+          "actual_engine_emission": "B authenticated separately",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 65.880641,
+          "mean_thread_cpu_seconds": 65.828125,
+          "wall_change_percent": 0.0,
+          "disposition": "baseline control"
+        },
+        {
+          "arm": "ambient_single_exit",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "a11eb35ce5e600009ae098f0e4a15bc72d14445283dfdfd651454324649fa80b"
+          ],
+          "whole_dxbc_sha256": [
+            "c2791811a37e29feb26ed6ae07e40c3d13842a66613b4f0e4d0a64b25f7d3a06"
+          ],
+          "wall_seconds": [
+            66.5568841,
+            67.810398
+          ],
+          "thread_cpu_seconds": [
+            66.5625,
+            67.8125
+          ],
+          "actual_engine_emission": "NOT_RUN",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 67.18364105,
+          "mean_thread_cpu_seconds": 67.1875,
+          "wall_change_percent": 1.9778193263177313,
+          "disposition": "REJECTED: greater compiler cost"
+        },
+        {
+          "arm": "ablate_ambient",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "6fba8739cca5b9dc289494a7c575c542be532f5e3288537f1ea97ff2e15e392d"
+          ],
+          "whole_dxbc_sha256": [
+            "4c7ceb1d830ff475a9ebd74325ba42dea31d1d6e03ecf96d1af1c12a60c5484e"
+          ],
+          "wall_seconds": [
+            53.1022789,
+            55.9650998
+          ],
+          "thread_cpu_seconds": [
+            53.09375,
+            55.96875
+          ],
+          "actual_engine_emission": "NOT_RUN",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 54.53368935,
+          "mean_thread_cpu_seconds": 54.53125,
+          "wall_change_percent": -17.223499161157207,
+          "disposition": "nondeployable attribution only"
+        },
+        {
+          "arm": "ablate_growth",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "9b3783e7e65671153c4f84f22256095f763673ee375f62ed4d33b0791b0bc364"
+          ],
+          "whole_dxbc_sha256": [
+            "2cf9749eca31bbb4e9b09bae487455122eecb9c6a9eea7519b7220a7d8a5ac29"
+          ],
+          "wall_seconds": [
+            59.8499012,
+            63.5666071
+          ],
+          "thread_cpu_seconds": [
+            59.859375,
+            63.53125
+          ],
+          "actual_engine_emission": "NOT_RUN",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 61.70825415,
+          "mean_thread_cpu_seconds": 61.6953125,
+          "wall_change_percent": -6.333251751451529,
+          "disposition": "nondeployable attribution only"
+        }
+      ]
+    },
+    {
+      "run_id": 48567230125,
+      "provider_url": "https://github.com/techrote/cybersand/actions/runs/48567230125",
+      "artifact_id": 16415502700,
+      "archive_sha256": "e9ebc903cd21646a70537d33b95a2b59beab17b9fc640f27f65bbbcab18b12fd",
+      "archive_bytes": 2936034,
+      "raw_specimens_sha256": "ebb6e3991c6dee75fd8fa092634072517f94c975b4b0815608fc52715cf39e2b",
+      "observer_commit": "5af53d9c7613a76b2adf8f18aa707fc2650c7a0c",
+      "observer_tree": "8cb3d06ce6d35128c9184f13b6d689078f51b9e4",
+      "host": {
+        "cpu_count": 4,
+        "machine": "AMD64",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+        "runner": {
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "48567230125",
+          "ImageOS": "win22",
+          "ImageVersion": "20261129.381.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_NAME": "GitHub Actions 1000207228",
+          "RUNNER_OS": "Windows"
+        }
+      },
+      "compiler": {
+        "bytes": 4575232,
+        "sha256": "e37a92636c21318c95894fa24d779db124f8923f4e77b2f35714275cf81a32f7"
+      },
+      "matrix": "structured",
+      "order": [
+        "baseline",
+        "structured_guards",
+        "structured_results",
+        "structured_results",
+        "structured_guards",
+        "baseline"
+      ],
+      "api_watchdog_seconds": 180,
+      "arms": [
+        {
+          "arm": "baseline",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342"
+          ],
+          "whole_dxbc_sha256": [
+            "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+          ],
+          "wall_seconds": [
+            47.9703079,
+            45.9698631
+          ],
+          "thread_cpu_seconds": [
+            47.9375,
+            45.96875
+          ],
+          "actual_engine_emission": "B authenticated separately",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 46.970085499999996,
+          "mean_thread_cpu_seconds": 46.953125,
+          "wall_change_percent": 0.0,
+          "disposition": "baseline control"
+        },
+        {
+          "arm": "structured_guards",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "b95f35e36c36c178fa73b2abfe1cc25152e677363d457bce1d2d76a845a47d88"
+          ],
+          "whole_dxbc_sha256": [
+            "4038a647fa45d33589d54a6d03c689174c3f9c1411fbb0474723c68902ffa6eb"
+          ],
+          "wall_seconds": [
+            47.0300463,
+            47.8078276
+          ],
+          "thread_cpu_seconds": [
+            47.03125,
+            47.671875
+          ],
+          "actual_engine_emission": "NOT_RUN",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 47.41893695,
+          "mean_thread_cpu_seconds": 47.3515625,
+          "wall_change_percent": 0.9556113113739384,
+          "disposition": "REJECTED: greater compiler cost"
+        },
+        {
+          "arm": "structured_results",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "e9b2a47b690d5c96990de4a71a963a01a7bd31a00123e29a9f0af120d33af1a7"
+          ],
+          "whole_dxbc_sha256": [
+            "6ba57563d58c7e9e2abe2416c254c335213b3b406d56cc1baf0b19642777ab56"
+          ],
+          "wall_seconds": [
+            51.0580533,
+            53.423594
+          ],
+          "thread_cpu_seconds": [
+            51.0625,
+            53.421875
+          ],
+          "actual_engine_emission": "NOT_RUN",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 52.240823649999996,
+          "mean_thread_cpu_seconds": 52.2421875,
+          "wall_change_percent": 11.221478721813272,
+          "disposition": "REJECTED: greater compiler cost"
+        }
+      ]
+    }
+  ],
+  "active_at_cutoff": {
+    "run_id": 48570433227,
+    "matrix": "leaf-case",
+    "observer_commit": "8fdb12abd5029e25dfc8e28b876259cd7015fb9c",
+    "qualification": "results pending at this checkpoint"
+  }
+}

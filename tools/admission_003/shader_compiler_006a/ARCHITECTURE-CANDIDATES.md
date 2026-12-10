@@ -18,6 +18,8 @@ emission from either candidate Godot source.
 | `build_carrier_specimens.py` | The entire existing dispatch body stays together but returns its colour through an internal `inout` parameter | Dispatch graph, expression order, all eight-ID cases, public single exit and shared burn tail | Separate flair, building and combined-family specimens |
 | `build_exclusive_specimen.py` | The original two finish diamonds become an explicit building/else split, with flair followed by structured work inside the else | All finish bodies, extent initialization, per-path operation order, geometry setup and eight-ID dispatch | Separate whole-program CFG discriminator |
 | `build_ambient_specimens.py` | Three early returns become a private completion flag, a spark-loop break and guarded later effect regions | Exact original floating/sample sections, first-hit spark search, effect ordering and native path | Independent single-exit correction plus explicitly nondeployable ambient/growth cost ablations |
+| `build_case_result_specimens.py` | Each existing case reads an immutable incoming colour, computes in a private colour and joins once before its original final break | Every original case expression under an invertible colour identifier rename, shared labels/defaults, outer eight-ID dispatch and shared burn tail | Separate flair, building and combined-family dataflow specimens |
+| `build_draw_partition_specimens.py` | Two complementary complete-catalogue draw programs own building versus other final pixels | Original finish bodies, current/previous arithmetic, final blend once per pixel and all catalogue cases across the required pair | Nondeployable architecture-cost diagnostic; summed component cost required before any host work |
 
 `compiler/structured_guards.py` independently partitions three structured-fill
 chains into disjoint integer guards. Its interval proof covers every signed
@@ -36,9 +38,11 @@ These variants are measured independently and are not combined with other
 unsupported mechanisms.
 
 The mechanisms are independent. Combining them requires distinct measured
-justification. Neither removes material families, changes noise sampling,
-changes the original three-octave expression, adds mutable uniforms, alters
-history evaluation or changes the rendering architecture.
+justification. The first five preserve the original single-program architecture,
+all material families, noise sampling, three-octave expression and history
+evaluation. The last explores a different architecture only as complementary
+compiler specimens; neither component alone is a complete shader or a deployable
+replacement for complete OFF. No generator adds a mutable uniform.
 
 All source generators retain the complete original native-GL branch and prove
 its preprocessed token stream against B. The generated ANGLE branch is separately
@@ -104,6 +108,65 @@ dominates cost. Explicit shader-only ambient and growth ablations therefore
 accompany the candidate to probe that contribution; they deliberately omit
 authored effects, are marked nondeployable, and cannot receive runtime credit.
 Optimizer costs are nonlinear, so these are not additive cost bounds.
+
+## Subsequent actual adverse results
+
+Each row below uses its own same-host balanced control, the pinned original
+compiler and original flags. Cross-run wall times are not interchangeable.
+These are transformed-HLSL measurements, not claimed actual Godot emission.
+
+| Actual population | B mean wall / thread CPU seconds | Candidate mean wall / thread CPU seconds | Decision |
+|---|---:|---:|---|
+| [Structural48564843317](https://github.com/techrote/cybersand/actions/runs/48564843317), explicit building/else |46.5895274 /46.578125|48.82957985 /48.828125|Rejected; no compiler improvement|
+| Same structural population, complete fragment exact-once loop |46.5895274 /46.578125|101.9559142 /101.8515625|Rejected; compiler work more than doubled|
+| Same structural population, finish-region exact-once loop |46.5895274 /46.578125|Both original180-second calls timed out|Rejected; no returned bytecode|
+| [Ambient48565505749](https://github.com/techrote/cybersand/actions/runs/48565505749), single exit |65.880641 /65.828125|67.18364105 /67.1875|Rejected; no compiler improvement|
+| Same ambient population, omitted ambient body |65.880641 /65.828125|54.53368935 /54.53125|Nondeployable attribution only; authored effects omitted|
+| Same ambient population, omitted growth body |65.880641 /65.828125|61.70825415 /61.6953125|Nondeployable attribution only; authored effects omitted|
+| [Structured48567230125](https://github.com/techrote/cybersand/actions/runs/48567230125), independent disjoint guards |46.9700855 /46.953125|47.41893695 /47.3515625|Rejected; no useful compiler margin|
+| Same structured population, private branch results |46.9700855 /46.953125|52.24082365 /52.2421875|Rejected; compiler regression|
+
+The structured variants reduced observed maximum DXBC `if` nesting from35 to14
+without reducing compiler time. Private results also increased the observed
+temporary declaration from25 to27. Neither control-flow depth nor temporary
+count alone establishes the optimizer's causal workload. The new case-result
+specimens retain the existing switch graph and are a separate hypothesis;
+their float copies are not selected on source reasoning alone.
+
+## Complementary draw boundary
+
+A naive multi-stage RGBA16F intermediate changes floating-point values before
+later effects. The existing experimental side transport explicitly rounds RGB
+to half precision while transporting alpha bits as three integer limbs. Extending
+that exact limb method to all four float32 components would require four opaque
+RGBA16F texels per logical colour in the simple representation. Such a pipeline
+adds storage, passes and repeated fragment evaluation; there is no present
+evidence that it preserves useful steady-state cost.
+
+The complementary draw diagnostic avoids an intermediate colour. Both programs
+must compile and draw to the same original final target on the explicit bounded
+ANGLE domain. Native GL must retain exactly one original draw: each generated
+component projects to B there, so drawing both would blend B twice. Literal
+native source preservation is not a proof of native draw-pair equivalence.
+The building component
+owns uncached inside-view pixels whose original displayed ID is81..131. The
+complement owns every other uncached pixel and every cached pixel. The masks are
+disjoint and exhaustive, including Empty, future IDs, outside-view pixels, Water
+coverage and original current/previous bindings. Each pixel therefore retains
+one final original canvas blend. The building component can make only its proven
+building/local-finish predicates constant and remove its unreachable Empty
+ambient path; the complement can make only building=false. All actual material
+and flair bodies remain literal, with the eight-ID outer dispatch intact.
+
+The first decision is **summed** compilation of both complete required components,
+including wall and thread CPU. A fast individual component proves nothing about
+whole startup. New host draw ownership, all-program readiness, cache binding and
+retirement would need independent review with006C. Original Shader-only fixtures
+do not exercise a draw pair; original numerical obligations would require a
+source-bound additive pipeline population as well as the unchanged controls.
+No host, selector, timing boundary, default or canonical shader is changed here.
+The current shader-only source-admission preparer does not approve a future
+multi-file rendering architecture.
 
 ## Previously rejected routes screened before implementation
 
@@ -201,7 +264,7 @@ remain separate requirements.
 
 ## Ownership and unchanged interfaces
 
-These experiments modify palette source representation only. They introduce no
+The retained source generators and diagnostic files introduce no production
 native input, runtime, upload/resource-reuse interface, cache eligibility,
 presentation timing, cadence or Godot/Rapier change. Simulation authority,
 immutable publications, current/previous planes, ordinary controls and limits

@@ -44,15 +44,23 @@ jobs:
           assert request['full_admission'] is False and request['publish_runtime'] is False
           shader=pathlib.Path('godot/shaders/material_palette.gdshader').read_bytes()
           assert hashlib.sha256(shader).hexdigest()==request['shader_sha256']
-          def control(group, repeat, minutes, emission=False):
-              return dict(kind='controls',group=group,repeat=repeat,minutes=minutes,emission=emission)
+          # Reuse B's scoped outer envelopes. These parent allowances include
+          # setup/cleanup/custody; every original child clock remains unchanged.
+          def control(group, repeat, emission=False):
+              return dict(kind='controls',group=group,repeat=repeat,minutes=360,
+                          case_minutes=100 if group=='main' else 280,emission=emission)
           def history(group):
-              return dict(kind='full-history',group=group,repeat=1,minutes=110,emission=False)
+              return dict(kind='full-history',group=group,repeat=1,minutes=210 if group=='visual' else 150,
+                          case_minutes=170 if group=='visual' else 85,emission=False)
+          def presentation(group):
+              return dict(kind='presentation',group=group,repeat=1,minutes=175,case_minutes=130,emission=False)
           populations={
-              'startup':[control('main',1,90,True),control('main',2,90),history('cold')],
-              'source':[control('source-controls',1,200)],
-              'rendering':[control('render-controls',1,200),control('region-render-controls',1,140)],
+              'startup':[control('main',1,True),control('main',2),history('cold')],
+              'source':[control('source-controls',1)],
+              'rendering':[control('render-controls',1),control('region-render-controls',1)],
               'full-history':[history('visual'),history('natural')],
+              'presentation':[presentation(group) for group in ('sampling','prepass','history','emission','palette')],
+              'particles':[dict(kind='particles',group='particles',repeat=1,minutes=360,case_minutes=280,emission=False)],
           }
           assert request['population'] in populations
           value={'include':populations[request['population']]}
@@ -60,6 +68,7 @@ jobs:
               output.write('matrix='+json.dumps(value,separators=(',',':'))+'\n')
           print(json.dumps(dict(source=os.environ['GITHUB_SHA'],request=request,matrix=value),indent=2))
           PY
+          python tools/ci/check_ci_provider_policy.py
 
   original:
     name: Original ${{ matrix.kind }} ${{ matrix.group }} repetition ${{ matrix.repeat }}
@@ -81,7 +90,7 @@ jobs:
           git config --global core.eol lf
           git config --global core.longpaths true
       - name: Check out source and complete original registration history
-        timeout-minutes: 10
+        timeout-minutes: ${{ (matrix.kind == 'controls' || matrix.kind == 'particles') && 10 || 5 }}
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.sha }}
@@ -94,19 +103,23 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verify provider and historical documentation inputs
+        # These companions are required by complete-project custody. Original
+        # standalone presentation/history projects do not execute that project.
+        if: ${{ matrix.kind == 'controls' || matrix.kind == 'particles' }}
         timeout-minutes: 5
         run: |
           python tools/ci/check_ci_provider_policy.py
           git merge-base --is-ancestor cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f "$GITHUB_SHA"
           python tools/ci/prepare_documentation_companions.py --output build/shader-compiler-006a/companions.json
       - name: Download official pinned Windows Godot
-        timeout-minutes: 20
+        timeout-minutes: ${{ (matrix.kind == 'controls' || matrix.kind == 'particles') && 20 || 15 }}
         run: |
-          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1140 \
+          curl --fail --location --retry 3 --connect-timeout 60 \
+            --max-time '${{ (matrix.kind == 'controls' || matrix.kind == 'particles') && 1140 || 840 }}' \
             --output "$RUNNER_TEMP/godot-windows.zip" \
             https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
       - name: Materialize original committed Windows dependencies
-        if: ${{ matrix.kind == 'controls' }}
+        if: ${{ matrix.kind == 'controls' || matrix.kind == 'particles' }}
         timeout-minutes: 10
         run: |
           python tools/ci/materialize_lfs.py --root "$GITHUB_WORKSPACE" --expected-source "$GITHUB_SHA" \
@@ -117,6 +130,7 @@ jobs:
       - name: Record source-bound host context outside original case clocks
         timeout-minutes: 2
         run: |
+          python tools/ci/check_ci_provider_policy.py
           python - <<'PYHOST'
           import datetime, json, os, pathlib, platform, subprocess
           metadata=dict(source=os.environ['GITHUB_SHA'],utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),platform=platform.platform(),processor=platform.processor(),cpu_count=os.cpu_count(),runner={key:os.environ.get(key) for key in ('RUNNER_NAME','RUNNER_OS','RUNNER_ARCH','ImageOS','ImageVersion','GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT')},scope='Host context before original case clocks; no inference of uncontended physical hardware or cold driver caches')
@@ -128,12 +142,14 @@ jobs:
               metadata['processor_query_stderr']=completed.stderr.decode('utf-8',errors='replace')
           except subprocess.TimeoutExpired:
               metadata['processor_query']='bounded query timed out; exact CPU model unobserved'
-          pathlib.Path('build/shader-compiler-006a/host-context.json').write_text(json.dumps(metadata,indent=2)+'\n',encoding='utf-8')
+          target=pathlib.Path('build/shader-compiler-006a/host-context.json')
+          target.parent.mkdir(parents=True,exist_ok=True)
+          target.write_text(json.dumps(metadata,indent=2)+'\n',encoding='utf-8')
           PYHOST
       - name: Execute original affected cases before compiler diagnostics
         if: ${{ matrix.kind == 'controls' }}
         id: cases
-        timeout-minutes: 165
+        timeout-minutes: ${{ matrix.case_minutes }}
         run: |
           python tools/admission_003/shader_compiler_006a/qualification/run_original_controls.py \
             --expected-source "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
@@ -141,14 +157,28 @@ jobs:
             --output build/shader-compiler-006a/original
       - name: Execute original separate full-history component and readers
         if: ${{ matrix.kind == 'full-history' }}
-        timeout-minutes: 85
+        timeout-minutes: ${{ matrix.case_minutes }}
         run: |
           python tools/admission_003/shader_compiler_006a/qualification/run_original_full_history.py \
             --expected-source "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
             --experiment '${{ matrix.group }}' --output build/shader-compiler-006a/original
+      - name: Execute original complete presentation family and readers
+        if: ${{ matrix.kind == 'presentation' }}
+        timeout-minutes: ${{ matrix.case_minutes }}
+        run: |
+          python tools/admission_003/shader_compiler_006a/qualification/run_original_presentation.py \
+            --expected-source "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+            --family '${{ matrix.group }}' --output build/shader-compiler-006a/original
+      - name: Execute original particle bounds with genuine retained runtime
+        if: ${{ matrix.kind == 'particles' }}
+        timeout-minutes: ${{ matrix.case_minutes }}
+        run: |
+          python tools/admission_003/shader_compiler_006a/qualification/run_original_particles.py \
+            --expected-source "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+            --output build/shader-compiler-006a/original
       - name: Recover actual complete program after original Main terminates
         if: ${{ !cancelled() && matrix.emission && (steps.cases.outcome == 'success' || steps.cases.outcome == 'failure') }}
-        timeout-minutes: 35
+        timeout-minutes: 75
         shell: cmd
         run: |
           call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
