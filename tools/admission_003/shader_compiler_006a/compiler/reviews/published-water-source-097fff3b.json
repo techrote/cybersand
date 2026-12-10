@@ -1,0 +1,64 @@
+{
+  "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "canonical_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+  "constructor_sha256": "1d8f447ba7caa279c7b185abe6e30760e4aa20e990bd0cb6b9c0b23ec700b55a",
+  "direct_B_shader_transition": true,
+  "implementation": "097fff3b161694bce6f8ab658137e78035f8f13a",
+  "implementation_equals_reviewed_portable_constructor": true,
+  "implementation_tree": "739bb6d971ce08c05b27f8a64db7e477d6bc2c76",
+  "main_registration_append_preserves_all_prior_entries": true,
+  "program_hashes": {
+    "bounded": "be855bd4f4fa69e92f316c22d2b615ef1f242e47fb9d41acc9850cfc1f808485",
+    "canonical": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+    "full_history": "758cc908b1fb0f247eaa833d2558884c87dfd2c7426708d91fac6d134e496a31",
+    "mask31": "4ee4f71aed14ffea8dce880650081929adf46efb70a91a695cf36ede64b14f36",
+    "mask7": "5a8312a9d4864d21a89d80230fdee18e0fc842af1651128859eaac656620319f"
+  },
+  "qualification_source": "e6e1b07202814ded3ceeed15f8175c5a57425201",
+  "registries": [
+    {
+      "only_identity_literals_changed": [
+        "canonical"
+      ],
+      "path": "godot/scripts/palette_material_domain_variant.gd",
+      "sha256": "622abfbd893d2f34eefcdb0aede593a0958b29167c79e93101e3b78e547db69e"
+    },
+    {
+      "only_identity_literals_changed": [
+        "canonical",
+        "bounded",
+        "full_history"
+      ],
+      "path": "godot/scripts/vapour_source_certificate.gd",
+      "sha256": "c59cb220b5c769654c4b4580edc36b7dbd911fa7e39a2117b49e274b04938cc2"
+    },
+    {
+      "only_identity_literals_changed": [
+        "canonical",
+        "bounded"
+      ],
+      "path": "tools/admission_003/completion_002/presentation/readback_region.py",
+      "sha256": "594fbb4a2be9b79e323ee74309279e3f7a7e7f58679b84c6e92593342182fcd5"
+    },
+    {
+      "only_identity_literals_changed": [
+        "canonical",
+        "bounded"
+      ],
+      "path": "tools/admission_003/completion_002/presentation/test_readback_region.py",
+      "sha256": "77897e22f4956b790af940ef240ec12d84b526aa4516b3710d66991b8fc1edc9"
+    },
+    {
+      "only_identity_literals_changed": [
+        "mask7",
+        "bounded"
+      ],
+      "path": "tools/admission_003/completion_002/qualification/static_region_readback.py",
+      "sha256": "d64b26d2659603972d1dda949aa05fbf549055df0df586271c1c5e80216d8c9d"
+    }
+  ],
+  "runtime_numerical_startup_acceptance": false,
+  "schema": "cybersand.006a.independent-published-water-source-review.v1",
+  "scope": "Authenticates selected published source and literal-only current source seal updates. Original hosted qualification remains separate.",
+  "shader_only_implementation": true
+}

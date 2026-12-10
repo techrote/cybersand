@@ -1,0 +1,438 @@
+{
+  "arms": {
+    "baseline": {
+      "declared_temps": 25,
+      "hash_mode_regions": [
+        {
+          "argument_line": 385,
+          "control_path": [
+            {
+              "arm": "else",
+              "line": 199,
+              "predicate": "if_nz r2.z"
+            },
+            {
+              "arm": "then",
+              "line": 219,
+              "predicate": "if_z r3.z"
+            },
+            {
+              "arm": "else",
+              "line": 221,
+              "predicate": "if_nz r3.z"
+            }
+          ],
+          "dp3_line": 389
+        },
+        {
+          "argument_line": 18230,
+          "control_path": [
+            {
+              "arm": "else",
+              "line": 199,
+              "predicate": "if_nz r2.z"
+            },
+            {
+              "arm": "then",
+              "line": 18057,
+              "predicate": "if_nz r1.x"
+            },
+            {
+              "arm": "then",
+              "line": 18064,
+              "predicate": "if_z r2.z"
+            },
+            {
+              "arm": "else",
+              "line": 18066,
+              "predicate": "if_nz r2.z"
+            }
+          ],
+          "dp3_line": 18234
+        }
+      ],
+      "udiv_255": [
+        {
+          "control_path": [
+            {
+              "arm": "else",
+              "line": 199,
+              "predicate": "if_nz r2.z"
+            },
+            {
+              "arm": "then",
+              "line": 219,
+              "predicate": "if_z r3.z"
+            },
+            {
+              "arm": "then",
+              "line": 221,
+              "predicate": "if_nz r3.z"
+            }
+          ],
+          "instruction": "udiv r3.z, null, r3.z, l(255)",
+          "line": 230
+        },
+        {
+          "control_path": [
+            {
+              "arm": "else",
+              "line": 199,
+              "predicate": "if_nz r2.z"
+            },
+            {
+              "arm": "then",
+              "line": 18057,
+              "predicate": "if_nz r1.x"
+            },
+            {
+              "arm": "then",
+              "line": 18064,
+              "predicate": "if_z r2.z"
+            },
+            {
+              "arm": "then",
+              "line": 18066,
+              "predicate": "if_nz r2.z"
+            }
+          ],
+          "instruction": "udiv r2.z, null, r2.z, l(255)",
+          "line": 18075
+        }
+      ]
+    },
+    "candidate": {
+      "declared_temps": 25,
+      "hash_mode_regions": [
+        {
+          "argument_line": 221,
+          "control_path": [
+            {
+              "arm": "else",
+              "line": 199,
+              "predicate": "if_nz r2.z"
+            },
+            {
+              "arm": "then",
+              "line": 219,
+              "predicate": "if_z r3.z"
+            }
+          ],
+          "dp3_line": 225
+        },
+        {
+          "argument_line": 18052,
+          "control_path": [
+            {
+              "arm": "else",
+              "line": 199,
+              "predicate": "if_nz r2.z"
+            },
+            {
+              "arm": "then",
+              "line": 18043,
+              "predicate": "if_nz r1.x"
+            },
+            {
+              "arm": "then",
+              "line": 18050,
+              "predicate": "if_z r2.z"
+            }
+          ],
+          "dp3_line": 18056
+        }
+      ],
+      "mutually_exclusive_count_routes": [
+        {
+          "negative_if_line": 351,
+          "positive_if_line": 240,
+          "predicate": "r4.w",
+          "predicate_overwrites_between_controls": []
+        },
+        {
+          "negative_if_line": 18186,
+          "positive_if_line": 18071,
+          "predicate": "r3.y",
+          "predicate_overwrites_between_controls": []
+        }
+      ],
+      "udiv_255": [
+        {
+          "control_path": [
+            {
+              "arm": "else",
+              "line": 199,
+              "predicate": "if_nz r2.z"
+            },
+            {
+              "arm": "then",
+              "line": 219,
+              "predicate": "if_z r3.z"
+            },
+            {
+              "arm": "then",
+              "line": 233,
+              "predicate": "if_z r3.z"
+            },
+            {
+              "arm": "then",
+              "line": 240,
+              "predicate": "if_nz r4.w"
+            }
+          ],
+          "instruction": "udiv r5.y, null, r5.y, l(255)",
+          "line": 246
+        },
+        {
+          "control_path": [
+            {
+              "arm": "else",
+              "line": 199,
+              "predicate": "if_nz r2.z"
+            },
+            {
+              "arm": "then",
+              "line": 219,
+              "predicate": "if_z r3.z"
+            },
+            {
+              "arm": "then",
+              "line": 233,
+              "predicate": "if_z r3.z"
+            },
+            {
+              "arm": "then",
+              "line": 351,
+              "predicate": "if_z r4.w"
+            }
+          ],
+          "instruction": "udiv r3.z, null, r3.z, l(255)",
+          "line": 357
+        },
+        {
+          "control_path": [
+            {
+              "arm": "else",
+              "line": 199,
+              "predicate": "if_nz r2.z"
+            },
+            {
+              "arm": "then",
+              "line": 18043,
+              "predicate": "if_nz r1.x"
+            },
+            {
+              "arm": "then",
+              "line": 18050,
+              "predicate": "if_z r2.z"
+            },
+            {
+              "arm": "then",
+              "line": 18064,
+              "predicate": "if_z r2.z"
+            },
+            {
+              "arm": "then",
+              "line": 18071,
+              "predicate": "if_nz r3.y"
+            }
+          ],
+          "instruction": "udiv r3.w, null, r3.w, l(255)",
+          "line": 18077
+        },
+        {
+          "control_path": [
+            {
+              "arm": "else",
+              "line": 199,
+              "predicate": "if_nz r2.z"
+            },
+            {
+              "arm": "then",
+              "line": 18043,
+              "predicate": "if_nz r1.x"
+            },
+            {
+              "arm": "then",
+              "line": 18050,
+              "predicate": "if_z r2.z"
+            },
+            {
+              "arm": "then",
+              "line": 18064,
+              "predicate": "if_z r2.z"
+            },
+            {
+              "arm": "then",
+              "line": 18186,
+              "predicate": "if_z r3.y"
+            }
+          ],
+          "instruction": "udiv r2.z, null, r2.z, l(255)",
+          "line": 18192
+        }
+      ]
+    }
+  },
+  "combination_qualification": "not performed",
+  "combined_with_water_reuse": false,
+  "custody": {
+    "actual_compile_flags_observed": false,
+    "all_zip_members_verified": 201,
+    "archive_sha256": "95f0d0833f85f079b748dcc4c771d734486eec3d1e0b2b1de0467d0b583cf9ec",
+    "artifact": 16437045430,
+    "committed_source_inputs_verified": 46,
+    "numerical_acceptance": false,
+    "programs": [
+      {
+        "arm": "baseline",
+        "assembly_sha256": "6669c087baf66c30fd25c4912d05f104d0b34ff9c37c5898643e5563ebf680b5",
+        "dxbc_sha256": "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f",
+        "hlsl_sha256": "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342",
+        "instructions": 19386,
+        "natural_process_seconds": 70.32900000000001,
+        "opcodes": {
+          "add": 5223,
+          "add_sat": 7,
+          "and": 343,
+          "break": 145,
+          "breakc_nz": 9,
+          "case": 124,
+          "continue": 2,
+          "default": 17,
+          "div": 67,
+          "dp2": 37,
+          "dp3": 1200,
+          "else": 163,
+          "endif": 217,
+          "endloop": 9,
+          "endswitch": 17,
+          "eq": 11,
+          "exp": 1,
+          "frc": 2175,
+          "ftoi": 55,
+          "ge": 346,
+          "iadd": 24,
+          "ieq": 220,
+          "if_nz": 193,
+          "if_z": 24,
+          "ige": 41,
+          "ilt": 27,
+          "imax": 13,
+          "imin": 4,
+          "ine": 54,
+          "ineg": 5,
+          "ishl": 3,
+          "ishr": 1,
+          "itof": 12,
+          "ld_indexable": 2,
+          "loop": 9,
+          "lt": 104,
+          "mad": 2532,
+          "mad_sat": 3,
+          "max": 137,
+          "min": 103,
+          "mov": 289,
+          "mov_sat": 10,
+          "movc": 545,
+          "mul": 3761,
+          "mul_sat": 85,
+          "ne": 2,
+          "not": 5,
+          "or": 369,
+          "ret": 1,
+          "round_ne": 1,
+          "round_ni": 481,
+          "sample_indexable": 1,
+          "sample_l_indexable": 55,
+          "sincos": 46,
+          "sqrt": 23,
+          "swapc": 4,
+          "switch": 17,
+          "ubfe": 2,
+          "udiv": 3,
+          "ushr": 2,
+          "xor": 5
+        }
+      },
+      {
+        "arm": "candidate",
+        "assembly_sha256": "9ec765dd4e3e718f05191d3c13a8092d29fbb4b12690439198b8cc514166fb19",
+        "dxbc_sha256": "e0362666ca83da306838e81231cedcc4311993d3cf360c3b761e0182694d4b51",
+        "hlsl_sha256": "319bee09ba4b2f7870e419ef6cad0f9571546575469b3221fe6e2a9f5178d541",
+        "instructions": 19362,
+        "natural_process_seconds": 69.04700000000003,
+        "opcodes": {
+          "add": 5223,
+          "add_sat": 7,
+          "and": 350,
+          "break": 145,
+          "breakc_nz": 9,
+          "case": 124,
+          "continue": 2,
+          "default": 17,
+          "div": 67,
+          "dp2": 37,
+          "dp3": 1200,
+          "else": 157,
+          "endif": 213,
+          "endloop": 9,
+          "endswitch": 17,
+          "eq": 11,
+          "exp": 1,
+          "frc": 2175,
+          "ftoi": 55,
+          "ge": 344,
+          "iadd": 24,
+          "ieq": 218,
+          "if_nz": 189,
+          "if_z": 24,
+          "ige": 41,
+          "ilt": 30,
+          "imax": 15,
+          "imin": 6,
+          "ine": 56,
+          "ineg": 7,
+          "ishl": 5,
+          "ishr": 1,
+          "itof": 12,
+          "ld_indexable": 2,
+          "loop": 9,
+          "lt": 106,
+          "mad": 2532,
+          "mad_sat": 3,
+          "max": 137,
+          "min": 103,
+          "mov": 283,
+          "mov_sat": 10,
+          "movc": 517,
+          "mul": 3761,
+          "mul_sat": 85,
+          "ne": 2,
+          "not": 9,
+          "or": 369,
+          "ret": 1,
+          "round_ne": 1,
+          "round_ni": 481,
+          "sample_indexable": 1,
+          "sample_l_indexable": 55,
+          "sincos": 46,
+          "sqrt": 23,
+          "switch": 17,
+          "ubfe": 2,
+          "udiv": 5,
+          "ushr": 4,
+          "xor": 7
+        }
+      }
+    ],
+    "run": 48604079488,
+    "schema": "cybersand.006a.independent-execution-program-review.v1",
+    "source": "969334abb9337fa6a57eea0b4a2c618217abc068",
+    "standalone_collection_prefix": "",
+    "sustained_performance_acceptance": false
+  },
+  "interpretation": "Rank removes integer mask construction. Two extra static UDIV255 operations belong to complementary oriented/fixed routes, with the predicate unchanged between controls; they are not doubled dynamic count divisions. Both history hash-mode cheap_hash computations move before the mode branch and execute on other enabled Water modes, adding otherwise unnecessary work. Static instructions19386 to19362; actual measured vectors must decide total cost.",
+  "schema": "cybersand.006a.water-rank-executable-mechanism-review.v1",
+  "selected": false
+}

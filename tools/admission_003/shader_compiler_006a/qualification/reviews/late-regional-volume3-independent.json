@@ -1,0 +1,75 @@
+{
+  "schema": "cybersand.006a.late-regional-and-volume3-independent.v1",
+  "regional": {
+    "run": 48616076289,
+    "artifact": 16437029209,
+    "source": "222aa699c1d465e0436fb83bc792050c833eaba2",
+    "status": "passed-original-standalone-scientific-controls",
+    "provider_members": 124,
+    "source_inputs": 2002,
+    "original_fixture_readers": 44,
+    "requested_environment_material_domain": "off",
+    "owner_batch_material_domain": "default",
+    "ordinary_Main_default_policy_route_executed": false,
+    "policy_distinction": "These SceneTree fixtures bind literal all/measured/startup policies, and unchanged original readers require actual variant provenance. The only project read of the global environment occurs in Main, which these standalone fixtures do not instantiate. No owner-default Main route credit is inferred.",
+    "original_process_timeout_seconds": 1200,
+    "source_prefix_checks": 86,
+    "graphical_rows": [
+      34,
+      12,
+      16
+    ],
+    "graphical_checks": [
+      101,
+      74,
+      121
+    ],
+    "graphical_failures": [
+      0,
+      0,
+      0
+    ],
+    "scope": "Exact original Python readers replay original source-bound lossless-HDR metrics/raw logs and adverse controls; no claim of retained per-row raw framebuffer bytes when original producers only retain hashes/metrics.",
+    "receipt": {
+      "path": "specialist3-intake/final-additions/water-original-regional-independent-replay.json",
+      "sha256": "406ded17dba348a4a47ec64ead32bede62b1dd533556884b6026d66e0d7ee396"
+    }
+  },
+  "recovery_volume3": {
+    "name": "CYBERSAND-006A-Water-and-Original-Gates-03.zip",
+    "bytes": 304333708,
+    "sha256": "b05fdac49d518172420b2ca4acdb6050724cc03dffb70e394d07cfeaddf5e374",
+    "members": 948,
+    "raw_archives": 27,
+    "frozen_index_references": 305,
+    "all_outer_nested_crc_and_digests": true,
+    "all_provider_raw_archives_joined": 27,
+    "failed_recovery_scientific_aliases": 6,
+    "original_source_tar_bytes": 1585070080,
+    "original_source_tar_sha256": "52702db55a0d539af4744eb1b5971b245dd2bf40661ad8d87e2e9352fba2e509",
+    "exact_reconstruction_command": "GIT_LFS_SKIP_SMUDGE=1 git -c core.autocrlf=false -c core.eol=lf archive --format=tar e6e1b07202814ded3ceeed15f8175c5a57425201",
+    "original_provider_zip_packaging_reproduced": false,
+    "verification_receipt": {
+      "path": "specialist3-intake/final-additions/volume3-independent-verification.json",
+      "sha256": "73873940065ca3de4fd1b081ac5da78fe522a7acc4aa170521918611cc0191ee"
+    },
+    "persistent_file": {
+      "library_file_id": "libfile_d6fd892280248191842566bda4e53f64",
+      "file_id": "file_000000000fac8243be36986843d573ba",
+      "file_name": "CYBERSAND-006A-Water-and-Original-Gates-03.zip",
+      "version": 0,
+      "bytes": 304333708,
+      "sha256": "b05fdac49d518172420b2ca4acdb6050724cc03dffb70e394d07cfeaddf5e374",
+      "xattrs": {
+        "user.library-file-version": "0",
+        "user.library-file-id": "libfile_d6fd892280248191842566bda4e53f64"
+      }
+    },
+    "persistent_readback_receipt": {
+      "path": "specialist3-intake/final-additions/volume3-library-independent-readback.json",
+      "sha256": "c091cf9d7faaf7c4d30f8b4c4d6badb307bf32e042588ca61166c5a4ffd5b72f"
+    }
+  },
+  "domain7": "pending terminal independent replay, not granted by this record",
+  "disposition": "EXPERIMENTAL / DRAFT / HOLD; original Main60 repeatability and substantial gameplay benefit unresolved"
+}

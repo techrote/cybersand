@@ -1,0 +1,293 @@
+{
+  "schema": "cybersand.006a.selected-water-independent-original-qualification.v1",
+  "specialist": "independent_qualification",
+  "disposition": "EXPERIMENTAL / DRAFT / HOLD",
+  "selected_shader_commit": "097fff3b161694bce6f8ab658137e78035f8f13a",
+  "selected_shader_tree": "739bb6d971ce08c05b27f8a64db7e477d6bc2c76",
+  "selected_shader_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+  "source_admitted_commit": "e6e1b07202814ded3ceeed15f8175c5a57425201",
+  "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "palette_originals": {
+    "run": 48609302391,
+    "source": "e6e1b07202814ded3ceeed15f8175c5a57425201",
+    "status": "passed",
+    "cohorts": 6,
+    "original_natural_process_cases": 19,
+    "native_historical_byte_exact_frames": 16,
+    "original_outgoing_cross_backend_conditions": 3,
+    "original_tolerance": 0.00784313725490196,
+    "original_cross_backend_result": {
+      "schema": "palette-bounded-semantics-v3",
+      "status": "passed",
+      "outgoing_base_frames": [
+        {
+          "condition": 0,
+          "blend": 0.0,
+          "max_rgba_difference": 0.0009804069995880127,
+          "pixels_exceeding_original_threshold": 0,
+          "total_pixels": 2304
+        },
+        {
+          "condition": 128,
+          "blend": 0.0,
+          "max_rgba_difference": 0.0019492805004119873,
+          "pixels_exceeding_original_threshold": 0,
+          "total_pixels": 2304
+        },
+        {
+          "condition": 255,
+          "blend": 0.0,
+          "max_rgba_difference": 0.0019608139991760254,
+          "pixels_exceeding_original_threshold": 0,
+          "total_pixels": 2304
+        }
+      ],
+      "finished_image_diagnostic": {
+        "status": "failed",
+        "original_threshold": 0.00784313725490196,
+        "frames": [
+          {
+            "condition": 0,
+            "blend": 0.0,
+            "max_rgba_difference": 0.0009804069995880127,
+            "pixels_exceeding_original_threshold": 0,
+            "total_pixels": 2304
+          },
+          {
+            "condition": 0,
+            "blend": 0.5,
+            "max_rgba_difference": 0.15097513794898987,
+            "pixels_exceeding_original_threshold": 11,
+            "total_pixels": 2304
+          },
+          {
+            "condition": 0,
+            "blend": 1.0,
+            "max_rgba_difference": 0.3009393513202667,
+            "pixels_exceeding_original_threshold": 11,
+            "total_pixels": 2304
+          },
+          {
+            "condition": 128,
+            "blend": 0.0,
+            "max_rgba_difference": 0.0019492805004119873,
+            "pixels_exceeding_original_threshold": 0,
+            "total_pixels": 2304
+          },
+          {
+            "condition": 128,
+            "blend": 0.5,
+            "max_rgba_difference": 0.15079322457313538,
+            "pixels_exceeding_original_threshold": 11,
+            "total_pixels": 2304
+          },
+          {
+            "condition": 128,
+            "blend": 1.0,
+            "max_rgba_difference": 0.3009393513202667,
+            "pixels_exceeding_original_threshold": 11,
+            "total_pixels": 2304
+          },
+          {
+            "condition": 255,
+            "blend": 0.0,
+            "max_rgba_difference": 0.0019608139991760254,
+            "pixels_exceeding_original_threshold": 0,
+            "total_pixels": 2304
+          },
+          {
+            "condition": 255,
+            "blend": 0.5,
+            "max_rgba_difference": 0.15134277939796448,
+            "pixels_exceeding_original_threshold": 11,
+            "total_pixels": 2304
+          },
+          {
+            "condition": 255,
+            "blend": 1.0,
+            "max_rgba_difference": 0.3009393513202667,
+            "pixels_exceeding_original_threshold": 11,
+            "total_pixels": 2304
+          }
+        ],
+        "scope": "Retained v2 finished-image identity diagnostic, not the v3 acceptance predicate. Procedural hash finish is stable on one GPU; no tolerated-pixel allowance is introduced."
+      },
+      "scope": "Each backend independently passes all base/blend/full-current/camera and actual GPU-input controls; cross-backend CPU-base remains a positive fixed-tolerance gate."
+    },
+    "source_archive_recovery": {
+      "bytes": 1585070080,
+      "sha256": "52702db55a0d539af4744eb1b5971b245dd2bf40661ad8d87e2e9352fba2e509",
+      "reconstruct": "GIT_LFS_SKIP_SMUDGE=1 git -c core.autocrlf=false -c core.eol=lf archive --format=tar e6e1b07202814ded3ceeed15f8175c5a57425201"
+    },
+    "recovery_run": 48613633521,
+    "secondary_readback": "Unchanged original scientific reader functions, exact package versions, separately authenticated compact member manifest and streamed source archive. Original hosted unmodified suite independently completed before recovery.",
+    "receipt": {
+      "path": "specialist3-intake/selected-palette-suite-independent-review.json",
+      "bytes": 8085,
+      "sha256": "c1e54d3d97d18fd915e7e6ee93d90c9055f53b2c27bc5c48c2ea01864ec0ded5"
+    }
+  },
+  "original_source_controls": {
+    "run": 48613160948,
+    "source": "3d2d2912611ec0ee6432b3339d87308653a249ef",
+    "status": "passed",
+    "source_inputs": 2002,
+    "frozen_original_fixture_readers": 44,
+    "counts": {
+      "test_palette_shader_compile_bounds": 34,
+      "test_palette_rendering_contract": 12,
+      "test_palette_full_history_variant": 139,
+      "test_palette_fragment_source_contract": 32,
+      "test_presentation_material_domain": 20,
+      "test_palette_material_domain": 686,
+      "test_palette_static_region_cache": 54
+    },
+    "original_timeout_seconds": 1200,
+    "receipt": {
+      "path": "specialist3-intake/water-original-source-controls-independent-replay.json",
+      "bytes": 32065,
+      "sha256": "338433f070fddbc01cf62444fde8766d0aae50a147a0af6f6bd585bf34bb6817"
+    }
+  },
+  "original_main1080_B_context": {
+    "run": 48597037356,
+    "source": "65414409617a8613ce717cefe33894cb672570c7",
+    "shader": "published B unchanged",
+    "status": "failed",
+    "original_error": [
+      "ValueError: admission003_owner_main1080 failed; retain original process result"
+    ],
+    "failure": {
+      "windows": [
+        {
+          "actor_tick_delta": 0,
+          "block": 0,
+          "cache": {
+            "active": true,
+            "experimental_full_history": false,
+            "logical_size": "(484, 274)",
+            "reason": "world_samples_reused",
+            "rendering_contract": "selected_shader",
+            "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+            "shader_shared": true,
+            "side_active": false,
+            "side_raster": false,
+            "side_shader_shared": false,
+            "side_size": "(512, 512)",
+            "size": "(968, 274)"
+          },
+          "cache_requested": true,
+          "elapsed_usec": 92668902,
+          "native_tick_delta": 0,
+          "phase": "paused",
+          "samples": 600
+        },
+        {
+          "actor_tick_delta": 1492,
+          "block": 0,
+          "cache": {
+            "active": true,
+            "experimental_full_history": false,
+            "logical_size": "(484, 274)",
+            "reason": "world_samples_reused",
+            "rendering_contract": "selected_shader",
+            "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+            "shader_shared": true,
+            "side_active": false,
+            "side_raster": false,
+            "side_shader_shared": false,
+            "side_size": "(512, 512)",
+            "size": "(968, 274)"
+          },
+          "cache_requested": true,
+          "elapsed_usec": 97675210,
+          "native_tick_delta": 1492,
+          "phase": "active",
+          "samples": 600
+        },
+        {
+          "actor_tick_delta": 0,
+          "block": 1,
+          "cache": {
+            "active": false,
+            "experimental_full_history": false,
+            "logical_size": "(484, 274)",
+            "reason": "direct_path_cheaper_or_capacity",
+            "rendering_contract": "selected_shader",
+            "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+            "shader_shared": true,
+            "side_active": false,
+            "side_raster": false,
+            "side_shader_shared": false,
+            "side_size": "(512, 512)",
+            "size": "(968, 274)"
+          },
+          "cache_requested": false,
+          "elapsed_usec": 120031954,
+          "native_tick_delta": 0,
+          "phase": "paused",
+          "samples": 324
+        }
+      ],
+      "completed_windows": 2,
+      "original_required_samples_per_window": 600,
+      "original_required_windows": 8,
+      "checks": 25,
+      "failures": 2,
+      "complete_population_fps_admitted": false,
+      "cause": "Original paused direct-path window expired before 600 naturally drawn samples; later balanced windows absent. No candidate shader attribution."
+    },
+    "candidate_attribution": false,
+    "complete_gameplay_rate_admitted": false,
+    "receipt": {
+      "path": "specialist3-intake/original-main1080-B-independent-replay.json",
+      "bytes": 39437,
+      "sha256": "e84da70fbfe8101fdfc1d102f86d717141a4dde15dad34683498ddd76010fd67"
+    }
+  },
+  "selected_sustained_evidence": {
+    "run": 48604079488,
+    "source": "969334abb9337fa6a57eea0b4a2c618217abc068",
+    "scene": "original Water component at1920x1080",
+    "actual_backend": "ANGLE / Microsoft Basic Render Driver (WARP)",
+    "clock": "corrected v2 complete post-draw intervals;24 warmup,128 consecutive observations perblock,ABBA,256 observations perarm",
+    "median_baseline_usec": 958348.5,
+    "median_candidate_usec": 937565.5,
+    "relative_median_percent": -2.168626548,
+    "meaning": "Modest matched software-rendered component reduction; no substantial gameplay, physical-GPU or uniform per-frame improvement claim.",
+    "receipt": {
+      "path": "specialist3-intake/water-reuse-steady-independent-replay.json",
+      "bytes": 102399,
+      "sha256": "fee58be30975b99407e7ed4e0a9674c8c535b7e7420222cc856b308468ea40d3"
+    }
+  },
+  "startup_status_from_independent_peer": {
+    "run": 48609518687,
+    "main_off_r1": "passed125checks2captures",
+    "main_off_r2": "failed14checks0captures;requested-world66.267seconds",
+    "cold90": "passed4rows;77.052seconds natural",
+    "repeatable_original_main60": false,
+    "target45_seconds_established": false
+  },
+  "additional_originals_at_snapshot": {
+    "sampling": "parent replay passed4/24 onrun48609301722",
+    "prepass_history_emission_palette": "parent owns terminal reader replay of48612785233",
+    "full_history_visual_106_212_and_natural": "peer owns run48612375926; no terminal result claimed in this snapshot",
+    "material_domain_render_controls": "7 original controls:domain-render,5mask batches,side-alpha transport; parent authorized targeted run after this review",
+    "regional_render_controls": "4 original controls:prefix source,cache-render,cache-domain-render,prefix-render; parent authorized targeted run after this review",
+    "linux_forced_bounded_domain_regional": "no selected-source run claimed; adapter remains recoverable"
+  },
+  "recovery_limits": {
+    "scientific_member_bytes": "all original members preserved except exactly reproducible executed-source.tar",
+    "original_provider_zip_packaging_reconstructed": false,
+    "v1_recovery_failure": "missing original GIT_LFS_SKIP_SMUDGE=1 environment; scientific bytes retained, narrowv2 correction passed all6; no original qualification rerun",
+    "raw_provider_and_scientific_archives": "006a-evidence/palette-*-recovered-48613633521/original-artifact.zip"
+  },
+  "remaining_admission_limits": [
+    "original Main60 is not repeatable",
+    "no substantial gameplay speedup established",
+    "no physical-GPU qualification",
+    "original finished-image cross-backend diagnostic remains failed under unchanged v3 nonaccepting diagnostic classification",
+    "pending original groups require their own terminal source-pinned readback; no pass inferred from registration"
+  ]
+}

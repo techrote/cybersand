@@ -1,0 +1,274 @@
+{
+  "schema": "cybersand.006a.specialist2.steady-archive-review.v2",
+  "provider": {
+    "id": 16434844027,
+    "name": "shader-followup-006a-botanical-large-e6e1b07202814ded3ceeed15f8175c5a57425201-48609302079-1",
+    "size_in_bytes": 52677019,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16434844027",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16434844027/zip",
+    "expired": false,
+    "created_at": "2026-12-10T18:07:36Z",
+    "expires_at": "2027-03-10T17:51:54Z",
+    "updated_at": "2026-12-10T18:07:36Z",
+    "digest": "sha256:155dcd815dc3153b5e4a5266b3ddaf24aa2733b688b175b4a9ff80d8eb2aebc0",
+    "workflow_run": {
+      "id": 48609302079,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "renaissance/admission-003-shader-compiler-006a",
+      "head_sha": "e6e1b07202814ded3ceeed15f8175c5a57425201"
+    }
+  },
+  "archive_sha256": "155dcd815dc3153b5e4a5266b3ddaf24aa2733b688b175b4a9ff80d8eb2aebc0",
+  "verified_zip_members": 97,
+  "finite_hdr_float_words": 33177600,
+  "scenes": [
+    {
+      "scene": "botanical-large",
+      "candidate": "water_neighbour_reuse",
+      "history": "ordinary",
+      "failures": 0,
+      "numerical": {
+        "B_stable": true,
+        "C_stable": true,
+        "byte_exact": true,
+        "first_difference": null
+      },
+      "input_sha256": {
+        "current": "8830e08db2f398139c69cb7275f652453158362666826922849f13ce3d81cdd9",
+        "previous": "1e2a369d1e07029d80572d429e23ee7aa8423cc6864ca320d65da824d0c13de4"
+      },
+      "input_id_population": {
+        "current": [
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197
+        ],
+        "previous": [
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197
+        ]
+      },
+      "blocks": [
+        {
+          "arm": "B",
+          "index": 0,
+          "stats": {
+            "count": 128,
+            "p50": 71942.0,
+            "p95": 73707,
+            "p99": 75215,
+            "mean": 72177.3046875,
+            "min": 71077,
+            "max": 76122
+          },
+          "first12_usec": [
+            71877,
+            71950,
+            72289,
+            71643,
+            71913,
+            71738,
+            71925,
+            73674,
+            71743,
+            71583,
+            71820,
+            71887
+          ],
+          "all_intervals_sha256": "7ae6378b0383bbedbb75e9c529d5b15889dd11272a28f0312d1babda40ad5dc2"
+        },
+        {
+          "arm": "C",
+          "index": 1,
+          "stats": {
+            "count": 128,
+            "p50": 71920.0,
+            "p95": 73979,
+            "p99": 75542,
+            "mean": 72199.3828125,
+            "min": 71142,
+            "max": 84700
+          },
+          "first12_usec": [
+            71715,
+            71880,
+            72112,
+            71872,
+            71558,
+            71937,
+            72128,
+            71631,
+            71771,
+            71723,
+            71589,
+            72350
+          ],
+          "all_intervals_sha256": "170841de3273319752d7288e4b1e0b494fefd82ec04a9d705e2b0b1ba8d57372"
+        },
+        {
+          "arm": "C",
+          "index": 2,
+          "stats": {
+            "count": 128,
+            "p50": 71991.5,
+            "p95": 74206,
+            "p99": 75080,
+            "mean": 72346.734375,
+            "min": 71239,
+            "max": 75203
+          },
+          "first12_usec": [
+            71739,
+            71891,
+            72119,
+            72905,
+            72012,
+            71852,
+            71573,
+            71759,
+            71716,
+            71753,
+            71781,
+            72020
+          ],
+          "all_intervals_sha256": "85a690c1b4e5731d77d4ba3503ccee1c2b806ea4a66819d74b4145fb2e256393"
+        },
+        {
+          "arm": "B",
+          "index": 3,
+          "stats": {
+            "count": 128,
+            "p50": 72134.0,
+            "p95": 73542,
+            "p99": 74859,
+            "mean": 72369.296875,
+            "min": 71305,
+            "max": 86281
+          },
+          "first12_usec": [
+            71834,
+            72962,
+            71603,
+            72125,
+            72256,
+            71842,
+            73542,
+            86281,
+            73314,
+            71977,
+            73368,
+            72133
+          ],
+          "all_intervals_sha256": "cee885a5d85b12b0730e7cd2c9589403e5b526984dc78cfabee034076fd93140"
+        }
+      ],
+      "stationarity": {
+        "B_last_vs_first_p50_percent": 0.26688165466626224,
+        "C_second_vs_first_p50_percent": 0.09941601779754894,
+        "first_pair_C_vs_B_p50_percent": -0.030580189597173568,
+        "second_pair_C_vs_B_p50_percent": -0.1975490060165841,
+        "slower_C_block_below_faster_B_block": false,
+        "minimum_intervals_by_block": [
+          71077,
+          71142,
+          71239,
+          71305
+        ],
+        "mean_interval_change_percent": -0.0003350995421258496,
+        "p95_change_percent": 0.5038707048757196,
+        "p99_change_percent": -0.01595426444193082,
+        "frame_interval_equivalent_hz": {
+          "B": 13.836368191162398,
+          "C": 13.836414556924225
+        }
+      },
+      "all256_per_arm": {
+        "B": {
+          "count": 256,
+          "p50": 72074.5,
+          "p95": 73630,
+          "p99": 75215,
+          "mean": 72273.30078125,
+          "min": 71077,
+          "max": 86281
+        },
+        "C": {
+          "count": 256,
+          "p50": 71951.5,
+          "p95": 74001,
+          "p99": 75203,
+          "mean": 72273.05859375,
+          "min": 71142,
+          "max": 84700
+        }
+      },
+      "observed_p50_change_percent": -0.17065675100069733,
+      "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "interval_boundary": "frame_post_draw_to_frame_post_draw_v2",
+      "consecutive_boundaries_verified": true,
+      "actual_original_engine": true,
+      "source_union_files": 41,
+      "emission_status": "extracted"
+    }
+  ],
+  "scope": "Independent provider/member/source/log/raw/vector replay of corrected consecutive post-draw boundaries. All256 samples per arm retained. Fixed-input software-renderer component timings do not confer original numerical, Main/cold or physical-GPU gameplay admission.",
+  "selected": false
+}

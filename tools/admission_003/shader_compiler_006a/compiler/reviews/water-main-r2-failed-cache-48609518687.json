@@ -1,0 +1,239 @@
+{
+  "actual_compile_flags_observed": false,
+  "all_members_verified": 53,
+  "application_numerical_or_compiler_performance_admission": false,
+  "archive_sha256": "28c22a0cfdeda23d43d96af5f06fa1361a310b9ad8e54887ff1c00ab2ad682b4",
+  "artifact": 16436390709,
+  "compile_api_count": "not inferred from raw cache entries",
+  "decoder_equals_published_observer_source": true,
+  "entries": [
+    {
+      "compressed_sha256": "86f4f670d7be0a908b4bde90426181c22cff7dc499e35cb9fc6f299ed296cdd7",
+      "expanded_sha256": "fb76d4b5b85afc216b18220c85acbf876f1aba8f9d77c9155e7ed55e08805576",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/1R0mNmMTpC_pHlumlFaApF+5mr8=.cache",
+      "palette_programs": 0
+    },
+    {
+      "compressed_sha256": "31ea48b2d9ca7c2da94ba1f349a4cda6a5a661adc250e18a5c23ec3a219c49d5",
+      "expanded_sha256": "4bc6b8fe2fd2e980af1dfbc7bb73f499772e13f3ea8b8d485300cd1244747819",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/1z6eBJGw1w0koU1AhU41AhX3d3U=.cache",
+      "palette_programs": 0
+    },
+    {
+      "compressed_sha256": "fd8bb9636e2c5fc6b1935babef7663d2c82cc8bfadef3ed3a6bcc0f9801d39dd",
+      "expanded_sha256": "32cc0d866a393373fca57900ab24874226626d67df3cb4b0396014c72d0cdb53",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/6U8IpDqwJhesHw7nAQsq1AyVhPE=.cache",
+      "palette_programs": 0
+    },
+    {
+      "compressed_sha256": "fc1bf88a79dc2789dada8808bb69678284d20e46b2f1a6bade28cce78eeff5ef",
+      "expanded_sha256": "3bd71a04891c5f70e8954a79d9ecae5b34986eb0eee3356f865991233a8283d8",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/8POlCCNihhOG0pwjpMCYhTjFGRw=.cache",
+      "palette_programs": 0
+    },
+    {
+      "compressed_sha256": "32a8f42ab5c9bc5de8843a315b906602fb7391bdb3585b3087f40b872fc1acd5",
+      "expanded_sha256": "8c0d636a5d67647d10e71dd00fba6d9025cf57b781f04d2dec310df8870961c9",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/9c5LmMURzNsNhL0E4mbg6MQcbJM=.cache",
+      "palette_programs": 0
+    },
+    {
+      "compressed_sha256": "5e6c814b296b3728dea8ef0ed307d6e20d5de91d85f1a2bf6461f3c4a1afbd93",
+      "expanded_sha256": "e72c91549c8ad05d0a6a6c47cb112f824d6e5c5d629e2bc648e42c5499a9918f",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/aNmrpbTuPF3F5qSapOpPbFti_k0=.cache",
+      "palette_programs": 0
+    },
+    {
+      "compressed_sha256": "09a132a4ec21ab1dd24975536e34d397a97908c317a4d3b702d0f3f1e106dcf7",
+      "expanded_sha256": "7110b75ff0d1d7a086874e6f26379553af07b881d307f860051908c934c75409",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/AV42Cz3Jv8pmrGkLKHBTEzq1oIE=.cache",
+      "palette_programs": 0
+    },
+    {
+      "compressed_sha256": "5e44fbe93e99a1361309effc17c7ec456998e3f32a7bf5eb66f4439568df89e7",
+      "expanded_sha256": "124a896222bffe95e79d4cfd720421c15e582c57d34133dcc37981ccf61dda7c",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/buqQ5O7H9iOawbE5dH8c+klXvkU=.cache",
+      "palette_programs": 0
+    },
+    {
+      "compressed_sha256": "88051f24e5afbd76cdc7a063a60f1edf595520aa1bba1ca859694a237f495132",
+      "expanded_sha256": "b3195921cb6bd1b99620e33b5ebc420df574d0b28dcea278972bc537fde375f8",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/Db7uIBwGDTjnswkle7esOpDKlTw=.cache",
+      "palette_programs": 0
+    },
+    {
+      "compressed_sha256": "76df2b307e1da3dc6877fe51e188b753a9db2f44ed9749d834956a6a891a1cde",
+      "expanded_sha256": "6437b28ac5d1289135c1080f8a6f92a2cac45d18bddd4272a514e7e1bcc9cafe",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/DjN+1Ql6of6eqrdfKFv1eq5laFE=.cache",
+      "palette_programs": 0
+    },
+    {
+      "compressed_sha256": "91e02643ee24e44a860e86b680041601eeb76c9cf3a5601028f613c5973fdd75",
+      "expanded_sha256": "d6e4c9b74a6e5dd921f67c8231ef2d13395386cf7e5465bb8679d81129dfaee9",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/dX5lUByOncqUIyjrY048S92H_MI=.cache",
+      "palette_programs": 0
+    },
+    {
+      "compressed_sha256": "4b8a08761e6fc802801960d4ab11602671184d6bb537f9250fa748bdc04aa50a",
+      "expanded_sha256": "10f3239d90349f7ad31b58f3f76c42af225dcc4664589e226cb0b8eef840a226",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/E0KSKi78b5Lq4jTAM30tyC3v9nE=.cache",
+      "palette_programs": 0
+    },
+    {
+      "compressed_sha256": "38d6fd85759509e9679aedc40268946b104875c90d33985e23297e5cabac2d43",
+      "expanded_sha256": "4db0aabed59bd7fd2586a1d50e3fa6cef289ff7dffd39f89bf02fe41dca6604a",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/FIjN_V8jvYzipsNuan74x+vfrDc=.cache",
+      "palette_programs": 0
+    },
+    {
+      "compressed_sha256": "ac79720c160126bac23a6c0391bb46c593af53af4fe4cd4f8dcd832b1f77f20b",
+      "expanded_sha256": "a1ac8d3734979c70346c0a54c7e7bac7610e73a8048636dc29302a0dd7463219",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/hba7AO6A6C4hIjgru88INIHWSss=.cache",
+      "palette_programs": 0
+    },
+    {
+      "compressed_sha256": "6ced6159728b8a509f727a0fb5ebdbaecf3b1930a72b68a2175d3a72b86f187d",
+      "expanded_sha256": "3685e7fe036991e997edf0c3af5ffde0430bb31574ead93e94a81695fcb7da3c",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/lFlBkVf_QpyRTxNLno_WJhB9Z+Q=.cache",
+      "palette_programs": 0
+    },
+    {
+      "compressed_sha256": "c654a75de5130124e5db013a620cd5513c912f0ffb62b2c3acfe6bffcefee32d",
+      "expanded_sha256": "7b98d82d4ee68c3adefde6ab7f2788462e952c9e358115bb3f07596bd872e57d",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/MH3eSdY26FHj3u4LU2OJnIhT7Lc=.cache",
+      "palette_programs": 0
+    },
+    {
+      "compressed_sha256": "093c5afc139155cda21013b54f63c7ba82918bb2330f3840bf156fbf3750cfe0",
+      "expanded_sha256": "22a1df61e799a25a0bee77d488fa0b839b02f6167776dc93ea00ba35ab884dbb",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/MoAiqGJIb4D1lUIVFO5DlcuG1ic=.cache",
+      "palette_programs": 0
+    },
+    {
+      "compressed_sha256": "a8e13531e86e923b7b8959eaf6beb5cb806178ad807283f29ea6fe99dc9f5134",
+      "expanded_sha256": "7b39800e5aa9e68272bde29a928fdeaaacce813c1ece4177df9e36192c3c4ec1",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/t5YLeacnlqeywXGhIha7eOT9+3s=.cache",
+      "palette_programs": 0
+    },
+    {
+      "compressed_sha256": "0f08e8c5b5e6f2772ba1f9a878f11c2b51b04673fe66b9bd519e9df2f75b329b",
+      "expanded_sha256": "e174b34c325f1d5e542b17c9219ecd5526314d2d536d94e4ba931848bbc23ac5",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/tzXcdGEMFefvLt2WYpS2CXnW6+8=.cache",
+      "palette_programs": 1
+    },
+    {
+      "compressed_sha256": "0bed27f04678803eed24af4c7e916470847e310043f41d50c0e48bdc727d943f",
+      "expanded_sha256": "5bab5e0f671f60b9e400a128ba254e4190dabb5b69907510d68a6f00f56c6026",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/U0tW8ZPkTGFauMNexgIPR70NUhY=.cache",
+      "palette_programs": 0
+    },
+    {
+      "compressed_sha256": "0a970bbfe20eaa5bf51a4c2d59218143bfd1066d26c6065be1e3449c7408fc5e",
+      "expanded_sha256": "7b4b74f6ea5971276c62dfe0226c3bb0d277eddada3e7457d7102e47efb63b2c",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/U3KEKDjjvjt6ETOKMx6qhlgJbQ4=.cache",
+      "palette_programs": 0
+    },
+    {
+      "compressed_sha256": "0a74b3cd86310a3068939e996cfecf7812f6d840ba4719e08de702bebcfac6f6",
+      "expanded_sha256": "9a80e0f0412254e02d80d272b37cf2fd887104ef2c6825d5b8f05e38e969eef0",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/uDZjmHY6+fJux3gv94RLMj1ysus=.cache",
+      "palette_programs": 0
+    },
+    {
+      "compressed_sha256": "29db1da32bfdb787cfd1195379e86f1d9d6140cbc01f1e14f435b74ccef08eac",
+      "expanded_sha256": "3600da634a720c3d00600c9b24370c2b238739ef4a52c4f51e3c483b06153485",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/vSwwrZdiEYS3M0lb4kgqgSDtwB4=.cache",
+      "palette_programs": 0
+    },
+    {
+      "compressed_sha256": "b55c050b2125912e0376438de48d4cadfdd31d151e055a0733470731d58f14d7",
+      "expanded_sha256": "0831090dbbba2daefee2cfd58d99af1e4bd9966fd75c030cf979aeb591186b7b",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/XMtc58mFGPwjBYjTZQacr3jUKF0=.cache",
+      "palette_programs": 0
+    },
+    {
+      "compressed_sha256": "947101bc3ba96531a2fc4a9280207a0802cc5d2232eb847b0b52a107bfa2ee94",
+      "expanded_sha256": "5f73f61997969eb0e630e49dfe80e9d7383bff245ca63bba4bd4cbe95c4367e4",
+      "member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/Yy1sTWPHZbzU6bvFLvbYgdwghgw=.cache",
+      "palette_programs": 0
+    }
+  ],
+  "original_decoder_sha256": "988dd7b48608d0838553f2b596882b17605b5485fbef48c04a4c097e99669475",
+  "original_result": {
+    "captures": [],
+    "checks": 14,
+    "display": "Windows",
+    "engine": "4.7-stable (official)",
+    "failures": [
+      "ordinary authored start installs"
+    ],
+    "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+    "ok": false,
+    "platform": "Windows",
+    "records": [],
+    "renderer": "gl_compatibility"
+  },
+  "producer_success": false,
+  "programs": [
+    {
+      "cache_member": "original/profiles/1/APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/shader_cache/EGL/tzXcdGEMFefvLt2WYpS2CXnW6+8=.cache",
+      "fragment_flags": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "fragment_workarounds": [
+        false,
+        false,
+        false
+      ],
+      "pixels": [
+        {
+          "bytes": 589836,
+          "chunks": {
+            "ISGN": {
+              "bytes": 272,
+              "sha256": "7926181fed9b08c5e66cf38f428098f1244eeb38cadb5f0ac0aae83c6b29bb70"
+            },
+            "OSGN": {
+              "bytes": 44,
+              "sha256": "8a37e6f36d6091c2ae072d718268bc2ebff691a44fc7b91852a5896e4920d00a"
+            },
+            "RDEF": {
+              "bytes": 4432,
+              "sha256": "02236aff3d128fa1b40979fbceab44bcbeb505a86c6592f6e2e8f9103af6567f"
+            },
+            "SHEX": {
+              "bytes": 584848,
+              "major": 5,
+              "minor": 0,
+              "sha256": "fe0aa0f8ce811036c2d47dcb8283d1d5d0068d467cd55b9f501119e0d1b10ff8",
+              "stage": "pixel"
+            },
+            "STAT": {
+              "bytes": 148,
+              "instructions": 19400,
+              "sha256": "90b4b4c6e638420b42f0130f8af3c73744b3b4a7794c31c2ba365c01f21d3c26"
+            }
+          },
+          "file": "program-000-pixel-0.dxbc",
+          "sha256": "efb33771359cba1e0f449505e3ca41aed2b4670c7f6e8e5d45348a431f476a1a",
+          "stage": "pixel"
+        }
+      ],
+      "reconstructed_hlsl_bytes": 207767,
+      "reconstructed_hlsl_sha256": "5328a3215673c5eeb1e92971a305db7d5007a6c7281beecb91d0435e84a50b5f"
+    }
+  ],
+  "raw_log_sha256": "a64c346a826e4f5b364d1486baaffb657decca99efbba9f80fd5727cdaa78710",
+  "requested_world_interval_seconds": 66.267,
+  "run": 48609518687,
+  "same_complete_program_as_qualified_standalone_preflight": true,
+  "schema": "cybersand.006a.failed-original-main-raw-cache-diagnostic.v1",
+  "scope": "Offline layout-valid cache decoding from an original Main60 failure. It neither changes nor repairs that failure.",
+  "sealed_complete_program_producer": false,
+  "source": "940db7732a02a7b31c18a55df2344d192b325fc5"
+}

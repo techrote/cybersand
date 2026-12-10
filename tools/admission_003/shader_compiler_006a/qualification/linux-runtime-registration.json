@@ -1,0 +1,39 @@
+{
+  "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "canonical_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+  "members": {
+    "libcybersand_native.linux.x86_64.so": {
+      "bytes": 6728272,
+      "sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c"
+    },
+    "libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": {
+      "bytes": 117219088,
+      "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+    },
+    "runtime.sha256": {
+      "bytes": 218,
+      "sha256": "b91972ea57e2756ccfef1de7900f39031409bffaece061415f76fd35f7bd395d"
+    },
+    "source-sha.txt": {
+      "bytes": 41,
+      "sha256": "9396e2166ed8040d0b1d6235463cd3ead85e5603fa322b5f0f81454d92b4fdef"
+    },
+    "toolchain.txt": {
+      "bytes": 203,
+      "sha256": "a857b6a8e0a6385e1aeb82531e445eb6f50868c5538d831302ef1d6a4c2b713d"
+    }
+  },
+  "provider": {
+    "digest": "sha256:321bfd832b2e08964680a03bd6162f0549832a57ef905e35c3371dc4ef1be218",
+    "id": 16346659726,
+    "name": "linux-runtime-48432125478-1",
+    "size_in_bytes": 22883094,
+    "workflow_run": {
+      "head_sha": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "id": 48432125478,
+      "repository_id": 1350077435
+    }
+  },
+  "schema": "cybersand.006a.original-linux-runtime-registration.v1",
+  "scope": "Exact original B scoped Linux runtime; unchanged canonical Linux native/Rapier bytes; no new build or publication"
+}

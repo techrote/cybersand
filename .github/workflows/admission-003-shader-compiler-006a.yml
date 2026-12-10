@@ -1,0 +1,116 @@
+name: Admission 003 shader compiler 006A isolated experiments
+
+on:
+  push:
+    branches: [renaissance/admission-003-shader-compiler-006a]
+    paths:
+      - '.github/shader-compiler-006a-request.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: admission-003-shader-compiler-006a-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+
+jobs:
+  direct-compiler:
+    name: Balanced genuine emitted-program compiler specimens
+    runs-on: windows-2022
+    timeout-minutes: 130
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source text and original long-path correction
+        timeout-minutes: 2
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - name: Check out isolated observer and candidate constructors
+        timeout-minutes: 8
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 32
+          lfs: false
+          persist-credentials: false
+      - name: Select original Python version
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify provider and isolated request
+        id: request
+        timeout-minutes: 2
+        run: |
+          python tools/ci/check_ci_provider_policy.py
+          git cat-file -e cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f
+          git merge-base --is-ancestor cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f "$GITHUB_SHA"
+          python - <<'PYREQUEST'
+          import json, os
+          assert os.environ['GITHUB_REF_NAME']=='renaissance/admission-003-shader-compiler-006a'
+          p=json.load(open('.github/shader-compiler-006a-request.json'))
+          assert p['baseline']=='cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f'
+          assert p['mode']=='direct-compiler' and p['full_admission'] is False and p['publish_runtime'] is False
+          assert p['matrix'] in ('primary','loop-discriminator','representation','structural','ambient','structured','leaf-case','partition-bits','case-confirmation','rgb-alpha','actual-private','indexed-result','indexed-initialized','draw-pair-confirmation')
+          assert isinstance(p.get('profile_original_compiler', False), bool)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as output:
+              output.write('matrix='+p['matrix']+'\n')
+              output.write('profile='+str(p.get('profile_original_compiler', False)).lower()+'\n')
+          PYREQUEST
+      - name: Execute bounded same-host compiler specimens with original flags
+        timeout-minutes: 35
+        shell: cmd
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b 1
+          python tools/admission_003/shader_compiler_006a/compiler/run_specimens.py --expected-source "%GITHUB_SHA%" --matrix "${{ steps.request.outputs.matrix }}" --output build/shader-compiler-006a/direct
+          if errorlevel 1 exit /b 1
+      - name: Observe actual bytecode structure after timed calls
+        if: ${{ !cancelled() }}
+        timeout-minutes: 5
+        run: |
+          python tools/admission_003/shader_compiler_006a/compiler/describe_dxbc.py --expected-source "$GITHUB_SHA" --results build/shader-compiler-006a/direct
+      - name: Preserve raw source bytecode compiler identity and adverse outcomes
+        if: always()
+        timeout-minutes: 8
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shader-compiler-006a-direct-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/shader-compiler-006a/direct/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+      - name: Attribute original compiler CPU stacks in a separate owned trace
+        if: ${{ !cancelled() && steps.request.outputs.profile == 'true' }}
+        timeout-minutes: 45
+        shell: cmd
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b 1
+          python tools/admission_003/shader_compiler_006a/compiler/profile_fxc.py --expected-source "%GITHUB_SHA%" --original-archive build/shader-compiler-006a/direct/original-artifact.zip --output build/shader-compiler-006a/profile
+          if errorlevel 1 exit /b 1
+      - name: Preserve original compiler trace and decoder custody
+        if: ${{ always() && steps.request.outputs.profile == 'true' }}
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shader-compiler-006a-profile-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/shader-compiler-006a/profile/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90

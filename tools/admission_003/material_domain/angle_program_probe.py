@@ -633,6 +633,9 @@ def run(args):
     This diagnostic process has its own 180-frame exit and 180-second watchdog.
     """
     require(os.name == "nt", "Actual Windows required for post-cold ANGLE attribution")
+    require(bool(args.retained_runtime) != (args.native_candidate is not None),
+            "Select exactly one committed retained runtime or same-source candidate")
+    native_candidate = args.native_candidate.resolve() if args.native_candidate is not None else None
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
     sys.path.insert(0, str(ROOT / "tools/ci"))
@@ -641,6 +644,7 @@ def run(args):
     report = {"schema": "cybersand.angle-main-producer.v1", "status": "running",
               "scope": "Separate post-cold diagnostic Main; fresh profiles do not establish cold global shader caches",
               "full_qualification": False, "cold_acceptance": False, "physical_acceptance": False,
+              "runtime_selection": "committed-retained" if args.retained_runtime else "same-source-candidate",
               "material_domain_requested": args.material_domain, "process": {}, "stages": {}}
     receipt = out / "producer.json"
     write_json(receipt, report)
@@ -648,7 +652,9 @@ def run(args):
         with windows.metadata_budget():
             source = source_identity(args.expected_source)
             report["source"] = source
-            report["runtime"] = windows.verify_retained_runtime(ROOT, native_candidate=args.native_candidate.resolve())
+            # Shader-only candidates retain the committed runtime provenance;
+            # the existing reader still joins every native input and LFS byte.
+            report["runtime"] = windows.verify_retained_runtime(ROOT, native_candidate=native_candidate)
             godot, report["engine"] = windows.prepare_godot(args.godot_archive.resolve())
         executable = godot.with_name("Godot_v4.7-stable_win64.exe")
         report["engine_executable"] = identity(executable, MAX_BINARY)
@@ -669,7 +675,8 @@ def run(args):
             CYBERSAND_LAUNCH_READY_RECEIPT=str(ready_path), CYBERSAND_LAUNCH_QUIT_AFTER_READY="0",
             CYBERSAND_PALETTE_MATERIAL_DOMAIN="1" if args.material_domain == "on" else "0",
             GODOT_SILENCE_ROOT_WARNING="1",
-            **runner.native_qualification_environment(report["runtime"]["cybersand_runtime"]["sha256"], args.expected_source))
+            **runner.native_qualification_environment(report["runtime"]["cybersand_runtime"]["sha256"],
+                                                      report["runtime"]["runtime_source_commit"]))
         command = [str(godot), "--path", str(ROOT / "godot"), "--rendering-method", "gl_compatibility",
                    "--rendering-driver", "opengl3_angle", "--audio-driver", "Dummy", "--quit-after", "180",
                    "--", "--workbench", "--rapier-production-owned"]
@@ -769,7 +776,7 @@ def run(args):
         report["producer_receipt"] = identity(ready_path)
         report["cache_after"] = cache_inventory(root)
         with windows.metadata_budget():
-            require(windows.verify_retained_runtime(ROOT, native_candidate=args.native_candidate.resolve()) == report["runtime"],
+            require(windows.verify_retained_runtime(ROOT, native_candidate=native_candidate) == report["runtime"],
                     "Native or Rapier runtime changed during producer execution")
         require(source_identity(args.expected_source) == source, "Source changed during producer execution")
         report["status"] = "completed"
@@ -819,7 +826,11 @@ def main(argv=None):
     probe_parser.add_argument("--repetitions", type=int, choices=(1, 2, 3), default=1)
     run_parser = modes.add_parser("run")
     run_parser.add_argument("--godot-archive", type=Path, required=True)
-    run_parser.add_argument("--native-candidate", type=Path, required=True)
+    runtime = run_parser.add_mutually_exclusive_group(required=True)
+    runtime.add_argument("--native-candidate", type=Path,
+                         help="same-source native candidate; original exact-source validation remains required")
+    runtime.add_argument("--retained-runtime", action="store_true",
+                         help="use committed runtime with original source-input, provenance and LFS identity checks")
     run_parser.add_argument("--material-domain", choices=("on", "off"), required=True)
     run_parser.add_argument("--driver-type", choices=("WARP", "HARDWARE"), required=True)
     run_parser.add_argument("--repetitions", type=int, choices=(1, 2, 3), default=1)

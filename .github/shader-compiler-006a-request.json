@@ -1,0 +1,13 @@
+{
+  "schema": "cybersand.shader-compiler-006a.request.v1",
+  "mission": "ADMISSION-003-SHADER-COMPILER-RENAISSANCE-006A",
+  "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "baseline_tree": "907bb921f42375afae6b2b909019b5682c7a3ecc",
+  "mode": "direct-compiler",
+  "matrix": "indexed-result",
+  "request_sequence": 11,
+  "profile_original_compiler": false,
+  "full_admission": false,
+  "publish_runtime": false,
+  "selected_application_candidate": null
+}

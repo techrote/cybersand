@@ -1,0 +1,11 @@
+{
+  "schema": "cybersand.006a.remaining-presentation-selector-review.v1",
+  "source": "c87c4ee2ee09e74bc11da930bcc0a18e73ebf5de",
+  "path": ".github/workflows/admission-003-shader-compiler-006a-original.yml",
+  "before_sha256": "1754554213f5aa3cd6bf99d8eb972401478790fe8c6dcecc203571bb876a1084",
+  "after_sha256": "35a74fb95b47501540132772042ec03deda9958d7736fa50092b78afa1f134f2",
+  "only_addition": "'presentation-remaining':[presentation(group) for group in ('prepass','history','emission','palette')],",
+  "same_original_descriptor_helper": true,
+  "sampling_not_duplicated": true,
+  "fixtures_readers_clocks_changed": false
+}

@@ -1,0 +1,222 @@
+{
+  "schema": "cybersand.006a.specialist2.steady-archive-review.v2",
+  "provider": {
+    "id": 16434358397,
+    "name": "water-execution-006a-water_byte_shift-969334abb9337fa6a57eea0b4a2c618217abc068-48604079488-1",
+    "size_in_bytes": 18865529,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16434358397",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16434358397/zip",
+    "expired": false,
+    "created_at": "2026-12-10T17:57:24Z",
+    "expires_at": "2027-03-10T17:26:03Z",
+    "updated_at": "2026-12-10T17:57:24Z",
+    "digest": "sha256:4abf6547ffe89f9b6abb3789b540c4811efd02cd3f8bf4d6a99819b02849c071",
+    "workflow_run": {
+      "id": 48604079488,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "renaissance/admission-003-shader-compiler-006a",
+      "head_sha": "969334abb9337fa6a57eea0b4a2c618217abc068"
+    }
+  },
+  "archive_sha256": "4abf6547ffe89f9b6abb3789b540c4811efd02cd3f8bf4d6a99819b02849c071",
+  "verified_zip_members": 297,
+  "finite_hdr_float_words": 33177600,
+  "scenes": [
+    {
+      "scene": "water",
+      "candidate": "water_byte_shift",
+      "history": "ordinary",
+      "failures": 0,
+      "numerical": {
+        "B_stable": true,
+        "C_stable": true,
+        "byte_exact": true,
+        "first_difference": null
+      },
+      "input_sha256": {
+        "current": "7e9906de8d8c96b974ee733321295ccc0c9c4f186a505dd8428ef65614f98e61",
+        "previous": "06bf653b182bade58468272b2c3ed07713bb33d02c357e6f3bde416f60de26ab"
+      },
+      "input_id_population": {
+        "current": [
+          0,
+          3,
+          7,
+          28,
+          58
+        ],
+        "previous": [
+          0,
+          3,
+          7,
+          28,
+          58
+        ]
+      },
+      "blocks": [
+        {
+          "arm": "B",
+          "index": 0,
+          "stats": {
+            "count": 128,
+            "p50": 858128.5,
+            "p95": 870999,
+            "p99": 875064,
+            "mean": 858608.1484375,
+            "min": 841222,
+            "max": 875108
+          },
+          "first12_usec": [
+            853970,
+            870197,
+            875108,
+            867584,
+            855974,
+            856682,
+            855182,
+            856819,
+            861982,
+            856976,
+            852745,
+            856570
+          ],
+          "all_intervals_sha256": "e2bba74fdef16e49dc3e68f980fef90fdd51ecdc6773c126a6b7b5fd6a2778a2"
+        },
+        {
+          "arm": "C",
+          "index": 1,
+          "stats": {
+            "count": 128,
+            "p50": 864562.5,
+            "p95": 879502,
+            "p99": 888570,
+            "mean": 865539.6796875,
+            "min": 844981,
+            "max": 889988
+          },
+          "first12_usec": [
+            864659,
+            857719,
+            875410,
+            862710,
+            863242,
+            856441,
+            861182,
+            865179,
+            874085,
+            863513,
+            855097,
+            867613
+          ],
+          "all_intervals_sha256": "97fcd647d28731da9f61d6dd38e45720b4735d1a2b414e08df5bf1f9f5d1c42c"
+        },
+        {
+          "arm": "C",
+          "index": 2,
+          "stats": {
+            "count": 128,
+            "p50": 863206.0,
+            "p95": 880272,
+            "p99": 887742,
+            "mean": 863853.8359375,
+            "min": 841128,
+            "max": 890046
+          },
+          "first12_usec": [
+            850388,
+            856202,
+            870724,
+            874069,
+            857907,
+            866217,
+            855823,
+            857839,
+            859801,
+            851513,
+            859466,
+            850225
+          ],
+          "all_intervals_sha256": "03cab615bdf034d744d5df9bdfaa7d7fcaf382ad47b4447fa73b3d6b47335d01"
+        },
+        {
+          "arm": "B",
+          "index": 3,
+          "stats": {
+            "count": 128,
+            "p50": 857179.5,
+            "p95": 871455,
+            "p99": 873249,
+            "mean": 857483.3984375,
+            "min": 838601,
+            "max": 876650
+          },
+          "first12_usec": [
+            862465,
+            850008,
+            876650,
+            846102,
+            858912,
+            856153,
+            865172,
+            851993,
+            857579,
+            856373,
+            862705,
+            854392
+          ],
+          "all_intervals_sha256": "8b7c177de0c53e7ff23e0ed0b684401dd73bec75854e97a65b7d409179cf9cde"
+        }
+      ],
+      "stationarity": {
+        "B_last_vs_first_p50_percent": -0.110589497959801,
+        "C_second_vs_first_p50_percent": -0.15690016626906944,
+        "first_pair_C_vs_B_p50_percent": 0.7497711589814271,
+        "second_pair_C_vs_B_p50_percent": 0.7030616107827958,
+        "slower_C_block_below_faster_B_block": false,
+        "minimum_intervals_by_block": [
+          841222,
+          844981,
+          841128,
+          838601
+        ],
+        "mean_interval_change_percent": 0.7751316515848483,
+        "p95_change_percent": 1.0117562008365333,
+        "p99_change_percent": 1.5434299662653306,
+        "frame_interval_equivalent_hz": {
+          "B": 1.1654389905025737,
+          "C": 1.156474788375278
+        }
+      },
+      "all256_per_arm": {
+        "B": {
+          "count": 256,
+          "p50": 857537.5,
+          "p95": 871455,
+          "p99": 875064,
+          "mean": 858045.7734375,
+          "min": 838601,
+          "max": 876650
+        },
+        "C": {
+          "count": 256,
+          "p50": 863650.0,
+          "p95": 880272,
+          "p99": 888570,
+          "mean": 864696.7578125,
+          "min": 841128,
+          "max": 890046
+        }
+      },
+      "observed_p50_change_percent": 0.7127968164657439,
+      "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "interval_boundary": "frame_post_draw_to_frame_post_draw_v2",
+      "consecutive_boundaries_verified": true,
+      "actual_original_engine": true,
+      "source_union_files": 41,
+      "emission_status": "extracted"
+    }
+  ],
+  "scope": "Independent provider/member/source/log/raw/vector replay of corrected consecutive post-draw boundaries. All256 samples per arm retained. Fixed-input software-renderer component timings do not confer original numerical, Main/cold or physical-GPU gameplay admission.",
+  "selected": false
+}

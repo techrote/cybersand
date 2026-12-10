@@ -1,0 +1,209 @@
+name: Admission 003 sustained shader execution 006A
+
+on:
+  push:
+    branches: [renaissance/admission-003-shader-compiler-006a]
+    paths: ['.github/shader-steady-006a-request.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: admission-003-shader-steady-006a-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+
+jobs:
+  steady:
+    name: Full-HD natural frames for ${{ matrix.candidate }}
+    runs-on: windows-2022
+    timeout-minutes: 115
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        candidate: [neighbor_complement, overlay_override, cell_owner_final, corrosion_contribution_guard]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source and long paths
+        timeout-minutes: 2
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - name: Check out isolated source and original history
+        timeout-minutes: 8
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Select original Python
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate original source and sustained measurement request
+        timeout-minutes: 2
+        env:
+          EXECUTION_CANDIDATE: ${{ matrix.candidate }}
+        run: |
+          python tools/ci/check_ci_provider_policy.py
+          git merge-base --is-ancestor cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f "$GITHUB_SHA"
+          python - <<'PYREQUEST'
+          import datetime, json, os, pathlib, platform, subprocess
+          assert os.environ['GITHUB_REF_NAME']=='renaissance/admission-003-shader-compiler-006a'
+          request=json.load(open('.github/shader-steady-006a-request.json'))
+          assert request['schema']=='cybersand.006a.steady-request.v1'
+          assert request['baseline']=='cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f'
+          assert request['priority']=='sustained-gameplay-rendering'
+          assert request['history']=='ordinary'
+          assert request['common_original_scenes']==['water','workbench','botanical-large']
+          assert request['targeted_scenes']=={'neighbor_complement':['legacy-plant-cells'],'cell_owner_final':['legacy-plant-cells'],'corrosion_contribution_guard':['corrosion-panels'],'overlay_override':['mechanical','body-coverage-control']}
+          assert request['body_coverage_control_only_for']=='overlay_override'
+          assert set(request['candidates'])=={'neighbor_complement','overlay_override','cell_owner_final','corrosion_contribution_guard'}
+          assert request['publish_runtime'] is False
+          target=pathlib.Path('build/shader-steady-006a');target.mkdir(parents=True,exist_ok=True)
+          host=dict(source=os.environ['GITHUB_SHA'],utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),platform=platform.platform(),processor=platform.processor(),cpu_count=os.cpu_count(),runner={key:os.environ.get(key) for key in ('RUNNER_NAME','RUNNER_OS','RUNNER_ARCH','ImageOS','ImageVersion','GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT')},request=request,candidate=os.environ['EXECUTION_CANDIDATE'],scope='Actual natural full-HD displayed component frames; fixed original inputs and unchanged presentation/resources. Not active simulation or Workbench UI FPS.')
+          query=subprocess.run(['powershell','-NoProfile','-NonInteractive','-Command','Get-CimInstance Win32_Processor | Select-Object Name,Manufacturer,NumberOfCores,NumberOfLogicalProcessors,MaxClockSpeed | ConvertTo-Json -Compress'],capture_output=True,timeout=30,check=False)
+          host['processor_query']={'exit':query.returncode,'stdout':query.stdout.decode('utf-8',errors='replace'),'stderr':query.stderr.decode('utf-8',errors='replace')}
+          (target/'host-context.json').write_text(json.dumps(host,indent=2)+'\n',encoding='utf-8')
+          PYREQUEST
+      - name: Download original pinned Godot archive
+        timeout-minutes: 15
+        run: |
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 840 \
+            --output "$RUNNER_TEMP/godot-windows.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Screen all original material IDs before timing newer candidates
+        if: ${{ success() && (matrix.candidate == 'neighbor_complement' || matrix.candidate == 'cell_owner_final' || matrix.candidate == 'corrosion_contribution_guard') }}
+        timeout-minutes: 50
+        run: |
+          python tools/admission_003/shader_compiler_006a/draw_pair/run_pair.py --expected-source "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/godot-windows.zip" --output build/shader-steady-006a/affected-pixels/baseline --arm baseline --mode direct --smoke
+          python tools/admission_003/shader_compiler_006a/draw_pair/run_pair.py --expected-source "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/godot-windows.zip" --output build/shader-steady-006a/affected-pixels/candidate --arm single --single-candidate '${{ matrix.candidate }}' --mode direct --smoke
+          python tools/admission_003/shader_compiler_006a/draw_pair/read_pair.py --expected-source "$GITHUB_SHA" --baseline build/shader-steady-006a/affected-pixels/baseline --candidate build/shader-steady-006a/affected-pixels/candidate --output build/shader-steady-006a/affected-pixels/comparison.json
+          python tools/admission_003/shader_compiler_006a/compiler/describe_pair.py --expected-source "$GITHUB_SHA" --results build/shader-steady-006a/affected-pixels
+      - name: Measure original Water component with balanced natural draws
+        if: ${{ success() }}
+        timeout-minutes: 25
+        run: |
+          python tools/admission_003/shader_compiler_006a/qualification/steady_state/run_steady_palette.py --expected-source "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/godot-windows.zip" --candidate-registry tools/admission_003/shader_compiler_006a/execution/candidate-registry.json --candidate '${{ matrix.candidate }}' --scene water --history ordinary --driver opengl3_angle --output build/shader-steady-006a/water
+      - name: Measure original mechanical material component
+        if: ${{ success() && matrix.candidate == 'overlay_override' }}
+        timeout-minutes: 25
+        run: |
+          python tools/admission_003/shader_compiler_006a/qualification/steady_state/run_steady_palette.py --expected-source "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/godot-windows.zip" --candidate-registry tools/admission_003/shader_compiler_006a/execution/candidate-registry.json --candidate '${{ matrix.candidate }}' --scene mechanical --history ordinary --driver opengl3_angle --output build/shader-steady-006a/mechanical
+      - name: Measure ordinary complete material catalogue component
+        if: ${{ success() }}
+        timeout-minutes: 25
+        run: |
+          python tools/admission_003/shader_compiler_006a/qualification/steady_state/run_steady_palette.py --expected-source "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/godot-windows.zip" --candidate-registry tools/admission_003/shader_compiler_006a/execution/candidate-registry.json --candidate '${{ matrix.candidate }}' --scene workbench --history ordinary --driver opengl3_angle --output build/shader-steady-006a/workbench
+      - name: Measure separate original large botanical component
+        if: ${{ success() }}
+        timeout-minutes: 25
+        run: |
+          python tools/admission_003/shader_compiler_006a/qualification/steady_state/run_steady_palette.py --expected-source "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/godot-windows.zip" --candidate-registry tools/admission_003/shader_compiler_006a/execution/candidate-registry.json --candidate '${{ matrix.candidate }}' --scene botanical-large --history ordinary --driver opengl3_angle --output build/shader-steady-006a/botanical-large
+      - name: Measure separately labelled enlarged body coverage control
+        if: ${{ success() && matrix.candidate == 'overlay_override' }}
+        timeout-minutes: 25
+        run: |
+          python tools/admission_003/shader_compiler_006a/qualification/steady_state/run_steady_palette.py --expected-source "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/godot-windows.zip" --candidate-registry tools/admission_003/shader_compiler_006a/execution/candidate-registry.json --candidate '${{ matrix.candidate }}' --scene body-coverage-control --history ordinary --driver opengl3_angle --output build/shader-steady-006a/body-coverage-control
+      - name: Measure separately pinned cellular material panels
+        if: ${{ success() && (matrix.candidate == 'neighbor_complement' || matrix.candidate == 'cell_owner_final') }}
+        timeout-minutes: 25
+        run: |
+          python tools/admission_003/shader_compiler_006a/qualification/steady_state/run_steady_palette.py --expected-source "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/godot-windows.zip" --candidate-registry tools/admission_003/shader_compiler_006a/execution/candidate-registry.json --candidate '${{ matrix.candidate }}' --scene legacy-plant-cells --history ordinary --driver opengl3_angle --output build/shader-steady-006a/legacy-plant-cells
+      - name: Measure separately pinned corrosion material panels
+        if: ${{ success() && matrix.candidate == 'corrosion_contribution_guard' }}
+        timeout-minutes: 25
+        run: |
+          python tools/admission_003/shader_compiler_006a/qualification/steady_state/run_steady_palette.py --expected-source "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/godot-windows.zip" --candidate-registry tools/admission_003/shader_compiler_006a/execution/candidate-registry.json --candidate '${{ matrix.candidate }}' --scene corrosion-panels --history ordinary --driver opengl3_angle --output build/shader-steady-006a/corrosion-panels
+      - name: Preserve all raw intervals HDR frames and emitted programs
+        if: always()
+        timeout-minutes: 15
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shader-steady-006a-${{ matrix.candidate }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/shader-steady-006a/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+
+  active-main-context:
+    name: Original active and paused Main at 1920x1080 with retained B
+    needs: steady
+    if: ${{ !cancelled() }}
+    runs-on: windows-2022
+    timeout-minutes: 100
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source text and long paths
+        timeout-minutes: 2
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - name: Check out original population and isolated observer
+        timeout-minutes: 10
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Select original Python version
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate unchanged production shader and historical documentation
+        timeout-minutes: 5
+        run: |
+          python tools/ci/check_ci_provider_policy.py
+          git merge-base --is-ancestor cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f "$GITHUB_SHA"
+          python - <<'PYBASELINE'
+          import hashlib,pathlib
+          assert hashlib.sha256(pathlib.Path('godot/shaders/material_palette.gdshader').read_bytes()).hexdigest()=='884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673'
+          PYBASELINE
+          python tools/ci/prepare_documentation_companions.py --output build/shader-main1080-006a/companions.json
+      - name: Download original pinned Godot archive
+        timeout-minutes: 20
+        run: |
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1140 \
+            --output "$RUNNER_TEMP/godot-windows.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Materialize the genuine retained B and Rapier runtimes
+        timeout-minutes: 10
+        run: |
+          python tools/ci/materialize_lfs.py --root "$GITHUB_WORKSPACE" --expected-source "$GITHUB_SHA" \
+            --output build/shader-main1080-006a/lfs --allowance-seconds 540 \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --include godot/tools/gentek_reciprocal.exe
+      - name: Execute original active and paused Main1080 population and reader
+        timeout-minutes: 40
+        run: |
+          python tools/admission_003/shader_compiler_006a/qualification/run_retained_main1080.py \
+            --expected-source "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+            --output build/shader-main1080-006a/original
+      - name: Preserve original Main intervals and all adverse results
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shader-main1080-006a-B-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/shader-main1080-006a/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90

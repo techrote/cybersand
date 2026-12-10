@@ -188,7 +188,8 @@ class OptimizationCustody(unittest.TestCase):
                                optimization.FOUNDATION_PERFORMANCE_CLOSURE_MISSION,
                                optimization.FOUNDATION_DEFINITIVE_ADMISSION_MISSION,
                                optimization.ASTRA_PALETTE_COMPLETION_MISSION,
-                               optimization.ASTRA_PALETTE_BACKEND_COMPLETION_MISSION):
+                               optimization.ASTRA_PALETTE_BACKEND_COMPLETION_MISSION,
+                               optimization.ASTRA_SHADER_COMPILER_MISSION):
                 self.assertNotIn(self.shader, paths)
             if mission != optimization.ADMISSION_CLOSURE_MISSION:
                 self.refuse([self.entry, {**shader, "mission": mission}])
@@ -493,6 +494,71 @@ class OptimizationCustody(unittest.TestCase):
         self.git("checkout", "--quiet", "-b", "unrelated-endpoint", self.base)
         self.write(self.shader, target)
         unrelated = self.commit("identical endpoint on unrelated branch")
+        self.git("checkout", "--quiet", reviewed)
+        with self.assertRaisesRegex(guard.CompatibilityError, "outside ordered retained ancestry"):
+            self.check([self.entry, {**current, "source_commit": unrelated}])
+
+    def test_shader_compiler_has_only_later_palette_authority(self):
+        mission = optimization.ASTRA_SHADER_COMPILER_MISSION
+        self.assertEqual(optimization.MISSION_ORDER[mission], 13)
+        self.assertGreater(optimization.MISSION_ORDER[mission],
+                           optimization.MISSION_ORDER[optimization.ASTRA_PALETTE_BACKEND_COMPLETION_MISSION])
+        self.assertEqual(optimization.MISSION_PATHS[mission], frozenset((self.shader,)))
+        prior = self.successor_entry(self.shader,
+            mission=optimization.ASTRA_PALETTE_BACKEND_COMPLETION_MISSION)
+        current = self.successor_entry(self.shader, mission=mission)
+        entries = [self.entry, prior, current]
+        result = self.check(entries)
+        self.assertEqual(result["transitions"], entries)
+        self.assertEqual(result["disposition"], "Draft/HOLD")
+        self.assertFalse(result["runtime_execution"])
+        for path in (self.path, self.wave, self.header, self.storage, self.catalogue):
+            self.assertNotIn(path, optimization.MISSION_PATHS[mission])
+            self.refuse([self.entry, prior, {**current, "path": path}])
+        resumed = self.successor_entry(self.shader,
+            mission=optimization.ASTRA_PALETTE_BACKEND_COMPLETION_MISSION)
+        with self.assertRaisesRegex(guard.CompatibilityError, "earlier mission cannot resume"):
+            self.check([*entries, resumed])
+
+    def test_shader_compiler_rejects_missing_duplicate_and_stale_transition(self):
+        prior = self.successor_entry(self.shader,
+            mission=optimization.ASTRA_PALETTE_BACKEND_COMPLETION_MISSION)
+        current = self.successor_entry(self.shader, mission=optimization.ASTRA_SHADER_COMPILER_MISSION)
+        entries = [self.entry, prior, current]
+        with self.assertRaisesRegex(guard.CompatibilityError, "unreviewed source-byte drift"):
+            self.check(entries[:-1])
+        with self.assertRaisesRegex(guard.CompatibilityError, "disconnected source chain"):
+            self.check([*entries, current])
+        for field in ("from_lf_sha256", "to_lf_sha256"):
+            self.refuse([*entries[:-1], {**current, field: "0" * 64}])
+        with self.assertRaisesRegex(guard.CompatibilityError, "target bytes differ"):
+            self.check([*entries[:-1], {**current, "source_commit": prior["source_commit"]}])
+        self.refuse([*entries[:-1], {**current, "source_commit": current["source_commit"][:12]}])
+        self.refuse([*entries[:-1], {**current, "unreviewed_extra": True}])
+
+    def test_shader_compiler_rejects_missing_wrong_and_edited_evidence(self):
+        current = self.successor_entry(self.shader, mission=optimization.ASTRA_SHADER_COMPILER_MISSION)
+        entries = [self.entry, current]
+        original_record = (self.root / current["record"]).read_bytes()
+        self.write(current["record"], original_record.replace(
+            optimization.ASTRA_SHADER_COMPILER_MISSION.encode(), b"wrong compiler mission"))
+        self.commit("incorrect compiler audit")
+        with self.assertRaisesRegex(guard.CompatibilityError, "record omits"):
+            self.check(entries)
+        self.write(current["record"], original_record)
+        self.commit("restore exact compiler audit")
+        self.refuse([self.entry, {**current, "record": "docs/audits/missing-compiler-evidence.md"}])
+        self.write(self.shader, b"unreviewed compiler source\n")
+        with self.assertRaisesRegex(guard.CompatibilityError, "unreviewed source-byte drift"):
+            self.check(entries)
+
+    def test_shader_compiler_requires_actual_implementation_ancestry(self):
+        current = self.successor_entry(self.shader, mission=optimization.ASTRA_SHADER_COMPILER_MISSION)
+        target = (self.root / self.shader).read_bytes()
+        reviewed = self.git("rev-parse", "HEAD")
+        self.git("checkout", "--quiet", "-b", "unrelated-compiler", self.base)
+        self.write(self.shader, target)
+        unrelated = self.commit("same shader bytes outside reviewed ancestry")
         self.git("checkout", "--quiet", reviewed)
         with self.assertRaisesRegex(guard.CompatibilityError, "outside ordered retained ancestry"):
             self.check([self.entry, {**current, "source_commit": unrelated}])

@@ -1,0 +1,152 @@
+{
+  "all_member_sha256_and_crc": "passed",
+  "all_members": 123,
+  "artifact": {
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16437462842/zip",
+    "created_at": "2026-12-10T18:14:30Z",
+    "digest": "sha256:4d5acc9e7921651cb0756dc12b07010f38bcac736d1f225577f70b32b4dce25f",
+    "expired": false,
+    "expires_at": "2027-03-10T18:09:16Z",
+    "id": 16437462842,
+    "name": "shader-compiler-006a-original-history-r1-c42c3abfbb4493531d76144abfae5a3288bb32a4-48612785233-1",
+    "size_in_bytes": 4680885,
+    "updated_at": "2026-12-10T18:14:30Z",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16437462842",
+    "workflow_run": {
+      "head_branch": "renaissance/admission-003-shader-compiler-006a",
+      "head_repository_id": 1350077435,
+      "head_sha": "c42c3abfbb4493531d76144abfae5a3288bb32a4",
+      "id": 48612785233,
+      "repository_id": 1350077435
+    }
+  },
+  "cache_custody": "independently_replayed",
+  "reader_script_sha256": "847d448c71df602a087743e25eaf77aceaab9b66e6b4ecea3aaf1aa660d3a7cd",
+  "schema": "cybersand.006a.parent-original-presentation-replay.v1",
+  "scope": "Original numerical population only; no gameplay throughput or full admission claim",
+  "source": "c42c3abfbb4493531d76144abfae5a3288bb32a4",
+  "source_identical_imported_reader_modules": [
+    {
+      "path": "tools/ci/_architecture_campaign_context.py",
+      "sha256": "bcae13e3462963a54d0f3402fbe065cecffc36b1b450749ce99a19a4ba818ca2"
+    },
+    {
+      "path": "tools/admission_003/completion_002/qualification/coverage_inventory.py",
+      "sha256": "a693db7633dee1072e7419c82163fbe1cf0fd2462cb34db78a6b758c5c656979"
+    },
+    {
+      "path": "tools/ci/execution_policy.py",
+      "sha256": "7bf7c89f51b8edc6c14e9b600a843c6b56f4806c902b09058912a32c881b63d6"
+    },
+    {
+      "path": "tools/ci/execution_telemetry.py",
+      "sha256": "3022c51d9fc08316c840c68f04417108b9b4b91fa644eb2ede1a891ca7f3d137"
+    },
+    {
+      "path": "tools/ci/godot_process_monitor.py",
+      "sha256": "8012d2f9d6e8b9153325adf8d5866c9d0ae4e3f95e20ae06eeea0bbcd6904571"
+    },
+    {
+      "path": "tools/ci/godot_scheduling.py",
+      "sha256": "62d7d150e5bec770c28cd7b2362557787ccc7cb2ab02c9b4a0851eefda61c0eb"
+    },
+    {
+      "path": "tools/ci/godot_timeout_diagnostics.py",
+      "sha256": "3c0bf0552b8d1d4ed408f9ea3df94d2f3416aae51e37f644456da6594d1f7fcd"
+    },
+    {
+      "path": "tools/admission_003/completion_002/qualification/isolated_cli.py",
+      "sha256": "6799250dd0d1c78507dfd8140a0555348eea5d662b3c991f774559e4d3d886e5"
+    },
+    {
+      "path": "tools/admission_003/completion_002/qualification/owner_cache_custody.py",
+      "sha256": "7d9a43b215ab1a8570b477505a24ea396cffa2b9c79fc08a4fc49db2e3e62ed2"
+    },
+    {
+      "path": "tools/ci/performance_history.py",
+      "sha256": "177d408613f7eb342eefc670a7a7307036dc7e16ba3959424e377f6f11de63c8"
+    },
+    {
+      "path": "tools/ci/physical_progress_watchdog.py",
+      "sha256": "3e56def37106eabb44d8ce5e04eed82a431be66126cf7f365c0aac050cd3b379"
+    },
+    {
+      "path": "tools/ci/probe_foundation_display_split.py",
+      "sha256": "930d769279b56842d704b16625a5a03a1bb5428f52b9bb74f606eca8d604f0de"
+    },
+    {
+      "path": "tools/ci/run_art_local_close.py",
+      "sha256": "2bbaa0a3a0bfa2ace6af2ddb0f36da37ffbdb49dab16fa353366c61880546dc0"
+    },
+    {
+      "path": "tools/admission_003/completion_002/qualification/run_candidate_controls.py",
+      "sha256": "7a8b2ad34367bb4b6d6dbbf562c3b87bd5aa023fc203a8332235868e7daba9a3"
+    },
+    {
+      "path": "tools/ci/run_foundation_regressions.py",
+      "sha256": "489109a5004c6efc45c72360003cb725ba261e536b67915bcec8e7d8a953523a"
+    },
+    {
+      "path": "tools/ci/run_godot_regressions.py",
+      "sha256": "2058e5c4ef3a5497f3fd1deab184dca5c2c618e2e0887a005448f1f82808e78b"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/qualification/run_original_controls.py",
+      "sha256": "9f758713f527fa2f66745817828653737f85537090bdef059dca7cf087f600b0"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/qualification/run_original_full_history.py",
+      "sha256": "89da03a21bb4232209073ca826c8ac4b3488106f3895e310514d51a2cd65c830"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/qualification/run_original_presentation.py",
+      "sha256": "5f45487635322b7777d76c58b6bdd82e9269d92c4202c28af9348d70cbffb72a"
+    },
+    {
+      "path": "tools/ci/run_windows_godot_regressions.py",
+      "sha256": "5babafc750db0cd7e812ff0f82295f24fb2876e44dc7f68dc982ade5a43c0766"
+    },
+    {
+      "path": "tools/admission_003/completion_002/qualification/static_region_readback.py",
+      "sha256": "d64b26d2659603972d1dda949aa05fbf549055df0df586271c1c5e80216d8c9d"
+    },
+    {
+      "path": "tools/wb_ergonomics/common.py",
+      "sha256": "ff9d271e20cdd3f3b8f112194b8d7e6f565a03bb9076fadcf079d0beec8fde6d"
+    },
+    {
+      "path": "tools/wb_ergonomics/qualification_maintenance.py",
+      "sha256": "51725dcef39eb143d8e9778136e6313d3cd74ce54bd5f046cbc0a9124de3a78e"
+    },
+    {
+      "path": "tools/ci/workbench_restart_context.py",
+      "sha256": "9162024f2d749da68f02ea41941be90733b713c808cb7d050022d22c75075fd3"
+    }
+  ],
+  "status": "passed",
+  "tree": "e5a851f98a5abbe7b028d754a1112307f59a6d98",
+  "unchanged_original_reader": {
+    "original_report_sha256": "a5681ae763facb6b59e2a1f0577138e302d8a4578b3b9805153d30e9bc6da2d7",
+    "original_result": "passed",
+    "populations": [
+      {
+        "population": "import",
+        "process_seconds": 7.013
+      },
+      {
+        "original_reader": "passed",
+        "population": "history-smoke",
+        "process_seconds": 81.139,
+        "raw_log_sha256": "b9a9d1d68b2386366d75cdb317a244eda6743e10edab61a5560d92956912cbe2",
+        "rows": 3
+      },
+      {
+        "original_reader": "passed",
+        "population": "history",
+        "process_seconds": 121.509,
+        "raw_log_sha256": "8fd1f19e29bf36e7cfdc08f77a89f848ad1f180a1ca746ecf279be4c6e95a704",
+        "rows": 12
+      }
+    ]
+  }
+}

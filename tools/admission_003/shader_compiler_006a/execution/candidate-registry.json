@@ -1,0 +1,97 @@
+{
+  "schema": "cybersand.006a.execution-candidate-registry.v1",
+  "baseline_commit": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "baseline_shader_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+  "candidates": {
+    "neighbor_consumers": {
+      "kind": "single",
+      "constructor": "tools/admission_003/shader_compiler_006a/parent/predicate_guards.py",
+      "programs": [
+        {
+          "arm": "neighbor_consumers",
+          "shader_sha256": "e6c39e69755cc56865aec1a171999a2f0b8509c1406ad2f02096f6417a92645a"
+        }
+      ]
+    },
+    "overlay_override": {
+      "kind": "single",
+      "constructor": "tools/admission_003/shader_compiler_006a/parent/predicate_guards.py",
+      "programs": [
+        {
+          "arm": "overlay_override",
+          "shader_sha256": "4eaa450c95cd75437c7c372a2c59cd90a30a26919c2515266e67ec17d2933b40"
+        }
+      ]
+    },
+    "particle_density_guard": {
+      "kind": "single",
+      "constructor": "tools/admission_003/shader_compiler_006a/compiler/particle_density_guard.py",
+      "programs": [
+        {
+          "arm": "particle_density_guard",
+          "shader_sha256": "bf83aa4d03246ac22bfefeb08b3c0910a700ba1380925c4e0fa09d332a339970"
+        }
+      ]
+    },
+    "cell_owner_final": {
+      "kind": "single",
+      "constructor": "tools/admission_003/shader_compiler_006a/build_cell_owner_specimen.py",
+      "programs": [
+        {
+          "arm": "cell_owner_final",
+          "shader_sha256": "18fc720fffa38f8b460b09c5cee6563910eecaaae7a166deacc2bc7096dc2456"
+        }
+      ]
+    },
+    "corrosion_contribution_guard": {
+      "kind": "single",
+      "constructor": "tools/admission_003/shader_compiler_006a/build_corrosion_gate_specimen.py",
+      "programs": [
+        {
+          "arm": "corrosion_contribution_guard",
+          "shader_sha256": "3d38e55cc058bc35d17cd78a62bbdbc323a2a568f9b861b4e8f3c87e526a084e"
+        }
+      ]
+    },
+    "neighbor_complement": {
+      "kind": "single",
+      "constructor": "tools/admission_003/shader_compiler_006a/compiler/neighbor_predicate.py",
+      "programs": [
+        {
+          "arm": "neighbor_complement",
+          "shader_sha256": "7798ed1bc97628af13cafa4484c96706d315b4a3382d9ff6b12ec915db76eaca"
+        }
+      ]
+    },
+    "water_byte_shift": {
+      "kind": "single",
+      "constructor": "tools/admission_003/shader_compiler_006a/parent/water_byte_shift.py",
+      "programs": [
+        {
+          "arm": "water_byte_shift",
+          "shader_sha256": "ebaae2068a80a640700ed70c54c4b3a3bc8efade7d16ac61ae7f554b241cce91"
+        }
+      ]
+    },
+    "water_oriented_rank": {
+      "kind": "single",
+      "constructor": "tools/admission_003/shader_compiler_006a/build_water_rank_specimen.py",
+      "programs": [
+        {
+          "arm": "water_oriented_rank",
+          "shader_sha256": "8fe3836eb572ec9d62c74199e75796ab369ae98e1c0cfcc16a66c8c169807db8"
+        }
+      ]
+    },
+    "water_neighbour_reuse": {
+      "kind": "single",
+      "constructor": "tools/admission_003/shader_compiler_006a/compiler/water_neighbour_reuse.py",
+      "programs": [
+        {
+          "arm": "water_neighbour_reuse",
+          "shader_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "schema": "cybersand.006a.water-oriented-rank.v1",
+  "arm": "water_oriented_rank",
+  "shader_sha256": "8fe3836eb572ec9d62c74199e75796ab369ae98e1c0cfcc16a66c8c169807db8",
+  "hlsl_sha256": "a343214b342689bce301ba8d14cccb3b2cc50eea40ce878beee7b237e8c2f874",
+  "native_projections": [
+    {
+      "full_history": false,
+      "tokens": 36098,
+      "exact": true
+    },
+    {
+      "full_history": true,
+      "tokens": 37154,
+      "exact": true
+    }
+  ],
+  "shader_proof": {
+    "arm": "water_oriented_rank",
+    "original_helpers_literal": true,
+    "entire_shader_inverse_exact": true,
+    "sample_gradient_weak_prefix_inverse_exact": true,
+    "original_four_neighbor_samples_literal": true,
+    "original_integer_gradients_predicates_literal": true,
+    "original_floating_world_parity_literal": true,
+    "displayed_subcell_comparisons": "Original two pure comparisons moved before explicit-LOD neighbor work",
+    "original_fixed_and_hash_modes_preserved": true,
+    "sample_count_overflow": "Original helper unchanged; all negative counts proven to remain empty",
+    "rank_proof": {
+      "abstract_comparisons": 1792,
+      "predicate_boolean_combinations": 64,
+      "sample_representatives": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "all_exact": true,
+      "negative_sample_class": "All original additions suppressed; every rank>=0 fails rank<negative",
+      "gradient_scope": "All outcomes of unchanged original predicates, without a new gradient-range assumption"
+    },
+    "new_float_arithmetic": 0,
+    "new_samples": 0,
+    "new_uniforms": 0,
+    "rendering_qualification": false,
+    "execution_performance_qualification": false
+  },
+  "hlsl_proof": {
+    "arm": "water_oriented_rank",
+    "original_helpers_literal": true,
+    "entire_shader_inverse_exact": true,
+    "sample_gradient_weak_prefix_inverse_exact": true,
+    "original_four_neighbor_samples_literal": true,
+    "original_integer_gradients_predicates_literal": true,
+    "original_floating_world_parity_literal": true,
+    "displayed_subcell_comparisons": "Original two pure comparisons moved before explicit-LOD neighbor work",
+    "original_fixed_and_hash_modes_preserved": true,
+    "sample_count_overflow": "Original helper unchanged; all negative counts proven to remain empty",
+    "rank_proof": {
+      "abstract_comparisons": 1792,
+      "predicate_boolean_combinations": 64,
+      "sample_representatives": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "all_exact": true,
+      "negative_sample_class": "All original additions suppressed; every rank>=0 fails rank<negative",
+      "gradient_scope": "All outcomes of unchanged original predicates, without a new gradient-range assumption"
+    },
+    "new_float_arithmetic": 0,
+    "new_samples": 0,
+    "new_uniforms": 0,
+    "rendering_qualification": false,
+    "execution_performance_qualification": false
+  },
+  "application_admission": false,
+  "constructor_sha256": "ee228ef823fd5384913db88de5215ee340c88573de78133759ba81ffcf9c11ea",
+  "supplementary_parser": {
+    "engine": "4.7.2.stable.official.ed1daf0bf",
+    "complete_domains": 3,
+    "masks": [
+      7,
+      31
+    ],
+    "logs": [
+      {
+        "path": "water-rank-parse.log",
+        "sha256": "2b3c8b361226d334adee1d496ded71633af6c0f577dca9d4a487f503ad111c26",
+        "exit_code": 0,
+        "command": [
+          "godot",
+          "--headless",
+          "--path",
+          "/workspace/scratch/f9fd77497bad/specialist2-parser",
+          "--script",
+          "/workspace/scratch/f9fd77497bad/specialist2-parser/probe_water_rank.gd"
+        ]
+      },
+      {
+        "path": "water-rank-domain.log",
+        "sha256": "b0931ff143f95c2897e73d711cc6a39ba995e374ff3083fd911ddb430ae12af3",
+        "exit_code": 0,
+        "command": [
+          "godot",
+          "--headless",
+          "--path",
+          "/workspace/scratch/f9fd77497bad/specialist2-parser",
+          "--script",
+          "/workspace/scratch/f9fd77497bad/006a-shader/tools/admission_003/shader_compiler_006a/probe_domain_variants.gd",
+          "--",
+          "/workspace/scratch/f9fd77497bad/006a-shader/godot/scripts/palette_material_domain_variant.gd",
+          "/workspace/scratch/f9fd77497bad/specialist2-specimens/water-rank/water-rank.gdshader"
+        ]
+      }
+    ],
+    "original_4_7_credit": false
+  },
+  "negative_controls": [
+    {
+      "case": "stale-source",
+      "refused": true,
+      "reason": "Only exact B shader admitted"
+    },
+    {
+      "case": "edited-arithmetic",
+      "refused": true,
+      "reason": "Only exact B shader admitted"
+    },
+    {
+      "case": "wrong-arm",
+      "refused": true,
+      "reason": "Unregistered Water-rank execution arm"
+    }
+  ]
+}

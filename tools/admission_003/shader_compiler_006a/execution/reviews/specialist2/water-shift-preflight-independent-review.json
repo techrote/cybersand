@@ -1,0 +1,125 @@
+{
+  "schema": "cybersand.006a.specialist2.execution-screen.v1",
+  "cohorts": [
+    {
+      "run": {
+        "id": 48604079488,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "renaissance/admission-003-shader-compiler-006a",
+        "head_sha": "969334abb9337fa6a57eea0b4a2c618217abc068"
+      },
+      "provider_archive_sha256": "112085359c06691cd4a33d8131e74b3b032a833ecaf798a362d72fe4f216c664",
+      "verified_zip_members": 201,
+      "raw_float_words_checked": 41472000,
+      "rows": [
+        {
+          "name": "all256_first",
+          "raw_first_steady_exact": true,
+          "baseline_three_usec": [
+            265398,
+            130987,
+            125996
+          ],
+          "candidate_three_usec": [
+            262496,
+            134013,
+            139997
+          ],
+          "baseline_median_usec": 130987,
+          "candidate_median_usec": 139997,
+          "candidate_overhead_pct": 6.8785451991419055
+        },
+        {
+          "name": "partition_quad_edges",
+          "raw_first_steady_exact": true,
+          "baseline_three_usec": [
+            427200,
+            213418,
+            218582
+          ],
+          "candidate_three_usec": [
+            430646,
+            213976,
+            214005
+          ],
+          "baseline_median_usec": 218582,
+          "candidate_median_usec": 214005,
+          "candidate_overhead_pct": -2.0939510115197013
+        },
+        {
+          "name": "current81_previous1_and2",
+          "raw_first_steady_exact": true,
+          "baseline_three_usec": [
+            611814,
+            301865,
+            313004
+          ],
+          "candidate_three_usec": [
+            609489,
+            310991,
+            305809
+          ],
+          "baseline_median_usec": 313004,
+          "candidate_median_usec": 310991,
+          "candidate_overhead_pct": -0.6431227715939736
+        },
+        {
+          "name": "all256_settled",
+          "raw_first_steady_exact": true,
+          "baseline_three_usec": [
+            261629,
+            129354,
+            133004
+          ],
+          "candidate_three_usec": [
+            265069,
+            131971,
+            131998
+          ],
+          "baseline_median_usec": 133004,
+          "candidate_median_usec": 131998,
+          "candidate_overhead_pct": -0.756368229526927
+        },
+        {
+          "name": "all256_swapped_r8",
+          "raw_first_steady_exact": true,
+          "baseline_three_usec": [
+            261843,
+            128003,
+            133838
+          ],
+          "candidate_three_usec": [
+            254913,
+            129991,
+            129611
+          ],
+          "baseline_median_usec": 133838,
+          "candidate_median_usec": 129991,
+          "candidate_overhead_pct": -2.874370507628621
+        }
+      ],
+      "first_return_usec": {
+        "baseline": 47275987,
+        "candidate": 41607982
+      },
+      "aggregate_median_usec": {
+        "baseline": 218582,
+        "candidate": 214005
+      },
+      "aggregate_overhead_pct": -2.0939510115197013,
+      "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "same_adapter": true,
+      "scope": "Independent archive/log/raw finite equality replay; standalone960x540 draw+sync cost, software adapter, not original application/numerical admission or fullHD sustained gameplay benchmark",
+      "selected": false,
+      "candidate": "water_byte_shift",
+      "numeric_differences": [],
+      "all_raw_exact": true,
+      "actual_complete_bounded_source_sha256": "eff220c909c43b46d1f865bf18522e55cd60affe14d80571ff3a238ff4d1f380",
+      "canonical_source_sha256": "ebaae2068a80a640700ed70c54c4b3a3bc8efade7d16ac61ae7f554b241cce91",
+      "five_row_original_input_hashes_exact": true,
+      "coverage_receipt_sha256": "44a9b08330f41c570970f01727733d8c0915a079628d9b94e3f69550beb777c5",
+      "source_match_scope": "Actual drawable/source inventory matches exact reviewed canonical shader plus original bounded prefix. Full externally pinned producer/source validation is independently performed by the original standalone reader."
+    }
+  ]
+}

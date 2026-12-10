@@ -1,0 +1,423 @@
+{
+  "schema": "cybersand.006a.specialist2.original-visual-history-review.v1",
+  "provider": {
+    "id": 16439467754,
+    "name": "shader-compiler-006a-original-visual-r1-c87c4ee2ee09e74bc11da930bcc0a18e73ebf5de-48612375926-1",
+    "size_in_bytes": 4390489,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16439467754",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16439467754/zip",
+    "expired": false,
+    "created_at": "2026-12-10T18:32:28Z",
+    "expires_at": "2027-03-10T18:07:12Z",
+    "updated_at": "2026-12-10T18:32:28Z",
+    "digest": "sha256:82939475cc58a5397c19706fe23a818a5289e140711e7ef866ceff52d5205598",
+    "workflow_run": {
+      "id": 48612375926,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "renaissance/admission-003-shader-compiler-006a",
+      "head_sha": "c87c4ee2ee09e74bc11da930bcc0a18e73ebf5de"
+    }
+  },
+  "archive_sha256": "82939475cc58a5397c19706fe23a818a5289e140711e7ef866ceff52d5205598",
+  "verified_zip_members": 216,
+  "source": "c87c4ee2ee09e74bc11da930bcc0a18e73ebf5de",
+  "tree": "b2bb2c2b47d24f18f2f6ca4cb55f94f4f1727949",
+  "source_inputs_verified": 2002,
+  "observer_inputs_verified": 23,
+  "original_inputs_verified": 44,
+  "original_GDScript_and_Python_readers_exact_B": true,
+  "local_imported_readers_match_source_seals": true,
+  "original_reader_replayed": true,
+  "child_custody_reader_replayed": true,
+  "readback_report_sha256": "537f009a7fdce589a68d2101bdcd1a88dd2283328ffa58bd74eb47bd544b0c60",
+  "populations": [
+    {
+      "name": "smoke-opaque",
+      "rows": 4,
+      "comparisons": 8,
+      "process": {
+        "status": "passed",
+        "returncode": 0,
+        "natural_completion": true,
+        "timeout_kind": null,
+        "timeout_seconds": 600,
+        "seconds": 176.611
+      },
+      "snapshot_blend_counts": {
+        "0.375": 4
+      },
+      "raster_rows": 2,
+      "full_history_side_rows": 4,
+      "max_relative_rgb": 0.0009765625,
+      "max_alpha": 0.0,
+      "max_RGBA8_code_delta": 1,
+      "exact_oracle_comparisons": 0,
+      "all_first_images_equal_their_steady_images": true,
+      "all_changed_player_adverse_controls_differ": true,
+      "summary": {
+        "adverse_rows": 4,
+        "candidate_source_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+        "candidate_variant_kind": "angle_full_history_transport",
+        "candidate_variant_sha256": "758cc908b1fb0f247eaa833d2558884c87dfd2c7426708d91fac6d134e496a31",
+        "driver": "opengl3_angle",
+        "failures": 0,
+        "forced_angle_path": true,
+        "full_history_transport": true,
+        "helper_sha256": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa",
+        "output_size": [
+          960,
+          540
+        ],
+        "pixel_bounds": {
+          "alpha": 0.0009765625,
+          "relative_rgb": 0.001953125,
+          "rgba8_codes": 1
+        },
+        "readback": "lossless_rgba16f_via_packed_rgba8",
+        "reference_side_transport": "float32_bits_in_byte_channels_of_RGBA16F",
+        "reference_source_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "resolve_shader_sha256": "73d8ba0be9999d30c818de0cb505bdbde12a0e3ff377000d0f0d7ca31d61a813",
+        "rows": 4,
+        "selector_sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb",
+        "side_shader_sha256": "63edd31aa74c4a8c71a7fa0a80cbccbf99673838cd17ef1805116bc726927aeb",
+        "side_transport": "production_RGBA16F_raw_RGB_alpha_pairs",
+        "smoke_only": true,
+        "transparent_background": false,
+        "wide_row_wrap_supplement": false
+      }
+    },
+    {
+      "name": "smoke-transparent",
+      "rows": 4,
+      "comparisons": 8,
+      "process": {
+        "status": "passed",
+        "returncode": 0,
+        "natural_completion": true,
+        "timeout_kind": null,
+        "timeout_seconds": 600,
+        "seconds": 168.498
+      },
+      "snapshot_blend_counts": {
+        "0.375": 4
+      },
+      "raster_rows": 2,
+      "full_history_side_rows": 4,
+      "max_relative_rgb": 0.0009765625,
+      "max_alpha": 0.0,
+      "max_RGBA8_code_delta": 1,
+      "exact_oracle_comparisons": 0,
+      "all_first_images_equal_their_steady_images": true,
+      "all_changed_player_adverse_controls_differ": true,
+      "summary": {
+        "adverse_rows": 4,
+        "candidate_source_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+        "candidate_variant_kind": "angle_full_history_transport",
+        "candidate_variant_sha256": "758cc908b1fb0f247eaa833d2558884c87dfd2c7426708d91fac6d134e496a31",
+        "driver": "opengl3_angle",
+        "failures": 0,
+        "forced_angle_path": true,
+        "full_history_transport": true,
+        "helper_sha256": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa",
+        "output_size": [
+          960,
+          540
+        ],
+        "pixel_bounds": {
+          "alpha": 0.0009765625,
+          "relative_rgb": 0.001953125,
+          "rgba8_codes": 1
+        },
+        "readback": "lossless_rgba16f_via_packed_rgba8",
+        "reference_side_transport": "float32_bits_in_byte_channels_of_RGBA16F",
+        "reference_source_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "resolve_shader_sha256": "73d8ba0be9999d30c818de0cb505bdbde12a0e3ff377000d0f0d7ca31d61a813",
+        "rows": 4,
+        "selector_sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb",
+        "side_shader_sha256": "63edd31aa74c4a8c71a7fa0a80cbccbf99673838cd17ef1805116bc726927aeb",
+        "side_transport": "production_RGBA16F_raw_RGB_alpha_pairs",
+        "smoke_only": true,
+        "transparent_background": true,
+        "wide_row_wrap_supplement": false
+      }
+    },
+    {
+      "name": "full-opaque",
+      "rows": 48,
+      "comparisons": 96,
+      "process": {
+        "status": "passed",
+        "returncode": 0,
+        "natural_completion": true,
+        "timeout_kind": null,
+        "timeout_seconds": 1200,
+        "seconds": 411.937
+      },
+      "snapshot_blend_counts": {
+        "0.0": 12,
+        "0.375": 20,
+        "1.0": 12,
+        "-0.25": 2,
+        "1.25": 2
+      },
+      "raster_rows": 24,
+      "full_history_side_rows": 36,
+      "max_relative_rgb": 0.0018957345971564,
+      "max_alpha": 0.0,
+      "max_RGBA8_code_delta": 1,
+      "exact_oracle_comparisons": 14,
+      "all_first_images_equal_their_steady_images": true,
+      "all_changed_player_adverse_controls_differ": true,
+      "summary": {
+        "adverse_rows": 48,
+        "candidate_source_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+        "candidate_variant_kind": "angle_full_history_transport",
+        "candidate_variant_sha256": "758cc908b1fb0f247eaa833d2558884c87dfd2c7426708d91fac6d134e496a31",
+        "driver": "opengl3_angle",
+        "failures": 0,
+        "forced_angle_path": true,
+        "full_history_transport": true,
+        "helper_sha256": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa",
+        "output_size": [
+          960,
+          540
+        ],
+        "pixel_bounds": {
+          "alpha": 0.0009765625,
+          "relative_rgb": 0.001953125,
+          "rgba8_codes": 1
+        },
+        "readback": "lossless_rgba16f_via_packed_rgba8",
+        "reference_side_transport": "float32_bits_in_byte_channels_of_RGBA16F",
+        "reference_source_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "resolve_shader_sha256": "73d8ba0be9999d30c818de0cb505bdbde12a0e3ff377000d0f0d7ca31d61a813",
+        "rows": 48,
+        "selector_sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb",
+        "side_shader_sha256": "63edd31aa74c4a8c71a7fa0a80cbccbf99673838cd17ef1805116bc726927aeb",
+        "side_transport": "production_RGBA16F_raw_RGB_alpha_pairs",
+        "smoke_only": false,
+        "transparent_background": false,
+        "wide_row_wrap_supplement": false
+      }
+    },
+    {
+      "name": "full-transparent",
+      "rows": 48,
+      "comparisons": 96,
+      "process": {
+        "status": "passed",
+        "returncode": 0,
+        "natural_completion": true,
+        "timeout_kind": null,
+        "timeout_seconds": 1200,
+        "seconds": 408.302
+      },
+      "snapshot_blend_counts": {
+        "0.0": 12,
+        "0.375": 20,
+        "1.0": 12,
+        "-0.25": 2,
+        "1.25": 2
+      },
+      "raster_rows": 24,
+      "full_history_side_rows": 36,
+      "max_relative_rgb": 0.00193798449612403,
+      "max_alpha": 0.0,
+      "max_RGBA8_code_delta": 1,
+      "exact_oracle_comparisons": 14,
+      "all_first_images_equal_their_steady_images": true,
+      "all_changed_player_adverse_controls_differ": true,
+      "summary": {
+        "adverse_rows": 48,
+        "candidate_source_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+        "candidate_variant_kind": "angle_full_history_transport",
+        "candidate_variant_sha256": "758cc908b1fb0f247eaa833d2558884c87dfd2c7426708d91fac6d134e496a31",
+        "driver": "opengl3_angle",
+        "failures": 0,
+        "forced_angle_path": true,
+        "full_history_transport": true,
+        "helper_sha256": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa",
+        "output_size": [
+          960,
+          540
+        ],
+        "pixel_bounds": {
+          "alpha": 0.0009765625,
+          "relative_rgb": 0.001953125,
+          "rgba8_codes": 1
+        },
+        "readback": "lossless_rgba16f_via_packed_rgba8",
+        "reference_side_transport": "float32_bits_in_byte_channels_of_RGBA16F",
+        "reference_source_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "resolve_shader_sha256": "73d8ba0be9999d30c818de0cb505bdbde12a0e3ff377000d0f0d7ca31d61a813",
+        "rows": 48,
+        "selector_sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb",
+        "side_shader_sha256": "63edd31aa74c4a8c71a7fa0a80cbccbf99673838cd17ef1805116bc726927aeb",
+        "side_transport": "production_RGBA16F_raw_RGB_alpha_pairs",
+        "smoke_only": false,
+        "transparent_background": true,
+        "wide_row_wrap_supplement": false
+      }
+    },
+    {
+      "name": "full1080-row-wrap",
+      "rows": 2,
+      "comparisons": 4,
+      "process": {
+        "status": "passed",
+        "returncode": 0,
+        "natural_completion": true,
+        "timeout_kind": null,
+        "timeout_seconds": 1200,
+        "seconds": 229.43
+      },
+      "snapshot_blend_counts": {
+        "0.375": 2
+      },
+      "raster_rows": 2,
+      "full_history_side_rows": 2,
+      "max_relative_rgb": 0.0009765625,
+      "max_alpha": 0.0,
+      "max_RGBA8_code_delta": 1,
+      "exact_oracle_comparisons": 0,
+      "all_first_images_equal_their_steady_images": true,
+      "all_changed_player_adverse_controls_differ": true,
+      "summary": {
+        "adverse_rows": 2,
+        "candidate_source_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+        "candidate_variant_kind": "angle_full_history_transport",
+        "candidate_variant_sha256": "758cc908b1fb0f247eaa833d2558884c87dfd2c7426708d91fac6d134e496a31",
+        "driver": "opengl3_angle",
+        "failures": 0,
+        "forced_angle_path": true,
+        "full_history_transport": true,
+        "helper_sha256": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa",
+        "output_size": [
+          1920,
+          1080
+        ],
+        "pixel_bounds": {
+          "alpha": 0.0009765625,
+          "relative_rgb": 0.001953125,
+          "rgba8_codes": 1
+        },
+        "readback": "lossless_rgba16f_via_packed_rgba8",
+        "reference_side_transport": "float32_bits_in_byte_channels_of_RGBA16F",
+        "reference_source_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+        "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "resolve_shader_sha256": "73d8ba0be9999d30c818de0cb505bdbde12a0e3ff377000d0f0d7ca31d61a813",
+        "rows": 2,
+        "selector_sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb",
+        "side_shader_sha256": "63edd31aa74c4a8c71a7fa0a80cbccbf99673838cd17ef1805116bc726927aeb",
+        "side_transport": "production_RGBA16F_raw_RGB_alpha_pairs",
+        "smoke_only": false,
+        "transparent_background": false,
+        "wide_row_wrap_supplement": true
+      }
+    }
+  ],
+  "total_rows": 106,
+  "total_first_and_steady_comparisons": 212,
+  "changed_player_adverse_controls": 106,
+  "reader_adversaries_refused": [
+    {
+      "name": "missing_terminal",
+      "reason": "Full history population incomplete"
+    },
+    {
+      "name": "duplicate_terminal",
+      "reason": "Full history population incomplete"
+    },
+    {
+      "name": "missing_rows",
+      "reason": "Full history population incomplete"
+    },
+    {
+      "name": "wrong_variant",
+      "reason": "Explicit full-history shader variant mismatch"
+    },
+    {
+      "name": "wrong_reference",
+      "reason": "Frozen reference mismatch"
+    },
+    {
+      "name": "wrong_backend",
+      "reason": "Actual ANGLE required"
+    },
+    {
+      "name": "relaxed_code_unit",
+      "reason": "Strict visual, ordering or progression predicate failed"
+    },
+    {
+      "name": "relaxed_RGB",
+      "reason": "Strict visual, ordering or progression predicate failed"
+    },
+    {
+      "name": "relaxed_alpha",
+      "reason": "Strict visual, ordering or progression predicate failed"
+    },
+    {
+      "name": "lost_first_steady_identity",
+      "reason": "Strict visual, ordering or progression predicate failed"
+    },
+    {
+      "name": "lost_adverse_control",
+      "reason": "Strict visual, ordering or progression predicate failed"
+    },
+    {
+      "name": "lost_natural_draw",
+      "reason": "Strict visual, ordering or progression predicate failed"
+    },
+    {
+      "name": "lost_shared_shader",
+      "reason": "Strict visual, ordering or progression predicate failed"
+    },
+    {
+      "name": "lost_full_history_side",
+      "reason": "Nonendpoint full history path missing"
+    }
+  ],
+  "original_limits_unchanged": {
+    "max_RGBA8_code_delta": 1,
+    "max_relative_RGB": 0.001953125,
+    "max_alpha": 0.0009765625
+  },
+  "scope_exceptions": {
+    "settled_endpoints_original_cache_or_direct": 24,
+    "full_history_side_rows": 82,
+    "grid_rows": 52,
+    "physical_side_raster_rows": 54,
+    "full1080_row_wrap_rows": 2,
+    "full1080_side_storage": [
+      2048,
+      2025
+    ],
+    "out_of_range_blend_rows": 8,
+    "oracle_equality_is_original_tolerance_not_byte_exact": true,
+    "first_versus_steady_is_exact_for_every_row": true
+  },
+  "owned_prelaunch_cache_roots_empty": true,
+  "actual_engine_children": 5,
+  "global_driver_GPU_cache_coldness": "unverified",
+  "reference": {
+    "sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+    "source": "fdcf4f6ae761a148efed41cd722ab8d75d6922cd"
+  },
+  "scope": "Production full-history helper against independently qualified packed float32 oracle; no Main, cumulative or owner acceptance.",
+  "original_visual_component": "PASS",
+  "application_admission": false,
+  "physical_acceptance": false,
+  "not_claimed": [
+    "byte-exact oracle equality",
+    "Main60 reliability",
+    "sub45-second startup",
+    "physical GPU gameplay FPS",
+    "cumulative admission",
+    "regional/default-domain companions outside this component"
+  ]
+}

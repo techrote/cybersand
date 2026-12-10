@@ -1,0 +1,104 @@
+{
+  "schema": "cybersand.006a.specialist2.public-water-identity-review.v1",
+  "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "implementation": "097fff3b161694bce6f8ab658137e78035f8f13a",
+  "implementation_tree": "739bb6d971ce08c05b27f8a64db7e477d6bc2c76",
+  "local_implementation_same_tree": "28d1a6d87ba94f5fa664ac617f267d573c9e7678",
+  "B_and_rejected_private_implementation_in_retained_ancestry": true,
+  "implementation_only_palette": true,
+  "implementation_parent_shader_exact_B": true,
+  "hashes": {
+    "canonical": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+    "bounded": "be855bd4f4fa69e92f316c22d2b615ef1f242e47fb9d41acc9850cfc1f808485",
+    "full_history": "758cc908b1fb0f247eaa833d2558884c87dfd2c7426708d91fac6d134e496a31",
+    "mask7": "5a8312a9d4864d21a89d80230fdee18e0fc842af1651128859eaac656620319f",
+    "mask31": "4ee4f71aed14ffea8dce880650081929adf46efb70a91a695cf36ede64b14f36"
+  },
+  "qualification_source": "e6e1b07202814ded3ceeed15f8175c5a57425201",
+  "startup_qualification_source": "940db7732a02a7b31c18a55df2344d192b325fc5",
+  "five_registries": [
+    {
+      "path": "godot/scripts/palette_material_domain_variant.gd",
+      "before_sha256": "fc8fa8b3b3a85904bedf17aec7052c8697382c68dd3fa8c52474f3c49b57c863",
+      "after_sha256": "622abfbd893d2f34eefcdb0aede593a0958b29167c79e93101e3b78e547db69e",
+      "only_hash_identity_replacements": true,
+      "keys": [
+        "canonical"
+      ]
+    },
+    {
+      "path": "godot/scripts/vapour_source_certificate.gd",
+      "before_sha256": "d67e3ede4e8c27e831ef59c4347cefcb024037577ee45d2a3168d650d30c38a2",
+      "after_sha256": "c59cb220b5c769654c4b4580edc36b7dbd911fa7e39a2117b49e274b04938cc2",
+      "only_hash_identity_replacements": true,
+      "keys": [
+        "canonical",
+        "bounded",
+        "full_history"
+      ]
+    },
+    {
+      "path": "tools/admission_003/completion_002/presentation/readback_region.py",
+      "before_sha256": "db0bfff9fb9644c91d487b870a70d5a761cc409de8da721fcc1fa54f89d309cd",
+      "after_sha256": "594fbb4a2be9b79e323ee74309279e3f7a7e7f58679b84c6e92593342182fcd5",
+      "only_hash_identity_replacements": true,
+      "keys": [
+        "canonical",
+        "bounded"
+      ]
+    },
+    {
+      "path": "tools/admission_003/completion_002/presentation/test_readback_region.py",
+      "before_sha256": "423812c1f004bd1083bef7a500c534670992630b41854299074eda6958d01f2d",
+      "after_sha256": "77897e22f4956b790af940ef240ec12d84b526aa4516b3710d66991b8fc1edc9",
+      "only_hash_identity_replacements": true,
+      "keys": [
+        "canonical",
+        "bounded"
+      ]
+    },
+    {
+      "path": "tools/admission_003/completion_002/qualification/static_region_readback.py",
+      "before_sha256": "4082118f046393b2be077938a06b6049e79cb421896da8d762a53b62948de01d",
+      "after_sha256": "d64b26d2659603972d1dda949aa05fbf549055df0df586271c1c5e80216d8c9d",
+      "only_hash_identity_replacements": true,
+      "keys": [
+        "mask7",
+        "bounded"
+      ]
+    }
+  ],
+  "original_Main_entries_retained_exact": true,
+  "original_admission_preserved_except_staged_order13_and_one_new_exact_transition": true,
+  "transition": {
+    "path": "godot/shaders/material_palette.gdshader",
+    "source_commit": "097fff3b161694bce6f8ab658137e78035f8f13a",
+    "from_lf_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+    "to_lf_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+    "record": "docs/audits/admission-003-shader-compiler-006a-water-neighbour-reuse-source.md",
+    "mission": "ADMISSION-003-SHADER-COMPILER-RENAISSANCE-006A"
+  },
+  "audit_sha256": "94688d89b96f1b7447db8bc4c92ad74615a53986073b01ed2f47d15be4e759c7",
+  "source_tool_unchanged_in_qualification_commit": true,
+  "followup": {
+    "run": 48609302079,
+    "actual_source": "e6e1b07202814ded3ceeed15f8175c5a57425201",
+    "actual_outer_minutes": 45,
+    "actual_workflow_sha256": "aae09e32678e878b2dd374f9e2f9f6e19467da5ce8d7b756c831d3710f3e75b8",
+    "request_sha256": "7158570b87cdb5ab60ef17cf84a09eb30f6821840c3abb5f0a18aaced7646378",
+    "child_import_seconds": 180,
+    "child_application_seconds": 1200,
+    "scenes": [
+      "workbench",
+      "botanical-large"
+    ],
+    "max_parallel": 1,
+    "future_only_budget_fix_source": "a025bdb3ebc55e9c21d0e718296f8be86f3b90a2",
+    "future_outer_minutes": 60,
+    "future_workflow_sha256": "ef12fff8597c3698923a8e4f146b1b3acd26482000777d234a214a2e9d98adf4",
+    "existing_run_not_rewritten": true,
+    "no_rerun_required_if_existing_run_naturally_finishes": true
+  },
+  "runtime_admission": false,
+  "review": "Exact public identity and narrow source reseals only. Original numerical, Main60/cold90 and ordinary scene outcomes remain independent gates; no runtime promotion."
+}

@@ -1,0 +1,169 @@
+{
+  "actual_programs": [
+    {
+      "input": "5328a3215673c5eeb1e92971a305db7d5007a6c7281beecb91d0435e84a50b5f",
+      "pixels": [
+        "efb33771359cba1e0f449505e3ca41aed2b4670c7f6e8e5d45348a431f476a1a"
+      ]
+    },
+    {
+      "input": "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342",
+      "pixels": [
+        "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+      ]
+    }
+  ],
+  "actual_steady_HLSL_and_whole_DXBC_identical_to_preflight": true,
+  "archive_sha256": "b817888d0307ae5036b5bab719af9917f88b7caa681bccca7e179703b2f1469b",
+  "artifact": 16434846821,
+  "baseline_bookend_drift_percent": -0.1447641343712558,
+  "block_initial_five_intervals": [
+    [
+      954584,
+      957862,
+      963618,
+      954063,
+      964243
+    ],
+    [
+      931500,
+      942360,
+      928339,
+      933039,
+      937615
+    ],
+    [
+      949572,
+      935741,
+      943354,
+      939984,
+      935065
+    ],
+    [
+      955686,
+      964853,
+      949873,
+      964620,
+      953037
+    ]
+  ],
+  "block_mean_usec": [
+    960236.546875,
+    937217.6171875,
+    940062.3984375,
+    958846.46875
+  ],
+  "candidate_between_block_drift_percent": 0.30353476053266437,
+  "clock_boundary": "frame_post_draw_to_frame_post_draw_v2",
+  "context": {
+    "cpu_timing": "viewport rendering-submission wall milliseconds; three-frame ring delay; not total frame or GPU duration",
+    "driver": "opengl3_angle",
+    "engine_max_fps": 0,
+    "gpu_timing": "unavailable_on_pinned_ANGLE_GLES_path",
+    "input_size": [
+      176,
+      96
+    ],
+    "interval_boundary": "frame_post_draw_to_frame_post_draw_v2",
+    "output_size": [
+      1920,
+      1080
+    ],
+    "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+    "vendor": "Google Inc. (Microsoft)",
+    "vsync_mode": 1
+  },
+  "every_interval_and_counter_replayed": 512,
+  "host_context": {
+    "cpu_count": 4,
+    "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+    "processor_query": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "{\"Name\":\"AMD EPYC 7763 64-Core Processor                \",\"Manufacturer\":\"AuthenticAMD\",\"NumberOfCores\":2,\"NumberOfLogicalProcessors\":4,\"MaxClockSpeed\":2445}\r\n"
+    },
+    "runner": {
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_RUN_ID": "48604079488",
+      "ImageOS": "win22",
+      "ImageVersion": "20261129.381.1",
+      "RUNNER_ARCH": "X64",
+      "RUNNER_NAME": "GitHub Actions 1000207425",
+      "RUNNER_OS": "Windows"
+    },
+    "source": "969334abb9337fa6a57eea0b4a2c618217abc068"
+  },
+  "host_context_sha256": "4a5ed331096330dba8efce51778e19e4e5e1f5423277623abe9c6a6c748bde6e",
+  "independent_numerical_and_full_source_reader": "separate qualification review, not granted by this executable/statistical replay",
+  "interpretation": "Modest roughly2.18%mean full-HD fixed-input Water wall improvement on this one software-renderer host, consistent across both candidate blocks. Same actual executable bypass observed; no original complete-gate, other-scene, physical-GPU, active-Main or60Hz qualification. All512intervals exceed16.667ms.",
+  "mean_change_percent": -2.1782799211729653,
+  "natural_process_seconds": 724.438,
+  "no_trimming_or_reconstruction": true,
+  "owned_natural_zero_process_and_raw_log_join": true,
+  "p50_change_percent": -2.168626548692887,
+  "recomputed_summaries": {
+    "B": {
+      "effective_component_fps": 1.04216440024542,
+      "gpu_timing": {
+        "available": false,
+        "reason": "Pinned ANGLE GLES route does not issue viewport GPU queries; raw observations retained, not performance values"
+      },
+      "natural_frame_usec": {
+        "count": 256,
+        "max": 984839,
+        "mean": 959541.5078125,
+        "min": 948009,
+        "p50": 958348.5,
+        "p95": 972657,
+        "p99": 977975,
+        "sum": 245642626
+      },
+      "over_60hz_budget": 256,
+      "viewport_cpu_ms": {
+        "final": {
+          "count": 256,
+          "max": 0.64300000667572,
+          "mean": 0.43973828142043203,
+          "min": 0.370999991893768,
+          "p50": 0.43349999189376853,
+          "p95": 0.518999993801117,
+          "p99": 0.573000013828278,
+          "sum": 112.5730000436306
+        }
+      }
+    },
+    "C": {
+      "effective_component_fps": 1.0653711664501702,
+      "gpu_timing": {
+        "available": false,
+        "reason": "Pinned ANGLE GLES route does not issue viewport GPU queries; raw observations retained, not performance values"
+      },
+      "natural_frame_usec": {
+        "count": 256,
+        "max": 986107,
+        "mean": 938640.0078125,
+        "min": 922398,
+        "p50": 937565.5,
+        "p95": 953591,
+        "p99": 965433,
+        "sum": 240291842
+      },
+      "over_60hz_budget": 256,
+      "viewport_cpu_ms": {
+        "final": {
+          "count": 256,
+          "max": 0.671999990940094,
+          "mean": 0.44537499989382917,
+          "min": 0.368999987840652,
+          "p50": 0.439000010490417,
+          "p95": 0.519999980926514,
+          "p99": 0.605000019073486,
+          "sum": 114.01599997282027
+        }
+      }
+    }
+  },
+  "run": 48604079488,
+  "schema": "cybersand.006a.specialist1.water-reuse-steady-program-and-timing-review.v1",
+  "source": "969334abb9337fa6a57eea0b4a2c618217abc068"
+}

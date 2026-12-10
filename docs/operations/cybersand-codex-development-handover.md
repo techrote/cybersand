@@ -4,11 +4,40 @@ status: Current
 document-kind: guide
 scope: Short onboarding sequence and checkpoint protocol; product intent, source identity and contracts have canonical homes
 canonical-for: [development-onboarding]
-last-reviewed: 2026-12-09
+last-reviewed: 2026-12-10
 related-documents: [source-checkpoint-and-recovery.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, microscenarios-programme.md, development-claims-remediation-programme.md, water-hybrid-pressure-extension-programme.md, github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Development handover
+
+## Isolated shader compiler 006A — 2026-12-10
+
+Continue [Draft donor #972](https://github.com/techrote/cybersand/pull/972) only on
+`renaissance/admission-003-shader-compiler-006a`, descending published B
+`cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f`. The
+[appearance contract](../systems/material-appearance-and-rendering.md#isolated-shader-compiler-006a)
+owns shader semantics and required original gates; the
+[candidate record](../../tools/admission_003/shader_compiler_006a/ARCHITECTURE-CANDIDATES.md)
+retains actual compiler failures and separate source hypotheses. The supervising
+parent and exactly three specialists implement, measure and independently review.
+The owner redirected the mission to sustained shader execution and ordinary
+1920×1080 responsiveness. Initial compilation is secondary. Keep compiler-only
+candidates isolated unless actual sustained rendering and numerical gates pass.
+The current execution registry contains separate neighbour, cellular, corrosion,
+overlay and Water mechanisms. No product shader is selected. Initial full-HD
+cohort timing has a retained post-warmup readback/queue-boundary defect; its exact
+raw pixels remain evidence, but its timings grant no stationary FPS acceptance.
+The corrected v2 observer inventories before warmup and rejects old boundary
+records. Hosted software-rendered components are not physical-GPU gameplay.
+Only explicit request files launch the bounded isolated compiler or original
+affected populations. Original Main60 repetitions use separate fresh Windows
+jobs; the diagnostic compiler process starts only after the original Main exits.
+The original cold90, strict106-row/212-comparison full-history component and
+actual backend population retain their own fixtures and readers. Reuse authentic
+B native/Rapier bytes with their original build identities. Source-only shader
+registration grants no numerical, runtime, physical or merge admission. Preserve
+006B cadence and 006C resource/presentation ownership and leave principal #966
+Draft/HOLD.
 
 ## Cumulative foundation definitive admission 003 — 2026-12-06
 

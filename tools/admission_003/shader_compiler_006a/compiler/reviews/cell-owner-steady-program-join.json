@@ -1,0 +1,78 @@
+{
+  "all_members_verified": 585,
+  "archive_sha256": "6914910e0ffd43267274d0f467d7a49e91c20351d1f0c7d35206974202f2b735",
+  "artifact": 16434617167,
+  "committed_inputs_verified": 38,
+  "numerical_qualification": false,
+  "preflight_receipt_sha256": "db2e85bde7221f05c22f6eb52df77f27c8f8df77838ab8eece94663c82869742",
+  "reader_sha256": "63ea66e6833a1f6b5ebc073aa8c7b588ea5ff2c6f7000523031f549f3b3e117e",
+  "scenes": [
+    {
+      "actual_program_pairs": [
+        [
+          "19ea6c1922a91f8bf2d57d4f7afbbafbc75b6d40839ec8184da81be970ec91b2",
+          "30054fa76d4b458740d0cfedce5cfafa60dc2a5e7c657e3e0ee2014419392ce1"
+        ],
+        [
+          "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342",
+          "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+        ]
+      ],
+      "natural_process_seconds": 187.07799999999997,
+      "raw_log_sha256": "494a6cdc1d3e0f51d81fdcbfb92b9df4f73cfe78ac41e679fb83ef7887070e0a",
+      "scene": "botanical-large",
+      "source_pin": "65414409617a8613ce717cefe33894cb672570c7"
+    },
+    {
+      "actual_program_pairs": [
+        [
+          "19ea6c1922a91f8bf2d57d4f7afbbafbc75b6d40839ec8184da81be970ec91b2",
+          "30054fa76d4b458740d0cfedce5cfafa60dc2a5e7c657e3e0ee2014419392ce1"
+        ],
+        [
+          "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342",
+          "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+        ]
+      ],
+      "natural_process_seconds": 573.0630000000001,
+      "raw_log_sha256": "294b9c7d21e563291f2b3aca410e501f5186a8fbad16546bb6e59d209459d4c6",
+      "scene": "legacy-plant-cells",
+      "source_pin": "65414409617a8613ce717cefe33894cb672570c7"
+    },
+    {
+      "actual_program_pairs": [
+        [
+          "19ea6c1922a91f8bf2d57d4f7afbbafbc75b6d40839ec8184da81be970ec91b2",
+          "30054fa76d4b458740d0cfedce5cfafa60dc2a5e7c657e3e0ee2014419392ce1"
+        ],
+        [
+          "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342",
+          "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+        ]
+      ],
+      "natural_process_seconds": 683.375,
+      "raw_log_sha256": "a1c43feb83733b6ff422e43499533df45d07ec24530817249ffdc5735b7f23ff",
+      "scene": "water",
+      "source_pin": "65414409617a8613ce717cefe33894cb672570c7"
+    },
+    {
+      "actual_program_pairs": [
+        [
+          "19ea6c1922a91f8bf2d57d4f7afbbafbc75b6d40839ec8184da81be970ec91b2",
+          "30054fa76d4b458740d0cfedce5cfafa60dc2a5e7c657e3e0ee2014419392ce1"
+        ],
+        [
+          "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342",
+          "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+        ]
+      ],
+      "natural_process_seconds": 540.953,
+      "raw_log_sha256": "17ec8b6729f0af28545343d95d071072c436235e050e673b6437449a8733eac0",
+      "scene": "workbench",
+      "source_pin": "65414409617a8613ce717cefe33894cb672570c7"
+    }
+  ],
+  "schema": "cybersand.006a.independent-steady-program-join.v1",
+  "source": "65414409617a8613ce717cefe33894cb672570c7",
+  "timing_boundary_or_performance_qualification": false
+}

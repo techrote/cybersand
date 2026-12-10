@@ -1,0 +1,42 @@
+name: Admission 003 shader compiler 006A original palette replay
+
+on:
+  push:
+    branches: [renaissance/admission-003-shader-compiler-006a]
+    paths: ['.github/shader-compiler-006a-palette-request.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  request:
+    name: Authenticate isolated original-palette request
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+      - name: Match the exact requested source and unchanged original population
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib
+          assert os.environ['GITHUB_REF_NAME']=='renaissance/admission-003-shader-compiler-006a'
+          request=json.loads(pathlib.Path('.github/shader-compiler-006a-palette-request.json').read_text())
+          assert request['baseline']=='cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f'
+          assert request['full_admission'] is False and request['publish_runtime'] is False
+          assert request['original_population']=='palette-eight-jobs'
+          assert hashlib.sha256(pathlib.Path('godot/shaders/material_palette.gdshader').read_bytes()).hexdigest()==request['shader_sha256']
+          print(json.dumps(dict(source=os.environ['GITHUB_SHA'],request=request),indent=2))
+          PY
+          python tools/ci/check_ci_provider_policy.py
+
+  original-palette:
+    name: Execute the unchanged eight original palette jobs
+    needs: request
+    uses: ./.github/workflows/palette-shader-qualification.yml

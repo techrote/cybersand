@@ -1,0 +1,97 @@
+{
+  "schema": "cybersand.006a.specialist2.original-Main-failure-review.v1",
+  "provider": {
+    "id": 16436390709,
+    "name": "shader-compiler-006a-original-main-r2-940db7732a02a7b31c18a55df2344d192b325fc5-48609518687-1",
+    "size_in_bytes": 3969111,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16436390709",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16436390709/zip",
+    "expired": false,
+    "created_at": "2026-12-10T17:56:25Z",
+    "expires_at": "2027-03-10T17:52:59Z",
+    "updated_at": "2026-12-10T17:56:25Z",
+    "digest": "sha256:28c22a0cfdeda23d43d96af5f06fa1361a310b9ad8e54887ff1c00ab2ad682b4",
+    "workflow_run": {
+      "id": 48609518687,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "renaissance/admission-003-shader-compiler-006a",
+      "head_sha": "940db7732a02a7b31c18a55df2344d192b325fc5"
+    }
+  },
+  "archive_sha256": "28c22a0cfdeda23d43d96af5f06fa1361a310b9ad8e54887ff1c00ab2ad682b4",
+  "verified_zip_members": 53,
+  "source": "940db7732a02a7b31c18a55df2344d192b325fc5",
+  "tree": "703b36b2aa3c41d97e696afed7fc1b4a59ec1eb9",
+  "source_inventory_verified": 2002,
+  "observer_inputs_verified": 23,
+  "original_inputs_verified": 44,
+  "original_Main_fixture_exact_B": true,
+  "canonical_shader_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+  "materialized_LFS_objects_joined_to_hosted_receipt": [
+    {
+      "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+      "bytes": 7892480,
+      "Git_pointer_and_original_B_identity_and_hosted_acquisition_joined": true
+    },
+    {
+      "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+      "bytes": 9985536,
+      "Git_pointer_and_original_B_identity_and_hosted_acquisition_joined": true
+    },
+    {
+      "path": "godot/tools/gentek_reciprocal.exe",
+      "sha256": "1bff45147960e6b479e30978a975c3fb8eb8f4e6acb376223a3a7ba2b04a9440",
+      "bytes": 3290624,
+      "Git_pointer_and_original_B_identity_and_hosted_acquisition_joined": true
+    }
+  ],
+  "binary_bytes_not_rehashed_from_this_archive": true,
+  "engine": {
+    "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+    "archive_size": 83764371,
+    "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+    "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "original_deadline_seconds": 60,
+  "original_outer_watchdog_seconds": 600,
+  "material_domain": "off",
+  "process": {
+    "natural_completion": true,
+    "returncode": 1,
+    "status": "failed",
+    "seconds": 77.241,
+    "timeout_kind": null,
+    "timeout_seconds": 600.0
+  },
+  "terminal": {
+    "captures": [],
+    "checks": 14,
+    "display": "Windows",
+    "engine": "4.7-stable (official)",
+    "failures": [
+      "ordinary authored start installs"
+    ],
+    "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+    "ok": false,
+    "platform": "Windows",
+    "records": [],
+    "renderer": "gl_compatibility"
+  },
+  "actual_capture_count": 0,
+  "required_original_captures": 2,
+  "requested_world_submission_msec": 10598,
+  "requested_world_return_msec": 76865,
+  "requested_world_interval_msec": 66267,
+  "prelaunch_owned_cache_roots_empty": true,
+  "prelaunch_cache_inventory_sha256": "c24f214d111729c7e0798f8439709d7844254640381729985a3222e971d2fac1",
+  "global_driver_gpu_cache_coldness": "unverified",
+  "result": "ORIGINAL_MAIN60_FAIL",
+  "claim": "Natural exit1 after original60s authored-start predicate failed; not an outer watchdog kill, not an accepted startup, and not a direct D3DCompile wall duration.",
+  "direct_compiler_duration_observed_here": false,
+  "caches_after_run_are_not_API_call_counts": true,
+  "selected_as_compiler_correction": false
+}

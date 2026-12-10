@@ -1,0 +1,1104 @@
+{
+  "schema": "cybersand.006a.actual-five-row-input-coverage.v1",
+  "source_run": 48593657735,
+  "source_head": "1adba68d952d921ca0bde877c53c83f03d83a754",
+  "scope": "Actual immutable input population only; does not infer branch execution or shader numerical correctness from material membership",
+  "rows": [
+    {
+      "name": "all256_first",
+      "phase": 0,
+      "program_sha256": "fcde3cb28a998e8a255240fa29e67dd017535cbb73a4de3f7a837c164e40dd69",
+      "time": 1.25,
+      "input_population": {
+        "current": {
+          "material_count": 256,
+          "all256_present": true,
+          "channels": 2,
+          "sha256": "a61b96fbb44ff9d9ecbabb6a59318146dd7d2b4df24bfcd7cd5b44cf6bf3bc4f",
+          "affected_ids": {
+            "5": {
+              "cells": 128,
+              "condition_levels": 124
+            },
+            "10": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "11": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "14": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "15": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "17": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "18": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "19": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "25": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "26": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "27": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "34": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "29": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "65": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "117": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "90": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "101": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "106": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "108": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "111": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "112": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "113": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "122": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "126": {
+              "cells": 64,
+              "condition_levels": 64
+            }
+          }
+        },
+        "previous": {
+          "material_count": 256,
+          "all256_present": true,
+          "channels": 2,
+          "sha256": "c6ca6bafa09b48524f4e8962fb16108e7b26f54ae227e0354acc14181ad987b6",
+          "affected_ids": {
+            "5": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "10": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "11": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "14": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "15": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "17": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "18": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "19": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "25": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "26": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "27": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "34": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "29": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "65": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "117": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "90": {
+              "cells": 128,
+              "condition_levels": 124
+            },
+            "101": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "106": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "108": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "111": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "112": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "113": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "122": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "126": {
+              "cells": 64,
+              "condition_levels": 64
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "partition_quad_edges",
+      "phase": 1,
+      "program_sha256": "fcde3cb28a998e8a255240fa29e67dd017535cbb73a4de3f7a837c164e40dd69",
+      "time": 1.625,
+      "input_population": {
+        "current": {
+          "material_count": 16,
+          "all256_present": false,
+          "channels": 2,
+          "sha256": "67a2cbb5c156079a95acab88ab8e0ff9e391c36ddb629b21ff95043367ac6ae8",
+          "affected_ids": {
+            "5": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "10": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "11": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "14": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "15": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "17": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "18": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "19": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "25": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "26": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "27": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "34": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "29": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "65": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "117": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "90": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "101": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "106": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "108": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "111": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "112": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "113": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "122": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "126": {
+              "cells": 0,
+              "condition_levels": 0
+            }
+          }
+        },
+        "previous": {
+          "material_count": 16,
+          "all256_present": false,
+          "channels": 2,
+          "sha256": "487cd628b4af6048889d2e358a1587e902f15d00dc262d940712b48a726c91fd",
+          "affected_ids": {
+            "5": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "10": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "11": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "14": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "15": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "17": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "18": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "19": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "25": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "26": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "27": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "34": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "29": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "65": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "117": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "90": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "101": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "106": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "108": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "111": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "112": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "113": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "122": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "126": {
+              "cells": 0,
+              "condition_levels": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "current81_previous1_and2",
+      "phase": 0,
+      "program_sha256": "fcde3cb28a998e8a255240fa29e67dd017535cbb73a4de3f7a837c164e40dd69",
+      "time": 2.0,
+      "input_population": {
+        "current": {
+          "material_count": 3,
+          "all256_present": false,
+          "channels": 2,
+          "sha256": "7af9f5528a717a13996dd199f15734c36a0e4d4b38dabb5b364517a36877e9c0",
+          "affected_ids": {
+            "5": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "10": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "11": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "14": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "15": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "17": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "18": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "19": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "25": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "26": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "27": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "34": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "29": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "65": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "117": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "90": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "101": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "106": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "108": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "111": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "112": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "113": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "122": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "126": {
+              "cells": 0,
+              "condition_levels": 0
+            }
+          }
+        },
+        "previous": {
+          "material_count": 3,
+          "all256_present": false,
+          "channels": 2,
+          "sha256": "c9bc7997639f23808ac704c3b2552757fd0306397ba48dcbaf4fdd3afa4d13b1",
+          "affected_ids": {
+            "5": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "10": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "11": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "14": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "15": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "17": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "18": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "19": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "25": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "26": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "27": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "34": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "29": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "65": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "117": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "90": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "101": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "106": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "108": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "111": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "112": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "113": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "122": {
+              "cells": 0,
+              "condition_levels": 0
+            },
+            "126": {
+              "cells": 0,
+              "condition_levels": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "all256_settled",
+      "phase": 3,
+      "program_sha256": "fcde3cb28a998e8a255240fa29e67dd017535cbb73a4de3f7a837c164e40dd69",
+      "time": 2.375,
+      "input_population": {
+        "current": {
+          "material_count": 256,
+          "all256_present": true,
+          "channels": 2,
+          "sha256": "c8f70d00d37139be85e622a7007b54d82cfc95883c12032656bd8a87090bee8c",
+          "affected_ids": {
+            "5": {
+              "cells": 128,
+              "condition_levels": 124
+            },
+            "10": {
+              "cells": 128,
+              "condition_levels": 124
+            },
+            "11": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "14": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "15": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "17": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "18": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "19": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "25": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "26": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "27": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "34": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "29": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "65": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "117": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "90": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "101": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "106": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "108": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "111": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "112": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "113": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "122": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "126": {
+              "cells": 64,
+              "condition_levels": 64
+            }
+          }
+        },
+        "previous": {
+          "material_count": 256,
+          "all256_present": true,
+          "channels": 2,
+          "sha256": "d2b2b728fabf546b85f0e79de376b4be9426de684fa37824b1f6a460d534c060",
+          "affected_ids": {
+            "5": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "10": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "11": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "14": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "15": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "17": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "18": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "19": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "25": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "26": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "27": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "34": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "29": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "65": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "117": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "90": {
+              "cells": 128,
+              "condition_levels": 124
+            },
+            "101": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "106": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "108": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "111": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "112": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "113": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "122": {
+              "cells": 64,
+              "condition_levels": 64
+            },
+            "126": {
+              "cells": 64,
+              "condition_levels": 64
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "all256_swapped_r8",
+      "phase": 5,
+      "program_sha256": "fcde3cb28a998e8a255240fa29e67dd017535cbb73a4de3f7a837c164e40dd69",
+      "time": 2.75,
+      "input_population": {
+        "current": {
+          "material_count": 256,
+          "all256_present": true,
+          "channels": 1,
+          "sha256": "d445a6dea7a555d2db2efdf23ccb15ab58ab81ab18d894869d2f845878773654",
+          "affected_ids": {
+            "5": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "10": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "11": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "14": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "15": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "17": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "18": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "19": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "25": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "26": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "27": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "34": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "29": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "65": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "117": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "90": {
+              "cells": 128,
+              "condition_levels": 1
+            },
+            "101": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "106": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "108": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "111": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "112": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "113": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "122": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "126": {
+              "cells": 64,
+              "condition_levels": 1
+            }
+          }
+        },
+        "previous": {
+          "material_count": 256,
+          "all256_present": true,
+          "channels": 1,
+          "sha256": "64c00f295a8fef0acb55b9f1637bff2b286622bb1d0f0d7c96652ff9cce329eb",
+          "affected_ids": {
+            "5": {
+              "cells": 128,
+              "condition_levels": 1
+            },
+            "10": {
+              "cells": 128,
+              "condition_levels": 1
+            },
+            "11": {
+              "cells": 128,
+              "condition_levels": 1
+            },
+            "14": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "15": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "17": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "18": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "19": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "25": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "26": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "27": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "34": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "29": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "65": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "117": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "90": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "101": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "106": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "108": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "111": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "112": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "113": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "122": {
+              "cells": 64,
+              "condition_levels": 1
+            },
+            "126": {
+              "cells": 64,
+              "condition_levels": 1
+            }
+          }
+        }
+      }
+    }
+  ],
+  "original_default_program_unchanged": true,
+  "gaps": [
+    "No structured_detail=0 state",
+    "No edited live appearance program",
+    "No full-history side targets or cached targets",
+    "Water modes1/2 only; mode0 absent",
+    "Only blend0.375 and1; blend0/out-of-range absent",
+    "All256tiles8x8 do not reach eight-cell run probe in the same material",
+    "One small player and one body; no body1/2, player-body overlap or alpha variants",
+    "Input membership does not establish sparse ambient particle hit/source-neighborhood path coverage"
+  ],
+  "targeted_scenes": {
+    "legacy-plant-cells": "New separate176x96 fixed-input panels for Plant11 and cellular building90/101/106/108/111/112/113/122/126",
+    "corrosion-panels": "New separate176x96 fixed-input open/capped48x32 panels for29/65/117"
+  },
+  "original_admission_credit": false
+}
