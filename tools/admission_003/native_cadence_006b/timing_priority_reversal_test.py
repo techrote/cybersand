@@ -27,6 +27,14 @@ class ReadOnly(existing.Witness):
         self.identity.pop("policy_handle_access_mask")
         self.identity["handle_retained_through_trace"] = True
 
+    def priority_snapshot(self):
+        result = super().priority_snapshot()
+        result.update(process_query={"available": True, "access_mask": 0x1000, "error": 0},
+                      scope="Synthetic read-only policy snapshot")
+        for name in ("relative_thread_priority", "dynamic_boost_disabled", "process_priority_class"):
+            result[name]["reason"] = ""
+        return result
+
 
 def exercise(assigned="owner_plus_one", failure="", early_wait=0):
     clock = existing.FakeClock(); event = Completed(clock, early_wait)
@@ -99,6 +107,37 @@ class ReversalControls(unittest.TestCase):
         with self.assertRaises(ValueError): reversal.validate_reversal(record, bad)
         bad = copy.deepcopy(capture); bad["end_qpc"] = record["bands"]["post"]["end_qpc"] - 1
         with self.assertRaises(ValueError): reversal.validate_reversal(record, bad)
+        bad = copy.deepcopy(capture); bad["begin_qpc"] = record["before_pre"]["begin_qpc"] + 1
+        with self.assertRaises(ValueError): reversal.validate_reversal(record, bad)
+        bad = copy.deepcopy(capture); bad["end_qpc"] = record["after_post"]["end_qpc"] - 1
+        with self.assertRaises(ValueError): reversal.validate_reversal(record, bad)
+
+    def test_outer_read_only_snapshot_schema_and_brackets(self):
+        good, _, _, _, _ = exercise()
+        mutations = [
+            lambda r: r["before_pre"].update(begin_qpc=True),
+            lambda r: r["before_pre"].update(end_qpc=float(r["before_pre"]["end_qpc"])),
+            lambda r: r["before_pre"].update(begin_qpc=r["before_pre"]["end_qpc"]+1),
+            lambda r: r["before_pre"].update(end_qpc=r["bands"]["pre"]["begin_qpc"]+1),
+            lambda r: r["after_post"].update(begin_qpc=r["bands"]["post"]["end_qpc"]-1),
+            lambda r: r["after_post"].update(end_qpc=0),
+            lambda r: r["before_pre"].update(extra=True),
+            lambda r: r["before_pre"].pop("scope"),
+            lambda r: r["after_post"].update(scope=False),
+            lambda r: r["before_pre"]["process_query"].update(available=1),
+            lambda r: r["before_pre"]["process_query"].update(access_mask=0x1fffff),
+            lambda r: r["after_post"]["process_query"].update(error=False),
+            lambda r: r["before_pre"]["process_query"].update(extra=True),
+            lambda r: r["before_pre"]["relative_thread_priority"].update(error=False),
+            lambda r: r["after_post"]["dynamic_boost_disabled"].update(reason="query failed"),
+            lambda r: r["before_pre"]["process_priority_class"].pop("reason"),
+            lambda r: r["after_post"]["relative_thread_priority"].update(extra=True),
+        ]
+        for index, mutate in enumerate(mutations):
+            with self.subTest(index=index):
+                bad = copy.deepcopy(good); mutate(bad)
+                with self.assertRaises((ValueError, KeyError, TypeError)):
+                    reversal.validate_reversal(bad)
 
     def test_adverse_band_witnesses(self):
         good, _, _, _, _ = exercise()

@@ -9,6 +9,7 @@ import math
 from pathlib import Path
 import re
 import statistics
+import read_production_policy
 
 SCHEMA = "cybersand.006b.fixed-work-application.v2"
 TOP = set("schema checks failures fixture recipe workers_requested ticks_requested warmup_requested platform engine "
@@ -40,6 +41,9 @@ native_clock_period_denominator bridge_calls last_entry_godot_usec last_deadline
 # maxima and durations must not. A live before snapshot is not a transaction;
 # only the joined after snapshot receives exact population equalities.
 WAIT_MONOTONIC = {k for k in WAIT_COUNTERS if not k.startswith("last_")} | {"sequence", "bridge_calls"}
+THREAD_POLICY_FIELDS = {"priority_valid", "relative_priority", "process_priority_class", "dynamic_boost_disabled",
+                        "priority_query_error", "process_class_query_error", "boost_query_error"}
+THREAD_CLOCK_FIELDS = {"qpc_valid", "qpc_frequency", "qpc_before", "qpc_after", "clock_godot_usec"}
 
 
 def require(ok, reason):
@@ -59,6 +63,56 @@ def integer(value, low=0, high=2**63-1):
     return type(value) is int and low <= value <= high
 
 
+def read_thread_clock(accounts, platform, begin_godot_usec, end_godot_usec):
+    """Bound the actual paired Windows clocks; preserve legacy no-join records.
+
+    Pinned Godot OS_Windows::get_ticks_usec is floor((QPC-origin)*1e6/F).
+    Each v2 native observation brackets that actual Godot call with raw QPC.
+    Integer arithmetic retains microsecond quantization and observation width.
+    """
+    schemas = {a["schema"] for a in accounts}
+    require(len(schemas) == 1, "Native accounting schema changed across observation")
+    if schemas == {"cybersand.native-owner-thread-accounting.v1"}:
+        return None
+    require(schemas in ({"cybersand.native-owner-thread-accounting.v2"},{"cybersand.native-owner-thread-accounting.v3"}), "Unknown accounting clock schema")
+    for a in accounts:
+        require(type(a["qpc_valid"]) is bool and all(integer(a[k]) for k in THREAD_CLOCK_FIELDS-{"qpc_valid"}),
+                "Actual native clock witness scalar type")
+        if a["qpc_valid"]:
+            require(platform=="Windows" and a["qpc_frequency"]>0 and 0<a["qpc_before"]<=a["qpc_after"]
+                    and 0<a["clock_godot_usec"]<=a["observed_godot_usec"], "Invalid paired QPC/Godot witness")
+        else:
+            require(all(a[k]==0 for k in THREAD_CLOCK_FIELDS-{"qpc_valid"}), "Unavailable QPC witness fabricated values")
+    require(accounts[0]["qpc_valid"]==accounts[1]["qpc_valid"], "QPC witness availability changed")
+    if not accounts[0]["qpc_valid"]:
+        return {"available":False,"reason":"Native paired QPC witness unavailable","epoch_equated":False}
+    frequency=accounts[0]["qpc_frequency"]
+    require(integer(begin_godot_usec,1) and integer(end_godot_usec,begin_godot_usec),
+            "Invalid native work clock interval")
+    # Below 1 MHz, a microsecond timestamp can be unreachable. Keep the exact
+    # quantization domain rather than admitting an empty underlying QPC bin.
+    stamps=[a["clock_godot_usec"] for a in accounts]+[begin_godot_usec,end_godot_usec]
+    require(all((g*frequency+999_999)//1_000_000 < ((g+1)*frequency+999_999)//1_000_000 for g in stamps),
+            "Godot timestamp has no representable QPC tick")
+    require(accounts[1]["qpc_frequency"]==frequency
+            and accounts[0]["qpc_after"]<accounts[1]["qpc_before"], "Clock frequency/order changed")
+    lower=[];upper=[]
+    for a in accounts:
+        lower.append((a["qpc_before"]*1_000_000-(a["clock_godot_usec"]+1)*frequency)//1_000_000+1)
+        upper.append((a["qpc_after"]*1_000_000-a["clock_godot_usec"]*frequency)//1_000_000)
+    origin_low,origin_high=max(lower),min(upper)
+    require(0<=origin_low<=origin_high, "Paired native clock observations have no consistent origin")
+    def bounds(t):
+        return [origin_low+(t*frequency+999_999)//1_000_000,
+                origin_high+((t+1)*frequency+999_999)//1_000_000-1]
+    return {"available":True,"frequency":frequency,"godot_qpc_origin_bounds":[origin_low,origin_high],
+            "measured_native_begin_qpc_bounds":bounds(begin_godot_usec),
+            "measured_native_end_qpc_bounds":bounds(end_godot_usec),
+            "cpu_observation_qpc_brackets":[[a["qpc_before"],a["qpc_after"]] for a in accounts],
+            "clock_model":"Actual paired reads and pinned Godot microsecond-quantized QPC offset",
+            "epoch_equated":False,"source_clock_implementation":"Godot 5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88 OS_Windows::get_ticks_usec"}
+
+
 def distribution(values):
     require(values and all(type(v) in (int, float) and math.isfinite(v) for v in values), "invalid distribution")
     ordered = sorted(values)
@@ -76,7 +130,9 @@ def read(path, expected_source=None):
     raw = path.read_bytes()
     require(len(raw) <= 32*1024*1024, "unbounded observation")
     d = json.loads(raw, object_pairs_hook=unique, parse_constant=lambda x: (_ for _ in ()).throw(ValueError(x)))
-    require(type(d) is dict and set(d) == TOP and d["schema"] == SCHEMA, "observation schema")
+    modern=type(d) is dict and d.get("schema")=="cybersand.006b.fixed-work-application.v3"
+    require(type(d) is dict and ((not modern and set(d)==TOP and d["schema"]==SCHEMA)
+            or (modern and set(d)==TOP|{"owner_policy_before","owner_policy_after"})), "observation schema")
     require(integer(d["checks"], 1, 1000) and d["failures"] == [], "failed application observation")
     require(d["fixture"] in ("wall", "sand_water"), "fixture scope")
     require(integer(d["workers_requested"], 1, 32), "worker population")
@@ -90,19 +146,25 @@ def read(path, expected_source=None):
     require(d["requested_arm"] in ("observation", "reference", "candidate"), "requested control arm")
     for label in ("wait_policy_before", "wait_policy_after"):
         policy = d[label]
-        require(type(policy) is dict and set(policy) == {"mode", "requested_mode", "slice_usec", "binding_available",
-                "instance_available", "deadline_wait_available", "statistics"}, "wait policy schema")
-        require(policy["mode"] in ("published_poll", "native_inner_poll", "interruptible_sliced_deadline")
+        require(type(policy) is dict and set(policy) in ({"mode", "requested_mode", "slice_usec", "binding_available",
+                "instance_available", "deadline_wait_available", "statistics"}, {"mode", "requested_mode", "slice_usec", "binding_available",
+                "instance_available", "deadline_wait_available", "statistics", "clip_final_slice"}), "wait policy schema")
+        require(policy["mode"] in ("published_poll", "native_inner_poll", "interruptible_sliced_deadline", "interruptible_remaining_deadline")
                 and integer(policy["slice_usec"], 1, 16667) and type(policy["binding_available"]) is bool
                 and type(policy["statistics"]) is dict, "effective wait policy")
-        require(policy["requested_mode"] in ("", "published_poll", "native_inner_poll", "interruptible_sliced_deadline")
+        require(policy["requested_mode"] in ("", "published_poll", "native_inner_poll", "interruptible_sliced_deadline", "interruptible_remaining_deadline")
                 and type(policy["instance_available"]) is bool and type(policy["deadline_wait_available"]) is bool,
                 "wait instance capability")
         require(policy["mode"] == "published_poll" or policy["binding_available"] is True, "candidate binding unavailable")
         require(policy["mode"] == "published_poll" or policy["instance_available"] is True, "candidate instance unavailable")
-        require(policy["mode"] != "interruptible_sliced_deadline" or policy["deadline_wait_available"] is True,
+        require(policy["mode"] not in ("interruptible_sliced_deadline", "interruptible_remaining_deadline") or policy["deadline_wait_available"] is True,
                 "event deadline path unavailable")
-        require(policy["mode"] != "published_poll" or policy["slice_usec"] == 250, "published reference poll changed")
+        remaining = policy["mode"] == "interruptible_remaining_deadline"
+        require(policy["slice_usec"] == (16667 if remaining else 250), "actual wait slice bound changed")
+        require(not remaining or "clip_final_slice" in policy, "remaining wait lacks explicit clipping witness")
+        if "clip_final_slice" in policy:
+            require(type(policy["clip_final_slice"]) is bool and policy["clip_final_slice"] is remaining,
+                    "actual final-slice clipping policy changed")
     require(all(d["wait_policy_before"][k] == d["wait_policy_after"][k]
                 for k in ("mode", "requested_mode", "slice_usec", "binding_available",
                           "instance_available", "deadline_wait_available")),
@@ -146,12 +208,18 @@ def read(path, expected_source=None):
                 "native wait bounded result and remaining budget")
         mode = policies[0]["mode"]
         if mode != "published_poll":
-            require(policies[0]["slice_usec"] == 250 and policies[0]["requested_mode"] == mode,
-                    "candidate exact250 policy provenance")
+            remaining = mode == "interruptible_remaining_deadline"
+            require(policies[0]["slice_usec"] == (16667 if remaining else 250)
+                    and policies[0]["requested_mode"] == mode, "candidate bounded policy provenance")
             require(after["bridge_calls"] > before["bridge_calls"] and after["calls"] > before["calls"],
                     "candidate native bridge and slice path did not execute")
-            require(after["requested_total_usec"] == after["calls"]*250 and after["requested_max_usec"] == 250,
-                    "candidate full250us slice accounting")
+            if remaining:
+                require(after["calls"] <= after["requested_total_usec"] <= after["calls"]*16667
+                        and 1 <= after["requested_max_usec"] <= 16667,
+                        "candidate bounded remaining slice accounting")
+            else:
+                require(after["requested_total_usec"] == after["calls"]*250 and after["requested_max_usec"] == 250,
+                        "candidate full250us slice accounting")
             require(after["concurrent_wait_refusals"] == 0, "candidate had concurrent native owners")
             if mode == "native_inner_poll":
                 path_counter = "retained_poll_calls"
@@ -245,10 +313,15 @@ def read(path, expected_source=None):
             and account[1]["observed_godot_usec"] >= measured[-1]["completed_usec"], "thread accounting window")
     thread_cpu_ms = None
     thread_cycles = None
+    clock_witness = None
     if account[0]["valid"]:
         fields = set("schema valid cycles_valid effective_accounting_resolution_known cpu_nanoseconds cycles thread_id process_id method observed_godot_usec".split())
         for a in account:
-            require(set(a) == fields and a["schema"] == "cybersand.native-owner-thread-accounting.v1"
+            expected = fields
+            if a.get("schema") in {"cybersand.native-owner-thread-accounting.v2","cybersand.native-owner-thread-accounting.v3"}:
+                expected |= THREAD_CLOCK_FIELDS
+            if a.get("schema")=="cybersand.native-owner-thread-accounting.v3": expected |= THREAD_POLICY_FIELDS
+            require(set(a) == expected and a["schema"] in {"cybersand.native-owner-thread-accounting.v1","cybersand.native-owner-thread-accounting.v2","cybersand.native-owner-thread-accounting.v3"}
                     and type(a["cycles_valid"]) is bool and a["effective_accounting_resolution_known"] is False,
                     "thread accounting provenance")
             require(all(integer(a[k]) for k in ("cpu_nanoseconds", "cycles", "thread_id", "process_id")), "thread accounting scalar")
@@ -265,6 +338,9 @@ def read(path, expected_source=None):
         if account[0]["cycles_valid"]:
             require(account[1]["cycles"] >= account[0]["cycles"], "thread cycles monotonicity")
             thread_cycles = account[1]["cycles"]-account[0]["cycles"]
+        if account[0]["schema"]=="cybersand.native-owner-thread-accounting.v3":
+            read_production_policy.read_account_policy(account,d["platform"])
+        clock_witness=read_thread_clock(account,d["platform"],events[warmup-1]["completed_usec"],measured[-1]["completed_usec"])
     else:
         require(all(set(a) == {"valid", "reason", "observed_godot_usec"}
                     and a["reason"] == "accounting_binding_unavailable" for a in account), "unavailable accounting reason")
@@ -274,7 +350,7 @@ def read(path, expected_source=None):
                 "measured_ticks":count, "physical_hash_version":result["physical_hash_version"],
                 "physical_hash_after_first_tick":result["physical_hash_after_first_tick"],
                 "physical_hash_after_last_tick":result["physical_hash_after_last_tick"]}
-    return {"schema":"cybersand.006b.fixed-work-readback.v1", "raw_sha256":hashlib.sha256(raw).hexdigest(),
+    readback={"schema":"cybersand.006b.fixed-work-readback.v1", "raw_sha256":hashlib.sha256(raw).hexdigest(),
             "source":d["source_revision"], "engine":d["engine"], "platform":d["platform"],
             "execution_id":d["execution_id"], "requested_arm":d["requested_arm"],
             "wait_policy_before":d["wait_policy_before"], "wait_policy_after":d["wait_policy_after"],
@@ -295,6 +371,14 @@ def read(path, expected_source=None):
             "shutdown_ms":d["shutdown_usec"]/1000, "excluded_final_hash_ms":result["final_hash_cost_usec"]/1000,
             "graphical":d["display_server"].lower() != "headless", "original_mature_qualification":False,
             "timer_expiration_attribution":False, "wake_to_resumption_attribution":False}
+    if clock_witness is not None:
+        readback.update(schema="cybersand.006b.fixed-work-readback.v2",native_clock_join=clock_witness)
+    if modern:
+        readback.update(schema="cybersand.006b.fixed-work-readback.v3",
+            owner_policy_before=d["owner_policy_before"],owner_policy_after=d["owner_policy_after"],
+            owner_policy_witness=read_production_policy.read(d["owner_policy_before"],d["owner_policy_after"],
+                d["platform"],account,clock_witness))
+    return readback
 
 
 def compare(paths):

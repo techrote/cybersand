@@ -39,6 +39,8 @@ protected:
         ClassDB::bind_method(D_METHOD("available"), &CyberNativeCadenceWait::available);
         ClassDB::bind_method(D_METHOD("wait_until_usec", "absolute_godot_deadline", "expected_sequence", "slice_usec", "retained_poll"),
             &CyberNativeCadenceWait::wait_until_usec);
+        ClassDB::bind_method(D_METHOD("wait_until_remaining_usec", "absolute_godot_deadline", "expected_sequence"),
+            &CyberNativeCadenceWait::wait_until_remaining_usec);
         ClassDB::bind_method(D_METHOD("statistics"), &CyberNativeCadenceWait::statistics);
         ClassDB::bind_static_method("CyberNativeCadenceWait", D_METHOD("observe_thread"),
             &CyberNativeCadenceWait::observe_thread);
@@ -79,6 +81,28 @@ public:
         return static_cast<std::int64_t>(result);
     }
 
+    std::int64_t wait_until_remaining_usec(std::int64_t absolute_godot_deadline,
+                                           std::int64_t expected_sequence) {
+        // Distinct opt-in experiment: retain the same absolute application
+        // deadline and predicate notifications, but arm the remaining duration
+        // instead of repeatedly arming 250 us. Every slice is capped at one
+        // nominal 60 Hz interval and the final slice is clipped to remaining.
+        // This changes no tick rate, debt reset, catch-up limit or tick work.
+        const auto native_anchor = std::chrono::steady_clock::now();
+        auto* time = Time::get_singleton();
+        const auto now = time ? static_cast<std::int64_t>(time->get_ticks_usec()) : 0;
+        const auto remaining = time && absolute_godot_deadline > now
+            ? std::min<std::int64_t>(absolute_godot_deadline-now, 1'000'000) : 0;
+        bridge_calls_.fetch_add(1, std::memory_order_relaxed);
+        last_entry_usec_.store(now, std::memory_order_relaxed);
+        last_deadline_usec_.store(absolute_godot_deadline, std::memory_order_relaxed);
+        last_remaining_usec_.store(remaining, std::memory_order_release);
+        if (expected_sequence < 0) return static_cast<std::int64_t>(Signal::Result::notification);
+        const auto deadline = native_anchor+std::chrono::microseconds(remaining);
+        return static_cast<std::int64_t>(signal_.wait_until(deadline,
+            static_cast<std::uint64_t>(expected_sequence), 16667, true));
+    }
+
     Dictionary statistics() const {
         const auto snapshot = signal_.statistics();
         Dictionary result;
@@ -99,13 +123,29 @@ public:
 
     static Dictionary observe_thread() {
         Dictionary result;
-        result["schema"] = "cybersand.native-owner-thread-accounting.v1";
+        result["schema"] = "cybersand.native-owner-thread-accounting.v3";
         result["valid"] = false;
         result["cycles_valid"] = false;
         result["effective_accounting_resolution_known"] = false;
         result["cpu_nanoseconds"] = static_cast<std::int64_t>(0);
         result["cycles"] = static_cast<std::int64_t>(0);
+        result["qpc_valid"] = false;
+        result["qpc_frequency"] = static_cast<std::int64_t>(0);
+        result["qpc_before"] = static_cast<std::int64_t>(0);
+        result["qpc_after"] = static_cast<std::int64_t>(0);
+        result["clock_godot_usec"] = static_cast<std::int64_t>(0);
+        result["priority_valid"] = false;
+        result["relative_priority"] = static_cast<std::int64_t>(0);
+        result["process_priority_class"] = static_cast<std::int64_t>(0);
+        result["dynamic_boost_disabled"] = false;
+        result["priority_query_error"] = static_cast<std::int64_t>(0);
+        result["process_class_query_error"] = static_cast<std::int64_t>(0);
+        result["boost_query_error"] = static_cast<std::int64_t>(0);
 #if defined(_WIN32)
+        LARGE_INTEGER clock_frequency{}, clock_before{}, clock_after{};
+        const bool clock_started = QueryPerformanceFrequency(&clock_frequency)
+            && clock_frequency.QuadPart > 0 && QueryPerformanceCounter(&clock_before)
+            && clock_before.QuadPart > 0;
         FILETIME created{}, ended{}, kernel{}, user{};
         const auto convert = [](FILETIME value) -> std::uint64_t {
             return (static_cast<std::uint64_t>(value.dwHighDateTime)<<32U)|value.dwLowDateTime;
@@ -121,6 +161,36 @@ public:
         if (QueryThreadCycleTime(GetCurrentThread(), &cycles)) {
             result["cycles_valid"] = true;
             result["cycles"] = bounded_counter(cycles);
+        }
+        const int relative_priority = GetThreadPriority(GetCurrentThread());
+        const DWORD priority_error = relative_priority == THREAD_PRIORITY_ERROR_RETURN ? GetLastError() : 0;
+        const DWORD process_class = GetPriorityClass(GetCurrentProcess());
+        const DWORD process_class_error = process_class == 0 ? GetLastError() : 0;
+        BOOL boost_disabled = FALSE;
+        const BOOL boost_valid = GetThreadPriorityBoost(GetCurrentThread(), &boost_disabled);
+        const DWORD boost_error = boost_valid ? 0 : GetLastError();
+        result["priority_query_error"] = static_cast<std::int64_t>(priority_error);
+        result["process_class_query_error"] = static_cast<std::int64_t>(process_class_error);
+        result["boost_query_error"] = static_cast<std::int64_t>(boost_error);
+        if (relative_priority != THREAD_PRIORITY_ERROR_RETURN && process_class != 0 && boost_valid) {
+            result["priority_valid"] = true;
+            result["relative_priority"] = static_cast<std::int64_t>(relative_priority);
+            result["process_priority_class"] = static_cast<std::int64_t>(process_class);
+            result["dynamic_boost_disabled"] = boost_disabled != FALSE;
+        }
+        // A genuine paired clock witness, not an assumed shared epoch. Godot's
+        // pinned Windows clock is a microsecond-quantized QPC offset. The two
+        // surrounding QPC reads bound its conversion and the CPU observation.
+        auto* clock = Time::get_singleton();
+        const auto godot_clock = clock ? clock->get_ticks_usec() : 0;
+        if (clock_started && clock && godot_clock > 0
+                && QueryPerformanceCounter(&clock_after)
+                && clock_after.QuadPart >= clock_before.QuadPart) {
+            result["qpc_valid"] = true;
+            result["qpc_frequency"] = static_cast<std::int64_t>(clock_frequency.QuadPart);
+            result["qpc_before"] = static_cast<std::int64_t>(clock_before.QuadPart);
+            result["qpc_after"] = static_cast<std::int64_t>(clock_after.QuadPart);
+            result["clock_godot_usec"] = bounded_counter(godot_clock);
         }
 #elif defined(__linux__)
         result["thread_id"] = static_cast<std::int64_t>(syscall(SYS_gettid));

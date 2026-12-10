@@ -105,9 +105,9 @@ public:
         // The production wrapper holds its sole reference until body return.
 #if defined(_WIN32)
         finish_locked(true);
-        // One bounded fallback attempt; never leak the private handle merely
-        // because the OS refused restoration. Explicit finish preserves that
-        // failure in the copied terminal receipt before final release.
+        // One bounded fallback attempt, followed by bounded handle cleanup.
+        // Persistent OS refusal cannot guarantee restoration or close; explicit
+        // finish preserves that unresolved outcome before final release.
         if (thread_handle_ != nullptr) close_handle();
 #endif
     }

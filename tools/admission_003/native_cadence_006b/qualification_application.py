@@ -28,7 +28,9 @@ from isolated_cli import fresh_environment
 
 PROFILE = Path(__file__).with_name("qualification_windows_profile.json")
 BRIDGE = Path(__file__).with_name("scheduler_bridge_contract.gd")
-MODES = ("native_inner_poll", "interruptible_sliced_deadline")
+OWNER_CONTRACT = Path(__file__).with_name("scheduler_owner_policy_contract.gd")
+MODES = ("published_poll", "native_inner_poll", "interruptible_sliced_deadline", "interruptible_remaining_deadline")
+OWNER_POLICIES = ("normal", "owner_plus_one")
 GROUPS = ("owner-step", "wave-liquid", "mechanical-coupling", "publication-lockstep")
 LINUX_GODOT_SHA256 = "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
 LINUX_RAPIER_SHA256 = "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
@@ -102,11 +104,48 @@ def read_bridge(log, mode, target_platform):
             and len({r["label"] for r in result["observations"]}) == 14,
             "both complete actual bridge path populations are required")
     policy = result["worker_policy"]
+    remaining = mode == "interruptible_remaining_deadline"
     require(policy["mode"] == policy["requested_mode"] == mode and policy["binding_available"] is True
-            and policy["instance_available"] is True and policy["slice_usec"] == 250,
+            and policy["instance_available"] is (mode != "published_poll")
+            and policy["slice_usec"] == (16667 if remaining else 250)
+            and policy.get("clip_final_slice", False) is remaining,
             "actual worker did not select requested candidate policy")
-    require(mode != "interruptible_sliced_deadline" or policy["deadline_wait_available"] is True,
+    require(mode not in ("interruptible_sliced_deadline", "interruptible_remaining_deadline")
+            or policy["deadline_wait_available"] is True,
             "event wait capability unavailable")
+    return result
+
+
+def read_owner_contract(log, owner_policy, target_platform):
+    prefix = "ADMISSION_006B_OWNER_POLICY_CONTRACT_RESULT "
+    rows = [json.loads(line[len(prefix):], object_pairs_hook=unique)
+            for line in log.read_text(errors="replace").splitlines() if line.startswith(prefix)]
+    require(len(rows) == 1, "one actual owner-policy contract result required")
+    result = rows[0]
+    require(result["schema"] == "cybersand.006b.owner-policy-contract.v1"
+            and type(result["checks"]) is int and result["checks"] > 0 and result["failures"] == [],
+            "actual owner-policy contract failed")
+    require(result["expected_owner_policy"] == owner_policy
+            and result["platform"] == ("Windows" if target_platform == "windows" else "Linux")
+            and result["engine"] == "4.7-stable (official)", "owner-policy selector/platform/engine differs")
+    labels = [row["label"] for row in result["records"]]
+    require(len(labels) == len(set(labels)) == 9 and set(labels) == {
+        "main_refusal", "direct_owner", "first_original_exit", "first_original_exit_restart",
+        "second_original_exit", "inline_main_body", "mechanical_refusal_restart",
+        "mechanical_success_join", "remaining_clipped_wait"}, "owner-policy lifecycle population incomplete")
+    values = {row["label"]:row["value"] for row in result["records"]}
+    require(values["main_refusal"]["main_thread_refused"] is True
+            and values["main_refusal"]["apply_called"] is False, "Main policy refusal absent")
+    for label in ("first_original_exit", "first_original_exit_restart", "second_original_exit",
+                  "mechanical_refusal_restart", "mechanical_success_join"):
+        value = values[label]
+        require(value["requested"] == owner_policy and value["phase"] == "finished"
+                and value["effective"] == "normal", "joined original owner scope unresolved")
+        if owner_policy == "owner_plus_one" and target_platform == "windows":
+            native = value["native"]
+            require(native["entered"] is True and native["restore_verified"] is True
+                    and native["handle_closed"] is True and native["restore_required"] is False,
+                    "actual Windows owner-policy restoration missing")
     return result
 
 
@@ -118,7 +157,8 @@ def main(args):
     report = {"schema":"cybersand.006b.original-targeted-application.v1", "status":"running", "completed":False,
         "full_regression_qualification":False, "original_mature_qualification":False,
         "scope":"One disjoint group of18 original affected cases under an explicit candidate mode; bridge preflight is additional.",
-        "requested_platform":args.platform, "requested_mode":args.mode, "group":args.group,
+        "requested_platform":args.platform, "requested_mode":args.mode,
+        "requested_owner_policy":args.owner_policy, "group":args.group,
         "platform":platform.platform(), "python_version":platform.python_version(),
         "run_id":os.environ.get("GITHUB_RUN_ID"), "run_attempt":os.environ.get("GITHUB_RUN_ATTEMPT"),
         "runner_sha256":sha(__file__), "profile_sha256":sha(PROFILE), "results":[], "errors":[],
@@ -164,6 +204,8 @@ def main(args):
                 runtime_paths = (native.relative_to(ROOT).as_posix(), rapier.relative_to(ROOT).as_posix())
             require(BRIDGE.is_file(), "actual binding preflight source is missing")
             report["bridge_sha256"] = sha(BRIDGE)
+            require(OWNER_CONTRACT.is_file(), "actual owner-policy contract source is missing")
+            report["owner_contract_sha256"] = sha(OWNER_CONTRACT)
             report["original_supervisor_sha256"] = sha(ROOT / "tools/ci/run_godot_regressions.py")
             windows.git(ROOT, "diff", "--exit-code", "HEAD", "--", *windows.INPUT_SCOPES,
                         ":!godot/.godot", *[":!"+p for p in runtime_paths])
@@ -172,12 +214,15 @@ def main(args):
                                              for p in sorted(windows.native_input_paths(ROOT))}
         clean = {k:v for k,v in os.environ.items() if not k.startswith(("CYBERSAND_", "MEGAFLORA_"))}
         clean.update(CYBERSAND_SOURCE_REVISION=source, CYBERSAND_CI_WATCHDOG_SCALE="1",
-                     CYBERSAND_NATIVE_CADENCE_MODE=args.mode, GODOT_SILENCE_ROOT_WARNING="1")
+                     CYBERSAND_NATIVE_CADENCE_MODE=args.mode,
+                     CYBERSAND_NATIVE_OWNER_POLICY=args.owner_policy, GODOT_SILENCE_ROOT_WARNING="1")
         clean.update(runner.native_qualification_environment(native_sha, source))
         import_case = runner.Case("import", ("--editor", "--quit"), 1200.0, 3.0)
         bridge_case = runner.Case("native_cadence_bridge_contract", ("--script", str(BRIDGE), "--",
             "--006b-expected-mode="+args.mode), runner.execution_policy.watchdog_seconds("operation_seconds"), 1.0)
-        cases = [(import_case,"preflight"), (bridge_case,"preflight")] + [(c,"case") for c in selected]
+        owner_case = runner.Case("native_owner_policy_contract", ("--script", str(OWNER_CONTRACT), "--",
+            "--006b-expected-owner-policy="+args.owner_policy), runner.execution_policy.watchdog_seconds("operation_seconds"), 1.0)
+        cases = [(import_case,"preflight"), (bridge_case,"preflight"), (owner_case,"preflight")] + [(c,"case") for c in selected]
         for index, (case, role) in enumerate(cases):
             pending = [c for c,r in cases[index:] if r == "case"]
             if not runner.admit_case(budget, case, report, pending, receipt, readback=role == "case"):
@@ -188,12 +233,15 @@ def main(args):
             record, failed = runner.run_case(str(godot), case, case_dir, role, env=environment)
             record["evidence_directory"] = case_dir.relative_to(output).as_posix()
             record["requested_cadence_mode"] = args.mode
+            record["requested_owner_policy"] = args.owner_policy
             report["results"].append(record)
             report["executed_case_count"] = sum(r["role"] == "case" for r in report["results"])
             report["log_sha256"][(case_dir / record["log"]).relative_to(output).as_posix()] = sha(case_dir / record["log"])
             save()
             if case.name == bridge_case.name and not failed:
                 report["actual_bridge_preflight"] = read_bridge(case_dir / record["log"], args.mode, args.platform)
+            if case.name == owner_case.name and not failed:
+                report["actual_owner_policy_preflight"] = read_owner_contract(case_dir / record["log"], args.owner_policy, args.platform)
             if failed and role == "preflight":
                 runner.mark_incomplete(report, selected, reason="preflight_failed")
                 break
@@ -203,6 +251,7 @@ def main(args):
                                            if report["tested_inputs"].get(p) != after.get(p))
             require(not report["source_drift"], "tested source/runtime changed during execution")
             require(sha(BRIDGE) == report["bridge_sha256"] and sha(PROFILE) == report["profile_sha256"]
+                    and sha(OWNER_CONTRACT) == report["owner_contract_sha256"]
                     and sha(__file__) == report["runner_sha256"], "qualification apparatus changed during execution")
         actual = Counter(r["name"] for r in report["results"] if r["role"] == "case")
         report["completed"] = actual == Counter(c.name for c in selected) and len(report["results"]) == len(cases)
@@ -225,6 +274,7 @@ if __name__ == "__main__":
     parser.add_argument("--platform", choices=("windows", "linux"), required=True)
     parser.add_argument("--group", choices=GROUPS, required=True)
     parser.add_argument("--mode", choices=MODES, required=True)
+    parser.add_argument("--owner-policy", choices=OWNER_POLICIES, default="normal")
     parser.add_argument("--expected-source", required=True)
     parser.add_argument("--godot-archive", type=Path)
     parser.add_argument("--native-candidate", type=Path)

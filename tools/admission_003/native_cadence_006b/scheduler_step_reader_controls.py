@@ -72,6 +72,127 @@ def combined(*changes):
     return apply
 
 
+def accounting_samples(document):
+    return [phase[boundary][name] for phase in document["phases"]
+            for boundary in ("initial_physical", "final_physical")
+            for name in ("owner_cpu_before", "owner_cpu_after")]
+
+
+def additive_controls(fixtures, reference_identity):
+    """Synthetic value controls only; these are never new application runs."""
+    positives = []
+    rejected = []
+
+    def positive(label, document):
+        result = reader.validate(document, document["source_revision"])
+        assert result["actual_work_identity_sha256"] == reference_identity
+        positives.append(label)
+        return document
+
+    def reject(label, document, mutate, reason):
+        changed = copy.deepcopy(document)
+        mutate(changed)
+        try:
+            reader.validate(changed, changed["source_revision"])
+        except (ValueError, KeyError) as error:
+            if reason not in str(error):
+                raise AssertionError(label+": wrong rejection: "+str(error)) from error
+            rejected.append({"label": label, "reason": str(error)})
+        else:
+            raise AssertionError(label+": adverse additive value accepted")
+
+    linux = copy.deepcopy(fixtures["reference"])
+    for sample in accounting_samples(linux):
+        sample.update(schema="cybersand.native-owner-thread-accounting.v2", qpc_valid=False,
+                      qpc_frequency=0, qpc_before=0, qpc_after=0, clock_godot_usec=0)
+    positive("linux_v2_explicit_qpc_unavailable", linux)
+    windows = copy.deepcopy(linux)
+    windows.update(platform="Windows", display_server="headless")
+    for sample in accounting_samples(windows):
+        time = sample["observed_godot_usec"]
+        sample.update(method="GetThreadTimes", qpc_valid=True, qpc_frequency=10_000_000,
+                      qpc_before=1_000_000_000+10*time-2, qpc_after=1_000_000_000+10*time+2,
+                      clock_godot_usec=time)
+    positive("windows_v2_four_consistent_clock_brackets_per_phase", windows)
+    unavailable = copy.deepcopy(windows)
+    for sample in accounting_samples(unavailable):
+        sample.update(qpc_valid=False, qpc_frequency=0, qpc_before=0, qpc_after=0, clock_godot_usec=0)
+    positive("windows_v2_explicit_qpc_unavailable", unavailable)
+    start = ["phases", 0, "initial_physical", "owner_cpu_before"]
+    end = ["phases", 0, "final_physical", "owner_cpu_after"]
+    for key, value, reason in (
+        ("qpc_valid", 1, "Invalid paired QPC availability"),
+        ("qpc_frequency", True, "Invalid integer"),
+        ("qpc_frequency", 10_000_000.0, "Invalid integer"),
+        ("qpc_frequency", 0, "Invalid paired QPC/Godot witness"),
+        ("qpc_before", -1, "Invalid integer"),
+        ("qpc_after", 1, "Invalid paired QPC/Godot witness"),
+        ("clock_godot_usec", windows["phases"][0]["initial_physical"]["owner_cpu_before"]["observed_godot_usec"]+1,
+         "Invalid paired QPC/Godot witness"),
+        ("schema", "cybersand.native-owner-thread-accounting.v3", "CPU accounting method does not match"),
+        ("schema", "cybersand.native-owner-thread-accounting.v1", "CPU accounting schema changed"),
+    ):
+        reject("v2_"+key+"_"+str(value), windows, change(start+[key], value), reason)
+    reject("v2_frequency_changed", windows, change(end+["qpc_frequency"], 10_000_001),
+           "Paired QPC frequency or order changed")
+    reject("v2_no_shared_origin", windows,
+           change(end+["clock_godot_usec"], windows["phases"][0]["final_physical"]["owner_cpu_after"]["clock_godot_usec"]-100_000),
+           "Paired QPC/Godot observations have no common origin")
+    reject("v2_qpc_time_regressed", windows,
+           combined(change(end+["qpc_before"], 10), change(end+["qpc_after"], 11)),
+           "Paired QPC frequency or order changed")
+    reject("v2_unavailable_has_values", unavailable, change(start+["qpc_before"], 1),
+           "Unavailable paired QPC witness fabricated values")
+    reject("v2_availability_changed", windows,
+           lambda d: accounting_samples(d)[0].update(qpc_valid=False, qpc_frequency=0,
+                       qpc_before=0, qpc_after=0, clock_godot_usec=0),
+           "Paired QPC availability changed")
+    reject("v2_false_linux_qpc_claim", linux,
+           lambda d: accounting_samples(d)[0].update(qpc_valid=True, qpc_frequency=10_000_000,
+                       qpc_before=1, qpc_after=2, clock_godot_usec=1),
+           "Invalid paired QPC/Godot witness")
+    reject("v2_downgrade_retains_clock_fields", windows,
+           lambda d: [sample.update(schema="cybersand.native-owner-thread-accounting.v1")
+                      for sample in accounting_samples(d)],
+           "V1 CPU accounting includes unvalidated v2 clock fields")
+
+    explicit = copy.deepcopy(fixtures["reference"])
+    def policies(document):
+        return [document["wait_policy_after_join"]]+[phase[key] for phase in document["phases"]
+                                                    for key in ("wait_policy_before", "wait_policy_after")]
+    for value in policies(explicit):
+        value["clip_final_slice"] = False
+    positive("v1_policy_accepts_explicit_false_clipping", explicit)
+    reject("old_policy_cannot_claim_clipping", explicit,
+           change(["wait_policy_after_join", "clip_final_slice"], True), "Exact polling policy changed final clipping")
+    remaining = copy.deepcopy(fixtures["event"])
+    for value in policies(remaining):
+        value.update(mode="interruptible_remaining_deadline", requested_mode="interruptible_remaining_deadline",
+                     slice_usec=16667, clip_final_slice=True)
+    positive("bounded_remaining_mode_uses_explicit_clipped_event_policy", remaining)
+    path = ["wait_policy_after_join"]
+    stats = remaining["wait_policy_after_join"]["statistics"]
+    for key, value, reason in (
+        ("clip_final_slice", False, "Remaining deadline mode lacks explicit final clipping"),
+        ("clip_final_slice", 1, "Remaining deadline mode lacks explicit final clipping"),
+        ("slice_usec", 250, "Effective mode or slice changed"),
+        ("deadline_wait_available", False, "Event capability unavailable"),
+    ):
+        reject("remaining_"+key+"_"+str(value), remaining, change(path+[key], value), reason)
+    for key, value in (
+        ("requested_max_usec", 16668), ("requested_max_usec", 0),
+        ("requested_total_usec", stats["calls"]-1),
+        ("requested_total_usec", stats["calls"]*stats["requested_max_usec"]+1),
+        ("completed_calls", stats["calls"]-1),
+    ):
+        reject("remaining_"+key+"_"+str(value), remaining, change(path+["statistics", key], value),
+               "Invalid integer" if value == 0 else "Joined remaining-deadline requests exceeded")
+    reject("remaining_cannot_enter_retained_poll", remaining,
+           change(path+["statistics", "retained_poll_calls"], 1), "Event candidate silently entered retained polling")
+    return {"scope": "Synthetic additive schema/policy controls derived from retained valid observations; no new application executions",
+            "valid_positive_controls": positives, "adverse_rejections": len(rejected), "controls": rejected}
+
+
 def controls(fixtures):
     ref = fixtures["reference"]
     first = ref["phases"][0]["rows"][0]
@@ -311,11 +432,13 @@ def main():
         assert changed["actual_work_identity_sha256"] != originals["reference"]["actual_work_identity_sha256"], label
         unequal_results.append({"changed_input_or_work": label, "equality_refused": True,
                                 "changed_identity_sha256": changed["actual_work_identity_sha256"]})
+    additive = additive_controls(fixtures, originals["reference"]["actual_work_identity_sha256"])
     report = {"schema": "cybersand.006b.paused-step-reader-controls.v1", "status": "passed",
               "reader_sha256": digest(READER), "controls_sha256": digest(Path(__file__)),
               "fixtures": {key: {"path": str(path), "sha256": digest(path)} for key, path in paths.items()},
               "valid_fixtures": len(originals), "explicit_cpu_unavailable_positive": True,
               "adverse_rejections": len(results), "controls": results,
+              "additive_v2_and_remaining_policy_controls": additive,
               "unequal_work_comparisons_rejected": len(unequal_results), "unequal_work_controls": unequal_results,
               "scope": "New additive Step value-reader adversaries; original cadence reader and 73 controls remain unchanged; no process/native/source custody or application acceptance implied"}
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True)+"\n")

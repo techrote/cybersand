@@ -21,7 +21,8 @@ TUNING = {"substeps": 2, "active_rows": 24, "gain": 48, "gain_confined": 12,
           "sleep_after": 47, "wake_peak": 2, "rest_head": 3, "stick": 256,
           "calm": 768, "calm_damp_shift": 4, "maximum_mass": 30600,
           "empty_pour_shift": 3, "flow_share_shift": 2, "adhesion_shift": 2}
-MODES = {"published_poll", "native_inner_poll", "interruptible_sliced_deadline"}
+MODES = {"published_poll", "native_inner_poll", "interruptible_sliced_deadline", "interruptible_remaining_deadline"}
+QPC_FIELDS = {"qpc_valid", "qpc_frequency", "qpc_before", "qpc_after", "clock_godot_usec"}
 
 
 def require(condition, reason):
@@ -70,15 +71,20 @@ def distribution(values):
 
 
 def policy(value, mode):
-    require(value["mode"] == mode and integer(value["slice_usec"], "slice") == 250,
+    remaining = mode == "interruptible_remaining_deadline"
+    require(value["mode"] == mode and integer(value["slice_usec"], "slice") == (16667 if remaining else 250),
             "Effective mode or slice changed")
+    if remaining:
+        require(value.get("clip_final_slice") is True, "Remaining deadline mode lacks explicit final clipping")
+    elif "clip_final_slice" in value:
+        require(value["clip_final_slice"] is False, "Exact polling policy changed final clipping")
     require(value.get("requested_mode") == mode, "Requested and actual mode differ")
     require(all(type(value.get(key)) is bool for key in ("binding_available", "instance_available", "deadline_wait_available")),
             "Wait availability witness is not Boolean")
     if mode != "published_poll":
         require(value.get("binding_available") is True and value.get("instance_available") is True,
                 "Candidate binding was not instantiated")
-    if mode == "interruptible_sliced_deadline":
+    if mode in ("interruptible_sliced_deadline", "interruptible_remaining_deadline"):
         require(value.get("deadline_wait_available") is True, "Event capability unavailable")
 
 
@@ -104,10 +110,18 @@ def joined_wait_statistics(value, mode, platform):
     require(stats["schema"] == "cybersand.native-cadence-wait.v1" and stats["wait_active"] is False,
             "Joined wait statistics are not quiescent")
     calls = integer(stats["calls"], "joined inner calls", 1)
-    require(integer(stats["completed_calls"], "joined completed calls") == calls
-            and integer(stats["requested_total_usec"], "joined requested total") == calls*250
-            and integer(stats["requested_max_usec"], "joined requested maximum") == 250,
-            "Joined candidate did not retain exact 250 microsecond slices")
+    if mode == "interruptible_remaining_deadline":
+        requested_total = integer(stats["requested_total_usec"], "joined requested total", 1)
+        requested_maximum = integer(stats["requested_max_usec"], "joined requested maximum", 1)
+        require(integer(stats["completed_calls"], "joined completed calls") == calls
+                and 1 <= requested_maximum <= 16667
+                and max(calls, requested_maximum) <= requested_total <= calls*requested_maximum,
+                "Joined remaining-deadline requests exceeded their explicit bound")
+    else:
+        require(integer(stats["completed_calls"], "joined completed calls") == calls
+                and integer(stats["requested_total_usec"], "joined requested total") == calls*250
+                and integer(stats["requested_max_usec"], "joined requested maximum") == 250,
+                "Joined candidate did not retain exact 250 microsecond slices")
     results = ["returned_deadline", "returned_notification", "returned_spurious", "returned_fallback", "concurrent_wait_refusals"]
     require(sum(integer(stats[k], "joined "+k) for k in results) == calls,
             "Joined wait return accounting is incomplete")
@@ -128,7 +142,7 @@ def joined_wait_statistics(value, mode, platform):
         key = "wait_multiple_calls" if platform == "Windows" else "portable_wait_calls"
         actual = integer(stats[key], "joined platform waits", 1)
     # A notification can arrive after slice accounting begins and before the
-    # actual wait call. It still counts as a 250us request, but never as a wait.
+    # actual wait call. It still counts as a request, but never as a wait.
     require(0 < actual <= calls and calls-actual <= stats["returned_notification"],
             "Joined requested/actual wait difference lacks a notification witness")
     return {"calls": calls, "actual_wait_calls": actual}
@@ -157,6 +171,54 @@ def actual_wave_work(status, tick, quantity, generation, workers):
     return result
 
 
+def owner_paired_clock(samples, platform):
+    """Validate additive v2 brackets; Step events remain in Godot's own clock.
+
+    The integer origin intersection follows the pinned Godot Windows clock's
+    floor((QPC-origin)*1e6/frequency) conversion, just as the fixed-work reader.
+    No timer expiration, ready event or per-Step QPC timestamp is invented.
+    """
+    present = [sample for sample in samples if sample.get("reason") != "accounting_binding_unavailable"]
+    if not present:
+        return None
+    schemas = {sample.get("schema") for sample in present}
+    require(len(present) == len(samples) and len(schemas) == 1, "CPU accounting schema changed")
+    if schemas == {"cybersand.native-owner-thread-accounting.v1"}:
+        require(all(not (QPC_FIELDS & set(sample)) for sample in samples),
+                "V1 CPU accounting includes unvalidated v2 clock fields")
+        return None
+    require(schemas == {"cybersand.native-owner-thread-accounting.v2"}, "Unknown CPU accounting schema")
+    for sample in samples:
+        require(type(sample.get("qpc_valid")) is bool, "Invalid paired QPC availability")
+        for key in QPC_FIELDS - {"qpc_valid"}:
+            integer(sample[key], "paired QPC "+key)
+        if sample["qpc_valid"]:
+            require(platform == "Windows" and sample["qpc_frequency"] > 0
+                    and 0 < sample["qpc_before"] <= sample["qpc_after"]
+                    and 0 < sample["clock_godot_usec"] <= sample["observed_godot_usec"],
+                    "Invalid paired QPC/Godot witness")
+        else:
+            require(all(sample[key] == 0 for key in QPC_FIELDS - {"qpc_valid"}),
+                    "Unavailable paired QPC witness fabricated values")
+    require(all(sample["qpc_valid"] == samples[0]["qpc_valid"] for sample in samples),
+            "Paired QPC availability changed")
+    if not samples[0]["qpc_valid"]:
+        return {"available": False, "epoch_equated": False}
+    frequency = samples[0]["qpc_frequency"]
+    require(all(sample["qpc_frequency"] == frequency for sample in samples)
+            and all(a["qpc_after"] < b["qpc_before"] for a, b in zip(samples, samples[1:])),
+            "Paired QPC frequency or order changed")
+    lower = [(sample["qpc_before"]*1_000_000-(sample["clock_godot_usec"]+1)*frequency)//1_000_000+1
+             for sample in samples]
+    upper = [(sample["qpc_after"]*1_000_000-sample["clock_godot_usec"]*frequency)//1_000_000
+             for sample in samples]
+    origin_low, origin_high = max(lower), min(upper)
+    require(0 <= origin_low <= origin_high, "Paired QPC/Godot observations have no common origin")
+    return {"available": True, "frequency": frequency, "godot_qpc_origin_bounds": [origin_low, origin_high],
+            "epoch_equated": False,
+            "scope": "Four actual owner accounting brackets; Step timing remains in Godot microseconds"}
+
+
 def owner_cpu_window(phase, platform, rows, binding_available):
     initial, final = phase["initial_physical"], phase["final_physical"]
     samples = [initial["owner_cpu_before"], initial["owner_cpu_after"],
@@ -173,7 +235,7 @@ def owner_cpu_window(phase, platform, rows, binding_available):
             require(sample["valid"] is False and binding_available is False,
                     "Unavailable CPU binding contradicts actual capability")
             continue
-        require(sample.get("schema") == "cybersand.native-owner-thread-accounting.v1"
+        require(sample.get("schema") in ("cybersand.native-owner-thread-accounting.v1", "cybersand.native-owner-thread-accounting.v2")
                 and sample.get("method") == method, "CPU accounting method does not match the platform")
         integer(sample["thread_id"], "CPU thread identity", 1)
         integer(sample["process_id"], "CPU process identity", 1)
@@ -181,17 +243,24 @@ def owner_cpu_window(phase, platform, rows, binding_available):
         require(type(sample["cycles_valid"]) is bool and sample["effective_accounting_resolution_known"] is False,
                 "Invalid CPU accounting-resolution witness")
         integer(sample["cycles"], "thread cycle counter")
+    paired_clock = owner_paired_clock(samples, platform)
     if not all(sample["valid"] for sample in samples):
-        return {"milliseconds": None, "available": False,
-                "reason": "One or more actual owner CPU accounting samples explicitly unavailable"}
+        result = {"milliseconds": None, "available": False,
+                  "reason": "One or more actual owner CPU accounting samples explicitly unavailable"}
+        if paired_clock is not None:
+            result["paired_clock"] = paired_clock
+        return result
     require(all(all(sample[key] == samples[0][key] for key in ("thread_id", "process_id", "method"))
                 for sample in samples), "CPU owner changed")
     counters = [sample["cpu_nanoseconds"] for sample in samples]
     require(counters == sorted(counters), "CPU clock regressed")
-    return {"milliseconds": (counters[2]-counters[1])/1e6, "available": True,
-            "method": method, "thread_id": samples[0]["thread_id"], "process_id": samples[0]["process_id"],
-            "initial_godot_usec": times[1], "final_godot_usec": times[2],
-            "effective_accounting_resolution_known": False}
+    result = {"milliseconds": (counters[2]-counters[1])/1e6, "available": True,
+              "method": method, "thread_id": samples[0]["thread_id"], "process_id": samples[0]["process_id"],
+              "initial_godot_usec": times[1], "final_godot_usec": times[2],
+              "effective_accounting_resolution_known": False}
+    if paired_clock is not None:
+        result["paired_clock"] = paired_clock
+    return result
 
 
 def validate(document, expected_source=None):

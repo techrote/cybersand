@@ -1,0 +1,7 @@
+fixture,assignment,band,seconds,complete_waiting_chains,ready_to_running_p99_ms,ready_fraction_percent,waiting_to_ready_p50_ms,ready_intervals_ge50ms
+wall,reference,pre,2.1067503,472,58.4352,81.72128419775234,0.5348,13
+wall,reference,intervention,8.0351303,1838,58.3051,81.11388311898314,0.5352,58
+wall,reference,post,2.0350113,446,58.5991,82.32249128051525,0.5356,16
+wall,owner_plus_one,pre,2.1285828,512,58.3314,81.62233106459377,0.535,18
+wall,owner_plus_one,intervention,8.0549002,12592,0.0348,2.532175383128893,0.5348,0
+wall,owner_plus_one,post,2.0207559,471,58.4104,81.04634508304541,0.5348,18

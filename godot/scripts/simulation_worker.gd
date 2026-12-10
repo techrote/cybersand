@@ -59,6 +59,7 @@ var _owner_policy_requested_environment: String = OS.get_environment("CYBERSAND_
 var _owner_policy_requested: String = "owner_plus_one" if _owner_policy_requested_environment == "owner_plus_one" else "normal"
 var _owner_policy_loop_scope_serial: int = 0 # All access under _mutex.
 var _owner_policy_status: Dictionary = {} # Copied receipts only; no native handle.
+var _owner_policy_trace_enabled: bool = OS.get_environment("CYBERSAND_NATIVE_OWNER_POLICY_TRACE") == "1"
 var _material_audition := MaterialAuditionMailbox.new() # All access under _mutex.
 var _native_worker_request: int = int(ProjectSettings.get_setting("cybersand/native_worker_threads", 0))
 # The Linux test build uses the compiled native phased backend. Unsupported
@@ -1781,6 +1782,19 @@ func get_owner_policy_status() -> Dictionary:
 			"binding_available":ClassDB.class_exists(&"CyberNativeOwnerPolicy"), "native":{}}
 	_mutex.unlock()
 	return result
+
+
+func _emit_owner_policy_trace(event: String) -> void:
+	if not _owner_policy_trace_enabled: return
+	var accounting: Dictionary = {}
+	if ClassDB.class_exists(&"CyberNativeCadenceWait"):
+		accounting = ClassDB.class_call_static(&"CyberNativeCadenceWait",&"observe_thread")
+	accounting["observed_godot_usec"] = Time.get_ticks_usec()
+	print("ADMISSION_006B_OWNER_POLICY_SCOPE ",JSON.stringify({
+		"schema":"cybersand.006b.owner-policy-scope-trace.v1", "event":event,
+		"source_revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
+		"worker_instance_id":get_instance_id(),"policy":get_owner_policy_status(),"accounting":accounting,
+		"scope":"Bounded entry/finish diagnostic only; no per-tick event or timer-expiration attribution"}))
 
 
 func native_cadence_wait_status() -> Dictionary:
@@ -4298,9 +4312,11 @@ func _worker_loop() -> void:
 	if _owner_policy_loop_scope_serial == loop_scope_serial:
 		_owner_policy_status["phase"] = "running"
 		_owner_policy_status["instance_available"] = scope != null
-		_owner_policy_status["effective"] = "owner_plus_one" if bool(native_status.get("active",false)) else "normal"
+		_owner_policy_status["effective"] = "owner_plus_one" if bool(native_status.get("active",false)) \
+			else ("unresolved" if bool(native_status.get("restore_required",false)) else "normal")
 		_owner_policy_status["native"] = native_status.duplicate(true)
 	_mutex.unlock()
+	_emit_owner_policy_trace("entered")
 	_worker_loop_body()
 	if scope != null:
 		native_status = scope.finish()
@@ -4310,6 +4326,7 @@ func _worker_loop() -> void:
 		_owner_policy_status["effective"] = "normal" if not bool(native_status.get("restore_required",false)) else "unresolved"
 		_owner_policy_status["native"] = native_status.duplicate(true)
 	_mutex.unlock()
+	_emit_owner_policy_trace("finished")
 	# If explicit finish failed, final reference release makes the native
 	# destructor's bounded restoration retry before this Thread can be joined.
 	scope = null

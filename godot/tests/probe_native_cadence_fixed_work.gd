@@ -72,6 +72,8 @@ func run() -> void:
 	var stop_usec := -1
 	var policy_before: Dictionary = {}
 	var policy_after: Dictionary = {}
+	var owner_before: Dictionary = {}
+	var owner_after: Dictionary = {}
 	if await until(idle,"ordinary Workbench startup"):
 		recipe = Setup.fresh(panel._liquids.bridge.default_liquid_policy(),Vector2i(2048,1024))
 		recipe.edits = [[0,1000,2048,24,Setup.WALL],[0,0,4,1000,Setup.WALL],[2044,0,4,1000,Setup.WALL]]
@@ -84,6 +86,7 @@ func run() -> void:
 					and bool(host.simulation_worker.paint_state().get("paused",false)),"setup paused before measurement"):
 			var before_tick := int(host.latest_snapshot.tick_index)
 			policy_before = wait_policy()
+			owner_before = fixed_worker.get_owner_policy_status()
 			require(arm=="observation" or (arm=="reference" and policy_before.mode=="published_poll") \
 				or (arm=="candidate" and policy_before.mode!="published_poll"),"requested arm matches effective worker policy")
 			require(fixed_worker.begin_render_cadence_trace(),"bounded native trace starts")
@@ -102,6 +105,7 @@ func run() -> void:
 				fixed_worker.stop_worker()
 				stop_usec = Time.get_ticks_usec()-stop_started
 				policy_after = wait_policy()
+				owner_after = fixed_worker.get_owner_policy_status()
 				var trace: Dictionary = fixed_worker.finish_render_cadence_trace()
 				result["trace_dropped"] = trace.dropped
 				require(int(trace.dropped)==0,"complete bounded native trace")
@@ -109,9 +113,10 @@ func run() -> void:
 					require(int(result.actual_last_tick)==before_tick+warmup+count,"exact requested completed native count")
 					require(result.events.size()==warmup+count,"all native executions accounted")
 					require(not bool(result.native_failed),"native World remains healthy")
-	var envelope := {"schema":"cybersand.006b.fixed-work-application.v2",
+	var envelope := {"schema":"cybersand.006b.fixed-work-application.v3",
 		"checks":checks,"failures":failures,"fixture":fixture,"recipe":recipe,
 		"execution_id":execution,"requested_arm":arm,"wait_policy_before":policy_before,"wait_policy_after":policy_after,
+		"owner_policy_before":owner_before,"owner_policy_after":owner_after,
 		"workers_requested":workers,"ticks_requested":count,"warmup_requested":warmup,
 		"platform":OS.get_name(),"engine":Engine.get_version_info().string,
 		"display_server":DisplayServer.get_name(),"source_revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),

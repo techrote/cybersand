@@ -108,7 +108,7 @@ func run() -> void:
 	if check(not OS.has_feature("web") and ClassDB.class_exists(&"CyberNativeCadenceWait"),
 			"genuine desktop candidate binding is present"):
 		if not expected_mode.is_empty():
-			if check(expected_mode in ["native_inner_poll","interruptible_sliced_deadline"],
+			if check(expected_mode in ["published_poll","native_inner_poll","interruptible_sliced_deadline","interruptible_remaining_deadline"],
 					"explicit expected application mode is recognized"):
 				var worker: RefCounted = load("res://scripts/simulation_worker.gd").new(true)
 				if check(worker.has_method("native_cadence_wait_status"),"actual application worker exposes mode status"):
@@ -116,9 +116,13 @@ func run() -> void:
 					check(worker_policy.get("requested_mode","")==expected_mode \
 						and worker_policy.get("mode","")==expected_mode,
 						"independent launch environment activates the explicitly expected application mode")
-					check(worker_policy.get("binding_available",false) and worker_policy.get("instance_available",false),
-						"selected application mode owns the actual native binding instance")
-					if expected_mode=="interruptible_sliced_deadline":
+					check(worker_policy.get("binding_available",false),"actual native wait binding is available")
+					check(worker_policy.get("instance_available",false) == (expected_mode != "published_poll"),
+						"only explicitly enabled application wait modes instantiate a native waiter")
+					check(worker_policy.get("slice_usec",-1) == (16667 if expected_mode == "interruptible_remaining_deadline" else 250)
+						and worker_policy.get("clip_final_slice",false) == (expected_mode == "interruptible_remaining_deadline"),
+						"actual application request bound and final clipping match selected policy")
+					if expected_mode in ["interruptible_sliced_deadline","interruptible_remaining_deadline"]:
 						check(worker_policy.get("deadline_wait_available",false),"event mode has actual native wait capability")
 				worker.stop_worker()
 		run_mode(true)

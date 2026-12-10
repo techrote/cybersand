@@ -54,6 +54,26 @@ def pre_write_process_join(runner, godot, account):
             "scope": "Original OS process identity observer before any scheduling write"}
 
 
+def validate_outer_snapshot(snapshot):
+    """Authenticate the full read-only witness, including its query interval."""
+    names = {"relative_thread_priority", "dynamic_boost_disabled", "process_priority_class"}
+    require(type(snapshot) is dict and set(snapshot) == names | {"begin_qpc", "end_qpc", "process_query", "scope"},
+            "Outer policy snapshot fields differ")
+    require(all(type(snapshot[k]) is int and snapshot[k] > 0 for k in ("begin_qpc", "end_qpc"))
+            and snapshot["begin_qpc"] <= snapshot["end_qpc"] and type(snapshot["scope"]) is str,
+            "Outer policy snapshot QPC/type differs")
+    query = snapshot["process_query"]
+    require(type(query) is dict and set(query) == {"available", "access_mask", "error"}
+            and query["available"] is True and type(query["access_mask"]) is int and query["access_mask"] == 0x1000
+            and type(query["error"]) is int and query["error"] == 0, "Outer read-only process query unavailable")
+    for name in names:
+        row = snapshot[name]
+        require(type(row) is dict and set(row) == {"available", "value", "error", "reason"}
+                and row["available"] is True and type(row["error"]) is int and row["error"] == 0
+                and row["reason"] == "", "Outer policy API query invalid")
+    return policy.policy_values(snapshot)
+
+
 def validate_reversal(record, capture=None):
     require(record["schema"] == "cybersand.006b.priority-reversal-control.v1" and record["status"] == "RESTORED_AND_POST_OBSERVED",
             "Reversal did not complete all phases")
@@ -67,8 +87,8 @@ def validate_reversal(record, capture=None):
     owner = record["native_owner"]
     require(all(owner[k] == control["native_owner"][k] for k in ("thread_id", "process_id", "creation_filetime")),
             "Reversal policy handle belongs to a different owner lifetime")
-    require(policy.policy_values(record["before_pre"]) == policy.policy_values(control["before"])
-            == policy.policy_values(record["after_post"]), "Outer reversal policy did not remain/return unchanged")
+    require(validate_outer_snapshot(record["before_pre"]) == policy.policy_values(control["before"])
+            == validate_outer_snapshot(record["after_post"]), "Outer reversal policy did not remain/return unchanged")
     bands = record["bands"]
     require(set(bands) == {"pre", "intervention", "post"}, "Reversal band population differs")
     ordered = []
@@ -79,6 +99,9 @@ def validate_reversal(record, capture=None):
                 "Reversal band clock/type")
         ordered += [row["begin_qpc"], row["end_qpc"]]
     require(ordered == sorted(ordered), "Reversal bands overlap or invert")
+    require(record["before_pre"]["end_qpc"] <= bands["pre"]["begin_qpc"]
+            and bands["post"]["end_qpc"] <= record["after_post"]["begin_qpc"],
+            "Outer policy queries do not bracket the reversal bands")
     changes = control["changes"]
     expected_middle = {"begin_qpc": changes[0]["after_qpc"], "end_qpc": changes[1]["before_qpc"]} if changes else {
         "begin_qpc": control["hold_begin_qpc"], "end_qpc": control["restore_begin_qpc"]}
@@ -93,6 +116,9 @@ def validate_reversal(record, capture=None):
     if capture is not None:
         require(capture["status"] == "CAPTURED_UNDECODED" and capture["frequency"] == record["frequency"]
                 and capture["begin_qpc"] <= ordered[0] < ordered[-1] <= capture["end_qpc"], "Bands escaped owned active WPR scope")
+        require(capture["begin_qpc"] <= record["before_pre"]["begin_qpc"]
+                and record["after_post"]["end_qpc"] <= capture["end_qpc"],
+                "Outer policy queries escaped owned active WPR scope")
         require(capture["native_owner"] == owner, "WPR and policy controller hold different native owner identities")
     return {"seconds": duration, "assigned_policy": record["assigned_policy"], "godot_qpc_epochs_joined": False,
             "production_selection": False, "policy_apis_excluded_from_bands": True}
