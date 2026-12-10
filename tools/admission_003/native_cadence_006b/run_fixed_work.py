@@ -63,7 +63,18 @@ def worker_process_join(document, process):
     expected = runner.restart_context.engine_pid(process) if document["platform"] == "Windows" else process["pid"]
     require(type(expected) is int and expected > 0 and all(a["process_id"] == expected for a in accounts),
             "Native owner belongs to another application process")
+    if document["platform"] == "Windows":
+        creation = process["engine_process"]["start_id"]
+    else:
+        observed = process["process_tree_resources"]
+        require(observed["schema"] == "cybersand.cumulative-recovery.process-tree-observation.v1"
+                and observed["available"] is True and observed["root_pid"] == expected
+                and observed["original_acceptance_unchanged"] is True, "Linux process identity observer unavailable")
+        creation = observed["root_start_id"]
+        require([expected, creation] in observed["process_identities"], "Linux creation identity was not observed")
+    require(type(creation) is int and creation > 0, "Actual application process creation identity absent")
     return {"launcher_pid":process["pid"], "native_owner_process_id":expected,
+            "native_owner_start_id":creation,
             "native_owner_thread_id":accounts[0]["thread_id"],
             "authority":"Original Win32 engine-child identity observer" if document["platform"] == "Windows"
                         else "Original supervisor's actual Linux child PID"}
@@ -84,6 +95,8 @@ def validate_campaign_group(group, source, engine, runtime, host, binaries, *, r
     require([row["requested_arm"] for row in rows] == expected, "Wrong campaign assignment")
     require(len({row["execution_id"] for row in rows}) == 4, "Repeated campaign execution")
     actual = []
+    process_joins = []
+    legacy_join_rows = []
     for index, row in enumerate(rows):
         process = row["process"]
         require(row["failed"] is False and process["status"] == "passed" and type(process["returncode"]) is int
@@ -130,16 +143,35 @@ def validate_campaign_group(group, source, engine, runtime, host, binaries, *, r
         require(process["command"] == expected_command and process["timeout_seconds"] == 240
                 and process["requires_display"] is group["graphical"], "Observed command/watchdog custody")
         document = json.loads(raw.read_bytes(), object_pairs_hook=read_fixed_work.unique)
-        require(worker_process_join(document, process) == row["worker_process_join"], "Application process join changed")
+        computed_join = worker_process_join(document, process)
+        retained_join = row["worker_process_join"]
+        require(type(retained_join) is dict and all(type(retained_join.get(key)) is int for key in
+                ("launcher_pid", "native_owner_process_id", "native_owner_thread_id")), "Derived process join scalar types")
+        if "native_owner_start_id" in retained_join:
+            require(type(retained_join["native_owner_start_id"]) is int and retained_join == computed_join,
+                    "Application process join changed")
+        else:
+            # Frozen initial campaigns emitted this exact four-field derived
+            # join. Authenticate those values unchanged, then independently
+            # derive the missing creation identity from the original retained
+            # OS observer receipt. No old raw/derived record is rewritten.
+            legacy = {key:value for key,value in computed_join.items() if key != "native_owner_start_id"}
+            require(retained_join == legacy, "Legacy derived process join changed")
+            legacy_join_rows.append(index)
+        process_joins.append(computed_join)
         actual.append(readback)
     require(len({row["identity_sha256"] for row in actual}) == 1, "Unequal actual physical work")
     require(len({(row["platform"], row["engine"], row["display_server"]) for row in actual}) == 1,
             "Actual engine/display environment changed")
+    require(len({(r["native_owner_process_id"], r["native_owner_start_id"]) for r in process_joins}) == 4,
+            "Four distinct OS-created application processes are required")
     reference = [actual[0], actual[3]]
     candidate = actual[1:3]
     reference_seconds = sum(row["elapsed_seconds"] for row in reference)/2
     candidate_seconds = sum(row["elapsed_seconds"] for row in candidate)/2
     return {"status": "passed", "balanced_abba_admitted": True, "actual_physical_work_equal": True,
+            "independent_process_creation_joins":process_joins, "legacy_derived_join_rows":legacy_join_rows,
+            "process_creation_authority":"Original retained OS process receipts; independently derived by current validator without changing old records",
             "identity": actual[0]["identity"], "reference_seconds_mean": reference_seconds,
             "candidate_seconds_mean": candidate_seconds,
             "fixed_work_speed_ratio": reference_seconds/candidate_seconds,

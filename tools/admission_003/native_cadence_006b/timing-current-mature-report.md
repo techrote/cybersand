@@ -116,3 +116,35 @@ Independent decomposition receipt:
 Original data remain under `evidence/hosted/actual-timer-path-observation/`.
 No priority, timer-resolution, affinity, simulation-rate, or backlog change is
 authorized by these observations alone.
+
+## Retained observer overhead and CPU-accounting limits
+
+The specialist also independently replayed the eight retained original
+benchmark process receipts and log records, and all four enabled-observer POD
+streams, against the unchanged reader at the exact application source. All
+matched. This is the original ON/OFF/OFF/ON synthetic observer check, separate
+from application admission.
+
+| Requested synthetic work between polls | Observer ON mean wakeups/s | Observer OFF mean wakeups/s | Relative difference |
+|---|---:|---:|---:|
+| 0 us | 1,816.0705 | 1,815.0570 | +0.0558% |
+| 1,000 us elapsed busy loop | 640.5210 | 641.0530 | −0.0830% |
+
+These short comparisons did not show a large observer-induced change in
+synthetic throughput. They do not quantify application observer cost, and they
+do not establish a production timing benefit.
+
+GetProcessTimes reported zero CPU seconds in three of four 1,000-us-body cases;
+the fourth reported 0.0625 seconds. Each completed 3,201–3,206 iterations in
+approximately five seconds. The body's stopping condition is elapsed monotonic
+time, so a nominal 1,000-us interval can include descheduling; these iterations
+do not establish 3.2 seconds of actual executed CPU. Equally, the zero readings
+cannot establish zero CPU consumption or an efficiency improvement. This
+original benchmark retained neither an arithmetic-work counter nor a thread
+cycle counter capable of resolving that ambiguity. QueryThreadCycleTime and
+separate ETW scheduled-running intervals are useful additional observations;
+cycle counts, scheduled-running time, and OS CPU accounting must retain their
+different units and scopes.
+
+Independent receipt:
+`evidence/hosted/actual-overhead-independent-replay.json`.
