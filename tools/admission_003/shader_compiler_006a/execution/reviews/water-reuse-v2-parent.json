@@ -1,0 +1,49 @@
+{
+  "schema": "cybersand.006a.parent-water-v2-review.v1",
+  "provider_artifact": 16434846821,
+  "run": 48604079488,
+  "source": "969334abb9337fa6a57eea0b4a2c618217abc068",
+  "candidate": "water_neighbour_reuse",
+  "observation_sha256": "020569c5591ef13e97a591c920708a177362300fbcbe6fdb7acd0db0cc16e715",
+  "interval_boundary": "frame_post_draw_to_frame_post_draw_v2",
+  "arms": {
+    "B": {
+      "samples": 256,
+      "median_usec": 958348.5,
+      "mean_usec": 959541.5078125,
+      "p95_usec": 972657,
+      "p99_usec": 977975,
+      "effective_fps": 1.04216440024542,
+      "maximum_usec": 984839,
+      "minimum_usec": 948009
+    },
+    "C": {
+      "samples": 256,
+      "median_usec": 937565.5,
+      "mean_usec": 938640.0078125,
+      "p95_usec": 953591,
+      "p99_usec": 965433,
+      "effective_fps": 1.0653711664501702,
+      "maximum_usec": 986107,
+      "minimum_usec": 922398
+    }
+  },
+  "change_percent": {
+    "median_usec": -2.168626548692887,
+    "mean_usec": -2.1782799211729653,
+    "p95_usec": -1.9601976853094172,
+    "p99_usec": -1.282445870293203,
+    "effective_fps": 2.2267855435558204
+  },
+  "block_medians_usec": [
+    959042.5,
+    936096.5,
+    939549.0,
+    957501.5
+  ],
+  "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+  "vendor": "Google Inc. (Microsoft)",
+  "gpu_timing": "unavailable_on_pinned_ANGLE_GLES_path",
+  "classification": "Small measured same-host fixed-input software-component gain; not a substantial gameplay improvement, production selection, physical-GPU result or original numerical/startup admission",
+  "samples_trimmed": false
+}

@@ -61,6 +61,7 @@ jobs:
               'rendering':[control('render-controls',1),control('region-render-controls',1)],
               'full-history':[history('visual'),history('natural')],
               'presentation':[presentation(group) for group in ('sampling','prepass','history','emission','palette')],
+              'sampling':[presentation('sampling')],
               'particles':[dict(kind='particles',group='particles',repeat=1,minutes=360,case_minutes=280,emission=False)],
               'linux-source':[dict(kind='linux',group='source-controls',repeat=1,minutes=360,case_minutes=280,emission=False)],
               'linux-rendering':[dict(kind='linux',group=group,repeat=1,minutes=360,case_minutes=280,emission=False)

@@ -34,13 +34,17 @@ authority for those separate candidates.
 
 The [isolated compiler 006A donor](../systems/material-appearance-and-rendering.md#isolated-shader-compiler-006a)
 starts from published B on [Draft #972](https://github.com/techrote/cybersand/pull/972).
-Actual same-host compiler specimens, original cold application gates and exact
-backend/numerical evidence are separate populations. The first bucket and burn
-representations regressed actual compiler cost; the unannotated staged HLSL
-specimen reached its original API bound twice. Further independent mechanisms
-remain experimental. No shader performance correction or candidate admission
-is established by those adverse results. Native cadence and graphical resource
-reuse remain sibling work; principal #966 and runtime publication stay unchanged.
+The owner now prioritizes sustained shader execution and gameplay responsiveness;
+initial compilation is secondary. Actual same-host execution, original cold
+application gates and exact backend/numerical evidence remain separate. Particle
+guarding retained the expensive executable work, complementary draws worsened
+rendering cost, and compact neighbour selection has shown no material gain.
+The first full-HD observer's binding readback followed warmup, introducing a
+partial interval and queue transient; its raw numerical passes remain valid but
+timings are unqualified. Corrected v2 Water execution and separate cellular/
+corrosion screens continue. No product shader is selected. Native cadence and
+graphical resource reuse remain sibling work; principal #966 and runtime
+publication stay unchanged.
 
 The [Completion005 literal native GL endpoint correction](../systems/material-appearance-and-rendering.md#literal-native-gl-blend-endpoint-restoration)
 reproduces Q's four-byte raw atlas failure and restores all original raw frames

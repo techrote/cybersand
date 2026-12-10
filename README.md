@@ -1,11 +1,12 @@
 
 # CyberSand
 
-The **isolated shader compiler 006A donor — Draft/HOLD** continues P0 admission
+The **isolated shader execution 006A donor — Draft/HOLD** continues P0 admission
 from published B on [PR #972](https://github.com/techrote/cybersand/pull/972).
 The [compiler and rendering contract](docs/systems/material-appearance-and-rendering.md#isolated-shader-compiler-006a)
-separates measured compiler experiments from original Main60, cold90 and exact
-framebuffer qualification. [PR #966](https://github.com/techrote/cybersand/pull/966)
+prioritizes sustained rendering, separates component timing from actual gameplay,
+and retains original Main60, cold90 and exact framebuffer qualification.
+[PR #966](https://github.com/techrote/cybersand/pull/966)
 remains the unchanged principal; this donor publishes no replacement runtime.
 
 The **cumulative Workbench admission recovery — Draft/HOLD** continues

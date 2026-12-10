@@ -27,13 +27,25 @@ headless checks, browser observations, and absent representative GPU profiling.
 **Experimental / Draft / HOLD:** the isolated
 [006A donor #972](https://github.com/techrote/cybersand/pull/972) starts at published B
 `cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f`, tree
-`907bb921f42375afae6b2b909019b5682c7a3ecc`. It investigates actual complete-program
-ANGLE D3DCompile cost while preserving native GL historical framebuffer bytes,
+`907bb921f42375afae6b2b909019b5682c7a3ecc`. The owner redirected its primary
+objective to sustained shader execution and actual gameplay responsiveness;
+initial ANGLE compilation is secondary. It preserves native GL framebuffer bytes,
 the eight-ID outer dispatch, complete domain-OFF, explicit ON, default masks31/7,
 both existing history contracts, authored effects and original precision.
 Regional cache remains default-OFF. Native authority, immutable publications,
 ordinary Workbench/Water controls, cadence, capacity and renderer pins retain
 their existing contracts. This lane changes no native build or runtime pointer.
+
+The [execution registry](../../tools/admission_003/shader_compiler_006a/execution/candidate-registry.json)
+pins separate shader-only implementations. Natural full-HD component intervals,
+raw HDR equality and actual emitted program structure are measured together.
+The initial full-HD cohort has an explicitly retained inventory-after-warmup
+boundary defect, so its timings grant no stationary FPS acceptance; the v2
+observer corrects that ordering and rejects old registration records. Fixed-input
+components on Microsoft Basic Render Driver are not active Water/botanical/
+mechanical simulation, ordinary Workbench UI or physical-GPU performance.
+The original active/paused Main1080 population remains a separate application
+context with authentic native/Rapier provenance and unchanged600×8 samples.
 
 The [source constructors and adverse record](../../tools/admission_003/shader_compiler_006a/ARCHITECTURE-CANDIDATES.md)
 separate exact-operation source hypotheses from actual generated programs.

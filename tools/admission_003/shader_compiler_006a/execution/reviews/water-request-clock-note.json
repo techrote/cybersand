@@ -1,0 +1,8 @@
+{
+  "schema": "cybersand.006a.request-metadata-note.v1",
+  "source": "969334abb9337fa6a57eea0b4a2c618217abc068",
+  "field": ".github/water-shader-execution-006a-request.json:created_utc",
+  "recorded": "2026-12-10T17:31:00Z",
+  "actual_public_commit_utc": "2026-12-10T17:25:58Z",
+  "issue": "The manually entered request timestamp was inaccurate. It is not used by any duration, deadline, clock boundary, natural completion test or qualification reader. Provider run timestamps and actual captured host clocks are authoritative. Preserve the immutable dispatched request without retriggering it."
+}

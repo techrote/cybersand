@@ -97,17 +97,56 @@ It contains 5,768 partially filled Water cells among 16,896 logical cells
 projection reads remain. These are logical input-cell proportions, not exact
 physical-pixel counts or measured shader time.
 
-## Remaining executable and rendering gates
+## Actual preflight confirms the four-read bypass
 
-Actual pinned-engine emission must preserve a valid carrier and an effective
-branch around the four repeated samples. Source-level reuse is insufficient:
-FXC may flatten the branch or alter out-component lowering. Four integer values
-and a validity flag live across base-colour evaluation; added register pressure
-may offset the saved reads. Actual temporaries and instruction/control paths
-must be retained with the full HLSL and DXBC.
+The first actual-engine preflight in
+[run 48604079488](https://github.com/techrote/cybersand/actions/runs/48604079488)
+uses source `969334abb9337fa6a57eea0b4a2c618217abc068`. Provider artifact
+`16433366513` has ZIP SHA256
+`f1eecd581b64592030c039eac7b7efb5a2e0f072b8cd721d0ba744a67a5eb449`.
+Independent replay checked all 201 archive members, 46 committed source inputs,
+the natural successful owned processes, and the actual HLSL, whole DXBC and
+post-clock disassembly joins. The source-pinned finite framebuffer reader
+reports all five standalone rows exact; this population does not replace the
+original affected backend and numerical qualification.
+
+| Actual program | Identity |
+| --- | --- |
+| Complete HLSL SHA256 | `5328a3215673c5eeb1e92971a305db7d5007a6c7281beecb91d0435e84a50b5f` |
+| Whole DXBC SHA256 | `efb33771359cba1e0f449505e3ca41aed2b4670c7f6e8e5d45348a431f476a1a` |
+| Assembly SHA256 | `e4ef0069284069bf2b463febeb926f3f023e4aaf40d2b22f7abe6381b9bfabe0` |
+
+Actual raw IDs survive in register `r8`, in the required x/y/z/w order. The
+validity flag remains in `r5.x` across base-colour evaluation. A real
+`if_z r5.x` encloses the complete fallback gather: 27 instructions, including
+four `sample_l` operations, two vector divisions and the original clamp/decode
+work. A valid carrier bypasses that entire region. The original implicit world
+sample remains outside these controls.
+
+The candidate has 19,400 static instructions versus B's 19,386 and the same
+25 declared temporary registers. It retains all 17 catalogue switches, all
+124 case-label occurrences, all 1,200 `dp3` instructions and all 55 static
+explicit-LOD samples. The fallback samples remain in the binary but cease to
+execute on the valid-carrier path. No missing catalogue work accounts for this
+mechanism. A temporary declaration count does not establish physical register
+occupancy or scheduling cost.
+
+The complete independent receipt is
+`reviews/water-reuse-preflight-48604079488.json`, SHA256
+`4f3953e72d41aad59f8763f674feea0328f1215b8d9bfb134ae2dcecb4c620da`.
+
+## Remaining rendering and performance gates
+
+The first actual program preserves the valid carrier and effective branch, but
+four integer values and a validity flag still live across base-colour
+evaluation. Their changed scheduling may offset the saved reads. The actual
+temporaries and instruction/control paths remain retained with full HLSL and
+DXBC so later source, engine or backend results cannot silently inherit this
+one program's finding.
 
 The actual original-engine finite raw screen and the corrected-boundary natural
-1920×1080 Water comparison must pass without removing samples. Native source
+1920×1080 Water comparison must pass without removing samples. Non-Water
+overhead and actual full-history controls remain separate gates. Native source
 identity does not replace native framebuffer qualification. A component result
 does not establish active Main gameplay, physical-GPU FPS, original Main60 or
 cold90 admission. No performance or numerical approval is granted by this

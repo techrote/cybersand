@@ -39,7 +39,11 @@ def parse(raw):
     return json.loads(raw, object_pairs_hook=pairs, parse_constant=constant)
 
 
-def review(folder: Path, repo: Path, source: str):
+def review(folder: Path, repo: Path, source: str, prefix: str = ""):
+    prefix = prefix.rstrip("/")
+    require(not PurePosixPath(prefix).is_absolute() and ".." not in PurePosixPath(prefix).parts
+            and "\\" not in prefix, "Unsafe standalone collection prefix")
+    scope = prefix + "/" if prefix else ""
     custody = parse((folder / "ARTIFACT-CUSTODY.json").read_bytes())
     archive = folder / "original-artifact.zip"
     raw = archive.read_bytes()
@@ -61,7 +65,7 @@ def review(folder: Path, repo: Path, source: str):
                     "Unsafe ZIP member")
             data = bundle.read(name)
             require(len(data) == row["bytes"] and sha(data) == row["sha256"], "ZIP member identity differs")
-        structure = parse(bundle.read("standalone-dxbc-structure.json"))
+        structure = parse(bundle.read(scope + "standalone-dxbc-structure.json"))
         require(structure["source"]["commit"] == source and structure["disassembly_flags"] == 0
                 and structure["compiler"]["sha256"] == "e37a92636c21318c95894fa24d779db124f8923f4e77b2f35714275cf81a32f7"
                 and structure["actual_compile_flags_observed"] is False, "Actual disassembly boundary differs")
@@ -73,7 +77,7 @@ def review(folder: Path, repo: Path, source: str):
         for program in structure["programs"]:
             arm = program["arm"]
             require(arm in ("baseline", "candidate", "pair"), "Unregistered standalone arm")
-            root = arm + "/"
+            root = scope + arm + "/"
             process = parse(bundle.read(root + "process.json"))
             stage = parse(bundle.read(root + "stage.json"))
             emission = parse(bundle.read(root + "emitted-programs/extraction.json"))
@@ -139,6 +143,7 @@ def review(folder: Path, repo: Path, source: str):
         committed = subprocess.check_output(["git", "-C", str(repo), "show", source + ":" + name], timeout=30)
         require(sha(committed) == digest, "Source inventory does not match external commit: " + name)
     return {"schema": "cybersand.006a.independent-execution-program-review.v1", "source": source,
+            "standalone_collection_prefix": prefix,
             "run": provider["workflow_run"]["id"], "artifact": provider["id"],
             "archive_sha256": sha(raw), "all_zip_members_verified": len(members),
             "committed_source_inputs_verified": len(inputs), "programs": records,
@@ -151,8 +156,9 @@ if __name__ == "__main__":
     parser.add_argument("--folder", type=Path, required=True)
     parser.add_argument("--repo", type=Path, required=True)
     parser.add_argument("--expected-source", required=True)
+    parser.add_argument("--prefix", default="", help="Explicit nested standalone preflight directory inside the provider archive")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    result = review(args.folder, args.repo, args.expected_source)
+    result = review(args.folder, args.repo, args.expected_source, args.prefix)
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print(json.dumps({key: result[key] for key in ("artifact", "all_zip_members_verified", "committed_source_inputs_verified")}))

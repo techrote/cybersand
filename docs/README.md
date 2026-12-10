@@ -10,9 +10,10 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
-**Shader compiler 006A — Experimental / Draft/HOLD:** the
+**Shader execution 006A — Experimental / Draft/HOLD:** the
 [appearance contract](systems/material-appearance-and-rendering.md#isolated-shader-compiler-006a)
-records exact rendering obligations and measured compiler scope.
+records the owner's sustained-rendering priority, exact rendering obligations,
+measured execution scope and secondary compiler evidence.
 [Donor #972](https://github.com/techrote/cybersand/pull/972) remains isolated from
 principal #966, native cadence and resource reuse. The
 [implementation and rejected experiments](../tools/admission_003/shader_compiler_006a/ARCHITECTURE-CANDIDATES.md)

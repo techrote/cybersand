@@ -20,6 +20,15 @@ owns shader semantics and required original gates; the
 [candidate record](../../tools/admission_003/shader_compiler_006a/ARCHITECTURE-CANDIDATES.md)
 retains actual compiler failures and separate source hypotheses. The supervising
 parent and exactly three specialists implement, measure and independently review.
+The owner redirected the mission to sustained shader execution and ordinary
+1920×1080 responsiveness. Initial compilation is secondary. Keep compiler-only
+candidates isolated unless actual sustained rendering and numerical gates pass.
+The current execution registry contains separate neighbour, cellular, corrosion,
+overlay and Water mechanisms. No product shader is selected. Initial full-HD
+cohort timing has a retained post-warmup readback/queue-boundary defect; its exact
+raw pixels remain evidence, but its timings grant no stationary FPS acceptance.
+The corrected v2 observer inventories before warmup and rejects old boundary
+records. Hosted software-rendered components are not physical-GPU gameplay.
 Only explicit request files launch the bounded isolated compiler or original
 affected populations. Original Main60 repetitions use separate fresh Windows
 jobs; the diagnostic compiler process starts only after the original Main exits.

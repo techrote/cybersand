@@ -345,6 +345,21 @@ Small ordinary-scene differences and the timing-boundary defect do not justify
 promoting this candidate. Exact component pixels do not replace native atlas,
 original cross-backend or complete full-history numerical qualification.
 
+The same initial run's neighbour-complement artifact `16431769570` also received
+complete independent replay: all585 members, allfour registered full-HD scenes,
+16 finite/stable byte-exact raw buffers, and its nested five-row strict all-ID
+preflight. All source-pinned reader results reproduce. Actual candidate HLSL is
+`69fce2249965e0783ceb6142a1aa98d887b8a2294c8236ef1986ea9a8c3f2340`
+(206962 bytes), and candidate pixel DXBC is
+`0e8e8975668e2ca3d7aa169033b7df30921b65f4acace2618513d929963c0cad`
+(588940 bytes), decoded alongside the original B program in every scene.
+Untrimmed mixed-boundary diagnostic median changes are Water−0.222%,
+catalogue+0.548%, large-botany+1.318%, and targeted legacy/cellular panels−0.332%.
+No material execution gain is established. The same post-warmup readback/queue
+transient and timing refusal apply. This runner used an EPYC9V74, different from
+the overlay runner's9V45; absolute timings across the two artifacts must not be
+pooled as a same-host comparison.
+
 Any eventual shader or architecture selection still needs the affected original
 native GL byte-exact atlas, actual ANGLE cohorts, original cross-backend/PNG
 tolerances, precision and transport controls, source-admission adversaries,

@@ -1,9 +1,9 @@
 {
   "schema": "cybersand.006a.compiler-experiment-ledger.v1",
-  "cutoff": "2026-12-10T16:11:00Z",
+  "cutoff": "2026-12-10T17:35:00Z",
   "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
   "selected_application_candidate": null,
-  "scope": "Balanced transformed-HLSL compiler specimens, one owned original-compiler CPU profile, and original application observations. Compare timings only within their own same-host matrix. No corrective runtime source is selected. The private synthetic gain reversed; actual emitted private HLSL has different declaration scope and its own pending balanced timing. Pair components lack a qualified complete production host.",
+  "scope": "Retained balanced compiler experiments, owned compiler profile and original Main/cold observations, followed by shader-execution specimens under the owner priority correction. Actual private emitted HLSL has a measured5.827%partial compiler mean gain with mixed original Main60 outcomes, not reliable correction. All production shader/runtime selection remains null; executable work-removal and component pixels do not grant sustained or original-gate admission.",
   "compiler_flags": {
     "flags1": 49152,
     "flags2": 0,
@@ -1409,12 +1409,29 @@
       },
       "candidate_wall_improvement_percent": 48.7308135,
       "candidate_dxbc_sha256": "4e3817b4134b53b0145e7b11619d799758c106b3b4ec1b5243b40013ffb5804f",
-      "disposition": "UNSELECTED suspected miscompilation: all eight flair switches and57case labels absent despite complete original source; actual raw-pixel discriminator pending",
+      "disposition": "UNSELECTED suspected lowering defect: eight core flair switches and57case-label occurrences absent despite complete source. The indexed raw-pixel request was never dispatched before the owner priority change; no pixel defect is established.",
       "application_admission": false,
-      "rendering_parity": false
+      "rendering_parity": null,
+      "rendering_parity_qualification": false,
+      "actual_indexed_framebuffer_run": "not dispatched"
     }
   ],
-  "active_at_cutoff": [],
+  "active_at_cutoff": [
+    {
+      "run_id": 48597037356,
+      "source": "65414409617a8613ce717cefe33894cb672570c7",
+      "population": "initial full-HD cell/corrosion numerical cohorts and retained original Main1080 context",
+      "status": "remaining terminal evidence or independent replay pending",
+      "timing_boundary": "v1 post-warmup readback defect; no precise steady/FPS admission"
+    },
+    {
+      "run_id": 48604079488,
+      "source": "969334abb9337fa6a57eea0b4a2c618217abc068",
+      "population": "separate Water reuse, byte-shift and oriented-rank arms, serial max-parallel1",
+      "status": "reuse preflight exact and actual bypass verified; corrected steady and later arms pending",
+      "timing_boundary": "v2 inventory-before-warmup, explicit frame_post_draw markers required"
+    }
+  ],
   "shortlisted_mechanism": null,
   "compiler_profiles": [
     {
@@ -1474,9 +1491,9 @@
     }
   ],
   "next_discriminators": [
-    "Actual indexed source: strict all256/current/previous framebuffer before any equivalence claim",
-    "Fully initialize both local elements and isolate flair/building families to discriminate indexed lowering",
-    "Guarded complete pair:58row direct and original current/previous/cache transport populations, runtime and source-custody review"
+    "Finish corrected-boundary natural Water B/C/C/B measurements for the three separately registered execution arms; retain every raw interval and exact framebuffer result.",
+    "Recover actual cell-owner and corrosion preflights; verify loop/hash or contribution branch retention and strict pixels. Initial v1 full-HD vectors remain mixed-boundary diagnostics.",
+    "Only a materially positive execution candidate proceeds to non-Water overhead, original native-byte atlas, actual full-history and affected original backend/numerical controls. Existing Main60/cold90 requirements and HOLD disposition remain unchanged."
   ],
   "application_observations": [
     {
@@ -1490,9 +1507,17 @@
       "compiler_correction_accepted": false,
       "actual_input_causality": {
         "actual_HLSL_sha256": "389bdd9787445774880bdf6b33758e7b20f333554c8edb99547564e00a6c67ad",
-        "synthetic_scope_difference": "Actual115 private colour declarations occur inside existing inner-case blocks; synthetic declarations occur immediately outside those blocks. Compiler specialist review; exact scope re-check pending here.",
+        "synthetic_scope_difference": "Independently reconciled115 declaration-scope moves and117 simple-copy parentheses plus bijective local renaming; every other literal/operator/call/control token agrees. Cost is not interchangeable with syntheticb307.",
         "whole_DXBC_equal_B": true,
-        "balanced_actual_input_confirmation": "pending",
+        "balanced_actual_input_confirmation": {
+          "run_id": 48582462589,
+          "baseline_mean_wall_seconds": 57.51449425,
+          "candidate_mean_wall_seconds": 54.16311345,
+          "candidate_mean_change_percent": -5.827019508217268,
+          "whole_DXBC_equal_B_all8": true,
+          "last_candidate_wall_seconds": 60.2402731,
+          "qualification": "partial mean gain only; no reliable Main60 margin or selected correction"
+        },
         "synthetic_negative_is_actual_input_negative": false
       },
       "populations": [
@@ -1594,9 +1619,10 @@
         "sha256": "226db2a074006a1737007edd465d3965b048fd2ea78bd31f1d2719739e109068",
         "bytes": 95028
       },
-      "interpretation": "Mixed original Main60 result: feasible once, not repeatable. Actual captured HLSL differs from synthetic declaration scope; balanced actual-input timing is still required. Neither a compiler correction nor full original rendering qualification is accepted.",
+      "interpretation": "Mixed original Main60: one genuine pass and one genuine failure; separate original cold90 passed. Actual389bdd balanced direct compiler mean improves5.827%, but final candidate repetition is slower than all B repetitions. Original application receipts stay retained; no reliable startup or full original rendering admission.",
       "actual_complete_hlsl_sha256": "389bdd9787445774880bdf6b33758e7b20f333554c8edb99547564e00a6c67ad",
-      "actual_complete_dxbc_sha256": "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+      "actual_complete_dxbc_sha256": "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f",
+      "ledger_annotation_scope": "Latest actual-input matrix joined here; original independent startup receipt remains preserved at its recorded digest."
     }
   ],
   "standalone_draw_pair": {
@@ -1831,12 +1857,13 @@
       "application_admission": false,
       "original_gate_credit": false,
       "scope": "separate fresh arm process first-return; steady force_draw+force_sync includes full active graph, not GPU-only",
-      "disposition": "PROMISING diagnostic only: exact5row pixels, per-row3.8to12.0percent overhead; broader qualification and original application pending"
+      "disposition": "REJECTED for current execution objective: exact5row pixels but every synchronized median3.8to12.0%aboveB. No Main integration for startup speed; source and actual programs retained."
     }
   ],
   "withdrawn_without_dispatch": [
     "indexed-initialized:8mirrored direct calls",
-    "guarded-pair:58row direct standalone screen"
+    "guarded-pair:58row direct standalone screen",
+    "indexed single actual-pixel screen"
   ],
   "owner_priority_correction": {
     "date": "2026-12-10",
@@ -1891,6 +1918,67 @@
       },
       "sustained_performance_credit": false,
       "scope": "Unbalanced B then C;3draw+sync samples per row; only an actual pixel preflight."
+    },
+    {
+      "artifact_id": 16431769570,
+      "archive_sha256": "8d66e306b2222ca6064608e53207c0d63ba3f925ce45011b7f4591f5259f92d2",
+      "archive_bytes": 83318423,
+      "members": 585,
+      "candidate": "neighbor_complement",
+      "run": 48597037356,
+      "source": "65414409617a8613ce717cefe33894cb672570c7",
+      "strict_preflight_raw": "five finite exact first/steady rows",
+      "actual_hlsl_sha256": "69fce2249965e0783ceb6142a1aa98d887b8a2294c8236ef1986ea9a8c3f2340",
+      "actual_dxbc_sha256": "0e8e8975668e2ca3d7aa169033b7df30921b65f4acace2618513d929963c0cad",
+      "actual_execution": {
+        "eligible_predicate_instructions": 17,
+        "prior_union_predicate_instructions": 57,
+        "four_gather_samples_genuinely_conditional": true,
+        "declared_temps": 25,
+        "catalogue_switches": 17,
+        "catalogue_case_occurrences": 124,
+        "frc_written_components_B_union_complement": 4214,
+        "fewer_frc_instructions_is_packing_not_fewer_hashes": true
+      },
+      "sustained_performance_credit": false,
+      "original_gate_credit": false,
+      "receipt": {
+        "path": "compiler/reviews/neighbor-complement-48597037356.json",
+        "sha256": "72cd6c2f604c4f1c10e992dc419d8d65fee4de2510b7092f260580e1d636afa9"
+      },
+      "report": "compiler/EXECUTION-CAUSALITY-03.md"
+    },
+    {
+      "artifact_id": 16433366513,
+      "archive_sha256": "f1eecd581b64592030c039eac7b7efb5a2e0f072b8cd721d0ba744a67a5eb449",
+      "archive_bytes": 12660910,
+      "members": 201,
+      "candidate": "water_neighbour_reuse",
+      "run": 48604079488,
+      "source": "969334abb9337fa6a57eea0b4a2c618217abc068",
+      "strict_preflight_raw": "five finite exact first/steady rows, independently replayed",
+      "actual_hlsl_sha256": "5328a3215673c5eeb1e92971a305db7d5007a6c7281beecb91d0435e84a50b5f",
+      "actual_dxbc_sha256": "efb33771359cba1e0f449505e3ca41aed2b4670c7f6e8e5d45348a431f476a1a",
+      "actual_execution": {
+        "valid_raw_ID_carrier_preserved": true,
+        "repeated_gather_branch_instructions": 27,
+        "repeated_gather_explicit_LOD_samples": 4,
+        "repeated_gather_vector_divisions": 2,
+        "declared_temps_B_and_C": 25,
+        "candidate_static_instructions": 19400,
+        "baseline_static_instructions": 19386,
+        "catalogue_switches": 17,
+        "catalogue_case_occurrences": 124,
+        "strict_raw_HDR_words_independently_checked": 41472000
+      },
+      "sustained_performance_credit": false,
+      "original_gate_credit": false,
+      "corrected_steady_status": "pending",
+      "receipt": {
+        "path": "compiler/reviews/water-reuse-preflight-48604079488.json",
+        "sha256": "4f3953e72d41aad59f8763f674feea0328f1215b8d9bfb134ae2dcecb4c620da"
+      },
+      "report": "compiler/WATER-NEIGHBOUR-REUSE.md"
     }
   ],
   "particle_execution_rejection": {
@@ -1902,5 +1990,70 @@
     "candidate_instructions": 19404,
     "baseline_and_candidate_dp3": 1200,
     "baseline_and_candidate_frc": 2175
+  },
+  "initial_full_HD_diagnostics": {
+    "source": "65414409617a8613ce717cefe33894cb672570c7",
+    "run_id": 48597037356,
+    "boundary_defect": "Binding inventory calls texture.get_image after24warmup draws and beforebegin_usec, creating onepartial interval and draining the graphics queue before later observed intervals.",
+    "all_original_vectors_retained": true,
+    "sample_trimming_or_reconstruction": false,
+    "sustained_or_FPS_acceptance": false,
+    "new_source_correction": "969334abb9337fa6a57eea0b4a2c618217abc068 moves all inventory/allocations before24warmup draws and requires frame_post_draw_to_frame_post_draw_v2 plus every block begin_boundary.",
+    "populations": [
+      {
+        "artifact_id": 16432296006,
+        "archive_sha256": "3c6644ab2ccc8487e6651824675c4d89c5d22b6e986e1faf486a0906dc16c49b",
+        "archive_bytes": 75806425,
+        "members": 481,
+        "candidate": "overlay_override",
+        "finite_raw_reader_status": "five scenes exact/stable; independent replay tracked separately",
+        "untrimmed_median_change_percent": {
+          "water": -0.9746496977244501,
+          "mechanical": -1.2684767485358295,
+          "workbench": -1.3982607639722588,
+          "botanical_large": 0.36156450151778596,
+          "enlarged_body_control": -20.248234578014944
+        },
+        "interpretation": "Actual heavy-work bypass applies to covered pixels. Original small overlays cover roughly0.48%of176x96; enlarged106x56control roughly35.1%. Enlarged-control timing cannot establish ordinary gameplay improvement."
+      },
+      {
+        "artifact_id": 16431769570,
+        "archive_sha256": "8d66e306b2222ca6064608e53207c0d63ba3f925ce45011b7f4591f5259f92d2",
+        "archive_bytes": 83318423,
+        "members": 585,
+        "candidate": "neighbor_complement",
+        "run": 48597037356,
+        "source": "65414409617a8613ce717cefe33894cb672570c7",
+        "strict_preflight_raw": "five finite exact first/steady rows",
+        "actual_hlsl_sha256": "69fce2249965e0783ceb6142a1aa98d887b8a2294c8236ef1986ea9a8c3f2340",
+        "actual_dxbc_sha256": "0e8e8975668e2ca3d7aa169033b7df30921b65f4acace2618513d929963c0cad",
+        "actual_execution": {
+          "eligible_predicate_instructions": 17,
+          "prior_union_predicate_instructions": 57,
+          "four_gather_samples_genuinely_conditional": true,
+          "declared_temps": 25,
+          "catalogue_switches": 17,
+          "catalogue_case_occurrences": 124,
+          "frc_written_components_B_union_complement": 4214,
+          "fewer_frc_instructions_is_packing_not_fewer_hashes": true
+        },
+        "sustained_performance_credit": false,
+        "original_gate_credit": false,
+        "receipt": {
+          "path": "compiler/reviews/neighbor-complement-48597037356.json",
+          "sha256": "72cd6c2f604c4f1c10e992dc419d8d65fee4de2510b7092f260580e1d636afa9"
+        },
+        "report": "compiler/EXECUTION-CAUSALITY-03.md",
+        "finite_raw_reader_status": "four scenes exact/stable; independent replay tracked separately",
+        "untrimmed_median_change_percent": {
+          "water": -0.22213221318639897,
+          "workbench": 0.548064601312559,
+          "botanical_large": 1.3180623096614053,
+          "legacy_plant_cells": -0.3317374688741159
+        },
+        "interpretation": "Real four-read eligibility skip and smaller predicate, but no useful measured component gain; old timing boundary also prevents corrected-registration acceptance."
+      }
+    ],
+    "adapter_scope": "Microsoft Basic Render Driver software through ANGLE; pinned engine GPU timestamps unavailable; not active simulation or physical GPU gameplay."
   }
 }

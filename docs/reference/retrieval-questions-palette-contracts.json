@@ -104,19 +104,21 @@
     },
     {
       "id": "PALETTE-COMPILER-006A",
-      "query": "Do smaller shader bytecode or direct D3DCompile results establish 006A complete shader startup and exact rendering admission?",
+      "query": "Do shorter compiler timings or smaller bytecode establish 006A sustained gameplay rendering, startup and exact numerical admission?",
       "canonical": [
         "systems/material-appearance-and-rendering.md"
       ],
       "facts": [
         "006A is an isolated Draft/HOLD donor from published B; principal #966 and retained native/Rapier runtime identities remain unchanged.",
         "Actual same-host D3DCompile wall and thread CPU costs are separate from original Main60, standalone full-history cold90, natural rendering cost and exact numerical/backend qualification.",
-        "Native GL historical framebuffer bytes, eight-ID dispatch, complete domain-OFF, explicit ON, masks31/7, both history contracts and original tolerances/deadlines remain required; fewer instructions do not establish a compiler improvement."
+        "Native GL historical framebuffer bytes, eight-ID dispatch, complete domain-OFF, explicit ON, masks31/7, both history contracts and original tolerances/deadlines remain required; fewer instructions do not establish a compiler improvement.",
+        "The owner prioritizes sustained shader execution; initial compilation is secondary. Fixed-input software-rendered component intervals do not establish active gameplay or physical-GPU FPS, and the initial full-HD timing-boundary defect grants no stationary frame-time acceptance."
       ],
       "sources": [
         "../tools/admission_003/shader_compiler_006a/compiler/run_specimens.py",
         "../tools/admission_003/shader_compiler_006a/qualification/run_original_controls.py",
-        "../tools/admission_003/shader_compiler_006a/qualification/run_original_full_history.py"
+        "../tools/admission_003/shader_compiler_006a/qualification/run_original_full_history.py",
+        "../tools/admission_003/shader_compiler_006a/qualification/steady_state/README.md"
       ]
     }
   ],
