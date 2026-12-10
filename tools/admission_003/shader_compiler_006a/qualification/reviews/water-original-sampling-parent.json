@@ -1,0 +1,54 @@
+{
+  "all_member_sha256_and_crc": "passed",
+  "all_members": 120,
+  "artifact": {
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16434618777/zip",
+    "created_at": "2026-12-10T18:00:18Z",
+    "digest": "sha256:4a9010f24685f1b1fbc8dae3e602ca3a64b05e46687ed5e601edb8c2ceda268f",
+    "expired": false,
+    "expires_at": "2027-03-10T17:51:54Z",
+    "id": 16434618777,
+    "name": "shader-compiler-006a-original-sampling-r1-e6e1b07202814ded3ceeed15f8175c5a57425201-48609301722-1",
+    "size_in_bytes": 5084384,
+    "updated_at": "2026-12-10T18:00:18Z",
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16434618777",
+    "workflow_run": {
+      "head_branch": "renaissance/admission-003-shader-compiler-006a",
+      "head_repository_id": 1350077435,
+      "head_sha": "e6e1b07202814ded3ceeed15f8175c5a57425201",
+      "id": 48609301722,
+      "repository_id": 1350077435
+    }
+  },
+  "cache_custody": "independently_replayed",
+  "reader_script_sha256": "b282c227fc5dd324de9c52802ac36fc21d576d88ecd9e6f8e10a4d02a0ba3b64",
+  "schema": "cybersand.006a.parent-original-presentation-replay.v1",
+  "scope": "Original numerical population only; no gameplay throughput or full admission claim",
+  "source": "e6e1b07202814ded3ceeed15f8175c5a57425201",
+  "status": "passed",
+  "tree": "a6bb58b9e13f65215d005821daeee7009ffabaf0",
+  "unchanged_original_reader": {
+    "original_report_sha256": "f35d55988458127f0b4177208d183d166d354c8111bd3902eafce6940049959a",
+    "original_result": "passed",
+    "populations": [
+      {
+        "population": "import",
+        "process_seconds": 6.369
+      },
+      {
+        "original_reader": "passed",
+        "population": "sampling-smoke",
+        "process_seconds": 141.517,
+        "raw_log_sha256": "c3c878b9deea79666141ecad6804f97f107ea3ae79c7b4fd906007510cbcaf19",
+        "rows": 4
+      },
+      {
+        "original_reader": "passed",
+        "population": "sampling",
+        "process_seconds": 252.029,
+        "raw_log_sha256": "29c76cea309aab759038a6f108997907b7ddedc15f431b578eb08567fefc320f",
+        "rows": 24
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "cybersand.006a.original-palette-recovery-request.v1",
+  "original_run": 48609302391,
+  "original_attempt": 1,
+  "original_source": "e6e1b07202814ded3ceeed15f8175c5a57425201",
+  "original_tree": "a6bb58b9e13f65215d005821daeee7009ffabaf0",
+  "qualification_rerun": false,
+  "publish_runtime": false,
+  "artifacts": {
+    "linux-visual-0": {
+      "id": 16435773976,
+      "name": "palette-shader-cohort-linux-visual-0-48609302391-1",
+      "size_in_bytes": 1271580721,
+      "digest": "sha256:1268141fc2f8a8344cabc27e2bd46709e2d0a1df89a3837814c50a1d39f9240c"
+    },
+    "linux-visual-1": {
+      "id": 16434283268,
+      "name": "palette-shader-cohort-linux-visual-1-48609302391-1",
+      "size_in_bytes": 1296794544,
+      "digest": "sha256:681aa7d1314c5c04c7ab8c2fa223917d4c0c8dfa7b18dba31e305e93e668cee3"
+    },
+    "linux-main-cache-0": {
+      "id": 16436321404,
+      "name": "palette-shader-cohort-linux-main-cache-0-48609302391-1",
+      "size_in_bytes": 1272558828,
+      "digest": "sha256:d2d68563965bbeb0ffb1b552f5868cbed99147c4e9ee1c99d6535ea56ae6f5f1"
+    },
+    "win32-visual-0": {
+      "id": 16434458499,
+      "name": "palette-shader-cohort-win32-visual-0-48609302391-1",
+      "size_in_bytes": 1269627015,
+      "digest": "sha256:44466a67f34ee5109600edddf0ebd7a74b173e7969ef6ebd6a72bd9b7a0e727a"
+    },
+    "win32-visual-1": {
+      "id": 16437045024,
+      "name": "palette-shader-cohort-win32-visual-1-48609302391-1",
+      "size_in_bytes": 1277185823,
+      "digest": "sha256:5655f3836602d0148676b2bc59d5a9509d553d200b87a920f1d125df10145dc9"
+    },
+    "win32-main-cache-0": {
+      "id": 16436580907,
+      "name": "palette-shader-cohort-win32-main-cache-0-48609302391-1",
+      "size_in_bytes": 1269200523,
+      "digest": "sha256:2b50bfba865cfb3941299c98bd47369965b08623468b86c1b1cefadeadd98fc8"
+    }
+  }
+}

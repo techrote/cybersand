@@ -1,0 +1,56 @@
+name: Admission 003 shader original evidence recovery 006A
+
+on:
+  push:
+    branches: [renaissance/admission-003-shader-compiler-006a]
+    paths: ['.github/shader-palette-recovery-006a-request.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  recover:
+    name: Recover existing original ${{ matrix.population }} evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        population: [linux-visual-1, linux-visual-0, win32-visual-0, win32-visual-1, linux-main-cache-0, win32-main-cache-0]
+    steps:
+      - name: Check out the reviewed recovery helper and exact retained source
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 64
+          lfs: false
+          persist-credentials: false
+      - name: Select Python
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate completed original ZIP and retain all scientific evidence
+        timeout-minutes: 25
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REF_NAME" = renaissance/admission-003-shader-compiler-006a
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python tools/admission_003/shader_compiler_006a/qualification/recover_palette_evidence.py \
+            --repo . --request .github/shader-palette-recovery-006a-request.json \
+            --population '${{ matrix.population }}' \
+            --output 'build/original-palette-recovery/${{ matrix.population }}'
+      - name: Preserve original scientific members and full recovery custody
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-palette-recovered-${{ matrix.population }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/original-palette-recovery/${{ matrix.population }}/
+          if-no-files-found: error
+          retention-days: 90
