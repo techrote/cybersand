@@ -1,0 +1,233 @@
+{
+  "schema": "cybersand.006c.render-final-scoped-selection-review.v1",
+  "reviewed_at_utc": "2026-12-10T15:47:39.207684+00:00",
+  "reviewer": "render_reuse specialist",
+  "parent_source_reviewed": "9156143f300ee85af190cd4c29720ea7df14de33",
+  "frozen_qualified_production_source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+  "frozen_qualified_tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+  "production_identity": {
+    "godot/scripts/main.gd": {
+      "sha256": "6b29725318f728fb3cba3967064deae71bc6c6b9cd87c7894ff1874da38b214d",
+      "unchanged_from_af87": true
+    },
+    "godot/scripts/emission_presentation_reuse.gd": {
+      "sha256": "bfdf3a02c144c9bc8c3f93b070aa84733068614fb15ded2203dd08cfa946cc20",
+      "unchanged_from_af87": true
+    },
+    "godot/scripts/exact_material_upload.gd": {
+      "sha256": "8ac0d79371b00aa64d0d41e80698c4845d6582e423d2dbc4e72cdfe6844a06aa",
+      "unchanged_from_af87": true
+    },
+    "godot/scripts/palette_material_domain_certificate.gd": {
+      "sha256": "29feb0d05a230242d1f9cc95ffff1cfe652d6ed4dc9be620958802dfee30cf3b",
+      "unchanged_from_af87": true
+    },
+    "godot/scripts/vapour_source_certificate.gd": {
+      "sha256": "e201d6d0615c7fd7281cf55f97d213af017d8c5139fbf1715e40b15b3f68dde0",
+      "unchanged_from_af87": true
+    }
+  },
+  "recommendation": {
+    "disposition": "Experimental / Draft / HOLD",
+    "independently_useful_graphical_donor": "Supported in the evidenced static/settled presentation and selected ordinary populations; preserve complete adverse scope.",
+    "cumulative_foundation_admission": false,
+    "enable_upload_or_emission_by_default": false,
+    "scan_on_branch_default": "Defensible as a narrowly eligible, independently checked predicate implementation in this experimental branch; no universal application speed claim and no canonical default change authorization.",
+    "pending_work": "Whole-original local B/C/C/B session is active at review time; no outcome or repeatability is inferred from an unfinished session."
+  },
+  "configuration_contract": [
+    {
+      "selector": "CYBERSAND_VAPOUR_NATIVE_SCAN",
+      "default": "ON for unset or exact1; other values use literal path",
+      "eligibility": "Built-in valid RG8 Image, no mipmaps, at least4096pixels, existing proof budget at most4194304pixels/8388608bytes, existing static CyberNativeCellWorld.presentation_material_domain available and returns exactly32bitmapbytes.",
+      "fallback": "R8, small planes, unsupported helper or unexpected return preserve original duplicate/convert/count path.",
+      "scope": "Only exact Smoke4/Steam22 absence predicate; no new native source, World, tick, upload, resource authority or shader arithmetic."
+    },
+    {
+      "selector": "CYBERSAND_EXACT_MATERIAL_UPLOAD",
+      "default": "OFF; exact1 requests",
+      "eligibility": "Exact full-byte equality, retained private backing identity/epoch, pinned engine and sole-owner observer contract; both history objects remain independently tracked.",
+      "fallback": "Literal original upload when identity/equality/ownership is unknown.",
+      "scope": "Avoids eligible redundant texture updates; does not grant native or GPU completion and is not a universal speed selection."
+    },
+    {
+      "selector": "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE",
+      "default": "OFF; exact1 requests",
+      "eligibility": "Requires exact material-content proof, therefore current implementation also requires exact-upload1, plus complete emission shader/LUT, both histories, source/target/consumer, world/generation, camera/sampling/HDR and zero-emission proof.",
+      "fallback": "Literal emission producer for animated or nonzero/uncertain domain, changed dependency, foreign observer, blocking signals or retirement.",
+      "scope": "Returned emission target only; complete palette, TIME effects, histories and glow composition remain authored. Regional cache remains defaultOFF."
+    }
+  ],
+  "positive_evidence": [
+    {
+      "scope": "Scan predicate and original scan-only controls",
+      "record": "../README.md; parent/probe_vapour_scan.gd",
+      "facts": "12930 parity assertions, all256IDs and condition-lane controls; original certificate62 and actual-pixel59 controls; scan-only exact source86a624506 passed its six actual hosted jobs."
+    },
+    {
+      "scope": "Main source-separated zero-native projection replay",
+      "record": "../publication/main-source-bccb-summary.json",
+      "mean_frame_ms_B_C": [
+        58.804,
+        41.116
+      ],
+      "p99_frame_ms_B_C": [
+        147.434,
+        95.552
+      ],
+      "CPU_seconds_per72publication_block_B_C": [
+        23.415,
+        14.53
+      ],
+      "limit": "Authentic historical projection through real Main; not complete Mature physical work."
+    },
+    {
+      "scope": "Completed ordinary native Steps",
+      "record": "../qualification/LOCAL-FIXED-WORK-RESULTS.md",
+      "facts": "Equal640Steps, both material histories, per-Step work and native endpoint identities; Empty, sparse, Water and dense means improved."
+    },
+    {
+      "scope": "Previously failed original graphical routes",
+      "facts": "Focused869.406s and explicitdomainOFF1077.964s naturally passed once, each1934checks/722damageSteps/5captures. Original1200s threshold unchanged."
+    }
+  ],
+  "adverse_evidence": [
+    {
+      "scope": "Discriminating scan-only real Main arm",
+      "record": "../publication/OWNERSHIP.md",
+      "publication_ms_literal_scan": [
+        9.457,
+        5.726
+      ],
+      "frame_ms_literal_scan": [
+        53.295,
+        53.999
+      ],
+      "meaning": "Faster predicate/publication did not produce a frame mean win in this arm; isolated CPU data unavailable. This limits default-on performance claims."
+    },
+    {
+      "scope": "Active botanical seed32Steps perprocess",
+      "record": "../qualification/LOCAL-FIXED-WORK-RESULTS.md",
+      "mean_ack_ms_B_C": [
+        62.812,
+        68.18
+      ],
+      "mean_change_pct": 8.55,
+      "median_change_pct": 17.44,
+      "CPU_change_pct": 7.85,
+      "native_wall_bracket_ms_B_C": [
+        20.9623,
+        25.7932
+      ],
+      "outside_native_bracket_ms_B_C": [
+        41.85,
+        42.3869
+      ],
+      "meaning": "Real adverse net observation; native wall can include descheduling/graphics contention. Neither scan/proof/GPU dominance nor a worker cause is established. 61of64candidate observations correctly used literal emission."
+    },
+    {
+      "scope": "Livebody128totalSteps",
+      "record": "../publication/LIVE-BODY-PLAN.md",
+      "mean32Step_block_change_pct": 4.67,
+      "mean_individual_ack_change_pct": 4.71,
+      "p99_ms_B_C": [
+        185.525,
+        242.309
+      ],
+      "p99_change_pct": 30.61,
+      "meaning": "Real adverse mean/tail outcome despite exercised reuse and matched observed active dependencies; two blocks/64Steps per source cannot establish stable universal effects. Full native Cell-state capture unavailable with bodies."
+    },
+    {
+      "scope": "Original hosted acceptance",
+      "record": "../qualification/ORIGINAL-GRAPHICAL-MATRIX.json",
+      "natural_passes": 3,
+      "original_assertion_failures": 1,
+      "original_timeouts": 1,
+      "meaning": "Default gallery assertion fails856.290s after579checks and before any capture; regionalONtimesout1200.001s without terminal. Neither is a shortened success. Hosted failure instantaneousbooleans remain unknown; localB window reproduction does not repair it."
+    }
+  ],
+  "original_route_snapshot": [
+    {
+      "route": "mature-default",
+      "status": "FAIL",
+      "seconds": 856.29,
+      "natural_completion": true,
+      "damage_steps": null,
+      "checks": 579,
+      "captures": 0
+    },
+    {
+      "route": "mature-region-on",
+      "status": "FAIL",
+      "seconds": 1200.001,
+      "natural_completion": false,
+      "damage_steps": null,
+      "checks": null,
+      "captures": 2
+    },
+    {
+      "route": "mature-domain-on",
+      "status": "PASS",
+      "seconds": 1076.485,
+      "natural_completion": true,
+      "damage_steps": 677,
+      "checks": 1889,
+      "captures": 5
+    },
+    {
+      "route": "mature-domain-off",
+      "status": "PASS",
+      "seconds": 1077.964,
+      "natural_completion": true,
+      "damage_steps": 722,
+      "checks": 1934,
+      "captures": 5
+    },
+    {
+      "route": "focused-megaflora",
+      "status": "PASS",
+      "seconds": 869.406,
+      "natural_completion": true,
+      "damage_steps": 722,
+      "checks": 1934,
+      "captures": 5
+    }
+  ],
+  "original_matrix_sha256": "a571b6962b18846c3adf9d722ff0feb625b462be33cdd0109cd9eb06b2faa847",
+  "performance_claim_limits": [
+    "No universal graphical, botanical or live-body acceleration claim.",
+    "Three hosted passes are single observations; two previously failed routes passing once does not establish repeatability.",
+    "DomainONpass uses677damageSteps, not722; historical B/C hosts are unmatched.",
+    "Only focused observed hosted pass is below1000s; engineeringtarget doesnotreplace1200s deadline.",
+    "All local graphical performance is nativeGL software rendering; no physicalNVIDIA1080p60 claim.",
+    "Combined all-on adverse observations do not isolate the default scanner from optional publication/emission costs.",
+    "No projectionpath, physical work, authored effect, history, precision, Step authority or original deadline is traded away."
+  ],
+  "cross_mission_contract": {
+    "source_review": "CROSS-MISSION-REVIEW.json",
+    "source_observed_at_utc": "2026-12-10T15:14:27Z",
+    "A_head": "ee380ba739d9023816498e8f1a7637443396202e",
+    "B_head": "694302d52746a941a7c3a7a3664edcf1cbc768a0",
+    "rules": [
+      "Semantic merge of shared vapour_source_certificate must preserve Cnative scanner while renewing only reviewed Apalette seals; do not replace whole helper.",
+      "Aobserved palette-only shader change does not alter the separate emission shader/LUT and therefore does not itself trigger emission guard. Unknown emission source, changed program layout or changed dependencies require literal fallback or renewed proof.",
+      "Keep private resource ownership, both histories, synchronous revocation before nested draws, target generation and consumer retirement in combinedMain. Both observed siblingMain files equalB; this does not promise a clean futuremerge.",
+      "Bnew native wait bridge requires genuine compiled provenance and fresh combined native bindings. FrozenBnative qualification cannot be rebound to a new binary, and a wait result must never become tick/image/ACK authority.",
+      "Repeat original Step/gallery, all graphical route outcomes, numerical/nativeGLbyte/backend and representative fixedwork controls after actual combinedsource selection. No additive speedup or inherited combined qualification."
+    ]
+  },
+  "archive_requirements": {
+    "raw_directory": "render-evidence/cross-mission",
+    "files": 23,
+    "bytes": 1788112,
+    "source_payloads": 17,
+    "intake_manifest": "render-evidence/cross-mission/source-intake-final.json",
+    "intake_sha256": "c969a7e81c27453c6fadac618528a957a43ec88dafb072b41c42bce4e3924f5d",
+    "independent_review": "qualification-evidence/cross-mission-intake-independent-review.json",
+    "prior_render_archive_contains_this_later_intake": false,
+    "required": "Include entire23-file cross-mission directory and current lane commits in final archive/bundle; prior verified render archive remains unchanged."
+  },
+  "cleanup_receipt": "RECOVERY-CLEANUP-RECEIPT.json",
+  "new_graphical_or_heavy_performance_execution": false,
+  "production_edits": false
+}

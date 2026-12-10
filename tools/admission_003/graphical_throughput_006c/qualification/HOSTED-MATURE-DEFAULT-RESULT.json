@@ -2,9 +2,11 @@
   "schema": "cybersand.006c.independent-hosted-mature.v1",
   "status": "FAIL",
   "route": "mature-default",
+  "independent_reader_sha256": "9ea14a8ba7f4dde1f538327f844db242e13e7c9ee19ba3537a220992f1b7267b",
   "source_commit": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
   "source_tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
   "run": "48569238356",
+  "platform": "windows",
   "receipt_sha256": "541df20e8a05adccd3f78cda11f7ac096000aba12448ce6d3adafd4cd5589114",
   "log_sha256": "ac7032bd6d06909caeaf3083c57faca6ffb81e113711dec8c193e7636814f512",
   "case_seconds": 856.29,
@@ -34,9 +36,13 @@
     "requires_display": true
   },
   "process_outcome": {
+    "status": "failed",
     "returncode": 1,
     "natural_completion": true,
     "termination": null,
+    "timeout_kind": null,
+    "timeout_seconds": 1200.0,
+    "diagnostic_seconds": 0.0,
     "diagnostic_error": true,
     "capture_error": null,
     "launch_error": null
@@ -573,5 +579,16 @@
   "same_host_equal_work_speedup_claim": false,
   "complete_campaign_acceptance": false,
   "physical_gpu_acceptance": false,
-  "failure_scope": "Original adverse process retained; missing terminal/captures are not promoted to natural success."
+  "sampled_process_tree": {
+    "available": true,
+    "observed_cpu_seconds": 3015.953125,
+    "peak_observed_tree_rss_bytes": 959598592,
+    "sample_count": 808,
+    "sample_interval_seconds": 1.0,
+    "observation_errors": [],
+    "sample_clock_origin": "Sampler construction after subprocess launch"
+  },
+  "failure_scope": "Original adverse process retained; missing terminal/captures are not promoted to natural success.",
+  "partial_capture_files": [],
+  "censoring_scope": "Retained progress may include diagnostic intervals around watchdog expiry. Engine and supervisor clock origins are not joined; late progress is not natural completion or a deadline extension."
 }

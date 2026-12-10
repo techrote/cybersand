@@ -237,3 +237,29 @@ Request sequence 3 repeats only the two formerly failing graphical routes
 production source. Workflow concurrency queues it behind sequence 2 without
 cancelling that run. Original deadlines, physical work, fixtures and
 assertions remain unchanged. Every earlier failure remains part of selection.
+
+## Parent attribution and independent selection review
+
+The [critical-path assessment](parent/CRITICAL-PATH-ASSESSMENT.md) distinguishes
+net Main presentation savings from the unchanged 60 Hz growth requirement,
+remaining Step residual, and original admission failures. The
+[source-preservation receipt](parent/SOURCE-PRESERVATION.json) records exact
+unchanged shader/native/worker/fixture boundaries.
+[Rejected alternatives](parent/REJECTED-ALTERNATIVES.md) retain predecessor
+backing-replacement evidence and every adverse scan/transfer/body observation.
+The [independent scoped selection review](render_reuse/FINAL-SCOPED-SELECTION-REVIEW.md)
+supports an experimental donor with opt-in resource reuse, not universal
+application acceleration or broad Mature admission.
+
+Three local original B/C/C/B arms have independently passed while the final B
+arm runs. B00 takes 660.866 seconds with 677 damage Steps; C01 and C02 take
+657.056 and 652.715 seconds with 722 damage Steps each. This is unequal physical
+work, so elapsed differences are not an equal-work whole-case speedup.
+
+Material Lab remains unqualified after an observer setup failure. Its unchanged
+authoring guard correctly refuses a response path inside the repository; the
+new observer also omitted the original Windows MinGW compiler selection. The
+reviewed correction will use a unique owned external profile and restore the
+original compiler choice, preserving the fixture, guard and deadlines. It is
+held until the local four-arm experiment completes so that experiment's
+observer cannot change midway through.

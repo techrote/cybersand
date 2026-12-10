@@ -2,6 +2,7 @@
   "schema": "cybersand.006c.independent-hosted-mature.v1",
   "status": "FAIL",
   "route": "mature-region-on",
+  "independent_reader_sha256": "9ea14a8ba7f4dde1f538327f844db242e13e7c9ee19ba3537a220992f1b7267b",
   "source_commit": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
   "source_tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
   "run": "48569238356",

@@ -64,6 +64,11 @@ def replay(directory, source_root, source_commit, platform_name="windows"):
             value.get("physical_owner_acceptance") is False, "original route scope differs")
     require(value["source"]["commit"] == source_commit and value["source"]["tree"] ==
             git(source_root,"rev-parse",source_commit+"^{tree}").decode().strip(), "exact requested application source/tree differs")
+    if platform_name == "windows":
+        request_bytes = git(source_root,"show",source_commit+":.github/admission-003-graphical-throughput-006c-request.json")
+        request = strict_json(request_bytes)
+        require(value["configuration_source"]["sha256"] == sha(request_bytes) and route in request["routes"]
+                and value["configuration"] == request["configuration"], "Hosted route/configuration differs from its committed request")
     for name in PRODUCTION:
         path = "godot/scripts/"+name
         if source_commit == BASELINE and name in ("exact_material_upload.gd", "emission_presentation_reuse.gd"):
@@ -114,6 +119,7 @@ def replay(directory, source_root, source_commit, platform_name="windows"):
                   "natural_completion":process["natural_completion"]}
     phase = reduce_log(raw,provenance)
     result = {"schema":"cybersand.006c.independent-hosted-mature.v1","status":"FAIL","route":route,
+              "independent_reader_sha256":sha(Path(__file__).read_bytes()),
               "source_commit":source_commit,"source_tree":value["source"]["tree"],"run":value["run_id"],
               "platform":platform_name,
               "receipt_sha256":sha(receipt.read_bytes()),"log_sha256":sha(raw),"case_seconds":process["seconds"],

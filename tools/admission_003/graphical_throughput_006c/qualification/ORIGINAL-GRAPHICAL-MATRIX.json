@@ -1,13 +1,13 @@
 {
   "schema": "cybersand.006c.original-graphical-matrix.v1",
-  "checkpoint_utc": "2026-12-10T15:38:54.527790+00:00",
+  "checkpoint_utc": "2026-12-10T15:44:58.048260+00:00",
   "disposition": "Experimental / Draft / HOLD",
   "fixture": "godot/tests/test_megaflora_performance_app.gd",
   "fixture_sha256": "329a9b224f91ff1766d2c7718e39c759e8d30b8731e627d1eca6e04021173c40",
   "original_watchdog_seconds": 1200,
   "candidate_tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
   "independent_reader": "read_hosted_mature.py",
-  "reader_sha256": "d5a4a50eeee72a1656d60b9311a3d229562bc9dbce20cd05e6d38776b3b06782",
+  "reader_sha256": "9ea14a8ba7f4dde1f538327f844db242e13e7c9ee19ba3537a220992f1b7267b",
   "rows": [
     {
       "route": "mature-default",
@@ -38,7 +38,7 @@
         "receipt_sha256": "541df20e8a05adccd3f78cda11f7ac096000aba12448ce6d3adafd4cd5589114",
         "log_sha256": "ac7032bd6d06909caeaf3083c57faca6ffb81e113711dec8c193e7636814f512",
         "report": "HOSTED-MATURE-DEFAULT-RESULT.json",
-        "report_sha256": "c33e6727b6bc1c45fd6cee3f69b78ee641b0766ff19a43b169057ec91d5d2967",
+        "report_sha256": "f6735ab931eba59964f44d17d244ff3e5bbb8829706673773d4651eff3d32d56",
         "artifact": 16418279199,
         "artifact_zip_sha256": "e226586b1af0d0e63ffa1437bb21be0c070959634ff0021c3289f226bd5b6a85",
         "repeat_observations": 1,
@@ -90,7 +90,7 @@
           "world_generation": 3
         },
         "report": "HOSTED-MATURE-REGION-ON-RESULT.json",
-        "report_sha256": "796999d2a4b55e179e7f6ef9e4df071d217dfafc2cde43d28ee51942d334b7ae",
+        "report_sha256": "8f03e7b72c35e10abeb5e64c0f56af2335b87c6007ca8f61e1f81b60e8d2b2e8",
         "artifact": 16422318523,
         "artifact_zip_sha256": "44696d6edd90c6bed56c2049f108f27913dd3cabb0816fe50e9d45b7be7951e7",
         "repeat_observations": 1
@@ -118,7 +118,7 @@
         "log_sha256": "bbcc5a1d3a1923c69ca23205e04a4c713cb6c00c83963e7f7cc9e93aa535608e",
         "captured_png_files_verified": 5,
         "report": "HOSTED-MATURE-DOMAIN-ON-RESULT.json",
-        "report_sha256": "7217e7190a4e62d308aa777d89ec71e682d1ff5e540ac52dfe392a2def4348da",
+        "report_sha256": "58483e82724fb0cce8aebfe33021b817684a2549346486bacfc4ad4387d24ef4",
         "repeat_observations": 1,
         "artifact": 16420851120,
         "artifact_zip_sha256": "dd12ab68ea6e6a5ab49967850b8bcf2b9a944808bdffcc9c4e882f2318251e18"
@@ -146,7 +146,7 @@
         "log_sha256": "9d385bb7c72d2fb36428c8be4e034ea94e3b5df5780e0dc9f48c78ab2dd8c187",
         "captured_png_files_verified": 5,
         "report": "HOSTED-MATURE-DOMAIN-OFF-RESULT.json",
-        "report_sha256": "b0255376f3e4cfef063643c4fbd07e292c4758d23246a43f04bf05d9ce364ac4",
+        "report_sha256": "3c797cdf53e5892d6e72d548eed36776420734e30463f791ac4391d9dd315e08",
         "repeat_observations": 1,
         "artifact": 16419165892,
         "artifact_zip_sha256": "f7837a02475e31e69d21328971f97962774a3529fd37b296573cce24302ae537"
@@ -174,7 +174,7 @@
         "log_sha256": "48f0196b4b1b7c22c4bab9ddf2edc6e2a29c50bda56b880c15e604364006eecc",
         "captured_png_files_verified": 5,
         "report": "HOSTED-FOCUSED-MEGAFLORA-RESULT.json",
-        "report_sha256": "8a90a1cb4cd0181b7fc6669a81b9350095de610b936df3432377aa5720db302a",
+        "report_sha256": "b1f4cd1644c3d25d21fbb68821d48b0da4b0119947902170209ac2821268bb48",
         "repeat_observations": 1,
         "artifact": 16417089196,
         "artifact_zip_sha256": "1d171f65b0e5e0faf14805f6c845a0260d8d85ee1c53015ae73382a7d1cefff5"

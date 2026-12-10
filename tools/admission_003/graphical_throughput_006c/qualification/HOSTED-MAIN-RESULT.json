@@ -1,6 +1,7 @@
 {
   "schema": "cybersand.006c.independent-original-route.v1",
   "route": "main",
+  "independent_reader_sha256": "014ca84695287dafb4a9553b5a571959b4da4b8e9ae11895f296396881ee262f",
   "status": "PASS",
   "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
   "tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
@@ -23,6 +24,31 @@
     {
       "name": "test_cumulative_mechanical_workbench",
       "status": "PASS",
+      "original_registration": {
+        "estimated_seconds": 15.0,
+        "flags": [
+          "--rendering-driver",
+          "opengl3_angle",
+          "--script",
+          "res://tests/test_cumulative_mechanical_workbench.gd"
+        ],
+        "name": "test_cumulative_mechanical_workbench",
+        "requires_display": true,
+        "timeout_seconds": 600.0
+      },
+      "actual_command": [
+        "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+        "--rendering-method",
+        "gl_compatibility",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\cybersand\\cybersand\\godot",
+        "--rendering-driver",
+        "opengl3_angle",
+        "--script",
+        "res://tests/test_cumulative_mechanical_workbench.gd"
+      ],
       "case_seconds": 40.444,
       "original_watchdog_seconds": 600.0,
       "log_sha256": "d4f80f27ad4c92058d65acc50c4034f56ba7a0b2f11bbd2f1924f0fd108f3283",

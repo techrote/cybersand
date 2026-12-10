@@ -30,6 +30,11 @@ def replay(directory, root, source):
             "Known original artifact scope required")
     require(value["source"]["commit"] == source and value["source"]["tree"] ==
             git(root, "rev-parse", source + "^{tree}").decode().strip(), "Exact requested source/tree differs")
+    request_bytes = git(root, "show", source + ":.github/admission-003-graphical-throughput-006c-request.json")
+    request = strict_json(request_bytes)
+    require(value["configuration_source"]["sha256"] == hashlib.sha256(request_bytes).hexdigest()
+            and route in request["routes"] and value["configuration"] == request["configuration"],
+            "Executed route/configuration differs from the committed hosted request")
     require(value["original_inputs"] == protected_inputs(root), "Original source/registration/predicates changed")
     for name in PRODUCTION:
         path = "godot/scripts/" + name
@@ -64,6 +69,7 @@ def replay(directory, root, source):
                    and process.get("capture_error") is None and process.get("launch_error") is None
                    and 0 < process["seconds"] <= item["case"]["timeout_seconds"])
         row = {"name": item["case"]["name"], "status": "PASS" if natural else "FAIL",
+               "original_registration":item["case"], "actual_command":process["command"],
                "case_seconds": process["seconds"], "original_watchdog_seconds": item["case"]["timeout_seconds"],
                "log_sha256": sha(path), "natural_completion": process["natural_completion"], "returncode": process["returncode"]}
         text = path.read_text(encoding="utf-8-sig")
@@ -82,6 +88,16 @@ def replay(directory, root, source):
             if case.requires_display:
                 require("--headless" not in process["command"] and not process.get("skip_messages"), "Skipped original graphical work")
             row["original_reader"] = validate_case(case, process, text, folder, source, "windows", ROUTES[route], originals)
+            if case.name == "test_workbench_wave":
+                terminals = [strict_json(line.split(" ", 1)[1]) for line in text.splitlines()
+                             if line.startswith("WORKBENCH_WAVE_RESULT ")]
+                require(len(terminals) == 1 and terminals[0]["failures"] == 0 and terminals[0]["failure_details"] == [],
+                        "Original Wave terminal failed or missing")
+                row.update(assertions=terminals[0]["assertions"], native_ticks=terminals[0]["native_ticks"])
+            if case.name == "test_liquid_default_resource_lifetime":
+                footer = "LIQUID_DEFAULT_RESOURCE_LIFETIME: 11 assertions; 0 failures"
+                require(text.splitlines().count(footer) == 1, "Original liquid lifetime terminal missing")
+                row["assertions"] = 11
             if route == "main":
                 terminals = [strict_json(line.split(" ", 1)[1]) for line in text.splitlines()
                              if line.startswith("CUMULATIVE_MECHANICAL_WORKBENCH ")]
@@ -109,6 +125,7 @@ def replay(directory, root, source):
                 "peak_observed_tree_rss_bytes", "sample_count", "observation_errors", "sample_interval_seconds")}
             rows.append(row)
     result = {"schema": "cybersand.006c.independent-original-route.v1", "route": route,
+              "independent_reader_sha256":sha(Path(__file__)),
               "status": "PASS" if value["status"] == "passed" and value["completed"] and not value["errors"]
               and all(x["status"] == "PASS" for x in rows) else "FAIL",
               "source": source, "tree": value["source"]["tree"], "run": value["run_id"], "host": value["host"],

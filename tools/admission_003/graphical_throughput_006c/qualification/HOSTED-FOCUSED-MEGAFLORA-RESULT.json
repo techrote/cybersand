@@ -2,9 +2,11 @@
   "schema": "cybersand.006c.independent-hosted-mature.v1",
   "status": "PASS",
   "route": "focused-megaflora",
+  "independent_reader_sha256": "9ea14a8ba7f4dde1f538327f844db242e13e7c9ee19ba3537a220992f1b7267b",
   "source_commit": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
   "source_tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
   "run": "48569238356",
+  "platform": "windows",
   "receipt_sha256": "7a0cda948b662b9263f26d2fb158bffd86cbbbb3e32fef589a40d784b499f9ba",
   "log_sha256": "48f0196b4b1b7c22c4bab9ddf2edc6e2a29c50bda56b880c15e604364006eecc",
   "case_seconds": 869.406,
@@ -34,9 +36,13 @@
     "requires_display": true
   },
   "process_outcome": {
+    "status": "passed",
     "returncode": 0,
     "natural_completion": true,
     "termination": null,
+    "timeout_kind": null,
+    "timeout_seconds": 1200.0,
+    "diagnostic_seconds": 0.0,
     "diagnostic_error": false,
     "capture_error": null,
     "launch_error": null
@@ -845,10 +851,20 @@
     "remaining_application_wall_seconds": null,
     "remaining_wall_reason": "No source-bound process receipt has been joined; initial/final work and gaps are unmeasured."
   },
+  "checks": 1934,
+  "original_failures": [],
   "same_host_equal_work_speedup_claim": false,
   "complete_campaign_acceptance": false,
   "physical_gpu_acceptance": false,
-  "checks": 1934,
+  "sampled_process_tree": {
+    "available": true,
+    "observed_cpu_seconds": 3168.765625,
+    "peak_observed_tree_rss_bytes": 960172032,
+    "sample_count": 812,
+    "sample_interval_seconds": 1.0,
+    "observation_errors": [],
+    "sample_clock_origin": "Sampler construction after subprocess launch"
+  },
   "natural_completion": true,
   "damage_steps": 722,
   "growth": [

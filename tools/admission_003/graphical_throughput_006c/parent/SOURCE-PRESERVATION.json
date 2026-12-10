@@ -1,0 +1,100 @@
+{
+  "schema": "cybersand.006c.source-preservation.v1",
+  "observed_utc": "2026-12-10T15:48:09.800873+00:00",
+  "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "production_candidate": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+  "observed_evidence_head": "9156143f300ee85af190cd4c29720ea7df14de33",
+  "scope": "Exact Git source equality; these checks do not infer runtime correctness or physical performance",
+  "production_files": [
+    {
+      "path": "godot/scripts/main.gd",
+      "sha256": "6b29725318f728fb3cba3967064deae71bc6c6b9cd87c7894ff1874da38b214d",
+      "head_equal": true
+    },
+    {
+      "path": "godot/scripts/emission_presentation_reuse.gd",
+      "sha256": "bfdf3a02c144c9bc8c3f93b070aa84733068614fb15ded2203dd08cfa946cc20",
+      "head_equal": true
+    },
+    {
+      "path": "godot/scripts/exact_material_upload.gd",
+      "sha256": "8ac0d79371b00aa64d0d41e80698c4845d6582e423d2dbc4e72cdfe6844a06aa",
+      "head_equal": true
+    },
+    {
+      "path": "godot/scripts/palette_material_domain_certificate.gd",
+      "sha256": "29feb0d05a230242d1f9cc95ffff1cfe652d6ed4dc9be620958802dfee30cf3b",
+      "head_equal": true
+    },
+    {
+      "path": "godot/scripts/vapour_source_certificate.gd",
+      "sha256": "e201d6d0615c7fd7281cf55f97d213af017d8c5139fbf1715e40b15b3f68dde0",
+      "head_equal": true
+    }
+  ],
+  "protected_paths": [
+    {
+      "path": "godot/shaders",
+      "identical_to_B": true
+    },
+    {
+      "path": "godot/native_extension",
+      "identical_to_B": true
+    },
+    {
+      "path": "native",
+      "identical_to_B": true
+    },
+    {
+      "path": "materials",
+      "identical_to_B": true
+    },
+    {
+      "path": "godot/scripts/simulation_worker.gd",
+      "identical_to_B": true
+    },
+    {
+      "path": "godot/scripts/shared_workbench.gd",
+      "identical_to_B": true
+    },
+    {
+      "path": "godot/project.godot",
+      "identical_to_B": true
+    },
+    {
+      "path": "godot/tests/test_megaflora_performance_app.gd",
+      "identical_to_B": true
+    },
+    {
+      "path": "godot/tests/fixtures/megaflora_performance_rest_cut.json",
+      "identical_to_B": true
+    }
+  ],
+  "modified_or_deleted_original_tests": [],
+  "modified_or_deleted_original_workflows": [],
+  "added_test_paths": [
+    "godot/tests/bench_graphical_006c_emission_reuse.gd",
+    "godot/tests/probe_exact_material_upload_006c.gd",
+    "godot/tests/probe_graphical_006c_emission_reuse.gd",
+    "godot/tests/probe_graphical_fixed_steps_006c.gd",
+    "godot/tests/probe_graphical_phases_006c.gd",
+    "godot/tests/probe_main_emission_replay_006c.gd",
+    "godot/tests/probe_main_live_body_steps_006c.gd",
+    "godot/tests/probe_main_publication_replay_006c.gd",
+    "godot/tests/probe_main_source_replay_006c.gd",
+    "godot/tests/probe_step_gallery_boundary_006c.gd",
+    "godot/tests/probe_step_publication_counts_006c.gd",
+    "godot/tests/test_exact_material_upload_006c.gd"
+  ],
+  "runtime_source_unchanged": {
+    "native": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+    "rapier": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52"
+  },
+  "contract_limits": [
+    "No claim that preserving source proves whole-application acceptance.",
+    "The native source identities remain distinct from application B and this donor.",
+    "Additive observers do not replace original registrations, assertions or deadlines.",
+    "Original shader bytes are unchanged; exact GPU product claims require the retained actual readbacks."
+  ],
+  "result": "PASS"
+}

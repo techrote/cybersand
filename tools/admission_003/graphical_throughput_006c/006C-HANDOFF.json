@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.admission-003.006c.handoff.v1",
-  "checkpoint_utc": "2026-12-10T15:42:17.037472+00:00",
+  "checkpoint_utc": "2026-12-10T16:10:44.182711+00:00",
   "mission": "ADMISSION-003-GRAPHICAL-THROUGHPUT-RENAISSANCE-006C",
   "disposition": "Experimental / Draft / HOLD",
   "status": "qualification-in-progress",
@@ -135,7 +135,7 @@
       "report": "publication/live-body-source-bccb-summary.json"
     },
     "whole_original_same_host_comparison": {
-      "status": "running",
+      "status": "three independently replayed natural passes; final B arm running",
       "order": [
         "B",
         "C",
@@ -149,7 +149,38 @@
       "native_runtime": "unchanged B",
       "renderer": "local native GL software llvmpipe",
       "performance_claim": false,
-      "purpose": "whole-application matched-host work and cost comparison; retains every assertion/censored/adverse result"
+      "purpose": "whole-application matched-host work and cost comparison; retains every assertion/censored/adverse result",
+      "observed_cases": [
+        {
+          "arm": "B00",
+          "case_seconds": 660.866,
+          "checks": 1889,
+          "growth_ticks": 32769,
+          "damage_steps": 677,
+          "captures": 5,
+          "original_case_cpu_seconds": 3946.94
+        },
+        {
+          "arm": "C01",
+          "case_seconds": 657.056,
+          "checks": 1934,
+          "growth_ticks": 32768,
+          "damage_steps": 722,
+          "captures": 5,
+          "original_case_cpu_seconds": 3633.96
+        },
+        {
+          "arm": "C02",
+          "case_seconds": 652.715,
+          "checks": 1934,
+          "growth_ticks": 32768,
+          "damage_steps": 722,
+          "captures": 5,
+          "original_case_cpu_seconds": 3868.16
+        }
+      ],
+      "equal_work_causal_acceleration_qualified": false,
+      "work_limit": "B00 and C actual growth/damage work differs. Complete8byteCell and growth-work identities are not supplied by originalfixture. Original case sampler is qualified separately; unarchived inlineoutercontroller resources are supplemental only."
     }
   },
   "original_qualification_frontier": {
@@ -241,7 +272,7 @@
     },
     "repeat_request": {
       "sequence": 3,
-      "status": "prepared for branch push",
+      "status": "actual run48583917297 pending behind sequence2",
       "routes": [
         "candidate-controls",
         "mature-domain-off",
@@ -250,7 +281,20 @@
       "production_equal_to": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
       "queued_behind_sequence2": true,
       "original_deadline_seconds": 1200,
-      "complete_campaign": false
+      "complete_campaign": false,
+      "run": 48583917297
+    },
+    "other_completed_original_routes": {
+      "wave": "original1274assertions/35ticks plus originalStep33checks; independentlyreplayed",
+      "step": "original33checks; independentlyreplayed",
+      "liquid": "lifetime11assertions plusdesktophost86assertions/96nativeTicks/95RapierSteps/exact628320Water; independentlyreplayed"
+    },
+    "material_lab": {
+      "status": "unqualified; initial observer setup failure retained",
+      "profile_defect": "Observer places authoring responses inside source repository; unchanged originalLabguard correctly refuses them",
+      "compiler_setup_defect": "Observer omitted originalWindowsMinGW compilerselection",
+      "correction": "External owned temporary profile plus exact originalWindows compilerselection under independentreview; originalfixture/safeguard/deadline unchanged",
+      "correction_not_yet_integrated_reason": "Preserve frozen currentlocalfourarm observer until finalB completes"
     }
   },
   "phase_attribution": {
@@ -319,6 +363,12 @@
       "bytes": 4968852,
       "sha256": "a67777595d0d16e9624f061ef996808d37cc82f2d44914bc6357188ef38cfbce",
       "independently_verified": true
+    },
+    {
+      "commit": "9156143f300ee85af190cd4c29720ea7df14de33",
+      "tree": "2e55cb2489d5e5efb16ab337f667c672f198f9a8",
+      "actual_repeat_run": 48583917297,
+      "production_equal_to": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634"
     }
   ],
   "cross_mission_contract": {
@@ -347,5 +397,11 @@
   },
   "principal_advanced": false,
   "canonical_runtime_pointers_published": false,
-  "ready_or_merge_requested": false
+  "ready_or_merge_requested": false,
+  "parent_source_and_decision_reviews": [
+    "parent/SOURCE-PRESERVATION.json",
+    "parent/CRITICAL-PATH-ASSESSMENT.md",
+    "parent/REJECTED-ALTERNATIVES.md",
+    "render_reuse/FINAL-SCOPED-SELECTION-REVIEW.md"
+  ]
 }
