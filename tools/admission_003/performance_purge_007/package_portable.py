@@ -72,6 +72,11 @@ def hydrate(data: bytes, path: str, args) -> tuple[bytes, dict | None]:
     if pointer is None:
         return data, None
     digest, size = pointer[1].decode(), int(pointer[2])
+    if path == NATIVE and getattr(args, "verified_native_overlay", None):
+        overlay = args.verified_native_overlay["receipt"]
+        return args.native.read_bytes(), {"sha256": overlay["sha256"], "bytes": overlay["bytes"],
+                                          "committed_pointer": False, "original_pointer_sha256": digest,
+                                          "explicit_producer_overlay": True}
     direct = {NATIVE: args.native, RAPIER: args.rapier, CLI: args.cli}
     candidates = [direct[path]] if path in direct else []
     for root in args.hydrate_root:
@@ -192,6 +197,13 @@ def make_package(args) -> dict:
     if args.output.exists():
         raise ValueError("Preserve prior packages: output must be new")
     tree = git(args.repo, "rev-parse", args.source + "^{tree}").decode().strip()
+    overlay = None
+    if getattr(args, "native_overlay", None):
+        if args.native_overlay != "006b02ee":
+            raise ValueError("Unknown native producer overlay")
+        import native_overlay
+        overlay = native_overlay.verify(args.repo, args.source, args.native, git, sha, source_input_equivalence)
+    args.verified_native_overlay = overlay
     args.output.mkdir(parents=True)
     source_files, hydrated = {}, {}
     for name, data in source_payload(args.repo, args.source):
@@ -207,7 +219,19 @@ def make_package(args) -> dict:
         target = args.output / "godot/authoring/worldgen" / recipe.name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(recipe, target)
+    if overlay:
+        original = args.output / "provenance/source-original"
+        original.mkdir(parents=True)
+        original.joinpath("native-runtime-pointer.txt").write_bytes(git(args.repo, "show", args.source + ":" + NATIVE))
+        native_manifest = args.output / "godot/addons/cybersand_native/runtime-provenance.json"
+        shutil.copyfile(native_manifest, original / "native-runtime-provenance.json")
+        producer = args.output / "provenance/native-runtime-producer"
+        shutil.copytree(overlay["producer_directory"], producer)
+        shutil.copyfile(producer / "candidate-provenance.json", native_manifest)
+        write_json(args.output / "provenance/native-runtime-overlay.json", overlay["receipt"])
     runtime = verify_runtime(args.output, args.repo, args.source)
+    if overlay:
+        runtime["native"]["explicit_producer_overlay"] = overlay["receipt"]
     engine = stage_engine(args.engine_package, args.output, notices=args.engine_notices, vc_runtime=args.vc_runtime)
     for name in ["Launch.ps1", "README-OWNER.md"]:
         shutil.copyfile(HERE / name, args.output / name)
@@ -255,6 +279,8 @@ def make_package(args) -> dict:
                     "Canonical top-level generator JSON recipes copied to godot/authoring/worldgen",
                     "Supplemental mission007 observer and portable launchers added outside production paths"],
                 "frame_metric": "RenderingServer.frame_post_draw callback intervals; not measured scanout or GPU execution"}
+    if overlay:
+        manifest["source_transformations"].append("Explicit original 006B producer DLL/candidate-manifest overlay; committed stale B pointer and provenance preserved under provenance/source-original")
     write_json(args.output / "PACKAGE.json", manifest)
     (args.output / "PACKAGE.sha256").write_text(sha(args.output / "PACKAGE.json") + "\n")
     if args.zip:
@@ -274,6 +300,7 @@ def main():
     parser.add_argument("--source", required=True)
     parser.add_argument("--arm", required=True)
     parser.add_argument("--native", type=Path, required=True)
+    parser.add_argument("--native-overlay", choices=["006b02ee"])
     parser.add_argument("--rapier", type=Path, required=True)
     parser.add_argument("--cli", type=Path, required=True)
     parser.add_argument("--engine-package", type=Path, required=True)

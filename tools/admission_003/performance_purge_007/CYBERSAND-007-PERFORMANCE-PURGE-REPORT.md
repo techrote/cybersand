@@ -14,10 +14,13 @@ frame benchmarking.
 
 ## Current product decision
 
-Keep the genuinely useful palette cache, simplify its storage, and remove an
-avoidable CPU image conversion from vapour-source classification. Do not combine
-every donor by default. The selected experimental launcher requests compact RGBA
-storage; the ordinary source default retains paired storage until owner approval.
+Retain the original graphical presentation by default while simplifying two
+CPU operations: vapour-source classification and validated padded-row copying.
+The selected experimental launcher now uses this CPU candidate. Compact RGBA,
+006A Water-neighbour reuse, 006C exact upload reuse and 006C emission reuse are
+individually selectable, alongside their combined mode and the literal paths.
+The earlier sealed evaluator remains recoverable with its original profile.
+No graphical feature has been permanently removed or rejected on software data.
 
 The compact writer stores straight RGBA16F with framebuffer blending disabled.
 It evaluates one material fragment and fetches one cached texel per sample,
@@ -63,7 +66,7 @@ visual downgrade; preserve the ablation for optional hardware comparison.
 This uses matched common material planes and a common appearance table; it is
 not an accepted-main application comparison.
 
-Compact storage passed 31 numerical rendered cases. All paired/RGBA decoded
+Compact storage passed 33 numerical rendered cases. All paired/RGBA decoded
 framebuffers were exactly equal; the new 1920×1080/640×360 capacity case also
 matched direct rendering. Repeated canonical-source and private-writer mutation
 refusals passed. The original material-domain test passed 686 assertions.
@@ -76,6 +79,27 @@ original vapour-certificate assertions. Isolated scan timings improved roughly
 2.7×. This accounts for only part of publication CPU work and does not explain
 the inherited 122–138 ms upload boundary on its own.
 
+The parent replaced per-byte GDScript compaction of validated padded rows with
+native array slices/appends, only for rows of at least 16 bytes. Narrow rows and
+all existing validation, ownership, ordering and ACK paths remain unchanged.
+The independent image oracle matched all 528 retained CPU samples. Representative
+16-byte by 1,024-row compaction fell from 560.88 to 108.67 microseconds; 4,096-byte
+by 128-row compaction fell from 16,824.54 to 490 microseconds. These are isolated
+copy costs, not whole-game improvements. A narrow-row adverse case motivated the
+threshold. Genuine native packets confirmed padded edge rows can occur, without
+establishing their gameplay prevalence. Original full-upload controls passed
+264 assertions in both candidate and literal modes, and patch handoff passed.
+
+The historical 006B Water records now localize 98.99–99.09% of the reported
+upload-call interval to the inherited publication backend. The image-patch and
+content-cache components were each below one millisecond. That backend includes
+the full certificate publication call, not merely GPU execution or a texture
+transfer. An explicit, default-OFF diagnostic separates payload duplication,
+classification, retirement, texture calls, synchronous callbacks and retention.
+Its 2,089 literal and 2,089 exact-reuse direct controls passed, as did the original
+686 domain and 96 upload adversarial assertions. Callback times are inclusive
+and can overlap under reentry; subtracting them cannot infer GPU execution.
+
 ## Regression provenance and scope
 
 Accepted main already contains dual material histories, HDR emission, glow and
@@ -87,10 +111,14 @@ of 006C. The default palette cache entered at
 the inherited direct material evaluation when caching declines its bounds.
 
 006B priority/cadence and optional Step quiescence are not selected defaults.
-006C upload/emission retention remains conditional evidence and is not imported.
-006A's duplicate-neighbour elimination is under review for the compact writer;
-its previous software ANGLE gain is modest and is not added to this candidate's
-measured percentages. No donor or candidate establishes owner TITAN RTX results.
+006C upload/emission retention and 006A duplicate-neighbour elimination are now
+integrated behind explicit default-OFF selectors. Their original source guards
+remain active, including the reconciled vapour-source hashes. The combined
+render source passed the original full-history numerical bounds, 1,081 emission
+assertions and 114 actual graphical upload assertions. These donor percentages
+are never added together. No donor or candidate establishes owner TITAN RTX
+results. The optional simpler Step-status view remains a separate source because
+its measured tails and original contract differences do not justify promotion.
 
 ## Acceptance and remaining work
 
@@ -99,6 +127,17 @@ original authenticated runtime manifests, simple launchers and an additive
 actual-application observer. Native compiled-source identities are preserved.
 The observer records complete post-draw frame populations, effective camera and
 cache state, native progress, upload boundaries and outside-window screenshots.
+An already delivered seven-arm kit also preserves exact 006A/B/C and the earlier
+selective rendering union; its genuine 006B DLL remains attributed to compiled
+source 02ee99eb882890301af2946c4566ab8b64e587eb. A later packaging run is a separate
+execution obligation, not a reason to relabel or rebuild authenticated binaries.
+
+The first hosted attempts failed before application execution: an upstream
+Microsoft licence URL returned 404, a captured base64 licence acquired a Windows
+checkout newline, then three unauthenticated LFS operations timed out. Original
+failures are retained. Exact licensed bytes, a narrow immutable-file attribute,
+and pinned original runtime producer artifacts correct those separate defects
+without weakening any source, signature or binary hash guard.
 
 Next decisions require the actual Main comparison, hosted extracted-package
 execution, applicable original rendering/lifecycle gates and owner physical

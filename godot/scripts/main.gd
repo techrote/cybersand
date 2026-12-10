@@ -5,7 +5,9 @@ const FullImageRingPublisher = preload("res://scripts/full_image_ring_publisher.
 const PalettePresentationCache = preload("res://scripts/palette_presentation_cache.gd")
 const PresentationParticleBounds = preload("res://scripts/presentation_particle_bounds.gd")
 const VapourSourceCertificate = preload("res://scripts/vapour_source_certificate.gd")
+const EmissionPresentationReuse = preload("res://scripts/emission_presentation_reuse.gd")
 const PaletteMaterialDomainCertificate = preload("res://scripts/palette_material_domain_certificate.gd")
+const ExactMaterialUpload = preload("res://scripts/exact_material_upload.gd")
 const PaletteStaticRegionCache = preload("res://scripts/palette_static_region_cache.gd")
 const MaterialPublicationDeadline = preload("res://scripts/material_publication_deadline.gd")
 const MaterialPublicationSteps = preload("res://scripts/material_publication_steps.gd")
@@ -226,6 +228,7 @@ const HARD_SURFACE_FRAME_BUDGET_USEC: int = 750
 const WORKBENCH_HARD_SURFACE_CHUNKS_PER_FRAME: int = 128
 const WORKBENCH_HARD_SURFACE_FRAME_BUDGET_USEC: int = 4000
 const RENDER_PATCH_METADATA_STRIDE: int = 6
+const RENDER_PADDED_BULK_MIN_ROW_BYTES: int = 16
 const RENDER_SNAPSHOT_HZ_PRESETS: Array[int] = [30, 45, 60]
 const BRUSH_SHAPES: Array[String] = ["circle", "square", "rectangle"]
 const BRUSH_MIN_SIZE_PX: int = 1
@@ -392,7 +395,8 @@ const MATERIAL_GROUP_FIRST_IDS: Array[int] = [
 var _palette_presentation_cache = PalettePresentationCache.new()
 var _palette_static_region = PaletteStaticRegionCache.new()
 var _palette_static_region_requested := OS.get_environment("CYBERSAND_PALETTE_STATIC_REGION_CACHE") == "1"
-var _palette_static_region_trace := OS.get_environment("CYBERSAND_PALETTE_STATIC_REGION_TRACE") == "1"
+var _palette_static_region_trace := OS.get_environment("CYBERSAND_PALETTE_STATIC_REGION_TRACE") == "1" \
+	or OS.get_environment("CYBERSAND_EMISSION_REUSE_TRACE") == "1"
 var _palette_static_region_trace_next_usec := 0
 var _palette_static_region_trace_rows := 0
 var _palette_static_region_trace_dropped := 0
@@ -2026,6 +2030,7 @@ var _material_publication_fallback: String = ""
 var _material_publication_last: Dictionary = {}
 var _material_pending_rectangles := PackedInt32Array()
 var _material_image_patch_usec: int = 0
+var _render_padded_bulk_copy := OS.get_environment("CYBERSAND_RENDER_PADDED_COPY") != "literal"
 var _check_ambient_sources := OS.get_environment("CYBERSAND_WORKBENCH_EMPTY_EFFECTS") == "1"
 var _presentation_particle_bounds := PresentationParticleBounds.new()
 var _ambient_sources_absent := false
@@ -2033,7 +2038,14 @@ var _ambient_source_bounds := Rect2i()
 var _ambient_bounds_valid := false
 var _vapour_history_possible := false
 var _vapour_source_certificate := VapourSourceCertificate.new()
+# Isolated experiment only. The complete literal producer remains default.
+# Proof ownership is fixed at launch; a diagnostic literal/reuse arm switch
+# changes target reuse only and cannot change the publication resource owner.
+var _emission_proof_requested := OS.get_environment("CYBERSAND_EXPERIMENTAL_EMISSION_REUSE") == "1"
+var _emission_presentation_reuse_requested := _emission_proof_requested
+var _emission_presentation_reuse := EmissionPresentationReuse.new()
 var _palette_domain_certificate := PaletteMaterialDomainCertificate.new()
+var _exact_material_upload := ExactMaterialUpload.new()
 var _palette_domain_policy := CyberPaletteShader.MaterialDomain.selection_policy(OS.get_environment("CYBERSAND_PALETTE_MATERIAL_DOMAIN"))
 var _palette_domain_requested := _palette_domain_policy != "off"
 # Opt-in, read-only per-callback accounting. No scheduler or render waits.
@@ -2263,7 +2275,7 @@ func apply_player_environment_profile(candidate: Dictionary) -> void:
 
 
 func _ready() -> void:
-	if _palette_domain_requested:
+	if _palette_domain_requested or _emission_proof_requested:
 		_palette_domain_certificate.revoked.connect(_palette_domain_revoked)
 		RenderingServer.frame_pre_draw.connect(_guard_palette_material_domain)
 	# The generic laboratory image is not the requested Workbench world. Keep
@@ -2444,8 +2456,13 @@ func _ready() -> void:
 	create_render_textures()
 	_launcher_ready_progress("render_textures_created",true)
 	material_appearance_lut = CyberMaterialAppearanceLut.create_texture()
-	material_appearance_program = _palette_static_region.create_program_texture(CyberMaterialAppearanceLut.create_program_image()) \
-		if _palette_static_region_requested else CyberMaterialAppearanceLut.create_program_texture()
+	if _emission_presentation_reuse_requested:
+		material_appearance_program = _emission_presentation_reuse.create_program_texture(
+			CyberMaterialAppearanceLut.create_program_image(),
+			_palette_static_region if _palette_static_region_requested else null)
+	else:
+		material_appearance_program = _palette_static_region.create_program_texture(CyberMaterialAppearanceLut.create_program_image()) \
+			if _palette_static_region_requested else CyberMaterialAppearanceLut.create_program_texture()
 	world_view.texture = null if _initial_workbench_presentation_pending else texture
 	configure_material_textures(world_shader)
 	world_shader.set_shader_parameter("material_lut", material_appearance_lut)
@@ -2531,10 +2548,13 @@ func _exit_tree() -> void:
 			"schema":"cybersand.palette-static-region.trace-summary.v1","diagnostic":true,
 			"source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),"process_id":OS.get_process_id(),"owner_id":get_instance_id(),
 			"time_usec":Time.get_ticks_usec(),"region":_palette_static_region.status(),
+			"emission_requested":_emission_presentation_reuse_requested,"emission_reuse":_emission_presentation_reuse.status(),
 			"rows":_palette_static_region_trace_rows,"max_rows":128,"dropped":_palette_static_region_trace_dropped,
 			"observer_calls":_palette_static_region_trace_calls,"observer_elapsed_usec_before_summary":_palette_static_region_trace_elapsed_usec,
 			"scope":"bounded diagnostic counters at Main retirement; natural process completion is separately required"}))
+	_emission_presentation_reuse.retire()
 	_palette_domain_certificate.retire()
+	_exact_material_upload.retire()
 	_palette_static_region.retire()
 	_vapour_source_certificate.retire()
 	_palette_presentation_cache.disable("owner_exit")
@@ -8288,6 +8308,13 @@ func apply_render_patches_to_image(
 				data_offset,
 				data_offset + row_stride * patch_height
 			)
+		elif _render_padded_bulk_copy and row_bytes >= RENDER_PADDED_BULK_MIN_ROW_BYTES:
+			# Native edge clipping can preserve a wider source stride. Copy each
+			# validated row in native array operations instead of one GDScript
+			# assignment per byte. Last-row padding is deliberately not read.
+			for row: int in range(patch_height):
+				var source_row: int = data_offset + row * row_stride
+				compact_cells.append_array(patch_cells.slice(source_row, source_row + row_bytes))
 		else:
 			compact_cells.resize(row_bytes * patch_height)
 			for row: int in range(patch_height):
@@ -8536,15 +8563,21 @@ func finish_texture_upload(world_revision: int, start_usec: int) -> void:
 
 
 func update_render_texture() -> void:
-	if _palette_domain_owner_supported() and texture is ImageTexture:
+	if (_palette_domain_owner_supported() or _emission_certificate_owner_supported()) and texture is ImageTexture:
 		var domain_started := Time.get_ticks_usec()
 		if _palette_domain_certificate.publish(texture as ImageTexture, image, _vapour_source_certificate):
-			_material_publication_last = {"mode":"full", "submitted_bytes":image.get_width()*image.get_height()*render_channels,
-				"candidate_tiles":1,"updated_tiles":1,"tile_count":1,"tile_assembly_usec":0,
+			var exact_reused: bool = _palette_domain_certificate.last_exact_upload_reused
+			_material_publication_last = {"mode":"full", "submitted_bytes":0 if exact_reused else image.get_width()*image.get_height()*render_channels,
+				"authoritative_bytes":image.get_width()*image.get_height()*render_channels,"exact_upload_reused":exact_reused,
+				"candidate_tiles":1,"updated_tiles":0 if exact_reused else 1,"tile_count":1,"tile_assembly_usec":0,
 				"backend_submit_usec":Time.get_ticks_usec()-domain_started,
 				"material_domain":_palette_domain_certificate.status()}
 			return
 		_palette_domain_certificate.refuse("full_publication_fallback")
+	if _exact_material_upload.enabled and texture is ImageTexture \
+			and _exact_material_upload.publish(texture as ImageTexture, image, _vapour_source_certificate, _vapour_certificate_owner_supported()):
+		_material_publication_last = _exact_material_upload.last_update.duplicate()
+		return
 	if _material_full_ring != null:
 		# finish_texture_upload has swapped Main's old pair. The third texture
 		# was absent from that pair; upload there, then bind the exact new pair.
@@ -8617,6 +8650,7 @@ func _material_previous_cpu_image() -> Image:
 
 
 func _create_material_texture_pair(current: Image, previous: Image) -> void:
+	_exact_material_upload.retire()
 	_palette_static_region.refuse("publication_pair_replaced")
 	_palette_domain_certificate.retire()
 	_vapour_source_certificate.retire()
@@ -8651,7 +8685,7 @@ func _create_material_texture_pair(current: Image, previous: Image) -> void:
 		# image, including reset/mode-switch followed by another same-frame edit.
 		_vapour_source_certificate.classify_full(current, world_extent, _vapour_certificate_owner_supported())
 		var domain_pair_created := false
-		if _palette_domain_owner_supported():
+		if _palette_domain_owner_supported() or _emission_certificate_owner_supported():
 			if _palette_static_region_requested:
 				_palette_domain_certificate.set_region_capture(PaletteStaticRegionCache.capture_for_extent(current.get_size()), true)
 			texture = _palette_domain_certificate.create_texture(current, _vapour_source_certificate)
@@ -8666,6 +8700,18 @@ func _create_material_texture_pair(current: Image, previous: Image) -> void:
 					"material_domain":_palette_domain_certificate.status()}
 			else:
 				_palette_domain_certificate.retire()
+		if not domain_pair_created and _exact_material_upload.enabled:
+			texture = _exact_material_upload.create_texture(current, _vapour_source_certificate, _vapour_certificate_owner_supported())
+			previous_texture = _exact_material_upload.create_texture(previous)
+			if texture != null and previous_texture != null:
+				domain_pair_created = true
+				_vapour_source_certificate.register_created(texture as ImageTexture)
+				_vapour_source_certificate.register_created(previous_texture as ImageTexture)
+				_material_publication_last = {"mode":"full", "initialization":true,
+					"initialization_usec":Time.get_ticks_usec()-setup_started,
+					"submitted_bytes":(current.get_width()*current.get_height()+previous.get_width()*previous.get_height())*render_channels}
+			else:
+				_exact_material_upload.retire()
 		if not domain_pair_created:
 			var vapour_payload: Image = current.duplicate()
 			var created_texture: ImageTexture
@@ -8725,8 +8771,12 @@ func material_publication_status() -> Dictionary:
 	result["palette_material_domain_requested"] = _palette_domain_requested
 	result["palette_material_domain_policy"] = _palette_domain_policy
 	result["palette_material_domain"] = _palette_domain_certificate.status()
+	result["exact_material_upload"] = _exact_material_upload.status()
 	result["palette_static_region_requested"] = _palette_static_region_requested
 	result["palette_static_region"] = _palette_static_region.status()
+	result["emission_reuse"] = _emission_presentation_reuse.status()
+	result["emission_proof_requested"] = _emission_proof_requested
+	result["emission_proof_supported"] = _emission_certificate_owner_supported()
 	result["logical_source_format"] = "R8" if render_channels == 1 else "RG8"
 	result["gpu_storage_format"] = "RGBA8_LINEAR" if texture is MaterialPublisher.MaterialPlane else result.logical_source_format
 	if not result.get("initialization", false):
@@ -8766,10 +8816,26 @@ func _palette_domain_owner_supported() -> bool:
 		and _palette_presentation_cache.rendering_contract == PalettePresentationCache.RenderingContract.SELECTED_SHADER
 
 
+func _emission_certificate_owner_supported() -> bool:
+	# Exact material custody is independent of palette specialization. Explicit
+	# domain OFF retains its full selected program; this optional proof only
+	# certifies the original full image uploads for emission-product reuse.
+	return _emission_proof_requested and not _workbench_submission_requested \
+		and DisplayServer.get_name() != "headless" \
+		and RenderingServer.get_current_rendering_driver_name() in ["opengl3", CyberPaletteShader.ANGLE_DRIVER_NAME] \
+		and _material_publication_mode == "full" and _material_full_ring == null \
+		and OS.get_environment("CYBERSAND_DIAG_FULL_IMAGE_SLOTS") != "3" \
+		and RenderingServer.frame_pre_draw.is_connected(_guard_palette_material_domain) \
+		and PaletteMaterialDomainCertificate.frame_callbacks_are_owned(self, RenderingServer.frame_pre_draw.get_connections()) \
+		and _palette_presentation_cache.rendering_contract == PalettePresentationCache.RenderingContract.SELECTED_SHADER
+
+
 func _palette_domain_revoked() -> void:
 	# Called synchronously on a foreign/nested texture change, before a later
 	# draw can consume an old family subset through the direct or cache route.
 	_palette_presentation_cache.disable("material_domain_revoked")
+	if _emission_presentation_reuse_requested:
+		_emission_presentation_reuse.refuse("material_domain_revoked")
 
 
 func _update_palette_material_domain() -> void:
@@ -8789,6 +8855,13 @@ func _guard_palette_material_domain() -> void:
 	# RenderingServer mutation of these privately owned RIDs violates Main's
 	# existing sole-owner contract and is not a certified external interface.
 	_update_palette_material_domain()
+	if _emission_presentation_reuse_requested:
+		_emission_presentation_reuse.guard(_palette_domain_certificate, texture, previous_texture,
+			glow_enabled and not _initial_workbench_presentation_pending,
+			_emission_certificate_owner_supported() and world_view != null and world_view.is_visible_in_tree()
+			and _emission_presentation_reuse.owns_target(glow_viewport, glow_source, glow_source_shader)
+			and is_instance_valid(glow_overlay) and is_instance_valid(glow_viewport)
+			and glow_overlay.texture == glow_viewport.get_texture(), self, _vapour_source_certificate, world_view, last_uploaded_world_generation)
 	if not _palette_static_region_requested or not _palette_cache_requested \
 			or not _palette_domain_owner_supported() or not world_view.is_visible_in_tree() \
 			or _initial_workbench_presentation_pending:
@@ -8834,6 +8907,7 @@ func _trace_palette_static_region() -> void:
 		"previous_texture_id":previous_texture.get_instance_id() if previous_texture!=null else 0,
 		"shader_id":world_shader.shader.get_instance_id() if world_shader!=null and world_shader.shader!=null else 0,
 		"requested":_palette_static_region_requested,"region":state,
+		"emission_requested":_emission_presentation_reuse_requested,"emission_reuse":_emission_presentation_reuse.status(),
 		"root_hdr_2d":get_viewport().use_hdr_2d,"cache_active":_palette_presentation_cache.active,
 		"cache_reason":_palette_presentation_cache.reason,"publication_mode":_material_publication_mode,
 		"row":_palette_static_region_trace_rows,"max_rows":128,"interval_usec":10000000,
@@ -9151,22 +9225,32 @@ func setup_glow_pipeline() -> void:
 	# The root canvas uses HDR so emissive palette values can exceed 1.0. Glow
 	# itself is produced in a half-resolution viewport and composited once.
 	get_viewport().use_hdr_2d = true
-	glow_viewport = SubViewport.new()
-	glow_viewport.name = "MaterialGlowViewport"
-	glow_viewport.disable_3d = true
-	glow_viewport.transparent_bg = true
-	glow_viewport.use_hdr_2d = true
-	glow_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	add_child(glow_viewport)
+	var emission_target: Dictionary = {}
+	if _emission_presentation_reuse_requested:
+		emission_target = _emission_presentation_reuse.create_target(
+			load("res://shaders/material_emission.gdshader") as Shader)
+	if emission_target.is_empty():
+		glow_viewport = SubViewport.new()
+		glow_viewport.name = "MaterialGlowViewport"
+		glow_viewport.disable_3d = true
+		glow_viewport.transparent_bg = true
+		glow_viewport.use_hdr_2d = true
+		glow_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		add_child(glow_viewport)
 
-	glow_source_shader = ShaderMaterial.new()
-	glow_source_shader.shader = load("res://shaders/material_emission.gdshader") as Shader
-	glow_source = ColorRect.new()
-	glow_source.name = "MaterialEmissionSource"
-	glow_source.color = Color.WHITE
-	glow_source.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	glow_source.material = glow_source_shader
-	glow_viewport.add_child(glow_source)
+		glow_source_shader = ShaderMaterial.new()
+		glow_source_shader.shader = load("res://shaders/material_emission.gdshader") as Shader
+		glow_source = ColorRect.new()
+		glow_source.name = "MaterialEmissionSource"
+		glow_source.color = Color.WHITE
+		glow_source.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		glow_source.material = glow_source_shader
+		glow_viewport.add_child(glow_source)
+	else:
+		glow_viewport = emission_target.viewport
+		glow_source_shader = emission_target.material
+		glow_source = emission_target.source
+		add_child(glow_viewport)
 
 	glow_composite_shader = ShaderMaterial.new()
 	glow_composite_shader.shader = load("res://shaders/glow_composite.gdshader") as Shader
@@ -9192,6 +9276,8 @@ func setup_glow_pipeline() -> void:
 # restoration all route here so the flag, overlay and source updates agree.
 func set_glow_enabled(enabled: bool) -> void:
 	glow_enabled = enabled
+	if _emission_presentation_reuse_requested:
+		_emission_presentation_reuse.set_enabled(enabled and not _initial_workbench_presentation_pending)
 	if glow_overlay != null:
 		glow_overlay.visible = enabled and not _initial_workbench_presentation_pending
 	if glow_viewport != null:

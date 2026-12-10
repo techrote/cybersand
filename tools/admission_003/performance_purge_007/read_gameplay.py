@@ -34,7 +34,9 @@ def reduce(data, package=None):
     require(version.get("hash") == "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88", "Engine source pin changed")
     require(data.get("window_size") == [1920, 1080], "Actual output size changed")
     require(data.get("physics_hz") == 60 and data.get("rectangle_cap") == 32768, "Cadence or capacity changed")
-    require(data.get("workers") == 1 and data.get("max_fps") == 0, "Worker count or frame cap changed")
+    require(data.get("workers") in (1, 4, 6) and data.get("max_fps") == 0, "Worker count or frame cap changed")
+    if "effective_workers" in data:
+        require(data["effective_workers"] == data["workers"], "Effective native worker capacity differs from request")
     require(data.get("display") != "headless" and bool(data.get("adapter")), "No actual graphical renderer")
     if package:
         require(data.get("engine_file_sha256") == package["engine"]["Godot_v4.7-stable_win64.exe"]["sha256"], "Engine file differs")
@@ -69,6 +71,7 @@ def reduce(data, package=None):
     for row in uploads:
         require(row["end_usec"] - row["start_usec"] == row["elapsed_usec"] and row["elapsed_usec"] >= 0 and row["accepted"], "Invalid or refused texture publication")
     return {"status": "observed", "source": data["source"], "fixture": data["fixture"], "arm": data["arm"],
+            "requested_workers": data["workers"], "effective_workers": data.get("effective_workers", "unrecorded by earlier observer"),
             "profile": data["profile"], "adapter": data["adapter"], "driver": data["driver"],
             "recipe_sha256": hashlib.sha256(json.dumps(data["recipe"], sort_keys=True).encode()).hexdigest(),
             "frame_ms": stats(intervals), "mean_fps": len(frames) / elapsed,

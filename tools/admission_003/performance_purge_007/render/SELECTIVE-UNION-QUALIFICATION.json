@@ -1,0 +1,429 @@
+{
+  "schema": "cybersand.007.selective-render-union-qualification.v1",
+  "production_source": "441a659e39fe1fce178c457a6502d6805cf27ecf",
+  "executed_source": "4e10dc36f52dff1e381c317c50332588e327d46e",
+  "executed_tree": "caac7c6bc3843ce04de7e8f83ff7f10613640a03",
+  "production_difference": "none; later commit fixes typed resource alias in additive test only",
+  "native_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+  "native_linux_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+  "native_identity": "Exact B LFS pointer authenticated by specimen builder; no rebuild or relabelling",
+  "runtime": "Godot4.7.official5b4e0cb0f",
+  "actual_renderer": "Native OpenGL Mesa llvmpipe LLVM19.1.7; software",
+  "physical_gpu": false,
+  "scope": "Focused original and additive source/render controls. This is not full Main, broad qualification, startup timing, hardware performance, or owner acceptance.",
+  "source_specimen": "/workspace/library-files/cybersand-007-workspace/render-union-specimen02/SOURCE-IDENTITY.json",
+  "graphical": [
+    {
+      "name": "original_sampling",
+      "raw_directory": "union-sampling01-process",
+      "log_sha256": "62fa487ea3ec1845c6a7eb28686b759d24f6950906070d466ed149ef12156743",
+      "execution": {
+        "command": [
+          "/workspace/library-files/cybersand-007-workspace/render-runtime/Godot_v4.7-stable_linux.x86_64",
+          "--path",
+          "/workspace/library-files/cybersand-007-workspace/render-union-specimen02",
+          "--rendering-method",
+          "gl_compatibility",
+          "--rendering-driver",
+          "opengl3",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "res://tests/probe_foundation_palette_sampling.gd"
+        ],
+        "returncode": 0,
+        "seconds": 38.602293727999495,
+        "display": "authenticated local Xorg dummy",
+        "physical_gpu": false,
+        "log_bytes": 25367,
+        "log_sha256": "62fa487ea3ec1845c6a7eb28686b759d24f6950906070d466ed149ef12156743",
+        "script_errors": 0,
+        "engine_errors": 0
+      },
+      "summary": {
+        "adverse_control_rows": 24,
+        "candidate_sha256": "250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840",
+        "control_kind": "changed_player_colour",
+        "control_shader_sha256": "1a74595c0b1bbb5e737e9a1fefc0a8bd4916307fc630ccceb08210fa292c3964",
+        "driver": "opengl3",
+        "failures": 0,
+        "forced_angle_path": true,
+        "readback": "lossless_rgba16f_via_packed_rgba8",
+        "reference_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+        "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "rows": 24,
+        "scope": "Explicit LOD against frozen P3 bounded variant; no FXC or owner claim on native OpenGL",
+        "selected_variant_sha256": "594cde86058047c29d5dc0905a7c0545ad8d7d0aba6cef88e91928b7f637369a",
+        "smoke_only": false
+      },
+      "raw_rows": 24,
+      "requested_options": {
+        "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "1",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1"
+      },
+      "all_first_and_steady_exact": true
+    },
+    {
+      "name": "rgba_layout",
+      "raw_directory": "union-rgba01-process",
+      "log_sha256": "2b0c92c48f33982edb8c3d49555cc0808a4030670261d9e5768e3b9156c61acc",
+      "execution": {
+        "command": [
+          "/workspace/library-files/cybersand-007-workspace/render-runtime/Godot_v4.7-stable_linux.x86_64",
+          "--path",
+          "/workspace/library-files/cybersand-007-workspace/render-union-specimen02",
+          "--rendering-method",
+          "gl_compatibility",
+          "--rendering-driver",
+          "opengl3",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "res://tests/probe_palette_rgba_cache_007.gd"
+        ],
+        "returncode": 0,
+        "seconds": 67.92561543899501,
+        "display": "authenticated local Xorg dummy",
+        "physical_gpu": false,
+        "log_bytes": 47736,
+        "log_sha256": "2b0c92c48f33982edb8c3d49555cc0808a4030670261d9e5768e3b9156c61acc",
+        "script_errors": 0,
+        "engine_errors": 0
+      },
+      "summary": {
+        "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "driver": "opengl3",
+        "failures": 0,
+        "helper_sha256": "a344d8bd084beae907d5e585eea623805259ab9fe5b1a0161fd10ba49de8f629",
+        "palette_sha256": "250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840",
+        "rows": 33
+      },
+      "raw_rows": 33,
+      "requested_options": {
+        "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "1",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1"
+      },
+      "all_exact": true,
+      "domain_programmes": [
+        {
+          "case": "angle_domain_31",
+          "absent_families": 31,
+          "requested_source_driver": "opengl3_angle",
+          "executed_driver": "opengl3",
+          "literal_selected_sha256": "2fe1a33461ab5409eed407de9e2d9877556d6b5903f199812ac1849e7c1a0e84",
+          "candidate_selected_sha256": "2fe1a33461ab5409eed407de9e2d9877556d6b5903f199812ac1849e7c1a0e84"
+        },
+        {
+          "case": "angle_domain_7",
+          "absent_families": 7,
+          "requested_source_driver": "opengl3_angle",
+          "executed_driver": "opengl3",
+          "literal_selected_sha256": "36fa71f1daad6b8d7bb45ceba7447068aed7271b1c765895b815aaaafa04a091",
+          "candidate_selected_sha256": "36fa71f1daad6b8d7bb45ceba7447068aed7271b1c765895b815aaaafa04a091"
+        }
+      ]
+    },
+    {
+      "name": "original_full_history",
+      "raw_directory": "union-full-history01-process",
+      "log_sha256": "281939d1ed665cadbd21d1b626c921346200991cd196c98680acbb997eda37f3",
+      "execution": {
+        "command": [
+          "/workspace/library-files/cybersand-007-workspace/render-runtime/Godot_v4.7-stable_linux.x86_64",
+          "--path",
+          "/workspace/library-files/cybersand-007-workspace/render-union-specimen02",
+          "--rendering-method",
+          "gl_compatibility",
+          "--rendering-driver",
+          "opengl3",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "res://tests/probe_foundation_palette_full_history.gd"
+        ],
+        "returncode": 0,
+        "seconds": 106.39169112299714,
+        "display": "authenticated local Xorg dummy",
+        "physical_gpu": false,
+        "log_bytes": 87745,
+        "log_sha256": "281939d1ed665cadbd21d1b626c921346200991cd196c98680acbb997eda37f3",
+        "script_errors": 0,
+        "engine_errors": 0
+      },
+      "summary": {
+        "adverse_rows": 48,
+        "candidate_source_sha256": "250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840",
+        "candidate_variant_kind": "angle_full_history_transport",
+        "candidate_variant_sha256": "ed331b7a1cbdc7b84d388999c5de005e0952e0a3e1f808bfeedb054107121509",
+        "driver": "opengl3",
+        "failures": 0,
+        "forced_angle_path": true,
+        "full_history_transport": true,
+        "helper_sha256": "a344d8bd084beae907d5e585eea623805259ab9fe5b1a0161fd10ba49de8f629",
+        "output_size": [
+          960,
+          540
+        ],
+        "pixel_bounds": {
+          "alpha": 0.0009765625,
+          "relative_rgb": 0.001953125,
+          "rgba8_codes": 1
+        },
+        "readback": "lossless_rgba16f_via_packed_rgba8",
+        "reference_side_transport": "float32_bits_in_byte_channels_of_RGBA16F",
+        "reference_source_sha256": "d1e8e7d7a4a28ed600d89d10b4e8350d93d6710fa8c1ba8234e4c8856d2d6a2b",
+        "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "resolve_shader_sha256": "73d8ba0be9999d30c818de0cb505bdbde12a0e3ff377000d0f0d7ca31d61a813",
+        "rows": 48,
+        "selector_sha256": "3cda35834a743a62d7548bb8d37b2d1ef56f7c3210d28d2152cf321df293bcd9",
+        "side_shader_sha256": "63edd31aa74c4a8c71a7fa0a80cbccbf99673838cd17ef1805116bc726927aeb",
+        "side_transport": "production_RGBA16F_raw_RGB_alpha_pairs",
+        "smoke_only": false,
+        "transparent_background": false,
+        "wide_row_wrap_supplement": false
+      },
+      "raw_rows": 48,
+      "requested_options": {
+        "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "1",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+        "CYBERSAND_PALETTE_RGBA_CACHE": "1"
+      },
+      "metric_maxima": {
+        "max_alpha": 0.0,
+        "max_linear_rgb": 0.00390625,
+        "max_relative_rgb": 0.00193050193050193,
+        "max_rgba8_code_delta": 1
+      },
+      "all_first_match_steady": true,
+      "all_rgba_refused_for_full_history": true
+    },
+    {
+      "name": "original_emission_reuse",
+      "raw_directory": "union-emission01-process",
+      "log_sha256": "9cdc37f34ad349da8b41c24028c87a0daaecd9a8d1771981e975113d70966000",
+      "execution": {
+        "command": [
+          "/workspace/library-files/cybersand-007-workspace/render-runtime/Godot_v4.7-stable_linux.x86_64",
+          "--path",
+          "/workspace/library-files/cybersand-007-workspace/render-union-specimen02",
+          "--rendering-method",
+          "gl_compatibility",
+          "--rendering-driver",
+          "opengl3",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "res://tests/probe_graphical_006c_emission_reuse.gd"
+        ],
+        "returncode": 0,
+        "seconds": 9.916837129996566,
+        "display": "authenticated local Xorg dummy",
+        "physical_gpu": false,
+        "log_bytes": 225163,
+        "log_sha256": "9cdc37f34ad349da8b41c24028c87a0daaecd9a8d1771981e975113d70966000",
+        "script_errors": 0,
+        "engine_errors": 0
+      },
+      "summary": {
+        "certificate_sha256": "29feb0d05a230242d1f9cc95ffff1cfe652d6ed4dc9be620958802dfee30cf3b",
+        "checks": 1081,
+        "driver": "opengl3",
+        "emission_sha256": "35935a4e0d3793abc5e04bfa9b93eafb8f1e33a6ed55d178ee502ebf770fd62d",
+        "engine": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "failures": 0,
+        "fixture_sha256": "2d994200e644a62d337b7753dfa0ba65d1856d144aaf4d52a0fa1c54a1b3357c",
+        "helper_sha256": "bfdf3a02c144c9bc8c3f93b070aa84733068614fb15ded2203dd08cfa946cc20",
+        "natural_shutdown": true,
+        "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "rows": 86,
+        "schema": "cybersand.006c.emission-reuse.v1",
+        "scope": "additive actual-renderer source and resource controls; no application performance acceptance"
+      },
+      "raw_rows": 86,
+      "requested_options": {
+        "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "1",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1"
+      }
+    },
+    {
+      "name": "original_exact_upload_graphical",
+      "raw_directory": "union-upload01-process",
+      "log_sha256": "cd23bae33288b7e116dab5eec75a11fae3fec90e5be072829e9303fb69bb3deb",
+      "execution": {
+        "command": [
+          "/workspace/library-files/cybersand-007-workspace/render-runtime/Godot_v4.7-stable_linux.x86_64",
+          "--path",
+          "/workspace/library-files/cybersand-007-workspace/render-union-specimen02",
+          "--rendering-method",
+          "gl_compatibility",
+          "--rendering-driver",
+          "opengl3",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "res://tests/test_exact_material_upload_006c.gd"
+        ],
+        "returncode": 0,
+        "seconds": 1.1673791060020449,
+        "display": "authenticated local Xorg dummy",
+        "physical_gpu": false,
+        "log_bytes": 792,
+        "log_sha256": "cd23bae33288b7e116dab5eec75a11fae3fec90e5be072829e9303fb69bb3deb",
+        "script_errors": 0,
+        "engine_errors": 0
+      },
+      "summary": {
+        "actual_texture_readbacks": 18,
+        "backend": "opengl3",
+        "checks": 114,
+        "engine": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "failures": 0,
+        "graphical": true,
+        "native_domain": true,
+        "scope": "additive resource and exact-input controls; not whole-application performance"
+      },
+      "raw_rows": 0,
+      "requested_options": {
+        "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "1",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0"
+      }
+    }
+  ],
+  "headless_original_controls": [
+    {
+      "script": "test_palette_material_domain.gd",
+      "requested006a": "0",
+      "returncode": 0,
+      "sha256": "4c60e065e8ed730698fbfef81582fe2a0c502adec40813fb7e2d5ac298c9919b",
+      "path": "/workspace/library-files/cybersand-007-workspace/render-evidence/union-headless01/0-test_palette_material_domain.gd.log",
+      "summary": [
+        "PALETTE_MATERIAL_DOMAIN_RESULT {\"checks\":686,\"failures\":0,\"native_domain\":true,\"scope\":\"source transform and owned publication controls; not rendered pixels or cold startup\",\"source_sha256\":\"250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840\"}"
+      ]
+    },
+    {
+      "script": "test_exact_material_upload_006c.gd",
+      "requested006a": "0",
+      "returncode": 0,
+      "sha256": "7424bbdbed9abe9cb997559876a645d32718380008cd721f024959fe50b69e80",
+      "path": "/workspace/library-files/cybersand-007-workspace/render-evidence/union-headless01/0-test_exact_material_upload_006c.gd.log",
+      "summary": [
+        "EXACT_MATERIAL_UPLOAD_006C_RESULT {\"actual_texture_readbacks\":0,\"backend\":\"opengl3\",\"checks\":96,\"engine\":{\"build\":\"official\",\"hash\":\"5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88\",\"hex\":263936,\"major\":4,\"minor\":7,\"patch\":0,\"status\":\"stable\",\"string\":\"4.7-stable (official)\",\"timestamp\":0},\"failures\":0,\"graphical\":false,\"native_domain\":true,\"scope\":\"additive resource and exact-input controls; not whole-application performance\"}"
+      ]
+    },
+    {
+      "script": "test_palette_material_domain.gd",
+      "requested006a": "1",
+      "returncode": 0,
+      "sha256": "8d555a5ee3ca0e3dda10f91cb94f1b4f4f3b6b5467b4b62c80d825e8ec99121e",
+      "path": "/workspace/library-files/cybersand-007-workspace/render-evidence/union-headless01/1-test_palette_material_domain.gd.log",
+      "summary": [
+        "PALETTE_MATERIAL_DOMAIN_RESULT {\"checks\":686,\"failures\":0,\"native_domain\":true,\"scope\":\"source transform and owned publication controls; not rendered pixels or cold startup\",\"source_sha256\":\"250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840\"}"
+      ]
+    },
+    {
+      "script": "test_exact_material_upload_006c.gd",
+      "requested006a": "1",
+      "returncode": 0,
+      "sha256": "7424bbdbed9abe9cb997559876a645d32718380008cd721f024959fe50b69e80",
+      "path": "/workspace/library-files/cybersand-007-workspace/render-evidence/union-headless01/1-test_exact_material_upload_006c.gd.log",
+      "summary": [
+        "EXACT_MATERIAL_UPLOAD_006C_RESULT {\"actual_texture_readbacks\":0,\"backend\":\"opengl3\",\"checks\":96,\"engine\":{\"build\":\"official\",\"hash\":\"5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88\",\"hex\":263936,\"major\":4,\"minor\":7,\"patch\":0,\"status\":\"stable\",\"string\":\"4.7-stable (official)\",\"timestamp\":0},\"failures\":0,\"graphical\":false,\"native_domain\":true,\"scope\":\"additive resource and exact-input controls; not whole-application performance\"}"
+      ]
+    }
+  ],
+  "initial_observer_failures": [
+    {
+      "script": "test_selective_render_union_007.gd",
+      "requested006a": "0",
+      "returncode": 1,
+      "sha256": "7140172845ef32198f881ca08fbb9578cac35e5e1a489f4d5b99837a4ad5b68d",
+      "path": "/workspace/library-files/cybersand-007-workspace/render-evidence/union-headless01/0-test_selective_render_union_007.gd.log",
+      "summary": [
+        "SCRIPT ERROR: Parse Error: Cannot assign a new value to a constant.",
+        "SCRIPT ERROR: Parse Error: Cannot assign a new value to a constant.",
+        "ERROR: Failed to load script \"res://tests/test_selective_render_union_007.gd\" with error \"Parse error\"."
+      ]
+    },
+    {
+      "script": "test_selective_render_union_007.gd",
+      "requested006a": "1",
+      "returncode": 1,
+      "sha256": "7140172845ef32198f881ca08fbb9578cac35e5e1a489f4d5b99837a4ad5b68d",
+      "path": "/workspace/library-files/cybersand-007-workspace/render-evidence/union-headless01/1-test_selective_render_union_007.gd.log",
+      "summary": [
+        "SCRIPT ERROR: Parse Error: Cannot assign a new value to a constant.",
+        "SCRIPT ERROR: Parse Error: Cannot assign a new value to a constant.",
+        "ERROR: Failed to load script \"res://tests/test_selective_render_union_007.gd\" with error \"Parse error\"."
+      ]
+    }
+  ],
+  "observer_fix": "4e10dc36f: assign mutable Shader resource via typed alias; assertions and production unchanged",
+  "headless_selector_controls": [
+    {
+      "command": [
+        "/workspace/library-files/cybersand-007-workspace/render-runtime/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/library-files/cybersand-007-workspace/render-union-specimen02",
+        "--script",
+        "res://tests/test_selective_render_union_007.gd"
+      ],
+      "requested006a": "0",
+      "returncode": 0,
+      "sha256": "945f5488f92f20f0fb23ef5b514179cf722a56bb527e5537b884ceb568bdeb71",
+      "path": "/workspace/library-files/cybersand-007-workspace/render-evidence/union-headless02/0-selector.log",
+      "summary": [
+        "SELECTIVE_RENDER_007_RESULT {\"checks\":108,\"effective_launch_006a\":false,\"failures\":0,\"palette_sha256\":\"250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840\",\"scope\":\"exact source, option transition, both-history and guarded domain identities; no rendered or performance claim\"}"
+      ]
+    },
+    {
+      "command": [
+        "/workspace/library-files/cybersand-007-workspace/render-runtime/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/library-files/cybersand-007-workspace/render-union-specimen02",
+        "--script",
+        "res://tests/test_selective_render_union_007.gd"
+      ],
+      "requested006a": "1",
+      "returncode": 0,
+      "sha256": "94be9a73dfc8f0437b0a6d6afef1c9ead466cabf8aa9d373bf7b8bd9a4cfeff1",
+      "path": "/workspace/library-files/cybersand-007-workspace/render-evidence/union-headless02/1-selector.log",
+      "summary": [
+        "SELECTIVE_RENDER_007_RESULT {\"checks\":108,\"effective_launch_006a\":true,\"failures\":0,\"palette_sha256\":\"250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840\",\"scope\":\"exact source, option transition, both-history and guarded domain identities; no rendered or performance claim\"}"
+      ]
+    }
+  ],
+  "outstanding": [
+    "Actual Windows ANGLE execution",
+    "Physical owner GPU gameplay comparisons",
+    "Combined parent Main source and lifecycle controls",
+    "Original broader Main60/cold90 and applicable full campaign",
+    "Transparent/full1080 full-history supplements when selecting that optional scope"
+  ]
+}

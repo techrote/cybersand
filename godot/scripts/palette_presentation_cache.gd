@@ -8,7 +8,7 @@ const ShaderSelector = preload("res://scripts/palette_shader_selector.gd")
 const MAX_SIDE := 2048
 const MAX_TEXELS := 1048576
 const RGBA_WRITER_DEFINE := "#define CYBER_RGBA_CACHE_WRITE\n"
-const RGBA_SOURCE_SHA256 := "5c9235de94958dfd1e9d806fff9362892873a91d9ddfc371071a2a0ffaf954c5"
+const RGBA_SOURCE_SHA256 := "250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840"
 # Default remains the literal paired-texel programme pending owner acceptance.
 var rgba_payload_requested := OS.get_environment("CYBERSAND_PALETTE_RGBA_CACHE") == "1"
 var _rgba_payload_active := false

@@ -1,0 +1,21 @@
+{
+  "schema": "cybersand.007.selective-render-union-source.v1",
+  "base": "8e6f7e721f1cf065b44f70b00f26ae59e8176c50",
+  "donor_006a": "097fff3b161694bce6f8ab658137e78035f8f13a",
+  "donor_006c": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+  "programme_sha256": {
+    "canonical": "250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840",
+    "angle_literal": "f5af16183b1c8e3a7639534f52496440f2d80d447c4ea2ee49b04e4dd898816b",
+    "angle_full_history_literal": "02605ed8c53e9cd38dabe9a11ae3f432d6b1ede45c4ee1e9877db45f450371ee",
+    "angle_006a": "594cde86058047c29d5dc0905a7c0545ad8d7d0aba6cef88e91928b7f637369a",
+    "angle_full_history_006a": "ed331b7a1cbdc7b84d388999c5de005e0952e0a3e1f808bfeedb054107121509"
+  },
+  "rgba_writer_sha256": {
+    "canonical": "5dc3519622576705ef8f687d7d0951a1a6879ead0fedc0d2e266f04e3583b3e8",
+    "angle_literal": "fdd3cd6089138451840241b2a9171836b22699b555e1e3e32bec3ca45f13e346",
+    "angle_006a": "f3fd24d152f19c2b1f4bbb40a561ffb2dc27be1247bfb6fdcd533e1b2dfedc10"
+  },
+  "default_006a_enabled": false,
+  "default_exact_upload_enabled": false,
+  "default_emission_reuse_enabled": false
+}

@@ -44,4 +44,20 @@ A same-process balanced fixed-input 1080p software run retained 1,440 ordinary p
 | Mixed IDs 0–131 | 145.303 ms | 144.636 ms | 49.702 ms |
 | Botanical IDs 132–197 | Not comparable | 58.314 ms | 39.675 ms |
 
-This is a pure-render causal comparison, not accepted-main application performance. A base-colour-only shader retained Water coverage but removed material finishes; its Water mean was 68.487 ms and botanical mean 43.145 ms, both slower than intact B cache. Blanket finish removal is rejected on this evidence. Retain the useful cache and measure the smaller exact storage alternative.
+This is a pure-render causal comparison, not accepted-main application performance. A base-colour-only shader retained Water coverage but removed material finishes; its Water mean was 68.487 ms and botanical mean 43.145 ms, both slower than intact B cache. These software observations do not select or permanently reject graphical features. They identify an efficient alternative for physical testing while the original material finishes and experimental finish ablation remain recoverable. Hardware-accelerated gameplay comparisons govern graphical feature selection.
+
+## Capacity and bounded layout timing
+
+At the 480×270 logical default view, Water coverage modes 1 and 2 use four half-cell samples. Guarded paired storage needs 1,936×548 = 1,060,928 texels, just above the unchanged 1,048,576 cap; single RGBA needs 530,464. Water mode 0 uses one sample and does not have this capacity cliff. Actual Main records must distinguish those modes.
+
+A balanced paired/RGBA/RGBA/paired fixed-input 640×360 logical comparison retained 192 frame intervals. Literal paired storage refused capacity and executed direct rendering. RGBA cached the same picture. Mean intervals were 156.9776 ms and 96.5540 ms, respectively, on the same software renderer. The complete framebuffer SHA-256 was identical for all four arms: `65742bc1ac85249bb8dba43e174f8c6afabb200d1c4ad232817e452fe215e3ce`. The p99 tail did not materially improve.
+
+This first widened input retained the original small-basin geometry, leaving much concrete in the widened area. It is a matched layout-capacity experiment, **not an ocean or large-Water workload**, and not physical GPU performance. Its exact executed observer is preserved with the raw population at `render-evidence/rgba-wide-performance01/observer.gd`; the later scalable fixture is a separately identified observer.
+
+The original material-domain source/publication control completed 686 assertions with zero failures against the exact selected renderer and authentic B native classifier. This verifies source and ownership controls, not rendered output or application throughput.
+
+## Selected-domain writer control
+
+Two additional actual certificate-selected source controls exercise ANGLE material-domain masks 31 and 7. Both retain exact paired-versus-RGBA full HDR framebuffer equality, with zero changed pixels. The helper's writer-source binding is true for each independently selected programme. The local execution driver is `opengl3`; the selected shader source is explicitly `opengl3_angle`. This exercises the transformation and packing combination without claiming actual ANGLE execution.
+
+The two-case execution completed in 20.5294 seconds with zero failures or engine/script errors. Log SHA-256: `6e98397d2eae92b3697d0ad6265627499acae522f0803596c043d979916f2d47`. The expanded full test contains the prior 31 cases plus these two cases. `--rgba-domain-only` selects the bounded two-case source control; original controls remain available unchanged.

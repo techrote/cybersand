@@ -591,3 +591,11 @@ artist-authored assets or an appearance graph compiled into bounded programs.
 Current profiles are authored in GDScript. No general graph editor, serialized
 graph schema, orientation channel, or compiler exists. Final HDR/downsample/
 animation policy remains open until visual and performance evidence supports it.
+
+## Selective 006A/006C physical-comparison union — 007
+
+The isolated union preserves the compact RGBA alternative and adds independently selectable donor paths. `CYBERSAND_WATER_NEIGHBOUR_REUSE_006A=1` places the exact 006A neighbour transport behind an additional ANGLE compile define. With that option OFF, token-by-token preprocessor controls preserve the prior literal renderer across native, bounded, full-history and RGBA-writer modes. Material-domain masks 31 and 7 retain exact source/ownership admission and option-sensitive programme identity. Native OpenGL retains the literal Water implementation.
+
+`CYBERSAND_EXACT_MATERIAL_UPLOAD=1` and `CYBERSAND_EXPERIMENTAL_EMISSION_REUSE=1` independently request the production 006C mechanisms. Their source is recovered from `af87ef98bf09f21efb32b8c0a2ab1c46b77c2634`; the publication certificate API, two-resource ownership, notification semantics, full-content identities and emission guards are preserved. The older 006C vapour native-scan implementation is not imported: the supervising integration retains the separately reviewed 007 scan implementation and the exact new palette registrations.
+
+All three donor switches and compact RGBA remain default OFF. No graphical feature is permanently excluded by software-renderer timing. Physical hardware gameplay comparisons govern selection. The literal comparison arm disables these four flags; previously accepted visual controls and all original broader qualification contracts remain available. This union changes no native or Rapier input.

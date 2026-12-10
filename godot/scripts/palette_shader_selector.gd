@@ -7,6 +7,7 @@ extends RefCounted
 # the full previous-side finish and the unmodified shader resource.
 const BOUNDED_CROSSFADE_DEFINE: String = "#define CYBER_BOUNDED_CROSSFADE\n"
 const FULL_HISTORY_TRANSPORT_DEFINE: String = "#define CYBER_FULL_HISTORY_TRANSPORT\n"
+const WATER_NEIGHBOUR_REUSE_DEFINE: String = "#define CYBER_WATER_NEIGHBOUR_REUSE_006A\n"
 const ANGLE_DRIVER_NAME: String = "opengl3_angle"
 const SOURCE_META: StringName = &"cyber_palette_source"
 const MATERIAL_DOMAIN_META: StringName = &"cyber_palette_absent_families"
@@ -16,6 +17,16 @@ const MAX_MATERIAL_DOMAIN_SOURCES := 4
 static var _bounded_by_source: Dictionary = {}
 static var _transport_by_source: Dictionary = {}
 static var _domain_by_source: Dictionary = {}
+# An isolated comparison arm. The OFF shader preprocesses to the literal path.
+static var water_neighbour_reuse_requested := OS.get_environment("CYBERSAND_WATER_NEIGHBOUR_REUSE_006A") == "1"
+
+
+static func water_neighbour_reuse_for_driver(driver_name: String) -> bool:
+	return water_neighbour_reuse_requested and uses_bounded_crossfade(driver_name)
+
+
+static func _water_define(driver_name: String) -> String:
+	return WATER_NEIGHBOUR_REUSE_DEFINE if water_neighbour_reuse_for_driver(driver_name) else ""
 
 
 static func material_domain_for_driver(palette: Shader, driver_name: String, absent: int) -> Shader:
@@ -32,8 +43,9 @@ static func material_domain_for_driver(palette: Shader, driver_name: String, abs
 	if not _domain_by_source.has(key) and _domain_by_source.size() >= MAX_MATERIAL_DOMAIN_SOURCES:
 		return palette_for_driver(source, driver_name)
 	var entry: Dictionary = _domain_by_source.get(key, {})
-	if entry.get("source") != source or entry.get("code") != source.code:
-		entry = {"source":source, "code":source.code, "variants":{}}
+	if entry.get("source") != source or entry.get("code") != source.code \
+			or entry.get("water_reuse") != water_neighbour_reuse_requested:
+		entry = {"source":source, "code":source.code, "variants":{}, "water_reuse":water_neighbour_reuse_requested}
 		_domain_by_source[key] = entry
 	# Five absent-family bits permit at most 31 variants per exact source. This
 	# extends existing source-resource custody; it is not a shader-text cache.
@@ -43,7 +55,7 @@ static func material_domain_for_driver(palette: Shader, driver_name: String, abs
 			or variant.get_meta(MATERIAL_DOMAIN_META, 0) != absent:
 		var transformed: String = MaterialDomain.transform(source.code, absent)
 		if transformed.is_empty(): return palette_for_driver(source, driver_name)
-		var expected := BOUNDED_CROSSFADE_DEFINE + transformed
+		var expected := BOUNDED_CROSSFADE_DEFINE + _water_define(driver_name) + transformed
 		variant = Shader.new()
 		variant.code = expected
 		variant.set_meta(SOURCE_META, source)
@@ -58,10 +70,12 @@ static func material_domain_identity(palette: Shader) -> Dictionary:
 	var source: Shader = source_shader(palette)
 	if not absent is int or source == palette: return {}
 	var entry: Dictionary = _domain_by_source.get(source.get_instance_id(), {})
-	if entry.get("source") != source or entry.get("code") != source.code: return {}
+	if entry.get("source") != source or entry.get("code") != source.code \
+			or entry.get("water_reuse") != water_neighbour_reuse_requested: return {}
 	var selected: Dictionary = entry.variants.get(absent, {})
 	if selected.get("shader") != palette or selected.get("code") != palette.code: return {}
 	return {"absent_families":absent, "source":source, "source_sha256":MaterialDomain.SOURCE_SHA256,
+		"water_neighbour_reuse_006a":water_neighbour_reuse_requested,
 		"variant_sha256":selected.sha256}
 
 
@@ -90,7 +104,8 @@ static func code_for_driver(palette: Shader, driver_name: String, full_history: 
 	var source: Shader = source_shader(palette)
 	if not uses_bounded_crossfade(driver_name):
 		return source.code
-	return BOUNDED_CROSSFADE_DEFINE + (FULL_HISTORY_TRANSPORT_DEFINE if full_history else "") + source.code
+	return BOUNDED_CROSSFADE_DEFINE + (FULL_HISTORY_TRANSPORT_DEFINE if full_history else "") \
+		+ _water_define(driver_name) + source.code
 
 
 static func _variant_for_driver(palette: Shader, driver_name: String, full_history: bool) -> Shader:
@@ -134,6 +149,8 @@ static func provenance(palette: Shader) -> Dictionary:
 	var domain: Dictionary = material_domain_identity(palette)
 	var bounded: bool = palette.code.begins_with(BOUNDED_CROSSFADE_DEFINE)
 	var transport: bool = palette.code.begins_with(BOUNDED_CROSSFADE_DEFINE + FULL_HISTORY_TRANSPORT_DEFINE)
+	var water_reuse: bool = palette.code.begins_with(BOUNDED_CROSSFADE_DEFINE \
+		+ (FULL_HISTORY_TRANSPORT_DEFINE if transport else "") + WATER_NEIGHBOUR_REUSE_DEFINE)
 	var expected: String = code_for_driver(source, ANGLE_DRIVER_NAME, transport) if bounded else source.code
 	var file_hash: String = FileAccess.get_sha256(source.resource_path) if not source.resource_path.is_empty() else ""
 	return {
@@ -148,5 +165,6 @@ static func provenance(palette: Shader) -> Dictionary:
 		"program_specialization":"material_domain" if not domain.is_empty() else "none",
 		"absent_material_families":domain.get("absent_families", 0),
 		"full_history_transport":transport and palette.code == expected,
+		"water_neighbour_reuse_006a":water_reuse,
 		"source_bound":palette.code == expected or not domain.is_empty(),
 	}

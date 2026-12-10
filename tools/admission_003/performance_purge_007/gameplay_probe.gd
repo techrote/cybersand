@@ -41,6 +41,7 @@ var editor: Control
 var output := ""
 var fixture := "water"
 var seconds := 30
+var requested_workers := 1
 var failures: Array[String] = []
 var rows: Array = []
 var events: Array = []
@@ -83,7 +84,14 @@ func _initialize() -> void:
 	if fixture.is_empty(): fixture = "water"
 	var requested := int(OS.get_environment("CYBERSAND_007_SECONDS"))
 	if requested >= 1 and requested <= 300: seconds = requested
-	ProjectSettings.set_setting("cybersand/native_worker_threads",1)
+	var workers_text := OS.get_environment("CYBERSAND_007_WORKERS")
+	if not workers_text.is_empty():
+		if workers_text not in ["1","4","6"]:
+			push_error("PURGE007: workers must be 1, 4 or 6")
+			quit(1)
+			return
+		requested_workers = int(workers_text)
+	ProjectSettings.set_setting("cybersand/native_worker_threads",requested_workers)
 	run.call_deferred()
 
 func fail(message: String) -> bool:
@@ -136,6 +144,10 @@ func presentation_context() -> Dictionary:
 	if host_fields.has("_palette_presentation_cache"):
 		context.palette_cache = host.get("_palette_presentation_cache").status()
 	else: context.palette_cache = {"unavailable_in_source":true}
+	for key: String in ["_exact_material_upload","_emission_presentation_reuse"]:
+		if host_fields.has(key): context[key] = host.get(key).status()
+	for method: String in ["get_owner_policy_status","native_cadence_wait_status"]:
+		if worker.has_method(method): context[method] = worker.call(method)
 	return context
 
 func state() -> Dictionary:
@@ -146,7 +158,9 @@ func state() -> Dictionary:
 		"uploaded_generation":host.last_uploaded_world_generation,
 		"uploaded_revision":host.last_uploaded_revision,
 		"uploaded_serial":host.last_uploaded_render_snapshot_serial,
-		"worker_failed":worker.has_failed(),"step_pending":bench.step_pending}
+		"worker_failed":worker.has_failed(),"step_pending":bench.step_pending,
+		"native_worker_request":sn("native_worker_request"),
+		"effective_worker_capacity":sn("scheduler_thread_capacity_hint")}
 
 func make_recipe() -> Dictionary:
 	var extent := Vector2i(1024,512)
@@ -220,18 +234,22 @@ func on_draw() -> void:
 		"foundation_material_usec":hn("_foundation_material_usec"),
 		"foundation_shader_usec":hn("_foundation_shader_usec"),
 		"static_memory_bytes":OS.get_static_memory_usage(),"window_focused":DisplayServer.window_is_focused()}
-	row.observer_usec = Time.get_ticks_usec()-began
 	rows.append(row)
 	last_draw_usec = began
 	last_main_usec = main_total
 	last_shader_usec = shader_total
 	if not pending_edit.is_empty() and int(host.last_uploaded_world_generation)==int(pending_edit.generation) \
 		and int(host.last_uploaded_revision)>int(pending_edit.revision):
+		var material := roundi(host.image.get_pixel(int(pending_edit.x),int(pending_edit.y)).r*255.0)
+		if material != int(pending_edit.expected_material):
+			fail("newer uploaded image does not contain the submitted edit")
 		pending_edit.visible_draw_usec = began
 		pending_edit.inject_to_draw_usec = began-int(pending_edit.injected_usec)
 		pending_edit.uploaded_revision = host.last_uploaded_revision
+		pending_edit.observed_material = material
 		events.append(pending_edit.duplicate(true))
 		pending_edit.clear()
+	row.observer_usec = Time.get_ticks_usec()-began
 
 func timed_actions() -> void:
 	var now := Time.get_ticks_usec()
@@ -242,13 +260,18 @@ func timed_actions() -> void:
 		bench._set_view(position,host.current_view_size.min(extent))
 	if fixture == "editing" and now>=next_edit_usec and pending_edit.is_empty() and not editor.busy():
 		var current: Dictionary = worker.paint_state()
-		var x := 32+(edit_sequence%12)*48
-		var y := 32+((edit_sequence/12)%6)*48
-		var cells := PackedInt32Array([x,y,28 if edit_sequence%2==0 else 58])
+		var columns := maxi(1,(host.current_view_size.x-64)/48)
+		var row_count := maxi(1,(host.current_view_size.y-64)/48)
+		var origin: Vector2i = Vector2i(host.presentation_camera_origin().floor())
+		var x := origin.x+32+(edit_sequence%columns)*48
+		var y := origin.y+32+((edit_sequence/columns)%row_count)*48
+		var material := 28 if edit_sequence%2==0 else 58
+		var cells := PackedInt32Array([x,y,material])
 		var injected := Time.get_ticks_usec()
 		if editor.commit_cells(cells,"007 ordinary editing response"):
 			pending_edit = {"sequence":edit_sequence,"generation":current.generation,"revision":current.revision,
-				"x":x,"y":y,"injected_usec":injected,"scope":"ordinary PAINT command to first drawn newer published revision"}
+				"x":x,"y":y,"expected_material":material,"injected_usec":injected,
+				"scope":"in-view ordinary PAINT command to first drawn newer revision containing the requested material"}
 		else: fail("ordinary editing action refused")
 		edit_sequence += 1
 		next_edit_usec = now+500000
@@ -320,7 +343,14 @@ func capture_picture(label: String) -> void:
 
 func finish() -> void:
 	var library := "cybersand_native.windows.x86_64.dll" if OS.get_name()=="Windows" else "libcybersand_native.linux.x86_64.so"
+	var environment := {}
+	for key: String in ["CYBERSAND_PALETTE_RGBA_CACHE","CYBERSAND_VAPOUR_SEED_SCAN","CYBERSAND_WATER_NEIGHBOUR_REUSE_006A",
+		"CYBERSAND_EXACT_MATERIAL_UPLOAD","CYBERSAND_EXPERIMENTAL_EMISSION_REUSE","CYBERSAND_NATIVE_OWNER_POLICY",
+		"CYBERSAND_NATIVE_CADENCE_MODE","CYBERSAND_NATIVE_STEP_QUIESCENCE","CYBERSAND_NATIVE_STEP_STATUS",
+		"CYBERSAND_PALETTE_CACHE","CYBERSAND_PALETTE_MATERIAL_DOMAIN","CYBERSAND_PALETTE_STATIC_REGION_CACHE"]:
+		environment[key] = OS.get_environment(key)
 	result.merge({"schema":"cybersand.performance-purge007.gameplay.v1","fixture":fixture,
+		"selected_environment":environment,
 		"arm":OS.get_environment("CYBERSAND_007_ARM"),"profile":OS.get_environment("CYBERSAND_007_PROFILE"),
 		"source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),"observer_sha256":FileAccess.get_sha256(get_script().resource_path),
 		"process_id":OS.get_process_id(),
@@ -331,7 +361,8 @@ func finish() -> void:
 		"adapter":RenderingServer.get_video_adapter_name(),"driver":RenderingServer.get_current_rendering_driver_name(),
 		"rendering_method":RenderingServer.get_current_rendering_method(),"window_size":[root.size.x,root.size.y],
 		"vsync_mode":DisplayServer.window_get_vsync_mode(),"physics_hz":Engine.physics_ticks_per_second,
-		"max_fps":Engine.max_fps,"rectangle_cap":Setup.MAX_RUNS,"workers":1,
+		"max_fps":Engine.max_fps,"rectangle_cap":Setup.MAX_RUNS,"workers":requested_workers,
+		"effective_workers":sn("scheduler_thread_capacity_hint") if is_instance_valid(host) and host.latest_snapshot != null else -1,
 		"warmup_frames":warmup_frames,"requested_seconds":seconds,"recipe":recipe,
 		"initial":initial_snapshot,"final":final_snapshot,"frames":rows,"events":events,
 		"failures":failures,"ok":failures.is_empty(),"physical_acceptance":false,
@@ -363,7 +394,7 @@ func run() -> void:
 	# recipe/options and native snapshot context are retained below.
 	host.workbench_water_options = {"workbench_wave_flow":false,"workbench_ballistic":true,
 		"pressure_bulk_transport":true,"pressure_bulk_ballistic_pour":8,"pressure_bulk_inertia":true,
-		"workbench_worker_threads":1}
+		"workbench_worker_threads":requested_workers}
 	root.add_child(host)
 	if not await until(func() -> bool: return host.shared_workbench!=null,"Workbench mount"):
 		await finish();return

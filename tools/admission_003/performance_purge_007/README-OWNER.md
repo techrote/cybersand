@@ -67,7 +67,7 @@ until one attempt appears successful.
 
 ## Results and configuration
 
-`results/<timestamp>-<profile>-<view>/` contains the host record and per-case data.
+`results/<timestamp>-<profile>-<view>-w<workers>/` contains the host record and per-case data.
 `logs/first-import.log` records initial import. `profiles.json` lists every shipped
 environment setting. The **literal** profile restores original reference paths and
 clears inherited experimental variables. Accepted main and B launch that profile.
@@ -81,3 +81,9 @@ The optional command-line parameters are for convenience; ordinary use needs no
 terminal. For example, `002BENCHMARK.bat -Fixture water -Seconds 60 -Repetitions 3`
 runs only Water. The full result report distinguishes source correctness, package
 integrity, hosted execution, visual tradeoffs and physical owner acceptance.
+
+Use `-Workers 1`, `-Workers 4` or `-Workers 6` for a matched native width. The
+supplemental hosted default is one worker; the physical comparison bundle defaults
+to six. Requested and actually reported native capacity are retained. Ordinary
+play keeps its established Workbench worker controls. `SUMMARY.csv` is a convenience
+reduction; preserve every original `gameplay.json`, PNG, process log and host sample.

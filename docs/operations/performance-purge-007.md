@@ -51,11 +51,29 @@ images, generation fencing, main-thread Godot/Rapier ownership, 32,768 rectangle
 cap and intended 60 Hz cadence remain in scope. Candidate defaults are
 experimental until the owner explicitly approves admission.
 
-## Checkpoint 1
+## Selected experimental scope
 
-This checkpoint authenticates inputs and introduces the additive comparative
-native probe. It does not select a cumulative candidate or claim improved FPS.
-The known expensive Windows texture boundary is not attributed to 006C merely
-because it is recent. Accepted main already contains dual material histories,
-HDR emission and glow. Palette caching and material-domain certification were
-added on the cumulative branch and are being measured independently.
+The selected ordinary-play configuration keeps the graphical presentation and
+enables two exact CPU simplifications: the existing native material bitmap
+replaces an avoidable RG8-to-R8 scan conversion, and validated padded image rows
+use bulk array operations above a measured small-row threshold. Both literal
+paths remain selectable. Native implementation inputs and the genuine B runtime
+are unchanged. Independent original upload, handoff and numerical controls are
+recorded in the [working report](../../tools/admission_003/performance_purge_007/CYBERSAND-007-PERFORMANCE-PURGE-REPORT.md).
+
+Compact RGBA caching, 006A Water-neighbour reuse, 006C exact upload reuse and 006C
+emission reuse are individual default-OFF comparisons. The owner clarification
+makes hardware-accelerated gameplay the authority for their cost and benefit.
+No substantial graphical feature is permanently removed on WARP/llvmpipe timing.
+The known expensive Windows texture boundary predates 006C. The optional
+publication diagnostic reports CPU wall-call components, never GPU execution.
+
+## Portable comparison
+
+The [owner guide](../../tools/admission_003/performance_purge_007/README-COMPARISON.md)
+describes the sealed accepted-main, published-B and experimental Windows arms,
+ordinary-play launchers, exact configuration selection and physical campaign.
+Original failures during hosted dependency acquisition remain evidence; source
+and package integrity checks alone do not constitute successful Windows execution
+or physical acceptance. Fresh owner approval is required after actual product
+comparison. PR #966 remains Draft/HOLD.

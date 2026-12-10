@@ -21,7 +21,8 @@ func compare(proof: RefCounted, plane: Image, expected: bool, label: String) -> 
  check(selected == literal, label + " exact native/literal agreement")
  cases += 1
 func run() -> void:
- check(ClassDB.class_exists("CyberNativeCellWorld") and ClassDB.class_has_method("CyberNativeCellWorld", "presentation_material_domain"), "actual native domain helper required")
+ var has_native: bool = ClassDB.class_exists("CyberNativeCellWorld") and ClassDB.class_has_method("CyberNativeCellWorld", "presentation_material_domain")
+ check(has_native != OS.get_cmdline_user_args().has("--missing-native-helper"), "expected actual native helper availability")
  var proof := Proof.new()
  check(proof._native_seed_scan, "test must exercise selected native scan")
  for format in [Image.FORMAT_R8, Image.FORMAT_RG8]:

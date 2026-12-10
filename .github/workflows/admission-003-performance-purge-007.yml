@@ -5,6 +5,7 @@ on:
     paths: ['.github/performance-purge-007-request.json']
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: performance-purge-007-windows
   cancel-in-progress: false
@@ -55,6 +56,8 @@ jobs:
       - name: Assemble exact sources and execute extracted ordinary applications sequentially
         shell: pwsh
         timeout-minutes: 80
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python tools/admission_003/performance_purge_007/hosted_windows.py --repo . --request .github/performance-purge-007-request.json --engine-archive "$env:RUNNER_TEMP/godot-007.zip" --dependencies "$env:RUNNER_TEMP/purge007-dependencies" --output build/purge007-windows
           if ($LASTEXITCODE -ne 0) { throw 'Portable comparison failed; all original results retained' }

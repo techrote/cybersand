@@ -8,12 +8,15 @@ const MAX_PIXELS := 4194304
 const MAX_SOURCE_BYTES := 8388608
 const PaletteSelector = preload("res://scripts/palette_shader_selector.gd")
 # The exact 007 palette programs retain B's apply_vapour_trail body unchanged:
-# strength zero returns before any history sample. Only cache packing changed.
+# strength zero returns before any history sample. Cache packing and the
+# opt-in 006A Water-neighbour transport do not change this body.
 # Source edits fail closed until this proof is renewed.
 const PALETTE_PROGRAMS := [
-	"5c9235de94958dfd1e9d806fff9362892873a91d9ddfc371071a2a0ffaf954c5",
-	"9514ab41682cdfaae54ace721d2b12d0f1799e36f4fd59270ad23ee67060ebde",
-	"023cf7e6548ffbf263034f947161e89914dd867e7416ec98f92179b74a832cfa",
+	"250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840", # canonical
+	"f5af16183b1c8e3a7639534f52496440f2d80d447c4ea2ee49b04e4dd898816b", # angle_literal
+	"02605ed8c53e9cd38dabe9a11ae3f432d6b1ede45c4ee1e9877db45f450371ee", # angle_full_history_literal
+	"594cde86058047c29d5dc0905a7c0545ad8d7d0aba6cef88e91928b7f637369a", # angle_006a
+	"ed331b7a1cbdc7b84d388999c5de005e0952e0a3e1f808bfeedb054107121509", # angle_full_history_006a
 ]
 var _sources_absent := false
 var _certified := false
@@ -40,6 +43,10 @@ var _palette_accepted := false
 # The literal conversion remains available for comparative owner evaluation.
 # Old native runtimes also keep that path; no runtime is relabelled or rebuilt.
 var _native_seed_scan := OS.get_environment("CYBERSAND_VAPOUR_SEED_SCAN") != "literal"
+# Optional diagnostic counters only. Publication/certification state is unchanged.
+var _profile_publication := OS.get_environment("CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES") == "1"
+var _profile_texture_callback_usec := 0
+var _profile_texture_callback_count := 0
 
 
 func invalidate() -> void:
@@ -170,12 +177,16 @@ func _watch(value: ImageTexture) -> void:
 
 
 func _texture_changed() -> void:
+	var profile_started := Time.get_ticks_usec() if _profile_publication else 0
 	_texture_epoch += 1
 	_certified = false
 	# Exactly one synchronous emit_changed belongs to the held set_image/update.
 	# A nested update contributes another epoch, regardless of signal order.
 	if _active == 0 or _texture_epoch != _begin_texture_epoch + 1:
 		invalidate()
+	if _profile_publication:
+		_profile_texture_callback_usec += Time.get_ticks_usec() - profile_started
+		_profile_texture_callback_count += 1
 
 
 func begin_publication(value: Texture2D, plane: Image, payload: Image, supported: bool,

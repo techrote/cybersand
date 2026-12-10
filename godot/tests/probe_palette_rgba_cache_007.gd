@@ -1,6 +1,7 @@
 extends "res://tests/probe_foundation_palette_prepass.gd"
 ## Both layouts shade identical RG8 planes with the current canonical shader.
 ## Compare their intermediate components and first-draw final frames directly.
+const DomainProof = preload("res://scripts/palette_material_domain_certificate.gd")
 
 func run() -> void:
 	if DisplayServer.get_name() == "headless": quit(2);return
@@ -14,6 +15,12 @@ func run() -> void:
 	program_image = Appearance.create_program_image()
 	program = ImageTexture.create_from_image(program_image)
 	trail = ImageTexture.create_from_image(Image.create(WORLD.x,WORLD.y,false,Image.FORMAT_RGH))
+	if "--rgba-domain-only" in OS.get_cmdline_user_args():
+		var domain_rows: Array[Dictionary] = await run_domain_controls()
+		print("PALETTE_RGBA007_DOMAIN_RESULT ",JSON.stringify({"rows":domain_rows.size(),"failures":failures,
+			"driver":RenderingServer.get_current_rendering_driver_name(),"palette_sha256":Palette.code.sha256_text()}))
+		quit(1 if failures else 0)
+		return
 	var paired := make_target()
 	var rgba := make_target()
 	var old = Cache.new()
@@ -64,6 +71,7 @@ func run() -> void:
 		check(metrics.get("exact",false),"live alpha/HDR edits exactly equal")
 		records.append({"case":"live_edit"+str(phase),"metrics":metrics})
 		print("PALETTE_RGBA007_ROW ",JSON.stringify(records.back()))
+	records.append_array(await run_domain_controls())
 	candidate.material.shader.code += "\n// unowned writer edit\n"
 	for repeated: int in range(2):
 		candidate.update(rgba.material,current,Vector2(WORLD),Vector2.ZERO,Vector2(OUTPUT),true)
@@ -133,3 +141,59 @@ func run() -> void:
 		"palette_sha256":Palette.code.sha256_text(),"helper_sha256":FileAccess.get_sha256("res://scripts/palette_presentation_cache.gd"),
 		"driver":RenderingServer.get_current_rendering_driver_name(),"adapter":RenderingServer.get_video_adapter_name()}))
 	quit(1 if failures else 0)
+
+
+func run_domain_controls() -> Array[Dictionary]:
+	var saved_current: ImageTexture = current
+	var saved_previous: ImageTexture = previous
+	var records: Array[Dictionary] = []
+	for mask: int in [31,7]:
+		var seed := Image.create(WORLD.x,WORLD.y,false,Image.FORMAT_RG8)
+		seed.fill(Color(0,0,0,1))
+		if mask == 7:
+			for y: int in range(WORLD.y):
+				for x: int in range(WORLD.x):
+					var id: int = 161+(x/6+(y/7)*29)%37
+					seed.set_pixel(x,y,Color(float(id)/255.0,float((x*7+y*11)%256)/255.0,0,1))
+		seed.fill_rect(Rect2i(8,20,66,64),Color(3.0/255.0,0.43,0,1))
+		seed.fill_rect(Rect2i(8,84,66,8),Color(58.0/255.0,0,0,1))
+		var past: Image = seed.duplicate()
+		past.fill_rect(Rect2i(8,20,66,32),Color(2.0/255.0,0,0,1))
+		var targets: Array[Dictionary] = []
+		for rgba: bool in [false,true]:
+			var proof = DomainProof.new()
+			current = proof.create_texture(seed)
+			previous = proof.create_texture(past)
+			var target := make_target()
+			target.material.shader = Selector.palette_for_driver(Palette,Selector.ANGLE_DRIVER_NAME)
+			configure(target,{"water":2.0,"blend":0.375,"time":7.5,"transparent":true,
+				"camera":Vector2(0.375,0.625),"native_mapping":true})
+			check(proof.bind(target.material,target.drawable,current,previous,Selector.ANGLE_DRIVER_NAME,"measured"),
+				"both complete owned material planes admit selected ANGLE domain")
+			var identity := Selector.material_domain_identity(target.material.shader)
+			check(identity.get("absent_families",0)==mask,"exact expected domain mask")
+			var helper = Cache.new()
+			helper.rgba_payload_requested = rgba
+			helper.initialize(target.viewport)
+			helper.update(target.material,current,Vector2(WORLD),Vector2(0.375,0.625),Vector2(OUTPUT),true)
+			check(helper.active,"domain-selected cache active")
+			target.proof = proof
+			target.helper = helper
+			target.current_plane = current
+			target.previous_plane = previous
+			target.domain_identity = identity
+			targets.append(target)
+		var metrics: Dictionary = await capture_first_pair(targets[0],targets[1],"angle_domain_"+str(mask))
+		check(metrics.get("exact",false),"ANGLE domain writer preserves exact paired HDR picture")
+		records.append({"case":"angle_domain_"+str(mask),"metrics":metrics,
+			"requested_source_driver":Selector.ANGLE_DRIVER_NAME,"executed_driver":RenderingServer.get_current_rendering_driver_name(),
+			"absent_families":mask,"literal":targets[0].helper.status(),"candidate":targets[1].helper.status(),
+			"literal_selected_sha256":targets[0].material.shader.code.sha256_text(),
+			"candidate_selected_sha256":targets[1].material.shader.code.sha256_text()})
+		print("PALETTE_RGBA007_ROW ",JSON.stringify(records.back()))
+		for target: Dictionary in targets:
+			target.helper.disable("domain_controls_completed")
+			target.proof.retire()
+	current = saved_current
+	previous = saved_previous
+	return records
