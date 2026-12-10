@@ -1,0 +1,561 @@
+{
+  "schema": "cybersand.006c.original-numerical-route-matrix.v1",
+  "checkpoint_utc": "2026-12-10T17:31:05.104191+00:00",
+  "disposition": "Experimental / Draft / HOLD",
+  "run": 48569238356,
+  "aggregate_run_conclusion": "failure",
+  "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+  "standalone_routes": [
+    {
+      "route": "display-emission",
+      "status": "PASS",
+      "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+      "run": "48569238356",
+      "independent_reader_sha256": "2fc8a448f62ea6776e5184c22d14730f976a61eba70125afdc46c4c5f1569a7a",
+      "observer_receipt_sha256": "8b8ce20936d117d5ee82ab1cbc9223c018a32e8651dbe244f659a62944428ac9",
+      "original_receipt_sha256": "2606783ce9f89d24aa3012c0a06a38d8a754a16fa77a3f04c31a99f755f5f90e",
+      "application_qualification": false,
+      "physical_gpu_acceptance": false,
+      "full_backend_suite": false,
+      "scope": "Independently reran the unchanged original lossless-HDR row validator on full raw logs and exact staged shader/helper/fixture bytes. Original numerical tolerances and adverse controls are retained. Logs do not export the framebuffer byte tape used by the separate new-helper controls.",
+      "raw_framebuffer_bytes_independently_replayed": false,
+      "artifact_id": 16426860339,
+      "artifact_zip_bytes": 149772,
+      "artifact_zip_sha256": "50caf31cd39c3fec37bdca15d45ad7f6e7186ac0d86032cbaccc62264690fa8f",
+      "independent_report_sha256": "48190dfb0ccb3f9008a705c33c962a63c8b3f2f210a8a5271d8411a3b270c7a4",
+      "rows": 52,
+      "cases": [
+        {
+          "population": "import",
+          "case_seconds": 5.789,
+          "original_timeout_seconds": 1200,
+          "log_sha256": "fff3305a2beb4c7b77b78f44153488bda338bcf6c27a2d608ea20ccb729c5bab"
+        },
+        {
+          "population": "emission-smoke",
+          "case_seconds": 6.966,
+          "original_timeout_seconds": 180,
+          "log_sha256": "e9a5a79f1c0f3e7bd50d218ea3d1645641087862063d52dd788115f3fa5d3469",
+          "original_validator_pass": true
+        },
+        {
+          "population": "emission",
+          "case_seconds": 36.82,
+          "original_timeout_seconds": 1200,
+          "log_sha256": "0b692f477ec466da0f11b6ae106cdd6f0cb1a618bf33c6229eb0e75dfdc767a6",
+          "original_validator_pass": true
+        }
+      ]
+    },
+    {
+      "route": "display-cache",
+      "status": "PASS",
+      "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+      "run": "48569238356",
+      "independent_reader_sha256": "2fc8a448f62ea6776e5184c22d14730f976a61eba70125afdc46c4c5f1569a7a",
+      "observer_receipt_sha256": "c72d0dfbb79e5793a37b33cdb0ab1e67b967523e6a3da556ffe8a6c6a3c4ed55",
+      "original_receipt_sha256": "e77a1596097da2e121e09a5e13e5e3d8c84051611c34d3862bb69b0e541c901b",
+      "application_qualification": false,
+      "physical_gpu_acceptance": false,
+      "full_backend_suite": false,
+      "scope": "Independently reran the unchanged original lossless-HDR row validator on full raw logs and exact staged shader/helper/fixture bytes. Original numerical tolerances and adverse controls are retained. Logs do not export the framebuffer byte tape used by the separate new-helper controls.",
+      "raw_framebuffer_bytes_independently_replayed": false,
+      "artifact_id": 16427605826,
+      "artifact_zip_bytes": 201155,
+      "artifact_zip_sha256": "4bb598aacb682fd02d2b6b85af7b34ff972861b286a9129d653ba287baf4bd35",
+      "independent_report_sha256": "1ca4ade03457297b6d2921f39a69dcf0771b3a8e922dc53f588d1ed651a2785a",
+      "rows": 21,
+      "cases": [
+        {
+          "population": "import",
+          "case_seconds": 11.919,
+          "original_timeout_seconds": 1200,
+          "log_sha256": "f067326bac8d342eefcb9e264b39c5ba68fb10e7a793b3466df9714f15366f8b"
+        },
+        {
+          "population": "cache-smoke",
+          "case_seconds": 88.979,
+          "original_timeout_seconds": 180,
+          "log_sha256": "f5c0dfd6ba4f884ae5cc365a79a46451c049f0905b444af926ad767c381c5aa0",
+          "original_validator_pass": true
+        },
+        {
+          "population": "cache",
+          "case_seconds": 118.701,
+          "original_timeout_seconds": 1200,
+          "log_sha256": "9fa1dfa47bd7dd4b6e43e19d8541017c6266d47d0d2a8d051973594c98c84ecd",
+          "original_validator_pass": true
+        }
+      ]
+    },
+    {
+      "route": "display-sampling",
+      "status": "PASS",
+      "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+      "run": "48569238356",
+      "independent_reader_sha256": "2fc8a448f62ea6776e5184c22d14730f976a61eba70125afdc46c4c5f1569a7a",
+      "observer_receipt_sha256": "ab5f40bc6e6384ff5dd66324251b65f8c3ac2a4b65f0c884358d449e457dda16",
+      "original_receipt_sha256": "c16ee8fb67ac60432b689e8066863aa97863daa7c7ceb193d435d80003a6790b",
+      "application_qualification": false,
+      "physical_gpu_acceptance": false,
+      "full_backend_suite": false,
+      "scope": "Independently reran the unchanged original lossless-HDR row validator on full raw logs and exact staged shader/helper/fixture bytes. Original numerical tolerances and adverse controls are retained. Logs do not export the framebuffer byte tape used by the separate new-helper controls.",
+      "raw_framebuffer_bytes_independently_replayed": false,
+      "artifact_id": 16427346303,
+      "artifact_zip_bytes": 238087,
+      "artifact_zip_sha256": "acc96210e4b9e0c9c5dd0bbf233c23644001b4f19ef6efbf6763875bfaa82c39",
+      "independent_report_sha256": "ad698f114bb2a9749cf38ead629955d4edabeeb77139c1c07224f815b639f2d8",
+      "rows": 28,
+      "cases": [
+        {
+          "population": "import",
+          "case_seconds": 8.885,
+          "original_timeout_seconds": 1200,
+          "log_sha256": "7f66154405838184a3e153927c62dfea302c05ae8b30b6898393d971af76ae8b"
+        },
+        {
+          "population": "sampling-smoke",
+          "case_seconds": 142.807,
+          "original_timeout_seconds": 180,
+          "log_sha256": "2bca4ad762940ef2b61fd94a7ef6d2bbeb0275e2e92fd4341ca8f0ccc09a0fc0",
+          "original_validator_pass": true
+        },
+        {
+          "population": "sampling",
+          "case_seconds": 124.105,
+          "original_timeout_seconds": 1200,
+          "log_sha256": "a6582c9bca1406b1a97a62b6c4d2ee14e37eafceff463b9a4e174ba35d10f4e1",
+          "original_validator_pass": true
+        }
+      ]
+    },
+    {
+      "route": "display-history",
+      "status": "PASS",
+      "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+      "run": "48569238356",
+      "independent_reader_sha256": "2fc8a448f62ea6776e5184c22d14730f976a61eba70125afdc46c4c5f1569a7a",
+      "observer_receipt_sha256": "589bd25cb0162a060febbd0b875346e8b92c80cef66223c527db7348df2d55ed",
+      "original_receipt_sha256": "40fc0136ad662bae6b98e1b7554e0b4af69e04dadb5938ae3f96a78522d2747b",
+      "application_qualification": false,
+      "physical_gpu_acceptance": false,
+      "full_backend_suite": false,
+      "scope": "Independently reran the unchanged original lossless-HDR row validator on full raw logs and exact staged shader/helper/fixture bytes. Original numerical tolerances and adverse controls are retained. Logs do not export the framebuffer byte tape used by the separate new-helper controls.",
+      "raw_framebuffer_bytes_independently_replayed": false,
+      "artifact_id": 16426862970,
+      "artifact_zip_bytes": 315594,
+      "artifact_zip_sha256": "71b8c4dfbddd36273bb3b5a002b81ef3783f304e5eb389ecdd7dc0876791de0f",
+      "independent_report_sha256": "0cad3b96cb5ca2b9300ee619262485890e4bba108eef589a7d67e136bef23396",
+      "rows": 15,
+      "cases": [
+        {
+          "population": "import",
+          "case_seconds": 6.814,
+          "original_timeout_seconds": 1200,
+          "log_sha256": "7f66154405838184a3e153927c62dfea302c05ae8b30b6898393d971af76ae8b"
+        },
+        {
+          "population": "history-smoke",
+          "case_seconds": 60.823,
+          "original_timeout_seconds": 180,
+          "log_sha256": "4014a7c191e3c5c4c2d2191e5ffabf6a0b65b9db797b7380c0fbc74677fd26ed",
+          "original_validator_pass": true
+        },
+        {
+          "population": "history",
+          "case_seconds": 18.194,
+          "original_timeout_seconds": 1200,
+          "log_sha256": "16300c14b3ca38f2beab0afc9d1b2c9818ad7ca7203587ca13f4305068932767",
+          "original_validator_pass": true
+        }
+      ]
+    },
+    {
+      "route": "full-history-visual",
+      "status": "PASS",
+      "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+      "run": "48569238356",
+      "independent_reader_sha256": "2fc8a448f62ea6776e5184c22d14730f976a61eba70125afdc46c4c5f1569a7a",
+      "observer_receipt_sha256": "a131f275c51b7f64ddb2701a99003578545ee446ccef33d2e83429d91abfa86d",
+      "original_receipt_sha256": "8f221cfde76c9db9d953152c07a2b72e1c55037f23a9652533290138978a79a6",
+      "application_qualification": false,
+      "physical_gpu_acceptance": false,
+      "full_backend_suite": false,
+      "scope": "Original full-history first/steady/adverse lossless-HDR row validators, all five unchanged populations. Separate framebuffer byte exports are not supplied by this original observer.",
+      "raw_framebuffer_bytes_independently_replayed": false,
+      "artifact_id": 16427852339,
+      "artifact_zip_bytes": 1269337,
+      "artifact_zip_sha256": "55792fe305cbf91ac9f65bf3548eaba513c68bd21a0d31d51ca7227dc0182953",
+      "independent_report_sha256": "7f5ecd8fe1985238303fcba6e333ede9081fc59e6c72769d510ad23445956885",
+      "rows": 106,
+      "cases": [
+        {
+          "population": "smoke-opaque",
+          "case_seconds": 85.197,
+          "original_timeout_seconds": 600,
+          "log_sha256": "859eeea5d3c165002fc560faad8c0e2f17cad0e42317f5313134ce05501c5711",
+          "original_validator_pass": true
+        },
+        {
+          "population": "smoke-transparent",
+          "case_seconds": 15.518,
+          "original_timeout_seconds": 600,
+          "log_sha256": "f776b68cbd5bb4a34e35855b90ecf22551a4af6479518b691e0380dfc3149b81",
+          "original_validator_pass": true
+        },
+        {
+          "population": "full-opaque",
+          "case_seconds": 151.395,
+          "original_timeout_seconds": 1200,
+          "log_sha256": "986d26c5266151a18300ef791afc846d4bde0d80af474ad85e8fd62b4e35a917",
+          "original_validator_pass": true
+        },
+        {
+          "population": "full-transparent",
+          "case_seconds": 148.453,
+          "original_timeout_seconds": 1200,
+          "log_sha256": "55b00799e7534788992c1b15e05bf884cb84ac9f5fa8bc8060e3c00662784a86",
+          "original_validator_pass": true
+        },
+        {
+          "population": "full1080-row-wrap",
+          "case_seconds": 54.09,
+          "original_timeout_seconds": 1200,
+          "log_sha256": "1992911222362b1a5b16433631f7859497200acdd76d3ac55d3feb9c553a10ea",
+          "original_validator_pass": true
+        }
+      ],
+      "first_and_steady_comparisons": 212
+    },
+    {
+      "route": "live-body-original23",
+      "status": "PASS",
+      "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+      "run": "48569238356",
+      "independent_reader_sha256": "2fc8a448f62ea6776e5184c22d14730f976a61eba70125afdc46c4c5f1569a7a",
+      "observer_receipt_sha256": "4db95bd15dc3a52e6408f2067400037ae286dd0d4bc746e7d4d30a65be4dd221",
+      "original_receipt_sha256": "e06d18756028f4d091c7478c819f407472a8b0c691f9092a0b19f7afce6d6148",
+      "application_qualification": false,
+      "physical_gpu_acceptance": false,
+      "full_backend_suite": false,
+      "scope": "Original23 standalone body shader float32-bit, signed-zero/subnormal, finite, first/steady exact-HDR and live-input adverse controls. Actual moving native/Rapier Main observations remain a separate, adverse performance population.",
+      "raw_framebuffer_bytes_independently_replayed": false,
+      "artifact_id": 16427139224,
+      "artifact_zip_bytes": 4374990,
+      "artifact_zip_sha256": "77da6eaac2183761eef9be61a036278b91a4e2c02398536016d20e82b460ded9",
+      "independent_report_sha256": "f968f2e7365802ca5e8d7478ab18959071ab24456b49d5674a0e77dac941a841",
+      "rows": 23,
+      "cases": [
+        {
+          "population": "import",
+          "case_seconds": 6.725,
+          "original_timeout_seconds": 1200,
+          "log_sha256": "7f66154405838184a3e153927c62dfea302c05ae8b30b6898393d971af76ae8b"
+        },
+        {
+          "population": "probe_body_zero_rotation",
+          "case_seconds": 182.958,
+          "original_timeout_seconds": 1200,
+          "log_sha256": "8ee8fe19fa4d9d48c2dfde9cf9356284cef10e0096b0a1a3eb373e7136ddc4b5",
+          "original_validator_pass": true
+        }
+      ],
+      "first_and_steady_comparisons": 46,
+      "visible_adverse_controls": 18,
+      "frozen_forwarder": {
+        "source": "e3361ce07abc0ca9dcdfe9936e969357ced93865",
+        "sha256": "d6b2b65e71b8196a11ffe27bbdec6a2823d3c77301427a93aef2c7fddc8d2414",
+        "bytes_retained_in_original_artifact": false,
+        "verification": "Exact independently recovered Git blob, source-pinned launch preflight, actual command and original observer self-hash; detached worktree explicitly excluded by upload workflow"
+      }
+    }
+  ],
+  "render_controls": {
+    "status": "PASS",
+    "original_cases": 7,
+    "domain_rows": 85,
+    "complete_additional_mask_population": 26,
+    "independent_report_sha256": "f17c03ecf5feeca5a2e8af13241c670c854ee97da928d060d103f1af65c3e83e",
+    "cases": [
+      {
+        "name": "test_palette_material_domain_render",
+        "status": "PASS",
+        "case_seconds": 268.209,
+        "log_sha256": "dda7a5024e990443f035c6934a99786750232513cb450603b19acb2df6169fa5",
+        "original_fixture_sha256": "30404ea002a97210933e38b5c8edb6996efa7dee03f1016460a3efb9cf9bf2dc",
+        "original_numerical_summary": {
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "additional_mask_batch": 0,
+          "additional_mask_coverage": false,
+          "additional_mask_population": 0,
+          "adverse_rows": 59,
+          "driver": "opengl3_angle",
+          "exact_rows": 59,
+          "failures": 0,
+          "forced_angle_source": true,
+          "mask_population_indices": [],
+          "readback": "unchanged lossless_rgba16f_via_packed_rgba8",
+          "rows": 59,
+          "smoke_only": false,
+          "source_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+          "timing_scope": "diagnostic draw/readback; no startup or performance credit"
+        }
+      },
+      {
+        "name": "test_palette_material_domain_masks_batch1_render",
+        "status": "PASS",
+        "case_seconds": 229.127,
+        "log_sha256": "d1265b96c6961e5648d5f153051ae4c3d0ed6d01e23facd1578e54e51d3e695f",
+        "original_fixture_sha256": "30404ea002a97210933e38b5c8edb6996efa7dee03f1016460a3efb9cf9bf2dc",
+        "original_numerical_summary": {
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "additional_mask_batch": 1,
+          "additional_mask_coverage": true,
+          "additional_mask_population": 26,
+          "adverse_rows": 6,
+          "driver": "opengl3_angle",
+          "exact_rows": 6,
+          "failures": 0,
+          "forced_angle_source": true,
+          "mask_population_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "readback": "unchanged lossless_rgba16f_via_packed_rgba8",
+          "rows": 6,
+          "smoke_only": false,
+          "source_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+          "timing_scope": "diagnostic draw/readback; no startup or performance credit"
+        }
+      },
+      {
+        "name": "test_palette_material_domain_masks_batch2_render",
+        "status": "PASS",
+        "case_seconds": 279.268,
+        "log_sha256": "77daa2092f7496480a6c80e0a67d96a0349c773d5866ce99872fa987178ab182",
+        "original_fixture_sha256": "30404ea002a97210933e38b5c8edb6996efa7dee03f1016460a3efb9cf9bf2dc",
+        "original_numerical_summary": {
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "additional_mask_batch": 2,
+          "additional_mask_coverage": true,
+          "additional_mask_population": 26,
+          "adverse_rows": 5,
+          "driver": "opengl3_angle",
+          "exact_rows": 5,
+          "failures": 0,
+          "forced_angle_source": true,
+          "mask_population_indices": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "readback": "unchanged lossless_rgba16f_via_packed_rgba8",
+          "rows": 5,
+          "smoke_only": false,
+          "source_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+          "timing_scope": "diagnostic draw/readback; no startup or performance credit"
+        }
+      },
+      {
+        "name": "test_palette_material_domain_masks_batch3_render",
+        "status": "PASS",
+        "case_seconds": 290.782,
+        "log_sha256": "cec488f6a620c7925cd82395f69a047e6408fea39af0cd19e48d2e82a0b6228f",
+        "original_fixture_sha256": "30404ea002a97210933e38b5c8edb6996efa7dee03f1016460a3efb9cf9bf2dc",
+        "original_numerical_summary": {
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "additional_mask_batch": 3,
+          "additional_mask_coverage": true,
+          "additional_mask_population": 26,
+          "adverse_rows": 5,
+          "driver": "opengl3_angle",
+          "exact_rows": 5,
+          "failures": 0,
+          "forced_angle_source": true,
+          "mask_population_indices": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "readback": "unchanged lossless_rgba16f_via_packed_rgba8",
+          "rows": 5,
+          "smoke_only": false,
+          "source_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+          "timing_scope": "diagnostic draw/readback; no startup or performance credit"
+        }
+      },
+      {
+        "name": "test_palette_material_domain_masks_batch4_render",
+        "status": "PASS",
+        "case_seconds": 259.609,
+        "log_sha256": "93fa9b625266cad23556a95aa6af1a597b69881497a5d8580166cc63bd3bf2e5",
+        "original_fixture_sha256": "30404ea002a97210933e38b5c8edb6996efa7dee03f1016460a3efb9cf9bf2dc",
+        "original_numerical_summary": {
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "additional_mask_batch": 4,
+          "additional_mask_coverage": true,
+          "additional_mask_population": 26,
+          "adverse_rows": 5,
+          "driver": "opengl3_angle",
+          "exact_rows": 5,
+          "failures": 0,
+          "forced_angle_source": true,
+          "mask_population_indices": [
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "readback": "unchanged lossless_rgba16f_via_packed_rgba8",
+          "rows": 5,
+          "smoke_only": false,
+          "source_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+          "timing_scope": "diagnostic draw/readback; no startup or performance credit"
+        }
+      },
+      {
+        "name": "test_palette_material_domain_masks_batch5_render",
+        "status": "PASS",
+        "case_seconds": 294.138,
+        "log_sha256": "ab5115053bedc6642ba41c305c1423581bd64de6949ecdf9e4c0af1f2c2db501",
+        "original_fixture_sha256": "30404ea002a97210933e38b5c8edb6996efa7dee03f1016460a3efb9cf9bf2dc",
+        "original_numerical_summary": {
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "additional_mask_batch": 5,
+          "additional_mask_coverage": true,
+          "additional_mask_population": 26,
+          "adverse_rows": 5,
+          "driver": "opengl3_angle",
+          "exact_rows": 5,
+          "failures": 0,
+          "forced_angle_source": true,
+          "mask_population_indices": [
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "readback": "unchanged lossless_rgba16f_via_packed_rgba8",
+          "rows": 5,
+          "smoke_only": false,
+          "source_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+          "timing_scope": "diagnostic draw/readback; no startup or performance credit"
+        }
+      },
+      {
+        "name": "test_palette_side_alpha_transport_render",
+        "status": "PASS",
+        "case_seconds": 2.799,
+        "log_sha256": "03375cb7ec3f2e7419f8b60d09bd146fbe0374a020c84880870b68f0ce941a23",
+        "original_fixture_sha256": "b426f33e2af301c187a454da372eaa5e246eafda58733f460ae1f8317f294d6a",
+        "transport": {
+          "alpha_values": 5127,
+          "rgb_values": 26,
+          "raw_framebuffer_bytes_independently_replayed": false,
+          "scope": "Original actual graphics transport footer and complete exported RGB bit rows; separate raw framebuffer tape was not exported by this fixture"
+        }
+      }
+    ]
+  },
+  "reader_adversaries": {
+    "schema": "cybersand.006c.numerical-reader-adversaries.v1",
+    "status": "PASS",
+    "independent_reader_sha256": "2fc8a448f62ea6776e5184c22d14730f976a61eba70125afdc46c4c5f1569a7a",
+    "adversary_source_sha256": "9416f09eef785ed71deb5aeb7d2ec6aa8903db9213a337e5f8c81e45af21bd01",
+    "actual_positive_observer_receipt_sha256": "8b8ce20936d117d5ee82ab1cbc9223c018a32e8651dbe244f659a62944428ac9",
+    "positive_populations": 3,
+    "positive_rows": 52,
+    "adversaries": [
+      {
+        "case": "missing_full_population",
+        "status": "REFUSED",
+        "reason": "Original import/smoke/full population is incomplete"
+      },
+      {
+        "case": "changed_staged_shader",
+        "status": "REFUSED",
+        "reason": "Exact staged original shader/helper/fixture bytes differ: shaders/material_emission.gdshader"
+      },
+      {
+        "case": "missing_lossless_control",
+        "status": "REFUSED",
+        "reason": "Original complete numerical row reader refused emission"
+      },
+      {
+        "case": "reversed_reference_candidate_order",
+        "status": "REFUSED",
+        "reason": "Original complete numerical row reader refused emission"
+      },
+      {
+        "case": "different_first_draw",
+        "status": "REFUSED",
+        "reason": "Original complete numerical row reader refused emission"
+      },
+      {
+        "case": "downgraded_smoke",
+        "status": "REFUSED",
+        "reason": "Original standalone numerical population or source drift differs"
+      },
+      {
+        "case": "headless_graphical_command",
+        "status": "REFUSED",
+        "reason": "Actual original Windows ANGLE draw is required"
+      },
+      {
+        "case": "changed_generated_viewport",
+        "status": "REFUSED",
+        "reason": "Original generated standalone viewport/renderer project differs"
+      },
+      {
+        "case": "omitted_staged_fixture",
+        "status": "REFUSED",
+        "reason": "Complete exact original staged-file population is required"
+      },
+      {
+        "case": "unauthenticated_second_log",
+        "status": "REFUSED",
+        "reason": "Actual original process log must be the canonical log consumed by its reader"
+      }
+    ],
+    "scope": "Reader controls over copied authentic data; no new graphical or application execution"
+  },
+  "native_gl_atlas": {
+    "provider_status": "success",
+    "independent_status": "PASS",
+    "original_run": 48569238356,
+    "original_job": 149323110623,
+    "original_artifact": 16427257687,
+    "original_zip_sha256": "9cd00e88df7ef52d838b6eaae06f58707b807a8a7ca32aebf10166d339cd1005",
+    "report": "NATIVE-GL-ATLAS-RESULT.json",
+    "report_sha256": "f6c6f55f3f1c7c0ad344c3d8760848a2dad10b0fb47337b47dbed35b16033ea3",
+    "recovery_artifact": 16432796861,
+    "recovery_artifact_zip_sha256": "dd150cb7a302c59a470210996b86a3490e38a8f0c29748bc2c1fd6b89bfa5328",
+    "original_cases": 4,
+    "complete_atlas_raw_files": 32,
+    "complete_water_raw_files": 5,
+    "native_byte_exact_comparisons": 16,
+    "raw_framebuffer_bytes_independently_replayed": true,
+    "compiled_source_addendum_files": 15,
+    "compiled_source_addendum_bytes": 52202,
+    "complete_backend_suite": false,
+    "physical_gpu_acceptance": false,
+    "scope": "Entire original Linux visual shard1, all four cases and complete37RAW/PNG products. Source recovery and unchanged original case/pixel validators independently replayed. Hosted llvmpipe NativeGL, not physical NVIDIA or six-cohort backend-suite admission."
+  },
+  "scope": "All original populations and numerical tolerances retained. Full logs and exact staged sources independently replayed with original validators. These standalone shader gates are not actual006CMain helper qualification, full backend-suite admission, whole-application performance, or physical NVIDIA acceptance."
+}

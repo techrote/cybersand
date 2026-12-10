@@ -1,0 +1,339 @@
+{
+  "schema": "cybersand.006c.live-body-reader.v1",
+  "passed": true,
+  "errors": [],
+  "order": [
+    "B",
+    "C",
+    "C",
+    "B"
+  ],
+  "assertions": 1024,
+  "runs": [
+    {
+      "index": 0,
+      "source": "B",
+      "result_sha256": "dc1a72dd2e785adcf8b49723da997f0eef56cc64ef0b5c2a23fbd557df6d856f",
+      "assertions": 256,
+      "step_usec": {
+        "n": 32,
+        "mean": 92894.78125,
+        "p50": 86069.0,
+        "p95": 122781,
+        "p99": 180427,
+        "worst": 180427
+      },
+      "frame_interval_usec": {
+        "n": 96,
+        "mean": 30961.6875,
+        "p50": 28470.0,
+        "p95": 44027,
+        "p99": 118750,
+        "worst": 118750
+      },
+      "block_elapsed_usec": 2992922,
+      "process_cpu_seconds": 16.16,
+      "resident_bytes": {
+        "n": 64,
+        "mean": 1295800320,
+        "p50": 1295712256.0,
+        "p95": 1296105472,
+        "p99": 1296105472,
+        "worst": 1296105472
+      },
+      "emission_reuse": {}
+    },
+    {
+      "index": 1,
+      "source": "C",
+      "result_sha256": "6097af6eb7c2b89120ae06ae609b46c53a3e6378d1f4af8c2a0aa217bc6eb0ea",
+      "assertions": 256,
+      "step_usec": {
+        "n": 32,
+        "mean": 109887.375,
+        "p50": 97392.0,
+        "p95": 238370,
+        "p99": 242309,
+        "worst": 242309
+      },
+      "frame_interval_usec": {
+        "n": 96,
+        "mean": 36626.072916666664,
+        "p50": 32457.0,
+        "p95": 54256,
+        "p99": 148954,
+        "worst": 148954
+      },
+      "block_elapsed_usec": 3534015,
+      "process_cpu_seconds": 18.19,
+      "resident_bytes": {
+        "n": 64,
+        "mean": 1285920768,
+        "p50": 1285935104.0,
+        "p95": 1285935104,
+        "p99": 1285935104,
+        "worst": 1285935104
+      },
+      "emission_reuse": {
+        "active": true,
+        "content_strategy": "zero_emission_endpoints",
+        "default_enabled": false,
+        "exact_content_reuses": 0,
+        "fills": 1,
+        "guarded_reuses": 106,
+        "invalidations": 0,
+        "pending_draw": false,
+        "program_valid": true,
+        "reason": "immutable_emission_reuse",
+        "retired": false,
+        "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+        "world_generation": 4,
+        "zero_emission_reuses": 106
+      }
+    },
+    {
+      "index": 2,
+      "source": "C",
+      "result_sha256": "fe734489af5bab47c4e9afe62bad432e3b0495f0018ac0c06ceb03f8569c891a",
+      "assertions": 256,
+      "step_usec": {
+        "n": 32,
+        "mean": 81666.21875,
+        "p50": 77672.5,
+        "p95": 94956,
+        "p99": 181324,
+        "worst": 181324
+      },
+      "frame_interval_usec": {
+        "n": 96,
+        "mean": 27219.71875,
+        "p50": 25761.0,
+        "p95": 33736,
+        "p99": 105547,
+        "worst": 105547
+      },
+      "block_elapsed_usec": 2628835,
+      "process_cpu_seconds": 14.16,
+      "resident_bytes": {
+        "n": 64,
+        "mean": 1277505536,
+        "p50": 1277493248.0,
+        "p95": 1277624320,
+        "p99": 1277624320,
+        "worst": 1277624320
+      },
+      "emission_reuse": {
+        "active": true,
+        "content_strategy": "zero_emission_endpoints",
+        "default_enabled": false,
+        "exact_content_reuses": 0,
+        "fills": 1,
+        "guarded_reuses": 106,
+        "invalidations": 0,
+        "pending_draw": false,
+        "program_valid": true,
+        "reason": "immutable_emission_reuse",
+        "retired": false,
+        "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+        "world_generation": 4,
+        "zero_emission_reuses": 106
+      }
+    },
+    {
+      "index": 3,
+      "source": "B",
+      "result_sha256": "cdc72cfd08caae4e3f9ffb4408a446a9b32d5668e40101d93171d9518bf5be53",
+      "assertions": 256,
+      "step_usec": {
+        "n": 32,
+        "mean": 90048.84375,
+        "p50": 84566.0,
+        "p95": 116568,
+        "p99": 185525,
+        "worst": 185525
+      },
+      "frame_interval_usec": {
+        "n": 96,
+        "mean": 30012.21875,
+        "p50": 28009.5,
+        "p95": 41971,
+        "p99": 113478,
+        "worst": 113478
+      },
+      "block_elapsed_usec": 2895125,
+      "process_cpu_seconds": 16.05,
+      "resident_bytes": {
+        "n": 64,
+        "mean": 1277958144,
+        "p50": 1277947904.0,
+        "p95": 1278078976,
+        "p99": 1278078976,
+        "worst": 1278078976
+      },
+      "emission_reuse": {}
+    }
+  ],
+  "arms": {
+    "B": {
+      "step": {
+        "n": 64,
+        "mean": 91471.8125,
+        "p50": 85120.0,
+        "p95": 120208,
+        "p99": 185525,
+        "worst": 185525
+      },
+      "frame": {
+        "n": 192,
+        "mean": 30486.953125,
+        "p50": 28296.0,
+        "p95": 41971,
+        "p99": 113478,
+        "worst": 118750
+      },
+      "block": {
+        "n": 2,
+        "mean": 2944023.5,
+        "p50": 2944023.5,
+        "p95": 2992922,
+        "p99": 2992922,
+        "worst": 2992922
+      },
+      "cpu": {
+        "n": 2,
+        "mean": 16.105,
+        "p50": 16.105,
+        "p95": 16.16,
+        "p99": 16.16,
+        "worst": 16.16
+      },
+      "rss": {
+        "n": 128,
+        "mean": 1286879232,
+        "p50": 1286895616.0,
+        "p95": 1296105472,
+        "p99": 1296105472,
+        "worst": 1296105472
+      }
+    },
+    "C": {
+      "step": {
+        "n": 64,
+        "mean": 95776.796875,
+        "p50": 85766.0,
+        "p95": 128501,
+        "p99": 242309,
+        "worst": 242309
+      },
+      "frame": {
+        "n": 192,
+        "mean": 31922.895833333332,
+        "p50": 29460.0,
+        "p95": 46150,
+        "p99": 133618,
+        "worst": 148954
+      },
+      "block": {
+        "n": 2,
+        "mean": 3081425,
+        "p50": 3081425.0,
+        "p95": 3534015,
+        "p99": 3534015,
+        "worst": 3534015
+      },
+      "cpu": {
+        "n": 2,
+        "mean": 16.175,
+        "p50": 16.175,
+        "p95": 18.19,
+        "p99": 18.19,
+        "worst": 18.19
+      },
+      "rss": {
+        "n": 128,
+        "mean": 1281713152,
+        "p50": 1281583104.0,
+        "p95": 1285935104,
+        "p99": 1285935104,
+        "worst": 1285935104
+      }
+    }
+  },
+  "emission_raw_equal_by_endpoint": {
+    "before": true,
+    "after": true
+  },
+  "main_raw_equal_by_endpoint": {
+    "before": false,
+    "after": true
+  },
+  "all_bound_uniform_bytes_exact": false,
+  "dormant_uniform_differences": [
+    {
+      "run": 1,
+      "source": "C",
+      "endpoint": "before",
+      "uniform": "palette_cache_texture",
+      "sha256": "3c6c2831431930dc07f39eaa5ae4a73e0b040ddac9717baada480bbab0b15a1b",
+      "reference_sha256": "aa431bad48dc3f407a339441502579591d43d2162195f2fe35f452f62ef58d56",
+      "bytes": 4243712,
+      "proof": "exact original shader; no full-history define; palette_cache_enabled=false"
+    },
+    {
+      "run": 1,
+      "source": "C",
+      "endpoint": "after",
+      "uniform": "palette_cache_texture",
+      "sha256": "3c6c2831431930dc07f39eaa5ae4a73e0b040ddac9717baada480bbab0b15a1b",
+      "reference_sha256": "aa431bad48dc3f407a339441502579591d43d2162195f2fe35f452f62ef58d56",
+      "bytes": 4243712,
+      "proof": "exact original shader; no full-history define; palette_cache_enabled=false"
+    },
+    {
+      "run": 2,
+      "source": "C",
+      "endpoint": "before",
+      "uniform": "palette_cache_texture",
+      "sha256": "3c6c2831431930dc07f39eaa5ae4a73e0b040ddac9717baada480bbab0b15a1b",
+      "reference_sha256": "aa431bad48dc3f407a339441502579591d43d2162195f2fe35f452f62ef58d56",
+      "bytes": 4243712,
+      "proof": "exact original shader; no full-history define; palette_cache_enabled=false"
+    },
+    {
+      "run": 2,
+      "source": "C",
+      "endpoint": "after",
+      "uniform": "palette_cache_texture",
+      "sha256": "3c6c2831431930dc07f39eaa5ae4a73e0b040ddac9717baada480bbab0b15a1b",
+      "reference_sha256": "aa431bad48dc3f407a339441502579591d43d2162195f2fe35f452f62ef58d56",
+      "bytes": 4243712,
+      "proof": "exact original shader; no full-history define; palette_cache_enabled=false"
+    },
+    {
+      "run": 3,
+      "source": "B",
+      "endpoint": "before",
+      "uniform": "palette_cache_texture",
+      "sha256": "3c6c2831431930dc07f39eaa5ae4a73e0b040ddac9717baada480bbab0b15a1b",
+      "reference_sha256": "aa431bad48dc3f407a339441502579591d43d2162195f2fe35f452f62ef58d56",
+      "bytes": 4243712,
+      "proof": "exact original shader; no full-history define; palette_cache_enabled=false"
+    },
+    {
+      "run": 3,
+      "source": "B",
+      "endpoint": "after",
+      "uniform": "palette_cache_texture",
+      "sha256": "3c6c2831431930dc07f39eaa5ae4a73e0b040ddac9717baada480bbab0b15a1b",
+      "reference_sha256": "aa431bad48dc3f407a339441502579591d43d2162195f2fe35f452f62ef58d56",
+      "bytes": 4243712,
+      "proof": "exact original shader; no full-history define; palette_cache_enabled=false"
+    }
+  ],
+  "native_full_physical_hash_available": false,
+  "original_acceptance": false,
+  "physical_gpu": false,
+  "scope": "32 exact ordinary native and Rapier Steps per fresh process; observed active shader/material/body/geometry dependencies exact when passed; unread cache bytes separately retained; full native Cell hash remains unavailable",
+  "cpu_scope": "all process threads between first Step before-boundary and last Step after-boundary; endpoint captures excluded",
+  "percentiles": "nearest-rank p95/p99, median p50; two process observations per source"
+}

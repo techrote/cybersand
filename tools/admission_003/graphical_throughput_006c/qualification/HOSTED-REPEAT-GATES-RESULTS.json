@@ -1,0 +1,180 @@
+{
+  "schema": "cybersand.006c.hosted-repeat-gates.v1",
+  "run": 48591781179,
+  "source": "4e99943bf2dcbca2231965d49ee1b6f90bfb29fe",
+  "production_equal_initial_af87": true,
+  "gates": [
+    {
+      "schema": "cybersand.006c.independent-hosted-gates.v1",
+      "status": "PASS",
+      "mode": "balanced",
+      "source": "4e99943bf2dcbca2231965d49ee1b6f90bfb29fe",
+      "receipt_sha256": "8771842082bfedd63e73962e662259d1d92ccf44cd851d34fdaf3e3735c5d799",
+      "host": {
+        "job": "balanced",
+        "machine": "AMD64",
+        "node": "runnervmoglh7",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+        "run_id": "48591781179"
+      },
+      "arms": [
+        {
+          "ordinal": 0,
+          "arm": "B",
+          "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+          "checks": 33,
+          "witnesses": 6,
+          "case_seconds": 7.731,
+          "log_sha256": "5ac4aa759415809e684957c828f8f73026376ed25181ccf4280e755e73a313d0",
+          "receipt_sha256": "7cfaaf22d595b9fbf984751745f0b0849b53373c3a631a37f9b36eafa2b4370e",
+          "configuration": {}
+        },
+        {
+          "ordinal": 1,
+          "arm": "C",
+          "source": "4e99943bf2dcbca2231965d49ee1b6f90bfb29fe",
+          "checks": 33,
+          "witnesses": 6,
+          "case_seconds": 7.634,
+          "log_sha256": "c49f09eb36d9e702c17fd4835d1a4c48ff17a1e6f5b6dccb47421db9680fb193",
+          "receipt_sha256": "adca610827391eb5158d3451d23c9c13596c39b08e3e42c31e128b65280a47dc",
+          "configuration": {
+            "CYBERSAND_EMISSION_REUSE_TRACE": "1",
+            "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+            "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+            "CYBERSAND_VAPOUR_NATIVE_SCAN": "1"
+          }
+        },
+        {
+          "ordinal": 2,
+          "arm": "C",
+          "source": "4e99943bf2dcbca2231965d49ee1b6f90bfb29fe",
+          "checks": 33,
+          "witnesses": 6,
+          "case_seconds": 8.471,
+          "log_sha256": "f39ebdc5ecb1500b559ad614a537ebab97007998a1521ca311ad56a7f5743030",
+          "receipt_sha256": "c694588006cb56a2413c185d211171dc04c7daf17eedc848ea633790c74255be",
+          "configuration": {
+            "CYBERSAND_EMISSION_REUSE_TRACE": "1",
+            "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+            "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+            "CYBERSAND_VAPOUR_NATIVE_SCAN": "1"
+          }
+        },
+        {
+          "ordinal": 3,
+          "arm": "B",
+          "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+          "checks": 33,
+          "witnesses": 6,
+          "case_seconds": 8.193,
+          "log_sha256": "0ab4048c21a2e775c1971050be491adee8c81d610b3def384b83fe1ab2571ff5",
+          "receipt_sha256": "c7d4663ec519f33d7d08fff478af512b56df5587a1133ac133a55a95ff21f824",
+          "configuration": {}
+        }
+      ],
+      "original_acceptance": true,
+      "application_speedup_claim": false,
+      "physical_gpu_acceptance": false,
+      "independent_reader_sha256": "52a4fd461114f41c64b8edcafa5998e81e6269933283547e17f009bd132dd756",
+      "complete_runtime_inputs_equal": true,
+      "graphical_execution": false,
+      "scope": "Unchanged registered headless real Main/native completed-image Step controls; graphical resource controls are a separate additive route",
+      "artifact_id": 16427887930,
+      "artifact_zip_sha256": "c863cc2a0f286a5818456e889a7f7e360f603d526e40657fe07a6110b13ae5e7",
+      "artifact_zip_bytes": 504348,
+      "full_independent_report_sha256": "717c499d643957a4069ebce9fd3847f125b20c62181fedc7261ea02881eb49a7"
+    },
+    {
+      "schema": "cybersand.006c.independent-hosted-gates.v1",
+      "status": "PASS",
+      "mode": "candidate-controls",
+      "source": "4e99943bf2dcbca2231965d49ee1b6f90bfb29fe",
+      "receipt_sha256": "4e6ea532107b7bde4efff1b4e93ecc3f3e6b0f1d786760cd5321bd8689a451f6",
+      "host": {
+        "job": "candidate_controls",
+        "machine": "AMD64",
+        "node": "runnervm7itno",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD"
+      },
+      "run": "48591781179",
+      "publication": {
+        "actual_texture_readbacks": 18,
+        "backend": "opengl3_angle",
+        "checks": 114,
+        "engine": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "failures": 0,
+        "graphical": true,
+        "native_domain": true,
+        "scope": "additive resource and exact-input controls; not whole-application performance"
+      },
+      "emission": {
+        "status": "PASS",
+        "rows": 86,
+        "raw_frames_replayed": 362,
+        "nested_property_list_draws": 6,
+        "first_and_steady_raw_equality": true,
+        "identity": {
+          "helper_sha256": "bfdf3a02c144c9bc8c3f93b070aa84733068614fb15ded2203dd08cfa946cc20",
+          "certificate_sha256": "29feb0d05a230242d1f9cc95ffff1cfe652d6ed4dc9be620958802dfee30cf3b",
+          "fixture_sha256": "2d994200e644a62d337b7753dfa0ba65d1856d144aaf4d52a0fa1c54a1b3357c",
+          "emission_sha256": "35935a4e0d3793abc5e04bfa9b93eafb8f1e33a6ed55d178ee502ebf770fd62d",
+          "driver": "opengl3_angle",
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "engine": {
+            "build": "official",
+            "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+            "hex": 263936,
+            "major": 4,
+            "minor": 7,
+            "patch": 0,
+            "status": "stable",
+            "string": "4.7-stable (official)",
+            "timestamp": 0
+          }
+        },
+        "log_sha256": "6819dbd8d1abbd3714288b6b7d8ef79a81b9e32d641a9c850325151bf978451f",
+        "scope": "additive render-resource correctness only"
+      },
+      "cases": [
+        {
+          "name": "import",
+          "case_seconds": 10.588,
+          "log_sha256": "4ef88e9ed447c854016a277fd303c7145d7aee13908ff374e6afa78ee11c5e00"
+        },
+        {
+          "name": "test_exact_material_upload_006c",
+          "case_seconds": 2.392,
+          "log_sha256": "b4572d06b1cb919a5e1e9dd86eebd47bb9f56dc0afb9795a01a2c3e87facecb3"
+        },
+        {
+          "name": "probe_graphical_006c_emission_reuse",
+          "case_seconds": 13.888,
+          "log_sha256": "6819dbd8d1abbd3714288b6b7d8ef79a81b9e32d641a9c850325151bf978451f"
+        }
+      ],
+      "original_acceptance": false,
+      "application_speedup_claim": false,
+      "physical_gpu_acceptance": false,
+      "independent_reader_sha256": "ce7f7caf45798df6c9909a25c83e23fa3a1c63f03255647aa362d8a07ba73373",
+      "raw_hdr_reader_sha256": "4a4a3095826569f518aa99d12902be338f7d044ffd6f8f2e2d40a631c2b33789",
+      "artifact_id": 16427753391,
+      "artifact_zip_sha256": "e0466d3c33539f70fe86c21d335782788a2daa308aecab24251636a62c58a93e",
+      "artifact_zip_bytes": 1058727,
+      "full_independent_report_sha256": "c7aaaf10108c93f9dac242b25b86af9a57d6f3585e70870dcb8a8e15cdaba69e"
+    }
+  ],
+  "broad_admission": false
+}

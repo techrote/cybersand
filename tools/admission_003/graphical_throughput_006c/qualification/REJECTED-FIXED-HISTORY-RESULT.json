@@ -1,0 +1,35 @@
+{
+  "schema": "cybersand.006c.fixed-step-independent-replay.v1",
+  "status": "REFUSED",
+  "refusal_reasons": [
+    "empty:MISSING_PER_STEP_IMAGE_TAPE",
+    "sparse:UNMATCHED_HISTORY",
+    "sparse:MISSING_PER_STEP_IMAGE_TAPE",
+    "water:UNMATCHED_HISTORY",
+    "water:MISSING_PER_STEP_IMAGE_TAPE",
+    "dense_mixed:UNMATCHED_HISTORY",
+    "dense_mixed:MISSING_PER_STEP_IMAGE_TAPE",
+    "original_botanical_seed:UNMATCHED_HISTORY",
+    "original_botanical_seed:MISSING_PER_STEP_IMAGE_TAPE"
+  ],
+  "native_steps": 640,
+  "blocks": 20,
+  "equal_work_graphical_qualification": false,
+  "custody": {
+    "seconds": 72.41865604300074,
+    "log_sha256": "08973aa362f2343314f9cbada80fde76a000c515bcdd2b9a7069a6984106a320",
+    "process_receipt_sha256": "eb1e05568dd74695627bc97f9ff2445c4709ef331769af0af6ee98ddde3b69ca",
+    "source_hashes": {
+      "res://scripts/emission_presentation_reuse.gd": "bfdf3a02c144c9bc8c3f93b070aa84733068614fb15ded2203dd08cfa946cc20",
+      "res://scripts/exact_material_upload.gd": "8ac0d79371b00aa64d0d41e80698c4845d6582e423d2dbc4e72cdfe6844a06aa",
+      "res://scripts/main.gd": "6b29725318f728fb3cba3967064deae71bc6c6b9cd87c7894ff1874da38b214d",
+      "res://scripts/palette_material_domain_certificate.gd": "29feb0d05a230242d1f9cc95ffff1cfe652d6ed4dc9be620958802dfee30cf3b",
+      "res://scripts/simulation_worker.gd": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7",
+      "res://scripts/vapour_source_certificate.gd": "e201d6d0615c7fd7281cf55f97d213af017d8c5139fbf1715e40b15b3f68dde0",
+      "res://tests/probe_graphical_fixed_steps_006c.gd": "8c3f898bdf281fe3bac0bfc4560f9c4f55ff641fee525d00ba985720da195a66",
+      "res://tests/test_workbench_step_material_completion.gd": "3bf92bdc00692c30e3bf7dec29ecb90b6adb942e8be50c4c981b8ced471175f5"
+    }
+  },
+  "raw_result_sha256": "5fe86c9c0f8303857e6cd11337a4639545da2554fe20dfc9cc06a4772b2d0ab4",
+  "raw_evidence": "Parent recovery archive: evidence/fixed-steps-02.json and qualification-evidence/fixed-steps-02-source"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "cybersand.006c.parent-local-validation.v1",
+  "observed_utc": "2026-12-10T16:29:37.750333+00:00",
+  "production_equal_to": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+  "qualification_unittests": {
+    "command": "python3 -m unittest discover -s tools/admission_003/graphical_throughput_006c/qualification -p test_*.py -v",
+    "outcome": "PASS",
+    "tests": 42,
+    "reported_seconds": 1.163,
+    "evidence_scope": "Observed exec result; no separate raw stdout file retained"
+  },
+  "historical_m11": {
+    "outcome": "PASS",
+    "records_checked": 18,
+    "source_hashes_checked": 28,
+    "historical_source": "05ea45fda7bdd7b0150eb86c4922c202e89e08f4",
+    "current_runtime_acceptance": false
+  },
+  "documentation": {
+    "outcome": "FAIL",
+    "documents": 259,
+    "local_links": 5580,
+    "errors": [
+      "Q01: missing expected-fact source ../../SOURCE-PROVENANCE.json",
+      "Q04: missing expected-fact source ../../docs/WEB_THREADING.md",
+      "Q28: missing expected-fact source ../../tools/dev.py",
+      "Q28: missing expected-fact source ../../docs/LOCAL_DEVELOPMENT.md",
+      "Q29: missing expected-fact source ../../tools/dev.py",
+      "Q30: missing expected-fact source ../../validation/browser-results.json"
+    ],
+    "scope": "Same six absent companion-workspace dependencies retained from initial checkpoint; none supplied or fabricated by this mission"
+  },
+  "recorded_at_source_head": "12449d6648c5341f11de62bcac9392660b2672ba",
+  "executed_source_head": "992a416ce083216be75b3c9e03788c2de47e0f77"
+}

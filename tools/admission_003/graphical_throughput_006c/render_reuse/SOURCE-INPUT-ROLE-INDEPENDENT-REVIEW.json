@@ -1,0 +1,48 @@
+{
+  "schema": "cybersand.006c.independent-source-input-role-review.v1",
+  "status": "PASS",
+  "independent_reader_sha256": "30f61b21c40a2ad7d7446a241dc9d17a5a7f2ba6c8cd5c25652e3118ed85cd07",
+  "inventory_path": "publication-evidence/source-closure-preparation/role-boundary-readiness/inventory.json",
+  "inventory_sha256": "41e223251d9224f31dab080c4a0fc603239aaaab65d53cc27cfd598004f09699",
+  "plan_path": "publication-evidence/source-closure-preparation/role-boundary-readiness/plan.json",
+  "plan_sha256": "e6766dbf9d65e8679567f2274db0fc10f98a0ef3e6313810e322146013537f70",
+  "authenticated_source_index": {
+    "path": "qualification-evidence/atlas-recovery-cohort/complete-executed-source-index.json",
+    "sha256": "82b682d84cdf21e62cac902cd73bbddbaf42ab001b7b74f4202aec0f19b7fd73",
+    "complete_members": 16813
+  },
+  "json_input_payloads": 262,
+  "source_config_payloads": 258,
+  "compiled_provenance_payloads": [
+    "godot/addons/cybersand_native/runtime-provenance.json",
+    "godot/addons/cybersand_native/runtime-provenance.linux.json",
+    "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+    "godot/addons/godot-rapier2d/runtime-provenance.windows.json"
+  ],
+  "compiled_dependency_observations": 340,
+  "compiled_provenance_occurrences_still_required": 666,
+  "compiled_source_addendum_files": 15,
+  "compiled_source_addendum_bytes": 52202,
+  "retained_declaration_identities": 186,
+  "retained_declaration_occurrences": 304,
+  "required_source_identities": 3063,
+  "genuine_prior_refusals_still_required": {
+    "352fcbc4664224d5684deea09322d8f3ff5045b17e055f76e0ac81c4b628523b": "historical independent numerical reader",
+    "702f47a087a854722b2f6c538ee3398409f0d2cce2a43e101172940c9acc21d4": "actual original build_windows_msvc.bat checkout",
+    "fbc4afc8931ef95bc6810ebb68da5d729fc2e96ce5bdc6780baf1eb09b8a3aa4": "actual original .gitattributes checkout",
+    "16e5976bc0c1051b1b2d4ab61f1aee660a6a40ab479822bc5362a1b57fb5b58a": "current Rapier production-applicability dependency",
+    "f5fad74d996bc4031bc30965c541f5641bb4ab709b2947477c59224f79276986": "current Rapier patch-applicability dependency"
+  },
+  "separate_original_native_state_identities": 39,
+  "scope": "Exact copied input/configuration bytes remain recoverable source inputs. Historical declarations inside those authenticated payloads are retained as data, not asserted as new 006C executions. All current compiled-runtime provenance and actual original/mission/reader receipt obligations remain required. This role review complements, and does not replace, full isolated bundle/patch/source-byte closure verification.",
+  "readiness_input_archive": {
+    "path": "render-evidence/source-input-role-audit-inputs.tar.gz",
+    "bytes": 1156039,
+    "sha256": "cb7737b4e7d54e5c8a090c58462af5869e2279a9395468080e266b1f2d79bcce",
+    "members": [
+      "inventory.json",
+      "plan.json"
+    ],
+    "scope": "Exact intermediate role-audit inputs; not the final source package."
+  }
+}

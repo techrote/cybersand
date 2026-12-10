@@ -1,0 +1,205 @@
+{
+  "schema": "cybersand.006c.live-body-source-bccb-summary.v1",
+  "status": "adverse performance; exact observed active dependencies passed",
+  "evidence_directory": "/workspace/scratch/6276edf1aa44/publication-evidence/body-bccb",
+  "observer_sha256": "08ffdf0ad13614897042e89fa1c9315868aa108545ff402f13a0dacb3dabfd8f",
+  "source_order": [
+    "B",
+    "C",
+    "C",
+    "B"
+  ],
+  "assertions": 1024,
+  "native_ticks": 128,
+  "rapier_manual_steps": 128,
+  "reader_passed": true,
+  "reader_errors": [],
+  "reader_adversaries_passed": true,
+  "reader_adversaries": 8,
+  "original_acceptance": false,
+  "physical_gpu": false,
+  "native_full_physical_hash_available": false,
+  "all_bound_uniform_bytes_exact": false,
+  "dormant_uniform_differences": [
+    {
+      "run": 1,
+      "source": "C",
+      "endpoint": "before",
+      "uniform": "palette_cache_texture",
+      "sha256": "3c6c2831431930dc07f39eaa5ae4a73e0b040ddac9717baada480bbab0b15a1b",
+      "reference_sha256": "aa431bad48dc3f407a339441502579591d43d2162195f2fe35f452f62ef58d56",
+      "bytes": 4243712,
+      "proof": "exact original shader; no full-history define; palette_cache_enabled=false"
+    },
+    {
+      "run": 1,
+      "source": "C",
+      "endpoint": "after",
+      "uniform": "palette_cache_texture",
+      "sha256": "3c6c2831431930dc07f39eaa5ae4a73e0b040ddac9717baada480bbab0b15a1b",
+      "reference_sha256": "aa431bad48dc3f407a339441502579591d43d2162195f2fe35f452f62ef58d56",
+      "bytes": 4243712,
+      "proof": "exact original shader; no full-history define; palette_cache_enabled=false"
+    },
+    {
+      "run": 2,
+      "source": "C",
+      "endpoint": "before",
+      "uniform": "palette_cache_texture",
+      "sha256": "3c6c2831431930dc07f39eaa5ae4a73e0b040ddac9717baada480bbab0b15a1b",
+      "reference_sha256": "aa431bad48dc3f407a339441502579591d43d2162195f2fe35f452f62ef58d56",
+      "bytes": 4243712,
+      "proof": "exact original shader; no full-history define; palette_cache_enabled=false"
+    },
+    {
+      "run": 2,
+      "source": "C",
+      "endpoint": "after",
+      "uniform": "palette_cache_texture",
+      "sha256": "3c6c2831431930dc07f39eaa5ae4a73e0b040ddac9717baada480bbab0b15a1b",
+      "reference_sha256": "aa431bad48dc3f407a339441502579591d43d2162195f2fe35f452f62ef58d56",
+      "bytes": 4243712,
+      "proof": "exact original shader; no full-history define; palette_cache_enabled=false"
+    },
+    {
+      "run": 3,
+      "source": "B",
+      "endpoint": "before",
+      "uniform": "palette_cache_texture",
+      "sha256": "3c6c2831431930dc07f39eaa5ae4a73e0b040ddac9717baada480bbab0b15a1b",
+      "reference_sha256": "aa431bad48dc3f407a339441502579591d43d2162195f2fe35f452f62ef58d56",
+      "bytes": 4243712,
+      "proof": "exact original shader; no full-history define; palette_cache_enabled=false"
+    },
+    {
+      "run": 3,
+      "source": "B",
+      "endpoint": "after",
+      "uniform": "palette_cache_texture",
+      "sha256": "3c6c2831431930dc07f39eaa5ae4a73e0b040ddac9717baada480bbab0b15a1b",
+      "reference_sha256": "aa431bad48dc3f407a339441502579591d43d2162195f2fe35f452f62ef58d56",
+      "bytes": 4243712,
+      "proof": "exact original shader; no full-history define; palette_cache_enabled=false"
+    }
+  ],
+  "arms": {
+    "B": {
+      "step": {
+        "n": 64,
+        "mean": 91471.8125,
+        "p50": 85120.0,
+        "p95": 120208,
+        "p99": 185525,
+        "worst": 185525
+      },
+      "frame": {
+        "n": 192,
+        "mean": 30486.953125,
+        "p50": 28296.0,
+        "p95": 41971,
+        "p99": 113478,
+        "worst": 118750
+      },
+      "block": {
+        "n": 2,
+        "mean": 2944023.5,
+        "p50": 2944023.5,
+        "p95": 2992922,
+        "p99": 2992922,
+        "worst": 2992922
+      },
+      "cpu": {
+        "n": 2,
+        "mean": 16.105,
+        "p50": 16.105,
+        "p95": 16.16,
+        "p99": 16.16,
+        "worst": 16.16
+      },
+      "rss": {
+        "n": 128,
+        "mean": 1286879232,
+        "p50": 1286895616.0,
+        "p95": 1296105472,
+        "p99": 1296105472,
+        "worst": 1296105472
+      }
+    },
+    "C": {
+      "step": {
+        "n": 64,
+        "mean": 95776.796875,
+        "p50": 85766.0,
+        "p95": 128501,
+        "p99": 242309,
+        "worst": 242309
+      },
+      "frame": {
+        "n": 192,
+        "mean": 31922.895833333332,
+        "p50": 29460.0,
+        "p95": 46150,
+        "p99": 133618,
+        "worst": 148954
+      },
+      "block": {
+        "n": 2,
+        "mean": 3081425,
+        "p50": 3081425.0,
+        "p95": 3534015,
+        "p99": 3534015,
+        "worst": 3534015
+      },
+      "cpu": {
+        "n": 2,
+        "mean": 16.175,
+        "p50": 16.175,
+        "p95": 18.19,
+        "p99": 18.19,
+        "worst": 18.19
+      },
+      "rss": {
+        "n": 128,
+        "mean": 1281713152,
+        "p50": 1281583104.0,
+        "p95": 1285935104,
+        "p99": 1285935104,
+        "worst": 1285935104
+      }
+    }
+  },
+  "mean_percent_changes": {
+    "step": 4.706350795224479,
+    "frame": 4.71002366961959,
+    "block": 4.667133261674028,
+    "cpu": 0.434647624961193,
+    "rss": -0.40144248749520717
+  },
+  "emission_raw_equal_by_endpoint": {
+    "before": true,
+    "after": true
+  },
+  "main_raw_equal_by_endpoint": {
+    "before": false,
+    "after": true
+  },
+  "initial_parser_failure_preserved": true,
+  "initial_strict_reader_refusal_preserved": true,
+  "scope": "32 exact ordinary native and Rapier Steps per fresh process; observed active shader/material/body/geometry dependencies exact when passed; unread cache bytes separately retained; full native Cell hash remains unavailable",
+  "cpu_scope": "all process threads between first Step before-boundary and last Step after-boundary; endpoint captures excluded",
+  "limitations": [
+    "Two processes per source and64 Step samples per source; tails are descriptive, not population confidence intervals.",
+    "Original native persistent capture refuses live bodies; full eight-byte Cell physical hash is unavailable.",
+    "Exact dormant cache-byte classification requires original shader hash and actual disabled flags.",
+    "Final Main shader time and UI remain live; no frame-by-frame final image equality claim.",
+    "Actual guarded emission reuse was exercised but whole-block mean regressed4.67%."
+  ],
+  "receipts": {
+    "reader.json": "cba549a3b876b7e660dbf83b2aa3897cfe6a1df2aecee4bafc0b68c9cc53edd9",
+    "reader-adversaries.json": "e0eae3ba10e152185e0330b390678fa972ec1ef0077106b1a4623b91dcca776b",
+    "reader-initial-strict-failure.json": "ae8984343dd4a9bd07db11a0bd6dd75284f9d4009ddea1619bc335f5a590251d",
+    "parse-failed-initial.json": "4a120525c16b04d0a2073d9d71d192b97cd11f29e53e7cb0c18b1fc996361970",
+    "parse-receipts.json": "713717e28f9b70ef304e75d4f7b5bb5be49d943cdb4d17a8b7e47405c734a1db",
+    "receipts.json": "7993ee92f9fde5b70d0307ad7b2a5df03d25e81bf16fd2d79da586538105725f"
+  }
+}

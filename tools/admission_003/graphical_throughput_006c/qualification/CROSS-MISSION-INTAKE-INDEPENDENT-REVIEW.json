@@ -1,0 +1,127 @@
+{
+  "schema": "cybersand.006c.cross-mission-intake-independent-review.v1",
+  "status": "PASS",
+  "files": [
+    {
+      "lane": "A",
+      "path": "godot/scripts/main.gd",
+      "source_ref": "70fd72f1fa17ac20f60028e6fbbbb760a17d7dc0",
+      "blob_sha": "abe54e59e92e95228be166a7d817a8f01e0468e4",
+      "sha256": "dac4662748d63901a17630e69a2068789861598c8670af96e81f0d03dbcd98e0"
+    },
+    {
+      "lane": "A",
+      "path": "godot/shaders/material_emission.gdshader",
+      "source_ref": "70fd72f1fa17ac20f60028e6fbbbb760a17d7dc0",
+      "blob_sha": "46bcaf010ed394a09feb1035b4efb55419b417b8",
+      "sha256": "35935a4e0d3793abc5e04bfa9b93eafb8f1e33a6ed55d178ee502ebf770fd62d"
+    },
+    {
+      "lane": "A",
+      "path": "godot/scripts/material_appearance_lut.gd",
+      "source_ref": "70fd72f1fa17ac20f60028e6fbbbb760a17d7dc0",
+      "blob_sha": "4cfc6d088773371819580b43a00061a8bdf80887",
+      "sha256": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee"
+    },
+    {
+      "lane": "A",
+      "path": "godot/shaders/material_palette.gdshader",
+      "source_ref": "70fd72f1fa17ac20f60028e6fbbbb760a17d7dc0",
+      "blob_sha": "c153a9aa99fa645de79a0f100f574676af473587",
+      "sha256": "7e758d9759d8cbc5b452edef32ee803c8e1387101ca44758c1dc84bc4315e3bc"
+    },
+    {
+      "lane": "A",
+      "path": "tools/admission_003/shader_compiler_006a/compiler/DECISION.md",
+      "source_ref": "70fd72f1fa17ac20f60028e6fbbbb760a17d7dc0",
+      "blob_sha": "31e4b6cd88c8f0f0b4c5216b0b6e48fdef85c135",
+      "sha256": "733a7570763aa1e527537573cf6545f20935c920f59cb7c617cb2ca959aec65d"
+    },
+    {
+      "lane": "A",
+      "path": "tools/admission_003/shader_compiler_006a/qualification/README.md",
+      "source_ref": "70fd72f1fa17ac20f60028e6fbbbb760a17d7dc0",
+      "blob_sha": "5ef380582dfbf0b738f3fc0107578ee4ceecfa72",
+      "sha256": "c54da15a10361027908f49163e6cc0e9dec747033b6071598c39d45bfa4aa9c6"
+    },
+    {
+      "lane": "B",
+      "path": "godot/scripts/main.gd",
+      "source_ref": "1e3cf52340d3910699b611deb72d7c18a1f09e10",
+      "blob_sha": "abe54e59e92e95228be166a7d817a8f01e0468e4",
+      "sha256": "dac4662748d63901a17630e69a2068789861598c8670af96e81f0d03dbcd98e0"
+    },
+    {
+      "lane": "B",
+      "path": "godot/scripts/simulation_worker.gd",
+      "source_ref": "1e3cf52340d3910699b611deb72d7c18a1f09e10",
+      "blob_sha": "dd7ed1d249915c9a19d0cafc61350a2b3933a0af",
+      "sha256": "72ccdb263bdbc16046d550bbc40dd58a714f07bba512954e3a802391bb4ca308"
+    },
+    {
+      "lane": "B",
+      "path": "godot/native_extension/cyber_native_cadence_wait.hpp",
+      "source_ref": "1e3cf52340d3910699b611deb72d7c18a1f09e10",
+      "blob_sha": "0fa7f6a9f709519f0c6ded6f55e84f99151351d8",
+      "sha256": "5c6f46a420425b4385499cad1dfa9b436f83f4b4821ce9477819a8fdd58c26e3"
+    },
+    {
+      "lane": "B",
+      "path": "godot/native_extension/scheduler_deadline_wait.hpp",
+      "source_ref": "1e3cf52340d3910699b611deb72d7c18a1f09e10",
+      "blob_sha": "69acffe9595c145e23ba0d61f3d9c0c1657e1819",
+      "sha256": "c6a41cc2e144d9a376e33e1ecb6a531f7c825b6b459d7f861184891108dc9d2c"
+    },
+    {
+      "lane": "B",
+      "path": "godot/native_extension/register_types.cpp",
+      "source_ref": "1e3cf52340d3910699b611deb72d7c18a1f09e10",
+      "blob_sha": "c6bf25c87d4f7df2347cdb9d2217bdcccde8b368",
+      "sha256": "86fde2774b6b1c9cdc389be8d2d7f61f7e21e8dea2fb08fdd617dad6aa92fbea"
+    },
+    {
+      "lane": "B",
+      "path": "tools/admission_003/native_cadence_006b/README.md",
+      "source_ref": "1e3cf52340d3910699b611deb72d7c18a1f09e10",
+      "blob_sha": "7c4ac69acd1f2fd6974d614c2aff337b79b70894",
+      "sha256": "84f960ba7781e647cf79a442ac3285a24471b10d9ecf69caa6ced7921423210a"
+    },
+    {
+      "lane": "B",
+      "path": "tools/admission_003/native_cadence_006b/CHECKPOINT-002.json",
+      "source_ref": "1e3cf52340d3910699b611deb72d7c18a1f09e10",
+      "blob_sha": "9017813559721bf951af279a486f3ee025a97a23",
+      "sha256": "afbf839c49da63e151e8683a62dae7632ec30657e63df602c6e878d6a5df0720"
+    },
+    {
+      "lane": "A",
+      "path": "godot/scripts/palette_material_domain_variant.gd",
+      "source_ref": "ee380ba739d9023816498e8f1a7637443396202e",
+      "blob_sha": "163980bdfcb3323a46e4184ab770301d7bbf131d",
+      "sha256": "d55b676534fcd13f61bf71101b4fa4fd301af1274e4168278617ac0308f09386"
+    },
+    {
+      "lane": "A",
+      "path": "godot/scripts/vapour_source_certificate.gd",
+      "source_ref": "ee380ba739d9023816498e8f1a7637443396202e",
+      "blob_sha": "56fef011d4c7473442decb71025fcffe28217feb",
+      "sha256": "b709627a026dd5e4ac12e70f4d40c0e961f559e01b342c7e6784dfa9e908506c"
+    },
+    {
+      "lane": "A",
+      "path": "docs/audits/admission-003-shader-compiler-006a-case-private-source.md",
+      "source_ref": "ee380ba739d9023816498e8f1a7637443396202e",
+      "blob_sha": "698f96e5a426938b955f2cd38cbddedebb85ce50",
+      "sha256": "f1c460ce8d09a18d120d84b911f0876e12cb048e96b1cc66213a71626ffd008f"
+    },
+    {
+      "lane": "A",
+      "path": "tools/play/palette_qualification_contract.py",
+      "source_ref": "ee380ba739d9023816498e8f1a7637443396202e",
+      "blob_sha": "1717751cc75dffad1f7d5daf0fcd08479187aad2",
+      "sha256": "91ecdb49402c7443442b0592c995058a775c2500f823fd2715764cccdc6f42ca"
+    }
+  ],
+  "manifest_sha256": "c969a7e81c27453c6fadac618528a957a43ec88dafb072b41c42bce4e3924f5d",
+  "scope": "All17 retained source payloads independently joined to both Git object and SHA256 identities. Source refs retain initial or advanced commit exactly; subsequent changed-file inventories establish unchanged inheritance. Read-only semantic review, not combined numerical or runtime acceptance."
+}

@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "reader_sha256": "6790c7cb54116fae2318739f017dc5c5efbf3a1cbe6448a97f7b1c1db33c3625",
+  "actual_receipt_sha256": "ca9bb4da3c7505781a19d1f74e3f32184623a512f42de4d09d36ba9fc4728de1",
+  "actual_sampler_replay": {
+    "available": true,
+    "cpu_seconds": 3946.94,
+    "rss_bytes": {
+      "n": 651,
+      "units": "bytes",
+      "mean": 1370723757.419355,
+      "p50": 1387917312,
+      "p95": 1400664064,
+      "p99": 1400664064,
+      "worst": 1400664064,
+      "minimum": 131072,
+      "percentile_scope": "nearest-rank p95/p99, median p50; two process observations per source are not stable tail estimates"
+    },
+    "samples": 651,
+    "first_sample_seconds": 0.000164,
+    "last_sample_seconds": 660.246871,
+    "sample_interval_seconds": 1.0,
+    "observer_wall_seconds": 0.47611183498702303,
+    "scope": "Original case's sampled process tree, all CPU threads; excludes separate import/Xorg/observer processes; sampling can miss short-lived children and unsampled RSS peaks"
+  },
+  "malformed_controls": [
+    {
+      "case": "cpu-summary",
+      "status": "REJECTED",
+      "reason": "Original sampler summary differs from actual rows"
+    },
+    {
+      "case": "missing-sample",
+      "status": "REJECTED",
+      "reason": "Original sampler population incomplete"
+    },
+    {
+      "case": "rss-summary",
+      "status": "REJECTED",
+      "reason": "Sampled RSS aggregation differs"
+    },
+    {
+      "case": "duplicate-process",
+      "status": "REJECTED",
+      "reason": "Duplicated process identity or invalid RSS"
+    },
+    {
+      "case": "nonmonotonic-time",
+      "status": "REJECTED",
+      "reason": "Original sampler times differ"
+    }
+  ]
+}

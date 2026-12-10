@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-09
+last-reviewed: 2026-12-10
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -93,6 +93,31 @@ It changes no shader arithmetic, native work, physics, clock or original gate.
 Local protocol/pixel checks and a source-supported eligibility path do not prove
 hosted startup, Mature completion or a performance benefit; those gates remain
 required at the eventual joined source. PR #966 remains Draft/HOLD.
+
+The isolated [006C graphical throughput donor](../../tools/admission_003/graphical_throughput_006c/README.md)
+continues from exact published B with unchanged native/Rapier bytes. Its bounded
+large-RG8 predicate removes repeated conversion; texture and emission reuse remain
+explicit default-OFF experiments in Draft PR973. The source-separated real-Main
+B/C/C/B comparison retains 768 publications, both exact histories and emission
+products, and the complete proof-owner cost. It observes frame mean
+58.804 to 41.116 ms and CPU per block 23.415 to 14.530 seconds on native-GL
+software rendering. Corrected fixed-Step and live-body comparisons preserve
+active-botanical and body performance regressions; no universal gain is claimed.
+
+All four local original Mature cases naturally pass, but their different
+growth/damage populations prevent an equal-work whole-case speedup claim.
+The seven Windows graphical observations retain four natural passes, two original
+paused-gallery assertion failures and one regional-ON deadline failure. Focused
+Megaflora passes twice; domain OFF passes once and then fails the unchanged
+gallery assertion. The Step/gallery interface evidence is handed to 006B/007
+without changing Step authority or the original assertion. Corrected original
+Material Lab UI, world and integration cases all pass; all 350 profile evidence
+files were recovered. The six standalone numerical routes and all 16 atlas
+comparisons in the requested original native-GL cohort independently pass.
+The complete targeted route matrix contains 27 PASS and four FAIL observations;
+both original observation workflows retain aggregate failure. Original failures
+and the initial unmatched-history probe remain retained. Broad admission and
+physical NVIDIA acceptance are not established.
 
 ## Cumulative admission recovery 002 — 2026-12-04, Draft/HOLD
 

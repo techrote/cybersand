@@ -1,0 +1,175 @@
+{
+  "schema": "cybersand.006c.main-emission-independent-replay.v1",
+  "status": "PASS",
+  "source_identity": {
+    "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+    "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+    "display": "X11",
+    "expected_native_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+    "godot": "4.7-stable (official)",
+    "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+    "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+    "megaflora002_app_sha256": "e0662039eadc40f692302581ba63bdc9a28db59492c2de97adef84bbdb11602d",
+    "megaflora002_colony_starts.gd": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+    "megaflora002_fungal_starts.gd": "edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3",
+    "megaflora002_starts.gd": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965",
+    "megaflora002_woody_starts.gd": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+    "megaflora_app_sha256": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+    "megaflora_help.gd": "5bffc62815a6c97037c87f86c1464257a9b0a27bcef01bf8bf687ee5cdea0193",
+    "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+    "native_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+    "os": "Linux",
+    "performance_app_sha256": "329a9b224f91ff1766d2c7718e39c759e8d30b8731e627d1eca6e04021173c40",
+    "performance_fixture_sha256": "3547eabc6909ea466d3d1274fcf2746927525cab93d8ae8112443b6ec9867864",
+    "probe_sha256": "f560914f12228753c89c05ace79e4fd8d94106e97004894f937b7561eda00350",
+    "res://scripts/emission_presentation_reuse.gd": "21f47172c3c6003337edc1982987147454a0e5e72c9c8b7cfd495c153557345b",
+    "res://scripts/exact_material_upload.gd": "8ac0d79371b00aa64d0d41e80698c4845d6582e423d2dbc4e72cdfe6844a06aa",
+    "res://scripts/main.gd": "6b29725318f728fb3cba3967064deae71bc6c6b9cd87c7894ff1874da38b214d",
+    "res://scripts/palette_material_domain_certificate.gd": "29feb0d05a230242d1f9cc95ffff1cfe652d6ed4dc9be620958802dfee30cf3b",
+    "res://scripts/vapour_source_certificate.gd": "e201d6d0615c7fd7281cf55f97d213af017d8c5139fbf1715e40b15b3f68dde0",
+    "res://tests/probe_main_publication_replay_006c.gd": "e23516b25bb4bad7927bb706dd47bab0eff77893fab7b1bfab3989920eaee983",
+    "selected_scenes": "",
+    "shared_workbench.gd": "1f28dda04fc3fd331a6cf1020049fcc331ba509b220df6243ff329ccdf9d3ae3",
+    "simulation_worker.gd": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7",
+    "source_sha": "1d790fa8b",
+    "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+    "workbench_material_audition_scenes.gd": "ee4ffbbe1df0e8ed5767f58c7f801408f29a79f65aadfacc9265b22aea22fd84",
+    "workbench_paint_editor_controller.gd": "63799641dd7e347e6ac76c36ac9e204d7d75bdbbf7c376d528fcb37fa0fbffc3",
+    "workbench_paint_editor_executor.gd": "28d3de0261735be9a483acd8a5db68efe7392ada1e0817fa8a3a7f6e4c2da4ea",
+    "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+    "workbench_setup.gd": "fe42a0816050f838d93e04a1dd95f212c47feec38717d143485f1a12118a2d83"
+  },
+  "process_log_sha256": "f275e1bc37bafdc3cff6490d6e29ad93bbd687aaeb7aae0f0231a3d6bbda6abe",
+  "result_sha256": "fa7aff3dfd9fd156fe815b671f55a7f0f26c0c8ee466bb4aa97cde6b5edfcc30",
+  "process_seconds": 50.63344158799919,
+  "measured_publications": 256,
+  "all_publications_in_blocks": 288,
+  "raw_frames_authenticated": 16,
+  "emission_raw_cross_arm_equality": true,
+  "emission_raw_sha256": "2897d891e87af69eb578f69f9af5c0a531d7c8705a07afad640119475087d646",
+  "native_work_and_ack_unchanged": true,
+  "native_snapshot_serials_observed": [
+    1653,
+    2601
+  ],
+  "native_snapshot_note": "paused publication metadata serials may advance; tick, physical revision, generation and render ACK stay unchanged",
+  "distributions": {
+    "literal": {
+      "publication_usec": {
+        "n": 128,
+        "mean_ms": 4.92696875,
+        "p50_ms": 4.62,
+        "p95_ms": 6.634,
+        "p99_ms": 9.671,
+        "worst_ms": 10.3
+      },
+      "frame_interval_usec": {
+        "n": 128,
+        "mean_ms": 51.8344375,
+        "p50_ms": 47.307,
+        "p95_ms": 78.321,
+        "p99_ms": 121.977,
+        "worst_ms": 155.536
+      }
+    },
+    "reuse": {
+      "publication_usec": {
+        "n": 128,
+        "mean_ms": 4.748046875,
+        "p50_ms": 4.504,
+        "p95_ms": 5.653,
+        "p99_ms": 9.385,
+        "worst_ms": 11.322
+      },
+      "frame_interval_usec": {
+        "n": 128,
+        "mean_ms": 35.5965234375,
+        "p50_ms": 34.0955,
+        "p95_ms": 45.505,
+        "p99_ms": 53.445,
+        "worst_ms": 79.418
+      }
+    }
+  },
+  "renderer_counters": [
+    {
+      "block": 0,
+      "candidate": false,
+      "reuse_delta": 0,
+      "RENDER_TEXTURE_MEM_USED": 43747011.0,
+      "RENDER_TOTAL_DRAW_CALLS_IN_FRAME": 71.0,
+      "RENDER_TOTAL_PRIMITIVES_IN_FRAME": 2994.0,
+      "RENDER_VIDEO_MEM_USED": 50248867.0
+    },
+    {
+      "block": 1,
+      "candidate": true,
+      "reuse_delta": 35,
+      "RENDER_TEXTURE_MEM_USED": 43747011.0,
+      "RENDER_TOTAL_DRAW_CALLS_IN_FRAME": 70.0,
+      "RENDER_TOTAL_PRIMITIVES_IN_FRAME": 2992.0,
+      "RENDER_VIDEO_MEM_USED": 50248867.0
+    },
+    {
+      "block": 2,
+      "candidate": true,
+      "reuse_delta": 35,
+      "RENDER_TEXTURE_MEM_USED": 43747011.0,
+      "RENDER_TOTAL_DRAW_CALLS_IN_FRAME": 70.0,
+      "RENDER_TOTAL_PRIMITIVES_IN_FRAME": 2992.0,
+      "RENDER_VIDEO_MEM_USED": 50248867.0
+    },
+    {
+      "block": 3,
+      "candidate": false,
+      "reuse_delta": 0,
+      "RENDER_TEXTURE_MEM_USED": 43747011.0,
+      "RENDER_TOTAL_DRAW_CALLS_IN_FRAME": 71.0,
+      "RENDER_TOTAL_PRIMITIVES_IN_FRAME": 2994.0,
+      "RENDER_VIDEO_MEM_USED": 50248867.0
+    },
+    {
+      "block": 4,
+      "candidate": false,
+      "reuse_delta": 0,
+      "RENDER_TEXTURE_MEM_USED": 43747011.0,
+      "RENDER_TOTAL_DRAW_CALLS_IN_FRAME": 71.0,
+      "RENDER_TOTAL_PRIMITIVES_IN_FRAME": 2994.0,
+      "RENDER_VIDEO_MEM_USED": 50248867.0
+    },
+    {
+      "block": 5,
+      "candidate": true,
+      "reuse_delta": 35,
+      "RENDER_TEXTURE_MEM_USED": 43747011.0,
+      "RENDER_TOTAL_DRAW_CALLS_IN_FRAME": 70.0,
+      "RENDER_TOTAL_PRIMITIVES_IN_FRAME": 2992.0,
+      "RENDER_VIDEO_MEM_USED": 50248867.0
+    },
+    {
+      "block": 6,
+      "candidate": true,
+      "reuse_delta": 35,
+      "RENDER_TEXTURE_MEM_USED": 43747011.0,
+      "RENDER_TOTAL_DRAW_CALLS_IN_FRAME": 70.0,
+      "RENDER_TOTAL_PRIMITIVES_IN_FRAME": 2992.0,
+      "RENDER_VIDEO_MEM_USED": 50248867.0
+    },
+    {
+      "block": 7,
+      "candidate": false,
+      "reuse_delta": 0,
+      "RENDER_TEXTURE_MEM_USED": 43747011.0,
+      "RENDER_TOTAL_DRAW_CALLS_IN_FRAME": 71.0,
+      "RENDER_TOTAL_PRIMITIVES_IN_FRAME": 2994.0,
+      "RENDER_VIDEO_MEM_USED": 50248867.0
+    }
+  ],
+  "process_resources": [],
+  "cpu_scope": "unmeasured; procfs observer returned no data",
+  "whole_main_raw_cross_arm_equality_claimed": false,
+  "actual_main_adverse_controls": {
+    "status": "not executed in this historical observation"
+  },
+  "scope": "real Main isolated emission correction, fixed proof/upload/scan path; natural frame wall time, no GPU timing or original Mature completion"
+}

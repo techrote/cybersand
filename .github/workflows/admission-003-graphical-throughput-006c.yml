@@ -1,0 +1,360 @@
+name: Admission 003 graphical throughput 006C targeted originals
+
+on:
+  push:
+    branches: [renaissance/admission-003-graphical-throughput-006c]
+    paths: ['.github/admission-003-graphical-throughput-006c-request.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: admission-003-graphical-throughput-006c-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+
+jobs:
+  intake:
+    name: Source inventory and exact retained runtime custody
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      matrix: ${{ steps.inventory.outputs.matrix }}
+      balanced_route: ${{ steps.inventory.outputs.balanced_route }}
+      runtime_id: ${{ steps.runtime.outputs.artifact-id }}
+      producer_attempt: ${{ github.run_attempt }}
+      native_gl_atlas: ${{ steps.inventory.outputs.native_gl_atlas }}
+      candidate_controls: ${{ steps.inventory.outputs.candidate_controls }}
+    steps:
+      - name: Check out the exact observer and application source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Check provider and observer adverse controls
+        timeout-minutes: 5
+        run: |
+          python3 tools/ci/check_ci_provider_policy.py
+          python3 -m unittest discover -s tools/admission_003/graphical_throughput_006c/qualification -p 'test_*.py' -v
+      - name: Authenticate B and derive every original descriptor and selected route
+        id: inventory
+        timeout-minutes: 5
+        run: |
+          python3 tools/admission_003/graphical_throughput_006c/qualification/original_routes.py \
+            --request .github/admission-003-graphical-throughput-006c-request.json \
+            --output build/006c-inventory/original-registration.json
+      - name: Acquire committed Windows and Linux runtimes without rewriting provenance
+        timeout-minutes: 10
+        run: |
+          python3 tools/ci/lfs_runtime_artifact.py stage --root . \
+            --expected-source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
+            --output build/006c-runtime --allowance-seconds 600
+      - name: Retain exact source and descriptor inventory
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: admission-006c-inventory-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/006c-inventory/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Retain exact runtime acquisition
+        id: runtime
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: admission-006c-runtime-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/006c-runtime/
+          if-no-files-found: error
+          retention-days: 90
+
+  balanced:
+    name: Same-host B C C B original controls
+    needs: intake
+    runs-on: windows-2022
+    timeout-minutes: 260
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve source bytes and long paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out exact candidate and B history
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Download exact runtime custody artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.intake.outputs.runtime_id }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/006c-runtime
+      - name: Verify and install committed runtime bytes
+        timeout-minutes: 5
+        run: |
+          python tools/ci/lfs_runtime_artifact.py install --root . \
+            --expected-source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
+            --attempt "${{ needs.intake.outputs.producer_attempt }}" --artifact build/006c-runtime \
+            --available godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --available godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --available godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            --available godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output build/006c-acquisition/install.json --allowance-seconds 300
+      - name: Download original pinned Godot 4.7 archive
+        timeout-minutes: 20
+        run: |
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1140 \
+            --output "$RUNNER_TEMP/godot-windows.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Execute balanced source-separated original controls
+        timeout-minutes: 220
+        run: |
+          python tools/admission_003/graphical_throughput_006c/qualification/run_balanced.py \
+            --baseline-root "$RUNNER_TEMP/006c-baseline" --expected-source "$GITHUB_SHA" \
+            --route '${{ needs.intake.outputs.balanced_route }}' --platform windows \
+            --request .github/admission-003-graphical-throughput-006c-request.json \
+            --godot-archive "$RUNNER_TEMP/godot-windows.zip" --output build/006c-balanced
+      - name: Retain every balanced arm including adverse results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: admission-006c-balanced-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/006c-balanced/
+            !build/006c-balanced/**/profiles/
+            build/006c-acquisition/
+          if-no-files-found: error
+          retention-days: 90
+
+  candidate_controls:
+    name: Additive exact publication and emission ANGLE gate
+    needs: [intake, balanced]
+    if: ${{ needs.intake.outputs.candidate_controls == 'true' }}
+    runs-on: windows-2022
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve source bytes and long paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out exact integrated candidate
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Download the immutable runtime artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.intake.outputs.runtime_id }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/006c-runtime
+      - name: Authenticate the whole producer inventory and install exact Windows runtimes
+        timeout-minutes: 5
+        run: |
+          python tools/ci/lfs_runtime_artifact.py install --root . \
+            --expected-source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
+            --attempt "${{ needs.intake.outputs.producer_attempt }}" --artifact build/006c-runtime \
+            --available godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --available godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --available godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            --available godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output build/006c-acquisition/install.json --allowance-seconds 300
+      - name: Download pinned Godot 4.7
+        timeout-minutes: 20
+        run: |
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1140 \
+            --output "$RUNNER_TEMP/godot-windows.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Require 114 publication checks and all 86 emission rows with raw first frames
+        timeout-minutes: 100
+        run: |
+          python tools/admission_003/graphical_throughput_006c/qualification/run_originals.py \
+            --route candidate-controls --platform windows --expected-source "$GITHUB_SHA" \
+            --request .github/admission-003-graphical-throughput-006c-request.json \
+            --godot-archive "$RUNNER_TEMP/godot-windows.zip" --output build/006c-candidate-controls
+      - name: Retain additive source receipts, complete raw HDR frames and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: admission-006c-candidate-controls-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/006c-candidate-controls/
+            !build/006c-candidate-controls/profiles/
+            build/006c-acquisition/
+          if-no-files-found: error
+          retention-days: 90
+
+  originals:
+    name: Original ${{ matrix.route }} at exact 006C
+    needs: [intake, balanced, candidate_controls]
+    if: ${{ !cancelled() && needs.intake.result == 'success' && needs.balanced.result == 'success' && (needs.candidate_controls.result == 'success' || needs.candidate_controls.result == 'skipped') }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.intake.outputs.matrix) }}
+    runs-on: windows-2022
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve source bytes and long paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out exact tested source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Download exact runtime custody artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.intake.outputs.runtime_id }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/006c-runtime
+      - name: Verify and install exact committed runtime bytes
+        timeout-minutes: 5
+        run: |
+          python tools/ci/lfs_runtime_artifact.py install --root . \
+            --expected-source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
+            --attempt "${{ needs.intake.outputs.producer_attempt }}" --artifact build/006c-runtime \
+            --available godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --available godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --available godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            --available godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output build/006c-acquisition/install.json --allowance-seconds 300
+      - name: Download original pinned Windows Godot
+        timeout-minutes: 20
+        run: |
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1140 \
+            --output "$RUNNER_TEMP/godot-windows.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Execute requested original descriptors with unchanged watchdogs
+        if: ${{ matrix.kind == 'original' }}
+        timeout-minutes: 200
+        run: |
+          python tools/admission_003/graphical_throughput_006c/qualification/run_originals.py \
+            --route '${{ matrix.route }}' --platform windows --expected-source "$GITHUB_SHA" \
+            --request .github/admission-003-graphical-throughput-006c-request.json \
+            --godot-archive "$RUNNER_TEMP/godot-windows.zip" --output 'build/006c-original-${{ matrix.route }}'
+      - name: Execute the source-pinned original numerical reader and its full populations
+        if: ${{ matrix.kind == 'numerical' }}
+        timeout-minutes: 200
+        run: |
+          python tools/admission_003/graphical_throughput_006c/qualification/run_numerical.py \
+            --route '${{ matrix.route }}' --platform windows --expected-source "$GITHUB_SHA" \
+            --request .github/admission-003-graphical-throughput-006c-request.json \
+            --godot-archive "$RUNNER_TEMP/godot-windows.zip" --output 'build/006c-original-${{ matrix.route }}'
+      - name: Retain exact source, complete case receipts and all adverse evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: admission-006c-${{ matrix.route }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/006c-original-${{ matrix.route }}/
+            !build/006c-original-${{ matrix.route }}/profiles/
+            !build/006c-original-${{ matrix.route }}/frozen-body-observer/
+            build/006c-acquisition/
+          if-no-files-found: error
+          retention-days: 90
+
+  native-gl-atlas:
+    name: Original native GL visual shard and byte-exact atlas
+    # Wait for the at-most-two Windows workers, including their adverse outcomes.
+    # No third heavy job competes with the original Mature route population.
+    needs: [intake, balanced, candidate_controls, originals]
+    if: ${{ !cancelled() && needs.intake.result == 'success' && needs.balanced.result == 'success' && (needs.candidate_controls.result == 'success' || needs.candidate_controls.result == 'skipped') && needs.intake.outputs.native_gl_atlas == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Check out the exact source and original palette references
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Select the original Python reader version
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Download the immutable same-attempt runtime inventory
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.intake.outputs.runtime_id }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/006c-runtime
+      - name: Use the original source-pinned runtime, engine and pixel-reader preparation
+        timeout-minutes: 66
+        run: |
+          python tools/play/run_palette_shader_qualification.py --prepare-dependencies \
+            --expected-source-sha "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/006c-native-godot.zip" \
+            --lfs-artifact build/006c-runtime --run-id "$GITHUB_RUN_ID" \
+            --attempt "${{ needs.intake.outputs.producer_attempt }}" --output build/006c-native-atlas-dependencies
+      - name: Execute original native GL cohort and independently reread every capture
+        timeout-minutes: 250
+        run: |
+          xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24 -nolisten tcp' \
+            python tools/admission_003/graphical_throughput_006c/qualification/run_numerical.py \
+            --route native-gl-atlas --platform linux --expected-source "$GITHUB_SHA" \
+            --request .github/admission-003-graphical-throughput-006c-request.json \
+            --godot-archive "$RUNNER_TEMP/006c-native-godot.zip" --output build/006c-native-atlas
+      - name: Retain original native atlas source, readbacks and every adverse result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: admission-006c-native-atlas-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/006c-native-atlas/
+            build/006c-native-atlas-dependencies/
+          if-no-files-found: error
+          retention-days: 90

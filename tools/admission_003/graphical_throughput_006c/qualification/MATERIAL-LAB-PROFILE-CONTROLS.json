@@ -1,0 +1,18 @@
+{
+  "schema": "cybersand.006c.external-material-lab-profile-controls.v1",
+  "status": "PASS",
+  "tests": 11,
+  "skips": 0,
+  "failures": 0,
+  "errors": 0,
+  "platform": "independent Linux source/path review",
+  "actual_windows_execution": false,
+  "original_material_lab_acceptance": false,
+  "log": "test_absent_original_windows_compiler_refuses_instead_of_falling_back (test_external_material_lab_profiles.ExternalProfileControls.test_absent_original_windows_compiler_refuses_instead_of_falling_back) ... ok\ntest_actual_original_response_guard_accepts_external_and_refuses_internal (test_external_material_lab_profiles.ExternalProfileControls.test_actual_original_response_guard_accepts_external_and_refuses_internal) ... ok\ntest_all_profile_evidence_is_retained_before_owned_cleanup (test_external_material_lab_profiles.ExternalProfileControls.test_all_profile_evidence_is_retained_before_owned_cleanup) ... ok\ntest_corrupted_copy_refuses_cleanup (test_external_material_lab_profiles.ExternalProfileControls.test_corrupted_copy_refuses_cleanup) ... ok\ntest_foreign_symlink_is_refused_without_deleting_foreign_or_owned_data (test_external_material_lab_profiles.ExternalProfileControls.test_foreign_symlink_is_refused_without_deleting_foreign_or_owned_data) ... ok\ntest_inside_repository_runner_temp_is_refused_and_new_empty_root_removed (test_external_material_lab_profiles.ExternalProfileControls.test_inside_repository_runner_temp_is_refused_and_new_empty_root_removed) ... ok\ntest_other_platforms_and_routes_do_not_inherit_a_windows_compiler (test_external_material_lab_profiles.ExternalProfileControls.test_other_platforms_and_routes_do_not_inherit_a_windows_compiler) ... ok\ntest_preexisting_archive_is_refused_without_overwrite (test_external_material_lab_profiles.ExternalProfileControls.test_preexisting_archive_is_refused_without_overwrite) ... ok\ntest_replaced_root_is_refused_before_copy_or_cleanup (test_external_material_lab_profiles.ExternalProfileControls.test_replaced_root_is_refused_before_copy_or_cleanup) ... ok\ntest_two_new_roots_never_share_an_owner (test_external_material_lab_profiles.ExternalProfileControls.test_two_new_roots_never_share_an_owner) ... ok\ntest_unrelated_routes_keep_the_original_location (test_external_material_lab_profiles.ExternalProfileControls.test_unrelated_routes_keep_the_original_location) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.029s\n\nOK\n",
+  "source_sha256": {
+    "tools/admission_003/graphical_throughput_006c/qualification/run_originals.py": "f102e067f435f61069082b08a48046b0ea2fcbb4fafd028200bc2a56e354d865",
+    "tools/admission_003/graphical_throughput_006c/qualification/test_external_material_lab_profiles.py": "2a9add5b0c9d4f4e4be649304c5631b4d1e7c0cbbbd2b7b4eccdde42b3827b6a",
+    "tools/material_catalogue/lab.py": "a1ad7490edf35c262be27d860fcff13f41db4e8b7466b6e6a76f3688aa79038b",
+    ".github/workflows/gdextension.yml": "39c3a65bc69be753ef3347fb7b5b521c765c72d502fcb2cd14e84998dd414165"
+  }
+}

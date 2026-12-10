@@ -1,0 +1,63 @@
+{
+  "schema": "cybersand.006c.final-local-validation.v1",
+  "observed_utc": "2026-12-10T17:49:11.391426+00:00",
+  "executed_source_head": "799c24c45c9622eb8fa12a7e11effc9c9659ca1e",
+  "executed_source_tree": "e20e6e74981b1ecdde10c7105d34bc39d4cc2521",
+  "production_equal_to": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+  "controls": [
+    {
+      "command": "python3 -m unittest discover -s tools/admission_003/graphical_throughput_006c/qualification -p 'test_*.py' -v",
+      "status": "PASS",
+      "tests": 47,
+      "reported_seconds": 0.932,
+      "raw_log": "evidence/final-qualification-unit-tests.log",
+      "raw_log_sha256": "454edbf35c7f316587a1bf03220ec6450c4e0396bdd47f98cc4366d19b22315b"
+    },
+    {
+      "command": "python3 -m unittest discover -s tools/admission_003/graphical_throughput_006c/render_reuse -p 'test_*.py' -v",
+      "status": "PASS",
+      "tests": 12,
+      "reported_seconds": 0.002,
+      "raw_log": "evidence/final-render-reader-unit-tests.log",
+      "raw_log_sha256": "ccd4f5cbb929c2e590239e442e147af614f1e2c921d334900ebebced84974d54"
+    }
+  ],
+  "unit_test_total": 59,
+  "discovered_test_source_files": [
+    {
+      "path": "tools/admission_003/graphical_throughput_006c/qualification/test_atlas_recovery_stream.py",
+      "source_sha256": "6d980c23e43918dd1292eb0f3aac1c35152099dd698d2240343401f88c455c57"
+    },
+    {
+      "path": "tools/admission_003/graphical_throughput_006c/qualification/test_external_material_lab_profiles.py",
+      "source_sha256": "2a9add5b0c9d4f4e4be649304c5631b4d1e7c0cbbbd2b7b4eccdde42b3827b6a"
+    },
+    {
+      "path": "tools/admission_003/graphical_throughput_006c/qualification/test_fixed_steps.py",
+      "source_sha256": "4ca5c7e8d618d21479cd022b66b8e57ad89597a12f9de9f8e3d2ea647630a6fb"
+    },
+    {
+      "path": "tools/admission_003/graphical_throughput_006c/qualification/test_mature_phases.py",
+      "source_sha256": "acb218f41f03b2007e40c6d08c74e3fb6e034e4579720a1a639b82f985f25e30"
+    },
+    {
+      "path": "tools/admission_003/graphical_throughput_006c/qualification/test_numerical_routes.py",
+      "source_sha256": "1573385b2581c4955311f425f365cb31842e88e1a882023251ce750defd8c4cd"
+    },
+    {
+      "path": "tools/admission_003/graphical_throughput_006c/qualification/test_original_routes.py",
+      "source_sha256": "d258b36c1ae9c06caecdf04e52e268e633c81d20669c4e33087e710cb7083ce6"
+    },
+    {
+      "path": "tools/admission_003/graphical_throughput_006c/render_reuse/test_phase_reader.py",
+      "source_sha256": "e2e2c553883782aaa6836a6785e0335a520ab76b8dfa0b43fb34337b33832b40"
+    },
+    {
+      "path": "tools/admission_003/graphical_throughput_006c/render_reuse/test_source_input_roles_adversaries.py",
+      "source_sha256": "e070cf7988a6ae36b99bdf2914488dcd28fcde1dd890057410883ee68f9e2512"
+    }
+  ],
+  "script_style_role_adversaries": "Four separately executed resealed input-role/reader controls are recorded in render_reuse/SOURCE-INPUT-ROLE-INDEPENDENT-REVIEW.json; unittest discovery does not execute that script-style entry point.",
+  "historical_validation": "parent/LOCAL-VALIDATION.json retains the earlier M11 pass and six preexisting missing companion-document paths; they were not rerun or relabeled here.",
+  "scope": "These checks validate observer and independent reader refusals; they do not replace original graphical or numerical acceptance."
+}

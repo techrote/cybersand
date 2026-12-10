@@ -1,0 +1,320 @@
+{
+  "schema": "cybersand.006c.main-source-replay-reader.v1",
+  "passed": true,
+  "errors": [],
+  "order": [
+    "B",
+    "C",
+    "C",
+    "B"
+  ],
+  "runs": [
+    {
+      "index": 0,
+      "mode": "B",
+      "result_sha256": "4ddcc309b171b3afc11c2ab5de12171c882079d03f8ea11181bf48c16ca75629",
+      "checks": 729,
+      "process_seconds": 48.028968007,
+      "phases": [
+        {
+          "elapsed_usec": 25400823,
+          "phase": "startup_ready"
+        },
+        {
+          "elapsed_usec": 1357029,
+          "phase": "original_install"
+        },
+        {
+          "elapsed_usec": 120311,
+          "phase": "shutdown"
+        }
+      ],
+      "publication_usec": {
+        "n": 192,
+        "mean": 10803.848958333334,
+        "p50": 9824.5,
+        "p95": 16979,
+        "p99": 25996,
+        "worst": 52923
+      },
+      "frame_interval_usec": {
+        "n": 192,
+        "mean": 63326.484375,
+        "p50": 56450.5,
+        "p95": 101838,
+        "p99": 164304,
+        "worst": 214933
+      },
+      "cpu_seconds_per_block": {
+        "n": 3,
+        "mean": 23.936666666666667,
+        "p50": 23.81,
+        "p95": 25.32,
+        "p99": 25.32,
+        "worst": 25.32
+      },
+      "resident_boundary_bytes": {
+        "n": 6,
+        "mean": 1395512661.3333333,
+        "p50": 1395539968.0,
+        "p95": 1395671040,
+        "p99": 1395671040,
+        "worst": 1395671040
+      }
+    },
+    {
+      "index": 1,
+      "mode": "C",
+      "result_sha256": "41dd94b2b40ec52070ad80b58bb03b46ab0c886e8375b331ad7699802b97ded9",
+      "checks": 729,
+      "process_seconds": 43.29614555099943,
+      "phases": [
+        {
+          "elapsed_usec": 24932725,
+          "phase": "startup_ready"
+        },
+        {
+          "elapsed_usec": 1522587,
+          "phase": "original_install"
+        },
+        {
+          "elapsed_usec": 125231,
+          "phase": "shutdown"
+        }
+      ],
+      "publication_usec": {
+        "n": 192,
+        "mean": 5992.71875,
+        "p50": 5383.0,
+        "p95": 9151,
+        "p99": 14292,
+        "worst": 27508
+      },
+      "frame_interval_usec": {
+        "n": 192,
+        "mean": 46695.901041666664,
+        "p50": 43420.5,
+        "p95": 69323,
+        "p99": 105842,
+        "worst": 126698
+      },
+      "cpu_seconds_per_block": {
+        "n": 3,
+        "mean": 15.33,
+        "p50": 15.16,
+        "p95": 16.45,
+        "p99": 16.45,
+        "worst": 16.45
+      },
+      "resident_boundary_bytes": {
+        "n": 6,
+        "mean": 1396101120,
+        "p50": 1396068352.0,
+        "p95": 1396441088,
+        "p99": 1396441088,
+        "worst": 1396441088
+      }
+    },
+    {
+      "index": 2,
+      "mode": "C",
+      "result_sha256": "ac4faad01d97cc281b02a374a85f8197a751261fb7d22fbab67d27d5ac1cd30a",
+      "checks": 729,
+      "process_seconds": 40.555986330999986,
+      "phases": [
+        {
+          "elapsed_usec": 24608922,
+          "phase": "startup_ready"
+        },
+        {
+          "elapsed_usec": 1600654,
+          "phase": "original_install"
+        },
+        {
+          "elapsed_usec": 182459,
+          "phase": "shutdown"
+        }
+      ],
+      "publication_usec": {
+        "n": 192,
+        "mean": 4969.255208333333,
+        "p50": 4544.5,
+        "p95": 6484,
+        "p99": 15087,
+        "worst": 22493
+      },
+      "frame_interval_usec": {
+        "n": 192,
+        "mean": 35536.932291666664,
+        "p50": 32930.0,
+        "p95": 49987,
+        "p99": 75830,
+        "worst": 100715
+      },
+      "cpu_seconds_per_block": {
+        "n": 3,
+        "mean": 13.73,
+        "p50": 13.49,
+        "p95": 14.36,
+        "p99": 14.36,
+        "worst": 14.36
+      },
+      "resident_boundary_bytes": {
+        "n": 6,
+        "mean": 1392129365.3333333,
+        "p50": 1393303552.0,
+        "p95": 1393528832,
+        "p99": 1393528832,
+        "worst": 1393528832
+      }
+    },
+    {
+      "index": 3,
+      "mode": "B",
+      "result_sha256": "10ba1377aff6cf5b0ced8e75f7de5bea3485af9e0277f04a85db702d4473bad6",
+      "checks": 729,
+      "process_seconds": 45.37889514499966,
+      "phases": [
+        {
+          "elapsed_usec": 25386603,
+          "phase": "startup_ready"
+        },
+        {
+          "elapsed_usec": 1532032,
+          "phase": "original_install"
+        },
+        {
+          "elapsed_usec": 121675,
+          "phase": "shutdown"
+        }
+      ],
+      "publication_usec": {
+        "n": 192,
+        "mean": 9720.666666666666,
+        "p50": 9269.0,
+        "p95": 12527,
+        "p99": 18777,
+        "worst": 20899
+      },
+      "frame_interval_usec": {
+        "n": 192,
+        "mean": 54281.942708333336,
+        "p50": 51798.5,
+        "p95": 63912,
+        "p99": 138158,
+        "worst": 138196
+      },
+      "cpu_seconds_per_block": {
+        "n": 3,
+        "mean": 22.893333333333334,
+        "p50": 22.98,
+        "p95": 23.27,
+        "p99": 23.27,
+        "worst": 23.27
+      },
+      "resident_boundary_bytes": {
+        "n": 6,
+        "mean": 1392435200,
+        "p50": 1392496640.0,
+        "p95": 1392574464,
+        "p99": 1392574464,
+        "worst": 1392574464
+      }
+    }
+  ],
+  "arms": {
+    "B": {
+      "publication_usec": {
+        "n": 384,
+        "mean": 10262.2578125,
+        "p50": 9465.0,
+        "p95": 14110,
+        "p99": 20899,
+        "worst": 52923
+      },
+      "frame_interval_usec": {
+        "n": 384,
+        "mean": 58804.213541666664,
+        "p50": 53725.5,
+        "p95": 88198,
+        "p99": 147434,
+        "worst": 214933
+      },
+      "memory_bytes": {
+        "n": 384,
+        "mean": 331153818.9791667,
+        "p50": 331164670.0,
+        "p95": 331694662.0,
+        "p99": 331742150.0,
+        "worst": 331748238.0
+      },
+      "cpu_seconds_per_block": {
+        "n": 6,
+        "mean": 23.415,
+        "p50": 23.125,
+        "p95": 25.32,
+        "p99": 25.32,
+        "worst": 25.32
+      },
+      "resident_boundary_bytes": {
+        "n": 12,
+        "mean": 1393973930.6666667,
+        "p50": 1393885184.0,
+        "p95": 1395671040,
+        "p99": 1395671040,
+        "worst": 1395671040
+      }
+    },
+    "C": {
+      "publication_usec": {
+        "n": 384,
+        "mean": 5480.986979166667,
+        "p50": 4886.0,
+        "p95": 8263,
+        "p99": 14292,
+        "worst": 27508
+      },
+      "frame_interval_usec": {
+        "n": 384,
+        "mean": 41116.416666666664,
+        "p50": 38205.5,
+        "p95": 60647,
+        "p99": 95552,
+        "worst": 126698
+      },
+      "memory_bytes": {
+        "n": 384,
+        "mean": 334216921.0833333,
+        "p50": 334218691.0,
+        "p95": 335236419.0,
+        "p99": 335338767.0,
+        "worst": 335408627.0
+      },
+      "cpu_seconds_per_block": {
+        "n": 6,
+        "mean": 14.53,
+        "p50": 14.370000000000001,
+        "p95": 16.45,
+        "p99": 16.45,
+        "worst": 16.45
+      },
+      "resident_boundary_bytes": {
+        "n": 12,
+        "mean": 1394115242.6666667,
+        "p50": 1394694144.0,
+        "p95": 1396441088,
+        "p99": 1396441088,
+        "worst": 1396441088
+      }
+    }
+  },
+  "all_emission_raw_equal": true,
+  "all_final_main_raw_equal": false,
+  "gpu_timing": false,
+  "physical_gpu": false,
+  "original_acceptance": false,
+  "native_ticks_in_replay": 0,
+  "scope": "source-separated real Main replay including all candidate proof overhead; paused original seed World, historical Mature projection only",
+  "cpu_scope": "all process threads; 8 warmup plus 64 measured publications per block; material/final image readbacks excluded",
+  "percentiles": "p50 median; p95/p99 nearest rank; two fresh processes per source, not an independent 384-host population"
+}

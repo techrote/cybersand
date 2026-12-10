@@ -1,0 +1,20 @@
+{
+  "schema": "cybersand.006c.atlas-recovery-cohort-request.v1",
+  "sequence": 2,
+  "repository": "techrote/cybersand",
+  "run_id": 48569238356,
+  "attempt": 1,
+  "job_id": 149323110623,
+  "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+  "artifact_id": 16427257687,
+  "artifact_name": "admission-006c-native-atlas-af87ef98bf09f21efb32b8c0a2ab1c46b77c2634-48569238356-1",
+  "zip_bytes": 1296602643,
+  "zip_sha256": "9cd00e88df7ef52d838b6eaae06f58707b807a8a7ca32aebf10166d339cd1005",
+  "mode": "every-non-tar-member-and-complete-executed-inputs",
+  "reviewed_index_sha256": "f3238e7612157cdffc4c934371e95b89c258230252af81694626b9fe9b32bad3",
+  "source_tar_bytes": 1584168960,
+  "source_tar_sha256": "56e3653af920a55046fd6d1194769e1b9c998aa18235ca626402e7ad86413806",
+  "expected_non_tar_members": 226,
+  "expected_non_tar_bytes": 146304452,
+  "expected_required_source_paths": 2888
+}

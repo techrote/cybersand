@@ -1,0 +1,42 @@
+{
+  "schema": "cybersand.006c.emission-proof-integration-edits.v1",
+  "base": "after main-hooks.patch",
+  "scope": "optional exact source custody; shader selection predicate unchanged",
+  "edits": [
+    {
+      "before": "var _emission_presentation_reuse_requested := OS.get_environment(\"CYBERSAND_EXPERIMENTAL_EMISSION_REUSE\") == \"1\"",
+      "after": "# Proof ownership is fixed at launch; a diagnostic literal/reuse arm switch\n# changes target reuse only and cannot change the publication resource owner.\nvar _emission_proof_requested := OS.get_environment(\"CYBERSAND_EXPERIMENTAL_EMISSION_REUSE\") == \"1\"\nvar _emission_presentation_reuse_requested := _emission_proof_requested",
+      "expected_occurrences": 1
+    },
+    {
+      "before": "func _ready() -> void:\n\tif _palette_domain_requested:",
+      "after": "func _ready() -> void:\n\tif _palette_domain_requested or _emission_proof_requested:",
+      "expected_occurrences": 1
+    },
+    {
+      "before": "func update_render_texture() -> void:\n\tif _palette_domain_owner_supported() and texture is ImageTexture:",
+      "after": "func update_render_texture() -> void:\n\tif (_palette_domain_owner_supported() or _emission_certificate_owner_supported()) and texture is ImageTexture:",
+      "expected_occurrences": 1
+    },
+    {
+      "before": "\t\tvar domain_pair_created := false\n\t\tif _palette_domain_owner_supported():",
+      "after": "\t\tvar domain_pair_created := false\n\t\tif _palette_domain_owner_supported() or _emission_certificate_owner_supported():",
+      "expected_occurrences": 1
+    },
+    {
+      "before": "\t\t\t_palette_domain_owner_supported() and world_view != null and world_view.is_visible_in_tree()\n\t\t\tand _emission_presentation_reuse.owns_target",
+      "after": "\t\t\t_emission_certificate_owner_supported() and world_view != null and world_view.is_visible_in_tree()\n\t\t\tand _emission_presentation_reuse.owns_target",
+      "expected_occurrences": 1
+    },
+    {
+      "before": "\tresult[\"emission_reuse\"] = _emission_presentation_reuse.status()",
+      "after": "\tresult[\"emission_reuse\"] = _emission_presentation_reuse.status()\n\tresult[\"emission_proof_requested\"] = _emission_proof_requested\n\tresult[\"emission_proof_supported\"] = _emission_certificate_owner_supported()",
+      "expected_occurrences": 1
+    },
+    {
+      "before": "func _palette_domain_revoked() -> void:",
+      "after": "func _emission_certificate_owner_supported() -> bool:\n\t# Exact material custody is independent of palette specialization. Explicit\n\t# domain OFF retains its full selected program; this optional proof only\n\t# certifies the original full image uploads for emission-product reuse.\n\treturn _emission_proof_requested and not _workbench_submission_requested \\\n\t\tand DisplayServer.get_name() != \"headless\" \\\n\t\tand RenderingServer.get_current_rendering_driver_name() in [\"opengl3\", CyberPaletteShader.ANGLE_DRIVER_NAME] \\\n\t\tand _material_publication_mode == \"full\" and _material_full_ring == null \\\n\t\tand OS.get_environment(\"CYBERSAND_DIAG_FULL_IMAGE_SLOTS\") != \"3\" \\\n\t\tand RenderingServer.frame_pre_draw.is_connected(_guard_palette_material_domain) \\\n\t\tand PaletteMaterialDomainCertificate.frame_callbacks_are_owned(self, RenderingServer.frame_pre_draw.get_connections()) \\\n\t\tand _palette_presentation_cache.rendering_contract == PalettePresentationCache.RenderingContract.SELECTED_SHADER\n\n\nfunc _palette_domain_revoked() -> void:",
+      "expected_occurrences": 1
+    }
+  ]
+}

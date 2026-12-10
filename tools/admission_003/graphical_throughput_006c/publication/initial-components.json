@@ -1,0 +1,293 @@
+{
+  "schema": "cybersand.006c.publication-components.v1",
+  "disposition": "UNSELECTED / opt-in component evidence only",
+  "source_base": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "native_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+  "engine_source": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+  "gpu_timing": false,
+  "physical_gpu": false,
+  "original_application_qualification": false,
+  "memory_limit": "Initial block has not yet allocated readback resources; per-arm mean MEMORY_STATIC is confounded by those allocations. Do not treat the difference as candidate retained-memory cost. Raw per-frame values are retained.",
+  "runs": [
+    {
+      "name": "component-domain-original",
+      "sha256": "ca82c8d1d9afaaebeba9fadcf8bfe2a1f8c0a001d579c918fce052008416a883",
+      "bytes": 34648,
+      "input_origin": "recovered original mature",
+      "input_sha256": "5410ce1202b5729e5f49373995f21223c6e68d4e7a890dc64d5ae4fd69da130c",
+      "mode": "domain",
+      "failures": 0,
+      "raw_hdr_equal": true,
+      "raw_frame_sha256": [
+        "3cf8364d279d7956f4d4ce9088a031a5e46b98fca1b9364c6148e9d3a86fd18d",
+        "3cf8364d279d7956f4d4ce9088a031a5e46b98fca1b9364c6148e9d3a86fd18d",
+        "3cf8364d279d7956f4d4ce9088a031a5e46b98fca1b9364c6148e9d3a86fd18d",
+        "3cf8364d279d7956f4d4ce9088a031a5e46b98fca1b9364c6148e9d3a86fd18d"
+      ],
+      "arms": {
+        "literal": {
+          "publication_usec": {
+            "n": 64,
+            "mean": 7260.546875,
+            "p50": 6174.5,
+            "p95": 9965,
+            "p99": 12520,
+            "worst": 44620
+          },
+          "frame_interval_usec": {
+            "n": 64,
+            "mean": 30486.296875,
+            "p50": 27530.5,
+            "p95": 37750,
+            "p99": 41281,
+            "worst": 129324
+          },
+          "memory_bytes": {
+            "n": 64,
+            "mean": 61350781.0,
+            "p50": 61351047.0,
+            "p95": 69706395.0,
+            "p99": 69709335.0,
+            "worst": 69710315.0
+          }
+        },
+        "reuse": {
+          "publication_usec": {
+            "n": 64,
+            "mean": 4531.125,
+            "p50": 4122.5,
+            "p95": 5402,
+            "p99": 10577,
+            "worst": 15541
+          },
+          "frame_interval_usec": {
+            "n": 64,
+            "mean": 28116.46875,
+            "p50": 25748.0,
+            "p95": 35059,
+            "p99": 48111,
+            "worst": 92709
+          },
+          "memory_bytes": {
+            "n": 64,
+            "mean": 69646067.125,
+            "p50": 69646471.0,
+            "p95": 69673567.0,
+            "p99": 69677635.0,
+            "worst": 69678615.0
+          }
+        }
+      }
+    },
+    {
+      "name": "component-domain-synthetic",
+      "sha256": "41071d9dd2e1763cfd7718e813fd842bf96b189a4a1c84a3ef96499a0a0ebce4",
+      "bytes": 34645,
+      "input_origin": "additive synthetic component",
+      "input_sha256": "c11b2d311efd766ff5861cc607fe63a0888131df75bf1b6ebe04c9e38b18efac",
+      "mode": "domain",
+      "failures": 0,
+      "raw_hdr_equal": true,
+      "raw_frame_sha256": [
+        "62d031c9b34b87fdda3e47b7bacd4cf8143450a945ffe831b170198ba54ef041",
+        "62d031c9b34b87fdda3e47b7bacd4cf8143450a945ffe831b170198ba54ef041",
+        "62d031c9b34b87fdda3e47b7bacd4cf8143450a945ffe831b170198ba54ef041",
+        "62d031c9b34b87fdda3e47b7bacd4cf8143450a945ffe831b170198ba54ef041"
+      ],
+      "arms": {
+        "literal": {
+          "publication_usec": {
+            "n": 64,
+            "mean": 5901.15625,
+            "p50": 5584.5,
+            "p95": 6664,
+            "p99": 9771,
+            "worst": 13085
+          },
+          "frame_interval_usec": {
+            "n": 64,
+            "mean": 23594.046875,
+            "p50": 22372.0,
+            "p95": 26063,
+            "p99": 38222,
+            "worst": 49724
+          },
+          "memory_bytes": {
+            "n": 64,
+            "mean": 61350791.0,
+            "p50": 61351057.0,
+            "p95": 69706407.0,
+            "p99": 69709347.0,
+            "worst": 69710327.0
+          }
+        },
+        "reuse": {
+          "publication_usec": {
+            "n": 64,
+            "mean": 4483.796875,
+            "p50": 4175.5,
+            "p95": 5871,
+            "p99": 8063,
+            "worst": 8806
+          },
+          "frame_interval_usec": {
+            "n": 64,
+            "mean": 24951.734375,
+            "p50": 22593.0,
+            "p95": 33523,
+            "p99": 38742,
+            "worst": 84062
+          },
+          "memory_bytes": {
+            "n": 64,
+            "mean": 69646079.125,
+            "p50": 69646483.0,
+            "p95": 69673579.0,
+            "p99": 69677647.0,
+            "worst": 69678627.0
+          }
+        }
+      }
+    },
+    {
+      "name": "component-generic-original",
+      "sha256": "1c2214b21357df51920d3a1424ea7a493fbbe0d6de044b21201bfd72956a7857",
+      "bytes": 34655,
+      "input_origin": "recovered original mature",
+      "input_sha256": "5410ce1202b5729e5f49373995f21223c6e68d4e7a890dc64d5ae4fd69da130c",
+      "mode": "full_literal_shader",
+      "failures": 0,
+      "raw_hdr_equal": true,
+      "raw_frame_sha256": [
+        "3cf8364d279d7956f4d4ce9088a031a5e46b98fca1b9364c6148e9d3a86fd18d",
+        "3cf8364d279d7956f4d4ce9088a031a5e46b98fca1b9364c6148e9d3a86fd18d",
+        "3cf8364d279d7956f4d4ce9088a031a5e46b98fca1b9364c6148e9d3a86fd18d",
+        "3cf8364d279d7956f4d4ce9088a031a5e46b98fca1b9364c6148e9d3a86fd18d"
+      ],
+      "arms": {
+        "literal": {
+          "publication_usec": {
+            "n": 64,
+            "mean": 4597.3125,
+            "p50": 4321.5,
+            "p95": 5980,
+            "p99": 7027,
+            "worst": 7207
+          },
+          "frame_interval_usec": {
+            "n": 64,
+            "mean": 22622.0625,
+            "p50": 21424.5,
+            "p95": 31405,
+            "p99": 32467,
+            "worst": 33000
+          },
+          "memory_bytes": {
+            "n": 64,
+            "mean": 61040985.0,
+            "p50": 61041251.0,
+            "p95": 69396621.0,
+            "p99": 69399561.0,
+            "worst": 69400541.0
+          }
+        },
+        "reuse": {
+          "publication_usec": {
+            "n": 64,
+            "mean": 4190.234375,
+            "p50": 3751.5,
+            "p95": 4586,
+            "p99": 5447,
+            "worst": 25961
+          },
+          "frame_interval_usec": {
+            "n": 64,
+            "mean": 23308.40625,
+            "p50": 21367.0,
+            "p95": 29859,
+            "p99": 36916,
+            "worst": 73844
+          },
+          "memory_bytes": {
+            "n": 64,
+            "mean": 69336293.125,
+            "p50": 69336697.0,
+            "p95": 69363793.0,
+            "p99": 69367861.0,
+            "worst": 69368841.0
+          }
+        }
+      }
+    },
+    {
+      "name": "component-generic-synthetic",
+      "sha256": "6a61633078abbef7ede10752343c6a8c7ff00b754b57541b3ab44254d163864c",
+      "bytes": 34658,
+      "input_origin": "additive synthetic component",
+      "input_sha256": "c11b2d311efd766ff5861cc607fe63a0888131df75bf1b6ebe04c9e38b18efac",
+      "mode": "full_literal_shader",
+      "failures": 0,
+      "raw_hdr_equal": true,
+      "raw_frame_sha256": [
+        "62d031c9b34b87fdda3e47b7bacd4cf8143450a945ffe831b170198ba54ef041",
+        "62d031c9b34b87fdda3e47b7bacd4cf8143450a945ffe831b170198ba54ef041",
+        "62d031c9b34b87fdda3e47b7bacd4cf8143450a945ffe831b170198ba54ef041",
+        "62d031c9b34b87fdda3e47b7bacd4cf8143450a945ffe831b170198ba54ef041"
+      ],
+      "arms": {
+        "literal": {
+          "publication_usec": {
+            "n": 64,
+            "mean": 4754.5,
+            "p50": 4347.5,
+            "p95": 6386,
+            "p99": 8032,
+            "worst": 11893
+          },
+          "frame_interval_usec": {
+            "n": 64,
+            "mean": 24645.25,
+            "p50": 22346.0,
+            "p95": 32747,
+            "p99": 43543,
+            "worst": 83531
+          },
+          "memory_bytes": {
+            "n": 64,
+            "mean": 61040997.0,
+            "p50": 61041263.0,
+            "p95": 69396637.0,
+            "p99": 69399577.0,
+            "worst": 69400557.0
+          }
+        },
+        "reuse": {
+          "publication_usec": {
+            "n": 64,
+            "mean": 3790.0625,
+            "p50": 3631.0,
+            "p95": 4489,
+            "p99": 5244,
+            "worst": 5663
+          },
+          "frame_interval_usec": {
+            "n": 64,
+            "mean": 20492.78125,
+            "p50": 19952.5,
+            "p95": 23071,
+            "p99": 24523,
+            "worst": 32494
+          },
+          "memory_bytes": {
+            "n": 64,
+            "mean": 69336309.125,
+            "p50": 69336713.0,
+            "p95": 69363809.0,
+            "p99": 69367877.0,
+            "worst": 69368857.0
+          }
+        }
+      }
+    }
+  ]
+}

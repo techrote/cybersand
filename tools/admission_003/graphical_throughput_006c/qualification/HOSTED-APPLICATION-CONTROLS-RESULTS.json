@@ -1,0 +1,2069 @@
+{
+  "schema": "cybersand.006c.hosted-application-controls-observation.v1",
+  "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+  "run": "48569238356",
+  "routes": [
+    {
+      "schema": "cybersand.006c.independent-original-route.v1",
+      "route": "focused-water",
+      "independent_reader_sha256": "7e2b5de52fac95ed742577613e81beffb50087a71b038b7dedc0309c03b37bf2",
+      "status": "PASS",
+      "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+      "run": "48569238356",
+      "host": {
+        "job": "originals",
+        "machine": "AMD64",
+        "node": "runnervm7itno",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD"
+      },
+      "receipt_sha256": "35ced95193652e01cc50edea699139158d4a608cb7dc2c3f914e12f2bb6760da",
+      "configuration": {
+        "CYBERSAND_EMISSION_REUSE_TRACE": "1",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+        "CYBERSAND_VAPOUR_NATIVE_SCAN": "1"
+      },
+      "original_case_count": 1,
+      "original_acceptance_fixture": true,
+      "full_campaign_acceptance": false,
+      "same_host_speedup_claim": false,
+      "physical_gpu_acceptance": false,
+      "full_independent_report_sha256": "d1b8fd63c524f673877d21efcb1a03c4527b14a43ed421cfb8e8c107037606e4",
+      "artifact_zip_sha256": "eb2466b8b4ec7cbea920a86f9d7b0296319cce6816be1f8bb677e6677ed5196c",
+      "artifact_zip_bytes": 2395602,
+      "cases": [
+        {
+          "name": "test_workbench_water_composition_native",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 1125.0,
+            "flags": [
+              "--script",
+              "res://tests/test_workbench_water_composition_native.gd"
+            ],
+            "name": "test_workbench_water_composition_native",
+            "requires_display": true,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--rendering-method",
+            "gl_compatibility",
+            "--audio-driver",
+            "Dummy",
+            "--rendering-driver",
+            "opengl3_angle",
+            "--render-thread",
+            "safe",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_workbench_water_composition_native.gd"
+          ],
+          "case_seconds": 353.588,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "4e04791ca0b1732b32e99ab128b9ec4f05990b68c4f1eaa958d683e0bf7b9c32",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "b63b4e00cf9800800e5700916f42fa7fdbd1112c08d71b70d64139e775406143",
+          "checks": 213,
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 1146.296875,
+            "peak_observed_tree_rss_bytes": 886415360,
+            "sample_count": 336,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {}
+        }
+      ]
+    },
+    {
+      "schema": "cybersand.006c.independent-original-route.v1",
+      "route": "material-lab",
+      "independent_reader_sha256": "7e2b5de52fac95ed742577613e81beffb50087a71b038b7dedc0309c03b37bf2",
+      "status": "FAIL",
+      "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+      "run": "48569238356",
+      "host": {
+        "job": "originals",
+        "machine": "AMD64",
+        "node": "runnervmoglh7",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD"
+      },
+      "receipt_sha256": "8f5f315058a3ce17f8b1addfd1f7342864ff45e4f2f206fe6be155f6ec6254c6",
+      "configuration": {
+        "CYBERSAND_EMISSION_REUSE_TRACE": "1",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+        "CYBERSAND_VAPOUR_NATIVE_SCAN": "1"
+      },
+      "original_case_count": 3,
+      "original_acceptance_fixture": true,
+      "full_campaign_acceptance": false,
+      "same_host_speedup_claim": false,
+      "physical_gpu_acceptance": false,
+      "profile_evidence": {
+        "status": "NOT_PRESENT_IN_OLD_OBSERVER",
+        "original_failure_retained": true
+      },
+      "full_independent_report_sha256": "ff0f6e78d99baf524a5d99e142cf2e34ef4b61efd20717798e4b9678a8666ef5",
+      "artifact_zip_sha256": "dd83e3dcedb48ed56c967bbdcf46a53eb2cbcefe0f33718a2d7d80ebfa9a9a79",
+      "artifact_zip_bytes": 172602,
+      "cases": [
+        {
+          "name": "test_material_lab_ui",
+          "status": "FAIL",
+          "original_registration": {
+            "estimated_seconds": 405.0,
+            "flags": [
+              "--script",
+              "res://tests/test_material_lab_ui.gd"
+            ],
+            "name": "test_material_lab_ui",
+            "requires_display": false,
+            "timeout_seconds": 3940.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_material_lab_ui.gd"
+          ],
+          "case_seconds": 1.463,
+          "original_watchdog_seconds": 3940.0,
+          "log_sha256": "cfec0d5f6d271355e447e07238df917e2cd4551a28187e4bfc9b4a320f6b8dea",
+          "natural_completion": true,
+          "returncode": 1,
+          "process_status": "failed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": true,
+          "error_lines": [
+            "ERROR: MATERIAL_LAB_UI: Real authoring operation failed: New powder (definition test only) / { \"ok\": false, \"errors\": [\"Authoring process failed or returned an invalid response (exit 2). Check the Python executable and compiler installation. {\\r\\n  \\\"errors\\\": [\\r\\n    \\\"/response: response must be outside the source repository\\\"\\r\\n  ],\\r\\n  \\\"ok\\\": false,\\r\\n  \\\"runtime_active\\\": false,\\r\\n  \\\"state\\\": \\\"draft\\\"\\r\\n}\\r\\n\"], \"process_exit_code\": 2 }"
+          ],
+          "original_fixture_sha256": "374c59aaa77c6cff19f9f93c53eee3342565cc8fecb486136dd2ec7b438dce05",
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 0.0,
+            "peak_observed_tree_rss_bytes": 3616768,
+            "sample_count": 1,
+            "observation_errors": [],
+            "sample_interval_seconds": 3.283333333333333
+          },
+          "original_reader": {}
+        },
+        {
+          "name": "test_material_lab_world",
+          "status": "FAIL",
+          "original_registration": {
+            "estimated_seconds": 210.0,
+            "flags": [
+              "--script",
+              "res://tests/test_material_lab_world.gd"
+            ],
+            "name": "test_material_lab_world",
+            "requires_display": false,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_material_lab_world.gd"
+          ],
+          "case_seconds": 1200.0,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "8284b35c2a3bd4a5a4906f9012255655a6fe33a8cdf8ac05d04cb42d6f43fdf5",
+          "natural_completion": false,
+          "returncode": null,
+          "process_status": "timeout",
+          "timeout_kind": "case_deadline",
+          "diagnostic_seconds": 0.469,
+          "diagnostic_error": true,
+          "error_lines": [
+            "ERROR: MATERIAL_LAB_WORLD: Synthetic198 remains descriptor-test-only",
+            "SCRIPT ERROR: Invalid access to property or key 'target_id' on a base object of type 'Dictionary'."
+          ],
+          "original_fixture_sha256": "a4aee5cef8ac8ef26fa1170b6157f513faec58cccc4e463eae920dc79d28ba51",
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 156.171875,
+            "peak_observed_tree_rss_bytes": 190640128,
+            "sample_count": 1192,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {}
+        },
+        {
+          "name": "test_material_lab_workbench_integration",
+          "status": "FAIL",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/test_material_lab_workbench_integration.gd"
+            ],
+            "name": "test_material_lab_workbench_integration",
+            "requires_display": false,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_material_lab_workbench_integration.gd"
+          ],
+          "case_seconds": 6.6,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "d6592dd80c5651d3b7c92eddd2bed6cd8a38c71b98283165e6f1b7c2cd5a758d",
+          "natural_completion": true,
+          "returncode": 1,
+          "process_status": "failed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": true,
+          "error_lines": [
+            "ERROR: ART_UNDO actual source authoring succeeds: Make editable copy / [\"Authoring process failed or returned an invalid response (exit 2). Check the Python executable and compiler installation. {\\r\\n  \\\"errors\\\": [\\r\\n    \\\"/response: response must be outside the source repository\\\"\\r\\n  ],\\r\\n  \\\"ok\\\": false,\\r\\n  \\\"runtime_active\\\": false,\\r\\n  \\\"state\\\": \\\"draft\\\"\\r\\n}\\r\\n\"]",
+            "ERROR: ART_UNDO complete mandatory Lab/Workbench author flow"
+          ],
+          "original_fixture_sha256": "dd792b3a266402e3964bcabb344a2c166925b34dfc2a82ff9f434836e5f238bd",
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 6.0,
+            "peak_observed_tree_rss_bytes": 510386176,
+            "sample_count": 7,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {}
+        }
+      ]
+    },
+    {
+      "schema": "cybersand.006c.independent-original-route.v1",
+      "route": "capture",
+      "independent_reader_sha256": "7e2b5de52fac95ed742577613e81beffb50087a71b038b7dedc0309c03b37bf2",
+      "status": "PASS",
+      "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+      "run": "48569238356",
+      "host": {
+        "job": "originals",
+        "machine": "AMD64",
+        "node": "runnervm7itno",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD"
+      },
+      "receipt_sha256": "d9eb40e29edecda0befcd8f59a0570ddaf9696bf04879d739f99850c9649af94",
+      "configuration": {
+        "CYBERSAND_EMISSION_REUSE_TRACE": "1",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+        "CYBERSAND_VAPOUR_NATIVE_SCAN": "1"
+      },
+      "original_case_count": 4,
+      "original_acceptance_fixture": true,
+      "full_campaign_acceptance": false,
+      "same_host_speedup_claim": false,
+      "physical_gpu_acceptance": false,
+      "full_independent_report_sha256": "55fcf1fa1a201bcb010ccc9f752597a3466d3e847ac5911556f4fead4413d098",
+      "artifact_zip_sha256": "e594970432420bc0d8fc40c0d36136f63507ca0b1ea80a000ea46a8b348dcb68",
+      "artifact_zip_bytes": 721400,
+      "cases": [
+        {
+          "name": "test_paint_capture_slice",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/test_paint_capture_slice.gd"
+            ],
+            "name": "test_paint_capture_slice",
+            "requires_display": false,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_paint_capture_slice.gd"
+          ],
+          "case_seconds": 0.487,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "30ed38565558b84c2807ae2927558abf43b2e240e29ef24b4a889879e6e71753",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "def6c32d2027c3b0bfea9f1a7381bf1f9c6616a974159c54e40f152692effe65",
+          "checks": 95,
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 0.0,
+            "peak_observed_tree_rss_bytes": 3317760,
+            "sample_count": 1,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {}
+        },
+        {
+          "name": "test_workbench_presentation_submission",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/test_workbench_presentation_submission.gd"
+            ],
+            "name": "test_workbench_presentation_submission",
+            "requires_display": true,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--rendering-method",
+            "gl_compatibility",
+            "--audio-driver",
+            "Dummy",
+            "--rendering-driver",
+            "opengl3_angle",
+            "--render-thread",
+            "safe",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_workbench_presentation_submission.gd",
+            "--",
+            "--stock-held-limb-placement",
+            "--submission-evidence=D:\\a\\cybersand\\cybersand\\build\\006c-original-capture\\02-test_workbench_presentation_submission\\test_workbench_presentation_submission-artifacts\\receipt.json"
+          ],
+          "case_seconds": 75.336,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "cfbbd907507adf1a98f82c980a6a8c5961bbb426d274718e301e1b077b878df7",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "2d11be650058058f2fe88d3fdcd9460b073229c2f1700f0d4de464367867b71c",
+          "checks": 12,
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 79.78125,
+            "peak_observed_tree_rss_bytes": 679280640,
+            "sample_count": 75,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {}
+        },
+        {
+          "name": "test_workbench_presentation_history",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/test_workbench_presentation_history.gd"
+            ],
+            "name": "test_workbench_presentation_history",
+            "requires_display": false,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_workbench_presentation_history.gd"
+          ],
+          "case_seconds": 0.294,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "67a7d8a00538ba5d47926da6d6330a196e5e1e35a2b126df0ceb6462dcb04afa",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "f0428428688385d3528a539e2236a9c1fe392d57b94719ae82c917b933a2e011",
+          "checks": 17,
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 0.015625,
+            "peak_observed_tree_rss_bytes": 3248128,
+            "sample_count": 1,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {}
+        },
+        {
+          "name": "test_workbench_presentation_member_history",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/test_workbench_presentation_member_history.gd"
+            ],
+            "name": "test_workbench_presentation_member_history",
+            "requires_display": false,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_workbench_presentation_member_history.gd"
+          ],
+          "case_seconds": 0.385,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "cc0fa02f65fe6858ddb995e368006ed43c6920afc3c3357df348551776d48d54",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "e8134ada78a38f6a06c2a5b901b76a5bdffac021e4db47b3439723dda5d440d9",
+          "checks": 23,
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 0.0,
+            "peak_observed_tree_rss_bytes": 3076096,
+            "sample_count": 1,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {}
+        }
+      ]
+    },
+    {
+      "schema": "cybersand.006c.independent-original-route.v1",
+      "route": "source-controls",
+      "independent_reader_sha256": "7e2b5de52fac95ed742577613e81beffb50087a71b038b7dedc0309c03b37bf2",
+      "status": "PASS",
+      "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+      "run": "48569238356",
+      "host": {
+        "job": "originals",
+        "machine": "AMD64",
+        "node": "runnervmoglh7",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD"
+      },
+      "receipt_sha256": "0b5170992ed8e32c9aa4ac16b1b0c194274db127cf32c66d9ea68d3b476f6a5f",
+      "configuration": {
+        "CYBERSAND_EMISSION_REUSE_TRACE": "1",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+        "CYBERSAND_VAPOUR_NATIVE_SCAN": "1"
+      },
+      "original_case_count": 7,
+      "original_acceptance_fixture": true,
+      "full_campaign_acceptance": false,
+      "same_host_speedup_claim": false,
+      "physical_gpu_acceptance": false,
+      "full_independent_report_sha256": "d231e96b73dd7728267e3fa46139971ac48190b6f8e14603da1068f47ce10344",
+      "artifact_zip_sha256": "495c2c3fd3b67d379ac174b7dd3dbd64a45c88ba0ba77a7f83b2a93de5e03690",
+      "artifact_zip_bytes": 133883,
+      "cases": [
+        {
+          "name": "test_palette_shader_compile_bounds",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/test_palette_shader_compile_bounds.gd"
+            ],
+            "name": "test_palette_shader_compile_bounds",
+            "requires_display": false,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_palette_shader_compile_bounds.gd"
+          ],
+          "case_seconds": 1.08,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "383c6261df34aa8ad3f69ecbaed92a178fe6786df9101ca390438a2f88061a14",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "a328ae32fa5ae78500e6ccf53c4daa285a7eda7a76bbf87f8a4437258326a00c",
+          "assertions": 34,
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 1.0,
+            "peak_observed_tree_rss_bytes": 108302336,
+            "sample_count": 2,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {}
+        },
+        {
+          "name": "test_palette_rendering_contract",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/test_palette_rendering_contract.gd"
+            ],
+            "name": "test_palette_rendering_contract",
+            "requires_display": false,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_palette_rendering_contract.gd"
+          ],
+          "case_seconds": 0.296,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "9dd1bdcf037b560a209d8087619fa6e9e4736751d70a7acacb7bfab9bbd255c4",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "ae39d0ba0d0e66abd693760cbfc7dc7b401a15171a3eecb1907c024f4740e9ed",
+          "checks": 12,
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 0.0,
+            "peak_observed_tree_rss_bytes": 3334144,
+            "sample_count": 1,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {}
+        },
+        {
+          "name": "test_palette_full_history_variant",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/test_palette_full_history_variant.gd"
+            ],
+            "name": "test_palette_full_history_variant",
+            "requires_display": false,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_palette_full_history_variant.gd"
+          ],
+          "case_seconds": 1.052,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "8c59b49ea4cb15fab8911e247aebbc7027fdaf7f1d4750428231903e178aa21c",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "39290665962577bb91215cfc5238065f14139ab69a7b11fbe465000f7e5c72fa",
+          "checks": 139,
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 0.953125,
+            "peak_observed_tree_rss_bytes": 102797312,
+            "sample_count": 2,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {}
+        },
+        {
+          "name": "test_palette_fragment_source_contract",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/test_palette_fragment_source_contract.gd"
+            ],
+            "name": "test_palette_fragment_source_contract",
+            "requires_display": false,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_palette_fragment_source_contract.gd"
+          ],
+          "case_seconds": 3.56,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "0ca5c9749c61ead8046287d3d84113db83bade6595d7f8e5cdd29ad9b840783d",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "3627c2482bbec14523087679dedccec53194a71eff2ac35991513b1151c42885",
+          "checks": 32,
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 3.03125,
+            "peak_observed_tree_rss_bytes": 308219904,
+            "sample_count": 4,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {}
+        },
+        {
+          "name": "test_presentation_material_domain",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/test_presentation_material_domain.gd"
+            ],
+            "name": "test_presentation_material_domain",
+            "requires_display": false,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_presentation_material_domain.gd"
+          ],
+          "case_seconds": 0.284,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "0517a4b9641149bba5fc6a5d3a9b9a3f08c53639fc01e9aaae1e67c4668fa3fe",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "847f37611626d5d1d6fb1d231169ff52d81e1f6d05c54b1b8c7aea5910b1da67",
+          "checks": 20,
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 0.0,
+            "peak_observed_tree_rss_bytes": 3248128,
+            "sample_count": 1,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {}
+        },
+        {
+          "name": "test_palette_material_domain",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/test_palette_material_domain.gd"
+            ],
+            "name": "test_palette_material_domain",
+            "requires_display": false,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_palette_material_domain.gd"
+          ],
+          "case_seconds": 4.004,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "704e2199fa4f6874bac16dbf8f7221e09900d87a2442fef003d7a82ded0c4d36",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "2e8f73e43e6c67616a3f6c02cbc35c7a97b55722a78f05cea6e09ddd22d0c22a",
+          "checks": 686,
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 3.015625,
+            "peak_observed_tree_rss_bytes": 161124352,
+            "sample_count": 4,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {}
+        },
+        {
+          "name": "test_palette_static_region_cache",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/test_palette_static_region_cache.gd"
+            ],
+            "name": "test_palette_static_region_cache",
+            "requires_display": false,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_palette_static_region_cache.gd"
+          ],
+          "case_seconds": 1.125,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "5307dc447af2e2380802578e6358499283953890103c20fee35f4dec36ea1d2d",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "18ba9ece52719c48e16d6c753cabd9e6462bd1b252c4e1e783a6b2939d08299a",
+          "checks": 54,
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 1.0,
+            "peak_observed_tree_rss_bytes": 110714880,
+            "sample_count": 2,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {}
+        }
+      ]
+    },
+    {
+      "schema": "cybersand.006c.independent-original-route.v1",
+      "route": "publication-history",
+      "independent_reader_sha256": "7e2b5de52fac95ed742577613e81beffb50087a71b038b7dedc0309c03b37bf2",
+      "status": "PASS",
+      "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+      "run": "48569238356",
+      "host": {
+        "job": "originals",
+        "machine": "AMD64",
+        "node": "runnervmoglh7",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD"
+      },
+      "receipt_sha256": "ab6c7ba9d395cc6ced597a1914d522dd2bd935d6e516e50e2fbb1b43f224b7d1",
+      "configuration": {
+        "CYBERSAND_EMISSION_REUSE_TRACE": "1",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+        "CYBERSAND_VAPOUR_NATIVE_SCAN": "1"
+      },
+      "original_case_count": 4,
+      "original_acceptance_fixture": true,
+      "full_campaign_acceptance": false,
+      "same_host_speedup_claim": false,
+      "physical_gpu_acceptance": false,
+      "full_independent_report_sha256": "4ebd03b64039e0a89d22d181c47a95f351ef6f7a837ac50a4864cdbd39b01db6",
+      "artifact_zip_sha256": "3546b817704c4a75156b31b32079eb1b54674c0623d813a62af925519831bc17",
+      "artifact_zip_bytes": 1147133,
+      "cases": [
+        {
+          "name": "test_full_image_ring_publication",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/test_full_image_ring_publication.gd"
+            ],
+            "name": "test_full_image_ring_publication",
+            "requires_display": true,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--rendering-method",
+            "gl_compatibility",
+            "--audio-driver",
+            "Dummy",
+            "--rendering-driver",
+            "opengl3_angle",
+            "--render-thread",
+            "safe",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_full_image_ring_publication.gd"
+          ],
+          "case_seconds": 5.727,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "65226b0a7bca147001e128b7e1c9e14a78a5986beddb62acb138862ac78a4660",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "dea476e70b4b0fb6f8a6515b21e247df5e73fe7489127a47fa9ca1c2f89313fc",
+          "checks": 475,
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 5.078125,
+            "peak_observed_tree_rss_bytes": 265105408,
+            "sample_count": 6,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {}
+        },
+        {
+          "name": "test_full_image_ring_main_recovery",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/test_full_image_ring_main_recovery.gd"
+            ],
+            "name": "test_full_image_ring_main_recovery",
+            "requires_display": true,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--rendering-method",
+            "gl_compatibility",
+            "--audio-driver",
+            "Dummy",
+            "--rendering-driver",
+            "opengl3_angle",
+            "--render-thread",
+            "safe",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_full_image_ring_main_recovery.gd"
+          ],
+          "case_seconds": 5.971,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "35b54324fb5970b52f05da87fb9d9c23692855aeea31518b647df854a0516ea5",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "0792c0a0cb02c5b62e84dbd435084bacfc172615ae6ad343ce686f70365f8921",
+          "checks": 32,
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 5.265625,
+            "peak_observed_tree_rss_bytes": 346890240,
+            "sample_count": 6,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {}
+        },
+        {
+          "name": "test_material_deadline_main_history",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/test_material_deadline_main_history.gd"
+            ],
+            "name": "test_material_deadline_main_history",
+            "requires_display": true,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--rendering-method",
+            "gl_compatibility",
+            "--audio-driver",
+            "Dummy",
+            "--rendering-driver",
+            "opengl3_angle",
+            "--render-thread",
+            "safe",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_material_deadline_main_history.gd"
+          ],
+          "case_seconds": 6.225,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "16118fbd41d416a25965835785b969e82548e4b3b2efc3ebb2d1aaa8add9018a",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "d4203240af3f265c0ead9a339fedc3b459b8f25788573447817d8c25e6f76200",
+          "checks": 46,
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 6.234375,
+            "peak_observed_tree_rss_bytes": 331788288,
+            "sample_count": 7,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {}
+        },
+        {
+          "name": "test_material_steps_main_history",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/test_material_steps_main_history.gd"
+            ],
+            "name": "test_material_steps_main_history",
+            "requires_display": true,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--rendering-method",
+            "gl_compatibility",
+            "--audio-driver",
+            "Dummy",
+            "--rendering-driver",
+            "opengl3_angle",
+            "--render-thread",
+            "safe",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_material_steps_main_history.gd"
+          ],
+          "case_seconds": 6.008,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "604dc809147d8ad9e2440e10dc426155b3450b26b302c96dd18058c596ee44f4",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "ae7039b31caf4fea7678016f2a52eb95cfccf594876e09e78773102bfea4c4da",
+          "checks": 32,
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 5.28125,
+            "peak_observed_tree_rss_bytes": 357085184,
+            "sample_count": 6,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {}
+        }
+      ]
+    },
+    {
+      "schema": "cybersand.006c.independent-original-route.v1",
+      "route": "architecture",
+      "independent_reader_sha256": "7e2b5de52fac95ed742577613e81beffb50087a71b038b7dedc0309c03b37bf2",
+      "status": "PASS",
+      "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+      "run": "48569238356",
+      "host": {
+        "job": "originals",
+        "machine": "AMD64",
+        "node": "runnervm7itno",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD"
+      },
+      "receipt_sha256": "e2d4354a9a7ada297dd8e4111513d9267e407deb238392c72e9bca54aad2875b",
+      "configuration": {
+        "CYBERSAND_EMISSION_REUSE_TRACE": "1",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+        "CYBERSAND_VAPOUR_NATIVE_SCAN": "1"
+      },
+      "original_case_count": 4,
+      "original_acceptance_fixture": true,
+      "full_campaign_acceptance": false,
+      "same_host_speedup_claim": false,
+      "physical_gpu_acceptance": false,
+      "full_independent_report_sha256": "627436b42cf6bb4086ba0f703e7524799f718e000355a981cfa4236ab363d9d0",
+      "artifact_zip_sha256": "909ee9657dd03980623c4af1056a6b0d6b503174be7cb10c0fe52e0b448326e3",
+      "artifact_zip_bytes": 11697194,
+      "cases": [
+        {
+          "name": "test_architecture_flagships_native",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/test_architecture_flagships_native.gd"
+            ],
+            "name": "test_architecture_flagships_native",
+            "requires_display": false,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_architecture_flagships_native.gd"
+          ],
+          "case_seconds": 113.561,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "c30de1992de28dfd1c0bf53965ed72e543c4c6b3a5ea8826e3072cd3d136dcaa",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "96716e0d77240e782f6527b751b2bf9ad4d15130438ad49befa2e67ce58a960f",
+          "checks": 446,
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 94.421875,
+            "peak_observed_tree_rss_bytes": 953864192,
+            "sample_count": 113,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {}
+        },
+        {
+          "name": "test_architecture_flagships_render",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/test_architecture_flagships_render.gd"
+            ],
+            "name": "test_architecture_flagships_render",
+            "requires_display": true,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--rendering-method",
+            "gl_compatibility",
+            "--audio-driver",
+            "Dummy",
+            "--rendering-driver",
+            "opengl3_angle",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_architecture_flagships_render.gd"
+          ],
+          "case_seconds": 76.915,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "7bfbc4e949d6a905a34edf495fff0645000ecea6cf2da93ff010a37c33a819e8",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "adf2fb81c4d74f203009021451fd40fe194e20164d36b7766817f60f9e6148de",
+          "checks": 40,
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 86.640625,
+            "peak_observed_tree_rss_bytes": 665735168,
+            "sample_count": 77,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {}
+        },
+        {
+          "name": "test_architecture_gameplay",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 510.0,
+            "flags": [
+              "--script",
+              "res://tests/test_architecture_gameplay.gd"
+            ],
+            "name": "test_architecture_gameplay",
+            "requires_display": true,
+            "timeout_seconds": 3940.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--rendering-method",
+            "gl_compatibility",
+            "--audio-driver",
+            "Dummy",
+            "--rendering-driver",
+            "opengl3_angle",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_architecture_gameplay.gd"
+          ],
+          "case_seconds": 354.053,
+          "original_watchdog_seconds": 3940.0,
+          "log_sha256": "f1b8e5416b3cdc38e87a031248ee098549a4ff4dbca7b371f8f9ecf7a10a873c",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "6f538a536480de3bd86682ed7fe8507176595df1d3cfbe40b93aaa19e071b28e",
+          "checks": 126,
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 1218.75,
+            "peak_observed_tree_rss_bytes": 807419904,
+            "sample_count": 106,
+            "observation_errors": [],
+            "sample_interval_seconds": 3.283333333333333
+          },
+          "original_reader": {}
+        },
+        {
+          "name": "test_architecture_gameplay_reopen",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/test_architecture_gameplay_reopen.gd"
+            ],
+            "name": "test_architecture_gameplay_reopen",
+            "requires_display": true,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--rendering-method",
+            "gl_compatibility",
+            "--audio-driver",
+            "Dummy",
+            "--rendering-driver",
+            "opengl3_angle",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_architecture_gameplay_reopen.gd"
+          ],
+          "case_seconds": 49.364,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "7525e4eed809ad29b59d0062851c069aecbb84d69a49fea79e4517723e7b6568",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "6ad3eb312868713b15463768d5d8fdb530ee978bffd4c2e277e5f4fa0f31ebb8",
+          "checks": 66,
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 157.1875,
+            "peak_observed_tree_rss_bytes": 1070243840,
+            "sample_count": 47,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {}
+        }
+      ],
+      "retained_architecture": {
+        "status": "PASS",
+        "report_sha256": {
+          "flagships/flagships-native.json": "6a38cca008441b17b1e81cb7f1c62c9466007fa1cc99bbb069b606100f7026b9",
+          "flagships/flagships-render.json": "ce3108b708d60ea999184729aa8520ebd530b39d397dee8c0fbaee52f6936214",
+          "gameplay/architecture-gameplay.json": "a44124c7b98c75ffced37e570757fb2f91ba960b5ef28d384c045012509c8b0a",
+          "gameplay/architecture-gameplay-reopen.json": "863f15ebaa976cd73af25f74f4b1c67e5cc5c4db87ea11c41b13e0338552b19c"
+        },
+        "checks": [
+          446,
+          40,
+          126,
+          66
+        ],
+        "captures": [
+          {
+            "path": "flagships/orbital-fabrication-whole-godot.png",
+            "bytes": 680234,
+            "sha256": "74a08a93ae35b1b3f1614d102475c1df776fa0aab8f38b9b90ec6802f96861b1",
+            "pixels": [
+              1024,
+              1024
+            ]
+          },
+          {
+            "path": "flagships/orbital-fabrication-district-upper-godot.png",
+            "bytes": 119992,
+            "sha256": "4553e805f12e04bed7d3d259f18db8697c7f165789b0ea9bd767e488dc9e3a01",
+            "pixels": [
+              512,
+              512
+            ]
+          },
+          {
+            "path": "flagships/orbital-fabrication-district-lower-godot.png",
+            "bytes": 108727,
+            "sha256": "1d9d72942b6bc33b3d138102cd004895bac157ddb7b13c9b8320f6d9af2b102f",
+            "pixels": [
+              512,
+              512
+            ]
+          },
+          {
+            "path": "flagships/terraced-arcology-whole-godot.png",
+            "bytes": 632333,
+            "sha256": "e94db2f14d8fa271d2ea04287efc7d1a6679b21b62492a3d16885ec3e76c741a",
+            "pixels": [
+              1024,
+              1024
+            ]
+          },
+          {
+            "path": "flagships/terraced-arcology-district-upper-godot.png",
+            "bytes": 143295,
+            "sha256": "78d5d1bbb560d4954eda2e160713b0ec57a3544b3d1efdc361da89f9282c1ac2",
+            "pixels": [
+              512,
+              512
+            ]
+          },
+          {
+            "path": "flagships/terraced-arcology-district-lower-godot.png",
+            "bytes": 211744,
+            "sha256": "2e087b6a7947e8fc21eeebb44b052131e3215991d410eee34982aa288e3c1230",
+            "pixels": [
+              512,
+              512
+            ]
+          },
+          {
+            "path": "flagships/monumental-viaduct-whole-godot.png",
+            "bytes": 1018418,
+            "sha256": "d8f83bcc6ced85e0bf7256ace3968b79dd179e70f07c960380f55859b95e03d6",
+            "pixels": [
+              1536,
+              768
+            ]
+          },
+          {
+            "path": "flagships/monumental-viaduct-district-upper-godot.png",
+            "bytes": 221230,
+            "sha256": "5525337fb7b58e14f1f82e06ca88709fbce503420b98ba4131a92a67b4fdd92d",
+            "pixels": [
+              512,
+              512
+            ]
+          },
+          {
+            "path": "flagships/monumental-viaduct-district-lower-godot.png",
+            "bytes": 218102,
+            "sha256": "10b132f76d9c47c475aac54a06be536bcee333209c61ad4143cdb4299cba1e65",
+            "pixels": [
+              512,
+              512
+            ]
+          },
+          {
+            "path": "flagships/biomechanical-vault-whole-godot.png",
+            "bytes": 755818,
+            "sha256": "a36a8be356073cdf3af861ae5025921aebc0a9f28436b9965f7a6e33b24ebdcc",
+            "pixels": [
+              1024,
+              768
+            ]
+          },
+          {
+            "path": "flagships/biomechanical-vault-district-upper-godot.png",
+            "bytes": 150817,
+            "sha256": "019c25a015b059e416eb0bd3b9442cb76b1c1b0686c82fa09ed00359931831e6",
+            "pixels": [
+              512,
+              512
+            ]
+          },
+          {
+            "path": "flagships/biomechanical-vault-district-lower-godot.png",
+            "bytes": 149091,
+            "sha256": "f27b8f1811e0e0b00d8bb233f0ea0204276dd488b39fb2b59949865575d73f2c",
+            "pixels": [
+              512,
+              512
+            ]
+          },
+          {
+            "path": "gameplay/orbital-fabrication-actual-workbench.png",
+            "bytes": 373247,
+            "sha256": "e0f127d65d0f5a434c1680c42b909ace189eb468a4e24bce40dcb980dc5b299b",
+            "pixels": [
+              1280,
+              900
+            ]
+          },
+          {
+            "path": "gameplay/terraced-arcology-actual-workbench.png",
+            "bytes": 353545,
+            "sha256": "d1aefe05d05a1f5f3ccad0b3d0c935987004737fcad2cf2951b0381e3bae8848",
+            "pixels": [
+              1280,
+              900
+            ]
+          },
+          {
+            "path": "gameplay/monumental-viaduct-actual-workbench.png",
+            "bytes": 731356,
+            "sha256": "40195549047643a0208ec6df8a1c5db252788984872d6492ca5573cb59b9ed11",
+            "pixels": [
+              1280,
+              900
+            ]
+          },
+          {
+            "path": "gameplay/biomechanical-vault-actual-workbench.png",
+            "bytes": 652647,
+            "sha256": "2d52b3989d5f5257af113498fbfdb02da2ecac71ac1375a4c7c2be70bc470846",
+            "pixels": [
+              1280,
+              900
+            ]
+          }
+        ],
+        "original_routes": [
+          {
+            "id": "orbital-fabrication",
+            "native_ticks": 1107,
+            "actor_ticks": 1107
+          },
+          {
+            "id": "terraced-arcology",
+            "native_ticks": 1034,
+            "actor_ticks": 1033
+          },
+          {
+            "id": "monumental-viaduct",
+            "native_ticks": 1056,
+            "actor_ticks": 1056
+          },
+          {
+            "id": "biomechanical-vault",
+            "native_ticks": 1133,
+            "actor_ticks": 1133
+          }
+        ],
+        "reopen_routes": [
+          {
+            "id": "orbital-fabrication",
+            "native_ticks": 91,
+            "actor_ticks": 91
+          },
+          {
+            "id": "terraced-arcology",
+            "native_ticks": 90,
+            "actor_ticks": 90
+          },
+          {
+            "id": "monumental-viaduct",
+            "native_ticks": 91,
+            "actor_ticks": 91
+          },
+          {
+            "id": "biomechanical-vault",
+            "native_ticks": 92,
+            "actor_ticks": 92
+          }
+        ],
+        "scope": "Original authored native, graphical, actor and reopen evidence; original native_source_revision labels projected application data, while the separate runtime receipt retains genuine compiled source"
+      }
+    },
+    {
+      "schema": "cybersand.006c.independent-original-route.v1",
+      "route": "region-controls",
+      "independent_reader_sha256": "7e2b5de52fac95ed742577613e81beffb50087a71b038b7dedc0309c03b37bf2",
+      "status": "PASS",
+      "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+      "run": "48569238356",
+      "host": {
+        "job": "originals",
+        "machine": "AMD64",
+        "node": "runnervmoglh7",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD"
+      },
+      "receipt_sha256": "8f5371ec19d91ac89a530c1179f6d58403f749637d7a37249e1f82077749134f",
+      "configuration": {
+        "CYBERSAND_EMISSION_REUSE_TRACE": "1",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+        "CYBERSAND_VAPOUR_NATIVE_SCAN": "1"
+      },
+      "original_case_count": 4,
+      "original_acceptance_fixture": true,
+      "full_campaign_acceptance": false,
+      "same_host_speedup_claim": false,
+      "physical_gpu_acceptance": false,
+      "full_independent_report_sha256": "10f16db9c523e4059c6c70f9f6d1edc7aedf05a22a8b846c49edfd7ba3a20d65",
+      "artifact_zip_sha256": "587758fb162103a46525f13fbb6ad2d6a0a210b4e8bf300bd6431526b4314c94",
+      "artifact_zip_bytes": 164528,
+      "cases": [
+        {
+          "name": "test_palette_static_region_prefix",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/test_palette_static_region_prefix.gd"
+            ],
+            "name": "test_palette_static_region_prefix",
+            "requires_display": false,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_palette_static_region_prefix.gd"
+          ],
+          "case_seconds": 1.62,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "6eaa410c1e8f47082557b714f132d3f89a740a034cd71afd640b2e3626bee04e",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "5c4f9c271cde623cff30b84a4b64fd1de116614ec2e71621d7d9658b665c9723",
+          "checks": 86,
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 1.015625,
+            "peak_observed_tree_rss_bytes": 107757568,
+            "sample_count": 2,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {}
+        },
+        {
+          "name": "test_palette_static_region_cache_render",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/probe_palette_static_region.gd"
+            ],
+            "name": "test_palette_static_region_cache_render",
+            "requires_display": true,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--rendering-method",
+            "gl_compatibility",
+            "--audio-driver",
+            "Dummy",
+            "--rendering-driver",
+            "opengl3_angle",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/probe_palette_static_region.gd"
+          ],
+          "case_seconds": 149.476,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "6642cd3bf9a8161fde79b23a4aba8a7e1598ddb40a33eb17b72083c56c4b0629",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "a35657aedda40dfecd14fb177b286074fe1fda77317a76d3f3af82f4808623a9",
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 189.703125,
+            "peak_observed_tree_rss_bytes": 918982656,
+            "sample_count": 147,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {
+            "original_regional_numerical": {
+              "summary": {
+                "certificate_sha256": "29feb0d05a230242d1f9cc95ffff1cfe652d6ed4dc9be620958802dfee30cf3b",
+                "checks": 101,
+                "driver": "opengl3_angle",
+                "expected_rows": 34,
+                "failures": 0,
+                "fixture_sha256": "a35657aedda40dfecd14fb177b286074fe1fda77317a76d3f3af82f4808623a9",
+                "guarded_return_counts": {
+                  "fills": 18,
+                  "reuse": 4
+                },
+                "hdr_reader_sha256": "4a9446afb5a48bd4f7a7a5a2a4e65693cb04ae2210c02f030446cb127f16d476",
+                "helper_sha256": "70781da2c81c7a80708ceea3111be4d8dd22d81ad1a40cc823bb610365b08c63",
+                "oracle_sha256": "1e195cdff5b8c7dae33ebec6555ccdc801405797effc832fd077aa5ef64096ed",
+                "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+                "rows": 34,
+                "schema": "cybersand.palette-static-region.render.v1",
+                "scope": "production bounded regional lifetime/first-draw HDR controls; no Main/performance/cold/admission credit",
+                "shader_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+                "smoke_only": false,
+                "source_revision": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634"
+              },
+              "rows": 34,
+              "all_reported_comparisons_exact": false,
+              "raw_image_bytes_independently_rehashed": false,
+              "scope": "Replayed complete original numerical row validator; source-owned lossless-HDR assertions and row digests are retained in original logs, not a separately exported raw framebuffer tape."
+            }
+          }
+        },
+        {
+          "name": "test_palette_static_region_cache_domain_render",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/probe_palette_static_region_domain.gd"
+            ],
+            "name": "test_palette_static_region_cache_domain_render",
+            "requires_display": true,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--rendering-method",
+            "gl_compatibility",
+            "--audio-driver",
+            "Dummy",
+            "--rendering-driver",
+            "opengl3_angle",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/probe_palette_static_region_domain.gd"
+          ],
+          "case_seconds": 129.598,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "3232a55909ce6dcd9c3929ccb95c1d3fc19d2a3fb8b87db740c7af79c042a440",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "53fabcf2b4ef2e59201562ed924eaa07a8dec0a88d58e7c52c86a9095b2bfa86",
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 148.265625,
+            "peak_observed_tree_rss_bytes": 795889664,
+            "sample_count": 128,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {
+            "original_regional_numerical": {
+              "summary": {
+                "base_fixture_sha256": "a35657aedda40dfecd14fb177b286074fe1fda77317a76d3f3af82f4808623a9",
+                "certificate_sha256": "29feb0d05a230242d1f9cc95ffff1cfe652d6ed4dc9be620958802dfee30cf3b",
+                "checks": 74,
+                "driver": "opengl3_angle",
+                "expected_cases": [
+                  "mask7_first_owned_fill",
+                  "mask7_live_time",
+                  "mask7_fractional_camera_history",
+                  "mask7_fractional_alpha_hdr",
+                  "mask7_canonical_lut_restored",
+                  "mask7_outside_current_publication",
+                  "mask7_previous_history_direct_fallback",
+                  "mask7_history_restored",
+                  "mask7_foreign_same_bytes_direct_fallback",
+                  "mask7_R8_reset_reopen",
+                  "mask7_live_program_flair_direct_fallback",
+                  "mask7_program_recreated"
+                ],
+                "expected_rows": 12,
+                "failures": 0,
+                "fixture_sha256": "53fabcf2b4ef2e59201562ed924eaa07a8dec0a88d58e7c52c86a9095b2bfa86",
+                "guarded_return_counts": {
+                  "fills": 7,
+                  "reuse": 2
+                },
+                "hdr_reader_sha256": "4a9446afb5a48bd4f7a7a5a2a4e65693cb04ae2210c02f030446cb127f16d476",
+                "helper_sha256": "70781da2c81c7a80708ceea3111be4d8dd22d81ad1a40cc823bb610365b08c63",
+                "oracle_sha256": "1e195cdff5b8c7dae33ebec6555ccdc801405797effc832fd077aa5ef64096ed",
+                "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+                "rows": 12,
+                "schema": "cybersand.palette-static-region.render-domain.v1",
+                "scope": "additive joint exact mask7/regional first-draw HDR and lifetime controls; original34 retained; no Main/performance/cold admission",
+                "selector_sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb",
+                "shader_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+                "smoke_only": false,
+                "source_revision": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634"
+              },
+              "rows": 12,
+              "all_reported_comparisons_exact": false,
+              "raw_image_bytes_independently_rehashed": false,
+              "scope": "Replayed complete original numerical row validator; source-owned lossless-HDR assertions and row digests are retained in original logs, not a separately exported raw framebuffer tape."
+            }
+          }
+        },
+        {
+          "name": "test_palette_static_region_prefix_render",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/probe_palette_static_region_prefix.gd"
+            ],
+            "name": "test_palette_static_region_prefix_render",
+            "requires_display": true,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--rendering-method",
+            "gl_compatibility",
+            "--audio-driver",
+            "Dummy",
+            "--rendering-driver",
+            "opengl3_angle",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/probe_palette_static_region_prefix.gd"
+          ],
+          "case_seconds": 156.111,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "f85c770ceff8d35f082dcd3f5a39ae2ac3c571932388e23ae3c21a125cd59f7e",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "812e497bda4d47f2f4a1bbab7d4455d3a00a0ab54945350947d1398a099372cc",
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 178.5,
+            "peak_observed_tree_rss_bytes": 844853248,
+            "sample_count": 154,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {
+            "original_regional_numerical": {
+              "summary": {
+                "base_fixture_sha256": "a35657aedda40dfecd14fb177b286074fe1fda77317a76d3f3af82f4808623a9",
+                "certificate_sha256": "29feb0d05a230242d1f9cc95ffff1cfe652d6ed4dc9be620958802dfee30cf3b",
+                "checks": 121,
+                "domain_fixture_sha256": "53fabcf2b4ef2e59201562ed924eaa07a8dec0a88d58e7c52c86a9095b2bfa86",
+                "driver": "opengl3_angle",
+                "expected_cases": [
+                  "prefix_full_static",
+                  "prefix_current_row493",
+                  "prefix_previous_row257",
+                  "prefix_both_row252",
+                  "prefix_live_time_reuse",
+                  "prefix_rg8_previous_condition200",
+                  "prefix_minimum_row16",
+                  "prefix_insufficient_row15",
+                  "prefix_zero_row",
+                  "prefix_fractional_alpha_restored",
+                  "prefix_foreign_same_bytes_fallback",
+                  "prefix_republish",
+                  "prefix_R8_reopen",
+                  "prefix_grow_after_republication",
+                  "prefix_pending_fill_shrink",
+                  "prefix_program_flair_fallback"
+                ],
+                "expected_rows": 16,
+                "failures": 0,
+                "fixture_sha256": "812e497bda4d47f2f4a1bbab7d4455d3a00a0ab54945350947d1398a099372cc",
+                "guarded_return_counts": {
+                  "fills": 11,
+                  "reuse": 1
+                },
+                "hdr_reader_sha256": "4a9446afb5a48bd4f7a7a5a2a4e65693cb04ae2210c02f030446cb127f16d476",
+                "helper_sha256": "70781da2c81c7a80708ceea3111be4d8dd22d81ad1a40cc823bb610365b08c63",
+                "oracle_sha256": "1e195cdff5b8c7dae33ebec6555ccdc801405797effc832fd077aa5ef64096ed",
+                "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+                "rows": 16,
+                "schema": "cybersand.palette-static-region.render-prefix.v1",
+                "scope": "additive exact actual-history prefix/mask7 first-draw HDR controls; original34+12 unchanged; no Main/performance/cold admission",
+                "selector_sha256": "2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb",
+                "shader_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+                "smoke_only": false,
+                "source_revision": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634"
+              },
+              "rows": 16,
+              "all_reported_comparisons_exact": false,
+              "raw_image_bytes_independently_rehashed": false,
+              "scope": "Replayed complete original numerical row validator; source-owned lossless-HDR assertions and row digests are retained in original logs, not a separately exported raw framebuffer tape."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schema": "cybersand.006c.independent-original-route.v1",
+      "route": "vapour-source",
+      "independent_reader_sha256": "7e2b5de52fac95ed742577613e81beffb50087a71b038b7dedc0309c03b37bf2",
+      "status": "PASS",
+      "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+      "run": "48569238356",
+      "host": {
+        "job": "originals",
+        "machine": "AMD64",
+        "node": "runnervmoglh7",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD"
+      },
+      "receipt_sha256": "dadfd121e03b43bf035dbbaa06b21894862e2451a1b2f3151a2d0ec626374754",
+      "configuration": {
+        "CYBERSAND_EMISSION_REUSE_TRACE": "1",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+        "CYBERSAND_VAPOUR_NATIVE_SCAN": "1"
+      },
+      "original_case_count": 2,
+      "original_acceptance_fixture": true,
+      "full_campaign_acceptance": false,
+      "same_host_speedup_claim": false,
+      "physical_gpu_acceptance": false,
+      "full_independent_report_sha256": "6054afad666b7c6180b7023cfe164665cd89e29ee85a32e94a4bd8f824d946e5",
+      "artifact_zip_sha256": "cccac5e651ef351c3a669f9757e7da6360d6e898a333017931218374cec9b2ec",
+      "artifact_zip_bytes": 119614,
+      "cases": [
+        {
+          "name": "test_vapour_zero_source_certificate",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/test_vapour_zero_source_certificate.gd"
+            ],
+            "name": "test_vapour_zero_source_certificate",
+            "requires_display": false,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_vapour_zero_source_certificate.gd"
+          ],
+          "case_seconds": 2.348,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "737a0662694e32304f793697da9efc89c77c1f9a32e7e4b4a3f789caebe26483",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "c3e58662ef66edb996bc14f0dae649acd5e79286ce45566d92662fc174a3d50a",
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 1.90625,
+            "peak_observed_tree_rss_bytes": 293793792,
+            "sample_count": 3,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {
+            "original_completed_footer": "VAPOUR_ZERO_SOURCE_CERTIFICATE: 62 assertions, 0 failures"
+          }
+        },
+        {
+          "name": "test_material_glow_control",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--script",
+              "res://tests/test_material_glow_control.gd"
+            ],
+            "name": "test_material_glow_control",
+            "requires_display": false,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--script",
+            "res://tests/test_material_glow_control.gd"
+          ],
+          "case_seconds": 3.443,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "ec73720c5601514b14672b015568e3ddfcbfbe54c6b57f65ab822041de748afb",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "2380e4cd4917f0bef7a8c72c2271fbfcb93095c30168b790771e191180ef26ab",
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 3.03125,
+            "peak_observed_tree_rss_bytes": 287719424,
+            "sample_count": 4,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {
+            "original_completed_footer": "MATERIAL_GLOW_CONTROL: 30 assertions, 0 failures"
+          }
+        }
+      ]
+    },
+    {
+      "schema": "cybersand.006c.independent-original-route.v1",
+      "route": "vapour-render",
+      "independent_reader_sha256": "7e2b5de52fac95ed742577613e81beffb50087a71b038b7dedc0309c03b37bf2",
+      "status": "PASS",
+      "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+      "run": "48569238356",
+      "host": {
+        "job": "originals",
+        "machine": "AMD64",
+        "node": "runnervmoglh7",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel"
+      },
+      "receipt_sha256": "a2deea8078bf46b6abf2d88e4200fc84368c8d5cba4062ed6917bfaf32699115",
+      "configuration": {
+        "CYBERSAND_EMISSION_REUSE_TRACE": "1",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+        "CYBERSAND_VAPOUR_NATIVE_SCAN": "1"
+      },
+      "original_case_count": 2,
+      "original_acceptance_fixture": true,
+      "full_campaign_acceptance": false,
+      "same_host_speedup_claim": false,
+      "physical_gpu_acceptance": false,
+      "full_independent_report_sha256": "c14a35930008f06952d70bfa9f82a4d4ea6c20bfb6208bc74da150d5b1c135c4",
+      "artifact_zip_sha256": "eafc1b5e6645c72b3ccb5f84f7353a7368099331e356fa836b8c8237a049af7e",
+      "artifact_zip_bytes": 121180,
+      "cases": [
+        {
+          "name": "test_vapour_zero_source_render",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--rendering-driver",
+              "opengl3_angle",
+              "--script",
+              "res://tests/test_vapour_zero_source_render.gd"
+            ],
+            "name": "test_vapour_zero_source_render",
+            "requires_display": true,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--rendering-method",
+            "gl_compatibility",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--rendering-driver",
+            "opengl3_angle",
+            "--script",
+            "res://tests/test_vapour_zero_source_render.gd"
+          ],
+          "case_seconds": 7.417,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "eeef1afc9fc757d9cc1ad2ad2d764bd4327346bc7d93cf640142e6b4b05b4dc1",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "9c2326bfaac85e8265c19fb734cd0103754de427aa282c58fd9ff7f5fe1dfd1c",
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 7.15625,
+            "peak_observed_tree_rss_bytes": 330240000,
+            "sample_count": 8,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {
+            "original_completed_footer": "VAPOUR_ZERO_SOURCE_RENDER: actual pixels, 59 assertions, 0 failures"
+          }
+        },
+        {
+          "name": "test_material_vapour_pipeline_render",
+          "status": "PASS",
+          "original_registration": {
+            "estimated_seconds": 15.0,
+            "flags": [
+              "--rendering-driver",
+              "opengl3_angle",
+              "--script",
+              "res://tests/test_material_vapour_pipeline_render.gd"
+            ],
+            "name": "test_material_vapour_pipeline_render",
+            "requires_display": true,
+            "timeout_seconds": 1200.0
+          },
+          "actual_command": [
+            "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+            "--rendering-method",
+            "gl_compatibility",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\godot",
+            "--rendering-driver",
+            "opengl3_angle",
+            "--script",
+            "res://tests/test_material_vapour_pipeline_render.gd"
+          ],
+          "case_seconds": 8.197,
+          "original_watchdog_seconds": 1200.0,
+          "log_sha256": "3b86dc0efe195dea153c135d3e16b0b523fc16df5402ece4d877c3b994aa4c0e",
+          "natural_completion": true,
+          "returncode": 0,
+          "process_status": "passed",
+          "timeout_kind": null,
+          "diagnostic_seconds": 0.0,
+          "diagnostic_error": false,
+          "error_lines": [],
+          "original_fixture_sha256": "c33fc12e0ab697d7cb901f846d618918c53c223dcb513a4b9b772679df83dd45",
+          "sampled_process_tree": {
+            "available": true,
+            "observed_cpu_seconds": 8.234375,
+            "peak_observed_tree_rss_bytes": 338792448,
+            "sample_count": 9,
+            "observation_errors": [],
+            "sample_interval_seconds": 1.0
+          },
+          "original_reader": {
+            "original_completed_footer": "MATERIAL_VAPOUR_PIPELINE: actual pixels, 26 assertions, 0 failures"
+          }
+        }
+      ]
+    }
+  ],
+  "complete_campaign_acceptance": false,
+  "production_disposition": "Experimental / Draft / HOLD",
+  "scope": "Additional exact-source original case results; original graphical Mature matrix and outstanding backend routes remain separate."
+}

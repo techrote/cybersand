@@ -1,0 +1,251 @@
+{
+  "schema": "cybersand.006c.render-recovery-cleanup.v1",
+  "recorded_before_mutation_at_utc": "2026-12-10T15:45:01.920368+00:00",
+  "authorization": "Parent explicitly authorized only two unused materialized runtime paths restored with GIT_LFS_SKIP_SMUDGE=1 and precisely inventoried retired Mesa caches; no raw evidence or parent/B/whole-C changes.",
+  "own_lane_head_before": "8e6ad80c6242956fc049ca276d6828bc976e9e33",
+  "parent_head_receipt": "9156143f300ee85af190cd4c29720ea7df14de33",
+  "runtime_copies": [
+    {
+      "own_runtime_before": {
+        "path": "/workspace/scratch/6276edf1aa44/006c-render/godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "bytes": 6728272,
+        "allocated_bytes": 6729728,
+        "device": 65040,
+        "inode": 1178,
+        "hard_links": 1,
+        "sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c"
+      },
+      "retained_parent_duplicate": {
+        "path": "/workspace/scratch/6276edf1aa44/cybersand/godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "bytes": 6728272,
+        "allocated_bytes": 6729728,
+        "device": 65040,
+        "inode": 524303,
+        "hard_links": 1,
+        "sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c"
+      },
+      "committed_lfs_pointer": "version https://git-lfs.github.com/spec/v1\noid sha256:4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c\nsize 6728272\n",
+      "committed_pointer_sha256": "7a90bc1ab2d995f1f89b65ceb61955821f235f0c3cdde1bf6dd77ca69920308a",
+      "committed_pointer_bytes": 132,
+      "restored": true,
+      "restored_pointer_sha256": "7a90bc1ab2d995f1f89b65ceb61955821f235f0c3cdde1bf6dd77ca69920308a",
+      "restored_pointer_bytes": 132
+    },
+    {
+      "own_runtime_before": {
+        "path": "/workspace/scratch/6276edf1aa44/006c-render/godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "bytes": 117219088,
+        "allocated_bytes": 117219328,
+        "device": 65040,
+        "inode": 1203,
+        "hard_links": 1,
+        "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+      },
+      "retained_parent_duplicate": {
+        "path": "/workspace/scratch/6276edf1aa44/cybersand/godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "bytes": 117219088,
+        "allocated_bytes": 117219328,
+        "device": 65040,
+        "inode": 524304,
+        "hard_links": 1,
+        "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+      },
+      "committed_lfs_pointer": "version https://git-lfs.github.com/spec/v1\noid sha256:e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e\nsize 117219088\n",
+      "committed_pointer_sha256": "f7e6a97f600bf04f6dd2abfc8e797af811026c9b10dbb4a4a805b03b0ae9e75f",
+      "committed_pointer_bytes": 134,
+      "restored": true,
+      "restored_pointer_sha256": "f7e6a97f600bf04f6dd2abfc8e797af811026c9b10dbb4a4a805b03b0ae9e75f",
+      "restored_pointer_bytes": 134
+    }
+  ],
+  "retired_mesa_caches": [
+    {
+      "path": "/workspace/scratch/6276edf1aa44/render-evidence/benchmark-01/profile/XDG_CACHE_HOME/mesa_shader_cache",
+      "files": 0,
+      "bytes": 0,
+      "allocated_file_bytes": 0,
+      "classification": "retired Mesa generated shader cache only; excluded from verified evidence manifest",
+      "pruned": true
+    },
+    {
+      "path": "/workspace/scratch/6276edf1aa44/render-evidence/benchmark-01/profile/XDG_CACHE_HOME/mesa_shader_cache_db",
+      "files": 102,
+      "bytes": 1504201,
+      "allocated_file_bytes": 1916928,
+      "classification": "retired Mesa generated shader cache only; excluded from verified evidence manifest",
+      "pruned": true
+    },
+    {
+      "path": "/workspace/scratch/6276edf1aa44/render-evidence/benchmark-02/profile/XDG_CACHE_HOME/mesa_shader_cache",
+      "files": 0,
+      "bytes": 0,
+      "allocated_file_bytes": 0,
+      "classification": "retired Mesa generated shader cache only; excluded from verified evidence manifest",
+      "pruned": true
+    },
+    {
+      "path": "/workspace/scratch/6276edf1aa44/render-evidence/benchmark-02/profile/XDG_CACHE_HOME/mesa_shader_cache_db",
+      "files": 102,
+      "bytes": 1504201,
+      "allocated_file_bytes": 1916928,
+      "classification": "retired Mesa generated shader cache only; excluded from verified evidence manifest",
+      "pruned": true
+    },
+    {
+      "path": "/workspace/scratch/6276edf1aa44/render-evidence/controls-01/profile/XDG_CACHE_HOME/mesa_shader_cache",
+      "files": 0,
+      "bytes": 0,
+      "allocated_file_bytes": 0,
+      "classification": "retired Mesa generated shader cache only; excluded from verified evidence manifest",
+      "pruned": true
+    },
+    {
+      "path": "/workspace/scratch/6276edf1aa44/render-evidence/controls-01/profile/XDG_CACHE_HOME/mesa_shader_cache_db",
+      "files": 102,
+      "bytes": 1507607,
+      "allocated_file_bytes": 1921024,
+      "classification": "retired Mesa generated shader cache only; excluded from verified evidence manifest",
+      "pruned": true
+    },
+    {
+      "path": "/workspace/scratch/6276edf1aa44/render-evidence/controls-02/profile/XDG_CACHE_HOME/mesa_shader_cache",
+      "files": 0,
+      "bytes": 0,
+      "allocated_file_bytes": 0,
+      "classification": "retired Mesa generated shader cache only; excluded from verified evidence manifest",
+      "pruned": true
+    },
+    {
+      "path": "/workspace/scratch/6276edf1aa44/render-evidence/controls-02/profile/XDG_CACHE_HOME/mesa_shader_cache_db",
+      "files": 102,
+      "bytes": 1539917,
+      "allocated_file_bytes": 1953792,
+      "classification": "retired Mesa generated shader cache only; excluded from verified evidence manifest",
+      "pruned": true
+    },
+    {
+      "path": "/workspace/scratch/6276edf1aa44/render-evidence/controls-03/profile/XDG_CACHE_HOME/mesa_shader_cache",
+      "files": 0,
+      "bytes": 0,
+      "allocated_file_bytes": 0,
+      "classification": "retired Mesa generated shader cache only; excluded from verified evidence manifest",
+      "pruned": true
+    },
+    {
+      "path": "/workspace/scratch/6276edf1aa44/render-evidence/controls-03/profile/XDG_CACHE_HOME/mesa_shader_cache_db",
+      "files": 102,
+      "bytes": 1539917,
+      "allocated_file_bytes": 1953792,
+      "classification": "retired Mesa generated shader cache only; excluded from verified evidence manifest",
+      "pruned": true
+    },
+    {
+      "path": "/workspace/scratch/6276edf1aa44/render-evidence/controls-04/profile/XDG_CACHE_HOME/mesa_shader_cache",
+      "files": 0,
+      "bytes": 0,
+      "allocated_file_bytes": 0,
+      "classification": "retired Mesa generated shader cache only; excluded from verified evidence manifest",
+      "pruned": true
+    },
+    {
+      "path": "/workspace/scratch/6276edf1aa44/render-evidence/controls-04/profile/XDG_CACHE_HOME/mesa_shader_cache_db",
+      "files": 102,
+      "bytes": 1539917,
+      "allocated_file_bytes": 1953792,
+      "classification": "retired Mesa generated shader cache only; excluded from verified evidence manifest",
+      "pruned": true
+    },
+    {
+      "path": "/workspace/scratch/6276edf1aa44/render-evidence/controls-05/profile/XDG_CACHE_HOME/mesa_shader_cache",
+      "files": 0,
+      "bytes": 0,
+      "allocated_file_bytes": 0,
+      "classification": "retired Mesa generated shader cache only; excluded from verified evidence manifest",
+      "pruned": true
+    },
+    {
+      "path": "/workspace/scratch/6276edf1aa44/render-evidence/controls-05/profile/XDG_CACHE_HOME/mesa_shader_cache_db",
+      "files": 102,
+      "bytes": 1539917,
+      "allocated_file_bytes": 1953792,
+      "classification": "retired Mesa generated shader cache only; excluded from verified evidence manifest",
+      "pruned": true
+    },
+    {
+      "path": "/workspace/scratch/6276edf1aa44/render-evidence/controls-06/profile/XDG_CACHE_HOME/mesa_shader_cache",
+      "files": 0,
+      "bytes": 0,
+      "allocated_file_bytes": 0,
+      "classification": "retired Mesa generated shader cache only; excluded from verified evidence manifest",
+      "pruned": true
+    },
+    {
+      "path": "/workspace/scratch/6276edf1aa44/render-evidence/controls-06/profile/XDG_CACHE_HOME/mesa_shader_cache_db",
+      "files": 102,
+      "bytes": 1539917,
+      "allocated_file_bytes": 1953792,
+      "classification": "retired Mesa generated shader cache only; excluded from verified evidence manifest",
+      "pruned": true
+    },
+    {
+      "path": "/workspace/scratch/6276edf1aa44/render-evidence/controls-07/profile/XDG_CACHE_HOME/mesa_shader_cache",
+      "files": 0,
+      "bytes": 0,
+      "allocated_file_bytes": 0,
+      "classification": "retired Mesa generated shader cache only; excluded from verified evidence manifest",
+      "pruned": true
+    },
+    {
+      "path": "/workspace/scratch/6276edf1aa44/render-evidence/controls-07/profile/XDG_CACHE_HOME/mesa_shader_cache_db",
+      "files": 102,
+      "bytes": 1539917,
+      "allocated_file_bytes": 1953792,
+      "classification": "retired Mesa generated shader cache only; excluded from verified evidence manifest",
+      "pruned": true
+    },
+    {
+      "path": "/workspace/scratch/6276edf1aa44/render-evidence/main-emission-01/profile/XDG_CACHE_HOME/mesa_shader_cache",
+      "files": 0,
+      "bytes": 0,
+      "allocated_file_bytes": 0,
+      "classification": "retired Mesa generated shader cache only; excluded from verified evidence manifest",
+      "pruned": true
+    },
+    {
+      "path": "/workspace/scratch/6276edf1aa44/render-evidence/main-emission-01/profile/XDG_CACHE_HOME/mesa_shader_cache_db",
+      "files": 102,
+      "bytes": 2352811,
+      "allocated_file_bytes": 2764800,
+      "classification": "retired Mesa generated shader cache only; excluded from verified evidence manifest",
+      "pruned": true
+    },
+    {
+      "path": "/workspace/scratch/6276edf1aa44/render-evidence/main-emission-02/profile/XDG_CACHE_HOME/mesa_shader_cache",
+      "files": 0,
+      "bytes": 0,
+      "allocated_file_bytes": 0,
+      "classification": "retired Mesa generated shader cache only; excluded from verified evidence manifest",
+      "pruned": true
+    },
+    {
+      "path": "/workspace/scratch/6276edf1aa44/render-evidence/main-emission-02/profile/XDG_CACHE_HOME/mesa_shader_cache_db",
+      "files": 102,
+      "bytes": 2352811,
+      "allocated_file_bytes": 2764800,
+      "classification": "retired Mesa generated shader cache only; excluded from verified evidence manifest",
+      "pruned": true
+    }
+  ],
+  "not_pruned": [
+    "/workspace/scratch/6276edf1aa44/006c-render/godot/.godot",
+    "/workspace/scratch/6276edf1aa44/006c-render/tools/admission_003/graphical_throughput_006c/render_reuse/__pycache__"
+  ],
+  "raw_evidence_pruned": false,
+  "verified_archive_manifest_sha256": "972bcaf77bb2f70457fe3b83daab432cd9c4b03c394865a5c1a66e99156dcbf5",
+  "state": "AUTHORIZED_REPRODUCIBLE_CLEANUP_VERIFIED",
+  "completed_at_utc": "2026-12-10T15:45:18.501056+00:00",
+  "runtime_logical_bytes_reclaimed": 123947094,
+  "cache_logical_bytes_reclaimed": 18461133,
+  "all_prior_archived_evidence_files_retained_by_path_and_size": 1696,
+  "cross_mission_directory_retained": true
+}

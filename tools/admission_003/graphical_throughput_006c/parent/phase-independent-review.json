@@ -1,0 +1,33 @@
+{
+  "schema": "cybersand.006c.parent-independent-phase-review.v1",
+  "utc": "2026-12-10T15:09:12.653555+00:00",
+  "status": "PASS",
+  "raw_observer_sha256": "0b741dd4d7d0a69c656131cdd6dd59c31aeee29b21ec173dcaa4d27d6ae8bb22",
+  "method": "Parent independently reconstructs the interval containment tree from raw boundaries and declared parent names; requires non-overlapping direct children and exact integer partition, then compares independent specialist reduction.",
+  "phases": 1300,
+  "root_elapsed_usec": 620497786,
+  "sum_exclusive_usec": 620497786,
+  "exclusive_seconds": {
+    "installation:performance-rested-cut": 0.782449,
+    "native_region_capture": 2.019747,
+    "native_census": 1.602832,
+    "world_preparation_installation_and_seed_census": 0.168322,
+    "pause_acknowledgement": 0.261047,
+    "growth": 553.075481,
+    "mature-before-cut": 8.2604,
+    "gallery_capture:performance-settled": 0.154044,
+    "gallery_capture:performance-cut": 0.116267,
+    "damage-response": 41.499792,
+    "mature-after-cut": 9.324689,
+    "gallery_capture:performance-recovered": 0.153131,
+    "cut_damage_recovery_and_rest": 0.985518,
+    "gallery_capture:performance-live-edit": 0.128607,
+    "installation:performance-authored-reopen": 0.38542,
+    "gallery_capture:performance-reopened": 0.111603,
+    "live_edit_authored_reopen": 1.246387,
+    "original_exercise": 0.22205
+  },
+  "script_exercise_boundary_overhead_usec": 652,
+  "native_or_gpu_causal_attribution": false,
+  "scope": "Interval partition is wall-time coverage. Exclusive residual includes ordinary checks, observation and unmeasured application work; it does not identify GPU work or precise waits."
+}

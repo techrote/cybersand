@@ -1,0 +1,625 @@
+{
+  "schema": "cybersand.006c.independent-hosted-mature.v1",
+  "status": "FAIL",
+  "route": "mature-region-on",
+  "independent_reader_sha256": "9ea14a8ba7f4dde1f538327f844db242e13e7c9ee19ba3537a220992f1b7267b",
+  "source_commit": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+  "source_tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+  "run": "48569238356",
+  "platform": "windows",
+  "receipt_sha256": "258c16df0de18ddfa71ac6cab88f9ddb7a99f0a156d130d5adf7b4836ead224e",
+  "log_sha256": "51a27fba8a73fc7cedcc299ef5ce702f5f192d66529588c0a2f2e72b17a52c9f",
+  "case_seconds": 1200.001,
+  "original_watchdog_seconds": 1200,
+  "route_seconds": 1248.625,
+  "configuration": {
+    "CYBERSAND_EMISSION_REUSE_TRACE": "1",
+    "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+    "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+    "CYBERSAND_VAPOUR_NATIVE_SCAN": "1"
+  },
+  "host": {
+    "job": "originals",
+    "machine": "AMD64",
+    "node": "runnervmoglh7",
+    "platform": "Windows-2022Server-10.0.20348-SP0",
+    "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD"
+  },
+  "original_registration": {
+    "name": "test_megaflora_performance_app",
+    "timeout_seconds": 1200.0,
+    "estimated_seconds": 15.0,
+    "flags": [
+      "--script",
+      "res://tests/test_megaflora_performance_app.gd"
+    ],
+    "requires_display": true
+  },
+  "process_outcome": {
+    "status": "timeout",
+    "returncode": null,
+    "natural_completion": false,
+    "termination": null,
+    "timeout_kind": "case_deadline",
+    "timeout_seconds": 1200.0,
+    "diagnostic_seconds": 15.058,
+    "diagnostic_error": false,
+    "capture_error": null,
+    "launch_error": null
+  },
+  "producer_status": "failed",
+  "producer_errors": [],
+  "phase_account": {
+    "schema": "cybersand.006c.original-mature-phase-account.v1",
+    "raw_log_sha256": "51a27fba8a73fc7cedcc299ef5ce702f5f192d66529588c0a2f2e72b17a52c9f",
+    "provenance": {
+      "source_commit": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "source_tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+      "route": "mature-region-on",
+      "run": "48569238356",
+      "host": {
+        "job": "originals",
+        "machine": "AMD64",
+        "node": "runnervmoglh7",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD"
+      },
+      "process_seconds": 1200.001,
+      "natural_completion": false
+    },
+    "terminal_present": false,
+    "original_acceptance_claim": false,
+    "physical_owner_acceptance": false,
+    "progress": [
+      {
+        "phase": "growth",
+        "observations": 79,
+        "first_engine_elapsed_ms": 72764,
+        "last_engine_elapsed_ms": 863773,
+        "last_observed_phase_elapsed_ms": 791009,
+        "first": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 72764,
+          "eligible_cores": 0,
+          "moves": 0,
+          "native_ms": 0.0,
+          "paused": false,
+          "phase": "growth",
+          "phase_elapsed_msec": 0,
+          "process_frames": 19,
+          "publication_serial": 3860,
+          "rendered_frames": 19,
+          "scheduled_jobs": 0,
+          "step_pending": false,
+          "tick": 0,
+          "visited_cells": 0,
+          "worker_failed": false,
+          "world_generation": 3
+        },
+        "last": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 863773,
+          "eligible_cores": 0,
+          "moves": 0,
+          "native_ms": 0.018,
+          "paused": false,
+          "phase": "growth",
+          "phase_elapsed_msec": 791009,
+          "process_frames": 3143,
+          "publication_serial": 36442,
+          "rendered_frames": 3143,
+          "scheduled_jobs": 0,
+          "step_pending": false,
+          "tick": 32554,
+          "visited_cells": 0,
+          "worker_failed": false,
+          "world_generation": 3
+        }
+      },
+      {
+        "phase": "growth-window-ended",
+        "observations": 1,
+        "first_engine_elapsed_ms": 869082,
+        "last_engine_elapsed_ms": 869082,
+        "last_observed_phase_elapsed_ms": 0,
+        "first": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 869082,
+          "eligible_cores": 0,
+          "moves": 0,
+          "native_ms": 0.0196,
+          "paused": true,
+          "phase": "growth-window-ended",
+          "phase_elapsed_msec": 0,
+          "process_frames": 3164,
+          "publication_serial": 36712,
+          "rendered_frames": 3164,
+          "scheduled_jobs": 0,
+          "step_pending": false,
+          "tick": 32782,
+          "visited_cells": 0,
+          "worker_failed": false,
+          "world_generation": 3
+        },
+        "last": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 869082,
+          "eligible_cores": 0,
+          "moves": 0,
+          "native_ms": 0.0196,
+          "paused": true,
+          "phase": "growth-window-ended",
+          "phase_elapsed_msec": 0,
+          "process_frames": 3164,
+          "publication_serial": 36712,
+          "rendered_frames": 3164,
+          "scheduled_jobs": 0,
+          "step_pending": false,
+          "tick": 32782,
+          "visited_cells": 0,
+          "worker_failed": false,
+          "world_generation": 3
+        }
+      },
+      {
+        "phase": "mature-before-cut",
+        "observations": 7,
+        "first_engine_elapsed_ms": 871272,
+        "last_engine_elapsed_ms": 931932,
+        "last_observed_phase_elapsed_ms": 60660,
+        "first": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 871272,
+          "eligible_cores": 0,
+          "moves": 0,
+          "native_ms": 0.0411,
+          "paused": true,
+          "phase": "mature-before-cut",
+          "phase_elapsed_msec": 0,
+          "process_frames": 3173,
+          "publication_serial": 36814,
+          "rendered_frames": 3173,
+          "scheduled_jobs": 0,
+          "step_pending": false,
+          "tick": 32783,
+          "visited_cells": 0,
+          "worker_failed": false,
+          "world_generation": 3
+        },
+        "last": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 931932,
+          "eligible_cores": 0,
+          "moves": 0,
+          "native_ms": 0.0283,
+          "paused": true,
+          "phase": "mature-before-cut",
+          "phase_elapsed_msec": 60660,
+          "process_frames": 3427,
+          "publication_serial": 39991,
+          "rendered_frames": 3427,
+          "scheduled_jobs": 0,
+          "step_pending": false,
+          "tick": 33037,
+          "visited_cells": 0,
+          "worker_failed": false,
+          "world_generation": 3
+        }
+      },
+      {
+        "phase": "damage-readback",
+        "observations": 1,
+        "first_engine_elapsed_ms": 933580,
+        "last_engine_elapsed_ms": 933580,
+        "last_observed_phase_elapsed_ms": 0,
+        "first": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 933580,
+          "eligible_cores": 0,
+          "moves": 0,
+          "native_ms": 0.0275,
+          "paused": true,
+          "phase": "damage-readback",
+          "phase_elapsed_msec": 0,
+          "process_frames": 3430,
+          "publication_serial": 40035,
+          "rendered_frames": 3430,
+          "scheduled_jobs": 0,
+          "step_pending": false,
+          "tick": 33039,
+          "visited_cells": 0,
+          "worker_failed": false,
+          "world_generation": 3
+        },
+        "last": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 933580,
+          "eligible_cores": 0,
+          "moves": 0,
+          "native_ms": 0.0275,
+          "paused": true,
+          "phase": "damage-readback",
+          "phase_elapsed_msec": 0,
+          "process_frames": 3430,
+          "publication_serial": 40035,
+          "rendered_frames": 3430,
+          "scheduled_jobs": 0,
+          "step_pending": false,
+          "tick": 33039,
+          "visited_cells": 0,
+          "worker_failed": false,
+          "world_generation": 3
+        }
+      },
+      {
+        "phase": "damage-response",
+        "observations": 22,
+        "first_engine_elapsed_ms": 936516,
+        "last_engine_elapsed_ms": 1149587,
+        "last_observed_phase_elapsed_ms": 213071,
+        "first": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 936516,
+          "eligible_cores": 26,
+          "moves": 8562,
+          "native_ms": 25.8899,
+          "paused": true,
+          "phase": "damage-response",
+          "phase_elapsed_msec": 0,
+          "process_frames": 3443,
+          "publication_serial": 40156,
+          "rendered_frames": 3443,
+          "scheduled_jobs": 26,
+          "step_pending": false,
+          "tick": 33040,
+          "visited_cells": 40420,
+          "worker_failed": false,
+          "world_generation": 3
+        },
+        "last": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 1149587,
+          "eligible_cores": 0,
+          "moves": 0,
+          "native_ms": 0.0265,
+          "paused": true,
+          "phase": "damage-response",
+          "phase_elapsed_msec": 213071,
+          "process_frames": 4180,
+          "publication_serial": 50652,
+          "rendered_frames": 4180,
+          "scheduled_jobs": 0,
+          "step_pending": false,
+          "tick": 33727,
+          "visited_cells": 0,
+          "worker_failed": false,
+          "world_generation": 3
+        }
+      },
+      {
+        "phase": "mature-after-cut",
+        "observations": 6,
+        "first_engine_elapsed_ms": 1160415,
+        "last_engine_elapsed_ms": 1211042,
+        "last_observed_phase_elapsed_ms": 50627,
+        "first": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 1160415,
+          "eligible_cores": 0,
+          "moves": 0,
+          "native_ms": 0.0723,
+          "paused": true,
+          "phase": "mature-after-cut",
+          "phase_elapsed_msec": 0,
+          "process_frames": 4221,
+          "publication_serial": 51185,
+          "rendered_frames": 4221,
+          "scheduled_jobs": 0,
+          "step_pending": false,
+          "tick": 33759,
+          "visited_cells": 0,
+          "worker_failed": false,
+          "world_generation": 3
+        },
+        "last": {
+          "acknowledgement_ms": 0.0,
+          "elapsed_msec": 1211042,
+          "eligible_cores": 0,
+          "moves": 0,
+          "native_ms": 0.0284,
+          "paused": true,
+          "phase": "mature-after-cut",
+          "phase_elapsed_msec": 50627,
+          "process_frames": 4415,
+          "publication_serial": 53856,
+          "rendered_frames": 4415,
+          "scheduled_jobs": 0,
+          "step_pending": false,
+          "tick": 33953,
+          "visited_cells": 0,
+          "worker_failed": false,
+          "world_generation": 3
+        }
+      }
+    ],
+    "raw_progress_rows": 116,
+    "unique_progress_rows": 116,
+    "exact_duplicate_progress_rows": 0,
+    "progress_clock_scope": "Engine uptime and bounded sampled frontiers; GitHub timestamps may be buffered and are not phase timings.",
+    "last_observed_frontier": {
+      "acknowledgement_ms": 0.0,
+      "elapsed_msec": 1211042,
+      "eligible_cores": 0,
+      "moves": 0,
+      "native_ms": 0.0284,
+      "paused": true,
+      "phase": "mature-after-cut",
+      "phase_elapsed_msec": 50627,
+      "process_frames": 4415,
+      "publication_serial": 53856,
+      "rendered_frames": 4415,
+      "scheduled_jobs": 0,
+      "step_pending": false,
+      "tick": 33953,
+      "visited_cells": 0,
+      "worker_failed": false,
+      "world_generation": 3
+    },
+    "phases": {
+      "application_startup": {
+        "wall_seconds": null,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "unmeasured"
+      },
+      "world_preparation": {
+        "wall_seconds": null,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "unmeasured"
+      },
+      "installation": {
+        "wall_seconds": null,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "unmeasured"
+      },
+      "growth": {
+        "wall_seconds": null,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "unmeasured"
+      },
+      "mature_census": {
+        "wall_seconds": null,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "unmeasured"
+      },
+      "pre_cut_rest": {
+        "wall_seconds": null,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "unmeasured"
+      },
+      "cutting": {
+        "wall_seconds": null,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "unmeasured"
+      },
+      "damage_response": {
+        "wall_seconds": null,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "unmeasured"
+      },
+      "recovery": {
+        "wall_seconds": null,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "unmeasured"
+      },
+      "post_cut_rest": {
+        "wall_seconds": null,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "unmeasured"
+      },
+      "live_editing": {
+        "wall_seconds": null,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "unmeasured"
+      },
+      "authored_reopening": {
+        "wall_seconds": null,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "unmeasured"
+      },
+      "gallery_capture": {
+        "wall_seconds": null,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "unmeasured"
+      },
+      "natural_shutdown": {
+        "wall_seconds": null,
+        "native_reported_ms": null,
+        "components_seconds": {
+          "native_pacing": null,
+          "snapshot_construction": null,
+          "projection": null,
+          "texture_preparation": null,
+          "actual_upload": null,
+          "render_submission": null,
+          "render_completion": null,
+          "workbench_processing": null
+        },
+        "attribution": "unmeasured"
+      }
+    },
+    "unmeasured_components": [
+      "native_pacing",
+      "snapshot_construction",
+      "projection",
+      "texture_preparation",
+      "actual_upload",
+      "render_submission",
+      "render_completion",
+      "workbench_processing"
+    ],
+    "gpu_execution_timing_available": false,
+    "sampling_caution": "Growth observes latest published tick once per frame; never sum it as all native work. Step acknowledgement includes pacing, image publication, draw/frame observation and other owner work; its residual is not GPU cost.",
+    "status": "censored_or_incomplete_no_terminal",
+    "work": null
+  },
+  "checks": null,
+  "original_failures": null,
+  "same_host_equal_work_speedup_claim": false,
+  "complete_campaign_acceptance": false,
+  "physical_gpu_acceptance": false,
+  "sampled_process_tree": {
+    "available": true,
+    "observed_cpu_seconds": 4337.640625,
+    "peak_observed_tree_rss_bytes": 998547456,
+    "sample_count": 1130,
+    "sample_interval_seconds": 1.0,
+    "observation_errors": [],
+    "sample_clock_origin": "Sampler construction after subprocess launch"
+  },
+  "failure_scope": "Original adverse process retained; missing terminal/captures are not promoted to natural success.",
+  "partial_capture_files": [
+    {
+      "name": "performance-settled",
+      "bytes": 249763,
+      "sha256": "00153deb654cd5eae421424563243294d7d94e4531766bcc7217c91e545e45ad",
+      "scope": "Retained PNG bytes only; absent original terminal cannot supply a completed five-capture or publication-witness claim"
+    },
+    {
+      "name": "performance-cut",
+      "bytes": 251268,
+      "sha256": "939bbaa88639a6843ff548b660cae77c982979689132f52f3c9850c33e7e28ca",
+      "scope": "Retained PNG bytes only; absent original terminal cannot supply a completed five-capture or publication-witness claim"
+    }
+  ],
+  "censoring_scope": "Retained progress may include diagnostic intervals around watchdog expiry. Engine and supervisor clock origins are not joined; late progress is not natural completion or a deadline extension."
+}

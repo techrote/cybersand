@@ -1,0 +1,20 @@
+{
+  "schema": "cybersand.006c.request.v1",
+  "branch": "renaissance/admission-003-graphical-throughput-006c",
+  "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "sequence": 4,
+  "purpose": "Replace pending sequence3 with the same bounded graphical repeat plus corrected original Material Lab observation; production, original safeguards, tests and deadlines unchanged",
+  "balanced_route": "step",
+  "configuration": {
+    "CYBERSAND_VAPOUR_NATIVE_SCAN": "1",
+    "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+    "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+    "CYBERSAND_EMISSION_REUSE_TRACE": "1"
+  },
+  "routes": [
+    "candidate-controls",
+    "mature-domain-off",
+    "focused-megaflora",
+    "material-lab"
+  ]
+}

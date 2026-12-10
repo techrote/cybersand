@@ -4,7 +4,7 @@ document-kind: contract
 canonical-for: [material-visual-projection, palette-program-appearance, render-upload-cost]
 status: Current
 scope: Native RG8 presentation, palette/program LUTs, shader flair, temporal smoothing, glow, and current GPU upload limitation
-last-reviewed: 2026-12-09
+last-reviewed: 2026-12-10
 related-documents: [material-visual-pattern-library.md, ../reference/material-effects-register.md, themed-construction-materials.md, materials-and-rule-kernels.md, ../architecture/rendering-and-gameplay-bridges.md, ../architecture/item-authored-material-programs.md]
 ---
 
@@ -470,6 +470,18 @@ or replay.
   The [dated source and validation record](../audits/cumulative-foundation-definitive-admission-003/vapour-zero-source.md)
   keeps local component evidence, failed controls and final-source gates separate.
 
+  **006C isolated candidate / Draft / HOLD (10 December):** the same source
+  absence predicate uses the already published native material-domain value
+  scanner for built-in RG8 Images of 4,096 through 4,194,304 pixels. It reads
+  only the ID lane of the detached complete image, then checks bitmap IDs4/22.
+  It changes no certificate authority, publication, history, shader or Step authority.
+  R8, smaller images, unavailable native support and refused domains retain the
+  original conversion/count path. `CYBERSAND_VAPOUR_NATIVE_SCAN=0` selects that
+  literal comparison path; unset or exact `1` requests the scanner. Local
+  component comparisons and exact original pixels support investigation, not
+  whole-application acceleration. The [006C checkpoint](../../tools/admission_003/graphical_throughput_006c/README.md)
+  records the original deadlines and remaining hosted qualification.
+
   The desktop owner's `render_world_generation` is retained with the exact
   render bytes. An accepted upload from a new World/reset generation clears the
   trail. Ordinary full-image refreshes preserve it, including every R8 fallback
@@ -494,6 +506,49 @@ The latter records real software-rendered pixel checks, source-matched native
 and fallback owner checks, the software shader-compiler memory failure and its
 dispatch repair. Software-rendered correctness does not establish target-GPU
 performance or owner visual acceptance.
+
+## 006C exact publication and emission experiments
+
+**Isolated donor / Draft / HOLD:** the two default-OFF
+[launch selectors](../reference/configuration-reference.md#006c-graphical-throughput-candidates)
+have separate contracts. Exact material upload compares every byte against the
+same privately created backing and retains the original notification order.
+It does not reuse the final displayed picture, change either material history,
+grant GPU completion or acknowledge a Step. Changed and uncertain inputs use the
+ordinary update. The bounded two-slot owner retires its proof when resource
+ownership changes; exact content identities are generation fenced.
+
+Emission reuse retains an already returned literal HDR offscreen image. The
+complete original shader computes its first fill and every invalidated fill;
+the glow composite and other rendering continue on every normal frame. A
+private program texture supplies exact nonanimated-domain and zero-endpoint
+proofs. Both material histories, program and shader identities, world generation,
+camera, sampling, geometry, target backing and known observers are checked before
+draw and again after the returned frame. A foreign property-list observer on
+either material history or the program refuses reuse before its possible nested
+draw. Animated flairs and phosphor always use literal rendering. Signed-zero and
+nonfinite cases outside the proof also retain the literal path. Shader arithmetic,
+HDR precision and existing palette specialization policy are unchanged.
+
+Actual Main replay on native OpenGL software rendering demonstrates an isolated
+emission-pass benefit with exact returned emission bytes and unchanged native
+work. The separate four-process B/C/C/B replay against untouched B includes the
+net proof-owner cost: 768 measured publications retain exact material/emission
+products and observe lower mean, p95, p99 and worst frame intervals. The final
+Main picture remains animated and is not claimed byte-identical. These software
+observations do not establish physical NVIDIA performance.
+
+The initial native-Step comparison remains adverse because one arm's initial
+previous history differed. The corrected 640-Step comparison establishes both
+histories through ordinary Apply and matches recorded native work/endpoints;
+it retains an active botanical mean/CPU regression. The 128-Step live-body
+comparison also retains worse mean and p99. Optional resource reuse therefore
+does not imply a universal performance default. Original Windows gallery and
+regional-deadline failures remain binding despite local natural completion.
+The [resource ownership contract](../../tools/admission_003/graphical_throughput_006c/publication/OWNERSHIP.md),
+[emission contract and raw readers](../../tools/admission_003/graphical_throughput_006c/render_reuse/README.md)
+and [donor checkpoint](../../tools/admission_003/graphical_throughput_006c/README.md)
+separate exact eligibility from performance and original whole-case acceptance.
 
 ## Dirty bytes versus GPU upload
 

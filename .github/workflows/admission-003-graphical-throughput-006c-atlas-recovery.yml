@@ -1,0 +1,60 @@
+name: Admission 003 006C original atlas artifact recovery
+
+on:
+  push:
+    branches:
+      - renaissance/admission-003-graphical-throughput-006c
+    paths:
+      - .github/admission-003-graphical-throughput-006c-atlas-recovery-request.json
+      - .github/workflows/admission-003-graphical-throughput-006c-atlas-recovery.yml
+
+# Checkout and API artifact retrieval are read-only; no repository write token.
+permissions:
+  contents: read
+  actions: read
+
+# This group is separate from every qualification campaign. It cannot cancel
+# sequence 4 or launch any graphical/native workload.
+concurrency:
+  group: admission-003-006c-atlas-artifact-recovery
+  cancel-in-progress: false
+
+jobs:
+  cohort:
+    name: Recover every original atlas member and all executed inputs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out exact recovery source and sealed request
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/admission-003-graphical-throughput-006c-atlas-recovery-request.json
+            /tools/admission_003/graphical_throughput_006c/qualification/recover_atlas_index.py
+            /tools/admission_003/graphical_throughput_006c/qualification/recover_atlas_cohort.py
+      - name: Prepare Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Recover the exact completed artifact without executing its contents
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python tools/admission_003/graphical_throughput_006c/qualification/recover_atlas_cohort.py \
+            --request .github/admission-003-graphical-throughput-006c-atlas-recovery-request.json \
+            --output build/006c-atlas-recovery-cohort
+      - name: Retain complete cohort, source inputs, full indexes and all outcomes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: admission-006c-atlas-recovery-cohort-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/006c-atlas-recovery-cohort/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 6

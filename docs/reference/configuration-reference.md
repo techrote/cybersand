@@ -4,11 +4,58 @@ document-kind: reference
 canonical-for: [current-configuration-values, adapter-worker-policy]
 status: Current
 scope: Exact native, adapter, fallback, presentation, and Web defaults; construction constraints and unimplemented production schema
-last-reviewed: 2026-12-04
+last-reviewed: 2026-12-10
 related-documents: [../operations/configuration-and-capacity-budgets.md, ../systems/world-storage-and-interest-region.md, ../systems/depth-layers-and-parallax.md, ../operations/deepworks-exhibition.md, ../architecture/rigid-body-and-cellular-coupling.md, level-saves-and-replay.md, ../architecture/pressure-optimization.md]
 ---
 
 # Configuration reference
+
+## 006C graphical throughput candidates
+
+**Isolated experimental branch / Draft / HOLD:** the following launch selectors
+belong only to the 006C donor. They are not persisted authored quality settings.
+
+| Selector | Candidate default | Exact scope |
+|---|---|---|
+| `CYBERSAND_VAPOUR_NATIVE_SCAN` | Unset or exact `1` requests the native predicate | Large RG8 Smoke/Steam source absence; `0` or another nonempty value uses the literal predicate |
+| `CYBERSAND_EXACT_MATERIAL_UPLOAD` | OFF; only exact `1` enables | Suppress an identical full transfer to the same privately owned R8/RG8 backing after complete byte comparison |
+| `CYBERSAND_EXPERIMENTAL_EMISSION_REUSE` | OFF; only exact `1` enables | Retain a returned literal HDR emission target when all dependencies are proved unchanged or its entire nonanimated domain has exact zero emission endpoints |
+| `CYBERSAND_EMISSION_REUSE_TRACE` | OFF; only exact `1` enables | Bounded existing Main trace rows with emission hit/fill/refusal counters; diagnostic only |
+
+Upload suppression and emission reuse require inspected Godot source
+`5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88`; unknown revisions execute literal
+updates. Emission admission additionally requires the unchanged canonical shader,
+the synchronous Compatibility renderer, private render target/program ownership,
+both immutable material histories, generation and backing identities, exact
+camera/sampling uniforms and known synchronous observers. Animated domains,
+unknown observers, changed resources and unsupported submission paths refuse
+reuse before a draw can consume the old product. Full-history presentation and
+regional-cache defaults retain their existing behavior.
+
+Emission proof ownership is fixed at launch and remains independent of palette
+domain specialization: explicit domain OFF still selects the complete original
+palette program. Enabling the proof has a measurable cost of its own. A comparison
+that merely toggles reuse inside the same proof-owning Main does not measure the
+total cost against untouched B. The two optional mechanisms are not generally
+selected on the strength of their component means.
+
+### Vapour source predicate
+
+**Isolated experimental branch / Draft / HOLD:**
+`CYBERSAND_VAPOUR_NATIVE_SCAN` requests the existing native value scanner when
+unset or exactly `1`; `0` and every other nonempty value keep the literal source
+absence predicate. Admission requires a built-in, nonmipmapped RG8 Image with
+4,096–4,194,304 pixels within the existing 8,388,608-byte certificate bound and
+the existing `presentation_material_domain` method. R8 and small images retain
+literal conversion/count behavior because their measured cost differs. Unknown
+or refused native results fall back synchronously. The selector is read when
+the private certificate is created and is not an authored quality setting.
+
+The [appearance contract](../systems/material-appearance-and-rendering.md)
+retains exact Smoke/Steam absence, both histories, resource ownership and all
+normal effects. This changes no native binary, render quality, simulation cadence
+or completed-image Step acknowledgement. `source_scan_status()` reports actual
+native/literal call counts and native bytes for additive observation.
 
 ## Workbench material deadline experiment
 

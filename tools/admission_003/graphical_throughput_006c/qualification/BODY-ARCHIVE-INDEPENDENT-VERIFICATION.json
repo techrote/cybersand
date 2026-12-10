@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "archive": "/workspace/scratch/6276edf1aa44/publication-evidence/publication-body-addendum-1097ac85.tar.gz",
+  "archive_sha256": "a67777595d0d16e9624f061ef996808d37cc82f2d44914bc6357188ef38cfbce",
+  "archive_bytes": 4968852,
+  "manifest_sha256": "6cc190d1233cab12b88432f9f5425dde998d99e132b5a72b5361ea2dcaf5d0ab",
+  "regular_unique_safe_members": 179,
+  "payload_members": 178,
+  "total_uncompressed_bytes_including_manifest": 263959506,
+  "all_member_sizes_and_sha256_verified": true,
+  "method": "Independent full streaming decompression; every member compared to embedded manifest; no extraction",
+  "source_head": "1097ac85e5831a03f210415bb0b1097eec73bd96",
+  "prior_archive_sha256": "61918695d6e97531294deb8802165e674dc0fb560bb52b10fe6d56e80152faf8"
+}

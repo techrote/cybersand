@@ -1,0 +1,109 @@
+{
+  "schema": "cybersand.006c.independent-original-route.v1",
+  "route": "liquid",
+  "independent_reader_sha256": "014ca84695287dafb4a9553b5a571959b4da4b8e9ae11895f296396881ee262f",
+  "status": "PASS",
+  "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+  "tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+  "run": "48569238356",
+  "host": {
+    "job": "originals",
+    "machine": "AMD64",
+    "node": "runnervmoglh7",
+    "platform": "Windows-2022Server-10.0.20348-SP0",
+    "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD"
+  },
+  "receipt_sha256": "954480fdb1711ec172f782d9707848192ca7f60c771d0606c92205c407a5cdeb",
+  "configuration": {
+    "CYBERSAND_EMISSION_REUSE_TRACE": "1",
+    "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+    "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+    "CYBERSAND_VAPOUR_NATIVE_SCAN": "1"
+  },
+  "cases": [
+    {
+      "name": "test_liquid_default_resource_lifetime",
+      "status": "PASS",
+      "original_registration": {
+        "estimated_seconds": 15.0,
+        "flags": [
+          "--script",
+          "res://tests/test_liquid_default_resource_lifetime.gd"
+        ],
+        "name": "test_liquid_default_resource_lifetime",
+        "requires_display": false,
+        "timeout_seconds": 3940.0
+      },
+      "actual_command": [
+        "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "D:\\a\\cybersand\\cybersand\\godot",
+        "--script",
+        "res://tests/test_liquid_default_resource_lifetime.gd"
+      ],
+      "case_seconds": 1.729,
+      "original_watchdog_seconds": 3940.0,
+      "log_sha256": "fe224891500cc995a6de283d5696493e4ff612b963b62d0cf492ed5d6ec3cad8",
+      "natural_completion": true,
+      "returncode": 0,
+      "original_reader": {},
+      "assertions": 11,
+      "sampled_process_tree": {
+        "available": true,
+        "observed_cpu_seconds": 0.0,
+        "peak_observed_tree_rss_bytes": 3874816,
+        "sample_count": 1,
+        "observation_errors": [],
+        "sample_interval_seconds": 3.283333333333333
+      }
+    },
+    {
+      "name": "test_liquid_desktop_default_host",
+      "status": "PASS",
+      "original_registration": {
+        "estimated_seconds": 15.0,
+        "flags": [
+          "--script",
+          "res://tests/test_liquid_desktop_default_host.gd"
+        ],
+        "name": "test_liquid_desktop_default_host",
+        "requires_display": false,
+        "timeout_seconds": 3940.0
+      },
+      "actual_command": [
+        "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "D:\\a\\cybersand\\cybersand\\godot",
+        "--script",
+        "res://tests/test_liquid_desktop_default_host.gd"
+      ],
+      "case_seconds": 10.415,
+      "original_watchdog_seconds": 3940.0,
+      "log_sha256": "d00468552a9d945b2c5c9223c85e116427fa5d8d1aeec40ccf7533af91abbcb9",
+      "natural_completion": true,
+      "returncode": 0,
+      "original_reader": {
+        "original_liquid_terminal": {
+          "assertions": 86,
+          "failures": 0,
+          "natural_zero_exit": true
+        }
+      },
+      "sampled_process_tree": {
+        "available": true,
+        "observed_cpu_seconds": 7.671875,
+        "peak_observed_tree_rss_bytes": 334716928,
+        "sample_count": 4,
+        "observation_errors": [],
+        "sample_interval_seconds": 3.283333333333333
+      }
+    }
+  ],
+  "original_case_count": 2,
+  "original_acceptance_fixture": true,
+  "full_campaign_acceptance": false,
+  "same_host_speedup_claim": false,
+  "physical_gpu_acceptance": false
+}

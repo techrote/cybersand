@@ -1,0 +1,441 @@
+{
+  "schema": "cybersand.006c.render-final-scoped-selection-review.v2",
+  "reviewed_at_utc": "2026-12-10T17:44:52.144956+00:00",
+  "reviewer": "render_reuse specialist",
+  "parent_source_reviewed": "4df4d03896c5e699bebdf3778693b8ea3ad9cb04",
+  "frozen_qualified_production_source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+  "frozen_qualified_tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+  "production_identity": {
+    "godot/scripts/main.gd": {
+      "sha256": "6b29725318f728fb3cba3967064deae71bc6c6b9cd87c7894ff1874da38b214d",
+      "unchanged_from_af87": true
+    },
+    "godot/scripts/emission_presentation_reuse.gd": {
+      "sha256": "bfdf3a02c144c9bc8c3f93b070aa84733068614fb15ded2203dd08cfa946cc20",
+      "unchanged_from_af87": true
+    },
+    "godot/scripts/exact_material_upload.gd": {
+      "sha256": "8ac0d79371b00aa64d0d41e80698c4845d6582e423d2dbc4e72cdfe6844a06aa",
+      "unchanged_from_af87": true
+    },
+    "godot/scripts/palette_material_domain_certificate.gd": {
+      "sha256": "29feb0d05a230242d1f9cc95ffff1cfe652d6ed4dc9be620958802dfee30cf3b",
+      "unchanged_from_af87": true
+    },
+    "godot/scripts/vapour_source_certificate.gd": {
+      "sha256": "e201d6d0615c7fd7281cf55f97d213af017d8c5139fbf1715e40b15b3f68dde0",
+      "unchanged_from_af87": true
+    }
+  },
+  "recommendation": {
+    "disposition": "Experimental / Draft / HOLD",
+    "independently_useful_graphical_donor": "Supported in the evidenced static/settled presentation and selected ordinary populations; preserve complete adverse scope.",
+    "cumulative_foundation_admission": false,
+    "enable_upload_or_emission_by_default": false,
+    "scan_on_branch_default": "Defensible as a narrowly eligible, independently checked predicate implementation in this experimental branch; no universal application speed claim and no canonical default change authorization.",
+    "pending_work": "All requested sequence2/sequence4 hosted observations and all four local whole-original arms are terminal and independently reviewed. Whole-foundation admission, physical GPU acceptance, merged006A/006B/006C qualification and final archive delivery remain open."
+  },
+  "configuration_contract": [
+    {
+      "selector": "CYBERSAND_VAPOUR_NATIVE_SCAN",
+      "default": "ON for unset or exact1; other values use literal path",
+      "eligibility": "Built-in valid RG8 Image, no mipmaps, at least4096pixels, existing proof budget at most4194304pixels/8388608bytes, existing static CyberNativeCellWorld.presentation_material_domain available and returns exactly32bitmapbytes.",
+      "fallback": "R8, small planes, unsupported helper or unexpected return preserve original duplicate/convert/count path.",
+      "scope": "Only exact Smoke4/Steam22 absence predicate; no new native source, World, tick, upload, resource authority or shader arithmetic."
+    },
+    {
+      "selector": "CYBERSAND_EXACT_MATERIAL_UPLOAD",
+      "default": "OFF; exact1 requests",
+      "eligibility": "Exact full-byte equality, retained private backing identity/epoch, pinned engine and sole-owner observer contract; both history objects remain independently tracked.",
+      "fallback": "Literal original upload when identity/equality/ownership is unknown.",
+      "scope": "Avoids eligible redundant texture updates; does not grant native or GPU completion and is not a universal speed selection."
+    },
+    {
+      "selector": "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE",
+      "default": "OFF; exact1 requests",
+      "eligibility": "Requires both valid immutable material-domain certificates and complete shader/LUT, resource/consumer, world/generation, camera/sampling/HDR guards. Supports conservative unchanged-publication identity; exact unchanged full-content identities when exact-upload1 supplies them; or independent nonanimated zero-emission-domain proof. Exact-upload1 is not required for the zero-domain/publication-only strategies.",
+      "fallback": "Literal producer for animated or uncertain dependencies. Changed identities refill unless the independent zero-domain proof still holds; foreign observers, blocked signals and retirement revoke synchronously.",
+      "scope": "Returned emission target only; static nonzero products may reuse only with unchanged publication/content proof. Complete palette, TIME effects, histories and glow composition remain authored. The measured all-on configuration is unchanged; no new performance experiment is implied."
+    }
+  ],
+  "positive_evidence": [
+    {
+      "scope": "Scan predicate and original scan-only controls",
+      "record": "../README.md; parent/probe_vapour_scan.gd",
+      "facts": "12930 parity assertions, all256IDs and condition-lane controls; original certificate62 and actual-pixel59 controls; scan-only exact source86a624506 passed its six actual hosted jobs."
+    },
+    {
+      "scope": "Main source-separated zero-native projection replay",
+      "record": "../publication/main-source-bccb-summary.json",
+      "mean_frame_ms_B_C": [
+        58.804,
+        41.116
+      ],
+      "p99_frame_ms_B_C": [
+        147.434,
+        95.552
+      ],
+      "CPU_seconds_per72publication_block_B_C": [
+        23.415,
+        14.53
+      ],
+      "limit": "Authentic historical projection through real Main; not complete Mature physical work."
+    },
+    {
+      "scope": "Completed ordinary native Steps",
+      "record": "../qualification/LOCAL-FIXED-WORK-RESULTS.md",
+      "facts": "Equal640Steps, both material histories, per-Step work and native endpoint identities; Empty, sparse, Water and dense means improved."
+    },
+    {
+      "scope": "Previously failed original graphical routes",
+      "facts": "First original focused pass869.406s/1934checks/722damageSteps/5captures; repeat focused pass1131.272s/1935checks/723damageSteps/5captures. Explicit-domain-OFF first pass1077.964s/1934checks/722damageSteps/5captures is retained, followed by a failing original repeat."
+    }
+  ],
+  "adverse_evidence": [
+    {
+      "scope": "Discriminating scan-only real Main arm",
+      "record": "../publication/OWNERSHIP.md",
+      "publication_ms_literal_scan": [
+        9.457,
+        5.726
+      ],
+      "frame_ms_literal_scan": [
+        53.295,
+        53.999
+      ],
+      "meaning": "Faster predicate/publication did not produce a frame mean win in this arm; isolated CPU data unavailable. This limits default-on performance claims."
+    },
+    {
+      "scope": "Active botanical seed32Steps perprocess",
+      "record": "../qualification/LOCAL-FIXED-WORK-RESULTS.md",
+      "mean_ack_ms_B_C": [
+        62.812,
+        68.18
+      ],
+      "mean_change_pct": 8.55,
+      "median_change_pct": 17.44,
+      "CPU_change_pct": 7.85,
+      "native_wall_bracket_ms_B_C": [
+        20.9623,
+        25.7932
+      ],
+      "outside_native_bracket_ms_B_C": [
+        41.85,
+        42.3869
+      ],
+      "meaning": "Real adverse net observation; native wall can include descheduling/graphics contention. Neither scan/proof/GPU dominance nor a worker cause is established. 61of64candidate observations correctly used literal emission."
+    },
+    {
+      "scope": "Livebody128totalSteps",
+      "record": "../publication/LIVE-BODY-PLAN.md",
+      "mean32Step_block_change_pct": 4.67,
+      "mean_individual_ack_change_pct": 4.71,
+      "p99_ms_B_C": [
+        185.525,
+        242.309
+      ],
+      "p99_change_pct": 30.61,
+      "meaning": "Real adverse mean/tail outcome despite exercised reuse and matched observed active dependencies; two blocks/64Steps per source cannot establish stable universal effects. Full native Cell-state capture unavailable with bodies."
+    },
+    {
+      "scope": "Original hosted acceptance across first5routes and two targeted repeats",
+      "record": "../qualification/ORIGINAL-GRAPHICAL-MATRIX.json",
+      "natural_passes": 4,
+      "original_assertion_failures": 2,
+      "original_timeouts": 1,
+      "meaning": "The original default assertion failure and regional-ON timeout remain. The targeted explicit-domain-OFF repeat failed855.869s after579checks at the first settled-gallery paused-boundary assertion, with0captures. Focused has two natural passes. Instantaneous hosted failure boolean operands remain unknown. Seven observations are not an aggregate workflow success or an equal-work comparison."
+    }
+  ],
+  "original_route_snapshot": [
+    {
+      "route": "mature-default",
+      "status": "FAIL",
+      "seconds": 856.29,
+      "natural_completion": true,
+      "damage_steps": null,
+      "checks": 579,
+      "captures": 0
+    },
+    {
+      "route": "mature-region-on",
+      "status": "FAIL",
+      "seconds": 1200.001,
+      "natural_completion": false,
+      "damage_steps": null,
+      "checks": null,
+      "captures": 2
+    },
+    {
+      "route": "mature-domain-on",
+      "status": "PASS",
+      "seconds": 1076.485,
+      "natural_completion": true,
+      "damage_steps": 677,
+      "checks": 1889,
+      "captures": 5
+    },
+    {
+      "route": "mature-domain-off",
+      "status": "PASS",
+      "seconds": 1077.964,
+      "natural_completion": true,
+      "damage_steps": 722,
+      "checks": 1934,
+      "captures": 5
+    },
+    {
+      "route": "focused-megaflora",
+      "status": "PASS",
+      "seconds": 869.406,
+      "natural_completion": true,
+      "damage_steps": 722,
+      "checks": 1934,
+      "captures": 5
+    }
+  ],
+  "performance_claim_limits": [
+    "No universal graphical, botanical or live-body acceleration claim.",
+    "Focused has two original Windows natural completions869.406s and1131.272s on differing hosts with722 and723damageSteps. This supports repeated completion in those two observations, not guaranteed completion or matched acceleration.",
+    "Explicit-domain-OFF passes1077.964s then fails855.869s at the original paused-gallery boundary; repeatable completion of both originally failing routes is not established.",
+    "Original default gallery failure and regional-ON timeout remain in the first five-route population; subsequent observations never replace them.",
+    "All four local whole-original arms naturally pass but B677versus C722damageSteps prevents equal-work whole-case speedup credit. No raw whole-case growth frame vector/mean/p99 is invented.",
+    "Only the first focused hosted pass is below1000s; the later1131.272s pass still satisfies1200s but misses the engineering target. The target does not replace the deadline.",
+    "All local graphical performance uses nativeGL software rendering; no physicalNVIDIA1080p60 claim.",
+    "Combined all-on adverse observations do not isolate default scanner cost from optional upload/emission cost.",
+    "Growth elapsed is sampled before Pause ACK; completed ticks after Pause ACK. The original two fields must not form a precise cadence ratio. Frame-observer callback wall1.446899s is not complete instrumentation overhead.",
+    "No projection path, physical work, authored effect, history, precision, Step authority or original deadline is traded away."
+  ],
+  "cross_mission_contract": {
+    "source_review": "CROSS-MISSION-FINAL-REVIEW.json",
+    "source_observed_at_utc": "2026-12-10 17:10:10 UTC",
+    "A_head": "83094cfe2d4b4a3b7ec7e4cdf0ea6240c372d078",
+    "B_head": "1427526bd08fa991d83e6a7767070341287c826c",
+    "current_production_overlap": {
+      "006A_006C": [],
+      "006B_006C": []
+    },
+    "rules": [
+      "Authenticate actual selected native producer output and compiled inputs, engine/Rapier pins and merged application tree; never attach frozenB runtime evidence to a rebuilt bridge.",
+      "Keep native wait, owner priority and post-Step quiescence explicit/default-OFF pending their own selection; record availability/refusal and exact environment separately from006C controls.",
+      "Run original completed-image one-tick Step and immediate gallery/capture/lifecycle controls on the merged application, including current-ticket and no-ticket refusal cases and generation/replacement/retirement.",
+      "Re-run fixed-work actualMain, botanical and live-body frame/CPU tails plus both formerly failing originals with unchanged work/deadlines. Separate metadata and publication serials from actual physical work.",
+      "For any selected006A shader, rerun nativeGL atlas byte equality, original backend/full-history/HDR/adverse controls and source-seal fallback/reproof. Never infer combined numerical safety or add component speedups."
+    ],
+    "current_state": "A entiregodot subtree equalsB; no current sibling production filename overlapsC. Old A/vapour seal merge warning is historical/conditional. B separate defaultOFFquiescence and actual02ee compiled runtime require exact merged-image/gallery/custody qualification."
+  },
+  "archive_requirements": {
+    "raw_directory": "render-evidence/cross-mission",
+    "files": 23,
+    "bytes": 1788112,
+    "source_payloads": 17,
+    "intake_manifest": "render-evidence/cross-mission/source-intake-final.json",
+    "intake_sha256": "c969a7e81c27453c6fadac618528a957a43ec88dafb072b41c42bce4e3924f5d",
+    "independent_review": "qualification-evidence/cross-mission-intake-independent-review.json",
+    "prior_render_archive_contains_this_later_intake": false,
+    "required": "Include entire23-file cross-mission directory and current lane commits in final archive/bundle; prior verified render archive remains unchanged.",
+    "final_intake": {
+      "raw_directory": "render-evidence/cross-mission-final",
+      "source_payloads": 21,
+      "source_payload_bytes": 1744529,
+      "manifest": "render-evidence/cross-mission-final/MANIFEST.json",
+      "manifest_sha256": "0b136117c0e32643eb816cf18265c17fc65b5967fc87be4e417188a7fe0a80a2",
+      "independent_verification": "render-evidence/cross-mission-final/INDEPENDENT-VERIFICATION.json",
+      "required": "Retain old cross-mission and final cross-mission-final populations, plus runtime audit, this dated selection history and final source bundle. Nested immutable renderarchive still supplies pruned raw images."
+    }
+  },
+  "cleanup_receipt": "RECOVERY-CLEANUP-RECEIPT.json",
+  "new_graphical_or_heavy_performance_execution": false,
+  "production_edits": false,
+  "documentation_correction": "Exact source rereview clarifies the three existing content-identity strategies. Earlier wording incorrectly restricted all reuse to zero-emission plus exact-upload1; production source and all measured configurations are unchanged.",
+  "prior_review": {
+    "path": "selection-history/20261210T154739-review.json",
+    "sha256": "4321f607f000cae861d29e38f4cd8da77818d0421f7c307e810a51914ee72f3e",
+    "scope": "Exact prior15:47 snapshot retained; later configuration wording correction already existed in its retained bytes."
+  },
+  "original_repeat_snapshot": [
+    {
+      "route": "focused-megaflora",
+      "status": "PASS",
+      "source_commit": "4e99943bf2dcbca2231965d49ee1b6f90bfb29fe",
+      "source_tree": "714aef803979aaabb326e452a0b9daab083d4c29",
+      "run": "48591781179",
+      "case_seconds": 1131.272,
+      "checks": 1935,
+      "original_failures": [],
+      "host": {
+        "job": "originals",
+        "machine": "AMD64",
+        "node": "runnervmoglh7",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel"
+      },
+      "configuration": {
+        "CYBERSAND_EMISSION_REUSE_TRACE": "1",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+        "CYBERSAND_VAPOUR_NATIVE_SCAN": "1"
+      },
+      "process_outcome": {
+        "status": "passed",
+        "returncode": 0,
+        "natural_completion": true,
+        "termination": null,
+        "timeout_kind": null,
+        "timeout_seconds": 1200.0,
+        "diagnostic_seconds": 0.0,
+        "diagnostic_error": false,
+        "capture_error": null,
+        "launch_error": null
+      },
+      "review_path": "qualification-evidence/seq4-focused-megaflora-full-independent-review.json",
+      "review_sha256": "d5f338dbb42821d80d72121193184fc1b9a142a44c71502c8edb7efa5830b25e",
+      "receipt_sha256": "138179def481755f9950d34204c734fae2a3e2b0d4763d70f8ce3f2004de6027",
+      "log_sha256": "d907cfd4a7140ac8618496d7ed9c691ccc3c02300bae57d97cefb970d531d907",
+      "damage_steps": 723,
+      "captures": 5,
+      "actual_failure_boolean_operands_available": null
+    },
+    {
+      "route": "mature-domain-off",
+      "status": "FAIL",
+      "source_commit": "4e99943bf2dcbca2231965d49ee1b6f90bfb29fe",
+      "source_tree": "714aef803979aaabb326e452a0b9daab083d4c29",
+      "run": "48591781179",
+      "case_seconds": 855.869,
+      "checks": 579,
+      "original_failures": [
+        "gallery frame begins at a paused native boundary: performance-settled"
+      ],
+      "host": {
+        "job": "originals",
+        "machine": "AMD64",
+        "node": "runnervmoglh7",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD"
+      },
+      "configuration": {
+        "CYBERSAND_EMISSION_REUSE_TRACE": "1",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+        "CYBERSAND_VAPOUR_NATIVE_SCAN": "1"
+      },
+      "process_outcome": {
+        "status": "failed",
+        "returncode": 1,
+        "natural_completion": true,
+        "termination": null,
+        "timeout_kind": null,
+        "timeout_seconds": 1200.0,
+        "diagnostic_seconds": 0.0,
+        "diagnostic_error": true,
+        "capture_error": null,
+        "launch_error": null
+      },
+      "review_path": "qualification-evidence/seq4-mature-domain-off-full-independent-review.json",
+      "review_sha256": "f912b04b871363a6155a919d89dc2587bf05695b2393e74a755a18f965cafb81",
+      "receipt_sha256": "4a832fd2af4d4a87aff2a5734322710e32807eca7d56a2840dad5d92dd933e1e",
+      "log_sha256": "ab1150e8ceff1b29861b19749dc877eb992dedbc8b8750f4b0c67f7217208f7b",
+      "damage_steps": null,
+      "captures": 0,
+      "actual_failure_boolean_operands_available": false
+    }
+  ],
+  "whole_original_local_completed": {
+    "status": "ALL_ORIGINALS_PASS",
+    "record": "../qualification/WHOLE-ORIGINAL-BCCB-RESULT.json",
+    "record_sha256": "c95bd4f71ee7c476b57fd6ee15afe9f2bad1217bfe1b37a9fef1e7bf0361a43b",
+    "arms": [
+      {
+        "arm": "B00",
+        "case_seconds": 660.866,
+        "checks": 1889,
+        "growth_ticks_after_pause": 32769,
+        "damage_steps": 677,
+        "captures": 5,
+        "original_case_process_CPU_seconds": 3946.94
+      },
+      {
+        "arm": "C01",
+        "case_seconds": 657.056,
+        "checks": 1934,
+        "growth_ticks_after_pause": 32768,
+        "damage_steps": 722,
+        "captures": 5,
+        "original_case_process_CPU_seconds": 3633.96
+      },
+      {
+        "arm": "C02",
+        "case_seconds": 652.715,
+        "checks": 1934,
+        "growth_ticks_after_pause": 32768,
+        "damage_steps": 722,
+        "captures": 5,
+        "original_case_process_CPU_seconds": 3868.16
+      },
+      {
+        "arm": "B03",
+        "case_seconds": 651.867,
+        "checks": 1889,
+        "growth_ticks_after_pause": 32769,
+        "damage_steps": 677,
+        "captures": 5,
+        "original_case_process_CPU_seconds": 4162.3
+      }
+    ],
+    "same_host_equal_work_causal_speedup_qualified": false,
+    "reason": "Systematically different original damage work and growth endpoints. Complete case natural outcomes and original process sampling remain useful; no equal-work whole-case acceleration or physical-state equivalence is inferred.",
+    "outer_inline_controller_source_available": false,
+    "outer_supplemental_telemetry_qualified": false
+  },
+  "decision": "Select the exact supported mechanisms as an Experimental/Draft/HOLD donor. Keep exact-upload and emission reuse opt-in/defaultOFF; narrow scanner defaultON remains defensible in this donor with literal fallback. Do not claim definitive Mature admission, repeatable success of both failing routes, whole-case equal-work acceleration, or clean combined-sibling qualification.",
+  "first_original_matrix_sha256_at_prior_review": "a571b6962b18846c3adf9d722ff0feb625b462be33cdd0109cd9eb06b2faa847",
+  "first_original_matrix_digest_scope": "Historical first five-route matrix at the retained prior review; current targeted repeats are separately bound by their full independent receipt hashes. This is not asserted to be the current canonical matrix file digest.",
+  "image_duplicate_prune_receipt": "RAW-IMAGE-PRUNE-RECEIPT.json",
+  "final_numerical_and_material_lab_closure": {
+    "qualification_commit": "5d8bf89b28804cb4388acd0914a57a9998f4354a",
+    "requested_matrix_sha256": "a9a67cf069e558fef34805fcb6f3d38e18b6f1d2fabd2ea970c55271889b5182",
+    "requested_observations": 31,
+    "requested_observations_pass": 27,
+    "requested_observations_fail": 4,
+    "both_workflow_aggregate_conclusions": "failure",
+    "numerical_matrix_sha256": "13e29b8f0e2b0f4bc8dc834f23bf1a859fe35a488c0756bc44efc60c62e3427e",
+    "standalone_original_numerical_routes_pass": 6,
+    "native_gl_atlas": {
+      "status": "PASS",
+      "original_cases": 4,
+      "raw_and_png_pairs": 37,
+      "native_byte_exact_comparisons": 16,
+      "compiled_source_addendum_files": 15,
+      "complete_backend_suite": false
+    },
+    "material_lab": {
+      "status": "PASS",
+      "report": "qualification-evidence/seq4-material-lab-independent-review.json",
+      "report_sha256": "5f8ba0c0e5797ee1f3850637d59096b1a0d45d359eec612a3e3483e991f94026",
+      "original_cases": [
+        {
+          "name": "test_material_lab_ui",
+          "seconds": 1082.047,
+          "checks": 234,
+          "headless": true
+        },
+        {
+          "name": "test_material_lab_world",
+          "seconds": 339.523,
+          "checks": 204,
+          "headless": true
+        },
+        {
+          "name": "test_material_lab_workbench_integration",
+          "seconds": 171.454,
+          "checks": 97,
+          "headless": true
+        }
+      ],
+      "preserved_profile_files": 350,
+      "preserved_profile_bytes": 15615202,
+      "sequence2_failure_retained": true
+    },
+    "scope": "Terminal requested route coverage, including additive candidate-controls. No full109-job campaign, complete backend suite, original default/regional completion or physical GPU admission is inferred."
+  }
+}

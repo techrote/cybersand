@@ -1,0 +1,162 @@
+{
+  "schema": "cybersand.006c.independent-hosted-mature.v1",
+  "status": "FAIL",
+  "route": "mature-domain-off",
+  "source_commit": "4e99943bf2dcbca2231965d49ee1b6f90bfb29fe",
+  "source_tree": "714aef803979aaabb326e452a0b9daab083d4c29",
+  "run": "48591781179",
+  "independent_reader_sha256": "9ea14a8ba7f4dde1f538327f844db242e13e7c9ee19ba3537a220992f1b7267b",
+  "receipt_sha256": "4a832fd2af4d4a87aff2a5734322710e32807eca7d56a2840dad5d92dd933e1e",
+  "log_sha256": "ab1150e8ceff1b29861b19749dc877eb992dedbc8b8750f4b0c67f7217208f7b",
+  "case_seconds": 855.869,
+  "original_watchdog_seconds": 1200,
+  "route_seconds": 888.3900000000001,
+  "configuration": {
+    "CYBERSAND_EMISSION_REUSE_TRACE": "1",
+    "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+    "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+    "CYBERSAND_VAPOUR_NATIVE_SCAN": "1"
+  },
+  "host": {
+    "job": "originals",
+    "machine": "AMD64",
+    "node": "runnervmoglh7",
+    "platform": "Windows-2022Server-10.0.20348-SP0",
+    "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD"
+  },
+  "original_registration": {
+    "name": "test_megaflora_performance_app",
+    "timeout_seconds": 1200.0,
+    "estimated_seconds": 15.0,
+    "flags": [
+      "--script",
+      "res://tests/test_megaflora_performance_app.gd"
+    ],
+    "requires_display": true
+  },
+  "process_outcome": {
+    "status": "failed",
+    "returncode": 1,
+    "natural_completion": true,
+    "termination": null,
+    "timeout_kind": null,
+    "timeout_seconds": 1200.0,
+    "diagnostic_seconds": 0.0,
+    "diagnostic_error": true,
+    "capture_error": null,
+    "launch_error": null
+  },
+  "checks": 579,
+  "original_failures": [
+    "gallery frame begins at a paused native boundary: performance-settled"
+  ],
+  "partial_capture_files": [],
+  "same_host_equal_work_speedup_claim": false,
+  "complete_campaign_acceptance": false,
+  "physical_gpu_acceptance": false,
+  "full_independent_report_sha256": "f912b04b871363a6155a919d89dc2587bf05695b2393e74a755a18f965cafb81",
+  "work": {
+    "manual": {
+      "mature-before-cut": {
+        "steps": 257,
+        "first_tick": 32777,
+        "last_tick": 33033,
+        "counter_sequence_sha256": "a71fbfb2fe485a808696ee54f3e4d98362a8664ac90414d7cda466080d1635a9",
+        "zero_native_work": true,
+        "consecutive_same_generation": true
+      }
+    },
+    "growth": [
+      {
+        "completed_ticks": 32776,
+        "elapsed_seconds": 743.434149,
+        "first_tick": 0,
+        "frame_ms_max": 442.938,
+        "frame_ms_p50": 148.318,
+        "frame_ms_p95": 296.229,
+        "frames": 4268,
+        "last_tick": 32776,
+        "native_sampling": "latest published tick once per rendered frame",
+        "phase": "growth",
+        "requested_ticks": 32768,
+        "timeout_seconds": 1800
+      }
+    ],
+    "population_complete": false,
+    "full_physical_state_identity": null,
+    "future_work_not_inferred": true
+  },
+  "source_identity": {
+    "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+    "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+    "display": "Windows",
+    "expected_native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+    "godot": "4.7-stable (official)",
+    "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+    "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+    "megaflora002_app_sha256": "e0662039eadc40f692302581ba63bdc9a28db59492c2de97adef84bbdb11602d",
+    "megaflora002_colony_starts.gd": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+    "megaflora002_fungal_starts.gd": "edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3",
+    "megaflora002_starts.gd": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965",
+    "megaflora002_woody_starts.gd": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+    "megaflora_app_sha256": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+    "megaflora_help.gd": "5bffc62815a6c97037c87f86c1464257a9b0a27bcef01bf8bf687ee5cdea0193",
+    "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+    "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+    "os": "Windows",
+    "performance_app_sha256": "329a9b224f91ff1766d2c7718e39c759e8d30b8731e627d1eca6e04021173c40",
+    "performance_fixture_sha256": "3547eabc6909ea466d3d1274fcf2746927525cab93d8ae8112443b6ec9867864",
+    "selected_scenes": "",
+    "shared_workbench.gd": "1f28dda04fc3fd331a6cf1020049fcc331ba509b220df6243ff329ccdf9d3ae3",
+    "simulation_worker.gd": "03481a9e2a1cf2f8cf7c451b8912dd16409aaeb83edbec4d2ce6f3e8031ac4e7",
+    "source_sha": "4e99943bf2dcbca2231965d49ee1b6f90bfb29fe",
+    "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+    "workbench_material_audition_scenes.gd": "ee4ffbbe1df0e8ed5767f58c7f801408f29a79f65aadfacc9265b22aea22fd84",
+    "workbench_paint_editor_controller.gd": "63799641dd7e347e6ac76c36ac9e204d7d75bdbbf7c376d528fcb37fa0fbffc3",
+    "workbench_paint_editor_executor.gd": "28d3de0261735be9a483acd8a5db68efe7392ada1e0817fa8a3a7f6e4c2da4ea",
+    "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+    "workbench_setup.gd": "fe42a0816050f838d93e04a1dd95f212c47feec38717d143485f1a12118a2d83"
+  },
+  "instantaneous_failure_operands_recorded": false,
+  "original_population_complete": false,
+  "artifact_id": 16430512632,
+  "artifact_zip_sha256": "67147b8616c80398adf41c89cf8bdc796f26226cdb8cab2634c1c59a4b60f532",
+  "pre_cut_rest": {
+    "wall_seconds": 38.398279,
+    "native_reported_ms": 8.6587,
+    "components_seconds": {
+      "native_pacing": null,
+      "snapshot_construction": null,
+      "projection": null,
+      "texture_preparation": null,
+      "actual_upload": null,
+      "render_submission": null,
+      "render_completion": null,
+      "workbench_processing": null
+    },
+    "attribution": "observed original one-tick intervals before failure; absent future phases remain unmeasured",
+    "acknowledgement_distribution": {
+      "n": 257,
+      "mean_ms": 149.4096459143969,
+      "p50_ms": 148.238,
+      "p95_ms": 281.56,
+      "p99_ms": 298.87,
+      "worst_ms": 331.846,
+      "sum_ms": 38398.279,
+      "quantile": "nearest_rank"
+    },
+    "native_tick_distribution": {
+      "n": 257,
+      "mean_ms": 0.03369143968871595,
+      "p50_ms": 0.0318,
+      "p95_ms": 0.0479,
+      "p99_ms": 0.0561,
+      "worst_ms": 0.0767,
+      "sum_ms": 8.6587,
+      "quantile": "nearest_rank"
+    },
+    "zero_native_work": true,
+    "acknowledgement_minus_reported_native_ms": 38389.6203,
+    "residual_category": "unattributed, includes native pacing and graphical/frame observation"
+  }
+}

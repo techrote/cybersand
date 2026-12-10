@@ -1,0 +1,16 @@
+{
+  "godot/scripts/main.gd": "6b29725318f728fb3cba3967064deae71bc6c6b9cd87c7894ff1874da38b214d",
+  "godot/scripts/vapour_source_certificate.gd": "e201d6d0615c7fd7281cf55f97d213af017d8c5139fbf1715e40b15b3f68dde0",
+  "godot/tests/probe_main_publication_replay_006c.gd": "e23516b25bb4bad7927bb706dd47bab0eff77893fab7b1bfab3989920eaee983",
+  "semantic_checks": {
+    "status_in_status": true,
+    "guard_in_pre_draw": true,
+    "guard_precedes_regional_return": true,
+    "retire_after_trace_json": true,
+    "revoke_in_callback": true,
+    "enable_in_setter": true,
+    "trace_in_json": true,
+    "domain_off_unchanged": true,
+    "proof_both_full_publication_owners": true
+  }
+}
