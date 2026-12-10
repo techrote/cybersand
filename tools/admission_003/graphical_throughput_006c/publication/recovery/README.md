@@ -42,6 +42,12 @@ copies are explicitly retained as derived state identities, not mistaken for
 missing code files. The classifier is bounded to that original receipt shape
 and path; other unresolved source identities still cause refusal.
 
+Final inventories also treat `independent_reader_sha256`, `reader_sha256`, and
+`original_reader_sha256` as explicit code obligations. Original CI readers are
+resolved against their exact B bytes; uncommitted historical reader versions
+must resolve to retained complete payloads. The earlier intermediate count
+continues to describe its recorded population and is not retroactively enlarged.
+
 Two previously incomplete custody paths were recovered by exact full-file
 hash:
 
@@ -110,6 +116,10 @@ Final qualification reports must settle before the final build; the resulting
 evidence set must then remain frozen through outer archive assembly. An older
 intermediate inventory can correctly retain a historical receipt hash even
 when a later review has evolved, but that mismatch must remain explicit.
+Content-addressed historical qualification reports and their exact recovered
+reader sources are included as separate recovery payloads. Their retained old
+bytes can close historical receipt custody without treating an evolved report
+at the original path as identical or weakening the final-build freeze check.
 
 ## Independent verification
 
@@ -215,6 +225,29 @@ compression. The Godot ZIP must yield the exact executable SHA256
 source hash `5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88`. The native and Rapier
 files must match their baseline provenance. This source builder identifies the
 segment but does not silently embed or substitute binaries in its Git bundle.
+
+`build_runtime_segment.py` creates that separate segment from an explicit
+allowlist. It stores the engine ZIP, the two Linux shared libraries, exact B
+provenance and LFS pointers, a standalone verifier, and recovery instructions.
+No directory of profiles or display state is traversed. The segment's verifier
+streams every payload and re-expands the ZIP's sole engine member to check the
+full executable hash. Only the ZIP is temporarily spooled; the expanded engine
+does not need another disk copy during verification.
+
+```sh
+python3 build_runtime_segment.py \
+  --workspace /path/to/workspace \
+  --repo /path/to/repository-with-pinned-runtime-bytes \
+  --requirements /path/to/source-closure/runtime-requirements.json \
+  --output /path/to/workspace/recovery/runtime-segment-final \
+  --build
+```
+
+This uses deterministic tar metadata and single-thread Zstandard level 3. The
+original engine download receipt was not retained; the custody statement
+therefore rests explicitly on the retained ZIP's full-byte identity and its
+sole member's equality to the authenticated B engine pin. It does not invent
+an acquisition event or download origin.
 
 The authenticated `intake/final-recovery-index.json` and original source-and-
 decision recovery archive remain the baseline/history custody references.

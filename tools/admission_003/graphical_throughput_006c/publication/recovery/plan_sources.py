@@ -113,6 +113,11 @@ def plan(workspace, repo, inventory):
                     and Path(path).suffix in SOURCE_SUFFIXES)
             if commit == BASE:
                 wanted_paths.update(path for path in entries if path.endswith(('.gdshader', '.gdshaderinc')))
+                # Original numerical receipts seal their reader bytes without
+                # repeating the repository path. Search the bounded original
+                # CI reader directory rather than mistaking those seals for
+                # unavailable source or weakening full-byte identity.
+                wanted_paths.update(path for path in entries if path.startswith('tools/ci/') and path.endswith('.py'))
             for path in sorted(wanted_paths & entries.keys()):
                 item = entries[path]
                 if item['kind'] != 'blob' or item['object'] in read_blobs:

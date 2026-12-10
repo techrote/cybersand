@@ -20,7 +20,8 @@ HEX64 = re.compile(r'[0-9a-f]{64}')
 SOURCE_KEYS = {'source', 'sources', 'source_hashes', 'source_files', 'production',
                'source_inputs',
                'source_sha256', 'observer_sha256', 'probe_sha256', 'shader_code_sha256',
-               'shader_sha256', 'helper_sha256', 'expected_probe_sha256', 'actual_probe_sha256'}
+               'shader_sha256', 'helper_sha256', 'expected_probe_sha256', 'actual_probe_sha256',
+               'independent_reader_sha256', 'reader_sha256', 'original_reader_sha256'}
 REQUIRED_COMMITS = {
     BASE: 'frozen application B prerequisite',
     '86a624506da702edd1c18de6d8632fcba4c20c8b': 'hosted scan-only measured source',
@@ -32,6 +33,8 @@ REQUIRED_COMMITS = {
 }
 EXTRA_SOURCE_DIRECTORIES = [
     'qualification-evidence/fixed-steps-02-source',
+    'qualification-evidence/review-history',
+    'qualification-evidence/reader-source-history',
     'render-evidence/cross-mission',
     'publication-evidence/recovered-source-blobs',
 ]

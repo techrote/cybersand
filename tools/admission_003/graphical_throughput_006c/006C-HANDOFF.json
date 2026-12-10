@@ -249,7 +249,7 @@
     "requested_routes": 27,
     "maximum_concurrent_windows_original_jobs": 2,
     "complete_109_job_campaign": false,
-    "repeatability_of_failed_original_routes": "not yet established",
+    "repeatability_of_failed_original_routes": "not established; explicit-domain-OFF first natural pass followed by original gallery assertion failure",
     "combined_mature_default": {
       "job": 149236950607,
       "exact_case_seconds": 856.29,
@@ -302,7 +302,7 @@
     },
     "repeat_request": {
       "sequence": 4,
-      "status": "actual priority original cases running; source intake, balanced original Step and additive ANGLE gate provider-success",
+      "status": "actual priority original cases executed; explicit-domain-OFF provider failure with original gallery assertion retained; focused and corrected Material Lab still running",
       "routes": [
         "candidate-controls",
         "mature-domain-off",
@@ -318,7 +318,15 @@
       "actual_run": 48591781179,
       "actual_source": "4e99943bf2dcbca2231965d49ee1b6f90bfb29fe",
       "actual_tree": "714aef803979aaabb326e452a0b9daab083d4c29",
-      "previous_pending_jobs_executed": 0
+      "previous_pending_jobs_executed": 0,
+      "independent_review_complete": false,
+      "mature_domain_off": {
+        "job": 149330934293,
+        "provider_conclusion": "failure",
+        "artifact_zip_sha256": "67147b8616c80398adf41c89cf8bdc796f26226cdb8cab2634c1c59a4b60f532",
+        "original_assertion": "gallery frame begins at a paused native boundary: performance-settled",
+        "full_independent_reduction": "pending"
+      }
     },
     "other_completed_original_routes": {
       "wave": "original1274assertions/35ticks plus originalStep33checks; independentlyreplayed",
@@ -453,8 +461,15 @@
     "zip_bytes": 1296602643,
     "provider_zip_sha256": "9cd00e88df7ef52d838b6eaae06f58707b807a8a7ca32aebf10166d339cd1005",
     "connector_result": "Action failed / UNKNOWN; no signed URL returned",
-    "status": "reviewed recovery-only complete index and small receipts workflow prepared",
+    "status": "complete source archive index authenticated; full non-tar numerical cohort repack being prepared",
     "raw_atlas_independent_review": false,
-    "graphical_workloads_rerun": false
+    "graphical_workloads_rerun": false,
+    "recovery_run": 48599344490,
+    "recovery_source": "4524965cc14911c824cb08328cb09d58f46e43e3",
+    "index_artifact": 16431525889,
+    "index_zip_bytes": 441703,
+    "index_provider_zip_sha256": "72cc0e869b0ae375e8365c447de9fdae2a483e7a2e628fdde370d482aef7ee3d",
+    "complete_original_zip_stream_hashed_by_recovery_job": true,
+    "indexed_original_members": 227
   }
 }

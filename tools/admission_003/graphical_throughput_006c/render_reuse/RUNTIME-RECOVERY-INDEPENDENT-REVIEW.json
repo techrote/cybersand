@@ -1,0 +1,127 @@
+{
+  "schema": "cybersand.006c.runtime-recovery-independent-review.v1",
+  "status": "PASS",
+  "archive": "/workspace/scratch/6276edf1aa44/publication-evidence/runtime-segment-v1/006C-linux-runtime.tar.zst",
+  "archive_sha256": "5f1c0d17dfcacf3520778d3320fbff0d50c6c88ddc41f6f3f02cd3610127a91f",
+  "archive_bytes": 96119145,
+  "external_manifest_sha256": "38c79147eb71eed6ccd80a00b3f10df9a71b1f977290907c57cc77183c9329df",
+  "members": 12,
+  "uncompressed_member_bytes": 201586922,
+  "member_records": [
+    {
+      "path": "RECOVERY.md",
+      "bytes": 2312,
+      "sha256": "f2fd771d638eaf61526d51a98e9a5b7fe51aff84a9d24c961911f47367a835c3",
+      "mode": 420
+    },
+    {
+      "path": "engine/Godot_v4.7-stable_linux.x86_64.zip",
+      "bytes": 75664355,
+      "sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+      "mode": 420
+    },
+    {
+      "path": "project/godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "bytes": 6728272,
+      "sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+      "mode": 493
+    },
+    {
+      "path": "project/godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "bytes": 117219088,
+      "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "mode": 493
+    },
+    {
+      "path": "provenance/cybersand_native-linux-lfs.pointer",
+      "bytes": 132,
+      "sha256": "7a90bc1ab2d995f1f89b65ceb61955821f235f0c3cdde1bf6dd77ca69920308a",
+      "mode": 420
+    },
+    {
+      "path": "provenance/cybersand_native-linux.json",
+      "bytes": 958637,
+      "sha256": "cb9942c0d1e37d501405d21b092c1160b8486878c2ca25a16df537d78cc24756",
+      "mode": 420
+    },
+    {
+      "path": "provenance/engine-custody.json",
+      "bytes": 763,
+      "sha256": "241fde44ceb966b0e29066b31d609a2f1ab6dad83c7801c22b9960f5db652906",
+      "mode": 420
+    },
+    {
+      "path": "provenance/godot-rapier2d-linux-lfs.pointer",
+      "bytes": 134,
+      "sha256": "f7e6a97f600bf04f6dd2abfc8e797af811026c9b10dbb4a4a805b03b0ae9e75f",
+      "mode": 420
+    },
+    {
+      "path": "provenance/godot-rapier2d-linux.json",
+      "bytes": 993952,
+      "sha256": "2b8c6f19d6bd6b0438349408b6373f961987b30e3f45b04da6f6026f6770eed9",
+      "mode": 420
+    },
+    {
+      "path": "provenance/runtime-requirements.json",
+      "bytes": 4352,
+      "sha256": "16fa9e3118308bb94ee3f3ed3a31f9eda8dcb5cd993b565aba95453c42e9494f",
+      "mode": 420
+    },
+    {
+      "path": "tools/verify_runtime_segment.py",
+      "bytes": 9965,
+      "sha256": "74c1f71638a86191cf2f3bf6269fd062ceb9bb04e6837fd9716db7904eaa661a",
+      "mode": 420
+    },
+    {
+      "path": "MANIFEST.json",
+      "bytes": 4960,
+      "sha256": "38c79147eb71eed6ccd80a00b3f10df9a71b1f977290907c57cc77183c9329df",
+      "mode": 420
+    }
+  ],
+  "exact_external_embedded_manifest_bytes": true,
+  "exact_B_commit_and_tree": true,
+  "exact_B_provenance_and_pointer_blob_joins": [
+    {
+      "name": "cybersand_native",
+      "binary_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+      "binary_bytes": 6728272,
+      "provenance_sha256": "cb9942c0d1e37d501405d21b092c1160b8486878c2ca25a16df537d78cc24756",
+      "compiled_source_commit": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "exact_B_path_and_blob": true
+    },
+    {
+      "name": "godot-rapier2d",
+      "binary_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "binary_bytes": 117219088,
+      "provenance_sha256": "2b8c6f19d6bd6b0438349408b6373f961987b30e3f45b04da6f6026f6770eed9",
+      "compiled_source_commit": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "exact_B_path_and_blob": true
+    }
+  ],
+  "source_subtree_equality": "53c97551ee3a45e1eb655ea6cb750ebc2b0b3a4b",
+  "exact_recommended_runtime_population": 3,
+  "exact_B_provenance_requirement_population": 4,
+  "expanded_engine": {
+    "member": "Godot_v4.7-stable_linux.x86_64",
+    "bytes": 144186224,
+    "mode": "100755",
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "source_hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "embedded_verifier_sha256": "74c1f71638a86191cf2f3bf6269fd062ceb9bb04e6837fd9716db7904eaa661a",
+  "independent_reader_sha256": "b6289ca28bd443deaad45ad773811324fad9a7b52eddef22bdd98100bcdbd937",
+  "limitations": [
+    "Original engine ZIP acquisition receipt is unavailable; custody is retained ZIP bytes and full executable equality to both B provenance pins.",
+    "Linux executable payload only; Windows runtime bytes and host system libraries/display/drivers are not included.",
+    "This is recovery verification, not an application benchmark, runtime selection, or additional numerical qualification."
+  ],
+  "review_notes": [
+    "The first independent development pass compared the requirements native subtree against godot/native_extension and correctly stopped; the builder defines this field as native. The reader now verifies the actual native subtree in both exactB and its compiled source pin. This was a reader path mistake, not archive corruption.",
+    "The packaged verifier replay also passed. The independent reader adds exact3/4 requirements populations, all B path/blob joins, and byte-identical external/embedded manifest joins.",
+    "The embedded verifier remains versioned by its retained SHA74c1f716...; later source-only verifier hardening does not silently rewrite this segment."
+  ]
+}

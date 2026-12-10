@@ -40,26 +40,26 @@
   "source_and_state_occurrences_verified": 81173,
   "all_inventory_receipt_files_checked": 430,
   "all_inventory_receipts_still_match_recorded_bytes": false,
-  "explicitly_permitted_intermediate_derived_review_drift": [
+  "all_inventoried_receipt_full_bytes_recovered": true,
+  "explicit_historical_receipt_providers": [
     {
-      "path": "qualification-evidence/seq2-display-emission-independent-review.json",
-      "recorded_bytes": 67678,
+      "original_path": "qualification-evidence/seq2-display-emission-independent-review.json",
+      "provider": "/workspace/scratch/6276edf1aa44/qualification-evidence/review-history/0125634c0afe51e54cac3c87d39e9736609332a3eb54b0655f281834e49c71fc.json",
+      "bytes": 67678,
       "recorded_sha256": "0125634c0afe51e54cac3c87d39e9736609332a3eb54b0655f281834e49c71fc",
-      "current_bytes": 67678,
-      "current_sha256": "d68615a9ee16774843b9345588ac4303772fd7f241d117e3e0ead4c5a203a1c0",
-      "scope": "Derived review evolved after the intermediate build; current bytes do not replace the recorded receipt."
+      "current_path_sha256": "d68615a9ee16774843b9345588ac4303772fd7f241d117e3e0ead4c5a203a1c0",
+      "exact_historical_bytes_recovered": true,
+      "scope": "Explicit content-addressed historical provider; the evolved live path is not relabeled as the old receipt."
     }
   ],
+  "explicitly_permitted_intermediate_derived_review_drift": [],
   "all_recorded_source_and_state_fields_still_match": true,
   "architecture_native_state_identities_separate_from_source": 39,
   "outer_controller_gap": "Parent whole-original B/C/C/B outer controller was inline and not archived. Do not invent executed code. Its supplemental CPU/RSS is unqualified; use source-pinned run_originals.py case sampler.",
   "scope": "Exact intermediate/final source recovery as declared, not application acceptance or a complete B historical archive.",
-  "independent_reader_sha256": "658adae6908ec73beb25c9eea5b8d754a185b56011ee36a208400813ece140d2",
+  "independent_reader_sha256": "34ddadfcb9e312a4fffdfc5ff8b52c99416c51c39beea9b2da04c46106d9b9fe",
   "independent_reader_path": "tools/admission_003/graphical_throughput_006c/render_reuse/verify_source_recovery_independent.py",
-  "verification_status": "SOURCE_RECOVERY_PASS_WITH_EXPLICIT_EVOLVED_INTERMEDIATE_REVIEW",
-  "strict_default_refusal_receipt": "render-evidence/source-closure-audit/strict-refusal.json",
-  "strict_default_reader_source": "render-evidence/source-closure-audit/strict-reader-source.py",
-  "strict_default_reader_source_recovery": "Exact recorded SHA256 reproduced by reversing only the subsequent explicit-ref/application-scope assertions; prior behavior/source are not relabeled as final.",
+  "verification_status": "SOURCE_RECOVERY_AND_EXACT_HISTORICAL_RECEIPT_GROUNDING_PASS",
   "package_file_sha256": {
     "006C-measured-source-B-prerequisite.bundle": "cf5890b833dfd78125494eeb9c15846f18b6da3f2b43762e0b8b4b606c27d95c",
     "integrity-corruption-controls.json": "2f9fe3fd679e3ef7b0658428d77e68a1d2db82e2a6dac197077ec264e47a9a0e",
@@ -83,5 +83,9 @@
   "packed_B_overlap_identification": {
     "46bcaf010ed394a09feb1035b4efb55419b417b8": "B godot/shaders/material_emission.gdshader,7109bytes; the one packed baseline object explains836packed versus835non-Binput objects."
   },
-  "final_build_requirement": "Refresh/freeze changed qualification reviews, capture new final exact source/tree and re-run strict verification without the intermediate drift exception."
+  "strict_default_refusal_receipt": "render-evidence/source-closure-audit/strict-refusal.json",
+  "strict_default_reader_source": "render-evidence/source-closure-audit/strict-reader-source.py",
+  "prior_intermediate_scope_receipt": "render-evidence/source-closure-audit/checkpoint6-v4-independent.json",
+  "historical_recovery_note": "Subsequent full-SHA recovery of the exact old derived report closes recorded receipt-byte grounding. Latest audit uses explicit content-addressed old bytes and no intermediate drift exception. The live file remains separately identified as evolved.",
+  "final_build_requirement": "Refresh/freeze qualification receipts and capture final exact source/tree before final archive verification. Compact B remains incomplete and full B is still the explicit prerequisite."
 }

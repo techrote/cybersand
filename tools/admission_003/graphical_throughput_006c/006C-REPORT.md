@@ -35,6 +35,10 @@ and Rapier binaries retain B's genuine source/provenance. The previously
 unselected Candidate C `577016580ef67e05b5beb253f3696d7940dee8c3` remains
 unselected; the new experiment's C label refers to this mission's implementation.
 
+The existing native projection gains remain paired with the retained wholly
+absent-region regression. This mission does not claim that every projection
+path is faster and does not change native projection code or binaries.
+
 ## What changes in the application
 
 ### Native vapour-source predicate
@@ -203,7 +207,10 @@ populations remain a separate baseline qualification.
 First combined run: [48569238356](https://github.com/techrote/cybersand/actions/runs/48569238356).
 A bounded second run, [48591781179](https://github.com/techrote/cybersand/actions/runs/48591781179),
 repeats the two priority routes and candidate controls and repairs the Material
-Lab observer setup. Its final results must be read from the handoff and matrix;
+Lab observer setup. Its explicit-domain-OFF repeat has now failed the original
+gallery pause-boundary assertion; the first pass remains retained, and
+repeatable completion is not established. Its complete final results must be
+read from the handoff and matrix;
 dispatch or provider status alone is never substituted for raw evidence review.
 [Machine-readable original matrix](qualification/ORIGINAL-GRAPHICAL-MATRIX.json).
 
@@ -241,7 +248,8 @@ legitimately remove that physical work.
 
 The phase observer naturally completed in 651.593 seconds, with 1,935 checks,
 five captures, 723 damage Steps, 1,300 nested intervals and 16,733 frame rows.
-No rows were dropped; frame observation itself consumed 1.447 seconds.
+No rows were dropped; measured frame-observer callback wall time was 1.447
+seconds. That quantity does not cover every source of instrumentation overhead.
 
 | Observed boundary | Duration | Interpretation |
 | --- | ---: | --- |

@@ -53,9 +53,9 @@
     {
       "selector": "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE",
       "default": "OFF; exact1 requests",
-      "eligibility": "Requires exact material-content proof, therefore current implementation also requires exact-upload1, plus complete emission shader/LUT, both histories, source/target/consumer, world/generation, camera/sampling/HDR and zero-emission proof.",
-      "fallback": "Literal emission producer for animated or nonzero/uncertain domain, changed dependency, foreign observer, blocking signals or retirement.",
-      "scope": "Returned emission target only; complete palette, TIME effects, histories and glow composition remain authored. Regional cache remains defaultOFF."
+      "eligibility": "Requires both valid immutable material-domain certificates and complete shader/LUT, resource/consumer, world/generation, camera/sampling/HDR guards. Supports conservative unchanged-publication identity; exact unchanged full-content identities when exact-upload1 supplies them; or independent nonanimated zero-emission-domain proof. Exact-upload1 is not required for the zero-domain/publication-only strategies.",
+      "fallback": "Literal producer for animated or uncertain dependencies. Changed identities refill unless the independent zero-domain proof still holds; foreign observers, blocked signals and retirement revoke synchronously.",
+      "scope": "Returned emission target only; static nonzero products may reuse only with unchanged publication/content proof. Complete palette, TIME effects, histories and glow composition remain authored. The measured all-on configuration is unchanged; no new performance experiment is implied."
     }
   ],
   "positive_evidence": [
@@ -229,5 +229,6 @@
   },
   "cleanup_receipt": "RECOVERY-CLEANUP-RECEIPT.json",
   "new_graphical_or_heavy_performance_execution": false,
-  "production_edits": false
+  "production_edits": false,
+  "documentation_correction": "Exact source rereview clarifies the three existing content-identity strategies. Earlier wording incorrectly restricted all reuse to zero-emission plus exact-upload1; production source and all measured configurations are unchanged."
 }

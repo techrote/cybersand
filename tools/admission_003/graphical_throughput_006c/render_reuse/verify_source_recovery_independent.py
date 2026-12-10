@@ -112,7 +112,8 @@ class Objects:
         require(self.process.wait() == 0, self.process.stderr.read().decode())
 
 
-def audit(package, workspace, temporary_parent, allow_intermediate_derived_review_drift=False):
+def audit(package, workspace, temporary_parent, allow_intermediate_derived_review_drift=False,
+          historical_receipt_root=None):
     build = strict((package / "BUILD-VERIFIED.json").read_bytes())
     manifest_raw = (package / "bundle-manifest.json").read_bytes()
     manifest = strict(manifest_raw)
@@ -333,11 +334,25 @@ def audit(package, workspace, temporary_parent, allow_intermediate_derived_revie
         require(not derived_ids & source_ids, "native state conflated with source bytes")
         receipt_map = {row["path"]: row for row in inventory["receipts"]}
         evolved_reviews = []
+        historical_receipts = []
+        receipt_providers = {}
         for receipt, row in receipt_map.items():
             path = workspace / receipt
             require(path.resolve().is_relative_to(workspace.resolve()) and path.is_file(), "missing inventoried receipt")
             raw = path.read_bytes()
             if len(raw) != row["bytes"] or sha(raw) != row["sha256"]:
+                if historical_receipt_root is not None:
+                    historical = historical_receipt_root / (row["sha256"] + ".json")
+                    require(historical.resolve().is_relative_to(workspace.resolve()), "historical provider escaped workspace")
+                    if historical.is_file():
+                        old_raw = historical.read_bytes()
+                        require(len(old_raw) == row["bytes"] and sha(old_raw) == row["sha256"], "historical receipt digest differs")
+                        receipt_providers[receipt] = historical
+                        historical_receipts.append({"original_path": receipt, "provider": str(historical),
+                            "bytes": len(old_raw), "recorded_sha256": row["sha256"],
+                            "current_path_sha256": sha(raw), "exact_historical_bytes_recovered": True,
+                            "scope": "Explicit content-addressed historical provider; the evolved live path is not relabeled as the old receipt."})
+                        continue
                 require(allow_intermediate_derived_review_drift and manifest["final_selection"] is False and
                         receipt.startswith("qualification-evidence/") and receipt.endswith("-independent-review.json"),
                         "receipt bytes changed since intermediate inventory: " + receipt)
@@ -354,7 +369,7 @@ def audit(package, workspace, temporary_parent, allow_intermediate_derived_revie
         preview_correlations = set()
         occurrence_count = 0
         for receipt, requested in observations.items():
-            path = workspace / receipt
+            path = receipt_providers.get(receipt, workspace / receipt)
             require(path.resolve().is_relative_to(workspace.resolve()) and path.is_file(), "missing receipt " + receipt)
             raw = path.read_bytes()
             require(receipt in evolved_paths or
@@ -405,7 +420,9 @@ def audit(package, workspace, temporary_parent, allow_intermediate_derived_revie
             "packet_payloads_hashed": len(manifest["source_packet_payloads"]),
             "source_and_state_receipt_files_rehashed": len(observations), "source_and_state_occurrences_verified": occurrence_count,
             "all_inventory_receipt_files_checked": len(receipt_map),
-            "all_inventory_receipts_still_match_recorded_bytes": not evolved_reviews,
+            "all_inventory_receipts_still_match_recorded_bytes": not evolved_reviews and not historical_receipts,
+            "all_inventoried_receipt_full_bytes_recovered": not evolved_reviews,
+            "explicit_historical_receipt_providers": historical_receipts,
             "explicitly_permitted_intermediate_derived_review_drift": evolved_reviews,
             "all_recorded_source_and_state_fields_still_match": True,
             "architecture_native_state_identities_separate_from_source": len(derived_ids),
@@ -421,8 +438,11 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--allow-intermediate-derived-review-drift", action="store_true",
                         help="Record evolved qualification reviews only; every recorded source/state field must still agree. Never allowed for final selection.")
+    parser.add_argument("--historical-receipt-root", type=Path,
+                        help="Explicit content-addressed old receipt directory; exact recorded full size/SHA required, with evolved path separately retained.")
     args = parser.parse_args()
     report = audit(args.package.resolve(), args.workspace.resolve(), args.temporary_parent.resolve(),
-                   args.allow_intermediate_derived_review_drift)
+                   args.allow_intermediate_derived_review_drift,
+                   args.historical_receipt_root.resolve() if args.historical_receipt_root else None)
     args.output.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
