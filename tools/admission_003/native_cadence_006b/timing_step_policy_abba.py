@@ -149,7 +149,7 @@ def validate_row(report, row, evidence, fixed, scope_reader, step_reader):
     process = row["process"]
     require(row["failed"] is False and process["status"] == "passed" and type(process["returncode"]) is int
             and process["returncode"] == 0 and process["natural_completion"] is True
-            and process["diagnostic_error"] is None and process["timeout_diagnostics"] is None
+            and process["diagnostic_error"] is False and process["timeout_diagnostics"] is None
             and process["timeout_diagnostic_error"] is None, "Original supervised Step process failed")
     environment = row["selected_environment"]
     expected_env = {"CYBERSAND_NATIVE_CADENCE_MODE": mode, "CYBERSAND_NATIVE_OWNER_POLICY": owner,
@@ -244,9 +244,12 @@ def main(argv=None):
     fixed, scope, step, helper_identity = helpers(args.application_root)
     if args.replay:
         original = load(args.replay)
+        require(original.get("status") == "passed" and original.get("errors") == [],
+                "Replay requires a successful terminal campaign with no recorded errors")
         require(original["source"]["commit"] == args.expected_source and original["application_tools"] == helper_identity,
                 "Replay helper/source differs from frozen application")
         result = validate_campaign(original, args.replay.resolve().parent, fixed, scope, step)
+        require(result == original.get("comparison"), "Retained comparison differs from independently recomputed campaign")
         fixed.runner.write_json(output / "step-policy-replay.json", result)
         return 0
     require(sys.platform == "win32" and args.native_candidate and args.godot_archive, "Actual Windows and genuine producer inputs required")

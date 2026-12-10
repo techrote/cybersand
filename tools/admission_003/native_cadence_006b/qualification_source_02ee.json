@@ -1,0 +1,221 @@
+{
+  "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "candidate": "02ee99eb882890301af2946c4566ab8b64e587eb",
+  "candidate_tree": "8c3a5229c6ff6a66a7dc719cc52637f182871d10",
+  "canonical_runtime_publication": false,
+  "changed_compiled_inputs_from_B": [
+    "godot/native_extension/cyber_native_cadence_wait.hpp",
+    "godot/native_extension/cyber_native_owner_policy.hpp",
+    "godot/native_extension/register_types.cpp",
+    "godot/native_extension/scheduler_deadline_wait.hpp",
+    "godot/native_extension/worker_owner_priority_scope.hpp"
+  ],
+  "changed_existing_godot_inputs": [
+    "godot/native_extension/register_types.cpp",
+    "godot/scripts/simulation_worker.gd"
+  ],
+  "classification": {
+    "actual_physical_population_sweep": "Separate Windows headless observer requested for widths1..32, 64 paired processes; pending, no result inferred",
+    "compiled_host_inputs_changed": true,
+    "core_native_test_results": "Original unchanged physical/kernel populations are source-applicable; no fresh full campaign is inferred",
+    "fresh_native_guard_controls": "1091 portable plus2723 Win32 API-stub controls each normal/ASan+UBSan/TSan against exact final header; stubs do not prove Windows kernel behavior",
+    "heavy_mixed_limit": "Original mechanical/Wave/coupling cohorts apply at their actual fixture populations; no unexecuted saturated or all-width mechanical workload is inferred",
+    "new_host_qualification": "Genuine 157-input producer and fresh owner/wait/Step/Wave/mechanical/publication/fixed-work results are required",
+    "original_supervisor": "One additive condition enables the original Windows engine-child identity observer when observe_process_tree is explicitly requested. Every other original supervisor byte, case descriptor, diagnostic, watchdog and cleanup implementation is unchanged.",
+    "physical_scientific_inputs_changed": false,
+    "prior_original_pool_subset": "509 original lifecycle checks each normal/ASan+UBSan/TSan, identical pool source, configured widths1/2/4/8",
+    "render_shader_interfaces": "Every existing Godot input except simulation_worker.gd and native registration is byte-identical to B; no original render/texture/shader interface changed",
+    "scope_population_is_not_physical_worker_population": "1..32 concurrent guard scopes do not constitute actual World width1..32 coverage"
+  },
+  "compiled_build_custody_count": 167,
+  "four_observed_participation_differences": [
+    {
+      "B": 3,
+      "Q": 4,
+      "arm": "baseline",
+      "process_index": 2
+    },
+    {
+      "B": 3,
+      "Q": 4,
+      "arm": "candidate",
+      "process_index": 3
+    },
+    {
+      "B": 3,
+      "Q": 4,
+      "arm": "baseline",
+      "process_index": 19
+    },
+    {
+      "B": 3,
+      "Q": 4,
+      "arm": "baseline",
+      "process_index": 34
+    }
+  ],
+  "fresh_02ee_process_execution_claimed": false,
+  "fresh_scientific_join_sha256": "c151cba95bd361bd1558dac6e4c73b73ee030d201d90190e4fe942f1877c6539",
+  "genuine_compiled_source_header_count": 157,
+  "historical_failures_preserved": {
+    "original_dated": {
+      "errors": [
+        "default-off paired state/work mismatch: policy_hash: (0, 256, 'dam', 1)",
+        "default-off paired state/work mismatch: policy_hash: (0, 256, 'dam', 4)",
+        "default-off paired state/work mismatch: policy_hash: (0, 1024, 'dam', 1)",
+        "default-off paired state/work mismatch: policy_hash: (0, 1024, 'dam', 4)",
+        "default-off paired state/work mismatch: policy_hash: (0, 2048, 'sparse', 1)",
+        "default-off paired state/work mismatch: policy_hash: (0, 2048, 'sparse', 4)",
+        "default-off paired state/work mismatch: policy_hash: (0, 2048, 'idle', 1)",
+        "default-off paired state/work mismatch: policy_hash: (0, 2048, 'idle', 4)",
+        "default-off paired state/work mismatch: policy_hash: (1, 256, 'dam', 1)",
+        "default-off paired state/work mismatch: policy_hash: (1, 256, 'dam', 4)",
+        "default-off paired state/work mismatch: policy_hash: (1, 1024, 'dam', 1)",
+        "default-off paired state/work mismatch: policy_hash: (1, 1024, 'dam', 4)",
+        "default-off paired state/work mismatch: policy_hash: (1, 2048, 'sparse', 1)",
+        "default-off paired state/work mismatch: policy_hash: (1, 2048, 'sparse', 4)",
+        "default-off paired state/work mismatch: policy_hash: (1, 2048, 'idle', 1)",
+        "default-off paired state/work mismatch: policy_hash: (1, 2048, 'idle', 4)",
+        "default-off paired state/work mismatch: policy_hash: (2, 256, 'dam', 1)",
+        "default-off paired state/work mismatch: policy_hash: (2, 256, 'dam', 4)",
+        "default-off paired state/work mismatch: policy_hash: (2, 1024, 'dam', 1)",
+        "default-off paired state/work mismatch: policy_hash: (2, 1024, 'dam', 4)",
+        "default-off paired state/work mismatch: policy_hash: (2, 2048, 'sparse', 1)",
+        "default-off paired state/work mismatch: policy_hash: (2, 2048, 'sparse', 4)",
+        "default-off paired state/work mismatch: policy_hash: (2, 2048, 'idle', 1)",
+        "default-off paired state/work mismatch: policy_hash: (2, 2048, 'idle', 4)"
+      ],
+      "status": "failed"
+    },
+    "original_spill": "45 checks passed and 2 failed out of 47; overall FAIL",
+    "stronger_all_protected_fields": {
+      "differences": [
+        {
+          "B": 3,
+          "Q": 4,
+          "arm": "baseline",
+          "process_index": 2
+        },
+        {
+          "B": 3,
+          "Q": 4,
+          "arm": "candidate",
+          "process_index": 3
+        },
+        {
+          "B": 3,
+          "Q": 4,
+          "arm": "baseline",
+          "process_index": 19
+        },
+        {
+          "B": 3,
+          "Q": 4,
+          "arm": "baseline",
+          "process_index": 34
+        }
+      ],
+      "error": "Original protected physical result differs",
+      "reader_unchanged": true,
+      "status": "FAIL"
+    }
+  },
+  "new_candidate_binary_join_complete": false,
+  "original_case_registry": {
+    "actual_rederived_input_count": 1068,
+    "actual_rederived_input_inventory_sha256": "8e08849dd3c360cc2c7b5226046e3c74ce645cc22a32b5b1d6479e0acffdd599",
+    "descriptors": 705,
+    "planning_profile_706_residue_is_not_execution_population": true,
+    "same_as_original_B_and_3d": true,
+    "sha256": "3ec5299d5cd893df49a0b1b37b000a9f3995341329be42936a8e4febf2082d27"
+  },
+  "owner_scientific_authorization": {
+    "dated_checkpoint_physical_hash_equalities": 72,
+    "dated_default_off_policy_equalities": 24,
+    "disabled_spill_terminal_pins": 12,
+    "stream_draw_zero_terminal_pins": 4
+  },
+  "previous_candidate": "3d15bff1bc6cb6c0016a041f552d9fb77f1de0f9",
+  "production_selection": false,
+  "protected_populations": {
+    "derived_state_qualification": {
+      "additions_at_02ee": [],
+      "additions_at_3d": [],
+      "all_original_entries_identical_at_3d_and_02ee": true,
+      "changed_original_entries": [],
+      "original_count": 11,
+      "original_inventory_sha256": "ebbc8d191bb932e22496c3d957ed8b0a0311053beb828e507d2a2d7509f9621e"
+    },
+    "native_physical_kernels": {
+      "additions_at_02ee": [],
+      "additions_at_3d": [],
+      "all_original_entries_identical_at_3d_and_02ee": true,
+      "changed_original_entries": [],
+      "original_count": 117,
+      "original_inventory_sha256": "65fe8f3b0124c83a1766f742369b73efa7b24079e24b35d617fddf52dc4d7f14"
+    },
+    "original_ci_supervisor_and_policy": {
+      "additions_at_02ee": [],
+      "additions_at_3d": [],
+      "all_original_entries_identical_at_3d_and_02ee": false,
+      "changed_original_entries": [
+        "tools/ci/run_godot_regressions.py"
+      ],
+      "original_count": 387,
+      "original_inventory_sha256": "fa919dced89fadb90eb0997c8e886ef424d1041f5bc7f63561af91e5b802a584"
+    },
+    "original_godot_tests_and_fixtures": {
+      "additions_at_02ee": [
+        "godot/tests/probe_native_cadence_fixed_work.gd",
+        "godot/tests/probe_native_cadence_step_boundaries.gd",
+        "godot/tests/support/native_cadence_fixed_worker.gd",
+        "godot/tests/support/native_cadence_step_worker.gd"
+      ],
+      "additions_at_3d": [
+        "godot/tests/probe_native_cadence_fixed_work.gd",
+        "godot/tests/support/native_cadence_fixed_worker.gd"
+      ],
+      "all_original_entries_identical_at_3d_and_02ee": true,
+      "changed_original_entries": [],
+      "original_count": 959,
+      "original_inventory_sha256": "9b7d8d2282931c22d8b14964e8140c79ede43b2278186414e381362f3064e6df"
+    },
+    "original_native_makefile": {
+      "additions_at_02ee": [],
+      "additions_at_3d": [],
+      "all_original_entries_identical_at_3d_and_02ee": true,
+      "changed_original_entries": [],
+      "original_count": 1,
+      "original_inventory_sha256": "f2cdb0e8b74f10458409781565287f810d451fe17e49abcca49d390dddfb43cd"
+    },
+    "original_native_tests": {
+      "additions_at_02ee": [
+        "native/tests/support/worker_owner_policy_win32/windows.h",
+        "native/tests/test_worker_deadline_signal.cpp",
+        "native/tests/test_worker_deadline_win32.cpp",
+        "native/tests/test_worker_owner_policy_portable.cpp",
+        "native/tests/test_worker_owner_policy_win32.cpp"
+      ],
+      "additions_at_3d": [
+        "native/tests/test_worker_deadline_signal.cpp",
+        "native/tests/test_worker_deadline_win32.cpp"
+      ],
+      "all_original_entries_identical_at_3d_and_02ee": true,
+      "changed_original_entries": [],
+      "original_count": 124,
+      "original_inventory_sha256": "b1ddc314718b04d777076fad6353d49ac5cfd7d8e8d7d51b6734c0caf16da787"
+    },
+    "original_wave_scientific_apparatus": {
+      "additions_at_02ee": [],
+      "additions_at_3d": [],
+      "all_original_entries_identical_at_3d_and_02ee": true,
+      "changed_original_entries": [],
+      "original_count": 12,
+      "original_inventory_sha256": "3d92d672aa38356006a2acbec9b1be641a2c2373bb19e38568c2cc9bf8a81425"
+    }
+  },
+  "reader_sha256": "43ee77c8e7f846dc9218a9e72d5a14621dfbde0e60c141ae73805308efd00a8a",
+  "schema": "cybersand.006b.02ee-protected-source-applicability.v1",
+  "scope": "Exact source and original result applicability only; preserve all original assertions, failures, goldens and participation differences. Fresh scheduling/lifecycle/runtime evidence is separate.",
+  "status": "SOURCE_APPLICABILITY_JOIN_COMPLETE"
+}
