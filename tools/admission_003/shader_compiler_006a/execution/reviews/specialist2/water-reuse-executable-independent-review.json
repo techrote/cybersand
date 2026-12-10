@@ -1,0 +1,71 @@
+{
+  "schema": "cybersand.006a.specialist2.water-reuse-executable.v1",
+  "run": 48604079488,
+  "source": "969334abb9337fa6a57eea0b4a2c618217abc068",
+  "programs": {
+    "baseline": {
+      "asm_sha256": "6669c087baf66c30fd25c4912d05f104d0b34ff9c37c5898643e5563ebf680b5",
+      "hlsl_sha256": "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342",
+      "whole_dxbc_sha256": "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f",
+      "temps": 25,
+      "switches": 17,
+      "cases": 124,
+      "dp3": 1200,
+      "sample_l_instructions": 55
+    },
+    "candidate": {
+      "asm_sha256": "e4ef0069284069bf2b463febeb926f3f023e4aaf40d2b22f7abe6381b9bfabe0",
+      "hlsl_sha256": "5328a3215673c5eeb1e92971a305db7d5007a6c7281beecb91d0435e84a50b5f",
+      "whole_dxbc_sha256": "efb33771359cba1e0f449505e3ca41aed2b4670c7f6e8e5d45348a431f476a1a",
+      "temps": 25,
+      "switches": 17,
+      "cases": 124,
+      "dp3": 1200,
+      "sample_l_instructions": 55
+    }
+  },
+  "actual_gather_bypass": {
+    "guard": "if_z r5.x",
+    "guarded_instructions": 27,
+    "guarded_lod_samples": 4,
+    "destination_lanes": [
+      "x-up",
+      "y-down",
+      "z-left",
+      "w-right"
+    ],
+    "instruction_block": [
+      "add r7.xyzw, r1.zyzy, l(0.000000, -1.000000, 0.000000, 1.000000)",
+      "add r10.xyzw, cb3[2].xyxy, l(-1.000000, -1.000000, -1.000000, -1.000000)",
+      "max r7.xyzw, r7.xyzw, l(0.000000, 0.000000, 0.000000, 0.000000)",
+      "min r7.xyzw, r10.xyzw, r7.xyzw",
+      "add r7.xyzw, r7.xyzw, l(0.500000, 0.500000, 0.500000, 0.500000)",
+      "div r7.xyzw, r7.xyzw, cb3[2].xyxy",
+      "sample_l_indexable(texture2d)(float,float,float,float) r5.x, r7.xyxx, t3.xyzw, s3, l(0.000000)",
+      "mad r5.x, r5.x, l(255.000000), l(0.500000)",
+      "round_ni r5.x, r5.x",
+      "ftoi r8.x, r5.x",
+      "sample_l_indexable(texture2d)(float,float,float,float) r5.x, r7.zwzz, t3.xyzw, s3, l(0.000000)",
+      "mad r5.x, r5.x, l(255.000000), l(0.500000)",
+      "round_ni r5.x, r5.x",
+      "ftoi r8.y, r5.x",
+      "add r7.xyzw, r1.zyzy, l(-1.000000, 0.000000, 1.000000, 0.000000)",
+      "max r7.xyzw, r7.xyzw, l(0.000000, 0.000000, 0.000000, 0.000000)",
+      "min r7.xyzw, r10.xyzw, r7.xyzw",
+      "add r7.xyzw, r7.xyzw, l(0.500000, 0.500000, 0.500000, 0.500000)",
+      "div r7.xyzw, r7.xyzw, cb3[2].xyxy",
+      "sample_l_indexable(texture2d)(float,float,float,float) r5.x, r7.xyxx, t3.xyzw, s3, l(0.000000)",
+      "mad r5.x, r5.x, l(255.000000), l(0.500000)",
+      "round_ni r5.x, r5.x",
+      "ftoi r8.z, r5.x",
+      "sample_l_indexable(texture2d)(float,float,float,float) r5.x, r7.zwzz, t3.xyzw, s3, l(0.000000)",
+      "mad r5.x, r5.x, l(255.000000), l(0.500000)",
+      "round_ni r5.x, r5.x",
+      "ftoi r8.w, r5.x"
+    ]
+  },
+  "carrier_flow": "Coverage stores raw decoded right/left/down/up IDs in r8.w/z/y/x; r5.x is nonzero only for the nonzero/nonfull oriented four-read region. Named current t3/s3 sample authority is unchanged. Material base keeps carrier alive, then if_z r5.x performs fallback only when unavailable.",
+  "scope": "Independent actual cache/executable-structure review, cross-joined to5exact raw first/steady rows elsewhere. Static sample count is unchanged because fallback remains; four samples are dynamically bypassed. This is not a sustained speed or original admission claim, and it does not observe compiler invocation flags.",
+  "original_catalogue_switch_case_counts_retained": true,
+  "domain": "Complete bounded ordinary program; no full-history or cache graph execution credit"
+}

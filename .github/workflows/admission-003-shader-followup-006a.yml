@@ -19,7 +19,9 @@ jobs:
   control:
     name: Corrected natural frames for ${{ matrix.scene }}
     runs-on: windows-2022
-    timeout-minutes: 45
+    # Enclose15-minute acquisition,25-minute observation and10-minute evidence
+    # retention with setup margin. Original child180/1200-second bounds stay.
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       max-parallel: 1

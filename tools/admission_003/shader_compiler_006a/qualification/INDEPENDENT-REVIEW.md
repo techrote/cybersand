@@ -407,3 +407,21 @@ complete Main60 repetitions and separate cold90 remain independent gates.
 An unaffected v2 component companion is needed to check general overhead.
 Detailed machine-readable evidence and the raw-replay seal are recorded in
 `WATER-REUSE-REVIEW.json`; recovery integrity is separately sealed.
+
+## Cell-owner initial cohort retained as adverse evidence
+
+Run `48597037356`, artifact `16434617167` (SHA256
+`6914910e0ffd43267274d0f467d7a49e91c20351d1f0c7d35206974202f2b735`)
+also received independent streaming replay of all585 members. Its complete
+four-scene registration, five-row preflight,16 finite and stable full-HD
+framebuffers, source/engine/registry/log custody and actual programs all verify.
+All candidate pixels are byte exact in those component scenes. The initial
+observer's timing limitation remains unchanged: post-warmup image inventory
+disturbed the rendering queue, so none of its intervals is promoted to steady
+performance admission or trimmed.
+
+Untrimmed descriptive median changes are +2.5285% on the affected legacy/cellular
+panels, +0.4331% on large botanical, −0.6461% on Water and −1.1038% on the
+catalogue component. The affected panel is adverse; this candidate is retained
+without promotion. The independent full member/pixel/reader receipt is
+`specialist3-intake/steady-cell-initial-independent-replay.json`.
