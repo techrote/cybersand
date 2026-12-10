@@ -43,6 +43,7 @@ def main() -> None:
     ap.add_argument("--repo", type=Path, required=True)
     ap.add_argument("--source", required=True)
     ap.add_argument("--bundle", type=Path, required=True)
+    ap.add_argument("--require-source", action="append", default=[])
     ap.add_argument("--handoff", type=Path, required=True)
     ap.add_argument("--report", type=Path, required=True)
     ap.add_argument("--readme", type=Path, required=True)
@@ -58,6 +59,34 @@ def main() -> None:
 
     source = git("rev-parse", args.source).decode().strip()
     tree = git("rev-parse", source + "^{tree}").decode().strip()
+    bundle_before = digest(args.bundle)
+    bundle_verify = subprocess.run(["git", "bundle", "verify", str(args.bundle.resolve())], cwd=repo,
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
+    with args.bundle.open("rb") as f:
+        header = []
+        while True:
+            line = f.readline()
+            assert line, "Truncated Git bundle header"
+            if line == b"\n":
+                break
+            header.append(line.decode().rstrip("\n"))
+    assert header[0] in {"# v2 git bundle", "# v3 git bundle"}
+    prerequisites = [line[1:].split(" ", 1)[0] for line in header if line.startswith("-")]
+    assert prerequisites, "Expected an explicitly bounded B-history bundle"
+    for prerequisite in prerequisites:
+        subprocess.run(["git", "merge-base", "--is-ancestor", prerequisite, BASE], cwd=repo, check=True)
+    head_lines = git("bundle", "list-heads", str(args.bundle.resolve())).decode().splitlines()
+    heads = [line.split(" ", 1)[0] for line in head_lines]
+    required_sources = sorted(set([source, *args.require_source]))
+    source_receipts = []
+    for required in required_sources:
+        assert re.fullmatch("[0-9a-f]{40}", required)
+        covering = [head for head in heads if subprocess.run(
+            ["git", "merge-base", "--is-ancestor", required, head], cwd=repo).returncode == 0]
+        assert covering, "Executed source absent from supplied recovery heads: " + required
+        source_receipts.append({"commit": required, "tree": git("rev-parse", required + "^{tree}").decode().strip(),
+                                "covering_bundle_heads": covering})
+    assert digest(args.bundle) == bundle_before, "Bundle changed during verification"
     selected: dict[str, Path] = {}
     exclusions: list[dict] = []
     for top in (root / "evidence",):
@@ -83,14 +112,22 @@ def main() -> None:
     selected["006B-HANDOFF.json"] = args.handoff.resolve()
     selected["006B-CAUSAL-AND-QUALIFICATION-REPORT.md"] = args.report.resolve()
     selected["README-START-HERE.md"] = args.readme.resolve()
+    baseline_binary = root / "runtime/B-native-linux.so"
+    baseline_provenance = git("show", BASE + ":godot/addons/cybersand_native/runtime-provenance.linux.json")
+    baseline_record = json.loads(baseline_provenance)
+    assert baseline_binary.stat().st_size == baseline_record["size"]
+    assert digest(baseline_binary) == baseline_record["sha256"]
+    selected["baseline/B-native-linux.so"] = baseline_binary
 
     # Original artifact ZIP bytes are never rewritten. Expanded copies are
     # represented by a precise archive/member/size/hash locator when available.
     zipped: dict[tuple[str, int], dict] = {}
     zip_inventory: list[dict] = []
+    archive_seals: dict[str, str] = {}
     for name, path in sorted(selected.items()):
         if path.suffix.lower() != ".zip":
             continue
+        before = digest(path)
         members = []
         with zipfile.ZipFile(path) as z:
             seen: set[str] = set()
@@ -101,12 +138,16 @@ def main() -> None:
                     continue
                 with z.open(info) as f:
                     h = hashlib.file_digest(f, "sha256").hexdigest()
+                if Path(info.filename).suffix.lower() in {".json", ".jsonl", ".log", ".md", ".txt"}:
+                    assert not PRIVATE_URL.search(z.read(info)), f"Private acquisition URL requires review in ZIP: {name} / {info.filename}"
                 item = {"archive": name, "member": info.filename,
                         "bytes": info.file_size, "sha256": h}
                 zipped.setdefault((h, info.file_size), item)
                 members.append(item)
+        assert digest(path) == before, "Original archive changed during member indexing: " + name
+        archive_seals[name] = before
         zip_inventory.append({"path": name, "bytes": path.stat().st_size,
-                              "sha256": digest(path), "members": members})
+                              "sha256": before, "members": members})
 
     aliases = []
     independent: dict[str, Path] = {}
@@ -134,6 +175,12 @@ def main() -> None:
         "source/changed-files.json": json_bytes({"schema": "cybersand.006b.changed-files.v1",
             "baseline": BASE, "source": source, "tree": tree, "files": changed}),
         "source/bundle-heads.txt": git("bundle", "list-heads", str(args.bundle.resolve())),
+        "source/bundle-verification.json": json_bytes({"schema": "cybersand.006b.bundle-custody.v1",
+            "sha256": bundle_before, "required_base_history": BASE, "actual_prerequisites": prerequisites,
+            "all_prerequisites_in_base_history": True, "required_sources": source_receipts,
+            "verify_stdout": bundle_verify.stdout.decode(), "verify_stderr": bundle_verify.stderr.decode(),
+            "scope": "Verified against the existing authenticated B history; a standalone clone of all repository history is not claimed."}),
+        "baseline/B-native-linux-provenance.json": baseline_provenance,
         "evidence/EXPANDED-COPY-RECOVERY.json": json_bytes({"schema": "cybersand.006b.expanded-copies.v1",
             "note": "Exact expanded bytes omitted only when a retained original ZIP member has the same full SHA256 and size.",
             "copies": aliases}),
@@ -157,6 +204,10 @@ def main() -> None:
     with zipfile.ZipFile(tmp, "w", allowZip64=True) as z:
         for name, path in sorted(independent.items()):
             before = digest(path)
+            if name in archive_seals:
+                assert before == archive_seals[name], "Original archive changed after member indexing: " + name
+            if name == "source/006B-B-prerequisite.bundle":
+                assert before == bundle_before, "Bundle changed after source verification"
             data = path.read_bytes()
             assert hashlib.sha256(data).hexdigest() == before and digest(path) == before, f"Changing evidence: {name}"
             if path.suffix.lower() in {".json", ".jsonl", ".log", ".md", ".txt"}:

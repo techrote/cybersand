@@ -68,6 +68,7 @@ scheduler specialist's pinned engine source report.
 | Actual Main ETW | [48571796944](https://github.com/techrote/cybersand/actions/runs/48571796944) | ANGLE Ready p99 58.49 ms versus Waiting p99 0.945 ms. Headless and ANGLE process-policy contexts differ; this pair is not a controlled rendering-only comparison. |
 | External owner +1 ABBA | [48576283403](https://github.com/techrote/cybersand/actions/runs/48576283403) | Bounded 600-tick actual controls show repeatable tail reductions and a 4.38% SandWater one-worker fixed-work improvement, with frame/CPU tradeoffs and an adverse closing Wall reference preserved. Parent's strict campaign custody governs admission. |
 | Actual same-owner reversal | [48582678820](https://github.com/techrote/cybersand/actions/runs/48582678820) | Wall Ready delay disappears during +1 and returns after restoration. The unchanged reference stays delayed. Heavy 1,800-tick SandWater shows no whole-fixture gain. |
+| Genuine production policy/wait ABBA | [48586115226](https://github.com/techrote/cybersand/actions/runs/48586115226) | 112 processes and 67,200 measured ticks pass all 28 numerical/equal-work groups. Windows policy-only Wall p95 start gaps fall from about 59 ms to 17.09 ms; one-worker SandWater improves both references from 57.52/57.87 Hz to approximately 60 Hz, with a 3.94% fixed-work throughput gain. Owner CPU/cycles, frame and retirement costs remain explicit. Remaining-deadline waiting has mixed incremental benefit. |
 | Actual paused-Step policy ABBA | [48589240923](https://github.com/techrote/cybersand/actions/runs/48589240923) | 1,024 Steps and 12,048 assertions preserve exact physical/image/work identity. A known collector Boolean false refusal is retained and explicitly corrected in replay. Native-start residual improves in graphical Wall; material-changing Water remains dominated by the original texture-upload call boundary. |
 
 The [first specimen report](timing-first-specimens-report.md),
@@ -86,7 +87,11 @@ during the scoped intervention, while its legitimate waiting remains visible.
 Whole-observation CPU increases modestly and frame p95 can worsen. This is why
 the subsequent production campaign separately controls owner policy and an
 interruptible remaining-deadline wait, with exact physical-work and full-scope
-policy witnesses. Its result must be assessed jointly; the reversal itself
+policy witnesses. The [genuine production report](timing-production-policy-report.md)
+independently admits every numerical group and recommends the original helper
+with the scoped Windows owner policy as the strongest donor configuration.
+The wait-only comparison holds owner policy constant and shows mixed precision,
+cycles and frame results. Both choices remain default-OFF; the reversal itself
 does not qualify the wait change or justify a default priority increase.
 
 GetThreadTimes reports zero in some short synthetic samples and in one actual
@@ -144,8 +149,11 @@ scope, physical-work and process join. Seventy-one adverse controls reject
 unrelated failures. The new 02ee production fixed-work numerical replay reuses
 the immutable original driver and readers; complete producer and source custody
 remain the independent qualifier's separate responsibility. Headless Windows
-and Linux controls sustain approximately 60 Hz in both arms; the graphical
-production and original-route results must be adjudicated separately.
+and Linux controls sustain approximately 60 Hz in both arms. The graphical
+production result now independently passes all 48 processes and 12 groups;
+original-route results remain a separate adjudication. One graphical Water / 4
+policy candidate has a debt reset and a 59.69 Hz cadence, and two policy-only
+candidate shutdowns take about 47 ms. These adverse observations are retained.
 
 Recovery root paths:
 
@@ -157,6 +165,9 @@ Recovery root paths:
 - `evidence/qualification/production-policy-independent-first.json`
 - `evidence/qualification/production-policy-independent-current.json`
 - `evidence/hosted/production-48586115226/`
+- `evidence/hosted/production-policy-independent-headless-final/`
+- `evidence/hosted/production-policy-independent-linux-final/`
+- `evidence/hosted/production-policy-independent-angle-final/`
 - `evidence/hosted/step-policy-48589240923/`
 - `evidence/hosted/step-policy-independent-headless-final/`
 - `evidence/hosted/step-policy-independent-angle-final/`
