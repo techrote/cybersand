@@ -265,7 +265,7 @@ def main(argv=None):
                       "assigned_order":["reference","owner_plus_one","owner_plus_one","reference"],
                       "priority_hold_seconds":8.0, "wait_mode":"published_poll", "graphical":args.graphical},
               "production_selection":False, "original_mature_qualification":False,
-              "scope":"Matched complete 600-tick work with a bounded intervention inside the measured interval; no Godot/QPC epoch mapping"}
+              "scope":"Matched complete 600-tick work with a bounded post-warmup intervention during the authenticated process; exact measured-window overlap is not established without a Godot/QPC join"}
     runner.write_json(receipt,report)
     try:
         with windows.metadata_budget():

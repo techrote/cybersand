@@ -44,7 +44,7 @@ struct State {
     std::map<std::pair<std::string,ULONG>,u64> optional_errors;
     std::map<std::tuple<unsigned,unsigned,unsigned>,Schema> schemas;
 };
-std::string quoted(const std::string& input) {
+std::string json_quote(const std::string& input) {
     std::ostringstream out;out << '"';
     for (unsigned char ch:input) {
         if (ch=='"' || ch=='\\') out << '\\' << ch;
@@ -159,10 +159,10 @@ void WINAPI callback(EVENT_RECORD* event) {
         }
         if(!selected(state))return;
         if(named)++state.name;else ++state.thread;
-        out << "{\"kind\":" << quoted(named?"thread_name":"thread") << ",\"timestamp\":" << stamp
+        out << "{\"kind\":" << json_quote(named?"thread_name":"thread") << ",\"timestamp\":" << stamp
             << ",\"opcode\":" << opcode << ",\"version\":" << version << ",\"process_id\":" << pid << ",\"thread_id\":" << tid
-            << ",\"thread_name\":" << (observed_name && pid==state.pid?quoted(name):"null");
-        for(const auto& field:numbers)out << "," << quoted(field.first) << ':' << field.second;
+            << ",\"thread_name\":" << (observed_name && pid==state.pid?json_quote(name):"null");
+        for(const auto& field:numbers)out << "," << json_quote(field.first) << ':' << field.second;
         out << "}\n";return;
     }
     if(IsEqualGUID(event->EventHeader.ProviderId,kImage) && (opcode==10 || opcode==2 || opcode==3 || opcode==4)) {
@@ -173,7 +173,7 @@ void WINAPI callback(EVENT_RECORD* event) {
            !string_property(event,L"FileName",path,state))return;
         if(!selected(state))return;++state.image;
         out << "{\"kind\":\"image\",\"timestamp\":" << stamp << ",\"opcode\":" << opcode << ",\"version\":" << version
-            << ",\"process_id\":" << pid << ",\"base\":" << base << ",\"size\":" << size << ",\"path\":" << quoted(path) << "}\n";return;
+            << ",\"process_id\":" << pid << ",\"base\":" << base << ",\"size\":" << size << ",\"path\":" << json_quote(path) << "}\n";return;
     }
     if(IsEqualGUID(event->EventHeader.ProviderId,kPerf) && opcode==46 && stamp>=state.begin && stamp<=state.end) {
         u64 tid=0,ip=0;
@@ -214,7 +214,7 @@ int wmain(int argc,wchar_t** argv) {
     bool first=true;for(const auto& error:state.errors){if(!first)out<<',';out<<"{\"error\":"<<error.first<<",\"count\":"<<error.second<<'}';first=false;}
     out << "],\"optional_property_errors\":[";
     first=true;for(const auto& error:state.optional_errors){if(!first)out<<',';
-        out<<"{\"property\":"<<quoted(error.first.first)<<",\"error\":"<<error.first.second<<",\"count\":"<<error.second<<'}';first=false;}
+        out<<"{\"property\":"<<json_quote(error.first.first)<<",\"error\":"<<error.first.second<<",\"count\":"<<error.second<<'}';first=false;}
     out << "]}\n";out.close();
     return out && result==ERROR_SUCCESS && closed==ERROR_SUCCESS && !state.truncated && state.errors.empty() &&
         header.ReservedFlags==1 && header.PerfFreq.QuadPart>0 && !header.EventsLost && !header.BuffersLost?0:1;

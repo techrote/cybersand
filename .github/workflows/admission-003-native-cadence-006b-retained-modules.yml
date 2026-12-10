@@ -1,4 +1,5 @@
 name: Admission 003 006B retained application CPU samples
+# Replay after qualifying the MSVC JSON helper; no application is rerun.
 
 on:
   push:

@@ -147,3 +147,11 @@ Relevant primary definitions:
 - [ReadyThread event fields](https://learn.microsoft.com/en-us/windows/win32/etw/readythread)
 - [CSwitch event fields](https://learn.microsoft.com/en-us/windows/win32/etw/cswitch)
 - [QPC cross-CPU interpretation](https://learn.microsoft.com/en-us/windows/win32/sysinfo/acquiring-high-resolution-time-stamps)
+
+## Retained priority-context addendum
+
+The read-only decoder rerun in [48572874297](https://github.com/techrote/cybersand/actions/runs/48572874297) decoded the same original ETLs with the optional v2 all-CPU/thread-identity fields. This did not rerun the specimen, change any priority, or replace the original v1 evidence. Artifacts `16418248135` (load 0) and `16417839295` (load 4) independently replay all four original per-wait detail populations. The independent receipt is `evidence/hosted/synthetic-priority-context-independent-review.json`, SHA-256 `66f6d8450b09fcf82289eef23bf663b080c7d444f5fb2ed9f0631954b9fa1d95`.
+
+Under no injected load, both observed specimen owners switch in at dynamic priority 6, with Ready → Running maxima of 0.0763 ms for polling and 0.1902 ms for the full-deadline arm. Under four load threads, the polling owner also switches in at priority 6. Its longest ready interval is 218.7748 ms. Complete adjacent-CSwitch joins show same-specimen load peers, also observed at priority 6, occupying 195.5374, 196.1298, 196.5829 and 197.1514 ms on CPUs 0–3 during that interval. The full-deadline owner's longest ready interval is 190.3340 ms, with same-PID priority-6 peers occupying 136.0210, 185.5181, 189.7578 and 190.2048 ms across those CPUs. The remainder is retained as other processes, system execution or idle occupancy; there are no unmatched or uncovered transitions in these two particular longest intervals.
+
+These fields demonstrate CPU contention with peers at the same observed dynamic priority. They do not establish a configured process class, base priority, affinity eligibility, boost cause or scheduler-quantum policy. The synthetic source, original timing distribution, tracing perturbation and production-compiler limitations stated earlier remain unchanged.
