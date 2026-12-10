@@ -57,10 +57,6 @@ MAIN_DOMAIN_PROGRAMS = {
         'variant_sha256': '5183825c90944969785061cf8a6e7932bf420a32d28252b6bb765ddc8951c1c3',
         'helper_sha256': 'fc8fa8b3b3a85904bedf17aec7052c8697382c68dd3fa8c52474f3c49b57c863',
     },
-    '7e758d9759d8cbc5b452edef32ee803c8e1387101ca44758c1dc84bc4315e3bc': {
-        'variant_sha256': '0739390d9a4f5c95a7d99176fc04d8dd04c2ce3b32b2b94fce0da0bb5aa84977',
-        'helper_sha256': 'd55b676534fcd13f61bf71101b4fa4fd301af1274e4168278617ac0308f09386',
-    },
 }
 # Runtime preparation is separate from the immutable scientific inputs.
 PYTHON_PACKAGES = ('numpy==2.3.5', 'Pillow==12.3.0')

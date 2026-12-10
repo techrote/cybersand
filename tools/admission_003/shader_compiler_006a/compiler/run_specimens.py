@@ -30,6 +30,7 @@ import once_specimens
 import structured_guards
 import independent_results
 import noise_leaf_loop
+import whole_function_rgb_alpha
 
 ARTIFACT = 16288919309
 RUN = 48309818274
@@ -55,7 +56,13 @@ MATRICES = {
                        "case_bits_both", "draw_complement", "draw_building", "baseline"],
     "case-confirmation": ["baseline", "case_results_both", "case_results_both", "baseline",
                           "baseline", "case_results_both", "case_results_both", "baseline"],
+    "rgb-alpha": ["baseline", "case_results_both", "rgb_alpha_both", "function_rgb_alpha",
+                  "function_rgb_alpha", "rgb_alpha_both", "case_results_both", "baseline"],
+    "case-families": ["baseline", "case_results_building", "case_results_flair", "case_results_both",
+                      "case_results_both", "case_results_flair", "case_results_building", "baseline"],
 }
+CASE_RESULT_FAMILIES = {"case_results_building": ("building",), "case_results_flair": ("flair",),
+                        "case_results_both": ("building", "flair")}
 GENERATOR_PATHS = {
     "bucket_both": ROOT / "tools/admission_003/shader_compiler_006a/build_bucket_specimens.py",
     "inout_both": ROOT / "tools/admission_003/shader_compiler_006a/build_carrier_specimens.py",
@@ -65,16 +72,23 @@ GENERATOR_PATHS = {
     "ablate_ambient": ROOT / "tools/admission_003/shader_compiler_006a/build_ambient_specimens.py",
     "ablate_growth": ROOT / "tools/admission_003/shader_compiler_006a/build_ambient_specimens.py",
     "case_results_both": ROOT / "tools/admission_003/shader_compiler_006a/build_case_result_specimens.py",
+    "case_results_building": ROOT / "tools/admission_003/shader_compiler_006a/build_case_result_specimens.py",
+    "case_results_flair": ROOT / "tools/admission_003/shader_compiler_006a/build_case_result_specimens.py",
     "case_bits_both": ROOT / "tools/admission_003/shader_compiler_006a/parent/bit_join.py",
+    "rgb_alpha_both": ROOT / "tools/admission_003/shader_compiler_006a/parent/rgb_alpha_carrier.py",
     "draw_building": ROOT / "tools/admission_003/shader_compiler_006a/build_draw_partition_specimens.py",
     "draw_complement": ROOT / "tools/admission_003/shader_compiler_006a/build_draw_partition_specimens.py",
 }
 GENERATOR_DEPENDENCIES = {name: [GENERATOR_PATHS["bucket_both"]]
-                          for name in ("inout_both", "exclusive_building", "ambient_single_exit", "ablate_ambient", "ablate_growth", "case_results_both", "draw_building", "draw_complement")}
+                          for name in ("inout_both", "exclusive_building", "ambient_single_exit", "ablate_ambient", "ablate_growth", "case_results_both", "case_results_building", "case_results_flair", "draw_building", "draw_complement")}
 GENERATOR_DEPENDENCIES["case_bits_both"] = [GENERATOR_PATHS["bucket_both"], GENERATOR_PATHS["case_results_both"]]
+GENERATOR_DEPENDENCIES["rgb_alpha_both"] = [GENERATOR_PATHS["bucket_both"], GENERATOR_PATHS["case_results_both"]]
+GENERATOR_DEPENDENCIES["function_rgb_alpha"] = [GENERATOR_PATHS["bucket_both"]]
 
 
 def generate(raw, arm):
+    if arm == "function_rgb_alpha":
+        return whole_function_rgb_alpha.generate_hlsl(raw)
     if arm in noise_leaf_loop.ARMS:
         return noise_leaf_loop.generate_hlsl(raw, arm)
     if arm == "structured_guards":
@@ -99,7 +113,7 @@ def generate(raw, arm):
         del sys.path[:len(import_directories)]
     if arm in ("draw_building", "draw_complement"):
         return module.generate_hlsl(raw, arm)
-    if arm == "case_bits_both":
+    if arm in ("case_bits_both", "rgb_alpha_both"):
         return module.generate_hlsl(raw)
     if arm == "burn_suffix":
         content = module.transform_hlsl(raw)
@@ -115,9 +129,9 @@ def generate(raw, arm):
     elif arm == "exclusive_building":
         text, proof = module.transform(raw.decode("utf-8"), True)
         content = text.encode("utf-8")
-    elif arm == "case_results_both":
+    elif arm in CASE_RESULT_FAMILIES:
         text, proofs = raw.decode("utf-8"), []
-        for family in ("building", "flair"):
+        for family in CASE_RESULT_FAMILIES[arm]:
             text, family_proof = module.transform(text, family, True)
             proofs.append(family_proof)
         content = text.encode("utf-8")

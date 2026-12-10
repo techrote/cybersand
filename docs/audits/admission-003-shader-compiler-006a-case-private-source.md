@@ -2,6 +2,16 @@
 
 Mission: `ADMISSION-003-SHADER-COMPILER-RENAISSANCE-006A`. Disposition: **Draft/HOLD**.
 
+**Subsequent disposition: rejected as a reliable compiler correction.**
+Clean confirmation [48574421945](https://github.com/techrote/cybersand/actions/runs/48574421945)
+measured four original B calls at73.21215715s mean and four private-case calls
+at76.900083425s mean, a5.037314% regression. Both independent B/C/C/B blocks
+are adverse. All eight outputs still reproduce original whole DXBC. The
+initial9.592551% reduction was not reproduced. The active palette and source
+identity registries are restored to B; this audit, actual public implementation
+and exact-source application observations remain recoverable evidence. This
+record is no longer an active source-admission transition.
+
 This source-custody record authenticates the selected committed bytes only. Compiler performance, original Main60/cold90, rendering and numerical qualification remain independently required; this generated record grants no runtime credit.
 
 - Frozen source inventory: `867b31fcb3bee9a7b092e74641e30053fe1bb27a`.

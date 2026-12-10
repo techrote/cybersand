@@ -287,3 +287,46 @@ Fungus material 18, native RGBAF bytes at offset 451920: baseline
 web, substrate and pulse expressions. The retained framebuffer alone does not
 identify which individual compiler intermediate first changed. The candidate
 remains rejected without a numerical exception.
+
+## Original Linux source, domain and regional controls
+
+The isolated workflow also registers `linux-source` and `linux-rendering`.
+These select the original seven source cases, seven domain/side-transport
+rendering cases, and four regional source/rendering cases. Each uses its
+original case descriptor and 1200-second process allowance, the official
+Godot 4.7 executable, Xvfb 1920×1080×24, `LIBGL_ALWAYS_SOFTWARE=1` and
+`GALLIVM_PERF=nopt`. The 280-minute enclosing execution allowance and
+360-minute job cover the complete original population and evidence custody.
+No Linux population runs unless explicitly selected in the committed request.
+
+`linux_runtime.py` retrieves immutable artifact 16346659726 from original B
+run 48432125478 and authenticates the ZIP and all five members before staging.
+Its native and Rapier binaries also equal the original B canonical LFS bytes.
+The artifact's actual build source B remains separate from canonical native
+provenance at `5feaf97c9bde0525b360bbb3f25a978d75aaddc6` and from the shader
+candidate's application source. All 153 current native inputs, six original
+native build inputs, Linux provenance, LFS pins and Rapier lock must remain
+unchanged. The adapter invokes the unchanged original manifest/ELF reader and
+runtime-floor script. It does not build or publish a replacement binary.
+
+```sh
+python tools/admission_003/shader_compiler_006a/qualification/linux_runtime.py \
+  --expected-source "$GITHUB_SHA" --output build/006a-linux-runtime
+xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24 -nolisten tcp" \
+  python tools/admission_003/shader_compiler_006a/qualification/run_original_linux.py \
+  --expected-source "$GITHUB_SHA" --group render-controls \
+  --godot "$RUNNER_TEMP/godot-linux/Godot_v4.7-stable_linux.x86_64" \
+  --godot-archive "$RUNNER_TEMP/godot-linux.zip" \
+  --runtime-artifact build/006a-linux-runtime/runtime --output build/006a-linux-render
+```
+
+The original domain fixture deliberately forces bounded shader source on the
+actual OpenGL3 backend. Its 59 rows, 26 additional mask ordinals, two retained
+R8/RG8 rows, 5127 alpha words and 26 RGB bit controls therefore remain separate
+from actual ANGLE execution and the historical native-GL atlas. Regional
+readback uses the unchanged original reader's Linux branch. The two additive
+domain/side readers retain the original numerical predicates and require the
+actual original Linux backend label; AST comparison rejects any other reader
+change. Replay of all three authenticated original Linux artifacts passed 20
+positive controls and rejected 32 deliberate evidence corruptions. This is
+reader qualification; fresh candidate Linux executions remain separate.

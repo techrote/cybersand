@@ -1,9 +1,9 @@
 {
   "schema": "cybersand.006a.compiler-experiment-ledger.v1",
-  "cutoff": "2026-12-10T14:56:00Z",
+  "cutoff": "2026-12-10T15:15:11.214964+00:00",
   "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
   "selected_application_candidate": null,
-  "scope": "Actual transformed emitted-HLSL compiler specimens. No candidate-specific engine emission or pixel acceptance. Compare arms only within their own balanced same-host matrix. Raw archives and independent reviews retained.",
+  "scope": "Actual transformed emitted-HLSL compiler specimens and one owned original-compiler CPU profile. Compare timings only within their own balanced same-host matrix. No corrective runtime source is selected. The first private-case gain was reversed by clean repetition. Pair components lack a complete host and all candidate-specific original rendering/startup qualification remains separate.",
   "compiler_flags": {
     "flags1": 49152,
     "flags2": 0,
@@ -801,16 +801,377 @@
           "mean_wall_seconds": 55.52848025,
           "mean_thread_cpu_seconds": 55.5234375,
           "wall_change_percent": -9.592551360081425,
-          "disposition": "SHORTLISTED: repeat clean ABBA and authenticate actual emission before interpretation"
+          "disposition": "REJECTED after clean confirmation run48574421945: initial9.59255%gain did not repeat",
+          "initial_disposition": "SHORTLISTED: repeat clean ABBA and authenticate actual emission before interpretation",
+          "superseding_evidence_run": 48574421945
         }
       ]
+    },
+    {
+      "run_id": 48572953392,
+      "provider_url": "https://github.com/techrote/cybersand/actions/runs/48572953392",
+      "artifact_id": 16419340248,
+      "archive_sha256": "21f5a95a068aa52da00a274711512b7f73317d6bbc51f66535be7f22693f15cb",
+      "archive_bytes": 3084977,
+      "raw_specimens_sha256": "89624a0bc28ae0d9504570d3bcbfbb6062d0c15a8d8026dd9856df2edc1544e2",
+      "observer_commit": "40d63f87844731a051637dc09cc05b14b2b995c5",
+      "observer_tree": "8d80647fb22817006b81e4bfbdd83a98dda72eed",
+      "host": {
+        "cpu_count": 4,
+        "machine": "AMD64",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+        "runner": {
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "48572953392",
+          "ImageOS": "win22",
+          "ImageVersion": "20261129.381.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_NAME": "GitHub Actions 1000207271",
+          "RUNNER_OS": "Windows"
+        }
+      },
+      "compiler": {
+        "bytes": 4575232,
+        "sha256": "e37a92636c21318c95894fa24d779db124f8923f4e77b2f35714275cf81a32f7"
+      },
+      "matrix": "partition-bits",
+      "order": [
+        "baseline",
+        "draw_building",
+        "draw_complement",
+        "case_bits_both",
+        "case_bits_both",
+        "draw_complement",
+        "draw_building",
+        "baseline"
+      ],
+      "api_watchdog_seconds": 180,
+      "arms": [
+        {
+          "arm": "baseline",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342"
+          ],
+          "whole_dxbc_sha256": [
+            "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+          ],
+          "wall_seconds": [
+            40.0192683,
+            57.3304447
+          ],
+          "thread_cpu_seconds": [
+            40.0,
+            57.09375
+          ],
+          "actual_engine_emission": "B authenticated separately",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 48.674856500000004,
+          "mean_thread_cpu_seconds": 48.546875,
+          "wall_change_percent": 0.0,
+          "disposition": "baseline control"
+        },
+        {
+          "arm": "draw_building",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "3b2fe8621430531fbb0f06c51d853b487ce3863367f92529f5367798f4874f17"
+          ],
+          "whole_dxbc_sha256": [
+            "710b750d9f30a8ae047eac6e93642bc46ae61cf6269006cdd7015a02023f0929"
+          ],
+          "wall_seconds": [
+            7.5520576,
+            8.4969781
+          ],
+          "thread_cpu_seconds": [
+            7.5625,
+            8.484375
+          ],
+          "actual_engine_emission": "NOT_RUN",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 8.02451785,
+          "mean_thread_cpu_seconds": 8.0234375,
+          "wall_change_percent": -83.51403901930354,
+          "disposition": "NONDEPLOYABLE COMPONENT: summed complete pair requires an implemented and qualified host"
+        },
+        {
+          "arm": "draw_complement",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "3788ffb73e4edb0d67e60c0db155eed045288f73dae363c53bfd8108a471f4a6"
+          ],
+          "whole_dxbc_sha256": [
+            "50697885c3f33ea735d246afda4369ac41020d5d78c0320759177812b16a1bb6"
+          ],
+          "wall_seconds": [
+            23.0634107,
+            25.1273996
+          ],
+          "thread_cpu_seconds": [
+            23.0625,
+            25.125
+          ],
+          "actual_engine_emission": "NOT_RUN",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 24.095405149999998,
+          "mean_thread_cpu_seconds": 24.09375,
+          "wall_change_percent": -50.49722406474893,
+          "disposition": "NONDEPLOYABLE COMPONENT: summed complete pair requires an implemented and qualified host"
+        },
+        {
+          "arm": "case_bits_both",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "8aca3000d97393b6779919b6ca818088f902349c34b6f88c111d8659a6eab20a"
+          ],
+          "whole_dxbc_sha256": [
+            "e112cb2ecc775088a4c09c2601bcf3588c6ee2e9b2cdff3b3f822ccec3f0efb9"
+          ],
+          "wall_seconds": [
+            46.1401002,
+            41.4854872
+          ],
+          "thread_cpu_seconds": [
+            46.140625,
+            41.484375
+          ],
+          "actual_engine_emission": "NOT_RUN",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 43.8127937,
+          "mean_thread_cpu_seconds": 43.8125,
+          "wall_change_percent": -9.98885903238359,
+          "disposition": "UNSELECTED: baseline drift, changed DXBC and no actual shader or pixel qualification"
+        }
+      ],
+      "complete_pair_diagnostic": {
+        "summed_component_mean_seconds": 32.119923,
+        "summed_component_improvement_percent": 34.011263084052445,
+        "sum_worst_components_seconds": 33.6243777,
+        "fastest_baseline_seconds": 40.0192683,
+        "baseline_drift_ratio": 1.4325710372870561,
+        "host_implementation": false,
+        "actual_Godot_emission": false,
+        "shader_object_creation_and_first_draw_included": false,
+        "rendering_parity": false,
+        "qualification": "Compiler input specimens only; neither single component is complete OFF"
+      },
+      "independent_review": {
+        "path": "006a-evidence/specialist1-partition-bits-review.json",
+        "bytes": 7305,
+        "sha256": "015f12d4626d9d24d469d3fde863350e497a869739f5c75025380f11bd01ed80"
+      }
+    },
+    {
+      "run_id": 48574421945,
+      "provider_url": "https://github.com/techrote/cybersand/actions/runs/48574421945",
+      "artifact_id": 16418973207,
+      "archive_sha256": "9c033517058bf5b45842b88ac0a9a536e232cb505e2c5b83b6f2e7ccb0675f6a",
+      "archive_bytes": 3418732,
+      "raw_specimens_sha256": "9f7392e8831b65847e8e35a777b43c24164e24fd676cd861abb233bc9509b099",
+      "observer_commit": "18e5235bb6200ec0cf200f0c587adc7e75f968bb",
+      "observer_tree": "09fcd1fe6045623e0e68e5f832450b5d48756412",
+      "host": {
+        "cpu_count": 4,
+        "machine": "AMD64",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+        "runner": {
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "48574421945",
+          "ImageOS": "win22",
+          "ImageVersion": "20261207.389.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_NAME": "GitHub Actions 1000207275",
+          "RUNNER_OS": "Windows"
+        }
+      },
+      "compiler": {
+        "bytes": 4575232,
+        "sha256": "e37a92636c21318c95894fa24d779db124f8923f4e77b2f35714275cf81a32f7"
+      },
+      "matrix": "case-confirmation",
+      "order": [
+        "baseline",
+        "case_results_both",
+        "case_results_both",
+        "baseline",
+        "baseline",
+        "case_results_both",
+        "case_results_both",
+        "baseline"
+      ],
+      "api_watchdog_seconds": 180,
+      "arms": [
+        {
+          "arm": "baseline",
+          "trials": 4,
+          "completed": 4,
+          "timeouts": 0,
+          "input_sha256": [
+            "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342"
+          ],
+          "whole_dxbc_sha256": [
+            "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+          ],
+          "wall_seconds": [
+            77.6388336,
+            72.290029,
+            71.1478038,
+            71.7719622
+          ],
+          "thread_cpu_seconds": [
+            77.484375,
+            72.28125,
+            71.15625,
+            71.78125
+          ],
+          "actual_engine_emission": "B authenticated separately",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 73.21215715,
+          "mean_thread_cpu_seconds": 73.17578125,
+          "wall_change_percent": 0.0,
+          "disposition": "baseline control"
+        },
+        {
+          "arm": "case_results_both",
+          "trials": 4,
+          "completed": 4,
+          "timeouts": 0,
+          "input_sha256": [
+            "b30774f53894bd935b0c5b877f6a431277475d12629d6f328087f63f1098f185"
+          ],
+          "whole_dxbc_sha256": [
+            "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+          ],
+          "wall_seconds": [
+            82.772678,
+            79.3742607,
+            75.4517153,
+            70.0016797
+          ],
+          "thread_cpu_seconds": [
+            82.734375,
+            79.359375,
+            75.40625,
+            70.0
+          ],
+          "actual_engine_emission": "NOT_RUN",
+          "rendering_or_application_admission": false,
+          "mean_wall_seconds": 76.90008342499999,
+          "mean_thread_cpu_seconds": 76.875,
+          "wall_change_percent": 5.037314045321772,
+          "disposition": "REJECTED: clean repeated ABBA population reverses first favorable result"
+        }
+      ],
+      "balanced_blocks": [
+        {
+          "order": [
+            "baseline",
+            "case_results_both",
+            "case_results_both",
+            "baseline"
+          ],
+          "baseline_wall_seconds": 74.9644313,
+          "candidate_wall_seconds": 81.07346935,
+          "candidate_regression_percent": 8.149248842497393
+        },
+        {
+          "order": [
+            "baseline",
+            "case_results_both",
+            "case_results_both",
+            "baseline"
+          ],
+          "baseline_wall_seconds": 71.459883,
+          "candidate_wall_seconds": 72.7266975,
+          "candidate_regression_percent": 1.7727631879833838
+        }
+      ],
+      "whole_dxbc_and_assembly_identical_all_eight": true,
+      "independent_review": {
+        "path": "006a-evidence/specialist1-case-confirmation-review.json",
+        "bytes": 5357,
+        "sha256": "514ed5b0a6f19cda0e621abd30c3e2798359a50ac8de53c8875bde1599f4cab4"
+      }
     }
   ],
   "active_at_cutoff": {
-    "run_id": 48572953392,
-    "matrix": "partition-bits",
-    "observer_commit": "40d63f87844731a051637dc09cc05b14b2b995c5",
-    "qualification": "results and separate original-compiler profile pending"
+    "run_id": 48576808222,
+    "observer_commit": "ee380ba739d9023816498e8f1a7637443396202e",
+    "population": "Original Main60/cold90 plus separate actual emission for already-launched private-case source",
+    "qualification": "Performance rejection already established by clean direct compiler confirmation. Active run may supply actual source-emission/startup evidence, not restore selection automatically.",
+    "shader_implementation_commit": "70fd72f1fa17ac20f60028e6fbbbb760a17d7dc0"
   },
-  "shortlisted_mechanism": "case_results_both"
+  "shortlisted_mechanism": null,
+  "compiler_profiles": [
+    {
+      "run_id": 48572953392,
+      "artifact_id": 16417359411,
+      "archive": {
+        "path": "006a-evidence/compiler-profile-48572953392.zip",
+        "bytes": 54012066,
+        "sha256": "8e71e67726ad7e947ce42b3961f9daeaadfcb5a1085a2dbd65f90ecf819963ad"
+      },
+      "source": "40d63f87844731a051637dc09cc05b14b2b995c5",
+      "tree": "8d80647fb22817006b81e4bfbdd83a98dda72eed",
+      "original_complete_input_sha256": "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342",
+      "whole_output_dxbc_sha256": "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f",
+      "compiler_sha256": "e37a92636c21318c95894fa24d779db124f8923f4e77b2f35714275cf81a32f7",
+      "owned_pid": 7004,
+      "original_watchdog_seconds": 180,
+      "session_closed": true,
+      "raw_etl": {
+        "bytes": 76546048,
+        "path": "D:\\a\\cybersand\\cybersand\\build\\shader-compiler-006a\\profile\\compiler-cpu.etl",
+        "sha256": "8ee21494aa84ddd318734cdddae7ee7403219a81c9a86b0a8bb338c16418e5ae"
+      },
+      "samples": {
+        "compiler_leaf_samples": 55309,
+        "compiler_named_leaf_samples": 55309,
+        "samples": 57087,
+        "samples_with_compiler": 57014,
+        "samples_with_stack": 57084
+      },
+      "events_lost": 0,
+      "excluded_unattributed_samples": 0,
+      "outer_disjoint_pass_samples": [
+        {
+          "name": "CProgram::Optimize",
+          "samples": 31948
+        },
+        {
+          "name": "CProgram::Vectorize",
+          "samples": 23814
+        },
+        {
+          "name": "other",
+          "samples": 1325
+        }
+      ],
+      "independent_review": {
+        "path": "006a-evidence/specialist1-profile-review.json",
+        "bytes": 18034,
+        "sha256": "aa5f42b33787a377b93d516c1fe09f33d04a439b6eb43af2fdbc03096ce262dd"
+      },
+      "report": "tools/admission_003/shader_compiler_006a/compiler/CAUSAL-PROFILE-01.md",
+      "application_admission": false,
+      "performance_credit": false,
+      "numerical_credit": false,
+      "interpretation": "Reference/dataflow and register-compaction routines dominate sampled original compiler work; candidate-specific causality remains unmeasured."
+    }
+  ],
+  "next_discriminators": [
+    "Profile-informed RGB/alpha private carrier representation: exact authored operations, no deployment pending actual compiler and numerical results",
+    "Standalone complete two-draw catalogue prototype: both components and all current/previous side ownership counted before first-return; exact framebuffer and steady-state controls mandatory"
+  ]
 }
