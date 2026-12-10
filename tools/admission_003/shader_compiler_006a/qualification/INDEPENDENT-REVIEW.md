@@ -240,10 +240,70 @@ source inverses recover both original discard-only components byte-for-byte;
 native ordinary/full-history token streams equal B. All 1,036 ownership cases
 covering cached/uncached, inside/outside, byte IDs and signed boundary IDs select
 exactly one component. Remaining named samples use explicit LOD or texelFetch,
-with no derivative or atomic calls in active source. This supports a bounded
-five-row experiment only. Actual compiler branch retention, rounding, complete
-finite framebuffer equality and whole-graph rendering cost remain unobserved
-for this representation at this snapshot.
+with no derivative or atomic calls in active source.
+
+The guarded run `48588545202` subsequently completed both five-row arms
+naturally. Independent streaming replay verified all 211 archive members and
+reproduced the unchanged reader's exact finite first/steady framebuffer result.
+Actual cache decoding recovered B and both guarded components; retrospective
+source/log/cache/HLSL/DXBC joins also checked the early disassembly helper's
+artifacts. No compile-API flags were inferred from cache fields. The first-return
+comparison was 43.342426 versus 28.306896 seconds, while every row's three-sample
+steady median remained adverse: +3.80%, +12.03%, +6.41%, +9.32% and +6.22% in
+the five registered row order. These are limited synchronized component samples,
+not natural frame distributions or isolated GPU time. The pair has not earned
+promotion as a sustained rendering improvement.
+
+Actual guarded bytecode retained four static implicit texture instructions:
+the original world sample and three mutually exclusive incoming CanvasItem COLOR
+paths (MSDF/LCD/ordinary). A normal TextureRect uses the ordinary extra path;
+four static instructions do not mean all four execute. A separately registered
+zero assignment at existing discarded exits investigates elimination of that
+unused input. Source review is not evidence that actual GPU work disappeared.
+
+## Sustained execution priority and independently read actual screens
+
+The owner's subsequent direction makes sustained gameplay/shader execution the
+primary engineering objective, with startup retained as a separate obligation.
+The corrective experiments therefore now require actual execution-cost evidence
+alongside unchanged original numerical contracts. The production shader remains
+B while experiments are screened; no compiler-only speedup is selected.
+
+Run `48593657735` independently passed the unchanged five-row strict finite raw
+reader for `neighbor_consumers`, `particle_density_guard` and `overlay_override`.
+Every 201-member archive was read, its exact provider ZIP identity checked, its
+first/steady raw frames replayed, and its one B plus one candidate program decoded
+from actual owned ANGLE caches. These are additive small direct screens, not the
+original full palette/backend admission. Their unbalanced, three-sample
+draw-plus-sync medians were respectively 218984→217502 µs, 197512→199464 µs and
+211352→215933 µs. None establishes a sustained improvement.
+
+The new `qualification/steady_state` observer measures displayed 1920×1080
+component workloads with original B fixture, target and HDR reader methods.
+Original scenes remain separate from explicit enlarged-body, large-botanical and
+cellular/corrosion panel companions. Each process runs B/C/C/B with 24 warmup
+frames and 128 consecutive natural intervals per block. It retains all 256
+samples per arm, strict frame progression, nonoverlapping clock/frame ranges,
+and before/after finite full-HD raw framebuffer equality. There is no forced
+draw, synchronization, capture, log, input mutation or cache update in its timed
+windows. Both original histories remain immutable and distinct.
+
+Viewport CPU counters are delayed rendering-submission wall measurements, not
+total frame or GPU time. Pinned Godot 4.7 ANGLE GLES does not issue the viewport
+GPU timestamp queries; the reader explicitly marks GPU time unavailable rather
+than treating zeros as fast rendering. Default VSync is recorded and unchanged.
+Hosted software/WARP observations cannot establish physical-GPU gameplay FPS.
+At 256 observations, p99 has only three upper-tail samples and is labelled as
+bounded screening evidence.
+
+Independent source review checked timing and graph ownership. Six focused unit
+tests reject malformed/nonfinite JSON, nonfinite or wrong-precision raw frames,
+bad paths/source pins and missing observations while preserving high outliers.
+A complete synthetic reader replay plus 14 independently mutated cases rejects
+reused blocks, stale shader/texture data, wrong resolution, GPU availability
+claims, engine/custody changes and watchdog/cache violations. These synthetic
+records are explicitly unit controls, never render or performance results.
+The first actual hosted full-HD results remain pending at this checkpoint.
 
 Any eventual shader or architecture selection still needs the affected original
 native GL byte-exact atlas, actual ANGLE cohorts, original cross-backend/PNG
