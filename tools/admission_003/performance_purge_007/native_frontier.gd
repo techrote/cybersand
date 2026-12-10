@@ -26,6 +26,9 @@ func _run() -> void:
 	if not ClassDB.class_exists("CyberNativeCellWorld"):
 		_fail("Authenticated native extension did not load")
 		return
+	# Both authenticated versions already collect these cumulative stages.
+	# This existing option exposes their status; it does not select tiled work.
+	ProjectSettings.set_setting("cybersand/pubpres_wave_column_probe", true)
 	var world: Variant = ClassDB.instantiate("CyberNativeCellWorld")
 	var side := int(request.side)
 	var fixture := str(request.fixture)
@@ -65,8 +68,11 @@ func _run() -> void:
 	var policy: Dictionary = world.get_liquid_solver_policy()
 	var initial_state: Dictionary = world.diagnostic_snapshot(Vector2i.ZERO,Vector2i.ONE)
 	var rows: Array = []
+	var wave_before: Dictionary = {}
 	var wall_started := Time.get_ticks_usec()
 	for tick: int in range(warmup + samples):
+		if tick == warmup and fixture == "water_wave":
+			wave_before = world.get_wave_flow_status().duplicate(true)
 		if fixture == "sand_water" and tick % 12 == 0:
 			for x: int in range(32, side - 32, 64):
 				world.emit_disc(x,12,8,2 if x%128 == 32 else 3,0)
@@ -91,6 +97,7 @@ func _run() -> void:
 				"scheduler_jobs":int(world.get_scheduler_jobs_last_tick()),
 				"parallel_phases":int(world.get_scheduler_parallel_phases_last_tick())})
 	var wall_finished := Time.get_ticks_usec()
+	var wave_after: Dictionary = world.get_wave_flow_status().duplicate(true) if fixture == "water_wave" else {}
 	var terminal: Dictionary = world.diagnostic_snapshot(Vector2i.ZERO, Vector2i.ONE)
 	var materials: PackedByteArray = world.get_cells()
 	var result := {"schema":"cybersand.007.native-frontier.v1", "request":request,
@@ -104,6 +111,7 @@ func _run() -> void:
 		"completed_ticks":terminal.get("completed_ticks", -1),
 		"attempted_ticks":terminal.get("attempted_ticks", -1),
 		"failed":terminal.get("failed", true),
+		"wave_status_before_measured":wave_before,"wave_status_after_measured":wave_after,
 		"measured_rows":rows, "total_loop_usec_including_warmup":wall_finished-wall_started}
 	var output := FileAccess.open(str(request.output), FileAccess.WRITE)
 	if output == null:

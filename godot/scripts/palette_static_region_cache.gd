@@ -261,6 +261,12 @@ func _state(certificate: RefCounted, material: ShaderMaterial, drawable: Texture
 func update(cache: RefCounted, certificate: RefCounted, material: ShaderMaterial, drawable: TextureRect,
 		current: Texture2D, previous: Texture2D, view: Vector2, camera: Vector2,
 		display_pixels: Vector2, requested: bool) -> bool:
+	# Regional retention was qualified for the literal paired-texel target only.
+	# Decline before any region proof/scanning when the separate RGBA experiment
+	# is requested; Main then uses its ordinary complete-grid/direct path.
+	if cache != null and cache.get_script() == CacheScript and cache.rgba_payload_requested:
+		_leave("rgba_layout_not_registered_for_static_region")
+		return false
 	if not requested or not view.is_finite() or not camera.is_finite() or view.x <= 0 or view.y <= 0 \
 			or cache == null or cache.get_script() != CacheScript \
 			or cache.rendering_contract != CacheScript.RenderingContract.SELECTED_SHADER \

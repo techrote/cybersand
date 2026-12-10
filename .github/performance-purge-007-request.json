@@ -1,0 +1,60 @@
+{
+  "schema": "cybersand.performance-purge007.request.v1",
+  "request_id": "early-main-B-selected-001",
+  "disposition": "Experimental / Draft / HOLD",
+  "merge_authorized": false,
+  "seconds": 10,
+  "fixtures": [
+    "empty",
+    "water",
+    "catalogue",
+    "editing"
+  ],
+  "arms": [
+    {
+      "name": "accepted-main",
+      "source": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e"
+    },
+    {
+      "name": "published-B",
+      "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f"
+    },
+    {
+      "name": "selected-007",
+      "source": "workflow_head",
+      "default_profile": "candidate",
+      "literal_environment": {
+        "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+        "CYBERSAND_VAPOUR_SEED_SCAN": "literal"
+      },
+      "profiles": [
+        {
+          "name": "candidate",
+          "description": "Single RGBA palette cache and equivalent native bitmap seed scan",
+          "environment": {
+            "CYBERSAND_PALETTE_RGBA_CACHE": "1"
+          }
+        },
+        {
+          "name": "scan-only",
+          "description": "Literal paired palette cache with equivalent native bitmap seed scan",
+          "environment": {
+            "CYBERSAND_PALETTE_RGBA_CACHE": "0"
+          }
+        },
+        {
+          "name": "rgba-only",
+          "description": "Single RGBA palette cache with original literal seed scan",
+          "environment": {
+            "CYBERSAND_PALETTE_RGBA_CACHE": "1",
+            "CYBERSAND_VAPOUR_SEED_SCAN": "literal"
+          }
+        }
+      ]
+    }
+  ],
+  "views": [
+    "source-default",
+    "overview"
+  ]
+}

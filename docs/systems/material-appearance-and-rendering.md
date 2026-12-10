@@ -4,7 +4,7 @@ document-kind: contract
 canonical-for: [material-visual-projection, palette-program-appearance, render-upload-cost]
 status: Current
 scope: Native RG8 presentation, palette/program LUTs, shader flair, temporal smoothing, glow, and current GPU upload limitation
-last-reviewed: 2026-12-09
+last-reviewed: 2026-12-10
 related-documents: [material-visual-pattern-library.md, ../reference/material-effects-register.md, themed-construction-materials.md, materials-and-rule-kernels.md, ../architecture/rendering-and-gameplay-bridges.md, ../architecture/item-authored-material-programs.md]
 ---
 
@@ -58,6 +58,40 @@ the immutable-domain certificate still rejects every unknown live observer.
 Ordinary and full-history reactivation bind the exact current/previous planes
 before enabling target updates. A returned regional target remains attached
 while frozen for reuse: `UPDATE_DISABLED` alone is not retirement authority.
+
+### Admission007 single-RGBA palette cache
+
+**Experimental / Draft / HOLD, default OFF:** exact `CYBERSAND_PALETTE_RGBA_CACHE=1`
+selects one straight RGBA16F texel per logical sample. A separately compiled,
+source-sealed `CYBER_RGBA_CACHE_WRITE` programme uses `blend_disabled`; the final
+canvas keeps its original blend. The literal default still writes opaque RGB
+and alpha into two texels with the shared programme. Both modes retain all
+material finishes, both histories, Water coverage and final physical-pixel
+selection. No simulation, snapshot or native-runtime input changes.
+
+The compact target halves cache texels and shade invocations, and the final
+read uses one fetch. The existing 2,048-side / 1,048,576-texel limits and cost
+heuristic remain unchanged; a 640x360 logical Water view at 1920x1080 can
+therefore become eligible where the paired target refused. The original
+quantization bound remains applicable when a view first becomes cacheable.
+This is a storage/work reduction, not a guarantee of physical GPU speedup.
+
+The writer is constructed only from the exact admitted palette or its existing
+source-bound selected/domain variants. Changed canonical source, altered writer
+code, replacement writer bindings or scripts refuse reuse. Admission identity
+is committed only after source verification, so repeated failed updates cannot
+restore a stale target. `CANONICAL_FULL_HISTORY` retains paired storage. The
+separate static-region retention mechanism conservatively refuses RGBA mode
+before proof work; ordinary complete-grid/direct presentation continues.
+
+The first pinned Godot4.7 native-GL software execution passed 30 complete
+first-frame/live-program comparisons with identical decoded RGBA32F pixels
+between the paired and RGBA targets. A separate 1920x1080 capacity-boundary
+Water comparison also matched its direct picture exactly. Mutation refusal
+controls passed. These are component observations; actual application,
+Windows ANGLE, sustained gameplay and physical NVIDIA acceptance remain
+separate obligations. The literal reference remains available with the option
+unset or `0`, and `CYBERSAND_PALETTE_CACHE=0` disables ordinary cache reuse.
 
 ### Exact eight-ID finish dispatch candidate
 

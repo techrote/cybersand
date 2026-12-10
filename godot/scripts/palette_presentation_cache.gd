@@ -7,6 +7,13 @@ const CanonicalPalette = preload("res://shaders/material_palette.gdshader")
 const ShaderSelector = preload("res://scripts/palette_shader_selector.gd")
 const MAX_SIDE := 2048
 const MAX_TEXELS := 1048576
+const RGBA_WRITER_DEFINE := "#define CYBER_RGBA_CACHE_WRITE\n"
+const RGBA_SOURCE_SHA256 := "5c9235de94958dfd1e9d806fff9362892873a91d9ddfc371071a2a0ffaf954c5"
+# Default remains the literal paired-texel programme pending owner acceptance.
+var rgba_payload_requested := OS.get_environment("CYBERSAND_PALETTE_RGBA_CACHE") == "1"
+var _rgba_payload_active := false
+var _rgba_writer: Shader
+var _rgba_writer_code := ""
 # Full-resolution side transport: at most two 32 MiB RGBA16F targets.
 # The physical raster, authoritative world and rectangle budgets are unchanged.
 const MAX_SIDE_TEXELS := 4194304
@@ -148,6 +155,7 @@ func disable(why: String) -> void:
 	reason = why
 	if source != null:
 		source.set_shader_parameter("palette_cache_enabled", false)
+		source.set_shader_parameter("palette_cache_rgba_payload", false)
 		_clear_side_parameters(source)
 	_disable_sides()
 	_disable_combined()
@@ -161,6 +169,7 @@ func _disable_combined() -> void:
 	if material != null:
 		material.set_shader_parameter("palette_cache_enabled", false)
 		material.set_shader_parameter("palette_cache_write_enabled", false)
+		material.set_shader_parameter("palette_cache_rgba_payload", false)
 	if is_instance_valid(viewport):
 		viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	if is_instance_valid(drawable) and drawable.texture != null:
@@ -180,11 +189,29 @@ func _bind_shader() -> bool:
 			and ShaderSelector.material_domain_identity(source.shader).is_empty() \
 			and not _has_transport(source)):
 		return false
-	if _shader_source != source.shader or _shader_code != source.shader.code:
+	var use_rgba := rgba_payload_requested and rendering_contract == RenderingContract.SELECTED_SHADER
+	# Refuse mutation of our private writer before consuming its target. Only
+	# a source/contract transition may construct another exact writer.
+	if use_rgba and _rgba_writer != null and (_rgba_writer.code != _rgba_writer_code \
+			or _rgba_writer.get_script() != null \
+			or (_rgba_payload_active and material.shader != _rgba_writer)):
+		return false
+	if _shader_source != source.shader or _shader_code != source.shader.code or _rgba_payload_active != use_rgba:
+		if use_rgba and ShaderSelector.source_shader(source.shader).code.sha256_text() != RGBA_SOURCE_SHA256:
+			return false
+		# Commit the admitted identity only after every source check succeeds.
+		# A refused edit must be refused again on the next frame.
 		_shader_source = source.shader
 		_shader_code = source.shader.code
-		# Share the heavy selected program; uniforms and targets remain per Main.
-		material.shader = source.shader
+		_rgba_payload_active = use_rgba
+		if use_rgba:
+			_rgba_writer_code = RGBA_WRITER_DEFINE + source.shader.code
+			_rgba_writer = Shader.new()
+			_rgba_writer.code = _rgba_writer_code
+			material.shader = _rgba_writer
+		else:
+			# The literal comparison retains its original shared programme.
+			material.shader = source.shader
 		for side: ShaderMaterial in _side_materials:
 			side.shader = source.shader if _has_transport(source) else null
 		_uniforms.clear()
@@ -226,7 +253,8 @@ func update(final_material: ShaderMaterial, plane: Texture2D, logical_view: Vect
 	var origin := camera.floor() - Vector2(2.0, 2.0)
 	var end := (camera + logical_view).ceil() + Vector2(2.0, 2.0)
 	var size := Vector2i((end - origin) * float(samples))
-	var storage_size := Vector2i(size.x * 2, size.y)
+	var use_rgba := rgba_payload_requested and rendering_contract == RenderingContract.SELECTED_SHADER
+	var storage_size := Vector2i(size.x * (1 if use_rgba else 2), size.y)
 	var texels: int = storage_size.x * storage_size.y
 	var reuse_grid: bool = requested and storage_size.x <= MAX_SIDE and storage_size.y <= MAX_SIDE \
 		and texels <= MAX_TEXELS and float(texels) < display_pixels.x * display_pixels.y * 0.75
@@ -278,6 +306,7 @@ func update(final_material: ShaderMaterial, plane: Texture2D, logical_view: Vect
 	_bind_sides(material, full_side_history)
 	material.set_shader_parameter("palette_cache_enabled", false)
 	material.set_shader_parameter("palette_cache_write_enabled", true)
+	material.set_shader_parameter("palette_cache_rgba_payload", _rgba_payload_active)
 	material.set_shader_parameter("palette_cache_origin_px", origin)
 	material.set_shader_parameter("palette_cache_size_px", Vector2(size))
 	material.set_shader_parameter("palette_cache_samples_per_cell", float(samples))
@@ -288,6 +317,7 @@ func update(final_material: ShaderMaterial, plane: Texture2D, logical_view: Vect
 		drawable.size = Vector2(storage_size)
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	source.set_shader_parameter("palette_cache_texture", viewport.get_texture())
+	source.set_shader_parameter("palette_cache_rgba_payload", _rgba_payload_active)
 	source.set_shader_parameter("palette_cache_origin_px", origin)
 	source.set_shader_parameter("palette_cache_size_px", Vector2(size))
 	source.set_shader_parameter("palette_cache_samples_per_cell", float(samples))
@@ -302,6 +332,10 @@ func status() -> Dictionary:
 	for side: ShaderMaterial in _side_materials:
 		sides_shared = sides_shared and side.shader == source.shader
 	return {"active": active, "reason": reason,
+		"rgba_payload_requested":rgba_payload_requested, "rgba_payload_active":active and _rgba_payload_active,
+		"rgba_writer_source_bound":_rgba_writer != null and _rgba_writer.code == _rgba_writer_code \
+			and _rgba_writer_code == RGBA_WRITER_DEFINE + _shader_code,
+		"rgba_writer_sha256":_rgba_writer_code.sha256_text() if _rgba_writer != null else "",
 		"rendering_contract": "canonical_full_history" if rendering_contract == RenderingContract.CANONICAL_FULL_HISTORY else "selected_shader",
 		"experimental_full_history": rendering_contract == RenderingContract.CANONICAL_FULL_HISTORY,
 		"size": viewport.size if is_instance_valid(viewport) else Vector2i.ZERO,

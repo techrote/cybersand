@@ -7,12 +7,13 @@ const TRAIL_SHA256 := "a823c6d8b0561c769006e8bd0aa873725d5e919abeeddedff5f1c8ee5
 const MAX_PIXELS := 4194304
 const MAX_SOURCE_BYTES := 8388608
 const PaletteSelector = preload("res://scripts/palette_shader_selector.gd")
-# All three exact K palette programs return before sampling trail texture
-# when strength is zero. Source edits fail closed until this proof is renewed.
+# The exact 007 palette programs retain B's apply_vapour_trail body unchanged:
+# strength zero returns before any history sample. Only cache packing changed.
+# Source edits fail closed until this proof is renewed.
 const PALETTE_PROGRAMS := [
-	"884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
-	"6b9ec844787f8595339ce8067f5addd9b58baaf1aa5387030e82cfae36f5dea4",
-	"a06aabf219f616083c35887e2031000a2b7993a194d5094536e7ec99f4c4a8e5",
+	"5c9235de94958dfd1e9d806fff9362892873a91d9ddfc371071a2a0ffaf954c5",
+	"9514ab41682cdfaae54ace721d2b12d0f1799e36f4fd59270ad23ee67060ebde",
+	"023cf7e6548ffbf263034f947161e89914dd867e7416ec98f92179b74a832cfa",
 ]
 var _sources_absent := false
 var _certified := false
@@ -36,6 +37,9 @@ var _initializing := false
 var _palette_shader: WeakRef
 var _palette_code := ""
 var _palette_accepted := false
+# The literal conversion remains available for comparative owner evaluation.
+# Old native runtimes also keep that path; no runtime is relabelled or rebuilt.
+var _native_seed_scan := OS.get_environment("CYBERSAND_VAPOUR_SEED_SCAN") != "literal"
 
 
 func invalidate() -> void:
@@ -89,6 +93,25 @@ static func within_budget(extent: Vector2i, channels: int) -> bool:
 
 
 func _no_seed(plane: Image) -> bool:
+	# The existing native helper classifies every first-channel byte in this
+	# complete detached plane. Conditions are ignored, and all 256 material
+	# identities are represented. It avoids allocating and converting another
+	# world-sized RG8 image merely to ask whether Smoke or Steam occurs.
+	# This changes only the scan: all publication ownership, immutable-payload,
+	# source, shape, byte-equality and synchronous epoch checks remain below.
+	if _native_seed_scan and plane.get_format() == Image.FORMAT_RG8 \
+			and ClassDB.class_exists("CyberNativeCellWorld") \
+			and ClassDB.class_has_method("CyberNativeCellWorld", "presentation_material_domain"):
+		var domain: Variant = ClassDB.class_call_static("CyberNativeCellWorld", "presentation_material_domain",
+			plane.get_data(), plane.get_size(), 2)
+		if domain is PackedByteArray and domain.size() == 32:
+			return (domain[0] & (1 << 4)) == 0 and (domain[2] & (1 << 6)) == 0
+	# R8 needs no conversion. It and unavailable/refused native helpers keep
+	# the exact original scan.
+	return _no_seed_literal(plane)
+
+
+func _no_seed_literal(plane: Image) -> bool:
 	var ids := plane
 	if plane.get_format() == Image.FORMAT_RG8:
 		ids = plane.duplicate()
