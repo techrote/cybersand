@@ -1,0 +1,70 @@
+{
+  "adverse_controls": [
+    {
+      "control": "native GL result falsely relabeled ANGLE",
+      "rejected": true
+    },
+    {
+      "control": "native GL exact row altered",
+      "rejected": true
+    },
+    {
+      "control": "native GL adverse control lost",
+      "rejected": true
+    },
+    {
+      "control": "native GL duplicate raw row",
+      "rejected": true
+    },
+    {
+      "control": "missing original sampling completion marker",
+      "rejected": true
+    },
+    {
+      "control": "duplicated original sampling completion marker",
+      "rejected": true
+    },
+    {
+      "control": "wrong original shader source",
+      "rejected": true
+    },
+    {
+      "control": "one incorrect original raw sampling comparison",
+      "rejected": true
+    },
+    {
+      "control": "premature/forced process termination",
+      "rejected": true
+    },
+    {
+      "control": "nonzero original process exit",
+      "rejected": true
+    },
+    {
+      "control": "registered skip mistaken for pass",
+      "rejected": true
+    },
+    {
+      "control": "raw process log corruption",
+      "rejected": true
+    },
+    {
+      "control": "strict full-history raw row removed",
+      "rejected": true
+    },
+    {
+      "control": "strict full-history original numeric bound exceeded",
+      "rejected": true
+    },
+    {
+      "control": "strict full-history original adverse control lost",
+      "rejected": true
+    }
+  ],
+  "application_execution": false,
+  "passed": true,
+  "reader_sha256": "ea1cc7e718fcd35380a8eee004b05bb4fe5c29946dd0b4dd8db2b66625021f4b",
+  "schema": "cybersand.completion005.B-rendering-crosswalk-reader-adversaries.v1",
+  "test_sha256": "db8daf0706f1da082dcf3ce6fb41a295cf3cebd91f5ec67e1b5695240b646ce8",
+  "tests": 4
+}

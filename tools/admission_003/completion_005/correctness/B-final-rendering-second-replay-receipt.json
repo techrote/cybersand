@@ -1,0 +1,36 @@
+{
+  "adverse_mutations": 15,
+  "application_source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "application_tree": "907bb921f42375afae6b2b909019b5682c7a3ecc",
+  "artifacts": 15,
+  "executions": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/e76c34dd705d/correctness-evidence/replay_B_final_rendering_gates.py"
+      ],
+      "returncode": 0,
+      "source_sha256": "ea1cc7e718fcd35380a8eee004b05bb4fe5c29946dd0b4dd8db2b66625021f4b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a216daec69b53fc6f4038fdde450d4d4d3673bef0f9eddd8b1b572ff00d8ffe6"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/e76c34dd705d/correctness-evidence/test_B_final_rendering_gate_reader.py"
+      ],
+      "returncode": 0,
+      "source_sha256": "db8daf0706f1da082dcf3ce6fb41a295cf3cebd91f5ec67e1b5695240b646ce8",
+      "stderr_sha256": "52eab6c7041afb80aa98580bde1e43fe99cb37bcf8f2430975735d9616a544ca",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "gates": 39,
+  "reader_sha256": "ea1cc7e718fcd35380a8eee004b05bb4fe5c29946dd0b4dd8db2b66625021f4b",
+  "report_sha256": "4d3441cce62aa40382c6d7944a59d6fff4699260f96180ba36026636145ad40c",
+  "schema": "cybersand.completion005.B-final-rendering-second-replay.v1",
+  "scope": "Independent execution of the same immutable original predicates over retained raw provider archives. No application or workload rerun; physical acceptance, startup/Mature/cold failures and registered skips remain separate.",
+  "status": "PASS"
+}
