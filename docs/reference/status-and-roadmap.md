@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-09
+last-reviewed: 2026-12-10
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -95,15 +95,25 @@ hosted startup, Mature completion or a performance benefit; those gates remain
 required at the eventual joined source. PR #966 remains Draft/HOLD.
 
 The isolated [006C graphical throughput donor](../../tools/admission_003/graphical_throughput_006c/README.md)
-continues from exact published B with unchanged native/Rapier bytes. Its initial
-candidate removes repeated large-RG8 conversion from that exact source predicate.
-Texture and emission reuse are explicit default-OFF experiments in Draft PR973.
-Actual Main emission replay has an independently verified fixed-owner benefit;
-the net cost against untouched B and original whole-case gates remain open.
-An initial fixed-Step comparison with unmatched previous history is disqualified
-as equal-visual-work evidence. Original Mature
-and focused Megaflora completion, equal-work application performance and final
-donor selection remain open; component speed alone cannot close them.
+continues from exact published B with unchanged native/Rapier bytes. Its bounded
+large-RG8 predicate removes repeated conversion; texture and emission reuse remain
+explicit default-OFF experiments in Draft PR973. The source-separated real-Main
+B/C/C/B comparison retains 768 publications, both exact histories and emission
+products, and the complete proof-owner cost. It observes frame mean
+58.804 to 41.116 ms and CPU per block 23.415 to 14.530 seconds on native-GL
+software rendering. Corrected fixed-Step and live-body comparisons preserve
+active-botanical and body performance regressions; no universal gain is claimed.
+
+All four local original Mature cases naturally pass, but their different
+growth/damage populations prevent an equal-work whole-case speedup claim.
+The first Windows five-route observation has three natural passes, one original
+paused-gallery assertion failure and one regional-ON deadline failure. The
+Step/gallery interface evidence is handed to 006B/007 without changing Step
+authority or the original assertion. A separate observer-only Material Lab
+setup correction restores external response paths and the original MinGW
+selection; its Windows rerun and remaining numerical/backend qualification are
+still required. Original failures and the initial unmatched-history probe remain
+retained. Broad admission and physical NVIDIA acceptance are not established.
 
 ## Cumulative admission recovery 002 — 2026-12-04, Draft/HOLD
 

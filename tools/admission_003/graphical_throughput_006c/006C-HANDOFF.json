@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.admission-003.006c.handoff.v1",
-  "checkpoint_utc": "2026-12-10T16:20:56.450996+00:00",
+  "checkpoint_utc": "2026-12-10T16:57:00Z",
   "mission": "ADMISSION-003-GRAPHICAL-THROUGHPUT-RENAISSANCE-006C",
   "disposition": "Experimental / Draft / HOLD",
   "status": "qualification-in-progress",
@@ -244,7 +244,7 @@
       "exact_case_duration_and_artifact_review": "independently replayed original registration, watchdog, runtime/source identities, all checks and all five PNG hashes/publication witnesses",
       "engineering_target_below_approximately_1000_seconds": false
     },
-    "other_original_and_numerical_routes": "running or queued; no result inferred from dispatch",
+    "other_original_and_numerical_routes": "First combined run completed: all other actual jobs provider-success; raw numerical review and oversized native-GL archive recovery ongoing.",
     "original_deadline_seconds": 1200,
     "requested_routes": 27,
     "maximum_concurrent_windows_original_jobs": 2,
@@ -302,7 +302,7 @@
     },
     "repeat_request": {
       "sequence": 4,
-      "status": "prepared for publication after actual four-arm completion",
+      "status": "actual priority original cases running; source intake, balanced original Step and additive ANGLE gate provider-success",
       "routes": [
         "candidate-controls",
         "mature-domain-off",
@@ -313,8 +313,12 @@
       "original_deadline_seconds": 1200,
       "previous_pending_run": 48583917297,
       "previous_pending_observed_utc": "2026-12-10T16:18:41Z",
-      "supersession_observed": false,
-      "complete_campaign": false
+      "supersession_observed": true,
+      "complete_campaign": false,
+      "actual_run": 48591781179,
+      "actual_source": "4e99943bf2dcbca2231965d49ee1b6f90bfb29fe",
+      "actual_tree": "714aef803979aaabb326e452a0b9daab083d4c29",
+      "previous_pending_jobs_executed": 0
     },
     "other_completed_original_routes": {
       "wave": "original1274assertions/35ticks plus originalStep33checks; independentlyreplayed",
@@ -438,6 +442,19 @@
     "parent/SOURCE-PRESERVATION.json",
     "parent/CRITICAL-PATH-ASSESSMENT.md",
     "parent/REJECTED-ALTERNATIVES.md",
-    "render_reuse/FINAL-SCOPED-SELECTION-REVIEW.md"
-  ]
+    "render_reuse/FINAL-SCOPED-SELECTION-REVIEW.md",
+    "006C-REPORT.md"
+  ],
+  "oversized_native_gl_recovery": {
+    "original_run": 48569238356,
+    "job": 149323110623,
+    "provider_job_conclusion": "success",
+    "artifact": 16427257687,
+    "zip_bytes": 1296602643,
+    "provider_zip_sha256": "9cd00e88df7ef52d838b6eaae06f58707b807a8a7ca32aebf10166d339cd1005",
+    "connector_result": "Action failed / UNKNOWN; no signed URL returned",
+    "status": "reviewed recovery-only complete index and small receipts workflow prepared",
+    "raw_atlas_independent_review": false,
+    "graphical_workloads_rerun": false
+  }
 }

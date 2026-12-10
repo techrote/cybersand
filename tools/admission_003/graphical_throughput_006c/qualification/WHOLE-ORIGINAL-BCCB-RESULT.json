@@ -1,0 +1,1449 @@
+{
+  "schema": "cybersand.006c.independent-whole-original-bccb.v1",
+  "status": "ALL_ORIGINALS_PASS",
+  "independent_reader_sha256": "1eae49a5dd2669dcfcdf5b0089de2fc14b48fe940e04a714a41983d2aaa936c0",
+  "plan_sha256": "a34b460be8fc53abbc785c5b627ae60915ea06d12f85169d4a7cc7d918d6e427",
+  "balanced_sha256": "0b5443ecc60aec2b9d94f74b9b5c2c127c58eb71e6916e6cda64cad2bbfd5da5",
+  "host": {
+    "node": "363b3c1c90d3",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "logical_cpus": 9
+  },
+  "arms": [
+    {
+      "index": 0,
+      "arm": "B",
+      "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "status": "PASS",
+      "case_seconds": 660.866,
+      "route_seconds": 677.0644884859994,
+      "outer_seconds": 677.5978234530012,
+      "receipt_sha256": "ca9bb4da3c7505781a19d1f74e3f32184623a512f42de4d09d36ba9fc4728de1",
+      "launch_sha256": "57182d3d0133c77b4169cfed7a164da28034212e73092c691e54cde3335d53f0",
+      "wrapper_sha256": "d00905002e33d0bdb782d0fe8998aa95c394f4ce5119eccb6c1ba8fdb289d756",
+      "outer_resources": {
+        "cpu_user_seconds": 3908.291131,
+        "cpu_system_seconds": 89.733687,
+        "peak_resident_kib": 1367836,
+        "voluntary_context_switches": 4169770,
+        "involuntary_context_switches": 2650682,
+        "resource_scope": "RUSAGE_CHILDREN for complete per-arm wrapper, Python observer, Xorg and Godot descendants; not GPU execution time or pure native CPU"
+      },
+      "outer_resources_qualification": "SUPPLEMENTAL_UNQUALIFIED",
+      "outer_resources_source_gap": "The inline orchestrator was not saved before execution. Parent recalls per-child os.wait4, but exact executed source is unavailable. These CPU/RSS/context-switch fields are retained without comparative qualification; only the unchanged original case sampler supplies quantitative resource comparison.",
+      "original_case_sampler_sha256": "347763198ccb5f27f198cef9ae02e02cd4a7205a05c58dc4d9277a94775e2fb9",
+      "sampler_source_custody": "Git source equals B and tools/ is protected by original before/after clean-source gates; the original input-hash dictionary does not list this sampler separately",
+      "case_resources": {
+        "available": true,
+        "cpu_seconds": 3946.94,
+        "rss_bytes": {
+          "n": 651,
+          "units": "bytes",
+          "mean": 1370723757.419355,
+          "p50": 1387917312,
+          "p95": 1400664064,
+          "p99": 1400664064,
+          "worst": 1400664064,
+          "minimum": 131072,
+          "percentile_scope": "nearest-rank p95/p99, median p50; two process observations per source are not stable tail estimates"
+        },
+        "samples": 651,
+        "first_sample_seconds": 0.000164,
+        "last_sample_seconds": 660.246871,
+        "sample_interval_seconds": 1.0,
+        "observer_wall_seconds": 0.47611183498702303,
+        "scope": "Original case's sampled process tree, all CPU threads; excludes separate import/Xorg/observer processes; sampling can miss short-lived children and unsampled RSS peaks"
+      },
+      "observed_work": {
+        "growth": {
+          "first_tick": 0,
+          "last_tick": 32769,
+          "completed_ticks": 32769,
+          "requested_ticks": 32768
+        },
+        "manual": {
+          "mature-before-cut": {
+            "steps": 257,
+            "first_tick": 32770,
+            "last_tick": 33026,
+            "counter_sequence_sha256": "7001e4061b06f41b3c18292b585cda3b691cbf0a0a00f94373782d8fa2fa1046",
+            "zero_native_work": true
+          },
+          "damage-response": {
+            "steps": 677,
+            "first_tick": 33027,
+            "last_tick": 33703,
+            "counter_sequence_sha256": "59e255178ab4c23ace9d0cbc76d323fc0e7add1602172f6e3e7d4edd70de23f5",
+            "zero_native_work": false
+          },
+          "mature-after-cut": {
+            "steps": 257,
+            "first_tick": 33704,
+            "last_tick": 33960,
+            "counter_sequence_sha256": "0bff9efeb63f64a2f075b49ccfe54823a261551678e5e40f9d87238e8b5e4eb5",
+            "zero_native_work": true
+          }
+        },
+        "cut_cells": 2670,
+        "live_edit_cells": 13,
+        "cut_tick": 33026,
+        "live_edit_tick": 34027,
+        "capture_population": [
+          "performance-settled",
+          "performance-cut",
+          "performance-recovered",
+          "performance-live-edit",
+          "performance-reopened"
+        ],
+        "recipe_sha256": "e6d4a7a664de9ae02c44ccd72b012181bcf52f926127f8ad4a25677bb909806e",
+        "physical_state_summary_sha256": "9f05e2356ca38161f5760ad58977235d07b87553391255237b19c052764bdb8f",
+        "full_physical_state_identity": null,
+        "identity_limit": "Material census/selected regions are summaries, not complete physical-state identity."
+      },
+      "original_growth_frame_observation": {
+        "play_seconds": 554.862329,
+        "observed_native_ticks": 32769,
+        "frame_distribution": {
+          "n": 10696,
+          "p50_ms": 49.042,
+          "p95_ms": 72.757,
+          "worst_ms": 380.114,
+          "p99_ms": null,
+          "mean_ms": null,
+          "missing_reason": "Original footer retains no complete raw frame-interval vector."
+        },
+        "latest_tick_samples": 10696,
+        "scope": "Original process-frame intervals observed during unchanged Play; neither GPU execution durations nor physical display-present counts. No raw interval vector or p99 is available."
+      },
+      "manual_counter_sequences": {
+        "mature-before-cut": {
+          "steps": 257,
+          "counter_only_sequence_sha256": "e54c8e207ef56b0d9721648f224aa14497e113f73daf095c34d0a63f8a265392",
+          "actual_tick_sequence_sha256": "87ade368b16ac63f9408d63da2492cad4aa26926eb7758cc1751417a94b67798",
+          "work_totals": {
+            "visited_cells": 0,
+            "scheduled_jobs": 0,
+            "eligible_cores": 0,
+            "moves": 0
+          }
+        },
+        "damage-response": {
+          "steps": 677,
+          "counter_only_sequence_sha256": "2083bc933eed49d06874bb895b2aa99451a613f918dd27fb564ba7029cd222ae",
+          "actual_tick_sequence_sha256": "704612250811cfc88d670f210ca84d7d7cd2bd19404ee26ed4737001de20bbf4",
+          "work_totals": {
+            "visited_cells": 29672372,
+            "scheduled_jobs": 35409,
+            "eligible_cores": 35409,
+            "moves": 1856254
+          }
+        },
+        "mature-after-cut": {
+          "steps": 257,
+          "counter_only_sequence_sha256": "e54c8e207ef56b0d9721648f224aa14497e113f73daf095c34d0a63f8a265392",
+          "actual_tick_sequence_sha256": "adebaf11cce898bb5c92c97d4ddbc86809723ffe586bea92ba85a52d9c0f9510",
+          "work_totals": {
+            "visited_cells": 0,
+            "scheduled_jobs": 0,
+            "eligible_cores": 0,
+            "moves": 0
+          }
+        }
+      },
+      "original_checks": 1889,
+      "captures": [
+        {
+          "name": "performance-settled",
+          "sha256": "b884fec592662b7a1a68ca5fc64ff29d7486cb7ea548ec764a12f8c43afe95ef",
+          "bytes": 247961,
+          "publication_witness": {
+            "native_revision": 8293,
+            "native_tick": 33026,
+            "render_serial": 5850,
+            "uploaded_revision": 8293,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          }
+        },
+        {
+          "name": "performance-cut",
+          "sha256": "570918e55c68366f8915e3097036d55e53fe39645e9399da57b4ca969926c93c",
+          "bytes": 249909,
+          "publication_witness": {
+            "native_revision": 10963,
+            "native_tick": 33026,
+            "render_serial": 5851,
+            "uploaded_revision": 10963,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          }
+        },
+        {
+          "name": "performance-recovered",
+          "sha256": "d7cb1d8fe961af9f1fb820582b3a6810895a8cf7af9bd89fe9e5f3575563b28d",
+          "bytes": 292710,
+          "publication_witness": {
+            "native_revision": 11605,
+            "native_tick": 33960,
+            "render_serial": 6493,
+            "uploaded_revision": 11605,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          }
+        },
+        {
+          "name": "performance-live-edit",
+          "sha256": "dbde17f3dc65a8f183029fd503f37a896d6a1725c9b37ce54f994d0ffdf9fc65",
+          "bytes": 292709,
+          "publication_witness": {
+            "native_revision": 11673,
+            "native_tick": 34027,
+            "render_serial": 6535,
+            "uploaded_revision": 11673,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          }
+        },
+        {
+          "name": "performance-reopened",
+          "sha256": "b36e3773c7ae4024a3ffb35bad561fdb3df03531571ada5c746ef65456c81b1b",
+          "bytes": 55830,
+          "publication_witness": {
+            "native_revision": 11674,
+            "native_tick": 0,
+            "render_serial": 6536,
+            "uploaded_revision": 11674,
+            "uploaded_world_generation": 4,
+            "world_generation": 4
+          }
+        }
+      ],
+      "original_phase_observations": {
+        "pre_cut_rest": {
+          "wall_seconds": 12.60641,
+          "native_reported_ms": 16.243738,
+          "components_seconds": {
+            "native_pacing": null,
+            "snapshot_construction": null,
+            "projection": null,
+            "texture_preparation": null,
+            "actual_upload": null,
+            "render_submission": null,
+            "render_completion": null,
+            "workbench_processing": null
+          },
+          "attribution": "sum of complete one-tick acknowledgement intervals; no component separation",
+          "acknowledgement_distribution": {
+            "n": 257,
+            "mean_ms": 49.05217898832685,
+            "p50_ms": 46.684,
+            "p95_ms": 62.801,
+            "p99_ms": 97.174,
+            "worst_ms": 117.113,
+            "sum_ms": 12606.41,
+            "quantile": "nearest_rank"
+          },
+          "native_tick_distribution": {
+            "n": 257,
+            "mean_ms": 0.06320520622568093,
+            "p50_ms": 0.058648,
+            "p95_ms": 0.087441,
+            "p99_ms": 0.316377,
+            "worst_ms": 0.480433,
+            "sum_ms": 16.243738,
+            "quantile": "nearest_rank"
+          },
+          "acknowledgement_minus_reported_native_ms": 12590.166262,
+          "residual_category": "unattributed, includes native pacing and graphical/frame observation",
+          "zero_native_work": true
+        },
+        "damage_response": {
+          "wall_seconds": 40.022487,
+          "native_reported_ms": 9044.685585,
+          "components_seconds": {
+            "native_pacing": null,
+            "snapshot_construction": null,
+            "projection": null,
+            "texture_preparation": null,
+            "actual_upload": null,
+            "render_submission": null,
+            "render_completion": null,
+            "workbench_processing": null
+          },
+          "attribution": "sum of complete one-tick acknowledgement intervals; no component separation",
+          "acknowledgement_distribution": {
+            "n": 677,
+            "mean_ms": 59.117410635155096,
+            "p50_ms": 55.0,
+            "p95_ms": 82.826,
+            "p99_ms": 129.465,
+            "worst_ms": 172.105,
+            "sum_ms": 40022.487,
+            "quantile": "nearest_rank"
+          },
+          "native_tick_distribution": {
+            "n": 677,
+            "mean_ms": 13.359949165435745,
+            "p50_ms": 12.526344,
+            "p95_ms": 29.396643,
+            "p99_ms": 44.218696,
+            "worst_ms": 49.765369,
+            "sum_ms": 9044.685585,
+            "quantile": "nearest_rank"
+          },
+          "acknowledgement_minus_reported_native_ms": 30977.801415,
+          "residual_category": "unattributed, includes native pacing and graphical/frame observation",
+          "zero_native_work": false
+        },
+        "post_cut_rest": {
+          "wall_seconds": 15.766233,
+          "native_reported_ms": 18.816581,
+          "components_seconds": {
+            "native_pacing": null,
+            "snapshot_construction": null,
+            "projection": null,
+            "texture_preparation": null,
+            "actual_upload": null,
+            "render_submission": null,
+            "render_completion": null,
+            "workbench_processing": null
+          },
+          "attribution": "sum of complete one-tick acknowledgement intervals; no component separation",
+          "acknowledgement_distribution": {
+            "n": 257,
+            "mean_ms": 61.34721011673152,
+            "p50_ms": 58.167,
+            "p95_ms": 81.198,
+            "p99_ms": 152.606,
+            "worst_ms": 182.795,
+            "sum_ms": 15766.233,
+            "quantile": "nearest_rank"
+          },
+          "native_tick_distribution": {
+            "n": 257,
+            "mean_ms": 0.07321626848249027,
+            "p50_ms": 0.062955,
+            "p95_ms": 0.1064,
+            "p99_ms": 0.354484,
+            "worst_ms": 0.950581,
+            "sum_ms": 18.816581,
+            "quantile": "nearest_rank"
+          },
+          "acknowledgement_minus_reported_native_ms": 15747.416419000001,
+          "residual_category": "unattributed, includes native pacing and graphical/frame observation",
+          "zero_native_work": true
+        }
+      }
+    },
+    {
+      "index": 1,
+      "arm": "C",
+      "source": "bde1651a7f2c596b8236dd5b1b0c444438cef0f2",
+      "status": "PASS",
+      "case_seconds": 657.056,
+      "route_seconds": 676.0079712909992,
+      "outer_seconds": 676.3107542779999,
+      "receipt_sha256": "11062944ae9a39990a2a9e67694e14a396922d3d06df3f49374ab65718ae15a5",
+      "launch_sha256": "2653b07069f541aa53539ebdf02ce3137566ba0283c96f23b2fa169c26a271d8",
+      "wrapper_sha256": "32032ab2197c9846491f765b570e7a8ec4123948ea15e30621230e63763b6c70",
+      "outer_resources": {
+        "cpu_user_seconds": 3593.734301,
+        "cpu_system_seconds": 100.329598,
+        "peak_resident_kib": 1369912,
+        "voluntary_context_switches": 4466950,
+        "involuntary_context_switches": 2302578,
+        "resource_scope": "RUSAGE_CHILDREN for complete per-arm wrapper, Python observer, Xorg and Godot descendants; not GPU execution time or pure native CPU"
+      },
+      "outer_resources_qualification": "SUPPLEMENTAL_UNQUALIFIED",
+      "outer_resources_source_gap": "The inline orchestrator was not saved before execution. Parent recalls per-child os.wait4, but exact executed source is unavailable. These CPU/RSS/context-switch fields are retained without comparative qualification; only the unchanged original case sampler supplies quantitative resource comparison.",
+      "original_case_sampler_sha256": "347763198ccb5f27f198cef9ae02e02cd4a7205a05c58dc4d9277a94775e2fb9",
+      "sampler_source_custody": "Git source equals B and tools/ is protected by original before/after clean-source gates; the original input-hash dictionary does not list this sampler separately",
+      "case_resources": {
+        "available": true,
+        "cpu_seconds": 3633.96,
+        "rss_bytes": {
+          "n": 647,
+          "units": "bytes",
+          "mean": 1371214874.9057188,
+          "p50": 1387913216,
+          "p95": 1396301824,
+          "p99": 1396957184,
+          "worst": 1396957184,
+          "minimum": 262144,
+          "percentile_scope": "nearest-rank p95/p99, median p50; two process observations per source are not stable tail estimates"
+        },
+        "samples": 647,
+        "first_sample_seconds": 0.000208,
+        "last_sample_seconds": 656.488402,
+        "sample_interval_seconds": 1.0,
+        "observer_wall_seconds": 0.5770593959969119,
+        "scope": "Original case's sampled process tree, all CPU threads; excludes separate import/Xorg/observer processes; sampling can miss short-lived children and unsampled RSS peaks"
+      },
+      "observed_work": {
+        "growth": {
+          "first_tick": 0,
+          "last_tick": 32768,
+          "completed_ticks": 32768,
+          "requested_ticks": 32768
+        },
+        "manual": {
+          "mature-before-cut": {
+            "steps": 257,
+            "first_tick": 32769,
+            "last_tick": 33025,
+            "counter_sequence_sha256": "2ebdfc8be41acddde7ae1a82d6fd0df76ba87159c9175370b6e0bfa023260d58",
+            "zero_native_work": true
+          },
+          "damage-response": {
+            "steps": 722,
+            "first_tick": 33026,
+            "last_tick": 33747,
+            "counter_sequence_sha256": "96dc93b3a48f98681da954801a47aa1c5ceb4183e068adabcf8f3528ff5f97d7",
+            "zero_native_work": false
+          },
+          "mature-after-cut": {
+            "steps": 257,
+            "first_tick": 33748,
+            "last_tick": 34004,
+            "counter_sequence_sha256": "24a041cfe5bfb4730275d14d0a9ac584065c09a0bbc40ef225f9f67c28dabed4",
+            "zero_native_work": true
+          }
+        },
+        "cut_cells": 2670,
+        "live_edit_cells": 13,
+        "cut_tick": 33025,
+        "live_edit_tick": 34068,
+        "capture_population": [
+          "performance-settled",
+          "performance-cut",
+          "performance-recovered",
+          "performance-live-edit",
+          "performance-reopened"
+        ],
+        "recipe_sha256": "e6d4a7a664de9ae02c44ccd72b012181bcf52f926127f8ad4a25677bb909806e",
+        "physical_state_summary_sha256": "cd9bcb9293b68af97c9840579d6c4d9f201e5da221f37617b5a1b43c0c49d39e",
+        "full_physical_state_identity": null,
+        "identity_limit": "Material census/selected regions are summaries, not complete physical-state identity."
+      },
+      "original_growth_frame_observation": {
+        "play_seconds": 559.133665,
+        "observed_native_ticks": 32768,
+        "frame_distribution": {
+          "n": 14961,
+          "p50_ms": 30.212,
+          "p95_ms": 70.597,
+          "worst_ms": 345.242,
+          "p99_ms": null,
+          "mean_ms": null,
+          "missing_reason": "Original footer retains no complete raw frame-interval vector."
+        },
+        "latest_tick_samples": 14955,
+        "scope": "Original process-frame intervals observed during unchanged Play; neither GPU execution durations nor physical display-present counts. No raw interval vector or p99 is available."
+      },
+      "manual_counter_sequences": {
+        "mature-before-cut": {
+          "steps": 257,
+          "counter_only_sequence_sha256": "e54c8e207ef56b0d9721648f224aa14497e113f73daf095c34d0a63f8a265392",
+          "actual_tick_sequence_sha256": "d6e8284797c35f640ebfd66337db87a5df8630354c1fe63729523f61444097d8",
+          "work_totals": {
+            "visited_cells": 0,
+            "scheduled_jobs": 0,
+            "eligible_cores": 0,
+            "moves": 0
+          }
+        },
+        "damage-response": {
+          "steps": 722,
+          "counter_only_sequence_sha256": "b15367a36b850e0a6585157519c379442fea4125864bb0dc723b128c9e99c0d4",
+          "actual_tick_sequence_sha256": "b1ffdbc6c42c794e22c6c714ab0468846228be78c2372871411427f144cb62a0",
+          "work_totals": {
+            "visited_cells": 29881426,
+            "scheduled_jobs": 35636,
+            "eligible_cores": 35636,
+            "moves": 1863426
+          }
+        },
+        "mature-after-cut": {
+          "steps": 257,
+          "counter_only_sequence_sha256": "e54c8e207ef56b0d9721648f224aa14497e113f73daf095c34d0a63f8a265392",
+          "actual_tick_sequence_sha256": "c929dc0c6eac448e1febe150340239a03e357c221e3b55a3eec14db399776bc2",
+          "work_totals": {
+            "visited_cells": 0,
+            "scheduled_jobs": 0,
+            "eligible_cores": 0,
+            "moves": 0
+          }
+        }
+      },
+      "original_checks": 1934,
+      "captures": [
+        {
+          "name": "performance-settled",
+          "sha256": "be27af3b93f2fe9eab648ad91163687d522b1cf2189d9e3f2966334d7df3ff3a",
+          "bytes": 247965,
+          "publication_witness": {
+            "native_revision": 8293,
+            "native_tick": 33025,
+            "render_serial": 5844,
+            "uploaded_revision": 8293,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          }
+        },
+        {
+          "name": "performance-cut",
+          "sha256": "0569f1684e6e68251375405af47603045356ad13cfb3109ce58eb0a7c2486f62",
+          "bytes": 249909,
+          "publication_witness": {
+            "native_revision": 10963,
+            "native_tick": 33025,
+            "render_serial": 5845,
+            "uploaded_revision": 10963,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          }
+        },
+        {
+          "name": "performance-recovered",
+          "sha256": "8cb9c4a8822c494eed563fa0e85deed54e1be0a01a3fedb7bbc54891318d20a8",
+          "bytes": 292118,
+          "publication_witness": {
+            "native_revision": 11650,
+            "native_tick": 34004,
+            "render_serial": 6532,
+            "uploaded_revision": 11650,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          }
+        },
+        {
+          "name": "performance-live-edit",
+          "sha256": "94f36e0ae15e918b6e0f8e2f98961e3bbbfd377e337c512ec1e5a6974a3726a8",
+          "bytes": 292155,
+          "publication_witness": {
+            "native_revision": 11715,
+            "native_tick": 34068,
+            "render_serial": 6573,
+            "uploaded_revision": 11715,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          }
+        },
+        {
+          "name": "performance-reopened",
+          "sha256": "b36e3773c7ae4024a3ffb35bad561fdb3df03531571ada5c746ef65456c81b1b",
+          "bytes": 55830,
+          "publication_witness": {
+            "native_revision": 11716,
+            "native_tick": 0,
+            "render_serial": 6574,
+            "uploaded_revision": 11716,
+            "uploaded_world_generation": 4,
+            "world_generation": 4
+          }
+        }
+      ],
+      "original_phase_observations": {
+        "pre_cut_rest": {
+          "wall_seconds": 8.291360000000001,
+          "native_reported_ms": 18.293048,
+          "components_seconds": {
+            "native_pacing": null,
+            "snapshot_construction": null,
+            "projection": null,
+            "texture_preparation": null,
+            "actual_upload": null,
+            "render_submission": null,
+            "render_completion": null,
+            "workbench_processing": null
+          },
+          "attribution": "sum of complete one-tick acknowledgement intervals; no component separation",
+          "acknowledgement_distribution": {
+            "n": 257,
+            "mean_ms": 32.26210116731518,
+            "p50_ms": 29.242,
+            "p95_ms": 49.318,
+            "p99_ms": 90.292,
+            "worst_ms": 152.277,
+            "sum_ms": 8291.36,
+            "quantile": "nearest_rank"
+          },
+          "native_tick_distribution": {
+            "n": 257,
+            "mean_ms": 0.07117917509727625,
+            "p50_ms": 0.061743,
+            "p95_ms": 0.09241,
+            "p99_ms": 0.323307,
+            "worst_ms": 1.274269,
+            "sum_ms": 18.293048,
+            "quantile": "nearest_rank"
+          },
+          "acknowledgement_minus_reported_native_ms": 8273.066952000001,
+          "residual_category": "unattributed, includes native pacing and graphical/frame observation",
+          "zero_native_work": true
+        },
+        "damage_response": {
+          "wall_seconds": 39.567525,
+          "native_reported_ms": 9122.528442,
+          "components_seconds": {
+            "native_pacing": null,
+            "snapshot_construction": null,
+            "projection": null,
+            "texture_preparation": null,
+            "actual_upload": null,
+            "render_submission": null,
+            "render_completion": null,
+            "workbench_processing": null
+          },
+          "attribution": "sum of complete one-tick acknowledgement intervals; no component separation",
+          "acknowledgement_distribution": {
+            "n": 722,
+            "mean_ms": 54.80266620498615,
+            "p50_ms": 51.505,
+            "p95_ms": 77.657,
+            "p99_ms": 153.613,
+            "worst_ms": 214.861,
+            "sum_ms": 39567.525,
+            "quantile": "nearest_rank"
+          },
+          "native_tick_distribution": {
+            "n": 722,
+            "mean_ms": 12.63508094459834,
+            "p50_ms": 12.481064,
+            "p95_ms": 27.833389,
+            "p99_ms": 34.047512,
+            "worst_ms": 61.153146,
+            "sum_ms": 9122.528442,
+            "quantile": "nearest_rank"
+          },
+          "acknowledgement_minus_reported_native_ms": 30444.996558,
+          "residual_category": "unattributed, includes native pacing and graphical/frame observation",
+          "zero_native_work": false
+        },
+        "post_cut_rest": {
+          "wall_seconds": 9.03125,
+          "native_reported_ms": 20.893425,
+          "components_seconds": {
+            "native_pacing": null,
+            "snapshot_construction": null,
+            "projection": null,
+            "texture_preparation": null,
+            "actual_upload": null,
+            "render_submission": null,
+            "render_completion": null,
+            "workbench_processing": null
+          },
+          "attribution": "sum of complete one-tick acknowledgement intervals; no component separation",
+          "acknowledgement_distribution": {
+            "n": 257,
+            "mean_ms": 35.14105058365759,
+            "p50_ms": 31.376,
+            "p95_ms": 57.847,
+            "p99_ms": 95.999,
+            "worst_ms": 190.046,
+            "sum_ms": 9031.25,
+            "quantile": "nearest_rank"
+          },
+          "native_tick_distribution": {
+            "n": 257,
+            "mean_ms": 0.08129737354085603,
+            "p50_ms": 0.061483,
+            "p95_ms": 0.109285,
+            "p99_ms": 0.918453,
+            "worst_ms": 2.177159,
+            "sum_ms": 20.893425,
+            "quantile": "nearest_rank"
+          },
+          "acknowledgement_minus_reported_native_ms": 9010.356575,
+          "residual_category": "unattributed, includes native pacing and graphical/frame observation",
+          "zero_native_work": true
+        }
+      }
+    },
+    {
+      "index": 2,
+      "arm": "C",
+      "source": "bde1651a7f2c596b8236dd5b1b0c444438cef0f2",
+      "status": "PASS",
+      "case_seconds": 652.715,
+      "route_seconds": 666.2901380620006,
+      "outer_seconds": 666.5470052540004,
+      "receipt_sha256": "52d9fb558931be553dd9db764b6c6e31a58b0de42f440cf3a66784d17d257829",
+      "launch_sha256": "1849ccd2e6ff10ce905aa3b65311e1f7d5185f971ccfac0fb0d2eeeb03eb2c46",
+      "wrapper_sha256": "775e086c2bc7b87fe5fbbd01cfcf644ee36ac76ea00480bfa21597df73f3d9b0",
+      "outer_resources": {
+        "cpu_user_seconds": 3820.609775,
+        "cpu_system_seconds": 104.474995,
+        "peak_resident_kib": 1371284,
+        "voluntary_context_switches": 4728207,
+        "involuntary_context_switches": 2282426,
+        "resource_scope": "RUSAGE_CHILDREN for complete per-arm wrapper, Python observer, Xorg and Godot descendants; not GPU execution time or pure native CPU"
+      },
+      "outer_resources_qualification": "SUPPLEMENTAL_UNQUALIFIED",
+      "outer_resources_source_gap": "The inline orchestrator was not saved before execution. Parent recalls per-child os.wait4, but exact executed source is unavailable. These CPU/RSS/context-switch fields are retained without comparative qualification; only the unchanged original case sampler supplies quantitative resource comparison.",
+      "original_case_sampler_sha256": "347763198ccb5f27f198cef9ae02e02cd4a7205a05c58dc4d9277a94775e2fb9",
+      "sampler_source_custody": "Git source equals B and tools/ is protected by original before/after clean-source gates; the original input-hash dictionary does not list this sampler separately",
+      "case_resources": {
+        "available": true,
+        "cpu_seconds": 3868.16,
+        "rss_bytes": {
+          "n": 644,
+          "units": "bytes",
+          "mean": 1370263590.1614907,
+          "p50": 1387343872.0,
+          "p95": 1402028032,
+          "p99": 1402028032,
+          "worst": 1402028032,
+          "minimum": 262144,
+          "percentile_scope": "nearest-rank p95/p99, median p50; two process observations per source are not stable tail estimates"
+        },
+        "samples": 644,
+        "first_sample_seconds": 0.000162,
+        "last_sample_seconds": 652.581632,
+        "sample_interval_seconds": 1.0,
+        "observer_wall_seconds": 0.5428834430222196,
+        "scope": "Original case's sampled process tree, all CPU threads; excludes separate import/Xorg/observer processes; sampling can miss short-lived children and unsampled RSS peaks"
+      },
+      "observed_work": {
+        "growth": {
+          "first_tick": 0,
+          "last_tick": 32768,
+          "completed_ticks": 32768,
+          "requested_ticks": 32768
+        },
+        "manual": {
+          "mature-before-cut": {
+            "steps": 257,
+            "first_tick": 32769,
+            "last_tick": 33025,
+            "counter_sequence_sha256": "2ebdfc8be41acddde7ae1a82d6fd0df76ba87159c9175370b6e0bfa023260d58",
+            "zero_native_work": true
+          },
+          "damage-response": {
+            "steps": 722,
+            "first_tick": 33026,
+            "last_tick": 33747,
+            "counter_sequence_sha256": "96dc93b3a48f98681da954801a47aa1c5ceb4183e068adabcf8f3528ff5f97d7",
+            "zero_native_work": false
+          },
+          "mature-after-cut": {
+            "steps": 257,
+            "first_tick": 33748,
+            "last_tick": 34004,
+            "counter_sequence_sha256": "24a041cfe5bfb4730275d14d0a9ac584065c09a0bbc40ef225f9f67c28dabed4",
+            "zero_native_work": true
+          }
+        },
+        "cut_cells": 2670,
+        "live_edit_cells": 13,
+        "cut_tick": 33025,
+        "live_edit_tick": 34068,
+        "capture_population": [
+          "performance-settled",
+          "performance-cut",
+          "performance-recovered",
+          "performance-live-edit",
+          "performance-reopened"
+        ],
+        "recipe_sha256": "e6d4a7a664de9ae02c44ccd72b012181bcf52f926127f8ad4a25677bb909806e",
+        "physical_state_summary_sha256": "cd9bcb9293b68af97c9840579d6c4d9f201e5da221f37617b5a1b43c0c49d39e",
+        "full_physical_state_identity": null,
+        "identity_limit": "Material census/selected regions are summaries, not complete physical-state identity."
+      },
+      "original_growth_frame_observation": {
+        "play_seconds": 556.974067,
+        "observed_native_ticks": 32768,
+        "frame_distribution": {
+          "n": 16184,
+          "p50_ms": 28.852,
+          "p95_ms": 59.621,
+          "worst_ms": 186.386,
+          "p99_ms": null,
+          "mean_ms": null,
+          "missing_reason": "Original footer retains no complete raw frame-interval vector."
+        },
+        "latest_tick_samples": 16180,
+        "scope": "Original process-frame intervals observed during unchanged Play; neither GPU execution durations nor physical display-present counts. No raw interval vector or p99 is available."
+      },
+      "manual_counter_sequences": {
+        "mature-before-cut": {
+          "steps": 257,
+          "counter_only_sequence_sha256": "e54c8e207ef56b0d9721648f224aa14497e113f73daf095c34d0a63f8a265392",
+          "actual_tick_sequence_sha256": "d6e8284797c35f640ebfd66337db87a5df8630354c1fe63729523f61444097d8",
+          "work_totals": {
+            "visited_cells": 0,
+            "scheduled_jobs": 0,
+            "eligible_cores": 0,
+            "moves": 0
+          }
+        },
+        "damage-response": {
+          "steps": 722,
+          "counter_only_sequence_sha256": "b15367a36b850e0a6585157519c379442fea4125864bb0dc723b128c9e99c0d4",
+          "actual_tick_sequence_sha256": "b1ffdbc6c42c794e22c6c714ab0468846228be78c2372871411427f144cb62a0",
+          "work_totals": {
+            "visited_cells": 29881426,
+            "scheduled_jobs": 35636,
+            "eligible_cores": 35636,
+            "moves": 1863426
+          }
+        },
+        "mature-after-cut": {
+          "steps": 257,
+          "counter_only_sequence_sha256": "e54c8e207ef56b0d9721648f224aa14497e113f73daf095c34d0a63f8a265392",
+          "actual_tick_sequence_sha256": "c929dc0c6eac448e1febe150340239a03e357c221e3b55a3eec14db399776bc2",
+          "work_totals": {
+            "visited_cells": 0,
+            "scheduled_jobs": 0,
+            "eligible_cores": 0,
+            "moves": 0
+          }
+        }
+      },
+      "original_checks": 1934,
+      "captures": [
+        {
+          "name": "performance-settled",
+          "sha256": "adba9a83ef60d4e67e6cf46920c7e64564ff88624e2ec9c263cabc87fc439749",
+          "bytes": 247965,
+          "publication_witness": {
+            "native_revision": 8293,
+            "native_tick": 33025,
+            "render_serial": 5870,
+            "uploaded_revision": 8293,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          }
+        },
+        {
+          "name": "performance-cut",
+          "sha256": "5cc8575fb189cc9de760aab106321185450b17e00e0fc2825183143e2c2d5c79",
+          "bytes": 249910,
+          "publication_witness": {
+            "native_revision": 10963,
+            "native_tick": 33025,
+            "render_serial": 5871,
+            "uploaded_revision": 10963,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          }
+        },
+        {
+          "name": "performance-recovered",
+          "sha256": "bd93fea16a150022305b70097912ff8c0c8abe337df834d7ad4c17ab4664b462",
+          "bytes": 292117,
+          "publication_witness": {
+            "native_revision": 11650,
+            "native_tick": 34004,
+            "render_serial": 6558,
+            "uploaded_revision": 11650,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          }
+        },
+        {
+          "name": "performance-live-edit",
+          "sha256": "a2aea60206a958a8775f506a1eae9415623fa289d1d80626c469b216ba8d2ec8",
+          "bytes": 292125,
+          "publication_witness": {
+            "native_revision": 11715,
+            "native_tick": 34068,
+            "render_serial": 6599,
+            "uploaded_revision": 11715,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          }
+        },
+        {
+          "name": "performance-reopened",
+          "sha256": "b36e3773c7ae4024a3ffb35bad561fdb3df03531571ada5c746ef65456c81b1b",
+          "bytes": 55830,
+          "publication_witness": {
+            "native_revision": 11716,
+            "native_tick": 0,
+            "render_serial": 6600,
+            "uploaded_revision": 11716,
+            "uploaded_world_generation": 4,
+            "world_generation": 4
+          }
+        }
+      ],
+      "original_phase_observations": {
+        "pre_cut_rest": {
+          "wall_seconds": 8.558109,
+          "native_reported_ms": 16.780575,
+          "components_seconds": {
+            "native_pacing": null,
+            "snapshot_construction": null,
+            "projection": null,
+            "texture_preparation": null,
+            "actual_upload": null,
+            "render_submission": null,
+            "render_completion": null,
+            "workbench_processing": null
+          },
+          "attribution": "sum of complete one-tick acknowledgement intervals; no component separation",
+          "acknowledgement_distribution": {
+            "n": 257,
+            "mean_ms": 33.30003501945525,
+            "p50_ms": 29.765,
+            "p95_ms": 57.107,
+            "p99_ms": 72.044,
+            "worst_ms": 106.181,
+            "sum_ms": 8558.109,
+            "quantile": "nearest_rank"
+          },
+          "native_tick_distribution": {
+            "n": 257,
+            "mean_ms": 0.06529406614785992,
+            "p50_ms": 0.062885,
+            "p95_ms": 0.098579,
+            "p99_ms": 0.261985,
+            "worst_ms": 0.359282,
+            "sum_ms": 16.780575,
+            "quantile": "nearest_rank"
+          },
+          "acknowledgement_minus_reported_native_ms": 8541.328425,
+          "residual_category": "unattributed, includes native pacing and graphical/frame observation",
+          "zero_native_work": true
+        },
+        "damage_response": {
+          "wall_seconds": 39.157032,
+          "native_reported_ms": 9288.207945,
+          "components_seconds": {
+            "native_pacing": null,
+            "snapshot_construction": null,
+            "projection": null,
+            "texture_preparation": null,
+            "actual_upload": null,
+            "render_submission": null,
+            "render_completion": null,
+            "workbench_processing": null
+          },
+          "attribution": "sum of complete one-tick acknowledgement intervals; no component separation",
+          "acknowledgement_distribution": {
+            "n": 722,
+            "mean_ms": 54.23411634349031,
+            "p50_ms": 51.492,
+            "p95_ms": 74.979,
+            "p99_ms": 117.427,
+            "worst_ms": 137.512,
+            "sum_ms": 39157.032,
+            "quantile": "nearest_rank"
+          },
+          "native_tick_distribution": {
+            "n": 722,
+            "mean_ms": 12.864553940443214,
+            "p50_ms": 12.208563,
+            "p95_ms": 29.217476,
+            "p99_ms": 38.711631,
+            "worst_ms": 71.562499,
+            "sum_ms": 9288.207945,
+            "quantile": "nearest_rank"
+          },
+          "acknowledgement_minus_reported_native_ms": 29868.824054999997,
+          "residual_category": "unattributed, includes native pacing and graphical/frame observation",
+          "zero_native_work": false
+        },
+        "post_cut_rest": {
+          "wall_seconds": 8.36326,
+          "native_reported_ms": 15.566883,
+          "components_seconds": {
+            "native_pacing": null,
+            "snapshot_construction": null,
+            "projection": null,
+            "texture_preparation": null,
+            "actual_upload": null,
+            "render_submission": null,
+            "render_completion": null,
+            "workbench_processing": null
+          },
+          "attribution": "sum of complete one-tick acknowledgement intervals; no component separation",
+          "acknowledgement_distribution": {
+            "n": 257,
+            "mean_ms": 32.54186770428016,
+            "p50_ms": 29.608,
+            "p95_ms": 54.983,
+            "p99_ms": 67.414,
+            "worst_ms": 91.032,
+            "sum_ms": 8363.26,
+            "quantile": "nearest_rank"
+          },
+          "native_tick_distribution": {
+            "n": 257,
+            "mean_ms": 0.06057152918287938,
+            "p50_ms": 0.060812,
+            "p95_ms": 0.088243,
+            "p99_ms": 0.117377,
+            "worst_ms": 0.306642,
+            "sum_ms": 15.566883,
+            "quantile": "nearest_rank"
+          },
+          "acknowledgement_minus_reported_native_ms": 8347.693117,
+          "residual_category": "unattributed, includes native pacing and graphical/frame observation",
+          "zero_native_work": true
+        }
+      }
+    },
+    {
+      "index": 3,
+      "arm": "B",
+      "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "status": "PASS",
+      "case_seconds": 651.867,
+      "route_seconds": 666.902539009001,
+      "outer_seconds": 667.2040610149998,
+      "receipt_sha256": "b7f5a997bc5d0eafb893abde583401efbccc2da1b48ab366e77175e16b10950a",
+      "launch_sha256": "23487c7988d153e9f09af7fb520c8938711958b9476c5556fea7bc36c87adae5",
+      "wrapper_sha256": "42c9c463092ff8cf12318f617eed392491dd3701cb30cf3cc0e2576b70500834",
+      "outer_resources": {
+        "cpu_user_seconds": 4123.333952,
+        "cpu_system_seconds": 90.552714,
+        "peak_resident_kib": 1356256,
+        "voluntary_context_switches": 4382452,
+        "involuntary_context_switches": 2438151,
+        "resource_scope": "RUSAGE_CHILDREN for complete per-arm wrapper, Python observer, Xorg and Godot descendants; not GPU execution time or pure native CPU"
+      },
+      "outer_resources_qualification": "SUPPLEMENTAL_UNQUALIFIED",
+      "outer_resources_source_gap": "The inline orchestrator was not saved before execution. Parent recalls per-child os.wait4, but exact executed source is unavailable. These CPU/RSS/context-switch fields are retained without comparative qualification; only the unchanged original case sampler supplies quantitative resource comparison.",
+      "original_case_sampler_sha256": "347763198ccb5f27f198cef9ae02e02cd4a7205a05c58dc4d9277a94775e2fb9",
+      "sampler_source_custody": "Git source equals B and tools/ is protected by original before/after clean-source gates; the original input-hash dictionary does not list this sampler separately",
+      "case_resources": {
+        "available": true,
+        "cpu_seconds": 4162.3,
+        "rss_bytes": {
+          "n": 642,
+          "units": "bytes",
+          "mean": 1362585727.601246,
+          "p50": 1376645120.0,
+          "p95": 1388806144,
+          "p99": 1388806144,
+          "worst": 1388806144,
+          "minimum": 655360,
+          "percentile_scope": "nearest-rank p95/p99, median p50; two process observations per source are not stable tail estimates"
+        },
+        "samples": 642,
+        "first_sample_seconds": 0.000155,
+        "last_sample_seconds": 650.998038,
+        "sample_interval_seconds": 1.0,
+        "observer_wall_seconds": 0.4899592269994173,
+        "scope": "Original case's sampled process tree, all CPU threads; excludes separate import/Xorg/observer processes; sampling can miss short-lived children and unsampled RSS peaks"
+      },
+      "observed_work": {
+        "growth": {
+          "first_tick": 0,
+          "last_tick": 32769,
+          "completed_ticks": 32769,
+          "requested_ticks": 32768
+        },
+        "manual": {
+          "mature-before-cut": {
+            "steps": 257,
+            "first_tick": 32770,
+            "last_tick": 33026,
+            "counter_sequence_sha256": "7001e4061b06f41b3c18292b585cda3b691cbf0a0a00f94373782d8fa2fa1046",
+            "zero_native_work": true
+          },
+          "damage-response": {
+            "steps": 677,
+            "first_tick": 33027,
+            "last_tick": 33703,
+            "counter_sequence_sha256": "59e255178ab4c23ace9d0cbc76d323fc0e7add1602172f6e3e7d4edd70de23f5",
+            "zero_native_work": false
+          },
+          "mature-after-cut": {
+            "steps": 257,
+            "first_tick": 33704,
+            "last_tick": 33960,
+            "counter_sequence_sha256": "0bff9efeb63f64a2f075b49ccfe54823a261551678e5e40f9d87238e8b5e4eb5",
+            "zero_native_work": true
+          }
+        },
+        "cut_cells": 2670,
+        "live_edit_cells": 13,
+        "cut_tick": 33026,
+        "live_edit_tick": 34026,
+        "capture_population": [
+          "performance-settled",
+          "performance-cut",
+          "performance-recovered",
+          "performance-live-edit",
+          "performance-reopened"
+        ],
+        "recipe_sha256": "e6d4a7a664de9ae02c44ccd72b012181bcf52f926127f8ad4a25677bb909806e",
+        "physical_state_summary_sha256": "9f05e2356ca38161f5760ad58977235d07b87553391255237b19c052764bdb8f",
+        "full_physical_state_identity": null,
+        "identity_limit": "Material census/selected regions are summaries, not complete physical-state identity."
+      },
+      "original_growth_frame_observation": {
+        "play_seconds": 554.412223,
+        "observed_native_ticks": 32769,
+        "frame_distribution": {
+          "n": 11610,
+          "p50_ms": 44.018,
+          "p95_ms": 65.324,
+          "worst_ms": 286.37,
+          "p99_ms": null,
+          "mean_ms": null,
+          "missing_reason": "Original footer retains no complete raw frame-interval vector."
+        },
+        "latest_tick_samples": 11610,
+        "scope": "Original process-frame intervals observed during unchanged Play; neither GPU execution durations nor physical display-present counts. No raw interval vector or p99 is available."
+      },
+      "manual_counter_sequences": {
+        "mature-before-cut": {
+          "steps": 257,
+          "counter_only_sequence_sha256": "e54c8e207ef56b0d9721648f224aa14497e113f73daf095c34d0a63f8a265392",
+          "actual_tick_sequence_sha256": "87ade368b16ac63f9408d63da2492cad4aa26926eb7758cc1751417a94b67798",
+          "work_totals": {
+            "visited_cells": 0,
+            "scheduled_jobs": 0,
+            "eligible_cores": 0,
+            "moves": 0
+          }
+        },
+        "damage-response": {
+          "steps": 677,
+          "counter_only_sequence_sha256": "2083bc933eed49d06874bb895b2aa99451a613f918dd27fb564ba7029cd222ae",
+          "actual_tick_sequence_sha256": "704612250811cfc88d670f210ca84d7d7cd2bd19404ee26ed4737001de20bbf4",
+          "work_totals": {
+            "visited_cells": 29672372,
+            "scheduled_jobs": 35409,
+            "eligible_cores": 35409,
+            "moves": 1856254
+          }
+        },
+        "mature-after-cut": {
+          "steps": 257,
+          "counter_only_sequence_sha256": "e54c8e207ef56b0d9721648f224aa14497e113f73daf095c34d0a63f8a265392",
+          "actual_tick_sequence_sha256": "adebaf11cce898bb5c92c97d4ddbc86809723ffe586bea92ba85a52d9c0f9510",
+          "work_totals": {
+            "visited_cells": 0,
+            "scheduled_jobs": 0,
+            "eligible_cores": 0,
+            "moves": 0
+          }
+        }
+      },
+      "original_checks": 1889,
+      "captures": [
+        {
+          "name": "performance-settled",
+          "sha256": "63d00f727355f72bc8603dfecf849d4d01f889fbef69d0bcc2aae628c201bd20",
+          "bytes": 247962,
+          "publication_witness": {
+            "native_revision": 8293,
+            "native_tick": 33026,
+            "render_serial": 5779,
+            "uploaded_revision": 8293,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          }
+        },
+        {
+          "name": "performance-cut",
+          "sha256": "7703ec308fff484f1fcb5e06cba61b27c79470995a31632283c0302aa352b89f",
+          "bytes": 249908,
+          "publication_witness": {
+            "native_revision": 10963,
+            "native_tick": 33026,
+            "render_serial": 5780,
+            "uploaded_revision": 10963,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          }
+        },
+        {
+          "name": "performance-recovered",
+          "sha256": "3d5f46755816d93773bdb829ebf821ac5ac2f7f6a076936604b3a2833cf1098f",
+          "bytes": 292692,
+          "publication_witness": {
+            "native_revision": 11605,
+            "native_tick": 33960,
+            "render_serial": 6422,
+            "uploaded_revision": 11605,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          }
+        },
+        {
+          "name": "performance-live-edit",
+          "sha256": "14fd497d0fc73fece615f4b188171b44871424d1c85311bcae2c9ab2184313e0",
+          "bytes": 292714,
+          "publication_witness": {
+            "native_revision": 11672,
+            "native_tick": 34026,
+            "render_serial": 6464,
+            "uploaded_revision": 11672,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          }
+        },
+        {
+          "name": "performance-reopened",
+          "sha256": "b36e3773c7ae4024a3ffb35bad561fdb3df03531571ada5c746ef65456c81b1b",
+          "bytes": 55830,
+          "publication_witness": {
+            "native_revision": 11673,
+            "native_tick": 0,
+            "render_serial": 6465,
+            "uploaded_revision": 11673,
+            "uploaded_world_generation": 4,
+            "world_generation": 4
+          }
+        }
+      ],
+      "original_phase_observations": {
+        "pre_cut_rest": {
+          "wall_seconds": 12.027700000000001,
+          "native_reported_ms": 16.629012,
+          "components_seconds": {
+            "native_pacing": null,
+            "snapshot_construction": null,
+            "projection": null,
+            "texture_preparation": null,
+            "actual_upload": null,
+            "render_submission": null,
+            "render_completion": null,
+            "workbench_processing": null
+          },
+          "attribution": "sum of complete one-tick acknowledgement intervals; no component separation",
+          "acknowledgement_distribution": {
+            "n": 257,
+            "mean_ms": 46.80038910505837,
+            "p50_ms": 43.899,
+            "p95_ms": 64.27,
+            "p99_ms": 88.424,
+            "worst_ms": 134.849,
+            "sum_ms": 12027.7,
+            "quantile": "nearest_rank"
+          },
+          "native_tick_distribution": {
+            "n": 257,
+            "mean_ms": 0.06470432684824902,
+            "p50_ms": 0.061402,
+            "p95_ms": 0.092048,
+            "p99_ms": 0.261504,
+            "worst_ms": 0.428535,
+            "sum_ms": 16.629012,
+            "quantile": "nearest_rank"
+          },
+          "acknowledgement_minus_reported_native_ms": 12011.070988000001,
+          "residual_category": "unattributed, includes native pacing and graphical/frame observation",
+          "zero_native_work": true
+        },
+        "damage_response": {
+          "wall_seconds": 37.37997,
+          "native_reported_ms": 8731.273018,
+          "components_seconds": {
+            "native_pacing": null,
+            "snapshot_construction": null,
+            "projection": null,
+            "texture_preparation": null,
+            "actual_upload": null,
+            "render_submission": null,
+            "render_completion": null,
+            "workbench_processing": null
+          },
+          "attribution": "sum of complete one-tick acknowledgement intervals; no component separation",
+          "acknowledgement_distribution": {
+            "n": 677,
+            "mean_ms": 55.214135893648454,
+            "p50_ms": 52.745,
+            "p95_ms": 71.526,
+            "p99_ms": 115.256,
+            "worst_ms": 167.946,
+            "sum_ms": 37379.97,
+            "quantile": "nearest_rank"
+          },
+          "native_tick_distribution": {
+            "n": 677,
+            "mean_ms": 12.897005935007385,
+            "p50_ms": 12.820456,
+            "p95_ms": 27.961802,
+            "p99_ms": 33.474962,
+            "worst_ms": 69.96484,
+            "sum_ms": 8731.273018,
+            "quantile": "nearest_rank"
+          },
+          "acknowledgement_minus_reported_native_ms": 28648.696982,
+          "residual_category": "unattributed, includes native pacing and graphical/frame observation",
+          "zero_native_work": false
+        },
+        "post_cut_rest": {
+          "wall_seconds": 11.940378,
+          "native_reported_ms": 15.269626,
+          "components_seconds": {
+            "native_pacing": null,
+            "snapshot_construction": null,
+            "projection": null,
+            "texture_preparation": null,
+            "actual_upload": null,
+            "render_submission": null,
+            "render_completion": null,
+            "workbench_processing": null
+          },
+          "attribution": "sum of complete one-tick acknowledgement intervals; no component separation",
+          "acknowledgement_distribution": {
+            "n": 257,
+            "mean_ms": 46.46061478599222,
+            "p50_ms": 43.752,
+            "p95_ms": 60.816,
+            "p99_ms": 104.05,
+            "worst_ms": 129.287,
+            "sum_ms": 11940.378,
+            "quantile": "nearest_rank"
+          },
+          "native_tick_distribution": {
+            "n": 257,
+            "mean_ms": 0.059414887159533074,
+            "p50_ms": 0.057247,
+            "p95_ms": 0.085368,
+            "p99_ms": 0.267473,
+            "worst_ms": 0.326271,
+            "sum_ms": 15.269626,
+            "quantile": "nearest_rank"
+          },
+          "acknowledgement_minus_reported_native_ms": 11925.108374000001,
+          "residual_category": "unattributed, includes native pacing and graphical/frame observation",
+          "zero_native_work": true
+        }
+      }
+    }
+  ],
+  "populations": {
+    "B": {
+      "original_passes": 2,
+      "case_seconds": {
+        "n": 2,
+        "units": "seconds",
+        "mean": 656.3665,
+        "p50": 656.3665,
+        "p95": 660.866,
+        "p99": 660.866,
+        "worst": 660.866,
+        "minimum": 651.867,
+        "percentile_scope": "nearest-rank p95/p99, median p50; two process observations per source are not stable tail estimates"
+      },
+      "case_cpu_seconds": {
+        "n": 2,
+        "units": "CPU seconds across all process threads",
+        "mean": 4054.62,
+        "p50": 4054.62,
+        "p95": 4162.3,
+        "p99": 4162.3,
+        "worst": 4162.3,
+        "minimum": 3946.94,
+        "percentile_scope": "nearest-rank p95/p99, median p50; two process observations per source are not stable tail estimates"
+      },
+      "duration_scope": "All available observed outcomes, including adverse/censored cases; not an equal-work speedup estimate"
+    },
+    "C": {
+      "original_passes": 2,
+      "case_seconds": {
+        "n": 2,
+        "units": "seconds",
+        "mean": 654.8855000000001,
+        "p50": 654.8855000000001,
+        "p95": 657.056,
+        "p99": 657.056,
+        "worst": 657.056,
+        "minimum": 652.715,
+        "percentile_scope": "nearest-rank p95/p99, median p50; two process observations per source are not stable tail estimates"
+      },
+      "case_cpu_seconds": {
+        "n": 2,
+        "units": "CPU seconds across all process threads",
+        "mean": 3751.06,
+        "p50": 3751.06,
+        "p95": 3868.16,
+        "p99": 3868.16,
+        "worst": 3868.16,
+        "minimum": 3633.96,
+        "percentile_scope": "nearest-rank p95/p99, median p50; two process observations per source are not stable tail estimates"
+      },
+      "duration_scope": "All available observed outcomes, including adverse/censored cases; not an equal-work speedup estimate"
+    }
+  },
+  "original_growth_frame_observations": [
+    {
+      "index": 0,
+      "arm": "B",
+      "play_seconds": 554.862329,
+      "observed_native_ticks": 32769,
+      "frame_distribution": {
+        "n": 10696,
+        "p50_ms": 49.042,
+        "p95_ms": 72.757,
+        "worst_ms": 380.114,
+        "p99_ms": null,
+        "mean_ms": null,
+        "missing_reason": "Original footer retains no complete raw frame-interval vector."
+      },
+      "latest_tick_samples": 10696,
+      "scope": "Original process-frame intervals observed during unchanged Play; neither GPU execution durations nor physical display-present counts. No raw interval vector or p99 is available."
+    },
+    {
+      "index": 1,
+      "arm": "C",
+      "play_seconds": 559.133665,
+      "observed_native_ticks": 32768,
+      "frame_distribution": {
+        "n": 14961,
+        "p50_ms": 30.212,
+        "p95_ms": 70.597,
+        "worst_ms": 345.242,
+        "p99_ms": null,
+        "mean_ms": null,
+        "missing_reason": "Original footer retains no complete raw frame-interval vector."
+      },
+      "latest_tick_samples": 14955,
+      "scope": "Original process-frame intervals observed during unchanged Play; neither GPU execution durations nor physical display-present counts. No raw interval vector or p99 is available."
+    },
+    {
+      "index": 2,
+      "arm": "C",
+      "play_seconds": 556.974067,
+      "observed_native_ticks": 32768,
+      "frame_distribution": {
+        "n": 16184,
+        "p50_ms": 28.852,
+        "p95_ms": 59.621,
+        "worst_ms": 186.386,
+        "p99_ms": null,
+        "mean_ms": null,
+        "missing_reason": "Original footer retains no complete raw frame-interval vector."
+      },
+      "latest_tick_samples": 16180,
+      "scope": "Original process-frame intervals observed during unchanged Play; neither GPU execution durations nor physical display-present counts. No raw interval vector or p99 is available."
+    },
+    {
+      "index": 3,
+      "arm": "B",
+      "play_seconds": 554.412223,
+      "observed_native_ticks": 32769,
+      "frame_distribution": {
+        "n": 11610,
+        "p50_ms": 44.018,
+        "p95_ms": 65.324,
+        "worst_ms": 286.37,
+        "p99_ms": null,
+        "mean_ms": null,
+        "missing_reason": "Original footer retains no complete raw frame-interval vector."
+      },
+      "latest_tick_samples": 11610,
+      "scope": "Original process-frame intervals observed during unchanged Play; neither GPU execution durations nor physical display-present counts. No raw interval vector or p99 is available."
+    }
+  ],
+  "balance_custody": "Same-host identity and sequential source/launch/process receipts are joined; the inline outer controller's exact source is not archived. This limitation does not alter the original source-pinned case runner or its process sampler.",
+  "balanced_population_complete": true,
+  "all_observed_work_summaries_identical": false,
+  "all_complete_manual_counter_sequences_identical": false,
+  "full_native_8_byte_cell_state_identity_available": false,
+  "same_host_equal_work_causal_speedup_qualified": false,
+  "scope": "Unchanged original Linux domain OFF Mature cases, same-host B/C/C/B, original 1200-second deadline. Independent actual source/runtime/config/PNG/work replay. Physical NVIDIA and Windows ANGLE acceptance remain separate.",
+  "causal_limit": "Original growth samples only the latest native publication once per frame; material censuses and selected cut regions are not full 8-byte Cell identity. Differences in actual growth ticks, damage Steps, manual counters or physical summaries disqualify equal-work application acceleration. Even matching retained summaries do not supply missing complete physical/native-work identities.",
+  "timing_limit": "Original growth retains p50/p95/worst but no raw frame vector or p99. Step residual includes native pacing and owner/render observation. Sampled case CPU and outer descendant CPU have distinct scopes; neither is GPU execution time.",
+  "full_independent_report_sha256": "a84cbfa9f79675aafe06a5fddc3d445a0cb2c2d21c1c5b532beda6c8496a5b6c"
+}

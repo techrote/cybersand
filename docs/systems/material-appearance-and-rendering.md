@@ -474,7 +474,7 @@ or replay.
   absence predicate uses the already published native material-domain value
   scanner for built-in RG8 Images of 4,096 through 4,194,304 pixels. It reads
   only the ID lane of the detached complete image, then checks bitmap IDs4/22.
-  It changes no certificate, publication, history, shader or Step authority.
+  It changes no certificate authority, publication, history, shader or Step authority.
   R8, smaller images, unavailable native support and refused domains retain the
   original conversion/count path. `CYBERSAND_VAPOUR_NATIVE_SCAN=0` selects that
   literal comparison path; unset or exact `1` requests the scanner. Local
@@ -532,10 +532,19 @@ HDR precision and existing palette specialization policy are unchanged.
 
 Actual Main replay on native OpenGL software rendering demonstrates an isolated
 emission-pass benefit with exact returned emission bytes and unchanged native
-work. It does not establish physical NVIDIA performance or the net proof cost
-against untouched B. The initial native-Step comparison is retained as adverse
-evidence because one arm's initial previous history differed. Qualification must
-establish both histories through ordinary Apply before measuring equal work.
+work. The separate four-process B/C/C/B replay against untouched B includes the
+net proof-owner cost: 768 measured publications retain exact material/emission
+products and observe lower mean, p95, p99 and worst frame intervals. The final
+Main picture remains animated and is not claimed byte-identical. These software
+observations do not establish physical NVIDIA performance.
+
+The initial native-Step comparison remains adverse because one arm's initial
+previous history differed. The corrected 640-Step comparison establishes both
+histories through ordinary Apply and matches recorded native work/endpoints;
+it retains an active botanical mean/CPU regression. The 128-Step live-body
+comparison also retains worse mean and p99. Optional resource reuse therefore
+does not imply a universal performance default. Original Windows gallery and
+regional-deadline failures remain binding despite local natural completion.
 The [resource ownership contract](../../tools/admission_003/graphical_throughput_006c/publication/OWNERSHIP.md),
 [emission contract and raw readers](../../tools/admission_003/graphical_throughput_006c/render_reuse/README.md)
 and [donor checkpoint](../../tools/admission_003/graphical_throughput_006c/README.md)

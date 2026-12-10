@@ -50,9 +50,11 @@ The first untouched-B local original run independently completes 32,769 growth
 ticks in 554.862329 seconds and the whole original case in 660.866 seconds.
 It passes 1,889 checks and all five captures with 677 damage Steps. This is one
 local native-GL software-rendered baseline, not a cross-host comparison to
-Windows WARP. The remaining original B/C/C/B arms must be retained regardless
-of work differences or outcome. Their original case resource samplers supply
-per-case CPU and observed process-tree RSS.
+Windows WARP. All four original B/C/C/B arms naturally completed, with durations
+660.866/657.056/652.715/651.867 seconds. B used677 damageSteps andC722, so
+whole-case mean656.3665 versus654.8855seconds is not equal-work acceleration.
+Their original case resource samplers supply per-case CPU and observed
+process-tree RSS; the outer controller remains unqualified as described below.
 
 ## Where the remaining time is and is not attributed
 

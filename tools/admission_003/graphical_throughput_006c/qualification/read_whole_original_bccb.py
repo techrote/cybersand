@@ -157,6 +157,13 @@ def read(directory, root):
             require("llvmpipe" in raw and "SCRIPT ERROR:" not in raw and "\nERROR:" not in raw, "Actual software NativeGL log differs")
             terminal = [strict_json(line[len(TERMINAL):]) for line in raw.splitlines() if line.startswith(TERMINAL)][0]
             item["observed_work"] = report["phase_account"]["work"]
+            growth = report["phase_account"]["phases"]["growth"]
+            item["original_growth_frame_observation"] = {
+                "play_seconds": growth["wall_seconds"],
+                "observed_native_ticks": item["observed_work"]["growth"]["completed_ticks"],
+                "frame_distribution": growth["frame_distribution"],
+                "latest_tick_samples": growth["latest_tick_samples"],
+                "scope": "Original process-frame intervals observed during unchanged Play; neither GPU execution durations nor physical display-present counts. No raw interval vector or p99 is available."}
             item["manual_counter_sequences"] = {}
             for phase in ("mature-before-cut", "damage-response", "mature-after-cut"):
                 samples = [sample for sample in terminal["samples"] if sample["phase"] == phase]
@@ -183,6 +190,8 @@ def read(directory, root):
             "status": "INCOMPLETE" if not complete else "ALL_ORIGINALS_PASS" if passes else "ORIGINAL_ADVERSE_OUTCOME",
             "independent_reader_sha256": sha(Path(__file__)), "plan_sha256": sha(plan_path), "balanced_sha256": sha(balanced_path),
             "host": balanced["host"], "arms": arms, "populations": populations,
+            "original_growth_frame_observations": [{"index": item["index"], "arm": item["arm"],
+                **item["original_growth_frame_observation"]} for item in arms if "original_growth_frame_observation" in item],
             "balance_custody": "Same-host identity and sequential source/launch/process receipts are joined; the inline outer controller's exact source is not archived. This limitation does not alter the original source-pinned case runner or its process sampler.",
             "balanced_population_complete": complete, "all_observed_work_summaries_identical": work_same,
             "all_complete_manual_counter_sequences_identical": manual_same,
