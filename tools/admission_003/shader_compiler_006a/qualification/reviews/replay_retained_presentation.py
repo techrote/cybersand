@@ -2,6 +2,7 @@
 """Read a retained original presentation artifact using its unchanged readers."""
 import argparse
 import hashlib
+import importlib
 import json
 from pathlib import Path, PurePosixPath
 import subprocess
@@ -49,10 +50,24 @@ for name,row in report['observer_inputs'].items():
     expected=subprocess.check_output(['git','-C',str(ROOT),'show',source+':'+name])
     digest=row['sha256'] if isinstance(row,dict) else row
     assert sha(expected)==digest, name
-    # Mutable review prose is authenticated at the tested commit. Executable
-    # readers must additionally be identical to the local code being replayed.
-    if name.endswith('.py'):
-        assert (ROOT/name).read_bytes()==expected,name
+# Authenticate every observer input at its actual tested source. Later changes
+# to unrelated recovery utilities do not alter a reader. Independently require
+# every locally imported repository reader module to match that same source.
+controls.modules()
+importlib.import_module('probe_foundation_display_split')
+reader_modules=[]
+for module_name,module in sorted(sys.modules.copy().items()):
+    filename=getattr(module,'__file__',None)
+    if module_name=='__main__' or not filename:
+        continue
+    path=Path(filename).resolve()
+    if not path.is_relative_to(ROOT) or path.suffix!='.py':
+        continue
+    name=path.relative_to(ROOT).as_posix()
+    expected=subprocess.check_output(['git','-C',str(ROOT),'show',source+':'+name])
+    assert path.read_bytes()==expected,name
+    reader_modules.append({'path':name,'sha256':sha(expected)})
+assert {'run_original_controls','run_original_presentation','run_original_full_history'} <= set(sys.modules)
 result=original.validate_original(readback/'original/original',report['family'],source)
 assert result==report['readback']
 tree=subprocess.check_output(['git','-C',str(ROOT),'rev-parse',source+'^{tree}']).decode().strip()
@@ -60,6 +75,6 @@ cache=validate_child_custody(readback/'original/child-observations',source,tree,
 assert cache==report['cache_custody']
 assert report['registered_cases']==original.registration(report['family'])
 assert report['status']=='passed' and report['errors']==[] and report['original_exit_code']==0
-receipt={'schema':'cybersand.006a.parent-original-presentation-replay.v1','source':source,'tree':tree,'artifact':custody['provider'],'all_members':len(members),'all_member_sha256_and_crc':'passed','unchanged_original_reader':result,'cache_custody':'independently_replayed','reader_script_sha256':sha(Path(__file__).read_bytes()),'status':'passed','scope':'Original numerical population only; no gameplay throughput or full admission claim'}
+receipt={'schema':'cybersand.006a.parent-original-presentation-replay.v1','source':source,'tree':tree,'artifact':custody['provider'],'all_members':len(members),'all_member_sha256_and_crc':'passed','unchanged_original_reader':result,'source_identical_imported_reader_modules':reader_modules,'cache_custody':'independently_replayed','reader_script_sha256':sha(Path(__file__).read_bytes()),'status':'passed','scope':'Original numerical population only; no gameplay throughput or full admission claim'}
 a.output.write_text(json.dumps(receipt,indent=2,sort_keys=True)+'\n')
 print(json.dumps(receipt,indent=2))

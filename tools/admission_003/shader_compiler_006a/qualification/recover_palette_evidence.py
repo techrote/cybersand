@@ -173,7 +173,8 @@ def recover(repo: Path, request: dict, population: str, output: Path):
             require(count == tar_identity['bytes'] and value == tar_identity['sha256'], 'Fresh expected Git source archive differs')
             receipt.update(all_original_members=members, retained_original_members=kept,
                 omitted_source_archive={'path': SOURCE_TAR, 'bytes': count, 'sha256': value,
-                    'independent_exact_git_archive_stream_matches': True, 'recovery_command': 'git archive --format=tar ' + source})
+                    'independent_exact_git_archive_stream_matches': True,
+                    'recovery_command': 'GIT_LFS_SKIP_SMUDGE=1 git -c core.autocrlf=false -c core.eol=lf archive --format=tar ' + source})
             with (output / 'scientific-evidence.zip').open('rb') as stream:
                 compact_bytes, compact_sha = stream_hash(stream)
             receipt.update(status='verified-recovery-only', compact_bytes=compact_bytes, compact_sha256=compact_sha,

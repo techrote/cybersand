@@ -1,0 +1,71 @@
+{
+  "schema": "cybersand.006a.specialist2.recovery-volume2-review.v1",
+  "archive": "/workspace/scratch/f9fd77497bad/006a-deliverables/CYBERSAND-006A-Full-HD-Experiments-02.zip",
+  "bytes": 330747434,
+  "sha256": "05ab3d742397366174cf8a8e2f97ad584938c39da2a10c37a76549d52e6b1582",
+  "outer_members_verified": 335,
+  "manifest_members_verified": 334,
+  "source": "65414409617a8613ce717cefe33894cb672570c7",
+  "tree": "6ab07f49b36137ccea66422e613414654a4b5489",
+  "provider_archives": [
+    {
+      "provider_artifact": 16432296006,
+      "sha256": "3c6644ab2ccc8487e6651824675c4d89c5d22b6e986e1faf486a0906dc16c49b",
+      "bytes": 75806425,
+      "original_members_verified": 481,
+      "selected_metadata_copies_joined": 71,
+      "scene_count": 5,
+      "finite_words_in_original_independent_replay": 165888000,
+      "review_sha256": "94604dab20871df6fa195b6e27dc532d1b1c11cc118084135f3b005857164139",
+      "all_raw_byte_equal_provenance_preserved": true,
+      "v1_timing_acceptance": false
+    },
+    {
+      "provider_artifact": 16431769570,
+      "sha256": "8d66e306b2222ca6064608e53207c0d63ba3f925ce45011b7f4591f5259f92d2",
+      "bytes": 83318423,
+      "original_members_verified": 585,
+      "selected_metadata_copies_joined": 81,
+      "scene_count": 4,
+      "finite_words_in_original_independent_replay": 132710400,
+      "review_sha256": "3e70f989c05551c5c8112843b21887a8c6f11bb409035053024cec0b8fbb38a1",
+      "all_raw_byte_equal_provenance_preserved": true,
+      "v1_timing_acceptance": false
+    },
+    {
+      "provider_artifact": 16434617167,
+      "sha256": "6914910e0ffd43267274d0f467d7a49e91c20351d1f0c7d35206974202f2b735",
+      "bytes": 83301451,
+      "original_members_verified": 585,
+      "selected_metadata_copies_joined": 81,
+      "scene_count": 4,
+      "finite_words_in_original_independent_replay": 132710400,
+      "review_sha256": "5ce5f74b233ca5091adff8089ab9e9145dc28df65910a31a2576c3bc15dacbce",
+      "all_raw_byte_equal_provenance_preserved": true,
+      "v1_timing_acceptance": false
+    },
+    {
+      "provider_artifact": 16435028363,
+      "sha256": "838771d88250200e3d185fbba0c1305e6f8a9f779f9e700b7044785cdcd815a6",
+      "bytes": 83426065,
+      "original_members_verified": 585,
+      "selected_metadata_copies_joined": 81,
+      "scene_count": 4,
+      "finite_words_in_original_independent_replay": 132710400,
+      "review_sha256": "163f0c08ad49011613ef5c5a10e2ce6edd3210230e0d444a6f2116854a3c3959",
+      "all_raw_byte_equal_provenance_preserved": true,
+      "v1_timing_acceptance": false
+    }
+  ],
+  "total_nested_members_verified": 2236,
+  "selected_metadata_copies_joined": 314,
+  "all_provider_archive_bytes_exact": true,
+  "original_replay_script_and_review_copies_exact": true,
+  "raw_source_frame_and_interval_data_unchanged": true,
+  "v1_clock_defect_explicitly_retained": true,
+  "all_v1_vectors_untrimmed_and_unqualified": true,
+  "restoration_aliases_safe_relative_paths": true,
+  "restore_helper_execution_not_performed": true,
+  "no_large_raw_files_extracted": true,
+  "result": "VOLUME2_INTERNAL_AND_PROVIDER_CUSTODY_VERIFIED"
+}

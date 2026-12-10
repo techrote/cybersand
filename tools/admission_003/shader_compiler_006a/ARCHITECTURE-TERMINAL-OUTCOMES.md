@@ -133,6 +133,21 @@ See the [complete Workbench raw/vector receipt](execution/reviews/specialist2/wa
 provider ZIP SHA256
 `1c843909330d7a5151442cafdbe5622f3384c80fde82d83102164f54b5d7f6c4`.
 
+The subsequent large-botany control in that same source-pinned followup also
+has all 97 members, four exact/stable captures and 33,177,600 finite float words
+independently verified. All 256 intervals per arm are retained at the corrected
+v2 boundary. Median interval changes −0.1707%, while mean changes only
+−0.000335% and the 95th percentile increases 0.5039%. Paired median changes are
+−0.0306% and −0.1975%, with B/C block drift of +0.2669%/+0.0994%. The sampled
+large-botany mean is effectively unchanged. This supplies a no-material-regression
+control, not a performance gain. Its source/input inventory remains the original
+large-botany fixture; it is not substituted for the separate legacy plant/cell
+panels.
+
+See the [complete botany raw/vector receipt](execution/reviews/specialist2/water-reuse-botanical-v2-independent-review.json),
+provider ZIP SHA256
+`155dcd815dc3153b5e4a5266b3ddaf24aa2733b688b175b4a9ff80d8eb2aebc0`.
+
 ## Corrosion and oriented-rank evidence retained separately
 
 The initial corrosion cohort from
@@ -164,7 +179,39 @@ provider ZIP SHA256
 `95f0d0833f85f079b748dcc4c771d734486eec3d1e0b2b1de0467d0b583cf9ec`.
 
 Neither rank nor corrosion is combined with the retained partial reuse donor.
-Original palette/backend and sampling results, the large-botany v2 followup,
-and the rank v2 result remain separately recorded when their exact terminal
-artifacts are reviewed. Principal disposition and integration boundaries are
-unchanged.
+
+The later corrected rank v2 cohort is now independently replayed: all 297
+members, four exact/stable captures, 33,177,600 finite float words and all 256
+intervals per arm. Median interval is 925.123 ms for B and 915.1935 ms for rank,
+a 1.0733% decrease; mean decreases 1.0853%, 95th percentile 1.1469% and 99th
+percentile 1.4988%. The two paired medians improve 1.0591% and 1.0759%, with very
+small B/C block drift of +0.0265%/+0.0096%; the slower candidate block remains
+below the faster baseline block. This is a credible modest Water component
+alternative on WARP. It has not received the selected source's original
+application/backend qualification, and its cohort is not a direct head-to-head
+comparison against reuse. No changes are combined or gains added together.
+
+See the [rank v2 receipt](execution/reviews/specialist2/water-rank-steady-independent-review.json),
+provider ZIP SHA256
+`469d482a346291752b742e0d6eb5b4135ee6fae4de1113269dd93f04f5faa1a6`.
+The retained partial implementation remains reuse, with the source and donor
+identity stated above. Original palette/backend and sampling outcomes belong
+to the independent qualification record. Principal disposition and integration
+boundaries are unchanged.
+
+## Closed v1 evidence recovery volume
+
+The closed four-cohort v1 archive
+`CYBERSAND-006A-Full-HD-Experiments-02.zip` is 330,747,434 bytes, SHA256
+`05ab3d742397366174cf8a8e2f97ad584938c39da2a10c37a76549d52e6b1582`.
+Independent readback verifies all 335 outer members, 334 manifest entries, the
+four exact original provider ZIPs and all 2,236 nested member hashes/lengths/CRCs.
+The 314 convenience metadata copies join back to their original provider member
+hashes. All four independent replay receipts and the original replay script
+are byte-identical to the source records. Raw science bytes are unchanged and
+every v1 timing vector remains explicitly untrimmed and unqualified. No large
+raw frame files were extracted during verification.
+
+See the [volume2 verification receipt](execution/reviews/specialist2/recovery-volume2-independent-review.json).
+This archive closes the retained v1 experiments; corrected Water and original
+qualification evidence are delivered separately.
