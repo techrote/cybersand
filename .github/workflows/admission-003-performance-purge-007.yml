@@ -51,7 +51,7 @@ jobs:
         run: |
           curl.exe --fail --location --retry 3 --max-time 300 --output "$env:RUNNER_TEMP/godot-007.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
           if ($LASTEXITCODE -ne 0) { throw 'Official engine acquisition failed' }
-          ./tools/pubpres_final/prepare_windows_dependencies.ps1 -Output "$env:RUNNER_TEMP/purge007-dependencies"
+          ./tools/admission_003/performance_purge_007/prepare_dependencies.ps1 -Output "$env:RUNNER_TEMP/purge007-dependencies"
       - name: Assemble exact sources and execute extracted ordinary applications sequentially
         shell: pwsh
         timeout-minutes: 80
