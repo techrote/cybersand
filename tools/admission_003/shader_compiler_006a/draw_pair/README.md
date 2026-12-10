@@ -1,0 +1,101 @@
+# Complete-catalogue draw-pair runtime prototype
+
+**Experimental / Draft/HOLD. This is an additive standalone architecture
+diagnostic. It does not install a Main renderer, replace canonical complete OFF,
+or grant an original Main60, cold90 or numerical qualification result.**
+
+The component compiler-cost result justified testing actual pixels: building
+and complement programs together retained every original material, while their
+measured same-host summed compiler cost was lower than the complete B program.
+That result alone did not prove rendering equivalence, startup, memory or
+steady-state cost. This prototype makes those limitations observable.
+
+## Implemented graph
+
+`run_pair.py` stages exact B source/fixture inputs into a new project for one
+arm. B and pair run in separate processes, projects and seven fresh profile
+roots. An exact official Godot4.7 Windows archive can be authenticated by the
+unchanged original helper. A supplemental executable is explicitly labelled.
+Global driver-cache coldness is not claimed.
+
+`probe_pair.gd` inherits the unchanged original prepass/crossfade fixture
+generators and uses the unchanged finite HDR encoder. The all256-ID first frame
+submits both pair components before the reader, negative controls or any warmup.
+Every active target is frozen before its first readback. Whole graph timing is
+separate: the original active graph is restored and `force_draw` plus
+`force_sync` is measured with the encoder disabled.
+
+| Mode | Active graph under original helper policy |
+|---|---|
+| `direct` | Final target |
+| `cache` | Original combined cache plus final target |
+| `history-grid` | Current/previous side targets plus final, or original settled combined path |
+| `history-raster` | Original necessary physical side targets plus final; unused current side remains disabled |
+
+The standalone adapter mirrors the original helper's control ShaderMaterials
+after every update. Those B controls are never attached to active pair
+drawables. Their creation/parsing remains inside process/first-return timing;
+any actual compiler work they cause remains in the complete emission inventory.
+Both components use the original TextureRect geometry, TEXTURE binding, filter,
+blend/modulation state and immutable current/previous inputs. Every owned target
+has an adjacent pair. Retired original textures are also detached from the
+companion at the next synchronous update.
+
+The bounded shader masks classify the target's own bound TEXTURE publication.
+The previous side therefore uses the previous displayed ID, while literal
+current reads retain the original current alias. Cross-family controls include
+81 versus1 and81 versus2 in both directions; the temporal2 case makes the full
+previous finish observable. Cached pixels belong only to the complement.
+
+Native mode keeps exactly one original B draw in both arms. Existing default/ON
+specialization paths and masks7/31 are not modified or intercepted. The host
+resource-reuse, publication, Main and006C sources are unchanged. A second
+TextureRect remains an explicit006C callback-ownership integration dependency;
+this prototype does not weaken ownership checks or assume that a ColorRect's
+sampler/UV representation is equivalent.
+
+## Populations and evidence
+
+The5-row screening set covers all256IDs, mixed quad-boundary ownership,
+cross-family histories, a settled endpoint and swapped R8 publications. The
+58-row full set adds the original24 transition/extrapolation/program-edit
+descriptors over opaque and transparent backgrounds, R8/RG8 alias swaps, and
+additional ownership boundaries. These are new prototype populations; they
+must not be relabelled as the original registered34/12/139/32 or106/212 gates.
+
+Each process retains all original current/previous input planes and every active
+target's first and steady RGBA32F readback, preserving finite RGBA16F framebuffer
+values through the original encoder. `read_pair.py` independently refuses
+nonfinite values, changed representations, mismatched hashes, omitted rows,
+changed source/engine identity, unequal graph eligibility and stale first frames.
+Cross-arm values must be byte exact, including signed zero. Changed-player and
+missing-companion controls must differ. Pixel failures retain the first actual
+row, target, pixel, channel and float bits, plus complete raw buffers for diagnosis.
+
+The process owner is the existing Windows Job/Linux process-group supervisor.
+Only a naturally completed, wholly closed owned process can supply emitted
+programs. The unchanged pure ANGLE cache decoder retains reconstructed HLSL,
+whole vertex/pixel DXBC, flags and every unparsed cache entry. It does not invoke
+the original Main producer CLI, invent lifecycle markers or equate cache counts
+with D3DCompile API-call counts. All emitted programs require source matching;
+the numerical reader reports that inventory separately from pixel equality.
+
+## Invocation
+
+From the exact published observer commit, with the original verified archive:
+
+```powershell
+python tools/admission_003/shader_compiler_006a/draw_pair/run_pair.py --expected-source <40-character-observer> --godot-archive <official-4.7-zip> --output <new-B-directory> --arm baseline --mode direct --smoke
+python tools/admission_003/shader_compiler_006a/draw_pair/run_pair.py --expected-source <40-character-observer> --godot-archive <official-4.7-zip> --output <new-pair-directory> --arm pair --mode direct --smoke
+python tools/admission_003/shader_compiler_006a/draw_pair/read_pair.py --expected-source <40-character-observer> --baseline <B-directory> --candidate <pair-directory> --output <comparison-json>
+```
+
+Each mode/arm receives a new directory. Omit `--smoke` for58rows. Repeat complete
+same-host cohorts in a balanced order before inferring useful startup or
+steady-state margin. The prototype's1200-second maximum is its own diagnostic
+ceiling; original Main60/cold90 clocks and workflows remain unchanged.
+
+`--godot` accepts a supplemental executable without original engine admission;
+the strict reader requires the exact original archive identity. Omitting both
+engine options only stages the independently inspectable project. Local4.7.2
+parser success establishes syntax only, never actual ANGLE behavior or pixels.

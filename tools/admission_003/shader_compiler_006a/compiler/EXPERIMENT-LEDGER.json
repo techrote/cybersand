@@ -3,7 +3,7 @@
   "cutoff": "2026-12-10T15:15:11.214964+00:00",
   "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
   "selected_application_candidate": null,
-  "scope": "Actual transformed emitted-HLSL compiler specimens and one owned original-compiler CPU profile. Compare timings only within their own balanced same-host matrix. No corrective runtime source is selected. The first private-case gain was reversed by clean repetition. Pair components lack a complete host and all candidate-specific original rendering/startup qualification remains separate.",
+  "scope": "Balanced transformed-HLSL compiler specimens, one owned original-compiler CPU profile, and original application observations. Compare timings only within their own same-host matrix. No corrective runtime source is selected. The private synthetic gain reversed; actual emitted private HLSL has different declaration scope and its own pending balanced timing. Pair components lack a qualified complete production host.",
   "compiler_flags": {
     "flags1": 49152,
     "flags2": 0,
@@ -1106,11 +1106,10 @@
     }
   ],
   "active_at_cutoff": {
-    "run_id": 48576808222,
-    "observer_commit": "ee380ba739d9023816498e8f1a7637443396202e",
-    "population": "Original Main60/cold90 plus separate actual emission for already-launched private-case source",
-    "qualification": "Performance rejection already established by clean direct compiler confirmation. Active run may supply actual source-emission/startup evidence, not restore selection automatically.",
-    "shader_implementation_commit": "70fd72f1fa17ac20f60028e6fbbbb760a17d7dc0"
+    "run_id": 48580815104,
+    "observer_commit": "5dffc5e20a1583aeeb2e2c753bba0bce8cccb678",
+    "population": "Balanced baseline/private-vec4/per-case-RGB/whole-function-RGB/reverse",
+    "qualification": "Direct compiler specimens only; no actual engine or framebuffer/startup qualification"
   },
   "shortlisted_mechanism": null,
   "compiler_profiles": [
@@ -1171,7 +1170,130 @@
     }
   ],
   "next_discriminators": [
-    "Profile-informed RGB/alpha private carrier representation: exact authored operations, no deployment pending actual compiler and numerical results",
-    "Standalone complete two-draw catalogue prototype: both components and all current/previous side ownership counted before first-return; exact framebuffer and steady-state controls mandatory"
+    "Actual engine-emitted private input versus B in balanced repetitions; preserve synthetic versus actual scope distinction",
+    "Two profile-informed RGB/alpha carriers, original operations retained",
+    "Indexed local result joins, valid initialized element only; exact numerical and GPU cost gates required",
+    "Standalone complementary complete catalogue: all active targets and first-return/steady-state costs, then original qualification if supported"
+  ],
+  "application_observations": [
+    {
+      "schema": "cybersand.006a.independent-private-startup-review.v1",
+      "run": 48576808222,
+      "source": "ee380ba739d9023816498e8f1a7637443396202e",
+      "tree": "05e362a6ab5b405fc2ac34f73dfa823facd7e538",
+      "baseline_ancestry_verified": true,
+      "status": "mixed-original-outcome-independently-replayed",
+      "global_driver_cache_coldness": "unverified",
+      "compiler_correction_accepted": false,
+      "actual_input_causality": {
+        "actual_HLSL_sha256": "389bdd9787445774880bdf6b33758e7b20f333554c8edb99547564e00a6c67ad",
+        "synthetic_scope_difference": "Actual115 private colour declarations occur inside existing inner-case blocks; synthetic declarations occur immediately outside those blocks. Compiler specialist review; exact scope re-check pending here.",
+        "whole_DXBC_equal_B": true,
+        "balanced_actual_input_confirmation": "pending",
+        "synthetic_negative_is_actual_input_negative": false
+      },
+      "populations": [
+        {
+          "label": "main-r1",
+          "artifact": 16421435482,
+          "archive_sha256": "3072daf6c7bf5fab9840767e576fe4d9678fd4c6f6a4705b158f4f119c7d796f",
+          "archive_bytes": 5275092,
+          "member_count": 111,
+          "source_inputs_joined": 2002,
+          "original_fixtures_and_readers_sealed": 44,
+          "observer_inputs_sealed": 10,
+          "cpu": {
+            "Name": "Intel(R) Xeon(R) 6973P-C",
+            "Manufacturer": "GenuineIntel",
+            "NumberOfCores": 2,
+            "NumberOfLogicalProcessors": 4,
+            "MaxClockSpeed": 2600
+          },
+          "runner": {
+            "RUNNER_NAME": "GitHub Actions 1000207297",
+            "RUNNER_OS": "Windows",
+            "RUNNER_ARCH": "X64",
+            "ImageOS": "win22",
+            "ImageVersion": "20261207.389.1",
+            "GITHUB_RUN_ID": "48576808222",
+            "GITHUB_RUN_ATTEMPT": "1"
+          },
+          "original_Main60_natural_pass": true,
+          "process_seconds": 74.869,
+          "requested_world_submission_to_return_seconds": 58.65,
+          "native_source_inputs_joined": 153
+        },
+        {
+          "label": "main-r2",
+          "artifact": 16419629662,
+          "archive_sha256": "9a4811e2f2754105f251d58f085aab01bbd7ac94dde02cc549f48d11626430cc",
+          "archive_bytes": 3974508,
+          "member_count": 53,
+          "source_inputs_joined": 2002,
+          "original_fixtures_and_readers_sealed": 44,
+          "observer_inputs_sealed": 10,
+          "cpu": {
+            "Name": "AMD EPYC 7763 64-Core Processor                ",
+            "Manufacturer": "AuthenticAMD",
+            "NumberOfCores": 2,
+            "NumberOfLogicalProcessors": 4,
+            "MaxClockSpeed": 2445
+          },
+          "runner": {
+            "RUNNER_NAME": "GitHub Actions 1000207298",
+            "RUNNER_OS": "Windows",
+            "RUNNER_ARCH": "X64",
+            "ImageOS": "win22",
+            "ImageVersion": "20261129.381.1",
+            "GITHUB_RUN_ID": "48576808222",
+            "GITHUB_RUN_ATTEMPT": "1"
+          },
+          "original_Main60_natural_pass": false,
+          "unchanged_reader_rejects_failure": true,
+          "process_seconds": 73.409,
+          "requested_world_submission_to_return_seconds": 62.401,
+          "native_source_inputs_joined": 153
+        },
+        {
+          "label": "cold-r1",
+          "artifact": 16420896492,
+          "archive_sha256": "3c1d14707fb36dd11faf2bbf9e27ae062ab944478cc6d514c8a6130747de5648",
+          "archive_bytes": 758015,
+          "member_count": 75,
+          "source_inputs_joined": 2002,
+          "original_fixtures_and_readers_sealed": 44,
+          "observer_inputs_sealed": 10,
+          "cpu": {
+            "Name": "AMD EPYC 7763 64-Core Processor                ",
+            "Manufacturer": "AuthenticAMD",
+            "NumberOfCores": 2,
+            "NumberOfLogicalProcessors": 4,
+            "MaxClockSpeed": 2445
+          },
+          "runner": {
+            "RUNNER_NAME": "GitHub Actions 1000207305",
+            "RUNNER_OS": "Windows",
+            "RUNNER_ARCH": "X64",
+            "ImageOS": "win22",
+            "ImageVersion": "20261129.381.1",
+            "GITHUB_RUN_ID": "48576808222",
+            "GITHUB_RUN_ATTEMPT": "1"
+          },
+          "original_cold90_pass": true,
+          "process_seconds": 74.949,
+          "first_return_usec": 66516367,
+          "four_cold_fixture_frame_hashes_match_prior_B": true,
+          "cold_hash_scope": "Four original cold diagnostic hashes only; no full-history visual106/212 or cross-backend qualification credit"
+        }
+      ],
+      "independent_review": {
+        "path": "specialist3-intake/private-startup-independent-review.json",
+        "sha256": "226db2a074006a1737007edd465d3965b048fd2ea78bd31f1d2719739e109068",
+        "bytes": 95028
+      },
+      "interpretation": "Mixed original Main60 result: feasible once, not repeatable. Actual captured HLSL differs from synthetic declaration scope; balanced actual-input timing is still required. Neither a compiler correction nor full original rendering qualification is accepted.",
+      "actual_complete_hlsl_sha256": "389bdd9787445774880bdf6b33758e7b20f333554c8edb99547564e00a6c67ad",
+      "actual_complete_dxbc_sha256": "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+    }
   ]
 }

@@ -4,6 +4,24 @@ Experimental / Draft / HOLD. This isolated mission starts at published B
 `cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f`, tree
 `907bb921f42375afae6b2b909019b5682c7a3ecc`.
 
+## Current measured direction — 10 December 2026
+
+The active palette remains B. Eight completed balanced direct matrices and an
+owned compiler CPU profile are recorded in`compiler/EXPERIMENT-LEDGER.json`.
+The initial private-case gain reversed in a clean synthetic-input repetition;
+the actual application then passed one original Main60 run and failed another.
+Its actual emitted HLSL has a distinct declaration scope despite identical
+whole DXBC, so that input requires its own balanced timing. No production
+compiler correction is selected.
+
+The authenticated profile attributes55.96% of owned samples to Optimize stacks
+and41.72% to Vectorize stacks. Two implemented RGB/alpha carrier representations
+are being measured against original and private-vector controls. A separate
+indexed-local-result constructor tests a different reference-graph boundary.
+The complementary-draw direction is being implemented as a standalone complete
+catalogue diagnostic with exact pixel and whole-graph cost controls. It is not
+yet a production host architecture or an original Main60 result.
+
 ## Scope and ownership
 
 The parent and exactly three specialists investigate actual D3DCompile cost,

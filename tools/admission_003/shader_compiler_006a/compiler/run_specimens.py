@@ -31,6 +31,7 @@ import structured_guards
 import independent_results
 import noise_leaf_loop
 import whole_function_rgb_alpha
+import actual_private_input
 
 ARTIFACT = 16288919309
 RUN = 48309818274
@@ -58,6 +59,11 @@ MATRICES = {
                           "baseline", "case_results_both", "case_results_both", "baseline"],
     "rgb-alpha": ["baseline", "case_results_both", "rgb_alpha_both", "function_rgb_alpha",
                   "function_rgb_alpha", "rgb_alpha_both", "case_results_both", "baseline"],
+    "actual-private": ["baseline", "actual_private", "actual_private", "baseline",
+                       "baseline", "actual_private", "actual_private", "baseline"],
+    "indexed-result": ["baseline", "case_array_both", "case_array_both", "baseline"],
+    "draw-pair-confirmation": ["baseline", "draw_building", "draw_complement",
+                              "draw_complement", "draw_building", "baseline"],
     "case-families": ["baseline", "case_results_building", "case_results_flair", "case_results_both",
                       "case_results_both", "case_results_flair", "case_results_building", "baseline"],
 }
@@ -76,6 +82,7 @@ GENERATOR_PATHS = {
     "case_results_flair": ROOT / "tools/admission_003/shader_compiler_006a/build_case_result_specimens.py",
     "case_bits_both": ROOT / "tools/admission_003/shader_compiler_006a/parent/bit_join.py",
     "rgb_alpha_both": ROOT / "tools/admission_003/shader_compiler_006a/parent/rgb_alpha_carrier.py",
+    "case_array_both": ROOT / "tools/admission_003/shader_compiler_006a/parent/result_array.py",
     "draw_building": ROOT / "tools/admission_003/shader_compiler_006a/build_draw_partition_specimens.py",
     "draw_complement": ROOT / "tools/admission_003/shader_compiler_006a/build_draw_partition_specimens.py",
 }
@@ -84,6 +91,7 @@ GENERATOR_DEPENDENCIES = {name: [GENERATOR_PATHS["bucket_both"]]
 GENERATOR_DEPENDENCIES["case_bits_both"] = [GENERATOR_PATHS["bucket_both"], GENERATOR_PATHS["case_results_both"]]
 GENERATOR_DEPENDENCIES["rgb_alpha_both"] = [GENERATOR_PATHS["bucket_both"], GENERATOR_PATHS["case_results_both"]]
 GENERATOR_DEPENDENCIES["function_rgb_alpha"] = [GENERATOR_PATHS["bucket_both"]]
+GENERATOR_DEPENDENCIES["case_array_both"] = [GENERATOR_PATHS["bucket_both"], GENERATOR_PATHS["case_results_both"]]
 
 
 def generate(raw, arm):
@@ -113,7 +121,7 @@ def generate(raw, arm):
         del sys.path[:len(import_directories)]
     if arm in ("draw_building", "draw_complement"):
         return module.generate_hlsl(raw, arm)
-    if arm in ("case_bits_both", "rgb_alpha_both"):
+    if arm in ("case_bits_both", "rgb_alpha_both", "case_array_both"):
         return module.generate_hlsl(raw)
     if arm == "burn_suffix":
         content = module.transform_hlsl(raw)
@@ -178,6 +186,7 @@ def main():
     parser.add_argument("--expected-source", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--original-archive", type=Path)
+    parser.add_argument("--actual-private-archive", type=Path)
     parser.add_argument("--matrix", choices=MATRICES, default="primary")
     args = parser.parse_args()
     require(os.name == "nt", "Actual Windows compiler execution required")
@@ -218,6 +227,16 @@ def main():
         expected = program / "pixels-0.dxbc"
         require(sha(raw) == INPUT_SHA256 and sha(expected.read_bytes()) == DXBC_SHA256,
                 "Original complete HLSL or whole DXBC identity differs")
+        actual_raw, actual_custody = None, None
+        if "actual_private" in order:
+            actual_client = (None if args.actual_private_archive
+                             else GitHub(os.environ["GITHUB_TOKEN"], timeout=300))
+            actual_raw, actual_custody = actual_private_input.acquire(
+                actual_client, out / "actual-private-original", args.actual_private_archive)
+            require(sha(actual_raw) == actual_private_input.HLSL_SHA256
+                    and actual_custody["expected_output_sha256"] == DXBC_SHA256,
+                    "Actual private input or expected whole output differs")
+            report["actual_private_input"] = actual_custody
         shader = subprocess.check_output(["git", "show", B+":godot/shaders/material_palette.gdshader"], cwd=ROOT, timeout=30)
         report["source_controls"] = local_controls(raw, shader)
         (out / "prospective-staged-material_palette.gdshader").write_bytes(generate_shader(shader))
@@ -243,7 +262,18 @@ def main():
         for i, arm in enumerate(order):
             directory = out / f"{i:02d}-{arm}"
             directory.mkdir()
-            content, transform = generate(raw, arm)
+            if arm == "actual_private":
+                require(actual_raw is not None, "Actual input was not authenticated before timing")
+                content, transform = actual_raw, {
+                    "arm": arm, "engine_emitted": True,
+                    "source": actual_private_input.SOURCE,
+                    "hlsl_sha256": actual_private_input.HLSL_SHA256,
+                    "mechanism": "Exact captured engine input; no synthetic rewrite or scope normalization",
+                    "whole_output_must_equal_baseline": True,
+                    "application_admission": False,
+                }
+            else:
+                content, transform = generate(raw, arm)
             input_path, output, log = directory/"input.hlsl", directory/"compiled.dxbc", directory/"stdout.jsonl"
             input_path.write_bytes(content)
             command = [str(helper), str(input_path), str(expected), str(output), str(compiler), "WARP"]
@@ -260,7 +290,7 @@ def main():
                 events = [strict_json(line.encode("utf-8")) for line in log.read_text(encoding="utf-8").splitlines()]
                 require(all(isinstance(e, dict) for e in events), "Compiler log contains a non-object event")
             except (ValueError, UnicodeError) as error:
-                require(arm != "baseline", "Baseline compiler log is malformed")
+                require(arm not in ("baseline", "actual_private"), "Authenticated original-input compiler log is malformed")
                 trial.update(status="REJECTED malformed compiler log; raw bytes retained", log_error_type=type(error).__name__)
                 write_json(receipt, report)
                 continue
@@ -271,7 +301,7 @@ def main():
             complete = (not timed_out and len(phases) == len(identities) == len(configs) == 1
                         and phases[0]["hresult"] == 0)
             if not complete:
-                require(arm != "baseline", "Baseline compiler trial failed before complete bytecode")
+                require(arm not in ("baseline", "actual_private"), "Authenticated original-input trial failed before complete bytecode")
                 trial["status"] = "REJECTED compiler did not produce complete bytecode"
                 write_json(receipt, report)
                 continue
@@ -280,9 +310,9 @@ def main():
                     and configs[0]["loop_flatten_macro"] == "1"
                     and Path(configs[0]["loaded_compiler"]).resolve() == compiler.resolve(),
                     "Original compiler execution flags or module changed")
-            if arm == "baseline":
+            if arm in ("baseline", "actual_private"):
                 require(code == 0 and identities[0]["equal"] is True and sha(output.read_bytes()) == DXBC_SHA256,
-                        "Baseline did not reproduce entire original DXBC")
+                        "Authenticated original-input trial did not reproduce entire original DXBC")
             elif identities[0]["equal"]:
                 require(code == 0 and sha(output.read_bytes()) == DXBC_SHA256,
                         "Claimed unchanged specimen DXBC differs")

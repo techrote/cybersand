@@ -133,6 +133,25 @@ count alone establishes the optimizer's causal workload. The new case-result
 specimens retain the existing switch graph and are a separate hypothesis;
 their float copies are not selected on source reasoning alone.
 
+The later private-case result must retain both measurements. In
+[leaf/case48570433227](https://github.com/techrote/cybersand/actions/runs/48570433227),
+B mean61.4202492s wall/61.4140625s thread CPU compared with private-case
+55.52848025s/55.5234375s. Both candidate outputs reproduced B's entire DXBC.
+That approximately9.59% result justified a clean repeat, not selection. The
+separate clean `B/C/C/B/B/C/C/B` population
+[48574421945](https://github.com/techrote/cybersand/actions/runs/48574421945)
+reversed the result: B73.21215715s/73.17578125s versus
+candidate76.900083425s/76.875s, with identical complete DXBC again. The apparent
+gain did not reproduce; private-case source is rejected as a sustained compiler
+improvement. Its recoverable source and separately requested actual-engine
+diagnostics remain experimental evidence, not a selected production correction.
+
+The same leaf/case population measured the small noise-leaf loop at
+106.28549775s wall/106.2734375s CPU and its nondeployable explicit-loop-hint
+discriminator at96.4820621s/96.46875s. Both regress against their own B control
+and are rejected. This does not erase the prior source/numerical risks of
+noise reorganization.
+
 ## Complementary draw boundary
 
 A naive multi-stage RGBA16F intermediate changes floating-point values before
@@ -167,6 +186,25 @@ source-bound additive pipeline population as well as the unchanged controls.
 No host, selector, timing boundary, default or canonical shader is changed here.
 The current shader-only source-admission preparer does not approve a future
 multi-file rendering architecture.
+
+The actual first component population
+[48572953392](https://github.com/techrote/cybersand/actions/runs/48572953392)
+measured building8.02451785s wall/8.0234375s CPU and
+complement24.09540515s/24.09375s. Their required sum is32.119923s/32.1171875s,
+against B48.6748565s/48.546875s. The B endpoints drifted substantially
+(40.0192683→57.3304447s), so the roughly34% mean difference is not a final
+startup estimate. Nevertheless the sum of the slower component repetitions,
+33.6243777s, remained below the faster B repetition. This supported implementing
+the bounded standalone actual-pixel prototype in `draw_pair/`; it does not
+qualify a Main architecture. The separate bit-join arm43.8127937s/43.8125s is
+also only a mixed-matrix discriminator and receives no sustained margin claim.
+
+The prototype stages each arm in a fresh separate project/profile, captures
+every active final/cache/side target before and after steady execution, checks
+strict finite HDR words and times the entire active graph. Native remains one
+original draw. Main,006C ownership/resource reuse and canonical shader files are
+untouched. Actual pixel results, complete emitted-program attribution, a short
+balanced compiler repeat and original acceptance gates remain mandatory.
 
 ## Previously rejected routes screened before implementation
 

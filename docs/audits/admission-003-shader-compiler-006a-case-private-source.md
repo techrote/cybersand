@@ -2,15 +2,24 @@
 
 Mission: `ADMISSION-003-SHADER-COMPILER-RENAISSANCE-006A`. Disposition: **Draft/HOLD**.
 
-**Subsequent disposition: rejected as a reliable compiler correction.**
+**Subsequent disposition: unselected; reliable compiler correction not established.**
 Clean confirmation [48574421945](https://github.com/techrote/cybersand/actions/runs/48574421945)
-measured four original B calls at73.21215715s mean and four private-case calls
+measured four original B calls at73.21215715s mean and four synthetic private-case calls
 at76.900083425s mean, a5.037314% regression. Both independent B/C/C/B blocks
 are adverse. All eight outputs still reproduce original whole DXBC. The
 initial9.592551% reduction was not reproduced. The active palette and source
 identity registries are restored to B; this audit, actual public implementation
 and exact-source application observations remain recoverable evidence. This
 record is no longer an active source-admission transition.
+
+Actual engine emission later has a distinct lexical declaration scope and
+HLSL SHA256`389bdd9787445774880bdf6b33758e7b20f333554c8edb99547564e00a6c67ad`.
+Both its captured and independently compiled whole DXBC match B. A balanced
+measurement of this actual input remains separate from the negative synthetic
+confirmation. Original application run48576808222 passes Main r1 at58.650s
+requested-world interval and fails r2 at62.401s, on different CPU families;
+cold90 passes74.949s total. These independently replayed outcomes leave the
+source unselected. See the compiler profile record for the causal distinction.
 
 This source-custody record authenticates the selected committed bytes only. Compiler performance, original Main60/cold90, rendering and numerical qualification remain independently required; this generated record grants no runtime credit.
 

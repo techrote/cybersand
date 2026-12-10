@@ -3,6 +3,13 @@
 10 December 2026. Experimental / Draft / HOLD. This records a promising
 compiler-input result, not final shader selection or application acceptance.
 
+**Subsequent disposition:** the clean synthetic-input repetition regressed
+5.037314%, and the original application has one Main60 pass and one failure.
+The active shader has been restored to B. Actual engine emission differs in
+private declaration scope despite identical whole DXBC, so its balanced direct
+timing is a separate pending question. This initial shortlist is historical;
+the current measured record is`CAUSAL-PROFILE-01.md` and`EXPERIMENT-LEDGER.json`.
+
 ## Observed input effect
 
 [Run48570433227](https://github.com/techrote/cybersand/actions/runs/48570433227),

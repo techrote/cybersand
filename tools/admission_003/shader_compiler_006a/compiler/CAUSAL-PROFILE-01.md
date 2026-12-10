@@ -143,13 +143,34 @@ and all eight complete disassemblies were identical to B. Every raw input,
 output, disassembly and timing/configuration record was independently verified
 in `006a-evidence/specialist1-case-confirmation-review.json`.
 
-The private-case candidate is therefore **rejected as a reliable compiler
+The synthetic private-case input is therefore **rejected as a reliable compiler
 performance correction**. The family discriminator was prepared but its
-dispatch prerequisite failed. An already launched actual-emission producer may
-still establish source-to-engine custody; it does not restore performance or
-application admission. The initial9.59255% favorable matrix remains retained as
+dispatch prerequisite failed. The initial9.59255% favorable matrix remains retained as
 an adverse example of why one balanced population does not establish reliable
 margin. No pass-specific improvement follows from the original-input profile.
+
+### Actual engine input has a separate timing question
+
+The completed application producer in
+[run48576808222](https://github.com/techrote/cybersand/actions/runs/48576808222)
+subsequently supplied actual private-case HLSL, SHA256
+`389bdd9787445774880bdf6b33758e7b20f333554c8edb99547564e00a6c67ad`.
+Its115 private declarations are inside existing inner case blocks; the synthetic
+input puts those declarations just outside the blocks. This is a lexical scope
+difference in addition to mangled identifiers and copy-statement parentheses.
+Both emitted and independently recompiled whole DXBC still match B exactly,
+but identical final code does not establish identical intermediate compiler cost.
+The negative synthetic repetition cannot substitute for a balanced timing of
+this actual captured input. That distinct comparison is being registered.
+
+Original Main60 r1 naturally passes125 assertions and two captures, with a
+58.650-second requested-world interval on an Intel Xeon6973P-C runner. The
+second fresh-host repetition fails the unchanged startup assertion at62.401
+seconds on an AMD EPYC7763 runner. The separate cold90 population passes all
+four original rows in74.949 seconds total. Independent raw-reader, source,
+native-runtime, cache and artifact replay confirms these mixed outcomes. The
+application source remains unselected because repeatable Main60 and a causal
+performance improvement have not been established.
 
 ## Reproduction
 

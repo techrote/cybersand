@@ -33,6 +33,10 @@ import re
 import build_bucket_specimens as common
 
 ARMS = ("draw_building", "draw_complement")
+PROVEN_SHADER_SHA256 = {
+    "draw_building": "bec4b47275b0089c7d94c32fe059d53ecac2916957d37a2c336f0f29e429746e",
+    "draw_complement": "016179b31d0503c710a01f0a5e4aedf31a2a884c9883c0d6c4dbfbd197323f54",
+}
 
 
 def replace_once(text: str, old: str, new: str, label: str) -> str:
@@ -45,7 +49,7 @@ def guarded(original: str, alternative: str) -> str:
     return "#if defined(CYBER_BOUNDED_CROSSFADE)\n" + alternative + "#else\n" + original + "#endif\n"
 
 
-def transform(text: str, arm: str, hlsl: bool) -> tuple[str, dict]:
+def transform(text: str, arm: str, hlsl: bool, *, verify_projection: bool = True) -> tuple[str, dict]:
     if arm not in ARMS:
         raise ValueError("Unregistered draw partition")
     building = arm == "draw_building"
@@ -100,7 +104,7 @@ def transform(text: str, arm: str, hlsl: bool) -> tuple[str, dict]:
         a, _, b = common.function(text, hname)
         if text[a:b] not in result:
             raise ValueError("Original finish body changed: " + helper)
-    if not hlsl:
+    if not hlsl and verify_projection:
         for prefix in ("", "#define CYBER_FULL_HISTORY_TRANSPORT\n"):
             if common.tokens(common.preprocess(prefix + text, False)) != common.tokens(common.preprocess(prefix + result, False)):
                 raise ValueError("Original native projection changed")
@@ -115,7 +119,7 @@ def transform(text: str, arm: str, hlsl: bool) -> tuple[str, dict]:
         "owns_cached_pixels": not building,
         "original_finish_bodies_literal": True, "eight_id_dispatch_literal": True,
         "original_previous_base_history_literal": True,
-        "native_and_native_full_history_projection_exact": not hlsl,
+        "native_and_native_full_history_projection_exact": not hlsl and verify_projection,
         "new_floating_point_arithmetic": 0, "new_uniforms": 0,
         "new_discard_sites": 2 if building else 1,
         "required_population": list(ARMS),
@@ -137,6 +141,25 @@ def generate_shader(raw: bytes, arm: str) -> tuple[bytes, dict]:
     if common.digest(text) != common.SHADER_SHA256:
         raise ValueError("Only exact B palette source admitted")
     result, proof = transform(text, arm, False)
+    return result.encode("utf-8"), proof
+
+
+def generate_runtime_shader(raw: bytes, arm: str) -> tuple[bytes, dict]:
+    """Portable reconstruction of exactly the two already token-proven sources.
+
+    Windows need not provide an unrelated cpp toolchain. This does not accept a
+    new shader or weaken generate_shader's preprocessor proof: both the original
+    input and the complete reconstructed output must match frozen identities.
+    """
+    text = raw.decode("utf-8")
+    if common.digest(text) != common.SHADER_SHA256 or arm not in PROVEN_SHADER_SHA256:
+        raise ValueError("Exact B and a source-proven component required")
+    result, proof = transform(text, arm, False, verify_projection=False)
+    if common.digest(result) != PROVEN_SHADER_SHA256[arm]:
+        raise ValueError("Portable component differs from native-token-proven source")
+    proof.update(native_projection_checked_this_execution=False,
+                 known_native_token_proven_source_sha256=PROVEN_SHADER_SHA256[arm],
+                 portable_source_identity_exact=True)
     return result.encode("utf-8"), proof
 
 
