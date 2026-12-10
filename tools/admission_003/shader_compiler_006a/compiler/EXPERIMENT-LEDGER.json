@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.006a.compiler-experiment-ledger.v1",
-  "cutoff": "2026-12-10T15:45:52.039358+00:00",
+  "cutoff": "2026-12-10T15:59:01.904201+00:00",
   "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
   "selected_application_candidate": null,
   "scope": "Balanced transformed-HLSL compiler specimens, one owned original-compiler CPU profile, and original application observations. Compare timings only within their own same-host matrix. No corrective runtime source is selected. The private synthetic gain reversed; actual emitted private HLSL has different declaration scope and its own pending balanced timing. Pair components lack a qualified complete production host.",
@@ -1257,14 +1257,145 @@
           "sha256": "40b413fc6f8837506e7456980cb37129d7e740376bf5e4f0634bdeb366eb1fe6"
         }
       ]
+    },
+    {
+      "run_id": 48582462589,
+      "provider_url": "https://github.com/techrote/cybersand/actions/runs/48582462589",
+      "artifact_id": 16422168649,
+      "archive_sha256": "14d0e1c6a3845f08be3ed1ce96f0b41f549b82641dd4d974c1a562373f94cf0e",
+      "archive_bytes": 8844756,
+      "raw_specimens_sha256": "f8eb712fe7a3e30d9c39bfb81e2601848e1067447a1fa187df9d4f4aac273b19",
+      "observer_commit": "4894cc263cc8e090ab76af842682ebec0ead4259",
+      "observer_tree": "6c0806ca7036640a7cc254778918770cb13e612a",
+      "host": {
+        "cpu_count": 4,
+        "machine": "AMD64",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+        "runner": {
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "48582462589",
+          "ImageOS": "win22",
+          "ImageVersion": "20261207.389.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_NAME": "GitHub Actions 1000207315",
+          "RUNNER_OS": "Windows"
+        }
+      },
+      "compiler": {
+        "bytes": 4575232,
+        "sha256": "e37a92636c21318c95894fa24d779db124f8923f4e77b2f35714275cf81a32f7"
+      },
+      "matrix": "actual-private",
+      "order": [
+        "baseline",
+        "actual_private",
+        "actual_private",
+        "baseline",
+        "baseline",
+        "actual_private",
+        "actual_private",
+        "baseline"
+      ],
+      "api_watchdog_seconds": 180,
+      "arms": [
+        {
+          "arm": "actual_private",
+          "trials": 4,
+          "completed": 4,
+          "timeouts": 0,
+          "input_sha256": [
+            "389bdd9787445774880bdf6b33758e7b20f333554c8edb99547564e00a6c67ad"
+          ],
+          "whole_dxbc_sha256": [
+            "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+          ],
+          "wall_seconds": [
+            52.7100884,
+            51.7960175,
+            51.9060748,
+            60.2402731
+          ],
+          "thread_cpu_seconds": [
+            52.703125,
+            51.796875,
+            51.90625,
+            60.25
+          ],
+          "mean_wall_seconds": 54.16311345,
+          "mean_thread_cpu_seconds": 54.1640625,
+          "change_from_baseline_percent": -5.827019508217268,
+          "actual_engine_emission": "AUTHENTICATED exact original captured input",
+          "disposition": "PARTIAL POSITIVE measured actual-input mean; insufficient Main60 reliability or45-second margin; unselected"
+        },
+        {
+          "arm": "baseline",
+          "trials": 4,
+          "completed": 4,
+          "timeouts": 0,
+          "input_sha256": [
+            "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342"
+          ],
+          "whole_dxbc_sha256": [
+            "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+          ],
+          "wall_seconds": [
+            57.6669203,
+            56.8598583,
+            57.4388224,
+            58.092376
+          ],
+          "thread_cpu_seconds": [
+            57.671875,
+            56.84375,
+            57.4375,
+            58.078125
+          ],
+          "mean_wall_seconds": 57.51449425,
+          "mean_thread_cpu_seconds": 57.5078125,
+          "change_from_baseline_percent": 0.0,
+          "actual_engine_emission": "AUTHENTICATED exact original captured input",
+          "disposition": "RETAINED baseline"
+        }
+      ],
+      "blocks": [
+        {
+          "baseline_wall_seconds": 57.2633893,
+          "candidate_wall_seconds": 52.25305295,
+          "candidate_improvement_percent": 8.749632900265658
+        },
+        {
+          "baseline_wall_seconds": 57.7655992,
+          "candidate_wall_seconds": 56.07317395,
+          "candidate_improvement_percent": 2.929815103519262
+        }
+      ],
+      "all_eight_whole_dxbc_equal_B": true,
+      "variance_limit": "Final actual candidate60.2402731seconds is slower than every B repetition; mean gain cannot establish predictable startup margin",
+      "independent_reviews": [
+        {
+          "path": "006a-evidence/specialist1-actual-private-compiler-review.json",
+          "sha256": "9c1399b089d531cec98ecf75ead21fb5dc867c01795ddf717c3cf73a1a3aeb7a"
+        },
+        {
+          "path": "specialist3-intake/actual-private-compiler-independent-review.json",
+          "sha256": "7717820f6500214b05a7818180b5c9aac4f9e8b33293afe86967e917baafc9fb"
+        }
+      ]
     }
   ],
-  "active_at_cutoff": {
-    "run_id": 48582462589,
-    "observer_commit": "4894cc263cc8e090ab76af842682ebec0ead4259",
-    "population": "Actual captured private HLSL versus B in two balanced ABBA blocks",
-    "qualification": "Same original whole DXBC required for every actual-input trial; no new application credit"
-  },
+  "active_at_cutoff": [
+    {
+      "run_id": 48585956500,
+      "source": "6d53b60a682af514500b82948b523a5bdefa1cf4",
+      "population": "Original versus indexed local result four-call ABBA"
+    },
+    {
+      "run_id": 48585956204,
+      "source": "6d53b60a682af514500b82948b523a5bdefa1cf4",
+      "population": "Corrected first-counter five-row legacy pair and three steady samples per row"
+    }
+  ],
   "shortlisted_mechanism": null,
   "compiler_profiles": [
     {

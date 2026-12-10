@@ -74,8 +74,33 @@ that population. `actual_private_input.py` imports the exact observed input from
 the pinned provider archive, checks nine independently hashed custody members,
 the complete-OFF producer, original engine/native/compiler identities and full
 bytecode reproduction, and returns the bytes without rewriting them. All
-acquisition occurs before the next compiler trial clocks. The positive control
-and20 corrupted-evidence refusals are retained.
+acquisition occurs before the compiler trial clocks. The positive control and
+20 corrupted-evidence refusals are retained.
+
+The exact actual input subsequently completed two balanced ABBA blocks in
+[run48582462589](https://github.com/techrote/cybersand/actions/runs/48582462589),
+artifact16422168649. Its 8,844,756-byte archive has SHA256
+`14d0e1c6a3845f08be3ed1ce96f0b41f549b82641dd4d974c1a562373f94cf0e`.
+All80 members,12 pinned observer inputs and all eight raw compiler records were
+independently checked. The E37A module, original flags49152/0,180s child bound,
+complete input identity and complete original DXBC reproduction held in every
+trial.
+
+| Population | B wall mean | Actual private wall mean | Improvement |
+|---|---:|---:|---:|
+| First ABBA block |57.2633893s|52.25305295s|8.74963%|
+| Second ABBA block |57.7655992s|56.07317395s|2.92982%|
+| All eight trials |57.51449425s|54.16311345s|5.82702%|
+| Thread CPU, all eight |57.5078125s|54.1640625s|5.81443%|
+
+This is a modest measured improvement for the actual input, distinct from the
+negative synthetic result. All eight full DXBCs and disassemblies still equal
+B. The candidate's individual wall times were52.7100884,51.7960175,51.9060748,
+and60.2402731 seconds. Its final repetition was slower than every baseline
+repetition, and none achieved the45s engineering objective on this host. This
+population therefore establishes a useful partial compiler result, not reliable
+Main60 margin. It does not identify which particular scope/name/copy difference
+caused the improvement, or measure candidate-specific optimizer-pass costs.
 
 The actual shader also has insufficient startup reliability: original Main
 repetition1 naturally completed all125 assertions/two captures at58.650s
@@ -87,8 +112,8 @@ source review. A single successful Main does not select the source for admission
 Captured bytecode identity proves preservation for this exact complete ordinary
 program and binding layout. It does not substitute for the original native
 historical atlas, full-history transport, specialized-domain and strict
-cross-backend populations. This mechanism remains unselected while its actual
-balanced compiler result is pending.
+cross-backend populations. This mechanism remains unselected because the
+measured improvement is insufficient to establish reliable original startup.
 
 ## Reproduction and retained records
 
@@ -107,3 +132,7 @@ permitted identifier mapping is listed. The exact input-import control is
 `specialist1-specimens/actual-private-input-controls.json`. The original artifact
 retains source templates, full bytecodes, cache custody, original producer and
 API logs, engine/compiler observations and original Main evidence.
+`006a-evidence/specialist1-actual-private-compiler-review.json` retains the full
+eight-trial independent replay, source/provider joins, exact flags and both
+ABBA block calculations. The earlier synthetic adverse result remains retained
+under its own input hash and population.

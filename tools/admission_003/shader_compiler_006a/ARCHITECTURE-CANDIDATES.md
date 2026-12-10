@@ -142,9 +142,23 @@ separate clean `B/C/C/B/B/C/C/B` population
 [48574421945](https://github.com/techrote/cybersand/actions/runs/48574421945)
 reversed the result: B73.21215715s/73.17578125s versus
 candidate76.900083425s/76.875s, with identical complete DXBC again. The apparent
-gain did not reproduce; private-case source is rejected as a sustained compiler
-improvement. Its recoverable source and separately requested actual-engine
-diagnostics remain experimental evidence, not a selected production correction.
+gain did not reproduce; that synthetic private-case input is rejected as a
+sustained compiler improvement. Actual Godot emission subsequently placed the
+115 private declarations inside their existing inner blocks, where the earlier
+synthetic specimen placed them outside. Both programs produce B's whole DXBC,
+but their intermediate compiler input and lexical scopes differ.
+
+The separate actual-emitted-input ABBAABBA population
+[48582462589](https://github.com/techrote/cybersand/actions/runs/48582462589)
+measured B57.51449425s wall/57.5078125s thread CPU against
+actual-private54.16311345s/54.1640625s, an observed5.8270% mean wall reduction.
+All eight complete DXBCs equal B. One candidate call took60.2402731s, slower
+than every baseline call, so this modest mean gain supplies no45-second margin
+or repeatable original Main60 acceptance. The actual-source application had one
+Main60 pass and one failure, while its separate cold90 passed. See the source,
+scope and application reconciliation in `compiler/PRIVATE-ENGINE-EMISSION.md`
+and `qualification/INDEPENDENT-REVIEW.md`. The recoverable implementation remains
+experimental; active production source stays exact B.
 
 The same leaf/case population measured the small noise-leaf loop at
 106.28549775s wall/106.2734375s CPU and its nondeployable explicit-loop-hint

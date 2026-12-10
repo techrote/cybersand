@@ -6,20 +6,27 @@ Experimental / Draft / HOLD. This isolated mission starts at published B
 
 ## Current measured direction — 10 December 2026
 
-The active palette remains B. Eight completed balanced direct matrices and an
+The active palette remains B. Ten completed balanced direct matrices and an
 owned compiler CPU profile are recorded in`compiler/EXPERIMENT-LEDGER.json`.
 The initial private-case gain reversed in a clean synthetic-input repetition;
 the actual application then passed one original Main60 run and failed another.
 Its actual emitted HLSL has a distinct declaration scope despite identical
-whole DXBC, so that input requires its own balanced timing. No production
-compiler correction is selected.
+whole DXBC, and its separately measured actual input averages5.827% faster across twoABBA
+blocks, with one adverse candidate repetition. No production compiler correction
+is selected.
 
 The authenticated profile attributes55.96% of owned samples to Optimize stacks
 and41.72% to Vectorize stacks. Two implemented RGB/alpha carrier representations
-are being measured against original and private-vector controls. A separate
-indexed-local-result constructor tests a different reference-graph boundary.
-The complementary-draw direction is being implemented as a standalone complete
-catalogue diagnostic with exact pixel and whole-graph cost controls. It is not
+were measured against original and private-vector controls: per-case and
+whole-function forms were16.03% and17.30% slower, respectively, despite identical
+whole DXBC. A separate indexed-local-result constructor tests a different
+reference-graph boundary.
+The complementary-draw direction has an actual standalone complete-catalogue
+diagnostic with exact pixel and whole-graph cost controls. Its initial
+discard-only screen was numerically exact but had invalid frame-counter evidence
+and adverse steady cost; actual bytecode showed material work after discard.
+The counter observation is corrected without moving the first-return clock,
+and an explicit ownership guard is the next measured representation. It is not
 yet a production host architecture or an original Main60 result.
 
 ## Scope and ownership

@@ -92,8 +92,8 @@ cold diagnostic images do not supply the original 106/212 visual qualification.
 
 ## Compiler and numerical findings
 
-Direct compiler archives were independently checked through the RGB/alpha matrix
-`48580815104`: exact source inputs, requested order, original 180-second child
+Direct compiler archives were independently checked through the actual-input
+matrix `48582462589`: exact source inputs, requested order, original 180-second child
 watchdogs, original compiler module/flags, raw wall/thread CPU events, DXBC
 containers, instruction records and balanced means. Synthetic bucket, burn,
 staged/loop, exclusive-building, once-loop, ambient single-exit, structured
@@ -120,8 +120,17 @@ declared-local renaming. Every remaining arithmetic/literal/call/control token
 and the outside-function token stream matched. The scope differences remain
 explicit because they can affect compiler analysis. The synthetic negative
 confirmation cannot substitute for a balanced measurement of actual `389bdd`.
-The exact actual-input importer is independently authenticated; that separate
-balanced measurement was pending at this snapshot.
+The exact actual-input importer is independently authenticated. Its separate
+actual-input ABBAABBA experiment `48582462589`, artifact `16422168649`, measured
+four B compiler calls at 57.51449425 seconds mean wall / 57.5078125 seconds thread
+CPU and four actual P calls at 54.16311345 / 54.1640625 seconds, an observed
+5.8270% wall reduction. The two balanced blocks improved 8.7496% and 2.9298%.
+All eight whole DXBC outputs equalled B. One candidate call took 60.2402731
+seconds, slower than every baseline call. This is modest positive evidence for
+the actual emitted input, distinct from the adverse synthetic-input results;
+it does not establish the desired 45-second margin or repeatable original Main60
+acceptance. Provider custody, all 80 archive members and 21 committed observer
+inputs were independently verified.
 
 The actual P cached pixel DXBC and its subsequent direct reproduction both equal
 the complete B DXBC
@@ -179,6 +188,26 @@ pre-submission warmup or changed original deadline. Three steady samples address
 the concrete runtime concern. A valid rerun, actual emitted-program inventory,
 full-history/cache/edge populations and a whole-frame cost assessment remain
 required before considering Main integration.
+
+An additive standalone cache decoder was independently checked against the
+original parser and pinned ANGLE source. It preserves the actual 000/100
+workaround triplets and requires the conditional-discard marker for 100; the
+original parser still refuses that triplet. The metadata's `skipOptimization`
+field is a D3D9 workaround, and is not an observed D3DCompile flag. The failed
+first cohort's building/complement whole DXBC matches the prior O2 direct
+component output, but failed producer exit status remains disqualifying.
+
+The separately registered guarded representation, implementation `c66051a85`,
+encloses each owned material region in explicit control flow while preserving
+the implicit CanvasItem sample before every new branch. Independent complete
+source inverses recover both original discard-only components byte-for-byte;
+native ordinary/full-history token streams equal B. All 1,036 ownership cases
+covering cached/uncached, inside/outside, byte IDs and signed boundary IDs select
+exactly one component. Remaining named samples use explicit LOD or texelFetch,
+with no derivative or atomic calls in active source. This supports a bounded
+five-row experiment only. Actual compiler branch retention, rounding, complete
+finite framebuffer equality and whole-graph rendering cost remain unobserved
+for this representation at this snapshot.
 
 Any eventual shader or architecture selection still needs the affected original
 native GL byte-exact atlas, actual ANGLE cohorts, original cross-backend/PNG

@@ -24,6 +24,7 @@ import time
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import build_draw_partition_specimens as specimens
+import build_guarded_draw_partition_specimens as guarded_specimens
 
 BASELINE = "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f"
 BASELINE_TREE = "907bb921f42375afae6b2b909019b5682c7a3ecc"
@@ -118,7 +119,12 @@ def extracted_domain_plane(raw: bytes) -> tuple[bytes, dict]:
 
 
 def stage(repo: Path, destination: Path, arm: str, mode: str, domain: str,
-          driver: str, smoke: bool, expected_source: str | None) -> dict:
+          driver: str, smoke: bool, expected_source: str | None,
+          pair_representation: str = "discard") -> dict:
+    if pair_representation not in {"discard", "guarded"}:
+        raise ValueError("Unregistered pair source representation")
+    if pair_representation != "discard" and (arm != "pair" or domain != "complete-bounded"):
+        raise ValueError("Guarded ownership belongs only to an explicit bounded pair arm")
     destination.mkdir(parents=True, exist_ok=False)
     project = destination / "project"
     project.mkdir()
@@ -131,7 +137,8 @@ def stage(repo: Path, destination: Path, arm: str, mode: str, domain: str,
         raise ValueError("Observer source differs from explicit source pin")
     explicit_inputs = {}
     for path in (HERE / "run_pair.py", HERE / "read_pair.py", HERE / "probe_pair.gd", HERE / "pair_adapter.gd",
-                 HERE.parent / "build_draw_partition_specimens.py", HERE.parent / "build_bucket_specimens.py",
+                 HERE.parent / "build_draw_partition_specimens.py", HERE.parent / "build_guarded_draw_partition_specimens.py",
+                 HERE.parent / "build_bucket_specimens.py",
                  repo / "tools/pubpres_playability_build/process_owner.py",
                  repo / "tools/admission_003/material_domain/angle_program_probe.py"):
         data = path.read_bytes()
@@ -166,8 +173,9 @@ def stage(repo: Path, destination: Path, arm: str, mode: str, domain: str,
     control_sha = sha(control)
     programs = {}
     if arm == "pair" and domain == "complete-bounded":
+        constructor = guarded_specimens if pair_representation == "guarded" else specimens
         for name in specimens.ARMS:
-            data, proof = specimens.generate_runtime_shader(baseline, name)
+            data, proof = constructor.generate_runtime_shader(baseline, name)
             data = prefix + data
             path = project / "diagnostic" / (name + ".gdshader")
             path.write_bytes(data)
@@ -181,7 +189,8 @@ def stage(repo: Path, destination: Path, arm: str, mode: str, domain: str,
     frames.mkdir()
     request = {"schema": "cybersand.006a.draw-pair-request.v1", "arm": arm, "mode": mode,
                "domain": domain, "driver": driver, "smoke": smoke, "output": str(frames.resolve()),
-               "baseline_sha256": BASELINE_SHADER, "control_sha256": control_sha, "programs": programs}
+               "baseline_sha256": BASELINE_SHADER, "control_sha256": control_sha, "programs": programs,
+               "pair_representation": pair_representation}
     write_json(destination / "request.json", request)
     manifest = {"schema": "cybersand.006a.draw-pair-stage.v1", "baseline": BASELINE,
                 "baseline_tree": BASELINE_TREE, "observer": head, "observer_source_pin": expected_source,
@@ -344,6 +353,8 @@ def main() -> int:
     parser.add_argument("--expected-source")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--arm", choices=("baseline", "pair"), required=True)
+    parser.add_argument("--pair-representation", choices=("discard", "guarded"), default="discard",
+                        help="Separate source representations; the original discard-only experiment remains reproducible")
     parser.add_argument("--mode", choices=("direct", "cache", "history-grid", "history-raster"), default="direct")
     parser.add_argument("--domain", choices=("complete-bounded", "native"), default="complete-bounded")
     parser.add_argument("--driver", choices=("opengl3", "opengl3_angle"), default="opengl3_angle")
@@ -356,7 +367,8 @@ def main() -> int:
     if args.timeout <= 0 or args.timeout > 1200:
         parser.error("Standalone process deadline must be positive and at most1200seconds")
     output = args.output.resolve()
-    stage(args.repo.resolve(), output, args.arm, args.mode, args.domain, args.driver, args.smoke, args.expected_source)
+    stage(args.repo.resolve(), output, args.arm, args.mode, args.domain, args.driver, args.smoke, args.expected_source,
+          args.pair_representation)
     godot = args.godot.resolve(strict=True) if args.godot else None
     engine_identity = {"scope": "supplementary executable, not original engine admission"}
     if args.godot_archive:

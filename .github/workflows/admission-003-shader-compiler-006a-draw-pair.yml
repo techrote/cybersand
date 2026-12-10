@@ -63,9 +63,11 @@ jobs:
           assert request['mode'] in ('direct','cache','history-grid','history-raster')
           assert request['domain']=='complete-bounded' and request['driver']=='opengl3_angle'
           assert type(request['smoke']) is bool
+          assert request['pair_representation'] in ('discard','guarded')
           assert request['original_gate_credit'] is False and request['publish_runtime'] is False
           with open(os.environ['GITHUB_OUTPUT'],'a') as output:
               output.write('mode='+request['mode']+'\n')
+              output.write('representation='+request['pair_representation']+'\n')
               output.write('smoke='+('--smoke' if request['smoke'] else '')+'\n')
           host=dict(source=os.environ['GITHUB_SHA'],utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),platform=platform.platform(),processor=platform.processor(),cpu_count=os.cpu_count(),runner={key:os.environ.get(key) for key in ('RUNNER_NAME','RUNNER_OS','RUNNER_ARCH','ImageOS','ImageVersion','GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT')},request=request,scope='Additive standalone diagnostic, no original Main60/cold90 qualification or driver-cache coldness claim')
           query=subprocess.run(['powershell','-NoProfile','-NonInteractive','-Command','Get-CimInstance Win32_Processor | Select-Object Name,Manufacturer,NumberOfCores,NumberOfLogicalProcessors,MaxClockSpeed | ConvertTo-Json -Compress'],capture_output=True,timeout=30,check=False)
@@ -93,6 +95,7 @@ jobs:
           python tools/admission_003/shader_compiler_006a/draw_pair/run_pair.py \
             --expected-source "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
             --output build/shader-compiler-006a-draw-pair/pair --arm pair \
+            --pair-representation '${{ steps.request.outputs.representation }}' \
             --mode '${{ steps.request.outputs.mode }}' ${{ steps.request.outputs.smoke }}
       - name: Independently compare finite raw first and steady framebuffers
         if: ${{ !cancelled() }}
@@ -102,6 +105,12 @@ jobs:
             --expected-source "$GITHUB_SHA" --baseline build/shader-compiler-006a-draw-pair/baseline \
             --candidate build/shader-compiler-006a-draw-pair/pair \
             --output build/shader-compiler-006a-draw-pair/comparison.json
+      - name: Observe actual complete pixel bytecode after application clocks
+        if: ${{ !cancelled() }}
+        timeout-minutes: 3
+        run: |
+          python tools/admission_003/shader_compiler_006a/compiler/describe_pair.py \
+            --expected-source "$GITHUB_SHA" --results build/shader-compiler-006a-draw-pair
       - name: Preserve all source pixels timing and actual emitted program evidence
         if: always()
         timeout-minutes: 10

@@ -264,6 +264,9 @@ func run() -> void:
 	DirAccess.make_dir_recursive_absolute(output_dir)
 	check(request.arm in ["baseline", "pair"], "registered arm")
 	check(request.domain in ["complete-bounded", "native"], "explicit shader domain")
+	check(request.pair_representation in ["discard", "guarded"], "explicit pair representation")
+	check(request.pair_representation == "discard" or (request.arm == "pair" and request.domain == "complete-bounded"),
+		"guarded ownership is bounded pair only")
 	check(RenderingServer.get_current_rendering_driver_name() == request.driver, "actual requested backend")
 	check(Palette.code.sha256_text() == request.baseline_sha256, "exact B canonical control source")
 	_setup()
@@ -330,6 +333,7 @@ func run() -> void:
 	check(index == (5 if request.smoke else 58), "registered standalone case population")
 	var result := {"schema": "cybersand.006a.draw-pair-runtime.v1", "arm": request.arm,
 		"domain": request.domain, "mode": request.mode, "smoke": request.smoke,
+		"pair_representation": request.pair_representation,
 		"failures": failures, "rows": records, "fixture_first_return_usec": first_return_usec,
 		"expected_drawn_programs": expected_programs, "baseline_source_sha256": Palette.code.sha256_text(),
 		"godot": Engine.get_version_info(), "driver": RenderingServer.get_current_rendering_driver_name(),

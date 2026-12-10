@@ -117,6 +117,9 @@ def validate_arm(repo: Path, directory: Path, expected_source: str) -> dict:
             and request.get("mode") in {"direct", "cache", "history-grid", "history-raster"}
             and type(request.get("smoke")) is bool, "Unregistered standalone request")
     require(request["domain"] != "native" or request["driver"] == "opengl3", "Native domain requires the original native driver")
+    require(request.get("pair_representation") in {"discard", "guarded"}, "Pair source representation is unregistered")
+    require(request["pair_representation"] == "discard" or (request["arm"] == "pair" and request["domain"] == "complete-bounded"),
+            "Guarded ownership requires an explicit bounded pair arm")
     require(producer.sha((directory / "request.json").read_bytes()) == stage["request_sha256"]
             and strict_json(directory / "request.json") == request, "Producer request changed")
     require(producer.sha((directory / "project/project.godot").read_bytes()) == stage["project_sha256"], "Project settings changed")
@@ -140,13 +143,14 @@ def validate_arm(repo: Path, directory: Path, expected_source: str) -> dict:
     require(request["control_sha256"] == producer.sha(prefix + baseline_code), "Original control program source differs")
     require(set(request["programs"]) == (set(producer.specimens.ARMS) if paired else set()), "Program population differs")
     for name, record in request["programs"].items():
-        component, _ = producer.specimens.generate_runtime_shader(baseline_code, name)
+        constructor = producer.guarded_specimens if request["pair_representation"] == "guarded" else producer.specimens
+        component, _ = constructor.generate_runtime_shader(baseline_code, name)
         code = prefix + component
         require(record["path"] == "res://diagnostic/" + name + ".gdshader"
                 and producer.sha(code) == record["sha256"]
                 and (directory / "project/diagnostic" / (name + ".gdshader")).read_bytes() == code,
                 "Complementary component does not reconstruct from B")
-    for key in ("arm", "mode", "domain", "smoke"):
+    for key in ("arm", "mode", "domain", "smoke", "pair_representation"):
         require(runtime.get(key) == request.get(key), "Runtime request field differs: " + key)
     require(runtime.get("failures") == 0 and runtime.get("baseline_source_sha256") == producer.BASELINE_SHADER,
             "Runtime fixture failed or B source differs")
@@ -298,6 +302,7 @@ def compare(repo: Path, baseline: Path, candidate: Path, expected_source: str) -
     b_times = [value for row in rows for value in row["pair_draw_sync_usec"]]
     return {"schema": "cybersand.006a.draw-pair-comparison.v1", "status": "exact" if not failures else "rejected-pixel-difference",
             "observer_source": expected_source, "mode": left["runtime"]["mode"], "domain": left["runtime"]["domain"],
+            "pair_representation": right["runtime"]["pair_representation"],
             "smoke_only": left["runtime"]["smoke"], "rows": rows, "failures": failures,
             "first_failure": failures[0] if failures else None,
             "fixture_first_return_usec": {"baseline": left["runtime"]["fixture_first_return_usec"], "pair": right["runtime"]["fixture_first_return_usec"]},

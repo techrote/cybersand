@@ -161,7 +161,10 @@ difference in addition to mangled identifiers and copy-statement parentheses.
 Both emitted and independently recompiled whole DXBC still match B exactly,
 but identical final code does not establish identical intermediate compiler cost.
 The negative synthetic repetition cannot substitute for a balanced timing of
-this actual captured input. That distinct comparison is being registered.
+this actual captured input. The separate actual-input ABBAABBA comparison in
+run48582462589 measured B57.51449425s versus candidate54.16311345s mean wall
+time: a5.8270195% improvement, with a60.2402731s candidate repetition retained.
+The two ABBA blocks improved8.74963% and2.92982%, respectively.
 The explicit whole-program mapping and its reproduction script are retained in
 `PRIVATE-ENGINE-EMISSION.md` and`review_private_emission.py`; declaration-scope
 moves are reported as compiler-input changes, not silently erased as renaming.
@@ -172,8 +175,42 @@ second fresh-host repetition fails the unchanged startup assertion at62.401
 seconds on an AMD EPYC7763 runner. The separate cold90 population passes all
 four original rows in74.949 seconds total. Independent raw-reader, source,
 native-runtime, cache and artifact replay confirms these mixed outcomes. The
-application source remains unselected because repeatable Main60 and a causal
-performance improvement have not been established.
+application source remains unselected because repeatable Main60 and useful
+startup margin have not been established. The modest actual-input compiler
+improvement is retained without treating it as original application admission.
+
+## Subsequent RGB/alpha representations: adverse result
+
+The profile-informed per-case and whole-function RGB/alpha representations
+completed in [run48580815104](https://github.com/techrote/cybersand/actions/runs/48580815104).
+Artifact16423596501 has ZIP SHA256
+`d15cad3a6dad6399180cee94a075a15142c601eeb6a7777e9a74eb0ea9c4a30f`.
+The whole-function arm starts directly from B and does not introduce the
+private-case graph, so it tests the component representation independently.
+
+| Same-host mirrored population | Wall mean | Thread CPU mean | Wall change versus B |
+|---|---:|---:|---:|
+| B |69.69101125s|69.6875s|—|
+| Synthetic private vec4 control |70.66181525s|70.6484375s|+1.39301%|
+| Per-case RGB/alpha |80.86516775s|80.8671875s|+16.03386%|
+| Whole-function RGB/alpha |81.7490336s|81.734375s|+17.30212%|
+
+All eight whole DXBCs and disassemblies equal B, retaining25 temporaries and
+19386 instructions. Both RGB representations are rejected as reliable compiler
+improvements. The first per-case repetition was93.9246446s and the second
+67.8056909s; this variability is preserved. It does not justify selecting the
+favorable individual repetition. The original compiler profile motivated a
+discriminating experiment but did not predict its outcome.
+
+The independent replay verified all69 archive members,14 committed observer
+inputs and every raw input/output/configuration/timing record. Its receipt is
+`006a-evidence/specialist1-rgb-alpha-compiler-review.json`. The actual private
+389bdd input remains a separate population from the synthetic control here.
+
+The standalone complete-pair prototype subsequently exposed continued shader
+work after discard, despite exact O2 component-bytecode custody. See
+`PAIR-CACHE-AND-DISCARD.md` for the authenticated metadata, actual program
+identities and the next explicit-ownership-branch discriminator.
 
 ## Reproduction
 

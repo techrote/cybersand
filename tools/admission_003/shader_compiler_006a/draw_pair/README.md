@@ -83,10 +83,35 @@ Cross-arm values must be byte exact, including signed zero. Changed-player and
 missing-companion controls must differ. Pixel failures retain the first actual
 row, target, pixel, channel and float bits, plus complete raw buffers for diagnosis.
 
+The separate `--pair-representation guarded` arm addresses a concrete adverse
+result from the first screen: its single steady sample cost968237 microseconds
+against297174 for B, despite exact first-row pixels. Captured component DXBC
+matched the earlier direct-compiler parts, whose ownership `discard_nz`
+instructions precede unconditional material arithmetic. Microsoft's
+[SM4/5 discard documentation](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/discard--sm4---asm-)
+states that execution continues after outputs are suppressed. This explains
+why a discard alone does not establish skipped material work; it does not prove
+that discard is the complete cause of the observed cost.
+
+`build_guarded_draw_partition_specimens.py` therefore encloses the same literal
+owned-pixel remainder inside an explicit ownership `if`, with discard in the
+nonowner arm. The building program also guards the original whole cached/uncached
+region so cached nonowners cannot enter it. The original implicit TEXTURE sample
+remains outside both branches. A checked inverse restores the complete earlier
+component bytes, and both native preprocessor projections remain exact B. Actual
+FXC branch preservation, complete startup and steady timing remain measurements;
+the compiler can still flatten source control flow. The original `discard`
+representation remains selectable and its failed first cohort remains failed.
+
 The process owner is the existing Windows Job/Linux process-group supervisor.
 Only a naturally completed, wholly closed owned process can supply emitted
-programs. The unchanged pure ANGLE cache decoder retains reconstructed HLSL,
-whole vertex/pixel DXBC, flags and every unparsed cache entry. It does not invoke
+programs. A separate typed standalone decoder preserves all original layout
+predicates and records either default workaround bytes000 or the observed
+conditional-discard bytes100, requiring agreement with the emitted source
+marker. The original Main decoder still refuses nondefault metadata. Both
+decoder source identities, raw workaround bytes, reconstructed HLSL, complete
+vertex/pixel DXBC and every unparsed cache entry are retained. The metadata is
+not an observation of D3DCompile flags. This producer does not invoke
 the original Main producer CLI, invent lifecycle markers or equate cache counts
 with D3DCompile API-call counts. All emitted programs require source matching;
 the numerical reader reports that inventory separately from pixel equality.
@@ -110,3 +135,9 @@ ceiling; original Main60/cold90 clocks and workflows remain unchanged.
 the strict reader requires the exact original archive identity. Omitting both
 engine options only stages the independently inspectable project. Local4.7.2
 parser success establishes syntax only, never actual ANGLE behavior or pixels.
+
+For the explicitly guarded pair, add `--pair-representation guarded` only to
+the pair invocation. Baseline and native requests retain `discard` as their
+registration value; native still draws exactly one unmodified B program. The
+strict reader independently reconstructs the selected representation and joins
+its field to the raw runtime marker before comparing any framebuffer.
