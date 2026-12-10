@@ -62,6 +62,36 @@
           "shader_sha256": "7798ed1bc97628af13cafa4484c96706d315b4a3382d9ff6b12ec915db76eaca"
         }
       ]
+    },
+    "water_byte_shift": {
+      "kind": "single",
+      "constructor": "tools/admission_003/shader_compiler_006a/parent/water_byte_shift.py",
+      "programs": [
+        {
+          "arm": "water_byte_shift",
+          "shader_sha256": "ebaae2068a80a640700ed70c54c4b3a3bc8efade7d16ac61ae7f554b241cce91"
+        }
+      ]
+    },
+    "water_oriented_rank": {
+      "kind": "single",
+      "constructor": "tools/admission_003/shader_compiler_006a/build_water_rank_specimen.py",
+      "programs": [
+        {
+          "arm": "water_oriented_rank",
+          "shader_sha256": "8fe3836eb572ec9d62c74199e75796ab369ae98e1c0cfcc16a66c8c169807db8"
+        }
+      ]
+    },
+    "water_neighbour_reuse": {
+      "kind": "single",
+      "constructor": "tools/admission_003/shader_compiler_006a/compiler/water_neighbour_reuse.py",
+      "programs": [
+        {
+          "arm": "water_neighbour_reuse",
+          "shader_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c"
+        }
+      ]
     }
   }
 }

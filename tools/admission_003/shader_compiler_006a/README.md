@@ -58,6 +58,34 @@ not shader-candidate attribution or a changed default.
 
 ## Current measured direction — 10 December 2026
 
+The initial full-HD cohort at source654144096 has a retained timing defect:
+binding readback followed warmup and the first timestamp, making the initial
+interval partial and introducing a render-queue refill transient. Its complete
+vectors remain untrimmed diagnostic evidence, without stationary FPS acceptance.
+The corrected v2 observer inventories bindings before all24 warm frames and
+requires identical post-draw boundaries for every measured interval. The source
+reader rejects the old registration. See the steady-state README and independent
+qualification review for the exact defect, correction and adverse controls.
+
+The completed overlay cohort preserved all20 full-HD RGBA32F snapshots across
+five scenes:165,888,000 finite float words independently replayed byte-exactly.
+Ordinary scenes showed only small descriptive changes; the approximately20%
+enlarged-body result is a separate coverage control, not an ordinary gameplay
+gain. The compact-neighbour cohort also completed; independent raw review is in
+progress. Cell-owner and corrosion screens continue. All ran on ANGLE with
+Microsoft Basic Render Driver software rendering; GPU timestamp duration was
+unavailable, not zero.
+
+Three separately registered Water candidates target execution: reuse of four
+already-read immutable neighbour IDs, exact positive-byte shift/add coverage
+counts, and direct oriented rank comparison. They preserve native projections
+and original fallback arithmetic, with independent source reviews. Their new
+serial Windows lane requires the unchanged five-row pixel screen and actual
+executable inventory before natural full-HD Water B/C/C/B using the corrected
+v2 clock. No mechanisms are combined and no candidate is selected by source
+proof or compiler duration alone. Original sampling24 covers every Water byte;
+that original population remains required for any shortlisted candidate.
+
 The active palette remains B. Eleven completed balanced direct matrices and an
 owned compiler CPU profile are recorded in`compiler/EXPERIMENT-LEDGER.json`.
 The initial private-case gain reversed in a clean synthetic-input repetition;

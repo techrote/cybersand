@@ -85,6 +85,13 @@ def stats(values):
             "sum": sum(values)}
 
 
+def interval_boundary(observation):
+    require(observation.get("interval_boundary") == "frame_post_draw_to_frame_post_draw_v2",
+            "consecutive post-draw boundary registration required; original mixed-boundary records remain diagnostic")
+    require(all(block.get("begin_boundary") == "frame_post_draw" for block in observation["blocks"]),
+            "every block must start at the registered post-draw timestamp")
+
+
 def read_frame(root, entry, rgba=True, input_size=(176, 96)):
     require(set(entry) == {"path", "sha256", "bytes", "format", "size"}, "raw framebuffer metadata fields")
     raw = relative(root, entry["path"]).read_bytes()
@@ -235,6 +242,7 @@ def read(directory: Path, *, repo: Path, expected_source: str) -> dict:
                          "candidate": request["candidate"], "scene": request["scene"], "history": request["history"],
                          "observation_sha256": sha(raw)}, "terminal/raw observation join")
     require(observation["schema"] == "cybersand.006a.steady-palette-observation.v1" and observation["failures"] == 0, "terminal producer checks")
+    interval_boundary(observation)
     for key in ("candidate", "scene", "history", "driver", "programs", "output_size", "input_size"):
         require(observation[key] == request[key], "actual/request mismatch: " + key)
     require(observation["control_shader_sha256"] == request["control_sha256"] and observation["readback_control"]["ok"], "original control/HDR self-test")
@@ -335,6 +343,7 @@ def read(directory: Path, *, repo: Path, expected_source: str) -> dict:
             "output_size": [1920, 1080], "arms": results, "blocks": block_summary, "numerical": numerical,
             "p50_change_percent": 100 * (results["C"]["natural_frame_usec"]["p50"] / results["B"]["natural_frame_usec"]["p50"] - 1),
             "raw_observation_sha256": sha(raw), "vsync_mode": observation["vsync_mode"], "engine_max_fps": observation["engine_max_fps"],
+            "interval_boundary": observation["interval_boundary"],
             "tail_limit": "256 intervals per arm: p99 is nearest-rank observation254; only three observations occupy the upper1% tail. No trimming.",
             "cpu_timing": observation["cpu_timing"], "scope": observation["scope"],
             "acceptance": "diagnostic component comparison only; no original numerical, Main, cold-start or physical-GPU gameplay admission"}

@@ -132,16 +132,23 @@ func _snapshot(arm: Dictionary, phase: String) -> Dictionary:
 
 func _block(arm: Dictionary, index: int) -> Dictionary:
 	_activate(arm)
-	for unused: int in range(24): await RenderingServer.frame_post_draw
 	var binding_before := _binding_inventory(arm)
 	var intervals: Array[int] = []
 	var cpu_ms: Array = []
 	var gpu_ms: Array = []
 	var frame_deltas: Array[int] = []
-	var before := Engine.get_frames_drawn()
-	var last_frame := before
-	var last := Time.get_ticks_usec()
-	var began := last
+	var before: int = 0
+	var last_frame: int = 0
+	var last: int = 0
+	var began: int = 0
+	# Complete inventory/readback and allocation before the unchanged warmup.
+	# The first timestamp is taken at the same post-draw boundary as every
+	# subsequent timestamp, without an intervening binding inventory.
+	for unused: int in range(24): await RenderingServer.frame_post_draw
+	last = Time.get_ticks_usec()
+	before = Engine.get_frames_drawn()
+	last_frame = before
+	began = last
 	for unused: int in range(128):
 		await RenderingServer.frame_post_draw
 		var now := Time.get_ticks_usec()
@@ -163,6 +170,7 @@ func _block(arm: Dictionary, index: int) -> Dictionary:
 	check(last_frame - before == 128, "one natural draw per measured interval")
 	for delta: int in frame_deltas: check(delta == 1, "individual natural draw progression")
 	return {"index": index, "arm": arm.label, "warmup_frames": 24,
+		"begin_boundary": "frame_post_draw",
 		"interval_usec": intervals, "frame_deltas": frame_deltas,
 		"begin_frame": before, "end_frame": last_frame,
 		"natural_draw_delta": last_frame - before, "begin_usec": began, "end_usec": last,
@@ -268,6 +276,7 @@ func run() -> void:
 		"control_shader_sha256": request.control_sha256, "programs": request.programs,
 		"readback_control": control, "readback": "lossless_rgba16f_via_packed_rgba8_to_rgba32f",
 		"inputs": inputs, "snapshots": snapshots, "blocks": blocks,
+		"interval_boundary": "frame_post_draw_to_frame_post_draw_v2",
 		"gpu_timing": "unavailable_on_pinned_ANGLE_GLES_path" if request.driver == "opengl3_angle" else "native_query_path_raw_observations",
 		"cpu_timing": "viewport rendering-submission wall milliseconds; three-frame ring delay; not total frame or GPU duration",
 		"timing": "natural frame_post_draw intervals; no forced draw, sync, readback or print inside windows",

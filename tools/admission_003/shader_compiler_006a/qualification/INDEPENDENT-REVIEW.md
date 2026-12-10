@@ -282,7 +282,7 @@ The new `qualification/steady_state` observer measures displayed 1920×1080
 component workloads with original B fixture, target and HDR reader methods.
 Original scenes remain separate from explicit enlarged-body, large-botanical and
 cellular/corrosion panel companions. Each process runs B/C/C/B with 24 warmup
-frames and 128 consecutive natural intervals per block. It retains all 256
+frames and, in the corrected boundary version, 128 consecutive natural intervals per block. It retains all 256
 samples per arm, strict frame progression, nonoverlapping clock/frame ranges,
 and before/after finite full-HD raw framebuffer equality. There is no forced
 draw, synchronization, capture, log, input mutation or cache update in its timed
@@ -296,14 +296,54 @@ Hosted software/WARP observations cannot establish physical-GPU gameplay FPS.
 At 256 observations, p99 has only three upper-tail samples and is labelled as
 bounded screening evidence.
 
-Independent source review checked timing and graph ownership. Six focused unit
+Independent source review checked timing and graph ownership. Seven focused unit
 tests reject malformed/nonfinite JSON, nonfinite or wrong-precision raw frames,
 bad paths/source pins and missing observations while preserving high outliers.
 A complete synthetic reader replay plus 14 independently mutated cases rejects
 reused blocks, stale shader/texture data, wrong resolution, GPU availability
 claims, engine/custody changes and watchdog/cache violations. These synthetic
 records are explicitly unit controls, never render or performance results.
-The first actual hosted full-HD results remain pending at this checkpoint.
+The parent subsequently found a defect missed by the initial independent timing
+review: source `65414409617a8613ce717cefe33894cb672570c7` performs image-backed
+binding inventory after the24-frame warmup, then starts the clock inside the
+same post-draw callback. Its first interval is partial. Actual Water vectors
+also begin near1ms,13ms and31ms before intervals near500ms, consistent with the
+post-warmup readback disturbing the queued rendering work. Thus the limitation
+extends beyond a single shortened interval. All old raw vectors remain intact;
+none is trimmed, corrected or admitted as stationary frame/FPS timing.
+
+The reviewed correction moves inventory, array initialization and scalar setup
+before all24 warmup frames, then reads Time immediately after the last post-draw
+callback and before Engine's counter, exactly matching subsequent timestamp
+order. Every block and observation carry explicit reader-checked boundary
+markers. Both compiler and architecture specialists independently reviewed this
+correction; old/missing/wrong markers refuse. The corrected actual hosted result
+remains a separate required experiment.
+
+Initial overlay artifact `16432296006` in run `48597037356` has nevertheless
+received complete independent numerical/custody replay: all481 ZIP members,
+allfive registered scene populations,20 finite full-HD RGBA32F buffers with
+B/C byte identity and per-arm stability, and every original committed reader
+outcome. Actual cache decoding recovers the original B pixel DXBC and overlay
+DXBC `1d2257f50e7291ba69cb026a697729fde8a8c0b5c4002d07a6b4d337ca90ffa9`
+(589060 bytes) in every scene. The observed renderer is Microsoft Basic Render
+Driver through ANGLE; the host is an AMD EPYC9V45 virtual runner.
+
+The untrimmed initial-cohort medians below are **mixed-boundary descriptive
+diagnostics**, not accepted stationary frame performance:
+
+| Displayed component | B median, ms | Overlay median, ms | Change |
+|---|---:|---:|---:|
+| Original Water | 499.4615 | 494.5935 | −0.975% |
+| Original mechanical architecture | 338.1615 | 333.8720 | −1.268% |
+| Original catalogue component | 362.3430 | 357.2765 | −1.398% |
+| Original large botanical | 62.9210 | 63.1485 | +0.362% |
+| Explicitly enlarged body coverage | 327.7545 | 261.3900 | −20.248% |
+
+The enlarged-body result does not establish ordinary gameplay improvement.
+Small ordinary-scene differences and the timing-boundary defect do not justify
+promoting this candidate. Exact component pixels do not replace native atlas,
+original cross-backend or complete full-history numerical qualification.
 
 Any eventual shader or architecture selection still needs the affected original
 native GL byte-exact atlas, actual ANGLE cohorts, original cross-backend/PNG

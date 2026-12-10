@@ -1,0 +1,231 @@
+{
+  "schema": "cybersand.006a.specialist2.execution-screen.v1",
+  "cohorts": [
+    {
+      "run": {
+        "id": 48593657735,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "renaissance/admission-003-shader-compiler-006a",
+        "head_sha": "1adba68d952d921ca0bde877c53c83f03d83a754"
+      },
+      "provider_archive_sha256": "7ba0dfe3bcc2d764f45bcc5dc95a8609553aa9bddd4720629463e659cd29123f",
+      "verified_zip_members": 201,
+      "raw_float_words_checked": 41472000,
+      "rows": [
+        {
+          "name": "all256_first",
+          "raw_first_steady_exact": true,
+          "baseline_three_usec": [
+            267658,
+            132621,
+            129979
+          ],
+          "candidate_three_usec": [
+            264492,
+            131480,
+            128842
+          ],
+          "baseline_median_usec": 132621,
+          "candidate_median_usec": 131480,
+          "candidate_overhead_pct": -0.8603464006454509
+        },
+        {
+          "name": "partition_quad_edges",
+          "raw_first_steady_exact": true,
+          "baseline_three_usec": [
+            423633,
+            218984,
+            212999
+          ],
+          "candidate_three_usec": [
+            428769,
+            217473,
+            217502
+          ],
+          "baseline_median_usec": 218984,
+          "candidate_median_usec": 217502,
+          "candidate_overhead_pct": -0.6767617725495945
+        },
+        {
+          "name": "current81_previous1_and2",
+          "raw_first_steady_exact": true,
+          "baseline_three_usec": [
+            605531,
+            299978,
+            298847
+          ],
+          "candidate_three_usec": [
+            614353,
+            304992,
+            314312
+          ],
+          "baseline_median_usec": 299978,
+          "candidate_median_usec": 314312,
+          "candidate_overhead_pct": 4.778350412363563
+        },
+        {
+          "name": "all256_settled",
+          "raw_first_steady_exact": true,
+          "baseline_three_usec": [
+            255761,
+            131983,
+            139004
+          ],
+          "candidate_three_usec": [
+            266244,
+            135014,
+            130894
+          ],
+          "baseline_median_usec": 139004,
+          "candidate_median_usec": 135014,
+          "candidate_overhead_pct": -2.8704209950792814
+        },
+        {
+          "name": "all256_swapped_r8",
+          "raw_first_steady_exact": true,
+          "baseline_three_usec": [
+            266691,
+            128985,
+            137834
+          ],
+          "candidate_three_usec": [
+            261914,
+            134994,
+            134862
+          ],
+          "baseline_median_usec": 137834,
+          "candidate_median_usec": 134994,
+          "candidate_overhead_pct": -2.0604495262417144
+        }
+      ],
+      "first_return_usec": {
+        "baseline": 41794782,
+        "candidate": 44650934
+      },
+      "aggregate_median_usec": {
+        "baseline": 218984,
+        "candidate": 217502
+      },
+      "aggregate_overhead_pct": -0.6767617725495945,
+      "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "same_adapter": true,
+      "scope": "Independent archive/log/raw finite equality replay; standalone960x540 draw+sync cost, software adapter, not original application/numerical admission or fullHD sustained gameplay benchmark",
+      "selected": false,
+      "candidate": "neighbor_consumers"
+    },
+    {
+      "run": {
+        "id": 48593657735,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "renaissance/admission-003-shader-compiler-006a",
+        "head_sha": "1adba68d952d921ca0bde877c53c83f03d83a754"
+      },
+      "provider_archive_sha256": "9bab3af2207e6f03876ef9f17b8d3b8f7a3e35e087c9abf00b193893eca27ac6",
+      "verified_zip_members": 201,
+      "raw_float_words_checked": 41472000,
+      "rows": [
+        {
+          "name": "all256_first",
+          "raw_first_steady_exact": true,
+          "baseline_three_usec": [
+            265013,
+            139618,
+            132708
+          ],
+          "candidate_three_usec": [
+            264971,
+            131990,
+            135018
+          ],
+          "baseline_median_usec": 139618,
+          "candidate_median_usec": 135018,
+          "candidate_overhead_pct": -3.2947041212451067
+        },
+        {
+          "name": "partition_quad_edges",
+          "raw_first_steady_exact": true,
+          "baseline_three_usec": [
+            392331,
+            197512,
+            192985
+          ],
+          "candidate_three_usec": [
+            390725,
+            196990,
+            199464
+          ],
+          "baseline_median_usec": 197512,
+          "candidate_median_usec": 199464,
+          "candidate_overhead_pct": 0.9882943821134971
+        },
+        {
+          "name": "current81_previous1_and2",
+          "raw_first_steady_exact": true,
+          "baseline_three_usec": [
+            553577,
+            275050,
+            282906
+          ],
+          "candidate_three_usec": [
+            543639,
+            273979,
+            275988
+          ],
+          "baseline_median_usec": 282906,
+          "candidate_median_usec": 275988,
+          "candidate_overhead_pct": -2.445335199677634
+        },
+        {
+          "name": "all256_settled",
+          "raw_first_steady_exact": true,
+          "baseline_three_usec": [
+            255103,
+            128989,
+            130009
+          ],
+          "candidate_three_usec": [
+            257440,
+            132998,
+            128028
+          ],
+          "baseline_median_usec": 130009,
+          "candidate_median_usec": 132998,
+          "candidate_overhead_pct": 2.299071602735192
+        },
+        {
+          "name": "all256_swapped_r8",
+          "raw_first_steady_exact": true,
+          "baseline_three_usec": [
+            266024,
+            132987,
+            135983
+          ],
+          "candidate_three_usec": [
+            264287,
+            138989,
+            131993
+          ],
+          "baseline_median_usec": 135983,
+          "candidate_median_usec": 138989,
+          "candidate_overhead_pct": 2.21057043895192
+        }
+      ],
+      "first_return_usec": {
+        "baseline": 64703871,
+        "candidate": 65082657
+      },
+      "aggregate_median_usec": {
+        "baseline": 197512,
+        "candidate": 199464
+      },
+      "aggregate_overhead_pct": 0.9882943821134971,
+      "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "same_adapter": true,
+      "scope": "Independent archive/log/raw finite equality replay; standalone960x540 draw+sync cost, software adapter, not original application/numerical admission or fullHD sustained gameplay benchmark",
+      "selected": false,
+      "candidate": "particle_density_guard"
+    }
+  ]
+}

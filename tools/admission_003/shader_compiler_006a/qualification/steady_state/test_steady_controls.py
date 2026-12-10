@@ -73,5 +73,16 @@ class SteadyControls(unittest.TestCase):
         self.assertEqual(reader.ORIGINAL_FILES["shaders/material_palette.gdshader"], runner.BASELINE_SHADER)
         self.assertIn("tests/hdr_framebuffer_readback.gd", reader.ORIGINAL_FILES)
 
+    def test_partial_first_interval_records_cannot_use_corrected_boundary(self):
+        corrected = {"interval_boundary": "frame_post_draw_to_frame_post_draw_v2",
+                     "blocks": [{"begin_boundary": "frame_post_draw"} for _ in range(4)]}
+        reader.interval_boundary(corrected)
+        with self.assertRaises(ValueError): reader.interval_boundary({"blocks": [{}, {}, {}, {}]})
+        for index in range(4):
+            changed = {"interval_boundary": corrected["interval_boundary"],
+                       "blocks": [dict(block) for block in corrected["blocks"]]}
+            changed["blocks"][index]["begin_boundary"] = "after_binding_inventory"
+            with self.assertRaises(ValueError): reader.interval_boundary(changed)
+
 
 if __name__ == "__main__": unittest.main()

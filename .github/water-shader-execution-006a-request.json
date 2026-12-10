@@ -1,0 +1,15 @@
+{
+  "schema": "cybersand.006a.water-execution-request.v1",
+  "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "phase": "actual-pixels-and-steady-water",
+  "priority": "sustained-gameplay-rendering",
+  "compiler_only_campaign": false,
+  "publish_runtime": false,
+  "candidates": ["water_neighbour_reuse", "water_byte_shift", "water_oriented_rank"],
+  "timing_registration": "frame_post_draw_to_frame_post_draw_v2",
+  "numerical_preflight": "Unchanged original five-row current/previous finite raw framebuffer comparison",
+  "resource_bound": "One serialized additional Windows lane; no duplicate complete qualification campaign",
+  "original_acceptance_substitution": false,
+  "application_promotion": false,
+  "created_utc": "2026-12-10T17:31:00Z"
+}

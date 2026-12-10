@@ -101,7 +101,7 @@ separately and must retain frame association and availability for auxiliary
 rendering counters. Neither first compilation nor capture encoding belongs in
 the sustained frame population.
 
-## Density rejection can avoid unused particle position hashes
+## Density rejection: source hypothesis rejected by actual lowering
 
 `particle_density_guard.py` starts from exact B and changes only the explicit
 ANGLE domain of `lattice_particle`. The original initial hash `h` and returned
@@ -114,9 +114,8 @@ The candidate initializes hit to zero and evaluates the original position,
 local coordinate and complete hit expression only when that factor is nonzero.
 Both original position hash expressions and the accepted hit arithmetic remain
 literal. It retains one public return, every material callsite and both history
-paths. This skips two hash calls for each density-rejected particle without
-changing noise expressions or banking unrelated calls. Actual quad divergence
-and compiler flattening can erase the expected benefit; measurements decide.
+paths. At source level this bypasses two hash calls for each density-rejected
+particle without changing noise expressions or banking unrelated calls.
 
 The portable constructor admits only B and the registered arm
 `particle_density_guard`, then requires the entire generated source hash
@@ -124,8 +123,18 @@ The portable constructor admits only B and the registered arm
 The synthetic HLSL hash is
 `150790614670164a1568843bbcdd635a53c1f4b986ce88a3d8d2a98aaa2f4c9e`;
 it is not actual engine-emission custody. Native ordinary and full-history
-preprocessed tokens equal B. Independent parser/source review passes; actual
-raw framebuffer and sustained 1920×1080 workload qualification is pending.
+preprocessed tokens equal B. Independent parser/source review passed.
+
+The subsequent actual-engine screen
+[48593657735](https://github.com/techrote/cybersand/actions/runs/48593657735)
+passed all five finite raw framebuffer comparisons, but the compiler flattened
+the new branch. The complete opcode histogram equals B plus 18 `and`
+instructions; every original hash, sample and control-flow ancestry remains.
+The two position hashes therefore still execute before the density mask. The
+execution mechanism is rejected, and this arm was removed from the sustained
+1920×1080 request. The actual program identities and independent instruction
+replay are retained in `EXECUTION-CAUSALITY-02.md` and
+`reviews/execution-screen-48593657735.json`.
 
 ## The large indexed-array compiler reduction is adverse evidence
 
@@ -145,10 +154,12 @@ both changed outputs; that failure is retained.
 
 The source inverse preserves the authored cases, but this executable reduction
 is strong evidence of a lowering defect rather than an approved optimization.
-Exact affected pixels require the separate actual framebuffer screen. No
-compiler improvement, rendering or application admission is granted. The
-existing experiment and proposed repair remain recoverable; the active mission
-now evaluates sustained execution instead of extending compiler-only trials.
+The separate actual framebuffer request was never dispatched before the
+execution-priority change, so no pixel defect has been established. The
+initialized-array repair's compiler request was also withdrawn before
+publication. No compiler improvement, rendering or application admission is
+granted. Both source experiments remain recoverable; the active mission
+evaluates sustained execution instead of extending compiler-only trials.
 
 Independent raw receipts: `specialist1-guarded-execution-review.json`
 SHA256 `85000655e023a26b7087ea05491c8eb095f7d89928d1a11bd54ca780aceea7e9`,
