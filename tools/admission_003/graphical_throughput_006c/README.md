@@ -214,3 +214,26 @@ disabled cache-texture digests differ, including between B runs; their exact
 original-shader disabled-branch proof is explicit. Full native eight-byte Cell
 hashes are unavailable under the original live-body capture refusal. No body
 throughput improvement or all-bound-texture equality is claimed.
+
+## Complete first graphical observation and bounded repeat
+
+The first five-route Windows observation is complete: focused Megaflora passes
+in 869.406 seconds, explicit domain OFF in 1,077.964 seconds, and explicit
+domain ON in 1,076.485 seconds. Domain ON performs 677 damage Steps, compared
+with 722 in the OFF and focused passes. These are natural-completion results,
+not equal-work timing comparisons. The unchanged default route fails its
+original paused-boundary gallery assertion after growth and pre-cut rest.
+Regional ON reaches post-cut rest but exceeds the unchanged 1,200-second
+watchdog at 1,200.001 seconds; its two partial PNGs do not establish five-capture
+completion. Broad Mature admission remains blocked.
+
+The [complete original matrix](qualification/ORIGINAL-GRAPHICAL-MATRIX.json)
+retains all five results, including absent terminal work counts and the
+regional timeout's diagnostic bookkeeping after the deadline. Original Main
+independently passes 125 checks in 40.444 seconds with two 1920-by-1080 captures.
+
+Request sequence 3 repeats only the two formerly failing graphical routes
+(domain OFF and focused Megaflora), with candidate controls and the same
+production source. Workflow concurrency queues it behind sequence 2 without
+cancelling that run. Original deadlines, physical work, fixtures and
+assertions remain unchanged. Every earlier failure remains part of selection.

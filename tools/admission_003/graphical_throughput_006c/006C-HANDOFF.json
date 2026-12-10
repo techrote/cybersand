@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.admission-003.006c.handoff.v1",
-  "checkpoint_utc": "2026-12-10T15:32:54.972389+00:00",
+  "checkpoint_utc": "2026-12-10T15:42:17.037472+00:00",
   "mission": "ADMISSION-003-GRAPHICAL-THROUGHPUT-RENAISSANCE-006C",
   "disposition": "Experimental / Draft / HOLD",
   "status": "qualification-in-progress",
@@ -211,6 +211,46 @@
       "damage_steps": 677,
       "captures": 5,
       "work_comparison_scope": "Different damage-step population from OFF/focused722; not an equal-work speed comparison"
+    },
+    "combined_mature_region_on": {
+      "observed_terminal": "original1200second watchdog timeout; no natural terminal",
+      "exact_case_seconds": 1200.001,
+      "actual_partial_png_files": 2,
+      "full_capture_population_complete": false,
+      "last_observed_phase": "post-cut rest",
+      "last_observed_tick": 33953,
+      "actual_damage_step_count": "unavailable without terminal",
+      "late_diagnostic_bookkeeping_credited_as_completion": false,
+      "report": "qualification/HOSTED-MATURE-REGION-ON-RESULT.json"
+    },
+    "five_route_observation_counts": {
+      "natural_pass": 3,
+      "original_assertion_failure": 1,
+      "original_watchdog_timeout": 1
+    },
+    "ordinary_main": {
+      "observed_terminal": "independently replayed natural pass",
+      "checks": 125,
+      "exact_case_seconds": 40.444,
+      "captures": 2,
+      "capture_extent": [
+        1920,
+        1080
+      ],
+      "report": "qualification/HOSTED-MAIN-RESULT.json"
+    },
+    "repeat_request": {
+      "sequence": 3,
+      "status": "prepared for branch push",
+      "routes": [
+        "candidate-controls",
+        "mature-domain-off",
+        "focused-megaflora"
+      ],
+      "production_equal_to": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "queued_behind_sequence2": true,
+      "original_deadline_seconds": 1200,
+      "complete_campaign": false
     }
   },
   "phase_attribution": {
@@ -255,7 +295,8 @@
     "A zero-context integration patch failed parsing; it was corrected and its adverse source/log retained.",
     "The additive live-body observer initially failed type inference; corrected source parsed on exact B and C before measured execution. The initial source and error log remain preserved.",
     "Mature default original fails its unchanged immediate gallery paused-boundary assertion after257zero-workrestSteps; no complete-Mature-admission claim.",
-    "Live-body128Step balanced replay retains+4.67%mean32Stepblock and+30.61%Step p99; no body-throughput win claim."
+    "Live-body128Step balanced replay retains+4.67%mean32Stepblock and+30.61%Step p99; no body-throughput win claim.",
+    "Mature regional ON exceeded the unchanged1200second original watchdog during post-cut rest; two partial PNG files are not five-capture natural completion."
   ],
   "recovery_checkpoints": [
     {
@@ -301,7 +342,8 @@
       "owner": "006B /007",
       "parent_report": "parent/STEP-GALLERY-BOUNDARY.json",
       "independent_report": "render_reuse/STEP-GALLERY-BOUNDARY-INDEPENDENT-REVIEW.md"
-    }
+    },
+    "principal_boundary_comment": "https://github.com/techrote/cybersand/pull/966#issuecomment-7591492135"
   },
   "principal_advanced": false,
   "canonical_runtime_pointers_published": false,

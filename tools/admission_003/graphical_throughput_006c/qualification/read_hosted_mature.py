@@ -119,12 +119,28 @@ def replay(directory, source_root, source_commit, platform_name="windows"):
               "receipt_sha256":sha(receipt.read_bytes()),"log_sha256":sha(raw),"case_seconds":process["seconds"],
               "original_watchdog_seconds":1200,"route_seconds":value["wall_seconds"],"configuration":value["configuration"],
               "host":value["host"],"original_registration":plan[0],"process_outcome":{key:process.get(key) for key in
-              ("returncode","natural_completion","termination","diagnostic_error","capture_error","launch_error")},
+              ("status","returncode","natural_completion","termination","timeout_kind","timeout_seconds",
+               "diagnostic_seconds","diagnostic_error","capture_error","launch_error")},
               "producer_status":value["status"],"producer_errors":value["errors"],"phase_account":phase,
               "checks":phase.get("checks"),"original_failures":phase.get("failures"),
               "same_host_equal_work_speedup_claim":False,"complete_campaign_acceptance":False,"physical_gpu_acceptance":False}
+    resource = process.get("process_tree_resources", {})
+    result["sampled_process_tree"] = {key:resource.get(key) for key in
+        ("available","observed_cpu_seconds","peak_observed_tree_rss_bytes","sample_count",
+         "sample_interval_seconds","observation_errors","sample_clock_origin")}
     if case["failed"] or value["status"] != "passed" or not process["natural_completion"] or process["returncode"] != 0:
         result["failure_scope"] = "Original adverse process retained; missing terminal/captures are not promoted to natural success."
+        result["partial_capture_files"] = []
+        for name in CAPTURES:
+            files = list((directory/case["relative_directory"]).rglob(name+".png"))
+            require(len(files) <= 1, "Duplicate partial original capture")
+            if files:
+                partial = files[0].read_bytes()
+                require(partial[:8] == b"\x89PNG\r\n\x1a\n" and partial[12:16] == b"IHDR" and
+                        struct.unpack(">II",partial[16:24]) == (1600,900), "Partial original capture is malformed")
+                result["partial_capture_files"].append({"name":name,"bytes":len(partial),"sha256":sha(partial),
+                    "scope":"Retained PNG bytes only; absent original terminal cannot supply a completed five-capture or publication-witness claim"})
+        result["censoring_scope"] = "Retained progress may include diagnostic intervals around watchdog expiry. Engine and supervisor clock origins are not joined; late progress is not natural completion or a deadline extension."
         return result
     require(value["completed"] is True and not value["errors"] and 0 < process["seconds"] <= 1200,
             "all original work did not naturally complete inside its unchanged deadline")
