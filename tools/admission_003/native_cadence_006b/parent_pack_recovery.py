@@ -96,7 +96,7 @@ def main() -> None:
             rel = p.relative_to(root)
             if any(part in SKIP_PARTS for part in rel.parts) or p.suffix.lower() in SKIP_SUFFIXES:
                 continue
-            if "private" in p.name.lower():
+            if p.name.endswith(".private.json") or p.name == "download-urls-private.json":
                 exclusions.append({"path": rel.as_posix(), "reason": "private acquisition transport receipt"})
                 continue
             selected[rel.as_posix()] = p
@@ -132,8 +132,9 @@ def main() -> None:
         with zipfile.ZipFile(path) as z:
             seen: set[str] = set()
             for info in z.infolist():
-                assert safe_member(info.filename) and info.filename not in seen, info.filename
-                seen.add(info.filename)
+                normalized = PurePosixPath(info.filename.replace("\\", "/")).as_posix().rstrip("/")
+                assert safe_member(info.filename) and normalized not in seen, info.filename
+                seen.add(normalized)
                 if info.is_dir():
                     continue
                 with z.open(info) as f:
@@ -151,18 +152,21 @@ def main() -> None:
 
     aliases = []
     independent: dict[str, Path] = {}
+    always_materialized = {"source/006B-B-prerequisite.bundle", "006B-HANDOFF.json",
+                           "006B-CAUSAL-AND-QUALIFICATION-REPORT.md", "README-START-HERE.md"}
     for name, path in sorted(selected.items()):
         h, size = digest(path), path.stat().st_size
-        if path.suffix.lower() != ".zip" and (h, size) in zipped:
+        if name not in always_materialized and path.suffix.lower() != ".zip" and (h, size) in zipped:
             aliases.append({"expanded_path": name, **zipped[(h, size)]})
         else:
             independent[name] = path
 
     changed = []
     git_files: dict[str, bytes] = {}
-    raw = git("diff", "--raw", "--no-abbrev", BASE, source).decode().splitlines()
-    for line in raw:
-        fields, path = line.split("\t", 1)
+    raw = git("diff", "--raw", "--no-abbrev", "--no-renames", "-z", BASE, source).decode().split("\0")
+    assert raw[-1] == "" and len(raw[:-1]) % 2 == 0
+    for index in range(0, len(raw)-1, 2):
+        fields, path = raw[index:index+2]
         old_mode, mode, old_blob, blob, status = fields.split()
         item = {"path": path, "status": status, "mode": mode,
                 "baseline_blob": old_blob, "selected_blob": blob}

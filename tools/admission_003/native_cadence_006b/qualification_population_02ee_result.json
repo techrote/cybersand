@@ -1,0 +1,780 @@
+{
+  "actual_measured_ticks": 11520,
+  "actual_pairs": [
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 1,
+          "workers_observed": 1
+        },
+        "reference": {
+          "maximum_participants": 1,
+          "workers_observed": 1
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "5b262d22b0af49cb0c5f225b1afa5edce9f7f5d390b6005a0659110f9994c687",
+      "width": 1
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 2,
+          "workers_observed": 2
+        },
+        "reference": {
+          "maximum_participants": 2,
+          "workers_observed": 2
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "e7caec474eb06457118c0eabec3f0a850c55542bd8d094a9811479d9b0e22b88",
+      "width": 2
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 3,
+          "workers_observed": 3
+        },
+        "reference": {
+          "maximum_participants": 3,
+          "workers_observed": 3
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "6c4308513958956ffa30e3d084f1b5494ea06963279d30fa09ec20cc973859ab",
+      "width": 3
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 4,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 4,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "3bdc75f41c0c83d1e3a6fe6df870531b1d6b148cbc3e8c4240a5128c4ddd10e8",
+      "width": 4
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "23db463e9455fa506e1d31f58d15db8965a85f5d8b7de250729daccac5d43d9a",
+      "width": 5
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "b4591874e6495dca2e3f5eacc2599a2191e4b2fd7eab608820f8530f6a514dc0",
+      "width": 6
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "12f0d6c977cba9e0f2fe18d7af0198f528fc7f87051c67c2b949b5a8ed3d0cfb",
+      "width": 7
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 5
+        },
+        "reference": {
+          "maximum_participants": 6,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": false,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "e36963d55931571bf3b45ad769551943be02a71d838133346a4618fae7affd66",
+      "width": 8
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "698f14b4b6c4617fff594afe241f09df08b6b751d769a240b21f3f06aa0e2c20",
+      "width": 9
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 6,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": false,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "428905805e114b0ef5b16bfa9daf37d3e9386370a3eddeca9a8c76341def8c28",
+      "width": 10
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "45322750202b56244158382f3c49adc887289d1a5c4848dce3bcb27812edb559",
+      "width": 11
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 3
+        },
+        "reference": {
+          "maximum_participants": 6,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": false,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "41b7ea75f740f3c100d2353695bf78f687b8a2c943a7fdfb8fb34b1bbf4ffa58",
+      "width": 12
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 5
+        }
+      },
+      "observed_participation_equal": false,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "b662568b88c82f8dee1183f71f3519a0b60b9b69c8185c43e9630234b04a93b7",
+      "width": 13
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "8703b0481c5161d500b4fd8c8a54df5d184c95ea1a5e880e3cc42189cd59295c",
+      "width": 14
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "332143a23b0be26131661f520ecd49c8ffead92656951aa89945b9002ca47320",
+      "width": 15
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "29a5b2b672eb982d2901cc54254ef7cadb0603b088a40912e9f3cf09d829d39b",
+      "width": 16
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "5fd83a706826666bc1e2c7512c4a60b9c70f75a20b2657648a3c1ebad5e75c02",
+      "width": 17
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "8558a779c83ded79489b29fc7ea80b4a253aa2083320d9fbacc8ebfac924ef3b",
+      "width": 18
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "c21f61087c5f42b389fe7cf825ade7284fb5df3168e65fa8b5d4924315673997",
+      "width": 19
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "703429f329007bbca8297a1c47e3f66d86ad8dc86ae4f5339cd922c6760235ff",
+      "width": 20
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 5
+        },
+        "reference": {
+          "maximum_participants": 6,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": false,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "46b4c14242885b91dd6f1e0b7d7c98dda53381aadbe5c9f436637102fffc95d9",
+      "width": 21
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "2e8833aad582f81eebde08a2e846557a97e668fd8e57e300bbe77fd125202bfc",
+      "width": 22
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "bb7a369bfac46ea84b54992790e11737449c2ee81cbee9ca4cc997df5979521b",
+      "width": 23
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "7c21a57bc15660bf68366b0b1db68337c37e251fd979e58d6f01aba6a312a2ca",
+      "width": 24
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "a00719dad1a9754ae7f97efa1bc3ba4abd6182bec912470b8b0e22e549e69180",
+      "width": 25
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 5
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": false,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "917a1e40c686ba2eaad1d321cfe1f343a0eb8f09aba7a487f0f07189b5627a5f",
+      "width": 26
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "e433b119c6b6abd0d89b1bf905c90ef574907da366d12a033111a1b4680ca051",
+      "width": 27
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "3b1477bb6dd678c823db6cd017b382748f268d0a53140fab0697deefcc00ec1f",
+      "width": 28
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "8a30c97e21cbb353d2ce0427b4a072f0f5b8b5de0f7fdc1acec15dbf3f3bf6d5",
+      "width": 29
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "073a9a43a5206b7200997b5fcf59da94a47fe253eff988a74b954f2d97f6efd7",
+      "width": 30
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": true,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "ce69bf80ea135c21bc30fdeb8b3959425e797f1646b0e9cbc38c04ad615e968a",
+      "width": 31
+    },
+    {
+      "actual_observed_participation": {
+        "candidate": {
+          "maximum_participants": 4,
+          "workers_observed": 4
+        },
+        "reference": {
+          "maximum_participants": 5,
+          "workers_observed": 4
+        }
+      },
+      "observed_participation_equal": false,
+      "physical_work_equal": true,
+      "physical_work_identity_sha256": "816799d3c8396a3c38a67d9c4ce6177453e5c2677458031f35c22b47d87cc853",
+      "width": 32
+    }
+  ],
+  "actual_processes": 64,
+  "actual_warmup_ticks": 7680,
+  "all_protected_fields_equal": false,
+  "application_input_count": 2010,
+  "artifact_custody": [
+    {
+      "id": 16427295142,
+      "name": "006b-population-producer-selection-48590716573",
+      "verified_members": 1,
+      "zip_bytes": 658,
+      "zip_sha256": "a99ce4c1e4a21113002aaac06315c07e86ba88a486659e13a6fba8cb475b0aca"
+    },
+    {
+      "id": 16427149921,
+      "name": "006b-world-population-7421635608df45b5e2ab81e706bffb4c9d8c1f7d-48590716573",
+      "verified_members": 263,
+      "zip_bytes": 2269357,
+      "zip_sha256": "221c2071f0d9ab995136da69e812790f839e27b7bf7ff11e0e160c2204257d98"
+    }
+  ],
+  "balanced_ABBA_performance_claim": false,
+  "blanket_scientific_or_participation_pass": false,
+  "compiled_input_count": 157,
+  "controls": {
+    "outer_adversaries": 32,
+    "outer_positives": 3,
+    "outer_receipt_sha256": "c20d89bab633ffbe977db0f1570f451bb3b818b97925c83ce7f15d1ffad16cd1",
+    "sidecar_adversaries": 74,
+    "sidecar_positives": 4,
+    "sidecar_receipt_sha256": "d400f430d1b0123fc66fe0e32e1ec5d576b0b2077d11efcb47d06c82bc21646a"
+  },
+  "cross_width_equality_claim": false,
+  "genuine_native_sha256": "f3a0a66e09e1767a74323b354c884cec931160b18be2eb47034c2d87e65e89ad",
+  "historical_authorization_broadened": false,
+  "independent_receipt_path": "evidence/qualification/population-02ee-independent-v2.json",
+  "independent_receipt_sha256": "08375465c7b2cc431a61ba082d77eadb3dc4e20a9a93a4749ad816d540c139f6",
+  "limits": [
+    "One reference and one candidate process per width, alternating order; no ABBA performance admission",
+    "Configured worker capacity differs from observed task-claiming participation; no assumption that all workers participated",
+    "Only the terminal copied pool/Wave diagnostics are observed, not per-worker utilization or every dispatch",
+    "Sand/Water fixture does not replace all-width heavy mechanical/mixed fixture coverage",
+    "New population participation differences are not the four historical B/Q differences and receive no normalization"
+  ],
+  "observer": "7421635608df45b5e2ab81e706bffb4c9d8c1f7d",
+  "observer_tree": "1f90968970887378f8ba770b07fe5652b44fe2b9",
+  "original_Mature_qualification": false,
+  "participation_normalized": false,
+  "primary_metadata_sha256": {
+    "github-artifacts.json": "1f096dbcb9b0d544a16bd94e6be92b05f59b0795c591b75bf7797216e9c146b0",
+    "github-jobs.json": "95975e0135a1b1a57177220e149a79ed4e270815babca09a5b561393898758bf",
+    "github-run.json": "7120ebfb10e3814b3e6b31482e6643ad8846de330f50ed7a97ad2dcda12699ae"
+  },
+  "schema": "cybersand.006b.independent-actual-population-replay.v2",
+  "scientific_participation_adjudication": "UNRESOLVED",
+  "source": "02ee99eb882890301af2946c4566ab8b64e587eb",
+  "status": "PHYSICAL_CORRECTNESS_PAIRS_COMPLETE",
+  "tree": "8c3a5229c6ff6a66a7dc719cc52637f182871d10",
+  "unresolved_protected_field_inequalities": [
+    {
+      "fields": [
+        {
+          "candidate": 5,
+          "field": "workers_observed",
+          "original_sidecar_field_paths": [
+            "terminal.wave.workers_observed",
+            "terminal.statistics.values.worker_threads_observed"
+          ],
+          "reference": 4
+        },
+        {
+          "candidate": 5,
+          "field": "maximum_participants",
+          "original_sidecar_field_paths": [
+            "terminal.wave.maximum_participants"
+          ],
+          "reference": 6
+        }
+      ],
+      "historical_four_differences_or_owner_exception_applies": false,
+      "original_sidecars": {
+        "candidate": {
+          "path": "w08-1-candidate/actual-fixed-work.json.population.json",
+          "sha256": "ac9e8a8d690ca148212fc6235ccba5172c7309b4018d1c44cbb6868c6923ae25"
+        },
+        "reference": {
+          "path": "w08-2-reference/actual-fixed-work.json.population.json",
+          "sha256": "4483542bb3203c9fc0b5bacb9129fc662fe9dcfe5673bcd5d013f9ee9e95a68d"
+        }
+      },
+      "status": "UNRESOLVED_PROTECTED_FIELD_INEQUALITY",
+      "width": 8
+    },
+    {
+      "fields": [
+        {
+          "candidate": 6,
+          "field": "maximum_participants",
+          "original_sidecar_field_paths": [
+            "terminal.wave.maximum_participants"
+          ],
+          "reference": 5
+        }
+      ],
+      "historical_four_differences_or_owner_exception_applies": false,
+      "original_sidecars": {
+        "candidate": {
+          "path": "w10-1-candidate/actual-fixed-work.json.population.json",
+          "sha256": "f7dec9272d274d1d5ca4b4b4adbb37e8ab62918f168f27a59684b51a9becc393"
+        },
+        "reference": {
+          "path": "w10-2-reference/actual-fixed-work.json.population.json",
+          "sha256": "95cedfac27f9ba493426a157f4f3e3961f6e581f72a67a30ad06386ff13cfa4e"
+        }
+      },
+      "status": "UNRESOLVED_PROTECTED_FIELD_INEQUALITY",
+      "width": 10
+    },
+    {
+      "fields": [
+        {
+          "candidate": 3,
+          "field": "workers_observed",
+          "original_sidecar_field_paths": [
+            "terminal.wave.workers_observed",
+            "terminal.statistics.values.worker_threads_observed"
+          ],
+          "reference": 4
+        },
+        {
+          "candidate": 5,
+          "field": "maximum_participants",
+          "original_sidecar_field_paths": [
+            "terminal.wave.maximum_participants"
+          ],
+          "reference": 6
+        }
+      ],
+      "historical_four_differences_or_owner_exception_applies": false,
+      "original_sidecars": {
+        "candidate": {
+          "path": "w12-1-candidate/actual-fixed-work.json.population.json",
+          "sha256": "d51e9b14210486aacb43ea814398c9507eb414ce0c46562d12fa685f9eef6e9f"
+        },
+        "reference": {
+          "path": "w12-2-reference/actual-fixed-work.json.population.json",
+          "sha256": "4d0d928fb258b37ed310a174e5b2db460e895e2f1224f4709c707c410c07239f"
+        }
+      },
+      "status": "UNRESOLVED_PROTECTED_FIELD_INEQUALITY",
+      "width": 12
+    },
+    {
+      "fields": [
+        {
+          "candidate": 4,
+          "field": "workers_observed",
+          "original_sidecar_field_paths": [
+            "terminal.wave.workers_observed",
+            "terminal.statistics.values.worker_threads_observed"
+          ],
+          "reference": 5
+        }
+      ],
+      "historical_four_differences_or_owner_exception_applies": false,
+      "original_sidecars": {
+        "candidate": {
+          "path": "w13-2-candidate/actual-fixed-work.json.population.json",
+          "sha256": "ee2f4e5ab6891bdde24438fe1e172cef99024a288892d6e1360312169e781bf4"
+        },
+        "reference": {
+          "path": "w13-1-reference/actual-fixed-work.json.population.json",
+          "sha256": "04ab6b9a42f60c6e8702f0867d41850b7c9877785a231d586ae77679271b6f20"
+        }
+      },
+      "status": "UNRESOLVED_PROTECTED_FIELD_INEQUALITY",
+      "width": 13
+    },
+    {
+      "fields": [
+        {
+          "candidate": 5,
+          "field": "workers_observed",
+          "original_sidecar_field_paths": [
+            "terminal.wave.workers_observed",
+            "terminal.statistics.values.worker_threads_observed"
+          ],
+          "reference": 4
+        },
+        {
+          "candidate": 5,
+          "field": "maximum_participants",
+          "original_sidecar_field_paths": [
+            "terminal.wave.maximum_participants"
+          ],
+          "reference": 6
+        }
+      ],
+      "historical_four_differences_or_owner_exception_applies": false,
+      "original_sidecars": {
+        "candidate": {
+          "path": "w21-2-candidate/actual-fixed-work.json.population.json",
+          "sha256": "88775485314a670a267891de3b8e58a0ec1b1b8c442356a16e8279a411dd246b"
+        },
+        "reference": {
+          "path": "w21-1-reference/actual-fixed-work.json.population.json",
+          "sha256": "1667ad477a3d8a00f13eecb6d1700491c01d95acdd4f44ede9cad1c22ba9d22d"
+        }
+      },
+      "status": "UNRESOLVED_PROTECTED_FIELD_INEQUALITY",
+      "width": 21
+    },
+    {
+      "fields": [
+        {
+          "candidate": 5,
+          "field": "workers_observed",
+          "original_sidecar_field_paths": [
+            "terminal.wave.workers_observed",
+            "terminal.statistics.values.worker_threads_observed"
+          ],
+          "reference": 4
+        }
+      ],
+      "historical_four_differences_or_owner_exception_applies": false,
+      "original_sidecars": {
+        "candidate": {
+          "path": "w26-1-candidate/actual-fixed-work.json.population.json",
+          "sha256": "0006385ce532a1dd534df6c672db1cc9ef1379c5b14de86b6ed1c01bd412b77b"
+        },
+        "reference": {
+          "path": "w26-2-reference/actual-fixed-work.json.population.json",
+          "sha256": "7e6069ffc8c8b7b770f5cdbcb35b9e00c8fd1c24c13dd0c48414e49fac2a9e5d"
+        }
+      },
+      "status": "UNRESOLVED_PROTECTED_FIELD_INEQUALITY",
+      "width": 26
+    },
+    {
+      "fields": [
+        {
+          "candidate": 4,
+          "field": "maximum_participants",
+          "original_sidecar_field_paths": [
+            "terminal.wave.maximum_participants"
+          ],
+          "reference": 5
+        }
+      ],
+      "historical_four_differences_or_owner_exception_applies": false,
+      "original_sidecars": {
+        "candidate": {
+          "path": "w32-1-candidate/actual-fixed-work.json.population.json",
+          "sha256": "398f0882362c87ff8e4aa76389e139cd461e858164f4f551356947b942c08f6b"
+        },
+        "reference": {
+          "path": "w32-2-reference/actual-fixed-work.json.population.json",
+          "sha256": "f9b4640301249aaaabb559bba94809773514a56c7a5e7fd1cde521f89ccf883c"
+        }
+      },
+      "status": "UNRESOLVED_PROTECTED_FIELD_INEQUALITY",
+      "width": 32
+    }
+  ]
+}
