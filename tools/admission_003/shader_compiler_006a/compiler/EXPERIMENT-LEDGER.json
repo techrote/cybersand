@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.006a.compiler-experiment-ledger.v1",
-  "cutoff": "2026-12-10T15:15:11.214964+00:00",
+  "cutoff": "2026-12-10T15:45:52.039358+00:00",
   "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
   "selected_application_candidate": null,
   "scope": "Balanced transformed-HLSL compiler specimens, one owned original-compiler CPU profile, and original application observations. Compare timings only within their own same-host matrix. No corrective runtime source is selected. The private synthetic gain reversed; actual emitted private HLSL has different declaration scope and its own pending balanced timing. Pair components lack a qualified complete production host.",
@@ -1103,13 +1103,167 @@
         "bytes": 5357,
         "sha256": "514ed5b0a6f19cda0e621abd30c3e2798359a50ac8de53c8875bde1599f4cab4"
       }
+    },
+    {
+      "run_id": 48580815104,
+      "provider_url": "https://github.com/techrote/cybersand/actions/runs/48580815104",
+      "artifact_id": 16423596501,
+      "archive_sha256": "d15cad3a6dad6399180cee94a075a15142c601eeb6a7777e9a74eb0ea9c4a30f",
+      "archive_bytes": 3429062,
+      "raw_specimens_sha256": "f1ef68fbb19944d4a01fc656d977dc1050fe4b2397ee27d191788cdc99c776e0",
+      "observer_commit": "5dffc5e20a1583aeeb2e2c753bba0bce8cccb678",
+      "observer_tree": "6c7336d844aa9b60396aaee7084e2b3f26b92c12",
+      "host": {
+        "cpu_count": 4,
+        "machine": "AMD64",
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+        "runner": {
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "48580815104",
+          "ImageOS": "win22",
+          "ImageVersion": "20261207.389.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_NAME": "GitHub Actions 1000207310",
+          "RUNNER_OS": "Windows"
+        }
+      },
+      "compiler": {
+        "bytes": 4575232,
+        "sha256": "e37a92636c21318c95894fa24d779db124f8923f4e77b2f35714275cf81a32f7"
+      },
+      "matrix": "rgb-alpha",
+      "order": [
+        "baseline",
+        "case_results_both",
+        "rgb_alpha_both",
+        "function_rgb_alpha",
+        "function_rgb_alpha",
+        "rgb_alpha_both",
+        "case_results_both",
+        "baseline"
+      ],
+      "api_watchdog_seconds": 180,
+      "arms": [
+        {
+          "arm": "baseline",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342"
+          ],
+          "whole_dxbc_sha256": [
+            "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+          ],
+          "wall_seconds": [
+            70.6677984,
+            68.7142241
+          ],
+          "thread_cpu_seconds": [
+            70.65625,
+            68.71875
+          ],
+          "mean_wall_seconds": 69.69101125,
+          "mean_thread_cpu_seconds": 69.6875,
+          "change_from_baseline_percent": 0.0,
+          "actual_engine_emission": "B authenticated separately",
+          "disposition": "RETAINED baseline"
+        },
+        {
+          "arm": "case_results_both",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "b30774f53894bd935b0c5b877f6a431277475d12629d6f328087f63f1098f185"
+          ],
+          "whole_dxbc_sha256": [
+            "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+          ],
+          "wall_seconds": [
+            73.8106422,
+            67.5129883
+          ],
+          "thread_cpu_seconds": [
+            73.796875,
+            67.5
+          ],
+          "mean_wall_seconds": 70.66181525,
+          "mean_thread_cpu_seconds": 70.6484375,
+          "change_from_baseline_percent": 1.3930117852896107,
+          "actual_engine_emission": "UNOBSERVED: synthetic specimen only",
+          "disposition": "REJECTED as established compiler gain; actual source emission not measured"
+        },
+        {
+          "arm": "function_rgb_alpha",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "21a53210fed47496fe083c92fac1ec763cadb8db4c34b35031b21005c5d4f96d"
+          ],
+          "whole_dxbc_sha256": [
+            "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+          ],
+          "wall_seconds": [
+            80.0491286,
+            83.4489386
+          ],
+          "thread_cpu_seconds": [
+            80.046875,
+            83.421875
+          ],
+          "mean_wall_seconds": 81.7490336,
+          "mean_thread_cpu_seconds": 81.734375,
+          "change_from_baseline_percent": 17.30211993444133,
+          "actual_engine_emission": "UNOBSERVED: synthetic specimen only",
+          "disposition": "REJECTED as established compiler gain; actual source emission not measured"
+        },
+        {
+          "arm": "rgb_alpha_both",
+          "trials": 2,
+          "completed": 2,
+          "timeouts": 0,
+          "input_sha256": [
+            "c37bb49060e954659c09c22db7d2dcf44b7654de5bbc96b7a5c243f0dbe729d2"
+          ],
+          "whole_dxbc_sha256": [
+            "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+          ],
+          "wall_seconds": [
+            93.9246446,
+            67.8056909
+          ],
+          "thread_cpu_seconds": [
+            93.921875,
+            67.8125
+          ],
+          "mean_wall_seconds": 80.86516775,
+          "mean_thread_cpu_seconds": 80.8671875,
+          "change_from_baseline_percent": 16.03385615960622,
+          "actual_engine_emission": "UNOBSERVED: synthetic specimen only",
+          "disposition": "REJECTED as established compiler gain; actual source emission not measured"
+        }
+      ],
+      "all_eight_whole_dxbc_equal_B": true,
+      "independent_reviews": [
+        {
+          "path": "006a-evidence/specialist1-rgb-alpha-compiler-review.json",
+          "sha256": "de2ac79567375ad0e37901055926dd2199a79cf6b8c2d822e600d81c8d30fd6e"
+        },
+        {
+          "path": "specialist3-intake/rgb-alpha-compiler-independent-review.json",
+          "sha256": "40b413fc6f8837506e7456980cb37129d7e740376bf5e4f0634bdeb366eb1fe6"
+        }
+      ]
     }
   ],
   "active_at_cutoff": {
-    "run_id": 48580815104,
-    "observer_commit": "5dffc5e20a1583aeeb2e2c753bba0bce8cccb678",
-    "population": "Balanced baseline/private-vec4/per-case-RGB/whole-function-RGB/reverse",
-    "qualification": "Direct compiler specimens only; no actual engine or framebuffer/startup qualification"
+    "run_id": 48582462589,
+    "observer_commit": "4894cc263cc8e090ab76af842682ebec0ead4259",
+    "population": "Actual captured private HLSL versus B in two balanced ABBA blocks",
+    "qualification": "Same original whole DXBC required for every actual-input trial; no new application credit"
   },
   "shortlisted_mechanism": null,
   "compiler_profiles": [
@@ -1295,5 +1449,25 @@
       "actual_complete_hlsl_sha256": "389bdd9787445774880bdf6b33758e7b20f333554c8edb99547564e00a6c67ad",
       "actual_complete_dxbc_sha256": "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
     }
-  ]
+  ],
+  "standalone_draw_pair": {
+    "run_id": 48582462885,
+    "source": "4894cc263cc8e090ab76af842682ebec0ead4259",
+    "artifact_id": 16423890542,
+    "archive_sha256": "a9981928c9776a04db4584c3428ae18c6b7346a6ed4dd58a649896f347ff2e34",
+    "archive_bytes": 9175335,
+    "disposition": "FAILED diagnostic observer: frame counter checked before Main increments; only1of5rows perarm",
+    "partial_first_and_steady_raw_exact": true,
+    "first_return_seconds": {
+      "baseline": 60.111032,
+      "pair": 38.534227
+    },
+    "single_steady_draw_ms": {
+      "baseline": 297.174,
+      "pair": 968.237
+    },
+    "numerical_qualification": false,
+    "application_admission": false,
+    "report": "tools/admission_003/shader_compiler_006a/draw_pair/FIRST-SCREEN-BOUNDARY.md"
+  }
 }

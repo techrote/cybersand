@@ -205,13 +205,32 @@ def validate_arm(repo: Path, directory: Path, expected_source: str) -> dict:
     logged_terminal = [strict_loads(line.removeprefix("CYBERSAND_006A_PAIR_RESULT ")) for line in log.splitlines()
                        if line.startswith("CYBERSAND_006A_PAIR_RESULT ")]
     require(logged_rows == runtime["rows"] and logged_terminal == [runtime], "Runtime rows/terminal object do not join to raw producer log")
+    logged_witnesses = [strict_loads(line.removeprefix("CYBERSAND_006A_PAIR_COUNTER_WITNESS ")) for line in log.splitlines()
+                       if line.startswith("CYBERSAND_006A_PAIR_COUNTER_WITNESS ")]
+    logged_returns = [strict_loads(line.removeprefix("CYBERSAND_006A_PAIR_RETURN ")) for line in log.splitlines()
+                      if line.startswith("CYBERSAND_006A_PAIR_RETURN ")]
+    require(len(logged_witnesses) == len(logged_returns) == len(runtime["rows"]), "First-return/counter witness population differs")
     require([row["row"]["name"] for row in runtime["rows"]] == expected_names(request["smoke"]), "Standalone row registration differs")
     expected_programs = ([request["programs"][name]["sha256"] for name in ("draw_building", "draw_complement")]
                          if paired else [request["control_sha256"]])
     require(runtime["expected_drawn_programs"] == expected_programs, "Whole-program source inventory differs")
     for index, row in enumerate(runtime["rows"]):
         require(row["index"] == index and row["natural_draw_delta"] > 0, "Row natural progression differs")
-        require(len(row["draw_sync_usec"]) == (1 if request["smoke"] else 3)
+        witness, returned = row["counter_witness"], logged_returns[index]
+        require(logged_witnesses[index] == {"row": index, "witness": witness}
+                and witness["all_targets_frozen"] is True
+                and witness["after_cpu_frame"] > witness["before"]
+                and witness["after_cpu_frame"] >= witness["at_return"] >= witness["before"]
+                and witness["observed_usec"] >= witness["returned_usec"]
+                and witness["after_cpu_frame"] - witness["before"] == row["natural_draw_delta"],
+                "Natural counter witness was not observed with the first images frozen")
+        require(returned["row"] == index and returned["counter_before"] == witness["before"]
+                and returned["counter_at_return"] == witness["at_return"]
+                and returned["returned_usec"] == witness["returned_usec"]
+                and returned["first_frame_wait_usec"] == row["first_frame_wait_usec"]
+                and returned["fixture_first_return_usec"] == runtime["fixture_first_return_usec"],
+                "First-return clock moved to the later bookkeeping witness")
+        require(len(row["draw_sync_usec"]) == 3
                 and all(type(value) is int and value > 0 for value in row["draw_sync_usec"]), "Whole-graph timing population differs")
         require(set(row["first"]) == set(row["steady"]) == {name for name, active in row["active_targets"].items() if active != 0},
                 "Active target or first/steady capture omitted")

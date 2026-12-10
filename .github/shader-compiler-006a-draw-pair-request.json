@@ -2,7 +2,7 @@
   "schema": "cybersand.006a.draw-pair-host-request.v1",
   "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
   "baseline_tree": "907bb921f42375afae6b2b909019b5682c7a3ecc",
-  "request_sequence": 1,
+  "request_sequence": 2,
   "mode": "direct",
   "smoke": true,
   "domain": "complete-bounded",

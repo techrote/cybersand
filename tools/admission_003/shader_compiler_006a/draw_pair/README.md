@@ -25,6 +25,17 @@ Every active target is frozen before its first readback. Whole graph timing is
 separate: the original active graph is restored and `force_draw` plus
 `force_sync` is measured with the encoder disabled.
 
+The failed first hosted attempt48582462885 is retained as failed: both arms
+naturally exited1 after the first row because the fixture read the engine draw
+counter inside the synchronous post-draw callback. Pinned Godot4.7 increments
+that counter only after `RenderingServer::draw` returns. The corrected observer
+keeps the original return timestamp and freezes all target images at that same
+boundary, then observes the positive counter delta at the next CPU process frame
+without reactivating any target. Both counters, timestamps and the frozen graph
+are retained separately. This does not add a candidate draw before its first
+capture or move its first-return clock. Screening now retains three synchronized
+steady samples per row; the original one-sample adverse cost remains evidence.
+
 | Mode | Active graph under original helper policy |
 |---|---|
 | `direct` | Final target |

@@ -1,0 +1,188 @@
+# 006A independent qualification review
+
+**Disposition: Experimental / Draft / HOLD. No new production shader has received
+complete rendering and repeatable startup qualification at this snapshot.**
+
+This review was performed by the independent qualification specialist. It
+distinguishes source proofs, direct compiler specimens, actual engine emission,
+original application outcomes and numerical execution. A successful evidence
+validator is not a successful candidate. Raw provider archives and the independent
+review scripts/receipts are indexed in the mission recovery archive under
+`specialist3-intake/SPECIALIST3-EVIDENCE-INDEX.json`.
+
+## Frozen controls and implemented qualification
+
+Published B is `cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f`, tree
+`907bb921f42375afae6b2b909019b5682c7a3ecc`. Its original successful Main result,
+eight-job backend qualification, 19 natural cases, 16 byte-exact native GL
+historical atlas frames and three cross-backend comparisons remain B evidence.
+They are not relabelled as qualification of an experimental shader.
+
+The Windows wrappers preserve the original fixture bodies, readers, flags,
+60-second Main predicate, 600-second Main outer watchdog, separate 90-second
+full-history process, full-history visual 106 rows/212 comparisons, sampling
+4/24, prepass 3/18, history 3/12, emission 8/44 and particle 6/30 populations.
+Source controls retain their original 34/12/139/32 obligations and the complete
+domain, immutable binding and regional registrations. The original palette
+backend workflow remains a separately callable original population. None of
+these wrappers supplies a replacement native build or a new original baseline.
+
+The Windows retained-runtime route verifies the original native and Rapier
+bytes, their canonical LFS identities, committed provenance and every current
+native input. Runtime build/source identity remains
+`5feaf97c9bde0525b360bbb3f25a978d75aaddc6`; a shader-only source commit is not
+presented as a new native build. Original fixtures/readers are sealed against B,
+with only the existing regional reader's two source hash literals eligible for
+an exact derived reseal. Default/ON source registrations are additive and retain
+Q/B records.
+
+The additional Linux adapter authenticates original B run `48432125478`, artifact
+`16346659726`, ZIP SHA256
+`321bfd832b2e08964680a03bd6162f0549832a57ef905e35c3371dc4ef1be218`.
+It retains the original official Godot 4.7 archive, original runtime-floor and
+display preparation, software-renderer environment, Xvfb, seven source cases,
+seven domain/side cases and four regional cases, each with its original
+1200-second watchdog. All 153 native inputs and six build inputs are reconciled.
+The original B artifact build label and genuine canonical native provenance
+label are recorded separately. Forced bounded-domain OpenGL controls are not
+called actual ANGLE execution or the historical native atlas.
+
+Original-evidence replay and deliberate corruptions produced these results:
+
+| Reader/admission population | Accepted original controls | Adverse evidence refused |
+|---|---:|---:|
+| Main/source/render/full-history observer | 5 | 47 |
+| Presentation families | 5 | 71 |
+| Particle bounds | 2 | 20 |
+| Original Linux source/domain/region | 20 | 32 |
+
+These are reader and custody checks. They do not replace fresh selected-source
+GPU execution. Fresh per-process profile roots, actual project shader-cache
+inventories and their prelaunch boundaries are retained. Global driver-cache
+coldness remains unverified. Original Main repetitions use distinct fresh hosted
+VMs, not a second process in an already populated project cache.
+
+## Actual original startup outcomes
+
+| Source/run | Original population | Independently verified outcome |
+|---|---|---|
+| B, original `48431993915` evidence | Main complete OFF | Published 55.242-second genuine pass retained as B evidence |
+| B shader, `48563894268` | Main r1 | Natural failure: 14 checks, ordinary authored-start assertion; no captures; 81.468-second whole process |
+| B shader, `48563894268` | Main r2 | Same original startup refusal; 78.947-second whole process |
+| B shader, `48563894268` | Separate full-history cold90 | Natural pass, 75.147-second process, four original rows |
+| Private-case P, `48576808222` | Main r1 | Natural pass: 125 assertions and two 1920×1080 captures; 74.869-second whole process; first requested-world submission-to-return 58.650 seconds |
+| Private-case P, `48576808222` | Main r2 | Natural failure at the original startup assertion: 14 checks, no captures; 73.409-second process; first requested-world interval 62.401 seconds |
+| Private-case P, `48576808222` | Separate full-history cold90 | Natural pass, 74.949-second process, first return 66.516367 seconds, four original rows |
+
+The P implementation commit is `70fd72f1fa17ac20f60028e6fbbbb760a17d7dc0`;
+the actual tested source/admission head is
+`ee380ba739d9023816498e8f1a7637443396202e`, tree
+`05e362a6ab5b405fc2ac34f73dfa823facd7e538`. All three P provider archives,
+239 members, 2002 reported source inputs per population, 44 original
+fixture/reader seals and genuine retained native identities were independently
+joined. Main r1 ran on an Intel Xeon 6973P-C; r2 on an AMD EPYC 7763. Their
+hosted runs are separate original repetitions, not a same-host causal comparison.
+
+Main's original acceptance predicate owns its original 60-second interval. Whole
+process time also includes fixture setup and later assertions/captures; the
+reported requested-world interval is another explicit observation, not a changed
+deadline. The mixed outcome does not establish repeatable startup margin. The
+four P cold fixture frame hashes equal the prior B cold fixture hashes, but four
+cold diagnostic images do not supply the original 106/212 visual qualification.
+
+## Compiler and numerical findings
+
+Direct compiler archives were independently checked through the RGB/alpha matrix
+`48580815104`: exact source inputs, requested order, original 180-second child
+watchdogs, original compiler module/flags, raw wall/thread CPU events, DXBC
+containers, instruction records and balanced means. Synthetic bucket, burn,
+staged/loop, exclusive-building, once-loop, ambient single-exit, structured
+guard/result and RGB/alpha specimens did not establish a reliable compiler gain.
+Effect-deleting diagnostic ablations remain explicitly nondeployable. Results
+apply to the exact HLSL bytes actually measured, not automatically to a different
+engine translation of the corresponding source.
+
+One private-case synthetic matrix showed an apparent 9.59% improvement, but its
+clean ABBAABBA confirmation measured B 73.21215715 seconds versus the synthetic
+candidate 76.900083425 seconds, 5.0373% slower. Both four-trial blocks were
+adverse. Every whole DXBC remained byte-identical to B. The later RGB matrix
+measured B 69.69101125 seconds, private synthetic 70.66181525, per-case RGB
+80.86516775 and whole-function RGB 81.7490336; all eight DXBC files again equalled
+B. Identical output bytecode neither proves nor disproves a compiler-cost change.
+
+Actual P engine emission is HLSL SHA256
+`389bdd9787445774880bdf6b33758e7b20f333554c8edb99547564e00a6c67ad`.
+It is **not** the synthetic input
+`b30774f53894bd935b0c5b877f6a431277475d12629d6f328087f63f1098f185`.
+Independent complete-source reconciliation found 95 functions, 115 private
+declaration scope moves, 117 additional simple-copy parentheses and bijective
+declared-local renaming. Every remaining arithmetic/literal/call/control token
+and the outside-function token stream matched. The scope differences remain
+explicit because they can affect compiler analysis. The synthetic negative
+confirmation cannot substitute for a balanced measurement of actual `389bdd`.
+The exact actual-input importer is independently authenticated; that separate
+balanced measurement was pending at this snapshot.
+
+The actual P cached pixel DXBC and its subsequent direct reproduction both equal
+the complete B DXBC
+`fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f`.
+This ordinary complete-program bridge is stronger than a source-token argument,
+but it does not supply native GL atlas or full-history numerical qualification.
+
+The owned WPR experiment `48572953392` was independently replayed from its raw and
+symbolized sample records. All 57,087 paired sample identities and aggregate
+counts matched; zero lost events and three missing stacks were retained. The
+owned process lifetime, exit status, named-session ownership, compiler/PDB
+identity and complete DXBC reproduction were checked. Disjoint sampled outer
+ancestries were Optimize 31,948 (55.9637%), Vectorize 23,814 (41.7153%), and other
+1,325 (2.3210%). These are unweighted samples and sampled endpoints, not exact
+pass durations. They justify investigating reference/write graphs and vector
+storage without proving that a particular candidate improved those passes.
+
+The prior rejected direct-noise-bank artifact was also independently diagnosed:
+the first changed frame/pixel/channel is frame0, pixel(85,44), red, material
+Fungus18. B contains float bits `3f0d8d8e`; the candidate contains `3ebebebf`.
+The actual driver in that artifact is ANGLE; its raw native-framebuffer
+representation must not be mislabelled native OpenGL. The 15/16-frame rejection
+stands. Framebuffer evidence alone does not identify the first changed compiler
+intermediate operation.
+
+## Standalone draw-pair screen and remaining gates
+
+The two-component prototype preserves an explicit complete catalogue across
+both draws, keeps native GL on one B draw, binds original immutable current and
+previous publications, and mirrors original cache/side retirement. It introduces
+no Main or sibling publication/resource-reuse architecture. Source review and
+strict finite RGBA32F reader checks permit a bounded experiment, not deployment.
+
+The first actual cohort `48582462885` is **invalid/incomplete**, with both arms
+exiting 1 after only one of five rows. Their first `frame_post_draw` callback read
+an immediate zero Engine frame-count delta. Pinned Godot source shows that the
+counter increments after the synchronous draw call returns, after that callback.
+The original reader correctly rejected the incomplete population.
+
+All 165 archive members were independently read without expanding the large
+framebuffers. The one completed all256-ID first and steady framebuffer is finite
+and byte-exact across B/pair, SHA256
+`8c5dc9aec7c9241f758e6e927f6abea33233f49b8846eb97e1d804f5e0217563`.
+Changed-player output is also exact, and missing-component/changed-player
+negative controls differ as intended. These partial raw observations do not
+turn an exit1 into a pass. Descriptive first returns were 60.111032 and
+38.534227 seconds; the single steady sample was adverse, 297174µs versus
+968237µs (3.2581×).
+
+The independently reviewed observer repair retains the original post-draw+sync
+return timestamp and immediately freezes every target. It observes the existing
+Engine counter at a later process frame while those targets stay disabled,
+retaining positive progression and raw boundary witnesses. It introduces no
+pre-submission warmup or changed original deadline. Three steady samples address
+the concrete runtime concern. A valid rerun, actual emitted-program inventory,
+full-history/cache/edge populations and a whole-frame cost assessment remain
+required before considering Main integration.
+
+Any eventual shader or architecture selection still needs the affected original
+native GL byte-exact atlas, actual ANGLE cohorts, original cross-backend/PNG
+tolerances, precision and transport controls, source-admission adversaries,
+regional invalidation, Main60 repetitions, separate cold90 and full-history
+visual/natural companions. A faster compiler result alone is insufficient when
+steady-state rendering or substantive history/visual behavior regresses.

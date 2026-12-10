@@ -162,6 +162,9 @@ Both emitted and independently recompiled whole DXBC still match B exactly,
 but identical final code does not establish identical intermediate compiler cost.
 The negative synthetic repetition cannot substitute for a balanced timing of
 this actual captured input. That distinct comparison is being registered.
+The explicit whole-program mapping and its reproduction script are retained in
+`PRIVATE-ENGINE-EMISSION.md` and`review_private_emission.py`; declaration-scope
+moves are reported as compiler-input changes, not silently erased as renaming.
 
 Original Main60 r1 naturally passes125 assertions and two captures, with a
 58.650-second requested-world interval on an Intel Xeon6973P-C runner. The

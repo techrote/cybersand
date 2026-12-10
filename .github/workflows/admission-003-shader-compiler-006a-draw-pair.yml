@@ -55,6 +55,7 @@ jobs:
           git merge-base --is-ancestor cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f "$GITHUB_SHA"
           python - <<'PYREQUEST'
           import datetime, json, os, pathlib, platform, subprocess
+          assert os.environ['GITHUB_REF_NAME']=='renaissance/admission-003-shader-compiler-006a'
           request=json.load(open('.github/shader-compiler-006a-draw-pair-request.json'))
           assert request['schema']=='cybersand.006a.draw-pair-host-request.v1'
           assert request['baseline']=='cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f'

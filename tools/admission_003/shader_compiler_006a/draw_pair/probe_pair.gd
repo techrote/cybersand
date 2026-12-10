@@ -285,13 +285,30 @@ func run() -> void:
 			"monotonic_usec": began, "arm": request.arm, "required_programs": expected_programs}))
 		await RenderingServer.frame_post_draw
 		RenderingServer.force_sync()
-		var elapsed := Time.get_ticks_usec() - began
-		if index == 0: first_return_usec = Time.get_ticks_usec() - entered_usec
-		var drawn := Engine.get_frames_drawn() - before
+		var returned_usec := Time.get_ticks_usec()
+		var elapsed := returned_usec - began
+		if index == 0: first_return_usec = returned_usec - entered_usec
+		var counter_at_return := Engine.get_frames_drawn()
 		_freeze()
-		check(drawn > 0, "natural draw progression")
 		print("CYBERSAND_006A_PAIR_RETURN ", JSON.stringify({"row": index, "first_frame_wait_usec": elapsed,
-			"fixture_first_return_usec": first_return_usec, "natural_draw_delta": drawn}))
+			"fixture_first_return_usec": first_return_usec, "returned_usec": returned_usec,
+			"counter_before": before, "counter_at_return": counter_at_return}))
+		# Pinned4.7 increments Engine.frames_drawn after the synchronous draw()
+		# returns, after this post-draw coroutine. Preserve the first framebuffer
+		# and its clock, then observe that bookkeeping at the next CPU frame.
+		# The complete candidate graph remains disabled throughout this witness.
+		await process_frame
+		var counter_after_witness := Engine.get_frames_drawn()
+		var counter_observed_usec := Time.get_ticks_usec()
+		var frozen := true
+		for entry: Dictionary in graph:
+			frozen = frozen and entry.viewport.render_target_update_mode == SubViewport.UPDATE_DISABLED
+		var drawn := counter_after_witness - before
+		check(frozen and drawn > 0, "natural draw counter must advance while first target images remain frozen")
+		var counter_witness := {"before": before, "at_return": counter_at_return,
+			"after_cpu_frame": counter_after_witness, "returned_usec": returned_usec,
+			"observed_usec": counter_observed_usec, "all_targets_frozen": frozen}
+		print("CYBERSAND_006A_PAIR_COUNTER_WITNESS ", JSON.stringify({"row": index, "witness": counter_witness}))
 		if not readback_initialized:
 			hdr_readback.initialize(root)
 			var control: Dictionary = await hdr_readback.self_test()
@@ -299,14 +316,14 @@ func run() -> void:
 			check(control.ok, "unchanged finite HDR encoder self-test")
 			readback_initialized = true
 		var first := await _read_graph("row-%03d-first" % index)
-		var times: Array[int] = await _time_graph(1 if request.smoke else 3)
+		var times: Array[int] = await _time_graph(3)
 		var steady := await _read_graph("row-%03d-steady" % index)
 		var state: Dictionary = cache.status() if cache != null else {}
 		var adverse: Dictionary = await _adverse_controls(row, steady.final) if index == 0 else {}
 		var record := {"index": index, "row": row, "first": first, "steady": steady,
 			"first_frame_wait_usec": elapsed, "draw_sync_usec": times, "cache": state,
 			"graph": graph_before, "active_targets": active_modes.duplicate(), "natural_draw_delta": drawn,
-			"adverse_controls": adverse}
+			"adverse_controls": adverse, "counter_witness": counter_witness}
 		records.append(record)
 		print("CYBERSAND_006A_PAIR_ROW ", JSON.stringify(record))
 		index += 1

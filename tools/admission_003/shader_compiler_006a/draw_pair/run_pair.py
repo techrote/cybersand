@@ -227,6 +227,8 @@ def extract_standalone_programs(repo: Path, destination: Path, process: dict, ex
     """
     sys.path.insert(0, str(repo / "tools/admission_003/material_domain"))
     import angle_program_probe as decoder
+    sys.path.insert(0, str(repo / "tools/admission_003/shader_compiler_006a/compiler"))
+    import pair_cache_diagnostic as pair_decoder
     inputs = module_inputs(repo, expected_source)
     if not (process.get("exit_code") == 0 and not process.get("timed_out")
             and process.get("completed_before_watchdog") and process.get("tree_closed")
@@ -244,7 +246,12 @@ def extract_standalone_programs(repo: Path, destination: Path, process: dict, ex
     output.mkdir(exist_ok=False)
     result = {"schema": "cybersand.006a.standalone-pair-emission.v1", "status": "running",
               "producer_process": process, "producer_kind": "standalone-pair-prototype",
-              "parser_sha256": sha(Path(decoder.__file__).read_bytes()), "angle_revision": decoder.ANGLE,
+              "parser_sha256": sha(Path(pair_decoder.__file__).read_bytes()),
+              "original_layout_parser_sha256": sha(Path(decoder.__file__).read_bytes()),
+              "angle_revision": decoder.ANGLE,
+              "supported_fragment_workarounds_raw": [[0, 0, 0], [1, 0, 0]],
+              "actual_compile_flags_observed": False,
+              "application_admission": False, "rendering_qualification": False,
               "observer_inputs": inputs,
               "entries": [], "programs": [], "api_call_count": "not inferred from cache entries"}
     expanded_total = 0
@@ -257,7 +264,7 @@ def extract_standalone_programs(repo: Path, destination: Path, process: dict, ex
             decoder.require(len(raw) <= decoder.MAX_EXPANDED, "Expanded standalone cache exceeded bound")
             expanded_total += len(raw)
             decoder.require(expanded_total <= decoder.MAX_TOTAL, "Total standalone cache expansion exceeded bound")
-            programs = decoder.extract_cache(raw)
+            programs = pair_decoder.extract_cache(raw)
             entry = {**owned, "expanded_bytes": len(raw), "expanded_sha256": sha(raw),
                      "palette_templates": len(programs), "classification": "palette" if programs else "retained-unparsed"}
             result["entries"].append(entry)
@@ -268,7 +275,12 @@ def extract_standalone_programs(repo: Path, destination: Path, process: dict, ex
                 template.write_bytes(program["template"])
                 reconstructed.write_bytes(program["reconstructed"])
                 row = {"cache": entry, "template": decoder.identity(template), "input": decoder.identity(reconstructed),
-                       "fragment_flags": program["fragment_flags"], "vertices": [], "pixels": []}
+                       "fragment_flags": program["fragment_flags"],
+                       "fragment_workarounds_raw": program["fragment_workarounds_raw"],
+                       "fragment_workarounds": program["fragment_workarounds"],
+                       "conditional_discard_marker": program["conditional_discard_marker"],
+                       "actual_compile_flags_observed": False,
+                       "vertices": [], "pixels": []}
                 for kind in ("vertices", "pixels"):
                     for index, item in enumerate(program[kind]):
                         binary = directory / (kind + "-" + str(index) + ".dxbc")

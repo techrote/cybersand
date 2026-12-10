@@ -58,6 +58,7 @@ jobs:
           git merge-base --is-ancestor cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f "$GITHUB_SHA"
           python - <<'PYREQUEST'
           import json, os
+          assert os.environ['GITHUB_REF_NAME']=='renaissance/admission-003-shader-compiler-006a'
           p=json.load(open('.github/shader-compiler-006a-request.json'))
           assert p['baseline']=='cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f'
           assert p['mode']=='direct-compiler' and p['full_admission'] is False and p['publish_runtime'] is False
