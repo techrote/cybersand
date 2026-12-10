@@ -46,6 +46,8 @@ REPLAY_INPUT = {'path': 'render-evidence/main-emission-02/adverse-both_histories
     'bytes': 4194304, 'sha256': '5410ce1202b5729e5f49373995f21223c6e68d4e7a890dc64d5ae4fd69da130c'}
 EXPLICIT_RECEIPTS = {
     'runtime/runtime-custody.json', 'render-archive/MANIFEST.json', 'render-archive/VERIFIED.json',
+    'runtime/atlas-reader-deps/pillow-12.3.0.dist-info/sboms/auditwheel.cdx.json',
+    'runtime/atlas-reader-deps/pillow-12.3.0.dist-info/sboms/pillow-12.3.0.cdx.json',
     'render-archive/archive-plan.json', 'publication-evidence/runtime-segment-v1/BUILD-VERIFIED.json',
     'publication-evidence/runtime-segment-v1/MANIFEST.json',
     'publication-evidence/runtime-segment-v1/strict-population-verification.json',
