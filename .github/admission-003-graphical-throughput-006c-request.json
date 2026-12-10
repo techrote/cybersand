@@ -1,0 +1,10 @@
+{
+  "schema": "cybersand.006c.request.v1",
+  "branch": "renaissance/admission-003-graphical-throughput-006c",
+  "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "sequence": 1,
+  "purpose": "Exact-source original control screening; no complete campaign or runtime publication",
+  "balanced_route": "step",
+  "configuration": {"CYBERSAND_VAPOUR_NATIVE_SCAN": "1"},
+  "routes": ["vapour-source", "vapour-render", "step", "source-controls"]
+}

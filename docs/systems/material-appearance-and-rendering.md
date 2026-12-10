@@ -4,7 +4,7 @@ document-kind: contract
 canonical-for: [material-visual-projection, palette-program-appearance, render-upload-cost]
 status: Current
 scope: Native RG8 presentation, palette/program LUTs, shader flair, temporal smoothing, glow, and current GPU upload limitation
-last-reviewed: 2026-12-09
+last-reviewed: 2026-12-10
 related-documents: [material-visual-pattern-library.md, ../reference/material-effects-register.md, themed-construction-materials.md, materials-and-rule-kernels.md, ../architecture/rendering-and-gameplay-bridges.md, ../architecture/item-authored-material-programs.md]
 ---
 
@@ -469,6 +469,18 @@ or replay.
   seeding, decay and camera reprojection continue until the existing real reset.
   The [dated source and validation record](../audits/cumulative-foundation-definitive-admission-003/vapour-zero-source.md)
   keeps local component evidence, failed controls and final-source gates separate.
+
+  **006C isolated candidate / Draft / HOLD (10 December):** the same source
+  absence predicate uses the already published native material-domain value
+  scanner for built-in RG8 Images of 4,096 through 4,194,304 pixels. It reads
+  only the ID lane of the detached complete image, then checks bitmap IDs4/22.
+  It changes no certificate, publication, history, shader or Step authority.
+  R8, smaller images, unavailable native support and refused domains retain the
+  original conversion/count path. `CYBERSAND_VAPOUR_NATIVE_SCAN=0` selects that
+  literal comparison path; unset or exact `1` requests the scanner. Local
+  component comparisons and exact original pixels support investigation, not
+  whole-application acceleration. The [006C checkpoint](../../tools/admission_003/graphical_throughput_006c/README.md)
+  records the original deadlines and remaining hosted qualification.
 
   The desktop owner's `render_world_generation` is retained with the exact
   render bytes. An accepted upload from a new World/reset generation clears the

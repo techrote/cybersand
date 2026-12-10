@@ -4,11 +4,29 @@ document-kind: reference
 canonical-for: [current-configuration-values, adapter-worker-policy]
 status: Current
 scope: Exact native, adapter, fallback, presentation, and Web defaults; construction constraints and unimplemented production schema
-last-reviewed: 2026-12-04
+last-reviewed: 2026-12-10
 related-documents: [../operations/configuration-and-capacity-budgets.md, ../systems/world-storage-and-interest-region.md, ../systems/depth-layers-and-parallax.md, ../operations/deepworks-exhibition.md, ../architecture/rigid-body-and-cellular-coupling.md, level-saves-and-replay.md, ../architecture/pressure-optimization.md]
 ---
 
 # Configuration reference
+
+## 006C vapour source-scan candidate
+
+**Isolated experimental branch / Draft / HOLD:**
+`CYBERSAND_VAPOUR_NATIVE_SCAN` requests the existing native value scanner when
+unset or exactly `1`; `0` and every other nonempty value keep the literal source
+absence predicate. Admission requires a built-in, nonmipmapped RG8 Image with
+4,096–4,194,304 pixels within the existing 8,388,608-byte certificate bound and
+the existing `presentation_material_domain` method. R8 and small images retain
+literal conversion/count behavior because their measured cost differs. Unknown
+or refused native results fall back synchronously. The selector is read when
+the private certificate is created and is not an authored quality setting.
+
+The [appearance contract](../systems/material-appearance-and-rendering.md)
+retains exact Smoke/Steam absence, both histories, resource ownership and all
+normal effects. This changes no native binary, render quality, simulation cadence
+or completed-image Step acknowledgement. `source_scan_status()` reports actual
+native/literal call counts and native bytes for additive observation.
 
 ## Workbench material deadline experiment
 

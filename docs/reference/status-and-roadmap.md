@@ -94,6 +94,13 @@ Local protocol/pixel checks and a source-supported eligibility path do not prove
 hosted startup, Mature completion or a performance benefit; those gates remain
 required at the eventual joined source. PR #966 remains Draft/HOLD.
 
+The isolated [006C graphical throughput donor](../../tools/admission_003/graphical_throughput_006c/README.md)
+continues from exact published B with unchanged native/Rapier bytes. Its initial
+candidate removes repeated large-RG8 conversion from that exact source predicate.
+Texture and emission reuse are separately screened experiments. Original Mature
+and focused Megaflora completion, equal-work application performance and final
+donor selection remain open; component speed alone cannot close them.
+
 ## Cumulative admission recovery 002 — 2026-12-04, Draft/HOLD
 
 [PR #896](https://github.com/techrote/cybersand/pull/896) recovers #895's unpublished

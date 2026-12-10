@@ -4,11 +4,25 @@ status: Current
 document-kind: guide
 scope: Actual local Git roots, preserved baseline, recovery boundaries and source-versus-artifact identity
 canonical-for: [source-identity, local-checkpoints, recovery-coverage]
-last-reviewed: 2026-12-08
+last-reviewed: 2026-12-10
 related-documents: [local-build-and-validation.md, ../reference/validation-evidence.md]
 ---
 
 # Source checkpoint and recovery
+
+## Graphical throughput 006C isolated recovery — 2026-12-10
+
+`renaissance/admission-003-graphical-throughput-006c` alone carries the
+[006C donor checkpoint and observer](../../tools/admission_003/graphical_throughput_006c/README.md).
+Its frozen application prerequisite is B
+`cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f`, tree
+`907bb921f42375afae6b2b909019b5682c7a3ecc`. Retained native source remains
+`5feaf97c9bde0525b360bbb3f25a978d75aaddc6`; Rapier source remains
+`ec3755372b78ab6929c86492b8e2a9eeeb3cfe52`. Application and compiled-source
+identities remain separate. The additive observer validates original registered
+cases, unchanged watchdogs, complete native-input equality and runtime hashes.
+Original production workflow predicates and principal PR disposition are unchanged.
+No observer success alone grants whole-campaign or physical NVIDIA acceptance.
 
 ## Admission003 completion002 recovery route — 2026-12-08
 

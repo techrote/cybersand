@@ -6,6 +6,7 @@ const TRAIL_PATH := "res://shaders/material_vapour_trail.gdshader"
 const TRAIL_SHA256 := "a823c6d8b0561c769006e8bd0aa873725d5e919abeeddedff5f1c8ee54314aa3"
 const MAX_PIXELS := 4194304
 const MAX_SOURCE_BYTES := 8388608
+const NATIVE_SCAN_MIN_PIXELS := 4096
 const PaletteSelector = preload("res://scripts/palette_shader_selector.gd")
 # All three exact K palette programs return before sampling trail texture
 # when strength is zero. Source edits fail closed until this proof is renewed.
@@ -36,6 +37,10 @@ var _initializing := false
 var _palette_shader: WeakRef
 var _palette_code := ""
 var _palette_accepted := false
+var _native_scan_requested := OS.get_environment("CYBERSAND_VAPOUR_NATIVE_SCAN") in ["", "1"]
+var _native_scan_count := 0
+var _literal_scan_count := 0
+var _native_scan_bytes := 0
 
 
 func invalidate() -> void:
@@ -89,6 +94,33 @@ static func within_budget(extent: Vector2i, channels: int) -> bool:
 
 
 func _no_seed(plane: Image) -> bool:
+	# The published native value helper reads the material lane of the exact
+	# complete detached plane. It does not construct a World or retain a pointer.
+	# Large RG8 images otherwise allocate/convert a full R8 image for every
+	# source-absence check. R8 and small patches keep the literal short path;
+	# their measured tradeoff is different. Unknown support retains that path.
+	if _native_scan_requested and _valid_plane(plane) and plane.get_format() == Image.FORMAT_RG8 \
+			and plane.get_width() * plane.get_height() >= NATIVE_SCAN_MIN_PIXELS \
+			and ClassDB.class_exists("CyberNativeCellWorld") \
+			and ClassDB.class_has_method("CyberNativeCellWorld", "presentation_material_domain"):
+		var domain: Variant = ClassDB.class_call_static("CyberNativeCellWorld", "presentation_material_domain",
+			plane.get_data(), plane.get_size(), 2)
+		if domain is PackedByteArray and domain.size() == 32:
+			_native_scan_count += 1
+			_native_scan_bytes += plane.get_data_size()
+			# Bitmap byte id/8, bit id%8. The condition lane is never an ID.
+			return (domain[0] & 16) == 0 and (domain[2] & 64) == 0
+	_literal_scan_count += 1
+	return _literal_no_seed(plane)
+
+
+func source_scan_status() -> Dictionary:
+	return {"native_requested":_native_scan_requested,"native_scans":_native_scan_count,
+		"literal_scans":_literal_scan_count,"native_bytes":_native_scan_bytes,
+		"minimum_native_pixels":NATIVE_SCAN_MIN_PIXELS}
+
+
+func _literal_no_seed(plane: Image) -> bool:
 	var ids := plane
 	if plane.get_format() == Image.FORMAT_RG8:
 		ids = plane.duplicate()
