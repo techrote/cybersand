@@ -4,8 +4,9 @@
 // priority, affinity, simulation, or publication policy is changed here.
 //
 // Usage: worker_cadence_timing OUTPUT.jsonl MODE COUNT USEC TIMERS LOAD FAULT WORK
-// MODE: wait (COUNT calls of USEC) | poll | deadline (COUNT fixed synthetic ticks;
-// USEC is the poll cap). FAULT: none | create | set | wait (Win32 only).
+// MODE: wait (COUNT calls of USEC) | poll | deadline | bounded (COUNT fixed
+// synthetic ticks; USEC is the fixed poll or bounded remaining-time cap).
+// FAULT: none | create | set | wait (Win32 only).
 // A cadence model is not CyberSand application or physical-work qualification.
 #include <algorithm>
 #include <atomic>
@@ -99,9 +100,11 @@ struct Sample {
     u64 wait_status = 0, error = 0;
     bool create_called = false, create_ok = false, set_called = false, set_ok = false;
     bool wait_called = false, wait_ok = false;
+    u64 tick_index = 0, decision_time = 0;
+    i64 deadline_ns = 0;
 };
 
-struct Tick { u64 start = 0; i64 error_ns = 0; u64 digest = 0; bool reset = false; };
+struct Tick { u64 start = 0, post_wait_time = 0; i64 error_ns = 0; u64 digest = 0; bool reset = false; };
 struct Run {
     std::vector<Sample> samples;
     std::vector<Tick> ticks;
@@ -201,7 +204,7 @@ bool parse(const char* text, i64 low, i64 high, i64& result) {
     return p.ec == std::errc{} && p.ptr == value.data() + value.size() && result >= low && result <= high;
 }
 
-void delay(Run& run, i64 usec) {
+void delay(Run& run, i64 usec, u64 tick_index = 0, u64 decision_time = 0, i64 deadline_ns = 0) {
     if (run.samples.size() == run.samples.capacity()) {
         run.truncated = true;
         return;
@@ -210,6 +213,9 @@ void delay(Run& run, i64 usec) {
     Sample& sample = run.samples.back();
     run.current = &sample;
     sample.requested_usec = usec;
+    sample.tick_index = tick_index;
+    sample.decision_time = decision_time;
+    sample.deadline_ns = deadline_ns;
     sample.begin = stamp();
     cybersand::host::precise_delay_usec(usec);
     sample.end = stamp();
@@ -265,13 +271,16 @@ void print(std::ofstream& out, const Run& run, std::size_t id) {
             << ",\"set_called\":" << (s.set_called ? "true" : "false")
             << ",\"set_ok\":" << (s.set_ok ? "true" : "false")
             << ",\"wait_called\":" << (s.wait_called ? "true" : "false")
-            << ",\"wait_ok\":" << (s.wait_ok ? "true" : "false") << "}\n";
+            << ",\"wait_ok\":" << (s.wait_ok ? "true" : "false")
+            << ",\"tick_index\":" << s.tick_index << ",\"decision_time\":" << s.decision_time
+            << ",\"deadline_ns\":" << s.deadline_ns << "}\n";
     }
     for (std::size_t j = 0; j < run.ticks.size(); ++j) {
         const Tick& t = run.ticks[j];
         out << "{\"kind\":\"tick\",\"worker\":" << id << ",\"index\":" << j
             << ",\"start\":" << t.start << ",\"deadline_error_ns\":" << t.error_ns
-            << ",\"digest\":" << t.digest << ",\"backlog_reset\":" << (t.reset ? "true" : "false") << "}\n";
+            << ",\"digest\":" << t.digest << ",\"backlog_reset\":" << (t.reset ? "true" : "false")
+            << ",\"post_wait_time\":" << t.post_wait_time << "}\n";
     }
 }
 }  // namespace witness
@@ -280,7 +289,7 @@ int main(int argc, char** argv) {
     using namespace witness;
     i64 count = 0, usec = 0, timers = 0, loads = 0, iterations = 0;
     if (argc != 10 || (std::string_view(argv[2]) != "wait" && std::string_view(argv[2]) != "poll" &&
-                       std::string_view(argv[2]) != "deadline") ||
+                       std::string_view(argv[2]) != "deadline" && std::string_view(argv[2]) != "bounded") ||
         !parse(argv[3], 1, 100'000, count) || !parse(argv[4], 1, 1'000'000, usec) ||
         !parse(argv[5], 1, 16, timers) || !parse(argv[6], 0, 64, loads) ||
         (std::string_view(argv[7]) != "none" && std::string_view(argv[7]) != "create" &&
@@ -331,14 +340,19 @@ int main(int argc, char** argv) {
             digest = work(digest ^ static_cast<u64>(k + 1), iterations);
             tick.digest = digest;
             deadline_ns += kIntervalUsec * 1'000;
-            i64 now_ns = static_cast<i64>(nanoseconds(stamp()));
+            u64 now_stamp = stamp();
+            i64 now_ns = static_cast<i64>(nanoseconds(now_stamp));
             while (k + 1 < count && now_ns < deadline_ns && !run.truncated) {
                 const i64 remaining_usec = std::max<i64>(1, (deadline_ns - now_ns) / 1'000);
                 // Published B always requests its full 250 us poll, including
                 // the last fraction before a deadline. Keep that comparator.
-                delay(run, mode == "poll" ? usec : remaining_usec);
-                now_ns = static_cast<i64>(nanoseconds(stamp()));
+                const i64 requested = mode == "poll" ? usec :
+                    (mode == "bounded" ? std::min(usec, remaining_usec) : remaining_usec);
+                delay(run, requested, static_cast<u64>(k), now_stamp, deadline_ns);
+                now_stamp = stamp();
+                now_ns = static_cast<i64>(nanoseconds(now_stamp));
             }
+            tick.post_wait_time = now_stamp;
             // Published B tests debt after the wait, before the next tick.
             // Resetting it before waiting would admit a different catch-up turn.
             if (now_ns - deadline_ns > kIntervalUsec * kBacklogTicks * 1'000) {
@@ -361,7 +375,7 @@ int main(int argc, char** argv) {
     const Cpu process_after = cpu(true);
     std::ofstream out(argv[1]);
     if (!out) return 1;
-    out << "{\"kind\":\"header\",\"schema\":2,\"purpose\":\"actual-helper-synthetic-path-witness\",\"platform\":\""
+    out << "{\"kind\":\"header\",\"schema\":3,\"purpose\":\"actual-helper-synthetic-path-witness\",\"platform\":\""
 #if defined(_WIN32)
         << "windows\",\"clock\":\"QueryPerformanceCounter"
 #else
@@ -369,6 +383,8 @@ int main(int argc, char** argv) {
 #endif
         << "\",\"frequency\":" << frequency << ",\"mode\":\"" << mode
         << "\",\"fault\":\"" << fault << "\",\"count\":" << count
+        << ",\"wait_policy\":\"" << (mode == "bounded" ? "min_remaining_cap" :
+            (mode == "deadline" ? "remaining" : "fixed_request")) << "\""
         << ",\"wait_usec\":" << usec << ",\"timers\":" << timers
         << ",\"load_workers\":" << loads << ",\"work_iterations\":" << iterations
         << ",\"hardware_concurrency\":" << std::thread::hardware_concurrency()

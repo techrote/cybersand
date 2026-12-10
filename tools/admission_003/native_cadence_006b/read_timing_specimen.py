@@ -26,8 +26,10 @@ WAIT_FIELDS = set("kind worker index requested_usec begin end path create_begin 
 TICK_FIELDS = set("kind worker index start deadline_error_ns digest backlog_reset".split())
 BOOL_FIELDS = set("process_cpu_valid timer_expiration_observed ready_to_running_observed cpu_valid timer_created truncated "
                   "create_called create_ok set_called set_ok wait_called wait_ok backlog_reset".split())
-TEXT_FIELDS = set("kind purpose platform clock mode fault path".split())
+TEXT_FIELDS = set("kind purpose platform clock mode fault path wait_policy".split())
 SIGNED_FIELDS = {"deadline_error_ns", "due_100ns"}
+V3_FIELDS = {"header": {"wait_policy"}, "worker": set(),
+             "wait": {"tick_index", "decision_time", "deadline_ns"}, "tick": {"post_wait_time"}}
 
 
 def object_without_duplicates(pairs):
@@ -38,11 +40,13 @@ def object_without_duplicates(pairs):
     return result
 
 
-def types(row):
+def types(row, schema):
     require(type(row) is dict, "record must be an object")
     kind = row.get("kind")
     require(type(kind) is str and kind in {"header", "worker", "wait", "tick"}, "unknown record type")
     fields = {"header": HEADER_FIELDS, "worker": WORKER_FIELDS, "wait": WAIT_FIELDS, "tick": TICK_FIELDS}[kind]
+    if schema == 3:
+        fields = fields | V3_FIELDS[kind]
     require(set(row) == fields, "record fields differ from exact schema")
     for key, value in row.items():
         if key in BOOL_FIELDS:
@@ -80,12 +84,19 @@ def distribution(values):
 def read(path):
     raw = path.read_bytes()
     rows = [json.loads(line, object_pairs_hook=object_without_duplicates) for line in raw.splitlines()]
+    require(rows and type(rows[0]) is dict and rows[0].get("kind") == "header", "missing first header")
+    require(type(rows[0].get("schema")) is int and rows[0]["schema"] in {2, 3}, "unsupported schema")
+    schema = rows[0]["schema"]
     for row in rows:
-        types(row)
-    require(rows and rows[0].get("kind") == "header", "missing first header")
+        types(row, schema)
     h = rows[0]
-    require(h["schema"] == 2 and h["purpose"] == "actual-helper-synthetic-path-witness", "wrong schema/purpose")
-    require(h["mode"] in {"wait", "poll", "deadline"}, "unknown mode")
+    require(h["purpose"] == "actual-helper-synthetic-path-witness", "wrong schema/purpose")
+    require(h["mode"] in ({"wait", "poll", "deadline", "bounded"} if schema == 3 else
+                          {"wait", "poll", "deadline"}), "unknown mode")
+    if schema == 3:
+        policy = "min_remaining_cap" if h["mode"] == "bounded" else (
+            "remaining" if h["mode"] == "deadline" else "fixed_request")
+        require(h["wait_policy"] == policy, "wait policy disagrees with mode")
     require(h["platform"] in {"windows", "posix"}, "unknown platform")
     require(h["clock"] == ("QueryPerformanceCounter" if h["platform"] == "windows" else "CLOCK_MONOTONIC"), "wrong clock/platform")
     require(h["fault"] in {"none", "create", "set", "wait"} and
@@ -117,7 +128,7 @@ def read(path):
             workers[wid][key].append(row)
     require(set(workers) == set(range(h["timers"])), "missing worker")
     scale_ms = 1000 / h["frequency"]
-    result = {"schema": "cybersand.006b.timing-specimen-readback.v2", "status": "PASS",
+    result = {"schema": f"cybersand.006b.timing-specimen-readback.v{schema}", "status": "PASS",
               "file": path.name, "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw),
               "header": h, "application_qualification": False, "physical_work_qualification": False,
               "timer_expiration_observed": False, "ready_to_running_observed": False, "workers": []}
@@ -139,6 +150,11 @@ def read(path):
                 require(s["requested_usec"] == h["wait_usec"], "fixed request changed")
             else:
                 require(s["requested_usec"] <= h["interval_usec"], "deadline request exceeds one interval")
+                if h["mode"] == "bounded":
+                    require(s["requested_usec"] <= h["wait_usec"], "bounded request exceeds cap")
+            if schema == 3 and h["mode"] == "wait":
+                require(s["tick_index"] == s["decision_time"] == s["deadline_ns"] == 0,
+                        "fixed wait has cadence decision fields")
             if h["platform"] == "windows":
                 require(s["create_called"] == (s["index"] == 0), "timer must be created once at first call")
                 if s["create_called"]:
@@ -207,6 +223,44 @@ def read(path):
                     (i == 0 or ticks[i-1]["start"] < t["start"]), "bad tick ordering")
             expected_digest = work(expected_digest ^ (i + 1), h["work_iterations"])
             require(t["digest"] == expected_digest, "synthetic work digest does not reproduce")
+        if schema == 3 and ticks:
+            # Reproduce the specimen's integer clock conversion and original
+            # after-wait debt reset. A cap field alone is not policy evidence.
+            def nsec(stamp):
+                return stamp // h["frequency"] * 1_000_000_000 + stamp % h["frequency"] * 1_000_000_000 // h["frequency"]
+            deadline = nsec(w["begin"])
+            previous_post = w["begin"]
+            wait_index = 0
+            lateness_before_reset_ms = []
+            for i, t in enumerate(ticks):
+                require(previous_post <= t["start"] <= t["post_wait_time"] <= w["end"],
+                        "tick decision timestamps out of order")
+                require(t["deadline_error_ns"] == nsec(t["start"]) - deadline,
+                        "deadline error does not follow original debt policy")
+                target = deadline + h["interval_usec"] * 1000
+                last_decision = t["start"]
+                while wait_index < len(waits) and waits[wait_index]["tick_index"] == i:
+                    s = waits[wait_index]
+                    require(i + 1 < len(ticks), "last fixed-work tick unexpectedly waited")
+                    require(last_decision <= s["decision_time"] <= s["begin"] < s["end"] <= t["post_wait_time"],
+                            "wait decision outside its tick")
+                    require(s["deadline_ns"] == target and nsec(s["decision_time"]) < target,
+                            "wait decision does not follow current deadline")
+                    remaining = max(1, (target - nsec(s["decision_time"])) // 1000)
+                    expected_request = h["wait_usec"] if h["mode"] == "poll" else (
+                        min(remaining, h["wait_usec"]) if h["mode"] == "bounded" else remaining)
+                    require(s["requested_usec"] == expected_request, "request does not reproduce wait policy")
+                    last_decision = s["end"]
+                    wait_index += 1
+                require(i + 1 == len(ticks) or nsec(t["post_wait_time"]) >= target,
+                        "pacing ended before deadline")
+                if i + 1 < len(ticks):
+                    lateness_before_reset_ms.append(max(0, nsec(t["post_wait_time"]) - target) / 1_000_000)
+                reset = nsec(t["post_wait_time"]) - target > h["interval_usec"] * h["backlog_ticks"] * 1000
+                require(t["backlog_reset"] is reset, "backlog reset does not reproduce original policy")
+                deadline = nsec(t["post_wait_time"]) if reset else target
+                previous_post = t["post_wait_time"]
+            require(wait_index == len(waits), "unjoined or out-of-order cadence wait")
         wall_ms = (w["end"] - w["begin"]) * scale_ms
         actual = [(s["end"] - s["begin"]) * scale_ms for s in waits]
         requested = [s["requested_usec"] / 1000 for s in waits]
@@ -226,6 +280,11 @@ def read(path):
             "synthetic_tick_count": len(ticks), "final_synthetic_digest": ticks[-1]["digest"] if ticks else None,
             "timer_created": w["timer_created"], "creates": w["creates"], "closes": w["closes"],
             "close_failures": w["close_failures"], "close_error": w["close_error"], "create_error": w["create_error"]})
+        if schema == 3 and ticks:
+            result["workers"][-1]["lateness_before_reset_ms"] = distribution(lateness_before_reset_ms)
+            result["workers"][-1]["fixed_schedule_drift_ms"] = distribution([
+                (nsec(t["start"]) - nsec(w["begin"]) - i * h["interval_usec"] * 1000) / 1_000_000
+                for i, t in enumerate(ticks)])
     wall_ns = (h["end"]-h["begin"]) * 1e9 / h["frequency"]
     result["process_cpu_percent_of_core"] = 100 * (h["process_cpu_after_ns"]-h["process_cpu_before_ns"]) / wall_ns
     return result

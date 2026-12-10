@@ -20,7 +20,7 @@ jobs:
   windows-specimen:
     if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, '006B-SPECIMEN:')
     runs-on: windows-2022
-    timeout-minutes: 35
+    timeout-minutes: 50
     steps:
       - name: Preserve exact bytes and long paths
         timeout-minutes: 2
@@ -48,12 +48,12 @@ jobs:
           cl /nologo /std:c++17 /O2 /EHsc /W4 native\bench\worker_cadence_timing.cpp /Fe:build\006b-specimen\timing.exe /Fo:build\006b-specimen\timing.obj >build\006b-specimen\build.log 2>&1
           if errorlevel 1 exit /b %errorlevel%
       - name: Observe real timer paths and balanced synthetic cadence
-        timeout-minutes: 10
+        timeout-minutes: 20
         shell: bash
         run: |
           python tools/admission_003/native_cadence_006b/run_timing_specimen.py \
             --binary build/006b-specimen/timing.exe --output build/006b-specimen/observations \
-            --expected-source "$GITHUB_SHA" --loads 0,2,4,8 --ticks 180
+            --expected-source "$GITHUB_SHA" --cadence-only --bounded-caps 500,1000,2000,4000 --loads 0,2,4 --ticks 360
       - name: Retain original Windows observations and build identity
         if: always()
         timeout-minutes: 5
@@ -66,7 +66,7 @@ jobs:
   linux-specimen:
     if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, '006B-SPECIMEN:')
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         timeout-minutes: 8
@@ -83,11 +83,11 @@ jobs:
             native/bench/worker_cadence_timing.cpp -o build/006b-specimen/timing \
             > build/006b-specimen/build.log 2>&1
       - name: Observe portable wait paths and balanced synthetic cadence
-        timeout-minutes: 10
+        timeout-minutes: 20
         run: |
           python3 tools/admission_003/native_cadence_006b/run_timing_specimen.py \
             --binary build/006b-specimen/timing --output build/006b-specimen/observations \
-            --expected-source "$GITHUB_SHA" --loads 0,2,4,8 --ticks 180
+            --expected-source "$GITHUB_SHA" --cadence-only --bounded-caps 500,1000,2000,4000 --loads 0,2,4 --ticks 360
       - name: Retain original Linux observations and build identity
         if: always()
         timeout-minutes: 5

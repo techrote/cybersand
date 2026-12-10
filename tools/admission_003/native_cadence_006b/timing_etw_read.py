@@ -41,12 +41,18 @@ def validate_decoded(path):
     records = rows(path)
     require(len(records) >= 2, "missing ETW header/terminal")
     h, end = records[0], records[-1]
-    require(type(h) is dict and h.get("kind") == "header" and h.get("schema") == 1, "wrong ETW header")
-    require(type(end) is dict and end.get("kind") == "terminal", "wrong ETW terminal")
+    header_fields = {"kind", "schema", "raw_timestamps", "clock_type", "frequency", "events_lost", "buffers_lost",
+                     "processors", "provider_version", "timer_expiration_observed"}
+    terminal_fields = {"kind", "process_trace_result", "close_trace_result", "total_events", "thread_events",
+                       "ready_events", "switch_events", "selected_events", "truncated", "property_errors"}
+    require(type(h) is dict and set(h) == header_fields and h.get("kind") == "header" and h.get("schema") == 1,
+            "wrong ETW header")
+    require(type(end) is dict and set(end) == terminal_fields and end.get("kind") == "terminal", "wrong ETW terminal")
     for key in ("schema", "clock_type", "frequency", "events_lost", "buffers_lost", "processors", "provider_version"):
         integer(h[key], key)
     require(h["raw_timestamps"] is True and h["clock_type"] == 1 and h["frequency"] > 0,
             "ETW clock is not authenticated raw QPC")
+    require(h["processors"] > 0, "ETW processor count absent")
     require(h["timer_expiration_observed"] is False, "decoder cannot claim timer expiration")
     require(h["events_lost"] == h["buffers_lost"] == 0, "trace lost events/buffers")
     for key in ("process_trace_result", "close_trace_result", "total_events", "thread_events", "ready_events",
@@ -56,6 +62,7 @@ def validate_decoded(path):
             end["property_errors"] == [], "ETW decoding incomplete or failed")
     events = records[1:-1]
     require(len(events) == end["selected_events"], "ETW event count mismatch")
+    require(len(events) <= 1_000_000, "decoder record bound exceeded")
     require(end["total_events"] >= end["thread_events"] >= end["ready_events"] + end["switch_events"] >= len(events),
             "ETW population counters inconsistent")
     fields = {"kind", "timestamp", "opcode", "version", "cpu", "new_tid", "old_tid", "header_tid", "header_pid",
@@ -65,7 +72,8 @@ def validate_decoded(path):
         for key, value in event.items():
             if key == "kind":
                 continue
-            integer(value, key, -128 if key in {"old_state", "old_reason", "ready_flags"} else 0)
+            signed_byte = key in {"old_state", "old_reason", "ready_flags"}
+            integer(value, key, -128 if signed_byte else 0, 127 if signed_byte else (1 << 64) - 1)
         require(event["opcode"] in {36, 50}, "unsupported ETW event")
         require(event["timestamp"] > 0 and event["version"] <= 255 and event["cpu"] <= 255, "invalid ETW header field")
         require(all(event[key] <= 0xffffffff for key in ("new_tid", "old_tid", "header_tid", "header_pid")),

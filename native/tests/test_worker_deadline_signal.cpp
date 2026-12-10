@@ -14,6 +14,7 @@
 namespace {
 using Signal = cybersand::host::experiment::WorkerDeadlineSignal;
 using Result = Signal::Result;
+using Counter = Signal::Counter;
 using Clock = std::chrono::steady_clock;
 using namespace std::chrono_literals;
 int checks = 0;
@@ -204,6 +205,59 @@ void worker_populations_and_retirement() {
     }
     expect(true, "256 short-lived owners joined before signal destruction");
 }
+
+void concurrent_statistics_and_terminal_accounting() {
+    Signal signal;
+    std::atomic<bool> complete{false};
+    std::atomic<std::uint64_t> observations{0};
+    std::thread observer([&] {
+        while (!complete.load(std::memory_order_acquire)) {
+            const auto live = signal.statistics();
+            // A live snapshot is intentionally not a coherent transaction.
+            // Reading every field under TSan checks the documented race-free
+            // observation contract without asserting false live equalities.
+            for (const auto counter : live.counters) {
+                observations.fetch_xor(counter, std::memory_order_relaxed);
+            }
+            std::this_thread::sleep_for(50us);
+        }
+    });
+    std::thread notifier([&] {
+        while (!complete.load(std::memory_order_acquire)) {
+            signal.notify();
+            std::this_thread::sleep_for(75us);
+        }
+    });
+    std::thread owner([&] {
+        for (int turn = 0; turn < 2000; ++turn) {
+            const auto observed = signal.sequence();
+            (void)signal.wait_usec(100, observed);
+        }
+    });
+    owner.join();
+    complete.store(true, std::memory_order_release);
+    notifier.join();
+    observer.join();
+    const auto terminal = signal.statistics();
+    const auto total_results = terminal.get(Counter::returned_deadline) + terminal.get(Counter::returned_notification) +
+                               terminal.get(Counter::returned_spurious) + terminal.get(Counter::returned_fallback) +
+                               terminal.get(Counter::concurrent_wait_refusals);
+    expect(terminal.get(Counter::calls) == 2000 && terminal.get(Counter::completed_calls) == 2000 && total_results == 2000,
+           "joined owner and quiescent notifiers account for every completed wait and return kind");
+    expect(!terminal.wait_active && terminal.deadline_wait_available,
+           "quiescent terminal statistics have no lingering wait claim");
+    expect(terminal.get(Counter::requested_total_usec) == 200'000 && terminal.get(Counter::requested_max_usec) == 100,
+           "terminal requested wait total and bound are exact");
+    expect(terminal.get(Counter::last_call_started_nsec) <= terminal.get(Counter::last_call_completed_nsec) &&
+           terminal.get(Counter::call_duration_max_nsec) <= terminal.get(Counter::call_duration_total_nsec),
+           "terminal monotonic call duration fields retain their documented ordering");
+    expect(terminal.get(Counter::last_wait_started_nsec) <= terminal.get(Counter::last_wait_completed_nsec) &&
+           terminal.get(Counter::wait_duration_max_nsec) <= terminal.get(Counter::wait_duration_total_nsec),
+           "terminal monotonic API wait duration fields retain their documented ordering");
+    expect(terminal.get(Counter::notify_calls) > 0 && terminal.sequence == terminal.get(Counter::notify_calls),
+           "quiescent notification sequence matches the actual notification population");
+    (void)observations.load(std::memory_order_relaxed);
+}
 } // namespace
 
 int main() {
@@ -214,6 +268,7 @@ int main() {
     stop_and_generation_revalidation();
     concurrent_owner_refusal();
     worker_populations_and_retirement();
+    concurrent_statistics_and_terminal_accounting();
     std::printf("WORKER_DEADLINE_SIGNAL checks=%d failures=%d production_acceptance=false\n", checks, failures);
     return failures == 0 ? 0 : 1;
 }

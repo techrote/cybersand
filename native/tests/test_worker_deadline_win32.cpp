@@ -117,6 +117,7 @@ BOOL CloseHandle(HANDLE handle) {
 int main() {
     using Signal = cybersand::host::experiment::WorkerDeadlineSignal;
     using Result = Signal::Result;
+    using Counter = Signal::Counter;
     int checks = 0, failures = 0;
     const auto expect = [&](bool ok, const char* message) {
         ++checks;
@@ -139,6 +140,15 @@ int main() {
                    "relative conversion follows clamp before multiplication");
         }
         expect(r.cancels == 0, "expired one-shot timer needs no per-wait cancellation");
+        const auto stats = signal.statistics();
+        expect(stats.get(Counter::calls) == 4 && stats.get(Counter::completed_calls) == 4 &&
+               stats.get(Counter::returned_deadline) == 4 && stats.get(Counter::arm_calls) == 3 &&
+               stats.get(Counter::wait_multiple_calls) == 3 && stats.get(Counter::fallback_calls) == 0,
+               "quiescent success counters match independent API observations");
+        expect(stats.get(Counter::timer_requested_flags) == 2 && stats.get(Counter::event_create_calls) == 1 &&
+               stats.get(Counter::timer_create_calls) == 1 && stats.get(Counter::event_create_failures) == 0 &&
+               stats.get(Counter::timer_create_failures) == 0,
+               "actual resource creation outcomes are preserved in terminal counters");
     });
     expect(normal.closes == 2 && normal.cancels == 1 && normal.bad_arguments == 0,
            "join retires exact event/timer resources and destructor cancels only its timer");
@@ -168,6 +178,37 @@ int main() {
         expect(r.cancels == 1, "notification cancels pending deadline timer");
     });
 
+    Report failure_with_notification;
+    failure_with_notification.fail_multiple_wait = true;
+    run(failure_with_notification, [&](Report& r) {
+        Signal signal;
+        r.during_wait = [&] { signal.notify(); };
+        expect(signal.wait_usec(1000, signal.sequence()) == Result::notification,
+               "a concurrent notification still authorizes predicate recheck after API wait failure");
+        r.during_wait = {};
+        const auto stats = signal.statistics();
+        expect(stats.get(Counter::wait_multiple_failures) == 1 && stats.get(Counter::last_wait_error) == 6 &&
+               stats.get(Counter::last_wait_result) == WAIT_FAILED && stats.get(Counter::returned_notification) == 1 &&
+               stats.get(Counter::fallback_calls) == 0,
+               "notification return cannot conceal the observed API failure in diagnostic counters");
+    });
+
+    Report notification_failure_during_wait;
+    notification_failure_during_wait.fail_event_set = true;
+    run(notification_failure_during_wait, [&](Report& r) {
+        Signal signal;
+        r.during_wait = [&] { signal.notify(); };
+        expect(signal.wait_usec(1000, signal.sequence()) == Result::notification,
+               "failed event delivery still retains changed sequence when the armed timer returns");
+        r.during_wait = {};
+        auto stats = signal.statistics();
+        expect(stats.get(Counter::event_set_failures) == 1 && stats.get(Counter::last_wait_result) == WAIT_OBJECT_0 + 1 &&
+               stats.get(Counter::returned_notification) == 1 && stats.get(Counter::fallback_calls) == 0,
+               "armed timer result and failed event delivery remain independently observable");
+        expect(signal.wait_usec(1000, signal.sequence()) == Result::fallback_poll,
+               "failed event delivery selects bounded fallback for the following wait");
+    });
+
     for (int fault = 0; fault < 5; ++fault) {
         Report failure;
         failure.fail_event_create = fault == 0;
@@ -184,6 +225,25 @@ int main() {
                    "resource, arm, wait or notification failure returns bounded fallback poll");
             expect(r.fallback_due == -2500 && r.single_waits == 1,
                    "fallback uses unchanged helper for no more than250 requested microseconds");
+            const auto stats = signal.statistics();
+            expect(stats.get(Counter::calls) == 1 && stats.get(Counter::completed_calls) == 1 &&
+                   stats.get(Counter::returned_fallback) == 1 && stats.get(Counter::fallback_calls) == 1 &&
+                   stats.get(Counter::fallback_requested_total_usec) == 250,
+                   "failure return and bounded fallback counters match actual stub calls");
+            const std::uint64_t expected_reason[] = {1, 2, 4, 5, 3};
+            expect(stats.get(Counter::last_fallback_reason) == expected_reason[fault],
+                   "fallback reason identifies the exact refused boundary");
+            if (fault == 0) expect(stats.get(Counter::event_create_failures) == 1 && stats.get(Counter::event_create_error) == 5,
+                                   "event refusal count/error agree with the injected failure");
+            if (fault == 1) expect(stats.get(Counter::timer_create_failures) == 1 && stats.get(Counter::timer_create_error) == 50,
+                                   "timer refusal count/error agree with the injected failure");
+            if (fault == 2) expect(stats.get(Counter::arm_failures) == 1 && stats.get(Counter::last_arm_error) == 87,
+                                   "arm refusal count/error agree with the injected failure");
+            if (fault == 3) expect(stats.get(Counter::wait_multiple_failures) == 1 && stats.get(Counter::last_wait_error) == 6 &&
+                                   stats.get(Counter::last_wait_result) == WAIT_FAILED && stats.get(Counter::cancel_calls) == 1,
+                                   "wait refusal count/status/error and cancellation agree with the injected failure");
+            if (fault == 4) expect(stats.get(Counter::event_set_failures) == 1 && stats.get(Counter::last_event_set_error) == 6,
+                                   "notification refusal count/error agree with the injected failure");
             if (fault < 2 || fault == 4)
                 expect(!signal.deadline_wait_available(), "unusable persistent resource reports unavailable");
             if (fault != 3) expect(r.multiple_waits == 0, "no API wait entered without viable resources/arm");

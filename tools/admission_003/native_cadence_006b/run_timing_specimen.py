@@ -44,6 +44,9 @@ def main(args):
         require(source == args.expected_source, "source mismatch")
     loads = [int(s) for s in args.loads.split(",")]
     require(loads and len(set(loads)) == len(loads) and all(0 <= n <= 64 for n in loads), "bad load populations")
+    caps = [int(s) for s in args.bounded_caps.split(",")] if args.bounded_caps else []
+    require(len(set(caps)) == len(caps) and all(n in {500, 1000, 2000, 4000} for n in caps),
+            "bounded candidate caps must be distinct values from 500,1000,2000,4000")
     inputs = [HEADER, ROOT / "native/bench/worker_cadence_timing.cpp", Path(__file__), HERE / "read_timing_specimen.py"]
     record = {"schema": "cybersand.006b.timing-specimen-campaign.v1", "status": "running",
               "start_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -55,6 +58,8 @@ def main(args):
               "available_affinity": sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else None,
               "kernel_attribution": False, "application_qualification": False, "physical_work_qualification": False,
               "comparisons": [], "cases": []}
+    if caps:
+        record["bounded_caps_usec"] = caps
     receipt = output / "timing-campaign.json"
 
     def save():
@@ -104,17 +109,22 @@ def main(args):
             for fault in ["create", "set", "wait"]:
                 execute(f"fault-{fault}", "wait", 32, 250, fault=fault)
     for load in loads:
-        pair = {"load_workers": load, "order": ["poll", "deadline", "deadline", "poll"],
-                "ticks_per_case": args.ticks, "work_iterations": args.work_iterations, "runs": []}
-        record["comparisons"].append(pair)
-        for index, mode in enumerate(pair["order"]):
-            result = execute(f"cadence-load{load}-{index}-{mode}", mode, args.ticks, 250,
-                             load=load, iterations=args.work_iterations)
-            pair["runs"].append(result["workers"][0] if result else None)
-        complete = all(row is not None for row in pair["runs"])
-        pair["synthetic_work_equal"] = complete and len({row["final_synthetic_digest"] for row in pair["runs"]}) == 1
-        pair["application_work_equal"] = None
-        save()
+        for cap in caps or [None]:
+            comparison_mode = "bounded" if cap is not None else "deadline"
+            pair = {"load_workers": load, "order": ["poll", comparison_mode, comparison_mode, "poll"],
+                    "ticks_per_case": args.ticks, "work_iterations": args.work_iterations, "runs": []}
+            if cap is not None:
+                pair["bounded_cap_usec"] = cap
+            record["comparisons"].append(pair)
+            for index, mode in enumerate(pair["order"]):
+                cap_name = f"-cap{cap}" if cap is not None else ""
+                result = execute(f"cadence-load{load}{cap_name}-{index}-{mode}", mode, args.ticks,
+                                 cap if mode == "bounded" else 250, load=load, iterations=args.work_iterations)
+                pair["runs"].append(result["workers"][0] if result else None)
+            complete = all(row is not None for row in pair["runs"])
+            pair["synthetic_work_equal"] = complete and len({row["final_synthetic_digest"] for row in pair["runs"]}) == 1
+            pair["application_work_equal"] = None
+            save()
     record["end_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
     record["status"] = "PASS" if all(c["status"] == "PASS" for c in record["cases"]) and all(
         c["synthetic_work_equal"] for c in record["comparisons"]) else "FAIL"
@@ -135,6 +145,7 @@ if __name__ == "__main__":
     parser.add_argument("--work-iterations", type=int, default=1024)
     parser.add_argument("--case-timeout", type=int, default=90)
     parser.add_argument("--cadence-only", action="store_true")
+    parser.add_argument("--bounded-caps", help="Compare each specified cap against unchanged 250us polling in ABBA order")
     args = parser.parse_args()
     require(2 <= args.ticks <= 3600 and 0 <= args.work_iterations <= 1_000_000 and 1 <= args.case_timeout <= 300,
             "invalid bounded campaign arguments")

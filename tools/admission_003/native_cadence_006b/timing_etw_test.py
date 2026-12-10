@@ -82,6 +82,8 @@ class SchedulerIntervalControls(unittest.TestCase):
             self.assertEqual(len(validate_decoded(path)[2]), 3)
             for row, key, value in [(0, "clock_type", 2), (0, "frequency", True), (0, "events_lost", 1),
                                     (0, "buffers_lost", 1), (0, "raw_timestamps", 1),
+                                    (0, "extra", 0), (0, "processors", 0), (-1, "extra", 0),
+                                    (1, "old_state", 128), (2, "ready_flags", -129),
                                     (-1, "process_trace_result", 5), (-1, "selected_events", 2),
                                     (-1, "truncated", True), (-1, "property_errors", [{"error": 2, "count": 1}])]:
                 with self.subTest(key=key):
