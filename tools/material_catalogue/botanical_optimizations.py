@@ -28,6 +28,7 @@ ASTRA_COMPLETION_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-003"
 ASTRA_COLUMN_SUCCESSOR_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-003-EXACT-COLUMN-SUCCESSOR"
 ASTRA_PALETTE_COMPLETION_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-004"
 ASTRA_PALETTE_BACKEND_COMPLETION_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-005"
+ASTRA_SHADER_COMPILER_MISSION = "ADMISSION-003-SHADER-COMPILER-RENAISSANCE-006A"
 # This single new path belongs exclusively to the accepted-liquid source join.
 LIQUID_PREFLIGHT_ONLY_PATHS = frozenset(("native/src/world_inertial.inc",))
 # Renderer source admission is exclusive to this later programme. It cannot
@@ -99,6 +100,9 @@ MISSION_PATHS = {
     # Native GL endpoint arithmetic is restored only in the exact palette.
     # This does not admit native compiled inputs or change scientific authority.
     ASTRA_PALETTE_BACKEND_COMPLETION_MISSION: PALETTE_ADMISSION_PATHS,
+    # The isolated compiler successor owns only a later exact palette revision.
+    # A committed implementation and audit are still required before admission.
+    ASTRA_SHADER_COMPILER_MISSION: PALETTE_ADMISSION_PATHS,
 }
 MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2,
                  NATIVE_CONVERGENCE_MISSION: 3, MECHANICAL_CONVERGENCE_MISSION: 4,
@@ -108,7 +112,8 @@ MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION
                  ASTRA_COMPLETION_MISSION: 9,
                  ASTRA_COLUMN_SUCCESSOR_MISSION: 10,
                  ASTRA_PALETTE_COMPLETION_MISSION: 11,
-                 ASTRA_PALETTE_BACKEND_COMPLETION_MISSION: 12}
+                 ASTRA_PALETTE_BACKEND_COMPLETION_MISSION: 12,
+                 ASTRA_SHADER_COMPILER_MISSION: 13}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 

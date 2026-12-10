@@ -16,13 +16,14 @@ emission from either candidate Godot source.
 |---|---|---|---|
 | `build_bucket_specimens.py` | Each existing eight-ID inner switch moves into one single-exit helper; the outer eight-ID selector remains | Exact inner switch bytes, case labels, arithmetic, default branches and shared building burn tail | Separate flair, building and combined-family specimens |
 | `build_carrier_specimens.py` | The entire existing dispatch body stays together but returns its colour through an internal `inout` parameter | Dispatch graph, expression order, all eight-ID cases, public single exit and shared burn tail | Separate flair, building and combined-family specimens |
+| `build_exclusive_specimen.py` | The original two finish diamonds become an explicit building/else split, with flair followed by structured work inside the else | All finish bodies, extent initialization, per-path operation order, geometry setup and eight-ID dispatch | Separate whole-program CFG discriminator |
 
 The mechanisms are independent. Combining them requires distinct measured
 justification. Neither removes material families, changes noise sampling,
 changes the original three-octave expression, adds mutable uniforms, alters
 history evaluation or changes the rendering architecture.
 
-Both source generators retain the complete original native-GL branch and prove
+All source generators retain the complete original native-GL branch and prove
 its preprocessed token stream against B. The generated ANGLE branch is separately
 compared with the exact reviewed transformation. All three backend-domain
 combinations (native, ordinary ANGLE and experimental full-history ANGLE) parse
@@ -30,6 +31,39 @@ for each specimen with the locally available Godot 4.7.2. That supplementary
 parser result is not qualification on pinned Godot 4.7, ANGLE, native framebuffers
 or the original application fixtures. Actual emitted source, compiler costs,
 framebuffers and original Main60/cold90 remain required.
+
+## Actual first compiler result
+
+The first balanced direct compiler population is retained at
+[run48559450868](https://github.com/techrote/cybersand/actions/runs/48559450868),
+observer commit `7e5dfacb0b29137159a270d215ee0c2c2169c7a6`, tree
+`b861c04466eea8f2e278a7835af2e93a97556f47`. It used the original flags49152/0,
+entry `main`, target `ps_5_0`, and system compiler SHA256
+`e37a92636c21318c95894fa24d779db124f8923f4e77b2f35714275cf81a32f7`.
+Both B repetitions reproduced the entire original589544-byte DXBC. Wall and
+thread CPU measurements follow each actual D3DCompile call; these are not
+application startup times.
+
+| Arm | Mean compiler wall seconds | Mean thread CPU seconds | Relative wall cost | Decision |
+|---|---:|---:|---:|---|
+| B |31.20760595|31.1953125|reference|Authenticated direct control|
+| Combined bucket helpers |40.38472185|40.3828125|+29.4067%|Rejected for compiler regression|
+| Parent burn suffix |38.0296297|38.015625|+21.8601%|Rejected for compiler regression|
+| Specialist1 staged loop |No completion|Not available|Both calls reached original180-second API watchdog|Rejected for incomplete bytecode|
+
+The bucket candidate reduced instruction count19386→19322 while increasing
+actual compiler CPU work. This directly refutes instruction count or helper
+boundaries as a sufficient explanation for improvement. Neither isolated bucket
+arm has an independent compiler result, and neither receives acceptance from a
+source proof. The carrier and explicit exclusivity mechanisms remain separate
+experiments until their own measured results arrive.
+
+The explicit exclusivity specimen is motivated by the observed HLSL: an
+`!building`-guarded flair region precedes a separate building/structured split.
+It places the building and flair code in explicit opposite branches, retaining
+flair-before-structured order on every nonbuilding path. All32 valuations of the
+five dispatch predicates retain the same finish and geometry operation sequence.
+This is a compiler CFG hypothesis, not a numerical or speed assertion.
 
 ## Previously rejected routes screened before implementation
 
@@ -53,8 +87,12 @@ without applying those transformations.
 
 ## Source-admission map for a selected candidate
 
-No admission entry is added for a source-only hypothesis. Once a candidate has a
-real committed implementation and independently reviewed results:
+Mission13 scope/order and adversarial tests are staged without adding a shader
+transition. The original validator remains byte-identical. The59-test custody
+suite passes, including four additional methods refusing missing, duplicate,
+stale, wrong-scope, wrong-record and unrelated-ancestry evidence. No admission
+entry is added for a source-only hypothesis. Once a candidate has a real
+committed implementation and independently reviewed results:
 
 1. Append a new mission `ADMISSION-003-SHADER-COMPILER-RENAISSANCE-006A` to
    `tools/material_catalogue/botanical_optimizations.py`, with order13 and only
@@ -87,6 +125,15 @@ Existing historical `verify_native_endpoint.py` identities remain historical B
 proof and must not be rewritten as candidate evidence. Its original assertions
 and the old numerical atlas remain intact.
 
+`prepare_source_admission.py` prepares the narrow update only after an actual
+shader-only implementation commit exists in retained B ancestry, its predecessor
+contains exact B shader bytes, and the current shader equals that commit. It
+requires the explicit candidate SHA256, exact original registry bytes and a new
+safe audit path. It preserves the old Q/B Main entries and all original validator
+and reader predicates. All paths are checked before applying a write plan; a
+stale plan refuses. Its six separate adversarial tests pass. Generated source
+custody explicitly grants no runtime, compiler, rendering or numerical credit.
+
 ## Specialization and compiler dependency boundary
 
 Both public finish functions retain their original names and `vec4` signatures,
@@ -101,6 +148,16 @@ point and emitting each reachable function once. This supports the inference
 that helper functions become absent from stage emission when their only public
 caller is replaced by the domain transform. Actual generated mask31 and mask7
 programs must verify that inference; source reasoning supplies no startup credit.
+
+The original GDScript source transform was executed for B and seven specimens
+(three bucket, three carrier, one exclusive) at masks7 and31. All16 generated
+program hashes matched the independent Python derivation. The only diagnostic
+helper change was its exact SOURCE_SHA256 literal; every original scanner,
+family interval/order, replacement body, selection policy and refusal remained.
+Every stale source was refused and each generated program parsed with46 uniforms
+on installed Godot4.7.2. This is supplementary source/parse evidence only: the
+original pinned4.7 backend rendering populations and actual emitted call graph
+remain separate requirements.
 
 ## Ownership and unchanged interfaces
 

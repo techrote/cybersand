@@ -23,6 +23,7 @@ ARCHIVES = {
     "cold": "c2fa1df0d115709c79af8380ad2b09a07417fa5a11ad84b504b33f704c80cf6f",
     "source": "e66f954404d908968e7db3af58a32632096b80073d7f288544410c42025d7eeb",
     "render": "4bf747e1ac440e0d52d5ffb1c6a23e5d3a51e443bf2b0d1066f1d27402d26818",
+    "visual": "4b8859f6ab419e098262c73040560d61aac3940e8484ed3b319cc8a41ef49bfc",
 }
 
 
@@ -57,6 +58,7 @@ def main(argv=None):
     parser.add_argument("--cold-artifact", type=Path, required=True)
     parser.add_argument("--source-artifact", type=Path)
     parser.add_argument("--render-artifact", type=Path)
+    parser.add_argument("--visual-artifact", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     report = {"schema": "cybersand.006a.original-observer-adversaries.v1", "status": "running",
@@ -188,6 +190,51 @@ def main(argv=None):
                 observer.require(count == 7, "Original rendering-control artifact population differs")
                 report["accepted_originals"].append({"name": "B_render_controls", "cases": count})
                 report["artifacts"]["render"] = ARCHIVES["render"]
+        if args.visual_artifact:
+            import run_original_full_history as history
+            visual_root = root / "visual"
+            visual_root.mkdir()
+            with original_zip(args.visual_artifact, ARCHIVES["visual"]) as bundle:
+                for member in bundle.namelist():
+                    if "/isolated-profile/" in "/" + member or "/profiles/" in "/" + member:
+                        continue
+                    observer.require((visual_root / member).resolve().is_relative_to(visual_root.resolve()), "Original ZIP path escapes")
+                    bundle.extract(member, visual_root)
+            visual = history.validate_original(visual_root, "visual", observer.BASELINE)
+            report["accepted_originals"].append({"name": "B_full_history_visual", "rows": 106,
+                                                 "comparisons": visual["visual_comparisons"]})
+            report["artifacts"]["visual"] = ARCHIVES["visual"]
+            visual_report = visual_root / "experiment.json"
+            original_report = visual_report.read_bytes()
+            original_document = json.loads(original_report)
+            first_process = original_document["cases"][0]["process"]
+            raw_path = visual_root / original_document["cases"][0]["name"] / first_process["log"]
+            original_raw = raw_path.read_bytes()
+            visual_mutations = {
+                "full_history_missing_terminal": lambda s: s.update(raw=b"\n".join(line for line in s["raw"].splitlines() if not line.startswith(b"FOUNDATION_FULL_HISTORY "))),
+                "full_history_duplicate_terminal": lambda s: s.update(raw=s["raw"] + next(line for line in s["raw"].splitlines() if line.startswith(b"FOUNDATION_FULL_HISTORY ")) + b"\n"),
+                "full_history_missing_row": lambda s: s.update(raw=b"\n".join(line for line in s["raw"].splitlines() if not line.startswith(b"FOUNDATION_FULL_HISTORY_ROW "))),
+                "full_history_wrong_variant": lambda s: change_rows(s, "FOUNDATION_FULL_HISTORY ", lambda r: r.update(candidate_variant_sha256="0" * 64)),
+                "full_history_wrong_reference": lambda s: change_rows(s, "FOUNDATION_FULL_HISTORY ", lambda r: r.update(reference_source_sha256="0" * 64)),
+                "full_history_wrong_backend": lambda s: change_rows(s, "FOUNDATION_FULL_HISTORY ", lambda r: r.update(driver="opengl3")),
+                "full_history_relaxed_code_unit": lambda s: change_rows(s, "FOUNDATION_FULL_HISTORY_ROW ", lambda r: r["first_draw"].update(max_rgba8_code_delta=2)),
+                "full_history_relaxed_RGB": lambda s: change_rows(s, "FOUNDATION_FULL_HISTORY_ROW ", lambda r: r["first_draw"].update(max_relative_rgb=0.1)),
+                "full_history_relaxed_alpha": lambda s: change_rows(s, "FOUNDATION_FULL_HISTORY_ROW ", lambda r: r["steady"].update(max_alpha=0.1)),
+                "full_history_lost_first_steady_identity": lambda s: change_rows(s, "FOUNDATION_FULL_HISTORY_ROW ", lambda r: r.update(first_matches_steady=False)),
+                "full_history_lost_adverse_control": lambda s: change_rows(s, "FOUNDATION_FULL_HISTORY_ROW ", lambda r: r.update(adverse_control_differs=False)),
+                "full_history_lost_natural_draw": lambda s: change_rows(s, "FOUNDATION_FULL_HISTORY_ROW ", lambda r: r.update(candidate_natural_draw_delta=0)),
+            }
+            for name, mutation in visual_mutations.items():
+                state = {"raw": original_raw}
+                mutation(state)
+                raw_path.write_bytes(state["raw"])
+                document = deepcopy(original_document)
+                document["cases"][0]["process"]["log_sha256"] = observer.sha(state["raw"])
+                document["cases"][0]["log_sha256"] = observer.sha(state["raw"])
+                visual_report.write_text(json.dumps(document))
+                reject(name, lambda: history.validate_original(visual_root, "visual", observer.BASELINE))
+            raw_path.write_bytes(original_raw)
+            visual_report.write_bytes(original_report)
         registration = observer.original_registration(observer.git("rev-parse", "HEAD").decode().strip())
         report["accepted_originals"].append({"name": "original_fixture_reader_seal", "files": len(registration["original_inputs"])})
         current_source = observer.git("rev-parse", "HEAD").decode().strip()

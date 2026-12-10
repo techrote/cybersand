@@ -7,7 +7,7 @@ physical owner acceptance.
 
 ## Source and runtime custody
 
-`original-registration.json` seals 37 original fixture and reader inputs at
+`original-registration.json` seals 40 original fixture and reader inputs at
 `cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f`, tree
 `907bb921f42375afae6b2b909019b5682c7a3ecc`. The observer requires the executed
 checkout to descend from B and rejects modified original fixtures/readers.
@@ -110,6 +110,34 @@ and the original one-code-unit, RGB 1/512 and alpha 1/1024 tolerances. Natural
 retains the original Q/Candidate/Candidate/Q ordering, actual ANGLE and
 1600×900 workload. None is substituted for the original Main application.
 
+For the isolated donor, invoke the source-pinned wrapper (one experiment per
+hosted job):
+
+```sh
+python tools/admission_003/shader_compiler_006a/qualification/run_original_full_history.py \
+  --expected-source "$GITHUB_SHA" --godot-archive "$GODOT_ARCHIVE" \
+  --experiment cold --output build/006a-full-history-cold
+```
+
+Replace `cold` with `visual` or `natural` and use a separate output directory.
+The wrapper invokes the unchanged original script through B's unchanged
+`isolated_cli.py`; it adds no script argument, fixture variant, watchdog scale,
+or renderer setting. The original CLI creates each child profile and observes
+owned caches before the original process launch. The wrapper independently
+joins every staged input to the exact Git source, verifies the reference and
+engine identities, and replays the original numerical reader over raw logs.
+The wrapper's own source files must match the executed Git commit before and
+after execution. Actual candidate source custody is separate from retained
+reference custody and no runtime rebuild is claimed.
+
+The required original reference commits are
+`fdcf4f6ae761a148efed41cd722ab8d75d6922cd` for visual and
+`72cbe312f2dbb7b979719e94571031677084a03c` for natural. The cold component has no
+historical reference checkout. These renderer-only staged projects require no
+native or Rapier extension materialization. Preserve `original/` inputs,
+reports and raw logs plus the child observation JSON files; fresh profile
+directory contents may be omitted from evidence uploads.
+
 ## Authentic original replay and adverse controls
 
 `check_original_adversaries.py` accepts exact provider artifact ZIP identities,
@@ -123,17 +151,22 @@ python tools/admission_003/shader_compiler_006a/qualification/check_original_adv
   --main-artifact B-original-Main60-16349502809.zip \
   --cold-artifact B-original-cold90-16349130171.zip \
   --source-artifact 16349583133.zip --render-artifact 16350729090.zip \
+  --visual-artifact foundation-full-history-cost-visual-B-48432019504.zip \
   --output original-observer-adversaries.json
 ```
 
-The first independent replay passed all four positive populations/seals and
-rejected 35 adverse inputs: missing/duplicate completion, failed or incomplete
+The expanded independent replay passed all five positive populations/seals,
+including the original full-history 106 rows/212 comparisons, and rejected 47
+adverse inputs: missing/duplicate completion, failed or incomplete
 assertions, wrong engine/native/source/backend/HDR/variant, premature readiness,
 specialization substituted for OFF, forced completion, timeout, changed
 watchdog or policy, changed fixture, skip, missing/corrupt captures, duplicate
 JSON keys, nonfinite elapsed time, stale raw log, changed source bytes, missing
 retained/side transport evidence, and stale/missing/duplicate/incorrect source
 seals. The detailed receipt belongs in the recovery evidence archive.
+Full-history adverse controls additionally reject missing/duplicated evidence,
+wrong source/reference/backend, altered code-unit/RGB/alpha bounds, lost
+first/steady identity, absent adverse control and absent natural draw progression.
 
 ## Raw framebuffer difference diagnosis
 

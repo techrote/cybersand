@@ -1,0 +1,151 @@
+name: Admission 003 shader compiler 006A original affected gates
+
+on:
+  push:
+    branches: [renaissance/admission-003-shader-compiler-006a]
+    paths: ['.github/shader-compiler-006a-original-request.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: admission-003-shader-compiler-006a-original-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+
+jobs:
+  plan:
+    name: Register exact affected original population
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+      - id: plan
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib
+          request=json.loads(pathlib.Path('.github/shader-compiler-006a-original-request.json').read_text())
+          assert os.environ['GITHUB_REF_NAME']=='renaissance/admission-003-shader-compiler-006a'
+          assert request['baseline']=='cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f'
+          assert request['full_admission'] is False and request['publish_runtime'] is False
+          shader=pathlib.Path('godot/shaders/material_palette.gdshader').read_bytes()
+          assert hashlib.sha256(shader).hexdigest()==request['shader_sha256']
+          def control(group, repeat, minutes, emission=False):
+              return dict(kind='controls',group=group,repeat=repeat,minutes=minutes,emission=emission)
+          def history(group):
+              return dict(kind='full-history',group=group,repeat=1,minutes=110,emission=False)
+          populations={
+              'startup':[control('main',1,90,True),control('main',2,90),history('cold')],
+              'source':[control('source-controls',1,200)],
+              'rendering':[control('render-controls',1,200),control('region-render-controls',1,140)],
+              'full-history':[history('visual'),history('natural')],
+          }
+          assert request['population'] in populations
+          value={'include':populations[request['population']]}
+          with open(os.environ['GITHUB_OUTPUT'],'a') as output:
+              output.write('matrix='+json.dumps(value,separators=(',',':'))+'\n')
+          print(json.dumps(dict(source=os.environ['GITHUB_SHA'],request=request,matrix=value),indent=2))
+          PY
+
+  original:
+    name: Original ${{ matrix.kind }} ${{ matrix.group }} repetition ${{ matrix.repeat }}
+    needs: plan
+    runs-on: windows-2022
+    timeout-minutes: ${{ matrix.minutes }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source text and long paths
+        timeout-minutes: 2
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - name: Check out source and complete original registration history
+        timeout-minutes: 10
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Select original Python version
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify provider and historical documentation inputs
+        timeout-minutes: 5
+        run: |
+          python tools/ci/check_ci_provider_policy.py
+          git merge-base --is-ancestor cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f "$GITHUB_SHA"
+          python tools/ci/prepare_documentation_companions.py --output build/shader-compiler-006a/companions.json
+      - name: Download official pinned Windows Godot
+        timeout-minutes: 20
+        run: |
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1140 \
+            --output "$RUNNER_TEMP/godot-windows.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Materialize original committed Windows dependencies
+        if: ${{ matrix.kind == 'controls' }}
+        timeout-minutes: 10
+        run: |
+          python tools/ci/materialize_lfs.py --root "$GITHUB_WORKSPACE" --expected-source "$GITHUB_SHA" \
+            --output build/shader-compiler-006a/lfs --allowance-seconds 540 \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --include godot/tools/gentek_reciprocal.exe
+      - name: Execute original affected cases before compiler diagnostics
+        if: ${{ matrix.kind == 'controls' }}
+        id: cases
+        timeout-minutes: 165
+        run: |
+          python tools/admission_003/shader_compiler_006a/qualification/run_original_controls.py \
+            --expected-source "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+            --group '${{ matrix.group }}' --material-domain off --repetitions 1 \
+            --output build/shader-compiler-006a/original
+      - name: Execute original separate full-history component and readers
+        if: ${{ matrix.kind == 'full-history' }}
+        timeout-minutes: 85
+        run: |
+          python tools/admission_003/shader_compiler_006a/qualification/run_original_full_history.py \
+            --expected-source "$GITHUB_SHA" --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+            --experiment '${{ matrix.group }}' --output build/shader-compiler-006a/original
+      - name: Recover actual complete program after original Main terminates
+        if: ${{ !cancelled() && matrix.emission && (steps.cases.outcome == 'success' || steps.cases.outcome == 'failure') }}
+        timeout-minutes: 35
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b 1
+          python tools/admission_003/material_domain/angle_program_probe.py run --expected-source "%GITHUB_SHA%" --godot-archive "%RUNNER_TEMP%/godot-windows.zip" --retained-runtime --material-domain off --driver-type WARP --repetitions 1 --output build/shader-compiler-006a/emitted-complete
+          if errorlevel 1 exit /b 1
+      - name: Preserve original successes failures captures and compiler custody
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shader-compiler-006a-original-${{ matrix.group }}-r${{ matrix.repeat }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/shader-compiler-006a/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90

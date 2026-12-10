@@ -1,0 +1,11 @@
+{
+  "schema": "cybersand.shader-compiler-006a.original-request.v1",
+  "mission": "ADMISSION-003-SHADER-COMPILER-RENAISSANCE-006A",
+  "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "shader_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+  "population": "startup",
+  "request_sequence": 1,
+  "full_admission": false,
+  "publish_runtime": false,
+  "selection": "Unchanged B shader; original observer rehearsal before selecting an implementation"
+}

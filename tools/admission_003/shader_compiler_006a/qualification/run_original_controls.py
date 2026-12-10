@@ -54,6 +54,9 @@ ORIGINAL_INPUTS = (
     "godot/tests/test_palette_static_region_prefix.gd",
     "godot/tests/probe_foundation_full_history_cold.gd",
     "godot/tests/probe_foundation_palette_full_history.gd",
+    "godot/tests/full_crossfade_reference.gd",
+    "godot/tests/probe_foundation_palette_crossfade.gd",
+    "godot/tests/probe_foundation_palette_crossfade_reference.gd",
     "godot/tests/probe_foundation_full_history_natural.gd",
     "godot/tests/hdr_framebuffer_readback.gd",
     "godot/tests/probe_foundation_palette_sampling.gd",
@@ -100,6 +103,23 @@ def sha(data):
 
 def git(*args):
     return subprocess.check_output(["git", "-C", str(ROOT), *args], timeout=300)
+
+
+def observer_identity():
+    prefix = "tools/admission_003/shader_compiler_006a/qualification/"
+    require(not git("ls-files", "--others", "--exclude-standard", "--", prefix).strip(),
+            "Untracked qualification observer source")
+    paths = git("ls-files", "-z", "--", prefix).decode().split("\0")
+    result = {}
+    for path in paths:
+        if not path:
+            continue
+        data = (ROOT / path).read_bytes()
+        require(data == git("show", "HEAD:" + path), "Uncommitted qualification observer: " + path)
+        result[path] = {"sha256": sha(data), "bytes": len(data)}
+    require(prefix + "run_original_controls.py" in result and prefix + "original-registration.json" in result,
+            "Qualification observer source registration incomplete")
+    return result
 
 
 def normalize_regional(data):
@@ -355,7 +375,7 @@ def main(argv=None):
               "group": args.group, "material_domain": args.material_domain, "repetitions": args.repetitions,
               "run_id": os.getenv("GITHUB_RUN_ID"), "attempt": os.getenv("GITHUB_RUN_ATTEMPT"),
               "scope": "Affected original cases with exact published B runtimes; no complete campaign or publication credit",
-              "shader_cache_coldness": "Seven fresh per-process profiles; retained shared project .godot; actual owned cache inventories sealed at Popen; global driver/GPU coldness unverified",
+              "shader_cache_coldness": "Each actual process receives seven new profile roots; shared project .godot retained; owned cache inventories sealed at Popen; global driver/GPU coldness unverified",
               "physical_acceptance": False, "full_qualification": False, "runtime_publication": False}
     receipt = out / "original-controls.json"
     def save(): receipt.write_text(json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n")
@@ -363,6 +383,7 @@ def main(argv=None):
     started = time.monotonic()
     try:
         require(sys.platform == "win32", "This observer requires actual Windows")
+        report["observer_inputs"] = observer_identity()
         report["original_registration"] = original_registration(args.expected_source)
         scoped, runner, windows = modules()
         with windows.metadata_budget():
@@ -373,6 +394,7 @@ def main(argv=None):
         cases = scoped.select_cases(args.group, "windows", runner.discover_cases()) * args.repetitions
         report["plan"] = [runner.case_dict(case) for case in cases]
         report["planned_process_repetitions"] = dict(Counter(case.name for case in cases))
+        report["planned_processes_including_import"] = len(cases) + 1
         import_case = runner.Case("import", ("--editor", "--quit"), runner.execution_policy.watchdog_seconds("godot_import_seconds"), 3.0)
         native_sha = runtime["cybersand_runtime"]["sha256"]
         for index, case in enumerate([import_case, *cases]):
@@ -443,6 +465,7 @@ def main(argv=None):
         with windows.metadata_budget():
             require(scoped.source_identity(args.expected_source) == report["source"], "Source/runtime drifted during execution")
             require(windows.verify_retained_runtime(ROOT) == report["runtime"], "Published runtime changed during execution")
+        require(observer_identity() == report["observer_inputs"], "Qualification observer changed during execution")
         require(len(report["cases"]) == len(cases) + 1, "Incomplete original population")
         report["status"] = "failed" if any(row["failed"] for row in report["cases"]) else "passed"
     except Exception as error:
