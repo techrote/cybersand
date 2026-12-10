@@ -554,6 +554,241 @@ float static_glint(vec2 pixel, float threshold) {
 	return step(threshold, cheap_hash(pixel + vec2(13.0, 71.0)));
 }
 
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_82_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_82_0 value_noise(vec2(along * 0.9, across / 3.5))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_82_1 shared_building_noise_1
+#else
+#define CYBER_NOISE_BANK_BUILDING_82_1 value_noise(vec2(along / 5.0, across / 6.0))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_82_2 shared_building_noise_2
+#else
+#define CYBER_NOISE_BANK_BUILDING_82_2 value_noise(vec2(along / 9.0, across / 2.0))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_82_3 shared_building_noise_3
+#else
+#define CYBER_NOISE_BANK_BUILDING_82_3 value_noise(pixel / 2.2 + vec2(7.0))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_82_4 shared_building_noise_4
+#else
+#define CYBER_NOISE_BANK_BUILDING_82_4 value_noise(pixel / 7.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_83_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_83_0 value_noise(vec2(along / 10.0, across / 3.0))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_83_1 shared_building_noise_1
+#else
+#define CYBER_NOISE_BANK_BUILDING_83_1 value_noise(pixel / 1.5)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_83_2 shared_building_noise_2
+#else
+#define CYBER_NOISE_BANK_BUILDING_83_2 value_noise(pixel / 3.0 + vec2(41.0))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_87_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_87_0 value_noise(pixel / 7.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_87_1 shared_building_noise_1
+#else
+#define CYBER_NOISE_BANK_BUILDING_87_1 value_noise(pixel / 3.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_88_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_88_0 value_noise(vec2(along / 9.0, across * 0.9))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_88_1 shared_building_noise_1
+#else
+#define CYBER_NOISE_BANK_BUILDING_88_1 value_noise(pixel / 5.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_91_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_91_0 value_noise(pixel / 1.6)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_91_1 shared_building_noise_1
+#else
+#define CYBER_NOISE_BANK_BUILDING_91_1 value_noise(pixel / 1.1 + vec2(23.0))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_93_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_93_0 value_noise(pixel / 3.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_94_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_94_0 value_noise(pixel / 5.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_95_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_95_0 value_noise(pixel / 2.6)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_95_1 shared_building_noise_1
+#else
+#define CYBER_NOISE_BANK_BUILDING_95_1 value_noise(pixel / 1.2)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_97_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_97_0 value_noise(pixel / 1.3)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_98_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_98_0 value_noise(pixel / 17.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_98_1 shared_building_noise_1
+#else
+#define CYBER_NOISE_BANK_BUILDING_98_1 value_noise(pixel / 6.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_99_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_99_0 value_noise(pixel / 4.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_99_1 shared_building_noise_1
+#else
+#define CYBER_NOISE_BANK_BUILDING_99_1 value_noise(pixel / 3.0 + vec2(11.0))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_102_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_102_0 value_noise(pixel / 2.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_102_1 shared_building_noise_1
+#else
+#define CYBER_NOISE_BANK_BUILDING_102_1 value_noise(pixel / 3.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_102_2 shared_building_noise_2
+#else
+#define CYBER_NOISE_BANK_BUILDING_102_2 value_noise(vec2(pixel.x * 0.8 + pixel.y * 0.4, pixel.y * 1.6))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_103_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_103_0 value_noise(pixel / 5.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_105_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_105_0 value_noise(vec2(pixel.x / 9.0, 0.0))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_107_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_107_0 value_noise(pixel / 2.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_108_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_108_0 value_noise(pixel / 6.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_109_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_109_0 value_noise(vec2(pixel.x / 13.0, floor(pixel.y / 3.0)))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_109_1 shared_building_noise_1
+#else
+#define CYBER_NOISE_BANK_BUILDING_109_1 value_noise(pixel / 2.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_111_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_111_0 value_noise(pixel / 7.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_114_119_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_114_119_0 value_noise(vec2(along / 9.0, across * 2.3))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_115_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_115_0 value_noise(vec2(along / 7.0, across * 1.5))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_116_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_116_0 value_noise(pixel / 1.5)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_117_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_117_0 value_noise(pixel / 9.0 + vec2(4.0))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_118_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_118_0 value_noise(pixel / 2.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_118_1 shared_building_noise_1
+#else
+#define CYBER_NOISE_BANK_BUILDING_118_1 value_noise(pixel / 3.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_123_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_123_0 value_noise(pixel / 4.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_124_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_124_0 value_noise(pixel / 5.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_124_1 shared_building_noise_1
+#else
+#define CYBER_NOISE_BANK_BUILDING_124_1 value_noise(pixel / 3.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_125_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_125_0 value_noise(pixel / 6.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_126_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_126_0 value_noise(pixel / 4.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_127_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_127_0 value_noise(pixel / 13.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_128_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_128_0 value_noise(pixel / 8.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_BUILDING_131_0 shared_building_noise_0
+#else
+#define CYBER_NOISE_BANK_BUILDING_131_0 value_noise(pixel / 3.0)
+#endif
 vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, float condition) {
 	bool burn_finish = false;
 	float t = presentation_time();
@@ -622,6 +857,247 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	}
 
 #endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+	// Exact original coordinate expressions and eligibility; pure noise kernel shared by ordinal.
+	vec2 shared_building_noise_0_point = vec2(0.0);
+	bool shared_building_noise_0_active = false;
+	float shared_building_noise_0 = 0.0;
+	vec2 shared_building_noise_1_point = vec2(0.0);
+	bool shared_building_noise_1_active = false;
+	float shared_building_noise_1 = 0.0;
+	vec2 shared_building_noise_2_point = vec2(0.0);
+	bool shared_building_noise_2_active = false;
+	float shared_building_noise_2 = 0.0;
+	vec2 shared_building_noise_3_point = vec2(0.0);
+	bool shared_building_noise_3_active = false;
+	float shared_building_noise_3 = 0.0;
+	vec2 shared_building_noise_4_point = vec2(0.0);
+	bool shared_building_noise_4_active = false;
+	float shared_building_noise_4 = 0.0;
+	switch (id) {
+		case 82:
+		{
+			shared_building_noise_0_point = vec2(along * 0.9, across / 3.5);
+			shared_building_noise_0_active = true;
+			shared_building_noise_1_point = vec2(along / 5.0, across / 6.0);
+			shared_building_noise_1_active = true;
+			shared_building_noise_2_point = vec2(along / 9.0, across / 2.0);
+			shared_building_noise_2_active = true;
+			shared_building_noise_3_point = pixel / 2.2 + vec2(7.0);
+			shared_building_noise_3_active = true;
+			shared_building_noise_4_point = pixel / 7.0;
+			shared_building_noise_4_active = true;
+			break;
+		}
+		case 83:
+		{
+			shared_building_noise_0_point = vec2(along / 10.0, across / 3.0);
+			shared_building_noise_0_active = true;
+			shared_building_noise_1_point = pixel / 1.5;
+			shared_building_noise_1_active = true;
+			shared_building_noise_2_point = pixel / 3.0 + vec2(41.0);
+			shared_building_noise_2_active = true;
+			break;
+		}
+		case 87:
+		{
+			shared_building_noise_0_point = pixel / 7.0;
+			shared_building_noise_0_active = true;
+			shared_building_noise_1_point = pixel / 3.0;
+			shared_building_noise_1_active = true;
+			break;
+		}
+		case 88:
+		{
+			shared_building_noise_0_point = vec2(along / 9.0, across * 0.9);
+			shared_building_noise_0_active = true;
+			shared_building_noise_1_point = pixel / 5.0;
+			shared_building_noise_1_active = true;
+			break;
+		}
+		case 91:
+		{
+			shared_building_noise_0_point = pixel / 1.6;
+			shared_building_noise_0_active = true;
+			shared_building_noise_1_point = pixel / 1.1 + vec2(23.0);
+			shared_building_noise_1_active = true;
+			break;
+		}
+		case 93:
+		{
+			shared_building_noise_0_point = pixel / 3.0;
+			shared_building_noise_0_active = true;
+			break;
+		}
+		case 94:
+		{
+			shared_building_noise_0_point = pixel / 5.0;
+			shared_building_noise_0_active = true;
+			break;
+		}
+		case 95:
+		{
+			shared_building_noise_0_point = pixel / 2.6;
+			shared_building_noise_0_active = true;
+			shared_building_noise_1_point = pixel / 1.2;
+			shared_building_noise_1_active = true;
+			break;
+		}
+		case 97:
+		{
+			shared_building_noise_0_point = pixel / 1.3;
+			shared_building_noise_0_active = true;
+			break;
+		}
+		case 98:
+		{
+			shared_building_noise_0_point = pixel / 17.0;
+			shared_building_noise_0_active = true;
+			shared_building_noise_1_point = pixel / 6.0;
+			shared_building_noise_1_active = true;
+			break;
+		}
+		case 99:
+		{
+			shared_building_noise_0_point = pixel / 4.0;
+			shared_building_noise_0_active = true;
+			shared_building_noise_1_point = pixel / 3.0 + vec2(11.0);
+			shared_building_noise_1_active = true;
+			break;
+		}
+		case 102:
+		{
+			shared_building_noise_0_point = pixel / 2.0;
+			shared_building_noise_0_active = true;
+			shared_building_noise_1_point = pixel / 3.0;
+			shared_building_noise_1_active = true;
+			shared_building_noise_2_point = vec2(pixel.x * 0.8 + pixel.y * 0.4, pixel.y * 1.6);
+			shared_building_noise_2_active = true;
+			break;
+		}
+		case 103:
+		{
+			shared_building_noise_0_point = pixel / 5.0;
+			shared_building_noise_0_active = true;
+			break;
+		}
+		case 105:
+		{
+			shared_building_noise_0_point = vec2(pixel.x / 9.0, 0.0);
+			shared_building_noise_0_active = true;
+			break;
+		}
+		case 107:
+		{
+			shared_building_noise_0_point = pixel / 2.0;
+			shared_building_noise_0_active = true;
+			break;
+		}
+		case 108:
+		{
+			shared_building_noise_0_point = pixel / 6.0;
+			shared_building_noise_0_active = true;
+			break;
+		}
+		case 109:
+		{
+			shared_building_noise_0_point = vec2(pixel.x / 13.0, floor(pixel.y / 3.0));
+			shared_building_noise_0_active = true;
+			shared_building_noise_1_point = pixel / 2.0;
+			shared_building_noise_1_active = true;
+			break;
+		}
+		case 111:
+		{
+			shared_building_noise_0_point = pixel / 7.0;
+			shared_building_noise_0_active = true;
+			break;
+		}
+		case 114:
+		case 119:
+		{
+			shared_building_noise_0_point = vec2(along / 9.0, across * 2.3);
+			shared_building_noise_0_active = true;
+			break;
+		}
+		case 115:
+		{
+			shared_building_noise_0_point = vec2(along / 7.0, across * 1.5);
+			shared_building_noise_0_active = true;
+			break;
+		}
+		case 116:
+		{
+			shared_building_noise_0_point = pixel / 1.5;
+			shared_building_noise_0_active = true;
+			break;
+		}
+		case 117:
+		{
+			shared_building_noise_0_point = pixel / 9.0 + vec2(4.0);
+			shared_building_noise_0_active = true;
+			break;
+		}
+		case 118:
+		{
+			shared_building_noise_0_point = pixel / 2.0;
+			shared_building_noise_0_active = true;
+			shared_building_noise_1_point = pixel / 3.0;
+			shared_building_noise_1_active = true;
+			break;
+		}
+		case 123:
+		{
+			shared_building_noise_0_point = pixel / 4.0;
+			shared_building_noise_0_active = true;
+			break;
+		}
+		case 124:
+		{
+			shared_building_noise_0_point = pixel / 5.0;
+			shared_building_noise_0_active = true;
+			shared_building_noise_1_point = pixel / 3.0;
+			shared_building_noise_1_active = true;
+			break;
+		}
+		case 125:
+		{
+			shared_building_noise_0_point = pixel / 6.0;
+			shared_building_noise_0_active = true;
+			break;
+		}
+		case 126:
+		{
+			shared_building_noise_0_point = pixel / 4.0;
+			shared_building_noise_0_active = true;
+			break;
+		}
+		case 127:
+		{
+			shared_building_noise_0_point = pixel / 13.0;
+			shared_building_noise_0_active = true;
+			break;
+		}
+		case 128:
+		{
+			shared_building_noise_0_point = pixel / 8.0;
+			shared_building_noise_0_active = true;
+			break;
+		}
+		case 131:
+		{
+			shared_building_noise_0_point = pixel / 3.0;
+			shared_building_noise_0_active = true;
+			break;
+		}
+		default: break;
+	}
+	if (shared_building_noise_0_active) shared_building_noise_0 = value_noise(shared_building_noise_0_point);
+	if (shared_building_noise_1_active) shared_building_noise_1 = value_noise(shared_building_noise_1_point);
+	if (shared_building_noise_2_active) shared_building_noise_2 = value_noise(shared_building_noise_2_point);
+	if (shared_building_noise_3_active) shared_building_noise_3 = value_noise(shared_building_noise_3_point);
+	if (shared_building_noise_4_active) shared_building_noise_4 = value_noise(shared_building_noise_4_point);
+#endif
 	// ---- woods, fibres and combustible polymers (81-97) ----
 	#ifdef CYBER_BOUNDED_CROSSFADE
 	// Exact integer buckets bound this existing id switch only.
@@ -643,12 +1119,12 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 82:
 		{ // birch: papery white bark, black lenticel dashes, peeling curls
-		float lenticel = step(0.78, value_noise(vec2(along * 0.9, across / 3.5)))
-			* step(0.45, value_noise(vec2(along / 5.0, across / 6.0)));
-		float scar = 1.0 - smoothstep(0.0, 0.09, abs(value_noise(vec2(along / 9.0, across / 2.0)) - 0.5));
-		float curl = step(0.84, value_noise(pixel / 2.2 + vec2(7.0)));
+		float lenticel = step(0.78, CYBER_NOISE_BANK_BUILDING_82_0)
+			* step(0.45, CYBER_NOISE_BANK_BUILDING_82_1);
+		float scar = 1.0 - smoothstep(0.0, 0.09, abs(CYBER_NOISE_BANK_BUILDING_82_2 - 0.5));
+		float curl = step(0.84, CYBER_NOISE_BANK_BUILDING_82_3);
 		colour.rgb *= 0.70 + cylinder * 0.36;
-		colour.rgb = mix(colour.rgb, vec3(0.08, 0.07, 0.07), max(lenticel * 0.85, scar * step(0.62, value_noise(pixel / 7.0)) * 0.8));
+		colour.rgb = mix(colour.rgb, vec3(0.08, 0.07, 0.07), max(lenticel * 0.85, scar * step(0.62, CYBER_NOISE_BANK_BUILDING_82_4) * 0.8));
 		colour.rgb = mix(colour.rgb, vec3(0.84, 0.66, 0.50), curl * 0.45);
 		burn_finish = true;
 	
@@ -656,13 +1132,13 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 83:
 		{ // rough oak bark: deep furrows along the trunk, broken plates, lichen
-		float furrow_coord = across / 2.2 + (value_noise(vec2(along / 10.0, across / 3.0)) - 0.5) * 1.8;
+		float furrow_coord = across / 2.2 + (CYBER_NOISE_BANK_BUILDING_83_0 - 0.5) * 1.8;
 		float furrow = 1.0 - smoothstep(0.0, 0.22, abs(fract(furrow_coord) - 0.5) - 0.25);
 		float plate_break = step(0.80, value_noise(vec2(along / 2.0, floor(furrow_coord) * 3.1)));
 		colour.rgb *= (0.62 + cylinder * 0.50) * (1.0 - furrow * 0.68) * (1.0 - plate_break * 0.30);
 		colour.rgb += vec3(0.10, 0.08, 0.05) * (1.0 - furrow) * cylinder;
-		colour.rgb += vec3(0.07, 0.06, 0.05) * (1.0 - furrow) * value_noise(pixel / 1.5);
-		float lichen = step(0.84, value_noise(pixel / 3.0 + vec2(41.0))) * (1.0 - furrow);
+		colour.rgb += vec3(0.07, 0.06, 0.05) * (1.0 - furrow) * CYBER_NOISE_BANK_BUILDING_83_1;
+		float lichen = step(0.84, CYBER_NOISE_BANK_BUILDING_83_2) * (1.0 - furrow);
 		colour.rgb = mix(colour.rgb, vec3(0.50, 0.58, 0.40), lichen * 0.55);
 		burn_finish = true;
 	
@@ -706,8 +1182,8 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		{ // plywood: cathedral face veneer, ply laminations on exposed edges
 		float centre = (floor(along / 17.0) + 0.5) * 17.0;
 		float arch = length(vec2((along - centre) * 0.35, across - floor(across / 13.0) * 13.0 + 3.0));
-		float cathedral = smoothstep(0.65, 0.95, fract(arch / 2.1 + value_noise(pixel / 7.0) * 0.6));
-		colour.rgb *= 0.92 - cathedral * 0.20 + value_noise(pixel / 3.0) * 0.08;
+		float cathedral = smoothstep(0.65, 0.95, fract(arch / 2.1 + CYBER_NOISE_BANK_BUILDING_87_0 * 0.6));
+		colour.rgb *= 0.92 - cathedral * 0.20 + CYBER_NOISE_BANK_BUILDING_87_1 * 0.08;
 		float sheet = 1.0 - step(0.7, mod(along, 24.0));
 		colour.rgb *= 1.0 - sheet * 0.40;
 		if (g.edge < 1.5) { // laminations: alternating plies
@@ -733,9 +1209,9 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		case 88:
 		{ // driftwood: silvered, deeply weathered grain, worm holes
 		float grain = wood_grain(along, across, 0.3, 2.2, 3.2);
-		float streak = smoothstep(0.55, 0.85, value_noise(vec2(along / 9.0, across * 0.9)));
+		float streak = smoothstep(0.55, 0.85, CYBER_NOISE_BANK_BUILDING_88_0);
 		colour.rgb *= 0.84 + streak * 0.22 - grain * 0.30;
-		colour.rgb = mix(colour.rgb, vec3(0.80, 0.80, 0.78), smoothstep(0.7, 0.95, value_noise(pixel / 5.0)) * 0.3);
+		colour.rgb = mix(colour.rgb, vec3(0.80, 0.80, 0.78), smoothstep(0.7, 0.95, CYBER_NOISE_BANK_BUILDING_88_1) * 0.3);
 		float hole = step(0.975, cheap_hash(floor(pixel / 2.0) + vec2(31.0)));
 		colour.rgb *= 1.0 - hole * 0.6;
 		burn_finish = true;
@@ -778,8 +1254,8 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 91:
 		{ // cork: compressed granules and dark pores
-		float granule = value_noise(pixel / 1.6);
-		float pore = step(0.86, value_noise(pixel / 1.1 + vec2(23.0)));
+		float granule = CYBER_NOISE_BANK_BUILDING_91_0;
+		float pore = step(0.86, CYBER_NOISE_BANK_BUILDING_91_1);
 		colour.rgb *= 0.78 + granule * 0.34;
 		colour.rgb = mix(colour.rgb, vec3(0.86, 0.66, 0.44), step(0.80, granule) * 0.35);
 		colour.rgb *= 1.0 - pore * 0.55;
@@ -803,7 +1279,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 93:
 		{ // cardboard: fibre mottle, fold creases, fluting on exposed edges
-		colour.rgb *= 0.92 + value_noise(pixel / 3.0) * 0.10 + (cheap_hash(pixel) - 0.5) * 0.06;
+		colour.rgb *= 0.92 + CYBER_NOISE_BANK_BUILDING_93_0 * 0.10 + (cheap_hash(pixel) - 0.5) * 0.06;
 		float crease = 1.0 - step(0.6, mod(along, 19.0));
 		colour.rgb *= 1.0 - crease * 0.20;
 		float tape = step(abs(g.across_u - 0.5), 0.12) * step(4.5, g.across_span);
@@ -816,7 +1292,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		case 94:
 		{ // shoji paper screen: backlit paper in a kumiko lattice
 		float bar = max(1.0 - step(0.8, mod(pixel.x, 6.0)), 1.0 - step(0.8, mod(pixel.y, 8.0)));
-		float glow = 0.94 + value_noise(pixel / 5.0) * 0.10 + fbm3(pixel / 2.0) * 0.04;
+		float glow = 0.94 + CYBER_NOISE_BANK_BUILDING_94_0 * 0.10 + fbm3(pixel / 2.0) * 0.04;
 		colour.rgb *= glow;
 		colour.rgb = mix(colour.rgb, vec3(0.30, 0.20, 0.12), max(bar, step(g.edge, 0.5)));
 		colour.a = mix(colour.a, 1.0, max(bar, step(g.edge, 0.5)));
@@ -826,7 +1302,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 95:
 		{ // tar block: wrinkled glossy pitch with a fixed specular band
-		float wrinkle = value_noise(pixel / 2.6) * 0.6 + value_noise(pixel / 1.2) * 0.4;
+		float wrinkle = CYBER_NOISE_BANK_BUILDING_95_0 * 0.6 + CYBER_NOISE_BANK_BUILDING_95_1 * 0.4;
 		float spec = smoothstep(0.82, 1.0, 1.0 - triangle_wave((pixel.x + pixel.y * 0.4 + wrinkle * 4.0) / 21.0));
 		colour.rgb *= 0.85 + wrinkle * 0.25;
 		colour.rgb += vec3(0.20, 0.21, 0.24) * spec * smoothstep(0.4, 0.7, wrinkle);
@@ -861,7 +1337,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		vec2 block = block_courses(pixel, vec2(7.0, 5.0), 9.0);
 		float moss = smoothstep(0.38, 0.62, fbm3(pixel / 3.5) + (g.top_open ? 0.25 : 0.0));
 		vec3 stone = vec3(0.40, 0.40, 0.37) * (0.85 + block.y * 0.25) * (1.0 - block.x * 0.45);
-		vec3 moss_colour = mix(vec3(0.16, 0.30, 0.10), vec3(0.36, 0.56, 0.18), value_noise(pixel / 1.3));
+		vec3 moss_colour = mix(vec3(0.16, 0.30, 0.10), vec3(0.36, 0.56, 0.18), CYBER_NOISE_BANK_BUILDING_97_0);
 		colour.rgb = mix(stone, moss_colour, moss);
 		colour.rgb = mix(colour.rgb, vec3(0.78, 0.70, 0.30), step(0.97, cheap_hash(pixel)) * moss);
 		burn_finish = true;
@@ -870,10 +1346,10 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 98:
 		{ // marble: warped grey veins, faint gold veins, polished slabs
-		float field = fbm3(pixel / 9.0 + vec2(value_noise(pixel / 17.0) * 3.0, 0.0));
+		float field = fbm3(pixel / 9.0 + vec2(CYBER_NOISE_BANK_BUILDING_98_0 * 3.0, 0.0));
 		float vein = field_contours(field, 2.0, 0.06);
 		float gold = field_contours(fbm3(pixel / 13.0 + vec2(5.0)), 1.5, 0.02);
-		colour.rgb *= 0.95 + value_noise(pixel / 6.0) * 0.07;
+		colour.rgb *= 0.95 + CYBER_NOISE_BANK_BUILDING_98_1 * 0.07;
 		colour.rgb = mix(colour.rgb, vec3(0.34, 0.36, 0.40), vein * 0.85);
 		colour.rgb = mix(colour.rgb, vec3(0.78, 0.62, 0.32), gold * 0.55);
 		float slab = max(1.0 - step(0.6, mod(pixel.x, 16.0)), 1.0 - step(0.6, mod(pixel.y, 12.0)));
@@ -886,9 +1362,9 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		case 99:
 		{ // chalk: soft powdery blocks, smudges and loose dust on top
 		vec2 block = block_courses(pixel, vec2(9.0, 6.0), 4.0);
-		colour.rgb *= 0.95 + block.y * 0.05 + (value_noise(pixel / 4.0) - 0.5) * 0.08;
+		colour.rgb *= 0.95 + block.y * 0.05 + (CYBER_NOISE_BANK_BUILDING_99_0 - 0.5) * 0.08;
 		colour.rgb *= 1.0 - block.x * 0.12;
-		colour.rgb *= 1.0 - step(0.86, value_noise(pixel / 3.0 + vec2(11.0))) * 0.10;
+		colour.rgb *= 1.0 - step(0.86, CYBER_NOISE_BANK_BUILDING_99_1) * 0.10;
 		if (g.top_open) colour.rgb = colour.rgb * 1.04 + vec3(0.03);
 		colour = colour;
 	
@@ -929,10 +1405,10 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		case 102:
 		{ // adobe: large mud bricks with straw flecks and eroded corners
 		vec2 block = block_courses(pixel, vec2(9.0, 5.0), 21.0);
-		float erosion = step(0.65, value_noise(pixel / 2.0)) * block.x;
-		colour.rgb *= 0.88 + block.y * 0.16 + (value_noise(pixel / 3.0) - 0.5) * 0.10;
+		float erosion = step(0.65, CYBER_NOISE_BANK_BUILDING_102_0) * block.x;
+		colour.rgb *= 0.88 + block.y * 0.16 + (CYBER_NOISE_BANK_BUILDING_102_1 - 0.5) * 0.10;
 		colour.rgb *= 1.0 - block.x * 0.30 - erosion * 0.15;
-		float straw = step(0.80, value_noise(vec2(pixel.x * 0.8 + pixel.y * 0.4, pixel.y * 1.6)))
+		float straw = step(0.80, CYBER_NOISE_BANK_BUILDING_102_2)
 			* step(0.6, cheap_hash(pixel + vec2(9.0)));
 		colour.rgb = mix(colour.rgb, vec3(0.84, 0.70, 0.36), straw * 0.6);
 		colour = colour;
@@ -942,7 +1418,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		case 103:
 		{ // raw clay: smooth damp body with finger-smoothed swirls
 		float smear = field_contours(fbm3(pixel / 6.0), 2.5, 0.08);
-		colour.rgb *= 0.90 + value_noise(pixel / 5.0) * 0.12;
+		colour.rgb *= 0.90 + CYBER_NOISE_BANK_BUILDING_103_0 * 0.12;
 		colour.rgb *= 1.0 - smear * 0.14;
 		colour.rgb += vec3(0.08, 0.06, 0.05) * smoothstep(0.88, 1.0, 1.0 - triangle_wave((pixel.x + pixel.y * 0.5) / 17.0));
 		colour = colour;
@@ -973,7 +1449,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 105:
 		{ // packed snow: compression layers, blue shadow, glitter
-		float layer = triangle_wave(pixel.y / 3.0 + value_noise(vec2(pixel.x / 9.0, 0.0)) * 1.5);
+		float layer = triangle_wave(pixel.y / 3.0 + CYBER_NOISE_BANK_BUILDING_105_0 * 1.5);
 		colour.rgb *= 0.92 + layer * 0.08;
 		colour.rgb = mix(colour.rgb, vec3(0.70, 0.80, 0.95), smoothstep(0.5, 1.0, 1.0 - min(g.down, 3.0) / 3.0) * 0.18);
 		if (g.top_open) colour.rgb = vec3(0.98, 0.99, 1.0);
@@ -1004,7 +1480,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		float joint = 1.0 - step(1.6, mod(pixel.x, 24.0));
 		float screw = step(mod(pixel.x, 24.0), 4.5) * (1.0 - step(0.6, abs(mod(pixel.x, 24.0) - 3.5)))
 			* (1.0 - step(0.6, mod(pixel.y, 8.0)));
-		colour.rgb *= 0.97 + value_noise(pixel / 2.0) * 0.04;
+		colour.rgb *= 0.97 + CYBER_NOISE_BANK_BUILDING_107_0 * 0.04;
 		colour.rgb *= 1.0 + joint * 0.04;
 		colour.rgb *= 1.0 - screw * 0.30;
 		if (g.edge < 0.5) colour.rgb *= 0.88;
@@ -1021,18 +1497,18 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 #endif
 		colour.rgb *= 0.94 + cheap_hash(floor(pixel / 1.0)) * 0.06;
 		colour.rgb *= 1.0 - (1.0 - smoothstep(0.0, 0.35, craze.y)) * 0.22;
-		colour.rgb = mix(colour.rgb, vec3(0.94, 0.92, 0.80), smoothstep(0.6, 0.9, value_noise(pixel / 6.0)) * 0.2);
+		colour.rgb = mix(colour.rgb, vec3(0.94, 0.92, 0.80), smoothstep(0.6, 0.9, CYBER_NOISE_BANK_BUILDING_108_0) * 0.2);
 		colour = colour;
 	
 			break;
 		}
 		case 109:
 		{ // rammed earth: wavering strata of ochre, red and umber with pebbles
-		float wave = value_noise(vec2(pixel.x / 13.0, floor(pixel.y / 3.0))) * 1.6;
+		float wave = CYBER_NOISE_BANK_BUILDING_109_0 * 1.6;
 		float stratum = floor(pixel.y / 3.0 + wave);
 		float pick = cheap_hash(vec2(stratum, 9.0));
 		vec3 band = pick < 0.33 ? vec3(0.70, 0.48, 0.30) : pick < 0.66 ? vec3(0.60, 0.34, 0.22) : vec3(0.48, 0.34, 0.24);
-		colour.rgb = mix(colour.rgb, band, 0.85) * (0.90 + value_noise(pixel / 2.0) * 0.14);
+		colour.rgb = mix(colour.rgb, band, 0.85) * (0.90 + CYBER_NOISE_BANK_BUILDING_109_1 * 0.14);
 		colour.rgb *= 1.0 - (1.0 - step(0.6, fract(pixel.y / 3.0 + wave))) * 0.18;
 		colour.rgb = mix(colour.rgb, vec3(0.62, 0.60, 0.56), step(0.95, cheap_hash(pixel)) * 0.8);
 		float lift = 1.0 - step(0.7, mod(pixel.y, 12.0));
@@ -1063,7 +1539,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		float is_chip = 1.0 - smoothstep(0.55, 0.95, chip.x);
 		vec3 chip_colour = chip.z < 0.2 ? vec3(0.62, 0.20, 0.16) : chip.z < 0.4 ? vec3(0.20, 0.42, 0.30)
 			: chip.z < 0.6 ? vec3(0.12, 0.12, 0.13) : chip.z < 0.8 ? vec3(0.95, 0.94, 0.92) : vec3(0.80, 0.66, 0.42);
-		colour.rgb = mix(colour.rgb * (0.96 + value_noise(pixel / 7.0) * 0.06), chip_colour, is_chip * step(0.35, chip.z + 0.2));
+		colour.rgb = mix(colour.rgb * (0.96 + CYBER_NOISE_BANK_BUILDING_111_0 * 0.06), chip_colour, is_chip * step(0.35, chip.z + 0.2));
 		colour.rgb += vec3(0.05) * smoothstep(0.9, 1.0, 1.0 - triangle_wave((pixel.x + pixel.y) / 31.0));
 		colour = colour;
 	
@@ -1117,7 +1593,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		case 114:
 		case 119:
 		{ // aluminium / brass: brushed panels, rivets, glints
-		float brushed = value_noise(vec2(along / 9.0, across * 2.3)) * 0.6 + cheap_hash(vec2(floor(along / 3.0), across)) * 0.4;
+		float brushed = CYBER_NOISE_BANK_BUILDING_114_119_0 * 0.6 + cheap_hash(vec2(floor(along / 3.0), across)) * 0.4;
 		vec2 panel = mod(pixel, vec2(14.0, 10.0));
 		float seam = max(1.0 - step(0.6, panel.x), 1.0 - step(0.6, panel.y));
 		float rivet = (1.0 - step(0.9, length(panel - vec2(1.5, 1.5))));
@@ -1131,7 +1607,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 115:
 		{ // magnesium: bright silver sheet with white oxide bloom
-		colour.rgb *= 0.92 + value_noise(vec2(along / 7.0, across * 1.5)) * 0.12;
+		colour.rgb *= 0.92 + CYBER_NOISE_BANK_BUILDING_115_0 * 0.12;
 		colour.rgb = mix(colour.rgb, vec3(0.90, 0.90, 0.88), smoothstep(0.55, 0.85, fbm3(pixel / 5.0)) * 0.30);
 		float seam = max(1.0 - step(0.6, mod(pixel.x, 18.0)), 1.0 - step(0.6, mod(pixel.y, 12.0)));
 		colour.rgb *= 1.0 - seam * 0.30;
@@ -1142,7 +1618,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		case 116:
 		{ // thermite brick: red oxide grain with silver aluminium flecks
 		vec2 block = block_courses(pixel, vec2(8.0, 4.0), 31.0);
-		colour.rgb *= 0.84 + value_noise(pixel / 1.5) * 0.24;
+		colour.rgb *= 0.84 + CYBER_NOISE_BANK_BUILDING_116_0 * 0.24;
 		colour.rgb = mix(colour.rgb, vec3(0.80, 0.82, 0.86), step(0.93, cheap_hash(pixel + vec2(17.0))) * 0.8);
 		colour.rgb *= 1.0 - block.x * 0.45;
 		colour = colour;
@@ -1153,7 +1629,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		{ // bare iron: mill-scale mottle, heat tint and early flash rust
 		float mottle = fbm3(pixel / 6.0);
 		colour.rgb *= 0.84 + mottle * 0.26;
-		colour.rgb = mix(colour.rgb, vec3(0.30, 0.30, 0.42), smoothstep(0.65, 0.85, value_noise(pixel / 9.0 + vec2(4.0))) * 0.25);
+		colour.rgb = mix(colour.rgb, vec3(0.30, 0.30, 0.42), smoothstep(0.65, 0.85, CYBER_NOISE_BANK_BUILDING_117_0) * 0.25);
 		vec2 rust = corrosion_field(pixel, g.top_open ? 0.2 : -0.1);
 		colour.rgb = mix(colour.rgb, vec3(0.55, 0.26, 0.10), rust.x * 0.28 * step(0.55, mottle));
 		colour = colour;
@@ -1164,8 +1640,8 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		{ // gold leaf: overlapping gilded squares, crinkles and bright sparkle
 		vec2 leaf = mod(pixel + vec2(floor(pixel.y / 5.0) * 1.3, 0.0), 5.0);
 		float overlap = max(1.0 - step(0.6, leaf.x), 1.0 - step(0.6, leaf.y));
-		float crinkle = field_contours(value_noise(pixel / 2.0), 2.0, 0.12);
-		colour.rgb *= 0.86 + value_noise(pixel / 3.0) * 0.22 - overlap * 0.14 + crinkle * 0.10;
+		float crinkle = field_contours(CYBER_NOISE_BANK_BUILDING_118_0, 2.0, 0.12);
+		colour.rgb *= 0.86 + CYBER_NOISE_BANK_BUILDING_118_1 * 0.22 - overlap * 0.14 + crinkle * 0.10;
 		colour.rgb += vec3(1.0, 0.86, 0.46) * manufactured_glint(pixel, 0.30) * 0.85;
 		colour.rgb += vec3(0.40, 0.34, 0.16) * static_glint(pixel, 0.985);
 		colour = colour;
@@ -1222,7 +1698,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 123:
 		{ // uranium glass: fluorescent green body with bright edges and seed bubbles
-		colour.rgb *= 0.92 + value_noise(pixel / 4.0) * 0.12;
+		colour.rgb *= 0.92 + CYBER_NOISE_BANK_BUILDING_123_0 * 0.12;
 		if (g.edge < 0.5) colour.rgb = colour.rgb * 1.25 + vec3(0.10, 0.25, 0.05);
 		vec2 bubble = lattice_particle(pixel, 5.0, 0.25, 101.0);
 		colour.rgb = mix(colour.rgb, vec3(0.80, 1.0, 0.70), bubble.x * 0.5);
@@ -1232,9 +1708,9 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 124:
 		{ // sugar glass: amber with bubbles and fine stress cracks
-		float crack = 1.0 - smoothstep(0.0, 0.04, abs(value_noise(pixel / 5.0) - 0.5));
+		float crack = 1.0 - smoothstep(0.0, 0.04, abs(CYBER_NOISE_BANK_BUILDING_124_0 - 0.5));
 		vec2 bubble = lattice_particle(pixel, 4.0, 0.30, 103.0);
-		colour.rgb *= 0.92 + value_noise(pixel / 3.0) * 0.12;
+		colour.rgb *= 0.92 + CYBER_NOISE_BANK_BUILDING_124_1 * 0.12;
 		colour.rgb += vec3(0.30, 0.24, 0.12) * crack;
 		colour.rgb = mix(colour.rgb, vec3(1.0, 0.92, 0.70), bubble.x * 0.45);
 		colour = colour;
@@ -1243,7 +1719,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 125:
 		{ // wax: soft translucent body, drip runs under open edges
-		colour.rgb *= 0.94 + value_noise(pixel / 6.0) * 0.08;
+		colour.rgb *= 0.94 + CYBER_NOISE_BANK_BUILDING_125_0 * 0.08;
 		colour.rgb = mix(colour.rgb, vec3(1.0, 0.96, 0.84), smoothstep(0.6, 1.0, cylinder) * 0.12);
 		if (g.bottom_open || g.down < 1.5) {
 			float drip = step(0.55, cheap_hash(vec2(pixel.x, 7.0)));
@@ -1255,7 +1731,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		}
 		case 126:
 		{ // sulfur: clustered needle crystals with orange-ochre tint
-		float needle = triangle_wave((pixel.x * 0.8 + pixel.y * 1.7 + value_noise(pixel / 4.0) * 6.0) / 2.5);
+		float needle = triangle_wave((pixel.x * 0.8 + pixel.y * 1.7 + CYBER_NOISE_BANK_BUILDING_126_0 * 6.0) / 2.5);
 #ifdef CYBER_BOUNDED_CROSSFADE
 		vec3 cluster = shared_building_cell;
 #else
@@ -1272,7 +1748,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		{ // phosphor: hex-dot luminous tile with a slow breathing afterglow
 		vec2 local = mod(pixel + vec2(mod(floor(pixel.y / 3.0), 2.0) * 1.5, 0.0), vec2(3.0, 3.0)) - vec2(1.0);
 		float lit_dot = 1.0 - step(0.9, length(local));
-		float breathe = 0.80 + 0.20 * sin(t * 0.8 + value_noise(pixel / 13.0) * 6.0);
+		float breathe = 0.80 + 0.20 * sin(t * 0.8 + CYBER_NOISE_BANK_BUILDING_127_0 * 6.0);
 		colour.rgb *= mix(0.70, 1.15 * breathe, lit_dot);
 		colour = colour;
 	
@@ -1294,7 +1770,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		{ // polymer panel: moulded ribs, sprue marks and a glossy band
 		float rib = 1.0 - step(1.0, mod(along, 7.0));
 		float gloss = smoothstep(0.88, 1.0, 1.0 - triangle_wave((pixel.x - pixel.y * 0.5) / 27.0));
-		colour.rgb *= 0.92 + value_noise(pixel / 8.0) * 0.08 + rib * 0.12;
+		colour.rgb *= 0.92 + CYBER_NOISE_BANK_BUILDING_128_0 * 0.08 + rib * 0.12;
 		colour.rgb += vec3(0.26, 0.30, 0.34) * gloss;
 		colour.rgb *= 1.0 - (1.0 - step(0.9, length(mod(pixel, 16.0) - vec2(8.0)))) * 0.25;
 		colour = colour;
@@ -1331,7 +1807,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 		float gap = max(1.0 - step(0.6, tile.x), 1.0 - step(0.6, tile.y));
 		colour.rgb *= 0.88 + cheap_hash(floor(pixel / 6.0)) * 0.22;
 		colour.rgb = mix(colour.rgb, vec3(0.78, 0.76, 0.70), gap * 0.75);
-		colour.rgb = mix(colour.rgb, vec3(0.42, 0.38, 0.34), smoothstep(0.6, 0.9, value_noise(pixel / 3.0)) * 0.15 * (1.0 - gap));
+		colour.rgb = mix(colour.rgb, vec3(0.42, 0.38, 0.34), smoothstep(0.6, 0.9, CYBER_NOISE_BANK_BUILDING_131_0) * 0.15 * (1.0 - gap));
 		colour = colour;
 	
 			break;
@@ -1356,6 +1832,54 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	if (burn_finish) colour = apply_burn(colour, pixel, condition);
 	return colour;
 }
+#undef CYBER_NOISE_BANK_BUILDING_102_0
+#undef CYBER_NOISE_BANK_BUILDING_102_1
+#undef CYBER_NOISE_BANK_BUILDING_102_2
+#undef CYBER_NOISE_BANK_BUILDING_103_0
+#undef CYBER_NOISE_BANK_BUILDING_105_0
+#undef CYBER_NOISE_BANK_BUILDING_107_0
+#undef CYBER_NOISE_BANK_BUILDING_108_0
+#undef CYBER_NOISE_BANK_BUILDING_109_0
+#undef CYBER_NOISE_BANK_BUILDING_109_1
+#undef CYBER_NOISE_BANK_BUILDING_111_0
+#undef CYBER_NOISE_BANK_BUILDING_114_119_0
+#undef CYBER_NOISE_BANK_BUILDING_115_0
+#undef CYBER_NOISE_BANK_BUILDING_116_0
+#undef CYBER_NOISE_BANK_BUILDING_117_0
+#undef CYBER_NOISE_BANK_BUILDING_118_0
+#undef CYBER_NOISE_BANK_BUILDING_118_1
+#undef CYBER_NOISE_BANK_BUILDING_123_0
+#undef CYBER_NOISE_BANK_BUILDING_124_0
+#undef CYBER_NOISE_BANK_BUILDING_124_1
+#undef CYBER_NOISE_BANK_BUILDING_125_0
+#undef CYBER_NOISE_BANK_BUILDING_126_0
+#undef CYBER_NOISE_BANK_BUILDING_127_0
+#undef CYBER_NOISE_BANK_BUILDING_128_0
+#undef CYBER_NOISE_BANK_BUILDING_131_0
+#undef CYBER_NOISE_BANK_BUILDING_82_0
+#undef CYBER_NOISE_BANK_BUILDING_82_1
+#undef CYBER_NOISE_BANK_BUILDING_82_2
+#undef CYBER_NOISE_BANK_BUILDING_82_3
+#undef CYBER_NOISE_BANK_BUILDING_82_4
+#undef CYBER_NOISE_BANK_BUILDING_83_0
+#undef CYBER_NOISE_BANK_BUILDING_83_1
+#undef CYBER_NOISE_BANK_BUILDING_83_2
+#undef CYBER_NOISE_BANK_BUILDING_87_0
+#undef CYBER_NOISE_BANK_BUILDING_87_1
+#undef CYBER_NOISE_BANK_BUILDING_88_0
+#undef CYBER_NOISE_BANK_BUILDING_88_1
+#undef CYBER_NOISE_BANK_BUILDING_91_0
+#undef CYBER_NOISE_BANK_BUILDING_91_1
+#undef CYBER_NOISE_BANK_BUILDING_93_0
+#undef CYBER_NOISE_BANK_BUILDING_94_0
+#undef CYBER_NOISE_BANK_BUILDING_95_0
+#undef CYBER_NOISE_BANK_BUILDING_95_1
+#undef CYBER_NOISE_BANK_BUILDING_97_0
+#undef CYBER_NOISE_BANK_BUILDING_98_0
+#undef CYBER_NOISE_BANK_BUILDING_98_1
+#undef CYBER_NOISE_BANK_BUILDING_99_0
+#undef CYBER_NOISE_BANK_BUILDING_99_1
+
 
 // New industrial/nanomatter IDs retain distinct hues and obey the exact native
 // projection semantics. Zero is a valid persistent state for FuelGas, Aerogel,
@@ -1560,6 +2084,131 @@ vec4 apply_megaflora_finish(vec4 colour, int id, vec2 pixel, float condition) {
 	return colour;
 }
 
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_1_0 shared_flair_noise_0
+#else
+#define CYBER_NOISE_BANK_FLAIR_1_0 value_noise(pixel / 11.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_4_0 shared_flair_noise_0
+#else
+#define CYBER_NOISE_BANK_FLAIR_4_0 value_noise(pixel / 6.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_4_1 shared_flair_noise_1
+#else
+#define CYBER_NOISE_BANK_FLAIR_4_1 value_noise(pixel / 2.5 + vec2(13.0))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_4_2 shared_flair_noise_2
+#else
+#define CYBER_NOISE_BANK_FLAIR_4_2 value_noise(pixel / 4.0 + vec2(t * 1.1, t * 0.5))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_5_0 shared_flair_noise_0
+#else
+#define CYBER_NOISE_BANK_FLAIR_5_0 value_noise(pixel / 6.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_5_1 shared_flair_noise_1
+#else
+#define CYBER_NOISE_BANK_FLAIR_5_1 value_noise(pixel / 2.5 + vec2(13.0))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_5_2 shared_flair_noise_2
+#else
+#define CYBER_NOISE_BANK_FLAIR_5_2 value_noise(pixel / 4.0 + vec2(t * 1.1, t * 0.5))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_11_0 shared_flair_noise_0
+#else
+#define CYBER_NOISE_BANK_FLAIR_11_0 value_noise(pixel / 9.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_17_0 shared_flair_noise_0
+#else
+#define CYBER_NOISE_BANK_FLAIR_17_0 value_noise(pixel / 1.4 + vec2(5.0))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_27_0 shared_flair_noise_0
+#else
+#define CYBER_NOISE_BANK_FLAIR_27_0 value_noise(vec2(pixel.x / 3.0 - presentation_time() * 5.0, pixel.y * 0.7))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_28_0 shared_flair_noise_0
+#else
+#define CYBER_NOISE_BANK_FLAIR_28_0 value_noise(pixel / 2.0 + vec2(presentation_time() * 0.8))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_29_0 shared_flair_noise_0
+#else
+#define CYBER_NOISE_BANK_FLAIR_29_0 value_noise(pixel / 6.0 + vec2(presentation_time() * 0.21, presentation_time() * 0.13))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_29_1 shared_flair_noise_1
+#else
+#define CYBER_NOISE_BANK_FLAIR_29_1 value_noise(pixel / 7.5 - vec2(presentation_time() * 0.17, -presentation_time() * 0.09) + vec2(9.1))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_30_0 shared_flair_noise_0
+#else
+#define CYBER_NOISE_BANK_FLAIR_30_0 value_noise(vec2(pixel.x / 2.0 + t * 0.7, pixel.y / 5.0 + t * 2.1))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_31_0 shared_flair_noise_0
+#else
+#define CYBER_NOISE_BANK_FLAIR_31_0 value_noise(pixel / 2.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_32_0 shared_flair_noise_0
+#else
+#define CYBER_NOISE_BANK_FLAIR_32_0 value_noise(pixel / 1.5 + vec2(presentation_time() * 9.0, -presentation_time() * 7.0))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_33_0 shared_flair_noise_0
+#else
+#define CYBER_NOISE_BANK_FLAIR_33_0 value_noise(pixel / 2.0 + vec2(presentation_time() * 1.2, 0.0))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_35_0 shared_flair_noise_0
+#else
+#define CYBER_NOISE_BANK_FLAIR_35_0 value_noise(pixel / 2.5 + vec2(t * 0.6, t * 1.4))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_38_0 shared_flair_noise_0
+#else
+#define CYBER_NOISE_BANK_FLAIR_38_0 value_noise(pixel / 7.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_47_0 shared_flair_noise_0
+#else
+#define CYBER_NOISE_BANK_FLAIR_47_0 value_noise(pixel / vec2(2.5, 6.0))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_48_0 shared_flair_noise_0
+#else
+#define CYBER_NOISE_BANK_FLAIR_48_0 value_noise(pixel / 3.1)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_48_1 shared_flair_noise_1
+#else
+#define CYBER_NOISE_BANK_FLAIR_48_1 value_noise(pixel / 1.7 + vec2(19.0, 3.0))
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_48_2 shared_flair_noise_2
+#else
+#define CYBER_NOISE_BANK_FLAIR_48_2 value_noise(pixel / 4.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_48_3 shared_flair_noise_3
+#else
+#define CYBER_NOISE_BANK_FLAIR_48_3 value_noise(pixel / 9.0)
+#endif
+#ifdef CYBER_BOUNDED_CROSSFADE
+#define CYBER_NOISE_BANK_FLAIR_TIME shared_flair_noise_time
+#else
+#define CYBER_NOISE_BANK_FLAIR_TIME presentation_time()
+#endif
 vec4 apply_material_flair(
 	vec4 colour,
 	int material_id,
@@ -1581,6 +2230,155 @@ vec4 apply_material_flair(
 	} else
 	{
 
+#ifdef CYBER_BOUNDED_CROSSFADE
+	// Exact original coordinate expressions and eligibility; pure noise kernel shared by ordinal.
+	vec2 shared_flair_noise_0_point = vec2(0.0);
+	bool shared_flair_noise_0_active = false;
+	float shared_flair_noise_0 = 0.0;
+	vec2 shared_flair_noise_1_point = vec2(0.0);
+	bool shared_flair_noise_1_active = false;
+	float shared_flair_noise_1 = 0.0;
+	vec2 shared_flair_noise_2_point = vec2(0.0);
+	bool shared_flair_noise_2_active = false;
+	float shared_flair_noise_2 = 0.0;
+	vec2 shared_flair_noise_3_point = vec2(0.0);
+	bool shared_flair_noise_3_active = false;
+	float shared_flair_noise_3 = 0.0;
+	float shared_flair_noise_time = 0.0;
+	switch (flair) {
+		case 1:
+		{
+			shared_flair_noise_0_point = pixel / 11.0;
+			shared_flair_noise_0_active = true;
+			break;
+		}
+		case 4:
+		{
+			if (condition > 0.02) {
+				float t = presentation_time();
+				shared_flair_noise_time = t;
+				shared_flair_noise_0_point = pixel / 6.0;
+				shared_flair_noise_0_active = true;
+				shared_flair_noise_1_point = pixel / 2.5 + vec2(13.0);
+				shared_flair_noise_1_active = true;
+				shared_flair_noise_2_point = pixel / 4.0 + vec2(t * 1.1, t * 0.5);
+				shared_flair_noise_2_active = true;
+			}
+			break;
+		}
+		case 5:
+		{
+			if (condition > 0.02) {
+				float t = presentation_time();
+				shared_flair_noise_time = t;
+				shared_flair_noise_0_point = pixel / 6.0;
+				shared_flair_noise_0_active = true;
+				shared_flair_noise_1_point = pixel / 2.5 + vec2(13.0);
+				shared_flair_noise_1_active = true;
+				shared_flair_noise_2_point = pixel / 4.0 + vec2(t * 1.1, t * 0.5);
+				shared_flair_noise_2_active = true;
+			}
+			break;
+		}
+		case 11:
+		{
+			shared_flair_noise_0_point = pixel / 9.0;
+			shared_flair_noise_0_active = true;
+			break;
+		}
+		case 17:
+		{
+			shared_flair_noise_0_point = pixel / 1.4 + vec2(5.0);
+			shared_flair_noise_0_active = true;
+			break;
+		}
+		case 27:
+		{
+			shared_flair_noise_0_point = vec2(pixel.x / 3.0 - presentation_time() * 5.0, pixel.y * 0.7);
+			shared_flair_noise_0_active = true;
+			break;
+		}
+		case 28:
+		{
+			shared_flair_noise_0_point = pixel / 2.0 + vec2(presentation_time() * 0.8);
+			shared_flair_noise_0_active = true;
+			break;
+		}
+		case 29:
+		{
+			shared_flair_noise_0_point = pixel / 6.0 + vec2(presentation_time() * 0.21, presentation_time() * 0.13);
+			shared_flair_noise_0_active = true;
+			shared_flair_noise_1_point = pixel / 7.5 - vec2(presentation_time() * 0.17, -presentation_time() * 0.09) + vec2(9.1);
+			shared_flair_noise_1_active = true;
+			break;
+		}
+		case 30:
+		{
+			float t = presentation_time();
+			shared_flair_noise_time = t;
+			shared_flair_noise_0_point = vec2(pixel.x / 2.0 + t * 0.7, pixel.y / 5.0 + t * 2.1);
+			shared_flair_noise_0_active = true;
+			break;
+		}
+		case 31:
+		{
+			shared_flair_noise_0_point = pixel / 2.0;
+			shared_flair_noise_0_active = true;
+			break;
+		}
+		case 32:
+		{
+			shared_flair_noise_0_point = pixel / 1.5 + vec2(presentation_time() * 9.0, -presentation_time() * 7.0);
+			shared_flair_noise_0_active = true;
+			break;
+		}
+		case 33:
+		{
+			if (material_id == 27 && condition > 0.02) {
+				shared_flair_noise_0_point = pixel / 2.0 + vec2(presentation_time() * 1.2, 0.0);
+				shared_flair_noise_0_active = true;
+			}
+			break;
+		}
+		case 35:
+		{
+			float t = presentation_time();
+			shared_flair_noise_time = t;
+			shared_flair_noise_0_point = pixel / 2.5 + vec2(t * 0.6, t * 1.4);
+			shared_flair_noise_0_active = true;
+			break;
+		}
+		case 38:
+		{
+			shared_flair_noise_0_point = pixel / 7.0;
+			shared_flair_noise_0_active = true;
+			break;
+		}
+		case 47:
+		{
+			shared_flair_noise_0_point = pixel / vec2(2.5, 6.0);
+			shared_flair_noise_0_active = true;
+			break;
+		}
+		case 48:
+		{
+			shared_flair_noise_0_point = pixel / 3.1;
+			shared_flair_noise_0_active = true;
+			shared_flair_noise_1_point = pixel / 1.7 + vec2(19.0, 3.0);
+			shared_flair_noise_1_active = true;
+			shared_flair_noise_2_point = pixel / 4.0;
+			shared_flair_noise_2_active = true;
+			shared_flair_noise_3_point = pixel / 9.0;
+			shared_flair_noise_3_active = true;
+			break;
+		}
+		default: break;
+	}
+	if (shared_flair_noise_0_active) shared_flair_noise_0 = value_noise(shared_flair_noise_0_point);
+	if (shared_flair_noise_1_active) shared_flair_noise_1 = value_noise(shared_flair_noise_1_point);
+	if (shared_flair_noise_2_active) shared_flair_noise_2 = value_noise(shared_flair_noise_2_point);
+	if (shared_flair_noise_3_active) shared_flair_noise_3 = value_noise(shared_flair_noise_3_point);
+#endif
 	#ifdef CYBER_BOUNDED_CROSSFADE
 	// Exact integer buckets bound this existing flair switch only.
 	switch (flair / 8) {
@@ -1600,7 +2398,7 @@ vec4 apply_material_flair(
 		float face = 0.94 + cheap_hash(floor(vec2((pixel.x + mod(row, 2.0) * 4.0) / 8.0, row))) * 0.15;
 		colour.rgb *= mix(face, 0.47, seam);
 		float chip = step(0.975, cheap_hash(pixel + vec2(71.0, 13.0))) * (1.0 - seam);
-		float grime = value_noise(pixel / 11.0);
+		float grime = CYBER_NOISE_BANK_FLAIR_1_0;
 		colour.rgb *= mix(1.0, 0.62, chip) * (0.92 + grime * 0.12);
 		colour = colour;
 	
@@ -1639,10 +2437,10 @@ vec4 apply_material_flair(
 		colour.rgb *= 0.76 + grain * 0.34;
 		colour.rgb *= mix(1.0, 0.54 + triangle_wave(pixel.x / 3.0) * 0.18, knot);
 		if (condition > 0.02) { // burn progress: ember cracks and char
-			float t = presentation_time();
-			float vein = abs(value_noise(pixel / 6.0) - 0.5) + abs(value_noise(pixel / 2.5 + vec2(13.0)) - 0.5) * 0.35;
+			float t = CYBER_NOISE_BANK_FLAIR_TIME;
+			float vein = abs(CYBER_NOISE_BANK_FLAIR_4_0 - 0.5) + abs(CYBER_NOISE_BANK_FLAIR_4_1 - 0.5) * 0.35;
 			float cracks = 1.0 - smoothstep(0.02, 0.07, vein);
-			float pulse = 0.55 + 0.45 * value_noise(pixel / 4.0 + vec2(t * 1.1, t * 0.5));
+			float pulse = 0.55 + 0.45 * CYBER_NOISE_BANK_FLAIR_4_2;
 			float burn = smoothstep(0.02, 0.6, condition);
 			vec3 char_colour = vec3(0.07, 0.05, 0.045) * (0.8 + cheap_hash(floor(pixel / 2.0)) * 0.4);
 			colour.rgb = mix(colour.rgb, char_colour, burn * 0.80);
@@ -1658,10 +2456,10 @@ vec4 apply_material_flair(
 		float course = cheap_hash(floor(pixel / vec2(5.0, 3.0)));
 		colour.rgb *= 0.72 + fibre * 0.28 + course * 0.15;
 		if (condition > 0.02) { // burn progress: ember cracks and char
-			float t = presentation_time();
-			float vein = abs(value_noise(pixel / 6.0) - 0.5) + abs(value_noise(pixel / 2.5 + vec2(13.0)) - 0.5) * 0.35;
+			float t = CYBER_NOISE_BANK_FLAIR_TIME;
+			float vein = abs(CYBER_NOISE_BANK_FLAIR_5_0 - 0.5) + abs(CYBER_NOISE_BANK_FLAIR_5_1 - 0.5) * 0.35;
 			float cracks = 1.0 - smoothstep(0.02, 0.07, vein);
-			float pulse = 0.55 + 0.45 * value_noise(pixel / 4.0 + vec2(t * 1.1, t * 0.5));
+			float pulse = 0.55 + 0.45 * CYBER_NOISE_BANK_FLAIR_5_2;
 			float burn = smoothstep(0.02, 0.6, condition);
 			vec3 char_colour = vec3(0.07, 0.05, 0.045) * (0.8 + cheap_hash(floor(pixel / 2.0)) * 0.4);
 			colour.rgb = mix(colour.rgb, char_colour, burn * 0.80);
@@ -1746,7 +2544,7 @@ vec4 apply_material_flair(
 		float aggregate = cheap_hash(pixel);
 		colour.rgb *= 0.86 + cloud * 0.22;
 		colour.rgb += vec3((step(0.94, aggregate) - step(aggregate, 0.035)) * 0.12);
-		float crack = 1.0 - smoothstep(0.0, 0.035, abs(value_noise(pixel / 9.0) - 0.5));
+		float crack = 1.0 - smoothstep(0.0, 0.035, abs(CYBER_NOISE_BANK_FLAIR_11_0 - 0.5));
 		colour.rgb *= 1.0 - crack * 0.30;
 		colour = colour;
 	
@@ -1846,7 +2644,7 @@ vec4 apply_material_flair(
 		vec3 scale = mix(deep * 1.6, mix(orange, ochre, smoothstep(0.62, 0.86, flake)), tone);
 		colour.rgb = mix(colour.rgb * (0.78 + flake * 0.30), scale, 0.35 + rust.x * 0.45);
 		colour.rgb = mix(colour.rgb, deep, rust.y * 0.70);
-		float pit = step(0.80, value_noise(pixel / 1.4 + vec2(5.0))) * rust.x;
+		float pit = step(0.80, CYBER_NOISE_BANK_FLAIR_17_0) * rust.x;
 		colour.rgb *= mix(1.0, 0.45, pit);
 		colour.rgb += vec3(0.08, 0.05, 0.02) * step(0.985, cheap_hash(pixel + vec2(31.0, 11.0))) * tone;
 		colour = colour;
@@ -1968,7 +2766,7 @@ vec4 apply_material_flair(
 		colour.rgb += colour.rgb * travelling * 0.12;
 		// Rebuild from hue so HDR-bright tubes keep striations instead of clipping.
 		float tube = 1.0 - triangle_wave(pixel.y / 3.0);
-		float plasma = value_noise(vec2(pixel.x / 3.0 - presentation_time() * 5.0, pixel.y * 0.7));
+		float plasma = CYBER_NOISE_BANK_FLAIR_27_0;
 		vec3 hue = colour.rgb / max(max(colour.r, max(colour.g, colour.b)), 0.001);
 		colour.rgb = hue * (0.55 + tube * 0.33 + plasma * 0.14);
 		colour.rgb = mix(colour.rgb, vec3(1.0), smoothstep(0.80, 1.0, tube) * 0.50);
@@ -1986,7 +2784,7 @@ vec4 apply_material_flair(
 		));
 		colour.rgb *= mix(0.28, scan + refresh * 0.12, diode);
 		colour.rgb = min(colour.rgb, vec3(1.0)) * mix(0.82, 1.0, diode);
-		colour.rgb += vec3(0.10) * diode * value_noise(pixel / 2.0 + vec2(presentation_time() * 0.8));
+		colour.rgb += vec3(0.10) * diode * CYBER_NOISE_BANK_FLAIR_28_0;
 		colour = colour;
 	
 			break;
@@ -2003,8 +2801,8 @@ vec4 apply_material_flair(
 			float salt = step(0.972, cheap_hash(pixel + vec2(53.0, 11.0)));
 			colour.rgb = mix(colour.rgb, vec3(0.84, 0.90, 0.88), salt * 0.40);
 		}
-		float caustic_a = value_noise(pixel / 6.0 + vec2(presentation_time() * 0.21, presentation_time() * 0.13));
-		float caustic_b = value_noise(pixel / 7.5 - vec2(presentation_time() * 0.17, -presentation_time() * 0.09) + vec2(9.1));
+		float caustic_a = CYBER_NOISE_BANK_FLAIR_29_0;
+		float caustic_b = CYBER_NOISE_BANK_FLAIR_29_1;
 		float caustic = 1.0 - smoothstep(0.0, 0.11, abs(caustic_a - caustic_b));
 		colour.rgb += vec3(0.16, 0.30, 0.38) * caustic;
 		vec2 bubble = lattice_particle(pixel + vec2(sin(presentation_time() * 1.3 + pixel.y * 0.4) * 0.6,
@@ -2016,9 +2814,9 @@ vec4 apply_material_flair(
 		}
 		case 30:
 		{ // Fire: rising flame tongues, structured hot core, flicking sparks
-		float t = presentation_time();
+		float t = CYBER_NOISE_BANK_FLAIR_TIME;
 		float tongue = fbm3(vec2(pixel.x / 4.0, pixel.y / 2.6 + t * 3.4));
-		float shear = value_noise(vec2(pixel.x / 2.0 + t * 0.7, pixel.y / 5.0 + t * 2.1));
+		float shear = CYBER_NOISE_BANK_FLAIR_30_0;
 		float heat = clamp(condition * 0.78 + (tongue - 0.5) * 0.95 + (shear - 0.5) * 0.25, 0.0, 1.0);
 		colour.rgb = heat_ramp(heat);
 		colour.a = smoothstep(0.04, 0.32, heat) * 0.95 + 0.05;
@@ -2044,7 +2842,7 @@ vec4 apply_material_flair(
 		if (glass) molten = mix(molten, vec3(1.0, 0.86, 0.52), 0.35);
 		float crust = smoothstep(0.56, 0.68, plates) * (1.0 - seams);
 		if (glass) crust *= 1.0 - condition;
-		vec3 crust_colour = vec3(0.16, 0.05, 0.035) * (0.75 + value_noise(pixel / 2.0) * 0.5);
+		vec3 crust_colour = vec3(0.16, 0.05, 0.035) * (0.75 + CYBER_NOISE_BANK_FLAIR_31_0 * 0.5);
 		colour.rgb = mix(molten, crust_colour, crust * 0.88);
 		vec2 pop = lattice_particle(pixel, 7.0, 0.30, 23.0);
 		float pop_phase = fract(t * 0.6 + pop.y * 7.0);
@@ -2077,7 +2875,7 @@ vec4 apply_material_flair(
 		colour.rgb += vec3(0.45, 0.38, 0.12) * streak;
 		float star = step(0.93, cheap_hash(pixel + vec2(floor(presentation_time() * 12.0))));
 		colour.rgb = mix(colour.rgb, vec3(1.0, 1.0, 0.88), star);
-		float crackle = value_noise(pixel / 1.5 + vec2(presentation_time() * 9.0, -presentation_time() * 7.0));
+		float crackle = CYBER_NOISE_BANK_FLAIR_32_0;
 		colour.rgb = mix(colour.rgb, vec3(1.0, 0.98, 0.85), smoothstep(0.55, 0.9, crackle) * 0.8);
 		colour.rgb *= 0.75 + crackle * 0.35;
 		colour = colour;
@@ -2098,7 +2896,7 @@ vec4 apply_material_flair(
 			colour.rgb *= mix(1.0, 0.68, pit);
 		}
 		if (material_id == 27 && condition > 0.02) { // burning Coal: glowing grains
-			float pulse = value_noise(pixel / 2.0 + vec2(presentation_time() * 1.2, 0.0));
+			float pulse = CYBER_NOISE_BANK_FLAIR_33_0;
 			colour.rgb = mix(colour.rgb, heat_ramp(0.3 + pulse * 0.5), coarse * smoothstep(0.02, 0.5, condition));
 		}
 		float glint_grain = step(0.994, cheap_hash(pixel + vec2(floor(presentation_time() * 0.7) * 3.0, 9.0)));
@@ -2130,9 +2928,9 @@ vec4 apply_material_flair(
 		}
 		case 35:
 		{ // Steam: rising curls, bright plumes, condensation glints
-		float t = presentation_time();
+		float t = CYBER_NOISE_BANK_FLAIR_TIME;
 		float plume = fbm3(vec2(pixel.x / 6.0 + sin(t * 0.4 + pixel.y * 0.08), pixel.y / 5.0 + t * 0.9));
-		float curl = value_noise(pixel / 2.5 + vec2(t * 0.6, t * 1.4));
+		float curl = CYBER_NOISE_BANK_FLAIR_35_0;
 		float vapour = smoothstep(0.30, 0.85, plume * 0.75 + curl * 0.25);
 		colour.rgb *= 0.86 + vapour * 0.22;
 		colour.rgb = mix(colour.rgb, vec3(0.97, 0.985, 1.0), 0.70 + vapour * 0.30);
@@ -2201,7 +2999,7 @@ vec4 apply_material_flair(
 		));
 		colour.rgb *= plane;
 		colour.rgb += vec3(0.28, 0.52, 0.66) * sheen;
-		float fracture = 1.0 - smoothstep(0.0, 0.05, abs(value_noise(pixel / 7.0) - 0.5));
+		float fracture = 1.0 - smoothstep(0.0, 0.05, abs(CYBER_NOISE_BANK_FLAIR_38_0 - 0.5));
 		colour.rgb += vec3(0.18, 0.24, 0.28) * fracture;
 		vec2 frozen = lattice_particle(pixel, 6.0, 0.25, 67.0);
 		colour.rgb = mix(colour.rgb, vec3(0.88, 0.96, 1.0), frozen.x * 0.5);
@@ -2370,7 +3168,7 @@ vec4 apply_material_flair(
 		float angle = leaf_cell.z * 6.2832;
 		vec2 local = fract((pixel + sway) / 2.7) - vec2(0.5);
 		float midrib = 1.0 - smoothstep(0.0, 0.18, abs(dot(local, vec2(-sin(angle), cos(angle)))));
-		float stem = 1.0 - smoothstep(0.0, 0.08, abs(value_noise(pixel / vec2(2.5, 6.0)) - 0.5));
+		float stem = 1.0 - smoothstep(0.0, 0.08, abs(CYBER_NOISE_BANK_FLAIR_47_0 - 0.5));
 		float vigour = 0.85 + smoothstep(0.0, 0.5, condition) * 0.25;
 		vec3 light_leaf = mix(vec3(0.28, 0.62, 0.24), vec3(0.52, 0.78, 0.26), leaf_cell.z);
 		vec3 dark_leaf = vec3(0.08, 0.24, 0.10);
@@ -2397,15 +3195,15 @@ vec4 apply_material_flair(
 		case 48:
 		{ // Fungus: mycelium web, fruiting knots and bioluminescent pulses
 		float t = presentation_time();
-		float hypha_a = 1.0 - smoothstep(0.0, 0.07, abs(value_noise(pixel / 3.1) - 0.5));
-		float hypha_b = 1.0 - smoothstep(0.0, 0.05, abs(value_noise(pixel / 1.7 + vec2(19.0, 3.0)) - 0.5));
+		float hypha_a = 1.0 - smoothstep(0.0, 0.07, abs(CYBER_NOISE_BANK_FLAIR_48_0 - 0.5));
+		float hypha_b = 1.0 - smoothstep(0.0, 0.05, abs(CYBER_NOISE_BANK_FLAIR_48_1 - 0.5));
 		float web = max(hypha_a, hypha_b * 0.7);
-		vec3 substrate = mix(vec3(0.26, 0.14, 0.24), vec3(0.42, 0.24, 0.38), value_noise(pixel / 4.0));
+		vec3 substrate = mix(vec3(0.26, 0.14, 0.24), vec3(0.42, 0.24, 0.38), CYBER_NOISE_BANK_FLAIR_48_2);
 		colour.rgb = mix(colour.rgb * 0.55, substrate, 0.55);
 		colour.rgb = mix(colour.rgb, vec3(0.92, 0.86, 0.90), web * 0.75);
 		vec2 knot = lattice_particle(pixel, 5.0, 0.40, 53.0);
 		float pulse = smoothstep(0.80, 1.0, 1.0 - triangle_wave(
-			value_noise(pixel / 9.0) * 3.0 - t * 0.18));
+			CYBER_NOISE_BANK_FLAIR_48_3 * 3.0 - t * 0.18));
 		colour.rgb = mix(colour.rgb, vec3(0.95, 0.55, 1.0), knot.x * (0.35 + 0.5 * (0.5 + 0.5 * sin(t * 1.4 + knot.y * 20.0))));
 		colour.rgb += vec3(0.45, 0.20, 0.60) * web * pulse;
 		colour = colour;
@@ -2463,6 +3261,32 @@ vec4 apply_material_flair(
 	}
 	return colour;
 }
+#undef CYBER_NOISE_BANK_FLAIR_11_0
+#undef CYBER_NOISE_BANK_FLAIR_17_0
+#undef CYBER_NOISE_BANK_FLAIR_1_0
+#undef CYBER_NOISE_BANK_FLAIR_27_0
+#undef CYBER_NOISE_BANK_FLAIR_28_0
+#undef CYBER_NOISE_BANK_FLAIR_29_0
+#undef CYBER_NOISE_BANK_FLAIR_29_1
+#undef CYBER_NOISE_BANK_FLAIR_30_0
+#undef CYBER_NOISE_BANK_FLAIR_31_0
+#undef CYBER_NOISE_BANK_FLAIR_32_0
+#undef CYBER_NOISE_BANK_FLAIR_33_0
+#undef CYBER_NOISE_BANK_FLAIR_35_0
+#undef CYBER_NOISE_BANK_FLAIR_38_0
+#undef CYBER_NOISE_BANK_FLAIR_47_0
+#undef CYBER_NOISE_BANK_FLAIR_48_0
+#undef CYBER_NOISE_BANK_FLAIR_48_1
+#undef CYBER_NOISE_BANK_FLAIR_48_2
+#undef CYBER_NOISE_BANK_FLAIR_48_3
+#undef CYBER_NOISE_BANK_FLAIR_4_0
+#undef CYBER_NOISE_BANK_FLAIR_4_1
+#undef CYBER_NOISE_BANK_FLAIR_4_2
+#undef CYBER_NOISE_BANK_FLAIR_5_0
+#undef CYBER_NOISE_BANK_FLAIR_5_1
+#undef CYBER_NOISE_BANK_FLAIR_5_2
+#undef CYBER_NOISE_BANK_FLAIR_TIME
+
 
 vec2 sampled_cell(vec2 pixel) {
 	vec2 clamped_pixel = clamp(floor(pixel), vec2(0.0), world_size_px - vec2(1.0));
