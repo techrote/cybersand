@@ -1,0 +1,82 @@
+{
+  "schema": "cybersand.006a.independent-draft-handoff-review.v1",
+  "observed_utc": "2026-12-10T18:36:23.212624+00:00",
+  "status": "approved-with-explicit-finalization-items",
+  "inputs": {
+    "006A-HANDOFF.json": {
+      "bytes": 28053,
+      "sha256": "cd0d483fbaf9a76c623385fd047c08d647eab2259ff1e7ef0927bffafe8ecf3b"
+    },
+    "README.md": {
+      "bytes": 13423,
+      "sha256": "6685a5c4838e89ee89089a845dfa94a322a9ccf97ef05820f72f0eeec2b0e44a"
+    }
+  },
+  "scope": "Review of draft at these exact bytes, not authority for future changed statuses or final archive delivery.",
+  "blocking_numerical_or_causal_overclaims_found": [],
+  "numeric_statistics_transcription": [
+    {
+      "label": "selected_water",
+      "artifact": 16434846821,
+      "summary_member": "steady-water/summary.json",
+      "summary_sha256": "ff5ff11dbfcfe702a804e95d77428b45243837e9b5cd3100069bd1b07115b079",
+      "all_statistics_exactly_transcribed": true,
+      "scope": "Metadata transcription join; independent raw numerical/source reviews retained separately"
+    },
+    {
+      "label": "selected_catalogue",
+      "artifact": 16434713557,
+      "summary_member": "steady/summary.json",
+      "summary_sha256": "ebf37bd9ebb665313e50f79c393a61c571011d9c3d636d9712f5a54f097371fb",
+      "all_statistics_exactly_transcribed": true,
+      "scope": "Metadata transcription join; independent raw numerical/source reviews retained separately"
+    },
+    {
+      "label": "selected_botanical",
+      "artifact": 16434844027,
+      "summary_member": "steady/summary.json",
+      "summary_sha256": "ec8c5854090c159db30ea734352d5ae94e50907250e00350983fe61bb6905815",
+      "all_statistics_exactly_transcribed": true,
+      "scope": "Metadata transcription join; independent raw numerical/source reviews retained separately"
+    },
+    {
+      "label": "rejected_byte_shift",
+      "artifact": 16434358397,
+      "summary_member": "steady-water/summary.json",
+      "summary_sha256": "3dd5080d896922c9fda1ce726e3e080dbd875eaf732096e9f8b20f5484c8ee46",
+      "all_statistics_exactly_transcribed": true,
+      "scope": "Metadata transcription join; independent raw numerical/source reviews retained separately"
+    },
+    {
+      "label": "unselected_oriented_rank",
+      "artifact": 16436844065,
+      "summary_member": "steady-water/summary.json",
+      "summary_sha256": "5afed3b6a93553c3afe31694c40203a65b899cc7b98288928ab9d8b7932e94e7",
+      "all_statistics_exactly_transcribed": true,
+      "scope": "Metadata transcription join; independent raw numerical/source reviews retained separately"
+    }
+  ],
+  "actual_hlsl_dxbc_original_members_verified": 4,
+  "actual_original_palette_readback_join": true,
+  "original_v3_finished_image_adverse_retained": true,
+  "native_atlas_actual_format": {
+    "format": 11,
+    "representation": "RGBAF",
+    "backend": "native OpenGL via llvmpipe",
+    "frames": 16,
+    "raw_bytes_exact": true
+  },
+  "required_finalization": [
+    "Replace stale README source replay pending with completed original7counts result",
+    "Update palette2/14 only from terminal unchanged-reader evidence",
+    "Retain domain7/regional4 and strict106/212 as pending until independently replayed",
+    "Set final_delivery true only after exact source bundle and all promised archive/readback closure"
+  ],
+  "recommended_wording_precision": [
+    "JSON native domain identity means preprocessed token streams, distinct from actual native16raw gate",
+    "Guarded-pair3.8\u201312% is a short three synchronized draw samples perrow diagnostic, not the256interval steady population",
+    "Preserved source contracts do not imply every pending domain/regional actual render gate passed"
+  ],
+  "disposition_remains": "EXPERIMENTAL / DRAFT / HOLD",
+  "parent_may_update_pending_statuses_only_with_terminal_evidence": true
+}

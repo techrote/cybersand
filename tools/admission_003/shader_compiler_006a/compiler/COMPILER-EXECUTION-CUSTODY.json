@@ -1,0 +1,857 @@
+{
+  "schema": "cybersand.006a.compiler-execution-custody-index.v2",
+  "baseline_prerequisite": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "baseline_tree": "907bb921f42375afae6b2b909019b5682c7a3ecc",
+  "selected_shader_only_commit": "097fff3b161694bce6f8ab658137e78035f8f13a",
+  "selected_shader_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+  "source_only_bundle_requires_baseline": true,
+  "source_files": [
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/CASE-PRIVATE-SHORTLIST.md",
+      "bytes": 5086,
+      "sha256": "e103e4cef81c3b8ef58db2f921b44ef2a6e12a592f2383f8dd1e300f65fd682a",
+      "source_commit": "ef6ac2f2bcb7d63fbb65822d099f1b0e2e8c473d"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/CAUSAL-PROFILE-01.md",
+      "bytes": 13162,
+      "sha256": "ddeb5e7fba012d5e5502d27173a48e1195fc66074fb13a9b73dd32f94b849771",
+      "source_commit": "ef6ac2f2bcb7d63fbb65822d099f1b0e2e8c473d"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/CAUSAL-UPDATE-01.md",
+      "bytes": 6935,
+      "sha256": "16a1c9fbc4531b194bafe3d9147ac5a1def1f3672ccfddb8ec3088110a14b1e5",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/CAUSAL-UPDATE-02.md",
+      "bytes": 6912,
+      "sha256": "2d4c841ef2cb2c72722764a01f461ac2a55143217f95fd8c9a1cb89b290805f2",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/CAUSAL-UPDATE-03.md",
+      "bytes": 8464,
+      "sha256": "a4167a889d8e1ee21b5b71ad4b5937e0679e17701cf7f77c639ac88d3c4d8e7e",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/DECISION.md",
+      "bytes": 6997,
+      "sha256": "733a7570763aa1e527537573cf6545f20935c920f59cb7c617cb2ca959aec65d",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/EXECUTION-CAUSALITY-01.md",
+      "bytes": 10054,
+      "sha256": "dcfa37cc214e6a4bd1f475b26272fd17a802970c067771d0ef32486bbc6f113b",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/EXECUTION-CAUSALITY-02.md",
+      "bytes": 6161,
+      "sha256": "816fda59dc36c28f6ed1731188d6e5e393f74500e9af12b6b9adf5db938d22d0",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/EXECUTION-CAUSALITY-03.md",
+      "bytes": 4726,
+      "sha256": "9817b0e693cddfc2b9d68cab43c83f82c3ab7bcd07065fecd4866eff0e4e6dcf",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/EXECUTION-CAUSALITY-04.md",
+      "bytes": 6884,
+      "sha256": "01f28311d2249732313a2b81f587635c4dac2c1363906a2f2b0953885d2a9cc4",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/INDEPENDENT-CAUSAL-REVIEW-03.md",
+      "bytes": 7228,
+      "sha256": "96b139610e4591062d7edad8b68e02a3ca607827bbc863248bfba04cc930565b",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/INDEPENDENT-COMPILER-EXECUTION-REVIEW.md",
+      "bytes": 12916,
+      "sha256": "ffb5f8d4d885b0fade5f1f4cd32f819a22b387870da2d1b2ea907341cf69829e",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/PAIR-CACHE-AND-DISCARD.md",
+      "bytes": 6197,
+      "sha256": "202d5a13386b82bc4b275d2b1ee4d5e96da07dcacc92ec0ca09a5784e27a0010",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/PRIVATE-ENGINE-EMISSION.md",
+      "bytes": 8065,
+      "sha256": "d33674f540f7cca462de3da5e470f5a706f45276588b54024f4398a4c2a82df7",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/PROFILE.md",
+      "bytes": 5666,
+      "sha256": "210c37786b21fee5a9e4364c11efa701f742ce36bee854ecc64031b7cc1b7f99",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/WATER-INTEGER-EXECUTION.md",
+      "bytes": 4254,
+      "sha256": "3fcf8f0f904a0a5d7af0c826479eb9f1d697b3a1707dadf1ddb42ec075bd923d",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/WATER-NEIGHBOUR-REUSE.md",
+      "bytes": 11378,
+      "sha256": "4a8a3e6db1222e2c39c2aeca00fbbd943c629bd0cf132fb70cd9e8a01d3a6641",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/actual_private_input.py",
+      "bytes": 11492,
+      "sha256": "9fe11fcef58081341cdc52ddd7108975aa4d5a07779a4d3f1119bc1110d0280b",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/compare_emission.py",
+      "bytes": 9356,
+      "sha256": "658520b86bb599342c0c213ee14dad090fd093b879432a8612ec401311973fe1",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/describe_dxbc.py",
+      "bytes": 7863,
+      "sha256": "315f2073216326a386ff23559c729fc1a85a048ef682f900bd729aabcb7fb8cd",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/describe_pair.py",
+      "bytes": 10573,
+      "sha256": "2b957aeb053cf3c1f408ad9e88492316e983987a8e910e348d59397f21f8494c",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/figures/corrected-water-distributions.svg",
+      "bytes": 65566,
+      "sha256": "f65af6e134cf2c8e39386c36a4e4ed75030250071104ef6095db7245a3720f42",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/independent_results.py",
+      "bytes": 7739,
+      "sha256": "9e961d1d21b99381a49d114ef7c63396650fbe96f41c7cdf955490a14e326663",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/neighbor_predicate.py",
+      "bytes": 7541,
+      "sha256": "6c81304494e914352b9869b3817e755d72c3da079878399d1190c4a615ae71ec",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/noise_leaf_loop.py",
+      "bytes": 9124,
+      "sha256": "2050aabe9da7e8153b359cfc88d85574f9cf6cba2fe31fc58b29bfdbcd4909bb",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/once_specimens.py",
+      "bytes": 7370,
+      "sha256": "533ace9adcb1cc469c1957c8e562dddcf90e9ed314c7f42a531f6458642162a8",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/pair_cache_diagnostic.py",
+      "bytes": 10003,
+      "sha256": "9803c7947ea864311182216400ea7a9b2bdd564f21c4773014cf9944a57b35f6",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/particle_density_guard.py",
+      "bytes": 9263,
+      "sha256": "065c23c0ae4974de5f171c84d5d6bf8a8d0328e32cd86b356e3ecbeacbecb6dd",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/plot_corrected_water.py",
+      "bytes": 6099,
+      "sha256": "7c7a57bcdbffe7f07838c7ec3ff9b1f75dfd8fe73edc90abcd5060d1a779d2aa",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/profile_fxc.py",
+      "bytes": 16871,
+      "sha256": "bb768ad63a068b766ef219d00fd2a2ac2cf1eaef363f02436773829f7945c32e",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/profile_reader/NuGet.Config",
+      "bytes": 217,
+      "sha256": "f545a7e2ea14ac53cdfb91217cae67b8ff14275313f6298f9a3331d205b6c948",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/profile_reader/ProfileReader.csproj",
+      "bytes": 429,
+      "sha256": "dfe62bdbf24ed861d3ce313b4cd0030f41fe9fead0b2f0f810aa89d01660733d",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/profile_reader/Program.cs",
+      "bytes": 9744,
+      "sha256": "d6c3e57e7e4b120567dca84f08fa0bc7bfa58082575e6241117758b3874eadce",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/provenance/godot-render-timing.json",
+      "bytes": 4024,
+      "sha256": "b3d7f4f37da26971065910349ff835553182e1f97213d8971957b8f39fd47d9e",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/review_execution_programs.py",
+      "bytes": 9746,
+      "sha256": "ccfdc849e67cafe9cab321eac159b742407968b1ab85c4fa47b78d15602d4fb4",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/review_loop_structure.py",
+      "bytes": 3225,
+      "sha256": "d5265248a66fef9e550762adc48259e4b0ba4704f1ccbb551d7f09d6fa8f79eb",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/review_private_emission.py",
+      "bytes": 9917,
+      "sha256": "ac35ff41b78fec8c9286d6513365aa12dcaa3a11569002551243a21ca2e4c5f1",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/review_profile.py",
+      "bytes": 11254,
+      "sha256": "88574b07e9c4f66d8e23c585b5f21c6b4e54d7be04b5a877ee6e39ea5c209139",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/review_steady_program_join.py",
+      "bytes": 7564,
+      "sha256": "008f6d85a48ef97718bc4f3565d3e39c368a00eecb468a045f8e9c198e263cf0",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/review_water_main_emission.py",
+      "bytes": 13997,
+      "sha256": "02630f86d6a893e6d684dc0bd89975d456c3e9fb73318712615c9d7d0f75c479",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/cell-owner-actual-execution.json",
+      "bytes": 28426,
+      "sha256": "2eaedd14676fb891a6166c79d2b15cd2094733a315c39728902416f251b3469f",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/cell-owner-steady-program-join.json",
+      "bytes": 3153,
+      "sha256": "20476708bcacbfe03ffbcb305e899d85a5963b994a37189dff2c28eb62954e9e",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/corrosion-actual-execution.json",
+      "bytes": 6208,
+      "sha256": "d601dea19fb77d57a87996c6d5ffa9ad12e68d50e48eca4d912dc8189c0d7831",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/corrosion-steady-program-join.json",
+      "bytes": 3428,
+      "sha256": "782d916f1c3de15e8dc35e7c36d4215293bdf6c3064886d209fe7c6547a6a675",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/execution-screen-48593657735.json",
+      "bytes": 14388,
+      "sha256": "1ad2ed07586b7f1217c0082207cf6ab7d807cc3f8ffc2963df95c5aeec3e74f1",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/neighbor-complement-48597037356.json",
+      "bytes": 3922,
+      "sha256": "72cd6c2f604c4f1c10e992dc419d8d65fee4de2510b7092f260580e1d636afa9",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/palette-recovery-replay-source-review.json",
+      "bytes": 2215,
+      "sha256": "fb5655c90b90d9755023d7a40d55d9956300bc6a014b167d6533feb8cd5e8180",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/published-water-source-097fff3b.json",
+      "bytes": 2710,
+      "sha256": "1fb1581a84db418018da79608a7ded744f1c162d59603d8f386df7cf6ffca602",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/water-byte-shift-actual-execution.json",
+      "bytes": 24175,
+      "sha256": "617430637c24b0b55c23c999a3edabfed2ee7568f67088a62124d640e599d84e",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/water-byte-shift-steady-48604079488.json",
+      "bytes": 4854,
+      "sha256": "eb9f4ef707ea0ef457b8307d73eaa0615d616846e9dedddbc8502877c980c02b",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/water-main-r1-emission-48609518687.json",
+      "bytes": 3633,
+      "sha256": "d8250ead15b1f9331cef97c4b27ddf126de3e000c59ebdbf207cf461190887b9",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/water-main-r2-failed-cache-48609518687.json",
+      "bytes": 12516,
+      "sha256": "41354b6c5ecd81afa56663c47f7ced26697c0175d59fcb37e25808702005b83b",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/water-rank-actual-execution.json",
+      "bytes": 11500,
+      "sha256": "2082c922e4bb35d914599d257f51a6e3b91bf8bad013ccd5d335063115eec481",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/water-rank-steady-48604079488.json",
+      "bytes": 4813,
+      "sha256": "1cdcb06ea9b78bc1ece8a333ebdf3bbc532a7b7e97adf918778a56cc9c9eed57",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/water-reuse-preflight-48604079488.json",
+      "bytes": 3906,
+      "sha256": "4f3953e72d41aad59f8763f674feea0328f1215b8d9bfb134ae2dcecb4c620da",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/water-reuse-steady-48604079488.json",
+      "bytes": 5339,
+      "sha256": "053c806be739b320b7dc316d6013fdf6532bd8dc9f68f55c1d5d9ba9db6696a7",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/run_specimens.py",
+      "bytes": 23194,
+      "sha256": "c1d6e8c15af6d876042f2b465a7f9dee7679ccbc3d421d5f124b5af516a2dcd1",
+      "source_commit": "ef6ac2f2bcb7d63fbb65822d099f1b0e2e8c473d"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/specimens.py",
+      "bytes": 7008,
+      "sha256": "94feec04005f78e0903f024857c37bef2cd702321c4570f5c5b08956c155df5a",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/structured_guards.py",
+      "bytes": 13893,
+      "sha256": "a7dbd9833c6eafa0f3fb7bd82320348aa670c3f7c36111fc85495b979c8e7f75",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/water_byte_count.py",
+      "bytes": 4815,
+      "sha256": "f82041cfa55f38377e6717caf4b6a883470f48cdf75c607257f4471a5598a702",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/water_mask_bits.py",
+      "bytes": 5993,
+      "sha256": "356609a34c05cbf84c5165bc5378bd1b589d56d88f35a023850d54669eb202d8",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/water_neighbour_reuse.py",
+      "bytes": 10540,
+      "sha256": "1d8f447ba7caa279c7b185abe6e30760e4aa20e990bd0cb6b9c0b23ec700b55a",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    },
+    {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/whole_function_rgb_alpha.py",
+      "bytes": 11842,
+      "sha256": "c2c6c132586b06eec9dc5b19e443fc156853e116cd4cca803fb05b819e5b4d25",
+      "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+    }
+  ],
+  "ledger": "compiler/EXPERIMENT-LEDGER.json is updated separately from latest parent tree; excluded here to avoid a stale or circular seal.",
+  "external_preview": {
+    "path": "006a-evidence/corrected-water-distributions.png",
+    "bytes": 151245,
+    "sha256": "3a34cf8a1b817ddae0871a2d54b90841f5d50be2e9b095dd94c562dc0da05040",
+    "reproducer": "compiler/plot_corrected_water.py --png-output",
+    "interpretation": "Same fixed-input distributions as the committed SVG; separate hosts, software renderer, no physical-GPU/gameplay claim."
+  },
+  "original_provider_archives": [
+    {
+      "custody_path": "006a-evidence/actual-private-48582462589/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "7e90bbbc2fee6139779777f262085d91807dc2c287fba7f32d5c261c28ca8f59",
+      "artifact_id": 16422168649,
+      "archive_sha256": "14d0e1c6a3845f08be3ed1ce96f0b41f549b82641dd4d974c1a562373f94cf0e",
+      "archive_bytes": 8844756,
+      "run": 48582462589,
+      "source": "4894cc263cc8e090ab76af842682ebec0ead4259",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16422168649"
+    },
+    {
+      "custody_path": "006a-evidence/draw-pair-48582462885/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "4e32ac7dcdc195ff33405abb25fe55f9fb411125ddf0bfaee1a8fbd3faea7727",
+      "artifact_id": 16423890542,
+      "archive_sha256": "a9981928c9776a04db4584c3428ae18c6b7346a6ed4dd58a649896f347ff2e34",
+      "archive_bytes": 9175335,
+      "run": 48582462885,
+      "source": "4894cc263cc8e090ab76af842682ebec0ead4259",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16423890542"
+    },
+    {
+      "custody_path": "006a-evidence/draw-pair-48585956204/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "a82cac93c84fa4c1a0634c8adff77c80ad923fd14cfe61222620d5e5d30a260c",
+      "artifact_id": 16423787874,
+      "archive_sha256": "d3aee2cd2e2c0480281cfa9b41d6da7fb27eaca626bf3cc9b2b40e336d8669b2",
+      "archive_bytes": 12734913,
+      "run": 48585956204,
+      "source": "6d53b60a682af514500b82948b523a5bdefa1cf4",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16423787874"
+    },
+    {
+      "custody_path": "006a-evidence/execution-neighbor-48593657735/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "1a1e16a455c64d1f5e3691cda1afa7723f9172e615810dbcc02f9db59f49b170",
+      "artifact_id": 16427422073,
+      "archive_sha256": "7ba0dfe3bcc2d764f45bcc5dc95a8609553aa9bddd4720629463e659cd29123f",
+      "archive_bytes": 12656727,
+      "run": 48593657735,
+      "source": "1adba68d952d921ca0bde877c53c83f03d83a754",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16427422073"
+    },
+    {
+      "custody_path": "006a-evidence/execution-overlay-48593657735/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "9c422c423de36896efb6ab52febcaec283b4e69ec10d2af4ba56b21b103ee7a4",
+      "artifact_id": 16428656923,
+      "archive_sha256": "bd37ada7ee87bbdfcf5666bbf4100cf47ae103fd8a89a99bbe61968644ffe77c",
+      "archive_bytes": 12654671,
+      "run": 48593657735,
+      "source": "1adba68d952d921ca0bde877c53c83f03d83a754",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16428656923"
+    },
+    {
+      "custody_path": "006a-evidence/execution-particle-48593657735/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "f5353d72a0f48052342b4866590e74f0c45a42d98835686e8e7c0b164abe9155",
+      "artifact_id": 16427384962,
+      "archive_sha256": "9bab3af2207e6f03876ef9f17b8d3b8f7a3e35e087c9abf00b193893eca27ac6",
+      "archive_bytes": 12654033,
+      "run": 48593657735,
+      "source": "1adba68d952d921ca0bde877c53c83f03d83a754",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16427384962"
+    },
+    {
+      "custody_path": "006a-evidence/guarded-pair-48588545202/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "3123da012d28168ab9ece7f94974043f72c7b597c43f54570a3320e5ff13737b",
+      "artifact_id": 16426178214,
+      "archive_sha256": "529b3d1abad2431fb5d1151d98f72b179deed01dde08b8ea7906324e211791f7",
+      "archive_bytes": 12951939,
+      "run": 48588545202,
+      "source": "a20137861011a661113a881f576ba8ddb3f57fa8",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16426178214"
+    },
+    {
+      "custody_path": "006a-evidence/indexed-result-48585956500/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "695e767ace784a75b75e3c1cca44a036ffe050d9032e0879cd50cfcba59fda4c",
+      "artifact_id": 16425265202,
+      "archive_sha256": "4262907c061bc2b45ce2e638036f9e187905acbdca475709ebe0915b54fa5128",
+      "archive_bytes": 2403434,
+      "run": 48585956500,
+      "source": "6d53b60a682af514500b82948b523a5bdefa1cf4",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16425265202"
+    },
+    {
+      "custody_path": "006a-evidence/original-main1080-B-48597037356/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "002eb9f880a3537d8fc265adc4159eeace484970b26e2621e3165083afdcb643",
+      "artifact_id": 16437810139,
+      "archive_sha256": "2bfda80609a58978a279555a5eaa47271ee5f9aba29896d58d461c5293f1ee90",
+      "archive_bytes": 4654925,
+      "run": 48597037356,
+      "source": "65414409617a8613ce717cefe33894cb672570c7",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16437810139"
+    },
+    {
+      "custody_path": "006a-evidence/palette-linux-main-cache-0-recovered-48613633521/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "3ef88e99e132e294f617a672f9706f8edeeda5d1de722a873c16a6ab57f6d1fe",
+      "artifact_id": 16437079419,
+      "archive_sha256": "2e4e884d48d44bbd61a52cc56cdca4a013ba97632b3efb744949f6d8da57a70e",
+      "archive_bytes": 8477869,
+      "run": 48613633521,
+      "source": "fdfd58e78113f43db60b352ead8a1e97c0fe465f",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16437079419"
+    },
+    {
+      "custody_path": "006a-evidence/palette-linux-visual-0-recovered-48613633521/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "76a4df523dcb940ce6b81c7fd8e425ec29557f42479a14575463d259120d645f",
+      "artifact_id": 16437188319,
+      "archive_sha256": "8ea23b78bba3e3f1719fdc5b3b3e980e5a212b8bda0c8d367b30a1d2c72dedd9",
+      "archive_bytes": 7458996,
+      "run": 48613633521,
+      "source": "fdfd58e78113f43db60b352ead8a1e97c0fe465f",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16437188319"
+    },
+    {
+      "custody_path": "006a-evidence/palette-linux-visual-1-recovered-48613633521/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "bf09a22a642471e496587817543d8c6ce67e5309961e530959f18fc11782ae64",
+      "artifact_id": 16438235331,
+      "archive_sha256": "f342a969b274b2b776f97ba99f6cbfe69b79d2d676fe6994c55371b391b8546f",
+      "archive_bytes": 32246074,
+      "run": 48613633521,
+      "source": "fdfd58e78113f43db60b352ead8a1e97c0fe465f",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16438235331"
+    },
+    {
+      "custody_path": "006a-evidence/palette-linux-visual1-recovery-v1-48612785511/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "eac1eed47f3c62c89f27d31ed3cbbb203cfd7cea7211d3ff494c7f0762740dad",
+      "artifact_id": 16437092607,
+      "archive_sha256": "86c2a20cc4ca145fa54271aa96ca80d28ad5474bbc0c46953cf3d1c66b2dc51d",
+      "archive_bytes": 32236565,
+      "run": 48612785511,
+      "source": "c42c3abfbb4493531d76144abfae5a3288bb32a4",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16437092607"
+    },
+    {
+      "custody_path": "006a-evidence/palette-selected-plan-48609302391/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "fce49bf93c10f1541bcbef223fa27a4b770607ecdef2bb3985496468402f90b7",
+      "artifact_id": 16433719963,
+      "archive_sha256": "dc5fa9e69f780b039b46cabd1fa9a1c62cb3a82b82c9433e06ae4c71c3e7a535",
+      "archive_bytes": 907,
+      "run": 48609302391,
+      "source": "e6e1b07202814ded3ceeed15f8175c5a57425201",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16433719963"
+    },
+    {
+      "custody_path": "006a-evidence/palette-selected-readback-48609302391/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "76e574787b2406fe4e45d2e2609f34158a0096637dd1866c776953b972dbfbaa",
+      "artifact_id": 16436212159,
+      "archive_sha256": "6064e1184966d92459098851fbe5646f1cafd108d8b38db7d09ae5e1cf85f4c0",
+      "archive_bytes": 4587,
+      "run": 48609302391,
+      "source": "e6e1b07202814ded3ceeed15f8175c5a57425201",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16436212159"
+    },
+    {
+      "custody_path": "006a-evidence/palette-win32-main-cache-0-recovered-48613633521/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "31250a3b0a84e0ad8ea12e18e499ac12eb3a0d1054beda50bbc76cc68cace752",
+      "artifact_id": 16437363925,
+      "archive_sha256": "247d4aa33ebae2a4f68aab4c5069ea16b0ff14a00aeb408d062041c0dfbd7f44",
+      "archive_bytes": 5177566,
+      "run": 48613633521,
+      "source": "fdfd58e78113f43db60b352ead8a1e97c0fe465f",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16437363925"
+    },
+    {
+      "custody_path": "006a-evidence/palette-win32-visual-0-recovered-48613633521/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "1567a17e7bb1906c0ac053e9a88f98376d58f6a94ade2e7bef0bb266b69e9a2e",
+      "artifact_id": 16436438850,
+      "archive_sha256": "3de1b4ea2cb8dc861bf29bb3e40a3cb6e2fd83629e1316b62249a54f7819a656",
+      "archive_bytes": 5553009,
+      "run": 48613633521,
+      "source": "fdfd58e78113f43db60b352ead8a1e97c0fe465f",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16436438850"
+    },
+    {
+      "custody_path": "006a-evidence/palette-win32-visual-1-recovered-48613633521/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "23373f59bad96867dd0557b497a6e3f9cd0cb3c5eadd642b44b6282b2d5c3f06",
+      "artifact_id": 16437079215,
+      "archive_sha256": "62d1fae65ee310607f4fafd92702b9b53aa69692cdf91a248a34be8b831b5c8e",
+      "archive_bytes": 12974224,
+      "run": 48613633521,
+      "source": "fdfd58e78113f43db60b352ead8a1e97c0fe465f",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16437079215"
+    },
+    {
+      "custody_path": "006a-evidence/private-startup-cold-r1-48576808222/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "2649b2f6106886d1daa54337423cb929a600ff84b37b479a15aaa7c76fedc2b8",
+      "artifact_id": 16420896492,
+      "archive_sha256": "3c1d14707fb36dd11faf2bbf9e27ae062ab944478cc6d514c8a6130747de5648",
+      "archive_bytes": 758015,
+      "run": 48576808222,
+      "source": "ee380ba739d9023816498e8f1a7637443396202e",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16420896492"
+    },
+    {
+      "custody_path": "006a-evidence/private-startup-main-r1-48576808222/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "6df39355004e5b1de1466a0a5b30ce9bfbb3cb4393c3aa377650fb29ebf80e7b",
+      "artifact_id": 16421435482,
+      "archive_sha256": "3072daf6c7bf5fab9840767e576fe4d9678fd4c6f6a4705b158f4f119c7d796f",
+      "archive_bytes": 5275092,
+      "run": 48576808222,
+      "source": "ee380ba739d9023816498e8f1a7637443396202e",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16421435482"
+    },
+    {
+      "custody_path": "006a-evidence/private-startup-main-r2-48576808222/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "522065bf828880a0197fe2b2f0ccfbaeefe488cd70175d12265bf4f605ec4c0d",
+      "artifact_id": 16419629662,
+      "archive_sha256": "9a4811e2f2754105f251d58f085aab01bbd7ac94dde02cc549f48d11626430cc",
+      "archive_bytes": 3974508,
+      "run": 48576808222,
+      "source": "ee380ba739d9023816498e8f1a7637443396202e",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16419629662"
+    },
+    {
+      "custody_path": "006a-evidence/rgb-alpha-48580815104/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "f31e6b9547dfe4d1724bd60498954164fb7f14db95cc10b7069b23676b2a6cc3",
+      "artifact_id": 16423596501,
+      "archive_sha256": "d15cad3a6dad6399180cee94a075a15142c601eeb6a7777e9a74eb0ea9c4a30f",
+      "archive_bytes": 3429062,
+      "run": 48580815104,
+      "source": "5dffc5e20a1583aeeb2e2c753bba0bce8cccb678",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16423596501"
+    },
+    {
+      "custody_path": "006a-evidence/steady-cell-initial-48597037356/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "2dcbe64ec6d7f9d9247ba59d862cbbedea3aba4003ca39e9fe7c9e6ff179eda9",
+      "artifact_id": 16434617167,
+      "archive_sha256": "6914910e0ffd43267274d0f467d7a49e91c20351d1f0c7d35206974202f2b735",
+      "archive_bytes": 83301451,
+      "run": 48597037356,
+      "source": "65414409617a8613ce717cefe33894cb672570c7",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16434617167"
+    },
+    {
+      "custody_path": "006a-evidence/steady-corrosion-initial-48597037356/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "309585580fa22ad918d8d56d0fd215222882be38b3cde859bbdbeda3fab21866",
+      "artifact_id": 16435028363,
+      "archive_sha256": "838771d88250200e3d185fbba0c1305e6f8a9f779f9e700b7044785cdcd815a6",
+      "archive_bytes": 83426065,
+      "run": 48597037356,
+      "source": "65414409617a8613ce717cefe33894cb672570c7",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16435028363"
+    },
+    {
+      "custody_path": "006a-evidence/steady-neighbor-initial-48597037356/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "dd8664d38da2281879d6dbf9bf70e6f966b08028317040d0df234c3088236c4d",
+      "artifact_id": 16431769570,
+      "archive_sha256": "8d66e306b2222ca6064608e53207c0d63ba3f925ce45011b7f4591f5259f92d2",
+      "archive_bytes": 83318423,
+      "run": 48597037356,
+      "source": "65414409617a8613ce717cefe33894cb672570c7",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16431769570"
+    },
+    {
+      "custody_path": "006a-evidence/steady-overlay-initial-48597037356/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "f65107d5b88de3c50d87e7038eaf8afc3b753024b8e529b79a3eaf94930c72d9",
+      "artifact_id": 16432296006,
+      "archive_sha256": "3c6644ab2ccc8487e6651824675c4d89c5d22b6e986e1faf486a0906dc16c49b",
+      "archive_bytes": 75806425,
+      "run": 48597037356,
+      "source": "65414409617a8613ce717cefe33894cb672570c7",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16432296006"
+    },
+    {
+      "custody_path": "006a-evidence/water-followup-botanical-48609302079/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "a2178948f8d333ef932701849b7d156bcb8b01e5f352d4cebbb7a13c7ea1e1bd",
+      "artifact_id": 16434844027,
+      "archive_sha256": "155dcd815dc3153b5e4a5266b3ddaf24aa2733b688b175b4a9ff80d8eb2aebc0",
+      "archive_bytes": 52677019,
+      "run": 48609302079,
+      "source": "e6e1b07202814ded3ceeed15f8175c5a57425201",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16434844027"
+    },
+    {
+      "custody_path": "006a-evidence/water-followup-workbench-48609302079/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "ad6034214c5929a3f2883978e89bd85c4a7e5271ece4227d4dbdcf6a44832c5a",
+      "artifact_id": 16434713557,
+      "archive_sha256": "1c843909330d7a5151442cafdbe5622f3384c80fde82d83102164f54b5d7f6c4",
+      "archive_bytes": 6095770,
+      "run": 48609302079,
+      "source": "e6e1b07202814ded3ceeed15f8175c5a57425201",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16434713557"
+    },
+    {
+      "custody_path": "006a-evidence/water-original-emission-48612785233/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "693953baab71cef149acd01b709d6485a0d4e0847c7e4973ab384ea7ffc2484e",
+      "artifact_id": 16436108854,
+      "archive_sha256": "760229267ba4115bda16082d0be590827f650bf1f103427c1f9e4b38aac46bde",
+      "archive_bytes": 4067793,
+      "run": 48612785233,
+      "source": "c42c3abfbb4493531d76144abfae5a3288bb32a4",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16436108854"
+    },
+    {
+      "custody_path": "006a-evidence/water-original-history-48612785233/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "a1308433d63cfdf5948dc479e33b1c149461fe9486595612a7b6ebba8f8b9c49",
+      "artifact_id": 16437462842,
+      "archive_sha256": "4d5acc9e7921651cb0756dc12b07010f38bcac736d1f225577f70b32b4dce25f",
+      "archive_bytes": 4680885,
+      "run": 48612785233,
+      "source": "c42c3abfbb4493531d76144abfae5a3288bb32a4",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16437462842"
+    },
+    {
+      "custody_path": "006a-evidence/water-original-natural-48612375926/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "45d018374c6d471086b06f963b4a3acdec872ff94bf35ff3ab3599d04d2f1ade",
+      "artifact_id": 16436439267,
+      "archive_sha256": "d79c01e72d05fd5f9249d2774e68d0eec1484f4b2822d2cd17771036fc65b53d",
+      "archive_bytes": 1862924,
+      "run": 48612375926,
+      "source": "c87c4ee2ee09e74bc11da930bcc0a18e73ebf5de",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16436439267"
+    },
+    {
+      "custody_path": "006a-evidence/water-original-prepass-48612785233/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "6792ea59e489520f47ac37fdf0614667352d96c954f262ecc87a3cdad93b2491",
+      "artifact_id": 16436677632,
+      "archive_sha256": "9d489f6622661c5f75019ed401092816dac2699bb92e31e3c003156d0939e16d",
+      "archive_bytes": 4532637,
+      "run": 48612785233,
+      "source": "c42c3abfbb4493531d76144abfae5a3288bb32a4",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16436677632"
+    },
+    {
+      "custody_path": "006a-evidence/water-original-sampling-48609301722/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "10ed89c7cba9c5f359eacb7f0b296d941342fd0775eca490dddb490bb72a35c3",
+      "artifact_id": 16434618777,
+      "archive_sha256": "4a9010f24685f1b1fbc8dae3e602ca3a64b05e46687ed5e601edb8c2ceda268f",
+      "archive_bytes": 5084384,
+      "run": 48609301722,
+      "source": "e6e1b07202814ded3ceeed15f8175c5a57425201",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16434618777"
+    },
+    {
+      "custody_path": "006a-evidence/water-original-source-48613160948/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "60a2edf3cbb450960da258f3b8b6b0bfef23ff96536197e72435d00041c687f5",
+      "artifact_id": 16436463470,
+      "archive_sha256": "2622b3faecfb5fdeccdb45dba24816913fb155641b3748a2578dea1367821e42",
+      "archive_bytes": 3413790,
+      "run": 48613160948,
+      "source": "3d2d2912611ec0ee6432b3339d87308653a249ef",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16436463470"
+    },
+    {
+      "custody_path": "006a-evidence/water-rank-preflight-48604079488/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "20ff49bad4f1147b44252bbb2efeef5e9ad66f748e8dbc99ab1a69c4e5fe10dc",
+      "artifact_id": 16437045430,
+      "archive_sha256": "95f0d0833f85f079b748dcc4c771d734486eec3d1e0b2b1de0467d0b583cf9ec",
+      "archive_bytes": 12656168,
+      "run": 48604079488,
+      "source": "969334abb9337fa6a57eea0b4a2c618217abc068",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16437045430"
+    },
+    {
+      "custody_path": "006a-evidence/water-rank-steady-48604079488/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "d6e7f1c51c4819f7ca17e9ad4c92941c4ac273e7c82c73ebe6a9a8c4f5513d54",
+      "artifact_id": 16436844065,
+      "archive_sha256": "469d482a346291752b742e0d6eb5b4135ee6fae4de1113269dd93f04f5faa1a6",
+      "archive_bytes": 18862626,
+      "run": 48604079488,
+      "source": "969334abb9337fa6a57eea0b4a2c618217abc068",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16436844065"
+    },
+    {
+      "custody_path": "006a-evidence/water-reuse-preflight-48604079488/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "2cd0a1b1012c6719e0b0fa0b92e777783372cf9ad468fdfad6fc1cda51649fa6",
+      "artifact_id": 16433366513,
+      "archive_sha256": "f1eecd581b64592030c039eac7b7efb5a2e0f072b8cd721d0ba744a67a5eb449",
+      "archive_bytes": 12660910,
+      "run": 48604079488,
+      "source": "969334abb9337fa6a57eea0b4a2c618217abc068",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16433366513"
+    },
+    {
+      "custody_path": "006a-evidence/water-reuse-steady-48604079488/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "78cd2815ccf07328ad76f067edc197f98d4bd5ac3272123724a661337966e8f8",
+      "artifact_id": 16434846821,
+      "archive_sha256": "b817888d0307ae5036b5bab719af9917f88b7caa681bccca7e179703b2f1469b",
+      "archive_bytes": 18871379,
+      "run": 48604079488,
+      "source": "969334abb9337fa6a57eea0b4a2c618217abc068",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16434846821"
+    },
+    {
+      "custody_path": "006a-evidence/water-shift-preflight-48604079488/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "1de1a16bca9f7208ac4cb07ce1a7abb7944a5773c30ade15baa8ed09929a80dc",
+      "artifact_id": 16435771322,
+      "archive_sha256": "112085359c06691cd4a33d8131e74b3b032a833ecaf798a362d72fe4f216c664",
+      "archive_bytes": 12657950,
+      "run": 48604079488,
+      "source": "969334abb9337fa6a57eea0b4a2c618217abc068",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16435771322"
+    },
+    {
+      "custody_path": "006a-evidence/water-shift-steady-48604079488/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "7cee9ab092ed1349fe6f06802c3463ffb9cc824b938ea8ca2ba9857d8d452018",
+      "artifact_id": 16434358397,
+      "archive_sha256": "4abf6547ffe89f9b6abb3789b540c4811efd02cd3f8bf4d6a99819b02849c071",
+      "archive_bytes": 18865529,
+      "run": 48604079488,
+      "source": "969334abb9337fa6a57eea0b4a2c618217abc068",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16434358397"
+    },
+    {
+      "custody_path": "006a-evidence/water-startup-cold-48609518687/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "cde7bb069612bce7c60c14d8417d0122db73a71a4b0fca16957bbb1969aa968b",
+      "artifact_id": 16436975251,
+      "archive_sha256": "d143dab160c51e4d6df7c95428b5de2856573339335a62cf603dd448ddfa4dda",
+      "archive_bytes": 738010,
+      "run": 48609518687,
+      "source": "940db7732a02a7b31c18a55df2344d192b325fc5",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16436975251"
+    },
+    {
+      "custody_path": "006a-evidence/water-startup-main-r1-48609518687/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "4cd7484730999ca1f12e0e6251c94eb047274b6e0dc44f923858dd11e9b12c3d",
+      "artifact_id": 16435494823,
+      "archive_sha256": "04581dc5a7c9c4d1e97e071a56362ce86327251717687244606d0780459e9258",
+      "archive_bytes": 5257230,
+      "run": 48609518687,
+      "source": "940db7732a02a7b31c18a55df2344d192b325fc5",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16435494823"
+    },
+    {
+      "custody_path": "006a-evidence/water-startup-main-r2-48609518687/ARTIFACT-CUSTODY.json",
+      "custody_sha256": "fe9affd8e8bca96b2d963888311bbfb4a7a54550997e50dd735eb00d246f3b30",
+      "artifact_id": 16436390709,
+      "archive_sha256": "28c22a0cfdeda23d43d96af5f06fa1361a310b9ad8e54887ff1c00ab2ad682b4",
+      "archive_bytes": 3969111,
+      "run": 48609518687,
+      "source": "940db7732a02a7b31c18a55df2344d192b325fc5",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16436390709"
+    }
+  ],
+  "provider_reference_scope": "Exact external custody records are indexed for recovery. Scientific/executable approvals are limited to their individual linked review receipts; this index does not replace qualification readers.",
+  "earlier_compiler_archive_authority": "The retained experiment ledger and existing compiler-profile receipts contain all eleven earlier matrix and profile provider identities.",
+  "durable_delivery": "Parent mission recovery volumes preserve original provider ZIPs; the source bundle preserves mission/agent refs descended from B.",
+  "source_version_scope": {
+    "specialist_snapshot": "a13679b4ce046315f611caf7a34154a934794f51",
+    "public_reconciliation_snapshot": "ef6ac2f2bcb7d63fbb65822d099f1b0e2e8c473d",
+    "all_public_reconciled_files_match_snapshot": true,
+    "retained_agent_versions": [
+      {
+        "path": "tools/admission_003/shader_compiler_006a/compiler/CASE-PRIVATE-SHORTLIST.md",
+        "bytes": 4619,
+        "sha256": "1ab782a4acb96a7ad732ec183322dda83801df53e4e2898335252f9b61340e39",
+        "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+      },
+      {
+        "path": "tools/admission_003/shader_compiler_006a/compiler/CAUSAL-PROFILE-01.md",
+        "bytes": 11877,
+        "sha256": "aca6dfab864c9d0a1121ba90697d1e28e224c4f030df46b716fdb46367b8a6ba",
+        "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+      },
+      {
+        "path": "tools/admission_003/shader_compiler_006a/compiler/run_specimens.py",
+        "bytes": 19604,
+        "sha256": "4b8cba3553043b3f2eefecffedc9e3d798442b7d2ab6a4ebff4f6c4e87ff01ad",
+        "source_commit": "a13679b4ce046315f611caf7a34154a934794f51"
+      }
+    ],
+    "interpretation": "Each indexed source file names its exact recoverable commit. Three shared parent documents/runner files use their later public revisions; earlier agent bytes remain explicitly retained. The final source bundle advertises the relevant public and specialist refs."
+  }
+}

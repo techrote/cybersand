@@ -1,9 +1,9 @@
 {
   "schema": "cybersand.006a.compiler-experiment-ledger.v1",
-  "cutoff": "2026-12-10T17:35:00Z",
+  "cutoff": "2026-12-10T18:57:36Z",
   "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
-  "selected_application_candidate": null,
-  "scope": "Retained balanced compiler experiments, owned compiler profile and original Main/cold observations, followed by shader-execution specimens under the owner priority correction. Actual private emitted HLSL has a measured5.827%partial compiler mean gain with mixed original Main60 outcomes, not reliable correction. All production shader/runtime selection remains null; executable work-removal and component pixels do not grant sustained or original-gate admission.",
+  "selected_application_candidate": "097fff3b161694bce6f8ab658137e78035f8f13a",
+  "scope": "Retains all eleven compiler matrices, owned profile, original application observations and rejected shader-execution experiments. Selects only Water neighbour reuse as a modest experimental source donor. A corrected fixed-input software-renderer Water comparison improves mean2.1783% and median2.1686%; this does not establish substantial gameplay performance or reliable complete Main60/compiler acceptance. Main r2 remains an original deadline failure.",
   "compiler_flags": {
     "flags1": 49152,
     "flags2": 0,
@@ -1416,23 +1416,8 @@
       "actual_indexed_framebuffer_run": "not dispatched"
     }
   ],
-  "active_at_cutoff": [
-    {
-      "run_id": 48597037356,
-      "source": "65414409617a8613ce717cefe33894cb672570c7",
-      "population": "initial full-HD cell/corrosion numerical cohorts and retained original Main1080 context",
-      "status": "remaining terminal evidence or independent replay pending",
-      "timing_boundary": "v1 post-warmup readback defect; no precise steady/FPS admission"
-    },
-    {
-      "run_id": 48604079488,
-      "source": "969334abb9337fa6a57eea0b4a2c618217abc068",
-      "population": "separate Water reuse, byte-shift and oriented-rank arms, serial max-parallel1",
-      "status": "reuse preflight exact and actual bypass verified; corrected steady and later arms pending",
-      "timing_boundary": "v2 inventory-before-warmup, explicit frame_post_draw markers required"
-    }
-  ],
-  "shortlisted_mechanism": null,
+  "active_at_cutoff": [],
+  "shortlisted_mechanism": "water_neighbour_reuse",
   "compiler_profiles": [
     {
       "run_id": 48572953392,
@@ -1491,9 +1476,9 @@
     }
   ],
   "next_discriminators": [
-    "Finish corrected-boundary natural Water B/C/C/B measurements for the three separately registered execution arms; retain every raw interval and exact framebuffer result.",
-    "Recover actual cell-owner and corrosion preflights; verify loop/hash or contribution branch retention and strict pixels. Initial v1 full-HD vectors remain mixed-boundary diagnostics.",
-    "Only a materially positive execution candidate proceeds to non-Water overhead, original native-byte atlas, actual full-history and affected original backend/numerical controls. Existing Main60/cold90 requirements and HOLD disposition remain unchanged."
+    "Reliable original complete Main60/compiler acceptance remains unresolved: one genuine selected-source pass and one genuine failure are retained. Further corrective work must preserve the original clocks and numerical obligations.",
+    "Convergence may evaluate the isolated S donor on comparable physical GPUs and active Water, botanical, mechanical and Workbench workloads. The software-renderer fixed-input gain is modest and does not establish substantial gameplay performance.",
+    "Preserve exact shader source seals, unchanged native/Rapier authority and all rejected experiments during006B/006C/007 integration. Do not combine untested alternatives or change default renderer, runtime provenance, principal disposition or numerical tolerances."
   ],
   "application_observations": [
     {
@@ -1623,6 +1608,86 @@
       "actual_complete_hlsl_sha256": "389bdd9787445774880bdf6b33758e7b20f333554c8edb99547564e00a6c67ad",
       "actual_complete_dxbc_sha256": "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f",
       "ledger_annotation_scope": "Latest actual-input matrix joined here; original independent startup receipt remains preserved at its recorded digest."
+    },
+    {
+      "run": 48609518687,
+      "source": "940db7732a02a7b31c18a55df2344d192b325fc5",
+      "selected_shader_commit": "097fff3b161694bce6f8ab658137e78035f8f13a",
+      "interpretation": "Main60 mixed: one genuine pass and one genuine original60-second failure; separate original full-history cold90 naturally passes. No reliable startup correction.",
+      "populations": [
+        {
+          "label": "Main60-r1",
+          "independent_original_reader_receipt": {
+            "path": "specialist2-parser/water-reuse-original-main-r1-independent-review.json",
+            "bytes": 17361,
+            "sha256": "4911550e6c880932ff962cf968eee394aab6a8c8e194adeb871e1c7d6fda89eb"
+          },
+          "artifact_id": 16435494823,
+          "archive_sha256": "04581dc5a7c9c4d1e97e071a56362ce86327251717687244606d0780459e9258",
+          "original_source": "940db7732a02a7b31c18a55df2344d192b325fc5",
+          "original_Godot_fixture_and_reader_unchanged": true,
+          "result": "PASS",
+          "original_checks": 125,
+          "captures": 2,
+          "requested_world_interval_seconds": 57.037,
+          "original_60_second_assertion_preserved": true,
+          "natural_exit": 0
+        },
+        {
+          "label": "Main60-r2",
+          "independent_original_reader_receipt": {
+            "path": "specialist2-parser/water-reuse-original-main-r2-independent-review.json",
+            "bytes": 4227,
+            "sha256": "b8d1420ea6ffb7dc268bf93b47c935d650d560e592c1c4674edaa10a746b1603"
+          },
+          "artifact_id": 16436390709,
+          "archive_sha256": "28c22a0cfdeda23d43d96af5f06fa1361a310b9ad8e54887ff1c00ab2ad682b4",
+          "original_source": "940db7732a02a7b31c18a55df2344d192b325fc5",
+          "original_Godot_fixture_and_reader_unchanged": true,
+          "result": "FAIL",
+          "original_checks": 14,
+          "captures": 0,
+          "requested_world_interval_seconds": 66.267,
+          "original_60_second_assertion_preserved": true,
+          "natural_exit": 1
+        },
+        {
+          "label": "full-history-cold90",
+          "independent_original_reader_receipt": {
+            "path": "specialist2-parser/water-reuse-original-cold90-independent-review.json",
+            "bytes": 7569,
+            "sha256": "262a1669525836bba2b227cbe20a7a38f96f6213dff20775aea05e511254f488"
+          },
+          "artifact_id": 16436975251,
+          "archive_sha256": "d143dab160c51e4d6df7c95428b5de2856573339335a62cf603dd448ddfa4dda",
+          "original_source": "940db7732a02a7b31c18a55df2344d192b325fc5",
+          "original_Godot_fixture_and_reader_unchanged": true,
+          "result": "PASS",
+          "natural_process_seconds": 77.052,
+          "first_return_usec": 68534926,
+          "rows": 4,
+          "strict106_212_credit": false
+        }
+      ],
+      "actual_complete_program_join": {
+        "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/water-main-r1-emission-48609518687.json",
+        "bytes": 3633,
+        "sha256": "d8250ead15b1f9331cef97c4b27ddf126de3e000c59ebdbf207cf461190887b9"
+      },
+      "failed_r2_cache_diagnostic": {
+        "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/water-main-r2-failed-cache-48609518687.json",
+        "bytes": 12516,
+        "sha256": "41354b6c5ecd81afa56663c47f7ced26697c0175d59fcb37e25808702005b83b"
+      },
+      "direct_helper_observation": {
+        "wall_seconds": 49.0816298,
+        "thread_CPU_seconds": 49.078125,
+        "same_original_module_and_flags": true,
+        "whole_DXBC_reproduced": true,
+        "in_engine_API_timing": false,
+        "balanced_compiler_improvement_credit": false,
+        "original_Main60_credit": false
+      }
     }
   ],
   "standalone_draw_pair": {
@@ -1973,12 +2038,13 @@
       },
       "sustained_performance_credit": false,
       "original_gate_credit": false,
-      "corrected_steady_status": "pending",
+      "corrected_steady_status": "completed; independently replayed; see corrected_water_execution",
       "receipt": {
         "path": "compiler/reviews/water-reuse-preflight-48604079488.json",
         "sha256": "4f3953e72d41aad59f8763f674feea0328f1215b8d9bfb134ae2dcecb4c620da"
       },
-      "report": "compiler/WATER-NEIGHBOUR-REUSE.md"
+      "report": "compiler/WATER-NEIGHBOUR-REUSE.md",
+      "scope": "Standalone pixel preflight only; corrected component result and original qualification are separately registered."
     }
   ],
   "particle_execution_rejection": {
@@ -2052,8 +2118,565 @@
           "legacy_plant_cells": -0.3317374688741159
         },
         "interpretation": "Real four-read eligibility skip and smaller predicate, but no useful measured component gain; old timing boundary also prevents corrected-registration acceptance."
+      },
+      {
+        "run_id": 48597037356,
+        "artifact_id": 16434617167,
+        "source": "65414409617a8613ce717cefe33894cb672570c7",
+        "archive_bytes": 83301451,
+        "archive_sha256": "6914910e0ffd43267274d0f467d7a49e91c20351d1f0c7d35206974202f2b735",
+        "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16434617167",
+        "candidate": "cell_owner",
+        "members": 585,
+        "finite_raw_reader_status": "four scenes times four snapshots exact/stable; independently replayed by numerical specialists",
+        "actual_execution_receipt": {
+          "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/cell-owner-actual-execution.json",
+          "bytes": 28426,
+          "sha256": "2eaedd14676fb891a6166c79d2b15cd2094733a315c39728902416f251b3469f"
+        },
+        "affected_panel": "legacy_plant_cells",
+        "untrimmed_descriptive_median_change_percent": 2.5285,
+        "sustained_performance_credit": false,
+        "disposition": "unselected; actual work reduction does not establish a qualified sustained gain and the v1 affected-panel diagnostic was adverse"
+      },
+      {
+        "run_id": 48597037356,
+        "artifact_id": 16435028363,
+        "source": "65414409617a8613ce717cefe33894cb672570c7",
+        "archive_bytes": 83426065,
+        "archive_sha256": "838771d88250200e3d185fbba0c1305e6f8a9f779f9e700b7044785cdcd815a6",
+        "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16435028363",
+        "candidate": "corrosion_gate",
+        "members": 585,
+        "finite_raw_reader_status": "four scenes times four snapshots exact/stable; independently replayed by numerical specialists",
+        "actual_execution_receipt": {
+          "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/corrosion-actual-execution.json",
+          "bytes": 6208,
+          "sha256": "d601dea19fb77d57a87996c6d5ffa9ad12e68d50e48eca4d912dc8189c0d7831"
+        },
+        "affected_panel": "corrosion_panels",
+        "untrimmed_descriptive_median_change_percent": 3.0696,
+        "sustained_performance_credit": false,
+        "disposition": "unselected; actual work reduction does not establish a qualified sustained gain and the v1 affected-panel diagnostic was adverse"
       }
     ],
     "adapter_scope": "Microsoft Basic Render Driver software through ANGLE; pinned engine GPU timestamps unavailable; not active simulation or physical GPU gameplay."
-  }
+  },
+  "baseline_tree": "907bb921f42375afae6b2b909019b5682c7a3ecc",
+  "selected_compiler_correction": null,
+  "selection": {
+    "mechanism": "water_neighbour_reuse",
+    "commit": "097fff3b161694bce6f8ab658137e78035f8f13a",
+    "canonical_shader_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+    "disposition": "Experimental / Draft / HOLD; modest partial execution donor",
+    "actual_HLSL_sha256": "5328a3215673c5eeb1e92971a305db7d5007a6c7281beecb91d0435e84a50b5f",
+    "actual_whole_DXBC_sha256": "efb33771359cba1e0f449505e3ca41aed2b4670c7f6e8e5d45348a431f476a1a",
+    "genuine_dynamic_bypass": {
+      "instructions": 27,
+      "explicit_LOD_samples": 4,
+      "vector_divisions": 2,
+      "declared_temps_B_and_C": 25
+    },
+    "unchanged_native_GL_token_domains": [
+      "ordinary",
+      "full-history"
+    ],
+    "same_retained_native_and_Rapier": true,
+    "reliable_Main60": false,
+    "compiler_improvement_established": false,
+    "substantial_gameplay_improvement_established": false,
+    "physical_GPU_throughput_measured": false,
+    "untested_combination_selected": false,
+    "source_review": {
+      "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/published-water-source-097fff3b.json",
+      "bytes": 2710,
+      "sha256": "1fb1581a84db418018da79608a7ded744f1c162d59603d8f386df7cf6ffca602"
+    }
+  },
+  "corrected_water_execution": [
+    {
+      "run_id": 48604079488,
+      "artifact_id": 16434846821,
+      "source": "969334abb9337fa6a57eea0b4a2c618217abc068",
+      "archive_bytes": 18871379,
+      "archive_sha256": "b817888d0307ae5036b5bab719af9917f88b7caa681bccca7e179703b2f1469b",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16434846821",
+      "candidate": "water_neighbour_reuse",
+      "receipt": {
+        "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/water-reuse-steady-48604079488.json",
+        "bytes": 5339,
+        "sha256": "053c806be739b320b7dc316d6013fdf6532bd8dc9f68f55c1d5d9ba9db6696a7"
+      },
+      "boundary": "frame_post_draw_to_frame_post_draw_v2",
+      "order": [
+        "B",
+        "C",
+        "C",
+        "B"
+      ],
+      "warmup_frames_per_block": 24,
+      "measured_frames_per_block": 128,
+      "all_512_intervals_retained": true,
+      "software_driver": "ANGLE Microsoft Basic Render Driver",
+      "GPU_timestamps_available": false,
+      "physical_GPU_or_active_simulation_claim": false,
+      "original_gate_credit": false,
+      "mean_change_percent": -2.1782799211729653,
+      "median_change_percent": -2.168626548692887,
+      "statistics": {
+        "B": {
+          "effective_component_fps": 1.04216440024542,
+          "gpu_timing": {
+            "available": false,
+            "reason": "Pinned ANGLE GLES route does not issue viewport GPU queries; raw observations retained, not performance values"
+          },
+          "natural_frame_usec": {
+            "count": 256,
+            "max": 984839,
+            "mean": 959541.5078125,
+            "min": 948009,
+            "p50": 958348.5,
+            "p95": 972657,
+            "p99": 977975,
+            "sum": 245642626
+          },
+          "over_60hz_budget": 256,
+          "viewport_cpu_ms": {
+            "final": {
+              "count": 256,
+              "max": 0.64300000667572,
+              "mean": 0.43973828142043203,
+              "min": 0.370999991893768,
+              "p50": 0.43349999189376853,
+              "p95": 0.518999993801117,
+              "p99": 0.573000013828278,
+              "sum": 112.5730000436306
+            }
+          }
+        },
+        "C": {
+          "effective_component_fps": 1.0653711664501702,
+          "gpu_timing": {
+            "available": false,
+            "reason": "Pinned ANGLE GLES route does not issue viewport GPU queries; raw observations retained, not performance values"
+          },
+          "natural_frame_usec": {
+            "count": 256,
+            "max": 986107,
+            "mean": 938640.0078125,
+            "min": 922398,
+            "p50": 937565.5,
+            "p95": 953591,
+            "p99": 965433,
+            "sum": 240291842
+          },
+          "over_60hz_budget": 256,
+          "viewport_cpu_ms": {
+            "final": {
+              "count": 256,
+              "max": 0.671999990940094,
+              "mean": 0.44537499989382917,
+              "min": 0.368999987840652,
+              "p50": 0.439000010490417,
+              "p95": 0.519999980926514,
+              "p99": 0.605000019073486,
+              "sum": 114.01599997282027
+            }
+          }
+        }
+      },
+      "disposition": "selected modest partial source donor; original qualification tracked separately"
+    },
+    {
+      "run_id": 48604079488,
+      "artifact_id": 16434358397,
+      "source": "969334abb9337fa6a57eea0b4a2c618217abc068",
+      "archive_bytes": 18865529,
+      "archive_sha256": "4abf6547ffe89f9b6abb3789b540c4811efd02cd3f8bf4d6a99819b02849c071",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16434358397",
+      "candidate": "water_byte_shift",
+      "receipt": {
+        "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/water-byte-shift-steady-48604079488.json",
+        "bytes": 4854,
+        "sha256": "eb9f4ef707ea0ef457b8307d73eaa0615d616846e9dedddbc8502877c980c02b"
+      },
+      "boundary": "frame_post_draw_to_frame_post_draw_v2",
+      "order": [
+        "B",
+        "C",
+        "C",
+        "B"
+      ],
+      "warmup_frames_per_block": 24,
+      "measured_frames_per_block": 128,
+      "all_512_intervals_retained": true,
+      "software_driver": "ANGLE Microsoft Basic Render Driver",
+      "GPU_timestamps_available": false,
+      "physical_GPU_or_active_simulation_claim": false,
+      "original_gate_credit": false,
+      "mean_change_percent": 0.7751316515848483,
+      "median_change_percent": 0.7127968164657439,
+      "statistics": {
+        "B": {
+          "count": 256,
+          "max": 876650,
+          "mean": 858045.7734375,
+          "min": 838601,
+          "p50": 857537.5,
+          "p95": 871455,
+          "p99": 875064,
+          "sum": 219659718
+        },
+        "C": {
+          "count": 256,
+          "max": 890046,
+          "mean": 864696.7578125,
+          "min": 841128,
+          "p50": 863650.0,
+          "p95": 880272,
+          "p99": 888570,
+          "sum": 221362370
+        }
+      },
+      "disposition": "rejected: no divide work removed and both candidate blocks slower"
+    },
+    {
+      "run_id": 48604079488,
+      "artifact_id": 16436844065,
+      "source": "969334abb9337fa6a57eea0b4a2c618217abc068",
+      "archive_bytes": 18862626,
+      "archive_sha256": "469d482a346291752b742e0d6eb5b4135ee6fae4de1113269dd93f04f5faa1a6",
+      "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16436844065",
+      "candidate": "water_oriented_rank",
+      "receipt": {
+        "path": "tools/admission_003/shader_compiler_006a/compiler/reviews/water-rank-steady-48604079488.json",
+        "bytes": 4813,
+        "sha256": "1cdcb06ea9b78bc1ece8a333ebdf3bbc532a7b7e97adf918778a56cc9c9eed57"
+      },
+      "boundary": "frame_post_draw_to_frame_post_draw_v2",
+      "order": [
+        "B",
+        "C",
+        "C",
+        "B"
+      ],
+      "warmup_frames_per_block": 24,
+      "measured_frames_per_block": 128,
+      "all_512_intervals_retained": true,
+      "software_driver": "ANGLE Microsoft Basic Render Driver",
+      "GPU_timestamps_available": false,
+      "physical_GPU_or_active_simulation_claim": false,
+      "original_gate_credit": false,
+      "mean_change_percent": -1.085323561783491,
+      "median_change_percent": -1.073316737341956,
+      "statistics": {
+        "B": {
+          "count": 256,
+          "max": 970336,
+          "mean": 926294.546875,
+          "min": 911983,
+          "p50": 925123.0,
+          "p95": 941214,
+          "p99": 955657,
+          "sum": 237131404
+        },
+        "C": {
+          "count": 256,
+          "max": 952897,
+          "mean": 916241.25390625,
+          "min": 896793,
+          "p50": 915193.5,
+          "p95": 930419,
+          "p99": 941334,
+          "sum": 234557761
+        }
+      },
+      "disposition": "isolated modest alternative; not selected or combined with reuse"
+    }
+  ],
+  "original_affected_qualification": {
+    "shader_only_source": "097fff3b161694bce6f8ab658137e78035f8f13a",
+    "palette_source": "e6e1b07202814ded3ceeed15f8175c5a57425201",
+    "palette_run": 48609302391,
+    "palette_hosted_jobs": "8/8 PASS",
+    "independent_palette_natural_cases": 19,
+    "native_GL_historical_byte_exact_frames": 16,
+    "original_cross_backend_comparisons": 3,
+    "cross_backend_tolerance": "Original2/255; unchanged",
+    "finished_image_v3_diagnostic": "FAILED/nonaccepting; not relabelled as a required gate pass",
+    "palette_receipt": {
+      "path": "specialist3-intake/selected-palette-suite-independent-review.json",
+      "bytes": 8085,
+      "sha256": "c1e54d3d97d18fd915e7e6ee93d90c9055f53b2c27bc5c48c2ea01864ec0ded5"
+    },
+    "source_controls_run": 48613160948,
+    "source_controls": "PASS34/12/139/32/20/686/54;8naturalprocesses including import",
+    "source_controls_receipt": {
+      "path": "specialist3-intake/water-original-source-controls-independent-replay.json",
+      "bytes": 32065,
+      "sha256": "338433f070fddbc01cf62444fde8766d0aae50a147a0af6f6bd585bf34bb6817"
+    },
+    "sampling": {
+      "run": 48609301722,
+      "status": "independentlyPASS4/24",
+      "independent_parent_receipt": {
+        "path": "006a-evidence/water-original-sampling-parent-review.json",
+        "sha256": "53b3834132903ec44838b202d160aab1a1979c97d231f6e589e672b35951f503",
+        "bytes": 6100
+      },
+      "independent_parent_reader_status": "passed"
+    },
+    "prepass": {
+      "run": 48612785233,
+      "status": "independentlyPASS3/18",
+      "independent_parent_receipt": {
+        "path": "006a-evidence/water-original-prepass-parent-review.json",
+        "sha256": "ca4e23daa22c7d6f2b376b12e53333bc654fcb0135c1114756deafa14700ecac",
+        "bytes": 6092
+      },
+      "independent_parent_reader_status": "passed"
+    },
+    "history": {
+      "run": 48612785233,
+      "status": "independentlyPASS3/12",
+      "independent_parent_receipt": {
+        "path": "006a-evidence/water-original-history-parent-review.json",
+        "sha256": "ad6ce75e8f90dc14a6362a18690892edce0b901752a6bdb3330d5bd0b1b7eb9c",
+        "bytes": 6096
+      },
+      "independent_parent_reader_status": "passed"
+    },
+    "emission": {
+      "run": 48612785233,
+      "status": "independentlyPASS8/44",
+      "independent_parent_receipt": {
+        "path": "006a-evidence/water-original-emission-parent-review.json",
+        "sha256": "5169273bc3773ca97cde7367270e7a255bbece68e30fe4c064b1597ab596f26b",
+        "bytes": 6097
+      },
+      "independent_parent_reader_status": "passed"
+    },
+    "palette_presentation": {
+      "run": 48612785233,
+      "status": "independentlyPASS2/14",
+      "independent_parent_receipt": {
+        "path": "006a-evidence/water-original-palette-parent-review.json",
+        "sha256": "2176f818512b04f9ac4f9bd4a1338a88d712cb796fd95c0bfbab4f50e1597902",
+        "bytes": 6349
+      },
+      "source": "c42c3abfbb4493531d76144abfae5a3288bb32a4",
+      "provider_members": 165,
+      "independent_parent_reader_status": "passed"
+    },
+    "full_history_natural": {
+      "run": 48612375926,
+      "status": "independentlyPASS2/6",
+      "natural_process_seconds": [
+        172.835,
+        296.13
+      ],
+      "independent_original_receipt": {
+        "path": "specialist2-parser/water-reuse-original-natural-independent-review.json",
+        "bytes": 84941,
+        "sha256": "0be71037b449fc2717c96b055fbcfd0433926986b17dc92897343946fc433602"
+      }
+    },
+    "strict_full_history_visual": {
+      "run": 48612375926,
+      "source": "c87c4ee2ee09e74bc11da930bcc0a18e73ebf5de",
+      "status": "independentlyPASS106rows/212first-and-steady comparisons",
+      "rows": 106,
+      "comparisons": 212,
+      "changed_player_adverse_controls": 106,
+      "reader_adversaries_refused": [
+        {
+          "name": "missing_terminal",
+          "reason": "Full history population incomplete"
+        },
+        {
+          "name": "duplicate_terminal",
+          "reason": "Full history population incomplete"
+        },
+        {
+          "name": "missing_rows",
+          "reason": "Full history population incomplete"
+        },
+        {
+          "name": "wrong_variant",
+          "reason": "Explicit full-history shader variant mismatch"
+        },
+        {
+          "name": "wrong_reference",
+          "reason": "Frozen reference mismatch"
+        },
+        {
+          "name": "wrong_backend",
+          "reason": "Actual ANGLE required"
+        },
+        {
+          "name": "relaxed_code_unit",
+          "reason": "Strict visual, ordering or progression predicate failed"
+        },
+        {
+          "name": "relaxed_RGB",
+          "reason": "Strict visual, ordering or progression predicate failed"
+        },
+        {
+          "name": "relaxed_alpha",
+          "reason": "Strict visual, ordering or progression predicate failed"
+        },
+        {
+          "name": "lost_first_steady_identity",
+          "reason": "Strict visual, ordering or progression predicate failed"
+        },
+        {
+          "name": "lost_adverse_control",
+          "reason": "Strict visual, ordering or progression predicate failed"
+        },
+        {
+          "name": "lost_natural_draw",
+          "reason": "Strict visual, ordering or progression predicate failed"
+        },
+        {
+          "name": "lost_shared_shader",
+          "reason": "Strict visual, ordering or progression predicate failed"
+        },
+        {
+          "name": "lost_full_history_side",
+          "reason": "Nonendpoint full history path missing"
+        }
+      ],
+      "largest_relative_RGB_error": 0.00193798449612403,
+      "original_relative_RGB_limit": "1/512",
+      "largest_alpha_error": 0,
+      "largest_code_error": 1,
+      "oracle_scope": "24settled endpoints use original cache/direct;82full-history side comparisons; original tolerances, not byte-exact equality",
+      "independent_original_receipt": {
+        "path": "specialist2-parser/water-reuse-original-visual-independent-review.json",
+        "bytes": 16220,
+        "sha256": "d1da826fd35fd4a3a7ec827f49bde98cdd2ecedf38a95b9b9ad4a8d7d228f822"
+      },
+      "full_application_or_physical_acceptance": false
+    },
+    "scope": "Individual exact original gates; no complete109-job cumulative admission, physical GPU gameplay or reliable Main60.",
+    "domain": {
+      "run": 48616076289,
+      "source": "222aa699c1d465e0436fb83bc792050c833eaba2",
+      "artifact_id": 16442595622,
+      "archive_sha256": "3c796141dc27a694e92fd969e10b246f465d1ca5f811f09fcbcb95bf7e2b1421",
+      "provider_members": 312,
+      "status": "independentlyPASS7originalstandalone scientific controls",
+      "exact_domain_rows": 59,
+      "retained_R8_RG8_controls": 2,
+      "additional_mask_population": 26,
+      "mask_batches": [
+        6,
+        5,
+        5,
+        5,
+        5
+      ],
+      "side_alpha_values": 5127,
+      "side_RGB_values": 26,
+      "natural_processes_including_import": 8,
+      "original_child_timeout_seconds": 1200,
+      "source_inputs_verified": 2002,
+      "original_fixtures_and_readers_sealed": 44,
+      "requested_global_material_domain": "off",
+      "owner_default_policy_Main_admission": false,
+      "policy_scope": "Original standalone fixtures explicitly bind their registered masks and source variants; global environment OFF does not substitute for their required provenance.",
+      "independent_original_receipt": {
+        "path": "specialist3-intake/final-additions/water-original-domain-independent-replay.json",
+        "bytes": 317303,
+        "sha256": "ea3235a2e985be55c1806c567c90fc05339c648ffcd1c641b8fe406d27f974c3"
+      },
+      "retained_observer_correction": "Initial local expected-argument mapping omitted the original side fixture explicit-ANGLE flag. It was corrected to the exact B rule, with the rejected local reader version retained; no hosted fixture, scientific predicate or clock changed."
+    },
+    "regional": {
+      "run": 48616076289,
+      "source": "222aa699c1d465e0436fb83bc792050c833eaba2",
+      "status": "independentlyPASS4originalstandalone scientific controls",
+      "prefix_source_checks": 86,
+      "graphical_rows": [
+        34,
+        12,
+        16
+      ],
+      "graphical_checks": [
+        101,
+        74,
+        121
+      ],
+      "failures": 0,
+      "maximum_relative_RGB_error": 0.00146484375,
+      "maximum_alpha_error": 0,
+      "maximum_code_error": 1,
+      "requested_global_material_domain": "off",
+      "actual_fixture_policy": "Original standalone SceneTree fixtures explicitly bind all/measured/startup masks; original readers require actual source/mask provenance. Only Main reads the global environment policy.",
+      "owner_default_policy_Main_admission": false,
+      "independent_original_receipt": {
+        "path": "specialist3-intake/final-additions/water-original-regional-independent-replay.json",
+        "bytes": 247078,
+        "sha256": "406ded17dba348a4a47ec64ead32bede62b1dd533556884b6026d66e0d7ee396"
+      }
+    }
+  },
+  "final_compiler_execution_review": {
+    "commit": "a13679b4ce046315f611caf7a34154a934794f51",
+    "report": "compiler/INDEPENDENT-COMPILER-EXECUTION-REVIEW.md",
+    "custody_index": "compiler/COMPILER-EXECUTION-CUSTODY.json",
+    "custody_index_sha256": "3248b62a1223d725f9db099b812c67a64635d62f281f01e4af4f71ae83c98100",
+    "source_only_bundle_baseline_prerequisite": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+    "original_provider_archives": "Retained across the parent recovery volumes.",
+    "custody_index_source_version": "v2 explicit per-file source commits and retained parent revisions",
+    "frozen_prior_custody_index": {
+      "sha256": "5141846763f3d37106a9fb88546b03466008da37567c9144789b06a0c262ccb6",
+      "commit": "a13679b4ce046315f611caf7a34154a934794f51",
+      "archive": "historical recovery volume3; unchanged"
+    },
+    "custody_index_revision_commit": "c58767f15a744b3852c2cb4e15f96208dec621ac",
+    "specialist1_recovery_tip": "c58767f15a744b3852c2cb4e15f96208dec621ac",
+    "terminal_status": "All requested original affected numerical/backend/source populations terminal and independently replayed. Main60 repeat reliability, substantial gameplay performance and cumulative foundation admission remain unresolved."
+  },
+  "original_B_main1080_context": {
+    "run_id": 48597037356,
+    "source": "65414409617a8613ce717cefe33894cb672570c7",
+    "artifact_id": 16437810139,
+    "archive_sha256": "2bfda80609a58978a279555a5eaa47271ee5f9aba29896d58d461c5293f1ee90",
+    "status": "FAILED original B context; source shader B, no selected S comparison",
+    "reported_checks": 25,
+    "reported_failures": [
+      "complete naturally drawn paused window",
+      "all balanced active and paused windows completed"
+    ],
+    "reported_windows": [
+      {
+        "block": 0,
+        "phase": "paused",
+        "completed": true,
+        "requested_samples": 600,
+        "samples_retained": 600
+      },
+      {
+        "block": 0,
+        "phase": "active",
+        "completed": true,
+        "requested_samples": 600,
+        "samples_retained": 600
+      },
+      {
+        "block": 1,
+        "phase": "paused",
+        "completed": false,
+        "requested_samples": 600,
+        "samples_retained": 324
+      }
+    ],
+    "natural_process_seconds": 343.547,
+    "natural_returncode": 1,
+    "original_watchdog_seconds": 1200,
+    "shader_performance_acceptance": false,
+    "scope": "Provider and raw report summary only here; this incomplete original balanced Main1080 context does not become a corrected component or S gameplay result."
+  },
+  "requested_original_affected_qualification_terminal": true
 }

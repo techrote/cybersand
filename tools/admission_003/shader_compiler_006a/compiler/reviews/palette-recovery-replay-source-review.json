@@ -1,0 +1,40 @@
+{
+  "schema": "cybersand.006a.independent-palette-recovery-replay-source-review.v1",
+  "reviewed_script": {
+    "path": "specialist3-intake/replay_recovered_palette.py",
+    "bytes": 16713,
+    "sha256": "6f96ff38d17c798159813d151eb3c39d2503be4dc73fefdf3f76e67e8d95c692"
+  },
+  "original_source": "e6e1b07202814ded3ceeed15f8175c5a57425201",
+  "original_tree": "a6bb58b9e13f65215d005821daeee7009ffabaf0",
+  "original_run": 48609302391,
+  "scope": "Secondary read-only original scientific replay; source approval only, no anticipation of cohort outcomes.",
+  "original_scientific_AST_unchanged": [
+    "_verify_directory",
+    "cache_inventory"
+  ],
+  "unchanged_imported_readers": [
+    "palette_qualification_contract.verify_case",
+    "compare_pace003_palette_atlas.compare"
+  ],
+  "separate_transport_joins": [
+    "Exact compact provider artifact ID, ZIP SHA256, byte size and recovery head against external registration",
+    "Original provider registration, original ZIP observed SHA and source head",
+    "Every original scientific member against original complete manifest",
+    "Omitted source tar size/hash against independently streamed original Git export with GIT_LFS_SKIP_SMUDGE=1",
+    "Entire original source inventory and permitted import rewrites against exact Git blobs/attributes",
+    "Canonical native LFS artifacts and original runtime source provenance",
+    "Report platform/group/shard equals recovered registered population",
+    "Historical native baseline equals both exact original Git bytes and original registered SHA256"
+  ],
+  "concrete_review_corrections": [
+    "Added explicit external compact provider identity join",
+    "Added cohort population equality",
+    "Added original historical baseline registered hash alongside exact Git bytes"
+  ],
+  "sealed_false_scope": "Only redundant source transport; the complete original manifest and omitted source authority are verified separately before executing unchanged scientific AST.",
+  "numerical_tolerances_changed": false,
+  "fixture_or_child_clock_changed": false,
+  "qualification_rerun": false,
+  "approval": "Approved as source-reviewed secondary readback; actual successful replay receipts remain a separate authority."
+}

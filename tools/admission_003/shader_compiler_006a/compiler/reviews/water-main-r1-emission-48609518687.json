@@ -1,0 +1,81 @@
+{
+  "actual_complete_dxbc_sha256": "efb33771359cba1e0f449505e3ca41aed2b4670c7f6e8e5d45348a431f476a1a",
+  "actual_complete_hlsl_sha256": "5328a3215673c5eeb1e92971a305db7d5007a6c7281beecb91d0435e84a50b5f",
+  "all_zip_members_verified": 111,
+  "archive_sha256": "04581dc5a7c9c4d1e97e071a56362ce86327251717687244606d0780459e9258",
+  "artifact": 16435494823,
+  "compiler_module": {
+    "base_address": 140718509916160,
+    "bytes": 4575232,
+    "file_identity": {
+      "bytes": 4575232,
+      "file_index": 281474976759957,
+      "last_write_100ns": 134373957975305349,
+      "volume_serial": 2695480082
+    },
+    "file_version": "10.0.20348.5773",
+    "path": "C:\\Windows\\SYSTEM32\\d3dcompiler_47.dll",
+    "sha256": "e37a92636c21318c95894fa24d779db124f8923f4e77b2f35714275cf81a32f7"
+  },
+  "complete_domain_off": true,
+  "cpp_build_compiler": {
+    "bytes": 677736,
+    "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+    "sha256": "e87e78b3ef6580b75aebda843f8a22e874612d9f766344046551399f898eb226"
+  },
+  "diagnostic_inputs_verified": 9,
+  "direct_compiler_trial": {
+    "CreatePixelShader_wall_seconds": 0.0492449,
+    "D3D11CreateDevice_wall_seconds": 0.0052843,
+    "balanced_same_host_gain": false,
+    "engine_compile_time": false,
+    "entry": "main",
+    "flags1": 49152,
+    "flags2": 0,
+    "gpu_execution_measured": false,
+    "loop_flatten_macro": "1",
+    "source_name": "fakepath",
+    "target": "ps_5_0",
+    "thread_cpu_seconds": 49.078125,
+    "wall_seconds": 49.0816298,
+    "whole_dxbc_equal": true
+  },
+  "fresh_owned_profiles": true,
+  "global_driver_cache_coldness": "unknown",
+  "host": {
+    "cpu_count": 4,
+    "platform": "Windows-2022Server-10.0.20348-SP0",
+    "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+    "processor_query_exit": 0,
+    "processor_query_stderr": "",
+    "processor_query_stdout": "{\"Name\":\"AMD EPYC 9V74 80-Core Processor                \",\"Manufacturer\":\"AuthenticAMD\",\"NumberOfCores\":2,\"NumberOfLogicalProcessors\":4,\"MaxClockSpeed\":2596}\r\n",
+    "runner": {
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_RUN_ID": "48609518687",
+      "ImageOS": "win22",
+      "ImageVersion": "20261129.381.1",
+      "RUNNER_ARCH": "X64",
+      "RUNNER_NAME": "GitHub Actions 1000207463",
+      "RUNNER_OS": "Windows"
+    },
+    "scope": "Host context before original case clocks; no inference of uncontended physical hardware or cold driver caches",
+    "source": "940db7732a02a7b31c18a55df2344d192b325fc5",
+    "utc": "2026-12-10T17:54:48.810526+00:00"
+  },
+  "module_observation_scope": "Live requested-process module path; hash/version of the file held open at that path, not an in-memory image hash. No target process mutation.",
+  "native_inputs_verified": 153,
+  "original_main_cold_results": "Separate original fixture receipts; no original acceptance credit from this diagnostic.",
+  "reader_sha256": "02630f86d6a893e6d684dc0bd89975d456c3e9fb73318712615c9d7d0f75c479",
+  "run": 48609518687,
+  "runtime_source_commit": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+  "same_as_standalone_preflight_and_corrected_steady": true,
+  "schema": "cybersand.006a.independent-water-original-main-emission-review.v1",
+  "separate_post_original_emission_producer": {
+    "full_qualification": false,
+    "natural_seconds": 70.12587500000001,
+    "original_main60_acceptance": false,
+    "requested_world_interval_seconds": 51.847
+  },
+  "source": "940db7732a02a7b31c18a55df2344d192b325fc5",
+  "source_shader_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c"
+}

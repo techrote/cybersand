@@ -1,0 +1,901 @@
+{
+  "adverse_results": [
+    {
+      "candidate": "water_byte_shift",
+      "result": "Corrected sustained median+0.7128%; actual divides remain unconditional",
+      "selected": false
+    },
+    {
+      "candidate": "water_oriented_rank",
+      "result": "Separate matched-host median\u22121.0733%; modest alternative with conditional hash hoisting; no combined qualification",
+      "selected": false
+    },
+    {
+      "candidate": "overlay,neighbour-complement,cell-owner,corrosion",
+      "result": "All initial full-HD raw frames exact; known v1 timing boundary/queue defect invalidates stationary performance acceptance; target regressions retained",
+      "selected": false
+    },
+    {
+      "candidate": "guarded complementary draws",
+      "result": "Exact pixels but adverse3.8\u201312.0% short three-synchronized-draw-per-row diagnostics; no sustained performance qualification; not selected despite first-return benefit",
+      "selected": false
+    },
+    {
+      "candidate": "indexed result storage",
+      "result": "Synthetic compiler\u221248.73% but flair switches lost; suspected miscompilation; no actual pixel qualification",
+      "selected": false
+    },
+    {
+      "candidate": "RGB/alpha compiler representations",
+      "result": "16\u201317% compiler regression; wholeDXBCB; rejected",
+      "selected": false
+    },
+    {
+      "candidate": "direct noise bank from predecessor",
+      "result": "Retained rejection: negligible compiler gain and15/16 native atlas frames differ",
+      "selected": false,
+      "source": "5bdc0f257c7384b3efbb451638813e4343573a41"
+    }
+  ],
+  "compiler_evidence": {
+    "actual_programs": [
+      {
+        "bytes": 206574,
+        "original_member": "baseline/emitted-programs/program-000/input.hlsl",
+        "path": "B-complete.hlsl",
+        "sha256": "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342",
+        "source_artifact": 16434846821
+      },
+      {
+        "bytes": 589544,
+        "original_member": "baseline/emitted-programs/program-000/pixels-0.dxbc",
+        "path": "B-complete.dxbc",
+        "sha256": "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f",
+        "source_artifact": 16434846821
+      },
+      {
+        "bytes": 207767,
+        "original_member": "candidate/emitted-programs/program-000/input.hlsl",
+        "path": "S-water-reuse-complete.hlsl",
+        "sha256": "5328a3215673c5eeb1e92971a305db7d5007a6c7281beecb91d0435e84a50b5f",
+        "source_artifact": 16434846821
+      },
+      {
+        "bytes": 589836,
+        "original_member": "candidate/emitted-programs/program-000/pixels-0.dxbc",
+        "path": "S-water-reuse-complete.dxbc",
+        "sha256": "efb33771359cba1e0f449505e3ca41aed2b4670c7f6e8e5d45348a431f476a1a",
+        "source_artifact": 16434846821
+      }
+    ],
+    "direct_flags": 49152,
+    "direct_flags2": 0,
+    "direct_macro": "ANGLE_ENABLE_LOOP_FLATTEN=1",
+    "entry": "main",
+    "module_sha256": "e37a92636c21318c95894fa24d779db124f8923f4e77b2f35714275cf81a32f7",
+    "module_version": "10.0.20348.5773",
+    "private_case_actual_input_candidate": {
+      "actual_source": "ee380ba739d9023816498e8f1a7637443396202e",
+      "balanced_wall_improvement_percent": 5.8270195,
+      "reason": "No sustained gameplay qualification; Main one pass/one fail; one adverse actual compiler repetition retained",
+      "selected": false,
+      "source": "70fd72f1fa17ac20f60028e6fbbbb760a17d7dc0",
+      "whole_DXBC_B_identical": true
+    },
+    "profile": "ps_5_0",
+    "secondary_objective": true,
+    "selected_separate_post_original_direct_trial": {
+      "balanced_gain_claim": false,
+      "in_process_engine_compile_time": false,
+      "thread_CPU_seconds": 49.078125,
+      "wall_seconds": 49.0816298
+    }
+  },
+  "delivery_binding": "This repository snapshot binds source and scientific status. The separately delivered final 006A-HANDOFF.json and SOURCE-IDENTITY.json bind the final public commit/tree and archive receipts, avoiding a self-referential commit or archive hash.",
+  "donor_branch": "renaissance/admission-003-shader-compiler-006a",
+  "donor_pr": 972,
+  "exact_source": {
+    "B_ancestry_verified": true,
+    "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+    "baseline_tree": "907bb921f42375afae6b2b909019b5682c7a3ecc",
+    "derived_shader_hashes": {
+      "bounded": "be855bd4f4fa69e92f316c22d2b615ef1f242e47fb9d41acc9850cfc1f808485",
+      "canonical": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+      "full_history": "758cc908b1fb0f247eaa833d2558884c87dfd2c7426708d91fac6d134e496a31",
+      "mask31": "4ee4f71aed14ffea8dce880650081929adf46efb70a91a695cf36ede64b14f36",
+      "mask7": "5a8312a9d4864d21a89d80230fdee18e0fc842af1651128859eaac656620319f"
+    },
+    "public_delivery_commit_and_tree": "Bound by the external final SOURCE-IDENTITY.json to avoid a self-referential commit hash",
+    "published_Q_whole_commit_is_only_admission": false,
+    "qualification_source": "e6e1b07202814ded3ceeed15f8175c5a57425201",
+    "qualification_tree": "a6bb58b9e13f65215d005821daeee7009ffabaf0",
+    "selected_shader_implementation": "097fff3b161694bce6f8ab658137e78035f8f13a",
+    "selected_shader_tree": "739bb6d971ce08c05b27f8a64db7e477d6bc2c76",
+    "shader_only_commit_files": [
+      "godot/shaders/material_palette.gdshader"
+    ],
+    "shader_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+    "source_admission_files": [
+      "godot/scripts/palette_material_domain_variant.gd",
+      "godot/scripts/vapour_source_certificate.gd",
+      "tools/admission_003/completion_002/presentation/readback_region.py",
+      "tools/admission_003/completion_002/presentation/test_readback_region.py",
+      "tools/admission_003/completion_002/qualification/static_region_readback.py",
+      "tools/play/palette_qualification_contract.py",
+      "tools/material_catalogue/botanical_optimizations.py",
+      "docs/audits/admission-003-shader-compiler-006a-water-neighbour-reuse-source.md"
+    ]
+  },
+  "execution_measurement": {
+    "active_physics": false,
+    "backend": "Actual ANGLE/D3D11 Microsoft Basic Render Driver software rendering",
+    "cross_candidate_hosts": "Separate matched-host cohorts; do not pool or infer a head-to-head ranking",
+    "experiments": [
+      {
+        "B": {
+          "count": 256,
+          "max": 984839,
+          "mean": 959541.5078125,
+          "min": 948009,
+          "p50": 958348.5,
+          "p95": 972657,
+          "p99": 977975,
+          "sum": 245642626
+        },
+        "B_effective_component_fps": 1.04216440024542,
+        "C": {
+          "count": 256,
+          "max": 986107,
+          "mean": 938640.0078125,
+          "min": 922398,
+          "p50": 937565.5,
+          "p95": 953591,
+          "p99": 965433,
+          "sum": 240291842
+        },
+        "C_effective_component_fps": 1.0653711664501702,
+        "artifact": 16434846821,
+        "artifact_sha256": "b817888d0307ae5036b5bab719af9917f88b7caa681bccca7e179703b2f1469b",
+        "byte_exact": true,
+        "candidate": "water_neighbour_reuse",
+        "finite_float_words": 33177600,
+        "gpu_timing_available": false,
+        "label": "selected_water",
+        "mean_change_percent": -2.1782799211729653,
+        "median_change_percent": -2.168626548692887,
+        "raw_hdr_captures": 4,
+        "run": 48604079488,
+        "scene": "water",
+        "scope": "Displayed full-HD fixed-input palette component experiment; not Main, owner gameplay FPS, startup, or original numerical admission",
+        "source": "969334abb9337fa6a57eea0b4a2c618217abc068"
+      },
+      {
+        "B": {
+          "count": 256,
+          "max": 741886,
+          "mean": 707468.3125,
+          "min": 687933,
+          "p50": 706633.0,
+          "p95": 727240,
+          "p99": 739917,
+          "sum": 181111888
+        },
+        "B_effective_component_fps": 1.413490869246529,
+        "C": {
+          "count": 256,
+          "max": 748946,
+          "mean": 704651.72265625,
+          "min": 681847,
+          "p50": 703128.0,
+          "p95": 723877,
+          "p99": 729871,
+          "sum": 180390841
+        },
+        "C_effective_component_fps": 1.4191407866433752,
+        "artifact": 16434713557,
+        "artifact_sha256": "1c843909330d7a5151442cafdbe5622f3384c80fde82d83102164f54b5d7f6c4",
+        "byte_exact": true,
+        "candidate": "water_neighbour_reuse",
+        "finite_float_words": 33177600,
+        "gpu_timing_available": false,
+        "label": "selected_catalogue",
+        "mean_change_percent": -0.39812240265530985,
+        "median_change_percent": -0.49601419690277204,
+        "raw_hdr_captures": 4,
+        "run": 48609302079,
+        "scene": "workbench",
+        "scope": "Displayed full-HD fixed-input palette component experiment; not Main, owner gameplay FPS, startup, or original numerical admission",
+        "source": "e6e1b07202814ded3ceeed15f8175c5a57425201"
+      },
+      {
+        "B": {
+          "count": 256,
+          "max": 86281,
+          "mean": 72273.30078125,
+          "min": 71077,
+          "p50": 72074.5,
+          "p95": 73630,
+          "p99": 75215,
+          "sum": 18501965
+        },
+        "B_effective_component_fps": 13.836368191162398,
+        "C": {
+          "count": 256,
+          "max": 84700,
+          "mean": 72273.05859375,
+          "min": 71142,
+          "p50": 71951.5,
+          "p95": 74001,
+          "p99": 75203,
+          "sum": 18501903
+        },
+        "C_effective_component_fps": 13.836414556924225,
+        "artifact": 16434844027,
+        "artifact_sha256": "155dcd815dc3153b5e4a5266b3ddaf24aa2733b688b175b4a9ff80d8eb2aebc0",
+        "byte_exact": true,
+        "candidate": "water_neighbour_reuse",
+        "finite_float_words": 33177600,
+        "gpu_timing_available": false,
+        "label": "selected_botanical",
+        "mean_change_percent": -0.0003350995421258496,
+        "median_change_percent": -0.17065675100069733,
+        "raw_hdr_captures": 4,
+        "run": 48609302079,
+        "scene": "botanical-large",
+        "scope": "Displayed full-HD fixed-input palette component experiment; not Main, owner gameplay FPS, startup, or original numerical admission",
+        "source": "e6e1b07202814ded3ceeed15f8175c5a57425201"
+      },
+      {
+        "B": {
+          "count": 256,
+          "max": 876650,
+          "mean": 858045.7734375,
+          "min": 838601,
+          "p50": 857537.5,
+          "p95": 871455,
+          "p99": 875064,
+          "sum": 219659718
+        },
+        "B_effective_component_fps": 1.1654389905025737,
+        "C": {
+          "count": 256,
+          "max": 890046,
+          "mean": 864696.7578125,
+          "min": 841128,
+          "p50": 863650.0,
+          "p95": 880272,
+          "p99": 888570,
+          "sum": 221362370
+        },
+        "C_effective_component_fps": 1.156474788375278,
+        "artifact": 16434358397,
+        "artifact_sha256": "4abf6547ffe89f9b6abb3789b540c4811efd02cd3f8bf4d6a99819b02849c071",
+        "byte_exact": true,
+        "candidate": "water_byte_shift",
+        "finite_float_words": 33177600,
+        "gpu_timing_available": false,
+        "label": "rejected_byte_shift",
+        "mean_change_percent": 0.7751316515848483,
+        "median_change_percent": 0.7127968164657439,
+        "raw_hdr_captures": 4,
+        "run": 48604079488,
+        "scene": "water",
+        "scope": "Displayed full-HD fixed-input palette component experiment; not Main, owner gameplay FPS, startup, or original numerical admission",
+        "source": "969334abb9337fa6a57eea0b4a2c618217abc068"
+      },
+      {
+        "B": {
+          "count": 256,
+          "max": 970336,
+          "mean": 926294.546875,
+          "min": 911983,
+          "p50": 925123.0,
+          "p95": 941214,
+          "p99": 955657,
+          "sum": 237131404
+        },
+        "B_effective_component_fps": 1.0795702116283172,
+        "C": {
+          "count": 256,
+          "max": 952897,
+          "mean": 916241.25390625,
+          "min": 896793,
+          "p50": 915193.5,
+          "p95": 930419,
+          "p99": 941334,
+          "sum": 234557761
+        },
+        "C_effective_component_fps": 1.0914156023172477,
+        "artifact": 16436844065,
+        "artifact_sha256": "469d482a346291752b742e0d6eb5b4135ee6fae4de1113269dd93f04f5faa1a6",
+        "byte_exact": true,
+        "candidate": "water_oriented_rank",
+        "finite_float_words": 33177600,
+        "gpu_timing_available": false,
+        "label": "unselected_oriented_rank",
+        "mean_change_percent": -1.085323561783491,
+        "median_change_percent": -1.073316737341956,
+        "raw_hdr_captures": 4,
+        "run": 48604079488,
+        "scene": "water",
+        "scope": "Displayed full-HD fixed-input palette component experiment; not Main, owner gameplay FPS, startup, or original numerical admission",
+        "source": "969334abb9337fa6a57eea0b4a2c618217abc068"
+      }
+    ],
+    "intervals_per_arm": 256,
+    "measured_intervals_per_block": 128,
+    "order": [
+      "B",
+      "C",
+      "C",
+      "B"
+    ],
+    "original_inputs_preserved": true,
+    "output": [
+      1920,
+      1080
+    ],
+    "physical_GPU": false,
+    "trimmed_intervals": 0,
+    "warmup_per_block": 24,
+    "workbench_UI_interaction": false
+  },
+  "final_delivery": false,
+  "implementation": {
+    "actual_skipped_region": {
+      "instructions": 27,
+      "sample_l": 4
+    },
+    "complete_domain_off_preserved": true,
+    "mechanism": "Reuse four raw immutable neighbour IDs already read by original oriented partial Water coverage in the current material finish",
+    "native_preprocessed_token_streams_B_identical": true,
+    "numerical_operation_reassociation": false,
+    "previous_history_removed": false,
+    "selected": "water_neighbour_reuse",
+    "selection_reason": "Credible modest matched-host component result with real conditional work removal and the broadest completed original correctness evidence; not a head-to-head ranking against rank",
+    "static_instructions": {
+      "B": 19386,
+      "S": 19400
+    },
+    "temporary_registers": {
+      "B": 25,
+      "S": 25
+    }
+  },
+  "merge_authorized": false,
+  "merge_boundaries": {
+    "006A": "Shader execution/evaluation only",
+    "006B": "Native cadence; untouched",
+    "006C": "Presentation, texture transfers and rendering resources; untouched",
+    "006C_observed_selected_source": "97ade22179d0e3bfbed51e735a467394b6e61ba2",
+    "006C_observed_selected_tree": "1c98096a76c4bb5d821c04145188578a1fc9a877",
+    "006C_source_incorporated": false,
+    "combined_performance_or_acceptance_claim": false,
+    "coordination": "https://github.com/techrote/cybersand/pull/973#issuecomment-7595723880",
+    "integration_authority": "ADMISSION-003-DEFINITIVE-CONVERGENCE-007",
+    "shared_change": "Hash literals only; preserve006C logic, derive final combined seals",
+    "shared_file": "godot/scripts/vapour_source_certificate.gd"
+  },
+  "mission": "ADMISSION-003-SHADER-COMPILER-RENAISSANCE-006A",
+  "observer_and_recovery_corrections": {
+    "palette_recovery_v1": "Read-only recovery source-tar equality refused because original LFS environment was omitted; original qualification unaffected",
+    "palette_recovery_v2": {
+      "all_scientific_bytes_preserved": true,
+      "all_six_jobs": "PASS",
+      "omitted_member_bytes": 1585070080,
+      "omitted_member_sha256": "52702db55a0d539af4744eb1b5971b245dd2bf40661ad8d87e2e9352fba2e509",
+      "original_provider_ZIP_packaging_reproduced": false,
+      "reconstruction": "GIT_LFS_SKIP_SMUDGE=1 git -c core.autocrlf=false -c core.eol=lf archive --format=tar e6e1b07202814ded3ceeed15f8175c5a57425201",
+      "run": 48613633521,
+      "sole_omitted_member": "qualification/executed-source.tar"
+    },
+    "steady_v1": "Retained untrimmed; binding readback after warmup produced partial first interval and queue refill transient",
+    "steady_v2": "Inventories before24warm frames; equal post-draw boundaries; original application clocks unchanged"
+  },
+  "original_qualification": {
+    "Main60": {
+      "original_internal_deadline_seconds": 60,
+      "original_outer_watchdog_seconds": 600,
+      "repetitions": [
+        {
+          "artifact": 16435494823,
+          "captures": 2,
+          "checks": 125,
+          "process_seconds": 73.664,
+          "repetition": 1,
+          "requested_world_seconds": 57.037,
+          "status": "PASS"
+        },
+        {
+          "artifact": 16436390709,
+          "captures": 0,
+          "checks": 14,
+          "outer_watchdog_timeout": false,
+          "process_seconds": 77.241,
+          "repetition": 2,
+          "requested_world_seconds": 66.267,
+          "status": "FAIL_ORIGINAL_AUTHORED_START"
+        }
+      ],
+      "run": 48609518687,
+      "source": "940db7732a02a7b31c18a55df2344d192b325fc5",
+      "status": "NOT_REPEATABLE"
+    },
+    "baseline_Main1080": {
+      "artifact": 16437810139,
+      "candidate_attribution": false,
+      "checks": 25,
+      "completed_cache_on_active": {
+        "frames": 600,
+        "seconds": 97.67521
+      },
+      "completed_cache_on_paused": {
+        "frames": 600,
+        "seconds": 92.668902
+      },
+      "failed_cache_off_paused": {
+        "frames": 324,
+        "original_window_seconds": 120,
+        "required_frames": 600,
+        "seconds": 120.031954
+      },
+      "failures": 2,
+      "full_population_FPS_admission": false,
+      "natural_exit_code": 1,
+      "process_seconds": 343.547,
+      "required_windows": 8,
+      "run": 48597037356,
+      "shader": "B",
+      "source": "65414409617a8613ce717cefe33894cb672570c7",
+      "status": "FAIL_INCOMPLETE_ORIGINAL_POPULATION"
+    },
+    "cold90": {
+      "artifact": 16436975251,
+      "first_return_seconds": 68.534926,
+      "natural_process_seconds": 77.052,
+      "original_watchdog_seconds": 90,
+      "rows": 4,
+      "run": 48609518687,
+      "status": "PASS_INDEPENDENT_REPLAY",
+      "substitutes_for_Main_or_visual": false
+    },
+    "domain_and_regional_renders": {
+      "domain": {
+        "additional_mask_rows": 26,
+        "all_domain_adverse_controls_differ": true,
+        "all_domain_rows_exact": true,
+        "archive_sha256": "3c796141dc27a694e92fd969e10b246f465d1ca5f811f09fcbcb95bf7e2b1421",
+        "artifact": 16442595622,
+        "cases": [
+          {
+            "log_sha256": "1619582b4bd4953bd800dad6ff645659cf9650561cca893929a70d705a224fbd",
+            "name": "test_palette_material_domain_render",
+            "process_seconds": 254.183
+          },
+          {
+            "log_sha256": "b4c66a310340fb90def23db4e0dec6c00063dda93be68b272b9d1701da265134",
+            "name": "test_palette_material_domain_masks_batch1_render",
+            "process_seconds": 217.045
+          },
+          {
+            "log_sha256": "11a84304e4b3a75f008ae3b44ef5d6a81aeb117482c40033c34ead135326bf1f",
+            "name": "test_palette_material_domain_masks_batch2_render",
+            "process_seconds": 230.804
+          },
+          {
+            "log_sha256": "4a8c066083a035333a3602972a360603421d5a00b5a2d848f023d80ec8fdc4e2",
+            "name": "test_palette_material_domain_masks_batch3_render",
+            "process_seconds": 232.247
+          },
+          {
+            "log_sha256": "69619c8010e0b3e6b902b79bd0479841a52eb7b42f7a0317926b2ba7309c7b21",
+            "name": "test_palette_material_domain_masks_batch4_render",
+            "process_seconds": 212.238
+          },
+          {
+            "log_sha256": "575b2977d1ee06c9a78f352e06746113ea43ce3a0c62fa75265632904c3fa2cb",
+            "name": "test_palette_material_domain_masks_batch5_render",
+            "process_seconds": 253.285
+          },
+          {
+            "log_sha256": "340489894968ac29b4a60d783877a9991df58209de83cfa9588eba32a5d87f49",
+            "name": "test_palette_side_alpha_transport_render",
+            "process_seconds": 2.737
+          }
+        ],
+        "independent_review_path": "specialist3-intake/final-additions/water-original-domain-independent-replay.json",
+        "independent_review_sha256": "ea3235a2e985be55c1806c567c90fc05339c648ffcd1c641b8fe406d27f974c3",
+        "maximum_RGBA8_code_delta": 0,
+        "maximum_alpha_error": 0,
+        "maximum_relative_RGB_error": 0,
+        "observer_inputs": 30,
+        "ordinary_Main_default_policy_route_executed": false,
+        "original_child_timeout_seconds": 1200,
+        "original_domain_rows": 59,
+        "original_fixtures": 44,
+        "original_import_and_cases": 8,
+        "original_import_seconds": 13.223,
+        "original_mask_batch_rows": [
+          6,
+          5,
+          5,
+          5,
+          5
+        ],
+        "owner_batch_material_domain": "default",
+        "physical_rendering_acceptance": false,
+        "policy_distinction": "These SceneTree fixtures bind literal all/measured/startup policies, and unchanged original readers require actual variant provenance. The only project read of the global environment occurs in Main, which these standalone fixtures do not instantiate. No owner-default Main route credit is inferred.",
+        "raw_numerical_method": "Exact original Python readers replay original source-bound lossless-HDR metrics/raw logs and adverse controls; no claim of retained per-row raw framebuffer bytes when original producers only retain hashes/metrics.",
+        "requested_environment_material_domain": "off",
+        "retained_R8_RG8_controls": 2,
+        "run": 48616076289,
+        "side_RGB_expectations": 26,
+        "side_alpha_values": 5127,
+        "source": "222aa699c1d465e0436fb83bc792050c833eaba2",
+        "source_inputs": 2002,
+        "status": "passed-original-standalone-scientific-controls"
+      },
+      "original_domain_controls": 7,
+      "original_masks": 26,
+      "original_regional_controls": 4,
+      "regional": {
+        "artifact": 16437029209,
+        "artifact_sha256": "39ab1556dbc0a2a887811cce23272eaf593f2d2fad4bba96194e9af06dca065b",
+        "graphical_checks": [
+          101,
+          74,
+          121
+        ],
+        "graphical_failures": [
+          0,
+          0,
+          0
+        ],
+        "graphical_process_seconds": [
+          117.639,
+          110.677,
+          119.582
+        ],
+        "graphical_rows": [
+          34,
+          12,
+          16
+        ],
+        "observed_max_RGBA8_code_delta": 1,
+        "observed_max_alpha_error": 0,
+        "observed_max_relative_RGB_error": 0.00146484375,
+        "ordinary_Main_default_policy_route_executed": false,
+        "original_fixture_readers": 44,
+        "original_process_timeout_seconds": 1200,
+        "owner_batch_material_domain": "default",
+        "policy_distinction": "These SceneTree fixtures bind literal all/measured/startup policies, and unchanged original readers require actual variant provenance. The only project read of the global environment occurs in Main, which these standalone fixtures do not instantiate. No owner-default Main route credit is inferred.",
+        "provider_members": 124,
+        "receipt": {
+          "path": "specialist3-intake/final-additions/water-original-regional-independent-replay.json",
+          "sha256": "406ded17dba348a4a47ec64ead32bede62b1dd533556884b6026d66e0d7ee396"
+        },
+        "requested_environment_material_domain": "off",
+        "run": 48616076289,
+        "scope": "Exact original Python readers replay original source-bound lossless-HDR metrics/raw logs and adverse controls; no claim of retained per-row raw framebuffer bytes when original producers only retain hashes/metrics.",
+        "source": "222aa699c1d465e0436fb83bc792050c833eaba2",
+        "source_inputs": 2002,
+        "source_prefix_checks": 86,
+        "status": "passed-original-standalone-scientific-controls"
+      },
+      "run": 48616076289,
+      "source": "222aa699c1d465e0436fb83bc792050c833eaba2",
+      "source_assertions_do_not_substitute": true,
+      "status": "PASS_INDEPENDENT_ORIGINAL_STANDALONE_READERS"
+    },
+    "full_history_natural": {
+      "original_watchdogs_seconds": [
+        600,
+        1200
+      ],
+      "process_seconds": [
+        172.835,
+        296.13
+      ],
+      "rows": [
+        2,
+        6
+      ],
+      "run": 48612375926,
+      "source": "c87c4ee2ee09e74bc11da930bcc0a18e73ebf5de",
+      "status": "PASS_INDEPENDENT_REPLAY"
+    },
+    "full_history_visual": {
+      "actual_comparisons": 212,
+      "actual_rows": 106,
+      "artifact": 16439467754,
+      "artifact_sha256": "82939475cc58a5397c19706fe23a818a5289e140711e7ef866ceff52d5205598",
+      "byte_exact_claim": false,
+      "changed_player_adverse_controls": 106,
+      "corrupted_reader_refusals": 14,
+      "full_history_side_rows": 82,
+      "independent_review_sha256": "d1da826fd35fd4a3a7ec827f49bde98cdd2ecedf38a95b9b9ad4a8d7d228f822",
+      "observed_max_RGBA8_code_delta": 1,
+      "observed_max_alpha_error": 0,
+      "observed_max_relative_RGB_error": 0.00193798449612403,
+      "original_alpha_tolerance": 0.0009765625,
+      "original_max_RGBA8_code_delta": 1,
+      "original_relative_RGB_tolerance": 0.001953125,
+      "population_rows": [
+        4,
+        4,
+        48,
+        48,
+        2
+      ],
+      "required_comparisons": 212,
+      "required_rows": 106,
+      "run": 48612375926,
+      "settled_cache_or_direct_rows": 24,
+      "source": "c87c4ee2ee09e74bc11da930bcc0a18e73ebf5de",
+      "status": "PASS_INDEPENDENT_REPLAY"
+    },
+    "palette_2_14": {
+      "artifact": 16437901767,
+      "artifact_sha256": "755c52393f64613059f9a5cc7af8699e9b9e243b5e0531d684682155def15e3f",
+      "populations": [
+        {
+          "population": "import",
+          "process_seconds": 6.154
+        },
+        {
+          "original_reader": "passed",
+          "population": "palette-smoke-f2",
+          "process_seconds": 67.112,
+          "raw_log_sha256": "5ded7c559de06536425d71a2854566d0644dd14f74a687389dc3f1899aab65c4",
+          "rows": 1
+        },
+        {
+          "original_reader": "passed",
+          "population": "palette-smoke-candidate",
+          "process_seconds": 71.28,
+          "raw_log_sha256": "c5eb1be4d5e2feee8a6b4634c2c37d805fe90c99da281fcf373a0f80bb360546",
+          "rows": 1
+        },
+        {
+          "original_reader": "passed",
+          "population": "palette",
+          "process_seconds": 142.194,
+          "raw_log_sha256": "0df6688e4d0b5f8cbbfe90777e292a2cc4f73675a5987a0b7abdcbb4483d9ac7",
+          "rows": 14
+        }
+      ],
+      "reader_modules_verified": 24,
+      "run": 48612785233,
+      "source": "c42c3abfbb4493531d76144abfae5a3288bb32a4",
+      "status": "PASS_INDEPENDENT_REPLAY"
+    },
+    "palette_backend": {
+      "actual_backend_cohorts": 6,
+      "changed_tolerance": false,
+      "cross_backend_outgoing_comparisons": 3,
+      "exceeding_pixels": [
+        0,
+        0,
+        0
+      ],
+      "historical_finished_image_diagnostic": "Retained nonaccepting failure under unchanged original v3 contract; not universal finished-image identity",
+      "max_errors": [
+        0.000980407,
+        0.001949281,
+        0.001960814
+      ],
+      "native_historical_raw_byte_exact_frames": 16,
+      "natural_cases": 19,
+      "original_cross_backend_tolerance": 0.00784313725490196,
+      "original_jobs": 8,
+      "run": 48609302391,
+      "source": "e6e1b07202814ded3ceeed15f8175c5a57425201",
+      "status": "PASS_INDEPENDENT_REPLAY"
+    },
+    "presentation": [
+      {
+        "artifact": 16434618777,
+        "artifact_sha256": "4a9010f24685f1b1fbc8dae3e602ca3a64b05e46687ed5e601edb8c2ceda268f",
+        "family": "sampling",
+        "original_predicates_changed": false,
+        "populations": [
+          {
+            "population": "import",
+            "process_seconds": 6.369
+          },
+          {
+            "original_reader": "passed",
+            "population": "sampling-smoke",
+            "process_seconds": 141.517,
+            "raw_log_sha256": "c3c878b9deea79666141ecad6804f97f107ea3ae79c7b4fd906007510cbcaf19",
+            "rows": 4
+          },
+          {
+            "original_reader": "passed",
+            "population": "sampling",
+            "process_seconds": 252.029,
+            "raw_log_sha256": "29c76cea309aab759038a6f108997907b7ddedc15f431b578eb08567fefc320f",
+            "rows": 24
+          }
+        ],
+        "reader_modules_verified": 24,
+        "run": 48609301722,
+        "source": "e6e1b07202814ded3ceeed15f8175c5a57425201",
+        "status": "PASS_INDEPENDENT_REPLAY"
+      },
+      {
+        "artifact": 16436677632,
+        "artifact_sha256": "9d489f6622661c5f75019ed401092816dac2699bb92e31e3c003156d0939e16d",
+        "family": "prepass",
+        "original_predicates_changed": false,
+        "populations": [
+          {
+            "population": "import",
+            "process_seconds": 6.743
+          },
+          {
+            "original_reader": "passed",
+            "population": "cache-smoke",
+            "process_seconds": 74.657,
+            "raw_log_sha256": "31c9bb9c330615637b4381409380031f4edd19860d13a266406e089b27c8b847",
+            "rows": 3
+          },
+          {
+            "original_reader": "passed",
+            "population": "cache",
+            "process_seconds": 180.578,
+            "raw_log_sha256": "f3e10ff32f5b6fc67aa4102ea61929ce579e5ff130ce569977c4d084bd93643e",
+            "rows": 18
+          }
+        ],
+        "reader_modules_verified": 24,
+        "run": 48612785233,
+        "source": "c42c3abfbb4493531d76144abfae5a3288bb32a4",
+        "status": "PASS_INDEPENDENT_REPLAY"
+      },
+      {
+        "artifact": 16437462842,
+        "artifact_sha256": "4d5acc9e7921651cb0756dc12b07010f38bcac736d1f225577f70b32b4dce25f",
+        "family": "history",
+        "original_predicates_changed": false,
+        "populations": [
+          {
+            "population": "import",
+            "process_seconds": 7.013
+          },
+          {
+            "original_reader": "passed",
+            "population": "history-smoke",
+            "process_seconds": 81.139,
+            "raw_log_sha256": "b9a9d1d68b2386366d75cdb317a244eda6743e10edab61a5560d92956912cbe2",
+            "rows": 3
+          },
+          {
+            "original_reader": "passed",
+            "population": "history",
+            "process_seconds": 121.509,
+            "raw_log_sha256": "8fd1f19e29bf36e7cfdc08f77a89f848ad1f180a1ca746ecf279be4c6e95a704",
+            "rows": 12
+          }
+        ],
+        "reader_modules_verified": 24,
+        "run": 48612785233,
+        "source": "c42c3abfbb4493531d76144abfae5a3288bb32a4",
+        "status": "PASS_INDEPENDENT_REPLAY"
+      },
+      {
+        "artifact": 16436108854,
+        "artifact_sha256": "760229267ba4115bda16082d0be590827f650bf1f103427c1f9e4b38aac46bde",
+        "family": "emission",
+        "original_predicates_changed": false,
+        "populations": [
+          {
+            "population": "import",
+            "process_seconds": 6.276
+          },
+          {
+            "original_reader": "passed",
+            "population": "emission-smoke",
+            "process_seconds": 9.396,
+            "raw_log_sha256": "d38b5f64d7951a400a5104bf2392aa71180fa2f572f107f35ea63e6930e8883f",
+            "rows": 8
+          },
+          {
+            "original_reader": "passed",
+            "population": "emission",
+            "process_seconds": 53.474,
+            "raw_log_sha256": "2b202f22a166efef8eb175793180b75b4a95174fb9dbf8ed2a43c0e796b1b858",
+            "rows": 44
+          }
+        ],
+        "reader_modules_verified": 24,
+        "run": 48612785233,
+        "source": "c42c3abfbb4493531d76144abfae5a3288bb32a4",
+        "status": "PASS_INDEPENDENT_REPLAY"
+      }
+    ],
+    "source_contracts": {
+      "counts": [
+        34,
+        12,
+        139,
+        32,
+        20,
+        686,
+        54
+      ],
+      "natural_processes_including_import": 8,
+      "original_case_watchdog_seconds": 1200,
+      "run": 48613160948,
+      "source": "3d2d2912611ec0ee6432b3339d87308653a249ef",
+      "status": "PASS_INDEPENDENT_REPLAY"
+    }
+  },
+  "owner_priority": "Sustained shader execution and gameplay rendering; initial compilation secondary",
+  "preserved_contracts": [
+    "Original native historical framebuffer arithmetic",
+    "Eight-ID ANGLE outer dispatch",
+    "Complete domain-OFF and explicit domain-ON/default masks31/7",
+    "Current and previous material histories",
+    "Original HDR precision, authored effects and material catalogue",
+    "Regional cache default-OFF and existing invalidation",
+    "Immutable completed-image ownership and native simulation authority",
+    "Persistent8-byte Cell",
+    "Main-thread Godot/Rapier ownership",
+    "32768 rectangles and60Hz cadence",
+    "All Water solvers/parameters, Material Lab and Workbench controls",
+    "Godot4.7 and unchanged Rapier pins"
+  ],
+  "preserved_contracts_basis": "Exact source and runtime boundaries; actual numerical/rendering coverage is reported independently in original_qualification, with active populations unqualified until terminal replay.",
+  "principal_pr": 966,
+  "principal_ready": false,
+  "recovery_volumes": [
+    {
+      "bytes": 280267842,
+      "current_version": 1,
+      "independent_persistent_readback": "PASS",
+      "library_file_id": "libfile_da9c662d873c81918aad9c8fbdfb769a",
+      "name": "CYBERSAND-006A-Completed-Evidence-01.zip",
+      "sha256": "2721e6f733d435edb90f50d70321e68a1a7890d6deb7bf8a46cc8ef1f28e679b"
+    },
+    {
+      "bytes": 330747434,
+      "current_version": 0,
+      "independent_persistent_readback": "PASS",
+      "library_file_id": "libfile_1ce488bbe600819198daaee8ac997db9",
+      "name": "CYBERSAND-006A-Full-HD-Experiments-02.zip",
+      "sha256": "05ab3d742397366174cf8a8e2f97ad584938c39da2a10c37a76549d52e6b1582"
+    },
+    {
+      "backing_file_id": "file_000000000fac8243be36986843d573ba",
+      "bytes": 304333708,
+      "current_version": 0,
+      "independent_persistent_readback": "PASS",
+      "independent_persistent_readback_sha256": "c091cf9d7faaf7c4d30f8b4c4d6badb307bf32e042588ca61166c5a4ffd5b72f",
+      "library_file_id": "libfile_d6fd892280248191842566bda4e53f64",
+      "name": "CYBERSAND-006A-Water-and-Original-Gates-03.zip",
+      "sha256": "b05fdac49d518172420b2ca4acdb6050724cc03dffb70e394d07cfeaddf5e374"
+    }
+  ],
+  "remaining_operations": [
+    "Complete external final source patch/bundle and recovery-volume verification; bind exact delivery identities in the separately delivered final handoff",
+    "Run actual physical-GPU active Water, botanical and mechanical scenes plus ordinary Workbench interaction at1920x1080 with source-pinned B/S same-host comparisons, full frame-time distributions and valid GPU/memory observations",
+    "Resolve original Main60 repeatability without weakening complete domain-OFF, readiness, watchdogs or numerical contracts; retain startup as secondary to sustained rendering",
+    "Reconcile006A hash literals with006C resource logic at the actual convergence007 source and rerun affected original populations; no additive speedup or combined acceptance inferred",
+    "Compare oriented rank and neighbour reuse directly before any further candidate selection or combined implementation"
+  ],
+  "repository": "techrote/cybersand",
+  "runtime": {
+    "application_prerequisite": "927cc44c46c9cfacd5017806d0f2bb51ea079a15",
+    "godot": "4.7.stable.official.5b4e0cb0f",
+    "native_implementation": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+    "rapier_implementation": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+    "renderer_default_changed": false,
+    "replacement_published": false
+  },
+  "schema": "cybersand.admission003.006A-handoff.v1",
+  "snapshot_utc": "2026-12-10T18:57:36.671002+00:00",
+  "status": "PARTIAL_EXPERIMENTAL_DONOR_HOLD",
+  "substantial_gameplay_improvement_established": false,
+  "targeted_original_numerical_backend_qualification": "CLOSED_WITH_ORIGINAL_SCOPES_AND_TOLERANCES"
+}

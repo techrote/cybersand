@@ -1,0 +1,290 @@
+{
+  "schema": "cybersand.006a.selected-domain-final-independent.v1",
+  "status": "passed-original-standalone-scientific-controls",
+  "source": "222aa699c1d465e0436fb83bc792050c833eaba2",
+  "run": 48616076289,
+  "artifact": 16442595622,
+  "archive_bytes": 13740151,
+  "archive_sha256": "3c796141dc27a694e92fd969e10b246f465d1ca5f811f09fcbcb95bf7e2b1421",
+  "provider_members": 312,
+  "source_inputs": 2002,
+  "original_fixture_readers": 44,
+  "observer_inputs": 30,
+  "original_processes": 8,
+  "original_child_timeout_seconds": 1200,
+  "engine": {
+    "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+    "archive_size": 83764371,
+    "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+    "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "requested_environment_material_domain": "off",
+  "owner_batch_material_domain": "default",
+  "ordinary_Main_default_policy_route_executed": false,
+  "policy_distinction": "These SceneTree fixtures bind literal all/measured/startup policies, and unchanged original readers require actual variant provenance. The only project read of the global environment occurs in Main, which these standalone fixtures do not instantiate. No owner-default Main route credit is inferred.",
+  "raw_numerical_scope": "Exact original Python readers replay original source-bound lossless-HDR metrics/raw logs and adverse controls; no claim of retained per-row raw framebuffer bytes when original producers only retain hashes/metrics.",
+  "mask_population": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    24,
+    25,
+    26,
+    28
+  ],
+  "controls": [
+    {
+      "name": "test_palette_material_domain_render",
+      "process_seconds": 254.183,
+      "log_sha256": "1619582b4bd4953bd800dad6ff645659cf9650561cca893929a70d705a224fbd",
+      "original_scientific_reader_unchanged": true,
+      "summary": {
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "additional_mask_batch": 0,
+        "additional_mask_coverage": false,
+        "additional_mask_population": 0,
+        "adverse_rows": 59,
+        "driver": "opengl3_angle",
+        "exact_rows": 59,
+        "failures": 0,
+        "forced_angle_source": true,
+        "mask_population_indices": [],
+        "readback": "unchanged lossless_rgba16f_via_packed_rgba8",
+        "rows": 59,
+        "smoke_only": false,
+        "source_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+        "timing_scope": "diagnostic draw/readback; no startup or performance credit"
+      },
+      "max_relative_rgb": 0.0,
+      "max_alpha": 0.0,
+      "max_rgba8_code_delta": 0,
+      "retained_binding": {
+        "adverse_rows": 2,
+        "exact_rows": 2,
+        "failures": 0,
+        "retained_rows": 2,
+        "rows": 2,
+        "scope": "additive actual ping-pong R8/RG8 controls; original59 population retained"
+      }
+    },
+    {
+      "name": "test_palette_material_domain_masks_batch1_render",
+      "process_seconds": 217.045,
+      "log_sha256": "b4c66a310340fb90def23db4e0dec6c00063dda93be68b272b9d1701da265134",
+      "original_scientific_reader_unchanged": true,
+      "summary": {
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "additional_mask_batch": 1,
+        "additional_mask_coverage": true,
+        "additional_mask_population": 26,
+        "adverse_rows": 6,
+        "driver": "opengl3_angle",
+        "exact_rows": 6,
+        "failures": 0,
+        "forced_angle_source": true,
+        "mask_population_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "readback": "unchanged lossless_rgba16f_via_packed_rgba8",
+        "rows": 6,
+        "smoke_only": false,
+        "source_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+        "timing_scope": "diagnostic draw/readback; no startup or performance credit"
+      },
+      "max_relative_rgb": 0.0,
+      "max_alpha": 0.0,
+      "max_rgba8_code_delta": 0
+    },
+    {
+      "name": "test_palette_material_domain_masks_batch2_render",
+      "process_seconds": 230.804,
+      "log_sha256": "11a84304e4b3a75f008ae3b44ef5d6a81aeb117482c40033c34ead135326bf1f",
+      "original_scientific_reader_unchanged": true,
+      "summary": {
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "additional_mask_batch": 2,
+        "additional_mask_coverage": true,
+        "additional_mask_population": 26,
+        "adverse_rows": 5,
+        "driver": "opengl3_angle",
+        "exact_rows": 5,
+        "failures": 0,
+        "forced_angle_source": true,
+        "mask_population_indices": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "readback": "unchanged lossless_rgba16f_via_packed_rgba8",
+        "rows": 5,
+        "smoke_only": false,
+        "source_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+        "timing_scope": "diagnostic draw/readback; no startup or performance credit"
+      },
+      "max_relative_rgb": 0.0,
+      "max_alpha": 0.0,
+      "max_rgba8_code_delta": 0
+    },
+    {
+      "name": "test_palette_material_domain_masks_batch3_render",
+      "process_seconds": 232.247,
+      "log_sha256": "4a8c066083a035333a3602972a360603421d5a00b5a2d848f023d80ec8fdc4e2",
+      "original_scientific_reader_unchanged": true,
+      "summary": {
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "additional_mask_batch": 3,
+        "additional_mask_coverage": true,
+        "additional_mask_population": 26,
+        "adverse_rows": 5,
+        "driver": "opengl3_angle",
+        "exact_rows": 5,
+        "failures": 0,
+        "forced_angle_source": true,
+        "mask_population_indices": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "readback": "unchanged lossless_rgba16f_via_packed_rgba8",
+        "rows": 5,
+        "smoke_only": false,
+        "source_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+        "timing_scope": "diagnostic draw/readback; no startup or performance credit"
+      },
+      "max_relative_rgb": 0.0,
+      "max_alpha": 0.0,
+      "max_rgba8_code_delta": 0
+    },
+    {
+      "name": "test_palette_material_domain_masks_batch4_render",
+      "process_seconds": 212.238,
+      "log_sha256": "69619c8010e0b3e6b902b79bd0479841a52eb7b42f7a0317926b2ba7309c7b21",
+      "original_scientific_reader_unchanged": true,
+      "summary": {
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "additional_mask_batch": 4,
+        "additional_mask_coverage": true,
+        "additional_mask_population": 26,
+        "adverse_rows": 5,
+        "driver": "opengl3_angle",
+        "exact_rows": 5,
+        "failures": 0,
+        "forced_angle_source": true,
+        "mask_population_indices": [
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "readback": "unchanged lossless_rgba16f_via_packed_rgba8",
+        "rows": 5,
+        "smoke_only": false,
+        "source_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+        "timing_scope": "diagnostic draw/readback; no startup or performance credit"
+      },
+      "max_relative_rgb": 0.0,
+      "max_alpha": 0.0,
+      "max_rgba8_code_delta": 0
+    },
+    {
+      "name": "test_palette_material_domain_masks_batch5_render",
+      "process_seconds": 253.285,
+      "log_sha256": "575b2977d1ee06c9a78f352e06746113ea43ce3a0c62fa75265632904c3fa2cb",
+      "original_scientific_reader_unchanged": true,
+      "summary": {
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "additional_mask_batch": 5,
+        "additional_mask_coverage": true,
+        "additional_mask_population": 26,
+        "adverse_rows": 5,
+        "driver": "opengl3_angle",
+        "exact_rows": 5,
+        "failures": 0,
+        "forced_angle_source": true,
+        "mask_population_indices": [
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "readback": "unchanged lossless_rgba16f_via_packed_rgba8",
+        "rows": 5,
+        "smoke_only": false,
+        "source_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+        "timing_scope": "diagnostic draw/readback; no startup or performance credit"
+      },
+      "max_relative_rgb": 0.0,
+      "max_alpha": 0.0,
+      "max_rgba8_code_delta": 0
+    },
+    {
+      "name": "test_palette_side_alpha_transport_render",
+      "process_seconds": 2.737,
+      "log_sha256": "340489894968ac29b4a60d783877a9991df58209de83cfa9588eba32a5d87f49",
+      "original_scientific_reader_unchanged": true,
+      "alpha_values": 5127,
+      "alpha_mismatches": [],
+      "rgb_values": 26,
+      "rgb_failures": 0,
+      "production_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+      "functions_sha256": "a6b7dc05c3071b1c16fa137a9d711b64f873a22374d292e5c10807014e9202f5"
+    }
+  ],
+  "independent_replay_registration_correction": "First local replay expected the side script without its original explicit ANGLE driver prefix. Published B select_cases requires that prefix for this case; local expectation and script operand lookup were corrected. Hosted fixtures, readers, results, predicates and deadlines never changed. Failed local replay source is retained.",
+  "evidence": [
+    {
+      "path": "specialist3-intake/final-additions/water-original-domain-independent-replay.json",
+      "bytes": 317303,
+      "sha256": "ea3235a2e985be55c1806c567c90fc05339c648ffcd1c641b8fe406d27f974c3"
+    },
+    {
+      "path": "specialist3-intake/final-additions/replay_original_render_controls.py",
+      "bytes": 13144,
+      "sha256": "4825b0ba86fe40a3e1daf7fc4e58899aecd3fb1fa18f75c2ac586de4efae60ef"
+    },
+    {
+      "path": "specialist3-intake/final-additions/domain-replay-registration-correction.json",
+      "bytes": 911,
+      "sha256": "f2d6803859471c680ac4e2efce98dcdb4ca9909f75f2bd7c39a0090a7324c4c6"
+    },
+    {
+      "path": "specialist3-intake/final-additions/replay_original_render_controls.before-side-registration.py",
+      "bytes": 13075,
+      "sha256": "e90471fc67d06ce2604a06192129de6e9e8e29d4deac6f3c7cb3a6a45d5c8e22"
+    }
+  ],
+  "performance_credit": false,
+  "physical_gpu_acceptance": false,
+  "disposition": "EXPERIMENTAL / DRAFT / HOLD; Main60 repeatability and substantial active-gameplay benefit remain unresolved"
+}

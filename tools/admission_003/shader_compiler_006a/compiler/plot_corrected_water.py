@@ -33,6 +33,7 @@ def main() -> None:
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--evidence-root", required=True, type=Path)
     cli.add_argument("--output", required=True, type=Path)
+    cli.add_argument("--png-output", type=Path, help="Optional raster rendering of the same figure for chat preview")
     args = cli.parse_args()
     require(args.output.suffix == ".svg", "The reproducible figure uses SVG")
     matplotlib.rcParams.update({"svg.hashsalt": "cybersand006a-corrected-water",
@@ -91,8 +92,15 @@ def main() -> None:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(args.output, metadata={"Date": None, "Creator": "CyberSand 006A independent compiler/execution review",
                                          "Description": json.dumps(metadata, sort_keys=True)})
+    png_identity = None
+    if args.png_output is not None:
+        require(args.png_output.suffix == ".png", "Raster preview must be PNG")
+        args.png_output.parent.mkdir(parents=True, exist_ok=True)
+        figure.savefig(args.png_output, dpi=160,
+                       metadata={"Software": "CyberSand 006A, matplotlib " + matplotlib.__version__})
+        png_identity = hashlib.sha256(args.png_output.read_bytes()).hexdigest()
     print(json.dumps({"svg_sha256": hashlib.sha256(args.output.read_bytes()).hexdigest(),
-                      "matplotlib_version": matplotlib.__version__, "cohorts": metadata}, indent=2))
+                      "png_sha256": png_identity, "matplotlib_version": matplotlib.__version__, "cohorts": metadata}, indent=2))
 
 
 if __name__ == "__main__":

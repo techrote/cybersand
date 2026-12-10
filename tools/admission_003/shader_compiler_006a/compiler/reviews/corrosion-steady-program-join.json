@@ -1,0 +1,88 @@
+{
+  "all_members_verified": 585,
+  "archive_sha256": "838771d88250200e3d185fbba0c1305e6f8a9f779f9e700b7044785cdcd815a6",
+  "artifact": 16435028363,
+  "committed_inputs_verified": 38,
+  "explicit_steady_collections": [
+    "water",
+    "workbench",
+    "botanical-large",
+    "corrosion-panels"
+  ],
+  "numerical_qualification": false,
+  "preflight_receipt_sha256": "3d13824d5cf97c81fc761260bfdd3e41fe0b28605a4a8bbb0188dbaad9bb505d",
+  "reader_sha256": "008f6d85a48ef97718bc4f3565d3e39c368a00eecb468a045f8e9c198e263cf0",
+  "scenes": [
+    {
+      "actual_program_pairs": [
+        [
+          "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342",
+          "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+        ],
+        [
+          "a34d7a55e5fcdda6d4e86ad2dca7e596d11e5df118375670402a26b8c40de94a",
+          "95a420a91df76b1cc4ce473efd8572cd65b77a9c272fb0c700dbb82604cba3b7"
+        ]
+      ],
+      "collection": "water",
+      "natural_process_seconds": 681.7349999999999,
+      "raw_log_sha256": "f763338309fabe8fc6b1de2abc61dfb0e7349258ca53e6ccfedc99a0f05d55f1",
+      "scene": "water",
+      "source_pin": "65414409617a8613ce717cefe33894cb672570c7"
+    },
+    {
+      "actual_program_pairs": [
+        [
+          "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342",
+          "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+        ],
+        [
+          "a34d7a55e5fcdda6d4e86ad2dca7e596d11e5df118375670402a26b8c40de94a",
+          "95a420a91df76b1cc4ce473efd8572cd65b77a9c272fb0c700dbb82604cba3b7"
+        ]
+      ],
+      "collection": "workbench",
+      "natural_process_seconds": 535.2959999999998,
+      "raw_log_sha256": "e08759cc4e6a6317dd6ba33bbe0df931ed3ec4107824a1dd06c335c3c7943c0c",
+      "scene": "workbench",
+      "source_pin": "65414409617a8613ce717cefe33894cb672570c7"
+    },
+    {
+      "actual_program_pairs": [
+        [
+          "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342",
+          "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+        ],
+        [
+          "a34d7a55e5fcdda6d4e86ad2dca7e596d11e5df118375670402a26b8c40de94a",
+          "95a420a91df76b1cc4ce473efd8572cd65b77a9c272fb0c700dbb82604cba3b7"
+        ]
+      ],
+      "collection": "botanical-large",
+      "natural_process_seconds": 191.95299999999997,
+      "raw_log_sha256": "5438e5fc1a8d954b836a1ab391156fb5bd8e181468de5b6ef017997f7f47339e",
+      "scene": "botanical-large",
+      "source_pin": "65414409617a8613ce717cefe33894cb672570c7"
+    },
+    {
+      "actual_program_pairs": [
+        [
+          "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342",
+          "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+        ],
+        [
+          "a34d7a55e5fcdda6d4e86ad2dca7e596d11e5df118375670402a26b8c40de94a",
+          "95a420a91df76b1cc4ce473efd8572cd65b77a9c272fb0c700dbb82604cba3b7"
+        ]
+      ],
+      "collection": "corrosion-panels",
+      "natural_process_seconds": 669.9369999999999,
+      "raw_log_sha256": "67cfbd6fa3457e98683ad7200ec14024a1f98f306533f53f8e7052215ce4de96",
+      "scene": "corrosion-panels",
+      "source_pin": "65414409617a8613ce717cefe33894cb672570c7"
+    }
+  ],
+  "schema": "cybersand.006a.independent-steady-program-join.v1",
+  "source": "65414409617a8613ce717cefe33894cb672570c7",
+  "timing_boundary_or_performance_qualification": false
+}

@@ -109,10 +109,12 @@ independently reviewed the exact source/seal transition and its negative control
 |Three original cross-backend outgoing comparisons | Independent original bounded-semantics-v3 raw replay PASS at unchanged2/255, zero exceeding pixels |
 |Sampling4/24 | Independent unchanged-reader/source/cache replay PASS at48609301722 |
 |Prepass3/18, history3/12, emission8/44 | Independent unchanged-reader/source/cache replay PASS at48612785233 |
-|Original palette2/14 | Running in48612785233 |
-|Original source group including34/12/139/32 and domain/regional source contracts | Hosted PASS at48613160948; independent replay being completed |
+|Original palette2/14 | Independent unchanged-reader/raw-frame/source/cache replay PASS at48612785233 |
+|Original source group including34/12/139/32 and domain/regional source contracts | Independent original-reader PASS at48613160948:34/12/139/32/20/686/54, eight natural processes including import |
+|Original regional standalone controls | Independent original-reader PASS at48616076289:86 source checks and34/12/16 graphical rows; explicit fixture masks preserved |
+|Original domain/mask/side controls | Independent original-reader PASS at48616076289:59 domain rows plus2 retained R8/RG8 controls,26 masks,5127 alpha words and26 RGB expectations |
 |Full-history natural companion | Independent original reader PASS: smoke2/full6,172.835s/296.130s, original600s/1200s limits |
-|Full-history visual106rows/212comparisons | Running in48612375926 |
+|Full-history visual106rows/212comparisons | Independent original-reader PASS at48612375926;106 adverse controls and14 corrupted-evidence refusals, original tolerances unchanged |
 |Original Main60 repetition1 | PASS:125 checks, two1920×1080 captures; first requested-world interval57.037s |
 |Original Main60 repetition2 | FAIL: original authored-start predicate,14 checks, no captures; interval66.267s |
 |Separate original full-history cold90 | PASS:77.052s natural process, four original rows |
@@ -128,12 +130,19 @@ separate component and cannot substitute for Main60 or106/212 visual qualificati
 Fresh owned profiles/cache roots are observed; global driver-cache coldness remains
 unverified. Repeatable startup remains unresolved.
 
+The regional wrapper requested domain-OFF, while the owner batch used default.
+These standalone SceneTree fixtures never instantiate Main, the sole reader of
+that environment variable; they bind explicit mask7/startup31/refusal policies
+which the unchanged original readers require. Their scientific controls pass.
+This does not claim a separate owner-default Main route was executed.
+
 The original cross-backend finished-image diagnostic retains its historical failure;
 the accepting v3 outgoing comparisons use their unchanged original contract.
 There is no claim of universal byte-exact cross-backend finished images.
 
-The machine-readable final handoff and final qualification review supersede this
-in-progress table once their remaining readers have closed. B's earlier55.242s
+The machine-readable handoff binds the exact source and separate original gate
+results; the final external delivery receipt binds the public commit and archives.
+B's earlier55.242s
 Main pass and original backend qualification remain B evidence, never candidate
 credit. No duplicate109-job campaign was launched.
 
@@ -167,7 +176,8 @@ mean improves5.827%, but one repetition is adverse and original Main is again
 one pass/one fail. Synthetic-source gains do not transfer automatically to actual
 ANGLE input. RGB/alpha representations regressed16–17%; indexed results lost
 flair switches and are suspected miscompilation. Guarded complementary draws
-preserved screen pixels but worsened steady costs3.8–12.0%. These candidates are
+preserved screen pixels but worsened short synchronized-draw diagnostics3.8–12.0%
+(three draws per row, not sustained-frame qualification). These candidates are
 not promoted for startup savings. Full specimens, all80 direct compiler calls,
 profiles, actual HLSL/DXBC and original failures are indexed in
 [EXPERIMENT-LEDGER.json](compiler/EXPERIMENT-LEDGER.json) and recovery volume1.
@@ -191,11 +201,30 @@ Native simulation authority,8-byte Cell, main-thread Godot/Rapier ownership,
 32768 rectangles,60Hz cadence, all Water solvers/settings and Workbench controls
 remain B's source and binaries. Godot4.7 and Rapier pins are unchanged.
 
-Finish the remaining original numerical readers and archive verification, then
-retain HOLD for the failed Main60 repeat and absent physical-GPU active-gameplay
-qualification. The next performance step is a source-pinned physical-GPU
+All targeted original numerical/backend readers are now closed at their original
+scopes and tolerances. Final source/archive verification is bound by the external
+delivery receipts. Retain HOLD for the failed Main60 repeat and absent physical-GPU
+active-gameplay qualification. The next performance step is a source-pinned physical-GPU
 comparison on the owner's1920×1080 platform, with large active Water, botanical
 and mechanical scenes, interaction latency, complete frame distributions and
 rendering resource/transfer work coordinated with006C. A future rank/reuse or
 combined candidate needs its own matched-host comparison and original numerical
 gates. No result here authorises a merge, Ready transition or runtime replacement.
+
+## Recovery and exact delivery binding
+
+Three completed evidence volumes have independent saved-file readback. Volume1
+retains earlier compiler and architecture experiments; volume2 preserves all four
+initial full-HD raw archives including their timing defect; volume3 preserves the
+corrected Water experiments and completed original application/backend gates.
+The final source volume supplies the complete B-relative binary patch, a Git
+bundle containing every advertised mission/specialist tip, actual B/S HLSL and
+DXBC, and the late strict visual/domain/regional originals.
+
+`006A-HANDOFF.json` in this repository is the exact source/scientific snapshot.
+The external final handoff and `SOURCE-IDENTITY.json` bind the final public commit,
+tree, complete recovery artifacts and independent verification after publication;
+this avoids a self-referential commit or archive hash. Final links are recorded on
+[donor PR972](https://github.com/techrote/cybersand/pull/972) and the principal
+handoff comment. Recovery requires the authenticated B prerequisite; no archive
+claims to replace B's native runtime or supply an unqualified canonical binary.

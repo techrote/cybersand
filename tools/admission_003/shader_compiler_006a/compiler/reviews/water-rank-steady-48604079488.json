@@ -1,0 +1,167 @@
+{
+  "independent_interval_review": {
+    "all_absolute_ranges_disjoint": true,
+    "all_candidate_block_means_below_both_baselines": true,
+    "all_frame_deltas_one": true,
+    "all_statistics_recomputed_exactly": true,
+    "blocks": [
+      {
+        "arm": "B",
+        "first_intervals": [
+          926735,
+          923341,
+          926904,
+          927276,
+          931613
+        ],
+        "index": 0,
+        "statistics": {
+          "count": 128,
+          "max": 955657,
+          "mean": 926085.84375,
+          "min": 913373,
+          "p50": 924990.0,
+          "p95": 942083,
+          "p99": 944381,
+          "sum": 118538988
+        }
+      },
+      {
+        "arm": "C",
+        "first_intervals": [
+          918269,
+          917882,
+          908829,
+          916458,
+          915768
+        ],
+        "index": 1,
+        "statistics": {
+          "count": 128,
+          "max": 940138,
+          "mean": 916118.7265625,
+          "min": 898940,
+          "p50": 915193.5,
+          "p95": 932436,
+          "p99": 939164,
+          "sum": 117263197
+        }
+      },
+      {
+        "arm": "C",
+        "first_intervals": [
+          917862,
+          911232,
+          907884,
+          910042,
+          918547
+        ],
+        "index": 2,
+        "statistics": {
+          "count": 128,
+          "max": 952897,
+          "mean": 916363.78125,
+          "min": 896793,
+          "p50": 915281.0,
+          "p95": 929839,
+          "p99": 945699,
+          "sum": 117294564
+        }
+      },
+      {
+        "arm": "B",
+        "first_intervals": [
+          931906,
+          921970,
+          931612,
+          970336,
+          921449
+        ],
+        "index": 3,
+        "statistics": {
+          "count": 128,
+          "max": 970336,
+          "mean": 926503.25,
+          "min": 911983,
+          "p50": 925235.5,
+          "p95": 940428,
+          "p99": 957104,
+          "sum": 118592416
+        }
+      }
+    ],
+    "boundary": "frame_post_draw_to_frame_post_draw_v2",
+    "driver": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+    "gpu_timestamps_available": false,
+    "interpretation": "Modest positive fixed-input software-renderer alternative. Separate host from Water reuse; no direct candidate ranking, no tested combination, no original admission.",
+    "mean_change_percent": -1.085323561783491,
+    "median_change_percent": -1.073316737341956,
+    "pooled": {
+      "B": {
+        "count": 256,
+        "max": 970336,
+        "mean": 926294.546875,
+        "min": 911983,
+        "p50": 925123.0,
+        "p95": 941214,
+        "p99": 955657,
+        "sum": 237131404
+      },
+      "C": {
+        "count": 256,
+        "max": 952897,
+        "mean": 916241.25390625,
+        "min": 896793,
+        "p50": 915193.5,
+        "p95": 930419,
+        "p99": 941334,
+        "sum": 234557761
+      }
+    },
+    "raw_observation_sha256": "2681039f3e866c7123207de1e423302515d0546e218160ea803a0a96a3655e7a",
+    "unmodified_intervals_verified": 512
+  },
+  "numerical_qualification_independently_granted_here": false,
+  "numerical_reader_reported": {
+    "B_stable": true,
+    "C_stable": true,
+    "byte_exact": true,
+    "first_difference": null
+  },
+  "original_performance_or_startup_admission": false,
+  "program_join": {
+    "all_members_verified": 297,
+    "archive_sha256": "469d482a346291752b742e0d6eb5b4135ee6fae4de1113269dd93f04f5faa1a6",
+    "artifact": 16436844065,
+    "committed_inputs_verified": 41,
+    "explicit_steady_collections": [
+      "steady-water"
+    ],
+    "numerical_qualification": false,
+    "preflight_receipt_sha256": "c45e4a0503c4d66924b683d19a2c48c9f9f587223eb30887b89bb296f442109e",
+    "reader_sha256": "008f6d85a48ef97718bc4f3565d3e39c368a00eecb468a045f8e9c198e263cf0",
+    "scenes": [
+      {
+        "actual_program_pairs": [
+          [
+            "319bee09ba4b2f7870e419ef6cad0f9571546575469b3221fe6e2a9f5178d541",
+            "e0362666ca83da306838e81231cedcc4311993d3cf360c3b761e0182694d4b51"
+          ],
+          [
+            "8dfbd46051f6765c39faf2ed7966eefb2e077f4877fd45bfdbd8d25b04a3f342",
+            "fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f"
+          ]
+        ],
+        "collection": "steady-water",
+        "natural_process_seconds": 691.4689999999999,
+        "raw_log_sha256": "2e92ece23cb9faad3d3884e514cd5e8947855ea95bf9600c9817ae2f722363ea",
+        "scene": "water",
+        "source_pin": "969334abb9337fa6a57eea0b4a2c618217abc068"
+      }
+    ],
+    "schema": "cybersand.006a.independent-steady-program-join.v1",
+    "source": "969334abb9337fa6a57eea0b4a2c618217abc068",
+    "timing_boundary_or_performance_qualification": false
+  },
+  "schema": "cybersand.006a.independent-water-rank-steady-review.v1"
+}
