@@ -1,0 +1,91 @@
+name: Completion005 original Mature running cadence
+'on':
+  push:
+    branches:
+      - codex/admission-003-completion-005-running-cadence
+    paths:
+      - .github/workflows/admission-003-completion-005-mature-running-cadence.yml
+      - tools/admission_003/completion_005/performance/*mature_running_cadence*
+  workflow_dispatch: null
+permissions:
+  contents: read
+concurrency:
+  group: completion005-mature-running-cadence-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  CANDIDATE_SOURCE: cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f
+  CANDIDATE_TREE: 907bb921f42375afae6b2b909019b5682c7a3ecc
+jobs:
+  observe:
+    name: Original Mature work with bounded worker cadence trace
+    runs-on: windows-2022
+    timeout-minutes: 115
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact text and long paths
+        timeout-minutes: 2
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out the frozen additive observer
+        timeout-minutes: 8
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Select Python3.12
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Create the immutable application worktree
+        timeout-minutes: 8
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/candidate" "$CANDIDATE_SOURCE"
+          test "$(git -C "$RUNNER_TEMP/candidate" rev-parse HEAD)" = "$CANDIDATE_SOURCE"
+          test "$(git -C "$RUNNER_TEMP/candidate" rev-parse HEAD^{tree})" = "$CANDIDATE_TREE"
+          python - <<'PYTHON'
+          import os,shutil
+          assert shutil.disk_usage(os.environ['RUNNER_TEMP']).free>=4*1024**3,'Insufficient space for original captures and diagnostic output'
+          PYTHON
+      - name: Acquire the original pinned official engine archive
+        timeout-minutes: 8
+        run: |
+          curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/godot.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Materialize genuine committed native and Rapier bytes
+        timeout-minutes: 12
+        run: |
+          python "$RUNNER_TEMP/candidate/tools/ci/materialize_lfs.py" --root "$RUNNER_TEMP/candidate" \
+            --expected-source "$CANDIDATE_SOURCE" --output build/completion005/candidate-lfs \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --include godot/tools/gentek_reciprocal.exe
+      - name: Prepare authenticated historical source dependencies
+        timeout-minutes: 8
+        run: |
+          python "$RUNNER_TEMP/candidate/tools/ci/prepare_documentation_companions.py" --output build/completion005/candidate-companions.json
+      - name: Observe unchanged Mature work inside its original1200 deadline
+        timeout-minutes: 55
+        run: |
+          python tools/admission_003/completion_005/performance/run_mature_running_cadence.py \
+            --root "$RUNNER_TEMP/candidate" --observer-source "$GITHUB_SHA" \
+            --godot-archive "$RUNNER_TEMP/godot.zip" --output build/completion005/mature-running-cadence
+      - name: Retain original successes failures and experimental state rows
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: completion005-mature-running-cadence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/completion005/
+            !build/completion005/**/profiles/
+          if-no-files-found: error
+          retention-days: 90
