@@ -1,2 +1,3 @@
 # Preserve the authenticated Linux-produced original kit launcher verbatim.
 fixtures/Q-original21/Run-Owner-Batch.ps1 -text
+fixtures-B/B-original21/Run-Owner-Batch.ps1 -text
