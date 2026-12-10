@@ -1,0 +1,76 @@
+{
+  "commit": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+  "sources": [
+    {
+      "path": "servers/rendering/renderer_viewport.cpp",
+      "url": "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/servers/rendering/renderer_viewport.cpp",
+      "bytes": 69329,
+      "sha256": "e1b9638d0e817a8784dbf1a6d3971d4b081bdb8f81884ada6b794336abe11ed2",
+      "git_blob": "8098fea0269b241b063afaa461c8fe8944f07c7a"
+    },
+    {
+      "path": "servers/rendering/renderer_viewport.h",
+      "url": "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/servers/rendering/renderer_viewport.h",
+      "bytes": 13236,
+      "sha256": "368e56ea0b9d77a675d030089c0098f26b39b6cf8b04053dc9228f6cb3cf818c",
+      "git_blob": "2c70de5eb8942840f46d0ee7b12951ae8428b4af"
+    },
+    {
+      "path": "drivers/gles3/storage/utilities.cpp",
+      "url": "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/drivers/gles3/storage/utilities.cpp",
+      "bytes": 18908,
+      "sha256": "8bf1c99190175b2f1aced92a27fae5bd5f360bcfa7c72a59992b13ca87b31fc4",
+      "git_blob": "383d38c92f540aee1d4d19b285a41c703dd8da7a"
+    },
+    {
+      "path": "drivers/gles3/storage/utilities.h",
+      "url": "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/drivers/gles3/storage/utilities.h",
+      "bytes": 9410,
+      "sha256": "0030fdcdb2b3a4fce76c10a17ec33d52520f28573e6a1851fb93b5583ad7f714",
+      "git_blob": "a0b953b5dc20c32fb1b2969aac9ae8d19de98ce3"
+    },
+    {
+      "path": "servers/rendering/rendering_server_default.cpp",
+      "url": "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/servers/rendering/rendering_server_default.cpp",
+      "bytes": 16829,
+      "sha256": "60cdf149a4cb8c8c7b49d562edcce2273e028e4a0a6cb067c7c478054a3dc3c9",
+      "git_blob": "49b80b10b67ef11061b37ab7d28ab9e4af5370f0"
+    },
+    {
+      "path": "drivers/gles3/rasterizer_gles3.h",
+      "url": "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/drivers/gles3/rasterizer_gles3.h",
+      "bytes": 5928,
+      "sha256": "39b46ea1b4e694e9c4450c432382c7f2327df3bd95f5a1bcc9456a02346bdd31",
+      "git_blob": "0db1af75c393d11da13c2a2f10895976f0db80a6"
+    },
+    {
+      "path": "drivers/gles3/rasterizer_gles3.cpp",
+      "url": "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/drivers/gles3/rasterizer_gles3.cpp",
+      "bytes": 20253,
+      "sha256": "7906073ee78a23816dfa0a0a21ec5879980f10f4eb5119ffa39051aba957311e",
+      "git_blob": "a4208f4f1e465313a11f3ca71acec1458162416d"
+    },
+    {
+      "path": "doc/classes/RenderingServer.xml",
+      "url": "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/doc/classes/RenderingServer.xml",
+      "bytes": 368869,
+      "sha256": "272eafe130ff0012cb916dd84874ae7846622055e79add22c1ea99b41d4abbb4",
+      "git_blob": "5f8cb39c72b6ea5de715b6ba97cfe084ab29b3e5"
+    },
+    {
+      "path": "drivers/gles3/rasterizer_util_gles3.h",
+      "url": "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/drivers/gles3/rasterizer_util_gles3.h",
+      "bytes": 2663,
+      "sha256": "da3388a9050ee3f6625c20b7b77189f5bc58a56b10fc7703da037e5a027b0e54",
+      "git_blob": "ef6568a63783ca8e6dd36515691de9b528488c0d"
+    },
+    {
+      "path": "platform/windows/display_server_windows.cpp",
+      "url": "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/platform/windows/display_server_windows.cpp",
+      "bytes": 281564,
+      "sha256": "7aaf3e3e64291ac3a075735a4afcb924d1bed854dbdc92b662d86395247b34d8",
+      "git_blob": "f416e502bfb316a814ae4a1a299a045a12834652"
+    }
+  ],
+  "scope": "Authenticated pinned primary-source reads for actual viewport rendering-counter semantics; no runtime or engine change"
+}

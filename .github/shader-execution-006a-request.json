@@ -1,0 +1,11 @@
+{
+  "schema": "cybersand.006a.execution-request.v1",
+  "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "request_sequence": 1,
+  "priority": "sustained-gameplay-rendering",
+  "phase": "affected-pixels",
+  "candidates": ["particle_density_guard", "neighbor_consumers", "overlay_override"],
+  "compiler_only_campaign": false,
+  "publish_runtime": false,
+  "original_gate_credit": false
+}

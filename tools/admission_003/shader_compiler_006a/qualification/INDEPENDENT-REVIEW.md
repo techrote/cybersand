@@ -92,8 +92,8 @@ cold diagnostic images do not supply the original 106/212 visual qualification.
 
 ## Compiler and numerical findings
 
-Direct compiler archives were independently checked through the actual-input
-matrix `48582462589`: exact source inputs, requested order, original 180-second child
+Direct compiler archives were independently checked through the indexed-result
+matrix `48585956500`: exact source inputs, requested order, original 180-second child
 watchdogs, original compiler module/flags, raw wall/thread CPU events, DXBC
 containers, instruction records and balanced means. Synthetic bucket, burn,
 staged/loop, exclusive-building, once-loop, ambient single-exit, structured
@@ -137,6 +137,20 @@ the complete B DXBC
 `fd9f557c1d95163ebe23927ad637a5b834c43985bf560d61e451ae24b1a50f7f`.
 This ordinary complete-program bridge is stronger than a source-token argument,
 but it does not supply native GL atlas or full-history numerical qualification.
+
+The indexed-result synthetic ABBA matrix `48585956500` measured B at
+61.12144275 seconds mean wall / 61.1015625 seconds thread CPU versus
+31.3364665 / 31.34375 for the candidate, a 48.7308% reduction. Its two repeated
+candidate DXBC files are identical to each other but differ from B: 385580 bytes,
+12717 instructions. Independent source inversion retains both complete original
+case bodies, all 115 HLSL join stores and all 112 authored shader joins, with the
+same initialized immutable index0/1 and no alias or other-element read. However,
+the bytecode loses all eight flair switches and 57 case labels; building labels
+remain. Sincos instructions fall from 46 to 25 and dp3 from 1200 to 708 without
+a compensating branch expansion. This is suspected compiler miscompilation,
+not an admitted optimization. Actual engine translation and strict all-ID,
+current/previous framebuffer testing are the next discriminator. All 53 archive
+members and 26 committed observer inputs were independently verified.
 
 The owned WPR experiment `48572953392` was independently replayed from its raw and
 symbolized sample records. All 57,087 paired sample identities and aggregate
@@ -185,9 +199,31 @@ return timestamp and immediately freezes every target. It observes the existing
 Engine counter at a later process frame while those targets stay disabled,
 retaining positive progression and raw boundary witnesses. It introduces no
 pre-submission warmup or changed original deadline. Three steady samples address
-the concrete runtime concern. A valid rerun, actual emitted-program inventory,
-full-history/cache/edge populations and a whole-frame cost assessment remain
-required before considering Main integration.
+the concrete runtime concern.
+
+The corrected discard-only run `48585956204` naturally completed both arms with
+exit0, all five registered rows and positive frozen-image counter witnesses.
+Independent streaming execution of its unchanged committed reader exactly
+reproduced the hosted result: finite first/steady byte equality, stable frames,
+changed-player equality and effective negative controls. All 207 members were
+verified. Actual caches independently decode one B program and both complete
+complementary programs, with the same whole DXBC identities as the first cohort.
+First returns were 55.655970 seconds for B and 42.019827 for the pair. Every
+row's draw+sync median was adverse:
+
+| Direct screen row | B median, µs | Discard pair median, µs | Pair/B |
+|---|---:|---:|---:|
+| All 256 IDs | 159991 | 409994 | 2.5626× |
+| Partition quad edges | 259218 | 485988 | 1.8748× |
+| Current81 / previous1 and2 | 338999 | 622966 | 1.8377× |
+| All 256 settled | 155993 | 392159 | 2.5140× |
+| All 256 swapped R8 | 148800 | 400987 | 2.6948× |
+
+The discard-only pair therefore fails the rendering-cost objective despite its
+exact direct pixel screen. These clocks measure the complete active graph's
+CPU-side force_draw+force_sync interval, not an independently fenced GPU interval
+or original application cadence. Full-history/cache populations and all original
+qualification remain separate requirements.
 
 An additive standalone cache decoder was independently checked against the
 original parser and pinned ANGLE source. It preserves the actual 000/100

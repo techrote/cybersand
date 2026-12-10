@@ -61,6 +61,8 @@ MATRICES = {
                   "function_rgb_alpha", "rgb_alpha_both", "case_results_both", "baseline"],
     "actual-private": ["baseline", "actual_private", "actual_private", "baseline",
                        "baseline", "actual_private", "actual_private", "baseline"],
+    "indexed-initialized": ["baseline", "array_initialized_both", "array_initialized_building", "array_initialized_flair",
+                            "array_initialized_flair", "array_initialized_building", "array_initialized_both", "baseline"],
     "indexed-result": ["baseline", "case_array_both", "case_array_both", "baseline"],
     "draw-pair-confirmation": ["baseline", "draw_building", "draw_complement",
                               "draw_complement", "draw_building", "baseline"],
@@ -86,12 +88,18 @@ GENERATOR_PATHS = {
     "draw_building": ROOT / "tools/admission_003/shader_compiler_006a/build_draw_partition_specimens.py",
     "draw_complement": ROOT / "tools/admission_003/shader_compiler_006a/build_draw_partition_specimens.py",
 }
+for _arm in ("array_initialized_both", "array_initialized_building", "array_initialized_flair"):
+    GENERATOR_PATHS[_arm] = ROOT / "tools/admission_003/shader_compiler_006a/parent/initialized_result_array.py"
+
 GENERATOR_DEPENDENCIES = {name: [GENERATOR_PATHS["bucket_both"]]
                           for name in ("inout_both", "exclusive_building", "ambient_single_exit", "ablate_ambient", "ablate_growth", "case_results_both", "case_results_building", "case_results_flair", "draw_building", "draw_complement")}
 GENERATOR_DEPENDENCIES["case_bits_both"] = [GENERATOR_PATHS["bucket_both"], GENERATOR_PATHS["case_results_both"]]
 GENERATOR_DEPENDENCIES["rgb_alpha_both"] = [GENERATOR_PATHS["bucket_both"], GENERATOR_PATHS["case_results_both"]]
 GENERATOR_DEPENDENCIES["function_rgb_alpha"] = [GENERATOR_PATHS["bucket_both"]]
 GENERATOR_DEPENDENCIES["case_array_both"] = [GENERATOR_PATHS["bucket_both"], GENERATOR_PATHS["case_results_both"]]
+
+for _arm in ("array_initialized_both", "array_initialized_building", "array_initialized_flair"):
+    GENERATOR_DEPENDENCIES[_arm] = [GENERATOR_PATHS["bucket_both"], GENERATOR_PATHS["case_results_both"], GENERATOR_PATHS["case_array_both"]]
 
 
 def generate(raw, arm):
@@ -119,7 +127,7 @@ def generate(raw, arm):
         spec.loader.exec_module(module)
     finally:
         del sys.path[:len(import_directories)]
-    if arm in ("draw_building", "draw_complement"):
+    if arm in ("draw_building", "draw_complement", "array_initialized_both", "array_initialized_building", "array_initialized_flair"):
         return module.generate_hlsl(raw, arm)
     if arm in ("case_bits_both", "rgb_alpha_both", "case_array_both"):
         return module.generate_hlsl(raw)

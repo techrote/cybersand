@@ -1,0 +1,37 @@
+{
+  "schema": "cybersand.006a.execution-candidate-registry.v1",
+  "baseline_commit": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "baseline_shader_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+  "candidates": {
+    "neighbor_consumers": {
+      "kind": "single",
+      "constructor": "tools/admission_003/shader_compiler_006a/parent/predicate_guards.py",
+      "programs": [
+        {
+          "arm": "neighbor_consumers",
+          "shader_sha256": "e6c39e69755cc56865aec1a171999a2f0b8509c1406ad2f02096f6417a92645a"
+        }
+      ]
+    },
+    "overlay_override": {
+      "kind": "single",
+      "constructor": "tools/admission_003/shader_compiler_006a/parent/predicate_guards.py",
+      "programs": [
+        {
+          "arm": "overlay_override",
+          "shader_sha256": "4eaa450c95cd75437c7c372a2c59cd90a30a26919c2515266e67ec17d2933b40"
+        }
+      ]
+    },
+    "particle_density_guard": {
+      "kind": "single",
+      "constructor": "tools/admission_003/shader_compiler_006a/compiler/particle_density_guard.py",
+      "programs": [
+        {
+          "arm": "particle_density_guard",
+          "shader_sha256": "bf83aa4d03246ac22bfefeb08b3c0910a700ba1380925c4e0fa09d332a339970"
+        }
+      ]
+    }
+  }
+}

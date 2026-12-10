@@ -112,20 +112,26 @@ def validate_arm(repo: Path, directory: Path, expected_source: str) -> dict:
     require(stage.get("observer") == expected_source and stage.get("observer_source_pin") == expected_source,
             "Observer is not explicitly source pinned")
     request = stage["request"]
-    require(request.get("arm") in {"baseline", "pair"}
+    require(request.get("arm") in {"baseline", "pair", "single"}
             and request.get("domain") in {"native", "complete-bounded"}
             and request.get("mode") in {"direct", "cache", "history-grid", "history-raster"}
             and type(request.get("smoke")) is bool, "Unregistered standalone request")
     require(request["domain"] != "native" or request["driver"] == "opengl3", "Native domain requires the original native driver")
-    require(request.get("pair_representation") in {"discard", "guarded"}, "Pair source representation is unregistered")
+    require(request.get("pair_representation") in {"discard", "guarded", "guarded_zero"}, "Pair source representation is unregistered")
     require(request["pair_representation"] == "discard" or (request["arm"] == "pair" and request["domain"] == "complete-bounded"),
             "Guarded ownership requires an explicit bounded pair arm")
+    single = request["arm"] == "single"
+    require(((request["mode"], request["domain"], request["driver"]) ==
+             ("direct", "complete-bounded", "opengl3_angle") and request.get("single_candidate") in producer.single_program.PROGRAMS)
+            if single else request.get("single_candidate") is None,
+            "Single-program source or execution domain differs")
     require(producer.sha((directory / "request.json").read_bytes()) == stage["request_sha256"]
             and strict_json(directory / "request.json") == request, "Producer request changed")
     require(producer.sha((directory / "project/project.godot").read_bytes()) == stage["project_sha256"], "Project settings changed")
     paired = request["arm"] == "pair" and request["domain"] == "complete-bounded"
     required_sources = set(producer.FILES) | {"diagnostic/probe_pair.gd", "diagnostic/pair_adapter.gd", "diagnostic/original_domain_plane.gd"}
     if paired: required_sources |= {"diagnostic/draw_building.gdshader", "diagnostic/draw_complement.gdshader"}
+    if single: required_sources.add("diagnostic/" + request["single_candidate"] + ".gdshader")
     require(set(stage["files"]) == required_sources, "Staged source population differs")
     for name, record in stage["files"].items():
         data = owned_file(directory / "project", name).read_bytes()
@@ -141,16 +147,25 @@ def validate_arm(repo: Path, directory: Path, expected_source: str) -> dict:
     baseline_code = producer.git(repo, "show", producer.BASELINE + ":godot/shaders/material_palette.gdshader")
     prefix = b"" if request["domain"] == "native" else producer.BOUNDED + (producer.FULL if request["mode"].startswith("history-") else b"")
     require(request["control_sha256"] == producer.sha(prefix + baseline_code), "Original control program source differs")
-    require(set(request["programs"]) == (set(producer.specimens.ARMS) if paired else set()), "Program population differs")
+    required_programs = set(producer.specimens.ARMS) if paired else ({request["single_candidate"]} if single else set())
+    require(set(request["programs"]) == required_programs, "Program population differs")
     for name, record in request["programs"].items():
-        constructor = producer.guarded_specimens if request["pair_representation"] == "guarded" else producer.specimens
-        component, _ = constructor.generate_runtime_shader(baseline_code, name)
+        if single:
+            private = b""
+            if name == producer.single_program.PROGRAM:
+                producer.git(repo, "merge-base", "--is-ancestor", producer.single_program.PRIVATE_COMMIT, expected_source)
+                private = producer.git(repo, "show", producer.single_program.PRIVATE_COMMIT + ":godot/shaders/material_palette.gdshader")
+            component, _ = producer.single_program.generate_runtime_shader(baseline_code, private, name)
+        else:
+            constructor = {"discard": producer.specimens, "guarded": producer.guarded_specimens,
+                           "guarded_zero": producer.discard_value_specimens}[request["pair_representation"]]
+            component, _ = constructor.generate_runtime_shader(baseline_code, name)
         code = prefix + component
         require(record["path"] == "res://diagnostic/" + name + ".gdshader"
                 and producer.sha(code) == record["sha256"]
                 and (directory / "project/diagnostic" / (name + ".gdshader")).read_bytes() == code,
-                "Complementary component does not reconstruct from B")
-    for key in ("arm", "mode", "domain", "smoke", "pair_representation"):
+                "Diagnostic program does not reconstruct from its exact source inputs")
+    for key in ("arm", "mode", "domain", "smoke", "pair_representation", "single_candidate"):
         require(runtime.get(key) == request.get(key), "Runtime request field differs: " + key)
     require(runtime.get("failures") == 0 and runtime.get("baseline_source_sha256") == producer.BASELINE_SHADER,
             "Runtime fixture failed or B source differs")
@@ -216,7 +231,8 @@ def validate_arm(repo: Path, directory: Path, expected_source: str) -> dict:
     require(len(logged_witnesses) == len(logged_returns) == len(runtime["rows"]), "First-return/counter witness population differs")
     require([row["row"]["name"] for row in runtime["rows"]] == expected_names(request["smoke"]), "Standalone row registration differs")
     expected_programs = ([request["programs"][name]["sha256"] for name in ("draw_building", "draw_complement")]
-                         if paired else [request["control_sha256"]])
+                         if paired else ([request["programs"][request["single_candidate"]]["sha256"]] if single
+                                         else [request["control_sha256"]]))
     require(runtime["expected_drawn_programs"] == expected_programs, "Whole-program source inventory differs")
     for index, row in enumerate(runtime["rows"]):
         require(row["index"] == index and row["natural_draw_delta"] > 0, "Row natural progression differs")
@@ -253,6 +269,18 @@ def validate_arm(repo: Path, directory: Path, expected_source: str) -> dict:
                         "Active target mode or texture retirement differs")
         else:
             require(row["graph"] == [], "Native/specialized/baseline path unexpectedly uses pair")
+        if single:
+            actual = row["single_inventory"]
+            require(actual["shader_sha256"] == expected_programs[0] and actual["drawable_count"] == 1
+                    and actual["material_attached"] is True and actual["current_texture_same"] is True
+                    and actual["current_uniform_same"] is True and actual["previous_uniform_same"] is True,
+                    "Actual single drawable source/publication inventory differs")
+            require(actual["world_size_px"] == [176, 96]
+                    and actual["world_x_float_bits"] == struct.unpack("<I", struct.pack("<f", 176.0))[0]
+                    and actual["result_index"] == (actual["world_x_float_bits"] & 1),
+                    "Single-program index input differs from the original fixture uniform")
+        else:
+            require(row["single_inventory"] == {}, "Single-program inventory attached to a different arm")
         require(set(row["row"]["input_planes"]) == {"current", "previous"}, "Current/previous input population differs")
         for name, plane in row["row"]["input_planes"].items():
             raw = owned_file(directory / "frames", plane["path"]).read_bytes()
@@ -266,7 +294,8 @@ def validate_arm(repo: Path, directory: Path, expected_source: str) -> dict:
 def compare(repo: Path, baseline: Path, candidate: Path, expected_source: str) -> dict:
     left = validate_arm(repo, baseline, expected_source)
     right = validate_arm(repo, candidate, expected_source)
-    require(left["runtime"]["arm"] == "baseline" and right["runtime"]["arm"] == "pair", "Arm assignment differs")
+    require(left["runtime"]["arm"] == "baseline" and right["runtime"]["arm"] in {"pair", "single"}, "Arm assignment differs")
+    candidate_label = right["runtime"]["arm"]
     for key in ("mode", "domain", "smoke", "driver", "godot", "adapter"):
         require(left["runtime"].get(key) == right["runtime"].get(key), "Compared runtime environment differs: " + key)
     require(left["process"]["engine_identity"] == right["process"]["engine_identity"], "Engine identity differs between arms")
@@ -282,7 +311,7 @@ def compare(repo: Path, baseline: Path, candidate: Path, expected_source: str) -
             a_stable = a["first"][target]["sha256"] == a["steady"][target]["sha256"]
             b_stable = b["first"][target]["sha256"] == b["steady"][target]["sha256"]
             comparisons.append({"target": target, "first": first, "steady": steady,
-                                "baseline_stable": a_stable, "pair_stable": b_stable})
+                                "baseline_stable": a_stable, "candidate_stable": b_stable})
             if not (first["exact"] and steady["exact"] and a_stable and b_stable):
                 failures.append({"row": a["index"], "name": a["row"]["name"], **comparisons[-1]})
         for root, record in ((baseline, a), (candidate, b)):
@@ -290,26 +319,29 @@ def compare(repo: Path, baseline: Path, candidate: Path, expected_source: str) -
                 frame(root / "frames", item)
                 require(item["sha256"] != record["steady"]["final"]["sha256"], "Adverse control does not differ: " + name)
         require(set(a["adverse_controls"]) == ({"changed_player"} if a["index"] == 0 else set()), "Baseline negative control population differs")
-        pair_expected = {"changed_player", "missing_complement"} if right["runtime"]["domain"] == "complete-bounded" else {"changed_player"}
+        pair_expected = ({"changed_player", "missing_complement"}
+                         if right["runtime"]["arm"] == "pair" and right["runtime"]["domain"] == "complete-bounded"
+                         else {"changed_player"})
         require(set(b["adverse_controls"]) == (pair_expected if b["index"] == 0 else set()), "Pair negative control population differs")
         if a["index"] == 0:
             adverse = compare_frame(baseline / "frames", a["adverse_controls"]["changed_player"],
                                     candidate / "frames", b["adverse_controls"]["changed_player"])
             if not adverse["exact"]: failures.append({"row": 0, "name": "changed_player", "comparison": adverse})
         rows.append({"index": a["index"], "name": a["row"]["name"], "comparisons": comparisons,
-                     "baseline_draw_sync_usec": a["draw_sync_usec"], "pair_draw_sync_usec": b["draw_sync_usec"]})
+                     "baseline_draw_sync_usec": a["draw_sync_usec"], "candidate_draw_sync_usec": b["draw_sync_usec"]})
     a_times = [value for row in rows for value in row["baseline_draw_sync_usec"]]
-    b_times = [value for row in rows for value in row["pair_draw_sync_usec"]]
+    b_times = [value for row in rows for value in row["candidate_draw_sync_usec"]]
     return {"schema": "cybersand.006a.draw-pair-comparison.v1", "status": "exact" if not failures else "rejected-pixel-difference",
             "observer_source": expected_source, "mode": left["runtime"]["mode"], "domain": left["runtime"]["domain"],
+            "candidate_arm": right["runtime"]["arm"], "single_candidate": right["runtime"]["single_candidate"],
             "pair_representation": right["runtime"]["pair_representation"],
             "smoke_only": left["runtime"]["smoke"], "rows": rows, "failures": failures,
             "first_failure": failures[0] if failures else None,
-            "fixture_first_return_usec": {"baseline": left["runtime"]["fixture_first_return_usec"], "pair": right["runtime"]["fixture_first_return_usec"]},
-            "whole_graph_draw_sync_median_usec": {"baseline": statistics.median(a_times), "pair": statistics.median(b_times)},
+            "fixture_first_return_usec": {"baseline": left["runtime"]["fixture_first_return_usec"], candidate_label: right["runtime"]["fixture_first_return_usec"]},
+            "whole_graph_draw_sync_median_usec": {"baseline": statistics.median(a_times), candidate_label: statistics.median(b_times)},
             "emitted_programs": {label: {"status": value["process"].get("emission", {}).get("status", "not-angle"),
                 "palette_program_count": value["process"].get("emission", {}).get("palette_program_count"),
-                "api_call_count": "not inferred from cache entries"} for label, value in (("baseline", left), ("pair", right))},
+                "api_call_count": "not inferred from cache entries"} for label, value in (("baseline", left), (candidate_label, right))},
             "global_driver_cache_coldness": "unverified", "application_admission": False,
             "numerical_scope": "additive standalone strict finite raw equality, not the original registered qualification",
             "timing_scope": "separate fresh arm process first-return; steady force_draw+force_sync includes full active graph, not GPU-only"}

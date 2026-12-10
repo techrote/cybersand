@@ -50,7 +50,11 @@ func _setup() -> void:
 			graph.append({"label": "current-side" if index == 0 else "previous-side",
 				"viewport": cache._side_viewports[index], "drawable": cache._side_drawables[index],
 				"material": cache._side_materials[index]})
-	if request.arm == "pair" and request.domain == "complete-bounded":
+	if request.arm == "single":
+		var entry: Dictionary = request.programs[request.single_candidate]
+		target.material.shader = _load_program(entry.path, entry.sha256)
+		expected_programs.append(entry.sha256)
+	elif request.arm == "pair" and request.domain == "complete-bounded":
 		var shaders: Array[Shader] = []
 		for name: String in ["draw_building", "draw_complement"]:
 			var entry: Dictionary = request.programs[name]
@@ -180,6 +184,25 @@ func _set_inputs(row: Dictionary, index: int) -> void:
 func _freeze() -> void:
 	for entry: Dictionary in graph: entry.viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 
+func _single_inventory() -> Dictionary:
+	if request.arm != "single": return {}
+	var shader_sha: String = target.material.shader.code.sha256_text()
+	var world: Vector2 = target.material.get_shader_parameter("world_size_px")
+	var bits: int = PackedFloat32Array([world.x]).to_byte_array().decode_u32(0)
+	var drawables := 0
+	for child: Node in target.viewport.get_children():
+		if child is TextureRect: drawables += 1
+	var record := {"shader_sha256": shader_sha, "drawable_count": drawables,
+		"material_attached": target.drawable.material == target.material,
+		"current_texture_same": target.drawable.texture == current,
+		"current_uniform_same": target.material.get_shader_parameter("current_world_texture") == current,
+		"previous_uniform_same": target.material.get_shader_parameter("previous_world_texture") == previous,
+		"world_size_px": [world.x, world.y], "world_x_float_bits": bits, "result_index": bits & 1}
+	check(shader_sha == expected_programs[0] and drawables == 1 and record.material_attached
+		and record.current_texture_same and record.current_uniform_same and record.previous_uniform_same,
+		"single-program source and immutable publications must remain attached")
+	return record
+
 func _activate() -> void:
 	for entry: Dictionary in graph: entry.viewport.render_target_update_mode = active_modes[entry.label]
 
@@ -262,11 +285,16 @@ func run() -> void:
 		return
 	output_dir = request.output
 	DirAccess.make_dir_recursive_absolute(output_dir)
-	check(request.arm in ["baseline", "pair"], "registered arm")
+	check(request.arm in ["baseline", "pair", "single"], "registered arm")
 	check(request.domain in ["complete-bounded", "native"], "explicit shader domain")
-	check(request.pair_representation in ["discard", "guarded"], "explicit pair representation")
+	check(request.pair_representation in ["discard", "guarded", "guarded_zero"], "explicit pair representation")
 	check(request.pair_representation == "discard" or (request.arm == "pair" and request.domain == "complete-bounded"),
 		"guarded ownership is bounded pair only")
+	if request.arm == "single":
+		check(request.mode == "direct" and request.domain == "complete-bounded" and request.driver == "opengl3_angle"
+			and request.single_candidate in ["indexed_result", "neighbor_consumers", "overlay_override", "particle_density_guard"], "registered direct single-program source")
+	else:
+		check(request.single_candidate == null, "unexpected single-program source")
 	check(RenderingServer.get_current_rendering_driver_name() == request.driver, "actual requested backend")
 	check(Palette.code.sha256_text() == request.baseline_sha256, "exact B canonical control source")
 	_setup()
@@ -282,6 +310,7 @@ func run() -> void:
 		_set_inputs(row, index)
 		if failures != 0: break
 		var graph_before: Array = pair.inventory() if pair != null else []
+		var single_before := _single_inventory()
 		var began := Time.get_ticks_usec()
 		var before := Engine.get_frames_drawn()
 		print("CYBERSAND_006A_PAIR_SUBMIT ", JSON.stringify({"row": index, "name": row.name,
@@ -326,7 +355,7 @@ func run() -> void:
 		var record := {"index": index, "row": row, "first": first, "steady": steady,
 			"first_frame_wait_usec": elapsed, "draw_sync_usec": times, "cache": state,
 			"graph": graph_before, "active_targets": active_modes.duplicate(), "natural_draw_delta": drawn,
-			"adverse_controls": adverse, "counter_witness": counter_witness}
+			"adverse_controls": adverse, "counter_witness": counter_witness, "single_inventory": single_before}
 		records.append(record)
 		print("CYBERSAND_006A_PAIR_ROW ", JSON.stringify(record))
 		index += 1
@@ -334,6 +363,7 @@ func run() -> void:
 	var result := {"schema": "cybersand.006a.draw-pair-runtime.v1", "arm": request.arm,
 		"domain": request.domain, "mode": request.mode, "smoke": request.smoke,
 		"pair_representation": request.pair_representation,
+		"single_candidate": request.single_candidate,
 		"failures": failures, "rows": records, "fixture_first_return_usec": first_return_usec,
 		"expected_drawn_programs": expected_programs, "baseline_source_sha256": Palette.code.sha256_text(),
 		"godot": Engine.get_version_info(), "driver": RenderingServer.get_current_rendering_driver_name(),

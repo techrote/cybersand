@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.006a.compiler-experiment-ledger.v1",
-  "cutoff": "2026-12-10T15:59:01.904201+00:00",
+  "cutoff": "2026-12-10T16:11:00Z",
   "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
   "selected_application_candidate": null,
   "scope": "Balanced transformed-HLSL compiler specimens, one owned original-compiler CPU profile, and original application observations. Compare timings only within their own same-host matrix. No corrective runtime source is selected. The private synthetic gain reversed; actual emitted private HLSL has different declaration scope and its own pending balanced timing. Pair components lack a qualified complete production host.",
@@ -1382,20 +1382,39 @@
           "sha256": "7717820f6500214b05a7818180b5c9aac4f9e8b33293afe86967e917baafc9fb"
         }
       ]
-    }
-  ],
-  "active_at_cutoff": [
-    {
-      "run_id": 48585956500,
-      "source": "6d53b60a682af514500b82948b523a5bdefa1cf4",
-      "population": "Original versus indexed local result four-call ABBA"
     },
     {
-      "run_id": 48585956204,
-      "source": "6d53b60a682af514500b82948b523a5bdefa1cf4",
-      "population": "Corrected first-counter five-row legacy pair and three steady samples per row"
+      "run_id": 48585956500,
+      "provider_url": "https://github.com/techrote/cybersand/actions/runs/48585956500",
+      "artifact_id": 16425265202,
+      "archive_sha256": "4262907c061bc2b45ce2e638036f9e187905acbdca475709ebe0915b54fa5128",
+      "archive_bytes": 2403434,
+      "observer_commit": "6d53b60a682af514500b82948b523a5bdefa1cf4",
+      "observer_tree": "7e845c4ca29d78f9991bd7f7f46f845d3e188bcc",
+      "matrix": "indexed-result",
+      "order": [
+        "baseline",
+        "case_array_both",
+        "case_array_both",
+        "baseline"
+      ],
+      "api_watchdog_seconds": 180,
+      "mean_wall_seconds": {
+        "baseline": 61.12144275,
+        "case_array_both": 31.3364665
+      },
+      "mean_thread_cpu_seconds": {
+        "baseline": 61.1015625,
+        "case_array_both": 31.34375
+      },
+      "candidate_wall_improvement_percent": 48.7308135,
+      "candidate_dxbc_sha256": "4e3817b4134b53b0145e7b11619d799758c106b3b4ec1b5243b40013ffb5804f",
+      "disposition": "UNSELECTED suspected miscompilation: all eight flair switches and57case labels absent despite complete original source; actual raw-pixel discriminator pending",
+      "application_admission": false,
+      "rendering_parity": false
     }
   ],
+  "active_at_cutoff": [],
   "shortlisted_mechanism": null,
   "compiler_profiles": [
     {
@@ -1455,10 +1474,9 @@
     }
   ],
   "next_discriminators": [
-    "Actual engine-emitted private input versus B in balanced repetitions; preserve synthetic versus actual scope distinction",
-    "Two profile-informed RGB/alpha carriers, original operations retained",
-    "Indexed local result joins, valid initialized element only; exact numerical and GPU cost gates required",
-    "Standalone complementary complete catalogue: all active targets and first-return/steady-state costs, then original qualification if supported"
+    "Actual indexed source: strict all256/current/previous framebuffer before any equivalence claim",
+    "Fully initialize both local elements and isolate flair/building families to discriminate indexed lowering",
+    "Guarded complete pair:58row direct and original current/previous/cache transport populations, runtime and source-custody review"
   ],
   "application_observations": [
     {
@@ -1600,5 +1618,232 @@
     "numerical_qualification": false,
     "application_admission": false,
     "report": "tools/admission_003/shader_compiler_006a/draw_pair/FIRST-SCREEN-BOUNDARY.md"
+  },
+  "pending_registered_requests": [],
+  "standalone_draw_pair_populations": [
+    {
+      "run_id": 48585956204,
+      "artifact_id": 16423787874,
+      "source": "6d53b60a682af514500b82948b523a5bdefa1cf4",
+      "representation": "discard",
+      "archive_sha256": "d3aee2cd2e2c0480281cfa9b41d6da7fb27eaca626bf3cc9b2b40e336d8669b2",
+      "archive_bytes": 12734913,
+      "strict_finite_raw_status": "exact",
+      "rows": 5,
+      "first_return_usec": {
+        "baseline": 55655970,
+        "pair": 42019827
+      },
+      "whole_graph_draw_sync_median_usec": {
+        "baseline": 259218,
+        "pair": 485988
+      },
+      "per_row_cost": [
+        {
+          "name": "all256_first",
+          "baseline_draw_sync_usec": [
+            302598,
+            148009,
+            159991
+          ],
+          "pair_draw_sync_usec": [
+            897748,
+            403996,
+            409994
+          ],
+          "median_ratio": 2.5626066466238724
+        },
+        {
+          "name": "partition_quad_edges",
+          "baseline_draw_sync_usec": [
+            517374,
+            254998,
+            259218
+          ],
+          "pair_draw_sync_usec": [
+            956169,
+            484117,
+            485988
+          ],
+          "median_ratio": 1.8748235076267852
+        },
+        {
+          "name": "current81_previous1_and2",
+          "baseline_draw_sync_usec": [
+            678619,
+            338380,
+            338999
+          ],
+          "pair_draw_sync_usec": [
+            1171261,
+            622966,
+            609985
+          ],
+          "median_ratio": 1.8376632379446547
+        },
+        {
+          "name": "all256_settled",
+          "baseline_draw_sync_usec": [
+            305774,
+            153896,
+            155993
+          ],
+          "pair_draw_sync_usec": [
+            800442,
+            392159,
+            370976
+          ],
+          "median_ratio": 2.5139525491528465
+        },
+        {
+          "name": "all256_swapped_r8",
+          "baseline_draw_sync_usec": [
+            287694,
+            142994,
+            148800
+          ],
+          "pair_draw_sync_usec": [
+            775739,
+            380186,
+            400987
+          ],
+          "median_ratio": 2.6948051075268817
+        }
+      ],
+      "emitted_programs": {
+        "baseline": {
+          "api_call_count": "not inferred from cache entries",
+          "palette_program_count": 1,
+          "status": "extracted"
+        },
+        "pair": {
+          "api_call_count": "not inferred from cache entries",
+          "palette_program_count": 2,
+          "status": "extracted"
+        }
+      },
+      "application_admission": false,
+      "original_gate_credit": false,
+      "scope": "separate fresh arm process first-return; steady force_draw+force_sync includes full active graph, not GPU-only",
+      "disposition": "REJECTED runtime objective: every median1.84to2.69times B"
+    },
+    {
+      "run_id": 48588545202,
+      "artifact_id": 16426178214,
+      "source": "a20137861011a661113a881f576ba8ddb3f57fa8",
+      "representation": "guarded",
+      "archive_sha256": "529b3d1abad2431fb5d1151d98f72b179deed01dde08b8ea7906324e211791f7",
+      "archive_bytes": 12951939,
+      "strict_finite_raw_status": "exact",
+      "rows": 5,
+      "first_return_usec": {
+        "baseline": 43342426,
+        "pair": 28306896
+      },
+      "whole_graph_draw_sync_median_usec": {
+        "baseline": 107995,
+        "pair": 120990
+      },
+      "per_row_cost": [
+        {
+          "name": "all256_first",
+          "baseline_draw_sync_usec": [
+            155381,
+            75990,
+            78988
+          ],
+          "pair_draw_sync_usec": [
+            275646,
+            80983,
+            81993
+          ],
+          "median_ratio": 1.0380437534815414
+        },
+        {
+          "name": "partition_quad_edges",
+          "baseline_draw_sync_usec": [
+            220208,
+            107995,
+            106987
+          ],
+          "pair_draw_sync_usec": [
+            235822,
+            120990,
+            118233
+          ],
+          "median_ratio": 1.1203296448909672
+        },
+        {
+          "name": "current81_previous1_and2",
+          "baseline_draw_sync_usec": [
+            312778,
+            157886,
+            152997
+          ],
+          "pair_draw_sync_usec": [
+            325957,
+            166188,
+            168002
+          ],
+          "median_ratio": 1.0640715452921727
+        },
+        {
+          "name": "all256_settled",
+          "baseline_draw_sync_usec": [
+            150532,
+            74981,
+            75000
+          ],
+          "pair_draw_sync_usec": [
+            162133,
+            80999,
+            81991
+          ],
+          "median_ratio": 1.0932133333333334
+        },
+        {
+          "name": "all256_swapped_r8",
+          "baseline_draw_sync_usec": [
+            153892,
+            77999,
+            77982
+          ],
+          "pair_draw_sync_usec": [
+            166709,
+            81994,
+            82853
+          ],
+          "median_ratio": 1.0622315670713727
+        }
+      ],
+      "emitted_programs": {
+        "baseline": {
+          "api_call_count": "not inferred from cache entries",
+          "palette_program_count": 1,
+          "status": "extracted"
+        },
+        "pair": {
+          "api_call_count": "not inferred from cache entries",
+          "palette_program_count": 2,
+          "status": "extracted"
+        }
+      },
+      "application_admission": false,
+      "original_gate_credit": false,
+      "scope": "separate fresh arm process first-return; steady force_draw+force_sync includes full active graph, not GPU-only",
+      "disposition": "PROMISING diagnostic only: exact5row pixels, per-row3.8to12.0percent overhead; broader qualification and original application pending"
+    }
+  ],
+  "withdrawn_without_dispatch": [
+    "indexed-initialized:8mirrored direct calls",
+    "guarded-pair:58row direct standalone screen"
+  ],
+  "owner_priority_correction": {
+    "date": "2026-12-10",
+    "principal_objective": "Sustained1920x1080 gameplay shader execution and frame-time distributions",
+    "initial_compilation": "secondary acceptance only; no tighter target selection",
+    "006a_scope": "shader execution/evaluation",
+    "006c_scope": "presentation,texture transfers,rendering-resource management",
+    "old_candidates": "retained recoverable; no promotion without sustained and numerical qualification"
   }
 }

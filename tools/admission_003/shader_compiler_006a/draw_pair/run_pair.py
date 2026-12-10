@@ -25,6 +25,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import build_draw_partition_specimens as specimens
 import build_guarded_draw_partition_specimens as guarded_specimens
+import build_discard_value_specimens as discard_value_specimens
+import single_program
 
 BASELINE = "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f"
 BASELINE_TREE = "907bb921f42375afae6b2b909019b5682c7a3ecc"
@@ -120,11 +122,16 @@ def extracted_domain_plane(raw: bytes) -> tuple[bytes, dict]:
 
 def stage(repo: Path, destination: Path, arm: str, mode: str, domain: str,
           driver: str, smoke: bool, expected_source: str | None,
-          pair_representation: str = "discard") -> dict:
-    if pair_representation not in {"discard", "guarded"}:
+          pair_representation: str = "discard", single_candidate: str | None = None) -> dict:
+    if pair_representation not in {"discard", "guarded", "guarded_zero"}:
         raise ValueError("Unregistered pair source representation")
     if pair_representation != "discard" and (arm != "pair" or domain != "complete-bounded"):
         raise ValueError("Guarded ownership belongs only to an explicit bounded pair arm")
+    if arm == "single":
+        if (mode, domain, driver) != ("direct", "complete-bounded", "opengl3_angle") or single_candidate not in single_program.PROGRAMS:
+            raise ValueError("Registered single candidate requires the direct complete bounded ANGLE domain")
+    elif single_candidate is not None:
+        raise ValueError("Single candidate source supplied to a different arm")
     destination.mkdir(parents=True, exist_ok=False)
     project = destination / "project"
     project.mkdir()
@@ -137,7 +144,10 @@ def stage(repo: Path, destination: Path, arm: str, mode: str, domain: str,
         raise ValueError("Observer source differs from explicit source pin")
     explicit_inputs = {}
     for path in (HERE / "run_pair.py", HERE / "read_pair.py", HERE / "probe_pair.gd", HERE / "pair_adapter.gd",
+                 HERE / "single_program.py", HERE.parent / "parent/result_array.py",
+                 HERE.parent / "build_case_result_specimens.py",
                  HERE.parent / "build_draw_partition_specimens.py", HERE.parent / "build_guarded_draw_partition_specimens.py",
+                 HERE.parent / "build_discard_value_specimens.py",
                  HERE.parent / "build_bucket_specimens.py",
                  repo / "tools/pubpres_playability_build/process_owner.py",
                  repo / "tools/admission_003/material_domain/angle_program_probe.py"):
@@ -173,7 +183,8 @@ def stage(repo: Path, destination: Path, arm: str, mode: str, domain: str,
     control_sha = sha(control)
     programs = {}
     if arm == "pair" and domain == "complete-bounded":
-        constructor = guarded_specimens if pair_representation == "guarded" else specimens
+        constructor = {"discard": specimens, "guarded": guarded_specimens,
+                       "guarded_zero": discard_value_specimens}[pair_representation]
         for name in specimens.ARMS:
             data, proof = constructor.generate_runtime_shader(baseline, name)
             data = prefix + data
@@ -181,6 +192,19 @@ def stage(repo: Path, destination: Path, arm: str, mode: str, domain: str,
             path.write_bytes(data)
             programs[name] = {"path": "res://diagnostic/" + path.name, "sha256": sha(data), "proof": proof}
             source_files["diagnostic/" + path.name] = {"sha256": sha(data), "source_commit": BASELINE, "kind": "source-proven complementary component"}
+    if arm == "single":
+        private = b""
+        if single_candidate == single_program.PROGRAM:
+            git(repo, "merge-base", "--is-ancestor", single_program.PRIVATE_COMMIT, head)
+            private = git(repo, "show", single_program.PRIVATE_COMMIT + ":godot/shaders/material_palette.gdshader")
+        data, proof = single_program.generate_runtime_shader(baseline, private, single_candidate)
+        data = prefix + data
+        name = single_candidate
+        path = project / "diagnostic" / (name + ".gdshader")
+        path.write_bytes(data)
+        programs[name] = {"path": "res://diagnostic/" + path.name, "sha256": sha(data), "proof": proof}
+        source_files["diagnostic/" + path.name] = {"sha256": sha(data), "source_commit": head,
+                                                   "kind": "fixed source single-program diagnostic"}
     project_code = ('config_version=5\n[application]\nconfig/name="006A standalone complete palette pair"\n'
                     '[display]\nwindow/size/viewport_width=960\nwindow/size/viewport_height=540\n'
                     '[rendering]\nrenderer/rendering_method="gl_compatibility"\n')
@@ -190,7 +214,7 @@ def stage(repo: Path, destination: Path, arm: str, mode: str, domain: str,
     request = {"schema": "cybersand.006a.draw-pair-request.v1", "arm": arm, "mode": mode,
                "domain": domain, "driver": driver, "smoke": smoke, "output": str(frames.resolve()),
                "baseline_sha256": BASELINE_SHADER, "control_sha256": control_sha, "programs": programs,
-               "pair_representation": pair_representation}
+               "pair_representation": pair_representation, "single_candidate": single_candidate}
     write_json(destination / "request.json", request)
     manifest = {"schema": "cybersand.006a.draw-pair-stage.v1", "baseline": BASELINE,
                 "baseline_tree": BASELINE_TREE, "observer": head, "observer_source_pin": expected_source,
@@ -352,8 +376,9 @@ def main() -> int:
     parser.add_argument("--repo", type=Path, default=HERE.parents[3])
     parser.add_argument("--expected-source")
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--arm", choices=("baseline", "pair"), required=True)
-    parser.add_argument("--pair-representation", choices=("discard", "guarded"), default="discard",
+    parser.add_argument("--arm", choices=("baseline", "pair", "single"), required=True)
+    parser.add_argument("--single-candidate", choices=single_program.PROGRAMS)
+    parser.add_argument("--pair-representation", choices=("discard", "guarded", "guarded_zero"), default="discard",
                         help="Separate source representations; the original discard-only experiment remains reproducible")
     parser.add_argument("--mode", choices=("direct", "cache", "history-grid", "history-raster"), default="direct")
     parser.add_argument("--domain", choices=("complete-bounded", "native"), default="complete-bounded")
@@ -368,7 +393,7 @@ def main() -> int:
         parser.error("Standalone process deadline must be positive and at most1200seconds")
     output = args.output.resolve()
     stage(args.repo.resolve(), output, args.arm, args.mode, args.domain, args.driver, args.smoke, args.expected_source,
-          args.pair_representation)
+          args.pair_representation, args.single_candidate)
     godot = args.godot.resolve(strict=True) if args.godot else None
     engine_identity = {"scope": "supplementary executable, not original engine admission"}
     if args.godot_archive:

@@ -4,9 +4,32 @@ Experimental / Draft / HOLD. This isolated mission starts at published B
 `cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f`, tree
 `907bb921f42375afae6b2b909019b5682c7a3ecc`.
 
+## Owner priority correction — sustained shader execution
+
+The owner redirected all three specialists and the parent on10December2026:
+sustained gameplay rendering and ordinary1920×1080 Workbench responsiveness are
+the principal objectives. Initial compiler duration is secondary. Original
+Main60/cold90 acceptance remains required; tighter startup timing is no longer
+a selection objective. The pending initialized-array compiler campaign and
+broader pair campaign were withdrawn before publication.
+
+006A owns shader execution/evaluation;006C owns presentation, texture transfers
+and rendering-resource management. The live006C boundary was reviewed at
+`bc9f2cc7eabad7c9710b5b9735513b4f8e4aa73b`, and coordination is recorded in
+[006C comment7592452726](https://github.com/techrote/cybersand/pull/973#issuecomment-7592452726).
+No pair-host Main integration is being pursued: its observed3.8%–12.0% per-row
+rendering overhead prevents promotion for startup benefit alone.
+
+`execution/candidate-registry.json` pins independent shader-only execution
+candidates. Each retains complete rendering obligations, original native
+source domains, both histories, HDR and all gameplay/UI functionality. Source
+inverses and parser checks are preliminary controls; actual sustained frame
+and numerical outcomes determine selection. Physical-GPU and whole-application
+claims require their own evidence.
+
 ## Current measured direction — 10 December 2026
 
-The active palette remains B. Ten completed balanced direct matrices and an
+The active palette remains B. Eleven completed balanced direct matrices and an
 owned compiler CPU profile are recorded in`compiler/EXPERIMENT-LEDGER.json`.
 The initial private-case gain reversed in a clean synthetic-input repetition;
 the actual application then passed one original Main60 run and failed another.
@@ -20,13 +43,19 @@ and41.72% to Vectorize stacks. Two implemented RGB/alpha carrier representations
 were measured against original and private-vector controls: per-case and
 whole-function forms were16.03% and17.30% slower, respectively, despite identical
 whole DXBC. A separate indexed-local-result constructor tests a different
-reference-graph boundary.
+reference-graph boundary. Its first synthetic matrix was48.73% faster, but
+its emitted DXBC lost every flair switch. That result is suspected compiler
+miscompilation and cannot count as an improvement; an actual pixel discriminator
+and fully initialized-storage family controls are registered.
 The complementary-draw direction has an actual standalone complete-catalogue
 diagnostic with exact pixel and whole-graph cost controls. Its initial
 discard-only screen was numerically exact but had invalid frame-counter evidence
 and adverse steady cost; actual bytecode showed material work after discard.
 The counter observation is corrected without moving the first-return clock,
-and an explicit ownership guard is the next measured representation. It is not
+and an explicit ownership guard passed all five direct screen rows byte-exactly.
+Its standalone first return improved43.342426s to28.306896s on one host, with
+per-row draw+sync median overhead3.8%–12.0%. Broader numerical and application
+qualification are still required; no original Main60 claim follows. It is not
 yet a production host architecture or an original Main60 result.
 
 ## Scope and ownership

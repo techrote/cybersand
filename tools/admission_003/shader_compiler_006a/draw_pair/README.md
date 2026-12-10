@@ -141,3 +141,55 @@ the pair invocation. Baseline and native requests retain `discard` as their
 registration value; native still draws exactly one unmodified B program. The
 strict reader independently reconstructs the selected representation and joins
 its field to the raw runtime marker before comparing any framebuffer.
+
+## Actual indexed-result single-program diagnostic
+
+The same fresh-project apparatus also admits one separately registered single
+candidate, `--arm single --single-candidate indexed_result --mode direct`. This
+requires the explicit complete bounded ANGLE domain. It does not activate the
+pair adapter, cache or side graph, change original B fixture/source bytes, or
+register a replacement canonical shader. The one candidate lives only under
+`diagnostic/indexed_result.gdshader` and is assigned before any first draw.
+
+`single_program.py` authenticates B and the historical private-case shader-only
+implementation70fd72f1fa17ac20f60028e6fbbbb760a17d7dc0, then replays the pure
+indexed-result transform. Its entire canonical output must be
+46882497323f125fcc5f5ff3b9b896c41d8a2575ce8d53fd7aeeeb1124fd82a2, already
+independently reconstructed from B with native-token checks. The historical
+source is a construction intermediate, not an assertion that its own mixed
+startup results qualify this candidate. Stale inputs and unregistered names
+refuse; Windows does not need a separate preprocessor.
+
+This diagnostic is necessary because the direct indexed compiler result is
+suspect: compilation became much faster while all original flair switches
+disappeared from DXBC. Source-level selected-element initialization and a
+literal arithmetic inverse do not establish actual compiled rendering. The
+unchanged all256/current-previous/quad-edge/swapped-R8 five rows, first/steady
+finite raw equality and three whole-graph timing samples test the real emitted
+program. The single arm records its attached shader, exactly one drawable,
+immutable current/previous bindings and actual array-index input per row.
+Original world width176 selects index0; a different-index adversary would need
+its own explicit registration, never an undisclosed original-parameter change.
+
+Run B in its own fresh directory with the same direct/smoke arguments, then the
+single arm in another directory, and use the same independent reader. The
+comparison labels the candidate `single`, preserves actual HLSL/DXBC separately
+from pixel status, and grants no original Main60/cold90 or numerical gate credit.
+No RGB carrier or arbitrary shader path is accepted by this narrow registry.
+
+## Suppressed colour liveness experiment
+
+`--pair-representation guarded_zero` is a separate execution experiment. Actual
+guarded bytecode retained Godot's default incoming CanvasItem colour sampling
+paths because the guaranteed-discard exits did not assign COLOR. This version
+writes `COLOR = vec4(0.0)` immediately before each existing unconditional
+discard. Those outputs remain suppressed; no transparent output or extra blend
+is substituted. Every owned expression, ownership branch and implicit palette
+sample remains literal, and an inverse recovers the guarded source exactly.
+
+The purpose is to permit dead-code elimination of the unused incoming colour
+on those exits. Actual emitted sample/control-flow structure, original finite
+pixel values and full-HD sustained frame costs must decide the result. Merely
+removing the previous pair's overhead does not establish a positive gameplay
+performance correction. Pair Main integration remains stopped, and no branch
+default, production renderer, cache/upload architecture or original gate changes.
