@@ -11,7 +11,7 @@ and rendering admission. **Disposition remains experimental, Draft/HOLD.**
 ## Byte-count shift: exact pixels, rejected execution correction
 
 Independent replay of the later corrected v2 Water artifact from
-[run48604079488](https://github.com/techrote/cybersand/actions/runs/48604079488)
+[run 48604079488](https://github.com/techrote/cybersand/actions/runs/48604079488)
 verified all 297 archive members, immutable source and input bindings, natural
 closure, original engine, log/terminal joins, four byte-exact stable captures
 and 33,177,600 finite float words. All 256 intervals per arm are retained.
@@ -41,7 +41,7 @@ active-gameplay FPS claim.
 ## Selected reuse: original Main60 repetition2 fails
 
 The selected reuse source ran the original explicit-domain-OFF Main route in
-[run48609518687](https://github.com/techrote/cybersand/actions/runs/48609518687),
+[run 48609518687](https://github.com/techrote/cybersand/actions/runs/48609518687),
 at exact source `940db7732a02a7b31c18a55df2344d192b325fc5`, tree
 `703b36b2aa3c41d97e696afed7fc1b4a59ec1eb9`. The original engine is
 `4.7.stable.official.5b4e0cb0f`. Independent replay verified all 53 archive
@@ -53,24 +53,118 @@ rehashable from it.
 
 The Main GDScript fixture is byte-identical to B, including its original
 60-second predicate. The outer process watchdog remains 600 seconds. The
-recorded child naturally exits1 after 77.241 seconds; it is not an outer
+recorded child naturally exits 1 after 77.241 seconds; it is not an outer
 watchdog termination. The terminal record contains 14 checks, zero captures
 and the failure `ordinary authored start installs`. The two required original
 captures were not produced.
 
-The requested-world submission marker is10,598 ms and return marker76,865 ms,
+The requested-world submission marker is 10,598 ms and return marker 76,865 ms,
 an interval of **66.267 seconds**. This is an application rendering boundary,
 not a direct measurement of D3DCompile. Owned cache inventories were empty
 immediately before launch; global driver/GPU cache coldness remains unverified.
 
 This is an **original Main60 failure**. The retained Water component saving
-does not establish reliable complete-shader startup or the preferred45-second
+does not establish reliable complete-shader startup or the preferred 45-second
 margin. No earlier B or withdrawn private-case pass is relabeled as this
 candidate's qualification.
 
 The provider ZIP SHA256 is
 `28c22a0cfdeda23d43d96af5f06fa1361a310b9ad8e54887ff1c00ab2ad682b4`.
 See the [independent original failure receipt](execution/reviews/specialist2/water-reuse-original-main-r2-independent-review.json).
-Other Main repetitions, cold90, original palette/backend and sampling results,
-followup ordinary scene controls, corrosion and rank remain separate until
-their exact terminal evidence is reviewed.
+The other original Main repetition and cold90 were subsequently replayed below.
+Neither changes this repetition's failed result.
+
+## Selected reuse: one original Main60 pass and a separate cold90 pass
+
+The first Main repetition in the same run and at the same source naturally
+completes in 73.664 seconds. Independent replay of all 111 provider members,
+the 2,002 source entries, 23 observer inputs and 44 original registrations was
+followed by the unchanged `validate_main` reader. It accepts all 125 original
+checks, exactly two 1920×1080 PNG captures with valid chunk checksums, and the
+actual complete-domain-OFF source-bound readiness records. The first requested
+world's submission 8,715 ms→return 65,752 ms spans 57.037 seconds. The later
+scene restart is retained separately and is not counted as another cold pass.
+
+The [Mainr1 receipt](execution/reviews/specialist2/water-reuse-original-main-r1-independent-review.json)
+binds provider ZIP SHA256
+`04581dc5a7c9c4d1e97e071a56362ce86327251717687244606d0780459e9258`.
+The selected source therefore has **one original Main60 pass and one failure**
+in this two-repetition population. This does not establish repeatability or the
+preferred 45-second engineering margin.
+
+The separate original full-history cold90 component also naturally passes:
+process 77.052 seconds, original first-return 68.534926 seconds, all four original
+rows present, positive natural frame progress, finite HDR output and the
+original changed-history/live-program controls. Independent replay checks all 75
+members, the same source/observer/original input populations, exact staged
+sources, the unchanged original cold reader and the unchanged child-cache
+custody reader. The actual full-history shader hash is
+`758cc908b1fb0f247eaa833d2558884c87dfd2c7426708d91fac6d134e496a31`.
+The original 90-second watchdog is retained. Proactive diagnostic capture was
+interrupted by the engine's natural exit; this is preserved in the receipt and
+does not represent a timeout.
+
+The [cold90 receipt](execution/reviews/specialist2/water-reuse-original-cold90-independent-review.json)
+binds provider ZIP SHA256
+`d143dab160c51e4d6df7c95428b5de2856573339335a62cf603dd448ddfa4dda`.
+Cold90 is the original candidate-only compilation/output component. It does
+not supply full-reference visual equivalence, strict 106-row/212-comparison
+qualification, Main readiness or direct compiler timing.
+
+## Corrected Workbench control
+
+The ordinary mixed-catalogue Workbench followup at source
+`e6e1b07202814ded3ceeed15f8175c5a57425201` naturally completes in
+[run 48609302079](https://github.com/techrote/cybersand/actions/runs/48609302079).
+All97 archive members and 33,177,600 finite float words are independently
+verified; the four before/after captures are exact and stable. All 256 intervals
+per arm use the corrected v2 boundary and are retained. This is the actual
+45-minute outer-envelope dispatch, with unchanged child clocks.
+
+Median interval is 706.633 ms for B and 703.128 ms for reuse, a 0.4960% decrease;
+mean interval decreases 0.3981%. The paired blocks decrease 0.4133% and 0.6106%,
+against baseline/candidate drift of −0.0429%/−0.2410%. The candidate's maximum
+interval is 748.946 ms versus B 741.886 ms, so this does not mean every frame
+improves. This serves as a useful no-regression control for the sampled
+mixed-catalogue workload; it is not a substantial performance gain or active
+gameplay/physical-GPU claim.
+
+See the [complete Workbench raw/vector receipt](execution/reviews/specialist2/water-reuse-workbench-v2-independent-review.json),
+provider ZIP SHA256
+`1c843909330d7a5151442cafdbe5622f3384c80fde82d83102164f54b5d7f6c4`.
+
+## Corrosion and oriented-rank evidence retained separately
+
+The initial corrosion cohort from
+[run 48597037356](https://github.com/techrote/cybersand/actions/runs/48597037356)
+has all 585 members verified, sixteen exact/stable captures across four scenes,
+and 132,710,400 finite float words. The original Water, Workbench and large-botany
+scenes remain controls; the separately labelled corrosion panels exercise
+IDs 29/65/117 with open and capped surfaces, both input histories and all 256
+condition bytes. No original scene is replaced.
+
+All timing vectors retain the known v1 queue-boundary limitation. Their
+descriptive median changes are +3.0696% for the directly affected corrosion
+panels, −0.2241% for large botany, −1.9382% for Water and −0.7441% for Workbench.
+No positive sustained result is established, and the target panel direction is
+adverse. This implementation remains unselected. See the
+[corrosion receipt](execution/reviews/specialist2/steady-corrosion-initial-independent-review.json),
+provider ZIP SHA256
+`838771d88250200e3d185fbba0c1305e6f8a9f779f9e700b7044785cdcd815a6`.
+
+The oriented-rank preflight in run 48604079488 independently verifies all 201
+members, five exact first/steady rows and 41,472,000 finite float words. The
+actual drawable matches the reviewed canonical source
+`8fe3836eb572ec9d62c74199e75796ab369ae98e1c0cfcc16a66c8c169807db8`
+plus the original bounded prefix. Short draw/sync samples are favourable but
+do not supply sustained acceptance. The compiler review identifies mixed
+lowering effects, so corrected full-HD vectors remain necessary before a
+selection. See the [rank preflight receipt](execution/reviews/specialist2/water-rank-preflight-independent-review.json),
+provider ZIP SHA256
+`95f0d0833f85f079b748dcc4c771d734486eec3d1e0b2b1de0467d0b583cf9ec`.
+
+Neither rank nor corrosion is combined with the retained partial reuse donor.
+Original palette/backend and sampling results, the large-botany v2 followup,
+and the rank v2 result remain separately recorded when their exact terminal
+artifacts are reviewed. Principal disposition and integration boundaries are
+unchanged.

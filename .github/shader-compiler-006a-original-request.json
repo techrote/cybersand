@@ -3,10 +3,10 @@
   "mission": "ADMISSION-003-SHADER-COMPILER-RENAISSANCE-006A",
   "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
   "shader_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
-  "population": "presentation-remaining",
-  "request_sequence": 6,
+  "population": "source",
+  "request_sequence": 7,
   "full_admission": false,
   "publish_runtime": false,
-  "selection": "Unchanged original prepass, current/previous history, emission and palette families for the modest Water execution donor; sampling already completed independently",
+  "selection": "Complete unchanged original source-controls group for Water execution donor, including 34/12/139/32 and domain/regional original assertions; no new shader candidate",
   "shader_implementation": "097fff3b161694bce6f8ab658137e78035f8f13a"
 }

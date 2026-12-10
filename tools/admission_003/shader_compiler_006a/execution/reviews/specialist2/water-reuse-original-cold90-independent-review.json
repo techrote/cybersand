@@ -1,0 +1,173 @@
+{
+  "schema": "cybersand.006a.specialist2.original-cold90-review.v1",
+  "provider": {
+    "id": 16436975251,
+    "name": "shader-compiler-006a-original-cold-r1-940db7732a02a7b31c18a55df2344d192b325fc5-48609518687-1",
+    "size_in_bytes": 738010,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16436975251",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16436975251/zip",
+    "expired": false,
+    "created_at": "2026-12-10T17:59:32Z",
+    "expires_at": "2027-03-10T17:52:59Z",
+    "updated_at": "2026-12-10T17:59:32Z",
+    "digest": "sha256:d143dab160c51e4d6df7c95428b5de2856573339335a62cf603dd448ddfa4dda",
+    "workflow_run": {
+      "id": 48609518687,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "renaissance/admission-003-shader-compiler-006a",
+      "head_sha": "940db7732a02a7b31c18a55df2344d192b325fc5"
+    }
+  },
+  "archive_sha256": "d143dab160c51e4d6df7c95428b5de2856573339335a62cf603dd448ddfa4dda",
+  "verified_zip_members": 75,
+  "source": "940db7732a02a7b31c18a55df2344d192b325fc5",
+  "tree": "703b36b2aa3c41d97e696afed7fc1b4a59ec1eb9",
+  "source_inputs_verified": 2002,
+  "observer_inputs_verified": 23,
+  "original_inputs_verified": 44,
+  "original_GDScript_and_Python_readers_exact_B": true,
+  "original_reader_replayed": true,
+  "child_custody_reader_replayed": true,
+  "readback": {
+    "original_report_sha256": "bcd16ef4f7c168f50953a820ed34eaa69489bb34dcfe74e1e80dcf7580444d52",
+    "populations": [
+      {
+        "population": "cold",
+        "process_seconds": 77.052,
+        "result": {
+          "summary": {
+            "driver": "opengl3_angle",
+            "failures": 0,
+            "first_return_usec": 68534926,
+            "full_history_transport": true,
+            "helper_sha256": "7968539edd3febdf1ce078b75070e8332e17ba5429d957b477d4e8faf28e94fa",
+            "readback": "lossless_rgba16f_via_packed_rgba8",
+            "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "rows": 4,
+            "scope": "Production shared side helper compiler discriminator; no Main or visual-equivalence acceptance",
+            "selected_variant_kind": "angle_full_history_transport",
+            "selected_variant_sha256": "758cc908b1fb0f247eaa833d2558884c87dfd2c7426708d91fac6d134e496a31",
+            "source_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c"
+          },
+          "rows": [
+            {
+              "cache": {
+                "active": true,
+                "experimental_full_history": true,
+                "logical_size": "(181, 101)",
+                "reason": "world_samples_reused",
+                "rendering_contract": "canonical_full_history",
+                "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+                "shader_shared": true,
+                "side_active": false,
+                "side_raster": false,
+                "side_shader_shared": true,
+                "side_size": "(512, 512)",
+                "size": "(362, 101)"
+              },
+              "draw_usec": 68243768,
+              "finite": true,
+              "frame_sha256": "8ef8a99faebaa0f9c8d1b2d3c90bd1f522452ce36df4e164bc46ec9a0d61a601",
+              "name": "ordinary_architecture",
+              "natural_delta": 1,
+              "returned_usec": 72422777,
+              "submitted_usec": 4179009
+            },
+            {
+              "cache": {
+                "active": true,
+                "experimental_full_history": true,
+                "logical_size": "(362, 202)",
+                "reason": "full_history_world_samples_reused",
+                "rendering_contract": "canonical_full_history",
+                "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+                "shader_shared": true,
+                "side_active": true,
+                "side_raster": false,
+                "side_shader_shared": true,
+                "side_size": "(724, 202)",
+                "size": "(362, 101)"
+              },
+              "draw_usec": 160261,
+              "finite": true,
+              "frame_sha256": "a46cc9967683ac3848253ba0e40451f33f399480524c25441b90df1179a51b1d",
+              "name": "grid_history",
+              "natural_delta": 1,
+              "returned_usec": 74032485,
+              "submitted_usec": 73872224
+            },
+            {
+              "cache": {
+                "active": false,
+                "experimental_full_history": true,
+                "logical_size": "(362, 202)",
+                "reason": "full_history_at_physical_samples",
+                "rendering_contract": "canonical_full_history",
+                "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+                "shader_shared": true,
+                "side_active": true,
+                "side_raster": true,
+                "side_shader_shared": true,
+                "side_size": "(1920, 540)",
+                "size": "(362, 101)"
+              },
+              "draw_usec": 2097,
+              "finite": true,
+              "frame_sha256": "9426f860ef00e7763d10ce8d359235e2dd991d972b6072c4cde2789a1702c367",
+              "name": "raster_history",
+              "natural_delta": 1,
+              "returned_usec": 75639970,
+              "submitted_usec": 75637873
+            },
+            {
+              "cache": {
+                "active": false,
+                "experimental_full_history": true,
+                "logical_size": "(362, 202)",
+                "reason": "full_history_at_physical_samples",
+                "rendering_contract": "canonical_full_history",
+                "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+                "shader_shared": true,
+                "side_active": true,
+                "side_raster": true,
+                "side_shader_shared": true,
+                "side_size": "(1920, 540)",
+                "size": "(362, 101)"
+              },
+              "draw_usec": 2169,
+              "finite": true,
+              "frame_sha256": "d560395e66ef405d887c478574f792270cb68104f21c507521ab419ef000c432",
+              "name": "raster_live_program",
+              "natural_delta": 1,
+              "returned_usec": 76111301,
+              "submitted_usec": 76109132
+            }
+          ]
+        }
+      }
+    ],
+    "original_result": "passed",
+    "visual_comparisons": null
+  },
+  "process": {
+    "status": "passed",
+    "returncode": 0,
+    "natural_completion": true,
+    "timeout_kind": null,
+    "timeout_seconds": 90,
+    "seconds": 77.052,
+    "capture_error": "diagnostic capture interrupted when engine exited",
+    "diagnostic_error": false
+  },
+  "cold90": "PASS",
+  "first_return_usec": 68534926,
+  "rows": 4,
+  "owned_prelaunch_cache_roots_empty": true,
+  "global_driver_GPU_cache_coldness": "unverified",
+  "capture_diagnostic": "Original proactive diagnostic capture was interrupted by the engine natural exit; this is retained and not a timeout or numerical equivalence claim.",
+  "scope": "Original separate cold90 natural-completion component. Original row/HDR/progression/control predicates pass; no full-reference visual equivalence, strict106/212, Main, direct compiler timing or full admission credit.",
+  "application_admission": false,
+  "full_numerical_qualification": false,
+  "physical_acceptance": false
+}

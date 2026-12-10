@@ -1,0 +1,417 @@
+{
+  "schema": "cybersand.006a.specialist2.original-Main-pass-review.v1",
+  "provider": {
+    "id": 16435494823,
+    "name": "shader-compiler-006a-original-main-r1-940db7732a02a7b31c18a55df2344d192b325fc5-48609518687-1",
+    "size_in_bytes": 5257230,
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16435494823",
+    "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16435494823/zip",
+    "expired": false,
+    "created_at": "2026-12-10T17:59:09Z",
+    "expires_at": "2027-03-10T17:52:59Z",
+    "updated_at": "2026-12-10T17:59:09Z",
+    "digest": "sha256:04581dc5a7c9c4d1e97e071a56362ce86327251717687244606d0780459e9258",
+    "workflow_run": {
+      "id": 48609518687,
+      "repository_id": 1350077435,
+      "head_repository_id": 1350077435,
+      "head_branch": "renaissance/admission-003-shader-compiler-006a",
+      "head_sha": "940db7732a02a7b31c18a55df2344d192b325fc5"
+    }
+  },
+  "archive_sha256": "04581dc5a7c9c4d1e97e071a56362ce86327251717687244606d0780459e9258",
+  "verified_zip_members": 111,
+  "source": "940db7732a02a7b31c18a55df2344d192b325fc5",
+  "tree": "703b36b2aa3c41d97e696afed7fc1b4a59ec1eb9",
+  "source_inventory_verified": 2002,
+  "observer_inputs_verified": 23,
+  "original_inputs_verified": 44,
+  "original_Main_fixture_exact_B": true,
+  "canonical_shader_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+  "materialized_LFS_objects_joined_to_hosted_receipt": [
+    {
+      "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+      "bytes": 7892480,
+      "Git_pointer_and_original_B_identity_and_hosted_acquisition_joined": true
+    },
+    {
+      "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+      "bytes": 9985536,
+      "Git_pointer_and_original_B_identity_and_hosted_acquisition_joined": true
+    },
+    {
+      "path": "godot/tools/gentek_reciprocal.exe",
+      "sha256": "1bff45147960e6b479e30978a975c3fb8eb8f4e6acb376223a3a7ba2b04a9440",
+      "bytes": 3290624,
+      "Git_pointer_and_original_B_identity_and_hosted_acquisition_joined": true
+    }
+  ],
+  "binary_bytes_not_rehashed_from_this_archive": true,
+  "engine": {
+    "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+    "archive_size": 83764371,
+    "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+    "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "original_deadline_seconds": 60,
+  "original_outer_watchdog_seconds": 600,
+  "material_domain": "off",
+  "process": {
+    "natural_completion": true,
+    "returncode": 0,
+    "status": "passed",
+    "seconds": 73.664,
+    "timeout_kind": null,
+    "timeout_seconds": 600.0
+  },
+  "terminal": {
+    "captures": [
+      {
+        "height": 1080,
+        "path": "D:\\a\\cybersand\\cybersand\\build\\shader-compiler-006a\\original\\01-test_cumulative_mechanical_workbench\\captures/cumulative-mechanical-authoring.png",
+        "saved": true,
+        "specimen": "cumulative-mechanical-authoring",
+        "width": 1920
+      },
+      {
+        "height": 1080,
+        "path": "D:\\a\\cybersand\\cybersand\\build\\shader-compiler-006a\\original\\01-test_cumulative_mechanical_workbench\\captures/cumulative-mechanical-fragments.png",
+        "saved": true,
+        "specimen": "cumulative-mechanical-fragments",
+        "width": 1920
+      }
+    ],
+    "checks": 125,
+    "display": "Windows",
+    "engine": "4.7-stable (official)",
+    "failures": [],
+    "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+    "ok": true,
+    "platform": "Windows",
+    "records": [
+      {
+        "body_count": 4,
+        "native_instance_id": -9223371941358860716,
+        "native_tick": 1,
+        "phase": "admitted",
+        "scenario": "authoring",
+        "wood": 2304
+      }
+    ],
+    "renderer": "gl_compatibility"
+  },
+  "actual_capture_count": 2,
+  "required_original_captures": 2,
+  "requested_world_submission_msec": 8715,
+  "requested_world_return_msec": 65752,
+  "requested_world_interval_msec": 57037,
+  "prelaunch_owned_cache_roots_empty": true,
+  "prelaunch_cache_inventory_sha256": "ad5ffda6cc9c98ceaf2969a5a19a82fbcbb144d74ddb8a5bd8573a0e4487ef9e",
+  "global_driver_gpu_cache_coldness": "unverified",
+  "result": "ORIGINAL_MAIN60_PASS",
+  "claim": "Original125-assertion natural zero-exit route, exact two1920x1080 captures and complete-domain OFF readiness accepted by the unchanged source-pinned reader. One pass is not repeatability or useful45s margin; requested-world interval is not D3DCompile duration.",
+  "original_reader_replayed": true,
+  "reader_result": {
+    "terminal": {
+      "captures": [
+        {
+          "height": 1080,
+          "path": "D:\\a\\cybersand\\cybersand\\build\\shader-compiler-006a\\original\\01-test_cumulative_mechanical_workbench\\captures/cumulative-mechanical-authoring.png",
+          "saved": true,
+          "specimen": "cumulative-mechanical-authoring",
+          "width": 1920
+        },
+        {
+          "height": 1080,
+          "path": "D:\\a\\cybersand\\cybersand\\build\\shader-compiler-006a\\original\\01-test_cumulative_mechanical_workbench\\captures/cumulative-mechanical-fragments.png",
+          "saved": true,
+          "specimen": "cumulative-mechanical-fragments",
+          "width": 1920
+        }
+      ],
+      "checks": 125,
+      "display": "Windows",
+      "engine": "4.7-stable (official)",
+      "failures": [],
+      "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+      "ok": true,
+      "platform": "Windows",
+      "records": [
+        {
+          "body_count": 4,
+          "native_instance_id": -9223371941358860716,
+          "native_tick": 1,
+          "phase": "admitted",
+          "scenario": "authoring",
+          "wood": 2304
+        }
+      ],
+      "renderer": "gl_compatibility"
+    },
+    "ready_rows": [
+      {
+        "authored_actor_count": 0,
+        "executable_path": "D:/a/_temp/godot-windows/Godot_v4.7-stable_win64.exe",
+        "first_requested_world_draw_generation": 2,
+        "first_requested_world_drawn": true,
+        "material_publication": {
+          "backend": "full",
+          "backend_submit_usec": 518,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 8,
+          "driver": "opengl3_angle",
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 1038,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": "[P: (0, 0), S: (0, 0)]",
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "proved_prefix_region": "[P: (0, 0), S: (0, 0)]",
+            "publication_count": 0,
+            "reason": "material_domain_disabled",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "off",
+          "palette_material_domain_requested": false,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": "(0, 0)",
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "owner_or_cache_unavailable",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 524288,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "native_rendezvous": {
+          "enabled": false,
+          "fixed_physics_delta": 0.0166666666666667,
+          "max_frame_wait_usec": 16667,
+          "mode": "off",
+          "poll_usec": 250,
+          "render_marker_meaning": "Earlier RenderingServer calls returned; not GPU completion, scanout or a draw identity.",
+          "render_overlap_available": false,
+          "separate_render_thread": false,
+          "waits_for_native_sample": true
+        },
+        "native_tick": 0,
+        "ok": true,
+        "palette_cache": {
+          "active": true,
+          "experimental_full_history": false,
+          "logical_size": "(484, 274)",
+          "reason": "world_samples_reused",
+          "rendering_contract": "selected_shader",
+          "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+          "shader_shared": true,
+          "side_active": false,
+          "side_raster": false,
+          "side_shader_shared": false,
+          "side_size": "(512, 512)",
+          "size": "(968, 274)"
+        },
+        "palette_shader": {
+          "absent_material_families": 0,
+          "full_history_transport": false,
+          "program_specialization": "none",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+          "variant": "angle_bounded_crossfade",
+          "variant_sha256": "be855bd4f4fa69e92f316c22d2b615ef1f242e47fb9d41acc9850cfc1f808485"
+        },
+        "pending_hard_chunks": 0,
+        "physics_publication": "combined",
+        "physics_required": false,
+        "process_id": 1780,
+        "production_owned_requested": false,
+        "project_path": "D:/a/cybersand/cybersand/godot/",
+        "rapier_initialized": false,
+        "rendering_driver": "opengl3_angle",
+        "root_hdr_2d": true,
+        "scene_path": "res://main.tscn",
+        "snapshot_serial": 3618,
+        "source": "940db7732a02a7b31c18a55df2344d192b325fc5",
+        "uploaded_revision": 2,
+        "video_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "workbench_installed": true,
+        "world_generation": 2
+      },
+      {
+        "authored_actor_count": 0,
+        "executable_path": "D:/a/_temp/godot-windows/Godot_v4.7-stable_win64.exe",
+        "first_requested_world_draw_generation": 2,
+        "first_requested_world_drawn": true,
+        "material_publication": {
+          "backend": "full",
+          "backend_submit_usec": 453,
+          "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+          "candidate_tiles": 1,
+          "content_cache_usec": 8,
+          "driver": "opengl3_angle",
+          "fallback_reason": "",
+          "full_image_slots": 2,
+          "full_image_slots_requested": "",
+          "gpu_storage_format": "RG8",
+          "image_patch_usec": 1067,
+          "logical_source_format": "RG8",
+          "mode": "full",
+          "palette_material_domain": {
+            "absent_families": 0,
+            "active": false,
+            "captured_region": "[P: (0, 0), S: (0, 0)]",
+            "classification_usec": 0,
+            "classified_bytes": 0,
+            "proved_prefix_region": "[P: (0, 0), S: (0, 0)]",
+            "publication_count": 0,
+            "reason": "material_domain_disabled",
+            "region_capture_usec": 0,
+            "region_exact_prefix": false,
+            "region_prefix_elapsed_usec": 0,
+            "region_prefix_predicates": 0,
+            "region_revision": 0,
+            "retained_publications": 0,
+            "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+          },
+          "palette_material_domain_policy": "off",
+          "palette_material_domain_requested": false,
+          "palette_static_region": {
+            "active": false,
+            "fills": 0,
+            "guarded_fill_returns": 0,
+            "guarded_reuse_returns": 0,
+            "halo": 8,
+            "logical_size": "(0, 0)",
+            "max_storage_texels": 1048576,
+            "pending_draw": false,
+            "reason": "owner_or_cache_unavailable",
+            "reuse_updates": 0,
+            "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+          },
+          "palette_static_region_requested": false,
+          "policy": "",
+          "requested_mode": "full",
+          "submitted_bytes": 524288,
+          "tile_assembly_usec": 0,
+          "tile_count": 1,
+          "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+          "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+          "updated_tiles": 1
+        },
+        "native_rendezvous": {
+          "enabled": false,
+          "fixed_physics_delta": 0.0166666666666667,
+          "max_frame_wait_usec": 16667,
+          "mode": "off",
+          "poll_usec": 250,
+          "render_marker_meaning": "Earlier RenderingServer calls returned; not GPU completion, scanout or a draw identity.",
+          "render_overlap_available": false,
+          "separate_render_thread": false,
+          "waits_for_native_sample": true
+        },
+        "native_tick": 0,
+        "ok": true,
+        "palette_cache": {
+          "active": true,
+          "experimental_full_history": false,
+          "logical_size": "(484, 274)",
+          "reason": "world_samples_reused",
+          "rendering_contract": "selected_shader",
+          "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+          "shader_shared": true,
+          "side_active": false,
+          "side_raster": false,
+          "side_shader_shared": false,
+          "side_size": "(512, 512)",
+          "size": "(968, 274)"
+        },
+        "palette_shader": {
+          "absent_material_families": 0,
+          "full_history_transport": false,
+          "program_specialization": "none",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "93194f3295545a718a388636c09044c3ce2061b188d8f28f0a11f1dde1cb2b0c",
+          "variant": "angle_bounded_crossfade",
+          "variant_sha256": "be855bd4f4fa69e92f316c22d2b615ef1f242e47fb9d41acc9850cfc1f808485"
+        },
+        "pending_hard_chunks": 0,
+        "physics_publication": "combined",
+        "physics_required": false,
+        "process_id": 1780,
+        "production_owned_requested": false,
+        "project_path": "D:/a/cybersand/cybersand/godot/",
+        "rapier_initialized": false,
+        "rendering_driver": "opengl3_angle",
+        "root_hdr_2d": true,
+        "scene_path": "res://main.tscn",
+        "snapshot_serial": 29,
+        "source": "940db7732a02a7b31c18a55df2344d192b325fc5",
+        "uploaded_revision": 2,
+        "video_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "workbench_installed": true,
+        "world_generation": 2
+      }
+    ],
+    "captures": [
+      {
+        "specimen": "cumulative-mechanical-authoring",
+        "sha256": "76c60edd31e4b80a77e1d4dec4875816e6fa57590b6dff9f7b831d969c5e8727",
+        "bytes": 83922,
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      {
+        "specimen": "cumulative-mechanical-fragments",
+        "sha256": "6741ba939ca547ac8fd72aa0bd667760da1de67c633e755c90d183aadaf1ded2",
+        "bytes": 88030,
+        "size": [
+          1920,
+          1080
+        ]
+      }
+    ],
+    "original_Main60_natural_pass": true,
+    "process_seconds": 73.664,
+    "timing_scope": "Complete original process; its unchanged internal Main startup predicate is 60 seconds"
+  },
+  "direct_compiler_duration_observed_here": false,
+  "caches_after_run_are_not_API_call_counts": true,
+  "selected_as_compiler_correction": false
+}
