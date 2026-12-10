@@ -1,0 +1,22 @@
+{
+  "schema": "cybersand.006a.specialist2.persistent-volume2-readback.v1",
+  "library_file_id": "libfile_1ce488bbe600819198daaee8ac997db9",
+  "file_id": "file_000000006ed08243bb254857005e75a3",
+  "file_name": "CYBERSAND-006A-Full-HD-Experiments-02.zip",
+  "version": 0,
+  "bytes": 330747434,
+  "sha256": "05ab3d742397366174cf8a8e2f97ad584938c39da2a10c37a76549d52e6b1582",
+  "native_link": "https://chatgpt.com/library?file_id=libfile_1ce488bbe600819198daaee8ac997db9&account_id=personal",
+  "pinned_transfer_ids_match_saved_receipt": true,
+  "materialization": "Authorized Library helper with original expected SHA256; independently rehashed actual downloaded bytes afterward",
+  "identity_xattrs_verified": {
+    "user.library-file-id": "libfile_1ce488bbe600819198daaee8ac997db9",
+    "user.library-file-version": "0"
+  },
+  "internal_archive_review_sha256": "be9bfa3437cbfe995ca2a73e4c0979540a52d6ed1a1f649588ff572fb6e9459d",
+  "identical_to_independently_verified_335_member_archive": true,
+  "transient_readback_path": "/workspace/scratch/f9fd77497bad/specialist2-library-readback-volume2/CYBERSAND-006A-Full-HD-Experiments-02.zip",
+  "original_local_archive_retained": "/workspace/scratch/f9fd77497bad/006a-deliverables/CYBERSAND-006A-Full-HD-Experiments-02.zip",
+  "transient_duplicate_removed": true,
+  "result": "PERSISTENT_BYTES_AND_IDENTITY_VERIFIED"
+}

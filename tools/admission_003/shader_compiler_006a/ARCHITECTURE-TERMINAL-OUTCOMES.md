@@ -111,6 +111,23 @@ Cold90 is the original candidate-only compilation/output component. It does
 not supply full-reference visual equivalence, strict 106-row/212-comparison
 qualification, Main readiness or direct compiler timing.
 
+The separate original natural full-history companion in
+[run 48612375926](https://github.com/techrote/cybersand/actions/runs/48612375926)
+also passes independent replay at source
+`c87c4ee2ee09e74bc11da930bcc0a18e73ebf5de`: smoke has two rows and naturally
+completes in 172.835 seconds; full has six rows and completes in 296.130 seconds,
+within the unchanged 600/1200-second process bounds. All 109 provider members,
+2,002 source entries, observer/original registrations, exact staged sources and
+the original pure reader plus child-cache reader are checked. The reference
+remains its original frozen Q program. Settled endpoint equivalence and the
+added cost of nonendpoint full history retain their different original
+contracts; this is not relabeled as a B-versus-S gameplay speedup or a full
+106/212 visual result.
+
+See the [natural companion receipt](execution/reviews/specialist2/water-reuse-original-natural-independent-review.json),
+provider ZIP SHA256
+`d79c01e72d05fd5f9249d2774e68d0eec1484f4b2822d2cd17771036fc65b53d`.
+
 ## Corrected Workbench control
 
 The ordinary mixed-catalogue Workbench followup at source
@@ -215,3 +232,12 @@ raw frame files were extracted during verification.
 See the [volume2 verification receipt](execution/reviews/specialist2/recovery-volume2-independent-review.json).
 This archive closes the retained v1 experiments; corrected Water and original
 qualification evidence are delivered separately.
+
+The saved volume was then independently materialized through the authorized
+file helper into a fresh directory. Its actual downloaded size and SHA256 match
+the archive above, and the returned backing ID
+`file_000000006ed08243bb254857005e75a3`, stable ID
+`libfile_1ce488bbe600819198daaee8ac997db9`, version 0 and local identity attributes
+match the save receipt. Only the verified transient duplicate was removed after
+the readback receipt was written; the original archive is retained. See the
+[persistent byte/identity receipt](execution/reviews/specialist2/library-volume2-independent-readback.json).
