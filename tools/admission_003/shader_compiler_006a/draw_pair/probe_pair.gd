@@ -292,7 +292,7 @@ func run() -> void:
 		"guarded ownership is bounded pair only")
 	if request.arm == "single":
 		check(request.mode == "direct" and request.domain == "complete-bounded" and request.driver == "opengl3_angle"
-			and request.single_candidate in ["indexed_result", "neighbor_consumers", "overlay_override", "particle_density_guard"], "registered direct single-program source")
+			and request.single_candidate in ["indexed_result", "neighbor_consumers", "overlay_override", "particle_density_guard", "cell_owner_final", "corrosion_contribution_guard", "neighbor_complement"], "registered direct single-program source")
 	else:
 		check(request.single_candidate == null, "unexpected single-program source")
 	check(RenderingServer.get_current_rendering_driver_name() == request.driver, "actual requested backend")

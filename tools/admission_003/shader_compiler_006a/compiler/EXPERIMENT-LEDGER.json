@@ -1845,5 +1845,62 @@
     "006a_scope": "shader execution/evaluation",
     "006c_scope": "presentation,texture transfers,rendering-resource management",
     "old_candidates": "retained recoverable; no promotion without sustained and numerical qualification"
+  },
+  "execution_screens": [
+    {
+      "candidate": "neighbor_consumers",
+      "run": 48593657735,
+      "source": "1adba68d952d921ca0bde877c53c83f03d83a754",
+      "artifact_id": 16427422073,
+      "archive_sha256": "7ba0dfe3bcc2d764f45bcc5dc95a8609553aa9bddd4720629463e659cd29123f",
+      "members": 201,
+      "strict_first_and_steady_raw": "exact finite stable5/5",
+      "whole_graph_draw_sync_median_usec": {
+        "baseline": 218984,
+        "single": 217502
+      },
+      "sustained_performance_credit": false,
+      "scope": "Unbalanced B then C;3draw+sync samples per row; only an actual pixel preflight."
+    },
+    {
+      "candidate": "particle_density_guard",
+      "run": 48593657735,
+      "source": "1adba68d952d921ca0bde877c53c83f03d83a754",
+      "artifact_id": 16427384962,
+      "archive_sha256": "9bab3af2207e6f03876ef9f17b8d3b8f7a3e35e087c9abf00b193893eca27ac6",
+      "members": 201,
+      "strict_first_and_steady_raw": "exact finite stable5/5",
+      "whole_graph_draw_sync_median_usec": {
+        "baseline": 197512,
+        "single": 199464
+      },
+      "sustained_performance_credit": false,
+      "scope": "Unbalanced B then C;3draw+sync samples per row; only an actual pixel preflight."
+    },
+    {
+      "candidate": "overlay_override",
+      "run": 48593657735,
+      "source": "1adba68d952d921ca0bde877c53c83f03d83a754",
+      "artifact_id": 16428656923,
+      "archive_sha256": "bd37ada7ee87bbdfcf5666bbf4100cf47ae103fd8a89a99bbe61968644ffe77c",
+      "members": 201,
+      "strict_first_and_steady_raw": "exact finite stable5/5",
+      "whole_graph_draw_sync_median_usec": {
+        "baseline": 211352,
+        "single": 215933
+      },
+      "sustained_performance_credit": false,
+      "scope": "Unbalanced B then C;3draw+sync samples per row; only an actual pixel preflight."
+    }
+  ],
+  "particle_execution_rejection": {
+    "status": "withdrawn_from_full_HD_before_dispatch",
+    "source_remains_recoverable": true,
+    "actual_dxbc": "04662810bf0679f78bdae1a917f319494b3a1cb02c5b4d423caf5185a3ab1795",
+    "reason": "Actual D3D11 executable retains all original hash/distance operations and adds18 ANDs. HLSL guard is flattened; no work-removal claim survives.",
+    "baseline_instructions": 19386,
+    "candidate_instructions": 19404,
+    "baseline_and_candidate_dp3": 1200,
+    "baseline_and_candidate_frc": 2175
   }
 }

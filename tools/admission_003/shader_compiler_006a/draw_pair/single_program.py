@@ -19,9 +19,13 @@ import result_array
 import predicate_guards
 sys.path.insert(0, str(HERE.parent / "compiler"))
 import particle_density_guard
+import neighbor_predicate
+sys.path.insert(0, str(HERE.parent))
+import build_cell_owner_specimen
+import build_corrosion_gate_specimen
 
 PROGRAM = "indexed_result"
-PROGRAMS = (PROGRAM, "neighbor_consumers", "overlay_override", "particle_density_guard")
+PROGRAMS = (PROGRAM, "neighbor_consumers", "overlay_override", "particle_density_guard", "cell_owner_final", "corrosion_contribution_guard", "neighbor_complement")
 PRIVATE_COMMIT = "70fd72f1fa17ac20f60028e6fbbbb760a17d7dc0"
 BASELINE_SHA256 = "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673"
 PRIVATE_SHA256 = "7e758d9759d8cbc5b452edef32ee803c8e1387101ca44758c1dc84bc4315e3bc"
@@ -36,7 +40,10 @@ def generate_runtime_shader(baseline: bytes, private: bytes, program: str) -> tu
     if program in PROGRAMS and program != PROGRAM:
         if sha(baseline) != BASELINE_SHA256 or private != b"":
             raise ValueError("Execution candidates use only exact B, no private intermediate")
-        constructor = particle_density_guard if program == "particle_density_guard" else predicate_guards
+        constructor = {"particle_density_guard": particle_density_guard,
+                       "neighbor_complement": neighbor_predicate,
+                       "cell_owner_final": build_cell_owner_specimen,
+                       "corrosion_contribution_guard": build_corrosion_gate_specimen}.get(program, predicate_guards)
         output, proof = constructor.generate_runtime_shader(baseline, program)
         return output, {"program": program, "baseline_sha256": BASELINE_SHA256,
                         "portable_source_identity_exact": True, "execution_proof": proof,

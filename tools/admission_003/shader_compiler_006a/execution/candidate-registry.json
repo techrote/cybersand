@@ -32,6 +32,36 @@
           "shader_sha256": "bf83aa4d03246ac22bfefeb08b3c0910a700ba1380925c4e0fa09d332a339970"
         }
       ]
+    },
+    "cell_owner_final": {
+      "kind": "single",
+      "constructor": "tools/admission_003/shader_compiler_006a/build_cell_owner_specimen.py",
+      "programs": [
+        {
+          "arm": "cell_owner_final",
+          "shader_sha256": "18fc720fffa38f8b460b09c5cee6563910eecaaae7a166deacc2bc7096dc2456"
+        }
+      ]
+    },
+    "corrosion_contribution_guard": {
+      "kind": "single",
+      "constructor": "tools/admission_003/shader_compiler_006a/build_corrosion_gate_specimen.py",
+      "programs": [
+        {
+          "arm": "corrosion_contribution_guard",
+          "shader_sha256": "3d38e55cc058bc35d17cd78a62bbdbc323a2a568f9b861b4e8f3c87e526a084e"
+        }
+      ]
+    },
+    "neighbor_complement": {
+      "kind": "single",
+      "constructor": "tools/admission_003/shader_compiler_006a/compiler/neighbor_predicate.py",
+      "programs": [
+        {
+          "arm": "neighbor_complement",
+          "shader_sha256": "7798ed1bc97628af13cafa4484c96706d315b4a3382d9ff6b12ec915db76eaca"
+        }
+      ]
     }
   }
 }

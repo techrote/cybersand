@@ -1,0 +1,47 @@
+{
+  "schema": "cybersand.006a.steady-request.v1",
+  "sequence": 1,
+  "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "priority": "sustained-gameplay-rendering",
+  "history": "ordinary",
+  "body_coverage_control_only_for": "overlay_override",
+  "candidates": [
+    "neighbor_complement",
+    "overlay_override",
+    "cell_owner_final",
+    "corrosion_contribution_guard"
+  ],
+  "publish_runtime": false,
+  "interpretation": "B/C/C/B, 128 natural post-draw intervals per block after 24 warmup frames, unchanged 1920x1080 graph, four finite stable byte-exact RGBA32F controls. Actual adapter is recorded; this fixed-input component experiment does not claim active simulation or Workbench UI throughput.",
+  "new_candidate_original_pixel_preflight": [
+    "neighbor_complement",
+    "cell_owner_final",
+    "corrosion_contribution_guard"
+  ],
+  "withdrawn_before_dispatch": {
+    "particle_density_guard": "Actual DXBC retains all original hash/distance work and adds18 ANDs; no sustained work-removal hypothesis survives. Full raw pixel/source/bytecode evidence retained."
+  },
+  "common_original_scenes": [
+    "water",
+    "workbench",
+    "botanical-large"
+  ],
+  "targeted_scenes": {
+    "neighbor_complement": [
+      "legacy-plant-cells"
+    ],
+    "cell_owner_final": [
+      "legacy-plant-cells"
+    ],
+    "corrosion_contribution_guard": [
+      "corrosion-panels"
+    ],
+    "overlay_override": [
+      "mechanical",
+      "body-coverage-control"
+    ]
+  },
+  "deferred_representation": {
+    "neighbor_consumers": "Exact original union guard remains recoverable with actual pixel/DXBC evidence; expensive predicate motivates the independently proven complement. No sustained gain is attributed to either representation."
+  }
+}

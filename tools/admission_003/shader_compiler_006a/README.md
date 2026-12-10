@@ -27,6 +27,35 @@ inverses and parser checks are preliminary controls; actual sustained frame
 and numerical outcomes determine selection. Physical-GPU and whole-application
 claims require their own evidence.
 
+## Actual execution screening and sustained measurement
+
+[Execution run48593657735](https://github.com/techrote/cybersand/actions/runs/48593657735)
+completed all three candidate jobs. Neighbour-consumer, particle-density and
+final-overlay candidates each retained byte-exact finite first and steady HDR
+buffers in all five original-material screen rows. Complete raw artifact
+identities are in `execution/SCREEN-RESULTS.json`. Two independent specialists
+replayed the raw bytes and process/source custody. These small, unbalanced
+three-sample draw+sync screens grant no sustained performance credit.
+
+Actual particle DXBC retained all original hash/distance work and added18ANDs:
+that candidate is withdrawn from full-HD timing before dispatch, with source,
+raw pixels and emitted programs retained. The neighbour guard survives as real
+conditional sampling, but its eligibility predicate is expensive. A separate
+complement representation is being evaluated without changing the material
+functions or authored arithmetic. Overlay gains must be demonstrated in ordinary
+scenes as well as the separately labelled enlarged-body control.
+
+The source-pinned `qualification/steady_state` observer measures actual natural
+1920×1080 B/C/C/B frames, records every interval and tail, requires stable finite
+raw HDR byte equality, and retains actual adapter/engine/source/input identities.
+Original Water, catalogue, mechanical and large botanical components retain
+original fixtures; additive cellular/corrosion panels identify affected-material
+cost. These are component workloads, not active simulation or Workbench UI FPS.
+The original active/paused Main1080 observer is separately bound to genuine B
+native/Rapier binaries; it preserves all eight600-sample windows, original
+fixture/reader and deadlines. CacheON/OFF in that original population is context,
+not shader-candidate attribution or a changed default.
+
 ## Current measured direction — 10 December 2026
 
 The active palette remains B. Eleven completed balanced direct matrices and an
