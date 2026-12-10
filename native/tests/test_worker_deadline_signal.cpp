@@ -258,6 +258,98 @@ void concurrent_statistics_and_terminal_accounting() {
            "quiescent notification sequence matches the actual notification population");
     (void)observations.load(std::memory_order_relaxed);
 }
+
+void native_inner_wait_contract(bool retained_poll) {
+    const auto relative = [retained_poll](Signal& signal, std::int64_t usec, std::uint64_t sequence,
+                                         std::int64_t slice = 250, bool clip = false) {
+        return retained_poll ? signal.wait_until_poll_usec(usec, sequence, slice, clip)
+                             : signal.wait_until_usec(usec, sequence, slice, clip);
+    };
+    const auto absolute = [retained_poll](Signal& signal, Clock::time_point deadline, std::uint64_t sequence) {
+        return retained_poll ? signal.wait_until_poll(deadline, sequence)
+                             : signal.wait_until(deadline, sequence);
+    };
+    {
+        Signal signal;
+        const auto sequence = signal.sequence();
+        expect(absolute(signal, Clock::now()-1ms, sequence) == Result::deadline,
+               "expired absolute inner deadline never renews a pre-entry budget");
+        expect(relative(signal, 0, sequence) == Result::deadline && relative(signal, -1, sequence) == Result::deadline,
+               "zero and negative native inner budgets do not wait");
+        signal.notify();
+        expect(relative(signal, 1'000'000, sequence) == Result::notification,
+               "notification before native inner entry is retained");
+        expect(signal.statistics().get(Counter::calls) == 0,
+               "early absolute/sequence returns invent no inner calls or physical work");
+    }
+    {
+        Signal signal;
+        const auto began = Clock::now();
+        expect(relative(signal, 5'000, signal.sequence()) == Result::deadline && elapsed_us(began) >= 5'000,
+               "native inner waits retain the required wall-clock pacing interval");
+        const auto stats = signal.statistics();
+        const auto calls = stats.get(Counter::calls);
+        expect(calls > 0 && stats.get(Counter::completed_calls) == calls &&
+               stats.get(Counter::returned_deadline) == calls && !stats.wait_active,
+               "quiescent native inner slices account exactly and release the outer claim");
+        expect(stats.get(Counter::requested_total_usec) == calls*250 && stats.get(Counter::requested_max_usec) == 250,
+               "default inner path requests complete250us slices including the final fraction");
+        if (retained_poll) {
+            expect(stats.get(Counter::retained_poll_calls) == calls &&
+                   stats.get(Counter::retained_poll_requested_total_usec) == calls*250,
+                   "retained-helper ablation records every exact production-helper call");
+            expect(stats.get(Counter::portable_wait_calls) == 0 && stats.get(Counter::wait_multiple_calls) == 0 &&
+                   stats.get(Counter::fallback_calls) == 0,
+                   "retained-helper ablation uses no event/CV substitute or inferred fallback");
+            expect(stats.get(Counter::retained_poll_duration_max_nsec) <= stats.get(Counter::retained_poll_duration_total_nsec),
+                   "retained helper duration maximum is bounded by its total after join");
+        } else {
+            expect(stats.get(Counter::portable_wait_calls) == calls && stats.get(Counter::retained_poll_calls) == 0,
+                   "event-mode portable inner path uses its distinct CV wait mechanism");
+        }
+    }
+    {
+        Signal signal;
+        const auto began = Clock::now();
+        expect(relative(signal, 5'000, signal.sequence(), 50'000, true) == Result::deadline && elapsed_us(began) >= 5'000,
+               "explicit clipped-final mode still reaches the unchanged native deadline");
+        const auto stats = signal.statistics();
+        expect(stats.get(Counter::calls) > 0 && stats.get(Counter::requested_max_usec) <= 5'000 &&
+               stats.get(Counter::requested_total_usec) <= stats.get(Counter::calls)*5'000,
+               "clipped-final mode ceil-rounds remaining time within its original relative budget");
+    }
+    {
+        Signal signal;
+        const auto began = Clock::now();
+        expect(relative(signal, 5'000, signal.sequence(), 50'000, false) == Result::deadline && elapsed_us(began) >= 50'000,
+               "unclipped final request preserves the declared full slice rather than silently clipping it");
+        const auto stats = signal.statistics();
+        expect(stats.get(Counter::calls) == 1 && stats.get(Counter::requested_total_usec) == 50'000,
+               "one deliberately oversized final slice is independently observable");
+    }
+    {
+        Signal signal;
+        const auto sequence = signal.sequence();
+        Result result = Result::deadline;
+        std::atomic<bool> stopped{false};
+        std::thread owner([&] {
+            result = relative(signal, 1'000'000, sequence);
+            stopped.store(true, std::memory_order_release);
+        });
+        const auto limit = Clock::now()+500ms;
+        while (!signal.statistics().wait_active && !stopped.load(std::memory_order_acquire) && Clock::now() < limit)
+            std::this_thread::sleep_for(50us);
+        expect(signal.statistics().wait_active, "native inner wait retains outer ownership while sleeping");
+        const auto refused = relative(signal, 10'000, signal.sequence());
+        expect(refused == Result::concurrent_wait_refused,
+               "second native outer owner is refused across the first owner's inner intervals");
+        signal.notify(); // Stop remains an external predicate, never a tick permit.
+        owner.join();
+        expect(result == Result::notification, "notification/stop returns from an active bounded native inner loop");
+        expect(!signal.statistics().wait_active && signal.wait_usec(0, signal.sequence()) == Result::deadline,
+               "stopped and joined inner owner releases all wait claims before retirement");
+    }
+}
 } // namespace
 
 int main() {
@@ -269,6 +361,8 @@ int main() {
     concurrent_owner_refusal();
     worker_populations_and_retirement();
     concurrent_statistics_and_terminal_accounting();
+    native_inner_wait_contract(false);
+    native_inner_wait_contract(true);
     std::printf("WORKER_DEADLINE_SIGNAL checks=%d failures=%d production_acceptance=false\n", checks, failures);
     return failures == 0 ? 0 : 1;
 }

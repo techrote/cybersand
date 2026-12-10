@@ -58,6 +58,23 @@ def exposure(observations: list[dict]) -> list[dict]:
     ]
 
 
+def predicate_exposure(qualified: dict) -> list[dict]:
+    """Sum the unchanged reader's rows; these elapsed spans are not CPU time."""
+    result = []
+    for window in qualified["original_wait_reader"]["windows"]:
+        rows = window["intervals"]
+        total = {key: sum(row[key] for row in rows) for key in (
+            "owner_probe_usec", "wait_residual_usec", "wait_usec", "delay_usec")}
+        outside = total["wait_usec"] - total["delay_usec"]
+        result.append({
+            "window": window["window"], "joined_rows": len(rows),
+            "totals": total, "outside_delay_boundary_usec": outside,
+            "outside_delay_boundary_percent": 100 * outside / total["wait_usec"],
+            "scope": "Elapsed owner predicate and loop residual; binder dispatch inside the measured delay call is not separately observed; no CPU or candidate benefit inferred",
+        })
+    return result
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--observations", type=Path, required=True)
@@ -94,11 +111,13 @@ def main() -> None:
             "No candidate performance or physical-work improvement is inferred.",
         ],
         "windows": exposure(observations),
+        "owner_probe_exposure": predicate_exposure(qualified),
         "original_acceptance": False,
         "physical_acceptance": False,
     }
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps({"status": report["status"], "windows": report["windows"],
+                      "owner_probe_exposure": report["owner_probe_exposure"],
                       "output": str(args.output)}))
 
 

@@ -1,0 +1,303 @@
+{
+  "application_baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "baseline_tree": "907bb921f42375afae6b2b909019b5682c7a3ecc",
+  "case_count": 18,
+  "cleanup_seconds": 240.0,
+  "execution_budget_seconds": 16800,
+  "execution_policy": {
+    "advisories": {
+      "drift_ratio": 1.2,
+      "drift_window": 5,
+      "minimum_baseline_samples": 3,
+      "prominent_ratio": 2.0,
+      "rolling_window": 10,
+      "warning_ratio": 1.5
+    },
+    "path": "godot/tests/support/ci_execution_policy.json",
+    "policy_id": "github-hosted-complete-execution-v1",
+    "scale": 1.0,
+    "schema_version": 1,
+    "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+    "watchdogs": {
+      "aggregate_headroom_seconds": 600.0,
+      "complex_fixture_seconds": 3600.0,
+      "dependency_prepare_seconds": 1200.0,
+      "diagnostic_capture_seconds": 30.0,
+      "godot_import_seconds": 1200.0,
+      "godot_job_minutes": 360.0,
+      "godot_metadata_seconds": 900.0,
+      "godot_setup_seconds": 4200.0,
+      "graphical_case_seconds": 1200.0,
+      "hosted_job_minutes": 180.0,
+      "main_ack_seconds": 600.0,
+      "native_case_seconds": 3600.0,
+      "native_compile_seconds": 3600.0,
+      "native_suite_seconds": 7200.0,
+      "operation_seconds": 300.0,
+      "ordinary_case_seconds": 1200.0,
+      "terminate_grace_seconds": 10.0
+    }
+  },
+  "full_campaign": false,
+  "groups": [
+    {
+      "case_count": 6,
+      "cases": [
+        {
+          "flags": [
+            "--script",
+            "res://tests/test_render_cadence_worker.gd"
+          ],
+          "full_case_allowance_seconds": 1740.0,
+          "name": "test_render_cadence_worker",
+          "original_fixture_path": "godot/tests/test_render_cadence_worker.gd",
+          "original_fixture_sha256": "e5c8fb1d63a784090645334fad0c5beaac9c0f180155eea1c0f065f8789d6f86",
+          "requires_display": false,
+          "timeout_seconds": 1200.0
+        },
+        {
+          "flags": [
+            "--script",
+            "res://tests/test_simulation_worker_interest_ownership.gd"
+          ],
+          "full_case_allowance_seconds": 1740.0,
+          "name": "test_simulation_worker_interest_ownership",
+          "original_fixture_path": "godot/tests/test_simulation_worker_interest_ownership.gd",
+          "original_fixture_sha256": "0760076c1a4a2e7cf24c1a6510f99152450f02cad30345aea8f4e1168a6c5fef",
+          "requires_display": false,
+          "timeout_seconds": 1200.0
+        },
+        {
+          "flags": [
+            "--script",
+            "res://tests/test_workbench_paused_step_intent.gd"
+          ],
+          "full_case_allowance_seconds": 1740.0,
+          "name": "test_workbench_paused_step_intent",
+          "original_fixture_path": "godot/tests/test_workbench_paused_step_intent.gd",
+          "original_fixture_sha256": "3475c6972a56743c88c6d0e2995525f609eae169e01d5c7301a87068a9dae28c",
+          "requires_display": false,
+          "timeout_seconds": 1200.0
+        },
+        {
+          "flags": [
+            "--script",
+            "res://tests/test_workbench_step_completion_admission.gd"
+          ],
+          "full_case_allowance_seconds": 1740.0,
+          "name": "test_workbench_step_completion_admission",
+          "original_fixture_path": "godot/tests/test_workbench_step_completion_admission.gd",
+          "original_fixture_sha256": "0f2fbce31b91d1c498dd652c8b1840903fcad4099f7b17076ab5b65a37649035",
+          "requires_display": false,
+          "timeout_seconds": 1200.0
+        },
+        {
+          "flags": [
+            "--script",
+            "res://tests/test_workbench_paused_step_adoption.gd"
+          ],
+          "full_case_allowance_seconds": 1740.0,
+          "name": "test_workbench_paused_step_adoption",
+          "original_fixture_path": "godot/tests/test_workbench_paused_step_adoption.gd",
+          "original_fixture_sha256": "1fbd5165265f10f2432380d3d79933bfa2e687c537f80bbba4c20b11f1c76bea",
+          "requires_display": false,
+          "timeout_seconds": 1200.0
+        },
+        {
+          "flags": [
+            "--script",
+            "res://tests/test_workbench_step_material_completion.gd"
+          ],
+          "full_case_allowance_seconds": 1740.0,
+          "name": "test_workbench_step_material_completion",
+          "original_fixture_path": "godot/tests/test_workbench_step_material_completion.gd",
+          "original_fixture_sha256": "3bf92bdc00692c30e3bf7dec29ecb90b6adb942e8be50c4c981b8ced471175f5",
+          "requires_display": false,
+          "timeout_seconds": 1200.0
+        }
+      ],
+      "complete_ceiling_with_import_and_terminal_seconds": 12780.0,
+      "name": "owner-step"
+    },
+    {
+      "case_count": 3,
+      "cases": [
+        {
+          "flags": [
+            "--script",
+            "res://tests/test_workbench_wave.gd"
+          ],
+          "full_case_allowance_seconds": 4480.0,
+          "name": "test_workbench_wave",
+          "original_fixture_path": "godot/tests/test_workbench_wave.gd",
+          "original_fixture_sha256": "e393bfb652b2b28049b4e7af004fefd25f5aa2992de8b7c4b0ff35624e7ca812",
+          "requires_display": false,
+          "timeout_seconds": 3940.0
+        },
+        {
+          "flags": [
+            "--script",
+            "res://tests/test_liquid_default_resource_lifetime.gd"
+          ],
+          "full_case_allowance_seconds": 4480.0,
+          "name": "test_liquid_default_resource_lifetime",
+          "original_fixture_path": "godot/tests/test_liquid_default_resource_lifetime.gd",
+          "original_fixture_sha256": "2869e8c51acc5a81154eda2ce3003e7907cca9af9a1a3308267ded7d4f9bbedf",
+          "requires_display": false,
+          "timeout_seconds": 3940.0
+        },
+        {
+          "flags": [
+            "--script",
+            "res://tests/test_liquid_desktop_default_host.gd"
+          ],
+          "full_case_allowance_seconds": 4480.0,
+          "name": "test_liquid_desktop_default_host",
+          "original_fixture_path": "godot/tests/test_liquid_desktop_default_host.gd",
+          "original_fixture_sha256": "1ed8926bb0d529fdc962801252fe8a2aacd53020799bdb0b17e8e9a7fa1b7507",
+          "requires_display": false,
+          "timeout_seconds": 3940.0
+        }
+      ],
+      "complete_ceiling_with_import_and_terminal_seconds": 15780.0,
+      "name": "wave-liquid"
+    },
+    {
+      "case_count": 5,
+      "cases": [
+        {
+          "flags": [
+            "--script",
+            "res://tests/test_cumulative_mechanical_worker_lease.gd"
+          ],
+          "full_case_allowance_seconds": 1740.0,
+          "name": "test_cumulative_mechanical_worker_lease",
+          "original_fixture_path": "godot/tests/test_cumulative_mechanical_worker_lease.gd",
+          "original_fixture_sha256": "3c5c8ea489bcad14c617d5f7a813a8d91bbcdf50165d7f2990fa8b04f11f4753",
+          "requires_display": false,
+          "timeout_seconds": 1200.0
+        },
+        {
+          "flags": [
+            "--script",
+            "res://tests/test_cumulative_mechanical_scene_lifecycle.gd"
+          ],
+          "full_case_allowance_seconds": 1740.0,
+          "name": "test_cumulative_mechanical_scene_lifecycle",
+          "original_fixture_path": "godot/tests/test_cumulative_mechanical_scene_lifecycle.gd",
+          "original_fixture_sha256": "5545ee4aff7bc075d93786aa419ffac53d98f1d66db4acacbf51fc430b1bfb53",
+          "requires_display": false,
+          "timeout_seconds": 1200.0
+        },
+        {
+          "flags": [
+            "--script",
+            "res://tests/test_mechanical_interval_lifecycle.gd"
+          ],
+          "full_case_allowance_seconds": 1740.0,
+          "name": "test_mechanical_interval_lifecycle",
+          "original_fixture_path": "godot/tests/test_mechanical_interval_lifecycle.gd",
+          "original_fixture_sha256": "2e3c28dd4f24ffe89f71ca0b9acb8d8b507f27d1fa61097dc85f49c5fb6c48cb",
+          "requires_display": false,
+          "timeout_seconds": 1200.0
+        },
+        {
+          "flags": [
+            "--script",
+            "res://tests/test_coupling_lockstep_semantics.gd"
+          ],
+          "full_case_allowance_seconds": 1740.0,
+          "name": "test_coupling_lockstep_semantics",
+          "original_fixture_path": "godot/tests/test_coupling_lockstep_semantics.gd",
+          "original_fixture_sha256": "7282d784ed5054d5f50dae11964676c92282cb472d5de1f08b39b1e616dfd17e",
+          "requires_display": false,
+          "timeout_seconds": 1200.0
+        },
+        {
+          "flags": [
+            "--script",
+            "res://tests/test_coupling_lockstep_desktop.gd"
+          ],
+          "full_case_allowance_seconds": 4480.0,
+          "name": "test_coupling_lockstep_desktop",
+          "original_fixture_path": "godot/tests/test_coupling_lockstep_desktop.gd",
+          "original_fixture_sha256": "8118d22e58bac46d327d20ffcd8c267945814adcc89908d473752d49e8686ebd",
+          "requires_display": false,
+          "timeout_seconds": 3940.0
+        }
+      ],
+      "complete_ceiling_with_import_and_terminal_seconds": 13780.0,
+      "name": "mechanical-coupling"
+    },
+    {
+      "case_count": 4,
+      "cases": [
+        {
+          "flags": [
+            "--script",
+            "res://tests/test_render_ack_deadlines.gd"
+          ],
+          "full_case_allowance_seconds": 1740.0,
+          "name": "test_render_ack_deadlines",
+          "original_fixture_path": "godot/tests/test_render_ack_deadlines.gd",
+          "original_fixture_sha256": "61ed5384d7f519711f0b3ccf852dfcd3d19f9a00a925921356d124001f088339",
+          "requires_display": false,
+          "timeout_seconds": 1200.0
+        },
+        {
+          "flags": [
+            "--script",
+            "res://tests/test_material_publication_steps.gd"
+          ],
+          "full_case_allowance_seconds": 1740.0,
+          "name": "test_material_publication_steps",
+          "original_fixture_path": "godot/tests/test_material_publication_steps.gd",
+          "original_fixture_sha256": "0604cfbc46430ec6b2f16516e2160dff0b55e581c25984a840403c35258f1475",
+          "requires_display": false,
+          "timeout_seconds": 1200.0
+        },
+        {
+          "flags": [
+            "--script",
+            "res://tests/test_material_steps_main_identity.gd"
+          ],
+          "full_case_allowance_seconds": 1740.0,
+          "name": "test_material_steps_main_identity",
+          "original_fixture_path": "godot/tests/test_material_steps_main_identity.gd",
+          "original_fixture_sha256": "14ae4c61d031e8ad99626d43c5b4a4b27e37c474b898aeb09ade900508394c74",
+          "requires_display": false,
+          "timeout_seconds": 1200.0
+        },
+        {
+          "flags": [
+            "--script",
+            "res://tests/test_coupling_lockstep.gd"
+          ],
+          "full_case_allowance_seconds": 4480.0,
+          "name": "test_coupling_lockstep",
+          "original_fixture_path": "godot/tests/test_coupling_lockstep.gd",
+          "original_fixture_sha256": "c7b59ac7d4cdb74093111f53a7a9bfe87b33c4b609fe3e90366e166cf85d4472",
+          "requires_display": false,
+          "timeout_seconds": 3940.0
+        }
+      ],
+      "complete_ceiling_with_import_and_terminal_seconds": 12040.0,
+      "name": "publication-lockstep"
+    }
+  ],
+  "import_watchdog_seconds": 1200,
+  "original_linux_baseline_receipt_sha256": "51c7bc26319b56b23cd17de9a3091225f243a9f3cad59ce42a9f561fe92d934b",
+  "readback_seconds": 300.0,
+  "registry_population": 706,
+  "requirements": [
+    "Same-run genuine producer manifest verifies every current native compiled input, actual installed DLL SHA/size, exact Godot and retained Rapier identity before launch.",
+    "Original case bodies, dependencies, case flags, registry watchdogs and readback predicates remain unchanged. No omitted, skipped, failed or unfinished applicable case may be reported as a targeted pass.",
+    "Use original bounded supervisor, exact full-watchdog admission, mandatory preflight import, 240-second process cleanup, 300-second readback and 900-second terminal reserve.",
+    "All eighteen original cases execute exactly once per selected qualification policy; report effective opt-in scheduling policy explicitly. Default-OFF DLL execution alone does not qualify enabled candidate behavior.",
+    "Scopes retain protocol-model versus actual native work labels. Original Step 33 checks and Wave 1274 assertions remain complete, not abbreviated acceptance substitutes.",
+    "Archive exact application source/tree, producer manifests, dependency digests, pre/post source inventory, complete raw logs/results and profile digest. No original Mature or full-campaign acceptance is implied."
+  ],
+  "schema": "cybersand.006b.original-targeted-windows-profile.v1",
+  "status": "PLAN_ONLY_NOT_EXECUTED",
+  "terminal_reserve_seconds": 900.0
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "cybersand.006b.progress-checkpoint.v1",
+  "as_of_utc": "2026-12-10T14:30:00Z",
+  "disposition": "Experimental / Draft / HOLD",
+  "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "baseline_tree": "907bb921f42375afae6b2b909019b5682c7a3ecc",
+  "prior_published_source": "2697537b2ff294b4dd95cdd85f4c9d993fdc3a41",
+  "unselected_native_input_commit": "b95e7095d8a47ea70c7f24ec8aa7e1b07f9031ec",
+  "original_helper_unchanged": true,
+  "candidate_default": "published_poll",
+  "candidate_modes": [
+    "native_inner_poll",
+    "interruptible_sliced_deadline"
+  ],
+  "mode_slice_usec": 250,
+  "full_deadline_wait_rejected": true,
+  "larger_cap_selection": false,
+  "actual_application_timer_observer": {
+    "run": 48559922878,
+    "source": "252d43123dc40ff81bc16f72d131971c7b714dfa",
+    "artifact": 16413468992,
+    "artifact_sha256": "662619ce994675302e651fe1b2edf68f6620bccf644fa4e7eb63c8d6c4d048ca",
+    "natural_mature_seconds": 1051.055,
+    "baseline_pass": false,
+    "performance_claim": false,
+    "independent_native_path_readback": "passed original native reader; separate two-window decomposition without legacy three-window claim",
+    "original_checks": 1884,
+    "original_captures": 5,
+    "native_calls": 884537,
+    "create_calls": 1,
+    "close_calls": 1,
+    "fallbacks": 0,
+    "settled_cadence_hz": 50.368,
+    "settled_native_mean_ms": 0.025344,
+    "sampled_helper_max_ms": 102.0058,
+    "damage_step_count": 672,
+    "equal_prior_damage_step_count": false
+  },
+  "synthetic_scheduler_etw": {
+    "run": 48562203748,
+    "scope": "captured synthetic specimens only",
+    "successful_wait_cycle_joins": 5695,
+    "loss_or_ambiguity": false,
+    "ready_to_running_delay_observed": true,
+    "kernel_timer_expiration_attribution": false,
+    "application_attribution": false,
+    "tracing_changed_observed_cadence": true
+  },
+  "bounded_caps": {
+    "run": 48562727979,
+    "records": 96,
+    "fixed_work_equal": true,
+    "windows_highres_successes": 348171,
+    "windows_fallbacks": 0,
+    "windows_response": "nonmonotonic; no cap selected"
+  },
+  "reader_controls": {
+    "fixed_work_adverse_rejections": 407,
+    "fixed_work_positive_acceptances": 5,
+    "raw_and_negative_receipts_preserved": true
+  },
+  "original_cases": {
+    "baseline_b_case_bodies_passed": 18,
+    "wave_assertions": 1274,
+    "completed_image_step_checks": 33,
+    "candidate_enabled_originals_pending": true
+  },
+  "local_development_binary": {
+    "native_input_commit": "b95e7095d8a47ea70c7f24ec8aa7e1b07f9031ec",
+    "sha256": "e459287002462c010f51a9637e4bf965dabccde3081422b5f3bd1287f7b0a5b9",
+    "toolchain": "GCC14 controlled local drift; not pinned release",
+    "actual_bridge_contract": "passed"
+  },
+  "scientific_authorization_unchanged": true,
+  "paused_step_semantics_unchanged": true,
+  "canonical_runtime_pointers_unchanged": true,
+  "next": [
+    "Pinned Windows/Linux candidate producer",
+    "Same-host actual Main ABBA with equal physical hashes and per-thread CPU",
+    "Original affected cohorts with each candidate explicitly enabled",
+    "Separate paused-Step latency decomposition",
+    "Fresh relevant compiled-input/scientific result join"
+  ]
+}

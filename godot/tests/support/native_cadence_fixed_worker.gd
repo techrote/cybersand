@@ -13,6 +13,14 @@ var _fixed_result: Dictionary = {}
 var _fixed_initial_hash := ""
 var _fixed_world_generation := -1
 var _fixed_trace_generation := -1
+var _fixed_thread_begin: Dictionary = {}
+
+func fixed_thread_accounting() -> Dictionary:
+	if ClassDB.class_exists(&"CyberNativeCadenceWait"):
+		var result: Dictionary = ClassDB.class_call_static(&"CyberNativeCadenceWait",&"observe_thread")
+		result["observed_godot_usec"] = Time.get_ticks_usec()
+		return result
+	return {"valid":false,"reason":"accounting_binding_unavailable","observed_godot_usec":Time.get_ticks_usec()}
 
 func arm_fixed_work(before_tick: int, expected_world_generation: int, warmup_ticks: int, measured_ticks: int) -> bool:
 	_mutex.lock()
@@ -36,6 +44,13 @@ func fixed_work_result() -> Dictionary:
 	_mutex.unlock()
 	return result
 
+func fixed_work_thread_begin() -> Dictionary:
+	# Optional external tracing reads only this copied accounting witness.
+	_mutex.lock()
+	var result := _fixed_thread_begin.duplicate(true)
+	_mutex.unlock()
+	return result
+
 func _append_render_cadence_event_locked(event: Dictionary, generation: int) -> void:
 	super._append_render_cadence_event_locked(event,generation)
 	if _fixed_target_tick < 0 or not _fixed_result.is_empty() \
@@ -49,15 +64,19 @@ func _append_render_cadence_event_locked(event: Dictionary, generation: int) -> 
 		_running = false
 		return
 	_fixed_rows.append(event.duplicate(true))
+	if tick == _fixed_first_tick+_fixed_warmup_ticks-1:
+		_fixed_thread_begin = fixed_thread_accounting()
 	if tick == _fixed_first_tick:
 		# Hash cost belongs to warmup; the measured interval starts later.
 		_fixed_initial_hash = str(_world.get_physical_state_hash())
 	if tick >= _fixed_target_tick:
+		var thread_end := fixed_thread_accounting()
 		var hash_started := Time.get_ticks_usec()
 		var physical_hash: String = str(_world.get_physical_state_hash())
 		_fixed_result = {"target_tick":_fixed_target_tick,"first_tick":_fixed_first_tick,
 			"actual_last_tick":tick,"warmup_ticks":_fixed_warmup_ticks,
 			"world_generation":_fixed_world_generation,"trace_generation":_fixed_trace_generation,
+			"thread_accounting_begin":_fixed_thread_begin,"thread_accounting_end":thread_end,
 			"physical_hash_after_first_tick":_fixed_initial_hash,
 			"physical_hash_after_last_tick":physical_hash,
 			"physical_hash_version":int(_world.get_physical_state_hash_version()),

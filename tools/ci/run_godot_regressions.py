@@ -1025,7 +1025,7 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
                     tree_observer = tree_metrics.ProcessTree(pid, tree_started)
                 except (OSError, RuntimeError, ValueError, ImportError) as error:
                     tree_observer_error = type(error).__name__ + ": " + str(error)
-            if (sys.platform == "win32" and restart_context.registered(case.name)
+            if (sys.platform == "win32" and (restart_context.registered(case.name) or observe_process_tree)
                     and command[0].casefold().endswith("_console.exe")):
                 try:
                     engine_observer = restart_context.WindowsEngineObserver(command[0])

@@ -48,6 +48,11 @@ const RENDER_CADENCE_TRACE_CAPACITY: int = 16384
 
 var _thread: Thread = Thread.new()
 var _mutex: Mutex = Mutex.new()
+# 006B experiments are explicitly opt-in. The published polling path remains
+# the default, and this reference is retained through every worker join.
+var _native_cadence_requested_mode: String = OS.get_environment("CYBERSAND_NATIVE_CADENCE_MODE")
+var _native_cadence_mode: String = "published_poll"
+var _native_cadence_wait: RefCounted
 var _material_audition := MaterialAuditionMailbox.new() # All access under _mutex.
 var _native_worker_request: int = int(ProjectSettings.get_setting("cybersand/native_worker_threads", 0))
 # The Linux test build uses the compiled native phased backend. Unsupported
@@ -79,6 +84,7 @@ func _init(gameplay_water: bool = false) -> void:
 	_physical_usable_cancelled_generations.fill(-1)
 	_gameplay_water = gameplay_water
 	_world = _create_world()
+	_configure_native_cadence_wait()
 var _character: CyberSampledCharacter = CyberSampledCharacter.new()
 var _actor_session: CyberActorPrototypeSession = ActorSession.new()
 var _usable_session: CyberUsableSession = UsableSession.new()
@@ -1732,6 +1738,40 @@ func _create_world():
 	return CyberCellWorld.new()
 
 
+func _configure_native_cadence_wait() -> void:
+	if _native_cadence_requested_mode not in ["native_inner_poll","interruptible_sliced_deadline"] \
+			or OS.has_feature("web") or not ClassDB.class_exists(&"CyberNativeCadenceWait"):
+		return
+	var candidate: RefCounted = ClassDB.instantiate(&"CyberNativeCadenceWait")
+	if candidate == null: return
+	for method: StringName in [&"sequence",&"notify",&"available",&"wait_until_usec",&"statistics"]:
+		if not candidate.has_method(method): return
+	_native_cadence_wait = candidate
+	_native_cadence_mode = _native_cadence_requested_mode
+
+
+func _native_cadence_effective_mode() -> String:
+	if _native_cadence_wait == null: return "published_poll"
+	if _native_cadence_mode == "interruptible_sliced_deadline" and not _native_cadence_wait.available():
+		return "published_poll"
+	return _native_cadence_mode
+
+
+func _notify_native_cadence_wait() -> void:
+	if _native_cadence_wait != null: _native_cadence_wait.notify()
+
+
+func native_cadence_wait_status() -> Dictionary:
+	# Copied diagnostics only. Live native statistics are race-free individual
+	# counters, not a coherent transaction and never native work authority.
+	return {"mode":_native_cadence_effective_mode(),"requested_mode":_native_cadence_requested_mode,
+		"slice_usec":WORKBENCH_SAMPLE_POLL_USEC,
+		"binding_available":not OS.has_feature("web") and ClassDB.class_exists(&"CyberNativeCadenceWait"),
+		"instance_available":_native_cadence_wait != null,
+		"deadline_wait_available":_native_cadence_wait != null and _native_cadence_wait.available(),
+		"statistics":_native_cadence_wait.statistics() if _native_cadence_wait != null else {}}
+
+
 func _configure_sampled_character(
 	spawn_position: Vector2,
 	enabled: bool,
@@ -1808,6 +1848,7 @@ func workbench_mechanical_acquire(expected_generation: int = -1) -> Dictionary:
 	# until the previous owner and every native pool job have completed.
 	_running = false
 	_mutex.unlock()
+	_notify_native_cadence_wait()
 	if _thread.is_started(): _thread.wait_to_finish()
 	_mutex.lock()
 	_running = true # Logical owner stays available to the existing edit mailboxes.
@@ -2028,6 +2069,7 @@ func stop_worker() -> void:
 	_persistent_stop_locked()
 	_resident_prefetch_cancelled = true
 	_mutex.unlock()
+	_notify_native_cadence_wait()
 	if not _thread.is_started():
 		_persistent_retire_candidate()
 		_retire_prepared_physical_liquid()
@@ -2384,7 +2426,12 @@ func set_workbench_sample(value: Dictionary) -> Dictionary:
 		return result
 	else:
 		result = {"status":"no_requests","reason":""}
+	var previous_states: Variant = _workbench_sample.get("states",null)
 	_workbench_sample = value.duplicate(true)
+	var accepted_states: Variant = _workbench_sample.get("states",null)
+	var notify_fresh_sample: bool = accepted_states != null and accepted_states.size() > 10 \
+		and int(accepted_states[10]) >= 0 and (previous_states == null or previous_states.size() <= 10 \
+			or int(accepted_states[10]) != int(previous_states[10]))
 	# Requests belong to their bounded queues, never to repeatedly reused body
 	# samples. Their generation is checked again at the native consume boundary.
 	_workbench_sample.erase("equipment_requests")
@@ -2407,6 +2454,7 @@ func set_workbench_sample(value: Dictionary) -> Dictionary:
 					_workbench_emitters.append(intent)
 	if requested_usec > 0: _trace_workbench_admission_locked(requested_usec,value,result)
 	_mutex.unlock()
+	if notify_fresh_sample: _notify_native_cadence_wait()
 	return result
 
 func workbench_retired_sample_current(receipt: Dictionary) -> bool:
@@ -4794,6 +4842,8 @@ func _worker_loop() -> void:
 				"deadline_remaining_before_wait_usec":0,"deadline_error_after_wait_usec":null,
 				"delay_requested_total_usec":0,"delay_requested_max_usec":0,
 				"delay_excess_total_usec":0,"delay_early_return_count":0,"wake_reason":"no_wait",
+				"native_wait_mode":"published_poll","native_wait_outer_calls":0,
+				"native_wait_outer_total_usec":0,"native_wait_outer_max_usec":0,"native_wait_last_result":-1,
 				"owner_probe_count":0,"owner_probe_total_usec":0,"owner_probe_max_usec":0,
 				"delay_count":0,"delay_total_usec":0,"delay_max_usec":0,
 				"delay_max_started_usec":0,"delay_max_ended_usec":0,"os_delay_usec":0,
@@ -4836,26 +4886,51 @@ func _worker_loop() -> void:
 					and bool(_workbench_result.get("valid",false))):
 				next_tick_usec = now_usec + local_pixel_interval_usec
 				rebased_wait = true
-			while now_usec < next_tick_usec and not _workbench_owner_work_pending(
-					local_pause_request, local_settings_revision, local_paint_epoch,
-					local_art_epoch, local_pixel_interval_usec, local_render_snapshot_interval_usec,
-					rebased_wait):
-				var cadence_delay_started_usec: int = Time.get_ticks_usec() if _cadence_wait_observing else 0
-				CyberNativeCellWorld.precise_delay_usec(WORKBENCH_SAMPLE_POLL_USEC)
-				now_usec = Time.get_ticks_usec()
-				if _cadence_wait_observing:
-					var observed_delay_usec: int = now_usec-cadence_delay_started_usec
-					_cadence_wait_state["delay_count"] += 1
-					_cadence_wait_state["delay_total_usec"] += observed_delay_usec
-					_cadence_wait_state["delay_requested_total_usec"] += WORKBENCH_SAMPLE_POLL_USEC
-					_cadence_wait_state["delay_requested_max_usec"] = WORKBENCH_SAMPLE_POLL_USEC
-					_cadence_wait_state["delay_excess_total_usec"] += maxi(0,observed_delay_usec-WORKBENCH_SAMPLE_POLL_USEC)
-					if observed_delay_usec < WORKBENCH_SAMPLE_POLL_USEC:
-						_cadence_wait_state["delay_early_return_count"] += 1
-					if observed_delay_usec > int(_cadence_wait_state.delay_max_usec):
-						_cadence_wait_state["delay_max_usec"] = observed_delay_usec
-						_cadence_wait_state["delay_max_started_usec"] = cadence_delay_started_usec
-						_cadence_wait_state["delay_max_ended_usec"] = now_usec
+			var native_wait_mode: String = _native_cadence_effective_mode() if not rebased_wait else "published_poll"
+			if native_wait_mode != "published_poll":
+				while now_usec < next_tick_usec:
+					# Capture before the unchanged predicate. A notification racing
+					# with either the check or native entry is retained by sequence.
+					var expected_sequence: int = _native_cadence_wait.sequence()
+					if _workbench_owner_work_pending(local_pause_request, local_settings_revision,
+							local_paint_epoch, local_art_epoch, local_pixel_interval_usec,
+							local_render_snapshot_interval_usec, false):
+						break
+					var native_wait_started_usec: int = Time.get_ticks_usec() if _cadence_wait_observing else 0
+					# The bridge recomputes remaining time from this absolute Godot
+					# deadline at native entry. No return code authorizes a tick.
+					var native_wait_result: int = _native_cadence_wait.wait_until_usec(next_tick_usec,
+						expected_sequence, WORKBENCH_SAMPLE_POLL_USEC, native_wait_mode == "native_inner_poll")
+					now_usec = Time.get_ticks_usec()
+					if _cadence_wait_observing:
+						var native_wait_elapsed_usec: int = now_usec-native_wait_started_usec
+						_cadence_wait_state["route"] = native_wait_mode
+						_cadence_wait_state["native_wait_mode"] = native_wait_mode
+						_cadence_wait_state["native_wait_outer_calls"] += 1
+						_cadence_wait_state["native_wait_outer_total_usec"] += native_wait_elapsed_usec
+						_cadence_wait_state["native_wait_outer_max_usec"] = maxi(int(_cadence_wait_state.native_wait_outer_max_usec),native_wait_elapsed_usec)
+						_cadence_wait_state["native_wait_last_result"] = native_wait_result
+			else:
+				while now_usec < next_tick_usec and not _workbench_owner_work_pending(
+						local_pause_request, local_settings_revision, local_paint_epoch,
+						local_art_epoch, local_pixel_interval_usec, local_render_snapshot_interval_usec,
+						rebased_wait):
+					var cadence_delay_started_usec: int = Time.get_ticks_usec() if _cadence_wait_observing else 0
+					CyberNativeCellWorld.precise_delay_usec(WORKBENCH_SAMPLE_POLL_USEC)
+					now_usec = Time.get_ticks_usec()
+					if _cadence_wait_observing:
+						var observed_delay_usec: int = now_usec-cadence_delay_started_usec
+						_cadence_wait_state["delay_count"] += 1
+						_cadence_wait_state["delay_total_usec"] += observed_delay_usec
+						_cadence_wait_state["delay_requested_total_usec"] += WORKBENCH_SAMPLE_POLL_USEC
+						_cadence_wait_state["delay_requested_max_usec"] = WORKBENCH_SAMPLE_POLL_USEC
+						_cadence_wait_state["delay_excess_total_usec"] += maxi(0,observed_delay_usec-WORKBENCH_SAMPLE_POLL_USEC)
+						if observed_delay_usec < WORKBENCH_SAMPLE_POLL_USEC:
+							_cadence_wait_state["delay_early_return_count"] += 1
+						if observed_delay_usec > int(_cadence_wait_state.delay_max_usec):
+							_cadence_wait_state["delay_max_usec"] = observed_delay_usec
+							_cadence_wait_state["delay_max_started_usec"] = cadence_delay_started_usec
+							_cadence_wait_state["delay_max_ended_usec"] = now_usec
 			if _cadence_wait_observing:
 				_cadence_wait_state["wake_reason"] = "owner_predicate" if now_usec < next_tick_usec else "deadline"
 				_cadence_wait_state["deadline_error_after_wait_usec"] = now_usec-next_tick_usec

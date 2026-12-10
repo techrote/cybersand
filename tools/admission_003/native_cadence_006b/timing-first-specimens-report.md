@@ -15,6 +15,15 @@ Linux reported available affinity `[0,1,2,3]`; Windows reported Server 2022
 10.0.20348. The helper's SHA-256 was
 `397a336b05e51c98b56cd39ea504887ab77e01f302995c95c10c03a98868328b`, identical to B.
 
+The Windows specimen used the installed MSVC compiler with `/std:c++17 /O2
+/EHsc /W4`; its suppressed compiler banner leaves the precise compiler revision
+unrecorded in this first artifact. Linux retained GCC 13.3.0 identity and used
+`-std=c++20 -O2 -pthread -Wall -Wextra -Wpedantic`. The Windows specimen is not
+the genuine LLVM-MinGW production DLL. Direct Win32 timer calls retain their
+observed API identity, but measured C++ fallback behavior must remain scoped to
+this specimen's compiler and runtime. Subsequent builds should retain compiler
+version/path/hash in addition to executable and source hashes.
+
 | Item | SHA-256 |
 |---|---|
 | Linux binary | `d63c890af9901fc194251a6af6c6a5fc3032c483d9e7e72d736926bbbd3fd5b4` |

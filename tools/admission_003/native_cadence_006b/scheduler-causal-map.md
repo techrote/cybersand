@@ -1,6 +1,7 @@
 # 006B scheduler causal map and notification audit
 
-Status: source analysis and an unselected design, 10 December 2026.
+Status: source analysis and default-OFF experiments; no selected production
+timing correction, 10 December 2026.
 
 Exact baseline is application B `cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f`,
 tree `907bb921f42375afae6b2b909019b5682c7a3ecc`. Source references below are
@@ -107,8 +108,9 @@ notification here would convert today's prompt poll into as much as a
 **Updated after actual Windows discrimination:** the unrestricted remaining-
 deadline policy is rejected as a production choice by the load-four comparison
 below. Correct signaling/resource semantics do not qualify that timing policy.
-The standalone primitive remains outside production while bounded waits and
-actual scheduling evidence are investigated.
+The unrestricted one-call policy remains unselected. The later short-slice
+variants have an explicit default-OFF application integration for fixed-work
+discrimination; their existence is not production selection.
 
 The design under consideration introduces a small native synchronization
 object independent of any World, snapshot, Godot scene or Rapier object.
@@ -135,6 +137,47 @@ signal-between-check-and-wait, signal-during-wait, repeated coalesced signals,
 spurious/stale signal without work, stop during waiting, mechanical transfer
 and refusal/restart, new-generation sample rejection, deadline expiry,
 timer/event setup refusal, fallback, and resource release after join.
+
+## Default-OFF application integration contract
+
+`CYBERSAND_NATIVE_CADENCE_MODE` recognizes `native_inner_poll` and
+`interruptible_sliced_deadline`. Missing, empty, invalid or unsupported
+configuration retains `published_poll`. The desktop-only
+`CyberNativeCadenceWait` object is created only for a recognized opt-in mode
+and is retained through both the ordinary stop join and the independent
+mechanical-acquisition join. Neither mode changes the default application.
+
+The integration uses only the ordinary non-rebased Workbench wait. It
+captures the native sequence before the exact existing copied-state
+predicate, passes the absolute Godot deadline through the bridge, and
+reevaluates that predicate after every return. Every actual inner slice
+requests 250 microseconds; the clipped experimental helper option is not
+exposed by this application integration. Existing interval advancement,
+`min(deadline, now)`, three-interval overrun handling, broader waits,
+paused-Step admission, native execution and publication remain unchanged.
+
+Stop and mechanical acquisition notify after publishing `_running=false`
+and releasing `_mutex`, before joining. Accepted sample publication notifies
+after releasing `_mutex` when its valid nonnegative copied body serial differs
+from the previous copied sample. This comparison does not read the
+worker-exclusive `_workbench_prepared_sample` on Main. Rejected and duplicate
+sample publication cannot grant work authority; the predicate remains the
+only permission to leave the deadline wait early.
+
+`native_cadence_wait_status()` returns copied `mode`, `requested_mode`,
+`slice_usec`, `binding_available`, `instance_available`,
+`deadline_wait_available` and `statistics`. Binding availability means the
+desktop native class exists; the default reference mode intentionally creates
+no instance. Effective event mode falls back to published polling if the
+native event/timer capability is unavailable. Runtime failures inside an
+already entered event wait still take its bounded retained-helper fallback
+and remain visible in native counters.
+
+The observer records native outer calls separately from original precise-poll
+calls and labels the route with its experimental mode. It does not mislabel
+one outer call as one 250 microsecond wait. The immutable original wait reader
+continues to authenticate original B routes; a new candidate route requires
+its explicitly scoped status/API/work join instead of weakening that reader.
 
 ## Actual Windows evidence rejects unrestricted remaining-deadline waits
 
@@ -170,10 +213,72 @@ reported zero accounted CPU for the full-deadline workers despite executed
 work; that result must retain its accounting-resolution limitation and cannot
 be described as literal zero CPU consumption.
 
-Bounded 1/2/4 millisecond waits may be investigated through the independently
-tested signal primitive without changing native deadlines or work authority.
-No such policy is selected by these data. Actual application evidence, timing
-path witnesses, fixed-work equality and CPU controls remain required.
+Bounded 1/2/4 millisecond waits are being investigated first with the original
+helper to isolate the effect of duration. The independently tested signal
+primitive changes the Windows wait API and therefore requires its own actual
+path witnesses before a production performance claim. No such policy is
+selected by these data. Actual application evidence, fixed-work equality and
+CPU controls remain required.
+
+## Unselected native inner-slice alternative
+
+The additive `wait_until_usec(remaining, sequence, slice_usec, clip_final_slice)`
+experiment retains short operating-system timer waits while moving their
+repetition into the native helper. Its default is an exact 250 microsecond
+request on every inner call, including the final fraction of a deadline.
+This preserves the original short-wait duration pattern for a future matched
+comparison; it does not establish equivalence between `WaitForSingleObject`
+and the event-aware `WaitForMultipleObjects` API. Clipping the final request
+to the remaining duration is an explicitly separate mode.
+
+The outer method holds single-waiter ownership across all inner calls. It
+returns to the authoritative owner predicate on a changed notification
+sequence, stale event, setup/wait failure or concurrent-wait refusal. Only a
+successful timer expiry continues internally. The caller still reevaluates
+the unchanged predicate and owns every decision to execute a native tick.
+No new physical work, rebasing rule or catch-up policy is present here.
+The original 59 telemetry fields count inner calls; an already expired outer
+deadline or retained notification does not fabricate an operating-system wait.
+
+The outer target is limited to one second from native entry. This is a target
+bound, not a promise of scheduler resumption within one second. The native
+absolute overload accepts only `std::chrono::steady_clock::time_point` and
+returns immediately when a delayed entry finds that deadline already expired.
+A future Godot bridge must accept the absolute Godot deadline and compute its
+remaining duration using `Time::get_ticks_usec()` at native entry. It must not
+equate the clocks' epochs or restart an old remaining-duration budget after
+host-language descheduling.
+
+The intended narrow integration remains the ordinary Workbench wait with no
+completed-body-sample rebase. Notifications from stop, mechanical acquisition
+before its join, and an accepted fresh body sample wake the predicate check;
+they do not themselves authorize a tick. Broader idle/sample-rebased waits,
+lockstep waits and physical-install waits retain their original policies.
+Actual CyberSand fixed-work A/B/B/A evidence is required before selection.
+If this implementation is promoted, it must move under
+`godot/native_extension` before the genuine producer is run so that the
+compiled-input inventory includes its source.
+
+The separate `wait_until_poll_usec` / native absolute `wait_until_poll`
+ablation calls the exact production `precise_delay_usec` helper for every
+inner slice. It therefore retains that helper's thread-local timer,
+`WaitForSingleObject` path and existing internal fallback. An atomic sequence
+check between slices observes owner notifications, with the same blocked-wait
+resumption limitation as B. The signal object's resources still exist, but
+the retained-poll method does not wait on its event or condition variable.
+This control is needed to distinguish reduced host-language dispatch and
+predicate repetition from the event-aware helper's different wait API.
+
+Four appended counters report retained-helper calls, total requested duration,
+total elapsed duration and maximum elapsed duration without changing the
+original 59 field indices. Those counters prove invocation of the retained
+helper, not whether it took its timer or fallback branch; the original native
+API observer remains required for that distinction. The single-waiter guard,
+outer target bound, exact-slice default and explicit clipped mode are shared.
+Clipped mode rounds remaining nanoseconds upward to one microsecond; the
+separate original-helper bounded-duration specimen rounds down with a minimum
+of one microsecond. These are distinct labeled policies, not exact same-input
+comparators.
 
 ## Additive observer protocol
 
@@ -223,3 +328,15 @@ short calls, while those calls spanned 8.926819 seconds. Subtracting those
 numbers would label 6.584319 seconds as excess, despite 7.489014 seconds of
 the complete wait boundaries being required to preserve the existing pace.
 Only the deadline comparison answers the narrower lost-cadence question.
+
+The same immutable reader also constrains the proposed dispatch/predicate
+mechanism. In settled window 1, all measured owner-predicate calls total
+6.446 milliseconds and the residual loop span totals 24.600 milliseconds.
+Together these are only 0.347% of the 8.957865 seconds of complete waits.
+Window 2 records 7.892 and 30.239 milliseconds respectively, or 0.461% of
+8.269661 seconds. These are elapsed spans, not thread CPU measurements.
+Dispatch inside the already measured native-delay call is not separately
+observed, so this is not a complete bound on dispatch cost. It does show why
+removing repeated owner-predicate checks alone cannot be credited with
+recovering the recorded long tails. The supplemental script reproduces these
+sums directly from the unchanged strict reader's returned intervals.

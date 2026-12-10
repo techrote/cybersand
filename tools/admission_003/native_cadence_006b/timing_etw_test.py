@@ -54,6 +54,18 @@ class SchedulerIntervalControls(unittest.TestCase):
     def test_incomplete_final_wait_is_retained(self):
         self.assertEqual(self.reduce(self.chain()[:-1])["status"], "PARTIAL")
 
+    def test_adjacent_cross_cpu_tick_is_ambiguous(self):
+        chain = self.chain()
+        chain[-1]["timestamp"] = chain[-2]["timestamp"] + 1
+        chain[-1]["cpu"] = 1
+        self.assertEqual(self.reduce(chain)["status"], "AMBIGUOUS_CROSS_CPU_ORDER")
+
+    def test_two_tick_cross_cpu_separation_is_resolvable(self):
+        chain = self.chain()
+        chain[-1]["timestamp"] = chain[-2]["timestamp"] + 2
+        chain[-1]["cpu"] = 1
+        self.assertEqual(self.reduce(chain)["status"], "OBSERVED")
+
     def test_api_return_without_blocking_is_allowed(self):
         self.assertEqual(self.reduce([])["ready_cycles"], [])
 
@@ -87,6 +99,39 @@ class SchedulerIntervalControls(unittest.TestCase):
                                     (-1, "process_trace_result", 5), (-1, "selected_events", 2),
                                     (-1, "truncated", True), (-1, "property_errors", [{"error": 2, "count": 1}])]:
                 with self.subTest(key=key):
+                    changed = copy.deepcopy(reference)
+                    changed[row][key] = value
+                    path.write_text("\n".join(json.dumps(r) for r in changed) + "\n")
+                    with self.assertRaises(ValueError):
+                        validate_decoded(path)
+
+    def test_opt_in_context_identity_and_priority_schema(self):
+        header = {"kind": "header", "schema": 2, "raw_timestamps": True, "clock_type": 1,
+                  "frequency": 1_000_000, "events_lost": 0, "buffers_lost": 0, "processors": 4,
+                  "provider_version": 1, "timer_expiration_observed": False, "priority_context": True}
+        terminal = {"kind": "terminal", "process_trace_result": 0, "close_trace_result": 0,
+                    "total_events": 5, "thread_events": 5, "ready_events": 1, "switch_events": 2,
+                    "selected_events": 3, "selected_identities": 2, "truncated": False, "property_errors": []}
+        chain = self.chain()
+        for entry in chain:
+            entry.update(new_priority=8 if entry["opcode"] == 36 else 0,
+                         old_priority=8 if entry["opcode"] == 36 else 0,
+                         old_ideal_cpu=0, adjust_reason=0, adjust_increment=0)
+            if entry["opcode"] == 36:
+                entry["ready_flags"] = 0
+        reference = [header, *chain,
+                     {"kind": "thread_identity", "timestamp": 10, "opcode": 1, "thread_id": 7, "process_id": 42},
+                     {"kind": "thread_identity", "timestamp": 400, "opcode": 2, "thread_id": 7, "process_id": 42}, terminal]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "context.jsonl"
+            path.write_text("\n".join(json.dumps(row) for row in reference) + "\n")
+            self.assertEqual(len(validate_decoded(path)[2]), 3)
+            for row, key, value in [(0, "priority_context", False), (-1, "selected_identities", 1),
+                                    (1, "new_priority", 128), (2, "adjust_increment", -129),
+                                    (4, "thread_id", True), (4, "process_id", 2**32),
+                                    (4, "opcode", 50), (4, "extra", 0),
+                                    (1, "adjust_increment", 1), (2, "old_ideal_cpu", 1)]:
+                with self.subTest(key=key, row=row):
                     changed = copy.deepcopy(reference)
                     changed[row][key] = value
                     path.write_text("\n".join(json.dumps(r) for r in changed) + "\n")
