@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+"""Balanced same-host direct D3DCompile specimens; never startup admission.
+
+Retains the original helper, exact original flags, whole baseline DXBC equality,
+raw changed-bytecode refusal and 180-second API bound. No engine, adapter, profile
+or driver cache coldness is asserted for direct compiler calls.
+"""
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import os
+from pathlib import Path
+import platform
+import subprocess
+import sys
+import time
+from types import SimpleNamespace
+
+ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(ROOT / "tools/ci"))
+sys.path.insert(0, str(ROOT / "tools/admission_003/material_domain"))
+import angle_program_probe as probe
+from download_godot_custody import extract
+from performance_history import GitHub, strict_json
+from specimens import (B, Q, COMPILER_SHA256, DXBC_SHA256, INPUT_SHA256,
+                       generate_hlsl, generate_shader, local_controls, require, sha)
+
+ARTIFACT = 16288919309
+RUN = 48309818274
+ARCHIVE_BYTES = 650617
+ARCHIVE_SHA256 = "6d20117255c28bb57ac4b76cbbb975dbec5d720cacacc43277169bd8946b3e0e"
+ARTIFACT_NAME = "completion-002-main-off-r1-" + Q + "-48309818274-1"
+MATRICES = {
+    "primary": ["baseline", "staged", "bucket_both", "burn_suffix",
+                "burn_suffix", "bucket_both", "staged", "baseline"],
+    "loop-discriminator": ["baseline", "staged", "staged_loop_hint",
+                           "staged_loop_hint", "staged", "baseline"],
+}
+GENERATOR_PATHS = {
+    "bucket_both": ROOT / "tools/admission_003/shader_compiler_006a/build_bucket_specimens.py",
+    "burn_suffix": ROOT / "tools/admission_003/shader_compiler_006a/parent/burn_suffix.py",
+}
+
+
+def generate(raw, arm):
+    if arm not in GENERATOR_PATHS:
+        return generate_hlsl(raw, arm)
+    require(sha(raw) == INPUT_SHA256, "Parent/specialist specimens require exact original HLSL")
+    path = GENERATOR_PATHS[arm]
+    spec = importlib.util.spec_from_file_location("compiler_006a_"+arm, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    if arm == "burn_suffix":
+        content = module.transform_hlsl(raw)
+        proof = {"mechanism": "identical legacy flair4/5 suffix joined after dispatch"}
+    else:
+        text = raw.decode("utf-8")
+        proofs = []
+        for family in ("building", "flair"):
+            text, proof = module.extract(text, family, True)
+            proofs.append(proof)
+        content = text.encode()
+        proof = {"mechanism": "exact eight-ID bucket helper boundaries", "families": proofs}
+    return content, {"arm": arm, "engine_emitted": False, "application_candidate": True,
+                     "generator": probe.identity(path), "proof": proof,
+                     "qualification": "NOT RUN: needs actual emission and original rendering/application gates"}
+
+
+def write_json(path, value):
+    path.write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False)+"\n", encoding="utf-8")
+
+
+def source_identity(expected, order):
+    source = probe.source_identity(expected)
+    paths = sorted(Path(__file__).parent.glob("*.py")) + [GENERATOR_PATHS[a] for a in sorted(set(order)) if a in GENERATOR_PATHS]
+    require(subprocess.check_output(["git", "diff", "HEAD", "--", *[p.relative_to(ROOT).as_posix() for p in paths]], cwd=ROOT, timeout=30) == b"",
+            "Compiler specimens have uncommitted source changes")
+    source["specimen_inputs"] = {p.relative_to(ROOT).as_posix(): probe.identity(p) for p in paths}
+    for p in paths:
+        require(p.read_bytes() == subprocess.check_output(["git", "show", expected+":"+p.relative_to(ROOT).as_posix()], cwd=ROOT, timeout=30),
+                "Compiler specimen source is not committed")
+    return source
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--expected-source", required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--original-archive", type=Path)
+    parser.add_argument("--matrix", choices=MATRICES, default="primary")
+    args = parser.parse_args()
+    require(os.name == "nt", "Actual Windows compiler execution required")
+    order = MATRICES[args.matrix]
+    source = source_identity(args.expected_source, order)
+    out = args.output.resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    report = {"schema": "cybersand.shader-compiler-006a.specimens.v1", "status": "running",
+              "observer_source": source, "application_baseline": B, "emitted_source": Q,
+              "matrix": args.matrix, "order": order, "api_watchdog_seconds": 180,
+              "application_admission": False, "rendering_parity": False,
+              "scope": __doc__, "host": {"platform": platform.platform(), "machine": platform.machine(),
+              "processor": platform.processor(), "cpu_count": os.cpu_count(),
+              "runner": {k: os.environ.get(k) for k in ("RUNNER_NAME", "RUNNER_OS", "RUNNER_ARCH", "ImageOS", "ImageVersion", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT")}},
+              "trials": []}
+    receipt = out / "specimens.json"
+    write_json(receipt, report)
+    try:
+        if args.original_archive:
+            raw_zip = args.original_archive.read_bytes()
+        else:
+            client = GitHub(os.environ["GITHUB_TOKEN"], timeout=300)
+            metadata = client.json(f"/repos/techrote/cybersand/actions/artifacts/{ARTIFACT}")
+            require(metadata.get("id") == ARTIFACT and metadata.get("name") == ARTIFACT_NAME
+                    and metadata.get("size_in_bytes") == ARCHIVE_BYTES and metadata.get("expired") is False
+                    and metadata.get("digest") == "sha256:"+ARCHIVE_SHA256
+                    and metadata.get("workflow_run", {}).get("head_sha") == Q
+                    and metadata.get("workflow_run", {}).get("id") == RUN,
+                    "Original emitted-program artifact identity differs")
+            write_json(out / "original-provider.json", metadata)
+            raw_zip = client.request(f"/repos/techrote/cybersand/actions/artifacts/{ARTIFACT}/zip", limit=2*1024*1024)
+        require(len(raw_zip) == ARCHIVE_BYTES and sha(raw_zip) == ARCHIVE_SHA256,
+                "Original emitted-program artifact bytes differ")
+        (out / "original-artifact.zip").write_bytes(raw_zip)
+        extract(raw_zip, out / "original")
+        program = out / "original/completion-002-program-off/extracted/program-000"
+        raw = (program / "input.hlsl").read_bytes()
+        expected = program / "pixels-0.dxbc"
+        require(sha(raw) == INPUT_SHA256 and sha(expected.read_bytes()) == DXBC_SHA256,
+                "Original complete HLSL or whole DXBC identity differs")
+        shader = subprocess.check_output(["git", "show", B+":godot/shaders/material_palette.gdshader"], cwd=ROOT, timeout=30)
+        report["source_controls"] = local_controls(raw, shader)
+        (out / "prospective-staged-material_palette.gdshader").write_bytes(generate_shader(shader))
+        compiler = Path(os.environ["SystemRoot"]) / "System32/D3DCompiler_47.dll"
+        compiler_id = probe.identity(compiler)
+        require(compiler_id["sha256"] == COMPILER_SHA256, "Actual compiler module differs from original")
+        report["compiler"] = compiler_id
+        require(probe.build(SimpleNamespace(expected_source=args.expected_source, output=out/"build")) == 0,
+                "Original compiler helper build failed")
+        build = strict_json((out / "build/build.json").read_bytes())
+        helper = Path(build["executable"]["path"])
+        require(len(order) <= probe.MAX_TRIALS, "Compiler population exceeds original bound")
+        for i, arm in enumerate(order):
+            directory = out / f"{i:02d}-{arm}"
+            directory.mkdir()
+            content, transform = generate(raw, arm)
+            input_path, output, log = directory/"input.hlsl", directory/"compiled.dxbc", directory/"stdout.jsonl"
+            input_path.write_bytes(content)
+            command = [str(helper), str(input_path), str(expected), str(output), str(compiler), "WARP"]
+            trial = {"ordinal": i, "arm": arm, "input": probe.identity(input_path), "transformation": transform,
+                     "watchdog_seconds": 180, "command": command}
+            began = time.perf_counter()
+            with log.open("wb") as stream:
+                code, timed_out = probe.bounded_process(command, cwd=directory, stdout=stream, timeout=180)
+            trial.update(returncode=code, timeout=timed_out, elapsed_seconds=time.perf_counter()-began,
+                         log=probe.identity(log))
+            report["trials"].append(trial)
+            write_json(receipt, report)
+            try:
+                events = [strict_json(line.encode("utf-8")) for line in log.read_text(encoding="utf-8").splitlines()]
+                require(all(isinstance(e, dict) for e in events), "Compiler log contains a non-object event")
+            except (ValueError, UnicodeError) as error:
+                require(arm != "baseline", "Baseline compiler log is malformed")
+                trial.update(status="REJECTED malformed compiler log; raw bytes retained", log_error_type=type(error).__name__)
+                write_json(receipt, report)
+                continue
+            trial["events"] = events
+            phases = [e for e in events if e.get("event") == "phase_end" and e.get("phase") == "D3DCompile"]
+            identities = [e for e in events if e.get("event") == "entire_dxbc_identity"]
+            configs = [e for e in events if e.get("event") == "configuration"]
+            complete = (not timed_out and len(phases) == len(identities) == len(configs) == 1
+                        and phases[0]["hresult"] == 0)
+            if not complete:
+                require(arm != "baseline", "Baseline compiler trial failed before complete bytecode")
+                trial["status"] = "REJECTED compiler did not produce complete bytecode"
+                write_json(receipt, report)
+                continue
+            require(configs[0]["flags1"] == 49152 and configs[0]["flags2"] == 0
+                    and configs[0]["entry"] == "main" and configs[0]["target"] == "ps_5_0"
+                    and configs[0]["loop_flatten_macro"] == "1"
+                    and Path(configs[0]["loaded_compiler"]).resolve() == compiler.resolve(),
+                    "Original compiler execution flags or module changed")
+            if arm == "baseline":
+                require(code == 0 and identities[0]["equal"] is True and sha(output.read_bytes()) == DXBC_SHA256,
+                        "Baseline did not reproduce entire original DXBC")
+            elif identities[0]["equal"]:
+                require(code == 0 and sha(output.read_bytes()) == DXBC_SHA256,
+                        "Claimed unchanged specimen DXBC differs")
+                trial["interpretation"] = "Compiler eliminated source mechanism to exact original bytecode"
+            else:
+                failures = [e for e in events if e.get("event") == "failure"]
+                require(code == 1 and len(failures) == 1 and failures[0]["reason"] == "Compiler did not reproduce entire actual cache DXBC",
+                        "Changed program did not retain original whole-DXBC refusal")
+            trial["compiled"] = probe.dxbc(output.read_bytes())
+            trial["compiler_seconds"] = phases[0]["wall_seconds"]
+            trial["compiler_thread_cpu_seconds"] = phases[0]["thread_user_seconds"]+phases[0]["thread_kernel_seconds"]
+            trial["status"] = "OBSERVED direct compiler specimen only"
+            require(probe.identity(compiler) == compiler_id and probe.identity(helper) == build["executable"]
+                    and input_path.read_bytes() == content, "Compiler/helper/input changed during trial")
+            write_json(receipt, report)
+        report["means"] = {}
+        for arm in dict.fromkeys(order):
+            trials = [t for t in report["trials"] if t["arm"] == arm and "compiler_seconds" in t]
+            report["means"][arm] = ({"wall_seconds": sum(t["compiler_seconds"] for t in trials)/2,
+                                      "thread_cpu_seconds": sum(t["compiler_thread_cpu_seconds"] for t in trials)/2}
+                                     if len(trials) == 2 else {"status": "INCOMPLETE compiler population", "completed": len(trials)})
+        require(source_identity(args.expected_source, order) == source, "Diagnostic source changed during campaign")
+        report["status"] = "OBSERVED direct compiler specimens only"
+    except Exception as error:
+        report.update(status="failed", error_type=type(error).__name__,
+                      error=str(error) if isinstance(error, ValueError) else "External operation failed; inspect retained bounded logs")
+    write_json(receipt, report)
+    print(json.dumps({"status": report["status"], "trials": len(report["trials"]), "receipt": str(receipt)}))
+    return int(report["status"] != "OBSERVED direct compiler specimens only")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
