@@ -33,6 +33,9 @@ def main():
         def git(*a): return subprocess.check_output(["git", *a], cwd=repo, stderr=subprocess.PIPE).decode().strip()
         git("init", "--initial-branch=base"); git("config", "user.name", "Synthetic recovery control")
         git("config", "user.email", "synthetic@example.invalid")
+        (repo/"prior.txt").write_text("Raw parent exists before the synthetic B boundary.\n")
+        git("add", "."); git("commit", "-m", "Synthetic prior history")
+        prior = git("rev-parse", "HEAD")
         baseline_binary = b"Synthetic authenticated baseline native binary\n"
         baseline_provenance = encoded({"size": len(baseline_binary), "sha256": hash_bytes(baseline_binary)})
         provenance_path = repo/"godot/addons/cybersand_native/runtime-provenance.linux.json"
@@ -60,6 +63,11 @@ def main():
                 results.append({"case": name, "passed": True, "original_objects": value["original_pack_objects"],
                                 "resolved_bases": value["resolved_thin_bases"]})
         bundle_control("complete_thin_bundle", bundle, positive=True)
+        raw_prior = root/"raw-prior.bundle"
+        raw_prior.write_bytes(bundle.read_bytes().replace(("-"+base).encode(), ("-"+prior).encode(), 1))
+        (repo/".git/shallow").write_text(base+"\n")
+        try: bundle_control("raw_history_ancestor_under_shallow_boundary", raw_prior, positive=True)
+        finally: (repo/".git/shallow").unlink()
         bundle_control("wrong_selected_source", bundle, chosen=base)
         bundle_control("wrong_selected_tree", bundle, chosen_tree="0"*40)
         missing = root/"missing.bundle"

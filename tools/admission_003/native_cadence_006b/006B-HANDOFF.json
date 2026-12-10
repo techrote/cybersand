@@ -1,0 +1,2189 @@
+{
+  "actual_specialist_count": 3,
+  "actual_world_widths": {
+    "actual_processes": 64,
+    "additional_scientific_exception": false,
+    "all_protected_fields_equal": false,
+    "cross_width_equality_or_balanced_abba_performance_claim": false,
+    "difference_pairs": 7,
+    "individual_counter_inequalities": 10,
+    "measured_ticks": 11520,
+    "normalized": false,
+    "observed_participation_differences": [
+      {
+        "actual_observed_participation": {
+          "candidate": {
+            "maximum_participants": 5,
+            "workers_observed": 5
+          },
+          "reference": {
+            "maximum_participants": 6,
+            "workers_observed": 4
+          }
+        },
+        "observed_participation_equal": false,
+        "physical_work_equal": true,
+        "physical_work_identity_sha256": "e36963d55931571bf3b45ad769551943be02a71d838133346a4618fae7affd66",
+        "width": 8
+      },
+      {
+        "actual_observed_participation": {
+          "candidate": {
+            "maximum_participants": 6,
+            "workers_observed": 4
+          },
+          "reference": {
+            "maximum_participants": 5,
+            "workers_observed": 4
+          }
+        },
+        "observed_participation_equal": false,
+        "physical_work_equal": true,
+        "physical_work_identity_sha256": "428905805e114b0ef5b16bfa9daf37d3e9386370a3eddeca9a8c76341def8c28",
+        "width": 10
+      },
+      {
+        "actual_observed_participation": {
+          "candidate": {
+            "maximum_participants": 5,
+            "workers_observed": 3
+          },
+          "reference": {
+            "maximum_participants": 6,
+            "workers_observed": 4
+          }
+        },
+        "observed_participation_equal": false,
+        "physical_work_equal": true,
+        "physical_work_identity_sha256": "41b7ea75f740f3c100d2353695bf78f687b8a2c943a7fdfb8fb34b1bbf4ffa58",
+        "width": 12
+      },
+      {
+        "actual_observed_participation": {
+          "candidate": {
+            "maximum_participants": 5,
+            "workers_observed": 4
+          },
+          "reference": {
+            "maximum_participants": 5,
+            "workers_observed": 5
+          }
+        },
+        "observed_participation_equal": false,
+        "physical_work_equal": true,
+        "physical_work_identity_sha256": "b662568b88c82f8dee1183f71f3519a0b60b9b69c8185c43e9630234b04a93b7",
+        "width": 13
+      },
+      {
+        "actual_observed_participation": {
+          "candidate": {
+            "maximum_participants": 5,
+            "workers_observed": 5
+          },
+          "reference": {
+            "maximum_participants": 6,
+            "workers_observed": 4
+          }
+        },
+        "observed_participation_equal": false,
+        "physical_work_equal": true,
+        "physical_work_identity_sha256": "46b4c14242885b91dd6f1e0b7d7c98dda53381aadbe5c9f436637102fffc95d9",
+        "width": 21
+      },
+      {
+        "actual_observed_participation": {
+          "candidate": {
+            "maximum_participants": 5,
+            "workers_observed": 5
+          },
+          "reference": {
+            "maximum_participants": 5,
+            "workers_observed": 4
+          }
+        },
+        "observed_participation_equal": false,
+        "physical_work_equal": true,
+        "physical_work_identity_sha256": "917a1e40c686ba2eaad1d321cfe1f343a0eb8f09aba7a487f0f07189b5627a5f",
+        "width": 26
+      },
+      {
+        "actual_observed_participation": {
+          "candidate": {
+            "maximum_participants": 4,
+            "workers_observed": 4
+          },
+          "reference": {
+            "maximum_participants": 5,
+            "workers_observed": 4
+          }
+        },
+        "observed_participation_equal": false,
+        "physical_work_equal": true,
+        "physical_work_identity_sha256": "816799d3c8396a3c38a67d9c4ce6177453e5c2677458031f35c22b47d87cc853",
+        "width": 32
+      }
+    ],
+    "physical_work_equal_within_each_pair": true,
+    "run_id": 48590716573,
+    "warmup_ticks": 7680,
+    "widths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "within_width_pairs": 32
+  },
+  "assigned_branch": "renaissance/admission-003-native-cadence-006b",
+  "canonical_runtime_pointers_changed": false,
+  "causal_findings": {
+    "actual_owner_reversal_run": 48582678820,
+    "actual_timer_path_run": 48559922878,
+    "complete_scheduler_chains_independently_replayed": 16500,
+    "every_historical_gap_attributed": false,
+    "fallback_entries": 0,
+    "high_resolution_timer_already_present": true,
+    "kernel_timer_expiration_timestamp_observed": false,
+    "required_pacing_preserved": true,
+    "successful_helper_calls_arms_waits": 884537,
+    "wall_ready_to_running_p99_ms_before_active_restored": [
+      58.3314,
+      0.0348,
+      58.4104
+    ]
+  },
+  "configuration": {
+    "default_or_canonical_promotion": false,
+    "other_retained_discriminators": [
+      "native_inner_poll",
+      "interruptible_sliced_deadline"
+    ],
+    "recommended_windows_cadence_donor": {
+      "CYBERSAND_NATIVE_CADENCE_MODE": "published_poll",
+      "CYBERSAND_NATIVE_OWNER_POLICY": "owner_plus_one"
+    },
+    "remaining_deadline_wait": {
+      "mode": "interruptible_remaining_deadline",
+      "selection": "Experimental independent option; not globally selected"
+    },
+    "separate_step_owner_status_option": {
+      "CYBERSAND_NATIVE_STEP_QUIESCENCE": "1"
+    },
+    "unchanged_defaults": {
+      "cadence_mode": "published_poll",
+      "owner_policy": "normal",
+      "scope_trace": false,
+      "step_quiescence": false
+    }
+  },
+  "created_utc": "2026-12-10T17:37:09Z",
+  "disposition": "Experimental / Draft / HOLD",
+  "document_state": "FINAL_DONOR_HANDOFF",
+  "merge_or_ready_performed": false,
+  "mission": "ADMISSION-003-NATIVE-CADENCE-RENAISSANCE-006B",
+  "native_build": {
+    "compiled_input_count": 157,
+    "compiled_inputs": {
+      "godot/native_extension/cyber_demo_bridge.hpp": "83d9757eaffd14e19c8dd77ff26c66bfc1c4b5606279b0d7d4b884816295a241",
+      "godot/native_extension/cyber_native_cadence_wait.hpp": "0c5f3664057d0d07c4cd01eb99246a3df0ae81efab4863ddec88dc6716eeda80",
+      "godot/native_extension/cyber_native_cell_world.cpp": "65b8100a56df28b03be02b0547a9b499ea830305033c073db43221982ed228b6",
+      "godot/native_extension/cyber_native_cell_world.hpp": "9e6183fe928002bf9574a5abfb116c8a1f49d478a526133a5fb4983d72df3205",
+      "godot/native_extension/cyber_native_owner_policy.hpp": "d0415647a314c6ce0e2e4bf2b7fea6236d8dc3dfa64ec5aa81cf89af0015e20f",
+      "godot/native_extension/cyber_native_paint_planner.hpp": "ebd43289791d4638619600b5c5256f86c7625a950f4fda8dc39ca7ce4c364ccd",
+      "godot/native_extension/cyber_object_shard_lab.cpp": "8c35948bcc85dbca5b79b3dd4c8877bf9f47136a863fb2bc829b08532efe2506",
+      "godot/native_extension/cyber_object_shard_lab.hpp": "691bbcaaf692ab751b6dc4e85b22e27e330647bbf92f46282b95fae227c189f9",
+      "godot/native_extension/cyber_observation_values.hpp": "47af553dafed4129aa689fef0e33214d3612148bbcb6b2c10dd6164dbcc3768f",
+      "godot/native_extension/cyber_persistent_area_continuation.hpp": "b9af6264cfe3dc7f96e777fa9fa6b58c615da2827ba371286414cc18399d55fa",
+      "godot/native_extension/cyber_persistent_area_residency.hpp": "41e36c139571bb4252f08f95152bbebc3c9a2aa5ccba229d0980055970aa6ae3",
+      "godot/native_extension/cyber_prepared_level_payload.hpp": "bb414a0f5d2b6272dec3c9f386cee99eb70e1c2f1b5ce74b23fd5953f06c1b5a",
+      "godot/native_extension/cyber_prepared_liquid_world.hpp": "168a06c156913586bea55ddb696f498ac20a7794d67c305b5a82daa1c54efb54",
+      "godot/native_extension/cyber_world_generator.cpp": "7c0570357f3f3a191c131b076ae914980250644ebe8cd017dfed9c57fd2676bd",
+      "godot/native_extension/cyber_world_generator.hpp": "8be2561cb5e81dee79b55fbe6431f3f50fca1ba89e4ec693fe12f4bed71e0822",
+      "godot/native_extension/generation_grammar_adapter.inc": "363255bf521f90435b620052ee8be288da5cefc4e7afe18f6871512949716b53",
+      "godot/native_extension/generation_grammar_inspection.inc": "5557ce1ef75f72862315ea69a196fd8c8449b7a6c9748e9bf57ee42dbfd3664c",
+      "godot/native_extension/generation_planes_adapter.inc": "f4b2eeba64b57140fb8e9f4f1ca5830cb12fc19b27c2b60367d65d51ff0e4d6b",
+      "godot/native_extension/generation_planes_inspection.inc": "299e87cf74bac6a4ace81e78e8ee052d4be8487f34be2e4c419680a07f9b0f72",
+      "godot/native_extension/generation_planes_methods.inc": "fcbffa284c0d2955bfcbf4ec40961f4ac4432400803470fa6f5f2984df6bf051",
+      "godot/native_extension/generation_workbench_inspection.inc": "13efa68f55fe2273ecf07a041ffcd5b4a274f808c9cb8f18fd260c4302c4e3cf",
+      "godot/native_extension/generation_workbench_methods.inc": "a7b74a41d6282777bd77220e6480258720dfde698938d3bef75d68a2841ae0d8",
+      "godot/native_extension/material_audition_adapter.inc": "fdc62b64654a32cbaf1770e1d4c24107d60fd7c6011ad7cabcc63c1bd2f00076",
+      "godot/native_extension/material_baseline_file.cpp": "03d7793bddc38414bca87d01f55d6c8d87553d49582bae547aef9bc6bbfd0873",
+      "godot/native_extension/material_baseline_file.hpp": "414558d0ebbdc73fcc43e216dd497a91d47ba142ef008cf7bbdd3352825a829f",
+      "godot/native_extension/material_lab_inspection.inc": "4cbab3fc8ddd9d7b513eac5c5524272148d15360d80f34d8c308f179ac210d74",
+      "godot/native_extension/mechanical_native_interval.inc": "ede2790c46ad9cfd3e0e60bb233341ef3a81821c0cd89d48aa3b1de02706ffc6",
+      "godot/native_extension/persistent_area_storage.cpp": "4418669d1e82b5bb3cd8d0fbe075a5cf474acef3c37253d775976b3e6d2fa5e3",
+      "godot/native_extension/persistent_area_storage.hpp": "004bbd028c7a9f298f0f322111830977fbd5f3875e5011bffc1d74d178a9e0a8",
+      "godot/native_extension/presentation_material_domain.hpp": "c34174d0fa8e1f31c94b9efc80f729983428b1439ac19917d731883940ece552",
+      "godot/native_extension/presentation_particle_bounds.hpp": "662e11fcd932df057d8a81819f41ae5a67c33c35acb3c43a64da653842526743",
+      "godot/native_extension/pressure_optimization_inspection.inc": "d1d3044c05a50cddcae90fc96f46a3e04656e0ce034f650de50ecd431dc66b67",
+      "godot/native_extension/register_types.cpp": "314b5de327cf70bf9f39fd4f20b3497b08f6045c4d27bc120e4cec689f1f46ac",
+      "godot/native_extension/scheduler_deadline_wait.hpp": "c6a41cc2e144d9a376e33e1ecb6a531f7c825b6b459d7f861184891108dc9d2c",
+      "godot/native_extension/water_spray_coupling.inc": "90cd999cf1b0e4de911b369e7b7d6866e7b9129e1c51d4258311921e7f0a2362",
+      "godot/native_extension/workbench_extent.hpp": "06ca918ee048c17850d72aaac59970c6c1fabded3688bc817db872847b7d1e56",
+      "godot/native_extension/workbench_granular_coupling.inc": "8aa4b4b70cac834e8fb8bae248a75216722114b9bde9fec791bed62b3ec585ea",
+      "godot/native_extension/workbench_retained_setup.hpp": "a73e5e4fd51def3268cd1d02c413a2631a779d111e8ee5f9cfba42e9ff05aff3",
+      "godot/native_extension/worker_owner_priority_scope.hpp": "e13e237710a5cf9549aa4949db01afc10182372654b64674c40eee9fc19dd488",
+      "godot/native_extension/worker_poll_wait.hpp": "397a336b05e51c98b56cd39ea504887ab77e01f302995c95c10c03a98868328b",
+      "native/include/cybersand/ballistic_water.hpp": "a278129b53d3fe5d67f8fcfc73af6b40d5603fbdda32ddacef27a9460ae2d534",
+      "native/include/cybersand/bit_rows.hpp": "a377778188b20365e9f2df14b72df9f1f66f165dd47085fbb4c5512723840b08",
+      "native/include/cybersand/botanical_noop_cache.hpp": "4c01cd94b23fee9f69a6f06aa606ea53a62f30e60b1a49e2bbb1d8b1513ee939",
+      "native/include/cybersand/bounded_ordered_index.hpp": "79105fd5fe6f3a7f1bda463984aec01b2d067400957c60f88e38db86cc180147",
+      "native/include/cybersand/c_api.h": "2b92b5b79176ffc92d9d7e67f0ee087cd7200586d9024caa4e8dc46b0b600b45",
+      "native/include/cybersand/default_demo_recipe.hpp": "1ca54bd4939c2e7e458279fbd928c700cf835be5f72772472f7f01e911c69df4",
+      "native/include/cybersand/demo_snapshot.hpp": "d0110a269002fcc001619bb363c9ca83ec36de4e45517eebe525f40a46ffbc8d",
+      "native/include/cybersand/fnv_zero_run.hpp": "ea548915fbb67ebb7b6532d40dafbc7ae80525d7fd7ec272a99c3163693dea2d",
+      "native/include/cybersand/generation_fields.hpp": "e405c49a96e912ce07535c57fc42467849384eddb43d405718bbefa98356da79",
+      "native/include/cybersand/generation_grammar.hpp": "c44524b7523b93f403fb5e8cf751040197e7689850c980fe21bb9dd8a8c922a0",
+      "native/include/cybersand/generation_numeric.hpp": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a",
+      "native/include/cybersand/generation_planes.hpp": "b0a2cf2c045664cff32818f0e3a6a36b64e95a61d52923091fe1201673968947",
+      "native/include/cybersand/generation_spatial.hpp": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2",
+      "native/include/cybersand/generation_typed_fields.hpp": "012dc286192086b134b1b0e21811aac25ca4cb62b20fd742895698c90d13f151",
+      "native/include/cybersand/granular_contact_response.hpp": "32877bbd6fc7eb85feabab5452250f4a318388cd7b5e7a64b93576123c7caedb",
+      "native/include/cybersand/hard_surface_rectangles.hpp": "6e77815c67ebe893902fe5e753378427e80142b0c19f612c77b75f44cc154123",
+      "native/include/cybersand/inertial_cellular.hpp": "826af4e7b9c8d3d2ba0f7d7a6be98e4bbb7575bc12525fc6e7818f499a6c44f8",
+      "native/include/cybersand/interaction_policy.hpp": "d959a2ef74afee0f9c2f794ef5ee5362f1d8cfe6fc86a733acf2a17fec54d5ff",
+      "native/include/cybersand/interaction_rules.hpp": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+      "native/include/cybersand/liquid_comparison.hpp": "9212e0833cd5d2ff07ec37584a1579440991e87bcba7ee4aae88e4fc798e3105",
+      "native/include/cybersand/liquid_construction_refusal.hpp": "542db1338fc6bb86abf8d7b5c9eda664a4f172e19c99c94c9ee0da737d9f0c61",
+      "native/include/cybersand/liquid_policy_catalogue.hpp": "643d682a17b33b3e698f4c75d037d111c07777109ad45e11bf57ece3293bfee5",
+      "native/include/cybersand/liquid_run_receipt.hpp": "0279b397afef4363122e67ffe3f4f543559b60d140232f7e188722c23498ac5c",
+      "native/include/cybersand/liquid_run_receipt_native_capture.hpp": "df2682b5e37aafe6b5a54ce9a807b47c45d36f7d61e2235be7866551e8c86bde",
+      "native/include/cybersand/liquid_solver_policy.hpp": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e",
+      "native/include/cybersand/material.hpp": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+      "native/include/cybersand/material_appearance.hpp": "19fc28cfb6d3b3b613b0f969c32f6231f84654366e4847bc02c4dea6db63333e",
+      "native/include/cybersand/material_audition.hpp": "5377b662cb43788fa614f2097a09639717130648c371428969806fee2b2ea2a3",
+      "native/include/cybersand/material_baseline.hpp": "f30727779d12bdcf7dd00f7fb7dc126b2c4d69ad9f289e3c94d4cf65398bc345",
+      "native/include/cybersand/material_capabilities.hpp": "30b9a2feea79f1cce96763064c41111f7fafe2311647185d8ff7660949963797",
+      "native/include/cybersand/material_lifecycle.hpp": "abe4316aff966a4053e509c07540a2ec248a2c40599a177aec6d0f6fe0a9ff75",
+      "native/include/cybersand/material_rules.hpp": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362",
+      "native/include/cybersand/megaflora.hpp": "9320aa365363c8d3abb3b36da99f4496f077e17027afefd98f6cf7ccf3472be4",
+      "native/include/cybersand/megaflora_colonies.hpp": "4ec85227d49118dee5659be907062f0ebae6c61d5e85ac3bcadd0a63254e374b",
+      "native/include/cybersand/megaflora_fungal.hpp": "e3cfbb8b2984504e535df343c815c7edf06b23290f14cf1d98afd8008bbae604",
+      "native/include/cybersand/megaflora_woody.hpp": "ba10bd1c14243b6cfaa59ddd562b6a7399bca52fa851303349c0ee6f8059f469",
+      "native/include/cybersand/megaflora_work_census.hpp": "0161b028a47038e08b8c9300486459977dced1f122ea0d2adfe297a16b59a558",
+      "native/include/cybersand/native_work_profile.hpp": "68257ed730aacf62a5fbab6b475ff2b1935db3c7b08ada173b609d8abfa24441",
+      "native/include/cybersand/object_shard.hpp": "6dce507e2a4d3bc94c747fc7128c95fdf7c3f930211ba41a19a5a08968629b33",
+      "native/include/cybersand/object_shard_contact.hpp": "6f29516a817c4cd4faa230513b0c998a51c96949f020646e8c06379303aec3dc",
+      "native/include/cybersand/object_shard_coordinator.hpp": "c04b930bfb7ebab313987c5fed97e2f0d9a1c11f043c33dd8f9749b384187065",
+      "native/include/cybersand/object_shard_discovery.hpp": "2ef57ef4c560601a4fecffdcab7d2ce8171b097b858fcd1cf9e12ab6762a40cd",
+      "native/include/cybersand/object_shard_m4_mutable_adapter.hpp": "1238a0f75df1eddae08f703093db5d5c1d21e369df9e9cb2dd6e5d6a08c26da3",
+      "native/include/cybersand/object_shard_mutation.hpp": "1530346baef7d9eaa2859a8e14055518e4828f9afa97179ad9aab454f20e3266",
+      "native/include/cybersand/paint_fill_planner.hpp": "6cee526ec45aa6b42bd1dacd165ce2bc2904f057b5c731476bc3c92026e55c2e",
+      "native/include/cybersand/persistent_area_continuation.hpp": "a20d29b7dfb9c33d7b050e875ba5f6a25c7aabcedbf8658b512cf14e7d82e043",
+      "native/include/cybersand/physics_diagnostics.hpp": "f027346b04b12ca67a1d38d1e772ff3992ab0a1807f710ca4b709631dac7f0e4",
+      "native/include/cybersand/precision_storage.hpp": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266",
+      "native/include/cybersand/prepared_setup_identity.hpp": "fa148cf086d4f2aaa6ce67465eba5d3deea6ecc9f45095b8fda244defc1bcb8e",
+      "native/include/cybersand/prepared_world.hpp": "01e7e2fe73b9d1b981ea50606d11ba86a32346eecda113095e34a0770b444311",
+      "native/include/cybersand/pressure_flow.hpp": "50ef83f62acdf257111150c69d1af81d8bc286a6986e9e163c7c1b60e909731d",
+      "native/include/cybersand/pressure_optimization.hpp": "be152aebec6790d9e7b902c6a951ce8624cffe88b05551b84bff16b0a34413fd",
+      "native/include/cybersand/pressure_setup_capacity.hpp": "051e62b3fe90c0172c2399799136325d67b0a569fb885c6d9da6ee67fcb7f461",
+      "native/include/cybersand/quantity_ledger.hpp": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79",
+      "native/include/cybersand/render_snapshot.hpp": "2b7cefd96ab65aced44d117682ca560f5530bf02fdb6ef4e21150c6ef9a456fb",
+      "native/include/cybersand/scheduler_geometry.hpp": "69ad265aa5cb9823131b46c533a511c71fe089c2f2e3cae3d9950086f6f51460",
+      "native/include/cybersand/settled_discovery.hpp": "e98d772de9ed42397da48b30dc20cd8527ef1100a71757cf0b8a0a6811b150c3",
+      "native/include/cybersand/settled_regions.hpp": "05577c38da9e7fa6f2bbf1e6d589ee104dba71a840974843ff582326900493a1",
+      "native/include/cybersand/settled_world_discovery.hpp": "ab71dc2e0e13b0cc580ba3ce981a321f36b7b83d7904dd899f8746fd0e8d7138",
+      "native/include/cybersand/sha256.hpp": "0671d03ca8943ec8a66b06531eb6a3b92e03f2fbc93800c0be95c5fb8892e7d1",
+      "native/include/cybersand/soliding_lifecycle.hpp": "044335712b4bfcec62a239a57092f11bc5598cc1b9a2427ef0ddbaf1d1d214cd",
+      "native/include/cybersand/transport_policy.hpp": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29",
+      "native/include/cybersand/water_cellular_yield.hpp": "64166e69983a5373a5d61539126e813d7797a69b61abd2d314f723bedd4fdd85",
+      "native/include/cybersand/water_experiment_policy.hpp": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf",
+      "native/include/cybersand/water_normalization.hpp": "0256d21a1439620fb0c0d5837f790265adad62c1a459b743f5b74a6e5dcb3b21",
+      "native/include/cybersand/wave_flow.hpp": "4166f4622ce64ced588afc7bac8e4c6c52aa68134d4bc983e28a8cd56341200b",
+      "native/include/cybersand/workbench_authoring_patch.hpp": "ac2b359e9b4daba1d6ef57fa65e813475d247dddb49cc634b0104262f0517314",
+      "native/include/cybersand/world.hpp": "177ec06e2255911945f6a7c2d63cf725d7bb9443c6cc91175e63d5b06847dde6",
+      "native/include/cybersand/world_generation.hpp": "48df4a3434ea9253527c8df3a315c5b52909aedc7ca95d2c827d63ba3c4d8d4d",
+      "native/src/c_api.cpp": "b5be05c36810bbb08268e81d1ecd093dd5970288a51346dd36ba3c6048dc1344",
+      "native/src/generation_architecture_classic.inc": "ae2ce0a5540619d3d81dfb6f6d075d11c13822d36d8e2848047adcf238937c6a",
+      "native/src/generation_architecture_megablock.inc": "d623a38d484c6b4a6d252c3404854a58f8297dfb7d5878bd226b5ac8b68da8b8",
+      "native/src/generation_architecture_metabolist.inc": "82c8431eb007ff864b8b56408d63f7ec42afb2f02728f756b7e5d7aab5cf2101",
+      "native/src/generation_architecture_modules.inc": "3bab22d7ab5430d083991c6dcfdafc2ae74fff64f57b042ccd04c4f4ba6fb732",
+      "native/src/generation_architecture_rosework.inc": "9782c6c9b5e7f90a74f0282c467c2206c50ceac93211d5f34435665dd8ea3823",
+      "native/src/generation_fields.cpp": "0f4139421792d9e17c069b542620356a2978a09f7254bc4f11c1b725729a4df3",
+      "native/src/generation_grammar.cpp": "9c0367c885f1107c00cc143334c57b49617bb7b0e7a02f5373fdd4d4bdf40453",
+      "native/src/generation_interlaced_viaduct.inc": "b5e48c47fced9c916b62334ba8805d5a3f291900d17d58f0c1c1c6c68c001986",
+      "native/src/generation_interlock_brutalism.inc": "83ef2033d7ac84f77a16aae871c23144f841836f46210a0402c51f1c655cec03",
+      "native/src/generation_megablock_programme.hpp": "578100da73227831b1da418bed63ef6e4931565cd56cc04971926aa73b3cb369",
+      "native/src/generation_planes.cpp": "fde22fa3495dacefc779a6187dd954289c9e0fc4c5ba83036a036f42d537a7cb",
+      "native/src/generation_spatial.cpp": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961",
+      "native/src/generation_suspended_arcology.inc": "e4210a8e9401621c8aa12c2781218dc77842dcaa4d50afcf05ca0b72aed12258",
+      "native/src/generation_typed_fields.cpp": "c3d2c2767cd0a10af967e8c975f11cbad9761e2b819d013fc5f7cf91bd832f5d",
+      "native/src/material_renaissance002_artistic.inc": "62471bf24efd1cc12c3de8c7b1a9bd19c894bb526efaa42495eda2e1cd94977a",
+      "native/src/material_renaissance002_living.inc": "a5d057be069d25e5659dd85ff5bac18e3234d980739bca64bf366704a6666f85",
+      "native/src/material_renaissance_exotic.inc": "2b487d4e9ead80329773b452f09ef1d4b154a43d002fc3e614bcaeaa9ede1ac8",
+      "native/src/material_rules.cpp": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d",
+      "native/src/object_shard.cpp": "34123096e28b665d4a8d20f2ee52393236d551c9818a103141025a9467525311",
+      "native/src/object_shard_coordinator.cpp": "2936142721df8588fefea108c8876317a75a90b511bed0334059eb5db5d3ab38",
+      "native/src/object_shard_fire.inc": "bf66fab341bcf1583bb52edca34952b14f47c5286ec16bdc63d7404b599e1f20",
+      "native/src/object_shard_lava.inc": "3ba601b4fc5fd46413bbe6c9134939bec20bee4eda83c85ce501d2a7396f15aa",
+      "native/src/persistent_worker_pool.hpp": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c",
+      "native/src/render_snapshot.cpp": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c",
+      "native/src/render_snapshot_internal.hpp": "c36e3b4f41db0f4ac96788a74f66b92407690dccc8609951428ec7b54c292998",
+      "native/src/scheduler_geometry.cpp": "6ddfd5c5601a63edbcc1a8c430dcfe6332cbe54109c6b1d3763f933a6be38764",
+      "native/src/settled_world_discovery.cpp": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6",
+      "native/src/world.cpp": "3288381112cd4ca8e9d89a560e1727935f1b6c08b3960390a4dae40b730f5d58",
+      "native/src/world_ballistic.inc": "bea3f3c3f61bb20df5083ec7dca56848995cf2a5d3661dfdf9007c871a7aac11",
+      "native/src/world_base_kernels.inc": "a840189039f4700b5781d0701347b4f177842be0c90ce119b016e41334f841df",
+      "native/src/world_generation.cpp": "9d9d6e672f689b5824ab8869232070aa2bef61cd8c42869cc41430bc2f67cb52",
+      "native/src/world_inertial.inc": "1f45bca862309f5892ebd3416358fce5b8d7967f9448bf1593e25dacaa65a231",
+      "native/src/world_living_kernels.inc": "1e0d4f83704da27334ef139815ab98c3c7acdbc6b6073d5c700c350c2276095a",
+      "native/src/world_material_audition.inc": "d9651d0d651c0b4272be4530303e2cec13478438ae241c170c5a19d2cecfb2fd",
+      "native/src/world_megaflora.inc": "e101034d3416dd35bd504633cd3e0ea807cfae5a3377120d5dc6b2ce96933f12",
+      "native/src/world_pair_reaction.inc": "0aef8af2eb4ae09c1aea80fb2c0ac2102f3cca5ab2a887c1aa6ba9604128c9d5",
+      "native/src/world_pressure.inc": "0ffe9af55532fde62d45f6c994be72a3ccaaec211c125c92beb67bbaefa12a33",
+      "native/src/world_pressure_bulk.inc": "fcd57f4bbf8843b99346a6da2518de03729c148a35d863bacf0104742f10e126",
+      "native/src/world_pressure_cache.inc": "714b9fbfce2ce41512a5df7680b63e5b55916f80931c94b7a17ae725a41dada5",
+      "native/src/world_pressure_cache_state.inc": "6265060ce37414462d8fa4d51f5fe78ea200eea1c2ec6a9371a43f6fedf45230",
+      "native/src/world_pressure_column_failure.inc": "103cd884f1fd1ed6ca279be47aa6b8ba9f848f1c1205c632fa176c02e182a268",
+      "native/src/world_pressure_gas_cache.inc": "f35039c5a9367f9353d525de84d5bc7b9b18fb05fb59ee3315a9c728798687f7",
+      "native/src/world_pressure_state.inc": "78871ef85e12d7f78db2421c72be8b8392698bdafbb6ca696f0c304bc5744324",
+      "native/src/world_quantity.inc": "297657f95c80289890f8506145e64c862cb40e2e9a0190ef7a2665a9b88d03a1",
+      "native/src/world_rule_prelude.inc": "d3ddfa25d15377239c8ac8bfc7ab90f668a4728badfa9704ee110a3e1b588478",
+      "native/src/world_water_rule.inc": "e47cd4e9c6afd995909f9cc3490e63020984ab6ba766defc98f930787fa2cd70",
+      "native/src/world_wave.inc": "29122ed96b1c0d263ae69f8482ca1155175bdee5190a51d9108fa3ef1343e1e1"
+    },
+    "fresh_links_per_platform": 1,
+    "fresh_translation_units_per_platform": 19,
+    "gds_followup_rebuild_claimed": false,
+    "gds_followup_reuse": "Unchanged strict verifier on sealed02ee plus separate equality of all157 native inputs/support and four actual binaries in33617; immutable manifest not rewritten.",
+    "linux": {
+      "artifact_id": 16424516814,
+      "artifact_sha256": "97afc98db49bc5ea7e7113f7181ef815b219fe52f57092aa2828e041bc6798a3",
+      "bytes": 6827600,
+      "sha256": "f40a3147e54539359e92b10c0c3f914de0cc91f26eac8b246983892e244ec314"
+    },
+    "run_id": 48586115226,
+    "source": "02ee99eb882890301af2946c4566ab8b64e587eb",
+    "windows": {
+      "artifact_id": 16425640956,
+      "artifact_sha256": "92dd80caf90e9e14a266f01a5daa8b3351b77142d7a4baf8370576752d36978c",
+      "bytes": 7984640,
+      "sha256": "f3a0a66e09e1767a74323b354c884cec931160b18be2eb47034c2d87e65e89ad"
+    }
+  },
+  "native_sanitizers": {
+    "api_stub_is_windows_kernel_evidence": false,
+    "asan_leak_detection": "detect_leaks=0; no LSan acceptance claimed",
+    "builds": [
+      "normal",
+      "ASan/UBSan",
+      "TSan"
+    ],
+    "deadline_applicability": "Actual production include path, six retained binaries/logs and final helper/test/shim bytes freshly joined; no earlier prototype attribution or new execution claim",
+    "final_owner_guard_checks": 11442,
+    "final_production_deadline_helper_checks": 687,
+    "full_godot_or_rapier_sanitizer_claim": false,
+    "leak_sanitizer_qualified": false,
+    "scope": "Portable and Win32 API-source native harnesses, including actual1..32 concurrent scopes; original unchanged pool/deadline proof separately source-joined"
+  },
+  "original_affected_qualification": {
+    "actual_cases": 72,
+    "all705_cases_rerun": false,
+    "cadence_application": "02ee99eb882890301af2946c4566ab8b64e587eb",
+    "completed_image_step_checks": 33,
+    "duplicate_complete_campaign_launched": false,
+    "gds_followup_additional_protocol_checks": 600,
+    "gds_followup_windows_original_cases": 18,
+    "gds_local_seven_original_bodies": "Separate bounded local supervisor; not represented as literal original Windows ceilings",
+    "modes": [
+      "published_poll",
+      "interruptible_remaining_deadline"
+    ],
+    "original_cases_per_platform_mode": 18,
+    "original_registry_authenticated": 705,
+    "platforms": [
+      "Windows",
+      "Linux"
+    ],
+    "separate_preflight_processes": 48,
+    "unchanged_fixture_profile": {
+      "application_baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "baseline_tree": "907bb921f42375afae6b2b909019b5682c7a3ecc",
+      "case_count": 18,
+      "cleanup_seconds": 240.0,
+      "execution_budget_seconds": 16800,
+      "execution_policy": {
+        "advisories": {
+          "drift_ratio": 1.2,
+          "drift_window": 5,
+          "minimum_baseline_samples": 3,
+          "prominent_ratio": 2.0,
+          "rolling_window": 10,
+          "warning_ratio": 1.5
+        },
+        "path": "godot/tests/support/ci_execution_policy.json",
+        "policy_id": "github-hosted-complete-execution-v1",
+        "scale": 1.0,
+        "schema_version": 1,
+        "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+        "watchdogs": {
+          "aggregate_headroom_seconds": 600.0,
+          "complex_fixture_seconds": 3600.0,
+          "dependency_prepare_seconds": 1200.0,
+          "diagnostic_capture_seconds": 30.0,
+          "godot_import_seconds": 1200.0,
+          "godot_job_minutes": 360.0,
+          "godot_metadata_seconds": 900.0,
+          "godot_setup_seconds": 4200.0,
+          "graphical_case_seconds": 1200.0,
+          "hosted_job_minutes": 180.0,
+          "main_ack_seconds": 600.0,
+          "native_case_seconds": 3600.0,
+          "native_compile_seconds": 3600.0,
+          "native_suite_seconds": 7200.0,
+          "operation_seconds": 300.0,
+          "ordinary_case_seconds": 1200.0,
+          "terminate_grace_seconds": 10.0
+        }
+      },
+      "full_campaign": false,
+      "groups": [
+        {
+          "case_count": 6,
+          "cases": [
+            {
+              "flags": [
+                "--script",
+                "res://tests/test_render_cadence_worker.gd"
+              ],
+              "full_case_allowance_seconds": 1740.0,
+              "name": "test_render_cadence_worker",
+              "original_fixture_path": "godot/tests/test_render_cadence_worker.gd",
+              "original_fixture_sha256": "e5c8fb1d63a784090645334fad0c5beaac9c0f180155eea1c0f065f8789d6f86",
+              "requires_display": false,
+              "timeout_seconds": 1200.0
+            },
+            {
+              "flags": [
+                "--script",
+                "res://tests/test_simulation_worker_interest_ownership.gd"
+              ],
+              "full_case_allowance_seconds": 1740.0,
+              "name": "test_simulation_worker_interest_ownership",
+              "original_fixture_path": "godot/tests/test_simulation_worker_interest_ownership.gd",
+              "original_fixture_sha256": "0760076c1a4a2e7cf24c1a6510f99152450f02cad30345aea8f4e1168a6c5fef",
+              "requires_display": false,
+              "timeout_seconds": 1200.0
+            },
+            {
+              "flags": [
+                "--script",
+                "res://tests/test_workbench_paused_step_intent.gd"
+              ],
+              "full_case_allowance_seconds": 1740.0,
+              "name": "test_workbench_paused_step_intent",
+              "original_fixture_path": "godot/tests/test_workbench_paused_step_intent.gd",
+              "original_fixture_sha256": "3475c6972a56743c88c6d0e2995525f609eae169e01d5c7301a87068a9dae28c",
+              "requires_display": false,
+              "timeout_seconds": 1200.0
+            },
+            {
+              "flags": [
+                "--script",
+                "res://tests/test_workbench_step_completion_admission.gd"
+              ],
+              "full_case_allowance_seconds": 1740.0,
+              "name": "test_workbench_step_completion_admission",
+              "original_fixture_path": "godot/tests/test_workbench_step_completion_admission.gd",
+              "original_fixture_sha256": "0f2fbce31b91d1c498dd652c8b1840903fcad4099f7b17076ab5b65a37649035",
+              "requires_display": false,
+              "timeout_seconds": 1200.0
+            },
+            {
+              "flags": [
+                "--script",
+                "res://tests/test_workbench_paused_step_adoption.gd"
+              ],
+              "full_case_allowance_seconds": 1740.0,
+              "name": "test_workbench_paused_step_adoption",
+              "original_fixture_path": "godot/tests/test_workbench_paused_step_adoption.gd",
+              "original_fixture_sha256": "1fbd5165265f10f2432380d3d79933bfa2e687c537f80bbba4c20b11f1c76bea",
+              "requires_display": false,
+              "timeout_seconds": 1200.0
+            },
+            {
+              "flags": [
+                "--script",
+                "res://tests/test_workbench_step_material_completion.gd"
+              ],
+              "full_case_allowance_seconds": 1740.0,
+              "name": "test_workbench_step_material_completion",
+              "original_fixture_path": "godot/tests/test_workbench_step_material_completion.gd",
+              "original_fixture_sha256": "3bf92bdc00692c30e3bf7dec29ecb90b6adb942e8be50c4c981b8ced471175f5",
+              "requires_display": false,
+              "timeout_seconds": 1200.0
+            }
+          ],
+          "complete_ceiling_with_import_and_terminal_seconds": 12780.0,
+          "name": "owner-step"
+        },
+        {
+          "case_count": 3,
+          "cases": [
+            {
+              "flags": [
+                "--script",
+                "res://tests/test_workbench_wave.gd"
+              ],
+              "full_case_allowance_seconds": 4480.0,
+              "name": "test_workbench_wave",
+              "original_fixture_path": "godot/tests/test_workbench_wave.gd",
+              "original_fixture_sha256": "e393bfb652b2b28049b4e7af004fefd25f5aa2992de8b7c4b0ff35624e7ca812",
+              "requires_display": false,
+              "timeout_seconds": 3940.0
+            },
+            {
+              "flags": [
+                "--script",
+                "res://tests/test_liquid_default_resource_lifetime.gd"
+              ],
+              "full_case_allowance_seconds": 4480.0,
+              "name": "test_liquid_default_resource_lifetime",
+              "original_fixture_path": "godot/tests/test_liquid_default_resource_lifetime.gd",
+              "original_fixture_sha256": "2869e8c51acc5a81154eda2ce3003e7907cca9af9a1a3308267ded7d4f9bbedf",
+              "requires_display": false,
+              "timeout_seconds": 3940.0
+            },
+            {
+              "flags": [
+                "--script",
+                "res://tests/test_liquid_desktop_default_host.gd"
+              ],
+              "full_case_allowance_seconds": 4480.0,
+              "name": "test_liquid_desktop_default_host",
+              "original_fixture_path": "godot/tests/test_liquid_desktop_default_host.gd",
+              "original_fixture_sha256": "1ed8926bb0d529fdc962801252fe8a2aacd53020799bdb0b17e8e9a7fa1b7507",
+              "requires_display": false,
+              "timeout_seconds": 3940.0
+            }
+          ],
+          "complete_ceiling_with_import_and_terminal_seconds": 15780.0,
+          "name": "wave-liquid"
+        },
+        {
+          "case_count": 5,
+          "cases": [
+            {
+              "flags": [
+                "--script",
+                "res://tests/test_cumulative_mechanical_worker_lease.gd"
+              ],
+              "full_case_allowance_seconds": 1740.0,
+              "name": "test_cumulative_mechanical_worker_lease",
+              "original_fixture_path": "godot/tests/test_cumulative_mechanical_worker_lease.gd",
+              "original_fixture_sha256": "3c5c8ea489bcad14c617d5f7a813a8d91bbcdf50165d7f2990fa8b04f11f4753",
+              "requires_display": false,
+              "timeout_seconds": 1200.0
+            },
+            {
+              "flags": [
+                "--script",
+                "res://tests/test_cumulative_mechanical_scene_lifecycle.gd"
+              ],
+              "full_case_allowance_seconds": 1740.0,
+              "name": "test_cumulative_mechanical_scene_lifecycle",
+              "original_fixture_path": "godot/tests/test_cumulative_mechanical_scene_lifecycle.gd",
+              "original_fixture_sha256": "5545ee4aff7bc075d93786aa419ffac53d98f1d66db4acacbf51fc430b1bfb53",
+              "requires_display": false,
+              "timeout_seconds": 1200.0
+            },
+            {
+              "flags": [
+                "--script",
+                "res://tests/test_mechanical_interval_lifecycle.gd"
+              ],
+              "full_case_allowance_seconds": 1740.0,
+              "name": "test_mechanical_interval_lifecycle",
+              "original_fixture_path": "godot/tests/test_mechanical_interval_lifecycle.gd",
+              "original_fixture_sha256": "2e3c28dd4f24ffe89f71ca0b9acb8d8b507f27d1fa61097dc85f49c5fb6c48cb",
+              "requires_display": false,
+              "timeout_seconds": 1200.0
+            },
+            {
+              "flags": [
+                "--script",
+                "res://tests/test_coupling_lockstep_semantics.gd"
+              ],
+              "full_case_allowance_seconds": 1740.0,
+              "name": "test_coupling_lockstep_semantics",
+              "original_fixture_path": "godot/tests/test_coupling_lockstep_semantics.gd",
+              "original_fixture_sha256": "7282d784ed5054d5f50dae11964676c92282cb472d5de1f08b39b1e616dfd17e",
+              "requires_display": false,
+              "timeout_seconds": 1200.0
+            },
+            {
+              "flags": [
+                "--script",
+                "res://tests/test_coupling_lockstep_desktop.gd"
+              ],
+              "full_case_allowance_seconds": 4480.0,
+              "name": "test_coupling_lockstep_desktop",
+              "original_fixture_path": "godot/tests/test_coupling_lockstep_desktop.gd",
+              "original_fixture_sha256": "8118d22e58bac46d327d20ffcd8c267945814adcc89908d473752d49e8686ebd",
+              "requires_display": false,
+              "timeout_seconds": 3940.0
+            }
+          ],
+          "complete_ceiling_with_import_and_terminal_seconds": 13780.0,
+          "name": "mechanical-coupling"
+        },
+        {
+          "case_count": 4,
+          "cases": [
+            {
+              "flags": [
+                "--script",
+                "res://tests/test_render_ack_deadlines.gd"
+              ],
+              "full_case_allowance_seconds": 1740.0,
+              "name": "test_render_ack_deadlines",
+              "original_fixture_path": "godot/tests/test_render_ack_deadlines.gd",
+              "original_fixture_sha256": "61ed5384d7f519711f0b3ccf852dfcd3d19f9a00a925921356d124001f088339",
+              "requires_display": false,
+              "timeout_seconds": 1200.0
+            },
+            {
+              "flags": [
+                "--script",
+                "res://tests/test_material_publication_steps.gd"
+              ],
+              "full_case_allowance_seconds": 1740.0,
+              "name": "test_material_publication_steps",
+              "original_fixture_path": "godot/tests/test_material_publication_steps.gd",
+              "original_fixture_sha256": "0604cfbc46430ec6b2f16516e2160dff0b55e581c25984a840403c35258f1475",
+              "requires_display": false,
+              "timeout_seconds": 1200.0
+            },
+            {
+              "flags": [
+                "--script",
+                "res://tests/test_material_steps_main_identity.gd"
+              ],
+              "full_case_allowance_seconds": 1740.0,
+              "name": "test_material_steps_main_identity",
+              "original_fixture_path": "godot/tests/test_material_steps_main_identity.gd",
+              "original_fixture_sha256": "14ae4c61d031e8ad99626d43c5b4a4b27e37c474b898aeb09ade900508394c74",
+              "requires_display": false,
+              "timeout_seconds": 1200.0
+            },
+            {
+              "flags": [
+                "--script",
+                "res://tests/test_coupling_lockstep.gd"
+              ],
+              "full_case_allowance_seconds": 4480.0,
+              "name": "test_coupling_lockstep",
+              "original_fixture_path": "godot/tests/test_coupling_lockstep.gd",
+              "original_fixture_sha256": "c7b59ac7d4cdb74093111f53a7a9bfe87b33c4b609fe3e90366e166cf85d4472",
+              "requires_display": false,
+              "timeout_seconds": 3940.0
+            }
+          ],
+          "complete_ceiling_with_import_and_terminal_seconds": 12040.0,
+          "name": "publication-lockstep"
+        }
+      ],
+      "import_watchdog_seconds": 1200,
+      "original_linux_baseline_receipt_sha256": "51c7bc26319b56b23cd17de9a3091225f243a9f3cad59ce42a9f561fe92d934b",
+      "readback_seconds": 300.0,
+      "registry_population": 705,
+      "registry_population_addendum": {
+        "candidate_source": "3d15bff1bc6cb6c0016a041f552d9fb77f1de0f9",
+        "complete_descriptor_sha256": "3ec5299d5cd893df49a0b1b37b000a9f3995341329be42936a8e4febf2082d27",
+        "independently_observed_baseline_population": 705,
+        "independently_observed_candidate_population": 705,
+        "original_plan_value": 706,
+        "scope": "The earlier plan count included the subsequently renamed additive probe. The complete original B and candidate case descriptors match at705. Frozen producer-source profiles and all original execution receipts remain unchanged; this corrects plan metadata only."
+      },
+      "requirements": [
+        "Same-run genuine producer manifest verifies every current native compiled input, actual installed DLL SHA/size, exact Godot and retained Rapier identity before launch.",
+        "Original case bodies, dependencies, case flags, registry watchdogs and readback predicates remain unchanged. No omitted, skipped, failed or unfinished applicable case may be reported as a targeted pass.",
+        "Use original bounded supervisor, exact full-watchdog admission, mandatory preflight import, 240-second process cleanup, 300-second readback and 900-second terminal reserve.",
+        "All eighteen original cases execute exactly once per selected qualification policy; report effective opt-in scheduling policy explicitly. Default-OFF DLL execution alone does not qualify enabled candidate behavior.",
+        "Scopes retain protocol-model versus actual native work labels. Original Step 33 checks and Wave 1274 assertions remain complete, not abbreviated acceptance substitutes.",
+        "Archive exact application source/tree, producer manifests, dependency digests, pre/post source inventory, complete raw logs/results and profile digest. No original Mature or full-campaign acceptance is implied."
+      ],
+      "schema": "cybersand.006b.original-targeted-windows-profile.v1",
+      "status": "PLAN_ONLY_NOT_EXECUTED",
+      "terminal_reserve_seconds": 900.0
+    },
+    "workbench_wave_assertions": 1274,
+    "workbench_wave_native_ticks": 35
+  },
+  "original_graphical_adjudication": {
+    "all_original_arms_passed": false,
+    "created_utc": "2026-12-10T17:37:09Z",
+    "fixed_work_equality_or_speedup_ratio_claimed_for_original_routes": false,
+    "original_watchdog_seconds": 1200,
+    "physical_owner_platform_acceptance": false,
+    "primary_actual_processes": 8,
+    "primary_censored_reference_failures": 2,
+    "primary_natural_completions": 6,
+    "primary_original_workflow_conclusion": "failure",
+    "primary_run": 48586115226,
+    "reader_sha256": "dc011092c56b38d517d73229a8d1978c14116d9d0be5304c655c0410e7f32e08",
+    "receipts": {
+      "evidence/hosted/graphical-48586115226/16430224440/original-policy-abba/original-policy-abba.json": {
+        "bytes": 4432234,
+        "sha256": "53d643de8c328b4feb833b87a660aae280fdfbea82b00d625184b38b0e1c5109"
+      },
+      "evidence/hosted/graphical-48586115226/16432030951/original-policy-abba/original-policy-abba.json": {
+        "bytes": 3826709,
+        "sha256": "30df5363bf0796b846944bff47bce5755784e1cdefb18c8a203fc15ccc86595e"
+      },
+      "evidence/hosted/quiescence-focused-detail.json": {
+        "bytes": 7706,
+        "sha256": "7a312bea292db613cf14c1fd2a7ddc65537ef7c016151fefe7ddb12154a10673"
+      },
+      "evidence/parent/original-domain-off-02ee-phases.json": {
+        "bytes": 67410,
+        "sha256": "e95f5cb960e43be7a2c4c61f020596267c27029ab01471ced25c9e91208d0c79"
+      },
+      "evidence/parent/original-focused-02ee-phases.json": {
+        "bytes": 127930,
+        "sha256": "2c6f704b60267408c605345a40ff1420fde974a3a9223085d42fc59f6394f1f4"
+      },
+      "evidence/qualification/graphical-02ee-domain-off-independent.json": {
+        "bytes": 232431,
+        "sha256": "5e9201a53185110bacac1891b7c011a0b29f925378ef6f64f6dbf91b146ef606"
+      },
+      "evidence/qualification/graphical-02ee-focused-independent-v2.json": {
+        "bytes": 209520,
+        "sha256": "a74c67a8c73454e757f8e1a91db8291bf5dcaeaa17225800e1aad4e9fa837abb"
+      },
+      "evidence/qualification/quiescence-33617-focused-independent-v2.json": {
+        "bytes": 135247,
+        "sha256": "2018b96c435f14935e3ee98ab860e9eca4adb29c5b14ea4b050893ed545462aa"
+      }
+    },
+    "reference_timeouts_converted_to_completion_estimates": false,
+    "repeatable_candidate_completion_on_both_original_routes": true,
+    "required_pacing_and_completed_image_authority_preserved": true,
+    "routes": [
+      {
+        "artifact_id": 16432030951,
+        "equal_physical_work_speedup_claim": false,
+        "independent_adjudication": "FOUR_ORIGINAL_NATURAL_COMPLETIONS",
+        "original_campaign_status": "passed",
+        "qualification_receipt": "evidence/qualification/graphical-02ee-focused-independent-v2.json",
+        "route": "focused-megaflora",
+        "rows": [
+          {
+            "adaptive_work_counts": {
+              "cut_cells": 2670,
+              "cut_tick": 33032,
+              "live_edit_cells": 13,
+              "live_edit_tick": 34029,
+              "regrown_cut_cells": 1961,
+              "response_rest_steps": 32,
+              "response_steps": 674
+            },
+            "applied_policy_restoration_verified": null,
+            "arm": "A1",
+            "authenticated_captures": [
+              {
+                "bytes": 249760,
+                "file": "performance-settled.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 8293,
+                  "native_tick": 33032,
+                  "render_serial": 6115,
+                  "uploaded_revision": 8293,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "ff6ed7c44410708808506a54e9727de386fb682cd363604552804bf3b042e282",
+                "width": 1600
+              },
+              {
+                "bytes": 251268,
+                "file": "performance-cut.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 10963,
+                  "native_tick": 33032,
+                  "render_serial": 6116,
+                  "uploaded_revision": 10963,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "34637cdf06c0824448e1553e8c7d4950be06c924ffd02acd8fdf993e8fdb9db2",
+                "width": 1600
+              },
+              {
+                "bytes": 294195,
+                "file": "performance-recovered.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 11602,
+                  "native_tick": 33963,
+                  "render_serial": 6755,
+                  "uploaded_revision": 11602,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "cf5a6ce807c8a5dccdb5d768f6fea3916a7f7282661a325ef78f950218b4d75f",
+                "width": 1600
+              },
+              {
+                "bytes": 294260,
+                "file": "performance-live-edit.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 11669,
+                  "native_tick": 34029,
+                  "render_serial": 6800,
+                  "uploaded_revision": 11669,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "0c37de67529f88c96669de9ca22195f54af417e71221174541b68788a8db9914",
+                "width": 1600
+              },
+              {
+                "bytes": 56023,
+                "file": "performance-reopened.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 11670,
+                  "native_tick": 0,
+                  "render_serial": 6801,
+                  "uploaded_revision": 11670,
+                  "uploaded_world_generation": 4,
+                  "world_generation": 4
+                },
+                "sha256": "a05f56edc3aa5134481a5254e349381b2d2b149c97a345fb1737cc005878add6",
+                "width": 1600
+              }
+            ],
+            "complete_terminal_available": true,
+            "completed_owner_lifecycle": true,
+            "cpu_scope": "Observed process-tree counters across the original supervised case, with startup/retirement as observed; not phase or equal-work energy",
+            "literal_rest_steps": {
+              "acknowledgement_ms": {
+                "count": 514,
+                "mean": 203.08178015564204,
+                "p50": 206.157,
+                "p95": 236.707,
+                "p99": 259.968,
+                "percentile_method": "nearest-rank",
+                "sum": 104384.035,
+                "worst": 267.23
+              },
+              "all_zero_work_counters": true,
+              "count": 514,
+              "reported_native_ms": {
+                "count": 514,
+                "mean": 0.040164591439688715,
+                "p50": 0.0423,
+                "p95": 0.0487,
+                "p99": 0.0736,
+                "percentile_method": "nearest-rank",
+                "sum": 20.6446,
+                "worst": 0.0921
+              }
+            },
+            "natural_completion": true,
+            "observed_process_seconds": 1080.829,
+            "observed_process_tree_cpu_seconds": 3911.34375,
+            "original_checks": 1886,
+            "original_errors": [],
+            "original_failure_preserved": false,
+            "original_growth_windows": [
+              {
+                "completed_ticks": 32775,
+                "elapsed_seconds": 725.4145,
+                "first_tick": 0,
+                "frame_ms_max": 537.968,
+                "frame_ms_p50": 200.514,
+                "frame_ms_p95": 249.567,
+                "frames": 3590,
+                "last_tick": 32775,
+                "native_sampling": "latest published tick once per rendered frame",
+                "phase": "growth",
+                "requested_ticks": 32768,
+                "timeout_seconds": 1800
+              }
+            ],
+            "original_log_sha256": "77c8086ac66824905d00e7073489c614b60c288ea61a9d3b2d4ab483df7efcab",
+            "original_status": "passed",
+            "original_watchdog_margin_seconds": 119.171,
+            "owner_policy": "normal"
+          },
+          {
+            "adaptive_work_counts": {
+              "cut_cells": 2670,
+              "cut_tick": 33025,
+              "live_edit_cells": 13,
+              "live_edit_tick": 34070,
+              "regrown_cut_cells": 2005,
+              "response_rest_steps": 32,
+              "response_steps": 722
+            },
+            "applied_policy_restoration_verified": true,
+            "arm": "B1",
+            "authenticated_captures": [
+              {
+                "bytes": 249760,
+                "file": "performance-settled.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 8293,
+                  "native_tick": 33025,
+                  "render_serial": 6458,
+                  "uploaded_revision": 8293,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "9f287ef9adde7a0121386da4b8a8512b20104512a1fd3f8088bee9143d6f1a90",
+                "width": 1600
+              },
+              {
+                "bytes": 251263,
+                "file": "performance-cut.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 10963,
+                  "native_tick": 33025,
+                  "render_serial": 6459,
+                  "uploaded_revision": 10963,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "6b0d8eafc243c257f0a9b573666d3e69e7fef9907933828d3df33908d5f1de04",
+                "width": 1600
+              },
+              {
+                "bytes": 293732,
+                "file": "performance-recovered.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 11650,
+                  "native_tick": 34004,
+                  "render_serial": 7146,
+                  "uploaded_revision": 11650,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "672d1a06540334be0f5ec4a9d75f9ec9a8a1f20ac33c92e463c639992abd51f1",
+                "width": 1600
+              },
+              {
+                "bytes": 293515,
+                "file": "performance-live-edit.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 11717,
+                  "native_tick": 34070,
+                  "render_serial": 7188,
+                  "uploaded_revision": 11717,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "1b35b47272ae0ab85c594c092aa4b1fc20179bec75b76e7f435c1b4e33af97f6",
+                "width": 1600
+              },
+              {
+                "bytes": 56017,
+                "file": "performance-reopened.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 11718,
+                  "native_tick": 0,
+                  "render_serial": 7189,
+                  "uploaded_revision": 11718,
+                  "uploaded_world_generation": 4,
+                  "world_generation": 4
+                },
+                "sha256": "5807d00e7be4217d242b522d21d07e5bb78879e43a5e94d117a7a95e43ec0b4d",
+                "width": 1600
+              }
+            ],
+            "complete_terminal_available": true,
+            "completed_owner_lifecycle": true,
+            "cpu_scope": "Observed process-tree counters across the original supervised case, with startup/retirement as observed; not phase or equal-work energy",
+            "literal_rest_steps": {
+              "acknowledgement_ms": {
+                "count": 514,
+                "mean": 204.9574980544747,
+                "p50": 210.655,
+                "p95": 248.597,
+                "p99": 264.894,
+                "percentile_method": "nearest-rank",
+                "sum": 105348.154,
+                "worst": 282.36
+              },
+              "all_zero_work_counters": true,
+              "count": 514,
+              "reported_native_ms": {
+                "count": 514,
+                "mean": 0.0445136186770428,
+                "p50": 0.0459,
+                "p95": 0.0523,
+                "p99": 0.0803,
+                "percentile_method": "nearest-rank",
+                "sum": 22.88,
+                "worst": 0.1081
+              }
+            },
+            "natural_completion": true,
+            "observed_process_seconds": 922.679,
+            "observed_process_tree_cpu_seconds": 3296.375,
+            "original_checks": 1934,
+            "original_errors": [],
+            "original_failure_preserved": false,
+            "original_growth_windows": [
+              {
+                "completed_ticks": 32768,
+                "elapsed_seconds": 568.052379,
+                "first_tick": 0,
+                "frame_ms_max": 307.367,
+                "frame_ms_p50": 198.591,
+                "frame_ms_p95": 253.737,
+                "frames": 2764,
+                "last_tick": 32768,
+                "native_sampling": "latest published tick once per rendered frame",
+                "phase": "growth",
+                "requested_ticks": 32768,
+                "timeout_seconds": 1800
+              }
+            ],
+            "original_log_sha256": "dcd52b79106e146096835e7ed9197270912073be1b2ca2ec11027ae86ad9cfe2",
+            "original_status": "passed",
+            "original_watchdog_margin_seconds": 277.321,
+            "owner_policy": "owner_plus_one"
+          },
+          {
+            "adaptive_work_counts": {
+              "cut_cells": 2670,
+              "cut_tick": 33035,
+              "live_edit_cells": 13,
+              "live_edit_tick": 34078,
+              "regrown_cut_cells": 2006,
+              "response_rest_steps": 32,
+              "response_steps": 720
+            },
+            "applied_policy_restoration_verified": true,
+            "arm": "B2",
+            "authenticated_captures": [
+              {
+                "bytes": 249760,
+                "file": "performance-settled.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 8293,
+                  "native_tick": 33035,
+                  "render_serial": 6433,
+                  "uploaded_revision": 8293,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "a3c13580f01b747650302de50d202574824cfe430766d7ac291cc9a67e8604fe",
+                "width": 1600
+              },
+              {
+                "bytes": 251261,
+                "file": "performance-cut.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 10963,
+                  "native_tick": 33035,
+                  "render_serial": 6434,
+                  "uploaded_revision": 10963,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "668ef9cd7e005087e814230b4616db313e7f12012594aaac5b30ac635bd7cc84",
+                "width": 1600
+              },
+              {
+                "bytes": 293591,
+                "file": "performance-recovered.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 11648,
+                  "native_tick": 34012,
+                  "render_serial": 7119,
+                  "uploaded_revision": 11648,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "b34597f0891a6aa572f21c18282e1968e2dc41fb5e9b656e72cc4dde73ce3c7e",
+                "width": 1600
+              },
+              {
+                "bytes": 293563,
+                "file": "performance-live-edit.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 11715,
+                  "native_tick": 34078,
+                  "render_serial": 7160,
+                  "uploaded_revision": 11715,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "7dea8e6d896dea92ebd6d0753f4eb9e10c1d15aa0fa211c953048c25bd2476da",
+                "width": 1600
+              },
+              {
+                "bytes": 56023,
+                "file": "performance-reopened.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 11716,
+                  "native_tick": 0,
+                  "render_serial": 7161,
+                  "uploaded_revision": 11716,
+                  "uploaded_world_generation": 4,
+                  "world_generation": 4
+                },
+                "sha256": "a05f56edc3aa5134481a5254e349381b2d2b149c97a345fb1737cc005878add6",
+                "width": 1600
+              }
+            ],
+            "complete_terminal_available": true,
+            "completed_owner_lifecycle": true,
+            "cpu_scope": "Observed process-tree counters across the original supervised case, with startup/retirement as observed; not phase or equal-work energy",
+            "literal_rest_steps": {
+              "acknowledgement_ms": {
+                "count": 514,
+                "mean": 203.88151556420235,
+                "p50": 209.279,
+                "p95": 245.039,
+                "p99": 256.504,
+                "percentile_method": "nearest-rank",
+                "sum": 104795.099,
+                "worst": 275.327
+              },
+              "all_zero_work_counters": true,
+              "count": 514,
+              "reported_native_ms": {
+                "count": 514,
+                "mean": 0.03795408560311284,
+                "p50": 0.0362,
+                "p95": 0.0509,
+                "p99": 0.0542,
+                "percentile_method": "nearest-rank",
+                "sum": 19.5084,
+                "worst": 0.0799
+              }
+            },
+            "natural_completion": true,
+            "observed_process_seconds": 912.272,
+            "observed_process_tree_cpu_seconds": 3283.109375,
+            "original_checks": 1932,
+            "original_errors": [],
+            "original_failure_preserved": false,
+            "original_growth_windows": [
+              {
+                "completed_ticks": 32778,
+                "elapsed_seconds": 567.730152,
+                "first_tick": 0,
+                "frame_ms_max": 311.681,
+                "frame_ms_p50": 198.007,
+                "frame_ms_p95": 251.705,
+                "frames": 2793,
+                "last_tick": 32778,
+                "native_sampling": "latest published tick once per rendered frame",
+                "phase": "growth",
+                "requested_ticks": 32768,
+                "timeout_seconds": 1800
+              }
+            ],
+            "original_log_sha256": "6bb79ec1e8c28b0d28c88f65db544f191cfac6c2712d173aa0048539e107f96e",
+            "original_status": "passed",
+            "original_watchdog_margin_seconds": 287.728,
+            "owner_policy": "owner_plus_one"
+          },
+          {
+            "adaptive_work_counts": {
+              "cut_cells": 2670,
+              "cut_tick": 33025,
+              "live_edit_cells": 13,
+              "live_edit_tick": 34070,
+              "regrown_cut_cells": 2005,
+              "response_rest_steps": 32,
+              "response_steps": 722
+            },
+            "applied_policy_restoration_verified": null,
+            "arm": "A2",
+            "authenticated_captures": [
+              {
+                "bytes": 249760,
+                "file": "performance-settled.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 8293,
+                  "native_tick": 33025,
+                  "render_serial": 6029,
+                  "uploaded_revision": 8293,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "9f287ef9adde7a0121386da4b8a8512b20104512a1fd3f8088bee9143d6f1a90",
+                "width": 1600
+              },
+              {
+                "bytes": 251263,
+                "file": "performance-cut.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 10963,
+                  "native_tick": 33025,
+                  "render_serial": 6030,
+                  "uploaded_revision": 10963,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "77d8ca9946f1a0fd996a3319aa43b6b68f5c9a5945631cd08a8144eb5f59bb40",
+                "width": 1600
+              },
+              {
+                "bytes": 293739,
+                "file": "performance-recovered.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 11650,
+                  "native_tick": 34004,
+                  "render_serial": 6717,
+                  "uploaded_revision": 11650,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "bb776ebfc3d7464417c17bd0e0df25678c91b169e852c8d3332f196643d7f107",
+                "width": 1600
+              },
+              {
+                "bytes": 293612,
+                "file": "performance-live-edit.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 11717,
+                  "native_tick": 34070,
+                  "render_serial": 6756,
+                  "uploaded_revision": 11717,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "fe377c84ebb67d9529085218f9274d2130d596a2aeed19c01b65adbf5837f5bb",
+                "width": 1600
+              },
+              {
+                "bytes": 56023,
+                "file": "performance-reopened.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 11718,
+                  "native_tick": 0,
+                  "render_serial": 6757,
+                  "uploaded_revision": 11718,
+                  "uploaded_world_generation": 4,
+                  "world_generation": 4
+                },
+                "sha256": "a05f56edc3aa5134481a5254e349381b2d2b149c97a345fb1737cc005878add6",
+                "width": 1600
+              }
+            ],
+            "complete_terminal_available": true,
+            "completed_owner_lifecycle": true,
+            "cpu_scope": "Observed process-tree counters across the original supervised case, with startup/retirement as observed; not phase or equal-work energy",
+            "literal_rest_steps": {
+              "acknowledgement_ms": {
+                "count": 514,
+                "mean": 201.86182295719846,
+                "p50": 205.307,
+                "p95": 240.575,
+                "p99": 254.561,
+                "percentile_method": "nearest-rank",
+                "sum": 103756.977,
+                "worst": 280.856
+              },
+              "all_zero_work_counters": true,
+              "count": 514,
+              "reported_native_ms": {
+                "count": 514,
+                "mean": 0.04033891050583658,
+                "p50": 0.0396,
+                "p95": 0.0542,
+                "p99": 0.0706,
+                "percentile_method": "nearest-rank",
+                "sum": 20.7342,
+                "worst": 0.0943
+              }
+            },
+            "natural_completion": true,
+            "observed_process_seconds": 1072.163,
+            "observed_process_tree_cpu_seconds": 3875.8125,
+            "original_checks": 1934,
+            "original_errors": [],
+            "original_failure_preserved": false,
+            "original_growth_windows": [
+              {
+                "completed_ticks": 32768,
+                "elapsed_seconds": 703.868338,
+                "first_tick": 0,
+                "frame_ms_max": 335.846,
+                "frame_ms_p50": 197.599,
+                "frame_ms_p95": 247.744,
+                "frames": 3509,
+                "last_tick": 32768,
+                "native_sampling": "latest published tick once per rendered frame",
+                "phase": "growth",
+                "requested_ticks": 32768,
+                "timeout_seconds": 1800
+              }
+            ],
+            "original_log_sha256": "37b9319bc85930bd07b55d675453bf1d33c1fa915ead74f14d6f0dde562667d1",
+            "original_status": "passed",
+            "original_watchdog_margin_seconds": 127.837,
+            "owner_policy": "normal"
+          }
+        ],
+        "same_host_balanced_order": [
+          "normal",
+          "owner_plus_one",
+          "owner_plus_one",
+          "normal"
+        ],
+        "source": "02ee99eb882890301af2946c4566ab8b64e587eb",
+        "two_candidate_natural_completions": true
+      },
+      {
+        "artifact_id": 16430224440,
+        "equal_physical_work_speedup_claim": false,
+        "independent_adjudication": "TWO_NATURAL_CANDIDATE_COMPLETIONS_TWO_CENSORED_REFERENCE_FAILURES",
+        "original_campaign_status": "completed_with_original_failures",
+        "qualification_receipt": "evidence/qualification/graphical-02ee-domain-off-independent.json",
+        "route": "explicit-domain-off",
+        "rows": [
+          {
+            "actual_final_work_total_available": false,
+            "applied_policy_restoration_verified": null,
+            "arm": "A1",
+            "censored_reference_completion_seconds": null,
+            "complete_terminal_available": false,
+            "completed_owner_lifecycle": false,
+            "cpu_bound_kind": "lower_bound_without_aligned_terminal",
+            "cpu_scope": "Observed process-tree counter lower bound from a censored supervised case; no aligned terminal, completed-work CPU, or energy comparison",
+            "diagnostic_clock_limit": "Application engine timestamps and supervisor deadline have distinct origins; final log rows can include timeout diagnostic work",
+            "last_progress_is_exact_deadline_snapshot": false,
+            "last_retained_progress": {
+              "acknowledgement_ms": 0.0,
+              "elapsed_msec": 1205772,
+              "eligible_cores": 0,
+              "moves": 0,
+              "native_ms": 0.0544,
+              "paused": true,
+              "phase": "mature-after-cut",
+              "phase_elapsed_msec": 40726,
+              "process_frames": 4478,
+              "publication_serial": 52747,
+              "rendered_frames": 4478,
+              "scheduled_jobs": 0,
+              "step_pending": false,
+              "tick": 33867,
+              "visited_cells": 0,
+              "worker_failed": false,
+              "world_generation": 3
+            },
+            "natural_completion": false,
+            "observed_process_seconds": 1200.096,
+            "observed_process_tree_cpu_seconds": 4369.765625,
+            "original_errors": [
+              "ValueError: unfinished original owner scope"
+            ],
+            "original_failure_preserved": true,
+            "original_log_sha256": "92dc4d425b228f4fc0c2cd43f043b23169535d8c4754d633b1601e2104ec2f71",
+            "original_status": "timeout",
+            "owner_policy": "normal"
+          },
+          {
+            "adaptive_work_counts": {
+              "cut_cells": 2670,
+              "cut_tick": 33037,
+              "live_edit_cells": 13,
+              "live_edit_tick": 34083,
+              "regrown_cut_cells": 2005,
+              "response_rest_steps": 32,
+              "response_steps": 723
+            },
+            "applied_policy_restoration_verified": true,
+            "arm": "B1",
+            "authenticated_captures": [
+              {
+                "bytes": 249765,
+                "file": "performance-settled.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 8293,
+                  "native_tick": 33037,
+                  "render_serial": 7233,
+                  "uploaded_revision": 8293,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "31c55ccc3c51908b1272b990f89318f94aeee9684e6f31c5321c3a649af1bf59",
+                "width": 1600
+              },
+              {
+                "bytes": 251265,
+                "file": "performance-cut.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 10963,
+                  "native_tick": 33037,
+                  "render_serial": 7234,
+                  "uploaded_revision": 10963,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "5ebb8cfc580573da50c792d528e7d06e9c79ce2c050ef34c24b3aca128c85859",
+                "width": 1600
+              },
+              {
+                "bytes": 293454,
+                "file": "performance-recovered.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 11651,
+                  "native_tick": 34017,
+                  "render_serial": 7922,
+                  "uploaded_revision": 11651,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "64494f9f33fb0e29485088de45253755d91bf09edb58c0e1db084e1bc5d56ff7",
+                "width": 1600
+              },
+              {
+                "bytes": 293706,
+                "file": "performance-live-edit.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 11718,
+                  "native_tick": 34083,
+                  "render_serial": 7965,
+                  "uploaded_revision": 11718,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "acc1442339c2ee425d075007a251bb2a385629ff49c95a9daf1b747b0dbcf2f1",
+                "width": 1600
+              },
+              {
+                "bytes": 56022,
+                "file": "performance-reopened.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 11719,
+                  "native_tick": 0,
+                  "render_serial": 7966,
+                  "uploaded_revision": 11719,
+                  "uploaded_world_generation": 4,
+                  "world_generation": 4
+                },
+                "sha256": "79e79fcf0c435ce81792c2ffc4c703077c582df4f67b129e4ebdfb74c9c52987",
+                "width": 1600
+              }
+            ],
+            "complete_terminal_available": true,
+            "completed_owner_lifecycle": true,
+            "cpu_scope": "Observed process-tree counters across the original supervised case, with startup/retirement as observed; not phase or equal-work energy",
+            "literal_rest_steps": {
+              "acknowledgement_ms": {
+                "count": 514,
+                "mean": 260.3778268482491,
+                "p50": 255.744,
+                "p95": 323.077,
+                "p99": 346.811,
+                "percentile_method": "nearest-rank",
+                "sum": 133834.203,
+                "worst": 350.646
+              },
+              "all_zero_work_counters": true,
+              "count": 514,
+              "reported_native_ms": {
+                "count": 514,
+                "mean": 0.056081906614785994,
+                "p50": 0.0549,
+                "p95": 0.0659,
+                "p99": 0.1104,
+                "percentile_method": "nearest-rank",
+                "sum": 28.8261,
+                "worst": 0.5881
+              }
+            },
+            "natural_completion": true,
+            "observed_process_seconds": 1064.272,
+            "observed_process_tree_cpu_seconds": 3810.5625,
+            "original_checks": 1935,
+            "original_errors": [],
+            "original_failure_preserved": false,
+            "original_growth_windows": [
+              {
+                "completed_ticks": 32780,
+                "elapsed_seconds": 611.826618,
+                "first_tick": 0,
+                "frame_ms_max": 394.095,
+                "frame_ms_p50": 251.962,
+                "frame_ms_p95": 309.099,
+                "frames": 2329,
+                "last_tick": 32780,
+                "native_sampling": "latest published tick once per rendered frame",
+                "phase": "growth",
+                "requested_ticks": 32768,
+                "timeout_seconds": 1800
+              }
+            ],
+            "original_log_sha256": "2327407df988fcd5e196d7ef506342330a552294c056b9744b72fdead4681d83",
+            "original_status": "passed",
+            "original_watchdog_margin_seconds": 135.728,
+            "owner_policy": "owner_plus_one"
+          },
+          {
+            "adaptive_work_counts": {
+              "cut_cells": 2670,
+              "cut_tick": 33035,
+              "live_edit_cells": 13,
+              "live_edit_tick": 34078,
+              "regrown_cut_cells": 2006,
+              "response_rest_steps": 32,
+              "response_steps": 720
+            },
+            "applied_policy_restoration_verified": true,
+            "arm": "B2",
+            "authenticated_captures": [
+              {
+                "bytes": 249762,
+                "file": "performance-settled.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 8293,
+                  "native_tick": 33035,
+                  "render_serial": 7310,
+                  "uploaded_revision": 8293,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "88f62f5078ba5ff3a47e31f17e20858f014553cf2d0bd025991bf0a25eb78712",
+                "width": 1600
+              },
+              {
+                "bytes": 251268,
+                "file": "performance-cut.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 10963,
+                  "native_tick": 33035,
+                  "render_serial": 7311,
+                  "uploaded_revision": 10963,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "402a2254af30556b5e97b4d8032d22c62a623a29a5ac2571c8f69591ec6a280e",
+                "width": 1600
+              },
+              {
+                "bytes": 293479,
+                "file": "performance-recovered.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 11648,
+                  "native_tick": 34012,
+                  "render_serial": 7996,
+                  "uploaded_revision": 11648,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "941870af4fc90f89f06a8d6fd3f285899a11a93b120c725c07fcd5d4fa9f5073",
+                "width": 1600
+              },
+              {
+                "bytes": 293464,
+                "file": "performance-live-edit.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 11715,
+                  "native_tick": 34078,
+                  "render_serial": 8039,
+                  "uploaded_revision": 11715,
+                  "uploaded_world_generation": 3,
+                  "world_generation": 3
+                },
+                "sha256": "fdd68aae4092610bc5447b24e3071481019754c85ad39d67ad8773da091afc55",
+                "width": 1600
+              },
+              {
+                "bytes": 56023,
+                "file": "performance-reopened.png",
+                "height": 900,
+                "publication_witness": {
+                  "native_revision": 11716,
+                  "native_tick": 0,
+                  "render_serial": 8040,
+                  "uploaded_revision": 11716,
+                  "uploaded_world_generation": 4,
+                  "world_generation": 4
+                },
+                "sha256": "a05f56edc3aa5134481a5254e349381b2d2b149c97a345fb1737cc005878add6",
+                "width": 1600
+              }
+            ],
+            "complete_terminal_available": true,
+            "completed_owner_lifecycle": true,
+            "cpu_scope": "Observed process-tree counters across the original supervised case, with startup/retirement as observed; not phase or equal-work energy",
+            "literal_rest_steps": {
+              "acknowledgement_ms": {
+                "count": 514,
+                "mean": 261.0228326848249,
+                "p50": 259.564,
+                "p95": 323.953,
+                "p99": 344.349,
+                "percentile_method": "nearest-rank",
+                "sum": 134165.736,
+                "worst": 360.659
+              },
+              "all_zero_work_counters": true,
+              "count": 514,
+              "reported_native_ms": {
+                "count": 514,
+                "mean": 0.04940894941634241,
+                "p50": 0.0496,
+                "p95": 0.0567,
+                "p99": 0.0921,
+                "percentile_method": "nearest-rank",
+                "sum": 25.3962,
+                "worst": 0.0996
+              }
+            },
+            "natural_completion": true,
+            "observed_process_seconds": 1062.496,
+            "observed_process_tree_cpu_seconds": 3794.09375,
+            "original_checks": 1932,
+            "original_errors": [],
+            "original_failure_preserved": false,
+            "original_growth_windows": [
+              {
+                "completed_ticks": 32778,
+                "elapsed_seconds": 613.226175,
+                "first_tick": 0,
+                "frame_ms_max": 391.08,
+                "frame_ms_p50": 253.567,
+                "frame_ms_p95": 310.428,
+                "frames": 2316,
+                "last_tick": 32778,
+                "native_sampling": "latest published tick once per rendered frame",
+                "phase": "growth",
+                "requested_ticks": 32768,
+                "timeout_seconds": 1800
+              }
+            ],
+            "original_log_sha256": "bde5b9ab50765f5e1d46723a7f478729e1b87825174e386e60a59f70356d8e4f",
+            "original_status": "passed",
+            "original_watchdog_margin_seconds": 137.504,
+            "owner_policy": "owner_plus_one"
+          },
+          {
+            "actual_final_work_total_available": false,
+            "applied_policy_restoration_verified": null,
+            "arm": "A2",
+            "censored_reference_completion_seconds": null,
+            "complete_terminal_available": false,
+            "completed_owner_lifecycle": false,
+            "cpu_bound_kind": "lower_bound_without_aligned_terminal",
+            "cpu_scope": "Observed process-tree counter lower bound from a censored supervised case; no aligned terminal, completed-work CPU, or energy comparison",
+            "diagnostic_clock_limit": "Application engine timestamps and supervisor deadline have distinct origins; final log rows can include timeout diagnostic work",
+            "last_progress_is_exact_deadline_snapshot": false,
+            "last_retained_progress": {
+              "acknowledgement_ms": 0.0,
+              "elapsed_msec": 1204793,
+              "eligible_cores": 0,
+              "moves": 0,
+              "native_ms": 0.0565,
+              "paused": true,
+              "phase": "mature-after-cut",
+              "phase_elapsed_msec": 10176,
+              "process_frames": 4418,
+              "publication_serial": 53182,
+              "rendered_frames": 4418,
+              "scheduled_jobs": 0,
+              "step_pending": false,
+              "tick": 33790,
+              "visited_cells": 0,
+              "worker_failed": false,
+              "world_generation": 3
+            },
+            "natural_completion": false,
+            "observed_process_seconds": 1200.063,
+            "observed_process_tree_cpu_seconds": 4337.234375,
+            "original_errors": [
+              "ValueError: unfinished original owner scope"
+            ],
+            "original_failure_preserved": true,
+            "original_log_sha256": "dadde3f2fa8ae0196d06fc052f004e3b04cea5f548987290f3c8ba96dac50be4",
+            "original_status": "timeout",
+            "owner_policy": "normal"
+          }
+        ],
+        "same_host_balanced_order": [
+          "normal",
+          "owner_plus_one",
+          "owner_plus_one",
+          "normal"
+        ],
+        "source": "02ee99eb882890301af2946c4566ab8b64e587eb",
+        "two_candidate_natural_completions": true
+      }
+    ],
+    "schema": "cybersand.006b.parent-original-graphical-adjudication.v1",
+    "selected_policy_candidate_completions": 4,
+    "separate_quiescent_focused": {
+      "actual_processes": 1,
+      "application_source": "33617b3fdf2c1b4984e863c2afbe3d8ae5f6f9d1",
+      "authenticated_captures": 5,
+      "checks": 1884,
+      "compiled_source": "02ee99eb882890301af2946c4566ab8b64e587eb",
+      "detail_receipt": "evidence/hosted/quiescence-focused-detail.json",
+      "isolated_quiescence_causal_credit": false,
+      "observer": "87be82aea6195a9af18a098f096df35d8f1395b0",
+      "qualification_receipt": "evidence/qualification/quiescence-33617-focused-independent-v2.json",
+      "run": 48596112930,
+      "same_host_equal_work_speedup_claim": false,
+      "seconds": 918.481,
+      "status": "ORIGINAL_FOCUSED_NATURALLY_PASSED",
+      "watchdog_margin_seconds": 281.519
+    },
+    "source_watchdog_original_status_or_capture_bytes_modified": false,
+    "status": "ADJUDICATED_WITH_ORIGINAL_REFERENCE_FAILURES_PRESERVED",
+    "unmodified_B_pass_claimed": false
+  },
+  "primary_step_policy_observation": {
+    "actual_processes": 8,
+    "actual_steps": 1024,
+    "angle_water_upload_call_mean_ms_range": [
+      121.9,
+      138.35
+    ],
+    "derived_addendum_status": "CORRECTED_REPLAY_PASSED",
+    "gpu_only_time_claimed": false,
+    "known_refusal_adverse_controls": 71,
+    "observer_render_hz": 60,
+    "original_artifacts_modified": false,
+    "original_collector_status": "failed: known diagnostic_error false-versus-null observer predicate",
+    "precise_ack_timestamp_claimed": false,
+    "run_id": 48589240923
+  },
+  "principal_admission_granted": false,
+  "principal_or_sibling_branches_changed": false,
+  "principal_pr": 966,
+  "production_files": [
+    {
+      "git_blob": "1a1faec1c26d1e7bf756041701c1381a38ff9d7f",
+      "path": "godot/native_extension/register_types.cpp",
+      "sha256": "314b5de327cf70bf9f39fd4f20b3497b08f6045c4d27bc120e4cec689f1f46ac"
+    },
+    {
+      "git_blob": "e81c9f24c187c7901ff2d4c73a7ab497f0489edf",
+      "path": "godot/native_extension/cyber_native_cadence_wait.hpp",
+      "sha256": "0c5f3664057d0d07c4cd01eb99246a3df0ae81efab4863ddec88dc6716eeda80"
+    },
+    {
+      "git_blob": "c23ae4b94e44c9d3d7448c4055b32ad2fbd2adc2",
+      "path": "godot/native_extension/cyber_native_owner_policy.hpp",
+      "sha256": "d0415647a314c6ce0e2e4bf2b7fea6236d8dc3dfa64ec5aa81cf89af0015e20f"
+    },
+    {
+      "git_blob": "69acffe9595c145e23ba0d61f3d9c0c1657e1819",
+      "path": "godot/native_extension/scheduler_deadline_wait.hpp",
+      "sha256": "c6a41cc2e144d9a376e33e1ecb6a531f7c825b6b459d7f861184891108dc9d2c"
+    },
+    {
+      "git_blob": "be7278472a873ca08b37c8b0adadf6bfd653ea7f",
+      "path": "godot/native_extension/worker_owner_priority_scope.hpp",
+      "sha256": "e13e237710a5cf9549aa4949db01afc10182372654b64674c40eee9fc19dd488"
+    },
+    {
+      "git_blob": "1fda09c16c33716275d5f82816c093b363451cb9",
+      "path": "godot/scripts/simulation_worker.gd",
+      "sha256": "8550cf763f95976e333d5f65c716af4532762cabf2112ccc2e94a768c859c3c3"
+    }
+  ],
+  "production_fixed_work": {
+    "actual_owner_policy_populations": {
+      "linux_inapplicable": {
+        "applied_scope_coverage_claimed": false,
+        "normal_requested": 16,
+        "observed_windows_policy_available": false,
+        "plus_one_requested": 16,
+        "policy_applied": false,
+        "processes": 32
+      },
+      "windows_applied_plus_one": {
+        "all_measured_work_covered": true,
+        "all_restored": true,
+        "processes": 48
+      },
+      "windows_normal": {
+        "applied_scope_coverage_claimed": false,
+        "policy_applied": false,
+        "processes": 32,
+        "read_only_policy_queries": "normal"
+      }
+    },
+    "actual_processes": 112,
+    "application": "02ee99eb882890301af2946c4566ab8b64e587eb",
+    "linux_headless_processes": 32,
+    "measured_ticks": 67200,
+    "measurement_scopes": "Native ticks, owner CPU/cycles, broad frame samples, whole-process CPU and ETW states are separately scoped; cycles are not elapsed time or energy.",
+    "observed_adverse_results": [
+      "Wall1 owner CPU and cycles increased",
+      "Wall4 and SandWater4 retained frame regressions",
+      "One SandWater4 candidate59.692Hz with one debt reset",
+      "Two policy-only retirements about47ms",
+      "Remaining-wait incremental benefit is mixed"
+    ],
+    "physical_work_equal_within_each_group": true,
+    "run_id": 48586115226,
+    "same_host_abba_groups": 28,
+    "sandwater_w1_cadence_hz": {
+      "candidate": [
+        59.997,
+        59.998
+      ],
+      "reference": [
+        57.516,
+        57.874
+      ]
+    },
+    "sandwater_w1_fixed_work_throughput_ratio": 1.039353649,
+    "universal_cpu_frame_or_energy_benefit": false,
+    "wall_w1_deadline_error_p95_ms": {
+      "candidate": [
+        0.773,
+        0.833
+      ],
+      "reference": [
+        43.731,
+        44.726
+      ]
+    },
+    "wall_w1_start_gap_p95_ms": {
+      "candidate": [
+        17.081,
+        17.093
+      ],
+      "reference": [
+        59.102,
+        59.248
+      ]
+    },
+    "warmup_ticks": 13440,
+    "windows_angle_processes": 48,
+    "windows_headless_processes": 32
+  },
+  "protected_interfaces": {
+    "006A": "No shader/compiler/startup ownership changes",
+    "006C": "No Main texture/resource/composition edits; explicit upload-call and Step-gallery handoff supplied",
+    "007": "Owns merge review, actual canonical runtime selection, combined qualification and final owner admission",
+    "cell_bytes": 8,
+    "copied_read_only_getters": [
+      "native_cadence_wait_status()",
+      "get_owner_policy_status()"
+    ],
+    "deadline_interval_usec": 16667,
+    "debt_reset_intervals": 3,
+    "main_live_godot_and_rapier_authority": "unchanged",
+    "native_physical_rules_edited": false,
+    "notification_authority": "A notification only triggers the original authoritative predicate recheck; it never authorizes a tick or acknowledgement",
+    "publication": "Completed image/native generation and physical work retained; optional separately fenced owner-status successor with old pause ACK unchanged",
+    "rectangle_cap": 32768,
+    "simulation_hz": 60,
+    "water_solvers_and_accessible_controls": "unchanged"
+  },
+  "quiescent_step_followup": {
+    "angle_direct_successors": [
+      22,
+      33
+    ],
+    "angle_false_gallery_per128": {
+      "candidate": [
+        0,
+        0
+      ],
+      "reference": [
+        2,
+        1
+      ]
+    },
+    "angle_ordinary_paused_coalescences": [
+      106,
+      95
+    ],
+    "angle_water_owner_cpu_ms": {
+      "candidate": [
+        1515.625,
+        1531.25
+      ],
+      "reference": [
+        1281.25,
+        1265.625
+      ],
+      "scope": "Original phase hash-boundary owner accounting, wider than request-to-ACK; Windows counter resolution unknown"
+    },
+    "application": "33617b3fdf2c1b4984e863c2afbe3d8ae5f6f9d1",
+    "compiled_source": "02ee99eb882890301af2946c4566ab8b64e587eb",
+    "headless_false_gallery_per128": {
+      "candidate": [
+        0,
+        0
+      ],
+      "reference": [
+        125,
+        124
+      ]
+    },
+    "immutable_ticking_predecessor_and_old_pause_ack_preserved": true,
+    "latency_or_cpu_saving_claimed": false,
+    "linux_helper_elapsed_worst_ms": 12.536,
+    "linux_helper_median_ms_range": [
+      0.53,
+      0.742
+    ],
+    "linux_two_separate_cohort_steps": 1024,
+    "new_native_tick_or_render_exchange": false,
+    "observer_render_hz": 1,
+    "run_id": 48596112930,
+    "sibling_unticketed_observations_unresolved": 11,
+    "windows_actual_processes": 8,
+    "windows_actual_steps": 1024,
+    "windows_partial_handoff_successor_worst_ms": 75.746,
+    "windows_partial_interval_is_full_clone_or_mutex_cost": false,
+    "windows_work_image_identity": "8c93693398d858be0eb24de09b4e5211e9562e9189b67137534523f40c7f36c8"
+  },
+  "receipts": {
+    "actual_reversal": {
+      "bytes": 76019,
+      "path": "evidence/hosted/priority-reversal-independent-review.json",
+      "sha256": "7742fb93f4bda0a691ece45cc9ace1aba7fd5f35374f7f037a286397dc6cbdb6"
+    },
+    "actual_world64_outer": {
+      "bytes": 3028100,
+      "path": "evidence/qualification/population-02ee-independent-v2.json",
+      "sha256": "08375465c7b2cc431a61ba082d77eadb3dc4e20a9a93a4749ad816d540c139f6"
+    },
+    "final_deadline_helper_applicability": {
+      "bytes": 16514,
+      "path": "evidence/qualification/deadline-final-source-applicability.json",
+      "sha256": "d5ac8ccada95f3d9713fd654ed6c40364c8766efdc3e1b077bfedd31ad7675b4"
+    },
+    "final_deadline_helper_sanitizers": {
+      "bytes": 7135,
+      "path": "evidence/qualification/deadline-promoted/qualification.json",
+      "sha256": "d9e45617f23dbc44d39b5cf966b80fc441d354c2b126f6cb169640c02f3905b2"
+    },
+    "final_graphical_adjudication": {
+      "bytes": 40320,
+      "path": "evidence/parent/original-graphical-adjudication.json",
+      "sha256": "5d3a85379ea9833fe28ea812cc445dde479b3745106b245218631b17555f4e33"
+    },
+    "genuine_producers": {
+      "bytes": 48046,
+      "path": "evidence/qualification/production-02ee-independent-producers-v3.json",
+      "sha256": "d2b33bd151f4d7d6b2deedd9801dc8f46ba8b199e4daa59858f9a638f9a8cf04"
+    },
+    "historical_recovery_pack_verification": {
+      "bytes": 14524,
+      "path": "evidence/scheduler/historical-intake-pack-verification.json",
+      "sha256": "81b25903a183e18d119c0a9563c9ed6bc0b7edda6546ec7584251d1a11a8895c"
+    },
+    "native_guard_sanitizers": {
+      "bytes": 13366,
+      "path": "evidence/qualification/owner-policy-native-final-comment/qualification.json",
+      "sha256": "de2e1c29f823589b83bc64fb9b882340d46956c6bcd78bdbe0f42ff60d93ccd7"
+    },
+    "original72_parent_replay": {
+      "bytes": 430275,
+      "path": "evidence/parent/originals-02ee-independent-v2.json",
+      "sha256": "32dd461e4d63fd9fa06cdaa13495058b373cf48d31d3347732ea5fb743697c0b"
+    },
+    "original_domain_off_policy_outer": {
+      "bytes": 232431,
+      "path": "evidence/qualification/graphical-02ee-domain-off-independent.json",
+      "sha256": "5e9201a53185110bacac1891b7c011a0b29f925378ef6f64f6dbf91b146ef606"
+    },
+    "original_focused_policy_outer": {
+      "bytes": 209520,
+      "path": "evidence/qualification/graphical-02ee-focused-independent-v2.json",
+      "sha256": "a74c67a8c73454e757f8e1a91db8291bf5dcaeaa17225800e1aad4e9fa837abb"
+    },
+    "primary_step1024_outer": {
+      "bytes": 2283583,
+      "path": "evidence/qualification/step-02ee-independent-custody-v2.json",
+      "sha256": "98d363ce63df18ba8a5c30911a86a7fcdfa2e05a62407ebfe95bfeeca936f411"
+    },
+    "production112_outer": {
+      "bytes": 887900,
+      "path": "evidence/qualification/production-02ee-all-independent.json",
+      "sha256": "20b9e99fdd34888e4546b073f3d28e45fb929d2c501eee7833063e450117138d"
+    },
+    "quiescent_linux_cost": {
+      "bytes": 12218,
+      "path": "evidence/scheduler/pause-quiescence-cost/cost-summary.json",
+      "sha256": "8434122f9be678abbaf8a2851140d2753eec8cd4433257cb6b07542dc71c1944"
+    },
+    "quiescent_linux_initial": {
+      "bytes": 229285,
+      "path": "evidence/scheduler/pause-quiescence-local/qualification.json",
+      "sha256": "287fd2c7a74376acfcc54eea37cc63f21649fad73f9ecd5198be20ff34e9b808"
+    },
+    "quiescent_linux_strict": {
+      "bytes": 1330,
+      "path": "evidence/scheduler/pause-quiescence-local/strict-step-replay.json",
+      "sha256": "cb554f1d8c181f48aa0bed83dc52ca804f098fb1dc5c0f369b507fae399d4692"
+    },
+    "quiescent_native157_equivalence": {
+      "bytes": 55708,
+      "path": "evidence/scheduler/quiescence-native157-equivalence.json",
+      "sha256": "130e117bd66a4faada5b623366f4d49f2b101935ff23a2a0d4b8f3a1ce91c7c8"
+    },
+    "quiescent_windows_outer": {
+      "bytes": 2072619,
+      "path": "evidence/qualification/quiescence-33617-production-independent-v2.json",
+      "sha256": "5921ce9514fa29fa0d8081e5bc5d2da6c346e5433b9952135869293c924ae0bf"
+    },
+    "recovery_verifier_controls": {
+      "bytes": 3458,
+      "path": "evidence/scheduler/recovery-verifier-raw-history-controls.json",
+      "sha256": "fac0ce5bae0352c6ed9dfac6b3aef4ff36668d0046160a0c4a7444d100d9c649"
+    },
+    "recovery_verifier_independent_source_review": {
+      "bytes": 3589,
+      "path": "evidence/qualification/recovery-verifier-independent-source-review.json",
+      "sha256": "19c20b648160ae969da04dd45b9bda5dd01974cd929af9d692b81d0cea2ec4bc"
+    },
+    "scientific_gds_source_join": {
+      "bytes": 198592,
+      "path": "evidence/qualification/scientific-33617b3f/scientific-source-result-join.json",
+      "sha256": "ca262e7b1f2faccef15b37a0ff86da6595a0a1cfd481dd0944170f03b9832724"
+    },
+    "scientific_native_source_join": {
+      "bytes": 191677,
+      "path": "evidence/qualification/scientific-02ee99eb/scientific-source-result-join.json",
+      "sha256": "c151cba95bd361bd1558dac6e4c73b73ee030d201d90190e4fe942f1877c6539"
+    },
+    "separate_quiescent_focused_outer": {
+      "bytes": 135247,
+      "path": "evidence/qualification/quiescence-33617-focused-independent-v2.json",
+      "sha256": "2018b96c435f14935e3ee98ab860e9eca4adb29c5b14ea4b050893ed545462aa"
+    },
+    "separate_step_source_cause": {
+      "bytes": 2588,
+      "path": "evidence/parent/step-pause-source-join.json",
+      "sha256": "3a7eeb060832928a124fe0dcf530a0f9619c8faabc88543d7e0465f8ec3cafb2"
+    }
+  },
+  "recovery": {
+    "archive_hash_and_independent_verification": "Supplied by separate006B-DELIVERY-RECEIPT.json after archive freeze; no circular self-hash",
+    "bundle": "source/006B-B-prerequisite.bundle",
+    "complete_changed_file_inventory": "source/changed-files.json in recovery; selected157 compiled inputs also embedded above",
+    "manifest": "006B-RECOVERY-MANIFEST.json",
+    "original_bytes_and_refusals_preserved": true,
+    "required_base_history": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f"
+  },
+  "repository": "https://github.com/techrote/cybersand",
+  "schema": "cybersand.admission003.native-cadence006b.handoff.v1",
+  "scientific_applicability": {
+    "approved_dated_checkpoint_physical_hash_equalities": 72,
+    "approved_dated_default_off_equalities": 24,
+    "approved_historical_spill_pins": {
+      "additional": 4,
+      "primary": 12
+    },
+    "catalogue_bound_liquid_policy_identity_bytes": 32,
+    "fresh_native_and_gds_input_result_joins": true,
+    "historical_failures_and_goldens_unchanged": true,
+    "historical_participation_differences_retained": 4,
+    "historical_process_rows_replayed": 48,
+    "historical_rows_are_new_candidate_executions": false,
+    "new_authorization_inferred": false,
+    "unchanged_direct_scientific_inputs": 85,
+    "unchanged_native_core_files": 117
+  },
+  "separate_codex_or_work_mission_launched": false,
+  "sources": {
+    "baseline_application": {
+      "commit": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "tree": "907bb921f42375afae6b2b909019b5682c7a3ecc"
+    },
+    "baseline_genuine_native": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+    "evidence_assembly_basis": {
+      "commit": "64f930d68fc918cbd4c7b5021280ca8d033371f3",
+      "tree": "6858d5ae19ae5e5dd192cadbfa7d65a555822368"
+    },
+    "local_cost_observer_application": {
+      "commit": "8fb73be009113ebe4e40646659a8a6b7466afee3",
+      "tree": "627d40d3d30f7f97ca9300f0a16c9448db1336e6"
+    },
+    "local_quiescence_application": {
+      "commit": "011fd93ae861f56dea075a405c91184202ea966c",
+      "tree": "9add69d2b798e2edc4d2d93ff8e0e6aa9c117604"
+    },
+    "qualified_cadence_application_and_compiled_source": {
+      "commit": "02ee99eb882890301af2946c4566ab8b64e587eb",
+      "tree": "8c3a5229c6ff6a66a7dc719cc52637f182871d10"
+    },
+    "retained_rapier": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+    "separate_selected_step_application": {
+      "commit": "33617b3fdf2c1b4984e863c2afbe3d8ae5f6f9d1",
+      "tree": "34e51a3c188ea547bb4b67a899bc397b8092d175"
+    },
+    "separation": "Actual application, compiled native inputs, external observers and later evidence commits are independent identities; no old binary is attributed to changed native inputs.",
+    "traced_causal_application": {
+      "commit": "3d15bff1bc6cb6c0016a041f552d9fb77f1de0f9",
+      "tree": "2137678404f1b41ca3b51fca5507aa1cbeb23f57"
+    },
+    "windows_quiescence_observer": {
+      "commit": "87be82aea6195a9af18a098f096df35d8f1395b0",
+      "tree": "e88e0913799a5f16a3ed9d18d3c44fa570a5cae8"
+    }
+  },
+  "unresolved_conditions": [
+    "Seven new within-width observed-participation differences; no historical exception broadened",
+    "Eleven sibling unticketed Step-gallery observations remain separately unresolved",
+    "Workload-specific CPU/frame/retirement costs and owner-status clone/lock tails remain",
+    "No direct kernel timer-expiration timestamp or universal host cadence guarantee",
+    "Hosted Windows software ANGLE is not physical TITAN RTX owner acceptance",
+    "Full graphical adjudication is in its separate section; fixed-work results never stand in for it",
+    "Convergence owns default/runtime promotion and combined sibling integration"
+  ]
+}

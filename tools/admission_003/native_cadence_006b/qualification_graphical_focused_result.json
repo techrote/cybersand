@@ -1,0 +1,1056 @@
+{
+  "adverse_controls": 104,
+  "compiled_source": "02ee99eb882890301af2946c4566ab8b64e587eb",
+  "default_policy_selection": false,
+  "disposition": "Experimental / Draft / HOLD",
+  "equal_physical_work_speedup_claim": false,
+  "explicit_domain_off": "PENDING separate original artifact/adjudication",
+  "historical_failure_or_golden_changed": false,
+  "isolated_quiescence_attribution_claim": false,
+  "native_sha256": "f3a0a66e09e1767a74323b354c884cec931160b18be2eb47034c2d87e65e89ad",
+  "new_seven_worker_participation_differences": "Unresolved and unchanged by these graphical observations",
+  "original_deadline_changed": false,
+  "positive_controls": 6,
+  "primary_artifact": {
+    "id": 16432030951,
+    "name": "006b-original-policy-focused-megaflora-02ee99eb882890301af2946c4566ab8b64e587eb-48586115226-1",
+    "scope": "All ZIP member streams CRC/decompressed-hash verified; omitted large Rapier files verified without duplicate extraction",
+    "verified_members": {
+      "completion-002-acquisition/install.json": {
+        "bytes": 808,
+        "extracted": true,
+        "sha256": "3cd3c4e4f28a26e598c3c9a84e3bc871af84eae0c9512100c5d472ca2f1731f1"
+      },
+      "original-policy-abba/00-import/import.log": {
+        "bytes": 87082,
+        "extracted": true,
+        "sha256": "0c95060d41a3eb916e96fd4209e4a8d006b7e869be66c872b5e28bd22f5d273f"
+      },
+      "original-policy-abba/00-import/performance.jsonl": {
+        "bytes": 2707,
+        "extracted": true,
+        "sha256": "cb2405d51a528750c159f009b839e46b43832006f9c9266eb9302a8ea48d8808"
+      },
+      "original-policy-abba/01-normal/performance.jsonl": {
+        "bytes": 11276,
+        "extracted": true,
+        "sha256": "22907fe8706aae39b98cdef551b93483b1b1a1eee0284327937ffafba148f67a"
+      },
+      "original-policy-abba/01-normal/test_megaflora_performance_app-artifacts/megaflora-performance-app.json": {
+        "bytes": 1423958,
+        "extracted": true,
+        "sha256": "254af95f80aa6520e3a7becb683160496d66432546d96ba90748be411b5a8eaf"
+      },
+      "original-policy-abba/01-normal/test_megaflora_performance_app-artifacts/performance-cut.png": {
+        "bytes": 251268,
+        "extracted": true,
+        "sha256": "34637cdf06c0824448e1553e8c7d4950be06c924ffd02acd8fdf993e8fdb9db2"
+      },
+      "original-policy-abba/01-normal/test_megaflora_performance_app-artifacts/performance-live-edit.png": {
+        "bytes": 294260,
+        "extracted": true,
+        "sha256": "0c37de67529f88c96669de9ca22195f54af417e71221174541b68788a8db9914"
+      },
+      "original-policy-abba/01-normal/test_megaflora_performance_app-artifacts/performance-recovered.png": {
+        "bytes": 294195,
+        "extracted": true,
+        "sha256": "cf5a6ce807c8a5dccdb5d768f6fea3916a7f7282661a325ef78f950218b4d75f"
+      },
+      "original-policy-abba/01-normal/test_megaflora_performance_app-artifacts/performance-reopened.png": {
+        "bytes": 56023,
+        "extracted": true,
+        "sha256": "a05f56edc3aa5134481a5254e349381b2d2b149c97a345fb1737cc005878add6"
+      },
+      "original-policy-abba/01-normal/test_megaflora_performance_app-artifacts/performance-settled.png": {
+        "bytes": 249760,
+        "extracted": true,
+        "sha256": "ff6ed7c44410708808506a54e9727de386fb682cd363604552804bf3b042e282"
+      },
+      "original-policy-abba/01-normal/test_megaflora_performance_app.log": {
+        "bytes": 1049649,
+        "extracted": true,
+        "sha256": "77c8086ac66824905d00e7073489c614b60c288ea61a9d3b2d4ab483df7efcab"
+      },
+      "original-policy-abba/02-owner_plus_one/performance.jsonl": {
+        "bytes": 11366,
+        "extracted": true,
+        "sha256": "de1f6c4da3b26081788dc0cbcafce019bae07d0ab534e95d714ea33feaac252e"
+      },
+      "original-policy-abba/02-owner_plus_one/test_megaflora_performance_app-artifacts/megaflora-performance-app.json": {
+        "bytes": 1225293,
+        "extracted": true,
+        "sha256": "96b56878a4fa0595f8f099ac9970152ddad2c76a94112a3955accd7e0ae036f6"
+      },
+      "original-policy-abba/02-owner_plus_one/test_megaflora_performance_app-artifacts/performance-cut.png": {
+        "bytes": 251263,
+        "extracted": true,
+        "sha256": "6b0d8eafc243c257f0a9b573666d3e69e7fef9907933828d3df33908d5f1de04"
+      },
+      "original-policy-abba/02-owner_plus_one/test_megaflora_performance_app-artifacts/performance-live-edit.png": {
+        "bytes": 293515,
+        "extracted": true,
+        "sha256": "1b35b47272ae0ab85c594c092aa4b1fc20179bec75b76e7f435c1b4e33af97f6"
+      },
+      "original-policy-abba/02-owner_plus_one/test_megaflora_performance_app-artifacts/performance-recovered.png": {
+        "bytes": 293732,
+        "extracted": true,
+        "sha256": "672d1a06540334be0f5ec4a9d75f9ec9a8a1f20ac33c92e463c639992abd51f1"
+      },
+      "original-policy-abba/02-owner_plus_one/test_megaflora_performance_app-artifacts/performance-reopened.png": {
+        "bytes": 56017,
+        "extracted": true,
+        "sha256": "5807d00e7be4217d242b522d21d07e5bb78879e43a5e94d117a7a95e43ec0b4d"
+      },
+      "original-policy-abba/02-owner_plus_one/test_megaflora_performance_app-artifacts/performance-settled.png": {
+        "bytes": 249760,
+        "extracted": true,
+        "sha256": "9f287ef9adde7a0121386da4b8a8512b20104512a1fd3f8088bee9143d6f1a90"
+      },
+      "original-policy-abba/02-owner_plus_one/test_megaflora_performance_app.log": {
+        "bytes": 919573,
+        "extracted": true,
+        "sha256": "dcd52b79106e146096835e7ed9197270912073be1b2ca2ec11027ae86ad9cfe2"
+      },
+      "original-policy-abba/03-owner_plus_one/performance.jsonl": {
+        "bytes": 11366,
+        "extracted": true,
+        "sha256": "81565d433065ac062b30efe80242256db2424524105de95ea851cc9be78cf0b6"
+      },
+      "original-policy-abba/03-owner_plus_one/test_megaflora_performance_app-artifacts/megaflora-performance-app.json": {
+        "bytes": 1232006,
+        "extracted": true,
+        "sha256": "b7e13f1a9cfe392c23e4b5371a9d39dd0587cb04aed1f2766275fcd53eafbcd0"
+      },
+      "original-policy-abba/03-owner_plus_one/test_megaflora_performance_app-artifacts/performance-cut.png": {
+        "bytes": 251261,
+        "extracted": true,
+        "sha256": "668ef9cd7e005087e814230b4616db313e7f12012594aaac5b30ac635bd7cc84"
+      },
+      "original-policy-abba/03-owner_plus_one/test_megaflora_performance_app-artifacts/performance-live-edit.png": {
+        "bytes": 293563,
+        "extracted": true,
+        "sha256": "7dea8e6d896dea92ebd6d0753f4eb9e10c1d15aa0fa211c953048c25bd2476da"
+      },
+      "original-policy-abba/03-owner_plus_one/test_megaflora_performance_app-artifacts/performance-recovered.png": {
+        "bytes": 293591,
+        "extracted": true,
+        "sha256": "b34597f0891a6aa572f21c18282e1968e2dc41fb5e9b656e72cc4dde73ce3c7e"
+      },
+      "original-policy-abba/03-owner_plus_one/test_megaflora_performance_app-artifacts/performance-reopened.png": {
+        "bytes": 56023,
+        "extracted": true,
+        "sha256": "a05f56edc3aa5134481a5254e349381b2d2b149c97a345fb1737cc005878add6"
+      },
+      "original-policy-abba/03-owner_plus_one/test_megaflora_performance_app-artifacts/performance-settled.png": {
+        "bytes": 249760,
+        "extracted": true,
+        "sha256": "a3c13580f01b747650302de50d202574824cfe430766d7ac291cc9a67e8604fe"
+      },
+      "original-policy-abba/03-owner_plus_one/test_megaflora_performance_app.log": {
+        "bytes": 923952,
+        "extracted": true,
+        "sha256": "6bb79ec1e8c28b0d28c88f65db544f191cfac6c2712d173aa0048539e107f96e"
+      },
+      "original-policy-abba/04-normal/performance.jsonl": {
+        "bytes": 11279,
+        "extracted": true,
+        "sha256": "4a06c04a5f6d3314db01b5741f6869dd11e0ac552a5b366ff46e612f3760d400"
+      },
+      "original-policy-abba/04-normal/test_megaflora_performance_app-artifacts/megaflora-performance-app.json": {
+        "bytes": 1416923,
+        "extracted": true,
+        "sha256": "2423a6e142525ab6d9419b7624b61ed2789d82ab8f95436aedc0e90a0b932914"
+      },
+      "original-policy-abba/04-normal/test_megaflora_performance_app-artifacts/performance-cut.png": {
+        "bytes": 251263,
+        "extracted": true,
+        "sha256": "77d8ca9946f1a0fd996a3319aa43b6b68f5c9a5945631cd08a8144eb5f59bb40"
+      },
+      "original-policy-abba/04-normal/test_megaflora_performance_app-artifacts/performance-live-edit.png": {
+        "bytes": 293612,
+        "extracted": true,
+        "sha256": "fe377c84ebb67d9529085218f9274d2130d596a2aeed19c01b65adbf5837f5bb"
+      },
+      "original-policy-abba/04-normal/test_megaflora_performance_app-artifacts/performance-recovered.png": {
+        "bytes": 293739,
+        "extracted": true,
+        "sha256": "bb776ebfc3d7464417c17bd0e0df25678c91b169e852c8d3332f196643d7f107"
+      },
+      "original-policy-abba/04-normal/test_megaflora_performance_app-artifacts/performance-reopened.png": {
+        "bytes": 56023,
+        "extracted": true,
+        "sha256": "a05f56edc3aa5134481a5254e349381b2d2b149c97a345fb1737cc005878add6"
+      },
+      "original-policy-abba/04-normal/test_megaflora_performance_app-artifacts/performance-settled.png": {
+        "bytes": 249760,
+        "extracted": true,
+        "sha256": "9f287ef9adde7a0121386da4b8a8512b20104512a1fd3f8088bee9143d6f1a90"
+      },
+      "original-policy-abba/04-normal/test_megaflora_performance_app.log": {
+        "bytes": 1048192,
+        "extracted": true,
+        "sha256": "37b9319bc85930bd07b55d675453bf1d33c1fa915ead74f14d6f0dde562667d1"
+      },
+      "original-policy-abba/original-policy-abba.json": {
+        "bytes": 3826709,
+        "extracted": true,
+        "sha256": "30df5363bf0796b846944bff47bce5755784e1cdefb18c8a203fc15ccc86595e"
+      },
+      "windows-candidate/candidate-provenance.json": {
+        "bytes": 19425,
+        "extracted": true,
+        "sha256": "11f52a1fdc4ce875a1a9d45a96dc8fe8a1a59db53b0795a1ae795c478ce79a04"
+      },
+      "windows-candidate/runtime.sha256": {
+        "bytes": 102,
+        "extracted": true,
+        "sha256": "b4690abe8c2c9ea556ed9ecd8d26ed38bd39cda5edfef45388c12c2c9db39aa2"
+      },
+      "windows-candidate/source-sha.txt": {
+        "bytes": 41,
+        "extracted": true,
+        "sha256": "23009b7efc583b9fe8c633b84b2de60cdc0dc0772ec67a51a62b6570225a2244"
+      }
+    },
+    "zip_bytes": 5274080,
+    "zip_sha256": "787b3d28a6d2ced328ab6e8c4f2876a19cd3aa64d6e6c8371b5e5c67fb7d3643"
+  },
+  "primary_descriptive_elapsed_comparison": {
+    "descriptive_mean_reduction_percent": 14.772047457677505,
+    "normal": [
+      1080.829,
+      1072.163
+    ],
+    "normal_mean": 1076.496,
+    "owner_plus_one": [
+      922.679,
+      912.272
+    ],
+    "owner_plus_one_mean": 917.4755
+  },
+  "primary_rows": [
+    {
+      "checks": 1886,
+      "duration_seconds": 1080.829,
+      "engine_creation": {
+        "available": true,
+        "errors": [],
+        "executable": "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64.exe",
+        "launcher_executable": "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+        "launcher_pid": 864,
+        "launcher_start_id": 134413922793763614,
+        "observation": "Win32 Toolhelp32/GetProcessTimes/QueryFullProcessImageNameW",
+        "parent_pid": 864,
+        "pid": 3748,
+        "schema": "cybersand.workbench.engine-process.v1",
+        "start_id": 134413922793837571
+      },
+      "growth": {
+        "completed_ticks": 32775,
+        "elapsed_seconds": 725.4145,
+        "first_tick": 0,
+        "frame_ms_max": 537.968,
+        "frame_ms_p50": 200.514,
+        "frame_ms_p95": 249.567,
+        "frames": 3590,
+        "last_tick": 32775,
+        "native_sampling": "latest published tick once per rendered frame",
+        "phase": "growth",
+        "requested_ticks": 32768,
+        "timeout_seconds": 1800
+      },
+      "growth_observed_ticks_per_second": 45.181065446031205,
+      "margin_seconds": 119.17100000000005,
+      "order": 0,
+      "owner_body_cpu_seconds": 174.421875,
+      "pngs": [
+        {
+          "bytes": 249760,
+          "encoded_mode": "RGB",
+          "file": "performance-settled.png",
+          "height": 900,
+          "name": "performance-settled",
+          "publication_witness": {
+            "native_revision": 8293,
+            "native_tick": 33032,
+            "render_serial": 6115,
+            "uploaded_revision": 8293,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "ff6ed7c44410708808506a54e9727de386fb682cd363604552804bf3b042e282",
+          "width": 1600
+        },
+        {
+          "bytes": 251268,
+          "encoded_mode": "RGB",
+          "file": "performance-cut.png",
+          "height": 900,
+          "name": "performance-cut",
+          "publication_witness": {
+            "native_revision": 10963,
+            "native_tick": 33032,
+            "render_serial": 6116,
+            "uploaded_revision": 10963,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "34637cdf06c0824448e1553e8c7d4950be06c924ffd02acd8fdf993e8fdb9db2",
+          "width": 1600
+        },
+        {
+          "bytes": 294195,
+          "encoded_mode": "RGB",
+          "file": "performance-recovered.png",
+          "height": 900,
+          "name": "performance-recovered",
+          "publication_witness": {
+            "native_revision": 11602,
+            "native_tick": 33963,
+            "render_serial": 6755,
+            "uploaded_revision": 11602,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "cf5a6ce807c8a5dccdb5d768f6fea3916a7f7282661a325ef78f950218b4d75f",
+          "width": 1600
+        },
+        {
+          "bytes": 294260,
+          "encoded_mode": "RGB",
+          "file": "performance-live-edit.png",
+          "height": 900,
+          "name": "performance-live-edit",
+          "publication_witness": {
+            "native_revision": 11669,
+            "native_tick": 34029,
+            "render_serial": 6800,
+            "uploaded_revision": 11669,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "0c37de67529f88c96669de9ca22195f54af417e71221174541b68788a8db9914",
+          "width": 1600
+        },
+        {
+          "bytes": 56023,
+          "encoded_mode": "RGB",
+          "file": "performance-reopened.png",
+          "height": 900,
+          "name": "performance-reopened",
+          "publication_witness": {
+            "native_revision": 11670,
+            "native_tick": 0,
+            "render_serial": 6801,
+            "uploaded_revision": 11670,
+            "uploaded_world_generation": 4,
+            "world_generation": 4
+          },
+          "sha256": "a05f56edc3aa5134481a5254e349381b2d2b149c97a345fb1737cc005878add6",
+          "width": 1600
+        }
+      ],
+      "policy": "normal",
+      "whole_supervised_process_tree_cpu_seconds": 3911.34375,
+      "work": {
+        "cut_tick": 33032,
+        "generation": 3,
+        "live_edit_tick": 34029,
+        "response_rest_steps": 32,
+        "response_steps": 674
+      }
+    },
+    {
+      "checks": 1934,
+      "duration_seconds": 922.679,
+      "engine_creation": {
+        "available": true,
+        "errors": [],
+        "executable": "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64.exe",
+        "launcher_executable": "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+        "launcher_pid": 3472,
+        "launcher_start_id": 134413933611946224,
+        "observation": "Win32 Toolhelp32/GetProcessTimes/QueryFullProcessImageNameW",
+        "parent_pid": 3472,
+        "pid": 5992,
+        "schema": "cybersand.workbench.engine-process.v1",
+        "start_id": 134413933612007934
+      },
+      "growth": {
+        "completed_ticks": 32768,
+        "elapsed_seconds": 568.052379,
+        "first_tick": 0,
+        "frame_ms_max": 307.367,
+        "frame_ms_p50": 198.591,
+        "frame_ms_p95": 253.737,
+        "frames": 2764,
+        "last_tick": 32768,
+        "native_sampling": "latest published tick once per rendered frame",
+        "phase": "growth",
+        "requested_ticks": 32768,
+        "timeout_seconds": 1800
+      },
+      "growth_observed_ticks_per_second": 57.6848213498988,
+      "margin_seconds": 277.321,
+      "order": 1,
+      "owner_body_cpu_seconds": 213.765625,
+      "pngs": [
+        {
+          "bytes": 249760,
+          "encoded_mode": "RGB",
+          "file": "performance-settled.png",
+          "height": 900,
+          "name": "performance-settled",
+          "publication_witness": {
+            "native_revision": 8293,
+            "native_tick": 33025,
+            "render_serial": 6458,
+            "uploaded_revision": 8293,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "9f287ef9adde7a0121386da4b8a8512b20104512a1fd3f8088bee9143d6f1a90",
+          "width": 1600
+        },
+        {
+          "bytes": 251263,
+          "encoded_mode": "RGB",
+          "file": "performance-cut.png",
+          "height": 900,
+          "name": "performance-cut",
+          "publication_witness": {
+            "native_revision": 10963,
+            "native_tick": 33025,
+            "render_serial": 6459,
+            "uploaded_revision": 10963,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "6b0d8eafc243c257f0a9b573666d3e69e7fef9907933828d3df33908d5f1de04",
+          "width": 1600
+        },
+        {
+          "bytes": 293732,
+          "encoded_mode": "RGB",
+          "file": "performance-recovered.png",
+          "height": 900,
+          "name": "performance-recovered",
+          "publication_witness": {
+            "native_revision": 11650,
+            "native_tick": 34004,
+            "render_serial": 7146,
+            "uploaded_revision": 11650,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "672d1a06540334be0f5ec4a9d75f9ec9a8a1f20ac33c92e463c639992abd51f1",
+          "width": 1600
+        },
+        {
+          "bytes": 293515,
+          "encoded_mode": "RGB",
+          "file": "performance-live-edit.png",
+          "height": 900,
+          "name": "performance-live-edit",
+          "publication_witness": {
+            "native_revision": 11717,
+            "native_tick": 34070,
+            "render_serial": 7188,
+            "uploaded_revision": 11717,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "1b35b47272ae0ab85c594c092aa4b1fc20179bec75b76e7f435c1b4e33af97f6",
+          "width": 1600
+        },
+        {
+          "bytes": 56017,
+          "encoded_mode": "RGB",
+          "file": "performance-reopened.png",
+          "height": 900,
+          "name": "performance-reopened",
+          "publication_witness": {
+            "native_revision": 11718,
+            "native_tick": 0,
+            "render_serial": 7189,
+            "uploaded_revision": 11718,
+            "uploaded_world_generation": 4,
+            "world_generation": 4
+          },
+          "sha256": "5807d00e7be4217d242b522d21d07e5bb78879e43a5e94d117a7a95e43ec0b4d",
+          "width": 1600
+        }
+      ],
+      "policy": "owner_plus_one",
+      "whole_supervised_process_tree_cpu_seconds": 3296.375,
+      "work": {
+        "cut_tick": 33025,
+        "generation": 3,
+        "live_edit_tick": 34070,
+        "response_rest_steps": 32,
+        "response_steps": 722
+      }
+    },
+    {
+      "checks": 1932,
+      "duration_seconds": 912.272,
+      "engine_creation": {
+        "available": true,
+        "errors": [],
+        "executable": "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64.exe",
+        "launcher_executable": "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+        "launcher_pid": 8132,
+        "launcher_start_id": 134413942847045672,
+        "observation": "Win32 Toolhelp32/GetProcessTimes/QueryFullProcessImageNameW",
+        "parent_pid": 8132,
+        "pid": 4864,
+        "schema": "cybersand.workbench.engine-process.v1",
+        "start_id": 134413942847108814
+      },
+      "growth": {
+        "completed_ticks": 32778,
+        "elapsed_seconds": 567.730152,
+        "first_tick": 0,
+        "frame_ms_max": 311.681,
+        "frame_ms_p50": 198.007,
+        "frame_ms_p95": 251.705,
+        "frames": 2793,
+        "last_tick": 32778,
+        "native_sampling": "latest published tick once per rendered frame",
+        "phase": "growth",
+        "requested_ticks": 32768,
+        "timeout_seconds": 1800
+      },
+      "growth_observed_ticks_per_second": 57.73517556629616,
+      "margin_seconds": 287.72799999999995,
+      "order": 2,
+      "owner_body_cpu_seconds": 200.671875,
+      "pngs": [
+        {
+          "bytes": 249760,
+          "encoded_mode": "RGB",
+          "file": "performance-settled.png",
+          "height": 900,
+          "name": "performance-settled",
+          "publication_witness": {
+            "native_revision": 8293,
+            "native_tick": 33035,
+            "render_serial": 6433,
+            "uploaded_revision": 8293,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "a3c13580f01b747650302de50d202574824cfe430766d7ac291cc9a67e8604fe",
+          "width": 1600
+        },
+        {
+          "bytes": 251261,
+          "encoded_mode": "RGB",
+          "file": "performance-cut.png",
+          "height": 900,
+          "name": "performance-cut",
+          "publication_witness": {
+            "native_revision": 10963,
+            "native_tick": 33035,
+            "render_serial": 6434,
+            "uploaded_revision": 10963,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "668ef9cd7e005087e814230b4616db313e7f12012594aaac5b30ac635bd7cc84",
+          "width": 1600
+        },
+        {
+          "bytes": 293591,
+          "encoded_mode": "RGB",
+          "file": "performance-recovered.png",
+          "height": 900,
+          "name": "performance-recovered",
+          "publication_witness": {
+            "native_revision": 11648,
+            "native_tick": 34012,
+            "render_serial": 7119,
+            "uploaded_revision": 11648,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "b34597f0891a6aa572f21c18282e1968e2dc41fb5e9b656e72cc4dde73ce3c7e",
+          "width": 1600
+        },
+        {
+          "bytes": 293563,
+          "encoded_mode": "RGB",
+          "file": "performance-live-edit.png",
+          "height": 900,
+          "name": "performance-live-edit",
+          "publication_witness": {
+            "native_revision": 11715,
+            "native_tick": 34078,
+            "render_serial": 7160,
+            "uploaded_revision": 11715,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "7dea8e6d896dea92ebd6d0753f4eb9e10c1d15aa0fa211c953048c25bd2476da",
+          "width": 1600
+        },
+        {
+          "bytes": 56023,
+          "encoded_mode": "RGB",
+          "file": "performance-reopened.png",
+          "height": 900,
+          "name": "performance-reopened",
+          "publication_witness": {
+            "native_revision": 11716,
+            "native_tick": 0,
+            "render_serial": 7161,
+            "uploaded_revision": 11716,
+            "uploaded_world_generation": 4,
+            "world_generation": 4
+          },
+          "sha256": "a05f56edc3aa5134481a5254e349381b2d2b149c97a345fb1737cc005878add6",
+          "width": 1600
+        }
+      ],
+      "policy": "owner_plus_one",
+      "whole_supervised_process_tree_cpu_seconds": 3283.109375,
+      "work": {
+        "cut_tick": 33035,
+        "generation": 3,
+        "live_edit_tick": 34078,
+        "response_rest_steps": 32,
+        "response_steps": 720
+      }
+    },
+    {
+      "checks": 1934,
+      "duration_seconds": 1072.163,
+      "engine_creation": {
+        "available": true,
+        "errors": [],
+        "executable": "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64.exe",
+        "launcher_executable": "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+        "launcher_pid": 4424,
+        "launcher_start_id": 134413951978318495,
+        "observation": "Win32 Toolhelp32/GetProcessTimes/QueryFullProcessImageNameW",
+        "parent_pid": 4424,
+        "pid": 5516,
+        "schema": "cybersand.workbench.engine-process.v1",
+        "start_id": 134413951978382116
+      },
+      "growth": {
+        "completed_ticks": 32768,
+        "elapsed_seconds": 703.868338,
+        "first_tick": 0,
+        "frame_ms_max": 335.846,
+        "frame_ms_p50": 197.599,
+        "frame_ms_p95": 247.744,
+        "frames": 3509,
+        "last_tick": 32768,
+        "native_sampling": "latest published tick once per rendered frame",
+        "phase": "growth",
+        "requested_ticks": 32768,
+        "timeout_seconds": 1800
+      },
+      "growth_observed_ticks_per_second": 46.554161099373104,
+      "margin_seconds": 127.83699999999999,
+      "order": 3,
+      "owner_body_cpu_seconds": 186.5625,
+      "pngs": [
+        {
+          "bytes": 249760,
+          "encoded_mode": "RGB",
+          "file": "performance-settled.png",
+          "height": 900,
+          "name": "performance-settled",
+          "publication_witness": {
+            "native_revision": 8293,
+            "native_tick": 33025,
+            "render_serial": 6029,
+            "uploaded_revision": 8293,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "9f287ef9adde7a0121386da4b8a8512b20104512a1fd3f8088bee9143d6f1a90",
+          "width": 1600
+        },
+        {
+          "bytes": 251263,
+          "encoded_mode": "RGB",
+          "file": "performance-cut.png",
+          "height": 900,
+          "name": "performance-cut",
+          "publication_witness": {
+            "native_revision": 10963,
+            "native_tick": 33025,
+            "render_serial": 6030,
+            "uploaded_revision": 10963,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "77d8ca9946f1a0fd996a3319aa43b6b68f5c9a5945631cd08a8144eb5f59bb40",
+          "width": 1600
+        },
+        {
+          "bytes": 293739,
+          "encoded_mode": "RGB",
+          "file": "performance-recovered.png",
+          "height": 900,
+          "name": "performance-recovered",
+          "publication_witness": {
+            "native_revision": 11650,
+            "native_tick": 34004,
+            "render_serial": 6717,
+            "uploaded_revision": 11650,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "bb776ebfc3d7464417c17bd0e0df25678c91b169e852c8d3332f196643d7f107",
+          "width": 1600
+        },
+        {
+          "bytes": 293612,
+          "encoded_mode": "RGB",
+          "file": "performance-live-edit.png",
+          "height": 900,
+          "name": "performance-live-edit",
+          "publication_witness": {
+            "native_revision": 11717,
+            "native_tick": 34070,
+            "render_serial": 6756,
+            "uploaded_revision": 11717,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "fe377c84ebb67d9529085218f9274d2130d596a2aeed19c01b65adbf5837f5bb",
+          "width": 1600
+        },
+        {
+          "bytes": 56023,
+          "encoded_mode": "RGB",
+          "file": "performance-reopened.png",
+          "height": 900,
+          "name": "performance-reopened",
+          "publication_witness": {
+            "native_revision": 11718,
+            "native_tick": 0,
+            "render_serial": 6757,
+            "uploaded_revision": 11718,
+            "uploaded_world_generation": 4,
+            "world_generation": 4
+          },
+          "sha256": "a05f56edc3aa5134481a5254e349381b2d2b149c97a345fb1737cc005878add6",
+          "width": 1600
+        }
+      ],
+      "policy": "normal",
+      "whole_supervised_process_tree_cpu_seconds": 3875.8125,
+      "work": {
+        "cut_tick": 33025,
+        "generation": 3,
+        "live_edit_tick": 34070,
+        "response_rest_steps": 32,
+        "response_steps": 722
+      }
+    }
+  ],
+  "primary_run": 48586115226,
+  "primary_source": "02ee99eb882890301af2946c4566ab8b64e587eb",
+  "primary_tree": "8c3a5229c6ff6a66a7dc719cc52637f182871d10",
+  "references": {
+    "deadline-final-source-applicability.json": {
+      "bytes": 16514,
+      "path": "evidence/qualification/deadline-final-source-applicability.json",
+      "sha256": "d5ac8ccada95f3d9713fd654ed6c40364c8766efdc3e1b077bfedd31ad7675b4"
+    },
+    "graphical-02ee-focused-controls-v2.json": {
+      "bytes": 12798,
+      "path": "evidence/qualification/graphical-02ee-focused-controls-v2.json",
+      "sha256": "fe8c9e1ad1190b910d67b72e16cf87b97ad6a19a764105969443c673f3a66370"
+    },
+    "graphical-02ee-focused-independent-v2.json": {
+      "bytes": 209520,
+      "path": "evidence/qualification/graphical-02ee-focused-independent-v2.json",
+      "sha256": "a74c67a8c73454e757f8e1a91db8291bf5dcaeaa17225800e1aad4e9fa837abb"
+    },
+    "graphical-source-02ee.json": {
+      "bytes": 342157,
+      "path": "evidence/qualification/graphical-source-02ee.json",
+      "sha256": "d7f73994d95a4c98a540aa9431f904b7685bdb5accdfe3ef05ba7c8b16044265"
+    },
+    "quiescence-33617-focused-controls-v2.json": {
+      "bytes": 4304,
+      "path": "evidence/qualification/quiescence-33617-focused-controls-v2.json",
+      "sha256": "42634bb10edf1f92285dde84146de9dfce8c488d266001acca215a54b4c71419"
+    },
+    "quiescence-33617-focused-independent-v2.json": {
+      "bytes": 135247,
+      "path": "evidence/qualification/quiescence-33617-focused-independent-v2.json",
+      "sha256": "2018b96c435f14935e3ee98ab860e9eca4adb29c5b14ea4b050893ed545462aa"
+    }
+  },
+  "replay_commands": [
+    "python wt-qualification/tools/admission_003/native_cadence_006b/qualification_graphical_originals.py --workspace . --artifact-id 16432030951 --route focused-megaflora --output evidence/qualification/new-primary-focused-replay.json",
+    "python wt-qualification/tools/admission_003/native_cadence_006b/qualification_quiescence_focused.py --workspace . --output evidence/qualification/new-separate-focused-replay.json",
+    "python wt-qualification/tools/admission_003/native_cadence_006b/qualification_graphical_controls.py --workspace . --kind primary --output evidence/qualification/new-primary-controls.json",
+    "python wt-qualification/tools/admission_003/native_cadence_006b/qualification_graphical_controls.py --workspace . --kind quiescence --output evidence/qualification/new-separate-controls.json",
+    "python wt-qualification/tools/admission_003/native_cadence_006b/qualification_deadline_source_join.py --workspace . --output evidence/qualification/new-final-deadline-source-join.json"
+  ],
+  "schema": "cybersand.006b.independent-focused-graphical-delivery.v1",
+  "secondary_application": "33617b3fdf2c1b4984e863c2afbe3d8ae5f6f9d1",
+  "secondary_observer": "87be82aea6195a9af18a098f096df35d8f1395b0",
+  "secondary_tree": "34e51a3c188ea547bb4b67a899bc397b8092d175",
+  "separate_artifact": {
+    "id": 16430997029,
+    "name": "006b-quiescence-original-focused-33617b3fdf2c1b4984e863c2afbe3d8ae5f6f9d1-48596112930",
+    "scope": "All ZIP member streams CRC/decompressed-hash verified; omitted large Rapier files verified without duplicate extraction",
+    "verified_members": {
+      "acquisition/install.json": {
+        "bytes": 808,
+        "extracted": true,
+        "sha256": "bac8209ff0b185ae02499f40b05ceba2b6f4f0a4db27eadd189c3cfda37db633"
+      },
+      "quiescence-focused/00-import/import.log": {
+        "bytes": 87200,
+        "extracted": true,
+        "sha256": "3bc671e93065f19214ac3afbc8c3e8b0f51e6a7e7790f44e6e2141bf04945ab7"
+      },
+      "quiescence-focused/00-import/performance.jsonl": {
+        "bytes": 2684,
+        "extracted": true,
+        "sha256": "5b4a25f4ff6d233317c81e94dc23e9a555d5254c9bef3050ae09f4ec44e75a6f"
+      },
+      "quiescence-focused/01-original-focused/performance.jsonl": {
+        "bytes": 11339,
+        "extracted": true,
+        "sha256": "41171cf994c0485e89d82b2a388246aa3600d49a41c810aaf2c716e03cba20fb"
+      },
+      "quiescence-focused/01-original-focused/test_megaflora_performance_app-artifacts/megaflora-performance-app.json": {
+        "bytes": 1205934,
+        "extracted": true,
+        "sha256": "bed81aac86e43234f9f9f765d366aba23fa28e2056d56465b6a1de1a45a5071f"
+      },
+      "quiescence-focused/01-original-focused/test_megaflora_performance_app-artifacts/performance-cut.png": {
+        "bytes": 251265,
+        "extracted": true,
+        "sha256": "57ad5c69c7e96a8e3658b3f16d2162f2dd9b746fd5906cc3deea2733d2a9e2d9"
+      },
+      "quiescence-focused/01-original-focused/test_megaflora_performance_app-artifacts/performance-live-edit.png": {
+        "bytes": 294268,
+        "extracted": true,
+        "sha256": "1b8b542803719efdd2d5a425ae32980cd32cd8a97750614c7fe433245070163d"
+      },
+      "quiescence-focused/01-original-focused/test_megaflora_performance_app-artifacts/performance-recovered.png": {
+        "bytes": 294237,
+        "extracted": true,
+        "sha256": "8b65d3b00fb40a068e140f2b1aa8aab177b021c7f15fd976825819cb32f607ed"
+      },
+      "quiescence-focused/01-original-focused/test_megaflora_performance_app-artifacts/performance-reopened.png": {
+        "bytes": 56023,
+        "extracted": true,
+        "sha256": "a05f56edc3aa5134481a5254e349381b2d2b149c97a345fb1737cc005878add6"
+      },
+      "quiescence-focused/01-original-focused/test_megaflora_performance_app-artifacts/performance-settled.png": {
+        "bytes": 249761,
+        "extracted": true,
+        "sha256": "a257b8efb3777cdabdd45643ecff5c092f491a65eb05d4692134935690ecd907"
+      },
+      "quiescence-focused/01-original-focused/test_megaflora_performance_app.log": {
+        "bytes": 902906,
+        "extracted": true,
+        "sha256": "d112f7070749ec903063b911e1c8df37f53516c1dea78454c4848303bce4721f"
+      },
+      "quiescence-focused/quiescence-campaign.json": {
+        "bytes": 1336318,
+        "extracted": true,
+        "sha256": "56ad607f1c29f81f8e7976af7d444266c496010d6e3b8269720f2c43910d623f"
+      },
+      "windows-candidate/candidate-provenance.json": {
+        "bytes": 19425,
+        "extracted": true,
+        "sha256": "11f52a1fdc4ce875a1a9d45a96dc8fe8a1a59db53b0795a1ae795c478ce79a04"
+      }
+    },
+    "zip_bytes": 1489117,
+    "zip_sha256": "f545f872b448fac72688a41bca63218c35206170fe50a1a7d285fd33f7af1838"
+  },
+  "separate_captures_work": {
+    "authored_transitions": [
+      {
+        "applied_request_serial": 2,
+        "native_tick": 0,
+        "previous_generation": 2,
+        "request_applied": true,
+        "request_serial": 2,
+        "scene": "performance-rested-cut",
+        "world_generation": 3
+      },
+      {
+        "applied_request_serial": 3,
+        "native_tick": 0,
+        "previous_generation": 3,
+        "request_applied": true,
+        "request_serial": 3,
+        "scene": "performance-authored-reopen",
+        "world_generation": 4
+      }
+    ],
+    "captures": [
+      {
+        "bytes": 249761,
+        "encoded_mode": "RGB",
+        "file": "performance-settled.png",
+        "height": 900,
+        "name": "performance-settled",
+        "publication_witness": {
+          "native_revision": 8293,
+          "native_tick": 33028,
+          "render_serial": 6346,
+          "uploaded_revision": 8293,
+          "uploaded_world_generation": 3,
+          "world_generation": 3
+        },
+        "sha256": "a257b8efb3777cdabdd45643ecff5c092f491a65eb05d4692134935690ecd907",
+        "width": 1600
+      },
+      {
+        "bytes": 251265,
+        "encoded_mode": "RGB",
+        "file": "performance-cut.png",
+        "height": 900,
+        "name": "performance-cut",
+        "publication_witness": {
+          "native_revision": 10963,
+          "native_tick": 33028,
+          "render_serial": 6347,
+          "uploaded_revision": 10963,
+          "uploaded_world_generation": 3,
+          "world_generation": 3
+        },
+        "sha256": "57ad5c69c7e96a8e3658b3f16d2162f2dd9b746fd5906cc3deea2733d2a9e2d9",
+        "width": 1600
+      },
+      {
+        "bytes": 294237,
+        "encoded_mode": "RGB",
+        "file": "performance-recovered.png",
+        "height": 900,
+        "name": "performance-recovered",
+        "publication_witness": {
+          "native_revision": 11600,
+          "native_tick": 33957,
+          "render_serial": 6984,
+          "uploaded_revision": 11600,
+          "uploaded_world_generation": 3,
+          "world_generation": 3
+        },
+        "sha256": "8b65d3b00fb40a068e140f2b1aa8aab177b021c7f15fd976825819cb32f607ed",
+        "width": 1600
+      },
+      {
+        "bytes": 294268,
+        "encoded_mode": "RGB",
+        "file": "performance-live-edit.png",
+        "height": 900,
+        "name": "performance-live-edit",
+        "publication_witness": {
+          "native_revision": 11667,
+          "native_tick": 34023,
+          "render_serial": 7025,
+          "uploaded_revision": 11667,
+          "uploaded_world_generation": 3,
+          "world_generation": 3
+        },
+        "sha256": "1b8b542803719efdd2d5a425ae32980cd32cd8a97750614c7fe433245070163d",
+        "width": 1600
+      },
+      {
+        "bytes": 56023,
+        "encoded_mode": "RGB",
+        "file": "performance-reopened.png",
+        "height": 900,
+        "name": "performance-reopened",
+        "publication_witness": {
+          "native_revision": 11668,
+          "native_tick": 0,
+          "render_serial": 7026,
+          "uploaded_revision": 11668,
+          "uploaded_world_generation": 4,
+          "world_generation": 4
+        },
+        "sha256": "a05f56edc3aa5134481a5254e349381b2d2b149c97a345fb1737cc005878add6",
+        "width": 1600
+      }
+    ],
+    "checks": 1884,
+    "equal_physical_work_claim": false,
+    "failures": [],
+    "gpu_or_owner_visual_acceptance_claim": false,
+    "physical_work_counters": {
+      "cut_tick": 33028,
+      "generation": 3,
+      "live_edit_tick": 34023,
+      "response_rest_steps": 32,
+      "response_steps": 672
+    },
+    "play_windows": [
+      {
+        "completed_ticks": 32771,
+        "elapsed_seconds": 564.012552,
+        "first_tick": 0,
+        "frame_ms_max": 320.382,
+        "frame_ms_p50": 199.52,
+        "frame_ms_p95": 252.4,
+        "frames": 2741,
+        "last_tick": 32771,
+        "native_sampling": "latest published tick once per rendered frame",
+        "phase": "growth",
+        "requested_ticks": 32768,
+        "timeout_seconds": 1800
+      }
+    ],
+    "progress_observation_count": 86,
+    "sample_count": 3927,
+    "saved_result_sha256": "bed81aac86e43234f9f9f765d366aba23fa28e2056d56465b6a1de1a45a5071f",
+    "scope": "Original saved PNG bytes and publication witnesses; no equal-work or GPU-presentation inference",
+    "source_identity": {
+      "art_batch_executor.gd": "47c996f2ce60ca64024665fba959829d25972cd36a0a64c2eca64d1dcf035db8",
+      "art_batch_panel.gd": "be2e1862812790855ea8c4b79a11d03b60d64b5f4569a3d88f48160fa5d08e97",
+      "display": "Windows",
+      "expected_native_sha256": "f3a0a66e09e1767a74323b354c884cec931160b18be2eb47034c2d87e65e89ad",
+      "godot": "4.7-stable (official)",
+      "material_appearance_lut.gd": "99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee",
+      "material_renaissance_help.gd": "69d1d00abad4f7fff70dd9ae5a8a019087286dc6104171b2094b6585956ed446",
+      "megaflora002_app_sha256": "e0662039eadc40f692302581ba63bdc9a28db59492c2de97adef84bbdb11602d",
+      "megaflora002_colony_starts.gd": "26e602b3eee710c75fd05120920f3ec4838fd4bceb13423d2acde145a81b2447",
+      "megaflora002_fungal_starts.gd": "edbd9d278bea8f3d0de4976becabd79ce1724ff83650a400a0c7b9f8685f38b3",
+      "megaflora002_starts.gd": "cd574dca7b0b97ca687bbaf3addf35149f864b7259a085da7781f6de37681965",
+      "megaflora002_woody_starts.gd": "4bf857559842cccace57e20930441176a049308bb22f8d636f31d29a4d86973e",
+      "megaflora_app_sha256": "633e9938a1c5d0c038e12c3cb5652901d8aa9640557ae1547de7fe300af056c8",
+      "megaflora_help.gd": "5bffc62815a6c97037c87f86c1464257a9b0a27bcef01bf8bf687ee5cdea0193",
+      "megaflora_starts.gd": "8f3e5e4a0cb48063aed91a5e34a98e4908e83069231bca6fb640798fe853d7ae",
+      "native_sha256": "f3a0a66e09e1767a74323b354c884cec931160b18be2eb47034c2d87e65e89ad",
+      "os": "Windows",
+      "performance_app_sha256": "329a9b224f91ff1766d2c7718e39c759e8d30b8731e627d1eca6e04021173c40",
+      "performance_fixture_sha256": "3547eabc6909ea466d3d1274fcf2746927525cab93d8ae8112443b6ec9867864",
+      "selected_scenes": "",
+      "shared_workbench.gd": "1f28dda04fc3fd331a6cf1020049fcc331ba509b220df6243ff329ccdf9d3ae3",
+      "simulation_worker.gd": "8550cf763f95976e333d5f65c716af4532762cabf2112ccc2e94a768c859c3c3",
+      "source_sha": "33617b3fdf2c1b4984e863c2afbe3d8ae5f6f9d1",
+      "test_sha256": "a681dd564696d9677c17051c0df8ac6155f87347adf780735ea591c7b68d7599",
+      "workbench_material_audition_scenes.gd": "ee4ffbbe1df0e8ed5767f58c7f801408f29a79f65aadfacc9265b22aea22fd84",
+      "workbench_paint_editor_controller.gd": "63799641dd7e347e6ac76c36ac9e204d7d75bdbbf7c376d528fcb37fa0fbffc3",
+      "workbench_paint_editor_executor.gd": "28d3de0261735be9a483acd8a5db68efe7392ada1e0817fa8a3a7f6e4c2da4ea",
+      "workbench_paint_editor_history.gd": "dfcb3dcf7a4aa87911a3869041ef3c4eb3e1c6cf5ae6fe497c002debd65bd9d8",
+      "workbench_setup.gd": "fe42a0816050f838d93e04a1dd95f212c47feec38717d143485f1a12118a2d83"
+    }
+  },
+  "separate_duration_seconds": 918.481,
+  "separate_margin_seconds": 281.519,
+  "separate_run": 48596112930,
+  "source_corrections_retained": [
+    "graphical-reader-first-refusal/receipt.json",
+    "graphical-cpu-scope-wording-first/receipt.json"
+  ],
+  "unmodified_B_pass": false
+}

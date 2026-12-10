@@ -1,0 +1,256 @@
+{
+  "actual_policy_populations": {
+    "linux_inapplicable": 32,
+    "windows_applied_plus_one": 48,
+    "windows_normal": 32
+  },
+  "checks": [
+    {
+      "check": "pinned input: delivery/006B-HANDOFF.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "pinned input: delivery/CYBERSAND-006B-Report.md",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "pinned input: evidence/parent/original-graphical-adjudication.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "all 24 top-level receipt bytes and hashes",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "all eight graphical dependency receipt bytes and hashes",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "handoff graphical aggregate is exact value copy",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "Git source/tree: baseline_application",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "Git source/tree: evidence_assembly_basis",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "Git source/tree: local_cost_observer_application",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "Git source/tree: local_quiescence_application",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "Git source/tree: qualified_cadence_application_and_compiled_source",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "Git source/tree: separate_selected_step_application",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "Git source/tree: traced_causal_application",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "Git source/tree: windows_quiescence_observer",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "all 157 genuine input bytes equal at cadence and GDS application",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "six production file SHA and Git-blob identities",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "original helper and Main bytes remain identical",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "112 process/28 group/67200 measured/13440 warmup receipt totals",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "actual policy applicability and coverage populations",
+      "detail": {
+        "linux_inapplicable": 32,
+        "windows_applied_plus_one": 48,
+        "windows_normal": 32
+      },
+      "passed": true
+    },
+    {
+      "check": "handoff does not generalize scope coverage to 64 other processes",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "Wall p95 gaps and deadline errors match actual unchanged-helper arms",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "3.94 percent claim is fixed-work throughput, not duration reduction",
+      "detail": {
+        "actual_ratio": 1.03935364908531
+      },
+      "passed": true
+    },
+    {
+      "check": "owner CPU/cycles, frame and shutdown adverse cases remain explicit",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "focused-megaflora: original exact durations and ABBA policy",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "focused-megaflora: joined original terminal/censoring, adaptive work and applicable lifecycle",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "explicit-domain-off: original exact durations and ABBA policy",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "explicit-domain-off: joined original terminal/censoring, adaptive work and applicable lifecycle",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "six primary natural completions, two censored references, 30 authenticated captures",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "no censored completion estimate, whole-fixture ratio or B pass",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "censored process CPU explicitly a lower bound without aligned terminal",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "CPU-label clarification changes no original row values or other claims",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "complete focused owner CPU increased while whole-run process CPU decreased",
+      "detail": {
+        "owner_seconds_abba": [
+          174.421875,
+          213.765625,
+          200.671875,
+          186.5625
+        ],
+        "process_seconds_abba": [
+          3911.34375,
+          3296.375,
+          3283.109375,
+          3875.8125
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "separate 33617 focused v2 receipt and 918.481 natural result",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "distinct Step render populations and full partial-tail cost qualifications",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "final production deadline helper 687 retained checks and exact source/binary/log applicability",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "687 evidence does not claim new execution, Windows kernel or full Godot/Rapier sanitizers",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "11442 owner guard checks have explicit component/stub/no-LSan scope",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "causal claims preserve timer-expiration and whole-owner Waiting limits",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "scientific applicability and observed participation remain limited",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "all donor options remain opt-in and convergence owns promotion",
+      "detail": null,
+      "passed": true
+    }
+  ],
+  "created_utc": "2026-12-10T17:37:53.218468+00:00",
+  "failed_checks": [],
+  "graphical_dependency_receipt_count": 8,
+  "input_snapshots": "evidence/hosted/timing-specialist-final-review-inputs",
+  "inputs": {
+    "delivery/006B-HANDOFF.json": "af106ef8a0ad21accc4384eae0ebf94d1c6a4a9b9a19a53908ec3711eeb70f58",
+    "delivery/CYBERSAND-006B-Report.md": "de6b8b8c2cd00bc56270a016505cf764e853107f7c36e398a635ae888cc1c8a2",
+    "evidence/parent/original-graphical-adjudication.json": "5d3a85379ea9833fe28ea812cc445dde479b3745106b245218631b17555f4e33"
+  },
+  "manual_semantic_review": [
+    "No equal-work whole-fixture speedup is claimed. The 3.94 percent ratio belongs solely to exact600-tick SandWater1 production work.",
+    "Focused adaptive growth and damage populations remain explicit. Domain-OFF references retain censored timeouts and unfinished normal scopes, without fabricated +1 restoration failure or final work.",
+    "Complete owner CPU increases and broader process CPU reductions remain separate, with no per-phase energy attribution.",
+    "Whole-owner Waiting, API elapsed boundaries, true Ready-to-Running chains and native-start cadence are not conflated.",
+    "All24 pinned receipts and exact157 compiled-input equivalence are rehashed; the three source identities remain separate.",
+    "The historical draft review remains separate. Final archive/publication verification remains the assigned independent recovery verifier task."
+  ],
+  "new_experiments": false,
+  "passed_checks": 40,
+  "predecessor_review_sha256": "dd71b8adada229d1a468b7ef1d6a4e448470aae37a743bb22dde62a127310b90",
+  "publication_or_archive_verification_claimed": false,
+  "receipt_count": 24,
+  "reviewer": "/root/windows_timing",
+  "schema": "cybersand.006b.independent-specialist-final-timing-claims-review.v1",
+  "scope": "Final pinned report/handoff/graphical aggregate reviewed against already independently authenticated original receipts, exact Git inputs and retained component binaries/logs. No application, native test or timing experiment rerun.",
+  "scope_refinement_resolved": "The parent tightened censored domain-OFF CPU rows to observed process-tree counter lower bounds without aligned terminals. Every original row value and all eight dependent receipts remain unchanged. The earlier review and original pinned inputs remain preserved as predecessors.",
+  "source_files_modified": false,
+  "status": "PASS"
+}

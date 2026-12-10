@@ -31,7 +31,12 @@ RECEIPTS = {
     "primary_step1024_outer": "evidence/qualification/step-02ee-independent-custody-v2.json",
     "actual_world64_outer": "evidence/qualification/population-02ee-independent-v2.json",
     "quiescent_windows_outer": "evidence/qualification/quiescence-33617-production-independent-v2.json",
+    "original_focused_policy_outer": "evidence/qualification/graphical-02ee-focused-independent-v2.json",
+    "original_domain_off_policy_outer": "evidence/qualification/graphical-02ee-domain-off-independent.json",
+    "separate_quiescent_focused_outer": "evidence/qualification/quiescence-33617-focused-independent-v2.json",
     "native_guard_sanitizers": "evidence/qualification/owner-policy-native-final-comment/qualification.json",
+    "final_deadline_helper_sanitizers": "evidence/qualification/deadline-promoted/qualification.json",
+    "final_deadline_helper_applicability": "evidence/qualification/deadline-final-source-applicability.json",
     "scientific_native_source_join": "evidence/qualification/scientific-02ee99eb/scientific-source-result-join.json",
     "scientific_gds_source_join": "evidence/qualification/scientific-33617b3f/scientific-source-result-join.json",
     "actual_reversal": "evidence/hosted/priority-reversal-independent-review.json",
@@ -40,7 +45,9 @@ RECEIPTS = {
     "quiescent_linux_cost": "evidence/scheduler/pause-quiescence-cost/cost-summary.json",
     "quiescent_native157_equivalence": "evidence/scheduler/quiescence-native157-equivalence.json",
     "separate_step_source_cause": "evidence/parent/step-pause-source-join.json",
-    "recovery_verifier_controls": "evidence/scheduler/recovery-verifier-source-controls.json",
+    "recovery_verifier_controls": "evidence/scheduler/recovery-verifier-raw-history-controls.json",
+    "historical_recovery_pack_verification": "evidence/scheduler/historical-intake-pack-verification.json",
+    "recovery_verifier_independent_source_review": "evidence/qualification/recovery-verifier-independent-source-review.json",
 }
 
 
@@ -187,6 +194,8 @@ def main() -> None:
         },
         "native_sanitizers": {
             "final_owner_guard_checks": 11442,
+            "final_production_deadline_helper_checks": 687,
+            "deadline_applicability": "Actual production include path, six retained binaries/logs and final helper/test/shim bytes freshly joined; no earlier prototype attribution or new execution claim",
             "builds": ["normal", "ASan/UBSan", "TSan"],
             "scope": "Portable and Win32 API-source native harnesses, including actual1..32 concurrent scopes; original unchanged pool/deadline proof separately source-joined",
             "full_godot_or_rapier_sanitizer_claim": False,

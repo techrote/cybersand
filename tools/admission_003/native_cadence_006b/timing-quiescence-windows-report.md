@@ -1,9 +1,10 @@
 # 006B Windows qualification of the separate quiescent Step successor
 
-Disposition: **Experimental / Draft / HOLD**. The targeted Windows originals
-and both actual paused-Step cohorts pass. A separately dependent original
-focused Megaflora observation was still running when this checkpoint was
-written; no completion or comparison credit is assigned to it here.
+Disposition: **Experimental / Draft / HOLD**. The targeted Windows originals,
+both actual paused-Step cohorts and the separately dependent original focused
+Megaflora observation pass. The focused route completes naturally in 918.481 s
+under its unchanged 1,200-second watchdog. This is a separate qualification
+result, with no equal-work speedup or isolated-quiescence attribution.
 
 ## Application and genuinely compiled source remain separate
 
@@ -145,6 +146,75 @@ unchanged authoritative physical/image work. The source remains default OFF,
 and the parent must adjudicate any larger graphical-route or scientific
 applicability claims separately.
 
+## Separate original focused route: natural completion
+
+After all three qualification gates succeeded, the dependent job executed one
+unchanged original `test_megaflora_performance_app` route with quiescence
+enabled, `published_poll` and scoped owner plus one. It completed naturally
+with return code zero in **918.481 s**, leaving **281.519 s** under the
+unchanged 1,200-second process watchdog. All **1,884 checks** pass, the original
+fixture reports natural shutdown, and its complete JSON result equals the
+stdout terminal value exactly.
+
+The frozen original terminal reader and owner-scope reader both pass. One
+actual body scope has verified relative priority 0 → 1 → 0, unchanged queried
+process class/boost setting, restoration and retained-handle closure. These
+are bounded entry/finish witnesses, not per-tick or timer-expiration timestamps.
+Reported owner CPU totals 187,296.875 ms and 550,087,953,752 cycles across a
+911.541618-second body-observation interval. Those are whole-owner scope
+measurements and cannot be substituted for a growth-phase CPU total.
+
+| Original phase | Actual retained population | Observation |
+| --- | ---: | --- |
+| Continuous growth | 32,771 completed ticks; 2,741 rendered-frame samples | 564.012552 s, or 58.103 completed progress ticks/s; latest native tick sampled once per rendered frame |
+| Mature before cutting | 257 individually observed paused Steps | 50.682864 s summed acknowledgement observations; 11.5191 ms reported native duration |
+| Damage response | 672 individually observed paused Steps | 156.841631 s summed acknowledgement observations; 7.7818926 s reported native duration |
+| Mature after cutting | 257 individually observed paused Steps | 55.635694 s summed acknowledgement observations; 11.8090 ms reported native duration |
+| Live editing and reopening | Original edit/reopen controls and captures | 13 edited cells; new world generation four at reopened tick zero |
+
+Growth frame p50 is 199.520 ms and p95 is 252.400 ms. The 58.103 value is
+completed physical progress over that original window; it is not the 599-gap
+native-start cadence statistic used by the fixed-work companion. Latest-tick
+samples omit intervening native calls, so their native-duration sum is not
+the total computation of 32,771 ticks.
+
+The two rest populations contain **514 Steps with all reported native work
+counters zero**. Their acknowledgement observations still total
+**106.318558 s**, against only **23.3281 ms** of reported native duration.
+This directly preserves the distinction between improved running cadence and
+the remaining paused-Step acknowledgement cost. The separate scheduling and
+quiescent-status corrections do not establish a correction of this rendering
+and acknowledgement boundary.
+
+All five original 1,600 × 900 PNGs authenticate against their recorded SHA-256
+values and decode successfully. Each capture joins its uploaded revision and
+generation to the completed native publication:
+
+| Capture | Generation / native tick | Native and uploaded revision | Render serial |
+| --- | ---: | ---: | ---: |
+| Settled | 3 / 33,028 | 8,293 | 6,346 |
+| Cut | 3 / 33,028 | 10,963 | 6,347 |
+| Recovered | 3 / 33,957 | 11,600 | 6,984 |
+| Live edit | 3 / 34,023 | 11,667 | 7,025 |
+| Reopened | 4 / 0 | 11,668 | 7,026 |
+
+The timing specialist also visually inspected the original settled and
+recovered PNGs; no image bytes were edited. Reopening restores the authored
+seed start, including recorded erasure and Sand paint, as the unchanged
+fixture specifies. It is not exact continuation of the later live state.
+
+The cut removes 2,670 occupied cells and the exercise observes recolonization
+at 1,961 erased coordinates. Its cut acknowledgement is 501.098 ms and its
+live-edit acknowledgement is 1,109.214 ms. These actual responsiveness limits
+remain visible even though the complete route passes.
+
+This is one separately hosted observation with both options enabled. It does
+not isolate the quiescence option's contribution to completion, establish
+repeatability by itself, or provide a matched-host/equal-physical-work speed
+comparison with historical B or the independent `02ee` original-route ABBA.
+The parent reports that separate ABBA population under its own source and
+actual damage-Step counts.
+
 ## Immutable recovery and replay
 
 All original ZIPs and all-member metadata/hash receipts are under
@@ -156,6 +226,7 @@ All original ZIPs and all-member metadata/hash receipts are under
 | `16427024590` | Original18 and 600-check contract | `0b67fe8ddc42bcf678be3d7b627a926bf1b99dbfe6c55ff4a2932ce16690a16a` |
 | `16430130042` | Headless 512-Step comparison | `17cedf230e66a3a74bedbe67a502d4d59989f1def9491ef84e8eb8ec3ad2b2d6` |
 | `16427314781` | ANGLE 512-Step comparison | `86fb17ba444978996920cfd374b9bd3e6ef6442581a98ede5987877c85344aee` |
+| `16430997029` | Separate original focused Megaflora | `f545f872b448fac72688a41bca63218c35206170fe50a1a7d285fd33f7af1838` |
 
 `timing_replay_quiescence.py` reuses the immutable `87be` observer validators
 against a separate frozen `33617` application helper checkout. It preserves
@@ -183,8 +254,24 @@ The independent receipt is
 Seventy-two additional outer-custody adversaries pass. The original narrower
 receipt and its later strengthened version remain separately retained.
 
-The single dependent original focused route
-uses the unchanged 1,200-second watchdog, quiescence enabled, `published_poll`
-and scoped owner plus one. Its eventual result is a separate natural-completion
-observation; it is neither a balanced physical-work comparison nor an unmodified
-B pass.
+The separate focused replay is
+`evidence/hosted/quiescence-independent-focused-final/quiescence-frozen-replay.json`,
+SHA `69bd93180b58c9dd83c9724639ea899cceb843b36976717928212b0bf74afc4f`.
+The detailed five-capture/phase/owner observation is
+`evidence/hosted/quiescence-focused-detail.json`, SHA
+`7a312bea292db613cf14c1fd2a7ddc65537ef7c016151fefe7ddb12154a10673`.
+The first local replay invocation used the wrong artifact subdirectory; that
+setup error is retained separately. No actual process failure or original
+reader refusal was corrected, and no application process was rerun.
+The focused route's independent full outer custody also passes as a separate
+addendum: `evidence/qualification/quiescence-33617-focused-independent-v2.json`,
+SHA `2018b96c435f14935e3ee98ab860e9eca4adb29c5b14ea4b050893ed545462aa`.
+The earlier receipt remains retained; v2 corrects only inherited whole-process
+CPU scope wording and does not alter raw values or original validation.
+It authenticates the genuine producer, all 157 compiled inputs and 19 fresh
+translation units, all four actual binaries, all 2,012 application inputs,
+the separate `87be` observer, original terminal/scope and five PNGs. The primary
+run API reports completed/success; the job wrapper still reported in-progress
+despite all execution/upload/complete-job steps succeeding at that observation.
+Both metadata states remain retained rather than silently normalized.
+No unmodified-B pass or physical-owner visual acceptance is claimed.

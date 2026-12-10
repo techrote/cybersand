@@ -1,0 +1,733 @@
+{
+  "artifact": {
+    "id": 16430224440,
+    "name": "006b-original-policy-explicit-domain-off-02ee99eb882890301af2946c4566ab8b64e587eb-48586115226-1",
+    "scope": "All ZIP member streams CRC/decompressed-hash verified; omitted large Rapier files verified without duplicate extraction",
+    "verified_members": {
+      "completion-002-acquisition/install.json": {
+        "bytes": 793,
+        "extracted": true,
+        "sha256": "936e14d717ba2becb1202d8a836aecf7e5e42fea1f4f9135b851b2c65a8e4ee4"
+      },
+      "original-policy-abba/00-import/import.log": {
+        "bytes": 87082,
+        "extracted": true,
+        "sha256": "0c95060d41a3eb916e96fd4209e4a8d006b7e869be66c872b5e28bd22f5d273f"
+      },
+      "original-policy-abba/00-import/performance.jsonl": {
+        "bytes": 2706,
+        "extracted": true,
+        "sha256": "e935a4324a2a60377afb7980dc7ac73bdd10df6967e55662c71683794f4e027b"
+      },
+      "original-policy-abba/01-normal/installed-world.json": {
+        "bytes": 3737,
+        "extracted": true,
+        "sha256": "52fdb32a808ca3f88287a0005448ddb44be01ba1a20948ac88264c1aeb76f591"
+      },
+      "original-policy-abba/01-normal/performance.jsonl": {
+        "bytes": 6476,
+        "extracted": true,
+        "sha256": "563536369d728568c09fe5fe696801e56383a158e37f8ca6845a0e441245c619"
+      },
+      "original-policy-abba/01-normal/test_megaflora_performance_app-artifacts/performance-cut.png": {
+        "bytes": 251264,
+        "extracted": true,
+        "sha256": "5c06b0605b8b527b5eb5439b391b366a9c04bd0caba8f2b66cd4f53ad02ee3e0"
+      },
+      "original-policy-abba/01-normal/test_megaflora_performance_app-artifacts/performance-settled.png": {
+        "bytes": 249763,
+        "extracted": true,
+        "sha256": "6f5afdffa2af5428af8afa485143f31c2a432e1d3f301779eb7c569dcb95e1bf"
+      },
+      "original-policy-abba/01-normal/test_megaflora_performance_app-diagnostics/capture-state.json": {
+        "bytes": 157,
+        "extracted": true,
+        "sha256": "181a907886537d45e7ef08172d38af596ba52cecbb5a6a156068c28629778a5e"
+      },
+      "original-policy-abba/01-normal/test_megaflora_performance_app-diagnostics/capture.log": {
+        "bytes": 0,
+        "extracted": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original-policy-abba/01-normal/test_megaflora_performance_app-diagnostics/capture.ps1": {
+        "bytes": 1194,
+        "extracted": true,
+        "sha256": "a51b18d75ae6eb765987764d78cc203ff434391b035385f6e323c38464fa266f"
+      },
+      "original-policy-abba/01-normal/test_megaflora_performance_app-diagnostics/context.json": {
+        "bytes": 176,
+        "extracted": true,
+        "sha256": "179bfd2599b015898e4c94a62ce0796e5be41bd57ab92bf78edf8ad4ac0e0bfd"
+      },
+      "original-policy-abba/01-normal/test_megaflora_performance_app-diagnostics/minidump.command.json": {
+        "bytes": 395,
+        "extracted": true,
+        "sha256": "085541e71446e7d126d8c3df32f3b9dff3f95a0d270aaf078e0def9d9678d52b"
+      },
+      "original-policy-abba/01-normal/test_megaflora_performance_app-diagnostics/minidump.txt": {
+        "bytes": 387,
+        "extracted": true,
+        "sha256": "a6a3466bf1b84681a477c1fa7714a204d032ad3f693a7b388eb9d793d0a89bae"
+      },
+      "original-policy-abba/01-normal/test_megaflora_performance_app-diagnostics/process.command.json": {
+        "bytes": 1066,
+        "extracted": true,
+        "sha256": "fee2d0f876f93a344fcfdd1c27a30eecd28f0c2de8bfaf1c8df543748cbad0f4"
+      },
+      "original-policy-abba/01-normal/test_megaflora_performance_app-diagnostics/process.txt": {
+        "bytes": 1059,
+        "extracted": true,
+        "sha256": "4f65b7b1a630697a8e9847d7757121798f1ac0956ae1c8e3157abbc4cf32545b"
+      },
+      "original-policy-abba/01-normal/test_megaflora_performance_app-diagnostics/snapshot.json": {
+        "bytes": 1943,
+        "extracted": true,
+        "sha256": "ee78305c5056e54d7908b9ace5998523cc7a59a9f88eab37ad3ac823d0496a4c"
+      },
+      "original-policy-abba/01-normal/test_megaflora_performance_app.log": {
+        "bytes": 154347,
+        "extracted": true,
+        "sha256": "92dc4d425b228f4fc0c2cd43f043b23169535d8c4754d633b1601e2104ec2f71"
+      },
+      "original-policy-abba/01-normal/test_megaflora_performance_app.timeout-diagnostics.txt": {
+        "bytes": 5216,
+        "extracted": true,
+        "sha256": "2a8cc4bd41ea59773ab73eeaf62b0fb71e1c709ff4de8e07f759beb89949d6d2"
+      },
+      "original-policy-abba/02-owner_plus_one/installed-world.json": {
+        "bytes": 3735,
+        "extracted": true,
+        "sha256": "a65d588b1f68821571c7a3f94c09631a19a1e6cf3b5b2fc90820f28f8b5909f5"
+      },
+      "original-policy-abba/02-owner_plus_one/performance.jsonl": {
+        "bytes": 14430,
+        "extracted": true,
+        "sha256": "9dd1ba92dcad04dd4bbcfb0155f09e73619c9a9a23285a4c3f410731ca07574c"
+      },
+      "original-policy-abba/02-owner_plus_one/test_megaflora_performance_app-artifacts/megaflora-performance-app.json": {
+        "bytes": 1125063,
+        "extracted": true,
+        "sha256": "19b4aae9a91a981ef5c2ee9ca236149d64ff2a40f72ed5894b68055c1f2b125d"
+      },
+      "original-policy-abba/02-owner_plus_one/test_megaflora_performance_app-artifacts/performance-cut.png": {
+        "bytes": 251265,
+        "extracted": true,
+        "sha256": "5ebb8cfc580573da50c792d528e7d06e9c79ce2c050ef34c24b3aca128c85859"
+      },
+      "original-policy-abba/02-owner_plus_one/test_megaflora_performance_app-artifacts/performance-live-edit.png": {
+        "bytes": 293706,
+        "extracted": true,
+        "sha256": "acc1442339c2ee425d075007a251bb2a385629ff49c95a9daf1b747b0dbcf2f1"
+      },
+      "original-policy-abba/02-owner_plus_one/test_megaflora_performance_app-artifacts/performance-recovered.png": {
+        "bytes": 293454,
+        "extracted": true,
+        "sha256": "64494f9f33fb0e29485088de45253755d91bf09edb58c0e1db084e1bc5d56ff7"
+      },
+      "original-policy-abba/02-owner_plus_one/test_megaflora_performance_app-artifacts/performance-reopened.png": {
+        "bytes": 56022,
+        "extracted": true,
+        "sha256": "79e79fcf0c435ce81792c2ffc4c703077c582df4f67b129e4ebdfb74c9c52987"
+      },
+      "original-policy-abba/02-owner_plus_one/test_megaflora_performance_app-artifacts/performance-settled.png": {
+        "bytes": 249765,
+        "extracted": true,
+        "sha256": "31c55ccc3c51908b1272b990f89318f94aeee9684e6f31c5321c3a649af1bf59"
+      },
+      "original-policy-abba/02-owner_plus_one/test_megaflora_performance_app.log": {
+        "bytes": 867120,
+        "extracted": true,
+        "sha256": "2327407df988fcd5e196d7ef506342330a552294c056b9744b72fdead4681d83"
+      },
+      "original-policy-abba/03-owner_plus_one/installed-world.json": {
+        "bytes": 3738,
+        "extracted": true,
+        "sha256": "79bbae0f6fac2173affe7c0fa281d51d21bf171c65b8db66e963a9c4f3df8691"
+      },
+      "original-policy-abba/03-owner_plus_one/performance.jsonl": {
+        "bytes": 14431,
+        "extracted": true,
+        "sha256": "2952f3bf908937f656f10a4b553e9cc33920bd9d537338965157a9993c4100fd"
+      },
+      "original-policy-abba/03-owner_plus_one/test_megaflora_performance_app-artifacts/megaflora-performance-app.json": {
+        "bytes": 1121002,
+        "extracted": true,
+        "sha256": "73b720f729ecf64dfae53b4491eeab13f51a9260107f648f722604e0234cf8e7"
+      },
+      "original-policy-abba/03-owner_plus_one/test_megaflora_performance_app-artifacts/performance-cut.png": {
+        "bytes": 251268,
+        "extracted": true,
+        "sha256": "402a2254af30556b5e97b4d8032d22c62a623a29a5ac2571c8f69591ec6a280e"
+      },
+      "original-policy-abba/03-owner_plus_one/test_megaflora_performance_app-artifacts/performance-live-edit.png": {
+        "bytes": 293464,
+        "extracted": true,
+        "sha256": "fdd68aae4092610bc5447b24e3071481019754c85ad39d67ad8773da091afc55"
+      },
+      "original-policy-abba/03-owner_plus_one/test_megaflora_performance_app-artifacts/performance-recovered.png": {
+        "bytes": 293479,
+        "extracted": true,
+        "sha256": "941870af4fc90f89f06a8d6fd3f285899a11a93b120c725c07fcd5d4fa9f5073"
+      },
+      "original-policy-abba/03-owner_plus_one/test_megaflora_performance_app-artifacts/performance-reopened.png": {
+        "bytes": 56023,
+        "extracted": true,
+        "sha256": "a05f56edc3aa5134481a5254e349381b2d2b149c97a345fb1737cc005878add6"
+      },
+      "original-policy-abba/03-owner_plus_one/test_megaflora_performance_app-artifacts/performance-settled.png": {
+        "bytes": 249762,
+        "extracted": true,
+        "sha256": "88f62f5078ba5ff3a47e31f17e20858f014553cf2d0bd025991bf0a25eb78712"
+      },
+      "original-policy-abba/03-owner_plus_one/test_megaflora_performance_app.log": {
+        "bytes": 864196,
+        "extracted": true,
+        "sha256": "bde5b9ab50765f5e1d46723a7f478729e1b87825174e386e60a59f70356d8e4f"
+      },
+      "original-policy-abba/04-normal/installed-world.json": {
+        "bytes": 3738,
+        "extracted": true,
+        "sha256": "38232c4c7a81c44d68a50c999a2f1d1cca9a96f52e8a76adb8e15ad2c8d703a8"
+      },
+      "original-policy-abba/04-normal/performance.jsonl": {
+        "bytes": 6477,
+        "extracted": true,
+        "sha256": "21d11362b900f5a0f58a7d815ac5effb5ea48f5af69e8aa14c339916431310de"
+      },
+      "original-policy-abba/04-normal/test_megaflora_performance_app-artifacts/performance-cut.png": {
+        "bytes": 251263,
+        "extracted": true,
+        "sha256": "f95ac7a325dd5b229ad8d9b94771a55f24f5786d23440b7ceea78bfd8242a2e7"
+      },
+      "original-policy-abba/04-normal/test_megaflora_performance_app-artifacts/performance-settled.png": {
+        "bytes": 249761,
+        "extracted": true,
+        "sha256": "557901e0ed52d6525fd9995d77996a9e7a7c14f38446b673aa02d3dd1e3f6053"
+      },
+      "original-policy-abba/04-normal/test_megaflora_performance_app-diagnostics/capture-state.json": {
+        "bytes": 157,
+        "extracted": true,
+        "sha256": "d038b49e3a6f46cce79614d9997d32ae505433efa31806e954d086d47ff2c0f3"
+      },
+      "original-policy-abba/04-normal/test_megaflora_performance_app-diagnostics/capture.log": {
+        "bytes": 0,
+        "extracted": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original-policy-abba/04-normal/test_megaflora_performance_app-diagnostics/capture.ps1": {
+        "bytes": 1194,
+        "extracted": true,
+        "sha256": "9d3b3fa5b24f770789a736fed95451edcc86b7fcfc77f61ac55cfff82e31e374"
+      },
+      "original-policy-abba/04-normal/test_megaflora_performance_app-diagnostics/context.json": {
+        "bytes": 176,
+        "extracted": true,
+        "sha256": "b2167e0f428b604afb9fab4aaebdd146c670a6da96e103024cafa98a9c3502e1"
+      },
+      "original-policy-abba/04-normal/test_megaflora_performance_app-diagnostics/minidump.command.json": {
+        "bytes": 395,
+        "extracted": true,
+        "sha256": "58db5e3d57d44bd758844ae5dfc19b7a89b98d61480e91b1e9a16e2283b08bb7"
+      },
+      "original-policy-abba/04-normal/test_megaflora_performance_app-diagnostics/minidump.txt": {
+        "bytes": 387,
+        "extracted": true,
+        "sha256": "3f4d92c11092758cc2939590b007f72d9a967642467d9869f8969ca2cb01dcfe"
+      },
+      "original-policy-abba/04-normal/test_megaflora_performance_app-diagnostics/process.command.json": {
+        "bytes": 1067,
+        "extracted": true,
+        "sha256": "5389406a51f8647ed0447e06d35272079c5bb4e323c369b3ad0eccf69c68bcd8"
+      },
+      "original-policy-abba/04-normal/test_megaflora_performance_app-diagnostics/process.txt": {
+        "bytes": 1059,
+        "extracted": true,
+        "sha256": "46ef6a119519380931da4c39284de5de95a9709caaca61d1da5a6b6e2c436f86"
+      },
+      "original-policy-abba/04-normal/test_megaflora_performance_app-diagnostics/snapshot.json": {
+        "bytes": 1943,
+        "extracted": true,
+        "sha256": "b6df601117f499fde2536ec5b942763fb458daedc478cfe5fbbb11cf665488f6"
+      },
+      "original-policy-abba/04-normal/test_megaflora_performance_app.log": {
+        "bytes": 143686,
+        "extracted": true,
+        "sha256": "dadde3f2fa8ae0196d06fc052f004e3b04cea5f548987290f3c8ba96dac50be4"
+      },
+      "original-policy-abba/04-normal/test_megaflora_performance_app.timeout-diagnostics.txt": {
+        "bytes": 5301,
+        "extracted": true,
+        "sha256": "a8aac09381153435a867a4ecd5656a0ee6649661e04631ca41690fad16fa5cf4"
+      },
+      "original-policy-abba/original-policy-abba.json": {
+        "bytes": 4432234,
+        "extracted": true,
+        "sha256": "53d643de8c328b4feb833b87a660aae280fdfbea82b00d625184b38b0e1c5109"
+      },
+      "windows-candidate/candidate-provenance.json": {
+        "bytes": 19425,
+        "extracted": true,
+        "sha256": "11f52a1fdc4ce875a1a9d45a96dc8fe8a1a59db53b0795a1ae795c478ce79a04"
+      },
+      "windows-candidate/runtime.sha256": {
+        "bytes": 102,
+        "extracted": true,
+        "sha256": "b4690abe8c2c9ea556ed9ecd8d26ed38bd39cda5edfef45388c12c2c9db39aa2"
+      },
+      "windows-candidate/source-sha.txt": {
+        "bytes": 41,
+        "extracted": true,
+        "sha256": "23009b7efc583b9fe8c633b84b2de60cdc0dc0772ec67a51a62b6570225a2244"
+      }
+    },
+    "zip_bytes": 3787787,
+    "zip_sha256": "f97b624917384b2ff246685fcee731dd3f3f2126da7f356858f4b15352deb6f3"
+  },
+  "censored_reference_failures": 2,
+  "controls": {
+    "adverse_rejected": 54,
+    "bytes": 9233,
+    "original_refusals_preserved": 4,
+    "path": "evidence/qualification/graphical-02ee-domain-off-controls.json",
+    "positive": 3,
+    "sha256": "c7be29d1a507d18c1202cba6fcc2e01970b830e9962251d4f5fc49ed318f5598"
+  },
+  "default_selection": false,
+  "disposition": "Experimental / Draft / HOLD",
+  "equal_work_or_speedup_ratio_claimed": false,
+  "executions": [
+    {
+      "complete_scope": false,
+      "complete_terminal": false,
+      "deadline_observation_seconds": 1200.096,
+      "engine_process": {
+        "available": true,
+        "errors": [],
+        "executable": "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64.exe",
+        "launcher_executable": "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+        "launcher_pid": 1792,
+        "launcher_start_id": 134413924289839978,
+        "observation": "Win32 Toolhelp32/GetProcessTimes/QueryFullProcessImageNameW",
+        "parent_pid": 1792,
+        "pid": 2492,
+        "schema": "cybersand.workbench.engine-process.v1",
+        "start_id": 134413924289916380
+      },
+      "last_logged_literal_native_tick": 33898,
+      "last_progress_is_exact_deadline_state": false,
+      "last_retained_progress": {
+        "acknowledgement_ms": 0.0,
+        "elapsed_msec": 1205772,
+        "eligible_cores": 0,
+        "moves": 0,
+        "native_ms": 0.0544,
+        "paused": true,
+        "phase": "mature-after-cut",
+        "phase_elapsed_msec": 40726,
+        "process_frames": 4478,
+        "publication_serial": 52747,
+        "rendered_frames": 4478,
+        "scheduled_jobs": 0,
+        "step_pending": false,
+        "tick": 33867,
+        "visited_cells": 0,
+        "worker_failed": false,
+        "world_generation": 3
+      },
+      "natural_completion": false,
+      "order": 1,
+      "original_validator_refusals": {
+        "scope": "ValueError: unfinished original owner scope",
+        "terminal": "ValueError: Original complete Mature terminal result missing or duplicated"
+      },
+      "policy": "normal",
+      "process_tree_cpu_seconds": 4369.765625,
+      "retained_partial_pngs": [
+        {
+          "bytes": 251264,
+          "complete_terminal_publication_witness_available": false,
+          "encoded_mode": "RGB",
+          "file": "performance-cut.png",
+          "height": 900,
+          "sha256": "5c06b0605b8b527b5eb5439b391b366a9c04bd0caba8f2b66cd4f53ad02ee3e0",
+          "width": 1600
+        },
+        {
+          "bytes": 249763,
+          "complete_terminal_publication_witness_available": false,
+          "encoded_mode": "RGB",
+          "file": "performance-settled.png",
+          "height": 900,
+          "sha256": "6f5afdffa2af5428af8afa485143f31c2a432e1d3f301779eb7c569dcb95e1bf",
+          "width": 1600
+        }
+      ],
+      "status": "ORIGINAL_CENSORED_TIMEOUT"
+    },
+    {
+      "captures": [
+        {
+          "bytes": 249765,
+          "encoded_mode": "RGB",
+          "file": "performance-settled.png",
+          "height": 900,
+          "name": "performance-settled",
+          "publication_witness": {
+            "native_revision": 8293,
+            "native_tick": 33037,
+            "render_serial": 7233,
+            "uploaded_revision": 8293,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "31c55ccc3c51908b1272b990f89318f94aeee9684e6f31c5321c3a649af1bf59",
+          "width": 1600
+        },
+        {
+          "bytes": 251265,
+          "encoded_mode": "RGB",
+          "file": "performance-cut.png",
+          "height": 900,
+          "name": "performance-cut",
+          "publication_witness": {
+            "native_revision": 10963,
+            "native_tick": 33037,
+            "render_serial": 7234,
+            "uploaded_revision": 10963,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "5ebb8cfc580573da50c792d528e7d06e9c79ce2c050ef34c24b3aca128c85859",
+          "width": 1600
+        },
+        {
+          "bytes": 293454,
+          "encoded_mode": "RGB",
+          "file": "performance-recovered.png",
+          "height": 900,
+          "name": "performance-recovered",
+          "publication_witness": {
+            "native_revision": 11651,
+            "native_tick": 34017,
+            "render_serial": 7922,
+            "uploaded_revision": 11651,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "64494f9f33fb0e29485088de45253755d91bf09edb58c0e1db084e1bc5d56ff7",
+          "width": 1600
+        },
+        {
+          "bytes": 293706,
+          "encoded_mode": "RGB",
+          "file": "performance-live-edit.png",
+          "height": 900,
+          "name": "performance-live-edit",
+          "publication_witness": {
+            "native_revision": 11718,
+            "native_tick": 34083,
+            "render_serial": 7965,
+            "uploaded_revision": 11718,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "acc1442339c2ee425d075007a251bb2a385629ff49c95a9daf1b747b0dbcf2f1",
+          "width": 1600
+        },
+        {
+          "bytes": 56022,
+          "encoded_mode": "RGB",
+          "file": "performance-reopened.png",
+          "height": 900,
+          "name": "performance-reopened",
+          "publication_witness": {
+            "native_revision": 11719,
+            "native_tick": 0,
+            "render_serial": 7966,
+            "uploaded_revision": 11719,
+            "uploaded_world_generation": 4,
+            "world_generation": 4
+          },
+          "sha256": "79e79fcf0c435ce81792c2ffc4c703077c582df4f67b129e4ebdfb74c9c52987",
+          "width": 1600
+        }
+      ],
+      "checks": 1935,
+      "complete_scope_count": 1,
+      "engine_process": {
+        "available": true,
+        "errors": [],
+        "executable": "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64.exe",
+        "launcher_executable": "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+        "launcher_pid": 6708,
+        "launcher_start_id": 134413936433951384,
+        "observation": "Win32 Toolhelp32/GetProcessTimes/QueryFullProcessImageNameW",
+        "parent_pid": 6708,
+        "pid": 736,
+        "schema": "cybersand.workbench.engine-process.v1",
+        "start_id": 134413936434025360
+      },
+      "growth": [
+        {
+          "completed_ticks": 32780,
+          "elapsed_seconds": 611.826618,
+          "first_tick": 0,
+          "frame_ms_max": 394.095,
+          "frame_ms_p50": 251.962,
+          "frame_ms_p95": 309.099,
+          "frames": 2329,
+          "last_tick": 32780,
+          "native_sampling": "latest published tick once per rendered frame",
+          "phase": "growth",
+          "requested_ticks": 32768,
+          "timeout_seconds": 1800
+        }
+      ],
+      "margin_seconds": 135.72800000000007,
+      "order": 2,
+      "owner_body_cpu_seconds": 271.84375,
+      "physical_work": {
+        "cut_tick": 33037,
+        "generation": 3,
+        "live_edit_tick": 34083,
+        "response_rest_steps": 32,
+        "response_steps": 723
+      },
+      "policy": "owner_plus_one",
+      "process_tree_cpu_seconds": 3810.5625,
+      "seconds": 1064.272,
+      "status": "ORIGINAL_NATURAL_COMPLETION"
+    },
+    {
+      "captures": [
+        {
+          "bytes": 249762,
+          "encoded_mode": "RGB",
+          "file": "performance-settled.png",
+          "height": 900,
+          "name": "performance-settled",
+          "publication_witness": {
+            "native_revision": 8293,
+            "native_tick": 33035,
+            "render_serial": 7310,
+            "uploaded_revision": 8293,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "88f62f5078ba5ff3a47e31f17e20858f014553cf2d0bd025991bf0a25eb78712",
+          "width": 1600
+        },
+        {
+          "bytes": 251268,
+          "encoded_mode": "RGB",
+          "file": "performance-cut.png",
+          "height": 900,
+          "name": "performance-cut",
+          "publication_witness": {
+            "native_revision": 10963,
+            "native_tick": 33035,
+            "render_serial": 7311,
+            "uploaded_revision": 10963,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "402a2254af30556b5e97b4d8032d22c62a623a29a5ac2571c8f69591ec6a280e",
+          "width": 1600
+        },
+        {
+          "bytes": 293479,
+          "encoded_mode": "RGB",
+          "file": "performance-recovered.png",
+          "height": 900,
+          "name": "performance-recovered",
+          "publication_witness": {
+            "native_revision": 11648,
+            "native_tick": 34012,
+            "render_serial": 7996,
+            "uploaded_revision": 11648,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "941870af4fc90f89f06a8d6fd3f285899a11a93b120c725c07fcd5d4fa9f5073",
+          "width": 1600
+        },
+        {
+          "bytes": 293464,
+          "encoded_mode": "RGB",
+          "file": "performance-live-edit.png",
+          "height": 900,
+          "name": "performance-live-edit",
+          "publication_witness": {
+            "native_revision": 11715,
+            "native_tick": 34078,
+            "render_serial": 8039,
+            "uploaded_revision": 11715,
+            "uploaded_world_generation": 3,
+            "world_generation": 3
+          },
+          "sha256": "fdd68aae4092610bc5447b24e3071481019754c85ad39d67ad8773da091afc55",
+          "width": 1600
+        },
+        {
+          "bytes": 56023,
+          "encoded_mode": "RGB",
+          "file": "performance-reopened.png",
+          "height": 900,
+          "name": "performance-reopened",
+          "publication_witness": {
+            "native_revision": 11716,
+            "native_tick": 0,
+            "render_serial": 8040,
+            "uploaded_revision": 11716,
+            "uploaded_world_generation": 4,
+            "world_generation": 4
+          },
+          "sha256": "a05f56edc3aa5134481a5254e349381b2d2b149c97a345fb1737cc005878add6",
+          "width": 1600
+        }
+      ],
+      "checks": 1932,
+      "complete_scope_count": 1,
+      "engine_process": {
+        "available": true,
+        "errors": [],
+        "executable": "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64.exe",
+        "launcher_executable": "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+        "launcher_pid": 3436,
+        "launcher_start_id": 134413947087478908,
+        "observation": "Win32 Toolhelp32/GetProcessTimes/QueryFullProcessImageNameW",
+        "parent_pid": 3436,
+        "pid": 6868,
+        "schema": "cybersand.workbench.engine-process.v1",
+        "start_id": 134413947087548084
+      },
+      "growth": [
+        {
+          "completed_ticks": 32778,
+          "elapsed_seconds": 613.226175,
+          "first_tick": 0,
+          "frame_ms_max": 391.08,
+          "frame_ms_p50": 253.567,
+          "frame_ms_p95": 310.428,
+          "frames": 2316,
+          "last_tick": 32778,
+          "native_sampling": "latest published tick once per rendered frame",
+          "phase": "growth",
+          "requested_ticks": 32768,
+          "timeout_seconds": 1800
+        }
+      ],
+      "margin_seconds": 137.5039999999999,
+      "order": 3,
+      "owner_body_cpu_seconds": 271.984375,
+      "physical_work": {
+        "cut_tick": 33035,
+        "generation": 3,
+        "live_edit_tick": 34078,
+        "response_rest_steps": 32,
+        "response_steps": 720
+      },
+      "policy": "owner_plus_one",
+      "process_tree_cpu_seconds": 3794.09375,
+      "seconds": 1062.496,
+      "status": "ORIGINAL_NATURAL_COMPLETION"
+    },
+    {
+      "complete_scope": false,
+      "complete_terminal": false,
+      "deadline_observation_seconds": 1200.063,
+      "engine_process": {
+        "available": true,
+        "errors": [],
+        "executable": "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64.exe",
+        "launcher_executable": "D:\\a\\_temp\\godot-windows\\Godot_v4.7-stable_win64_console.exe",
+        "launcher_pid": 4968,
+        "launcher_start_id": 134413957723325876,
+        "observation": "Win32 Toolhelp32/GetProcessTimes/QueryFullProcessImageNameW",
+        "parent_pid": 4968,
+        "pid": 6164,
+        "schema": "cybersand.workbench.engine-process.v1",
+        "start_id": 134413957723401102
+      },
+      "last_logged_literal_native_tick": 33823,
+      "last_progress_is_exact_deadline_state": false,
+      "last_retained_progress": {
+        "acknowledgement_ms": 0.0,
+        "elapsed_msec": 1204793,
+        "eligible_cores": 0,
+        "moves": 0,
+        "native_ms": 0.0565,
+        "paused": true,
+        "phase": "mature-after-cut",
+        "phase_elapsed_msec": 10176,
+        "process_frames": 4418,
+        "publication_serial": 53182,
+        "rendered_frames": 4418,
+        "scheduled_jobs": 0,
+        "step_pending": false,
+        "tick": 33790,
+        "visited_cells": 0,
+        "worker_failed": false,
+        "world_generation": 3
+      },
+      "natural_completion": false,
+      "order": 4,
+      "original_validator_refusals": {
+        "scope": "ValueError: unfinished original owner scope",
+        "terminal": "ValueError: Original complete Mature terminal result missing or duplicated"
+      },
+      "policy": "normal",
+      "process_tree_cpu_seconds": 4337.234375,
+      "retained_partial_pngs": [
+        {
+          "bytes": 251263,
+          "complete_terminal_publication_witness_available": false,
+          "encoded_mode": "RGB",
+          "file": "performance-cut.png",
+          "height": 900,
+          "sha256": "f95ac7a325dd5b229ad8d9b94771a55f24f5786d23440b7ceea78bfd8242a2e7",
+          "width": 1600
+        },
+        {
+          "bytes": 249761,
+          "complete_terminal_publication_witness_available": false,
+          "encoded_mode": "RGB",
+          "file": "performance-settled.png",
+          "height": 900,
+          "sha256": "557901e0ed52d6525fd9995d77996a9e7a7c14f38446b673aa02d3dd1e3f6053",
+          "width": 1600
+        }
+      ],
+      "status": "ORIGINAL_CENSORED_TIMEOUT"
+    }
+  ],
+  "limits": [
+    "Original job and workflow remain failed because both reference arms timed out",
+    "Only two actual successful candidate observations on one hosted machine",
+    "Reference physical totals and natural completion durations are censored; no whole-fixture ratio",
+    "Normal timed-out owners have no finished scope; no restoration or normal-retirement claim is manufactured",
+    "The application can continue producing work during timeout diagnostics; last log/progress is not exact deadline state",
+    "Partial reference PNGs have ZIP custody but lack the missing complete terminal publication witnesses",
+    "Independent numerical scientific goldens and seven unresolved new worker-participation inequalities are unchanged"
+  ],
+  "native_sha256": "f3a0a66e09e1767a74323b354c884cec931160b18be2eb47034c2d87e65e89ad",
+  "natural_candidate_completions": 2,
+  "original_campaign_sha256": "53d643de8c328b4feb833b87a660aae280fdfbea82b00d625184b38b0e1c5109",
+  "original_campaign_status": "completed_with_original_failures",
+  "original_records_modified": false,
+  "original_watchdog_seconds": 1200,
+  "original_workflow_conclusion": "failure",
+  "proof": {
+    "bytes": 232431,
+    "path": "evidence/qualification/graphical-02ee-domain-off-independent.json",
+    "sha256": "5e9201a53185110bacac1891b7c011a0b29f925378ef6f64f6dbf91b146ef606"
+  },
+  "replay_commands": [
+    "python wt-qualification/tools/admission_003/native_cadence_006b/qualification_graphical_failures.py --workspace . --output evidence/qualification/new-domain-off-adjudication.json",
+    "python wt-qualification/tools/admission_003/native_cadence_006b/qualification_graphical_failure_controls.py --workspace . --output evidence/qualification/new-domain-off-controls.json"
+  ],
+  "run": 48586115226,
+  "schema": "cybersand.006b.independent-domain-off-delivery.v1",
+  "source": "02ee99eb882890301af2946c4566ab8b64e587eb",
+  "tree": "8c3a5229c6ff6a66a7dc719cc52637f182871d10"
+}

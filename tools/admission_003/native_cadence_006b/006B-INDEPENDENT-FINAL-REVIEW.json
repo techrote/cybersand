@@ -1,0 +1,357 @@
+{
+  "all_verified_artifacts": [
+    {
+      "bytes": 101204,
+      "path": "delivery/006B-HANDOFF.json",
+      "sha256": "af106ef8a0ad21accc4384eae0ebf94d1c6a4a9b9a19a53908ec3711eeb70f58"
+    },
+    {
+      "bytes": 31651,
+      "path": "delivery/CYBERSAND-006B-Report.md",
+      "sha256": "de6b8b8c2cd00bc56270a016505cf764e853107f7c36e398a635ae888cc1c8a2"
+    },
+    {
+      "bytes": 40320,
+      "path": "evidence/parent/original-graphical-adjudication.json",
+      "sha256": "5d3a85379ea9833fe28ea812cc445dde479b3745106b245218631b17555f4e33"
+    },
+    {
+      "bytes": 76019,
+      "path": "evidence/hosted/priority-reversal-independent-review.json",
+      "sha256": "7742fb93f4bda0a691ece45cc9ace1aba7fd5f35374f7f037a286397dc6cbdb6"
+    },
+    {
+      "bytes": 3028100,
+      "path": "evidence/qualification/population-02ee-independent-v2.json",
+      "sha256": "08375465c7b2cc431a61ba082d77eadb3dc4e20a9a93a4749ad816d540c139f6"
+    },
+    {
+      "bytes": 16514,
+      "path": "evidence/qualification/deadline-final-source-applicability.json",
+      "sha256": "d5ac8ccada95f3d9713fd654ed6c40364c8766efdc3e1b077bfedd31ad7675b4"
+    },
+    {
+      "bytes": 7135,
+      "path": "evidence/qualification/deadline-promoted/qualification.json",
+      "sha256": "d9e45617f23dbc44d39b5cf966b80fc441d354c2b126f6cb169640c02f3905b2"
+    },
+    {
+      "bytes": 48046,
+      "path": "evidence/qualification/production-02ee-independent-producers-v3.json",
+      "sha256": "d2b33bd151f4d7d6b2deedd9801dc8f46ba8b199e4daa59858f9a638f9a8cf04"
+    },
+    {
+      "bytes": 14524,
+      "path": "evidence/scheduler/historical-intake-pack-verification.json",
+      "sha256": "81b25903a183e18d119c0a9563c9ed6bc0b7edda6546ec7584251d1a11a8895c"
+    },
+    {
+      "bytes": 13366,
+      "path": "evidence/qualification/owner-policy-native-final-comment/qualification.json",
+      "sha256": "de2e1c29f823589b83bc64fb9b882340d46956c6bcd78bdbe0f42ff60d93ccd7"
+    },
+    {
+      "bytes": 430275,
+      "path": "evidence/parent/originals-02ee-independent-v2.json",
+      "sha256": "32dd461e4d63fd9fa06cdaa13495058b373cf48d31d3347732ea5fb743697c0b"
+    },
+    {
+      "bytes": 232431,
+      "path": "evidence/qualification/graphical-02ee-domain-off-independent.json",
+      "sha256": "5e9201a53185110bacac1891b7c011a0b29f925378ef6f64f6dbf91b146ef606"
+    },
+    {
+      "bytes": 209520,
+      "path": "evidence/qualification/graphical-02ee-focused-independent-v2.json",
+      "sha256": "a74c67a8c73454e757f8e1a91db8291bf5dcaeaa17225800e1aad4e9fa837abb"
+    },
+    {
+      "bytes": 2283583,
+      "path": "evidence/qualification/step-02ee-independent-custody-v2.json",
+      "sha256": "98d363ce63df18ba8a5c30911a86a7fcdfa2e05a62407ebfe95bfeeca936f411"
+    },
+    {
+      "bytes": 887900,
+      "path": "evidence/qualification/production-02ee-all-independent.json",
+      "sha256": "20b9e99fdd34888e4546b073f3d28e45fb929d2c501eee7833063e450117138d"
+    },
+    {
+      "bytes": 12218,
+      "path": "evidence/scheduler/pause-quiescence-cost/cost-summary.json",
+      "sha256": "8434122f9be678abbaf8a2851140d2753eec8cd4433257cb6b07542dc71c1944"
+    },
+    {
+      "bytes": 229285,
+      "path": "evidence/scheduler/pause-quiescence-local/qualification.json",
+      "sha256": "287fd2c7a74376acfcc54eea37cc63f21649fad73f9ecd5198be20ff34e9b808"
+    },
+    {
+      "bytes": 1330,
+      "path": "evidence/scheduler/pause-quiescence-local/strict-step-replay.json",
+      "sha256": "cb554f1d8c181f48aa0bed83dc52ca804f098fb1dc5c0f369b507fae399d4692"
+    },
+    {
+      "bytes": 55708,
+      "path": "evidence/scheduler/quiescence-native157-equivalence.json",
+      "sha256": "130e117bd66a4faada5b623366f4d49f2b101935ff23a2a0d4b8f3a1ce91c7c8"
+    },
+    {
+      "bytes": 2072619,
+      "path": "evidence/qualification/quiescence-33617-production-independent-v2.json",
+      "sha256": "5921ce9514fa29fa0d8081e5bc5d2da6c346e5433b9952135869293c924ae0bf"
+    },
+    {
+      "bytes": 3458,
+      "path": "evidence/scheduler/recovery-verifier-raw-history-controls.json",
+      "sha256": "fac0ce5bae0352c6ed9dfac6b3aef4ff36668d0046160a0c4a7444d100d9c649"
+    },
+    {
+      "bytes": 3589,
+      "path": "evidence/qualification/recovery-verifier-independent-source-review.json",
+      "sha256": "19c20b648160ae969da04dd45b9bda5dd01974cd929af9d692b81d0cea2ec4bc"
+    },
+    {
+      "bytes": 198592,
+      "path": "evidence/qualification/scientific-33617b3f/scientific-source-result-join.json",
+      "sha256": "ca262e7b1f2faccef15b37a0ff86da6595a0a1cfd481dd0944170f03b9832724"
+    },
+    {
+      "bytes": 191677,
+      "path": "evidence/qualification/scientific-02ee99eb/scientific-source-result-join.json",
+      "sha256": "c151cba95bd361bd1558dac6e4c73b73ee030d201d90190e4fe942f1877c6539"
+    },
+    {
+      "bytes": 135247,
+      "path": "evidence/qualification/quiescence-33617-focused-independent-v2.json",
+      "sha256": "2018b96c435f14935e3ee98ab860e9eca4adb29c5b14ea4b050893ed545462aa"
+    },
+    {
+      "bytes": 2588,
+      "path": "evidence/parent/step-pause-source-join.json",
+      "sha256": "3a7eeb060832928a124fe0dcf530a0f9619c8faabc88543d7e0465f8ec3cafb2"
+    },
+    {
+      "bytes": 4432234,
+      "path": "evidence/hosted/graphical-48586115226/16430224440/original-policy-abba/original-policy-abba.json",
+      "sha256": "53d643de8c328b4feb833b87a660aae280fdfbea82b00d625184b38b0e1c5109"
+    },
+    {
+      "bytes": 3826709,
+      "path": "evidence/hosted/graphical-48586115226/16432030951/original-policy-abba/original-policy-abba.json",
+      "sha256": "30df5363bf0796b846944bff47bce5755784e1cdefb18c8a203fc15ccc86595e"
+    },
+    {
+      "bytes": 7706,
+      "path": "evidence/hosted/quiescence-focused-detail.json",
+      "sha256": "7a312bea292db613cf14c1fd2a7ddc65537ef7c016151fefe7ddb12154a10673"
+    },
+    {
+      "bytes": 67410,
+      "path": "evidence/parent/original-domain-off-02ee-phases.json",
+      "sha256": "e95f5cb960e43be7a2c4c61f020596267c27029ab01471ced25c9e91208d0c79"
+    },
+    {
+      "bytes": 127930,
+      "path": "evidence/parent/original-focused-02ee-phases.json",
+      "sha256": "2c6f704b60267408c605345a40ff1420fde974a3a9223085d42fc59f6394f1f4"
+    },
+    {
+      "bytes": 40320,
+      "path": "evidence/qualification/handoff-final-graphical-replay-5d3a85379ea9.json",
+      "sha256": "5d3a85379ea9833fe28ea812cc445dde479b3745106b245218631b17555f4e33"
+    },
+    {
+      "bytes": 10277,
+      "path": "delivery/README-START-HERE.md",
+      "sha256": "38ccac251074f4937b7a452060194191261152198469958a12b48a03cb30287f"
+    }
+  ],
+  "audit_source_sha256": "b99fd0a6cca9a6929bcae5da01e7837c2481a6de4510f9457e6244700cdf8c3e",
+  "compiled_inputs": {
+    "actual_git_objects_verified": 471,
+    "contexts": [
+      "02ee99eb882890301af2946c4566ab8b64e587eb",
+      "33617b3fdf2c1b4984e863c2afbe3d8ae5f6f9d1",
+      "64f930d68fc918cbd4c7b5021280ca8d033371f3"
+    ],
+    "count": 157,
+    "genuine_producer_input_dictionary_equal": true,
+    "native_binary_identity_equal": true
+  },
+  "created_utc": "2026-12-10T17:37:29.524629+00:00",
+  "final_archive_execution_claimed": false,
+  "graphical_aggregate_input_receipts_verified": 8,
+  "handoff": {
+    "bytes": 101204,
+    "path": "delivery/006B-HANDOFF.json",
+    "sha256": "af106ef8a0ad21accc4384eae0ebf94d1c6a4a9b9a19a53908ec3711eeb70f58"
+  },
+  "human_report": {
+    "bytes": 31651,
+    "path": "delivery/CYBERSAND-006B-Report.md",
+    "sha256": "de6b8b8c2cd00bc56270a016505cf764e853107f7c36e398a635ae888cc1c8a2"
+  },
+  "merge_ready_canonical_runtime_or_scientific_admission": false,
+  "named_receipts_verified": 24,
+  "parent_graphical_aggregate_byte_exact_reproduction": {
+    "bytes": 40320,
+    "path": "evidence/qualification/handoff-final-graphical-replay-5d3a85379ea9.json",
+    "sha256": "5d3a85379ea9833fe28ea812cc445dde479b3745106b245218631b17555f4e33"
+  },
+  "physical_results": {
+    "actual_World_processes": 64,
+    "configured_widths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "fixed_work_processes": 112,
+    "followup_Windows_Steps": 1024,
+    "preflights": 48,
+    "primary_Steps": 1024,
+    "primary_graphical_natural_completions": 6,
+    "primary_graphical_reference_timeouts": 2,
+    "primary_original_cases": 72,
+    "same_host_abba_groups": 28,
+    "separate_followup_focused_natural_completions": 1
+  },
+  "production_file_git_blob_and_sha256_matches": [
+    {
+      "git_blob": "1a1faec1c26d1e7bf756041701c1381a38ff9d7f",
+      "path": "godot/native_extension/register_types.cpp",
+      "sha256": "314b5de327cf70bf9f39fd4f20b3497b08f6045c4d27bc120e4cec689f1f46ac"
+    },
+    {
+      "git_blob": "e81c9f24c187c7901ff2d4c73a7ab497f0489edf",
+      "path": "godot/native_extension/cyber_native_cadence_wait.hpp",
+      "sha256": "0c5f3664057d0d07c4cd01eb99246a3df0ae81efab4863ddec88dc6716eeda80"
+    },
+    {
+      "git_blob": "c23ae4b94e44c9d3d7448c4055b32ad2fbd2adc2",
+      "path": "godot/native_extension/cyber_native_owner_policy.hpp",
+      "sha256": "d0415647a314c6ce0e2e4bf2b7fea6236d8dc3dfa64ec5aa81cf89af0015e20f"
+    },
+    {
+      "git_blob": "69acffe9595c145e23ba0d61f3d9c0c1657e1819",
+      "path": "godot/native_extension/scheduler_deadline_wait.hpp",
+      "sha256": "c6a41cc2e144d9a376e33e1ecb6a531f7c825b6b459d7f861184891108dc9d2c"
+    },
+    {
+      "git_blob": "be7278472a873ca08b37c8b0adadf6bfd653ea7f",
+      "path": "godot/native_extension/worker_owner_priority_scope.hpp",
+      "sha256": "e13e237710a5cf9549aa4949db01afc10182372654b64674c40eee9fc19dd488"
+    },
+    {
+      "git_blob": "1fda09c16c33716275d5f82816c093b363451cb9",
+      "path": "godot/scripts/simulation_worker.gd",
+      "sha256": "8550cf763f95976e333d5f65c716af4532762cabf2112ccc2e94a768c859c3c3"
+    }
+  ],
+  "readme": {
+    "bytes": 10277,
+    "path": "delivery/README-START-HERE.md",
+    "sha256": "38ccac251074f4937b7a452060194191261152198469958a12b48a03cb30287f"
+  },
+  "remaining_for_parent": [
+    "Freeze and independently verify the exact final recovery archive; bind final public evidence head/archive hash in the external delivery receipt."
+  ],
+  "review_scope": [
+    "Final machine handoff, final human report and recovery README source/claim review.",
+    "Every named evidence receipt byte count and SHA-256, exact final graphical aggregate and read-only reproduction.",
+    "Independent source tree, compiled input and actual strict receipt joins; no new application, sanitizer or graphical execution.",
+    "All candidate default-OFF, CPU/frame/lifecycle costs, known observer refusals, censored original failures and scientific participation limits remain explicit.",
+    "Archive verifier source review is separately approved; actual final archive byte/PACK execution belongs to existing specialist scheduler and is not claimed here."
+  ],
+  "reviewer": "independent_qualification",
+  "runtime_source_changes_after_tested33617": [],
+  "schema": "cybersand.006b.specialist3.final-handoff-audit.v1",
+  "scientific_limits": {
+    "all_protected_fields_equal": false,
+    "goldens_or_failures_normalized": false,
+    "historical_four_participation_differences_preserved": true,
+    "historical_process_replays_are_new_execution": false,
+    "new_authorization_inferred": false,
+    "new_distinct_counter_inequalities": 10,
+    "new_participation_difference_widths": [
+      8,
+      10,
+      12,
+      13,
+      21,
+      26,
+      32
+    ]
+  },
+  "source_commit_tree_pairs_verified": [
+    {
+      "commit": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "name": "baseline_application",
+      "tree": "907bb921f42375afae6b2b909019b5682c7a3ecc"
+    },
+    {
+      "commit": "64f930d68fc918cbd4c7b5021280ca8d033371f3",
+      "name": "evidence_assembly_basis",
+      "tree": "6858d5ae19ae5e5dd192cadbfa7d65a555822368"
+    },
+    {
+      "commit": "8fb73be009113ebe4e40646659a8a6b7466afee3",
+      "name": "local_cost_observer_application",
+      "tree": "627d40d3d30f7f97ca9300f0a16c9448db1336e6"
+    },
+    {
+      "commit": "011fd93ae861f56dea075a405c91184202ea966c",
+      "name": "local_quiescence_application",
+      "tree": "9add69d2b798e2edc4d2d93ff8e0e6aa9c117604"
+    },
+    {
+      "commit": "02ee99eb882890301af2946c4566ab8b64e587eb",
+      "name": "qualified_cadence_application_and_compiled_source",
+      "tree": "8c3a5229c6ff6a66a7dc719cc52637f182871d10"
+    },
+    {
+      "commit": "33617b3fdf2c1b4984e863c2afbe3d8ae5f6f9d1",
+      "name": "separate_selected_step_application",
+      "tree": "34e51a3c188ea547bb4b67a899bc397b8092d175"
+    },
+    {
+      "commit": "3d15bff1bc6cb6c0016a041f552d9fb77f1de0f9",
+      "name": "traced_causal_application",
+      "tree": "2137678404f1b41ca3b51fca5507aa1cbeb23f57"
+    },
+    {
+      "commit": "87be82aea6195a9af18a098f096df35d8f1395b0",
+      "name": "windows_quiescence_observer",
+      "tree": "e88e0913799a5f16a3ed9d18d3c44fa570a5cae8"
+    }
+  ],
+  "status": "APPROVED_EXPERIMENTAL_DONOR_HANDOFF_WITH_EXPLICIT_LIMITS"
+}

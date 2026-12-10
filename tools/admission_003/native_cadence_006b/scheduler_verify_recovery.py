@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
 import shutil
@@ -94,8 +95,27 @@ def verify_bundle(path, repo, source, tree, scratch):
     the original region, so the repository cannot silently fill a missing new
     object. This avoids copying B's approximately 1.2GB object history.
     """
+    env = {**os.environ, "GIT_NO_LAZY_FETCH": "1"}
     def git(*args, cwd=repo, data=None):
-        return subprocess.check_output(["git", *args], cwd=cwd, input=data, stderr=subprocess.PIPE)
+        return subprocess.check_output(["git", *args], cwd=cwd, input=data, stderr=subprocess.PIPE, env=env)
+    def object_ids(*revisions, cwd, allow_external_leaves=False):
+        # A blob:none checkout may omit historical B leaf contents. Their IDs
+        # are still bound by the retained tree objects; they are prerequisites,
+        # never evidence that a new object was included in this bundle.
+        lines = git("rev-list", "--objects", "--no-object-names", "--missing=print-info",
+                    *revisions, cwd=cwd).decode().splitlines()
+        ids, missing = set(), []
+        for line in lines:
+            if line.startswith("?"):
+                oid, details = line[1:].split(" ", 1)
+                require(allow_external_leaves and details.rsplit(" ", 1)[-1] == "type=blob",
+                        "Missing commit/tree or post-baseline object prevents recovery proof")
+                missing.append(oid)
+            else:
+                oid = line
+            require(HEX40.fullmatch(oid), "Malformed rev-list object identity")
+            ids.add(oid)
+        return ids, missing
     with path.open("rb") as stream:
         version = stream.readline()
         require(version in (b"# v2 git bundle\n", b"# v3 git bundle\n"), "Unknown Git bundle format")
@@ -127,21 +147,24 @@ def verify_bundle(path, repo, source, tree, scratch):
     require(pack_version in (2, 3), "Unsupported PACK version")
     body_end = path.stat().st_size - offset - 20
     require(body_end >= 12, "Truncated bundle PACK")
-    for prerequisite in prerequisites:
-        run = subprocess.run(["git", "merge-base", "--is-ancestor", prerequisite, BASE], cwd=repo,
-                             stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        require(run.returncode == 0, "Prerequisite is not supplied by published B: " + prerequisite)
-    verified = subprocess.run(["git", "bundle", "verify", str(path)], cwd=repo, capture_output=True)
-    require(verified.returncode == 0, "Git bundle verification refused")
+    # Do not mistake the input checkout's artificial shallow boundary for the
+    # raw parent graph. This view has no shallow file or remote, and writes only
+    # its own index/pack; the authenticated repository stays read-only.
     bare = scratch / "bundle-object-verification.git"
     git("init", "--bare", str(bare))
     objects = Path(git("rev-parse", "--git-path", "objects").decode().strip())
     if not objects.is_absolute(): objects = (repo / objects).resolve()
     (bare / "objects/info/alternates").write_text(str(objects)+"\n")
+    for prerequisite in prerequisites:
+        run = subprocess.run(["git", "merge-base", "--is-ancestor", prerequisite, BASE], cwd=bare,
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
+        require(run.returncode == 0, "Prerequisite is not supplied by published B: " + prerequisite)
+    verified = subprocess.run(["git", "bundle", "verify", str(path)], cwd=bare, capture_output=True, env=env)
+    require(verified.returncode == 0, "Git bundle verification refused")
     with path.open("rb") as stream:
         stream.seek(offset)
         indexed = subprocess.run(["git", "index-pack", "--stdin", "--fix-thin", "--keep=006b-independent-verification"],
-                                 cwd=bare, stdin=stream, capture_output=True)
+                                 cwd=bare, stdin=stream, capture_output=True, env=env)
     require(indexed.returncode == 0, "Git rejected actual bundle PACK bytes")
     packs = list((bare / "objects/pack").glob("*.pack"))
     require(len(packs) == 1, "One independently indexed PACK required")
@@ -162,10 +185,10 @@ def verify_bundle(path, repo, source, tree, scratch):
         require(position >= 12, "Invalid indexed object offset")
         (original_ids if position < body_end else added_ids).add(fields[0])
     require(len(original_ids) == original_count, "Original PACK object count/region disagrees")
-    base_ids = set(git("rev-list", "--objects", "--no-object-names", BASE).decode().splitlines())
+    base_ids, external_missing_leaves = object_ids(BASE, cwd=bare, allow_external_leaves=True)
     require(added_ids <= base_ids, "Thin bundle needed an undeclared post-B delta base")
     head_ids = sorted({x["commit"] for x in heads})
-    needed = set(git("rev-list", "--objects", "--no-object-names", *head_ids, "--not", BASE).decode().splitlines())
+    needed, _ = object_ids(*head_ids, "--not", BASE, cwd=bare)
     require(needed <= original_ids, "Bundle omits objects required outside published B")
     for head in heads:
         require(head["commit"] in original_ids or head["commit"] in base_ids, "Advertised source object absent")
@@ -173,10 +196,12 @@ def verify_bundle(path, repo, source, tree, scratch):
     require(actual_tree == tree, "Indexed selected source tree differs")
     return {"status": "passed", "heads": heads, "prerequisites": prerequisites,
             "required_external_baseline": BASE, "original_pack_objects": len(original_ids),
+            "raw_parent_graph_used_without_checkout_shallow_boundary": True,
+            "external_baseline_leaf_blobs_not_materialized_locally": len(external_missing_leaves),
             "resolved_thin_bases": len(added_ids), "required_post_baseline_objects": len(needed),
             "all_required_post_baseline_objects_present_in_original_pack": True,
             "source": source, "tree": actual_tree,
-            "scope": "Actual Git PACK verified and indexed; original object region byte-checked; every appended thin base is reachable from B and every required post-B object is in the original bundle"}
+            "scope": "Actual Git PACK verified and indexed; original object region byte-checked; every appended thin base is reachable from complete raw B history and every required post-B object is in the original bundle. Missing B leaf blobs remain explicit external-history prerequisites; no missing commit/tree or post-B object is admitted."}
 
 
 def verify(args):

@@ -70,6 +70,7 @@ scheduler specialist's pinned engine source report.
 | Actual same-owner reversal | [48582678820](https://github.com/techrote/cybersand/actions/runs/48582678820) | Wall Ready delay disappears during +1 and returns after restoration. The unchanged reference stays delayed. Heavy 1,800-tick SandWater shows no whole-fixture gain. |
 | Genuine production policy/wait ABBA | [48586115226](https://github.com/techrote/cybersand/actions/runs/48586115226) | 112 processes and 67,200 measured ticks pass all 28 numerical/equal-work groups. Windows policy-only Wall p95 start gaps fall from about 59 ms to 17.09 ms; one-worker SandWater improves both references from 57.52/57.87 Hz to approximately 60 Hz, with a 3.94% fixed-work throughput gain. Owner CPU/cycles, frame and retirement costs remain explicit. Remaining-deadline waiting has mixed incremental benefit. |
 | Actual paused-Step policy ABBA | [48589240923](https://github.com/techrote/cybersand/actions/runs/48589240923) | 1,024 Steps and 12,048 assertions preserve exact physical/image/work identity. A known collector Boolean false refusal is retained and explicitly corrected in replay. Native-start residual improves in graphical Wall; material-changing Water remains dominated by the original texture-upload call boundary. |
+| Separate GDS quiescence qualification | [48596112930](https://github.com/techrote/cybersand/actions/runs/48596112930) | Actual application 33617 reuses exactly the unchanged 157-input genuine 02ee DLL. All 18 affected originals, 600 added protocol checks and 1,024 real Steps pass; false immediate gallery predicates become zero with exact work/image identity. The dependent original focused route completes naturally in 918.481 s with 1,884 checks and five authenticated captures. Its 514 zero-work rest Steps still accumulate 106.319 s of ACK observations, so the separate acknowledgement cost remains. |
 
 The [first specimen report](timing-first-specimens-report.md),
 [bounded-cap report](timing-bounded-cap-report.md), and
@@ -155,6 +156,16 @@ original-route results remain a separate adjudication. One graphical Water / 4
 policy candidate has a debt reset and a 59.69 Hz cadence, and two policy-only
 candidate shutdowns take about 47 ms. These adverse observations are retained.
 
+The [separate Windows quiescence report](timing-quiescence-windows-report.md)
+preserves application 33617 versus compiled source 02ee and the unchanged runtime
+verifier. Its direct successor witnesses and ordinary paused coalescences remain
+distinct. One graphical partial predecessor-to-successor interval is 75.746 ms;
+it is not a complete clone or mutex-cost measurement. The naturally completed
+focused route has 281.519 s of watchdog margin, but its one separate observation
+does not establish a matched-host speedup or isolate the GDS option's effect.
+The parent's original 02ee ABBA routes have their own source, actual damage-Step
+populations and adjudication.
+
 Recovery root paths:
 
 - `evidence/hosted/actual-timer-path-observation/`
@@ -173,6 +184,10 @@ Recovery root paths:
 - `evidence/hosted/step-policy-independent-angle-final/`
 - `evidence/hosted/step-policy-boundary-summary/`
 - `evidence/qualification/step-known-refusal-controls.json`
+- `evidence/hosted/quiescence-48596112930/`
+- `evidence/hosted/quiescence-independent-focused-final/`
+- `evidence/hosted/quiescence-focused-detail.json`
+- `evidence/qualification/quiescence-33617-production-independent-v2.json`
 
 The parent recovery archive must retain the original artifact ZIPs, their
 GitHub metadata, all failed and successful readback receipts, exact observer

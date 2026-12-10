@@ -153,7 +153,8 @@ def main() -> None:
     aliases = []
     independent: dict[str, Path] = {}
     always_materialized = {"source/006B-B-prerequisite.bundle", "006B-HANDOFF.json",
-                           "006B-CAUSAL-AND-QUALIFICATION-REPORT.md", "README-START-HERE.md"}
+                           "006B-CAUSAL-AND-QUALIFICATION-REPORT.md", "README-START-HERE.md",
+                           "baseline/B-native-linux.so"}
     for name, path in sorted(selected.items()):
         h, size = digest(path), path.stat().st_size
         if name not in always_materialized and path.suffix.lower() != ".zip" and (h, size) in zipped:
