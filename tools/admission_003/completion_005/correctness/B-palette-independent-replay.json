@@ -1,0 +1,1972 @@
+{
+  "application_source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "application_tree": "907bb921f42375afae6b2b909019b5682c7a3ecc",
+  "attempt": 1,
+  "bounded_cross_backend": {
+    "finished_image_diagnostic": {
+      "frames": [
+        {
+          "blend": 0.0,
+          "condition": 0,
+          "max_rgba_difference": 0.0009804069995880127,
+          "pixels_exceeding_original_threshold": 0,
+          "total_pixels": 2304
+        },
+        {
+          "blend": 0.5,
+          "condition": 0,
+          "max_rgba_difference": 0.15097513794898987,
+          "pixels_exceeding_original_threshold": 11,
+          "total_pixels": 2304
+        },
+        {
+          "blend": 1.0,
+          "condition": 0,
+          "max_rgba_difference": 0.3009393513202667,
+          "pixels_exceeding_original_threshold": 11,
+          "total_pixels": 2304
+        },
+        {
+          "blend": 0.0,
+          "condition": 128,
+          "max_rgba_difference": 0.0019492805004119873,
+          "pixels_exceeding_original_threshold": 0,
+          "total_pixels": 2304
+        },
+        {
+          "blend": 0.5,
+          "condition": 128,
+          "max_rgba_difference": 0.15079322457313538,
+          "pixels_exceeding_original_threshold": 11,
+          "total_pixels": 2304
+        },
+        {
+          "blend": 1.0,
+          "condition": 128,
+          "max_rgba_difference": 0.3009393513202667,
+          "pixels_exceeding_original_threshold": 11,
+          "total_pixels": 2304
+        },
+        {
+          "blend": 0.0,
+          "condition": 255,
+          "max_rgba_difference": 0.0019608139991760254,
+          "pixels_exceeding_original_threshold": 0,
+          "total_pixels": 2304
+        },
+        {
+          "blend": 0.5,
+          "condition": 255,
+          "max_rgba_difference": 0.15134277939796448,
+          "pixels_exceeding_original_threshold": 11,
+          "total_pixels": 2304
+        },
+        {
+          "blend": 1.0,
+          "condition": 255,
+          "max_rgba_difference": 0.3009393513202667,
+          "pixels_exceeding_original_threshold": 11,
+          "total_pixels": 2304
+        }
+      ],
+      "original_threshold": 0.00784313725490196,
+      "scope": "Retained v2 finished-image identity diagnostic, not the v3 acceptance predicate. Procedural hash finish is stable on one GPU; no tolerated-pixel allowance is introduced.",
+      "status": "failed"
+    },
+    "outgoing_base_frames": [
+      {
+        "blend": 0.0,
+        "condition": 0,
+        "max_rgba_difference": 0.0009804069995880127,
+        "pixels_exceeding_original_threshold": 0,
+        "total_pixels": 2304
+      },
+      {
+        "blend": 0.0,
+        "condition": 128,
+        "max_rgba_difference": 0.0019492805004119873,
+        "pixels_exceeding_original_threshold": 0,
+        "total_pixels": 2304
+      },
+      {
+        "blend": 0.0,
+        "condition": 255,
+        "max_rgba_difference": 0.0019608139991760254,
+        "pixels_exceeding_original_threshold": 0,
+        "total_pixels": 2304
+      }
+    ],
+    "schema": "palette-bounded-semantics-v3",
+    "scope": "Each backend independently passes all base/blend/full-current/camera and actual GPU-input controls; cross-backend CPU-base remains a positive fixed-tolerance gate.",
+    "status": "passed"
+  },
+  "cohorts": [
+    {
+      "bounded_artifact": 16347724527,
+      "cases": [
+        {
+          "case": "main-cold",
+          "context": {
+            "backend": "opengl3",
+            "cache_state": "cold",
+            "display_server": "X11",
+            "engine_path": "/home/runner/work/_temp/palette-engine-f0d1bf4698ed4b67bbd85556aa35610a/Godot_v4.7-stable_linux.x86_64",
+            "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+            "execution_policy": {
+              "ok": true,
+              "path": "res://tests/support/ci_execution_policy.json",
+              "scale": 1.0,
+              "schema_version": 1,
+              "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "watchdogs": {
+                "complex_fixture_seconds": 3600.0,
+                "diagnostic_capture_seconds": 30.0,
+                "godot_import_seconds": 1200.0,
+                "graphical_case_seconds": 1200.0,
+                "hosted_job_minutes": 180.0,
+                "main_ack_seconds": 600.0,
+                "operation_seconds": 300.0,
+                "terminate_grace_seconds": 10.0
+              }
+            },
+            "fixture": "res://tests/play_palette_shader_main_probe.gd",
+            "fixture_sha256": "97422b0dca4dc0669fb7176ee7407be90c70de74300f421031c2777ff57a070a",
+            "godot": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "nonce": "db18e9958a9b4ade95741b476cb77efc",
+            "platform": "Linux",
+            "process_id": 3160,
+            "schema": "palette-qualification-context-v1",
+            "shader": {},
+            "source_revision": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+            "user_data_dir": "/home/runner/work/cybersand/cybersand/build/palette-shader-linux-main-cache-0/qualification/main-cache/data/godot/app_userdata/Cyber Sand Reference Sandbox",
+            "video_adapter": "llvmpipe (LLVM 20.1.2, 256 bits)"
+          },
+          "reduced": {
+            "construction_seconds": [
+              23.248328,
+              1.556866
+            ],
+            "joined_workers": 2,
+            "lifetimes": 2,
+            "request_to_readback_seconds": [
+              23.440568,
+              1.71542
+            ],
+            "retired_sessions": 2,
+            "timing_scope": "whole Main construction/request to actual readback; never compiler-only or FXC time"
+          },
+          "seconds": 39.614
+        },
+        {
+          "case": "main-warm",
+          "context": {
+            "backend": "opengl3",
+            "cache_state": "warm",
+            "display_server": "X11",
+            "engine_path": "/home/runner/work/_temp/palette-engine-f0d1bf4698ed4b67bbd85556aa35610a/Godot_v4.7-stable_linux.x86_64",
+            "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+            "execution_policy": {
+              "ok": true,
+              "path": "res://tests/support/ci_execution_policy.json",
+              "scale": 1.0,
+              "schema_version": 1,
+              "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "watchdogs": {
+                "complex_fixture_seconds": 3600.0,
+                "diagnostic_capture_seconds": 30.0,
+                "godot_import_seconds": 1200.0,
+                "graphical_case_seconds": 1200.0,
+                "hosted_job_minutes": 180.0,
+                "main_ack_seconds": 600.0,
+                "operation_seconds": 300.0,
+                "terminate_grace_seconds": 10.0
+              }
+            },
+            "fixture": "res://tests/play_palette_shader_main_probe.gd",
+            "fixture_sha256": "97422b0dca4dc0669fb7176ee7407be90c70de74300f421031c2777ff57a070a",
+            "godot": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "nonce": "b4246a5d164546ef804d285f85f12243",
+            "platform": "Linux",
+            "process_id": 3236,
+            "schema": "palette-qualification-context-v1",
+            "shader": {},
+            "source_revision": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+            "user_data_dir": "/home/runner/work/cybersand/cybersand/build/palette-shader-linux-main-cache-0/qualification/main-cache/data/godot/app_userdata/Cyber Sand Reference Sandbox",
+            "video_adapter": "llvmpipe (LLVM 20.1.2, 256 bits)"
+          },
+          "reduced": {
+            "construction_seconds": [
+              17.606007,
+              0.605019
+            ],
+            "joined_workers": 2,
+            "lifetimes": 2,
+            "request_to_readback_seconds": [
+              17.762083,
+              0.757829
+            ],
+            "retired_sessions": 2,
+            "timing_scope": "whole Main construction/request to actual readback; never compiler-only or FXC time"
+          },
+          "seconds": 23.042
+        }
+      ],
+      "cohort": "linux-main-cache-0",
+      "engine": {
+        "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+        "runtime_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "native_parity": null,
+      "original": {
+        "artifact": 16348988972,
+        "bytes": 1272598257,
+        "cohort": "linux-main-cache-0",
+        "group": "main-cache",
+        "job": 148762749044,
+        "platform": "linux",
+        "sha256": "ba388234193564ce3b2fb9097deceadb445e0eecac7047af62b11489b05ec2f2",
+        "shard": 0
+      },
+      "retained_members": 25,
+      "runtimes": {
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": {
+          "bytes": 6728272,
+          "sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": {
+          "bytes": 117219088,
+          "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+        }
+      },
+      "source_archive_sha256": "7d3d0d088027742a62516fb1374b7e5b296681ef69d1040dfca5b30d9d61bc94",
+      "source_inputs_joined": 2788,
+      "status": "passed",
+      "whole_archive_members": 179
+    },
+    {
+      "bounded_artifact": 16348689724,
+      "cases": [
+        {
+          "case": "compile-guard",
+          "context": {
+            "backend": "opengl3",
+            "cache_state": "visual-cohort",
+            "display_server": "headless",
+            "engine_path": "D:/a/_temp/palette-engine-110feebc604f4227a1c00fdb17a396bb/Godot_v4.7-stable_win64.exe",
+            "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+            "execution_policy": {
+              "ok": true,
+              "path": "res://tests/support/ci_execution_policy.json",
+              "scale": 1.0,
+              "schema_version": 1,
+              "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "watchdogs": {
+                "complex_fixture_seconds": 3600.0,
+                "diagnostic_capture_seconds": 30.0,
+                "godot_import_seconds": 1200.0,
+                "graphical_case_seconds": 1200.0,
+                "hosted_job_minutes": 180.0,
+                "main_ack_seconds": 600.0,
+                "operation_seconds": 300.0,
+                "terminate_grace_seconds": 10.0
+              }
+            },
+            "fixture": "res://tests/test_palette_shader_compile_bounds.gd",
+            "fixture_sha256": "a328ae32fa5ae78500e6ccf53c4daa285a7eda7a76bbf87f8a4437258326a00c",
+            "godot": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "nonce": "fa6f0da572784314b1b4a1f64152d116",
+            "platform": "Windows",
+            "process_id": 5700,
+            "schema": "palette-qualification-context-v1",
+            "shader": {
+              "absent_material_families": 0,
+              "full_history_transport": false,
+              "program_specialization": "none",
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "variant": "full_crossfade",
+              "variant_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673"
+            },
+            "source_revision": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+            "user_data_dir": "D:/a/cybersand/cybersand/build/palette-shader-windows-visual-0/qualification/compile-guard/isolated-cache/roaming/Godot/app_userdata/Cyber Sand Reference Sandbox",
+            "video_adapter": "headless"
+          },
+          "reduced": {
+            "explicit_completion_marker": true
+          },
+          "seconds": 1.135
+        },
+        {
+          "case": "bounded-oracle",
+          "context": {
+            "backend": "opengl3_angle",
+            "cache_state": "visual-cohort",
+            "display_server": "Windows",
+            "engine_path": "D:/a/_temp/palette-engine-110feebc604f4227a1c00fdb17a396bb/Godot_v4.7-stable_win64.exe",
+            "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+            "execution_policy": {
+              "ok": true,
+              "path": "res://tests/support/ci_execution_policy.json",
+              "scale": 1.0,
+              "schema_version": 1,
+              "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "watchdogs": {
+                "complex_fixture_seconds": 3600.0,
+                "diagnostic_capture_seconds": 30.0,
+                "godot_import_seconds": 1200.0,
+                "graphical_case_seconds": 1200.0,
+                "hosted_job_minutes": 180.0,
+                "main_ack_seconds": 600.0,
+                "operation_seconds": 300.0,
+                "terminate_grace_seconds": 10.0
+              }
+            },
+            "fixture": "res://tests/test_palette_crossfade_render.gd",
+            "fixture_sha256": "884a4afe1f119c7c5c565a5f62fb1a355d41e29d451593c6e265e2e0f2a6047c",
+            "godot": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "nonce": "6a7f07143e154c019f01bd33216c57e9",
+            "platform": "Windows",
+            "process_id": 7600,
+            "schema": "palette-qualification-context-v1",
+            "shader": {
+              "absent_material_families": 0,
+              "full_history_transport": false,
+              "program_specialization": "none",
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "variant": "angle_bounded_crossfade",
+              "variant_sha256": "6b9ec844787f8595339ce8067f5addd9b58baaf1aa5387030e82cfae36f5dea4"
+            },
+            "source_revision": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+            "user_data_dir": "D:/a/cybersand/cybersand/build/palette-shader-windows-visual-0/qualification/bounded-oracle/isolated-cache/roaming/Godot/app_userdata/Cyber Sand Reference Sandbox",
+            "video_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+          },
+          "reduced": {
+            "frames": 9,
+            "material_slots": 132,
+            "max_camera_error": 0.0,
+            "max_rgba_error": 0.003921598196029663,
+            "program_inputs": {
+              "bound_texture": {
+                "object_id": -9223372005917587981,
+                "rid": 373662154774
+              },
+              "canonical_sha256": "95e405ca5caad319cf2579c3f07f79e85bea3b21e2464bd51a46be2ed083cc9a",
+              "clamped_texture": {
+                "object_id": -9223371995029174788,
+                "rid": 1468878815256
+              },
+              "edited_sha256": "a96ac6972e85116a5ec0ed2b06172843775d4080e5564782486f998778ec4313",
+              "negative_control_max_error": 0.0019608139991760254,
+              "negative_rejection_max_error": 0.7655637245625257,
+              "positive_max_error": 0.0019608139991760254,
+              "production_bindings": 21,
+              "registration": "cumulative-198",
+              "retained_probe_images": 2,
+              "sand_rejection_error": 0.49993872456252575,
+              "scalars_per_probe": 4096,
+              "scope": "Actual production-bound GPU instructions and separately rendered clamped negative; neither uses endpoint self-reference",
+              "status": "passed",
+              "water_rejection_error": 0.43743872456252575
+            },
+            "retained_images": 24,
+            "tolerance": 0.00784313725490196
+          },
+          "seconds": 75.617
+        },
+        {
+          "case": "material-render",
+          "context": {
+            "backend": "opengl3_angle",
+            "cache_state": "visual-cohort",
+            "display_server": "Windows",
+            "engine_path": "D:/a/_temp/palette-engine-110feebc604f4227a1c00fdb17a396bb/Godot_v4.7-stable_win64.exe",
+            "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+            "execution_policy": {
+              "ok": true,
+              "path": "res://tests/support/ci_execution_policy.json",
+              "scale": 1.0,
+              "schema_version": 1,
+              "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "watchdogs": {
+                "complex_fixture_seconds": 3600.0,
+                "diagnostic_capture_seconds": 30.0,
+                "godot_import_seconds": 1200.0,
+                "graphical_case_seconds": 1200.0,
+                "hosted_job_minutes": 180.0,
+                "main_ack_seconds": 600.0,
+                "operation_seconds": 300.0,
+                "terminate_grace_seconds": 10.0
+              }
+            },
+            "fixture": "res://tests/test_material_presentation_render.gd",
+            "fixture_sha256": "ab7ab3acd2f0f47892d6e786c77656525df1725f0ea0a3765631078247dd1ec2",
+            "godot": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "nonce": "8857214d485d4dbd955ff3c9e7030f00",
+            "platform": "Windows",
+            "process_id": 3372,
+            "schema": "palette-qualification-context-v1",
+            "shader": {
+              "absent_material_families": 0,
+              "full_history_transport": false,
+              "program_specialization": "none",
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "variant": "angle_bounded_crossfade",
+              "variant_sha256": "6b9ec844787f8595339ce8067f5addd9b58baaf1aa5387030e82cfae36f5dea4"
+            },
+            "source_revision": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+            "user_data_dir": "D:/a/cybersand/cybersand/build/palette-shader-windows-visual-0/qualification/material-render/isolated-cache/roaming/Godot/app_userdata/Cyber Sand Reference Sandbox",
+            "video_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+          },
+          "reduced": {
+            "explicit_completion_marker": true
+          },
+          "seconds": 91.305
+        },
+        {
+          "case": "vapour-render",
+          "context": {
+            "backend": "opengl3_angle",
+            "cache_state": "visual-cohort",
+            "display_server": "Windows",
+            "engine_path": "D:/a/_temp/palette-engine-110feebc604f4227a1c00fdb17a396bb/Godot_v4.7-stable_win64.exe",
+            "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+            "execution_policy": {
+              "ok": true,
+              "path": "res://tests/support/ci_execution_policy.json",
+              "scale": 1.0,
+              "schema_version": 1,
+              "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "watchdogs": {
+                "complex_fixture_seconds": 3600.0,
+                "diagnostic_capture_seconds": 30.0,
+                "godot_import_seconds": 1200.0,
+                "graphical_case_seconds": 1200.0,
+                "hosted_job_minutes": 180.0,
+                "main_ack_seconds": 600.0,
+                "operation_seconds": 300.0,
+                "terminate_grace_seconds": 10.0
+              }
+            },
+            "fixture": "res://tests/test_material_vapour_pipeline_render.gd",
+            "fixture_sha256": "c33fc12e0ab697d7cb901f846d618918c53c223dcb513a4b9b772679df83dd45",
+            "godot": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "nonce": "d85ab83b03b54791b227738cb3c60f39",
+            "platform": "Windows",
+            "process_id": 196,
+            "schema": "palette-qualification-context-v1",
+            "shader": {
+              "absent_material_families": 0,
+              "full_history_transport": false,
+              "program_specialization": "none",
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "variant": "angle_bounded_crossfade",
+              "variant_sha256": "6b9ec844787f8595339ce8067f5addd9b58baaf1aa5387030e82cfae36f5dea4"
+            },
+            "source_revision": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+            "user_data_dir": "D:/a/cybersand/cybersand/build/palette-shader-windows-visual-0/qualification/vapour-render/isolated-cache/roaming/Godot/app_userdata/Cyber Sand Reference Sandbox",
+            "video_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+          },
+          "reduced": {
+            "explicit_completion_marker": true
+          },
+          "seconds": 6.16
+        }
+      ],
+      "cohort": "win32-visual-0",
+      "engine": {
+        "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+        "archive_size": 83764371,
+        "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "native_parity": null,
+      "original": {
+        "artifact": 16348112182,
+        "bytes": 1269270767,
+        "cohort": "win32-visual-0",
+        "group": "visual",
+        "job": 148762748950,
+        "platform": "win32",
+        "sha256": "48319891fa4fd457c16f91b597a6bb974d621976e128edc4b0399a58b4c67579",
+        "shard": 0
+      },
+      "retained_members": 160,
+      "runtimes": {
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": {
+          "bytes": 7892480,
+          "sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": {
+          "bytes": 9985536,
+          "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+        }
+      },
+      "source_archive_sha256": "7d3d0d088027742a62516fb1374b7e5b296681ef69d1040dfca5b30d9d61bc94",
+      "source_inputs_joined": 2788,
+      "status": "passed",
+      "whole_archive_members": 255
+    },
+    {
+      "bounded_artifact": 16349652989,
+      "cases": [
+        {
+          "case": "water-render",
+          "context": {
+            "backend": "opengl3_angle",
+            "cache_state": "visual-cohort",
+            "display_server": "Windows",
+            "engine_path": "D:/a/_temp/palette-engine-ff0d46ce37ec44d3a6e3a0063bf6a9e7/Godot_v4.7-stable_win64.exe",
+            "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+            "execution_policy": {
+              "ok": true,
+              "path": "res://tests/support/ci_execution_policy.json",
+              "scale": 1.0,
+              "schema_version": 1,
+              "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "watchdogs": {
+                "complex_fixture_seconds": 3600.0,
+                "diagnostic_capture_seconds": 30.0,
+                "godot_import_seconds": 1200.0,
+                "graphical_case_seconds": 1200.0,
+                "hosted_job_minutes": 180.0,
+                "main_ack_seconds": 600.0,
+                "operation_seconds": 300.0,
+                "terminate_grace_seconds": 10.0
+              }
+            },
+            "fixture": "res://tests/test_water_presentation_render.gd",
+            "fixture_sha256": "bdc04bd4363f882ed3ad0692f3bc27a332797c86c3b32ed0abd91a34ac4a3af7",
+            "godot": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "nonce": "53ea6a59132d40da9328f442d61090d2",
+            "platform": "Windows",
+            "process_id": 8124,
+            "schema": "palette-qualification-context-v1",
+            "shader": {
+              "absent_material_families": 0,
+              "full_history_transport": false,
+              "program_specialization": "none",
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "variant": "angle_bounded_crossfade",
+              "variant_sha256": "6b9ec844787f8595339ce8067f5addd9b58baaf1aa5387030e82cfae36f5dea4"
+            },
+            "source_revision": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+            "user_data_dir": "D:/a/cybersand/cybersand/build/palette-shader-windows-visual-1/qualification/water-render/isolated-cache/roaming/Godot/app_userdata/Cyber Sand Reference Sandbox",
+            "video_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+          },
+          "reduced": {
+            "coverage_2x": 2,
+            "coverage_4x": 8,
+            "orientation": "right",
+            "retained_images": 5
+          },
+          "seconds": 63.913
+        },
+        {
+          "case": "water-integration",
+          "context": {
+            "backend": "opengl3",
+            "cache_state": "visual-cohort",
+            "display_server": "headless",
+            "engine_path": "D:/a/_temp/palette-engine-ff0d46ce37ec44d3a6e3a0063bf6a9e7/Godot_v4.7-stable_win64.exe",
+            "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+            "execution_policy": {
+              "ok": true,
+              "path": "res://tests/support/ci_execution_policy.json",
+              "scale": 1.0,
+              "schema_version": 1,
+              "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "watchdogs": {
+                "complex_fixture_seconds": 3600.0,
+                "diagnostic_capture_seconds": 30.0,
+                "godot_import_seconds": 1200.0,
+                "graphical_case_seconds": 1200.0,
+                "hosted_job_minutes": 180.0,
+                "main_ack_seconds": 600.0,
+                "operation_seconds": 300.0,
+                "terminate_grace_seconds": 10.0
+              }
+            },
+            "fixture": "res://tests/test_water_feel_integration.gd",
+            "fixture_sha256": "8fbac01eb802af30751d2998cbd2ae035909af7f71422169733c77446ee54c9a",
+            "godot": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "nonce": "e80cb952cf4a493c90c6f0611bd056be",
+            "platform": "Windows",
+            "process_id": 812,
+            "schema": "palette-qualification-context-v1",
+            "shader": {
+              "absent_material_families": 0,
+              "full_history_transport": false,
+              "program_specialization": "none",
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "variant": "full_crossfade",
+              "variant_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673"
+            },
+            "source_revision": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+            "user_data_dir": "D:/a/cybersand/cybersand/build/palette-shader-windows-visual-1/qualification/water-integration/isolated-cache/roaming/Godot/app_userdata/Cyber Sand Reference Sandbox",
+            "video_adapter": "headless"
+          },
+          "reduced": {
+            "explicit_completion_marker": true
+          },
+          "seconds": 6.073
+        },
+        {
+          "case": "atlas-candidate-bounded",
+          "context": {
+            "backend": "opengl3_angle",
+            "cache_state": "isolated-atlas",
+            "display_server": "Windows",
+            "engine_path": "D:/a/_temp/palette-engine-ff0d46ce37ec44d3a6e3a0063bf6a9e7/Godot_v4.7-stable_win64.exe",
+            "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+            "execution_policy": {
+              "ok": true,
+              "path": "res://tests/support/ci_execution_policy.json",
+              "scale": 1.0,
+              "schema_version": 1,
+              "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "watchdogs": {
+                "complex_fixture_seconds": 3600.0,
+                "diagnostic_capture_seconds": 30.0,
+                "godot_import_seconds": 1200.0,
+                "graphical_case_seconds": 1200.0,
+                "hosted_job_minutes": 180.0,
+                "main_ack_seconds": 600.0,
+                "operation_seconds": 300.0,
+                "terminate_grace_seconds": 10.0
+              }
+            },
+            "fixture": "res://tests/play_palette_shader_atlas_probe.gd",
+            "fixture_sha256": "35fb4c8570eb398349706bcacb0f39910c7b81a2e9ddc1544854977779f041a7",
+            "godot": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "nonce": "67b0d8285b884ce4a7f1688e1b7d98d2",
+            "platform": "Windows",
+            "process_id": 1352,
+            "schema": "palette-qualification-context-v1",
+            "shader": {},
+            "source_revision": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+            "user_data_dir": "D:/a/cybersand/cybersand/build/palette-shader-windows-visual-1/qualification/atlas-candidate-bounded/isolated-cache/roaming/Godot/app_userdata/Cyber Sand Reference Sandbox",
+            "video_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+          },
+          "reduced": {
+            "frames": 16,
+            "scope": "NONQUALIFYING isolated shader visual regression; not Main/PACE003",
+            "shader_sha256": "6b9ec844787f8595339ce8067f5addd9b58baaf1aa5387030e82cfae36f5dea4"
+          },
+          "seconds": 65.582
+        }
+      ],
+      "cohort": "win32-visual-1",
+      "engine": {
+        "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+        "archive_size": 83764371,
+        "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "native_parity": null,
+      "original": {
+        "artifact": 16348907335,
+        "bytes": 1276829959,
+        "cohort": "win32-visual-1",
+        "group": "visual",
+        "job": 148762748844,
+        "platform": "win32",
+        "sha256": "183f2d1fce72c8b17ccdf05b75042170dc299ff01f21e6e986c4793ed7e2b9a4",
+        "shard": 1
+      },
+      "retained_members": 64,
+      "runtimes": {
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": {
+          "bytes": 7892480,
+          "sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": {
+          "bytes": 9985536,
+          "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+        }
+      },
+      "source_archive_sha256": "7d3d0d088027742a62516fb1374b7e5b296681ef69d1040dfca5b30d9d61bc94",
+      "source_inputs_joined": 2788,
+      "status": "passed",
+      "whole_archive_members": 124
+    },
+    {
+      "bounded_artifact": 16350197592,
+      "cases": [
+        {
+          "case": "compile-guard",
+          "context": {
+            "backend": "opengl3",
+            "cache_state": "visual-cohort",
+            "display_server": "headless",
+            "engine_path": "/home/runner/work/_temp/palette-engine-ea0117679e774befbc029560ee7cb895/Godot_v4.7-stable_linux.x86_64",
+            "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+            "execution_policy": {
+              "ok": true,
+              "path": "res://tests/support/ci_execution_policy.json",
+              "scale": 1.0,
+              "schema_version": 1,
+              "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "watchdogs": {
+                "complex_fixture_seconds": 3600.0,
+                "diagnostic_capture_seconds": 30.0,
+                "godot_import_seconds": 1200.0,
+                "graphical_case_seconds": 1200.0,
+                "hosted_job_minutes": 180.0,
+                "main_ack_seconds": 600.0,
+                "operation_seconds": 300.0,
+                "terminate_grace_seconds": 10.0
+              }
+            },
+            "fixture": "res://tests/test_palette_shader_compile_bounds.gd",
+            "fixture_sha256": "a328ae32fa5ae78500e6ccf53c4daa285a7eda7a76bbf87f8a4437258326a00c",
+            "godot": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "nonce": "5ca579d596564057a8481278ed55688d",
+            "platform": "Linux",
+            "process_id": 3185,
+            "schema": "palette-qualification-context-v1",
+            "shader": {
+              "absent_material_families": 0,
+              "full_history_transport": false,
+              "program_specialization": "none",
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "variant": "full_crossfade",
+              "variant_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673"
+            },
+            "source_revision": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+            "user_data_dir": "/home/runner/work/cybersand/cybersand/build/palette-shader-linux-visual-0/qualification/compile-guard/isolated-cache/data/godot/app_userdata/Cyber Sand Reference Sandbox",
+            "video_adapter": "headless"
+          },
+          "reduced": {
+            "explicit_completion_marker": true
+          },
+          "seconds": 0.937
+        },
+        {
+          "case": "bounded-oracle",
+          "context": {
+            "backend": "opengl3",
+            "cache_state": "visual-cohort",
+            "display_server": "X11",
+            "engine_path": "/home/runner/work/_temp/palette-engine-ea0117679e774befbc029560ee7cb895/Godot_v4.7-stable_linux.x86_64",
+            "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+            "execution_policy": {
+              "ok": true,
+              "path": "res://tests/support/ci_execution_policy.json",
+              "scale": 1.0,
+              "schema_version": 1,
+              "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "watchdogs": {
+                "complex_fixture_seconds": 3600.0,
+                "diagnostic_capture_seconds": 30.0,
+                "godot_import_seconds": 1200.0,
+                "graphical_case_seconds": 1200.0,
+                "hosted_job_minutes": 180.0,
+                "main_ack_seconds": 600.0,
+                "operation_seconds": 300.0,
+                "terminate_grace_seconds": 10.0
+              }
+            },
+            "fixture": "res://tests/test_palette_crossfade_render.gd",
+            "fixture_sha256": "884a4afe1f119c7c5c565a5f62fb1a355d41e29d451593c6e265e2e0f2a6047c",
+            "godot": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "nonce": "7691bcf5d18c417f8bbcc43144cd21a3",
+            "platform": "Linux",
+            "process_id": 3196,
+            "schema": "palette-qualification-context-v1",
+            "shader": {
+              "absent_material_families": 0,
+              "full_history_transport": false,
+              "program_specialization": "none",
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "variant": "angle_bounded_crossfade",
+              "variant_sha256": "6b9ec844787f8595339ce8067f5addd9b58baaf1aa5387030e82cfae36f5dea4"
+            },
+            "source_revision": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+            "user_data_dir": "/home/runner/work/cybersand/cybersand/build/palette-shader-linux-visual-0/qualification/bounded-oracle/isolated-cache/data/godot/app_userdata/Cyber Sand Reference Sandbox",
+            "video_adapter": "llvmpipe (LLVM 20.1.2, 256 bits)"
+          },
+          "reduced": {
+            "frames": 9,
+            "material_slots": 132,
+            "max_camera_error": 0.0,
+            "max_rgba_error": 0.0003662109375,
+            "program_inputs": {
+              "bound_texture": {
+                "object_id": -9223372006471236110,
+                "rid": 369367187478
+              },
+              "canonical_sha256": "95e405ca5caad319cf2579c3f07f79e85bea3b21e2464bd51a46be2ed083cc9a",
+              "clamped_texture": {
+                "object_id": -9223371997394762247,
+                "rid": 1464583847959
+              },
+              "edited_sha256": "a96ac6972e85116a5ec0ed2b06172843775d4080e5564782486f998778ec4313",
+              "negative_control_max_error": 0.0,
+              "negative_rejection_max_error": 0.765625,
+              "positive_max_error": 0.0,
+              "production_bindings": 21,
+              "registration": "cumulative-198",
+              "retained_probe_images": 2,
+              "sand_rejection_error": 0.5,
+              "scalars_per_probe": 4096,
+              "scope": "Actual production-bound GPU instructions and separately rendered clamped negative; neither uses endpoint self-reference",
+              "status": "passed",
+              "water_rejection_error": 0.4375
+            },
+            "retained_images": 24,
+            "tolerance": 0.00784313725490196
+          },
+          "seconds": 12.029
+        },
+        {
+          "case": "material-render",
+          "context": {
+            "backend": "opengl3",
+            "cache_state": "visual-cohort",
+            "display_server": "X11",
+            "engine_path": "/home/runner/work/_temp/palette-engine-ea0117679e774befbc029560ee7cb895/Godot_v4.7-stable_linux.x86_64",
+            "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+            "execution_policy": {
+              "ok": true,
+              "path": "res://tests/support/ci_execution_policy.json",
+              "scale": 1.0,
+              "schema_version": 1,
+              "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "watchdogs": {
+                "complex_fixture_seconds": 3600.0,
+                "diagnostic_capture_seconds": 30.0,
+                "godot_import_seconds": 1200.0,
+                "graphical_case_seconds": 1200.0,
+                "hosted_job_minutes": 180.0,
+                "main_ack_seconds": 600.0,
+                "operation_seconds": 300.0,
+                "terminate_grace_seconds": 10.0
+              }
+            },
+            "fixture": "res://tests/test_material_presentation_render.gd",
+            "fixture_sha256": "ab7ab3acd2f0f47892d6e786c77656525df1725f0ea0a3765631078247dd1ec2",
+            "godot": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "nonce": "c20bd31d123e4332996d0732fb1d3601",
+            "platform": "Linux",
+            "process_id": 3249,
+            "schema": "palette-qualification-context-v1",
+            "shader": {
+              "absent_material_families": 0,
+              "full_history_transport": false,
+              "program_specialization": "none",
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "variant": "full_crossfade",
+              "variant_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673"
+            },
+            "source_revision": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+            "user_data_dir": "/home/runner/work/cybersand/cybersand/build/palette-shader-linux-visual-0/qualification/material-render/isolated-cache/data/godot/app_userdata/Cyber Sand Reference Sandbox",
+            "video_adapter": "llvmpipe (LLVM 20.1.2, 256 bits)"
+          },
+          "reduced": {
+            "explicit_completion_marker": true
+          },
+          "seconds": 46.359
+        },
+        {
+          "case": "vapour-render",
+          "context": {
+            "backend": "opengl3",
+            "cache_state": "visual-cohort",
+            "display_server": "X11",
+            "engine_path": "/home/runner/work/_temp/palette-engine-ea0117679e774befbc029560ee7cb895/Godot_v4.7-stable_linux.x86_64",
+            "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+            "execution_policy": {
+              "ok": true,
+              "path": "res://tests/support/ci_execution_policy.json",
+              "scale": 1.0,
+              "schema_version": 1,
+              "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "watchdogs": {
+                "complex_fixture_seconds": 3600.0,
+                "diagnostic_capture_seconds": 30.0,
+                "godot_import_seconds": 1200.0,
+                "graphical_case_seconds": 1200.0,
+                "hosted_job_minutes": 180.0,
+                "main_ack_seconds": 600.0,
+                "operation_seconds": 300.0,
+                "terminate_grace_seconds": 10.0
+              }
+            },
+            "fixture": "res://tests/test_material_vapour_pipeline_render.gd",
+            "fixture_sha256": "c33fc12e0ab697d7cb901f846d618918c53c223dcb513a4b9b772679df83dd45",
+            "godot": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "nonce": "a525da93dcbf44b2b32c44f81090a24a",
+            "platform": "Linux",
+            "process_id": 3314,
+            "schema": "palette-qualification-context-v1",
+            "shader": {
+              "absent_material_families": 0,
+              "full_history_transport": false,
+              "program_specialization": "none",
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "variant": "full_crossfade",
+              "variant_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673"
+            },
+            "source_revision": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+            "user_data_dir": "/home/runner/work/cybersand/cybersand/build/palette-shader-linux-visual-0/qualification/vapour-render/isolated-cache/data/godot/app_userdata/Cyber Sand Reference Sandbox",
+            "video_adapter": "llvmpipe (LLVM 20.1.2, 256 bits)"
+          },
+          "reduced": {
+            "explicit_completion_marker": true
+          },
+          "seconds": 3.986
+        }
+      ],
+      "cohort": "linux-visual-0",
+      "engine": {
+        "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+        "runtime_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "native_parity": null,
+      "original": {
+        "artifact": 16349451723,
+        "bytes": 1271486679,
+        "cohort": "linux-visual-0",
+        "group": "visual",
+        "job": 148762748882,
+        "platform": "linux",
+        "sha256": "545479470f678d7f9184cfad1565858110f003ac553dfe0e1b54218a44368366",
+        "shard": 0
+      },
+      "retained_members": 161,
+      "runtimes": {
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": {
+          "bytes": 6728272,
+          "sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": {
+          "bytes": 117219088,
+          "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+        }
+      },
+      "source_archive_sha256": "7d3d0d088027742a62516fb1374b7e5b296681ef69d1040dfca5b30d9d61bc94",
+      "source_inputs_joined": 2788,
+      "status": "passed",
+      "whole_archive_members": 311
+    },
+    {
+      "bounded_artifact": 16350442444,
+      "cases": [
+        {
+          "case": "water-render",
+          "context": {
+            "backend": "opengl3",
+            "cache_state": "visual-cohort",
+            "display_server": "X11",
+            "engine_path": "/home/runner/work/_temp/palette-engine-052beb7a92304673a41bd498c231324e/Godot_v4.7-stable_linux.x86_64",
+            "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+            "execution_policy": {
+              "ok": true,
+              "path": "res://tests/support/ci_execution_policy.json",
+              "scale": 1.0,
+              "schema_version": 1,
+              "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "watchdogs": {
+                "complex_fixture_seconds": 3600.0,
+                "diagnostic_capture_seconds": 30.0,
+                "godot_import_seconds": 1200.0,
+                "graphical_case_seconds": 1200.0,
+                "hosted_job_minutes": 180.0,
+                "main_ack_seconds": 600.0,
+                "operation_seconds": 300.0,
+                "terminate_grace_seconds": 10.0
+              }
+            },
+            "fixture": "res://tests/test_water_presentation_render.gd",
+            "fixture_sha256": "bdc04bd4363f882ed3ad0692f3bc27a332797c86c3b32ed0abd91a34ac4a3af7",
+            "godot": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "nonce": "c4c1e01aa62f4def97423d80f68dce1b",
+            "platform": "Linux",
+            "process_id": 2962,
+            "schema": "palette-qualification-context-v1",
+            "shader": {
+              "absent_material_families": 0,
+              "full_history_transport": false,
+              "program_specialization": "none",
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "variant": "full_crossfade",
+              "variant_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673"
+            },
+            "source_revision": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+            "user_data_dir": "/home/runner/work/cybersand/cybersand/build/palette-shader-linux-visual-1/qualification/water-render/isolated-cache/data/godot/app_userdata/Cyber Sand Reference Sandbox",
+            "video_adapter": "llvmpipe (LLVM 20.1.2, 256 bits)"
+          },
+          "reduced": {
+            "coverage_2x": 2,
+            "coverage_4x": 8,
+            "orientation": "right",
+            "retained_images": 5
+          },
+          "seconds": 16.279
+        },
+        {
+          "case": "water-integration",
+          "context": {
+            "backend": "opengl3",
+            "cache_state": "visual-cohort",
+            "display_server": "headless",
+            "engine_path": "/home/runner/work/_temp/palette-engine-052beb7a92304673a41bd498c231324e/Godot_v4.7-stable_linux.x86_64",
+            "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+            "execution_policy": {
+              "ok": true,
+              "path": "res://tests/support/ci_execution_policy.json",
+              "scale": 1.0,
+              "schema_version": 1,
+              "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "watchdogs": {
+                "complex_fixture_seconds": 3600.0,
+                "diagnostic_capture_seconds": 30.0,
+                "godot_import_seconds": 1200.0,
+                "graphical_case_seconds": 1200.0,
+                "hosted_job_minutes": 180.0,
+                "main_ack_seconds": 600.0,
+                "operation_seconds": 300.0,
+                "terminate_grace_seconds": 10.0
+              }
+            },
+            "fixture": "res://tests/test_water_feel_integration.gd",
+            "fixture_sha256": "8fbac01eb802af30751d2998cbd2ae035909af7f71422169733c77446ee54c9a",
+            "godot": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "nonce": "3cbbdde02bde4c5e97e162f86e44244a",
+            "platform": "Linux",
+            "process_id": 3018,
+            "schema": "palette-qualification-context-v1",
+            "shader": {
+              "absent_material_families": 0,
+              "full_history_transport": false,
+              "program_specialization": "none",
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "variant": "full_crossfade",
+              "variant_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673"
+            },
+            "source_revision": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+            "user_data_dir": "/home/runner/work/cybersand/cybersand/build/palette-shader-linux-visual-1/qualification/water-integration/isolated-cache/data/godot/app_userdata/Cyber Sand Reference Sandbox",
+            "video_adapter": "headless"
+          },
+          "reduced": {
+            "explicit_completion_marker": true
+          },
+          "seconds": 3.919
+        },
+        {
+          "case": "atlas-baseline-full",
+          "context": {
+            "backend": "opengl3",
+            "cache_state": "isolated-atlas",
+            "display_server": "X11",
+            "engine_path": "/home/runner/work/_temp/palette-engine-052beb7a92304673a41bd498c231324e/Godot_v4.7-stable_linux.x86_64",
+            "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+            "execution_policy": {
+              "ok": true,
+              "path": "res://tests/support/ci_execution_policy.json",
+              "scale": 1.0,
+              "schema_version": 1,
+              "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "watchdogs": {
+                "complex_fixture_seconds": 3600.0,
+                "diagnostic_capture_seconds": 30.0,
+                "godot_import_seconds": 1200.0,
+                "graphical_case_seconds": 1200.0,
+                "hosted_job_minutes": 180.0,
+                "main_ack_seconds": 600.0,
+                "operation_seconds": 300.0,
+                "terminate_grace_seconds": 10.0
+              }
+            },
+            "fixture": "res://tests/play_palette_shader_atlas_probe.gd",
+            "fixture_sha256": "35fb4c8570eb398349706bcacb0f39910c7b81a2e9ddc1544854977779f041a7",
+            "godot": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "nonce": "a80bfc1701524730bad2cbf0756e3417",
+            "platform": "Linux",
+            "process_id": 3563,
+            "schema": "palette-qualification-context-v1",
+            "shader": {},
+            "source_revision": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+            "user_data_dir": "/home/runner/work/cybersand/cybersand/build/palette-shader-linux-visual-1/qualification/atlas-baseline-full/isolated-cache/data/godot/app_userdata/Cyber Sand Reference Sandbox",
+            "video_adapter": "llvmpipe (LLVM 20.1.2, 256 bits)"
+          },
+          "reduced": {
+            "frames": 16,
+            "scope": "NONQUALIFYING isolated shader visual regression; not Main/PACE003",
+            "shader_sha256": "3d9ee3b04ce6eee03490ad2c4af1f487f208e9ff0db31e6d514127633c2e0fef"
+          },
+          "seconds": 44.486
+        },
+        {
+          "case": "atlas-candidate-full",
+          "context": {
+            "backend": "opengl3",
+            "cache_state": "isolated-atlas",
+            "display_server": "X11",
+            "engine_path": "/home/runner/work/_temp/palette-engine-052beb7a92304673a41bd498c231324e/Godot_v4.7-stable_linux.x86_64",
+            "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+            "execution_policy": {
+              "ok": true,
+              "path": "res://tests/support/ci_execution_policy.json",
+              "scale": 1.0,
+              "schema_version": 1,
+              "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "watchdogs": {
+                "complex_fixture_seconds": 3600.0,
+                "diagnostic_capture_seconds": 30.0,
+                "godot_import_seconds": 1200.0,
+                "graphical_case_seconds": 1200.0,
+                "hosted_job_minutes": 180.0,
+                "main_ack_seconds": 600.0,
+                "operation_seconds": 300.0,
+                "terminate_grace_seconds": 10.0
+              }
+            },
+            "fixture": "res://tests/play_palette_shader_atlas_probe.gd",
+            "fixture_sha256": "35fb4c8570eb398349706bcacb0f39910c7b81a2e9ddc1544854977779f041a7",
+            "godot": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "nonce": "40b08e7d2fbd4aff947473b8602aa009",
+            "platform": "Linux",
+            "process_id": 3638,
+            "schema": "palette-qualification-context-v1",
+            "shader": {},
+            "source_revision": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+            "user_data_dir": "/home/runner/work/cybersand/cybersand/build/palette-shader-linux-visual-1/qualification/atlas-candidate-full/isolated-cache/data/godot/app_userdata/Cyber Sand Reference Sandbox",
+            "video_adapter": "llvmpipe (LLVM 20.1.2, 256 bits)"
+          },
+          "reduced": {
+            "frames": 16,
+            "scope": "NONQUALIFYING isolated shader visual regression; not Main/PACE003",
+            "shader_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673"
+          },
+          "seconds": 10.181
+        }
+      ],
+      "cohort": "linux-visual-1",
+      "engine": {
+        "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+        "runtime_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "native_parity": {
+        "baseline_report_sha256": "cce87dc3c6f1cd16fa0aa9db658a804b0621ea0feb4e5d95b18131dd1d713b4d",
+        "baseline_shader_sha256": "3d9ee3b04ce6eee03490ad2c4af1f487f208e9ff0db31e6d514127633c2e0fef",
+        "candidate_report_sha256": "e395e379091e20411c96cd7c71e948a0e1399445b730628e1028192922ee6c9f",
+        "candidate_shader_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+        "frames": [
+          {
+            "changed_pixels": 0,
+            "differing_material_tiles": [],
+            "index": 0,
+            "max_rgba_difference": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "native_framebuffer_bytes_exact": true,
+            "outside_tolerance_pixels": 0,
+            "passed": true,
+            "png_file_bytes_exact": true,
+            "rgba_exact": true,
+            "rms_rgba_difference": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "changed_pixels": 0,
+            "differing_material_tiles": [],
+            "index": 1,
+            "max_rgba_difference": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "native_framebuffer_bytes_exact": true,
+            "outside_tolerance_pixels": 0,
+            "passed": true,
+            "png_file_bytes_exact": true,
+            "rgba_exact": true,
+            "rms_rgba_difference": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "changed_pixels": 0,
+            "differing_material_tiles": [],
+            "index": 2,
+            "max_rgba_difference": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "native_framebuffer_bytes_exact": true,
+            "outside_tolerance_pixels": 0,
+            "passed": true,
+            "png_file_bytes_exact": true,
+            "rgba_exact": true,
+            "rms_rgba_difference": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "changed_pixels": 0,
+            "differing_material_tiles": [],
+            "index": 3,
+            "max_rgba_difference": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "native_framebuffer_bytes_exact": true,
+            "outside_tolerance_pixels": 0,
+            "passed": true,
+            "png_file_bytes_exact": true,
+            "rgba_exact": true,
+            "rms_rgba_difference": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "changed_pixels": 0,
+            "differing_material_tiles": [],
+            "index": 4,
+            "max_rgba_difference": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "native_framebuffer_bytes_exact": true,
+            "outside_tolerance_pixels": 0,
+            "passed": true,
+            "png_file_bytes_exact": true,
+            "rgba_exact": true,
+            "rms_rgba_difference": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "changed_pixels": 0,
+            "differing_material_tiles": [],
+            "index": 5,
+            "max_rgba_difference": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "native_framebuffer_bytes_exact": true,
+            "outside_tolerance_pixels": 0,
+            "passed": true,
+            "png_file_bytes_exact": true,
+            "rgba_exact": true,
+            "rms_rgba_difference": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "changed_pixels": 0,
+            "differing_material_tiles": [],
+            "index": 6,
+            "max_rgba_difference": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "native_framebuffer_bytes_exact": true,
+            "outside_tolerance_pixels": 0,
+            "passed": true,
+            "png_file_bytes_exact": true,
+            "rgba_exact": true,
+            "rms_rgba_difference": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "changed_pixels": 0,
+            "differing_material_tiles": [],
+            "index": 7,
+            "max_rgba_difference": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "native_framebuffer_bytes_exact": true,
+            "outside_tolerance_pixels": 0,
+            "passed": true,
+            "png_file_bytes_exact": true,
+            "rgba_exact": true,
+            "rms_rgba_difference": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "changed_pixels": 0,
+            "differing_material_tiles": [],
+            "index": 8,
+            "max_rgba_difference": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "native_framebuffer_bytes_exact": true,
+            "outside_tolerance_pixels": 0,
+            "passed": true,
+            "png_file_bytes_exact": true,
+            "rgba_exact": true,
+            "rms_rgba_difference": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "changed_pixels": 0,
+            "differing_material_tiles": [],
+            "index": 9,
+            "max_rgba_difference": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "native_framebuffer_bytes_exact": true,
+            "outside_tolerance_pixels": 0,
+            "passed": true,
+            "png_file_bytes_exact": true,
+            "rgba_exact": true,
+            "rms_rgba_difference": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "changed_pixels": 0,
+            "differing_material_tiles": [],
+            "index": 10,
+            "max_rgba_difference": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "native_framebuffer_bytes_exact": true,
+            "outside_tolerance_pixels": 0,
+            "passed": true,
+            "png_file_bytes_exact": true,
+            "rgba_exact": true,
+            "rms_rgba_difference": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "changed_pixels": 0,
+            "differing_material_tiles": [],
+            "index": 11,
+            "max_rgba_difference": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "native_framebuffer_bytes_exact": true,
+            "outside_tolerance_pixels": 0,
+            "passed": true,
+            "png_file_bytes_exact": true,
+            "rgba_exact": true,
+            "rms_rgba_difference": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "changed_pixels": 0,
+            "differing_material_tiles": [],
+            "index": 12,
+            "max_rgba_difference": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "native_framebuffer_bytes_exact": true,
+            "outside_tolerance_pixels": 0,
+            "passed": true,
+            "png_file_bytes_exact": true,
+            "rgba_exact": true,
+            "rms_rgba_difference": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "changed_pixels": 0,
+            "differing_material_tiles": [],
+            "index": 13,
+            "max_rgba_difference": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "native_framebuffer_bytes_exact": true,
+            "outside_tolerance_pixels": 0,
+            "passed": true,
+            "png_file_bytes_exact": true,
+            "rgba_exact": true,
+            "rms_rgba_difference": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "changed_pixels": 0,
+            "differing_material_tiles": [],
+            "index": 14,
+            "max_rgba_difference": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "native_framebuffer_bytes_exact": true,
+            "outside_tolerance_pixels": 0,
+            "passed": true,
+            "png_file_bytes_exact": true,
+            "rgba_exact": true,
+            "rms_rgba_difference": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "changed_pixels": 0,
+            "differing_material_tiles": [],
+            "index": 15,
+            "max_rgba_difference": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "native_framebuffer_bytes_exact": true,
+            "outside_tolerance_pixels": 0,
+            "passed": true,
+            "png_file_bytes_exact": true,
+            "rgba_exact": true,
+            "rms_rgba_difference": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "material_coverage_requirement": {
+          "difference_from_empty_moat": "greater than 2/255 in any RGBA channel, PNG and native",
+          "material_ids": [
+            1,
+            20,
+            50,
+            81,
+            110,
+            131
+          ],
+          "minimum_interior_pixels_per_tile": 72,
+          "sampled_interior_pixels": 144
+        },
+        "native_framebuffer_requirement": "byte-exact; this candidate changes dispatch only, not shader arithmetic",
+        "passed": true,
+        "raw_framebuffer_validity": "RGBA8/RGBAF/RGBAH, exact byte count, finite channels",
+        "rgba_tolerance_byte_units": 2,
+        "schema": "play-pace003-palette-parity-comparison-v1",
+        "scope": "NONQUALIFYING isolated shader visual regression; not Main/PACE003",
+        "tolerance_basis": "Existing same-backend material presentation tolerance, fixed before run; alpha included"
+      },
+      "original": {
+        "artifact": 16347627824,
+        "bytes": 1296401799,
+        "cohort": "linux-visual-1",
+        "group": "visual",
+        "job": 148762749005,
+        "platform": "linux",
+        "sha256": "3f9166282b2f00a542af9139abae0a9cf96c7874a49a19e3f18a29b466b53554",
+        "shard": 1
+      },
+      "retained_members": 102,
+      "runtimes": {
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": {
+          "bytes": 6728272,
+          "sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": {
+          "bytes": 117219088,
+          "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e"
+        }
+      },
+      "source_archive_sha256": "7d3d0d088027742a62516fb1374b7e5b296681ef69d1040dfca5b30d9d61bc94",
+      "source_inputs_joined": 2788,
+      "status": "passed",
+      "whole_archive_members": 227
+    },
+    {
+      "bounded_artifact": 16350491437,
+      "cases": [
+        {
+          "case": "main-cold",
+          "context": {
+            "backend": "opengl3_angle",
+            "cache_state": "cold",
+            "display_server": "Windows",
+            "engine_path": "D:/a/_temp/palette-engine-9ef40bc6863749c9b3e76c21bc092134/Godot_v4.7-stable_win64.exe",
+            "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+            "execution_policy": {
+              "ok": true,
+              "path": "res://tests/support/ci_execution_policy.json",
+              "scale": 1.0,
+              "schema_version": 1,
+              "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "watchdogs": {
+                "complex_fixture_seconds": 3600.0,
+                "diagnostic_capture_seconds": 30.0,
+                "godot_import_seconds": 1200.0,
+                "graphical_case_seconds": 1200.0,
+                "hosted_job_minutes": 180.0,
+                "main_ack_seconds": 600.0,
+                "operation_seconds": 300.0,
+                "terminate_grace_seconds": 10.0
+              }
+            },
+            "fixture": "res://tests/play_palette_shader_main_probe.gd",
+            "fixture_sha256": "97422b0dca4dc0669fb7176ee7407be90c70de74300f421031c2777ff57a070a",
+            "godot": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "nonce": "0a48231211854b949a7ac7dc0658ea69",
+            "platform": "Windows",
+            "process_id": 3704,
+            "schema": "palette-qualification-context-v1",
+            "shader": {},
+            "source_revision": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+            "user_data_dir": "D:/a/cybersand/cybersand/build/palette-shader-windows-main-cache-0/qualification/main-cache/roaming/Godot/app_userdata/Cyber Sand Reference Sandbox",
+            "video_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+          },
+          "reduced": {
+            "construction_seconds": [
+              20.392267,
+              0.748669
+            ],
+            "joined_workers": 2,
+            "lifetimes": 2,
+            "request_to_readback_seconds": [
+              20.618131,
+              0.97434
+            ],
+            "retired_sessions": 2,
+            "timing_scope": "whole Main construction/request to actual readback; never compiler-only or FXC time"
+          },
+          "seconds": 27.529
+        },
+        {
+          "case": "main-warm",
+          "context": {
+            "backend": "opengl3_angle",
+            "cache_state": "warm",
+            "display_server": "Windows",
+            "engine_path": "D:/a/_temp/palette-engine-9ef40bc6863749c9b3e76c21bc092134/Godot_v4.7-stable_win64.exe",
+            "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+            "execution_policy": {
+              "ok": true,
+              "path": "res://tests/support/ci_execution_policy.json",
+              "scale": 1.0,
+              "schema_version": 1,
+              "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+              "watchdogs": {
+                "complex_fixture_seconds": 3600.0,
+                "diagnostic_capture_seconds": 30.0,
+                "godot_import_seconds": 1200.0,
+                "graphical_case_seconds": 1200.0,
+                "hosted_job_minutes": 180.0,
+                "main_ack_seconds": 600.0,
+                "operation_seconds": 300.0,
+                "terminate_grace_seconds": 10.0
+              }
+            },
+            "fixture": "res://tests/play_palette_shader_main_probe.gd",
+            "fixture_sha256": "97422b0dca4dc0669fb7176ee7407be90c70de74300f421031c2777ff57a070a",
+            "godot": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "nonce": "4db363514bb642688a785515e1c150ff",
+            "platform": "Windows",
+            "process_id": 3776,
+            "schema": "palette-qualification-context-v1",
+            "shader": {},
+            "source_revision": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+            "user_data_dir": "D:/a/cybersand/cybersand/build/palette-shader-windows-main-cache-0/qualification/main-cache/roaming/Godot/app_userdata/Cyber Sand Reference Sandbox",
+            "video_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+          },
+          "reduced": {
+            "construction_seconds": [
+              1.626354,
+              0.870684
+            ],
+            "joined_workers": 2,
+            "lifetimes": 2,
+            "request_to_readback_seconds": [
+              1.851784,
+              1.0951
+            ],
+            "retired_sessions": 2,
+            "timing_scope": "whole Main construction/request to actual readback; never compiler-only or FXC time"
+          },
+          "seconds": 6.675
+        }
+      ],
+      "cohort": "win32-main-cache-0",
+      "engine": {
+        "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+        "archive_size": 83764371,
+        "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "native_parity": null,
+      "original": {
+        "artifact": 16349515562,
+        "bytes": 1268851933,
+        "cohort": "win32-main-cache-0",
+        "group": "main-cache",
+        "job": 148762748981,
+        "platform": "win32",
+        "sha256": "627cb002d5d2fe28f0bc4d20c41f4998e1ee2e766cba08c849a85624a6d13002",
+        "shard": 0
+      },
+      "retained_members": 25,
+      "runtimes": {
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": {
+          "bytes": 7892480,
+          "sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26"
+        },
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": {
+          "bytes": 9985536,
+          "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+        }
+      },
+      "source_archive_sha256": "7d3d0d088027742a62516fb1374b7e5b296681ef69d1040dfca5b30d9d61bc94",
+      "source_inputs_joined": 2788,
+      "status": "passed",
+      "whole_archive_members": 105
+    }
+  ],
+  "custody_scope": {
+    "cache_authority": "complete independently hashed original member inventories equal original closed cache inventories",
+    "hosted_rehashed": "every full original provider ZIP and member, including omitted source archive and shader-cache bytes",
+    "locally_rehashed": "all six bounded ZIPs and every retained original source/log/receipt/pixel member",
+    "source_archive": "six hosted fresh exact-Git archive reproductions; no claim of local full-source-archive extraction",
+    "source_authority": "all2788 original execution inputs independently joined to immutableB Git blobs and explicit checkout/LFS forms"
+  },
+  "extraction_observer": "fbe9bfe429d2ef1183ba9a6e28d1b64f0a1e9cba",
+  "extraction_run": 48436785616,
+  "independent_reader_packages": {
+    "Pillow": "12.3.0",
+    "numpy": "2.3.5"
+  },
+  "limitations": [
+    "Hosted adapters do not qualify owner physical NVIDIA hardware.",
+    "Main cache qualification is not explicit complete-shader Main60 or graphical Mature acceptance.",
+    "Original v2 finished-image cross-backend diagnostic remains failed; v3 original acceptance unchanged."
+  ],
+  "original_run": 48432132803,
+  "schema": "cybersand.completion005.originalB-palette-independent-replay.v1",
+  "status": "PASS original registered six-cohort backend contract; retained adverse diagnostic explicit",
+  "totals": {
+    "full_original_members": 1201,
+    "natural_case_processes": 19,
+    "original_source_inputs": 2788,
+    "retained_original_bytes": 265521942,
+    "retained_original_members": 537
+  }
+}
