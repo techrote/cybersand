@@ -1,8 +1,10 @@
 # 006A compiler specimens and recovered causal boundary
 
-Status: Experimental / Draft / HOLD. Source construction is implemented. No
-compiler-performance, numerical or application result is asserted before the
-actual execution receipt exists.
+Status: Experimental / Draft / HOLD. Source construction and the first two
+actual direct compiler matrices are complete. Their adverse and weak outcomes,
+the pinned ANGLE policy, and the fresh B application bridge are recorded in
+`CAUSAL-UPDATE-01.md` and `CAUSAL-UPDATE-02.md`. No corrective runtime shader is
+selected and no numerical or startup admission is inferred from source checks.
 
 ## Exact recovered compiler path
 

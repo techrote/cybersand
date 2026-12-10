@@ -7,7 +7,7 @@ physical owner acceptance.
 
 ## Source and runtime custody
 
-`original-registration.json` seals 40 original fixture and reader inputs at
+`original-registration.json` seals 44 original fixture and reader inputs at
 `cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f`, tree
 `907bb921f42375afae6b2b909019b5682c7a3ecc`. The observer requires the executed
 checkout to descend from B and rejects modified original fixtures/readers.
@@ -137,6 +137,99 @@ historical reference checkout. These renderer-only staged projects require no
 native or Rapier extension materialization. Preserve `original/` inputs,
 reports and raw logs plus the child observation JSON files; fresh profile
 directory contents may be omitted from evidence uploads.
+
+## Original presentation populations
+
+Run one unchanged standalone family per hosted job:
+
+```sh
+python tools/admission_003/shader_compiler_006a/qualification/run_original_presentation.py \
+  --expected-source "$GITHUB_SHA" --godot-archive "$GODOT_ARCHIVE" \
+  --family sampling --output build/006a-sampling
+```
+
+| Family | Original smoke/full rows | Original process watchdogs |
+|---|---:|---|
+| `sampling` | 4 / 24 | Import 1200 s, smoke 180 s, full 1200 s |
+| `prepass` | 3 / 18 | Import 1200 s, smoke 180 s, full 1200 s |
+| `history` | 3 / 12 | Import 1200 s, smoke 180 s, full 1200 s |
+| `emission` | 8 / 44 | Import 1200 s, smoke 180 s, full 1200 s |
+| `palette` | Two separate smoke arms / 14 full | Import 1200 s, each smoke arm 180 s, full 1200 s |
+
+The first four families have 2580 seconds of total original process allowance;
+palette has 2760 seconds. Hosted step/job envelopes must also allow original
+metadata preparation, engine acquisition and artifact upload. The wrapper
+changes none of these individual process deadlines. It invokes the unchanged
+`probe_foundation_display_split.py` with its existing family switch and full
+population, through the existing isolated CLI. All five families are standalone
+and require no native rebuild. The original profile/cache observation still
+distinguishes shared project import from new per-child environment roots and
+does not claim a cold driver cache.
+
+The original script stages exact source inputs. The observer independently
+joins their bytes to the tested commit, authenticates each frozen reference,
+then replays the original numerical readers. History additionally joins the
+original Main source and vapour shader. Palette readback authenticates every
+original full-matrix raw framebuffer, exact fixed-time equality, original arm
+ordering and selected shader identity. No shader effects, HDR precision,
+first/steady predicates, adverse controls or numerical tolerances are altered.
+The original source registration seals the three additional fixtures exactly
+at B. Main application startup, native OpenGL historical identity and actual
+steady-state application cadence remain separate evidence populations.
+
+Sampling requires the original P3 reference commit above; emission requires
+`cd72696cf560958e88d12083ad8349548fe56699`. Palette additionally requires
+`9f5ff7bcc191220c945971708c1643c95df15a2d`,
+`ef137144e0f8cfa402c18e11d14dd9fddacddbca` and
+`076af7700dfe68e250118196b445bdf61da00e60`. Prepass/history require no frozen
+historical reference checkout. These original objects must be present in the
+source-pinned checkout; missing source fails closed.
+
+`check_presentation_adversaries.py --artifact-directory <original-zips>
+--output presentation-observer-adversaries.json` accepts only the five exact
+original B provider ZIP identities. Independent replay passed all five
+populations and rejected 71 adverse inputs, including missing/duplicate rows
+and terminals, wrong source/fixture/backend, altered clocks, forced completion,
+missing staged input, nonfinite/duplicate JSON, loss of first-frame equality or
+natural progression, original tolerance violations and corrupted raw palette
+pixels. This validates the observer; it is not fresh candidate rendering credit.
+
+The affected original particle population uses the complete project and actual
+native classification. Its original display-split CLI requires a fresh native
+build at the application commit, so the shader-only donor uses this explicitly
+separate retained-runtime observer:
+
+```sh
+python tools/admission_003/shader_compiler_006a/qualification/run_original_particles.py \
+  --expected-source "$GITHUB_SHA" --godot-archive "$GODOT_ARCHIVE" \
+  --output build/006a-particles
+```
+
+It calls the unchanged retained-runtime verifier before and after execution,
+requires B's published runtime/provenance/Rapier identities, and labels the
+native qualification environment with the verified genuine native source/build
+commit. The shader/application source remains the tested HEAD. No fresh build
+is implied. The original particle fixture, inherited prepass fixture, HDR
+reader and original Python numerical reader remain exact B bytes. Import1200,
+smoke180 and full1200 case clocks and command descriptors are the original
+values. The full population is not started if import or smoke fails.
+
+The original 6 smoke and 30 full rows require exact raw first/steady equality,
+original direct/cached ordering, valid source classification, live history and
+material-program edits, patch add/erase, unknown boundaries, R8 conditions and
+all three original fallback controls. Actual ANGLE and shader source identity
+are independently checked. Original fixture/reader checks pass both B positive
+populations and reject 20 deliberate corruptions:
+
+```sh
+python tools/admission_003/shader_compiler_006a/qualification/check_particle_adversaries.py \
+  --original-artifact 16350248932.zip --output particle-observer-adversaries.json
+```
+
+These two positive replays validate the reader against B's original source-built
+artifact; a new retained-runtime hosted execution is still required for a
+selected candidate. Native and Rapier libraries must be materialized exactly as
+for Main; this observer does not build or replace either runtime.
 
 ## Authentic original replay and adverse controls
 

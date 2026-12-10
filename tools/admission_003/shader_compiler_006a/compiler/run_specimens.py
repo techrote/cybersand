@@ -29,6 +29,7 @@ from specimens import (B, Q, COMPILER_SHA256, DXBC_SHA256, INPUT_SHA256,
 import once_specimens
 import structured_guards
 import independent_results
+import noise_leaf_loop
 
 ARTIFACT = 16288919309
 RUN = 48309818274
@@ -48,6 +49,8 @@ MATRICES = {
                 "ablate_growth", "ablate_ambient", "ambient_single_exit", "baseline"],
     "structured": ["baseline", "structured_guards", "structured_results",
                    "structured_results", "structured_guards", "baseline"],
+    "leaf-case": ["baseline", "noise_leaf_loop", "noise_leaf_loop_hint", "case_results_both",
+                  "case_results_both", "noise_leaf_loop_hint", "noise_leaf_loop", "baseline"],
 }
 GENERATOR_PATHS = {
     "bucket_both": ROOT / "tools/admission_003/shader_compiler_006a/build_bucket_specimens.py",
@@ -57,12 +60,15 @@ GENERATOR_PATHS = {
     "ambient_single_exit": ROOT / "tools/admission_003/shader_compiler_006a/build_ambient_specimens.py",
     "ablate_ambient": ROOT / "tools/admission_003/shader_compiler_006a/build_ambient_specimens.py",
     "ablate_growth": ROOT / "tools/admission_003/shader_compiler_006a/build_ambient_specimens.py",
+    "case_results_both": ROOT / "tools/admission_003/shader_compiler_006a/build_case_result_specimens.py",
 }
 GENERATOR_DEPENDENCIES = {name: [GENERATOR_PATHS["bucket_both"]]
-                          for name in ("inout_both", "exclusive_building", "ambient_single_exit", "ablate_ambient", "ablate_growth")}
+                          for name in ("inout_both", "exclusive_building", "ambient_single_exit", "ablate_ambient", "ablate_growth", "case_results_both")}
 
 
 def generate(raw, arm):
+    if arm in noise_leaf_loop.ARMS:
+        return noise_leaf_loop.generate_hlsl(raw, arm)
     if arm == "structured_guards":
         return structured_guards.generate_hlsl(raw)
     if arm == "structured_results":
@@ -96,6 +102,13 @@ def generate(raw, arm):
     elif arm == "exclusive_building":
         text, proof = module.transform(raw.decode("utf-8"), True)
         content = text.encode("utf-8")
+    elif arm == "case_results_both":
+        text, proofs = raw.decode("utf-8"), []
+        for family in ("building", "flair"):
+            text, family_proof = module.transform(text, family, True)
+            proofs.append(family_proof)
+        content = text.encode("utf-8")
+        proof = {"mechanism": "private case results inside the retained eight-ID switches", "families": proofs}
     else:
         text = raw.decode("utf-8")
         proofs = []
@@ -186,6 +199,11 @@ def main():
             for arm in once_specimens.ARMS:
                 (out / ("prospective-"+arm+"-material_palette.gdshader")).write_bytes(
                     once_specimens.generate_shader(shader, arm))
+        if any(arm in noise_leaf_loop.ARMS for arm in order):
+            report["noise_leaf_source_controls"] = noise_leaf_loop.local_controls(raw, shader)
+            prospective, prospective_proof = noise_leaf_loop.generate_shader(shader)
+            (out / "prospective-noise-leaf-material_palette.gdshader").write_bytes(prospective)
+            write_json(out / "prospective-noise-leaf-proof.json", prospective_proof)
         compiler = Path(os.environ["SystemRoot"]) / "System32/D3DCompiler_47.dll"
         compiler_id = probe.identity(compiler)
         require(compiler_id["sha256"] == COMPILER_SHA256, "Actual compiler module differs from original")
