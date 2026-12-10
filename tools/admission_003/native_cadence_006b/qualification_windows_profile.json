@@ -288,7 +288,15 @@
   "import_watchdog_seconds": 1200,
   "original_linux_baseline_receipt_sha256": "51c7bc26319b56b23cd17de9a3091225f243a9f3cad59ce42a9f561fe92d934b",
   "readback_seconds": 300.0,
-  "registry_population": 706,
+  "registry_population": 705,
+  "registry_population_addendum": {
+    "original_plan_value": 706,
+    "independently_observed_baseline_population": 705,
+    "independently_observed_candidate_population": 705,
+    "candidate_source": "3d15bff1bc6cb6c0016a041f552d9fb77f1de0f9",
+    "complete_descriptor_sha256": "3ec5299d5cd893df49a0b1b37b000a9f3995341329be42936a8e4febf2082d27",
+    "scope": "The earlier plan count included the subsequently renamed additive probe. The complete original B and candidate case descriptors match at705. Frozen producer-source profiles and all original execution receipts remain unchanged; this corrects plan metadata only."
+  },
   "requirements": [
     "Same-run genuine producer manifest verifies every current native compiled input, actual installed DLL SHA/size, exact Godot and retained Rapier identity before launch.",
     "Original case bodies, dependencies, case flags, registry watchdogs and readback predicates remain unchanged. No omitted, skipped, failed or unfinished applicable case may be reported as a targeted pass.",
