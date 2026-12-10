@@ -1,0 +1,93 @@
+name: Admission 003 006B retained application CPU samples
+
+on:
+  push:
+    branches: [renaissance/admission-003-native-cadence-006b]
+    paths: [.github/workflows/admission-003-native-cadence-006b-retained-modules.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: 006b-retained-modules-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+
+jobs:
+  retained-modules:
+    name: Read existing ${{ matrix.display }} application ETL
+    runs-on: windows-2022
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - display: headless
+            artifact: 16418640617
+          - display: angle
+            artifact: 16417539167
+    steps:
+      - name: Preserve exact checkout bytes
+        shell: bash
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+      - name: Recover exact frozen application reader source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 3d15bff1bc6cb6c0016a041f552d9fb77f1de0f9
+          path: application
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Download the retained original recording only
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ matrix.artifact }}
+          run-id: 48571796944
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: build/retained
+      - name: Compile read-only module decoder
+        shell: cmd
+        timeout-minutes: 5
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b %errorlevel%
+          mkdir build\decoder
+          cl /nologo /std:c++17 /O2 /EHsc /W4 tools\admission_003\native_cadence_006b\timing_etw_modules.cpp /Fe:build\decoder\modules.exe /Fo:build\decoder\modules.obj /link advapi32.lib tdh.lib >build\decoder\build.log 2>&1
+          if errorlevel 1 exit /b %errorlevel%
+      - name: Read existing samples and replay original scheduler joins
+        shell: bash
+        timeout-minutes: 8
+        run: |
+          python -B tools/admission_003/native_cadence_006b/timing_etw_modules_test.py
+          python -B tools/admission_003/native_cadence_006b/timing_etw_modules.py \
+            --application build/retained/application-trace/application-trace.json \
+            --application-root application \
+            --scheduler-join build/retained/application-join/application-etw-join.json \
+            --scheduler-decoded build/retained/application-join/scheduler-events.jsonl \
+            --decoder build/decoder/modules.exe --output build/module-join
+      - name: Retain decoder, samples, failures and interpretation
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: 006b-retained-modules-${{ matrix.display }}-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            build/decoder/
+            build/module-join/
+          if-no-files-found: error
+          retention-days: 90
