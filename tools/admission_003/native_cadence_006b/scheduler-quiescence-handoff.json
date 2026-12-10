@@ -1,0 +1,736 @@
+{
+  "actual_applications": [
+    {
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "native_sha256": "f40a3147e54539359e92b10c0c3f914de0cc91f26eac8b246983892e244ec314",
+      "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "source": "011fd93ae861f56dea075a405c91184202ea966c",
+      "tree": "9add69d2b798e2edc4d2d93ff8e0e6aa9c117604"
+    },
+    {
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "native_sha256": "f40a3147e54539359e92b10c0c3f914de0cc91f26eac8b246983892e244ec314",
+      "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "source": "8fb73be009113ebe4e40646659a8a6b7466afee3",
+      "tree": "627d40d3d30f7f97ca9300f0a16c9448db1336e6"
+    }
+  ],
+  "actual_steps_total": 1024,
+  "actual_work_identity_sha256": "8c93693398d858be0eb24de09b4e5211e9562e9189b67137534523f40c7f36c8",
+  "compiled_input_count": 157,
+  "compiled_input_join_receipt": "evidence/scheduler/quiescence-native157-equivalence.json",
+  "compiled_source": "02ee99eb882890301af2946c4566ab8b64e587eb",
+  "continuous_cadence_claim": false,
+  "controlled_protocol_checks": 600,
+  "cost_abba": [
+    {
+      "arm": 0,
+      "checks": 1508,
+      "enabled": false,
+      "helper_costs": [
+        {
+          "actual_steps": 64,
+          "added_sidecar_copy_ms": {
+            "count": 64,
+            "mean": 0.013234375,
+            "p50": 0.012,
+            "p95": 0.014,
+            "p99": 0.051,
+            "worst": 0.051
+          },
+          "fixture": "wall",
+          "helper_wall_ms": {
+            "count": 64,
+            "mean": 0.002765625,
+            "p50": 0.002,
+            "p95": 0.003,
+            "p99": 0.023,
+            "worst": 0.023
+          },
+          "scope": "Actual same-owner entry/return elapsed while mailbox mutex held, including preemption; excludes final caller store/unlock and separately measured observer packing. This is wall time, not isolated CPU time."
+        },
+        {
+          "actual_steps": 64,
+          "added_sidecar_copy_ms": {
+            "count": 64,
+            "mean": 0.025296875,
+            "p50": 0.012,
+            "p95": 0.063,
+            "p99": 0.263,
+            "worst": 0.263
+          },
+          "fixture": "falling_water",
+          "helper_wall_ms": {
+            "count": 64,
+            "mean": 0.002453125,
+            "p50": 0.002,
+            "p95": 0.003,
+            "p99": 0.006,
+            "worst": 0.006
+          },
+          "scope": "Actual same-owner entry/return elapsed while mailbox mutex held, including preemption; excludes final caller store/unlock and separately measured observer packing. This is wall time, not isolated CPU time."
+        }
+      ],
+      "identity": "8c93693398d858be0eb24de09b4e5211e9562e9189b67137534523f40c7f36c8",
+      "owner_cpu_ms": [
+        590.597778,
+        820.053756
+      ],
+      "phases": [
+        {
+          "direct_quiescent_successors": 0,
+          "false_gallery_predicates": 59,
+          "fixture": "wall",
+          "ordinary_paused_coalescences": null,
+          "partial_locked_tail_ms": null,
+          "partial_locked_tail_scope": "From predecessor handoff stamp through completed-ticket/trace/observer work and value clone to successor stamp; excludes some metadata work and mutex release afterward, so not full extra clone cost",
+          "steps": 64,
+          "unpaused_snapshots": 62
+        },
+        {
+          "direct_quiescent_successors": 0,
+          "false_gallery_predicates": 53,
+          "fixture": "falling_water",
+          "ordinary_paused_coalescences": null,
+          "partial_locked_tail_ms": null,
+          "partial_locked_tail_scope": "From predecessor handoff stamp through completed-ticket/trace/observer work and value clone to successor stamp; excludes some metadata work and mutex release afterward, so not full extra clone cost",
+          "steps": 64,
+          "unpaused_snapshots": 63
+        }
+      ],
+      "source": "8fb73be009113ebe4e40646659a8a6b7466afee3"
+    },
+    {
+      "arm": 1,
+      "checks": 1887,
+      "enabled": true,
+      "helper_costs": [
+        {
+          "actual_steps": 64,
+          "added_sidecar_copy_ms": {
+            "count": 64,
+            "mean": 0.022515625,
+            "p50": 0.013,
+            "p95": 0.042,
+            "p99": 0.357,
+            "worst": 0.357
+          },
+          "fixture": "wall",
+          "helper_wall_ms": {
+            "count": 64,
+            "mean": 0.78490625,
+            "p50": 0.53,
+            "p95": 1.012,
+            "p99": 12.536,
+            "worst": 12.536
+          },
+          "scope": "Actual same-owner entry/return elapsed while mailbox mutex held, including preemption; excludes final caller store/unlock and separately measured observer packing. This is wall time, not isolated CPU time."
+        },
+        {
+          "actual_steps": 64,
+          "added_sidecar_copy_ms": {
+            "count": 64,
+            "mean": 0.017609375,
+            "p50": 0.013,
+            "p95": 0.037,
+            "p99": 0.094,
+            "worst": 0.094
+          },
+          "fixture": "falling_water",
+          "helper_wall_ms": {
+            "count": 64,
+            "mean": 0.706546875,
+            "p50": 0.606,
+            "p95": 1.372,
+            "p99": 2.45,
+            "worst": 2.45
+          },
+          "scope": "Actual same-owner entry/return elapsed while mailbox mutex held, including preemption; excludes final caller store/unlock and separately measured observer packing. This is wall time, not isolated CPU time."
+        }
+      ],
+      "identity": "8c93693398d858be0eb24de09b4e5211e9562e9189b67137534523f40c7f36c8",
+      "owner_cpu_ms": [
+        618.394288,
+        958.326271
+      ],
+      "phases": [
+        {
+          "direct_quiescent_successors": 62,
+          "false_gallery_predicates": 0,
+          "fixture": "wall",
+          "ordinary_paused_coalescences": 2,
+          "partial_locked_tail_ms": {
+            "count": 62,
+            "mean": 0.6382741935483871,
+            "p50": 0.532,
+            "p95": 0.936,
+            "p99": 4.023,
+            "worst": 4.023
+          },
+          "partial_locked_tail_scope": "From predecessor handoff stamp through completed-ticket/trace/observer work and value clone to successor stamp; excludes some metadata work and mutex release afterward, so not full extra clone cost",
+          "steps": 64,
+          "unpaused_snapshots": 0
+        },
+        {
+          "direct_quiescent_successors": 61,
+          "false_gallery_predicates": 0,
+          "fixture": "falling_water",
+          "ordinary_paused_coalescences": 3,
+          "partial_locked_tail_ms": {
+            "count": 61,
+            "mean": 0.7197213114754099,
+            "p50": 0.626,
+            "p95": 0.935,
+            "p99": 2.44,
+            "worst": 2.44
+          },
+          "partial_locked_tail_scope": "From predecessor handoff stamp through completed-ticket/trace/observer work and value clone to successor stamp; excludes some metadata work and mutex release afterward, so not full extra clone cost",
+          "steps": 64,
+          "unpaused_snapshots": 0
+        }
+      ],
+      "source": "8fb73be009113ebe4e40646659a8a6b7466afee3"
+    },
+    {
+      "arm": 2,
+      "checks": 1889,
+      "enabled": true,
+      "helper_costs": [
+        {
+          "actual_steps": 64,
+          "added_sidecar_copy_ms": {
+            "count": 64,
+            "mean": 0.017359375,
+            "p50": 0.014,
+            "p95": 0.037,
+            "p99": 0.072,
+            "worst": 0.072
+          },
+          "fixture": "wall",
+          "helper_wall_ms": {
+            "count": 64,
+            "mean": 0.7664375,
+            "p50": 0.6,
+            "p95": 1.813,
+            "p99": 3.0,
+            "worst": 3.0
+          },
+          "scope": "Actual same-owner entry/return elapsed while mailbox mutex held, including preemption; excludes final caller store/unlock and separately measured observer packing. This is wall time, not isolated CPU time."
+        },
+        {
+          "actual_steps": 64,
+          "added_sidecar_copy_ms": {
+            "count": 64,
+            "mean": 0.015984375,
+            "p50": 0.014,
+            "p95": 0.029,
+            "p99": 0.059,
+            "worst": 0.059
+          },
+          "fixture": "falling_water",
+          "helper_wall_ms": {
+            "count": 64,
+            "mean": 1.01484375,
+            "p50": 0.742,
+            "p95": 2.91,
+            "p99": 5.129,
+            "worst": 5.129
+          },
+          "scope": "Actual same-owner entry/return elapsed while mailbox mutex held, including preemption; excludes final caller store/unlock and separately measured observer packing. This is wall time, not isolated CPU time."
+        }
+      ],
+      "identity": "8c93693398d858be0eb24de09b4e5211e9562e9189b67137534523f40c7f36c8",
+      "owner_cpu_ms": [
+        668.700931,
+        963.917487
+      ],
+      "phases": [
+        {
+          "direct_quiescent_successors": 62,
+          "false_gallery_predicates": 0,
+          "fixture": "wall",
+          "ordinary_paused_coalescences": 2,
+          "partial_locked_tail_ms": {
+            "count": 62,
+            "mean": 0.7625967741935483,
+            "p50": 0.613,
+            "p95": 1.735,
+            "p99": 3.622,
+            "worst": 3.622
+          },
+          "partial_locked_tail_scope": "From predecessor handoff stamp through completed-ticket/trace/observer work and value clone to successor stamp; excludes some metadata work and mutex release afterward, so not full extra clone cost",
+          "steps": 64,
+          "unpaused_snapshots": 0
+        },
+        {
+          "direct_quiescent_successors": 63,
+          "false_gallery_predicates": 0,
+          "fixture": "falling_water",
+          "ordinary_paused_coalescences": 1,
+          "partial_locked_tail_ms": {
+            "count": 63,
+            "mean": 0.977984126984127,
+            "p50": 0.738,
+            "p95": 2.834,
+            "p99": 5.033,
+            "worst": 5.033
+          },
+          "partial_locked_tail_scope": "From predecessor handoff stamp through completed-ticket/trace/observer work and value clone to successor stamp; excludes some metadata work and mutex release afterward, so not full extra clone cost",
+          "steps": 64,
+          "unpaused_snapshots": 0
+        }
+      ],
+      "source": "8fb73be009113ebe4e40646659a8a6b7466afee3"
+    },
+    {
+      "arm": 3,
+      "checks": 1508,
+      "enabled": false,
+      "helper_costs": [
+        {
+          "actual_steps": 64,
+          "added_sidecar_copy_ms": {
+            "count": 64,
+            "mean": 0.013234375,
+            "p50": 0.012,
+            "p95": 0.016,
+            "p99": 0.054,
+            "worst": 0.054
+          },
+          "fixture": "wall",
+          "helper_wall_ms": {
+            "count": 64,
+            "mean": 0.002046875,
+            "p50": 0.002,
+            "p95": 0.003,
+            "p99": 0.004,
+            "worst": 0.004
+          },
+          "scope": "Actual same-owner entry/return elapsed while mailbox mutex held, including preemption; excludes final caller store/unlock and separately measured observer packing. This is wall time, not isolated CPU time."
+        },
+        {
+          "actual_steps": 64,
+          "added_sidecar_copy_ms": {
+            "count": 64,
+            "mean": 0.015046875,
+            "p50": 0.012,
+            "p95": 0.014,
+            "p99": 0.151,
+            "worst": 0.151
+          },
+          "fixture": "falling_water",
+          "helper_wall_ms": {
+            "count": 64,
+            "mean": 0.001765625,
+            "p50": 0.002,
+            "p95": 0.002,
+            "p99": 0.002,
+            "worst": 0.002
+          },
+          "scope": "Actual same-owner entry/return elapsed while mailbox mutex held, including preemption; excludes final caller store/unlock and separately measured observer packing. This is wall time, not isolated CPU time."
+        }
+      ],
+      "identity": "8c93693398d858be0eb24de09b4e5211e9562e9189b67137534523f40c7f36c8",
+      "owner_cpu_ms": [
+        598.731111,
+        692.021124
+      ],
+      "phases": [
+        {
+          "direct_quiescent_successors": 0,
+          "false_gallery_predicates": 63,
+          "fixture": "wall",
+          "ordinary_paused_coalescences": null,
+          "partial_locked_tail_ms": null,
+          "partial_locked_tail_scope": "From predecessor handoff stamp through completed-ticket/trace/observer work and value clone to successor stamp; excludes some metadata work and mutex release afterward, so not full extra clone cost",
+          "steps": 64,
+          "unpaused_snapshots": 63
+        },
+        {
+          "direct_quiescent_successors": 0,
+          "false_gallery_predicates": 49,
+          "fixture": "falling_water",
+          "ordinary_paused_coalescences": null,
+          "partial_locked_tail_ms": null,
+          "partial_locked_tail_scope": "From predecessor handoff stamp through completed-ticket/trace/observer work and value clone to successor stamp; excludes some metadata work and mutex release afterward, so not full extra clone cost",
+          "steps": 64,
+          "unpaused_snapshots": 63
+        }
+      ],
+      "source": "8fb73be009113ebe4e40646659a8a6b7466afee3"
+    }
+  ],
+  "default_selection": false,
+  "disposition": "EXPERIMENTAL_DEFAULT_OFF",
+  "evidence_manifest": [
+    {
+      "bytes": 19997,
+      "path": "evidence/scheduler/quiescence-reader-controls.json",
+      "sha256": "036507170a3508e4922d106dcd3ffd0f1bb7ac1b6db17ba4ecbcb2192a908bb5"
+    },
+    {
+      "bytes": 55708,
+      "path": "evidence/scheduler/quiescence-native157-equivalence.json",
+      "sha256": "130e117bd66a4faada5b623366f4d49f2b101935ff23a2a0d4b8f3a1ce91c7c8"
+    },
+    {
+      "bytes": 4354,
+      "path": "evidence/scheduler/pause-quiescence-source-join.json",
+      "sha256": "2a7808d41404bf25179159767884efef38fe94d7a1fa18955585e8365d413fd9"
+    },
+    {
+      "bytes": 15880,
+      "path": "evidence/scheduler/006c-step-gallery-0.json",
+      "sha256": "1e834f43c2a33826262343420ab3ac717416c5d6d816e8fc370e2b2cd874e3cd"
+    },
+    {
+      "bytes": 9637,
+      "path": "evidence/scheduler/006c-step-gallery-1.json",
+      "sha256": "01229301bf4a9beb4df3c7077739964687998b7a50094e683906d86c5b3fc824"
+    },
+    {
+      "bytes": 215029,
+      "path": "evidence/scheduler/pause-quiescence-local/progress.json",
+      "sha256": "d991982a5f857162c8a1ee24d9351a93792c606c21a1b4a5e0ea0f3c8c746609"
+    },
+    {
+      "bytes": 229285,
+      "path": "evidence/scheduler/pause-quiescence-local/qualification.json",
+      "sha256": "287fd2c7a74376acfcc54eea37cc63f21649fad73f9ecd5198be20ff34e9b808"
+    },
+    {
+      "bytes": 483,
+      "path": "evidence/scheduler/pause-quiescence-local/quiescence-contract.log",
+      "sha256": "55dea641ba2d82715c927dd86018703f3c51415dde276936e99f1c634d59f4d0"
+    },
+    {
+      "bytes": 168361,
+      "path": "evidence/scheduler/pause-quiescence-local/quiescence-readback-0.json",
+      "sha256": "1f6f35e3a6716a1b4440bf806e6be86e470a6db58355bae20e5d7ca916a623ec"
+    },
+    {
+      "bytes": 168177,
+      "path": "evidence/scheduler/pause-quiescence-local/quiescence-readback-1.json",
+      "sha256": "a34055cf4a6b4bac8f50242e29f522ffcaf66efa8c22766042a68f4ec9e5a16f"
+    },
+    {
+      "bytes": 168158,
+      "path": "evidence/scheduler/pause-quiescence-local/quiescence-readback-2.json",
+      "sha256": "f7b3244dc38a9d52a349393d1b9d72e72063bf8e0012adbc91e67b2551f7aa77"
+    },
+    {
+      "bytes": 168356,
+      "path": "evidence/scheduler/pause-quiescence-local/quiescence-readback-3.json",
+      "sha256": "b470e1d7f9847df28ad0da287f22d4d6d8c16b87cefb1693dece01a9431bb99f"
+    },
+    {
+      "bytes": 131703,
+      "path": "evidence/scheduler/pause-quiescence-local/step-0-reference-readback.json",
+      "sha256": "74f5284b0f4f685fad801062363bbcdf3d07972e9af4b27ccac122d56d19f7dd"
+    },
+    {
+      "bytes": 1704122,
+      "path": "evidence/scheduler/pause-quiescence-local/step-0-reference.json",
+      "sha256": "c1a1fbbc083a196aec1c62c3a88ea06a0d287b9dcaada4e4456bc3ddccc60ff2"
+    },
+    {
+      "bytes": 2278,
+      "path": "evidence/scheduler/pause-quiescence-local/step-0-reference.log",
+      "sha256": "6409959eae151514c2dc451003e91dc4778c7dd93cee851e09dde1957dfc0c61"
+    },
+    {
+      "bytes": 131705,
+      "path": "evidence/scheduler/pause-quiescence-local/step-1-quiescent-readback.json",
+      "sha256": "53695ef60cc349b732bb2c200743fe0acaf212ffec29846b56e612664542e29b"
+    },
+    {
+      "bytes": 1716504,
+      "path": "evidence/scheduler/pause-quiescence-local/step-1-quiescent.json",
+      "sha256": "951cc02887ff71ab9cbe545787aafc1a9bdd13f6b3ea4d2c1e93c0c536ece62d"
+    },
+    {
+      "bytes": 2278,
+      "path": "evidence/scheduler/pause-quiescence-local/step-1-quiescent.log",
+      "sha256": "af84d29ac505bd298f13712081ec957915a93ac278a36f480138435e10a0121b"
+    },
+    {
+      "bytes": 131702,
+      "path": "evidence/scheduler/pause-quiescence-local/step-2-quiescent-readback.json",
+      "sha256": "49aa2cbdfd29a2f29072f1ddc063f6bb1c3e7faa693677fadf5be0592e54997f"
+    },
+    {
+      "bytes": 1717898,
+      "path": "evidence/scheduler/pause-quiescence-local/step-2-quiescent.json",
+      "sha256": "5426577fb3ec1f950bc8bcda6254b3ec8cf472cc1e603311d6cb23af073795c0"
+    },
+    {
+      "bytes": 2278,
+      "path": "evidence/scheduler/pause-quiescence-local/step-2-quiescent.log",
+      "sha256": "ca0f123e291e5e26e9b59022f2f3c939d3f13b0c815ec17f6eeab80f1ef24cf4"
+    },
+    {
+      "bytes": 131691,
+      "path": "evidence/scheduler/pause-quiescence-local/step-3-reference-readback.json",
+      "sha256": "4b4a81101d7b265f829774f524574210545730d15a38b2141b4e870b8eeff5bd"
+    },
+    {
+      "bytes": 1707074,
+      "path": "evidence/scheduler/pause-quiescence-local/step-3-reference.json",
+      "sha256": "90d5c0c0223a45d94450aa032a903a19cbaacdbae74d45df7ed2aa17873b2755"
+    },
+    {
+      "bytes": 2278,
+      "path": "evidence/scheduler/pause-quiescence-local/step-3-reference.log",
+      "sha256": "da97999a26781255f1b41aec37d68083ab460c27d1a696a1a0348ace64d777a6"
+    },
+    {
+      "bytes": 2412,
+      "path": "evidence/scheduler/pause-quiescence-local/strict-originals-replay.json",
+      "sha256": "767f5ff5bf58fe85dd57d74615bdeb601e60d11b646b850e414257f65e6aeae7"
+    },
+    {
+      "bytes": 1330,
+      "path": "evidence/scheduler/pause-quiescence-local/strict-step-replay.json",
+      "sha256": "cb554f1d8c181f48aa0bed83dc52ca804f098fb1dc5c0f369b507fae399d4692"
+    },
+    {
+      "bytes": 316,
+      "path": "evidence/scheduler/pause-quiescence-local/test_render_cadence_contract.log",
+      "sha256": "ac5bb84604b54e334bd3044bf09decde1e09485e95b81f3c6badb6b9af738db6"
+    },
+    {
+      "bytes": 305,
+      "path": "evidence/scheduler/pause-quiescence-local/test_render_cadence_worker.log",
+      "sha256": "09f8efa8a366aa038d2f90f3aef5a08cc658b69fdf6fd475941289f911710789"
+    },
+    {
+      "bytes": 407,
+      "path": "evidence/scheduler/pause-quiescence-local/test_workbench_paused_step_adoption.log",
+      "sha256": "468a8ca75184580388cfe100da1910e77a998a288e2240466f67486da1d3f97b"
+    },
+    {
+      "bytes": 416,
+      "path": "evidence/scheduler/pause-quiescence-local/test_workbench_paused_step_intent.log",
+      "sha256": "692c6eb18a9f56e1ba3fd731d82b8d621127027e1ae5a6eae2855a511cb208e1"
+    },
+    {
+      "bytes": 832,
+      "path": "evidence/scheduler/pause-quiescence-local/test_workbench_step_completion_admission.log",
+      "sha256": "136840e2a976e997c11dc2ef4ce9b289b1341ddbf79949114b49b6b08643c6b8"
+    },
+    {
+      "bytes": 17857,
+      "path": "evidence/scheduler/pause-quiescence-local/test_workbench_step_material_completion.log",
+      "sha256": "091aa045497b9837ccd7103cf5e640897f7c80b54db11df5c3a649d04ab84330"
+    },
+    {
+      "bytes": 78149,
+      "path": "evidence/scheduler/pause-quiescence-local/test_workbench_wave.log",
+      "sha256": "ff4595c9db11b0ab37883541a53aabae3b765aad2779c854f57b713d79adafc0"
+    },
+    {
+      "bytes": 169686,
+      "path": "evidence/scheduler/pause-quiescence-cost/cost-readback-0.json",
+      "sha256": "ca4aab5509df8aad44b2b8ab9b2f3d785a5741355d9bfa6842330c4d04266476"
+    },
+    {
+      "bytes": 169501,
+      "path": "evidence/scheduler/pause-quiescence-cost/cost-readback-1.json",
+      "sha256": "46c1545e9070b4515001aab9f01e67dd10e3e91f5b4ce5bee17131bae3cf05f1"
+    },
+    {
+      "bytes": 169473,
+      "path": "evidence/scheduler/pause-quiescence-cost/cost-readback-2.json",
+      "sha256": "d34bd70450cf3ff13f7b4aa64d95059780160331c900fca4076d510adb545de6"
+    },
+    {
+      "bytes": 169688,
+      "path": "evidence/scheduler/pause-quiescence-cost/cost-readback-3.json",
+      "sha256": "9bdebc31a355b2bde38f802af60cdaaae2bd6581a6c063f695e9bb491dbb8a88"
+    },
+    {
+      "bytes": 12218,
+      "path": "evidence/scheduler/pause-quiescence-cost/cost-summary.json",
+      "sha256": "8434122f9be678abbaf8a2851140d2753eec8cd4433257cb6b07542dc71c1944"
+    },
+    {
+      "bytes": 15782,
+      "path": "evidence/scheduler/pause-quiescence-cost/progress.json",
+      "sha256": "bbfef25268f0af023fafda805d755ab5a917cd1550c1b4f0f814e457e5bcab61"
+    },
+    {
+      "bytes": 20108,
+      "path": "evidence/scheduler/pause-quiescence-cost/qualification.json",
+      "sha256": "ea685343afd2bffb7593c95fec6030f96377483e1e7dcacea2ea56fa54c24ee1"
+    },
+    {
+      "bytes": 1783184,
+      "path": "evidence/scheduler/pause-quiescence-cost/step-0-reference.json",
+      "sha256": "05ada459d2a5b5c0ebe28e3f89edb9dbb0e5daf8b1ff5623741c3f2d91e80439"
+    },
+    {
+      "bytes": 2277,
+      "path": "evidence/scheduler/pause-quiescence-cost/step-0-reference.log",
+      "sha256": "01ab88190306632f3660eac2ceb4e7bfe70e6972f6758892b86db735dceef0c3"
+    },
+    {
+      "bytes": 1824437,
+      "path": "evidence/scheduler/pause-quiescence-cost/step-1-quiescent.json",
+      "sha256": "eb9eb79a8ec13fc89f2e0ec77f9877bd627207bfa8e9efc4aaca39eb1cdf60d6"
+    },
+    {
+      "bytes": 2277,
+      "path": "evidence/scheduler/pause-quiescence-cost/step-1-quiescent.log",
+      "sha256": "f55ef0cb33c2af379afe5197608e3c890cec27d0c460c018dd1e1daa8c6e7bed"
+    },
+    {
+      "bytes": 1825911,
+      "path": "evidence/scheduler/pause-quiescence-cost/step-2-quiescent.json",
+      "sha256": "3a8fa85b24acbf3f96f630d1d3d4e2571e6c01a06984fb0dbcc059eb140d7146"
+    },
+    {
+      "bytes": 2277,
+      "path": "evidence/scheduler/pause-quiescence-cost/step-2-quiescent.log",
+      "sha256": "05cc7d93ed28cd116f3063aec14dd554872bc2fafa8cc8c34d5ed9b0938135ad"
+    },
+    {
+      "bytes": 1781606,
+      "path": "evidence/scheduler/pause-quiescence-cost/step-3-reference.json",
+      "sha256": "2f35e37b5b4cabc49b9551ca16c91b029965244cf93df22bff1719cd58692659"
+    },
+    {
+      "bytes": 2277,
+      "path": "evidence/scheduler/pause-quiescence-cost/step-3-reference.log",
+      "sha256": "88a2916a1ef969bfda2ff56ef923bfb4a01e12b4dcd1fef90c9644de17d8fa99"
+    }
+  ],
+  "first_abba": [
+    {
+      "actual_work_identity_sha256": "8c93693398d858be0eb24de09b4e5211e9562e9189b67137534523f40c7f36c8",
+      "checks": 1506,
+      "false_gallery": 109,
+      "file": "step-0-reference.json",
+      "quiescent_proofs": 0,
+      "unpaused_snapshots": 125
+    },
+    {
+      "actual_work_identity_sha256": "8c93693398d858be0eb24de09b4e5211e9562e9189b67137534523f40c7f36c8",
+      "checks": 1886,
+      "false_gallery": 0,
+      "file": "step-1-quiescent.json",
+      "quiescent_proofs": 124,
+      "unpaused_snapshots": 0
+    },
+    {
+      "actual_work_identity_sha256": "8c93693398d858be0eb24de09b4e5211e9562e9189b67137534523f40c7f36c8",
+      "checks": 1889,
+      "false_gallery": 0,
+      "file": "step-2-quiescent.json",
+      "quiescent_proofs": 127,
+      "unpaused_snapshots": 0
+    },
+    {
+      "actual_work_identity_sha256": "8c93693398d858be0eb24de09b4e5211e9562e9189b67137534523f40c7f36c8",
+      "checks": 1506,
+      "false_gallery": 115,
+      "file": "step-3-reference.json",
+      "quiescent_proofs": 0,
+      "unpaused_snapshots": 126
+    }
+  ],
+  "native_rebuilt_for_followup": false,
+  "option": {
+    "default_enabled": false,
+    "enabled_value": "1",
+    "environment": "CYBERSAND_NATIVE_STEP_QUIESCENCE"
+  },
+  "original_cases": [
+    {
+      "case": "test_workbench_paused_step_intent",
+      "result": {
+        "checks": 302,
+        "embedded_result_sha256": "0752ca62a30bf1fc1ad8e9e697bedf732caa0be5ae8fb957ee8d53e95266baf9",
+        "physical_credit": null,
+        "scope": "Controlled copied values and real protocol/consumer code; no native/Rapier execution or timing acceptance"
+      }
+    },
+    {
+      "case": "test_workbench_paused_step_adoption",
+      "result": {
+        "checks": 157,
+        "embedded_result_sha256": "c08ed8223c6503139198a6d26295f606e64cf67d23486f6507d037e7cb6d49e9",
+        "physical_credit": null,
+        "scope": "Controlled immutable packets and real owner callbacks; no native/render/performance acceptance"
+      }
+    },
+    {
+      "case": "test_workbench_step_completion_admission",
+      "result": {
+        "checks": 268,
+        "embedded_result_sha256": "8ac1d0c7dd89785fb42e217c1ae8ecf7055bc7533412cc960f1d70c0a3a5d976",
+        "physical_credit": null,
+        "scope": "Controlled copied values and actual private protocol; no native/Rapier tick, engine timing or Mature acceptance"
+      }
+    },
+    {
+      "case": "test_workbench_step_material_completion",
+      "result": {
+        "checks": 33,
+        "embedded_result_sha256": "8da017ca073f30264f87e7e9c5b6bce43fe9ab443931e01d51ea4d583ef3bfd9",
+        "physical_credit": null,
+        "scope": "Real Main/native Step and immutable material publication; no graphical, timing or Mature acceptance"
+      }
+    },
+    {
+      "case": "test_render_cadence_contract",
+      "result": {
+        "checks": 65,
+        "failures": [],
+        "observations": 8,
+        "platform": "Linux"
+      }
+    },
+    {
+      "case": "test_render_cadence_worker",
+      "result": {
+        "complete_original_marker": "RENDER_CADENCE_WORKER: 43 checks, 0 failures; native=5 publications=4 holds=3 ACK=1"
+      }
+    },
+    {
+      "case": "test_workbench_wave",
+      "result": {
+        "assertions": 1274,
+        "embedded_result_sha256": "dcf2d0a7e438537959811f9a0ca79ec1b4da1c9d62ad0e64495f9372191c4329",
+        "physical_credit": null,
+        "scope": null
+      }
+    }
+  ],
+  "original_graphical_mature_acceptance": false,
+  "production_commit": "ebfe5938d187a5d1968a43f007b5149ee436ce88",
+  "production_file": "godot/scripts/simulation_worker.gd",
+  "production_file_sha256": "8550cf763f95976e333d5f65c716af4532762cabf2112ccc2e94a768c859c3c3",
+  "production_tree": "62fc361877f0adab7c798084dae55ff5a33d536c",
+  "protected_interfaces_unchanged": [
+    "main.gd",
+    "shared_workbench.gd",
+    "simulation_snapshot.gd",
+    "completed ticking snapshot and original completion helper",
+    "old pause ACK",
+    "native tick count and timestamps",
+    "render payload and image identity",
+    "physical mailbox and Rapier ownership",
+    "original fixtures and watchdogs",
+    "historical scientific goldens"
+  ],
+  "remaining_conditions": [
+    "Windows qualification remains separate and pending at report creation",
+    "Original graphical fixture completion remains separate",
+    "No attribution of 11 no-current-ticket cross-mission rows",
+    "Elapsed helper cost includes preemption and retains 12.536ms worst; no kernel cause asserted",
+    "Whole-owner CPU is measured and includes observed increases; no isolated helper CPU or CPU-saving claim",
+    "No native or GDS result is relabeled to a different executed application source"
+  ],
+  "schema": "cybersand.006b.scheduler-quiescence-handoff.v1",
+  "strict_metadata_adverse_rejections": 134
+}

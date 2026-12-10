@@ -1,0 +1,258 @@
+name: Admission 003 006B paused Step quiescence targeted qualification
+
+on:
+  push:
+    branches: [renaissance/admission-003-native-cadence-006b]
+    paths: [.github/workflows/admission-003-native-cadence-006b-quiescence.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: 006b-quiescence-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+  APPLICATION_SOURCE: 33617b3fdf2c1b4984e863c2afbe3d8ae5f6f9d1
+  COMPILED_SOURCE: 02ee99eb882890301af2946c4566ab8b64e587eb
+  PRODUCER_RUN: '48586115226'
+
+jobs:
+  artifacts:
+    name: Authenticate existing unchanged native producer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      native_id: ${{ steps.select.outputs.native_id }}
+      rapier_id: ${{ steps.select.outputs.rapier_id }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+      - name: Select immutable successful02ee artifacts without rebuilding
+        id: select
+        timeout-minutes: 20
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          python3 -B tools/admission_003/native_cadence_006b/timing_select_step_producer.py
+          --source "$COMPILED_SOURCE" --run-id "$PRODUCER_RUN"
+          --output build/quiescence-producer-selection.json
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: 006b-quiescence-producer-selection-${{ github.run_id }}
+          path: build/quiescence-producer-selection.json
+          if-no-files-found: error
+          retention-days: 90
+
+  qualification:
+    name: New GDS quiescence ${{ matrix.task }} (${{ matrix.display }})
+    needs: [artifacts]
+    runs-on: windows-2022
+    timeout-minutes: ${{ matrix.job_minutes }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - task: originals
+            display: headless
+            job_minutes: 240
+            step_minutes: 170
+          - task: step
+            display: headless
+            job_minutes: 150
+            step_minutes: 80
+          - task: step
+            display: angle
+            job_minutes: 150
+            step_minutes: 80
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source bytes and long paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out separate exact observer
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+      - name: Check out frozen GDS application
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 33617b3fdf2c1b4984e863c2afbe3d8ae5f6f9d1
+          path: application
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Check out sealed original native producer source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 02ee99eb882890301af2946c4566ab8b64e587eb
+          path: producer-source
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Fetch genuine unchanged native DLL
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.artifacts.outputs.native_id }}
+          run-id: 48586115226
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: build/windows-candidate
+      - name: Fetch pinned Rapier acquisition
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.artifacts.outputs.rapier_id }}
+          run-id: 48586115226
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: build/windows-lfs-runtime
+      - name: Materialize producer bytes without changing provenance
+        timeout-minutes: 10
+        run: |
+          python producer-source/tools/ci/lfs_runtime_artifact.py install --root producer-source \
+            --expected-source "$COMPILED_SOURCE" --run-id "$PRODUCER_RUN" --attempt 1 \
+            --artifact build/windows-lfs-runtime --allowance-seconds 300 \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output build/acquisition/install.json
+          python producer-source/tools/ci/native_candidate_identity.py build/windows-candidate
+          cp build/windows-candidate/cybersand_native.windows.x86_64.dll producer-source/godot/addons/cybersand_native/bin/
+          cp build/windows-candidate/cybersand_native.windows.x86_64.dll application/godot/addons/cybersand_native/bin/
+          cp producer-source/godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll application/godot/addons/godot-rapier2d/bin/
+      - name: Prepare unchanged official engine
+        timeout-minutes: 20
+        run: |
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1140 \
+            --output "$RUNNER_TEMP/godot-windows.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Verify exact native reuse and execute targeted population
+        timeout-minutes: ${{ matrix.step_minutes }}
+        run: |
+          display_flags=()
+          if [ '${{ matrix.display }}' = angle ]; then display_flags+=(--graphical); fi
+          python -B tools/admission_003/native_cadence_006b/timing_quiescence_windows.py \
+            --application-root application --producer-root producer-source --native-candidate build/windows-candidate \
+            --godot-archive "$RUNNER_TEMP/godot-windows.zip" --task '${{ matrix.task }}' \
+            "${display_flags[@]}" --output build/quiescence
+      - name: Retain all actual results including source/runtime refusals
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: 006b-quiescence-${{ matrix.task }}-${{ matrix.display }}-${{ env.APPLICATION_SOURCE }}-${{ github.run_id }}
+          path: |
+            build/quiescence/
+            !build/quiescence/**/profiles/
+            build/acquisition/
+            build/windows-candidate/candidate-provenance.json
+          if-no-files-found: error
+          retention-days: 90
+
+  focused:
+    name: Dependent unchanged original focused Megaflora
+    needs: [artifacts, qualification]
+    runs-on: windows-2022
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source bytes and long paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out separate exact observer
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+      - name: Check out frozen GDS application
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 33617b3fdf2c1b4984e863c2afbe3d8ae5f6f9d1
+          path: application
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Check out sealed original producer source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 02ee99eb882890301af2946c4566ab8b64e587eb
+          path: producer-source
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Fetch genuine unchanged native DLL
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.artifacts.outputs.native_id }}
+          run-id: 48586115226
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: build/windows-candidate
+      - name: Fetch pinned Rapier acquisition
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.artifacts.outputs.rapier_id }}
+          run-id: 48586115226
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: build/windows-lfs-runtime
+      - name: Materialize genuine producer bytes with unchanged provenance
+        timeout-minutes: 10
+        run: |
+          python producer-source/tools/ci/lfs_runtime_artifact.py install --root producer-source \
+            --expected-source "$COMPILED_SOURCE" --run-id "$PRODUCER_RUN" --attempt 1 \
+            --artifact build/windows-lfs-runtime --allowance-seconds 300 \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output build/acquisition/install.json
+          python producer-source/tools/ci/native_candidate_identity.py build/windows-candidate
+          cp build/windows-candidate/cybersand_native.windows.x86_64.dll producer-source/godot/addons/cybersand_native/bin/
+          cp build/windows-candidate/cybersand_native.windows.x86_64.dll application/godot/addons/cybersand_native/bin/
+          cp producer-source/godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll application/godot/addons/godot-rapier2d/bin/
+      - name: Prepare unchanged official engine
+        timeout-minutes: 20
+        run: |
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1140 \
+            --output "$RUNNER_TEMP/godot-windows.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Run one unchanged original route with its full1200-second watchdog
+        timeout-minutes: 80
+        run: |
+          python -B tools/admission_003/native_cadence_006b/timing_quiescence_windows.py \
+            --application-root application --producer-root producer-source --native-candidate build/windows-candidate \
+            --godot-archive "$RUNNER_TEMP/godot-windows.zip" --task focused --graphical --output build/quiescence-focused
+      - name: Retain natural original outcome and all failed frontiers
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: 006b-quiescence-original-focused-${{ env.APPLICATION_SOURCE }}-${{ github.run_id }}
+          path: |
+            build/quiescence-focused/
+            !build/quiescence-focused/**/profiles/
+            build/acquisition/
+            build/windows-candidate/candidate-provenance.json
+          if-no-files-found: error
+          retention-days: 90

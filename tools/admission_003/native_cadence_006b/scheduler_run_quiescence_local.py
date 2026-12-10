@@ -24,6 +24,7 @@ def main() -> None:
     p.add_argument("--steps", type=int, default=64)
     p.add_argument("--originals-only", action="store_true")
     p.add_argument("--abba-only", action="store_true")
+    p.add_argument("--helper-cost", action="store_true")
     args = p.parse_args()
     assert 1 <= args.steps <= 128
     args.output.mkdir(parents=True, exist_ok=False)
@@ -39,9 +40,11 @@ def main() -> None:
         "main": repo / "godot/scripts/main.gd",
         "shared_workbench": repo / "godot/scripts/shared_workbench.gd",
         "snapshot": repo / "godot/scripts/simulation_snapshot.gd",
-        "probe": repo / "godot/tests/probe_native_step_quiescence_application.gd",
+        "probe": repo / ("godot/tests/probe_native_step_quiescence_cost.gd" if args.helper_cost else "godot/tests/probe_native_step_quiescence_application.gd"),
+        "quiescence_probe": repo / "godot/tests/probe_native_step_quiescence_application.gd",
         "inherited_probe": repo / "godot/tests/probe_native_cadence_step_boundaries.gd",
-        "observer": repo / "godot/tests/support/native_cadence_step_worker.gd",
+        "observer": repo / ("godot/tests/support/native_step_quiescence_cost_worker.gd" if args.helper_cost else "godot/tests/support/native_cadence_step_worker.gd"),
+        "inherited_observer": repo / "godot/tests/support/native_cadence_step_worker.gd",
         "runner": Path(__file__),
     }
     identities = {k: {"path": str(v), "sha256": sha(v), "bytes": v.stat().st_size} for k, v in paths.items()}
@@ -98,7 +101,8 @@ def main() -> None:
             raw = args.output / f"{label}.json"
             extra = [f"--006b-output={raw.resolve()}", f"--006b-execution={uuid.uuid4().hex}",
                      f"--006b-step-count={args.steps}", "--006b-workers=1", "--006b-render-hz=1", "--006b-arm=observation"]
-            run(label, "res://tests/probe_native_step_quiescence_application.gd", enabled, extra, 180)
+            extra += ["--006b-step-worker=res://tests/support/" + paths["observer"].name]
+            run(label, "res://tests/" + paths["probe"].name, enabled, extra, 180)
     report = {"schema": "cybersand.006b.step-quiescence-local.v1", "source_revision": source,
               "source_tree": git("rev-parse", "HEAD^{tree}"), "identities": identities,
               "compiled_input_source": "02ee99eb882890301af2946c4566ab8b64e587eb",

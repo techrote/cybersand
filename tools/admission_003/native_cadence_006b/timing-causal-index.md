@@ -47,7 +47,7 @@ default-OFF experimental candidate requiring its own full-work qualification.
 | Waiting to Ready | Complete ETW switch-out/Ready chains for the retained actual owner | No per-helper or direct timer-expiration attribution |
 | Ready to Running | Complete ETW Ready/switch-in chains and explicit reversible owner-policy boundaries | No claim about the source of every dynamic boost or a guaranteed Windows scheduling quantum |
 | Native computation | Exact native execution boundaries and fixed authoritative physical work | Long computation and preemption remain real limits |
-| Publication and acknowledgement | Parent and lifecycle specialist's distinct running/paused-Step evidence | The earlier 514-Step acknowledgement observation is not equated with continuous-running cadence |
+| Publication and acknowledgement | Eight actual Windows processes retain 1,024 exact paused Steps and completed authoritative image identity; material-changing ANGLE Water upload calls average 122–138 ms | UI acknowledgement remains interval-observed; the earlier 514-Step observation is not equated with this companion or continuous-running cadence |
 
 No permanent system-wide timer-resolution change, unrestricted busy wait,
 affinity change, process-priority change or backlog alteration was used by the
@@ -68,6 +68,7 @@ scheduler specialist's pinned engine source report.
 | Actual Main ETW | [48571796944](https://github.com/techrote/cybersand/actions/runs/48571796944) | ANGLE Ready p99 58.49 ms versus Waiting p99 0.945 ms. Headless and ANGLE process-policy contexts differ; this pair is not a controlled rendering-only comparison. |
 | External owner +1 ABBA | [48576283403](https://github.com/techrote/cybersand/actions/runs/48576283403) | Bounded 600-tick actual controls show repeatable tail reductions and a 4.38% SandWater one-worker fixed-work improvement, with frame/CPU tradeoffs and an adverse closing Wall reference preserved. Parent's strict campaign custody governs admission. |
 | Actual same-owner reversal | [48582678820](https://github.com/techrote/cybersand/actions/runs/48582678820) | Wall Ready delay disappears during +1 and returns after restoration. The unchanged reference stays delayed. Heavy 1,800-tick SandWater shows no whole-fixture gain. |
+| Actual paused-Step policy ABBA | [48589240923](https://github.com/techrote/cybersand/actions/runs/48589240923) | 1,024 Steps and 12,048 assertions preserve exact physical/image/work identity. A known collector Boolean false refusal is retained and explicitly corrected in replay. Native-start residual improves in graphical Wall; material-changing Water remains dominated by the original texture-upload call boundary. |
 
 The [first specimen report](timing-first-specimens-report.md),
 [bounded-cap report](timing-bounded-cap-report.md), and
@@ -88,8 +89,10 @@ interruptible remaining-deadline wait, with exact physical-work and full-scope
 policy witnesses. Its result must be assessed jointly; the reversal itself
 does not qualify the wait change or justify a default priority increase.
 
-GetThreadTimes sometimes reports zero in very short synthetic samples. That
-is an accounting limitation, not proof of zero CPU. QueryThreadCycleTime is a
+GetThreadTimes reports zero in some short synthetic samples and in one actual
+ten-second headless Wall candidate interval that still records over 1.16 billion
+thread cycles and 600 real ticks. That is an under-resolution or accounting
+limitation, not proof of zero CPU or a 100% saving. QueryThreadCycleTime is a
 separate counter, not elapsed CPU time. ETW scheduled-Running intervals include
 intervening interrupts and are labelled accordingly. No energy or power-meter
 measurement was available, and no joule-saving claim is made.
@@ -133,6 +136,17 @@ identities and four preserved ETLs. Original Windows CRLF and local LF detail
 files are distinguished by SHA; only normalized bytes and JSON values are
 claimed equal. The immutable raw ZIPs remain unchanged.
 
+The [actual paused-Step report](timing-paused-step-policy-report.md) retains
+both failed collector results and the exact known-refusal addendum. It proves
+the current validation AST differs only in its supervisor Boolean-status test,
+requires the sole original refusal on all four arms, and recomputes every image,
+scope, physical-work and process join. Seventy-one adverse controls reject
+unrelated failures. The new 02ee production fixed-work numerical replay reuses
+the immutable original driver and readers; complete producer and source custody
+remain the independent qualifier's separate responsibility. Headless Windows
+and Linux controls sustain approximately 60 Hz in both arms; the graphical
+production and original-route results must be adjudicated separately.
+
 Recovery root paths:
 
 - `evidence/hosted/actual-timer-path-observation/`
@@ -142,6 +156,12 @@ Recovery root paths:
 - `evidence/hosted/priority-reversal-independent-review.json`
 - `evidence/qualification/production-policy-independent-first.json`
 - `evidence/qualification/production-policy-independent-current.json`
+- `evidence/hosted/production-48586115226/`
+- `evidence/hosted/step-policy-48589240923/`
+- `evidence/hosted/step-policy-independent-headless-final/`
+- `evidence/hosted/step-policy-independent-angle-final/`
+- `evidence/hosted/step-policy-boundary-summary/`
+- `evidence/qualification/step-known-refusal-controls.json`
 
 The parent recovery archive must retain the original artifact ZIPs, their
 GitHub metadata, all failed and successful readback receipts, exact observer
