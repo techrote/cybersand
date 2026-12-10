@@ -1,0 +1,321 @@
+{
+  "actual_cohorts": 16,
+  "actual_original_cases": 72,
+  "actual_preflight_processes": 48,
+  "application_input_count": 2010,
+  "cohorts": [
+    {
+      "artifact_id": 16426536164,
+      "bridge_checks": 50,
+      "checkout_eol_file_count": 110,
+      "group": "publication-lockstep",
+      "mode": "published_poll",
+      "original_cases": [
+        "test_render_ack_deadlines",
+        "test_material_publication_steps",
+        "test_material_steps_main_identity",
+        "test_coupling_lockstep"
+      ],
+      "owner_checks": 87,
+      "owner_policy": "owner_plus_one",
+      "platform": "windows",
+      "qualification_sha256": "874ac16e38a81eee769bca109ecf98805ed5654bba092c401ee50e911f0f5367"
+    },
+    {
+      "artifact_id": 16426531300,
+      "bridge_checks": 50,
+      "checkout_eol_file_count": 0,
+      "group": "wave-liquid",
+      "mode": "published_poll",
+      "original_cases": [
+        "test_workbench_wave",
+        "test_liquid_default_resource_lifetime",
+        "test_liquid_desktop_default_host"
+      ],
+      "owner_checks": 54,
+      "owner_policy": "normal",
+      "platform": "linux",
+      "qualification_sha256": "18bb86ae23e7bff87289f575c8fc61afe9647d81e9b25a604908bf0149be69d5"
+    },
+    {
+      "artifact_id": 16426511840,
+      "bridge_checks": 50,
+      "checkout_eol_file_count": 110,
+      "group": "owner-step",
+      "mode": "published_poll",
+      "original_cases": [
+        "test_render_cadence_worker",
+        "test_simulation_worker_interest_ownership",
+        "test_workbench_paused_step_intent",
+        "test_workbench_step_completion_admission",
+        "test_workbench_paused_step_adoption",
+        "test_workbench_step_material_completion"
+      ],
+      "owner_checks": 87,
+      "owner_policy": "owner_plus_one",
+      "platform": "windows",
+      "qualification_sha256": "ba4eb67b87dc9e7158a4e77108d560164b169c53ba43c6884c02760874acfa63"
+    },
+    {
+      "artifact_id": 16426097868,
+      "bridge_checks": 51,
+      "checkout_eol_file_count": 110,
+      "group": "mechanical-coupling",
+      "mode": "interruptible_remaining_deadline",
+      "original_cases": [
+        "test_cumulative_mechanical_worker_lease",
+        "test_cumulative_mechanical_scene_lifecycle",
+        "test_mechanical_interval_lifecycle",
+        "test_coupling_lockstep_semantics",
+        "test_coupling_lockstep_desktop"
+      ],
+      "owner_checks": 87,
+      "owner_policy": "owner_plus_one",
+      "platform": "windows",
+      "qualification_sha256": "f5a2336bfa4f1240a673bc0a8c95881b0b543b0ab5df5401d5cad056d7612159"
+    },
+    {
+      "artifact_id": 16426021007,
+      "bridge_checks": 50,
+      "checkout_eol_file_count": 0,
+      "group": "publication-lockstep",
+      "mode": "published_poll",
+      "original_cases": [
+        "test_render_ack_deadlines",
+        "test_material_publication_steps",
+        "test_material_steps_main_identity",
+        "test_coupling_lockstep"
+      ],
+      "owner_checks": 54,
+      "owner_policy": "normal",
+      "platform": "linux",
+      "qualification_sha256": "cd8a6fe542895e2da3fa3e37e9e66804f2fbdf1ad13010615eb80b4043e73450"
+    },
+    {
+      "artifact_id": 16425776228,
+      "bridge_checks": 51,
+      "checkout_eol_file_count": 0,
+      "group": "wave-liquid",
+      "mode": "interruptible_remaining_deadline",
+      "original_cases": [
+        "test_workbench_wave",
+        "test_liquid_default_resource_lifetime",
+        "test_liquid_desktop_default_host"
+      ],
+      "owner_checks": 54,
+      "owner_policy": "normal",
+      "platform": "linux",
+      "qualification_sha256": "211f0aa977d38838a4757278573082bf5c42632b8621af3d588a70c5c932a038"
+    },
+    {
+      "artifact_id": 16425741733,
+      "bridge_checks": 51,
+      "checkout_eol_file_count": 110,
+      "group": "publication-lockstep",
+      "mode": "interruptible_remaining_deadline",
+      "original_cases": [
+        "test_render_ack_deadlines",
+        "test_material_publication_steps",
+        "test_material_steps_main_identity",
+        "test_coupling_lockstep"
+      ],
+      "owner_checks": 87,
+      "owner_policy": "owner_plus_one",
+      "platform": "windows",
+      "qualification_sha256": "b40b4868f39b796d2b3dbf284c8d8e702bf38cb2b528672aed8a4328928e0371"
+    },
+    {
+      "artifact_id": 16425552159,
+      "bridge_checks": 50,
+      "checkout_eol_file_count": 110,
+      "group": "mechanical-coupling",
+      "mode": "published_poll",
+      "original_cases": [
+        "test_cumulative_mechanical_worker_lease",
+        "test_cumulative_mechanical_scene_lifecycle",
+        "test_mechanical_interval_lifecycle",
+        "test_coupling_lockstep_semantics",
+        "test_coupling_lockstep_desktop"
+      ],
+      "owner_checks": 87,
+      "owner_policy": "owner_plus_one",
+      "platform": "windows",
+      "qualification_sha256": "c0efd72f3f937487264f663551c0f320638198e076c5a39390a7869eeb904042"
+    },
+    {
+      "artifact_id": 16425512454,
+      "bridge_checks": 51,
+      "checkout_eol_file_count": 110,
+      "group": "owner-step",
+      "mode": "interruptible_remaining_deadline",
+      "original_cases": [
+        "test_render_cadence_worker",
+        "test_simulation_worker_interest_ownership",
+        "test_workbench_paused_step_intent",
+        "test_workbench_step_completion_admission",
+        "test_workbench_paused_step_adoption",
+        "test_workbench_step_material_completion"
+      ],
+      "owner_checks": 87,
+      "owner_policy": "owner_plus_one",
+      "platform": "windows",
+      "qualification_sha256": "5b1c6b72269de1fd57eacc91a4c2e5b48a78c4c2ade223a806f3814d2eed553e"
+    },
+    {
+      "artifact_id": 16425071408,
+      "bridge_checks": 51,
+      "checkout_eol_file_count": 0,
+      "group": "mechanical-coupling",
+      "mode": "interruptible_remaining_deadline",
+      "original_cases": [
+        "test_cumulative_mechanical_worker_lease",
+        "test_cumulative_mechanical_scene_lifecycle",
+        "test_mechanical_interval_lifecycle",
+        "test_coupling_lockstep_semantics",
+        "test_coupling_lockstep_desktop"
+      ],
+      "owner_checks": 54,
+      "owner_policy": "normal",
+      "platform": "linux",
+      "qualification_sha256": "bba37f1a26d4165632fbd9ea015b79141a7369032e1f85106abc3a0d2f609aa8"
+    },
+    {
+      "artifact_id": 16424512277,
+      "bridge_checks": 51,
+      "checkout_eol_file_count": 110,
+      "group": "wave-liquid",
+      "mode": "interruptible_remaining_deadline",
+      "original_cases": [
+        "test_workbench_wave",
+        "test_liquid_default_resource_lifetime",
+        "test_liquid_desktop_default_host"
+      ],
+      "owner_checks": 87,
+      "owner_policy": "owner_plus_one",
+      "platform": "windows",
+      "qualification_sha256": "f7a0e4f3ea3596dbdb320ede809958479931de2e7b642a502f5dd541c6088dce"
+    },
+    {
+      "artifact_id": 16424372403,
+      "bridge_checks": 50,
+      "checkout_eol_file_count": 0,
+      "group": "owner-step",
+      "mode": "published_poll",
+      "original_cases": [
+        "test_render_cadence_worker",
+        "test_simulation_worker_interest_ownership",
+        "test_workbench_paused_step_intent",
+        "test_workbench_step_completion_admission",
+        "test_workbench_paused_step_adoption",
+        "test_workbench_step_material_completion"
+      ],
+      "owner_checks": 54,
+      "owner_policy": "normal",
+      "platform": "linux",
+      "qualification_sha256": "2dc8e25d23ec8620883fe03f54f0aa56badbe68f9b2237b1370d96b93d29b015"
+    },
+    {
+      "artifact_id": 16424288001,
+      "bridge_checks": 51,
+      "checkout_eol_file_count": 0,
+      "group": "publication-lockstep",
+      "mode": "interruptible_remaining_deadline",
+      "original_cases": [
+        "test_render_ack_deadlines",
+        "test_material_publication_steps",
+        "test_material_steps_main_identity",
+        "test_coupling_lockstep"
+      ],
+      "owner_checks": 54,
+      "owner_policy": "normal",
+      "platform": "linux",
+      "qualification_sha256": "72aeea6269b4c0c08360efb0b19acef808ca756f11bc9d027e36539a77d10581"
+    },
+    {
+      "artifact_id": 16424192863,
+      "bridge_checks": 50,
+      "checkout_eol_file_count": 0,
+      "group": "mechanical-coupling",
+      "mode": "published_poll",
+      "original_cases": [
+        "test_cumulative_mechanical_worker_lease",
+        "test_cumulative_mechanical_scene_lifecycle",
+        "test_mechanical_interval_lifecycle",
+        "test_coupling_lockstep_semantics",
+        "test_coupling_lockstep_desktop"
+      ],
+      "owner_checks": 54,
+      "owner_policy": "normal",
+      "platform": "linux",
+      "qualification_sha256": "354100548cd725264f1a39a17c53a262fe96158cc14291c8bb1d92e086bfb249"
+    },
+    {
+      "artifact_id": 16424182478,
+      "bridge_checks": 51,
+      "checkout_eol_file_count": 0,
+      "group": "owner-step",
+      "mode": "interruptible_remaining_deadline",
+      "original_cases": [
+        "test_render_cadence_worker",
+        "test_simulation_worker_interest_ownership",
+        "test_workbench_paused_step_intent",
+        "test_workbench_step_completion_admission",
+        "test_workbench_paused_step_adoption",
+        "test_workbench_step_material_completion"
+      ],
+      "owner_checks": 54,
+      "owner_policy": "normal",
+      "platform": "linux",
+      "qualification_sha256": "4b605e53666bfebb259b2683ec1f47eef74309b0eeaee023f5faadf754403345"
+    },
+    {
+      "artifact_id": 16424053134,
+      "bridge_checks": 50,
+      "checkout_eol_file_count": 110,
+      "group": "wave-liquid",
+      "mode": "published_poll",
+      "original_cases": [
+        "test_workbench_wave",
+        "test_liquid_default_resource_lifetime",
+        "test_liquid_desktop_default_host"
+      ],
+      "owner_checks": 87,
+      "owner_policy": "owner_plus_one",
+      "platform": "windows",
+      "qualification_sha256": "f8826a056cbd1fd0368050c96ca65cf3f55bbc499372f32a6cf8edb23ff6eaee"
+    }
+  ],
+  "full_registry_population": 705,
+  "full_regression_qualification": false,
+  "full_replay_receipt": {
+    "recovery_path": "evidence/parent/originals-02ee-independent-v2.json",
+    "sha256": "32dd461e4d63fd9fa06cdaa13495058b373cf48d31d3347732ea5fb743697c0b"
+  },
+  "original_cases_per_platform_mode": 18,
+  "original_mature_qualification": false,
+  "performance_admission": false,
+  "producer_receipts": [
+    {
+      "compile_record_sha256": "396bedb778aea339e348f190d4b573013b550bcf33e342b73fe5942a1713c533",
+      "fresh_translation_units": 19,
+      "native_sha256": "f3a0a66e09e1767a74323b354c884cec931160b18be2eb47034c2d87e65e89ad",
+      "platform": "windows",
+      "successful_link_steps": 1
+    },
+    {
+      "compile_record_sha256": "5d08e462c8014e3818bb571cbd97e86e4cd7e97484ac3420d7422bd424ae5c93",
+      "fresh_translation_units": 19,
+      "native_sha256": "f40a3147e54539359e92b10c0c3f914de0cc91f26eac8b246983892e244ec314",
+      "platform": "linux",
+      "successful_link_steps": 1
+    }
+  ],
+  "reader_sha256": "6691e7e21259c66bda56ca9119e15ba07c9e70a6ea2b6342596eec0f522f50bf",
+  "run_id": 48586115226,
+  "schema": "cybersand.006b.parent-originals-02ee-replay.v1",
+  "scope": "Retained genuine02ee Windows/Linux original18 cases in two modes plus separately counted lifecycle preflights. Original readers, assertion counts, watchdogs and historical scientific results remain unchanged.",
+  "source": "02ee99eb882890301af2946c4566ab8b64e587eb",
+  "source_input_count": 157,
+  "status": "PASS",
+  "tree": "8c3a5229c6ff6a66a7dc719cc52637f182871d10"
+}

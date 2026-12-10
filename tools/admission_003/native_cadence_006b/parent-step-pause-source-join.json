@@ -1,0 +1,72 @@
+{
+  "schema": "cybersand.006b.step-pause-source-join.v1",
+  "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "candidate": "02ee99eb882890301af2946c4566ab8b64e587eb",
+  "source_functions": [
+    {
+      "path": "godot/scripts/simulation_worker.gd",
+      "function": "_finish_paused_step",
+      "byte_identical": true,
+      "bytes": 788,
+      "sha256": "28ee4ee10a4a79c3544f90af6e62dfa76e631dd28831c6a2e10908c70ed5d80c"
+    },
+    {
+      "path": "godot/scripts/simulation_worker.gd",
+      "function": "_publish_paused_step_locked",
+      "byte_identical": true,
+      "bytes": 2348,
+      "sha256": "5dc1b9e31ffe1d41e08cd843e72b729af344844711833e1164b5b05163b21c91"
+    },
+    {
+      "path": "godot/scripts/simulation_worker.gd",
+      "function": "_paused_step_completion_matches_locked",
+      "byte_identical": true,
+      "bytes": 1788,
+      "sha256": "007b210b4f0209a43d7c5454002fef878bd36ba2f9a48acedd8ca4f8f250f2c8"
+    },
+    {
+      "path": "godot/scripts/simulation_worker.gd",
+      "function": "paint_state",
+      "byte_identical": true,
+      "bytes": 1019,
+      "sha256": "019fb0fbf084bebeb402f4eeb31c33a0d24ef8957713f28833d5958496d917f0"
+    },
+    {
+      "path": "godot/scripts/simulation_worker.gd",
+      "function": "_publish_snapshot",
+      "byte_identical": true,
+      "bytes": 26484,
+      "sha256": "1aa32d59e9c0c9f421fa5c32e8967acb64846a07e3dc4d26101303886d32d9fa"
+    },
+    {
+      "path": "godot/scripts/shared_workbench.gd",
+      "function": "native_step_completion_matches",
+      "byte_identical": true,
+      "bytes": 1002,
+      "sha256": "f2e9c933c68772cdcf1bbca1c6b3614027abd578d13b81cd15926cc00de22e85"
+    },
+    {
+      "path": "godot/scripts/shared_workbench.gd",
+      "function": "reconcile_step_completion",
+      "byte_identical": true,
+      "bytes": 1671,
+      "sha256": "db39665bf096f7f8f14eeaca1a860006936cd9bbfa15c60e72f7d1a10a77032f"
+    },
+    {
+      "path": "godot/scripts/main.gd",
+      "function": "_adopt_completed_paused_workbench_step",
+      "byte_identical": true,
+      "bytes": 2159,
+      "sha256": "945300837c50a248aedc7e32167a9ba7c42339529c0abf2d7d5c776696a794e2"
+    },
+    {
+      "path": "godot/tests/material_renaissance_002_test.gd",
+      "function": "laboratory_screenshot",
+      "byte_identical": true,
+      "bytes": 1710,
+      "sha256": "ac9d1780087c20ebc17eb29873f95c7e123fd9e0f15d162ea07dfda82fd961fe"
+    }
+  ],
+  "all_functions_identical": true,
+  "scope": "Source function identity only. Does not assign eleven unjoined external observations or infer exact cause of hosted failure."
+}
