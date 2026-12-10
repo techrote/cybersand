@@ -1,0 +1,45 @@
+{
+  "application_source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "application_tree": "907bb921f42375afae6b2b909019b5682c7a3ecc",
+  "files": {
+    "B-original21/RECOVERY-MANIFEST.json": {
+      "bytes": 778,
+      "sha256": "90d6f2d7e049f184f47af3e9ae3279e7268d2bbba4f99a7f071bc7b244c59730"
+    },
+    "B-original21/Run-Owner-Batch.ps1": {
+      "bytes": 5806,
+      "sha256": "2ae481b4d4fea2d86e4bd6167de4d3282b2b07287bb937e77826e2a81afdf64a"
+    },
+    "B-original21/owner-acquisition.json": {
+      "bytes": 3063,
+      "sha256": "3d281242c2e1bc1a652d9b86ebad36c026884e1f3fbe7610928682c6f1cee421"
+    },
+    "B-original21/owner-packet.json": {
+      "bytes": 5123,
+      "sha256": "aa6efc7dd05189c74c19147ebda855b599a31bec3c843a56488b00d58134f314"
+    },
+    "B-original21/recovery_acquire.py": {
+      "bytes": 15658,
+      "sha256": "163e9ba518d798c0a98575d642aea7ad0e469aff01978527fd3ea93095a40a5f"
+    },
+    "B-owner-refresh-pins.json": {
+      "bytes": 1957,
+      "sha256": "6a854322650ec07f0f1b29bd66fb30a3669d95d0972afe1678443c9dd595369c"
+    }
+  },
+  "owner_refresh": {
+    "artifact": 16351271088,
+    "attempt": 1,
+    "inner_bytes": 11459,
+    "inner_sha256": "27c97160aad9335f344e1bfaa9e775e7928d3b27b4479281e41bcdb9ee94f2f3",
+    "outer_bytes": 480831,
+    "outer_sha256": "b9ed09eacda08ff9257ee36fbc3c41e441bcddbc627318d789932c6ed36af26c",
+    "producer_job": 148785366592,
+    "run": 48438858059,
+    "source": "4c27a52ac5088e03aff4147e6813210cd2b75752",
+    "tree": "741b564a4aec1d2b4aaab3b5b536a9b8c86aeb16"
+  },
+  "physical_acceptance": false,
+  "schema": "cybersand.completion005.B-owner-fixture-custody.v1",
+  "scope": "Actual five-member original B21 kit extracted byte-for-byte from authenticated hosted preparation. New reference qualification only tests Windows parser/relocation/refusal apparatus; all21 original physical routes plus23body require separate owner execution."
+}
