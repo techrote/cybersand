@@ -170,7 +170,7 @@ def main() -> None:
     p.add_argument("--hlsl", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
     a = p.parse_args()
-    shader, hlsl = a.shader.read_text(), a.hlsl.read_text()
+    shader, hlsl = a.shader.read_bytes().decode("utf-8"), a.hlsl.read_bytes().decode("utf-8")
     if digest(shader) != SHADER_SHA256:
         raise ValueError("Specimens require exact published B shader")
     if digest(hlsl) != HLSL_SHA256:
@@ -184,10 +184,10 @@ def main() -> None:
         for family in families:
             generated_hlsl, proof = extract(generated_hlsl, family, True)
             hlsl_proofs.append(proof)
-        (a.output / ("bucket-helpers-" + label + ".gdshader")).write_text(generated_shader)
-        (a.output / ("bucket-helpers-" + label + ".hlsl")).write_text(generated_hlsl)
+        (a.output / ("bucket-helpers-" + label + ".gdshader")).write_text(generated_shader, encoding="utf-8", newline="\n")
+        (a.output / ("bucket-helpers-" + label + ".hlsl")).write_text(generated_hlsl, encoding="utf-8", newline="\n")
         report["variants"].append({"label": label, "shader_sha256": digest(generated_shader), "hlsl_sha256": digest(generated_hlsl), "shader_proofs": shader_proofs, "hlsl_proofs": hlsl_proofs, "native_tokens_exact": True})
-    (a.output / "bucket-helper-specimens.json").write_text(json.dumps(report, indent=2) + "\n")
+    (a.output / "bucket-helper-specimens.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({"status": "specimens generated", "variants": [r["label"] for r in report["variants"]]}))
 
 

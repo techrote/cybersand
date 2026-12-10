@@ -37,11 +37,15 @@ MATRICES = {
                 "burn_suffix", "bucket_both", "staged", "baseline"],
     "loop-discriminator": ["baseline", "staged", "staged_loop_hint",
                            "staged_loop_hint", "staged", "baseline"],
+    "representation": ["baseline", "inout_both", "staged_loop_hint",
+                       "staged_loop_hint", "inout_both", "baseline"],
 }
 GENERATOR_PATHS = {
     "bucket_both": ROOT / "tools/admission_003/shader_compiler_006a/build_bucket_specimens.py",
+    "inout_both": ROOT / "tools/admission_003/shader_compiler_006a/build_carrier_specimens.py",
     "burn_suffix": ROOT / "tools/admission_003/shader_compiler_006a/parent/burn_suffix.py",
 }
+GENERATOR_DEPENDENCIES = {"inout_both": [GENERATOR_PATHS["bucket_both"]]}
 
 
 def generate(raw, arm):
@@ -51,7 +55,13 @@ def generate(raw, arm):
     path = GENERATOR_PATHS[arm]
     spec = importlib.util.spec_from_file_location("compiler_006a_"+arm, path)
     module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    # The carrier imports its same-directory token/brace parser. That dependency
+    # is separately committed and hashed below, just like the arm constructor.
+    sys.path.insert(0, str(path.parent))
+    try:
+        spec.loader.exec_module(module)
+    finally:
+        sys.path.pop(0)
     if arm == "burn_suffix":
         content = module.transform_hlsl(raw)
         proof = {"mechanism": "identical legacy flair4/5 suffix joined after dispatch"}
@@ -59,10 +69,12 @@ def generate(raw, arm):
         text = raw.decode("utf-8")
         proofs = []
         for family in ("building", "flair"):
-            text, proof = module.extract(text, family, True)
+            transform = module.transform_function if arm == "inout_both" else module.extract
+            text, proof = transform(text, family, True)
             proofs.append(proof)
         content = text.encode()
-        proof = {"mechanism": "exact eight-ID bucket helper boundaries", "families": proofs}
+        proof = {"mechanism": "whole-dispatch inout result transport" if arm == "inout_both"
+                              else "exact eight-ID bucket helper boundaries", "families": proofs}
     return content, {"arm": arm, "engine_emitted": False, "application_candidate": True,
                      "generator": probe.identity(path), "proof": proof,
                      "qualification": "NOT RUN: needs actual emission and original rendering/application gates"}
@@ -74,7 +86,12 @@ def write_json(path, value):
 
 def source_identity(expected, order):
     source = probe.source_identity(expected)
-    paths = sorted(Path(__file__).parent.glob("*.py")) + [GENERATOR_PATHS[a] for a in sorted(set(order)) if a in GENERATOR_PATHS]
+    paths = set(Path(__file__).parent.glob("*.py"))
+    for arm in set(order):
+        if arm in GENERATOR_PATHS:
+            paths.add(GENERATOR_PATHS[arm])
+        paths.update(GENERATOR_DEPENDENCIES.get(arm, []))
+    paths = sorted(paths)
     require(subprocess.check_output(["git", "diff", "HEAD", "--", *[p.relative_to(ROOT).as_posix() for p in paths]], cwd=ROOT, timeout=30) == b"",
             "Compiler specimens have uncommitted source changes")
     source["specimen_inputs"] = {p.relative_to(ROOT).as_posix(): probe.identity(p) for p in paths}

@@ -50,12 +50,21 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verify provider and isolated request
+        id: request
         timeout-minutes: 2
         run: |
           python tools/ci/check_ci_provider_policy.py
           git cat-file -e cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f
           git merge-base --is-ancestor cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f "$GITHUB_SHA"
-          python -c "import json; p=json.load(open('.github/shader-compiler-006a-request.json')); assert p['baseline']=='cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f' and p['mode']=='direct-compiler' and p['full_admission'] is False"
+          python - <<'PYREQUEST'
+          import json, os
+          p=json.load(open('.github/shader-compiler-006a-request.json'))
+          assert p['baseline']=='cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f'
+          assert p['mode']=='direct-compiler' and p['full_admission'] is False and p['publish_runtime'] is False
+          assert p['matrix'] in ('primary','loop-discriminator','representation')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as output:
+              output.write('matrix='+p['matrix']+'\n')
+          PYREQUEST
       - name: Execute bounded same-host compiler specimens with original flags
         timeout-minutes: 35
         shell: cmd
@@ -64,8 +73,13 @@ jobs:
         run: |
           call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
           if errorlevel 1 exit /b 1
-          python tools/admission_003/shader_compiler_006a/compiler/run_specimens.py --expected-source "%GITHUB_SHA%" --output build/shader-compiler-006a/direct
+          python tools/admission_003/shader_compiler_006a/compiler/run_specimens.py --expected-source "%GITHUB_SHA%" --matrix "${{ steps.request.outputs.matrix }}" --output build/shader-compiler-006a/direct
           if errorlevel 1 exit /b 1
+      - name: Observe actual bytecode structure after timed calls
+        if: ${{ !cancelled() }}
+        timeout-minutes: 5
+        run: |
+          python tools/admission_003/shader_compiler_006a/compiler/describe_dxbc.py --expected-source "$GITHUB_SHA" --results build/shader-compiler-006a/direct
       - name: Preserve raw source bytecode compiler identity and adverse outcomes
         if: always()
         timeout-minutes: 8

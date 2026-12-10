@@ -4,8 +4,8 @@
   "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
   "baseline_tree": "907bb921f42375afae6b2b909019b5682c7a3ecc",
   "mode": "direct-compiler",
-  "matrix": "primary",
-  "request_sequence": 1,
+  "matrix": "representation",
+  "request_sequence": 2,
   "full_admission": false,
   "publish_runtime": false,
   "selected_application_candidate": null
