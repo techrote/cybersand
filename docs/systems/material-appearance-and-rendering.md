@@ -4,7 +4,7 @@ document-kind: contract
 canonical-for: [material-visual-projection, palette-program-appearance, render-upload-cost]
 status: Current
 scope: Native RG8 presentation, palette/program LUTs, shader flair, temporal smoothing, glow, and current GPU upload limitation
-last-reviewed: 2026-12-09
+last-reviewed: 2026-12-10
 related-documents: [material-visual-pattern-library.md, ../reference/material-effects-register.md, themed-construction-materials.md, materials-and-rule-kernels.md, ../architecture/rendering-and-gameplay-bridges.md, ../architecture/item-authored-material-programs.md]
 ---
 
@@ -21,6 +21,49 @@ This page owns appearance and cost semantics at the
 The [render bridge](../architecture/rendering-and-gameplay-bridges.md) owns payload
 lifetimes; the [evidence ledger](../reference/validation-evidence.md) distinguishes
 headless checks, browser observations, and absent representative GPU profiling.
+
+## Isolated shader compiler 006A
+
+**Experimental / Draft / HOLD:** the isolated
+[006A donor #972](https://github.com/techrote/cybersand/pull/972) starts at published B
+`cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f`, tree
+`907bb921f42375afae6b2b909019b5682c7a3ecc`. It investigates actual complete-program
+ANGLE D3DCompile cost while preserving native GL historical framebuffer bytes,
+the eight-ID outer dispatch, complete domain-OFF, explicit ON, default masks31/7,
+both existing history contracts, authored effects and original precision.
+Regional cache remains default-OFF. Native authority, immutable publications,
+ordinary Workbench/Water controls, cadence, capacity and renderer pins retain
+their existing contracts. This lane changes no native build or runtime pointer.
+
+The [source constructors and adverse record](../../tools/admission_003/shader_compiler_006a/ARCHITECTURE-CANDIDATES.md)
+separate exact-operation source hypotheses from actual generated programs.
+The first [balanced direct compiler run48559450868](https://github.com/techrote/cybersand/actions/runs/48559450868)
+reproduced B's whole original DXBC twice with the pinned system compiler and
+original flags49152/0. Its mean wall/thread CPU seconds were31.207606/31.195313
+for B,40.384722/40.382813 for bucket helpers and38.029630/38.015625 for a shared
+burn suffix. Both changes regressed compiler work despite fewer instructions.
+The unannotated staged HLSL specimen reached the original180-second API bound
+twice without returned bytecode. These results reject those direct specimens;
+they do not prove application startup, emitted-loop policy or framebuffer parity.
+
+The [original affected-gate observer](../../tools/admission_003/shader_compiler_006a/qualification/README.md)
+seals unchanged original fixtures and numerical readers to B. Main retains its
+60-second internal requirement,600-second original outer watchdog,125 assertions
+and two actual captures. Its repetitions run in separate fresh hosted checkouts;
+new process profiles alone are not evidence of a cold driver cache. Complete
+program extraction runs after the original Main terminates and grants no cold
+acceptance. The independent full-history component retains its original90-second
+clock, strict106-row/212-comparison visual population, natural-cost companions
+and frozen references. Source admission order13 is palette-only; existing
+identity literals may be resealed only to the actual committed implementation,
+with original substantive assertions and stale/duplicate/wrong-evidence refusal.
+The original actual-backend workflow remains independently required.
+
+Neither direct compiler cost nor a source projection grants rendering acceptance.
+The selected donor must retain actual emitted HLSL/DXBC, original affected gates,
+steady-state tradeoffs, independent review and a recoverable source handoff.
+Principal #966 stays Draft/HOLD and the sibling cadence/resource interfaces remain
+outside this lane. No improved production shader has yet been selected.
 
 ## Cumulative foundation presentation candidate
 

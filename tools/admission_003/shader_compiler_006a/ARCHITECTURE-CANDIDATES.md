@@ -49,7 +49,7 @@ application startup times.
 | B |31.20760595|31.1953125|reference|Authenticated direct control|
 | Combined bucket helpers |40.38472185|40.3828125|+29.4067%|Rejected for compiler regression|
 | Parent burn suffix |38.0296297|38.015625|+21.8601%|Rejected for compiler regression|
-| Specialist1 staged loop |No completion|Not available|Both calls reached original180-second API watchdog|Rejected for incomplete bytecode|
+| Unannotated staged HLSL specimen |No completion|Not available|Both calls reached original180-second API watchdog|Rejected direct specimen; actual emission remains distinct|
 
 The bucket candidate reduced instruction count19386→19322 while increasing
 actual compiler CPU work. This directly refutes instruction count or helper

@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-09
+last-reviewed: 2026-12-10
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -31,6 +31,16 @@ authority for those separate candidates.
 
 
 ## Admission 003 rendering contracts — Draft/HOLD
+
+The [isolated compiler 006A donor](../systems/material-appearance-and-rendering.md#isolated-shader-compiler-006a)
+starts from published B on [Draft #972](https://github.com/techrote/cybersand/pull/972).
+Actual same-host compiler specimens, original cold application gates and exact
+backend/numerical evidence are separate populations. The first bucket and burn
+representations regressed actual compiler cost; the unannotated staged HLSL
+specimen reached its original API bound twice. Further independent mechanisms
+remain experimental. No shader performance correction or candidate admission
+is established by those adverse results. Native cadence and graphical resource
+reuse remain sibling work; principal #966 and runtime publication stay unchanged.
 
 The [Completion005 literal native GL endpoint correction](../systems/material-appearance-and-rendering.md#literal-native-gl-blend-endpoint-restoration)
 reproduces Q's four-byte raw atlas failure and restores all original raw frames

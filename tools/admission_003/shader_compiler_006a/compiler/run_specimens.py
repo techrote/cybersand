@@ -26,6 +26,7 @@ from download_godot_custody import extract
 from performance_history import GitHub, strict_json
 from specimens import (B, Q, COMPILER_SHA256, DXBC_SHA256, INPUT_SHA256,
                        generate_hlsl, generate_shader, local_controls, require, sha)
+import once_specimens
 
 ARTIFACT = 16288919309
 RUN = 48309818274
@@ -39,16 +40,22 @@ MATRICES = {
                            "staged_loop_hint", "staged", "baseline"],
     "representation": ["baseline", "inout_both", "staged_loop_hint",
                        "staged_loop_hint", "inout_both", "baseline"],
+    "structural": ["baseline", "exclusive_building", "fragment_once", "region_once",
+                   "region_once", "fragment_once", "exclusive_building", "baseline"],
 }
 GENERATOR_PATHS = {
     "bucket_both": ROOT / "tools/admission_003/shader_compiler_006a/build_bucket_specimens.py",
     "inout_both": ROOT / "tools/admission_003/shader_compiler_006a/build_carrier_specimens.py",
+    "exclusive_building": ROOT / "tools/admission_003/shader_compiler_006a/build_exclusive_specimen.py",
     "burn_suffix": ROOT / "tools/admission_003/shader_compiler_006a/parent/burn_suffix.py",
 }
-GENERATOR_DEPENDENCIES = {"inout_both": [GENERATOR_PATHS["bucket_both"]]}
+GENERATOR_DEPENDENCIES = {name: [GENERATOR_PATHS["bucket_both"]]
+                          for name in ("inout_both", "exclusive_building")}
 
 
 def generate(raw, arm):
+    if arm in once_specimens.ARMS:
+        return once_specimens.generate_hlsl(raw, arm)
     if arm not in GENERATOR_PATHS:
         return generate_hlsl(raw, arm)
     require(sha(raw) == INPUT_SHA256, "Parent/specialist specimens require exact original HLSL")
@@ -65,6 +72,9 @@ def generate(raw, arm):
     if arm == "burn_suffix":
         content = module.transform_hlsl(raw)
         proof = {"mechanism": "identical legacy flair4/5 suffix joined after dispatch"}
+    elif arm == "exclusive_building":
+        text, proof = module.transform(raw.decode("utf-8"), True)
+        content = text.encode("utf-8")
     else:
         text = raw.decode("utf-8")
         proofs = []
@@ -149,6 +159,11 @@ def main():
         shader = subprocess.check_output(["git", "show", B+":godot/shaders/material_palette.gdshader"], cwd=ROOT, timeout=30)
         report["source_controls"] = local_controls(raw, shader)
         (out / "prospective-staged-material_palette.gdshader").write_bytes(generate_shader(shader))
+        if any(arm in once_specimens.ARMS for arm in order):
+            report["once_source_controls"] = once_specimens.local_controls(raw, shader)
+            for arm in once_specimens.ARMS:
+                (out / ("prospective-"+arm+"-material_palette.gdshader")).write_bytes(
+                    once_specimens.generate_shader(shader, arm))
         compiler = Path(os.environ["SystemRoot"]) / "System32/D3DCompiler_47.dll"
         compiler_id = probe.identity(compiler)
         require(compiler_id["sha256"] == COMPILER_SHA256, "Actual compiler module differs from original")

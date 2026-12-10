@@ -31,7 +31,7 @@ TOKEN = re.compile(
     r"|(?P<number>0[xX][0-9a-fA-F]+[uUlL]*|(?:\d+\.\d*|\.\d+|\d+)(?:[eE][+-]?\d+)?[fFuUlL]*)"
     r"|(?P<operator><<=|>>=|\+\+|--|&&|\|\||<<|>>|<=|>=|==|!=|\+=|-=|\*=|/=|%=|&=|\|=|\^=|.)"
 )
-LOCAL = re.compile(r"(?:(_m_[A-Za-z_][A-Za-z0-9_]*?)(\d+)|(s)(\d+))$")
+LOCAL = re.compile(r"(?:(_m_[A-Za-z_][A-Za-z0-9_]*?)(\d+)|(s)([0-9][0-9a-f]*))$")
 FUNCTION = re.compile(
     r"(?m)^(?:static\s+)?(?:float[1-4]?(?:x[1-4])?|int[1-4]?|uint[1-4]?|bool[1-4]?|void|_m_[A-Za-z0-9_]+|PS_OUTPUT)\s+"
     r"([A-Za-z_][A-Za-z0-9_]*)\s*\("

@@ -4,11 +4,19 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-12-09
+last-reviewed: 2026-12-10
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
 # CyberSand documentation
+
+**Shader compiler 006A — Experimental / Draft/HOLD:** the
+[appearance contract](systems/material-appearance-and-rendering.md#isolated-shader-compiler-006a)
+records exact rendering obligations and measured compiler scope.
+[Donor #972](https://github.com/techrote/cybersand/pull/972) remains isolated from
+principal #966, native cadence and resource reuse. The
+[implementation and rejected experiments](../tools/admission_003/shader_compiler_006a/ARCHITECTURE-CANDIDATES.md)
+retain their own source identities and original qualification requirements.
 
 ## PressureFlow renaissance admission — 2026-12-04
 

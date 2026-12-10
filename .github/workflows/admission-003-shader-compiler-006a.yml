@@ -61,7 +61,7 @@ jobs:
           p=json.load(open('.github/shader-compiler-006a-request.json'))
           assert p['baseline']=='cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f'
           assert p['mode']=='direct-compiler' and p['full_admission'] is False and p['publish_runtime'] is False
-          assert p['matrix'] in ('primary','loop-discriminator','representation')
+          assert p['matrix'] in ('primary','loop-discriminator','representation','structural')
           with open(os.environ['GITHUB_OUTPUT'],'a') as output:
               output.write('matrix='+p['matrix']+'\n')
           PYREQUEST

@@ -4,11 +4,16 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-12-09
+last-reviewed: 2026-12-10
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md]
 ---
 
 # Retrieval question index
+
+For isolated 006A compiler experiments, direct D3DCompile wall/thread CPU cost,
+actual emitted-source custody, original Main60/cold90 and preserved exact
+framebuffers, use the [shader compiler contract](../systems/material-appearance-and-rendering.md#isolated-shader-compiler-006a).
+The additive `PALETTE-COMPILER-006A` question preserves the earlier populations.
 
 For the four-byte native GL atlas failure, blend-one floating-point endpoint
 semantics, repeated raw framebuffer equality and unchanged ANGLE program, use
