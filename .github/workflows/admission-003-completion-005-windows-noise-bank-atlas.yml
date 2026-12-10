@@ -1,0 +1,98 @@
+name: Completion005 original ANGLE noise-bank atlas equivalence
+on:
+  push:
+    branches: [codex/admission-003-completion-005-windows-noise-bank-atlas]
+    paths:
+      - '.github/workflows/admission-003-completion-005-windows-noise-bank-atlas.yml'
+      - 'tools/admission_003/completion_005/correctness/windows_noise_bank_atlas.py'
+permissions:
+  contents: read
+concurrency:
+  group: completion005-windows-noise-bank-atlas-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  APPLICATION_SOURCE: cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f
+  CANDIDATE_SOURCE: 5bdc0f257c7384b3efbb451638813e4343573a41
+  COMPLETION005_OBSERVER_SOURCE: ${{ github.sha }}
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  PYTHONUTF8: '1'
+jobs:
+  original-angle-atlas:
+    runs-on: windows-2022
+    # Four unchanged 20-minute original cases, original20-minute import and
+    # separate original dependency/custody allowances. No case is extended.
+    timeout-minutes: 230
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source text and original retained paths
+        timeout-minutes: 2
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - name: Check out immutable external observer
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Retain observer outside original application checkout
+        timeout-minutes: 1
+        run: cp tools/admission_003/completion_005/correctness/windows_noise_bank_atlas.py "$RUNNER_TEMP/windows_noise_bank_atlas.py"
+      - name: Check out exact original B application and apparatus
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 5
+        with:
+          ref: ${{ env.APPLICATION_SOURCE }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Select original Python version
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        timeout-minutes: 5
+        with:
+          python-version: '3.12'
+      - name: Acquire original runtime payload once
+        timeout-minutes: 20
+        run: |
+          python tools/ci/lfs_runtime_artifact.py stage --root . \
+            --expected-source "$APPLICATION_SOURCE" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
+            --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output "$RUNNER_TEMP/noise-bank-atlas-lfs-runtime" --allowance-seconds 1200
+      - name: Prepare original engine runtime and numerical dependencies
+        timeout-minutes: 65
+        run: |
+          mkdir -p build/completion005-windows-noise-bank-atlas
+          set -o pipefail
+          python tools/play/run_palette_shader_qualification.py --prepare-dependencies \
+            --expected-source-sha "$APPLICATION_SOURCE" --godot-archive "$RUNNER_TEMP/noise-bank-atlas-godot.zip" \
+            --lfs-artifact "$RUNNER_TEMP/noise-bank-atlas-lfs-runtime" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" \
+            --output build/completion005-windows-noise-bank-atlas/dependencies \
+            2>&1 | tee build/completion005-windows-noise-bank-atlas/dependencies.log
+      - name: Execute complete original ANGLE B candidate candidate B atlases
+        timeout-minutes: 115
+        run: |
+          set -o pipefail
+          python "$RUNNER_TEMP/windows_noise_bank_atlas.py" --root . \
+            --archive "$RUNNER_TEMP/noise-bank-atlas-godot.zip" --candidate-source "$CANDIDATE_SOURCE" \
+            --output build/completion005-windows-noise-bank-atlas/diagnostic \
+            2>&1 | tee build/completion005-windows-noise-bank-atlas/execution.log
+      - name: Retain every original raw framebuffer PNG and custody receipt
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: completion005-windows-noise-bank-atlas-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/completion005-windows-noise-bank-atlas/
+            !build/completion005-windows-noise-bank-atlas/**/profile/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
