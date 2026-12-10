@@ -19,6 +19,26 @@ $bundle = Get-Content $path -Raw | ConvertFrom-Json
 Write-Host 'CyberSand 007 physical comparison | Experimental / Draft / HOLD'
 Write-Host 'No mainline promotion or hardware performance acceptance is asserted.'
 $arms = @($bundle.arms)
+$script:comparisonRecord = $null
+$script:comparisonPath = $null
+function Save-ComparisonRecord {
+    if ($null -ne $script:comparisonRecord) {
+        $script:comparisonRecord | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $script:comparisonPath -Encoding utf8
+    }
+}
+if ($Benchmark) {
+    if ($Workers -notin @(1,4,6) -or $Repetitions -lt 1 -or $Repetitions -gt 10 -or $Seconds -lt 5 -or $Seconds -gt 300) {
+        throw 'Workers must be 1/4/6, repetitions 1..10 and measured seconds 5..300.'
+    }
+    $campaigns = Join-Path $root 'campaigns'
+    New-Item -ItemType Directory -Force -Path $campaigns | Out-Null
+    $script:comparisonPath = Join-Path $campaigns ((Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0,8) + '.json')
+    $script:comparisonRecord = [ordered]@{ schema='cybersand007.physical-campaign.v1';
+        begun_utc=(Get-Date).ToUniversalTime().ToString('o'); comparison_sha256=(Get-FileHash $path -Algorithm SHA256).Hash.ToLowerInvariant();
+        fixture=$Fixture; view=$View; seconds=$Seconds; repetitions=$Repetitions; workers=$Workers; runs=@();
+        physical_acceptance=$false; ok=$false }
+    Save-ComparisonRecord
+}
 if ($Choose) {
     for ($index = 0; $index -lt $arms.Count; $index++) {
         Write-Host ('{0}: {1} | app {2} | native {3}' -f ($index+1),$arms[$index].label,$arms[$index].source,$arms[$index].compiled_native_source)
@@ -35,8 +55,36 @@ function Invoke-Arm($selected, [string]$selectedProfile, [bool]$measuring, [bool
     if ($selectedProfile) { $arguments += @('-Profile',$selectedProfile) }
     if ($chooseProfile) { $arguments += '-SelectProfile' }
     if ($measuring) { $arguments += @('-Benchmark','-Fixture',$Fixture,'-View',$View,'-Seconds',[string]$Seconds,'-Repetitions',[string]$repeats,'-Workers',[string]$Workers) }
-    & powershell.exe @arguments
-    if ($LASTEXITCODE -ne 0) { throw ('Arm failed; preserve its original results and logs: '+$selected.name) }
+    $run = $null
+    $knownDirectories = @()
+    $resultsPath = Join-Path $armRoot 'results'
+    if ($measuring) {
+        if (Test-Path $resultsPath) { $knownDirectories = @(Get-ChildItem -LiteralPath $resultsPath -Directory | ForEach-Object { $_.Name }) }
+        $run = [ordered]@{ arm=$selected.name; source=$selected.source; requested_profile=$selectedProfile;
+            profile_selected_interactively=$chooseProfile; package_sha256=$selected.package_sha256;
+            begun_utc=(Get-Date).ToUniversalTime().ToString('o'); completed_utc=$null; return_code=$null;
+            result_directories=@(); status='running' }
+        $script:comparisonRecord.runs += $run
+        Save-ComparisonRecord
+    }
+    $applicationExit = -1
+    try {
+        & powershell.exe @arguments
+        $applicationExit = $LASTEXITCODE
+    } finally {
+        if ($null -ne $run) {
+            $run.completed_utc = (Get-Date).ToUniversalTime().ToString('o')
+            $run.return_code = $applicationExit
+            $run.status = if ($applicationExit -eq 0) { 'completed' } else { 'failed-or-interrupted' }
+            if (Test-Path $resultsPath) {
+                $run.result_directories = @(Get-ChildItem -LiteralPath $resultsPath -Directory |
+                    Where-Object { $_.Name -notin $knownDirectories } |
+                    ForEach-Object { $selected.path + '/results/' + $_.Name })
+            }
+            Save-ComparisonRecord
+        }
+    }
+    if ($applicationExit -ne 0) { throw ('Arm failed; preserve its original results and logs: '+$selected.name) }
 }
 if ($All) {
     if (-not $Benchmark) { throw 'All arms is available only for the benchmark launcher.' }
@@ -55,4 +103,10 @@ if ($All) {
     $selected = @($arms | Where-Object { $_.name -eq $Arm })
     if ($selected.Count -ne 1) { throw 'Unknown source arm.' }
     Invoke-Arm $selected[0] $Profile ([bool]$Benchmark) ([bool]$Choose) $Repetitions
+}
+if ($Benchmark) {
+    $script:comparisonRecord.completed_utc = (Get-Date).ToUniversalTime().ToString('o')
+    $script:comparisonRecord.ok = $true
+    Save-ComparisonRecord
+    Write-Host ('Comparison sequence and result directories: '+$script:comparisonPath)
 }

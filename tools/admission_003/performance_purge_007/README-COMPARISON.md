@@ -81,6 +81,14 @@ files, PNGs, process logs and one-second host samples; summary numbers alone are
 insufficient. Exact source, engine, compiled native identity, requested/effective
 worker counts, actual settings and completed native ticks are retained.
 
+After the comparison, double-click **004COLLECT-RESULTS.bat**. It collects the
+original results, screenshots, host samples, logs, exact package identities and
+campaign order into one ZIP under `exports`. Game binaries and authored saves are
+excluded. A SHA256 file accompanies the ZIP. This is a local collection operation;
+send the resulting ZIP with your observations. Failed and interrupted runs remain
+included so they can be investigated. The `campaigns` directory records the actual
+ordered application launches and their result directories.
+
 Timing starts after warm-up. Active recipes are freshly installed again before
 measurement so every timed arm starts at native tick zero. Native work completed
 can differ at the end of a wall-time run; this is recorded and is not silently
