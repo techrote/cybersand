@@ -16,15 +16,121 @@ import json
 import os
 from pathlib import Path
 import platform
+import shutil
+import subprocess
 import sys
+import tempfile
 import time
 
-from original_routes import ADDITIVE_ROUTES, ROUTES, configuration, git, load_originals, protected_inputs, request_matrix, require, select
+from original_routes import ADDITIVE_ROUTES, BASELINE, ROUTES, configuration, git, load_originals, protected_inputs, request_matrix, require, select
 
 
 def observer_identity():
     return {path.name: hashlib.sha256(path.read_bytes()).hexdigest()
             for path in (Path(__file__).resolve(), Path(__file__).resolve().with_name("original_routes.py"))}
+
+
+def original_material_lab_toolchain(root, route, platform_name):
+    """Restore the exact original Windows job selection after env sanitization."""
+    if route != "material-lab" or platform_name != "windows":
+        return {}, None
+    workflow = ".github/workflows/gdextension.yml"
+    original = git(root, "show", BASELINE + ":" + workflow)
+    require((root / workflow).read_bytes() == original, "Original Windows toolchain workflow changed")
+    requested = r"C:\mingw64\bin\g++.exe"
+    line = "      CYBERSAND_LAB_CXX: '" + requested + "'"
+    require(original.decode("utf-8").splitlines().count(line) == 1,
+            "Exact original Windows Material Lab compiler selection is absent or ambiguous")
+    executable = Path(requested)
+    require(executable.is_file() and not executable.is_symlink(), "Original Windows Material Lab compiler is unavailable")
+    completed = subprocess.run([requested, "--version"], capture_output=True, text=True, encoding="utf-8",
+                               errors="replace", timeout=30, check=False)
+    require(completed.returncode == 0 and "g++" in completed.stdout,
+            "Original Windows Material Lab compiler version command failed")
+    return {"CYBERSAND_LAB_CXX": requested}, {
+        "source_workflow": workflow, "source_workflow_sha256": hashlib.sha256(original).hexdigest(),
+        "original_environment": {"CYBERSAND_LAB_CXX": requested}, "resolved_path": str(executable.resolve()),
+        "executable_sha256": hashlib.sha256(executable.read_bytes()).hexdigest(),
+        "version_command": [requested, "--version"], "version_returncode": completed.returncode,
+        "version_stdout": completed.stdout, "version_stderr": completed.stderr,
+        "scope": "Same installed MinGW executable selected by the unchanged original Windows workflow; no compiler or native source modification"}
+
+
+def profile_location(root, output, route):
+    """Material Lab's original authoring helper requires external responses."""
+    if route != "material-lab":
+        return output / "profiles", {"external_owned_root": False, "scope": "Original 006C fresh profile location"}
+    directory = Path(tempfile.mkdtemp(prefix="cybersand-006c-material-lab-",
+                                    dir=os.environ.get("RUNNER_TEMP") or None)).resolve()
+    if directory == root or directory.is_relative_to(root):
+        # Only the just-created empty directory is ours to remove.
+        directory.rmdir()
+        raise ValueError("Material Lab profile must resolve outside the source repository")
+    identity = directory.stat()
+    return directory, {"external_owned_root": True, "path": str(directory), "source_root": str(root),
+                       "created_directory_identity": {"device": identity.st_dev, "inode": identity.st_ino},
+                       "created_new_empty": True,
+                       "scope": "Fresh private task-owned profile outside the repository; original response safeguard is unchanged",
+                       "copy_after_all_original_children_return": True, "archived": False, "cleanup_completed": False}
+
+
+def retain_external_profiles(profile, output, custody):
+    """Copy task-created profile evidence only after original process retirement."""
+    require(custody.get("external_owned_root") is True and profile.resolve() == Path(custody["path"]),
+            "External profile ownership differs")
+    require(not profile.is_symlink() and not profile.resolve().is_relative_to(Path(custody["source_root"])),
+            "Profile no longer resolves to its owned external root")
+    identity = profile.stat()
+    require(custody["created_directory_identity"] == {"device": identity.st_dev, "inode": identity.st_ino},
+            "External profile directory owner was replaced")
+    destination = output / "material-lab-profile-evidence"
+    destination.mkdir(exist_ok=False)
+    files, directories = [], []
+    for folder, child_dirs, child_files in os.walk(profile, followlinks=False):
+        folder = Path(folder)
+        require(folder.resolve().is_relative_to(profile) and not folder.is_symlink()
+                and not getattr(folder, "is_junction", lambda: False)(), "Profile directory escapes or aliases another owner")
+        relative_folder = folder.relative_to(profile)
+        (destination / relative_folder).mkdir(parents=True, exist_ok=True)
+        directories.append(relative_folder.as_posix())
+        for name in child_dirs:
+            child = folder / name
+            require(not child.is_symlink() and not getattr(child, "is_junction", lambda: False)()
+                    and child.resolve().is_relative_to(profile), "Profile child directory escapes or aliases another owner")
+        for name in child_files:
+            child = folder / name
+            require(child.is_file() and not child.is_symlink() and child.resolve().is_relative_to(profile),
+                    "Profile artifact is not a bounded regular file")
+            relative = child.relative_to(profile)
+            target = destination / relative
+            before = child.stat()
+            shutil.copy2(child, target)
+            def file_sha(path):
+                digest = hashlib.sha256()
+                with path.open("rb") as handle:
+                    for block in iter(lambda: handle.read(1024 * 1024), b""):
+                        digest.update(block)
+                return digest.hexdigest()
+            original_hash, retained_hash = file_sha(child), file_sha(target)
+            after = child.stat()
+            require(before.st_size == after.st_size == target.stat().st_size
+                    and before.st_mtime_ns == after.st_mtime_ns and original_hash == retained_hash,
+                    "Profile artifact changed during retention")
+            files.append({"path": relative.as_posix(), "bytes": after.st_size, "sha256": retained_hash})
+    manifest = {"schema": "cybersand.006c.material-lab-profile-evidence.v1", "original_profile_root": str(profile),
+                "retained_root": destination.relative_to(output).as_posix(), "directories": directories,
+                "files": files, "total_bytes": sum(row["bytes"] for row in files),
+                "scope": "All files from fresh task-owned profiles, including original user:// captures, response files, logs and compiled experiment artifacts; copied after child retirement, never executed from the copy"}
+    manifest_path = output / "material-lab-profile-evidence.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    custody.update(archived=True, manifest=manifest_path.name, files=len(files), bytes=manifest["total_bytes"],
+                   manifest_sha256=hashlib.sha256(manifest_path.read_bytes()).hexdigest())
+    identity = profile.stat()
+    require(custody["created_directory_identity"] == {"device": identity.st_dev, "inode": identity.st_ino},
+            "External profile directory owner changed before cleanup")
+    shutil.rmtree(profile)
+    custody["cleanup_completed"] = not profile.exists()
+    require(custody["cleanup_completed"], "Owned external profile cleanup did not finish")
 
 
 def validate_case(case, process, raw, directory, source, platform_name, spec, originals):
@@ -173,6 +279,8 @@ def main(argv=None):
     receipt = output / "original-observer.json"
     runner.write_json(receipt, report)
     began = time.monotonic()
+    profiles = None
+    original_child_active = False
     try:
         require((sys.platform == "win32") == (args.platform == "windows"), "Actual requested OS is required")
         report["original_inputs"] = protected_inputs(root)
@@ -193,6 +301,8 @@ def main(argv=None):
                 report["engine"] = foundation.prepare_linux_godot(godot, args.godot_archive.resolve())
         cases = select(args.route, args.platform, originals)
         report["plan"] = [runner.case_dict(case) for case in cases]
+        profiles, report["profile_custody"] = profile_location(root, output, args.route)
+        original_environment, report["material_lab_toolchain"] = original_material_lab_toolchain(root, args.route, args.platform)
         contexts = runner.architecture_context.prepare_contexts(cases, output)
         import_case = runner.Case("import", ("--editor", "--quit"),
                                   runner.execution_policy.watchdog_seconds("godot_import_seconds"), 3.0)
@@ -202,7 +312,8 @@ def main(argv=None):
             directory.mkdir()
             base = {key: value for key, value in os.environ.items()
                     if not key.startswith(("CYBERSAND_", "MEGAFLORA_", "ARCHITECTURE_"))}
-            environment = controls.fresh_environment(output / "profiles", str(index), base)
+            environment = controls.fresh_environment(profiles, str(index), base)
+            environment.update(original_environment)
             environment.update(CYBERSAND_SOURCE_REVISION=args.expected_source, CYBERSAND_CI_WATCHDOG_SCALE="1",
                                GODOT_SILENCE_ROOT_WARNING="1",
                                **runner.native_qualification_environment(report["runtime"]["cybersand_runtime"]["sha256"], args.expected_source))
@@ -220,12 +331,17 @@ def main(argv=None):
             kwargs = runner.context_case_kwargs(case, contexts, results)
             kwargs.pop("env", None)
             environment.update(contexts.get(case.name, {}))
+            original_child_active = True
             process, failed = runner.run_case(str(godot), case, directory, "preflight" if index == 0 else "case",
                                              env=environment, observe_process_tree=True, **kwargs)
+            original_child_active = False
             results.append(process)
             log = directory / process["log"]
             row = {"case": runner.case_dict(case), "process": process, "failed": failed,
-                   "log_sha256": runner.sha256(log), "relative_directory": directory.relative_to(output).as_posix()}
+                   "log_sha256": runner.sha256(log), "relative_directory": directory.relative_to(output).as_posix(),
+                   "profile_roots": {key: environment[key] for key in
+                       ("APPDATA", "LOCALAPPDATA", "TEMP", "TMP", "XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME")},
+                   "original_execution_environment": original_environment}
             report["cases"].append(row)
             if index and not failed:
                 try:
@@ -248,6 +364,17 @@ def main(argv=None):
     except Exception as error:
         report["status"] = "failed"
         report["errors"].append(f"{type(error).__name__}: {error}")
+    finally:
+        if profiles is not None and report.get("profile_custody", {}).get("external_owned_root"):
+            if original_child_active:
+                report["status"] = "failed"
+                report["errors"].append("External profile retained in place: original supervisor did not return child-retirement ownership")
+            else:
+                try:
+                    retain_external_profiles(profiles, output, report["profile_custody"])
+                except Exception as error:
+                    report["status"] = "failed"
+                    report["errors"].append(f"External profile retention/cleanup: {type(error).__name__}: {error}")
     report["wall_seconds"] = time.monotonic() - began
     runner.write_json(receipt, report)
     print(json.dumps({"route": args.route, "status": report["status"], "completed": report["completed"],

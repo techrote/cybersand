@@ -2,8 +2,8 @@
   "schema": "cybersand.006c.request.v1",
   "branch": "renaissance/admission-003-graphical-throughput-006c",
   "baseline": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
-  "sequence": 3,
-  "purpose": "Bounded repeatability observation of the two formerly failing original graphical routes, unchanged production and original deadlines; follows sequence2 without overlap and preserves all earlier adverse results",
+  "sequence": 4,
+  "purpose": "Replace pending sequence3 with the same bounded graphical repeat plus corrected original Material Lab observation; production, original safeguards, tests and deadlines unchanged",
   "balanced_route": "step",
   "configuration": {
     "CYBERSAND_VAPOUR_NATIVE_SCAN": "1",
@@ -14,6 +14,7 @@
   "routes": [
     "candidate-controls",
     "mature-domain-off",
-    "focused-megaflora"
+    "focused-megaflora",
+    "material-lab"
   ]
 }

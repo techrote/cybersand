@@ -263,3 +263,23 @@ reviewed correction will use a unique owned external profile and restore the
 original compiler choice, preserving the fixture, guard and deadlines. It is
 held until the local four-arm experiment completes so that experiment's
 observer cannot change midway through.
+
+## Four-arm original completion and observer correction
+
+All four local original domain-OFF cases naturally pass with five captures each.
+B00/B03 take 660.866/651.867 seconds and perform 677 damage Steps after 32,769
+growth ticks. C01/C02 take 657.056/652.715 seconds and perform 722 damage Steps
+after 32,768 growth ticks. The 656.3665-to-654.8855-second mean comparison is
+unequal physical work and does not qualify causal whole-case acceleration.
+The original per-run growth frame medians are 49.042/44.018 ms for B and
+30.212/28.852 ms for C; these actual application observations retain their
+work, host, sampling and software-renderer limits.
+
+After the final B process retired, the independently reviewed observer-only
+[Material Lab correction](qualification/MATERIAL-LAB-OBSERVER-CORRECTION.md)
+was integrated. Eleven bounded controls pass. It preserves the original
+authoring guard and restores the original Windows MinGW selection, retaining
+all profile-generated evidence only after original child retirement. Actual
+Windows execution is still required. Request sequence 4 retains the pending
+graphical repeat's three routes and adds corrected Material Lab; the provider's
+actual supersession/queue state must be recorded after publication.
