@@ -53,6 +53,12 @@ var _mutex: Mutex = Mutex.new()
 var _native_cadence_requested_mode: String = OS.get_environment("CYBERSAND_NATIVE_CADENCE_MODE")
 var _native_cadence_mode: String = "published_poll"
 var _native_cadence_wait: RefCounted
+# Owner priority is a separate default-OFF experiment. This selector never
+# changes the wait mode, simulation interval, publication or Step admission.
+var _owner_policy_requested_environment: String = OS.get_environment("CYBERSAND_NATIVE_OWNER_POLICY")
+var _owner_policy_requested: String = "owner_plus_one" if _owner_policy_requested_environment == "owner_plus_one" else "normal"
+var _owner_policy_loop_scope_serial: int = 0 # All access under _mutex.
+var _owner_policy_status: Dictionary = {} # Copied receipts only; no native handle.
 var _material_audition := MaterialAuditionMailbox.new() # All access under _mutex.
 var _native_worker_request: int = int(ProjectSettings.get_setting("cybersand/native_worker_threads", 0))
 # The Linux test build uses the compiled native phased backend. Unsupported
@@ -1739,20 +1745,24 @@ func _create_world():
 
 
 func _configure_native_cadence_wait() -> void:
-	if _native_cadence_requested_mode not in ["native_inner_poll","interruptible_sliced_deadline"] \
+	if _native_cadence_requested_mode not in ["native_inner_poll","interruptible_sliced_deadline","interruptible_remaining_deadline"] \
 			or OS.has_feature("web") or not ClassDB.class_exists(&"CyberNativeCadenceWait"):
 		return
 	var candidate: RefCounted = ClassDB.instantiate(&"CyberNativeCadenceWait")
 	if candidate == null: return
 	for method: StringName in [&"sequence",&"notify",&"available",&"wait_until_usec",&"statistics"]:
 		if not candidate.has_method(method): return
+	if _native_cadence_requested_mode == "interruptible_remaining_deadline" \
+			and not candidate.has_method(&"wait_until_remaining_usec"):
+		return
 	_native_cadence_wait = candidate
 	_native_cadence_mode = _native_cadence_requested_mode
 
 
 func _native_cadence_effective_mode() -> String:
 	if _native_cadence_wait == null: return "published_poll"
-	if _native_cadence_mode == "interruptible_sliced_deadline" and not _native_cadence_wait.available():
+	if _native_cadence_mode in ["interruptible_sliced_deadline","interruptible_remaining_deadline"] \
+			and not _native_cadence_wait.available():
 		return "published_poll"
 	return _native_cadence_mode
 
@@ -1761,11 +1771,25 @@ func _notify_native_cadence_wait() -> void:
 	if _native_cadence_wait != null: _native_cadence_wait.notify()
 
 
+func get_owner_policy_status() -> Dictionary:
+	_mutex.lock()
+	var result: Dictionary = _owner_policy_status.duplicate(true)
+	if result.is_empty():
+		result = {"schema":"cybersand.owner-policy-scope.v1", "requested":_owner_policy_requested,
+			"requested_environment":_owner_policy_requested_environment, "loop_scope_serial":0,
+			"phase":"not_started", "effective":"normal", "instance_available":false,
+			"binding_available":ClassDB.class_exists(&"CyberNativeOwnerPolicy"), "native":{}}
+	_mutex.unlock()
+	return result
+
+
 func native_cadence_wait_status() -> Dictionary:
 	# Copied diagnostics only. Live native statistics are race-free individual
 	# counters, not a coherent transaction and never native work authority.
-	return {"mode":_native_cadence_effective_mode(),"requested_mode":_native_cadence_requested_mode,
-		"slice_usec":WORKBENCH_SAMPLE_POLL_USEC,
+	var mode: String = _native_cadence_effective_mode()
+	return {"mode":mode,"requested_mode":_native_cadence_requested_mode,
+		"slice_usec":TICK_INTERVAL_USEC if mode == "interruptible_remaining_deadline" else WORKBENCH_SAMPLE_POLL_USEC,
+		"clip_final_slice":mode == "interruptible_remaining_deadline",
 		"binding_available":not OS.has_feature("web") and ClassDB.class_exists(&"CyberNativeCadenceWait"),
 		"instance_available":_native_cadence_wait != null,
 		"deadline_wait_available":_native_cadence_wait != null and _native_cadence_wait.available(),
@@ -4245,6 +4269,53 @@ func _apply_emissions(local_emissions: Array, local_cell_emissions: Array) -> vo
 	_consume_art()
 
 func _worker_loop() -> void:
+	# The sole local reference owns restoration through both original early
+	# returns. Main-thread refusal still executes the original inline-test body.
+	# No scope or native handle is exposed through the copied status mailbox.
+	var scope: RefCounted
+	var native_status: Dictionary = {}
+	var binding_available: bool = ClassDB.class_exists(&"CyberNativeOwnerPolicy")
+	_mutex.lock()
+	_owner_policy_loop_scope_serial += 1
+	var loop_scope_serial: int = _owner_policy_loop_scope_serial
+	_owner_policy_status = {"schema":"cybersand.owner-policy-scope.v1", "requested":_owner_policy_requested,
+		"requested_environment":_owner_policy_requested_environment, "loop_scope_serial":loop_scope_serial,
+		"phase":"entering", "effective":"normal", "instance_available":false,
+		"binding_available":binding_available, "native":{}}
+	_mutex.unlock()
+	if _owner_policy_requested == "owner_plus_one":
+		if binding_available:
+			var candidate: Variant = ClassDB.instantiate(&"CyberNativeOwnerPolicy")
+			if candidate is RefCounted and candidate.has_method(&"enter_current_owner") \
+					and candidate.has_method(&"finish") and candidate.has_method(&"status"):
+				scope = candidate
+				native_status = scope.enter_current_owner()
+			else:
+				native_status = {"phase":"refused", "reason":"binding_contract_unavailable", "active":false}
+		else:
+			native_status = {"phase":"refused", "reason":"binding_unavailable", "active":false}
+	_mutex.lock()
+	if _owner_policy_loop_scope_serial == loop_scope_serial:
+		_owner_policy_status["phase"] = "running"
+		_owner_policy_status["instance_available"] = scope != null
+		_owner_policy_status["effective"] = "owner_plus_one" if bool(native_status.get("active",false)) else "normal"
+		_owner_policy_status["native"] = native_status.duplicate(true)
+	_mutex.unlock()
+	_worker_loop_body()
+	if scope != null:
+		native_status = scope.finish()
+	_mutex.lock()
+	if _owner_policy_loop_scope_serial == loop_scope_serial:
+		_owner_policy_status["phase"] = "finished"
+		_owner_policy_status["effective"] = "normal" if not bool(native_status.get("restore_required",false)) else "unresolved"
+		_owner_policy_status["native"] = native_status.duplicate(true)
+	_mutex.unlock()
+	# If explicit finish failed, final reference release makes the native
+	# destructor's bounded restoration retry before this Thread can be joined.
+	scope = null
+
+
+func _worker_loop_body() -> void:
 	var next_tick_usec: int = Time.get_ticks_usec()
 	var lockstep_hold_start_usec: int = -1
 	var lockstep_hold_timed_out: bool = false
@@ -4899,8 +4970,12 @@ func _worker_loop() -> void:
 					var native_wait_started_usec: int = Time.get_ticks_usec() if _cadence_wait_observing else 0
 					# The bridge recomputes remaining time from this absolute Godot
 					# deadline at native entry. No return code authorizes a tick.
-					var native_wait_result: int = _native_cadence_wait.wait_until_usec(next_tick_usec,
-						expected_sequence, WORKBENCH_SAMPLE_POLL_USEC, native_wait_mode == "native_inner_poll")
+					var native_wait_result: int
+					if native_wait_mode == "interruptible_remaining_deadline":
+						native_wait_result = _native_cadence_wait.wait_until_remaining_usec(next_tick_usec,expected_sequence)
+					else:
+						native_wait_result = _native_cadence_wait.wait_until_usec(next_tick_usec,
+							expected_sequence, WORKBENCH_SAMPLE_POLL_USEC, native_wait_mode == "native_inner_poll")
 					now_usec = Time.get_ticks_usec()
 					if _cadence_wait_observing:
 						var native_wait_elapsed_usec: int = now_usec-native_wait_started_usec

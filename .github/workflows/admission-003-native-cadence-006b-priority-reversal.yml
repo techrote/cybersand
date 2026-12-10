@@ -1,0 +1,192 @@
+name: Admission 003 006B traced owner priority reversal
+
+on:
+  push:
+    branches: [renaissance/admission-003-native-cadence-006b]
+    paths: [.github/workflows/admission-003-native-cadence-006b-priority-reversal.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: 006b-priority-reversal-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+  APPLICATION_SOURCE: 3d15bff1bc6cb6c0016a041f552d9fb77f1de0f9
+  PRODUCER_RUN: '48569329047'
+  PYTHONUTF8: '1'
+
+jobs:
+  artifacts:
+    name: Authenticate existing exact-source producers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      native_id: ${{ steps.select.outputs.native_id }}
+      rapier_id: ${{ steps.select.outputs.rapier_id }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+      - name: Select successful pinned producers and immutable artifacts
+        id: select
+        timeout-minutes: 20
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -B tools/admission_003/native_cadence_006b/select_producer_artifacts.py --output build/producer-selection.json
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: 006b-reversal-producer-selection-${{ github.run_id }}
+          path: build/producer-selection.json
+          if-no-files-found: error
+          retention-days: 90
+
+  reversal:
+    name: Actual owner reversal on one host (${{ matrix.fixture }})
+    needs: [artifacts]
+    runs-on: windows-2022
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        fixture: [wall, sand_water]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve exact source text and long paths
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Check out separate exact observer
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+      - name: Check out clean frozen actual application
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 3d15bff1bc6cb6c0016a041f552d9fb77f1de0f9
+          path: application
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Fetch exact existing native producer artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.artifacts.outputs.native_id }}
+          run-id: 48569329047
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: build/windows-candidate
+      - name: Fetch exact existing Rapier acquisition
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.artifacts.outputs.rapier_id }}
+          run-id: 48569329047
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: build/windows-lfs-runtime
+      - name: Install authenticated runtimes in clean application only
+        timeout-minutes: 10
+        run: |
+          python application/tools/ci/lfs_runtime_artifact.py install --root application \
+            --expected-source "$APPLICATION_SOURCE" --run-id "$PRODUCER_RUN" --attempt 1 \
+            --artifact build/windows-lfs-runtime --allowance-seconds 300 \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --output build/acquisition/install.json
+          python application/tools/ci/native_candidate_identity.py build/windows-candidate
+          cp build/windows-candidate/cybersand_native.windows.x86_64.dll application/godot/addons/cybersand_native/bin/
+      - name: Prepare pinned official engine
+        timeout-minutes: 20
+        run: |
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 1140 \
+            --output "$RUNNER_TEMP/godot-windows.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+      - name: Compile existing read-only v2 scheduler decoder
+        timeout-minutes: 5
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b %errorlevel%
+          mkdir build\decoder
+          cl /nologo /std:c++17 /O2 /EHsc /W4 tools\admission_003\native_cadence_006b\timing_etw_decode.cpp /Fe:build\decoder\decode.exe /Fo:build\decoder\decode.obj /link advapi32.lib tdh.lib >build\decoder\build.log 2>&1
+          if errorlevel 1 exit /b %errorlevel%
+      - name: Verify rollback, band and original ETW controls
+        timeout-minutes: 3
+        run: |
+          python -B tools/admission_003/native_cadence_006b/timing_owner_priority_controls.py
+          python -B tools/admission_003/native_cadence_006b/timing_priority_reversal_test.py
+          python -B tools/admission_003/native_cadence_006b/timing_application_etw_test.py
+      - name: Observe reference then owner-only reversal sequentially on this host
+        timeout-minutes: 20
+        run: |
+          for assignment in reference owner_plus_one; do
+            python -B tools/admission_003/native_cadence_006b/timing_priority_reversal_wpr.py \
+              --application-root application --expected-source "$APPLICATION_SOURCE" \
+              --native-candidate build/windows-candidate --godot-archive "$RUNNER_TEMP/godot-windows.zip" \
+              --graphical --fixture '${{ matrix.fixture }}' --workers 1 --assigned-policy "$assignment" \
+              --output "build/reversal/$assignment/application"
+            python -B tools/admission_003/native_cadence_006b/timing_priority_reversal_read.py \
+              --application "build/reversal/$assignment/application/application-trace.json" \
+              --application-root application --decoder build/decoder/decode.exe \
+              --output "build/reversal/$assignment/join"
+          done
+      - name: Authenticate equal physical work and retain explicit causal scope
+        timeout-minutes: 2
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          import hashlib,json,os,platform
+          base=Path('build/reversal')
+          cases=[]
+          for assignment in ('reference','owner_plus_one'):
+              app_path=base/assignment/'application/application-trace.json'
+              join_path=base/assignment/'join/priority-reversal-join.json'
+              app=json.loads(app_path.read_text());join=json.loads(join_path.read_text())
+              assert app['status']=='CAPTURED_UNDECODED' and join['status']=='REVERSAL_SCHEDULER_BANDS_OBSERVED'
+              assert app['source']['commit']==os.environ['APPLICATION_SOURCE']
+              cases.append({'assignment':assignment,'application_sha256':hashlib.sha256(app_path.read_bytes()).hexdigest(),
+                  'join_sha256':hashlib.sha256(join_path.read_bytes()).hexdigest(),'work_identity':app['readback']['identity_sha256'],
+                  'binary_identity':app['binary_after'],'execution_id':app['execution_id'],
+                  'engine_process':app['process']['engine_process'],'bands':join['bands']})
+          assert cases[0]['work_identity']==cases[1]['work_identity']
+          assert cases[0]['binary_identity']==cases[1]['binary_identity']
+          assert cases[0]['execution_id']!=cases[1]['execution_id']
+          assert cases[0]['engine_process']['start_id']!=cases[1]['engine_process']['start_id']
+          result={'schema':'cybersand.006b.priority-reversal-pair.v1','status':'MATCHED_WORK_DIAGNOSTICS',
+              'hostname':platform.node(),'fixture':'${{ matrix.fixture }}','workers':1,'ticks':1800,'warmup':120,
+              'source':os.environ['APPLICATION_SOURCE'],'producer_run':os.environ['PRODUCER_RUN'],
+              'order':['reference','owner_plus_one'],'cases':cases,'performance_admission':False,
+              'production_selection':False,'scope':'Sequential reference and intervention on the same host; within-process QPC A/B/A bands; no untraced performance or per-band native cadence claim'}
+          (base/'pair.json').write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
+          PYCODE
+      - name: Retain original traces, restoration receipts and failures
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: 006b-priority-reversal-${{ matrix.fixture }}-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            build/reversal/
+            !build/reversal/**/profiles/
+            build/decoder/
+            build/acquisition/
+            build/windows-candidate/candidate-provenance.json
+            build/windows-candidate/source-sha.txt
+            build/windows-candidate/runtime.sha256
+          if-no-files-found: error
+          retention-days: 90
