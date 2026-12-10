@@ -1,0 +1,42 @@
+{
+  "schema": "cybersand.006c.pinned-godot-viewport-timing-source.v1",
+  "engine_source": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+  "retrieved_via": "official repository GitHub file connector",
+  "files": [
+    {
+      "path": "servers/rendering/renderer_viewport.cpp",
+      "git_blob_sha": "8098fea0269b241b063afaa461c8fe8944f07c7a",
+      "sha256": "e1b9638d0e817a8784dbf1a6d3971d4b081bdb8f81884ada6b794336abe11ed2",
+      "bytes": 69329,
+      "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/servers/rendering/renderer_viewport.cpp"
+    },
+    {
+      "path": "servers/rendering/renderer_viewport.h",
+      "git_blob_sha": "2c70de5eb8942840f46d0ee7b12951ae8428b4af",
+      "sha256": "368e56ea0b9d77a675d030089c0098f26b39b6cf8b04053dc9228f6cb3cf818c",
+      "bytes": 13236,
+      "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/servers/rendering/renderer_viewport.h"
+    },
+    {
+      "path": "servers/rendering/rendering_server_default.cpp",
+      "git_blob_sha": "49b80b10b67ef11061b37ab7d28ab9e4af5370f0",
+      "sha256": "60cdf149a4cb8c8c7b49d562edcce2273e028e4a0a6cb067c7c478054a3dc3c9",
+      "bytes": 16829,
+      "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/servers/rendering/rendering_server_default.cpp"
+    },
+    {
+      "path": "drivers/gles3/storage/utilities.cpp",
+      "git_blob_sha": "383d38c92f540aee1d4d19b285a41c703dd8da7a",
+      "sha256": "8bf1c99190175b2f1aced92a27fae5bd5f360bcfa7c72a59992b13ca87b31fc4",
+      "bytes": 18908,
+      "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/drivers/gles3/storage/utilities.cpp"
+    },
+    {
+      "path": "scene/main/viewport.cpp",
+      "git_blob_sha": "54f9f2c4461ebc293dec9bccdbab3031c1c03f32",
+      "sha256": "db949779da96c93cbbdd3d97976efe00211fe900ca2e1283d67ce44671c4a652",
+      "bytes": 200690,
+      "url": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/scene/main/viewport.cpp"
+    }
+  ]
+}

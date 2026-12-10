@@ -83,9 +83,9 @@ equal visual work. The corrected additive probe normalizes both histories using
 two ordinary Apply transactions and independently reads both actual textures
 outside the measured Steps.
 
-Untouched-B/source-separated comparisons and unchanged original Mature/focused
-deadlines remain required. The additive full-fixture phase observer does not
-replace an original entrypoint. It labels nested inclusive intervals, previous
+The source-separated comparisons and original fixture results below now extend
+this early evidence. The additive full-fixture phase observer does not replace an
+original entrypoint. It labels nested inclusive intervals, previous
 Main CPU callback timings, asynchronous viewport queries and unattributed
 residuals separately; zero queries never prove zero GPU cost.
 
@@ -123,3 +123,57 @@ CandidateC `577016580ef67e05b5beb253f3696d7940dee8c3` stays unselected. New text
 and emission candidates are independently screened; none is promoted merely
 because its component mean is lower. Final `006C-HANDOFF.json` will identify the
 selected exact commit/tree, original results, limitations and recovery archive.
+
+## Source-separated application results — 10 December 2026
+
+The [actual Main B/C/C/B replay](publication/main-source-bccb-summary.json)
+compares untouched B with all three candidate mechanisms, including proof and
+resource-owner overhead. Four fresh processes execute 768 measured publications
+and 2,916 checks. Mean frame interval changes from 58.804 to 41.116 ms; p99 from
+147.434 to 95.552 ms; all-thread process CPU per 72-publication block from
+23.415 to 14.530 seconds. The reader verifies 24 material texture readbacks and
+12 exact emission frames, actual camera/sampling state, source identities and
+unchanged native/acknowledgement work. This is an authentic historical Mature
+projection replay through Main on a paused seed world. It is not the complete
+Mature physical state or an original fixture acceleration claim.
+
+The corrected [physical Step comparison](qualification/LOCAL-FIXED-WORK-RESULTS.md)
+executes 640 original Steps across Empty, sparse, Water, dense mixed material and
+active botanical seed populations. Both histories, per-Step work tapes, native
+physical endpoint hashes and 80 actual GPU history readbacks agree across
+B/C/C/B. Four population means improve; active botanical mean Step time worsens
+62.812 to 68.180 ms, with process CPU also worse. Its native-call wall bracket
+increases, so the adverse cannot be assigned to a rendering or scheduling cause
+from these observations alone. Actual camera uniforms were not recorded in this
+protocol, and native physical endpoints are 64-bit owner hashes rather than
+retained full Cell bytes. These limits remain explicit.
+
+## Original graphical frontier — 10 December 2026
+
+On exact application `af87ef98bf09f21efb32b8c0a2ab1c46b77c2634`,
+[run 48569238356](https://github.com/techrote/cybersand/actions/runs/48569238356)
+has produced independently replayed natural completion of both previously
+failed original entrypoints:
+
+| Original route | Exact fixture time | Original checks | Damage Steps | Captures |
+| --- | ---: | ---: | ---: | ---: |
+| Focused graphical Megaflora | 869.406 s | 1,934 | 722 | 5 |
+| Mature explicit domain OFF | 1,077.964 s | 1,934 | 722 | 5 |
+
+Each preserves 32,768 growth ticks, original fixture and runtime identities,
+original watchdog, natural shutdown and all five actual PNG/publication
+witnesses. The domain-OFF route exceeds the approximately 1,000-second
+engineering target while passing the unchanged 1,200-second acceptance deadline.
+These are single hosted Windows executions, not a matched-host whole-case
+speedup or proof of repeatability. Other original and numerical routes remain
+in progress at this checkpoint.
+
+The additive [complete phase account](render_reuse/ORIGINAL-PHASE-ACCOUNT.md)
+records the unchanged original fixture locally with software OpenGL. It
+naturally finishes in 651.593 seconds with 1,935 original checks, five captures,
+723 damage Steps, 1,300 nested phase intervals and 16,733 observed frames.
+Growth requests 32,768 ticks and observes 32,770 across its running window.
+All intervals, exact work, nested exclusions and unattributed spans are retained.
+It observes substantial exact emission reuse during growth, but does not
+convert stale viewport timings or Step residuals into GPU cost. It is
+instrumented phase evidence, not a substitute original acceptance run.

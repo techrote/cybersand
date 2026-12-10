@@ -1,0 +1,216 @@
+{
+  "schema": "cybersand.admission-003.006c.handoff.v1",
+  "checkpoint_utc": "2026-12-10T15:08:34.661126+00:00",
+  "mission": "ADMISSION-003-GRAPHICAL-THROUGHPUT-RENAISSANCE-006C",
+  "disposition": "Experimental / Draft / HOLD",
+  "status": "qualification-in-progress",
+  "selected_donor": null,
+  "repository": "techrote/cybersand",
+  "branch": "renaissance/admission-003-graphical-throughput-006c",
+  "donor_pr": "https://github.com/techrote/cybersand/pull/973",
+  "principal_pr": "https://github.com/techrote/cybersand/pull/966",
+  "baseline": {
+    "application": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+    "tree": "907bb921f42375afae6b2b909019b5682c7a3ecc",
+    "native_compiled_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+    "rapier_compiled_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52"
+  },
+  "candidate_application": {
+    "commit": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+    "tree": "08f45631b7c9824d2edebfb7b8e123f5692a0beb",
+    "qualification_run": 48569238356,
+    "qualification_url": "https://github.com/techrote/cybersand/actions/runs/48569238356",
+    "selectors": {
+      "CYBERSAND_VAPOUR_NATIVE_SCAN": "1",
+      "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+      "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+      "CYBERSAND_EMISSION_REUSE_TRACE": "1"
+    },
+    "new_upload_and_emission_defaults": "OFF",
+    "regional_cache_default": "OFF",
+    "native_or_rapier_rebuilt": false,
+    "shader_arithmetic_changed": false,
+    "native_timing_or_step_authority_changed": false
+  },
+  "actual_team": [
+    "parent",
+    "publication",
+    "render_reuse",
+    "qualification"
+  ],
+  "source_ownership": {
+    "parent": [
+      "godot/scripts/main.gd",
+      "godot/scripts/vapour_source_certificate.gd"
+    ],
+    "publication": [
+      "godot/scripts/exact_material_upload.gd",
+      "godot/scripts/palette_material_domain_certificate.gd"
+    ],
+    "render_reuse": [
+      "godot/scripts/emission_presentation_reuse.gd"
+    ],
+    "qualification": [
+      "tools/admission_003/graphical_throughput_006c/qualification",
+      ".github/workflows/admission-003-graphical-throughput-006c.yml"
+    ]
+  },
+  "measured_software_performance": {
+    "source_separated_main_replay": {
+      "order": [
+        "B",
+        "C",
+        "C",
+        "B"
+      ],
+      "publications": 768,
+      "checks": 2916,
+      "mean_frame_ms": {
+        "B": 58.804,
+        "C": 41.116
+      },
+      "p99_frame_ms": {
+        "B": 147.434,
+        "C": 95.552
+      },
+      "process_cpu_seconds_per_72_publication_block": {
+        "B": 23.415,
+        "C": 14.53
+      },
+      "actual_material_readbacks": 24,
+      "actual_emission_frames": 12,
+      "emission_bytes_equal": true,
+      "native_work": "zero ticks; original paused seed world retained while authentic historical Mature projection is replayed",
+      "independent_reader": "publication/read_source_replay.py",
+      "result": "publication/main-source-bccb-summary.json"
+    },
+    "source_separated_native_steps": {
+      "order": [
+        "B",
+        "C",
+        "C",
+        "B"
+      ],
+      "steps": 640,
+      "checks": 3388,
+      "populations": 5,
+      "actual_gpu_history_readbacks": 80,
+      "both_histories_and_native_work_equal": true,
+      "native_hash_scope": "owner-provided 64-bit physical endpoints, not retained full Cell bytes",
+      "actual_camera_uniform_receipt": false,
+      "camera_protocol": "same original camera 2, 1600x900 and settling frames",
+      "active_botanical_mean_step_ms": {
+        "B": 62.812,
+        "C": 68.18
+      },
+      "active_botanical_adverse_retained": true,
+      "independent_reader": "qualification/read_fixed_steps.py",
+      "result": "qualification/LOCAL-FIXED-WORK-RESULTS.json"
+    },
+    "physical_nvidia_acceptance": false
+  },
+  "original_qualification_frontier": {
+    "scan_only_source": "86a624506da702edd1c18de6d8632fcba4c20c8b",
+    "scan_only_run": 48561841079,
+    "scan_only_actual_jobs": "6/6 passed; raw route populations independently replayed",
+    "combined_same_host_original_step": "4/4 natural passes; 33 checks and six witnesses per arm",
+    "combined_additive_angle_gate": "passed and independently replayed: 114 publication checks/18 readbacks; 86 emission cases/1081 checks/362 raw HDR frames",
+    "combined_focused_megaflora": {
+      "job": 149236950759,
+      "observed_terminal": "natural pass",
+      "checks": 1934,
+      "captures": 5,
+      "damage_steps": 722,
+      "growth_ticks": 32768,
+      "route_wall_including_setup_seconds": 893.172,
+      "exact_case_duration_and_artifact_review": "independently replayed original registration, watchdog, runtime/source identities, all checks and all five PNG hashes/publication witnesses",
+      "exact_case_seconds": 869.406,
+      "pre_cut_rest_ack_seconds": 29.604829,
+      "post_cut_rest_ack_seconds": 30.876245
+    },
+    "combined_mature_domain_off": {
+      "job": 149236950618,
+      "observed_terminal": "natural pass",
+      "checks": 1934,
+      "captures": 5,
+      "damage_steps": 722,
+      "growth_ticks": 32768,
+      "route_wall_including_setup_seconds": 1109.859,
+      "exact_case_seconds": 1077.964,
+      "exact_case_duration_and_artifact_review": "independently replayed original registration, watchdog, runtime/source identities, all checks and all five PNG hashes/publication witnesses",
+      "engineering_target_below_approximately_1000_seconds": false
+    },
+    "other_original_and_numerical_routes": "running or queued; no result inferred from dispatch",
+    "original_deadline_seconds": 1200,
+    "requested_routes": 27,
+    "maximum_concurrent_windows_original_jobs": 2,
+    "complete_109_job_campaign": false,
+    "repeatability_of_failed_original_routes": "not yet established"
+  },
+  "phase_attribution": {
+    "status": "NATURAL_COMPLETE_ADDITIVE_OBSERVATION",
+    "observer": "godot/tests/probe_graphical_phases_006c.gd",
+    "application_production_equal_to": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+    "acceptance_substitute": false,
+    "limits": [
+      "Nested phase wall intervals must not be added twice.",
+      "Main callback timings are previously completed CPU wall measurements.",
+      "Upload and snapshot per-turn observations may be retained or overlapping.",
+      "Viewport GPU/CPU queries are asynchronous last-available values; disabled targets retain stale statistics.",
+      "Unattributed Step residual is not automatically GPU execution or native pacing."
+    ],
+    "source_commit": "ea64b2de0b11f8d2edbdcdff9b0c3cc4ee0bb547",
+    "process_seconds": 651.592839813,
+    "original_checks": 1935,
+    "captures": 5,
+    "damage_steps": 723,
+    "growth_requested_ticks": 32768,
+    "growth_observed_completed_ticks": 32770,
+    "growth_window_seconds": 553.071515,
+    "rest_steps": [
+      257,
+      257
+    ],
+    "phase_intervals": 1300,
+    "frame_rows": 16733,
+    "frame_rows_dropped": 0,
+    "frame_observer_wall_seconds": 1.446899,
+    "critical_path_report": "render_reuse/ORIGINAL-PHASE-ACCOUNT.md",
+    "strict_reader": "render_reuse/read_phase_evidence.py",
+    "source_bound_result": "render_reuse/phase-observation-01.json"
+  },
+  "rejected_and_adverse": [
+    "Predecessor C remains unselected; different host and physical work did not establish acceleration.",
+    "R8 native source-scan regression keeps the original literal R8 path.",
+    "Upload-only application replay was not a supported universal speed selection.",
+    "Combined publication factorial improved mean but worsened p99 and worst.",
+    "Initial fixed640 tape is REFUSED because previous histories differed and per-Step image tapes were missing.",
+    "Corrected active botanical seed Step mean/median and process CPU regress; no unsupported causal attribution.",
+    "A zero-context integration patch failed parsing; it was corrected and its adverse source/log retained.",
+    "The additive live-body observer initially failed type inference; corrected source parsed on exact B and C before measured execution. The initial source and error log remain preserved."
+  ],
+  "recovery_checkpoints": [
+    {
+      "name": "publication-recovery-0738eba11.tar.gz",
+      "library_file_id": "libfile_78fecdeef3308191a102e8dad3b5909c",
+      "bytes": 79216201,
+      "sha256": "61918695d6e97531294deb8802165e674dc0fb560bb52b10fe6d56e80152faf8",
+      "independently_verified": true
+    },
+    {
+      "name": "006c-render-evidence.tar.zst",
+      "library_file_id": "libfile_e8db61b6674481918a8f0b5c8e2f4d7e",
+      "bytes": 2426255,
+      "sha256": "741395de4f9930c18f22588bb9d4bbe0e5f40a3971ad03d17164f35294061bed",
+      "independently_verified": true
+    }
+  ],
+  "cross_mission_contract": {
+    "006A": "Shader arithmetic/compiler architecture is untouched. Emission reuse pins the original emission shader hash; any changed shader safely falls back until independently requalified. Main shader-setup conflicts require explicit integration review.",
+    "006B": "Native scheduling, precise waits and Step acknowledgement are untouched. Existing pure-value material-domain helper is reused without World ownership. New native binaries require their own genuine source/input/runtime receipts and original requalification.",
+    "007": "Combine only selected exact donors; preserve defaults, both histories and original predicates. Re-run affected original/numerical gates on the actual joined source; individual results do not qualify the union."
+  },
+  "principal_advanced": false,
+  "canonical_runtime_pointers_published": false,
+  "ready_or_merge_requested": false
+}

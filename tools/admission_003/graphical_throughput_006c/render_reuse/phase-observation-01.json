@@ -1,0 +1,1558 @@
+{
+  "schema": "cybersand.006c.original-phase-reading.v1",
+  "status": "NATURAL_COMPLETE_ADDITIVE_OBSERVATION",
+  "scope": "Complete additive original fixture on local Linux llvmpipe; original Windows route qualification and matched whole-case speedup remain separate.",
+  "source_commit": "ea64b2de0b11f8d2edbdcdff9b0c3cc4ee0bb547",
+  "source_tree": "34c5f615d35c3e254247b77c8f9f0d692b1cfe75",
+  "reader_sha256": "d95515e34d47ac88f00fb6881089bc5745cdb3054826b9280694d6a95387654c",
+  "reader_controls": {
+    "tests": 12,
+    "passed": 12,
+    "scope": "Synthetic malformed-reader tests, not application qualification"
+  },
+  "raw_files": {
+    "launch.json": {
+      "bytes": 1807,
+      "sha256": "c228797b7f6f7c46e523cbdddc58a90c6d625d92fd1126735011fd110454f684"
+    },
+    "process/process.json": {
+      "bytes": 590,
+      "sha256": "bb52d6a74007da87cf8a5d31609c406999de2037373a655b22297442271e2c7d"
+    },
+    "process/process.log": {
+      "bytes": 3093105,
+      "sha256": "bef8a0aa44c5ab311f85d1472e17faa95e4a31ce4d981b37303c6c754f35be4a"
+    },
+    "fixture/006c-phase-observer.json": {
+      "bytes": 14251838,
+      "sha256": "0b741dd4d7d0a69c656131cdd6dd59c31aeee29b21ec173dcaa4d27d6ae8bb22"
+    },
+    "fixture/megaflora-performance-app.json": {
+      "bytes": 4332929,
+      "sha256": "0483bed4e6254e2feef0a24b5d85c419412de6de05e662af85c290380ef3f843"
+    },
+    "fixture/006c-phases.jsonl": {
+      "bytes": 11316528,
+      "sha256": "07a375128dd8bd414bee5c95f86e2b6e726e6b38f3fd6b5288c7d14ba113f174"
+    },
+    "fixture/006c-frames.jsonl": {
+      "bytes": 13678648,
+      "sha256": "0677cd9981166f0b2c9669bdd32e7e25dda4e24f76d9445b75010576970813de"
+    }
+  },
+  "raw_reducer_output_sha256": "6621c78ac431317b152e209a4e927d687e152c40897dd8c53604f62e305cd97a",
+  "wall_account": {
+    "script_observed_seconds": 646.240462,
+    "startup_to_exercise_seconds": 25.166272,
+    "original_exercise_seconds": 620.498438,
+    "retirement_and_final_reporting_seconds": 0.575752,
+    "process_seconds": 651.592839813,
+    "process_minus_script_span_seconds": 5.3523778129999755,
+    "frame_observer_wall_seconds": 1.446899,
+    "scope": "Process-minus-script span includes earlier engine startup and later teardown; observer callback wall is contained in application intervals, not an extra additive phase."
+  },
+  "original_work": {
+    "checks": 1935,
+    "captures": 5,
+    "growth_window": {
+      "completed_ticks": 32770,
+      "elapsed_seconds": 553.071515,
+      "first_tick": 0,
+      "frame_ms_max": 224.938,
+      "frame_ms_p50": 30.244,
+      "frame_ms_p95": 61.019,
+      "frames": 15308,
+      "last_tick": 32770,
+      "native_sampling": "latest published tick once per rendered frame",
+      "phase": "growth",
+      "requested_ticks": 32768,
+      "timeout_seconds": 1800
+    },
+    "fixed_step_work": {
+      "mature-before-cut": {
+        "steps": 257,
+        "acknowledgement_ms": {
+          "count": 257,
+          "mean": 31.887342412451364,
+          "p50": 28.639,
+          "p95": 55.54,
+          "p99": 69.451,
+          "worst": 88.546,
+          "minimum": 23.953
+        },
+        "reported_native_ms": {
+          "count": 257,
+          "mean": 0.07255517509727627,
+          "p50": 0.058508,
+          "p95": 0.087071,
+          "p99": 0.173852,
+          "worst": 3.179437,
+          "minimum": 0.038368
+        },
+        "contained_native_bracket_ms": {
+          "count": 257,
+          "mean": 0.08434630350194552,
+          "p50": 0.062,
+          "p95": 0.091,
+          "p99": 0.179,
+          "worst": 5.272,
+          "minimum": 0.04
+        },
+        "owner_wall_minus_contained_native_bracket_ms": {
+          "count": 257,
+          "mean": 32.05728793774319,
+          "p50": 28.788999999999998,
+          "p95": 55.76,
+          "p99": 69.791,
+          "worst": 88.908,
+          "minimum": 24.067
+        },
+        "native_work_sums": {
+          "visited_cells": 0,
+          "scheduled_jobs": 0,
+          "eligible_cores": 0,
+          "moves": 0
+        },
+        "scope": "One-to-one actual fixed Steps. Residual is unattributed pacing/frame/owner wall, not rendering cost. Per-turn worker/snapshot timings may overlap or be stale."
+      },
+      "damage-response": {
+        "steps": 723,
+        "acknowledgement_ms": {
+          "count": 723,
+          "mean": 57.22547717842323,
+          "p50": 54.102,
+          "p95": 80.341,
+          "p99": 126.281,
+          "worst": 162.537,
+          "minimum": 27.207
+        },
+        "reported_native_ms": {
+          "count": 723,
+          "mean": 12.725741701244814,
+          "p50": 12.051348,
+          "p95": 28.61298,
+          "p99": 37.719718,
+          "worst": 53.195515,
+          "minimum": 0.045168
+        },
+        "contained_native_bracket_ms": {
+          "count": 723,
+          "mean": 12.761446749654219,
+          "p50": 12.073,
+          "p95": 28.635,
+          "p99": 37.742,
+          "worst": 53.205,
+          "minimum": 0.048
+        },
+        "owner_wall_minus_contained_native_bracket_ms": {
+          "count": 723,
+          "mean": 44.63798893499308,
+          "p50": 42.197,
+          "p95": 64.298,
+          "p99": 121.873,
+          "worst": 148.162,
+          "minimum": 20.781999999999996
+        },
+        "native_work_sums": {
+          "visited_cells": 30027190,
+          "scheduled_jobs": 35653,
+          "eligible_cores": 35653,
+          "moves": 1864525
+        },
+        "scope": "One-to-one actual fixed Steps. Residual is unattributed pacing/frame/owner wall, not rendering cost. Per-turn worker/snapshot timings may overlap or be stale."
+      },
+      "mature-after-cut": {
+        "steps": 257,
+        "acknowledgement_ms": {
+          "count": 257,
+          "mean": 35.973649805447465,
+          "p50": 31.795,
+          "p95": 61.875,
+          "p99": 103.748,
+          "worst": 123.087,
+          "minimum": 26.283
+        },
+        "reported_native_ms": {
+          "count": 257,
+          "mean": 0.08187704280155643,
+          "p50": 0.061934,
+          "p95": 0.10617,
+          "p99": 0.67753,
+          "worst": 2.415888,
+          "minimum": 0.037687
+        },
+        "contained_native_bracket_ms": {
+          "count": 257,
+          "mean": 0.08902334630350195,
+          "p50": 0.066,
+          "p95": 0.116,
+          "p99": 0.848,
+          "worst": 2.424,
+          "minimum": 0.041
+        },
+        "owner_wall_minus_contained_native_bracket_ms": {
+          "count": 257,
+          "mean": 36.19381322957198,
+          "p50": 31.98,
+          "p95": 62.038,
+          "p99": 105.732,
+          "worst": 122.247,
+          "minimum": 26.411
+        },
+        "native_work_sums": {
+          "visited_cells": 0,
+          "scheduled_jobs": 0,
+          "eligible_cores": 0,
+          "moves": 0
+        },
+        "scope": "One-to-one actual fixed Steps. Residual is unattributed pacing/frame/owner wall, not rendering cost. Per-turn worker/snapshot timings may overlap or be stale."
+      }
+    },
+    "response_steps": 723,
+    "cut_cells": 2670,
+    "regrown_cut_cells": 2005,
+    "native_census_living": {
+      "seed_census": 62,
+      "mature_census": 130711,
+      "recovered_census": 58233,
+      "live_edit_census": 58233,
+      "reopened_census": 62
+    },
+    "growth_native_samples": 15308,
+    "growth_sampling_scope": "Latest published tick sampled once per graphical frame, not a complete per-tick native timing census."
+  },
+  "phase_counts": {
+    "original_exercise": 1,
+    "world_preparation_installation_and_seed_census": 1,
+    "installation:performance-rested-cut": 1,
+    "native_census": 5,
+    "native_region_capture": 44,
+    "growth": 1,
+    "pause_acknowledgement": 2,
+    "mature-before-cut": 257,
+    "gallery_capture:performance-settled": 1,
+    "cut_damage_recovery_and_rest": 1,
+    "gallery_capture:performance-cut": 1,
+    "damage-response": 723,
+    "mature-after-cut": 257,
+    "gallery_capture:performance-recovered": 1,
+    "live_edit_authored_reopen": 1,
+    "gallery_capture:performance-live-edit": 1,
+    "installation:performance-authored-reopen": 1,
+    "gallery_capture:performance-reopened": 1
+  },
+  "frame_observations": {
+    "rows": 16733,
+    "by_observed_phase": {
+      "startup": {
+        "observed_frame_interval_ms": {
+          "count": 25,
+          "mean": 1006.6440800000001,
+          "p50": 16.305,
+          "p95": 3338.9,
+          "p99": 21010.579,
+          "worst": 21010.579,
+          "minimum": 10.247
+        },
+        "previous_completed_last_main_process_usec_ms": {
+          "count": 23,
+          "mean": 5.523695652173913,
+          "p50": 1.281,
+          "p95": 3.037,
+          "p99": 96.179,
+          "worst": 96.179,
+          "minimum": 0.0
+        },
+        "previous_completed_last_material_consume_usec_ms": {
+          "count": 23,
+          "mean": 4.03004347826087,
+          "p50": 0.017,
+          "p95": 0.294,
+          "p99": 92.045,
+          "worst": 92.045,
+          "minimum": 0.0
+        },
+        "previous_completed_last_shader_update_usec_ms": {
+          "count": 23,
+          "mean": 0.3122608695652174,
+          "p50": 0.194,
+          "p95": 0.298,
+          "p99": 3.201,
+          "worst": 3.201,
+          "minimum": 0.0
+        },
+        "retained_last_upload_ms_samples": {
+          "count": 23,
+          "mean": 0.448,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 10.304,
+          "worst": 10.304,
+          "minimum": 0.0
+        },
+        "godot_static_memory_bytes": {
+          "count": 23,
+          "mean": 264048124.95652175,
+          "p50": 261036735.0,
+          "p95": 274263175.0,
+          "p99": 276262284.0,
+          "worst": 276262284.0,
+          "minimum": 260784683.0
+        },
+        "observed_nonnegative_emission_counter_deltas": {
+          "guarded_reuses": 0,
+          "exact_content_reuses": 0,
+          "zero_emission_reuses": 0,
+          "fills": 0,
+          "invalidations": 0
+        },
+        "counter_resets": {},
+        "emission_active_samples": 0,
+        "emission_reason_samples": {
+          "owner_disabled": 22,
+          "foreign_publication_callback": 1
+        },
+        "intervals_crossing_known_phase_boundaries": 0
+      },
+      "installation:performance-rested-cut": {
+        "observed_frame_interval_ms": {
+          "count": 19,
+          "mean": 49.845684210526315,
+          "p50": 38.946,
+          "p95": 219.393,
+          "p99": 219.393,
+          "worst": 219.393,
+          "minimum": 29.575
+        },
+        "previous_completed_last_main_process_usec_ms": {
+          "count": 19,
+          "mean": 3.2374736842105265,
+          "p50": 1.06,
+          "p95": 35.115,
+          "p99": 35.115,
+          "worst": 35.115,
+          "minimum": 0.854
+        },
+        "previous_completed_last_material_consume_usec_ms": {
+          "count": 19,
+          "mean": 1.7129473684210526,
+          "p50": 0.017,
+          "p95": 31.459,
+          "p99": 31.459,
+          "worst": 31.459,
+          "minimum": 0.016
+        },
+        "previous_completed_last_shader_update_usec_ms": {
+          "count": 19,
+          "mean": 0.5161052631578947,
+          "p50": 0.338,
+          "p95": 3.051,
+          "p99": 3.051,
+          "worst": 3.051,
+          "minimum": 0.294
+        },
+        "retained_last_upload_ms_samples": {
+          "count": 19,
+          "mean": 10.339789473684212,
+          "p50": 10.304,
+          "p95": 10.984,
+          "p99": 10.984,
+          "worst": 10.984,
+          "minimum": 10.304
+        },
+        "godot_static_memory_bytes": {
+          "count": 19,
+          "mean": 278146942.4736842,
+          "p50": 276817648.0,
+          "p95": 290803264.0,
+          "p99": 290803264.0,
+          "worst": 290803264.0,
+          "minimum": 270143981.0
+        },
+        "observed_nonnegative_emission_counter_deltas": {
+          "guarded_reuses": 0,
+          "exact_content_reuses": 0,
+          "zero_emission_reuses": 0,
+          "fills": 0,
+          "invalidations": 0
+        },
+        "counter_resets": {},
+        "emission_active_samples": 0,
+        "emission_reason_samples": {
+          "foreign_publication_callback": 19
+        },
+        "intervals_crossing_known_phase_boundaries": 1
+      },
+      "native_region_capture": {
+        "observed_frame_interval_ms": {
+          "count": 52,
+          "mean": 56.93409615384615,
+          "p50": 54.607,
+          "p95": 115.006,
+          "p99": 131.519,
+          "worst": 131.519,
+          "minimum": 27.291
+        },
+        "previous_completed_last_main_process_usec_ms": {
+          "count": 52,
+          "mean": 1.9062692307692308,
+          "p50": 1.502,
+          "p95": 3.405,
+          "p99": 12.334,
+          "worst": 12.334,
+          "minimum": 0.808
+        },
+        "previous_completed_last_material_consume_usec_ms": {
+          "count": 52,
+          "mean": 0.6311730769230769,
+          "p50": 0.504,
+          "p95": 1.833,
+          "p99": 2.246,
+          "worst": 2.246,
+          "minimum": 0.012
+        },
+        "previous_completed_last_shader_update_usec_ms": {
+          "count": 52,
+          "mean": 0.3570384615384615,
+          "p50": 0.2705,
+          "p95": 0.699,
+          "p99": 2.704,
+          "worst": 2.704,
+          "minimum": 0.19
+        },
+        "retained_last_upload_ms_samples": {
+          "count": 52,
+          "mean": 5.768730769230769,
+          "p50": 6.163,
+          "p95": 10.984,
+          "p99": 12.824,
+          "worst": 12.824,
+          "minimum": 2.225
+        },
+        "godot_static_memory_bytes": {
+          "count": 52,
+          "mean": 316781893.53846157,
+          "p50": 329661943.0,
+          "p95": 336871221.0,
+          "p99": 337762273.0,
+          "worst": 337762273.0,
+          "minimum": 279634461.0
+        },
+        "observed_nonnegative_emission_counter_deltas": {
+          "guarded_reuses": 35,
+          "exact_content_reuses": 35,
+          "zero_emission_reuses": 0,
+          "fills": 0,
+          "invalidations": 0
+        },
+        "counter_resets": {},
+        "emission_active_samples": 35,
+        "emission_reason_samples": {
+          "foreign_publication_callback": 17,
+          "immutable_emission_reuse": 35
+        },
+        "intervals_crossing_known_phase_boundaries": 44
+      },
+      "growth": {
+        "observed_frame_interval_ms": {
+          "count": 15308,
+          "mean": 36.141315129344136,
+          "p50": 30.237499999999997,
+          "p95": 61.095,
+          "p99": 90.724,
+          "worst": 248.929,
+          "minimum": 23.548
+        },
+        "previous_completed_last_main_process_usec_ms": {
+          "count": 15308,
+          "mean": 2.498793702639143,
+          "p50": 1.19,
+          "p95": 8.327,
+          "p99": 14.234,
+          "worst": 105.48,
+          "minimum": 0.898
+        },
+        "previous_completed_last_material_consume_usec_ms": {
+          "count": 15308,
+          "mean": 1.482651946694539,
+          "p50": 0.328,
+          "p95": 7.117,
+          "p99": 12.198,
+          "worst": 92.513,
+          "minimum": 0.23
+        },
+        "previous_completed_last_shader_update_usec_ms": {
+          "count": 15308,
+          "mean": 0.27816017768487067,
+          "p50": 0.238,
+          "p95": 0.386,
+          "p99": 0.946,
+          "worst": 19.964,
+          "minimum": 0.17
+        },
+        "retained_last_upload_ms_samples": {
+          "count": 15308,
+          "mean": 2.9401995035275674,
+          "p50": 2.225,
+          "p95": 6.515,
+          "p99": 11.343,
+          "worst": 87.141,
+          "minimum": 2.146
+        },
+        "godot_static_memory_bytes": {
+          "count": 15308,
+          "mean": 283215693.9657042,
+          "p50": 282991283.0,
+          "p95": 290172653.0,
+          "p99": 290895765.0,
+          "worst": 299359729.0,
+          "minimum": 270420057.0
+        },
+        "observed_nonnegative_emission_counter_deltas": {
+          "guarded_reuses": 12863,
+          "exact_content_reuses": 12863,
+          "zero_emission_reuses": 0,
+          "fills": 2445,
+          "invalidations": 0
+        },
+        "counter_resets": {},
+        "emission_active_samples": 15308,
+        "emission_reason_samples": {
+          "literal_emission_returned": 2445,
+          "immutable_emission_reuse": 12863
+        },
+        "intervals_crossing_known_phase_boundaries": 1
+      },
+      "pause_acknowledgement": {
+        "observed_frame_interval_ms": {
+          "count": 4,
+          "mean": 67.386,
+          "p50": 66.688,
+          "p95": 77.283,
+          "p99": 77.283,
+          "worst": 77.283,
+          "minimum": 58.885
+        },
+        "previous_completed_last_main_process_usec_ms": {
+          "count": 4,
+          "mean": 5.63825,
+          "p50": 4.574,
+          "p95": 12.24,
+          "p99": 12.24,
+          "worst": 12.24,
+          "minimum": 1.165
+        },
+        "previous_completed_last_material_consume_usec_ms": {
+          "count": 4,
+          "mean": 4.367,
+          "p50": 3.7304999999999997,
+          "p95": 9.709,
+          "p99": 9.709,
+          "worst": 9.709,
+          "minimum": 0.298
+        },
+        "previous_completed_last_shader_update_usec_ms": {
+          "count": 4,
+          "mean": 0.33775,
+          "p50": 0.274,
+          "p95": 0.565,
+          "p99": 0.565,
+          "worst": 0.565,
+          "minimum": 0.238
+        },
+        "retained_last_upload_ms_samples": {
+          "count": 4,
+          "mean": 4.61875,
+          "p50": 4.194,
+          "p95": 7.862,
+          "p99": 7.862,
+          "worst": 7.862,
+          "minimum": 2.225
+        },
+        "godot_static_memory_bytes": {
+          "count": 4,
+          "mean": 308339576.25,
+          "p50": 308339810.0,
+          "p95": 326126536.0,
+          "p99": 326126536.0,
+          "worst": 326126536.0,
+          "minimum": 290552149.0
+        },
+        "observed_nonnegative_emission_counter_deltas": {
+          "guarded_reuses": 2,
+          "exact_content_reuses": 2,
+          "zero_emission_reuses": 0,
+          "fills": 2,
+          "invalidations": 0
+        },
+        "counter_resets": {},
+        "emission_active_samples": 4,
+        "emission_reason_samples": {
+          "immutable_emission_reuse": 2,
+          "literal_emission_returned": 2
+        },
+        "intervals_crossing_known_phase_boundaries": 2
+      },
+      "mature-before-cut": {
+        "observed_frame_interval_ms": {
+          "count": 276,
+          "mean": 31.343543478260866,
+          "p50": 29.3985,
+          "p95": 40.187,
+          "p99": 71.301,
+          "worst": 211.702,
+          "minimum": 24.757
+        },
+        "previous_completed_last_main_process_usec_ms": {
+          "count": 276,
+          "mean": 0.9717101449275363,
+          "p50": 0.807,
+          "p95": 1.725,
+          "p99": 2.459,
+          "worst": 4.251,
+          "minimum": 0.644
+        },
+        "previous_completed_last_material_consume_usec_ms": {
+          "count": 276,
+          "mean": 0.11880072463768117,
+          "p50": 0.01,
+          "p95": 0.663,
+          "p99": 0.949,
+          "worst": 1.039,
+          "minimum": 0.006
+        },
+        "previous_completed_last_shader_update_usec_ms": {
+          "count": 276,
+          "mean": 0.2520833333333333,
+          "p50": 0.229,
+          "p95": 0.388,
+          "p99": 0.73,
+          "worst": 0.75,
+          "minimum": 0.188
+        },
+        "retained_last_upload_ms_samples": {
+          "count": 276,
+          "mean": 2.225,
+          "p50": 2.225,
+          "p95": 2.225,
+          "p99": 2.225,
+          "worst": 2.225,
+          "minimum": 2.225
+        },
+        "godot_static_memory_bytes": {
+          "count": 276,
+          "mean": 294345661.884058,
+          "p50": 294408835.0,
+          "p95": 297516325.0,
+          "p99": 297748593.0,
+          "worst": 298039577.0,
+          "minimum": 290331629.0
+        },
+        "observed_nonnegative_emission_counter_deltas": {
+          "guarded_reuses": 276,
+          "exact_content_reuses": 276,
+          "zero_emission_reuses": 0,
+          "fills": 0,
+          "invalidations": 0
+        },
+        "counter_resets": {},
+        "emission_active_samples": 276,
+        "emission_reason_samples": {
+          "immutable_emission_reuse": 276
+        },
+        "intervals_crossing_known_phase_boundaries": 257
+      },
+      "gallery_capture:performance-settled": {
+        "observed_frame_interval_ms": {
+          "count": 1,
+          "mean": 26.374,
+          "p50": 26.374,
+          "p95": 26.374,
+          "p99": 26.374,
+          "worst": 26.374,
+          "minimum": 26.374
+        },
+        "previous_completed_last_main_process_usec_ms": {
+          "count": 1,
+          "mean": 0.695,
+          "p50": 0.695,
+          "p95": 0.695,
+          "p99": 0.695,
+          "worst": 0.695,
+          "minimum": 0.695
+        },
+        "previous_completed_last_material_consume_usec_ms": {
+          "count": 1,
+          "mean": 0.008,
+          "p50": 0.008,
+          "p95": 0.008,
+          "p99": 0.008,
+          "worst": 0.008,
+          "minimum": 0.008
+        },
+        "previous_completed_last_shader_update_usec_ms": {
+          "count": 1,
+          "mean": 0.213,
+          "p50": 0.213,
+          "p95": 0.213,
+          "p99": 0.213,
+          "worst": 0.213,
+          "minimum": 0.213
+        },
+        "retained_last_upload_ms_samples": {
+          "count": 1,
+          "mean": 2.225,
+          "p50": 2.225,
+          "p95": 2.225,
+          "p99": 2.225,
+          "worst": 2.225,
+          "minimum": 2.225
+        },
+        "godot_static_memory_bytes": {
+          "count": 1,
+          "mean": 298234173.0,
+          "p50": 298234173.0,
+          "p95": 298234173.0,
+          "p99": 298234173.0,
+          "worst": 298234173.0,
+          "minimum": 298234173.0
+        },
+        "observed_nonnegative_emission_counter_deltas": {
+          "guarded_reuses": 1,
+          "exact_content_reuses": 1,
+          "zero_emission_reuses": 0,
+          "fills": 0,
+          "invalidations": 0
+        },
+        "counter_resets": {},
+        "emission_active_samples": 1,
+        "emission_reason_samples": {
+          "immutable_emission_reuse": 1
+        },
+        "intervals_crossing_known_phase_boundaries": 1
+      },
+      "cut_damage_recovery_and_rest": {
+        "observed_frame_interval_ms": {
+          "count": 4,
+          "mean": 41.8135,
+          "p50": 37.522499999999994,
+          "p95": 61.044,
+          "p99": 61.044,
+          "worst": 61.044,
+          "minimum": 31.165
+        },
+        "previous_completed_last_main_process_usec_ms": {
+          "count": 4,
+          "mean": 5.00275,
+          "p50": 1.593,
+          "p95": 15.543,
+          "p99": 15.543,
+          "worst": 15.543,
+          "minimum": 1.282
+        },
+        "previous_completed_last_material_consume_usec_ms": {
+          "count": 4,
+          "mean": 4.188,
+          "p50": 0.74,
+          "p95": 14.776,
+          "p99": 14.776,
+          "worst": 14.776,
+          "minimum": 0.496
+        },
+        "previous_completed_last_shader_update_usec_ms": {
+          "count": 4,
+          "mean": 0.242,
+          "p50": 0.23349999999999999,
+          "p95": 0.311,
+          "p99": 0.311,
+          "worst": 0.311,
+          "minimum": 0.19
+        },
+        "retained_last_upload_ms_samples": {
+          "count": 4,
+          "mean": 4.87475,
+          "p50": 2.225,
+          "p95": 12.824,
+          "p99": 12.824,
+          "worst": 12.824,
+          "minimum": 2.225
+        },
+        "godot_static_memory_bytes": {
+          "count": 4,
+          "mean": 298875014.0,
+          "p50": 298870117.0,
+          "p95": 299009861.0,
+          "p99": 299009861.0,
+          "worst": 299009861.0,
+          "minimum": 298749961.0
+        },
+        "observed_nonnegative_emission_counter_deltas": {
+          "guarded_reuses": 3,
+          "exact_content_reuses": 3,
+          "zero_emission_reuses": 0,
+          "fills": 1,
+          "invalidations": 0
+        },
+        "counter_resets": {},
+        "emission_active_samples": 4,
+        "emission_reason_samples": {
+          "immutable_emission_reuse": 3,
+          "literal_emission_returned": 1
+        },
+        "intervals_crossing_known_phase_boundaries": 1
+      },
+      "gallery_capture:performance-cut": {
+        "observed_frame_interval_ms": {
+          "count": 1,
+          "mean": 28.446,
+          "p50": 28.446,
+          "p95": 28.446,
+          "p99": 28.446,
+          "worst": 28.446,
+          "minimum": 28.446
+        },
+        "previous_completed_last_main_process_usec_ms": {
+          "count": 1,
+          "mean": 1.643,
+          "p50": 1.643,
+          "p95": 1.643,
+          "p99": 1.643,
+          "worst": 1.643,
+          "minimum": 1.643
+        },
+        "previous_completed_last_material_consume_usec_ms": {
+          "count": 1,
+          "mean": 0.729,
+          "p50": 0.729,
+          "p95": 0.729,
+          "p99": 0.729,
+          "worst": 0.729,
+          "minimum": 0.729
+        },
+        "previous_completed_last_shader_update_usec_ms": {
+          "count": 1,
+          "mean": 0.196,
+          "p50": 0.196,
+          "p95": 0.196,
+          "p99": 0.196,
+          "worst": 0.196,
+          "minimum": 0.196
+        },
+        "retained_last_upload_ms_samples": {
+          "count": 1,
+          "mean": 12.824,
+          "p50": 12.824,
+          "p95": 12.824,
+          "p99": 12.824,
+          "worst": 12.824,
+          "minimum": 12.824
+        },
+        "godot_static_memory_bytes": {
+          "count": 1,
+          "mean": 299388245.0,
+          "p50": 299388245.0,
+          "p95": 299388245.0,
+          "p99": 299388245.0,
+          "worst": 299388245.0,
+          "minimum": 299388245.0
+        },
+        "observed_nonnegative_emission_counter_deltas": {
+          "guarded_reuses": 1,
+          "exact_content_reuses": 1,
+          "zero_emission_reuses": 0,
+          "fills": 0,
+          "invalidations": 0
+        },
+        "counter_resets": {},
+        "emission_active_samples": 1,
+        "emission_reason_samples": {
+          "immutable_emission_reuse": 1
+        },
+        "intervals_crossing_known_phase_boundaries": 1
+      },
+      "damage-response": {
+        "observed_frame_interval_ms": {
+          "count": 734,
+          "mean": 57.29915940054496,
+          "p50": 54.680499999999995,
+          "p95": 78.512,
+          "p99": 126.407,
+          "worst": 164.118,
+          "minimum": 28.704
+        },
+        "previous_completed_last_main_process_usec_ms": {
+          "count": 734,
+          "mean": 1.3235885558583107,
+          "p50": 1.0605,
+          "p95": 2.403,
+          "p99": 5.904,
+          "worst": 31.006,
+          "minimum": 0.659
+        },
+        "previous_completed_last_material_consume_usec_ms": {
+          "count": 734,
+          "mean": 0.3586961852861036,
+          "p50": 0.015,
+          "p95": 0.996,
+          "p99": 1.599,
+          "worst": 13.472,
+          "minimum": 0.007
+        },
+        "previous_completed_last_shader_update_usec_ms": {
+          "count": 734,
+          "mean": 0.2414509536784741,
+          "p50": 0.201,
+          "p95": 0.37,
+          "p99": 0.921,
+          "worst": 3.702,
+          "minimum": 0.177
+        },
+        "retained_last_upload_ms_samples": {
+          "count": 734,
+          "mean": 5.187118528610354,
+          "p50": 4.496,
+          "p95": 7.759,
+          "p99": 12.824,
+          "worst": 72.713,
+          "minimum": 3.857
+        },
+        "godot_static_memory_bytes": {
+          "count": 734,
+          "mean": 309045578.8446866,
+          "p50": 309142969.0,
+          "p95": 318374109.0,
+          "p99": 318950649.0,
+          "worst": 319273737.0,
+          "minimum": 298584009.0
+        },
+        "observed_nonnegative_emission_counter_deltas": {
+          "guarded_reuses": 46,
+          "exact_content_reuses": 46,
+          "zero_emission_reuses": 0,
+          "fills": 688,
+          "invalidations": 0
+        },
+        "counter_resets": {},
+        "emission_active_samples": 734,
+        "emission_reason_samples": {
+          "immutable_emission_reuse": 46,
+          "literal_emission_returned": 688
+        },
+        "intervals_crossing_known_phase_boundaries": 723
+      },
+      "mature-after-cut": {
+        "observed_frame_interval_ms": {
+          "count": 272,
+          "mean": 36.17394852941177,
+          "p50": 33.105000000000004,
+          "p95": 50.573,
+          "p99": 105.635,
+          "worst": 208.759,
+          "minimum": 27.364
+        },
+        "previous_completed_last_main_process_usec_ms": {
+          "count": 272,
+          "mean": 1.1141433823529412,
+          "p50": 0.84,
+          "p95": 2.237,
+          "p99": 4.177,
+          "worst": 4.983,
+          "minimum": 0.665
+        },
+        "previous_completed_last_material_consume_usec_ms": {
+          "count": 272,
+          "mean": 0.1923125,
+          "p50": 0.011,
+          "p95": 0.968,
+          "p99": 1.342,
+          "worst": 2.125,
+          "minimum": 0.006
+        },
+        "previous_completed_last_shader_update_usec_ms": {
+          "count": 272,
+          "mean": 0.26655147058823525,
+          "p50": 0.237,
+          "p95": 0.467,
+          "p99": 0.782,
+          "worst": 1.204,
+          "minimum": 0.196
+        },
+        "retained_last_upload_ms_samples": {
+          "count": 272,
+          "mean": 3.928,
+          "p50": 3.928,
+          "p95": 3.928,
+          "p99": 3.928,
+          "worst": 3.928,
+          "minimum": 3.928
+        },
+        "godot_static_memory_bytes": {
+          "count": 272,
+          "mean": 322568592.35294116,
+          "p50": 322619081.0,
+          "p95": 325335293.0,
+          "p99": 325746597.0,
+          "worst": 325908361.0,
+          "minimum": 318893857.0
+        },
+        "observed_nonnegative_emission_counter_deltas": {
+          "guarded_reuses": 272,
+          "exact_content_reuses": 272,
+          "zero_emission_reuses": 0,
+          "fills": 0,
+          "invalidations": 0
+        },
+        "counter_resets": {},
+        "emission_active_samples": 272,
+        "emission_reason_samples": {
+          "immutable_emission_reuse": 272
+        },
+        "intervals_crossing_known_phase_boundaries": 257
+      },
+      "gallery_capture:performance-recovered": {
+        "observed_frame_interval_ms": {
+          "count": 1,
+          "mean": 44.344,
+          "p50": 44.344,
+          "p95": 44.344,
+          "p99": 44.344,
+          "worst": 44.344,
+          "minimum": 44.344
+        },
+        "previous_completed_last_main_process_usec_ms": {
+          "count": 1,
+          "mean": 1.309,
+          "p50": 1.309,
+          "p95": 1.309,
+          "p99": 1.309,
+          "worst": 1.309,
+          "minimum": 1.309
+        },
+        "previous_completed_last_material_consume_usec_ms": {
+          "count": 1,
+          "mean": 0.012,
+          "p50": 0.012,
+          "p95": 0.012,
+          "p99": 0.012,
+          "worst": 0.012,
+          "minimum": 0.012
+        },
+        "previous_completed_last_shader_update_usec_ms": {
+          "count": 1,
+          "mean": 0.234,
+          "p50": 0.234,
+          "p95": 0.234,
+          "p99": 0.234,
+          "worst": 0.234,
+          "minimum": 0.234
+        },
+        "retained_last_upload_ms_samples": {
+          "count": 1,
+          "mean": 3.928,
+          "p50": 3.928,
+          "p95": 3.928,
+          "p99": 3.928,
+          "worst": 3.928,
+          "minimum": 3.928
+        },
+        "godot_static_memory_bytes": {
+          "count": 1,
+          "mean": 326054265.0,
+          "p50": 326054265.0,
+          "p95": 326054265.0,
+          "p99": 326054265.0,
+          "worst": 326054265.0,
+          "minimum": 326054265.0
+        },
+        "observed_nonnegative_emission_counter_deltas": {
+          "guarded_reuses": 1,
+          "exact_content_reuses": 1,
+          "zero_emission_reuses": 0,
+          "fills": 0,
+          "invalidations": 0
+        },
+        "counter_resets": {},
+        "emission_active_samples": 1,
+        "emission_reason_samples": {
+          "immutable_emission_reuse": 1
+        },
+        "intervals_crossing_known_phase_boundaries": 1
+      },
+      "live_edit_authored_reopen": {
+        "observed_frame_interval_ms": {
+          "count": 20,
+          "mean": 54.61285,
+          "p50": 51.176500000000004,
+          "p95": 60.772,
+          "p99": 111.635,
+          "worst": 111.635,
+          "minimum": 46.967
+        },
+        "previous_completed_last_main_process_usec_ms": {
+          "count": 20,
+          "mean": 6.76975,
+          "p50": 6.7435,
+          "p95": 8.271,
+          "p99": 8.646,
+          "worst": 8.646,
+          "minimum": 5.34
+        },
+        "previous_completed_last_material_consume_usec_ms": {
+          "count": 20,
+          "mean": 5.9119,
+          "p50": 5.8975,
+          "p95": 7.148,
+          "p99": 7.35,
+          "worst": 7.35,
+          "minimum": 4.559
+        },
+        "previous_completed_last_shader_update_usec_ms": {
+          "count": 20,
+          "mean": 0.22535,
+          "p50": 0.216,
+          "p95": 0.262,
+          "p99": 0.421,
+          "worst": 0.421,
+          "minimum": 0.179
+        },
+        "retained_last_upload_ms_samples": {
+          "count": 20,
+          "mean": 4.30025,
+          "p50": 3.9604999999999997,
+          "p95": 6.14,
+          "p99": 6.157,
+          "worst": 6.157,
+          "minimum": 3.575
+        },
+        "godot_static_memory_bytes": {
+          "count": 20,
+          "mean": 326140374.4,
+          "p50": 326088179.0,
+          "p95": 326457540.0,
+          "p99": 326529777.0,
+          "worst": 326529777.0,
+          "minimum": 326048519.0
+        },
+        "observed_nonnegative_emission_counter_deltas": {
+          "guarded_reuses": 1,
+          "exact_content_reuses": 1,
+          "zero_emission_reuses": 0,
+          "fills": 19,
+          "invalidations": 0
+        },
+        "counter_resets": {},
+        "emission_active_samples": 20,
+        "emission_reason_samples": {
+          "immutable_emission_reuse": 1,
+          "literal_emission_returned": 19
+        },
+        "intervals_crossing_known_phase_boundaries": 1
+      },
+      "gallery_capture:performance-live-edit": {
+        "observed_frame_interval_ms": {
+          "count": 1,
+          "mean": 226.544,
+          "p50": 226.544,
+          "p95": 226.544,
+          "p99": 226.544,
+          "worst": 226.544,
+          "minimum": 226.544
+        },
+        "previous_completed_last_main_process_usec_ms": {
+          "count": 1,
+          "mean": 2.097,
+          "p50": 2.097,
+          "p95": 2.097,
+          "p99": 2.097,
+          "worst": 2.097,
+          "minimum": 2.097
+        },
+        "previous_completed_last_material_consume_usec_ms": {
+          "count": 1,
+          "mean": 1.003,
+          "p50": 1.003,
+          "p95": 1.003,
+          "p99": 1.003,
+          "worst": 1.003,
+          "minimum": 1.003
+        },
+        "previous_completed_last_shader_update_usec_ms": {
+          "count": 1,
+          "mean": 0.245,
+          "p50": 0.245,
+          "p95": 0.245,
+          "p99": 0.245,
+          "worst": 0.245,
+          "minimum": 0.245
+        },
+        "retained_last_upload_ms_samples": {
+          "count": 1,
+          "mean": 6.163,
+          "p50": 6.163,
+          "p95": 6.163,
+          "p99": 6.163,
+          "worst": 6.163,
+          "minimum": 6.163
+        },
+        "godot_static_memory_bytes": {
+          "count": 1,
+          "mean": 326418713.0,
+          "p50": 326418713.0,
+          "p95": 326418713.0,
+          "p99": 326418713.0,
+          "worst": 326418713.0,
+          "minimum": 326418713.0
+        },
+        "observed_nonnegative_emission_counter_deltas": {
+          "guarded_reuses": 1,
+          "exact_content_reuses": 1,
+          "zero_emission_reuses": 0,
+          "fills": 0,
+          "invalidations": 0
+        },
+        "counter_resets": {},
+        "emission_active_samples": 1,
+        "emission_reason_samples": {
+          "immutable_emission_reuse": 1
+        },
+        "intervals_crossing_known_phase_boundaries": 1
+      },
+      "installation:performance-authored-reopen": {
+        "observed_frame_interval_ms": {
+          "count": 12,
+          "mean": 52.66608333333334,
+          "p50": 32.977000000000004,
+          "p95": 251.694,
+          "p99": 251.694,
+          "worst": 251.694,
+          "minimum": 27.385
+        },
+        "previous_completed_last_main_process_usec_ms": {
+          "count": 12,
+          "mean": 3.5690833333333334,
+          "p50": 0.9079999999999999,
+          "p95": 32.146,
+          "p99": 32.146,
+          "worst": 32.146,
+          "minimum": 0.767
+        },
+        "previous_completed_last_material_consume_usec_ms": {
+          "count": 12,
+          "mean": 2.7045833333333333,
+          "p50": 0.016,
+          "p95": 30.899,
+          "p99": 30.899,
+          "worst": 30.899,
+          "minimum": 0.015
+        },
+        "previous_completed_last_shader_update_usec_ms": {
+          "count": 12,
+          "mean": 0.28883333333333333,
+          "p50": 0.247,
+          "p95": 0.599,
+          "p99": 0.599,
+          "worst": 0.599,
+          "minimum": 0.215
+        },
+        "retained_last_upload_ms_samples": {
+          "count": 12,
+          "mean": 6.2245,
+          "p50": 6.163,
+          "p95": 6.901,
+          "p99": 6.901,
+          "worst": 6.901,
+          "minimum": 6.163
+        },
+        "godot_static_memory_bytes": {
+          "count": 12,
+          "mean": 328413147.6666667,
+          "p50": 326750283.0,
+          "p95": 340845467.0,
+          "p99": 340845467.0,
+          "worst": 340845467.0,
+          "minimum": 321367045.0
+        },
+        "observed_nonnegative_emission_counter_deltas": {
+          "guarded_reuses": 11,
+          "exact_content_reuses": 11,
+          "zero_emission_reuses": 0,
+          "fills": 0,
+          "invalidations": 0
+        },
+        "counter_resets": {},
+        "emission_active_samples": 11,
+        "emission_reason_samples": {
+          "immutable_emission_reuse": 11,
+          "foreign_publication_callback": 1
+        },
+        "intervals_crossing_known_phase_boundaries": 1
+      },
+      "gallery_capture:performance-reopened": {
+        "observed_frame_interval_ms": {
+          "count": 1,
+          "mean": 225.798,
+          "p50": 225.798,
+          "p95": 225.798,
+          "p99": 225.798,
+          "worst": 225.798,
+          "minimum": 225.798
+        },
+        "previous_completed_last_main_process_usec_ms": {
+          "count": 1,
+          "mean": 1.581,
+          "p50": 1.581,
+          "p95": 1.581,
+          "p99": 1.581,
+          "worst": 1.581,
+          "minimum": 1.581
+        },
+        "previous_completed_last_material_consume_usec_ms": {
+          "count": 1,
+          "mean": 0.283,
+          "p50": 0.283,
+          "p95": 0.283,
+          "p99": 0.283,
+          "worst": 0.283,
+          "minimum": 0.283
+        },
+        "previous_completed_last_shader_update_usec_ms": {
+          "count": 1,
+          "mean": 0.357,
+          "p50": 0.357,
+          "p95": 0.357,
+          "p99": 0.357,
+          "worst": 0.357,
+          "minimum": 0.357
+        },
+        "retained_last_upload_ms_samples": {
+          "count": 1,
+          "mean": 6.901,
+          "p50": 6.901,
+          "p95": 6.901,
+          "p99": 6.901,
+          "worst": 6.901,
+          "minimum": 6.901
+        },
+        "godot_static_memory_bytes": {
+          "count": 1,
+          "mean": 321662473.0,
+          "p50": 321662473.0,
+          "p95": 321662473.0,
+          "p99": 321662473.0,
+          "worst": 321662473.0,
+          "minimum": 321662473.0
+        },
+        "observed_nonnegative_emission_counter_deltas": {
+          "guarded_reuses": 0,
+          "exact_content_reuses": 0,
+          "zero_emission_reuses": 0,
+          "fills": 0,
+          "invalidations": 0
+        },
+        "counter_resets": {},
+        "emission_active_samples": 0,
+        "emission_reason_samples": {
+          "foreign_publication_callback": 1
+        },
+        "intervals_crossing_known_phase_boundaries": 1
+      },
+      "natural_shutdown": {
+        "observed_frame_interval_ms": {
+          "count": 2,
+          "mean": 137.89499999999998,
+          "p50": 137.89499999999998,
+          "p95": 258.251,
+          "p99": 258.251,
+          "worst": 258.251,
+          "minimum": 17.539
+        },
+        "observed_nonnegative_emission_counter_deltas": {},
+        "counter_resets": {},
+        "emission_active_samples": 0,
+        "emission_reason_samples": {},
+        "intervals_crossing_known_phase_boundaries": 1
+      }
+    },
+    "last_available_viewport_query_samples": [
+      {
+        "path": "/root",
+        "rid": 326417514496,
+        "last_available_cpu_ms": {
+          "count": 557,
+          "mean": 17.110554739859634,
+          "p50": 13.875,
+          "p95": 32.5540008544922,
+          "p99": 40.2630004882812,
+          "worst": 54.2970008850098,
+          "minimum": 0.0
+        },
+        "last_available_gpu_ms": {
+          "count": 557,
+          "mean": 22.417008939294455,
+          "p50": 21.3780002593994,
+          "p95": 28.8129997253418,
+          "p99": 46.1279983520508,
+          "worst": 74.4010009765625,
+          "minimum": 0.0
+        },
+        "draw_calls": {
+          "count": 557,
+          "mean": 70.0,
+          "p50": 70,
+          "p95": 70,
+          "p99": 70,
+          "worst": 70,
+          "minimum": 70
+        },
+        "requested_update_modes_observed": [
+          -1
+        ]
+      },
+      {
+        "path": "/root/Main/MaterialGlowViewport",
+        "rid": 36837934497836,
+        "last_available_cpu_ms": {
+          "count": 557,
+          "mean": 0.3861149095226234,
+          "p50": 0.358000010251999,
+          "p95": 0.460999995470047,
+          "p99": 0.712999999523163,
+          "worst": 6.67500019073486,
+          "minimum": 0.0
+        },
+        "last_available_gpu_ms": {
+          "count": 557,
+          "mean": 15.101260084224126,
+          "p50": 14.7869997024536,
+          "p95": 17.2759990692139,
+          "p99": 21.8509998321533,
+          "worst": 38.3139991760254,
+          "minimum": 0.0
+        },
+        "draw_calls": {
+          "count": 557,
+          "mean": 1.0,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "worst": 1,
+          "minimum": 1
+        },
+        "requested_update_modes_observed": [
+          0,
+          4
+        ]
+      },
+      {
+        "path": "/root/Main/MaterialPaletteCache",
+        "rid": 37056977829937,
+        "last_available_cpu_ms": {
+          "count": 557,
+          "mean": 2.228991063321727,
+          "p50": 2.23300004005432,
+          "p95": 2.23300004005432,
+          "p99": 2.23300004005432,
+          "worst": 2.23300004005432,
+          "minimum": 0.0
+        },
+        "last_available_gpu_ms": {
+          "count": 557,
+          "mean": 4.56878290570189,
+          "p50": 4.5770001411438,
+          "p95": 4.5770001411438,
+          "p99": 4.5770001411438,
+          "worst": 4.5770001411438,
+          "minimum": 0.0
+        },
+        "draw_calls": {
+          "count": 557,
+          "mean": 1.0,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "worst": 1,
+          "minimum": 1
+        },
+        "requested_update_modes_observed": [
+          0,
+          4
+        ]
+      },
+      {
+        "path": "/root/Main/MaterialVapourTrail0",
+        "rid": 36898064039981,
+        "last_available_cpu_ms": {
+          "count": 557,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "worst": 0.0,
+          "minimum": 0.0
+        },
+        "last_available_gpu_ms": {
+          "count": 557,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "worst": 0.0,
+          "minimum": 0.0
+        },
+        "draw_calls": {
+          "count": 557,
+          "mean": 1.0,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "worst": 1,
+          "minimum": 1
+        },
+        "requested_update_modes_observed": [
+          0
+        ]
+      },
+      {
+        "path": "/root/Main/MaterialVapourTrail1",
+        "rid": 36941013712942,
+        "last_available_cpu_ms": {
+          "count": 557,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "worst": 0.0,
+          "minimum": 0.0
+        },
+        "last_available_gpu_ms": {
+          "count": 557,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "worst": 0.0,
+          "minimum": 0.0
+        },
+        "draw_calls": {
+          "count": 557,
+          "mean": 1.0,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "worst": 1,
+          "minimum": 1
+        },
+        "requested_update_modes_observed": [
+          0
+        ]
+      }
+    ],
+    "scope": "Frame interval phase is the phase at the sample endpoint; boundary intervals can span phases. Main/material/shader are previous completed callback wall samples; material/shader are nested subsets of Main, never additive. Last upload is retained until another image and has no per-frame serial here, so it is never summed. Viewport CPU/GPU/draw values can be lagged or stale on disabled targets; no target-return frame identity exists, so they are never summed. Emission deltas exclude generation boundaries/resets and can undercount at a censored tail."
+  },
+  "original_acceptance": false,
+  "physical_gpu_acceptance": false,
+  "render_evidence_archive": {
+    "sha256": "741395de4f9930c18f22588bb9d4bbe0e5f40a3971ad03d17164f35294061bed",
+    "includes_this_later_phase_run": false
+  }
+}

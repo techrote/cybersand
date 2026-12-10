@@ -196,3 +196,53 @@ original Step fixture requires unchanged native Steps to retain their existing
 uploaded serial, so these Steps already avoid new material uploads. The
 read-only `probe_step_publication_counts_006c.gd` adds helper hit counts to the
 original fixture's existing boundaries without changing any Step or assertion.
+
+## Source-separated combined candidate
+
+The later `probe_main_source_replay_006c.gd` runs identical additive observer
+bytes against untouched B production and the frozen combined five-file
+candidate. It does not change any production selector during execution. Four
+fresh processes/profiles execute B/C/C/B, each with 192 measured publications
+and 729 passing checks. Both sources use explicit material-domain OFF and the
+original full palette shader. Candidate launch alone enables native source
+scan, exact material upload and exact emission reuse. This comparison includes
+the candidate's additional proof-owner construction and sustained proof cost.
+
+The 768 measurements and all 2,916 checks passed. Both candidate process means
+were below both baseline process means. Pooled observed results were:
+
+| Measure | Original B | Combined candidate |
+| --- | ---: | ---: |
+| Main publication mean | 10.262 ms | 5.481 ms |
+| Frame mean | 58.804 ms | 41.116 ms |
+| Frame p50 | 53.726 ms | 38.206 ms |
+| Frame p95 | 88.198 ms | 60.647 ms |
+| Frame p99 | 147.434 ms | 95.552 ms |
+| Worst measured frame | 214.933 ms | 126.698 ms |
+| Process CPU per 72-publication block | 23.415 s | 14.530 s |
+| Static memory mean | 331.154 MB | 334.217 MB |
+| Observed boundary resident memory mean | 1,393.974 MB | 1,394.115 MB |
+
+The process CPU measurements include all process threads from actual procfs
+ticks, with independently recorded host units. They cover each block's eight
+warmup and 64 measured publications; material/final readbacks follow the CPU
+boundary. Software rendering therefore contributes CPU time across many
+threads. These values are not GPU execution durations. Absolute memory figures
+include the same retained capture-priming images in both observer arms; the
+approximately 3.063 MB static-memory difference is the measured comparison.
+
+All 24 complete current/previous GPU material readbacks equal the authentic
+input, all 12 raw RGBAF emission images match across sources, and the actual
+camera, sampling extent, full shader code, glow setting, native tick,
+generation, revision, ACK identities and census remain equal. Final Main
+images remain time/UI dependent. The native seed World executes zero ticks;
+this remains projected-input replay rather than Mature natural completion.
+
+`read_source_replay.py` independently checks the common observer digest,
+hardcoded exact B/candidate production digests, launch-only flags, all source
+and work populations, full raw images, conserved native and visual boundaries,
+actual transfer/scan/emission reuse paths, CPU accounting and source-separated
+statistics. There are two process observations per source, not 384 independent
+host observations. The earlier adverse transfer-only and combined two-factor
+tapes remain retained; this stronger result supports the integrated correction
+without attributing its whole benefit to upload suppression alone.

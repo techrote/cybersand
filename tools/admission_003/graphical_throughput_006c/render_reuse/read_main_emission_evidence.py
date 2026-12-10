@@ -21,6 +21,10 @@ INPUT = '5410ce1202b5729e5f49373995f21223c6e68d4e7a890dc64d5ae4fd69da130c'
 PALETTE = '884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673'
 FIXTURE = '329a9b224f91ff1766d2c7718e39c759e8d30b8731e627d1eca6e04021173c40'
 FIXTURE_DATA = '3547eabc6909ea466d3d1274fcf2746927525cab93d8ae8112443b6ec9867864'
+PROBE_ADVERSE_REQUIRED = {
+    'f560914f12228753c89c05ace79e4fd8d94106e97004894f937b7561eda00350': False,
+    '96b8fd0b50e26db72ea55a30a0d6aed18a677c1dfb071ddadf32912d8d1e2649': True,
+}
 ORDER = [False, True, True, False, False, True, True, False]
 NATIVE_KEYS = ['tick', 'snapshot_tick', 'generation', 'revision', 'native_ms', 'visited_cells',
                'scheduled_jobs', 'moves', 'render_serial', 'uploaded_serial',
@@ -51,7 +55,10 @@ def raw_frame(directory, entry, seen):
 
 def adverse_controls(directory, identity):
     path = directory / 'main-emission-adverse.json'
+    probe = identity.get('probe_sha256')
+    require(probe in PROBE_ADVERSE_REQUIRED, 'unreviewed additive Main observer')
     if not path.exists():
+        require(not PROBE_ADVERSE_REQUIRED[probe], 'final Main observer requires its complete adverse evidence')
         return {'status': 'not executed in this historical observation'}
     result = read(path)
     require(result.get('failures') == [] and result.get('source_identity') == identity,

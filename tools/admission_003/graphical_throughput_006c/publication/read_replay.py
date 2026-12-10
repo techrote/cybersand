@@ -12,6 +12,11 @@ from pathlib import Path
 
 ENGINE = "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88"
 INPUT = "5410ce1202b5729e5f49373995f21223c6e68d4e7a890dc64d5ae4fd69da130c"
+SELECTORS = ["ExactMaterialUpload.enabled",
+             "PaletteMaterialDomainCertificate.exact_upload_enabled",
+             "VapourSourceCertificate._native_scan_requested"]
+FACTORIAL_ORDER = ["literal", "scan", "both", "upload", "scan", "upload", "literal", "both",
+                   "upload", "both", "scan", "literal", "both", "literal", "upload", "scan"]
 
 
 def distribution(values: list[float]) -> dict:
@@ -37,6 +42,7 @@ def read(directory: Path, input_path: Path | None = None) -> dict:
     require(data["failures"] == [] and data["checks"] > 0, "all executed assertions")
     require(data["engine"]["hash"] == ENGINE, "exact inspected engine")
     require(data["input_sha256"] == INPUT, "authentic complete projected input")
+    require(data.get("selectors_changed") == SELECTORS, "recognized publication selector schema")
     observer = directory / "observer-source.gd"
     require(observer.is_file() and hashlib.sha256(observer.read_bytes()).hexdigest()
             == data["source_identity"]["probe_sha256"], "independent executed observer source")
@@ -65,6 +71,12 @@ def read(directory: Path, input_path: Path | None = None) -> dict:
             "recognized complete arm population")
     require(len(rows) == (512 if factorial else 256), "complete measured population")
     require(len(blocks) == (16 if factorial else 8), "complete block population")
+    require([block["block"] for block in blocks] == list(range(16 if factorial else 8)),
+            "unique ordered block identities")
+    expected_order = FACTORIAL_ORDER if factorial else ["literal", "both", "both", "literal"] * 2
+    require([block.get("arm", "both" if block["candidate"] else "literal") for block in blocks]
+            == expected_order, "balanced fixed arm order")
+    require(set(row["block"] for row in rows) == set(range(len(blocks))), "every sample has a block")
     require(all(count == 128 for count in Counter(names).values()), "equal per-arm publication count")
     require(len({(row["block"], row["index"]) for row in rows}) == len(rows), "unique measurements")
     previous_process = previous_rendered = -1
@@ -76,16 +88,18 @@ def read(directory: Path, input_path: Path | None = None) -> dict:
         require(row["process_frame"] > previous_process and row["rendered_frame"] > previous_rendered,
                 f"actual process/render progression at sample {index}")
         previous_process, previous_rendered = row["process_frame"], row["rendered_frame"]
-        if data.get("selectors_changed", []) == ["ExactMaterialUpload.enabled",
-                "PaletteMaterialDomainCertificate.exact_upload_enabled", "VapourSourceCertificate._native_scan_requested"]:
-            exact = arm in {"upload", "both"}
-            require(row["publication"].get("exact_upload_reused", False) == exact,
-                    f"actual transfer route at sample {index}")
-            require(row["publication"]["submitted_bytes"] == (0 if exact else 4194304),
-                    f"complete submitted byte count at sample {index}")
-            require(row["native_scan"]["native_requested"] == (arm in {"scan", "both"}),
-                    f"actual scanner route at sample {index}")
+        exact = arm in {"upload", "both"}
+        require(row["publication"].get("exact_upload_reused", False) == exact,
+                f"actual transfer route at sample {index}")
+        require(row["publication"]["submitted_bytes"] == (0 if exact else 4194304),
+                f"complete submitted byte count at sample {index}")
+        require(row["native_scan"]["native_requested"] == (arm in {"scan", "both"}),
+                f"actual scanner route at sample {index}")
     for block in blocks:
+        for boundary in (block["before"], block["after"]):
+            require(boundary["paused"], f"paused native owner at block {block['block']}")
+            for key in ("tick", "generation", "revision", "uploaded_serial"):
+                require(boundary[key] == before[key], f"block native/ACK conservation: {block['block']} {key}")
         selected = [row for row in rows if row["block"] == block["block"]]
         require(all(row.get("arm", "both" if row["candidate"] else "literal")
                     == block.get("arm", "both" if block["candidate"] else "literal") for row in selected),
@@ -94,8 +108,20 @@ def read(directory: Path, input_path: Path | None = None) -> dict:
                 f"complete ordered block {block['block']}")
         for kind in ("frame", "emission"):
             resource = block[kind]
+            extent = resource["size"]
+            require(resource["format"] == 11 and len(extent) == 2
+                    and all(isinstance(value, int) and value > 0 for value in extent)
+                    and resource["bytes"] == extent[0] * extent[1] * 16,
+                    f"complete RGBAF raw {kind} {block['block']}")
+            require(extent == blocks[0][kind]["size"], f"fixed raw {kind} extent {block['block']}")
+            if kind == "frame":
+                require(extent == [1600, 900], f"authored Main viewport {block['block']}")
             relative = Path(resource["file"])
-            require(not relative.is_absolute() and ".." not in relative.parts, "bounded evidence path")
+            bounded = (not relative.is_absolute() and ".." not in relative.parts
+                       and (directory / relative).resolve().is_relative_to(directory.resolve()))
+            require(bounded, "bounded evidence path")
+            if not bounded:
+                continue
             raw = (directory / relative).read_bytes()
             require(len(raw) == resource["bytes"] and hashlib.sha256(raw).hexdigest() == resource["sha256"],
                     f"independent raw {kind} {block['block']}")

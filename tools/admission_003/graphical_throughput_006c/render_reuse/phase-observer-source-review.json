@@ -1,0 +1,35 @@
+{
+  "schema": "cybersand.006c.phase-observer-source-review.v1",
+  "observer_sha256": "d6e0bbcad5301feb86e41f67a04e2b6ebbe6b48cf6d6ee1dca9758b137aee11d",
+  "reviewer": "render_reuse specialist",
+  "checks": {
+    "inherited_signatures_match": true,
+    "each_original_operation_called_once": true,
+    "no_added_native_call_or_step": true,
+    "no_added_acknowledgement": true,
+    "original_fixtures_and_deadlines_unchanged": true,
+    "snapshot_fields_exist": true,
+    "production_helpers_frozen": true,
+    "identity_binds_main_helpers_and_observer": true,
+    "shutdown_phase_labeled": true,
+    "completion_requires_successful_original_exercise": true,
+    "stale_viewport_query_scope_explicit": true
+  },
+  "run_after_quit_runtime_probe": {
+    "pinned_engine": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+    "continued_after_await_super_run": true,
+    "exit_code": 0,
+    "minimal_sources": [
+      "phase-quit-probe/base.gd",
+      "phase-quit-probe/child.gd"
+    ],
+    "scope": "standalone headless inheritance/quit continuation only; no application or native fixture replacement"
+  },
+  "qualification_scope": "source review of additive original-fixture observer; original natural-completion outcome remains separate",
+  "remaining_interpretation": [
+    "Nested inclusive phases must not be summed.",
+    "Repeated latest native timing values are not a complete growth CPU total.",
+    "Viewport queries have no per-target returned-frame identity and disabled targets retain old timings/counters.",
+    "Script startup begins after engine process startup; earlier launch time remains separately unattributed."
+  ]
+}

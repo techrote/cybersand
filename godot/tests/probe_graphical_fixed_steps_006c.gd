@@ -75,6 +75,20 @@ func recipe(population: String) -> Dictionary:
 	return result
 
 
+func resource_sample() -> Dictionary:
+	if OS.get_name() != "Linux": return {}
+	var file := FileAccess.open("/proc/self/stat", FileAccess.READ)
+	if file == null: return {}
+	var text := file.get_line()
+	file.close()
+	var closing := text.rfind(")")
+	if closing < 0: return {}
+	var fields := text.substr(closing+2).split(" ",false)
+	if fields.size()<22: return {}
+	return {"user_cpu_ticks":int(fields[11]),"system_cpu_ticks":int(fields[12]),
+		"virtual_bytes":int(fields[20]),"resident_pages":int(fields[21])}
+
+
 func boundary() -> Dictionary:
 	var snap: CyberSimulationSnapshot = host.latest_snapshot
 	return {"time_usec":Time.get_ticks_usec(), "generation":generation(), "tick":snap.tick_index,
@@ -89,7 +103,7 @@ func boundary() -> Dictionary:
 		"render_generated_usec":snap.render_generated_usec, "uploaded_serial":host.last_uploaded_render_snapshot_serial,
 		"revision":snap.simulation_world_revision, "image_current":image_current(),
 		"process_frame":Engine.get_process_frames(), "rendered_frame":Engine.get_frames_drawn(),
-		"memory_static_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),
+		"memory_static_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),"process_resources":resource_sample(),
 		"publication":host.material_publication_status(),
 		"source_scan":host._vapour_source_certificate.source_scan_status() \
 			if host._vapour_source_certificate.has_method("source_scan_status") else {}}
