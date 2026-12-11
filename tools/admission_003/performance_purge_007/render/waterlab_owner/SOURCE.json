@@ -78,9 +78,19 @@
       "bytes": 10149844,
       "sha256": "012d46386538b7f87431a7750c3abb8cdc36bf96e7ae9c29914242f3a5da40b4",
       "receipt_member": "application-control/control.json",
-      "receipt_sha256": "derive_from_authenticated_archive_member"
+      "receipt_sha256": "a9cfda3825dc8e6a27f7def00c3cac66fc4e7dc3a092dae31524f8fc8d046446"
     },
-    "wrapper_control_status": "Pending"
+    "wrapper_control_status": "Pending",
+    "successor_control_bytes": 689173,
+    "wrapper_prior_attempt": {
+      "run": 48713618387,
+      "job": 149742714484,
+      "artifact": 16487535924,
+      "bytes": 451093,
+      "sha256": "758e67e4717bd312fe7d9840f96d06fa83c8898562363ec7a883bac735748394",
+      "status": "failed_before_any_application_or_PS5_control",
+      "reason": "Overbroad cold-extraction precondition rejected original tracked mutable Godot bootstrap files; exact new gate readback already passed"
+    }
   },
   "physical_acceptance": false,
   "original_gate_acceptance": false,
