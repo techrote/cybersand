@@ -1,0 +1,8 @@
+{
+  "schema": "cybersand007.water-app-failure-request.v1",
+  "artifact": 16485171874,
+  "sha256": "5574ab430d114ca217f29ce27927d60278cc10416dd24aac78290ce3c8975aa9",
+  "application_execution": false,
+  "original_application_status": "failed",
+  "merge_authorized": false
+}
