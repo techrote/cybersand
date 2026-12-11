@@ -925,6 +925,31 @@ func _prepared_liquid_continuation_token(command: Dictionary) -> int:
 		return -1
 	return int(_pending_physical_liquid.token)
 
+func _retire_workbench_world_locked() -> void:
+	# The existing successful prepared-commit retirement, shared by legacy
+	# Water replacement only after its native World was accepted.
+	_pending_emissions.clear()
+	_pending_cell_emissions.clear()
+	_paint_epoch += 1
+	_invalidate_art_locked("Canvas replaced")
+	_workbench_emitters.clear()
+	_workbench_last_emitter_sample = -1
+	_workbench_source_commands.clear()
+	_workbench_emitter_receipts.clear()
+	_workbench_source.reset()
+	# A replaced World starts with every device closed and unconfigured;
+	# commands queued for the previous World are discarded here.
+	_workbench_equipment_commands.clear()
+	_workbench_equipment.reset()
+	_published_physics_snapshot = null
+	_workbench_result = {}
+	_workbench_consumed_sample = {}
+	_workbench_display = {}
+	_workbench_retired_response = {}
+	_workbench_completed_sample = -1
+	_workbench_refusal = ""
+	_workbench_prepared_sample = -1
+
 func _commit_controlled_liquid_candidate(bridge: Variant, token: int, request_revision: int,
 		settings_revision: int, command: Dictionary, definition: Dictionary, profile: Dictionary,
 		owner_execution: Dictionary) -> Variant:
@@ -1017,27 +1042,7 @@ func _commit_controlled_liquid_candidate(bridge: Variant, token: int, request_re
 		var accepted_setup: Dictionary = command.get("controlled_liquid_setup",{})
 		if accepted_setup.has("workbench_worker_threads"):
 			_native_worker_request = int(accepted_setup.workbench_worker_threads)
-		_pending_emissions.clear()
-		_pending_cell_emissions.clear()
-		_paint_epoch += 1
-		_invalidate_art_locked("Canvas replaced")
-		_workbench_emitters.clear()
-		_workbench_last_emitter_sample = -1
-		_workbench_source_commands.clear()
-		_workbench_emitter_receipts.clear()
-		_workbench_source.reset()
-		# A replaced World starts with every device closed and unconfigured;
-		# commands queued for the previous World are discarded here.
-		_workbench_equipment_commands.clear()
-		_workbench_equipment.reset()
-		_published_physics_snapshot = null
-		_workbench_result = {}
-		_workbench_consumed_sample = {}
-		_workbench_display = {}
-		_workbench_retired_response = {}
-		_workbench_completed_sample = -1
-		_workbench_refusal = ""
-		_workbench_prepared_sample = -1
+		_retire_workbench_world_locked()
 		_workbench_sample = command.get("controlled_liquid_setup",{}).get("workbench_sample",{}).duplicate(true)
 		_workbench_extent = Vector2i(definition.extent[0],definition.extent[1]) if definition.has("extent") else Vector2i.ZERO
 		if retire_generic_body_packet:
@@ -1346,9 +1351,8 @@ func _apply_lab(command: Dictionary) -> bool:
 		_water_exit_request_applied = true
 	if command.has("water_reset"):
 		var water_setup: Dictionary = command.get("controlled_liquid_setup",{})
-		if not water_setup.is_empty():
-			_scenario_request_serial = int(command.get("scenario_request_serial",0))
-			_scenario_request_applied = false
+		_scenario_request_serial = int(command.get("scenario_request_serial",0))
+		_scenario_request_applied = false
 		if not ClassDB.class_exists(&"CyberDemoBridge") or not _world.has_method(&"get_water_experiment_policy"):
 			_lab_status="Water Feel Lab requires the current native backend"
 			return false
@@ -1408,6 +1412,17 @@ func _apply_lab(command: Dictionary) -> bool:
 			if command.get("_prepared_physical_commit",false): _retire_prepared_physical_liquid()
 			return false
 		if command.get("_prepared_physical_commit",false): _retire_prepared_physical_liquid()
+		if water_setup.is_empty():
+			# The legacy constructor has committed. The prior Workbench sample
+			# must not become a body/cadence authority in the new Water World.
+			_mutex.lock()
+			_retire_workbench_world_locked()
+			_workbench_sample = {}
+			_workbench_extent = Vector2i.ZERO
+			_rigid_body_states = PackedFloat32Array()
+			_rigid_body_epoch = 0
+			_set_physical_actor_epoch_locked(0)
+			_mutex.unlock()
 		_world_generation += 1
 		_lab_profile=profile_result.profile.duplicate(true)
 		_lab_profile_hash=str(profile_result.hash)
@@ -1440,7 +1455,7 @@ func _apply_lab(command: Dictionary) -> bool:
 		_lab_schedule.clear();_lab_inputs.clear()
 		_simulation_failed=false
 		if water_setup.is_empty(): _activate_sampled_character(Vector2(recipe.player_start), true)
-		else: _scenario_request_applied = true
+		_scenario_request_applied = true
 		if _water_blind_label!="":
 			_lab_status="Water Feel candidate %s / scenario %s / seed %d" % [
 				_water_blind_label,str(_water_policy.scenario_id),int(_water_policy.seed)]
@@ -4433,6 +4448,9 @@ func _worker_loop() -> void:
 				_actor_prototype_reset_applied = false
 				_actor_prototype_status = "Refused actor reset: scenario transition took priority"
 			local_reset_requested = false
+			if local_lab.has("water_reset") and local_lab.get("controlled_liquid_setup",{}).is_empty():
+				local_rigid_body_states = PackedFloat32Array()
+				local_rigid_body_epoch = 0
 			if not local_lab.get("controlled_liquid_setup",{}).is_empty():
 				_mutex.lock()
 				local_view_origin = _view_origin; local_view_size = _view_size

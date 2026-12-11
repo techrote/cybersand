@@ -1,0 +1,68 @@
+{
+  "schema": "cybersand007.water-transition-candidate.v1",
+  "status": "EXPERIMENTAL — runtime validation pending",
+  "base_checkpoint": "1701cfd633878920d2cc46439a4f4fdd2a67ef7c",
+  "prior_selected_product": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+  "native_compiled_source_required": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+  "native_compiled_tree": "38dfe45d00c096e176c24a340664a68ed153b593",
+  "producer_run": 48703192056,
+  "application_source_component": "6aeb587e45db7d5d7fdeb07d81b701e414d4fd5f",
+  "application_support": "6aeb587e45db7d5d7fdeb07d81b701e414d4fd5f",
+  "native_observer": "cad24b6220b497d15a017791ca94893b24148c95",
+  "production_blobs": [
+    {
+      "path": "godot/native_extension/cyber_demo_bridge.hpp",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "edcd6b8ec44eba03db17f9e4ec3a8cde14b41b09"
+    },
+    {
+      "path": "godot/native_extension/cyber_native_cell_world.cpp",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b502e0c8c78726dec673f096ea3652ee31d0bd1f"
+    },
+    {
+      "path": "godot/native_extension/cyber_native_cell_world.hpp",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "98227f278d40e1ecfe6595c72934f8adcd080fca"
+    },
+    {
+      "path": "godot/scripts/main.gd",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9eca714c435a0c11c481bebf569cebdb569a6a51"
+    },
+    {
+      "path": "godot/scripts/simulation_worker.gd",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4622872c203d67e1370edea9654f9ab7bcf1a874"
+    }
+  ],
+  "runtime_requirement": "Original retained B/006B binaries are not valid substitutes. Authenticate the fresh producer and prove all163native/build input bytes/modes against this candidate; retain genuine Rapier.",
+  "original_refusal_artifact": 16480313575,
+  "original_tests_modified": false,
+  "original_qualification_not_replaced": true,
+  "physical_gpu_acceptance": false,
+  "merge_authorized": false,
+  "principal_pr": "Draft/HOLD",
+  "native_runtime": {
+    "status": "PASS",
+    "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+    "compiled_tree": "38dfe45d00c096e176c24a340664a68ed153b593",
+    "native": {
+      "file": "cybersand_native.windows.x86_64.dll",
+      "bytes": 7893504,
+      "sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e"
+    },
+    "complete_native_build_inputs": 163,
+    "manifest_sha256": "6d6b24701c5e64564cbfb7cebfc4a50472c2b5aa1b731ae7849a5a8c51917481",
+    "native_input_custody_sha256": "31d2af94cf0b922ed8a22ea91522f35350c4daa7bd434a63aa383dee7094980e",
+    "runtime_execution": false,
+    "artifact_id": 16482231391,
+    "archive_sha256": "de3d713d561e84dd647daa4cff70c1a44094c82fcf922ac7848acd1df5e3a54a"
+  },
+  "original_controller_contract_preserved": "tower_command binds request serial/generation before queueing the existing rejection-control request shape; no original test changes."
+}
