@@ -1,0 +1,31 @@
+{
+  "schema": "cybersand007.waterlab-successor-package-plan.v1",
+  "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+  "source_tree": "40a3a1639493967862c950aaf5d8a23217368def",
+  "predecessor": "8eed45faa2033888e109a1a907e84950cec386f6",
+  "predecessor_archive_sha256": "e737eadc28ec42373fb333511e13c1713294f30eb83f3328467d0e0f751c18cd",
+  "production_scope": "Existing pause acknowledgement scalar exported for both native owner modes; no writer, request predicate, Step identity, solver, rendering or native binary change",
+  "source_changes": {
+    "godot/scripts/simulation_worker.gd": "ab22c11d87f48c7aac584987ba4f24437450e7f2",
+    "godot/tests/test_waterlab_owner_transition_007.gd": "b69e656e04bdd76e1b1c00f1dd81a96b4a50195b"
+  },
+  "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+  "native_sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e",
+  "route": [
+    "Authenticate exact sealed8eed artifact/archive/1955-file original-reader inventory",
+    "Require exact current311 tree and exactly two reviewed Git file changes",
+    "Recover original fresh7e producer ZIP from the authenticated carrier; no runtime download or build",
+    "Execute unchanged original native_runtime and full163-input custody guards against actual311 checkout",
+    "Construct with original known packager/launchers; require packaged source ledger changes exactly the two reviewed files",
+    "Require native/Rapier/CLI/engine bytes equal carrier",
+    "Preserve predecessor manifest/source/overlay and full delta patch; reconstruct exact311 tree using independent Git index",
+    "Run unchanged original portable integrity and actual candidate/literal ordinary launch readers",
+    "Publish distinctly named archive only after ordinary/integrity success; keep public WaterLab and selected recommendation pending targeted successor controls"
+  ],
+  "file": "CYBERSAND-007-WaterLab-Candidate-002-Windows.zip",
+  "arm": "waterlab-candidate-002",
+  "native_build": false,
+  "old_archive_modified": false,
+  "physical_acceptance": false,
+  "merge_authorized": false
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "cybersand007.waterlab-successor-portable-request.v1",
+  "id": "waterlab-successor-portable-001",
+  "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+  "tree": "40a3a1639493967862c950aaf5d8a23217368def",
+  "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+  "carrier_artifact": 16484187542,
+  "native_build": false,
+  "full_campaign": false,
+  "public_waterlab_success_inferred": false,
+  "merge_authorized": false
+}
