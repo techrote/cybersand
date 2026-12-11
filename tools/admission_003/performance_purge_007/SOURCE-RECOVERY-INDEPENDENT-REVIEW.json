@@ -1,0 +1,41 @@
+{
+  "schema": "cybersand007.independent-source-recovery-review.v1",
+  "status": "PASS",
+  "reviewer": "independent_delivery",
+  "method": "Read-only source, successful job log and GitHub artifact metadata; no rerun",
+  "source": "56695c1e50cd2c8c5e92b30fde4b3f685a6ea852",
+  "helper_blob": "41121ecd2a462f2efd32f7340c64bc8c5f89e4e4",
+  "run": 48707143986,
+  "job": 149721069693,
+  "checks": [
+    "Exact B tree required before generation",
+    "All paths included with git diff --binary --full-index --no-renames --no-ext-diff --no-textconv",
+    "Each independent patch applied to fresh temporary GIT_INDEX_FILE initialized with B",
+    "git write-tree required to equal exact authenticated target tree, including modes",
+    "All12 actual target trees passed",
+    "Archive CRC and SHA256 recorded; product digest agreed with artifact metadata"
+  ],
+  "artifact": {
+    "id": 16484044428,
+    "bytes": 5055835,
+    "sha256": "535bad6901497b5927a0109af97cd4a6be9891998bc643bc575dc6c5f4741951"
+  },
+  "inner_archive": {
+    "file": "CYBERSAND-007-Checkpoint013-Source-Recovery.zip",
+    "bytes": 5055627,
+    "sha256": "b3c1e69b6e39dd3576136b48665bc720ac45d2d0cec9e01cf7bbaf83a110c91d"
+  },
+  "checks_artifact": {
+    "id": 16484375783,
+    "bytes": 5639,
+    "sha256": "015756168ab8884f22727f53517ebbb860b411e7408c3e7d3df085e33568fb21"
+  },
+  "limitations": [
+    "Independent patches require exact published B base and are not stacked",
+    "Accepted main is an exact external source/portable reference, not a reverse patch in this archive",
+    "LFS runtime payloads and application qualification remain separate",
+    "No source-recovery success confers runtime, hardware or merge acceptance"
+  ],
+  "physical_acceptance": false,
+  "merge_authorized": false
+}
