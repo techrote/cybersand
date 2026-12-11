@@ -1,0 +1,137 @@
+name: Admission003 performance purge007 isolated usable copy experiment
+on:
+  push:
+    branches: [integration/admission-003-performance-purge-007-usable-copy]
+    paths: ['.github/performance-purge-007-usable-copy-request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: performance-purge-007-usable-copy
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+jobs:
+  focused-copy:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/admission-003-performance-purge-007-usable-copy'
+    runs-on: windows-2022
+    timeout-minutes: 210
+    steps:
+      - name: Preserve exact source bytes
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            tools/ci
+            tools/admission_003/performance_purge_007
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Compile support and enforce provider policy
+        shell: pwsh
+        run: |
+          python -m py_compile tools/admission_003/performance_purge_007/prepare_hosted_controls.py tools/admission_003/performance_purge_007/run_main60_control.py tools/admission_003/performance_purge_007/run_usable_copy_controls.py tools/admission_003/performance_purge_007/reduce_usable_copy_controls.py
+          if ($LASTEXITCODE -ne 0) { throw 'Support syntax failed' }
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { throw 'CI provider policy failed' }
+          python -c "import json,pathlib; r=json.loads(pathlib.Path('.github/performance-purge-007-usable-copy-request.json').read_text()); assert r['sources']==['cb372da107f94e37d151ad29543889fec035fc38','fde8bff68e47b4ceaea6da4c861491b4f8d8af7f','95016ffcb4cb6315a30498928ff9cd7ee1645e35'] and r['merge_authorized'] is False and r['native_build'] is False; print(r)"
+          if ($LASTEXITCODE -ne 0) { throw 'Fixed experiment request differs' }
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: cb372da107f94e37d151ad29543889fec035fc38
+          path: apps/baseline
+          fetch-depth: 1
+          filter: blob:none
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            godot
+            native
+            materials
+            tools
+            third_party
+            examples
+            fixtures
+            docs/reference
+            research/rapier-backend-repair-001
+            .github
+      - name: Create two bounded exact-source worktrees
+        shell: pwsh
+        timeout-minutes: 10
+        run: |
+          $app = (Resolve-Path apps/baseline).Path
+          foreach ($source in @('5feaf97c9bde0525b360bbb3f25a978d75aaddc6','fde8bff68e47b4ceaea6da4c861491b4f8d8af7f','95016ffcb4cb6315a30498928ff9cd7ee1645e35')) {
+            git -C $app fetch --no-tags --depth=1 origin $source
+            if ($LASTEXITCODE -ne 0) { throw 'Exact source recovery failed' }
+          }
+          $copies = @(@('advance-only','fde8bff68e47b4ceaea6da4c861491b4f8d8af7f'),@('copy-once','95016ffcb4cb6315a30498928ff9cd7ee1645e35'))
+          foreach ($item in $copies) {
+            $target = Join-Path (Get-Location).Path ('apps/' + $item[0])
+            git -C $app worktree add --detach --no-checkout $target $item[1]
+            if ($LASTEXITCODE -ne 0) { throw 'Isolated worktree creation failed' }
+            git -C $target sparse-checkout set --cone godot native materials tools third_party examples fixtures docs/reference research/rapier-backend-repair-001 .github
+            if ($LASTEXITCODE -ne 0) { throw 'Bounded source materialization failed' }
+            git -C $target checkout --detach $item[1]
+            if ($LASTEXITCODE -ne 0) { throw 'Exact candidate checkout failed' }
+          }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cybersand007-focused-authenticated-inputs-48692024718
+          run-id: 48692024718
+          github-token: ${{ github.token }}
+          path: build/exact-inputs
+      - name: Admit the unchanged baseline input custody
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          python tools/admission_003/performance_purge_007/prepare_hosted_controls.py --repo apps/baseline --inputs build/exact-inputs --expected-receipt-sha 5a7a07a300cfc3f0d730e90f14610aea4a1893d712c8a5e7044d0cbfc382ecb8
+          if ($LASTEXITCODE -ne 0) { throw 'Authenticated retained inputs failed' }
+      - name: Original controls then balanced serial copy measurements
+        shell: pwsh
+        timeout-minutes: 165
+        run: |
+          $sources = @('cb372da107f94e37d151ad29543889fec035fc38','fde8bff68e47b4ceaea6da4c861491b4f8d8af7f','95016ffcb4cb6315a30498928ff9cd7ee1645e35')
+          $projects = @('apps/baseline','apps/advance-only','apps/copy-once')
+          $began = python -c "import time; print(time.monotonic())"
+          if ($LASTEXITCODE -ne 0) { throw 'Shared campaign clock unavailable' }
+          $failed = $false
+          for ($i = 0; $i -lt 3; $i++) {
+            python tools/admission_003/performance_purge_007/run_usable_copy_controls.py --repo $projects[$i] --expected-source $sources[$i] --inputs build/exact-inputs --output "build/copy-control/controls-$i" --mode controls --campaign-started $began
+            if ($LASTEXITCODE -ne 0) { $failed = $true }
+          }
+          if (-not $failed) {
+            $order = @(0,1,2,2,1,0)
+            for ($position = 0; $position -lt $order.Count; $position++) {
+              $i = $order[$position]
+              python tools/admission_003/performance_purge_007/run_usable_copy_controls.py --repo $projects[$i] --expected-source $sources[$i] --inputs build/exact-inputs --output "build/copy-control/probe-$position" --mode probe --controls-receipt "build/copy-control/controls-$i/control.json" --campaign-started $began
+              if ($LASTEXITCODE -ne 0) { $failed = $true }
+            }
+          }
+          python tools/admission_003/performance_purge_007/reduce_usable_copy_controls.py --root build/copy-control
+          if ($LASTEXITCODE -ne 0) { $failed = $true }
+          if ($failed) { throw 'An original control or exact copy comparison failed; retain all evidence' }
+      - name: Preserve every original and supplemental result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 8
+        with:
+          name: cybersand007-usable-copy-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            build/copy-control/
+            build/exact-inputs/qualification-inputs.json
+            .github/performance-purge-007-usable-copy-request.json
+          retention-days: 90
+          if-no-files-found: error
+          compression-level: 3

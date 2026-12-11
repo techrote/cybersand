@@ -1,0 +1,30 @@
+{
+  "schema": "cybersand007.isolated-usable-copy-request.v1",
+  "sources": [
+    "cb372da107f94e37d151ad29543889fec035fc38",
+    "fde8bff68e47b4ceaea6da4c861491b4f8d8af7f",
+    "95016ffcb4cb6315a30498928ff9cd7ee1645e35"
+  ],
+  "original_cases": [
+    "test_usables",
+    "test_physical_usables_runtime",
+    "test_workbench_actor_equipment_extent",
+    "test_workbench_actor_composition_native"
+  ],
+  "balanced_order": [
+    0,
+    1,
+    2,
+    2,
+    1,
+    0
+  ],
+  "input_artifact": 16475934204,
+  "input_artifact_sha256": "8e127ae48b21b64c68d96eb7d014647105bf813a71a9682b4ccaebf34e67420d",
+  "input_receipt_sha256": "5a7a07a300cfc3f0d730e90f14610aea4a1893d712c8a5e7044d0cbfc382ecb8",
+  "compiled_native": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+  "native_build": false,
+  "merge_authorized": false,
+  "selected_products_unchanged": true,
+  "scope": "Original focused controls plus supplemental CPU snapshot/advance timing only. New experimental source; no physical GPU or gameplay acceptance."
+}
