@@ -1,89 +1,83 @@
-# CyberSand 007 portable comparison
+# CyberSand 007 — owner evaluation
 
-Extract the complete ZIP into a new folder, then double-click **000PLAY.bat**.
-The engine, native simulation, Rapier runtime and authoring generator are included.
-The first launch prepares the project; subsequent launches reuse its local imports.
-Water Lab, solver choices, Water parameters and ordinary Workbench controls remain
-available. Each package keeps its saves and settings in its own `user-data` folder.
+**Experimental / Draft / HOLD.** No merge or accepted-default change is authorized.
 
-This is an **experimental comparison package, Draft/HOLD**. Its source and binary
-identities are recorded in `PACKAGE.json`. The original runtime manifests identify
-the sources that actually compiled the shipped libraries. No binary is relabelled
-as having been compiled from a newer application commit. Windows launch execution
-and owner GPU acceptance are separate evidence; inspect the delivery report for
-the actual completed checks. No launcher promotes a default or authorizes a merge.
+## Download and play
 
-## Launchers
+[Download seven-source Comparison Kit004](https://github.com/techrote/cybersand/actions/runs/48694062055/artifacts/16478630533).
+Extract the downloaded GitHub wrapper, then `CYBERSAND-007-Exact-Source-Comparison-Kit-004.zip`
+into a fresh folder. Keep `engine` and `arms` together. No manual engine,
+native DLL or runtime installation is needed.
 
-| Launcher | Action |
-|---|---|
-| `000PLAY.bat` | Ordinary Workbench using this package's declared default profile, 1920×1080 Compatibility with ANGLE. |
-| `001CONFIGURE.bat` | Select from the explicitly shipped comparison profiles, then play. |
-| `002BENCHMARK.bat` | Run the supplemental gameplay campaign and retain every measured draw interval. |
-| `003VERIFY.bat` | Verify every immutable shipped input without starting the game. |
+- **000PLAY.bat:** ordinary selected CPU candidate.
+- **001COMPARE.bat:** choose accepted main, published B, exact006A/006B/006C, selected007 or optionalABC and an available profile.
+- **002BENCHMARK.bat:** declared14-entry physical sequence, forward then reverse.
+- **003SINGLE-BENCHMARK.bat:** choose a source/profile and individual workload.
+- **004COLLECT-RESULTS.bat:** collect complete retained evidence for return.
 
-Close other CyberSand instances before comparing. Use the same power settings,
-display resolution, window placement and machine for every arm. Keep the game in
-the foreground and avoid unrelated work during a run. The target is the owner's
-Windows 11 / Ryzen 5 5600X / TITAN RTX machine. Hosted software rendering does not
-predict that GPU's throughput.
+The selected default preserves material finishes, both material histories, HDR
+emission/glow, Water choices and Workbench functionality. CompactRGBA, Water-neighbour
+reuse and exact upload/emission reuse are explicit optional profiles. Owner-plus-one
+uses the genuine006B native runtime only in006B/ABC; Stepquiescence remainsOFF.
 
-## Gameplay comparison
+Water Lab is at **Controls > Tools & settings > Labs > Water Lab**.
+Ordinary Water parameters remain available in Workbench. Each source keeps separate
+user data. Use compatible copied saves for manual same-world comparison.
 
-Run accepted main, published B and the selected 007 package separately. Keep all
-three results folders. The default supplemental campaign uses the same finite
-common-material recipes, native workers, Water solver, camera and requested work
-in every source that supports them. Source-specific botanical and mechanical
-workloads are labelled separately; no missing older feature is silently replaced.
-The primary view is the untouched ordinary freshly applied view. A separate
-`-View overview` run covers the full world. The observer records actual logical
-view, screen scaling and cache eligibility, so a different zoom cannot silently
-make an optimization appear faster.
+## Physical comparison
 
-Every timed case starts after preparation and warm-up. Compilation, import and
-world installation are excluded from sustained statistics. Draw callback intervals
-provide application presentation pacing; they are not measured display scanout,
-GPU execution time or physical input latency. Raw populations, actual native tick
-progress, observed native work, actual adapter and selected settings are retained.
-An editing response measurement is an injected ordinary editor action to a drawn
-published response; human-device and display scanout latency remain unmeasured.
-Active scenes are warmed, then the identical recipe is freshly reinstalled before
-timing. Every timed active arm begins at native tick zero; a slow renderer cannot
-quietly choose a later, more settled Water state during warm-up. The campaign
-measures work completed over wall time and does not assert equal final tick counts.
-One-second host samples retain process CPU, private/working memory and, when the
-installed NVIDIA driver provides `nvidia-smi`, whole-adapter utilization and memory.
-They do not measure GPU execution time for individual frames.
+Use the intended Windows11 / Ryzen5600X / TITAN RTX /1920×1080 machine.
+Keep the game foreground, other CyberSand instances closed, and the same display,
+power, solver, camera and worker settings across a paired comparison. Start with
+acceptedmain, B and selected007; then compare one optional mechanism at a time.
+The kit offers workers1/4/6, with6 requested by the default campaign.
 
-The campaign is additional engineering evidence. It does not replace original
-Main60, cold90, Mature, numerical, physical or lifecycle qualification gates.
-Do not judge the candidate only against B: compare it with accepted main as well.
+For a short initial campaign:
+`002BENCHMARK.bat -Seconds 10 -Repetitions 1 -Workers 6`
 
-For a short manual session, paint Sand and Water, open Water Lab, change the solver,
-Pause, Step, Play, move the camera, save, close and reopen. Record any missing
-controls, visible differences, severe spikes or stalled steps with the selected
-profile and the exact actions. Keep failure logs instead of repeatedly relaunching
-until one attempt appears successful.
+For a better sustained comparison, use the default30-second windows and two
+forward/reverse repetitions, then repeat representative Water/SandWater, botanical,
+mechanical, moving-camera and editing conditions. Older-source unsupported
+features are reported rather than silently replaced by a different workload.
 
-## Results and configuration
+The common observer excludes startup/warmup and freshly reinstalls active recipes
+at tickzero. Complete frame/upload populations, completed work, identities, actual
+view/content raster, settings and screenshots remain beside convenience summaries.
+Application draw intervals are not display scanout or measured GPU execution.
+NVIDIA utilization/memory is sampled only when the driver provides `nvidia-smi`.
 
-`results/<timestamp>-<profile>-<view>-w<workers>/` contains the host record and per-case data.
-`logs/first-import.log` records initial import. `profiles.json` lists every shipped
-environment setting. The **literal** profile restores original reference paths and
-clears inherited experimental variables. Accepted main and B launch that profile.
-The selected candidate's **candidate** profile enables the individually listed
-experimental optimizations; its literal profile retains the original upload and
-paired-cache paths. The optional scan-only and RGBA-only profiles isolate each
-change. Selection applies only to that launch.
-No system-wide environment, registry or installed Godot files are modified.
+Return the collected result ZIP together with any visible difference, input stall,
+frame spike or missing control. No ownerhardware performance result has yet been
+obtained, so no60FPS guarantee or graphical feature rejection is claimed.
 
-The optional command-line parameters are for convenience; ordinary use needs no
-terminal. For example, `002BENCHMARK.bat -Fixture water -Seconds 60 -Repetitions 3`
-runs only Water. The full result report distinguishes source correctness, package
-integrity, hosted execution, visual tradeoffs and physical owner acceptance.
+## What this exact kit contains
 
-Use `-Workers 1`, `-Workers 4` or `-Workers 6` for a matched native width. The
-supplemental hosted default is one worker; the physical comparison bundle defaults
-to six. Requested and actually reported native capacity are retained. Ordinary
-play keeps its established Workbench worker controls. `SUMMARY.csv` is a convenience
-reduction; preserve every original `gameplay.json`, PNG, process log and host sample.
+Kit004 has **seven sources and25profiles**. Its common mechanical recipe is
+`water_evaluation`; its botanical recipe is youngwoodland. It does not include
+the later Extended observer, WaterFeelmode1/2 benchmark supplement, complete
+per-upload nested timers or cache-off profiles. Separate additive comparisons are
+under preparation and will have their own exact identities.
+
+The additional physical-usable copy candidate `95016ff...` has passed CPU/original
+controls but is outsideKit004 pending application/lifecycle followup. Do not
+interpret the current kit as already containing it.
+
+## Verification and limits
+
+The package passed fullCRC,13,148immutable checks,12,899source-payload checks,
+allseven actual integrity batchfiles and all25WindowsPowerShell5profile parses.
+Core and new donor/ABC ordinary launches passed their original readiness and
+natural-exit controls. These hosted launches useANGLE/WARP, not TITAN RTX.
+
+OriginalMain60 and the focused numerical Windowsrender controls passed.
+The originalMature fixture **failed its unchanged1,200-second deadline** after
+growth/rest, duringdamage response. Originalcold90, applicable broad qualification,
+historical participation/unticketedStep adjudication and physicalowner acceptance
+remain separate. Nooriginalgate was rewritten.
+
+InnerZIPSHA256:
+`6188e6c2dd7617d392e2e48284c9e856b463e7a8742e61ae6e6983c41de50620`.
+GitHubartifact retention currently ends **11March2027**.
+See [productindex](WINDOWS-PRODUCT-INDEX.json), [report](CYBERSAND-007-PERFORMANCE-PURGE-REPORT.md)
+and [recoveryindex](CYBERSAND-007-Recovery-Index.json) for exactsources, runtimes,
+available standaloneproducts, adverseevidence and preserved alternatives.

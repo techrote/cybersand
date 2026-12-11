@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.performance-purge007.windows-products.v1",
-  "as_of_utc": "2026-12-11T01:40:00Z",
+  "as_of_utc": "2026-12-11T02:26:00Z",
   "disposition": "Experimental / Draft / HOLD",
   "merge_authorized": false,
   "physical_gpu_acceptance": false,
@@ -173,5 +173,393 @@
         }
       }
     ]
-  }
+  },
+  "recommended_comparison_product": {
+    "file": "CYBERSAND-007-Exact-Source-Comparison-Kit-004.zip",
+    "bytes": 200105780,
+    "sha256": "6188e6c2dd7617d392e2e48284c9e856b463e7a8742e61ae6e6983c41de50620",
+    "artifact_id": 16478630533,
+    "artifact_bytes": 200137178,
+    "artifact_sha256": "0687d030f217f857ff1f3a4c3fecec41c996f3669239f323b01d30a1c05bba4a",
+    "url": "https://github.com/techrote/cybersand/actions/runs/48694062055/artifacts/16478630533",
+    "expires_at": "2027-03-11T01:55:34Z",
+    "instructions": "Extract the GitHub wrapper, then extract the named kit ZIP into a new folder; run 000PLAY.bat. Keep engine and arms together."
+  },
+  "comparison_kit_source": "672fa97b8b5de2e30b0246117faa318be8cb1808",
+  "comparison_kit_arms": [
+    {
+      "name": "accepted-main",
+      "label": "Accepted main — principal reference",
+      "path": "arms/accepted-main",
+      "source": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "tree": "596592a843aaddbb3bca35fa20e0998bd19ccddc",
+      "compiled_native_source": "a665623aca592cf760b07ac2dd66c5875dad9548",
+      "native_sha256": "a3a14a88a5f7f2944ea420a9022d52f726463d49bd09da8df8bdf869f86e0815",
+      "original_package_sha256": "ae8869041dd88953a78793cdb08ae3999e45fb6c74a68b6f5857ca173c1ab1a6",
+      "package_sha256": "896a1478ccc0fd30131b988fdf95865f6036217b6fb992c267d40c761bca33d5",
+      "default_profile": "literal"
+    },
+    {
+      "name": "published-B",
+      "label": "Published cumulative B — literal reference",
+      "path": "arms/published-B",
+      "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "tree": "907bb921f42375afae6b2b909019b5682c7a3ecc",
+      "compiled_native_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+      "original_package_sha256": "8280b85c3c3e44b010b0038c66d174373d544c451af62f20763eb238360ab901",
+      "package_sha256": "f17d9877f2c88f883307c6e2ff32125525cad7a7ea154fec51e2586a70aa3b45",
+      "default_profile": "literal"
+    },
+    {
+      "name": "donor-006a",
+      "label": "Exact 006A shader donor",
+      "path": "arms/donor-006a",
+      "source": "7b787afcce87a8c0570496ccb218a2238affdd0e",
+      "tree": "b80c308a874e0348488f0d964955748cf51854c8",
+      "compiled_native_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+      "original_package_sha256": "62d87a2a74d9cba81cb0a8bdb304ecd89a764ac928081003e52c15a1ee885050",
+      "package_sha256": "7a7fe23bdf066a0c42cb66781bf382ebb5fdd6619d818378d4321ea1f4db8a65",
+      "default_profile": "literal"
+    },
+    {
+      "name": "donor-006b",
+      "label": "Exact 006B cadence donor — genuine 02ee native",
+      "path": "arms/donor-006b",
+      "source": "940f9b4e5731da2df3831e94fc73f01db6d38406",
+      "tree": "bbf89b71f5702f690804f508f68264394ec4c91e",
+      "compiled_native_source": "02ee99eb882890301af2946c4566ab8b64e587eb",
+      "native_sha256": "f3a0a66e09e1767a74323b354c884cec931160b18be2eb47034c2d87e65e89ad",
+      "original_package_sha256": "6915a3f5a23c0f6d2e79f8a26d35c51f69d5bc310f90c6c62811ce9f6fc0fb22",
+      "package_sha256": "ac06318a6d7ccdd7e32372fc0fe25524e6f8cf54338e55a2c2474fe14ceeb5d6",
+      "default_profile": "normal"
+    },
+    {
+      "name": "donor-006c",
+      "label": "Exact 006C presentation donor",
+      "path": "arms/donor-006c",
+      "source": "97ade22179d0e3bfbed51e735a467394b6e61ba2",
+      "tree": "1c98096a76c4bb5d821c04145188578a1fc9a877",
+      "compiled_native_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+      "original_package_sha256": "29cd0f847ab72d0f4c444a6146f34a0075c9fe7fa00fee2d351b385badef5390",
+      "package_sha256": "5e96bfa5a512a38a39596ea8de7c803bedb676c01018d97355a0a0e7e32a0b2a",
+      "default_profile": "literal"
+    },
+    {
+      "name": "selected-007",
+      "label": "Selected 007 — CPU candidate and individual graphics options",
+      "path": "arms/selected-007",
+      "source": "cb372da107f94e37d151ad29543889fec035fc38",
+      "tree": "9d606375f66f302450c3b725839c341a6dc55152",
+      "compiled_native_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+      "original_package_sha256": "8911ebd9670e46949ddae53542acd706100fd81747e9ce92909a67dff3a7dedf",
+      "package_sha256": "717b388157daed596ae449a377a1f487a3b48d79dfc6fb6d6ab137ae2c842652",
+      "default_profile": "candidate"
+    },
+    {
+      "name": "optional-abc",
+      "label": "Optional ABC — selected source plus genuine 006B cadence",
+      "path": "arms/optional-abc",
+      "source": "92a0f370a2bfe0acd7121483c4a8293ee16a0110",
+      "tree": "50a4b5b714c404faa381b9465ad8b2c8c1c1a8c3",
+      "compiled_native_source": "02ee99eb882890301af2946c4566ab8b64e587eb",
+      "native_sha256": "f3a0a66e09e1767a74323b354c884cec931160b18be2eb47034c2d87e65e89ad",
+      "original_package_sha256": "779241453fd4dda367acf57a84f9541be6d9eb78eaee5ae54900af1d594b7b0a",
+      "package_sha256": "2023cf843bf75c4475ae788c56d6efddf33703d2d2c10923d97871cb46372b8d",
+      "default_profile": "normal"
+    }
+  ],
+  "comparison_kit_scope": {
+    "source_count": 7,
+    "profile_count": 25,
+    "physical_campaign_entries": 14,
+    "common_observer_source": "cb372da107f94e37d151ad29543889fec035fc38",
+    "extended_observer_included": false,
+    "waterlab_modes_supplement_included": false,
+    "per_upload_nested_timers_included": false,
+    "historical_render_union": {
+      "source": "689f12ac593bb7e546ccbdf99a3a7f8312037c4c",
+      "included": false,
+      "recovery": "https://chatgpt.com/library?file_id=libfile_37ae4954afc081919c6e0e07e074cdd0&account_id=personal"
+    },
+    "not_byte_identical_to_local_kit003": true,
+    "palette_cache_off_profiles_included": false,
+    "palette_cache_off_reason": "Requested after assembly had started; deferred as an explicit future profile rather than changing the sealed 25-profile product."
+  },
+  "comparison_kit_readback": {
+    "schema": "cybersand007.kit004.independent-readback.v1",
+    "status": "passed",
+    "zip_crc": "passed",
+    "windows_path_safety": "passed",
+    "pe64_images": "passed",
+    "immutable_file_checks": 13148,
+    "source_file_checks": 12899,
+    "arms": [
+      {
+        "name": "accepted-main",
+        "source": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "tree": "596592a843aaddbb3bca35fa20e0998bd19ccddc",
+        "native_sha256": "a3a14a88a5f7f2944ea420a9022d52f726463d49bd09da8df8bdf869f86e0815",
+        "compiled_native_source": "a665623aca592cf760b07ac2dd66c5875dad9548",
+        "profiles": 1,
+        "source_files_verified": 1575
+      },
+      {
+        "name": "published-B",
+        "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+        "tree": "907bb921f42375afae6b2b909019b5682c7a3ecc",
+        "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+        "compiled_native_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+        "profiles": 1,
+        "source_files_verified": 1879
+      },
+      {
+        "name": "donor-006a",
+        "source": "7b787afcce87a8c0570496ccb218a2238affdd0e",
+        "tree": "b80c308a874e0348488f0d964955748cf51854c8",
+        "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+        "compiled_native_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+        "profiles": 1,
+        "source_files_verified": 1879
+      },
+      {
+        "name": "donor-006b",
+        "source": "940f9b4e5731da2df3831e94fc73f01db6d38406",
+        "tree": "bbf89b71f5702f690804f508f68264394ec4c91e",
+        "native_sha256": "f3a0a66e09e1767a74323b354c884cec931160b18be2eb47034c2d87e65e89ad",
+        "compiled_native_source": "02ee99eb882890301af2946c4566ab8b64e587eb",
+        "profiles": 3,
+        "source_files_verified": 1891
+      },
+      {
+        "name": "donor-006c",
+        "source": "97ade22179d0e3bfbed51e735a467394b6e61ba2",
+        "tree": "1c98096a76c4bb5d821c04145188578a1fc9a877",
+        "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+        "compiled_native_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+        "profiles": 4,
+        "source_files_verified": 1893
+      },
+      {
+        "name": "selected-007",
+        "source": "cb372da107f94e37d151ad29543889fec035fc38",
+        "tree": "9d606375f66f302450c3b725839c341a6dc55152",
+        "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+        "compiled_native_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+        "profiles": 10,
+        "source_files_verified": 1889
+      },
+      {
+        "name": "optional-abc",
+        "source": "92a0f370a2bfe0acd7121483c4a8293ee16a0110",
+        "tree": "50a4b5b714c404faa381b9465ad8b2c8c1c1a8c3",
+        "native_sha256": "f3a0a66e09e1767a74323b354c884cec931160b18be2eb47034c2d87e65e89ad",
+        "compiled_native_source": "02ee99eb882890301af2946c4566ab8b64e587eb",
+        "profiles": 5,
+        "source_files_verified": 1893
+      }
+    ],
+    "application_execution": false,
+    "physical_acceptance": false,
+    "merge_authorized": false
+  },
+  "comparison_kit_windows_helpers": {
+    "run": 48694062055,
+    "job": 149677664242,
+    "status": "PASS",
+    "actual_integrity_bats": [
+      {
+        "arm": "accepted-main",
+        "actual_bat": "003VERIFY.bat",
+        "process": {
+          "command": "\"C:\\Windows\\system32\\cmd.exe\" /d /s /c \"\"D:\\a\\cybersand\\cybersand\\build\\kit004-windows\\kit with spaces\\arms\\accepted-main\\003VERIFY.bat\"\"",
+          "returncode": 0,
+          "seconds": 8.218999999999994,
+          "log_sha256": "de399005122a40e7b37f2be9b3344b5e74da8e9dbe62a6ca3be8a7079cba1366",
+          "application_execution": false
+        }
+      },
+      {
+        "arm": "published-B",
+        "actual_bat": "003VERIFY.bat",
+        "process": {
+          "command": "\"C:\\Windows\\system32\\cmd.exe\" /d /s /c \"\"D:\\a\\cybersand\\cybersand\\build\\kit004-windows\\kit with spaces\\arms\\published-B\\003VERIFY.bat\"\"",
+          "returncode": 0,
+          "seconds": 2.5779999999999745,
+          "log_sha256": "12ec6ecab4af4ec5649fd05ad8cc38eca350e1b01a2cf5e5563143e632d2a48e",
+          "application_execution": false
+        }
+      },
+      {
+        "arm": "donor-006a",
+        "actual_bat": "003VERIFY.bat",
+        "process": {
+          "command": "\"C:\\Windows\\system32\\cmd.exe\" /d /s /c \"\"D:\\a\\cybersand\\cybersand\\build\\kit004-windows\\kit with spaces\\arms\\donor-006a\\003VERIFY.bat\"\"",
+          "returncode": 0,
+          "seconds": 2.531000000000006,
+          "log_sha256": "69108c51425913bc075b3321f15f459a95e7c017f9859eab9aa3e651822eb651",
+          "application_execution": false
+        }
+      },
+      {
+        "arm": "donor-006b",
+        "actual_bat": "003VERIFY.bat",
+        "process": {
+          "command": "\"C:\\Windows\\system32\\cmd.exe\" /d /s /c \"\"D:\\a\\cybersand\\cybersand\\build\\kit004-windows\\kit with spaces\\arms\\donor-006b\\003VERIFY.bat\"\"",
+          "returncode": 0,
+          "seconds": 2.5470000000000255,
+          "log_sha256": "b98c17084f4e26973b3e88b50a009106dba45a166b5ff6cfe434bf2eaf0796ef",
+          "application_execution": false
+        }
+      },
+      {
+        "arm": "donor-006c",
+        "actual_bat": "003VERIFY.bat",
+        "process": {
+          "command": "\"C:\\Windows\\system32\\cmd.exe\" /d /s /c \"\"D:\\a\\cybersand\\cybersand\\build\\kit004-windows\\kit with spaces\\arms\\donor-006c\\003VERIFY.bat\"\"",
+          "returncode": 0,
+          "seconds": 2.562999999999988,
+          "log_sha256": "2a5b602e4d891cba35ec1970e410b9c696abcb6802c558453f8fcdaa3555173e",
+          "application_execution": false
+        }
+      },
+      {
+        "arm": "selected-007",
+        "actual_bat": "003VERIFY.bat",
+        "process": {
+          "command": "\"C:\\Windows\\system32\\cmd.exe\" /d /s /c \"\"D:\\a\\cybersand\\cybersand\\build\\kit004-windows\\kit with spaces\\arms\\selected-007\\003VERIFY.bat\"\"",
+          "returncode": 0,
+          "seconds": 2.531000000000006,
+          "log_sha256": "a810d079b110dc9f97c764db8ce2c3203884634e188a2f2b7f4413be73ca8d68",
+          "application_execution": false
+        }
+      },
+      {
+        "arm": "optional-abc",
+        "actual_bat": "003VERIFY.bat",
+        "process": {
+          "command": "\"C:\\Windows\\system32\\cmd.exe\" /d /s /c \"\"D:\\a\\cybersand\\cybersand\\build\\kit004-windows\\kit with spaces\\arms\\optional-abc\\003VERIFY.bat\"\"",
+          "returncode": 0,
+          "seconds": 2.5149999999999864,
+          "log_sha256": "9afdf0740c3c8e0d961e5253601178a836c07f5cd599980936e365b8bb4c32c8",
+          "application_execution": false
+        }
+      }
+    ],
+    "profiles": 25,
+    "collection": {
+      "status": "PASS",
+      "sha256": "32ab963199ed9a33bedb373b78b81e3f526f41433780b224a2227cc6a6b94425",
+      "files": 25,
+      "gameplay_populations": 0,
+      "scope": "Functional collection of exact identities and one known log only"
+    },
+    "artifact": 16477143633,
+    "artifact_bytes": 6020,
+    "artifact_sha256": "d9ba3ea4fac3d7cf83b4807fc7d84f8a042f77e06eee4251f7594aba538031dc",
+    "application_execution": false
+  },
+  "comparison_kit_ordinary_launches": {
+    "run": 48694688660,
+    "job": 149678708767,
+    "result": {
+      "status": "passed",
+      "not_run": [],
+      "errors": [],
+      "seconds": 227.51600000000002
+    },
+    "artifact": {
+      "id": 16478337031,
+      "bytes": 79735,
+      "sha256": "e6503e58f9a35acf6e716bbdae121ba3627f570aee584ea4e70b5e2108e22a78",
+      "expires_at": "2027-03-11T02:00:25Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48694688660/artifacts/16478337031"
+    },
+    "cases": [
+      {
+        "source": "7b787afcce87a8c0570496ccb218a2238affdd0e",
+        "arm": "donor-006a",
+        "profile": "literal",
+        "status": "passed",
+        "ready_count": 1,
+        "natural_exit": true,
+        "unchanged": {
+          "checked": 1910,
+          "changed": []
+        }
+      },
+      {
+        "source": "97ade22179d0e3bfbed51e735a467394b6e61ba2",
+        "arm": "donor-006c",
+        "profile": "literal",
+        "status": "passed",
+        "ready_count": 1,
+        "natural_exit": true,
+        "unchanged": {
+          "checked": 1924,
+          "changed": []
+        }
+      },
+      {
+        "source": "940f9b4e5731da2df3831e94fc73f01db6d38406",
+        "arm": "donor-006b",
+        "profile": "normal",
+        "status": "passed",
+        "ready_count": 1,
+        "natural_exit": true,
+        "unchanged": {
+          "checked": 1930,
+          "changed": []
+        }
+      },
+      {
+        "source": "92a0f370a2bfe0acd7121483c4a8293ee16a0110",
+        "arm": "optional-abc",
+        "profile": "normal",
+        "status": "passed",
+        "ready_count": 1,
+        "natural_exit": true,
+        "unchanged": {
+          "checked": 1932,
+          "changed": []
+        }
+      },
+      {
+        "source": "940f9b4e5731da2df3831e94fc73f01db6d38406",
+        "arm": "donor-006b",
+        "profile": "owner-plus-one",
+        "status": "passed",
+        "ready_count": 1,
+        "natural_exit": true,
+        "unchanged": {
+          "checked": 1930,
+          "changed": []
+        }
+      },
+      {
+        "source": "92a0f370a2bfe0acd7121483c4a8293ee16a0110",
+        "arm": "optional-abc",
+        "profile": "owner-plus-one",
+        "status": "passed",
+        "ready_count": 1,
+        "natural_exit": true,
+        "unchanged": {
+          "checked": 1932,
+          "changed": []
+        }
+      }
+    ]
+  },
+  "comparison_kit_usage": [
+    "Extract Actions wrapper, then named Kit004 ZIP into a fresh folder; keepengine/arms together.",
+    "000PLAY.bat ordinary selectedcpu candidate",
+    "001COMPARE.bat seven exactsources/25profiles",
+    "002BENCHMARK.bat 14entryforward/reversephysicalcampaign",
+    "003SINGLE-BENCHMARK.bat individualsource/profile",
+    "004COLLECT-RESULTS.bat collectcomplete localresults"
+  ],
+  "focused_qualification": "Main60 and focused Windows renderingPASS; originalMatureFAIL; cold90/fullcampaign/physicalacceptance outstanding"
 }

@@ -1,7 +1,15 @@
 # CyberSand 007 — performance purge, working engineering report
 
-**Experimental / Draft / HOLD. No merge authorization.** This is a developing
-checkpoint, not final product acceptance. Main and PR #966 remain untouched.
+**Experimental / Draft / HOLD. No merge authorization.** Updated after the
+published Windows comparison kit and focused original controls. Main and PR #966
+remain unchanged. Hardware gameplay acceptance is outstanding.
+
+**Playable product:** [seven-source Windows Comparison Kit004](https://github.com/techrote/cybersand/actions/runs/48694062055/artifacts/16478630533),
+200,105,780-byte inner ZIP, SHA256
+`6188e6c2dd7617d392e2e48284c9e856b463e7a8742e61ae6e6983c41de50620`.
+Extract the Actions wrapper and then the named kit ZIP. Run `000PLAY.bat`.
+The complete exact-source inventory, alternative standalone downloads and hashes
+are in [WINDOWS-PRODUCT-INDEX.json](WINDOWS-PRODUCT-INDEX.json).
 
 **Owner priority clarification:** hardware-accelerated performance decides
 graphical feature retention. WARP/llvmpipe timings do not justify permanent
@@ -73,7 +81,7 @@ matched direct rendering. Repeated canonical-source and private-writer mutation
 refusals passed. The original material-domain test passed 686 assertions.
 An initial wider-view timing comparison improved mean software frame intervals
 from 156.978 to 96.554 ms, with identical images. p99 did not improve. Actual Main,
-Windows ANGLE and physical owner testing remain separate obligations.
+Windows ANGLE controls now passed as detailed below; physical owner testing remains outstanding.
 
 The native scan passed 1,084 assertions across 541 exact-byte cases and the 62
 original vapour-certificate assertions. Isolated scan timings improved roughly
@@ -100,9 +108,37 @@ classification, retirement, texture calls, synchronous callbacks and retention.
 Its 2,089 literal and 2,089 exact-reuse direct controls passed, as did the original
 686 domain and 96 upload adversarial assertions. Callback times are inclusive
 and can overlap under reentry; subtracting them cannot infer GPU execution.
-The shipped common observer records the outer upload call. It does not yet
-retain every new nested diagnostic for every upload; an optional observer
-supplement remains separate and unexecuted.
+The sealed Kit004 common observer records the outer upload call. A separate
+external diagnostic observer at `a5a717963bad69d00051159b407075a24497f178` has now
+executed successfully on Windows. OFF and ON retain the same actual recipe and
+Water options; the six-second ON window contains 19 accepted uploads with exactly
+one complete nested publication per return. Startup/warmup is excluded, while
+the additional observer cost remains in application scheduling.
+
+| Retained ON call boundary | Mean |
+|---|---:|
+| Whole observed upload | 245.989 ms |
+| Entire certificate publication | 240.894 ms |
+| Actual `ImageTexture.update`, inclusive | 237.634 ms |
+| Native domain classification | 1.088 ms |
+| Companion begin | 1.297 ms |
+| Payload duplicate | 2.789 microseconds |
+| Measured domain changed callback | 15.263 microseconds |
+| Measured companion changed callback | 0.789 microseconds |
+| Added status acquisition after the outer timer | 139.842 microseconds |
+
+These retained ANGLE/WARP observations locate 96.60% of the outer elapsed interval
+inside the actual update call. No `set_image` call was observed in these 19
+publications. Payload duplication and these measured callbacks are not the
+dominant stall in this population. Internal driver allocation, synchronization,
+software graphics work and descheduling remain unseparated. This is not GPU
+execution timing and predicts no duration on TITAN RTX. The two short runs
+completed different work and provide no OFF/ON speedup claim.
+
+The [original diagnostic artifact](https://github.com/techrote/cybersand/actions/runs/48693528299/artifacts/16478466583)
+retains every frame/upload row. A [read-only authenticated reduction](https://github.com/techrote/cybersand/actions/runs/48696967926/artifacts/16478159158)
+retains all 19 complete nested profiles, including overlapping callback operands,
+without reexecuting the application.
 
 ## Regression provenance and scope
 
@@ -130,13 +166,44 @@ its measured tails and original contract differences do not justify promotion.
 
 ## Corrected playable Windows delivery
 
-Three corrected portable products are available in the
-[product index](WINDOWS-PRODUCT-INDEX.json): accepted main, published B, and selected
-007 at `cb372da107f94e37d151ad29543889fec035fc38`. Their source and native runtime
-identities are unchanged. Extract the outer Actions artifact, then the inner ZIP
-into a new directory. Use `000PLAY.bat` for ordinary play,
-`001CONFIGURE.bat` for that arm's profiles, and `002BENCHMARK.bat` for the original
-common observer. Water controls and Workbench behavior remain present.
+Kit004 contains seven exact source arms and 25 profiles:
+
+| Arm | Application source | Compiled native source |
+|---|---|---|
+| Accepted main | `05e8049054bc3b7ef8c87a809ffd1c57fcba972e` | `a665623aca592cf760b07ac2dd66c5875dad9548` |
+| Published B | `cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f` | `5feaf97c9bde0525b360bbb3f25a978d75aaddc6` |
+| Exact 006A | `7b787afcce87a8c0570496ccb218a2238affdd0e` | Same genuine B native |
+| Exact 006B | `940f9b4e5731da2df3831e94fc73f01db6d38406` | `02ee99eb882890301af2946c4566ab8b64e587eb` |
+| Exact 006C | `97ade22179d0e3bfbed51e735a467394b6e61ba2` | Same genuine B native |
+| Selected CPU candidate | `cb372da107f94e37d151ad29543889fec035fc38` | Same genuine B native |
+| Optional ABC comparison | `92a0f370a2bfe0acd7121483c4a8293ee16a0110` | Genuine `02ee99eb...` |
+
+Only 006B and ABC receive the explicitly authenticated original 006B producer
+overlay. Its full 167-file/mode compiled-input scope matches; the old committed B
+pointers remain preserved as source-original provenance. The DLL is not relabeled
+as compiled from the final donor or delivery helper commit. No native rebuild was
+needed.
+
+Root `000PLAY.bat` opens the selected CPU candidate. `001COMPARE.bat` selects
+sources/profiles. `002BENCHMARK.bat` runs the declared 14-entry physical sequence
+in forward/reverse order; `003SINGLE-BENCHMARK.bat` selects one comparison.
+`004COLLECT-RESULTS.bat` collects complete local results. Standalone accepted-main,
+B and selected products remain available separately. Water controls and Workbench
+behavior remain present.
+
+[Kit004 assembly and readback](https://github.com/techrote/cybersand/actions/runs/48694062055)
+passed whole ZIP CRC/path/PE checks, 13,148 immutable checks and 12,899 exact
+source-payload checks. Windows PowerShell5 executed all seven integrity batch
+files from a folder containing spaces and validated all 25 profiles. The collector
+functional test retained seven identities and a known log, with zero gameplay
+populations; it is not fabricated performance evidence.
+
+The [six new ordinary launches](https://github.com/techrote/cybersand/actions/runs/48694688660)
+passed for 006A, 006C, 006B normal/owner-plus-one and ABC normal/owner-plus-one.
+Each emitted exactly one original READY, drew the matching requested generation,
+exited naturally with zero and retained all immutable files. Requested priority
+is recorded; its effective behavior and gameplay benefit were not measured by
+this launch check. Core accepted-main/B/selected launches were not repeated.
 
 The original failures are retained in sequence: upstream licence URL404,
 immutable base64 newline mismatch, unauthenticated LFS timeouts, inherited
@@ -170,13 +237,21 @@ These are ANGLE/D3D11 WARP functional results. The 47.688-second selected readin
 observation includes first import and startup; it is not sustained FPS or an
 original cold90 pass. Actual TITAN RTX gameplay remains unmeasured.
 
-The eight-arm003 comparison kit was sealed and independently read back locally:
-15,056 immutable files and ZIP joins passed. The execution host then failed, so
-that kit has not been uploaded. It must not be advertised as an accessible
-download. The earlier kit001 remains recoverable with its original profile-reader
-defect and is superseded for use by the corrected products. A separately named
-successor comparison kit is being prepared; its identity will be recorded only
-after actual publication.
+The earlier eight-arm local Kit003 was not uploaded after execution-host loss;
+its 15,056-file local verification does not make it an accessible product.
+Kit004 was independently assembled from authenticated recoverable sources and
+dependencies and is the available comparison product. Historical isolated
+render-union `689f12ac...` was not synthesized or relabeled; it remains in the
+earlier recovery bundle. Kit004's selected render-union profile identifies the
+actual `cb372...` source. Earlier Kit001 remains recoverable with its original
+profile-reader defect and is superseded for use.
+
+Kit004 does not contain the later Extended observer, actual Water Feel modes1/2
+supplement, complete per-upload nested diagnostic observer or palette-cache-off
+profiles. Its common mechanical recipe is `water_evaluation`, and its botanical
+recipe is young woodland. Separate additive launchers are being prepared; they
+will receive distinct identities and execution receipts before delivery. Sealed
+Kit004 is not modified in place.
 
 ## Focused correctness and adverse evidence
 
@@ -196,13 +271,77 @@ original32768 growth ticks,257 rest steps,1200-second deadline or predicate was
 shortened. The [resource addendum](MATURE-LOCAL-RESOURCE-ADDENDUM-007.md) retains
 precise limits, overlap and raw-location custody. No third local retry is planned.
 
-A bounded dedicated Windows route stages already authenticated original
-dependencies once, then runs original Main60, original Mature and seven focused
-render controls. Source checkout remains exact `cb372...`; new adapters live
-outside it. The original import/case watchdogs and original result readers remain
-authoritative. Aggregate admission refuses to start a case without sufficient
-time; it does not shorten an admitted case. Source review is complete; actual
-execution results must be recorded separately.
+The dedicated Windows route reused authenticated original engine/native/Rapier
+inputs with an exact `cb372...` checkout. New adapters lived outside that source.
+Original watchdogs, fixtures and readers remained unchanged.
+
+| Original or supplemental control | Result | Scope |
+|---|---|---|
+| Original Main60 installed-world case | PASS | Original mechanical Workbench application, 60-second internal deadline, 600-second outer watchdog; natural exit |
+| Source selector OFF/ON | PASS | 108 assertions in each of two source-contract processes |
+| Original palette sampling | PASS | 24 rows and 24 adverse controls, lossless HDR evidence |
+| Compact RGBA | PASS | 33 numerical rendered cases |
+| 006C exact upload | PASS | 114 checks and 18 actual readbacks |
+| 006C emission | PASS | 1,081 checks, 86 scenarios, 362 raw HDR files |
+| Full-HD wide full-history | PASS | Two wide-row-wrap and two adverse cases within unchanged original bounds |
+| Original Mature | **FAIL** | Original 1,200-second deadline; no successful terminal result |
+| Publication diagnostic OFF/ON | PASS | Actual matching recipe/options and complete ON subcall population; diagnostic only |
+
+The first new Main adapter refused the original Windows selector before execution.
+Its failed artifact is preserved. Removing that mistaken supplemental whitelist
+veto restored the existing original selector; no original fixture, readiness
+predicate, numerical limit or deadline changed. The subsequent actual case
+completed in 40.971 seconds. That process duration is not a sustained 60-second
+FPS measurement or cold90 result.
+
+The Windows Mature fixture completed its original growth window at tick32,776
+(903.431 seconds), then its 257 rest steps, with damage readback at tick33,033
+(968.743 seconds). It timed out during subsequent damage response at
+1,200.032 seconds. The last distinct observer row is tick33,710; it reports
+`worker_failed=false`, but no successful full-fixture terminal result exists.
+The original gate remains failed. Neither completed growth alone nor a fast
+last native tick substitutes for that result. No deadline, work count or
+assertion was changed, and no further identical Mature retry is selected.
+
+[Complete executed evidence index](CYBERSAND-007-EXECUTED-FOCUSED-EVIDENCE.json)
+links the raw artifacts, source identities, original failure and limitations.
+These targeted controls do not replace the original complete registration.
+
+
+## Additional inherited CPU copy simplification
+
+Two small isolated candidates reduce physical-usable owner snapshot work. C1
+`fde8bff68e47b4ceaea6da4c861491b4f8d8af7f` adds a void advance operation where the
+worker already discarded the public Step return. The public Step API remains
+unchanged. C2 `95016ffcb4cb6315a30498928ff9cd7ee1645e35` additionally builds the
+published detached actor rows once, while copying all other owner arrays as before.
+No solver, authority, lock or native binary changes. These inefficient paths are
+byte-identical in accepted main and B, so this is an inherited improvement rather
+than proof of a newly introduced cumulative regression.
+
+[The single serial Windows experiment](https://github.com/techrote/cybersand/actions/runs/48696410064)
+ran the four unchanged original usable/physical/extent/composition controls on
+baseline, C1 and C2: **848 assertions per source passed**. Six balanced ABC/CBA
+probe processes passed 142 checks each and retained 432 raw blocks, each containing
+64 operations. Complete detached owner snapshot hashes and native revisions
+match across sources; mutating returned snapshots does not alter owner state.
+
+| Existing actor roster | Baseline snapshot mean | C2 snapshot mean | Baseline worker call | C2 worker call |
+|---|---:|---:|---:|---:|
+| One | 17.635 µs | 16.194 µs | 47.501 µs | 29.043 µs |
+| Eight | 97.450 µs | 84.648 µs | 260.093 µs | 157.546 µs |
+| Six sparse IDs occupying 4,096 internal slots | 6,030.132 µs | 68.758 µs | 6,961.374 µs | 118.344 µs |
+
+Sparse IDs are supported by the original fixture. C2 removes the unnecessary
+copy of the expanded internal actor array before it is overwritten by six actual
+published rows. The measured operations use a suspended owner frame. These are
+CPU copy/call timings, not native solver throughput or gameplay FPS; reported
+tails are distributions of 64-call block averages, not single-call latency.
+
+C2 is a separate recoverable candidate, **not part of sealed Kit004 or its current
+ordinary default**. Focused C2-only application, generation, Step and lifecycle
+controls are underway before a separate evaluator decision. No graphical scope
+is reduced by either copy change.
 
 ## Acceptance and remaining owner decisions
 
@@ -213,10 +352,10 @@ focused route does not replace the complete registration. Original numerical
 contracts, historical adverse evidence, the ten 006B participation differences
 across seven widths, and eleven unticketed Step observations remain unwaived.
 
-The three corrected products contain the original common observer. Extended
-botanical/mechanical/ocean/edit/reopen automation and full per-upload nested
-diagnostics must be identified by their actual delivered revision; do not infer
-them from a newer local tool. Raw post-draw frame intervals are application
+The delivered products contain their exact original common observer. Later
+Extended automation, actual Water Feel modes1/2 and complete per-upload nested
+diagnostics must be identified by their separately delivered revision. The
+diagnostic has executed, but it is not silently included in the sealed kit. Raw post-draw frame intervals are application
 presentation observations, not display scanout or GPU execution. Native work,
 camera and content-raster differences must accompany comparisons.
 

@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.performance-purge007.regression-map.v1",
-  "as_of_utc": "2026-12-11T01:40:00Z",
+  "as_of_utc": "2026-12-11T02:26:00Z",
   "product_source": "cb372da107f94e37d151ad29543889fec035fc38",
   "accepted_main": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
   "published_B": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
@@ -62,10 +62,10 @@
         "paired_storage_commit": "fdcf4f6ae761a148efed41cd722ab8d75d6922cd",
         "alternative_commit": "546c6db3127be1846375a1e78c2ddbcdea758bb2"
       },
-      "actual_runtime_cost": "33 rendered numerical cases exactly matched; conditional cap issue at480x270 coverage modes1/2; physical gain unmeasured",
+      "actual_runtime_cost": "33 numerical compact cases passed on Linux and Windows ANGLE/WARP; paired/RGBA decoded frames equal at recorded precision. Conditional cap issue at480x270 Water Feel modes1/2; actual public Apply/reset four-cell supplement running. Physical gain unmeasured.",
       "user_facing_benefit": "Same material evaluation and final pixels with one cached sample instead of RGB/alpha pair",
       "recommendation": "OPTIONAL",
-      "qualification": "Retain original cap, full-history paired path and exact source guards; ordinary PF mode0 has no demonstrated cap refusal"
+      "qualification": "Ordinary PF mode0 already fits the paired cache at the tested normal view. The capacity cliff applies to Water Lab coverage/oriented modes1/2. Full-history original tolerance results must not be described as bit-exact. Physical performance remains unmeasured."
     },
     {
       "mechanism": "Vapour source seed classification",
@@ -102,7 +102,7 @@
       "actual_runtime_cost": "Original donor software Water mean improvement2.1783%; no physical acceleration established; combined numerical controls passed",
       "user_facing_benefit": "Eliminates duplicate four-neighbour material-ID gather without visual change",
       "recommendation": "OPTIONAL",
-      "qualification": "Keep only explicit experimental choice until actual combined application comparison"
+      "qualification": "Integrated source guard and vapour hash overlap reconciled; Windows source OFF/ON108 assertions each and focused original numerical controls passed. Physical combined application comparison remains required."
     },
     {
       "mechanism": "006C exact material upload reuse",
@@ -111,7 +111,7 @@
         "production": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
         "delivery": "97ade22179d0e3bfbed51e735a467394b6e61ba2"
       },
-      "actual_runtime_cost": "Original donor software presentation gain coexists with active-scene adverse results; not additive with other donors",
+      "actual_runtime_cost": "Original donor active-scene adverse results retained. Combined Windows exact-upload114 assertions/18actualreadbacks PASS; actual hardware cost/benefit unmeasured.",
       "user_facing_benefit": "Can skip an identical owned texture transfer while preserving synchronous certification",
       "recommendation": "OPTIONAL",
       "qualification": "Complete ownership/bytes/callback guards retained; do not make universal default"
@@ -123,7 +123,7 @@
         "production": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
         "delivery": "97ade22179d0e3bfbed51e735a467394b6e61ba2"
       },
-      "actual_runtime_cost": "1081 original emission assertions and114 graphical upload assertions passed; active botanical/mechanical costs still require owner comparison",
+      "actual_runtime_cost": "Combined Windows1081 assertions/86scenarios/362rawHDRfiles passed. Donor active botanical/mechanical overhead remains adverse evidence; no owner GPU result.",
       "user_facing_benefit": "Can avoid repeated identical emission work",
       "recommendation": "OPTIONAL",
       "qualification": "Preserve all adverse evidence and retain literal rendering"
@@ -135,10 +135,10 @@
         "vapour": "51e591b1d0e26e8fc6b20f52a06d1d9586268f6e",
         "material_domain": "589d697e1eee4e516347e899aae0bae21e1d0843"
       },
-      "actual_runtime_cost": "Historical backend interval includes these routines; no individual culprit established for120ms boundary",
+      "actual_runtime_cost": "New retained WARP Water profile: domain classification mean1.088ms, companion begin1.297ms, payloadduplicate2.789us, measured domain/companioncallbacks15.263/0.789us; these do not dominate the237.634msImageTexture.update interval.",
       "user_facing_benefit": "Protects cached rendering against mutable images, shader changes, foreign and nested updates",
       "recommendation": "RETAIN",
-      "qualification": "Measure subcalls before replacing proof machinery; never bypass source guards"
+      "qualification": "Preserve proofs. Callback spans inclusive/overlapping; current measurements do not isolate driver or physicalGPU work."
     },
     {
       "mechanism": "Publication subcall clocks",
@@ -146,10 +146,10 @@
       "introduction_source": {
         "source": "640aeb383a30b2d7f509f92e3ad6e7d1c00e8c35"
       },
-      "actual_runtime_cost": "Observer itself adds work;2089literal+2089exact controls and original686+96 controls passed",
+      "actual_runtime_cost": "Exact-source WindowsOFF/ONfunctionalPASS;19one-to-one complete ONprofiles. Added status acquisition mean139.842us outsideouteruploadclock. Diagnostic remains optional and changes scheduling.",
       "user_facing_benefit": "Distinguishes CPU duplication/classification/retirement/texture calls/callbacks",
       "recommendation": "OPTIONAL",
-      "qualification": "CPU wall-call components only. Callback spans may overlap. Existing common observer captures the outer upload interval; it does not yet retain every new nested publication diagnostic per upload."
+      "qualification": "Kit004 common observer lacks complete per-upload nested populations; separate executed a5observer retains all19. No OFF/ONFPS inference; CPU wall spans may overlap."
     },
     {
       "mechanism": "Full-image texture publication and two texture slots",
@@ -159,10 +159,10 @@
         "historical_application": "02ee99eb882890301af2946c4566ab8b64e587eb",
         "engine": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88"
       },
-      "actual_runtime_cost": "Inherited before006C; historical publication backend120.672–137.081ms on hostedANGLE. Godot4.7 Compatibility calls full glTexImage2D; actual driver allocation, wait and hardware GPU cost are unmeasured.",
+      "actual_runtime_cost": "Inherited before006C. New WARP Water mean outerupload245.989ms; actualImageTexture.update237.634ms,96.60%outer. Payloadduplicate2.789us and measuredcallbacks are small. No ownerhardware measurement.",
       "user_facing_benefit": "Presents exact completed images while retaining previous history",
       "recommendation": "RETAIN",
-      "qualification": "Physical cost unmeasured; do not call whole backend GPU execution or attribute to006C"
+      "qualification": "Do not call update-call wall time GPUexecution. No texture set_image/allocation call occurred in these19samples; internaldriverallocation/waits remainunmeasured."
     },
     {
       "mechanism": "Snapshot, generation and retirement authority",
@@ -243,7 +243,7 @@
       "actual_runtime_cost": "Donor active-scene adverse observations retained; feature-equivalent main comparisons may be unavailable",
       "user_facing_benefit": "New growth and coupled-body functionality",
       "recommendation": "RETAIN",
-      "qualification": "Do not infer TITAN RTX tradeoff from CPU/software contention; separate new-feature workload scope"
+      "qualification": "Preserve graphical features pending physical evidence. Original Mature Windows1200deadline failed during damage response after32768growth+257rest; originalgate remainsFAIL. Separate inherited mechanical snapshot copies have an isolated validatedsimplification."
     },
     {
       "mechanism": "Regional presentation reuse",
@@ -263,10 +263,48 @@
         "source": "c877383205797aab4408250f6c942867d93e702b",
         "present_by": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f"
       },
-      "actual_runtime_cost": "Source review found several proposed optimizations already present; physical snapshot dictionary cost remains unmeasured",
+      "actual_runtime_cost": "Several proposed native shortcuts already present; no duplicate native change. Physical-usable snapshot overhead now separately measured in isolated C1/C2CPU experiment.",
       "user_facing_benefit": "Skips authoritatively empty chunks/absent work where already proven",
       "recommendation": "RETAIN",
       "qualification": "Do not rebuild to duplicate existing optimizations; collect existing snapshot/projection counters first"
+    },
+    {
+      "id": "usable-discarded-snapshot",
+      "mechanism": "Discarded physical-usable Step snapshot",
+      "introduction_source": {
+        "present_by": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "cumulative_comparison": "cb372da107f94e37d151ad29543889fec035fc38",
+        "simplification": "fde8bff68e47b4ceaea6da4c861491b4f8d8af7f"
+      },
+      "actual_runtime_cost": "Same-host ABC/CBA suspended-owner worker call mean47.501->29.043us(one),260.093->157.546us(eight),6961.374->118.344us(sparse6/4096); no solver or gameplayFPS claim",
+      "user_facing_benefit": "Avoids constructing a full detached return value when the existing worker deliberately ignores it; publicstep API unchanged",
+      "recommendation": "SIMPLIFY",
+      "qualification": "Inherited in acceptedmain. Original848assertions/source and exact owner snapshots/native revision passed; Main/lifecycle followup pending; nativebinaryunchanged."
+    },
+    {
+      "id": "usable-duplicate-publication",
+      "mechanism": "Duplicate base actor copy during physical snapshot publication",
+      "introduction_source": {
+        "present_by": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "cumulative_comparison": "cb372da107f94e37d151ad29543889fec035fc38",
+        "simplification": "95016ffcb4cb6315a30498928ff9cd7ee1645e35"
+      },
+      "actual_runtime_cost": "Snapshotmean17.635->16.194us(one),97.450->84.648us(eight),6030.132->68.758us(sparse6/4096);432retained64-callblocks across experiment; block tails not individual-call latency",
+      "user_facing_benefit": "Builds detached published actor rows once and preserves copying of every other owner field",
+      "recommendation": "SIMPLIFY",
+      "qualification": "Inherited accepted-main inefficiency, not cumulative regression. Full detachedowner snapshots/native revision equal; publicmutability/originalcontrols passed; applicationfollowup pending."
+    },
+    {
+      "id": "consumer-needed-vapour-proof",
+      "mechanism": "Disabled-consumer vapour proof policy",
+      "introduction_source": {
+        "experimental": "d12b43948",
+        "default_enabled": false
+      },
+      "actual_runtime_cost": "Originalrendered58/59 retained, quality-toggle skipped-state assertionfails; independentactualpixel21/21passes. No ownerperformance established.",
+      "user_facing_benefit": "Can decline proof work while trail consumer disabled, retaining literalrendering onreenable",
+      "recommendation": "OPTIONAL",
+      "qualification": "Do not rewrite originaltest; source scope decision required. Normallyenabledconsumer and selectednativebitmap alreadyremoveavoidablecost."
     }
   ],
   "production_godot_tree": "b6c50acd27c115ea18d8c56f998c42236b405fb6",
@@ -288,5 +326,246 @@
       }
     },
     "claim_limit": "Post-draw intervals, not GPU execution or scanout. Different source-default toolbar/content rasters are recorded. No physical ranking; adverse B overview retained."
+  },
+  "latest_publication_readback": {
+    "status": "PASS",
+    "run": 48693528299,
+    "job": 149674742597,
+    "artifact": 16478466583,
+    "sha256": "c689c8fe65b8841fe2e880661627fa362c3a6bc43dad9b218afefb0abebb0a37",
+    "off_uploads": 21,
+    "on_uploads": 19,
+    "one_to_one_completed_on_profiles": 19,
+    "measured_seconds_per_arm": 6,
+    "callback_readback": {
+      "run": 48696967926,
+      "job": 149686542773,
+      "artifact": 16478159158,
+      "bytes": 562045,
+      "sha256": "ec181d340407fdaed6bf041bed952a446f969234412121ad69bf6b7ef3dab538",
+      "application_reexecuted": false
+    },
+    "observations": {
+      "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "fixture": "water",
+      "source": "cb372da107f94e37d151ad29543889fec035fc38",
+      "raw_member": "build/control/on/observation/gameplay.json",
+      "raw_sha256": "cdd2f04e4852274e4dd7101c246eed2f13f96b5f55440cb0d98208c467b78e18",
+      "profile_fields": [
+        "accepted",
+        "companion_begin_usec",
+        "companion_callback_before_count",
+        "companion_callback_before_usec",
+        "companion_callback_count",
+        "companion_callback_usec",
+        "companion_finish_usec",
+        "complete",
+        "domain_callback_before_count",
+        "domain_callback_before_usec",
+        "domain_callback_count",
+        "domain_callback_usec",
+        "domain_classification_usec",
+        "exact_upload_final_check_usec",
+        "exact_upload_precheck_usec",
+        "identical_notify_usec",
+        "image_texture_set_image_usec",
+        "image_texture_update_usec",
+        "initializing",
+        "payload_duplicate_usec",
+        "postcheck_and_retention_usec",
+        "preflight_usec",
+        "publication_call_kind",
+        "publication_count",
+        "region_capture_usec",
+        "retain_binding_precheck_usec",
+        "retained_binding",
+        "retirement_and_invalidation_usec",
+        "scope",
+        "stage",
+        "texture_call_inclusive_usec",
+        "total_usec"
+      ],
+      "timers_usec": {
+        "companion_begin_usec": {
+          "count": 19,
+          "mean": 1297.3157894736842,
+          "p50": 1273,
+          "p95": 1656,
+          "p99": 1656,
+          "worst": 1656
+        },
+        "companion_callback_before_usec": {
+          "count": 19,
+          "mean": 34.78947368421053,
+          "p50": 36,
+          "p95": 41,
+          "p99": 41,
+          "worst": 41
+        },
+        "companion_callback_usec": {
+          "count": 19,
+          "mean": 0.7894736842105263,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "worst": 1
+        },
+        "companion_finish_usec": {
+          "count": 19,
+          "mean": 294.10526315789474,
+          "p50": 301,
+          "p95": 378,
+          "p99": 378,
+          "worst": 378
+        },
+        "domain_callback_before_usec": {
+          "count": 19,
+          "mean": 678.9473684210526,
+          "p50": 680,
+          "p95": 814,
+          "p99": 814,
+          "worst": 814
+        },
+        "domain_callback_usec": {
+          "count": 19,
+          "mean": 15.263157894736842,
+          "p50": 15,
+          "p95": 19,
+          "p99": 19,
+          "worst": 19
+        },
+        "domain_classification_usec": {
+          "count": 19,
+          "mean": 1087.578947368421,
+          "p50": 1080,
+          "p95": 1183,
+          "p99": 1183,
+          "worst": 1183
+        },
+        "exact_upload_final_check_usec": {
+          "count": 19,
+          "mean": 0.7368421052631579,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "worst": 1
+        },
+        "exact_upload_precheck_usec": {
+          "count": 19,
+          "mean": 1.8421052631578947,
+          "p50": 2,
+          "p95": 3,
+          "p99": 3,
+          "worst": 3
+        },
+        "identical_notify_usec": {
+          "count": 19,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "worst": 0
+        },
+        "image_texture_set_image_usec": {
+          "count": 19,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "worst": 0
+        },
+        "image_texture_update_usec": {
+          "count": 19,
+          "mean": 237633.7894736842,
+          "p50": 174003,
+          "p95": 560485,
+          "p99": 560485,
+          "worst": 560485
+        },
+        "payload_duplicate_usec": {
+          "count": 19,
+          "mean": 2.789473684210526,
+          "p50": 3,
+          "p95": 6,
+          "p99": 6,
+          "worst": 6
+        },
+        "postcheck_and_retention_usec": {
+          "count": 19,
+          "mean": 282.63157894736844,
+          "p50": 284,
+          "p95": 318,
+          "p99": 318,
+          "worst": 318
+        },
+        "preflight_usec": {
+          "count": 19,
+          "mean": 25,
+          "p50": 20,
+          "p95": 47,
+          "p99": 47,
+          "worst": 47
+        },
+        "region_capture_usec": {
+          "count": 19,
+          "mean": 1.368421052631579,
+          "p50": 1,
+          "p95": 2,
+          "p99": 2,
+          "worst": 2
+        },
+        "retain_binding_precheck_usec": {
+          "count": 19,
+          "mean": 230,
+          "p50": 219,
+          "p95": 491,
+          "p99": 491,
+          "worst": 491
+        },
+        "retirement_and_invalidation_usec": {
+          "count": 19,
+          "mean": 3.1052631578947367,
+          "p50": 3,
+          "p95": 4,
+          "p99": 4,
+          "worst": 4
+        },
+        "texture_call_inclusive_usec": {
+          "count": 19,
+          "mean": 237633.7894736842,
+          "p50": 174003,
+          "p95": 560485,
+          "p99": 560485,
+          "worst": 560485
+        },
+        "total_usec": {
+          "count": 19,
+          "mean": 240894.15789473685,
+          "p50": 177066,
+          "p95": 563941,
+          "p99": 563941,
+          "worst": 563941
+        }
+      },
+      "outer_upload_usec": {
+        "count": 19,
+        "mean": 245989,
+        "p50": 184009,
+        "p95": 567983,
+        "p99": 567983,
+        "worst": 567983
+      },
+      "observer_usec": {
+        "count": 19,
+        "mean": 139.8421052631579,
+        "p50": 134,
+        "p95": 172,
+        "p99": 172,
+        "worst": 172
+      },
+      "scope": "Inclusive CPU wall spans can overlap and include waits/descheduling. Callback spans are not additional disjoint work; no subtraction infers GPU time. Software renderer, no physical GPU or speedup claim."
+    },
+    "conclusion": "These payload duplication and measured callback spans do not dominate the retained WARP interval. ImageTexture.update inclusive wall time dominates. Driver wait, graphics execution, CPU scheduling and owner GPU effects remain unseparated.",
+    "no_off_on_speedup_claim": true
   }
 }

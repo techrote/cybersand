@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.performance-purge007.feature-decision-matrix.v1",
-  "as_of_utc": "2026-12-11T01:40:00Z",
+  "as_of_utc": "2026-12-11T02:26:00Z",
   "disposition": "Experimental / Draft / HOLD",
   "merge_authorized": false,
   "product_source": "cb372da107f94e37d151ad29543889fec035fc38",
@@ -52,7 +52,7 @@
       "disposition": "OPTIONAL",
       "configuration": "Default OFF; rgba-only or render-union profile",
       "user_facing_benefit": "Same material evaluation and final pixels with one cached sample instead of RGB/alpha pair",
-      "performance_effect": "33 rendered numerical cases exactly matched; conditional cap issue at480x270 coverage modes1/2; physical gain unmeasured",
+      "performance_effect": "33 numerical compact cases passed on Linux and Windows ANGLE/WARP; paired/RGBA decoded frames equal at recorded precision. Conditional cap issue at480x270 Water Feel modes1/2; actual public Apply/reset four-cell supplement running. Physical gain unmeasured.",
       "conditions_and_limits": "Ordinary PF mode0 already fits the paired cache at the tested normal view. The capacity cliff applies to Water Lab coverage/oriented modes1/2. Full-history original tolerance results must not be described as bit-exact. Physical performance remains unmeasured."
     },
     {
@@ -80,7 +80,7 @@
       "configuration": "Default OFF; water-only or render-union profile",
       "user_facing_benefit": "Eliminates duplicate four-neighbour material-ID gather without visual change",
       "performance_effect": "Original donor software Water mean improvement2.1783%; no physical acceleration established; combined numerical controls passed",
-      "conditions_and_limits": "Keep only explicit experimental choice until actual combined application comparison"
+      "conditions_and_limits": "Integrated source guard and vapour hash overlap reconciled; Windows source OFF/ON108 assertions each and focused original numerical controls passed. Physical combined application comparison remains required."
     },
     {
       "id": "006c-upload",
@@ -88,7 +88,7 @@
       "disposition": "OPTIONAL",
       "configuration": "Default OFF; upload-only or render-union profile",
       "user_facing_benefit": "Can skip an identical owned texture transfer while preserving synchronous certification",
-      "performance_effect": "Original donor software presentation gain coexists with active-scene adverse results; not additive with other donors",
+      "performance_effect": "Original donor active-scene adverse results retained. Combined Windows exact-upload114 assertions/18actualreadbacks PASS; actual hardware cost/benefit unmeasured.",
       "conditions_and_limits": "Complete ownership/bytes/callback guards retained; do not make universal default"
     },
     {
@@ -97,7 +97,7 @@
       "disposition": "OPTIONAL",
       "configuration": "Default OFF; emission-only or render-union profile",
       "user_facing_benefit": "Can avoid repeated identical emission work",
-      "performance_effect": "1081 original emission assertions and114 graphical upload assertions passed; active botanical/mechanical costs still require owner comparison",
+      "performance_effect": "Combined Windows1081 assertions/86scenarios/362rawHDRfiles passed. Donor active botanical/mechanical overhead remains adverse evidence; no owner GPU result.",
       "conditions_and_limits": "Preserve all adverse evidence and retain literal rendering"
     },
     {
@@ -106,8 +106,8 @@
       "disposition": "RETAIN",
       "configuration": "Current safety proofs preserved; CPU seed operation simplified separately",
       "user_facing_benefit": "Protects cached rendering against mutable images, shader changes, foreign and nested updates",
-      "performance_effect": "Historical backend interval includes these routines; no individual culprit established for120ms boundary",
-      "conditions_and_limits": "Measure subcalls before replacing proof machinery; never bypass source guards"
+      "performance_effect": "New retained WARP Water profile: domain classification mean1.088ms, companion begin1.297ms, payloadduplicate2.789us, measured domain/companioncallbacks15.263/0.789us; these do not dominate the237.634msImageTexture.update interval.",
+      "conditions_and_limits": "Preserve proofs. Callback spans inclusive/overlapping; current measurements do not isolate driver or physicalGPU work."
     },
     {
       "id": "publication-diagnostics",
@@ -115,8 +115,8 @@
       "disposition": "OPTIONAL",
       "configuration": "Default OFF; publication-profile",
       "user_facing_benefit": "Distinguishes CPU duplication/classification/retirement/texture calls/callbacks",
-      "performance_effect": "Observer itself adds work;2089literal+2089exact controls and original686+96 controls passed",
-      "conditions_and_limits": "Wall calls include waits/descheduling; callback sums overlap under reentry; not GPU timing"
+      "performance_effect": "Exact-source WindowsOFF/ONfunctionalPASS;19one-to-one complete ONprofiles. Added status acquisition mean139.842us outsideouteruploadclock. Diagnostic remains optional and changes scheduling.",
+      "conditions_and_limits": "Kit004 common observer lacks complete per-upload nested populations; separate executed a5observer retains all19. No OFF/ONFPS inference; CPU wall spans may overlap."
     },
     {
       "id": "full-image-publication",
@@ -124,8 +124,8 @@
       "disposition": "RETAIN",
       "configuration": "Original authority path preserved",
       "user_facing_benefit": "Presents exact completed images while retaining previous history",
-      "performance_effect": "Inherited before006C; historical backend120.672-137.081ms on hostedANGLE; Godot4.7 Compatibility uses full texture allocation/update call",
-      "conditions_and_limits": "Physical cost unmeasured; do not call whole backend GPU execution or attribute to006C"
+      "performance_effect": "Inherited before006C. New WARP Water mean outerupload245.989ms; actualImageTexture.update237.634ms,96.60%outer. Payloadduplicate2.789us and measuredcallbacks are small. No ownerhardware measurement.",
+      "conditions_and_limits": "Do not call update-call wall time GPUexecution. No texture set_image/allocation call occurred in these19samples; internaldriverallocation/waits remainunmeasured."
     },
     {
       "id": "snapshot-generation-ownership",
@@ -188,7 +188,7 @@
       "configuration": "Preserved and included in physical comparison planning",
       "user_facing_benefit": "New growth and coupled-body functionality",
       "performance_effect": "Donor active-scene adverse observations retained; feature-equivalent main comparisons may be unavailable",
-      "conditions_and_limits": "Do not infer TITAN RTX tradeoff from CPU/software contention; separate new-feature workload scope"
+      "conditions_and_limits": "Preserve graphical features pending physical evidence. Original Mature Windows1200deadline failed during damage response after32768growth+257rest; originalgate remainsFAIL. Separate inherited mechanical snapshot copies have an isolated validatedsimplification."
     },
     {
       "id": "regional-reuse",
@@ -205,10 +205,37 @@
       "disposition": "RETAIN",
       "configuration": "Unchanged B implementation",
       "user_facing_benefit": "Skips authoritatively empty chunks/absent work where already proven",
-      "performance_effect": "Source review found several proposed optimizations already present; physical snapshot dictionary cost remains unmeasured",
+      "performance_effect": "Several proposed native shortcuts already present; no duplicate native change. Physical-usable snapshot overhead now separately measured in isolated C1/C2CPU experiment.",
       "conditions_and_limits": "Do not rebuild to duplicate existing optimizations; collect existing snapshot/projection counters first"
+    },
+    {
+      "id": "usable-discarded-snapshot",
+      "feature": "Discarded physical-usable Step snapshot",
+      "disposition": "SIMPLIFY",
+      "configuration": "Separate candidate fde8bff/95016ff; not in sealed cb372product",
+      "user_facing_benefit": "Avoids constructing a full detached return value when the existing worker deliberately ignores it; publicstep API unchanged",
+      "performance_effect": "Same-host ABC/CBA suspended-owner worker call mean47.501->29.043us(one),260.093->157.546us(eight),6961.374->118.344us(sparse6/4096); no solver or gameplayFPS claim",
+      "conditions_and_limits": "Inherited in acceptedmain. Original848assertions/source and exact owner snapshots/native revision passed; Main/lifecycle followup pending; nativebinaryunchanged."
+    },
+    {
+      "id": "usable-duplicate-publication",
+      "feature": "Duplicate base actor copy during physical snapshot publication",
+      "disposition": "SIMPLIFY",
+      "configuration": "Separate candidate95016ff; not in sealed cb372product",
+      "user_facing_benefit": "Builds detached published actor rows once and preserves copying of every other owner field",
+      "performance_effect": "Snapshotmean17.635->16.194us(one),97.450->84.648us(eight),6030.132->68.758us(sparse6/4096);432retained64-callblocks across experiment; block tails not individual-call latency",
+      "conditions_and_limits": "Inherited accepted-main inefficiency, not cumulative regression. Full detachedowner snapshots/native revision equal; publicmutability/originalcontrols passed; applicationfollowup pending."
+    },
+    {
+      "id": "consumer-needed-vapour-proof",
+      "feature": "Disabled-consumer vapour proof policy",
+      "disposition": "OPTIONAL",
+      "configuration": "Separate recoverable d12b43948; defaultOFF and excludedprimary",
+      "user_facing_benefit": "Can decline proof work while trail consumer disabled, retaining literalrendering onreenable",
+      "performance_effect": "Originalrendered58/59 retained, quality-toggle skipped-state assertionfails; independentactualpixel21/21passes. No ownerperformance established.",
+      "conditions_and_limits": "Do not rewrite originaltest; source scope decision required. Normallyenabledconsumer and selectednativebitmap alreadyremoveavoidablecost."
     }
   ],
   "production_godot_tree": "b6c50acd27c115ea18d8c56f998c42236b405fb6",
-  "delivery_status": "Three corrected portable Windows products delivered; source and native identities preserved; see WINDOWS-PRODUCT-INDEX.json. Eight-arm003 was sealed and independently read back locally, but upload remains blocked by the failed execution host."
+  "delivery_status": "Seven-source/25-profile Kit004 published and ordinary donor/ABC controls passed; original Main60 and focused Windows rendering passed; Mature original deadline failed. Supplemental WaterLab and isolated copy application controls pending."
 }

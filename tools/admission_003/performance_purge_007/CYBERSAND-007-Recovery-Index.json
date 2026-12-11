@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.performance-purge007.recovery-index.v1",
-  "as_of_utc": "2026-12-11T01:40:00Z",
+  "as_of_utc": "2026-12-11T02:26:00Z",
   "disposition": "Experimental / Draft / HOLD",
   "merge_authorized": false,
   "accepted_main": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
@@ -10,7 +10,7 @@
   "selected_godot_tree": "b6c50acd27c115ea18d8c56f998c42236b405fb6",
   "assigned_branch": "integration/admission-003-performance-purge-007",
   "principal_pr": "https://github.com/techrote/cybersand/pull/966",
-  "branch_checkpoint_before_this_update": "7f0b08f2a058bdbc7bfbcc9e2b835de2f5035cd3",
+  "branch_checkpoint_before_this_update": "3f4686aa0f362621b3816ef8e4f4ed9f49a0c9c9",
   "current_downloads": "WINDOWS-PRODUCT-INDEX.json",
   "products": [
     {
@@ -85,12 +85,604 @@
     "reason": "Original immutable bytes retained; multi-profile PowerShell5 array-reader defect. Corrected downloads listed above supersede it for owner use."
   },
   "qualification": {
-    "original_main60": "Pending bounded hosted execution",
-    "original_mature": "Two local SIGKILL failures retained; second coincident hostOOM increment; no feature attribution. Pending dedicated Windows original1200s/32768+257 case.",
-    "focused_windows_render": "Pending seven-process bounded run; original predicates unchanged",
-    "full109_jobs1376_descriptors": "Not executed for selected candidate",
-    "original_cold90": "Outstanding; ordinary readiness is not substituted",
-    "physical_gpu_acceptance": false
+    "schema": "cybersand007.executed-focused-evidence.v1",
+    "as_of_utc": "2026-12-11T02:26:00Z",
+    "source": "cb372da107f94e37d151ad29543889fec035fc38",
+    "scope": "Focused original controls and explicit diagnostics; no physical GPU acceptance or full campaign replacement",
+    "merge_authorized": false,
+    "main60": {
+      "status": "PASS",
+      "run": 48693528299,
+      "job": 149674742969,
+      "artifact": 16478242086,
+      "sha256": "fd3cbf3aab12bb66456577f0982b65b4627d614009fe116e6988bbe1ad4cb42e",
+      "original_case": "test_cumulative_mechanical_workbench",
+      "outer_case_seconds": 600,
+      "original_internal_deadline_seconds": 60,
+      "elapsed_case_seconds": 40.971,
+      "natural_exit": true,
+      "not_sustained_fps_measurement": true,
+      "prior_adapter_failure": {
+        "run": 48692024718,
+        "job": 149670202599,
+        "artifact": 16477926255,
+        "reason": "New adapter incorrectly vetoed original Windows main selector before application execution",
+        "preserved": true
+      }
+    },
+    "rendering": {
+      "status": "PASS",
+      "run": 48692024718,
+      "job": 149670202659,
+      "artifact": 16478470545,
+      "sha256": "526b93013aae8d22bbfc91339baa22937eb001e7bf626e2d2028603a24f4cc5c",
+      "processes": 7,
+      "controls": {
+        "source006a_off_assertions": 108,
+        "source006a_on_assertions": 108,
+        "original_sampling_rows": 24,
+        "original_sampling_adverse": 24,
+        "compact_rgba_cases": 33,
+        "exact_upload_assertions": 114,
+        "exact_upload_actual_readbacks": 18,
+        "emission_assertions": 1081,
+        "emission_scenarios": 86,
+        "raw_hdr_files": 362,
+        "full_hd_wide_full_history": 2,
+        "full_hd_adverse": 2
+      },
+      "limits": "Five actual ANGLE/WARP render processes and two source-contract headless processes; not the complete original 48/transparent full-history population. Original tolerances unchanged.",
+      "physical_gpu_acceptance": false
+    },
+    "mature": {
+      "status": "FAIL",
+      "run": 48692024718,
+      "job": 149670202573,
+      "artifact": 16476939360,
+      "sha256": "3c4d64501a85756cd7e231f697baa4b868a6d9f883b09e0dc852b2130c3eac20",
+      "original_case": "test_megaflora_performance_app",
+      "original_growth_ticks": 32768,
+      "original_rest_steps": 257,
+      "original_case_deadline_seconds": 1200,
+      "observed_case_seconds": 1200.032,
+      "natural_completion": false,
+      "growth_window_ended": {
+        "tick": 32776,
+        "elapsed_ms": 903431
+      },
+      "damage_readback": {
+        "tick": 33033,
+        "elapsed_ms": 968743
+      },
+      "last_distinct_observation": {
+        "tick": 33710,
+        "elapsed_ms": 1207673,
+        "phase": "damage response",
+        "worker_failed": false,
+        "native_tick_ms": 2.5384,
+        "publication_serial": 51618,
+        "rendered_frames": 4482
+      },
+      "qualification": "Required full terminal result absent; growth/rest completion does not pass fixture; no deadline/work changed and no repeated full attempt planned",
+      "local_sigkill_failures_preserved": 2
+    },
+    "publication": {
+      "status": "PASS",
+      "run": 48693528299,
+      "job": 149674742597,
+      "artifact": 16478466583,
+      "sha256": "c689c8fe65b8841fe2e880661627fa362c3a6bc43dad9b218afefb0abebb0a37",
+      "off_uploads": 21,
+      "on_uploads": 19,
+      "one_to_one_completed_on_profiles": 19,
+      "measured_seconds_per_arm": 6,
+      "callback_readback": {
+        "run": 48696967926,
+        "job": 149686542773,
+        "artifact": 16478159158,
+        "bytes": 562045,
+        "sha256": "ec181d340407fdaed6bf041bed952a446f969234412121ad69bf6b7ef3dab538",
+        "application_reexecuted": false
+      },
+      "observations": {
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "fixture": "water",
+        "source": "cb372da107f94e37d151ad29543889fec035fc38",
+        "raw_member": "build/control/on/observation/gameplay.json",
+        "raw_sha256": "cdd2f04e4852274e4dd7101c246eed2f13f96b5f55440cb0d98208c467b78e18",
+        "profile_fields": [
+          "accepted",
+          "companion_begin_usec",
+          "companion_callback_before_count",
+          "companion_callback_before_usec",
+          "companion_callback_count",
+          "companion_callback_usec",
+          "companion_finish_usec",
+          "complete",
+          "domain_callback_before_count",
+          "domain_callback_before_usec",
+          "domain_callback_count",
+          "domain_callback_usec",
+          "domain_classification_usec",
+          "exact_upload_final_check_usec",
+          "exact_upload_precheck_usec",
+          "identical_notify_usec",
+          "image_texture_set_image_usec",
+          "image_texture_update_usec",
+          "initializing",
+          "payload_duplicate_usec",
+          "postcheck_and_retention_usec",
+          "preflight_usec",
+          "publication_call_kind",
+          "publication_count",
+          "region_capture_usec",
+          "retain_binding_precheck_usec",
+          "retained_binding",
+          "retirement_and_invalidation_usec",
+          "scope",
+          "stage",
+          "texture_call_inclusive_usec",
+          "total_usec"
+        ],
+        "timers_usec": {
+          "companion_begin_usec": {
+            "count": 19,
+            "mean": 1297.3157894736842,
+            "p50": 1273,
+            "p95": 1656,
+            "p99": 1656,
+            "worst": 1656
+          },
+          "companion_callback_before_usec": {
+            "count": 19,
+            "mean": 34.78947368421053,
+            "p50": 36,
+            "p95": 41,
+            "p99": 41,
+            "worst": 41
+          },
+          "companion_callback_usec": {
+            "count": 19,
+            "mean": 0.7894736842105263,
+            "p50": 1,
+            "p95": 1,
+            "p99": 1,
+            "worst": 1
+          },
+          "companion_finish_usec": {
+            "count": 19,
+            "mean": 294.10526315789474,
+            "p50": 301,
+            "p95": 378,
+            "p99": 378,
+            "worst": 378
+          },
+          "domain_callback_before_usec": {
+            "count": 19,
+            "mean": 678.9473684210526,
+            "p50": 680,
+            "p95": 814,
+            "p99": 814,
+            "worst": 814
+          },
+          "domain_callback_usec": {
+            "count": 19,
+            "mean": 15.263157894736842,
+            "p50": 15,
+            "p95": 19,
+            "p99": 19,
+            "worst": 19
+          },
+          "domain_classification_usec": {
+            "count": 19,
+            "mean": 1087.578947368421,
+            "p50": 1080,
+            "p95": 1183,
+            "p99": 1183,
+            "worst": 1183
+          },
+          "exact_upload_final_check_usec": {
+            "count": 19,
+            "mean": 0.7368421052631579,
+            "p50": 1,
+            "p95": 1,
+            "p99": 1,
+            "worst": 1
+          },
+          "exact_upload_precheck_usec": {
+            "count": 19,
+            "mean": 1.8421052631578947,
+            "p50": 2,
+            "p95": 3,
+            "p99": 3,
+            "worst": 3
+          },
+          "identical_notify_usec": {
+            "count": 19,
+            "mean": 0,
+            "p50": 0,
+            "p95": 0,
+            "p99": 0,
+            "worst": 0
+          },
+          "image_texture_set_image_usec": {
+            "count": 19,
+            "mean": 0,
+            "p50": 0,
+            "p95": 0,
+            "p99": 0,
+            "worst": 0
+          },
+          "image_texture_update_usec": {
+            "count": 19,
+            "mean": 237633.7894736842,
+            "p50": 174003,
+            "p95": 560485,
+            "p99": 560485,
+            "worst": 560485
+          },
+          "payload_duplicate_usec": {
+            "count": 19,
+            "mean": 2.789473684210526,
+            "p50": 3,
+            "p95": 6,
+            "p99": 6,
+            "worst": 6
+          },
+          "postcheck_and_retention_usec": {
+            "count": 19,
+            "mean": 282.63157894736844,
+            "p50": 284,
+            "p95": 318,
+            "p99": 318,
+            "worst": 318
+          },
+          "preflight_usec": {
+            "count": 19,
+            "mean": 25,
+            "p50": 20,
+            "p95": 47,
+            "p99": 47,
+            "worst": 47
+          },
+          "region_capture_usec": {
+            "count": 19,
+            "mean": 1.368421052631579,
+            "p50": 1,
+            "p95": 2,
+            "p99": 2,
+            "worst": 2
+          },
+          "retain_binding_precheck_usec": {
+            "count": 19,
+            "mean": 230,
+            "p50": 219,
+            "p95": 491,
+            "p99": 491,
+            "worst": 491
+          },
+          "retirement_and_invalidation_usec": {
+            "count": 19,
+            "mean": 3.1052631578947367,
+            "p50": 3,
+            "p95": 4,
+            "p99": 4,
+            "worst": 4
+          },
+          "texture_call_inclusive_usec": {
+            "count": 19,
+            "mean": 237633.7894736842,
+            "p50": 174003,
+            "p95": 560485,
+            "p99": 560485,
+            "worst": 560485
+          },
+          "total_usec": {
+            "count": 19,
+            "mean": 240894.15789473685,
+            "p50": 177066,
+            "p95": 563941,
+            "p99": 563941,
+            "worst": 563941
+          }
+        },
+        "outer_upload_usec": {
+          "count": 19,
+          "mean": 245989,
+          "p50": 184009,
+          "p95": 567983,
+          "p99": 567983,
+          "worst": 567983
+        },
+        "observer_usec": {
+          "count": 19,
+          "mean": 139.8421052631579,
+          "p50": 134,
+          "p95": 172,
+          "p99": 172,
+          "worst": 172
+        },
+        "scope": "Inclusive CPU wall spans can overlap and include waits/descheduling. Callback spans are not additional disjoint work; no subtraction infers GPU time. Software renderer, no physical GPU or speedup claim."
+      },
+      "conclusion": "These payload duplication and measured callback spans do not dominate the retained WARP interval. ImageTexture.update inclusive wall time dominates. Driver wait, graphics execution, CPU scheduling and owner GPU effects remain unseparated.",
+      "no_off_on_speedup_claim": true
+    },
+    "usable_copy": {
+      "status": "focused PASS; additional application controls pending",
+      "run": 48696410064,
+      "job": 149684605670,
+      "artifact": 16478963738,
+      "bytes": 10910144,
+      "sha256": "7aa1bb52e0defb31673d2d356a3d92d2d425ebe9eb103bacea0056c43ae40f7d",
+      "base": "cb372da107f94e37d151ad29543889fec035fc38",
+      "candidate1": "fde8bff68e47b4ceaea6da4c861491b4f8d8af7f",
+      "candidate2": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+      "candidate2_tree": "dbf8919aa82bb04ae9a0c5b7e99236acf5950f46",
+      "original_assertions_per_source": 848,
+      "balanced_probe_assertions_per_process": 142,
+      "raw_blocks": 432,
+      "calls_per_block": 64,
+      "copy_comparison": {
+        "schema": "cybersand007.usable-copy-balanced.v1",
+        "status": "passed",
+        "errors": [],
+        "sources": [
+          "cb372da107f94e37d151ad29543889fec035fc38",
+          "fde8bff68e47b4ceaea6da4c861491b4f8d8af7f",
+          "95016ffcb4cb6315a30498928ff9cd7ee1645e35"
+        ],
+        "process_order": [
+          "cb372da107f94e37d151ad29543889fec035fc38",
+          "fde8bff68e47b4ceaea6da4c861491b4f8d8af7f",
+          "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+          "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+          "fde8bff68e47b4ceaea6da4c861491b4f8d8af7f",
+          "cb372da107f94e37d151ad29543889fec035fc38"
+        ],
+        "source_controls": [
+          {
+            "source": "cb372da107f94e37d151ad29543889fec035fc38",
+            "cases": 5
+          },
+          {
+            "source": "fde8bff68e47b4ceaea6da4c861491b4f8d8af7f",
+            "cases": 5
+          },
+          {
+            "source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+            "cases": 5
+          }
+        ],
+        "rows": [
+          {
+            "fixture": "one",
+            "operation": "snapshot",
+            "source": "cb372da107f94e37d151ad29543889fec035fc38",
+            "count": 24,
+            "mean_usec_per_call": 17.634765625,
+            "median_usec_per_call": 17.609375,
+            "p95_usec_per_call": 17.890625,
+            "worst_usec_per_call": 18.9375,
+            "mean_change_percent_vs_base": 0
+          },
+          {
+            "fixture": "one",
+            "operation": "snapshot",
+            "source": "fde8bff68e47b4ceaea6da4c861491b4f8d8af7f",
+            "count": 24,
+            "mean_usec_per_call": 17.479817708333332,
+            "median_usec_per_call": 17.4375,
+            "p95_usec_per_call": 17.734375,
+            "worst_usec_per_call": 17.8125,
+            "mean_change_percent_vs_base": -0.8786502750396941
+          },
+          {
+            "fixture": "one",
+            "operation": "snapshot",
+            "source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+            "count": 24,
+            "mean_usec_per_call": 16.194010416666668,
+            "median_usec_per_call": 15.984375,
+            "p95_usec_per_call": 16.59375,
+            "worst_usec_per_call": 20.25,
+            "mean_change_percent_vs_base": -8.169970834717756
+          },
+          {
+            "fixture": "one",
+            "operation": "worker_advance",
+            "source": "cb372da107f94e37d151ad29543889fec035fc38",
+            "count": 24,
+            "mean_usec_per_call": 47.500651041666664,
+            "median_usec_per_call": 47.453125,
+            "p95_usec_per_call": 48.484375,
+            "worst_usec_per_call": 48.484375,
+            "mean_change_percent_vs_base": 0
+          },
+          {
+            "fixture": "one",
+            "operation": "worker_advance",
+            "source": "fde8bff68e47b4ceaea6da4c861491b4f8d8af7f",
+            "count": 24,
+            "mean_usec_per_call": 29.340494791666668,
+            "median_usec_per_call": 28.1796875,
+            "p95_usec_per_call": 36.296875,
+            "worst_usec_per_call": 44.59375,
+            "mean_change_percent_vs_base": -38.23138389002343
+          },
+          {
+            "fixture": "one",
+            "operation": "worker_advance",
+            "source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+            "count": 24,
+            "mean_usec_per_call": 29.04296875,
+            "median_usec_per_call": 29.1015625,
+            "p95_usec_per_call": 29.546875,
+            "worst_usec_per_call": 30.171875,
+            "mean_change_percent_vs_base": -38.85774591905265
+          },
+          {
+            "fixture": "eight",
+            "operation": "snapshot",
+            "source": "cb372da107f94e37d151ad29543889fec035fc38",
+            "count": 24,
+            "mean_usec_per_call": 97.44986979166667,
+            "median_usec_per_call": 98.03125,
+            "p95_usec_per_call": 99.25,
+            "worst_usec_per_call": 99.4375,
+            "mean_change_percent_vs_base": 0
+          },
+          {
+            "fixture": "eight",
+            "operation": "snapshot",
+            "source": "fde8bff68e47b4ceaea6da4c861491b4f8d8af7f",
+            "count": 24,
+            "mean_usec_per_call": 96.61458333333333,
+            "median_usec_per_call": 96.734375,
+            "p95_usec_per_call": 99.125,
+            "worst_usec_per_call": 101.109375,
+            "mean_change_percent_vs_base": -0.8571447659386888
+          },
+          {
+            "fixture": "eight",
+            "operation": "snapshot",
+            "source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+            "count": 24,
+            "mean_usec_per_call": 84.64778645833333,
+            "median_usec_per_call": 84.6015625,
+            "p95_usec_per_call": 85.796875,
+            "worst_usec_per_call": 86.078125,
+            "mean_change_percent_vs_base": -13.13709639705245
+          },
+          {
+            "fixture": "eight",
+            "operation": "worker_advance",
+            "source": "cb372da107f94e37d151ad29543889fec035fc38",
+            "count": 24,
+            "mean_usec_per_call": 260.0930989583333,
+            "median_usec_per_call": 259.6171875,
+            "p95_usec_per_call": 263.078125,
+            "worst_usec_per_call": 269,
+            "mean_change_percent_vs_base": 0
+          },
+          {
+            "fixture": "eight",
+            "operation": "worker_advance",
+            "source": "fde8bff68e47b4ceaea6da4c861491b4f8d8af7f",
+            "count": 24,
+            "mean_usec_per_call": 156.50065104166666,
+            "median_usec_per_call": 157.0546875,
+            "p95_usec_per_call": 158.203125,
+            "worst_usec_per_call": 158.828125,
+            "mean_change_percent_vs_base": -39.828987516989855
+          },
+          {
+            "fixture": "eight",
+            "operation": "worker_advance",
+            "source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+            "count": 24,
+            "mean_usec_per_call": 157.54622395833334,
+            "median_usec_per_call": 156.609375,
+            "p95_usec_per_call": 160.859375,
+            "worst_usec_per_call": 175.28125,
+            "mean_change_percent_vs_base": -39.42698803263054
+          },
+          {
+            "fixture": "sparse_high_ids",
+            "operation": "snapshot",
+            "source": "cb372da107f94e37d151ad29543889fec035fc38",
+            "count": 24,
+            "mean_usec_per_call": 6030.132161458333,
+            "median_usec_per_call": 5761.984375,
+            "p95_usec_per_call": 7615.328125,
+            "worst_usec_per_call": 8796.78125,
+            "mean_change_percent_vs_base": 0
+          },
+          {
+            "fixture": "sparse_high_ids",
+            "operation": "snapshot",
+            "source": "fde8bff68e47b4ceaea6da4c861491b4f8d8af7f",
+            "count": 24,
+            "mean_usec_per_call": 5740.81640625,
+            "median_usec_per_call": 5552.8203125,
+            "p95_usec_per_call": 7070.390625,
+            "worst_usec_per_call": 7497.203125,
+            "mean_change_percent_vs_base": -4.797834400006995
+          },
+          {
+            "fixture": "sparse_high_ids",
+            "operation": "snapshot",
+            "source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+            "count": 24,
+            "mean_usec_per_call": 68.7578125,
+            "median_usec_per_call": 64.71875,
+            "p95_usec_per_call": 95.171875,
+            "worst_usec_per_call": 102.046875,
+            "mean_change_percent_vs_base": -98.8597627604339
+          },
+          {
+            "fixture": "sparse_high_ids",
+            "operation": "worker_advance",
+            "source": "cb372da107f94e37d151ad29543889fec035fc38",
+            "count": 24,
+            "mean_usec_per_call": 6961.374348958333,
+            "median_usec_per_call": 6743.8046875,
+            "p95_usec_per_call": 8664.875,
+            "worst_usec_per_call": 9032.9375,
+            "mean_change_percent_vs_base": 0
+          },
+          {
+            "fixture": "sparse_high_ids",
+            "operation": "worker_advance",
+            "source": "fde8bff68e47b4ceaea6da4c861491b4f8d8af7f",
+            "count": 24,
+            "mean_usec_per_call": 118.38736979166667,
+            "median_usec_per_call": 118.359375,
+            "p95_usec_per_call": 121.109375,
+            "worst_usec_per_call": 121.140625,
+            "mean_change_percent_vs_base": -98.29936785673102
+          },
+          {
+            "fixture": "sparse_high_ids",
+            "operation": "worker_advance",
+            "source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+            "count": 24,
+            "mean_usec_per_call": 118.34440104166667,
+            "median_usec_per_call": 117.9140625,
+            "p95_usec_per_call": 121.359375,
+            "worst_usec_per_call": 122.96875,
+            "mean_change_percent_vs_base": -98.29998510194507
+          }
+        ],
+        "scope": "Same-host serial ABC/CBA; each pair projects to ABBA. CPU copy/advance only; no native solver tick or gameplay/GPU performance acceptance.",
+        "native_build": false,
+        "physical_gpu_acceptance": false,
+        "state_identity_scope": "Complete detached physical-usable owner snapshot plus native revision; not a native-cell physical hash",
+        "owner_snapshot_sha256": {
+          "one": "91506490b2c9685cbba351d6a553d4ee4f69c6dc9e85856a28219c100df640d4",
+          "eight": "31cd3a8b18e7421f46741659eeb34b721fda05192226931c3dbb3b23b539cc90",
+          "sparse_high_ids": "345fb1449bc54d7cc73a5895ac71a59847e6993edf3056fb9a8579e81ddbdd19"
+        },
+        "raw_blocks": 432
+      },
+      "physical_gameplay_acceptance": false,
+      "packaged": false
+    },
+    "waterlab": {
+      "status": "running",
+      "run": 48696967926,
+      "job": 149686542382,
+      "request_source": "3f4686aa0f362621b3816ef8e4f4ed9f49a0c9c9",
+      "helper_source": "35bc43e7d40d73a1dd12417939514e7202e67a69",
+      "cases": 4,
+      "scope": "Actual Water Feel Apply/reset, modes1/2, paired/RGBA at fixed 480x270logical and1920x1080output; functional supplement"
+    },
+    "original_full_campaign": {
+      "jobs": 109,
+      "descriptors": 1376,
+      "executed_for_candidate": false
+    },
+    "cold90": "Outstanding; ordinary readiness is not substituted",
+    "physical_owner_comparison": "Outstanding"
   },
   "local_raw_at_risk": {
     "host_status": "failed / exec-server502",
@@ -108,7 +700,8 @@
     "CYBERSAND-007-PERFORMANCE-REGRESSION-MAP.json",
     "MATURE-LOCAL-RESOURCE-ADDENDUM-007.md",
     "render/GRAPHICS-EVIDENCE-SCOPE-ADDENDUM.md",
-    "WINDOWS-PRODUCT-INDEX.json"
+    "WINDOWS-PRODUCT-INDEX.json",
+    "CYBERSAND-007-EXECUTED-FOCUSED-EVIDENCE.json"
   ],
   "restrictions": [
     "No merge or Ready transition",
@@ -183,5 +776,42 @@
         }
       }
     ]
+  },
+  "comparison_kit004": {
+    "file": "CYBERSAND-007-Exact-Source-Comparison-Kit-004.zip",
+    "bytes": 200105780,
+    "sha256": "6188e6c2dd7617d392e2e48284c9e856b463e7a8742e61ae6e6983c41de50620",
+    "artifact_id": 16478630533,
+    "artifact_bytes": 200137178,
+    "artifact_sha256": "0687d030f217f857ff1f3a4c3fecec41c996f3669239f323b01d30a1c05bba4a",
+    "url": "https://github.com/techrote/cybersand/actions/runs/48694062055/artifacts/16478630533",
+    "expires_at": "2027-03-11T01:55:34Z",
+    "instructions": "Extract the GitHub wrapper, then extract the named kit ZIP into a new folder; run 000PLAY.bat. Keep engine and arms together.",
+    "delivery_index_source": "672fa97b8b5de2e30b0246117faa318be8cb1808",
+    "scope": {
+      "source_count": 7,
+      "profile_count": 25,
+      "physical_campaign_entries": 14,
+      "common_observer_source": "cb372da107f94e37d151ad29543889fec035fc38",
+      "extended_observer_included": false,
+      "waterlab_modes_supplement_included": false,
+      "per_upload_nested_timers_included": false,
+      "historical_render_union": {
+        "source": "689f12ac593bb7e546ccbdf99a3a7f8312037c4c",
+        "included": false,
+        "recovery": "https://chatgpt.com/library?file_id=libfile_37ae4954afc081919c6e0e07e074cdd0&account_id=personal"
+      },
+      "not_byte_identical_to_local_kit003": true,
+      "palette_cache_off_profiles_included": false,
+      "palette_cache_off_reason": "Requested after assembly had started; deferred as an explicit future profile rather than changing the sealed 25-profile product."
+    }
+  },
+  "current_isolated_usable_copy": {
+    "branch": "integration/admission-003-performance-purge-007-usable-copy",
+    "checkpoint": "bb9dd1c418831e8440ca6dd34ac338b1866894dd",
+    "first": "fde8bff68e47b4ceaea6da4c861491b4f8d8af7f",
+    "second": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+    "selected_product_modified": false,
+    "application_followup": "pending"
   }
 }
