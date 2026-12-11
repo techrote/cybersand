@@ -1,10 +1,12 @@
 {
-  "schema": "cybersand007.water-application-request.v1",
-  "id": "water-application-001",
-  "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+  "schema": "cybersand007.water-pause-followup-request.v1",
+  "id": "water-pause-followup-002",
+  "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
   "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
   "producer_run": 48703192056,
   "producer_artifact": 16482231391,
+  "previous_source": "8eed45faa2033888e109a1a907e84950cec386f6",
+  "previous_artifact": 16485171874,
   "native_rebuild": false,
   "full_campaign": false,
   "merge_authorized": false

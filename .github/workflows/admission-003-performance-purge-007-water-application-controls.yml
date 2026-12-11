@@ -1,4 +1,4 @@
-name: CyberSand007 combined Water application controls
+name: CyberSand007 scoped Water pause follow-up
 on:
   push:
     branches: [integration/admission-003-performance-purge-007-water-application-controls]
@@ -17,7 +17,7 @@ env:
   CYBERSAND_CI_WATCHDOG_SCALE: '1'
 jobs:
   water-application:
-    name: Original application gates and public WaterLab transitions
+    name: Corrected owner and original pause controls with retained prior evidence
     runs-on: windows-2022
     timeout-minutes: 210
     steps:
@@ -43,7 +43,7 @@ jobs:
         timeout-minutes: 5
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 8eed45faa2033888e109a1a907e84950cec386f6
+          ref: 311da0ce40a1f18a0913cead9e554f1f259e0502
           path: application
           fetch-depth: 3
           lfs: false
@@ -55,6 +55,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           foreach ($source in @(
             '7e7eb82e0294cef0bb77d38a621ee171d1de5427',
+            '8eed45faa2033888e109a1a907e84950cec386f6',
             'ec3755372b78ab6929c86492b8e2a9eeeb3cfe52',
             '927cc44c46c9cfacd5017806d0f2bb51ea079a15',
             '5feaf97c9bde0525b360bbb3f25a978d75aaddc6')) {
@@ -84,14 +85,15 @@ jobs:
           import importlib.util, json, stat, shutil, zipfile
           from pathlib import Path, PurePosixPath
           request=json.loads(Path("orchestration/.github/performance-purge-007-water-application-request.json").read_text())
-          assert request == {"schema":"cybersand007.water-application-request.v1","id":"water-application-001","source":"8eed45faa2033888e109a1a907e84950cec386f6","compiled_source":"7e7eb82e0294cef0bb77d38a621ee171d1de5427","producer_run":48703192056,"producer_artifact":16482231391,"native_rebuild":False,"full_campaign":False,"merge_authorized":False}
+          assert request == {"schema":"cybersand007.water-pause-followup-request.v1","id":"water-pause-followup-002","source":"311da0ce40a1f18a0913cead9e554f1f259e0502","compiled_source":"7e7eb82e0294cef0bb77d38a621ee171d1de5427","producer_run":48703192056,"producer_artifact":16482231391,"previous_source":"8eed45faa2033888e109a1a907e84950cec386f6","previous_artifact":16485171874,"native_rebuild":False,"full_campaign":False,"merge_authorized":False}
           path=Path("orchestration/tools/admission_003/performance_purge_007/prepare_hosted_controls.py")
           spec=importlib.util.spec_from_file_location("original_inputs",path)
           helper=importlib.util.module_from_spec(spec); spec.loader.exec_module(helper)
           root=Path("build"); root.mkdir(exist_ok=False)
           rows=(
             ("shared",16475934204,91718572,"8e127ae48b21b64c68d96eb7d014647105bf813a71a9682b4ccaebf34e67420d"),
-            ("native",16482231391,2981837,"de3d713d561e84dd647daa4cff70c1a44094c82fcf922ac7848acd1df5e3a54a"))
+            ("native",16482231391,2981837,"de3d713d561e84dd647daa4cff70c1a44094c82fcf922ac7848acd1df5e3a54a"),
+            ("previous",16485171874,10600402,"5574ab430d114ca217f29ce27927d60278cc10416dd24aac78290ce3c8975aa9"))
           custody=[]
           for name,artifact,size,sha in rows:
               archive=root/(name+".zip")
@@ -117,19 +119,19 @@ jobs:
           (root/"archive-custody.json").write_text(json.dumps(custody,sort_keys=True,indent=2)+"\n")
           print("WATER_APPLICATION_INPUT_ARCHIVES "+json.dumps(custody))
           print("WATER_APPLICATION_PRODUCER_READBACK_SHA256 "+helper.sha(root/"native/PRODUCER-READBACK.json"))
-      - name: Execute original app gates and unchanged four public WaterLab cells
+      - name: Execute corrected owner then original pause and unchanged four WaterLab cells
         timeout-minutes: 155
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          python orchestration/tools/admission_003/performance_purge_007/run_water_application_controls.py --repo application --inputs build/shared --native-artifact build/native --output build/application-control
+          python orchestration/tools/admission_003/performance_purge_007/run_water_application_controls.py --repo application --inputs build/shared --native-artifact build/native --previous-control build/previous/application-control/control.json --previous-archive build/previous.zip --output build/application-control
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Retain complete observations and genuine producer custody
         if: always()
         timeout-minutes: 10
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: cybersand007-water-application-control-${{ github.run_id }}
+          name: cybersand007-water-pause-followup-${{ github.run_id }}
           path: |
             build/application-control/
             build/archive-custody.json

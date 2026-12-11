@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Original combined-app gates and unchanged public WaterLab controls on fresh native7e.
+"""Bounded pause-publication follow-up retaining exact8eed observations.
 
-The application remains exact8eed. This adapter does not turn the separately
-compiled7e runtime into a different build. Original source/case/custody/readiness
-readers retain authority. The supplemental observer is declared and removed
-before the original final source guard; no production source is overwritten.
+Only the reviewed common ACK export and additive owner observations differ.
+The eight original application passes remain source8eed evidence, whose parser
+and four pause failures are retained. The successor runs the owner fixture,
+two original pause/Step controls and the unchanged four public WaterLab cells.
+Original runtime/source/readers retain authority; no native rebuild is made.
 """
 from __future__ import annotations
 import argparse
-from dataclasses import replace
 import hashlib
 import importlib.util
 import json
@@ -19,9 +19,9 @@ import sys
 import time
 
 HERE = Path(__file__).resolve().parent
-APP_SOURCE = "8eed45faa2033888e109a1a907e84950cec386f6"
-APP_TREE = "9c38075f3ed762ff246de1948956bdb9801c70ed"
-GODOT_TREE = "9239816519d61fb53ce59486864abb722cddeb04"
+APP_SOURCE = "311da0ce40a1f18a0913cead9e554f1f259e0502"
+APP_TREE = "40a3a1639493967862c950aaf5d8a23217368def"
+GODOT_TREE = "de1dcdf3ee69ec53a7a8df2efb0e0b409a37e31e"
 COMPILED_SOURCE = "7e7eb82e0294cef0bb77d38a621ee171d1de5427"
 COMPILED_TREE = "38dfe45d00c096e176c24a340664a68ed153b593"
 PRODUCER_RUN = 48703192056
@@ -36,13 +36,24 @@ RAPIER_SOURCE = "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52"
 RAPIER_SHA = "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
 BASE_BLOB = "b2c360b02d4ef61cb7527a6aee0d5926200d28d5"
 HELPER_BLOB = "349dac2059400c519b05592c852ad199e5d929bb"
-OWNER_BLOB = "6650b7e63c425bf19aca38c9037241c6303f7111"
+OWNER_BLOB = "b69e656e04bdd76e1b1c00f1dd81a96b4a50195b"
 PREPARE_BLOB = "e3aaf4102db3302f2697b13e4d8e5faf7e5c06a1"
 ALLOWANCE = 9000.0
-NAMES = (
-    "test_water_feel_controller", "test_render_world_generation",
+NAMES = ("test_workbench_paused_step_intent", "test_workbench_step_completion_admission")
+PREVIOUS_SOURCE = "8eed45faa2033888e109a1a907e84950cec386f6"
+PREVIOUS_TREE = "9c38075f3ed762ff246de1948956bdb9801c70ed"
+PREVIOUS_GODOT_TREE = "9239816519d61fb53ce59486864abb722cddeb04"
+PREVIOUS_ARTIFACT = 16485171874
+PREVIOUS_ARCHIVE_BYTES = 10600402
+PREVIOUS_ARCHIVE_SHA = "5574ab430d114ca217f29ce27927d60278cc10416dd24aac78290ce3c8975aa9"
+PREVIOUS_MEMBER = "application-control/control.json"
+PREVIOUS_CONTROL_BYTES = 639613
+PREVIOUS_CONTROL_SHA = "86bb35bef4d73df6e7e4d3ed6cbf4fbfa477b7f11f98660e0b77d4dfea186e3a"
+PREVIOUS_PASSES = (
+    "import", "test_water_feel_controller", "test_render_world_generation",
     "test_workbench_step_completion_admission", "test_workbench_response_retirement",
     "test_liquid_water_reference_body", "test_cumulative_mechanical_scene_lifecycle",
+    "test_workbench_response_retirement_production_owned", "test_cumulative_mechanical_workbench",
 )
 OWNER = "test_waterlab_owner_transition_007"
 WATERLAB = (("waterlab-coverage", False), ("waterlab-coverage", True),
@@ -177,6 +188,91 @@ def state(repo, candidate, original, custody, publication):
     return {"source":source,"native":native,"full_native_input_custody":proof,
             "rapier":rapier,"installed_native_sha256":NATIVE_SHA}
 
+
+def retained_previous(path, archive, repo, prepared, original, output):
+    """Authenticate prior raw evidence without promoting its failed application."""
+    require(archive.stat().st_size==PREVIOUS_ARCHIVE_BYTES
+            and prepared.sha(archive)==PREVIOUS_ARCHIVE_SHA,"Prior original archive differs")
+    require(path.stat().st_size==PREVIOUS_CONTROL_BYTES
+            and prepared.sha(path)==PREVIOUS_CONTROL_SHA,"Prior original control receipt differs")
+    previous=json.loads(path.read_text(encoding="utf-8"))
+    require(previous["schema"]=="cybersand007.water-transition-application-controls.v1"
+            and previous["source"]==PREVIOUS_SOURCE and previous["source_tree"]==PREVIOUS_TREE
+            and previous["godot_tree"]==PREVIOUS_GODOT_TREE
+            and previous["compiled_source"]==COMPILED_SOURCE and previous["native_sha256"]==NATIVE_SHA
+            and previous["status"]=="failed" and previous["source_runtime_unchanged"] is True
+            and previous["original_tests_unchanged"] is True
+            and previous["original_watchdogs_unchanged"] is True
+            and previous["native_build_in_consumer"] is False
+            and previous["before"]==previous["after"],"Prior source/failure/custody scope differs")
+    prior_custody=previous["before"]["full_native_input_custody"]
+    require(prior_custody["ok"] is True and prior_custody["inputs"]==163
+            and prior_custody["candidate_source"]==PREVIOUS_SOURCE
+            and prior_custody["build_source"]==COMPILED_SOURCE
+            and previous["before"]["native"]["runtime_sha256"]==NATIVE_SHA,
+            "Prior full163/native identity differs")
+    cases=previous["cases"]
+    require([row["case"]["name"] for row in cases]==[*PREVIOUS_PASSES,OWNER],
+            "Prior original and failed-owner population differs")
+    for row in cases:
+        directory=(path.parent/row["raw_directory"]).resolve(strict=True)
+        require(directory.is_relative_to(path.parent.resolve()),"Prior raw path escaped its archive")
+        log=directory/row["process"]["log"]
+        require(log.is_file() and prepared.sha(log)==row["log_sha256"],
+                "Prior original raw log differs: "+row["case"]["name"])
+    for row in cases[:-1]:
+        process=row["process"]
+        require(row["failed"] is False and process["returncode"]==0
+                and process["natural_completion"] is True and process["status"]=="passed"
+                and process["skip_messages"]==[],"Prior original process did not pass naturally")
+    require(cases[-1]["failed"] is True and cases[-1]["process"]["status"]=="failed",
+            "Prior owner parser failure was not preserved")
+    water=previous["waterlab_cases"]
+    require(len(water)==4 and all(row["failed"] is True and row["status"]=="FAIL" for row in water)
+            and [(row["fixture"],row["rgba"]) for row in water]==list(WATERLAB),
+            "Prior four failed WaterLab cells were not preserved")
+    main=cases[-2]
+    main_raw=(path.parent/main["raw_directory"]/main["process"]["log"]).read_text(encoding="utf-8",errors="replace")
+    require(original.validate_readiness_log(main_raw,main["installed_world"],"default","main")
+            ==main["installed_world_raw_rows"]
+            and original.validate_installed_world(main["installed_world"],"default","main")==main["variant_scope"],
+            "Retained original Main60 reader result differs")
+    paths=["godot/scripts/simulation_worker.gd","godot/tests/"+OWNER+".gd"]
+    changed=prepared.git(repo,"diff","--name-only",PREVIOUS_SOURCE,APP_SOURCE).decode().splitlines()
+    require(changed==paths,"Successor is not the reviewed two-file correction")
+    expected_blobs={
+        paths[0]:("4622872c203d67e1370edea9654f9ab7bcf1a874","ab22c11d87f48c7aac584987ba4f24437450e7f2"),
+        paths[1]:("6650b7e63c425bf19aca38c9037241c6303f7111",OWNER_BLOB)}
+    for relative,(old,new) in expected_blobs.items():
+        require(prepared.git(repo,"rev-parse",PREVIOUS_SOURCE+":"+relative).decode().strip()==old
+                and prepared.git(repo,"rev-parse",APP_SOURCE+":"+relative).decode().strip()==new,
+                "Reviewed successor blob differs")
+    old_worker=prepared.git(repo,"show",PREVIOUS_SOURCE+":"+paths[0]).decode()
+    new_worker=(repo/paths[0]).read_text(encoding="utf-8")
+    addition='\t\t# The existing frame-pause ticket also belongs to admitted Water/Lab Worlds.\n\t\t"workbench_pause_ack_serial":_workbench_pause_ack_serial,\n'
+    anchor='\t\tsnapshot.lab_context["workbench_step_serial"] = _workbench_step_serial\n'
+    legacy='\t\tsnapshot.lab_context["workbench_pause_ack_serial"] = _workbench_pause_ack_serial\n'
+    require(new_worker.count(addition)==1 and new_worker.count(anchor)==1
+            and new_worker.replace(addition,"",1).replace(anchor,anchor+legacy,1)==old_worker,
+            "Exact worker reversal no longer restores the original entire source")
+    retained=output/"retained-8eed";retained.mkdir()
+    shutil.copyfile(path,retained/"control.json")
+    patch=prepared.git(repo,"diff","--no-ext-diff",PREVIOUS_SOURCE,APP_SOURCE,"--",*paths)
+    (retained/"reviewed-successor.patch").write_bytes(patch)
+    return {"scope":"Retained observations executed only on source8eed; not newly executed on the successor",
+            "source":PREVIOUS_SOURCE,"source_tree":PREVIOUS_TREE,"status":"failed",
+            "artifact":PREVIOUS_ARTIFACT,"archive_bytes":PREVIOUS_ARCHIVE_BYTES,
+            "archive_sha256":PREVIOUS_ARCHIVE_SHA,"control_member":PREVIOUS_MEMBER,
+            "control_bytes":PREVIOUS_CONTROL_BYTES,"control_sha256":PREVIOUS_CONTROL_SHA,
+            "raw_control_copy":"retained-8eed/control.json",
+            "original_import_pass":cases[0],"original_application_passes":cases[1:-1],
+            "failed_owner":cases[-1],"failed_waterlab_cases":water,
+            "original_main60_reader_rechecked":True,
+            "source_equivalence":{"changed_paths":changed,"git_blobs":expected_blobs,
+                "patch_sha256":hashlib.sha256(patch).hexdigest(),
+                "worker_exact_reversal":True,"main_native_shader_changes":False,
+                "scope":"Only reviewed common ACK export and additive observer corrections; full163 independently verified"}}
+
 def validate_owner(path, repo, runner):
     raw=json.loads(path.read_text(encoding="utf-8"))
     require(raw["schema"]=="cybersand007.waterlab-owner-transition.v1" and raw["ok"] is True
@@ -196,19 +292,32 @@ def validate_owner(path, repo, runner):
             "Real refusal/resume/new-generation/reference-body population incomplete")
     require(all(row["before"]==row["after"] for row in raw["records"] if "before" in row),
             "Refusal changed the retained owner census")
+    body=raw["records"][-1]
+    actual=body["actual"]
+    require(all(type(body[key]) is int for key in (
+        "reference_body_count","native_body_result_values","native_tick_before_play",
+        "pause_request_before","pause_request_submitted")),"Actual owner numeric operands differ")
+    require(body["reference_body_count"]==3 and body["native_body_result_values"]==27
+            and actual["native_paint_state"]["tick"]>=body["native_tick_before_play"]+3
+            and body["pause_request_submitted"]>body["pause_request_before"]
+            and actual["pause_request_serial"]==body["pause_request_submitted"]
+            and actual["snapshot_pause_ack_serial"]>=body["pause_request_submitted"]
+            and actual["snapshot_paused"] is True and actual["native_paint_state"]["paused"] is True,
+            "Actual native work/reference-body/fresh pause acknowledgement operands failed")
     return {"status":"passed","checks":raw["checks"],"phases":phases,
-            "raw_sha256":runner.sha256(path),"retained_state_scope":raw["retained_state_scope"]}
+            "raw_sha256":runner.sha256(path),"retained_state_scope":raw["retained_state_scope"],
+            "reference_body_and_pause_operands":body}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    for name in ("repo","inputs","native-artifact","output"):
+    for name in ("repo","inputs","native-artifact","previous-control","previous-archive","output"):
         parser.add_argument("--"+name,type=Path,required=True)
     args=parser.parse_args()
     began=time.monotonic()
     repo=args.repo.resolve(strict=True);inputs=args.inputs.resolve(strict=True)
     candidate=args.native_artifact.resolve(strict=True);output=args.output.resolve()
     output.mkdir(parents=True,exist_ok=False)
-    report={"schema":"cybersand007.water-transition-application-controls.v1",
+    report={"schema":"cybersand007.water-transition-pause-followup.v1",
             "source":APP_SOURCE,"source_tree":APP_TREE,"godot_tree":GODOT_TREE,
             "compiled_source":COMPILED_SOURCE,"native_sha256":NATIVE_SHA,
             "status":"running","cases":[],"waterlab_cases":[],"errors":[],
@@ -235,6 +344,8 @@ def main():
         with windows.metadata_budget():
             report["input_installation"]=install(repo,inputs,candidate,prepared)
             before=state(repo,candidate,original,custody,publication)
+            report["retained_previous"]=retained_previous(args.previous_control.resolve(strict=True),
+                args.previous_archive.resolve(strict=True),repo,prepared,original,output)
             godot,engine=windows.prepare_godot(inputs/"godot-4.7.zip")
         report.update(before=before,engine=engine,adapter_sha256=runner.sha256(Path(__file__)),
                       reader_sha256=runner.sha256(HERE/"render/read_waterlab_controls.py"))
@@ -247,23 +358,13 @@ def main():
         report["control_source_sha256"]=support_hashes
         discovered=runner.discover_cases()
         selected=[]
-        for name in (*NAMES,OWNER):
+        for name in (OWNER,*NAMES):
             matches=[case for case in discovered if case.name==name]
             require(len(matches)==1,"Missing or duplicated original registration: "+name)
             selected.extend(matches)
-        main_cases=original.select_cases("main","windows",discovered)
-        require(len(main_cases)==1 and main_cases[0].name=="test_cumulative_mechanical_workbench"
-                and main_cases[0].requires_display and main_cases[0].timeout==600,
-                "Original Main60 selection differs")
-        main_command=runner.case_command(str(godot),main_cases[0])
-        require("--headless" not in main_command and "opengl3_angle" in main_command
-                and "gl_compatibility" in main_command,"Original Main60 command lacks actual ANGLE")
-        retirement=next(case for case in selected if case.name=="test_workbench_response_retirement")
-        owned=replace(retirement,name=retirement.name+"_production_owned",
-                      flags=(*retirement.flags,"--","--rapier-production-owned"))
         original_cases=[runner.Case("import",("--editor","--quit"),
                             runner.execution_policy.watchdog_seconds("godot_import_seconds"),3.0),
-                        *selected[:-1],owned,*main_cases,selected[-1]]
+                        *selected]
         water_cases=[runner.Case("water007_"+str(index)+"_"+fixture,
                        ("--rendering-driver","opengl3_angle","--resolution","1920x1080",
                         "--script",str(helper),"--","--workbench"),600.0,3.0,requires_display=True)
@@ -299,30 +400,20 @@ def main():
         for index,case in enumerate(original_cases):
             directory=output/(str(index).zfill(2)+"-"+case.name)
             env=environment(str(index))
-            if case.name=="test_cumulative_mechanical_workbench":
-                env.update(CYBERSAND_LAUNCH_READY_RECEIPT=str(directory/"installed-world.json"),
-                           CYBERSAND_LAUNCH_QUIT_AFTER_READY="0",
-                           CYBERSAND_CUMULATIVE_CAPTURE=str(directory/"captures"))
             if case.name==OWNER:
                 env["CYBERSAND_007_WATERLAB_LIFECYCLE_OUTPUT"]=str(directory/"observed.json")
             entry=execute(case,directory,env,"preflight" if index==0 else "case")
             report["cases"].append(entry)
             if not entry["failed"]:
                 try:
-                    if case.name=="test_cumulative_mechanical_workbench":
-                        ready=json.loads((directory/"installed-world.json").read_text(encoding="utf-8"))
-                        raw=(directory/entry["process"]["log"]).read_text(encoding="utf-8",errors="replace")
-                        entry["installed_world"]=ready
-                        entry["installed_world_raw_rows"]=original.validate_readiness_log(raw,ready,"default","main")
-                        entry["variant_scope"]=original.validate_installed_world(ready,"default","main")
-                    elif case.name==OWNER:
+                    if case.name==OWNER:
                         report["owner_lifecycle"]=entry["owner_lifecycle"]=validate_owner(directory/"observed.json",repo,runner)
                 except Exception as error:
                     entry["failed"]=True
                     entry["reader_error"]=type(error).__name__+": "+str(error)
             save()
-            if index==0 and entry["failed"]:
-                raise ValueError("Original import failed; no application population was claimed")
+            if entry["failed"]:
+                raise ValueError("Impacted prerequisite failed; subsequent public WaterLab cells are not run: "+case.name)
 
         # Only this declared observer is added, after the original source/fixture
         # population. No tracked file is replaced and discovery is not rerun.
@@ -401,7 +492,7 @@ def main():
             report["errors"].append("Final custody: "+type(error).__name__+": "+str(error))
         report["seconds"]=time.monotonic()-began
         save()
-    print("WATER_TRANSITION_APPLICATION_007 "+json.dumps({key:report[key] for key in
+    print("WATER_TRANSITION_PAUSE_FOLLOWUP_007 "+json.dumps({key:report[key] for key in
           ("source","compiled_source","native_sha256","status","errors")}),flush=True)
     return int(report["status"]!="passed")
 
