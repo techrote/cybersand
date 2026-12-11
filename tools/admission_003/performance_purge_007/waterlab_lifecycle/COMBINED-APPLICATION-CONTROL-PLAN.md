@@ -6,7 +6,7 @@ This is a focused functional plan for application commit **8eed45faa2033888e109a
 
 The actual native DLL was compiled at **7e7eb82e0294cef0bb77d38a621ee171d1de5427**, tree **38dfe45d00c096e176c24a340664a68ed153b593**. Its SHA256 is **275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e**, producer run **48703192056**, immutable artifact **16482231391**. The consumer does not rebuild it or relabel it as an8eed build. The original native_runtime.verify and custody.verify readers must establish all153 native definitions and all163 conservative build inputs against the actual working checkout, both before and after execution.
 
-This apparatus is source-reviewed only until its Windows job records successful Python compilation and actual execution. The local execution host is unavailable. No result is inferred from compilation or a green packaging job.
+This apparatus is source-reviewed only until its Windows job records successful Python compilation and actual execution. The local execution host is unavailable. The workflow explicitly selects Python3.12 using the authenticated actions/setup-python commit a26af69be951a213d495a4c3e4e4022e16d87065, and sets core.autocrlf=false plus core.eol=lf before checkout. No result is inferred from compilation or a green packaging job.
 
 ## Exact focused population
 
@@ -45,7 +45,7 @@ The workflow authenticates the original shared-input artifact **16475934204** (9
 
 The runtime installer separates exact consumer identity from compiled identity; it preserves committed retained-runtime pointers and original manifests. The original runtime readers check actual installed bytes and source equivalence. The original Rapier publication verifier receives its complete known historical Git closure: ec3755372b78ab6929c86492b8e2a9eeeb3cfe52,927cc44c46c9cfacd5017806d0f2bb51ea079a15 and5feaf97c9bde0525b360bbb3f25a978d75aaddc6. Exact compiled7e is also fetched. A current-application mismatch with the older Rapier qualification is retained as such; no new backend build or qualification is invented.
 
-Pinned official Godot4.7 and its original dependency directory are retained. No new engine/native/Rapier build occurs.
+Pinned official Godot4.7 and its original dependency directory are retained. The original prepare_godot reader hashes the actual GUI executable into runtime_sha256; the WaterLab reader compares that digest to FileAccess.get_sha256(OS.get_executable_path()) from the running engine. The console-wrapper digest is recorded separately, never relabelled as the engine. No new engine/native/Rapier build occurs.
 
 ## Execution budget and receipt
 
