@@ -112,7 +112,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          python tools/admission_003/performance_purge_007/assemble_c2_standalone.py --repo apps/c2 --output build/c2-product
+          python tools/admission_003/performance_purge_007/assemble_c2_standalone.py --repo apps/c2 --output build/c2-product --lifecycle-receipt build/c2-control/lifecycle/control.json --main60-receipt build/c2-control/main/original-control.json
           if ($LASTEXITCODE -ne 0) { throw 'Exact C2 standalone construction failed' }
       - name: Original complete portable verification and ordinary candidate/literal play
         shell: pwsh
