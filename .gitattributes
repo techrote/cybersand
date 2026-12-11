@@ -51,5 +51,7 @@ godot/addons/godot-rapier2d/bin/*.framework/libgodot_rapier.* filter=lfs diff=lf
 tools/pubpres_final/*.ps1 text eol=lf
 # The recovery driver includes its shipped PowerShell bytes in source custody.
 tools/pubpres_recovery_windows/*.ps1 text eol=lf
+# Immutable original licence captures are hashed before base64 decoding.
+tools/admission_003/performance_purge_007/dependency-capture/*.base64 -text
 godot/tools/gentek_reciprocal filter=lfs diff=lfs merge=lfs -text
 godot/tools/gentek_reciprocal.exe filter=lfs diff=lfs merge=lfs -text

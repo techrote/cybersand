@@ -7,12 +7,16 @@ const TRAIL_SHA256 := "a823c6d8b0561c769006e8bd0aa873725d5e919abeeddedff5f1c8ee5
 const MAX_PIXELS := 4194304
 const MAX_SOURCE_BYTES := 8388608
 const PaletteSelector = preload("res://scripts/palette_shader_selector.gd")
-# All three exact K palette programs return before sampling trail texture
-# when strength is zero. Source edits fail closed until this proof is renewed.
+# The exact 007 palette programs retain B's apply_vapour_trail body unchanged:
+# strength zero returns before any history sample. Cache packing and the
+# opt-in 006A Water-neighbour transport do not change this body.
+# Source edits fail closed until this proof is renewed.
 const PALETTE_PROGRAMS := [
-	"884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
-	"6b9ec844787f8595339ce8067f5addd9b58baaf1aa5387030e82cfae36f5dea4",
-	"a06aabf219f616083c35887e2031000a2b7993a194d5094536e7ec99f4c4a8e5",
+	"250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840", # canonical
+	"f5af16183b1c8e3a7639534f52496440f2d80d447c4ea2ee49b04e4dd898816b", # angle_literal
+	"02605ed8c53e9cd38dabe9a11ae3f432d6b1ede45c4ee1e9877db45f450371ee", # angle_full_history_literal
+	"594cde86058047c29d5dc0905a7c0545ad8d7d0aba6cef88e91928b7f637369a", # angle_006a
+	"ed331b7a1cbdc7b84d388999c5de005e0952e0a3e1f808bfeedb054107121509", # angle_full_history_006a
 ]
 var _sources_absent := false
 var _certified := false
@@ -36,6 +40,13 @@ var _initializing := false
 var _palette_shader: WeakRef
 var _palette_code := ""
 var _palette_accepted := false
+# The literal conversion remains available for comparative owner evaluation.
+# Old native runtimes also keep that path; no runtime is relabelled or rebuilt.
+var _native_seed_scan := OS.get_environment("CYBERSAND_VAPOUR_SEED_SCAN") != "literal"
+# Optional diagnostic counters only. Publication/certification state is unchanged.
+var _profile_publication := OS.get_environment("CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES") == "1"
+var _profile_texture_callback_usec := 0
+var _profile_texture_callback_count := 0
 
 
 func invalidate() -> void:
@@ -89,6 +100,25 @@ static func within_budget(extent: Vector2i, channels: int) -> bool:
 
 
 func _no_seed(plane: Image) -> bool:
+	# The existing native helper classifies every first-channel byte in this
+	# complete detached plane. Conditions are ignored, and all 256 material
+	# identities are represented. It avoids allocating and converting another
+	# world-sized RG8 image merely to ask whether Smoke or Steam occurs.
+	# This changes only the scan: all publication ownership, immutable-payload,
+	# source, shape, byte-equality and synchronous epoch checks remain below.
+	if _native_seed_scan and plane.get_format() == Image.FORMAT_RG8 \
+			and ClassDB.class_exists("CyberNativeCellWorld") \
+			and ClassDB.class_has_method("CyberNativeCellWorld", "presentation_material_domain"):
+		var domain: Variant = ClassDB.class_call_static("CyberNativeCellWorld", "presentation_material_domain",
+			plane.get_data(), plane.get_size(), 2)
+		if domain is PackedByteArray and domain.size() == 32:
+			return (domain[0] & (1 << 4)) == 0 and (domain[2] & (1 << 6)) == 0
+	# R8 needs no conversion. It and unavailable/refused native helpers keep
+	# the exact original scan.
+	return _no_seed_literal(plane)
+
+
+func _no_seed_literal(plane: Image) -> bool:
 	var ids := plane
 	if plane.get_format() == Image.FORMAT_RG8:
 		ids = plane.duplicate()
@@ -147,12 +177,16 @@ func _watch(value: ImageTexture) -> void:
 
 
 func _texture_changed() -> void:
+	var profile_started := Time.get_ticks_usec() if _profile_publication else 0
 	_texture_epoch += 1
 	_certified = false
 	# Exactly one synchronous emit_changed belongs to the held set_image/update.
 	# A nested update contributes another epoch, regardless of signal order.
 	if _active == 0 or _texture_epoch != _begin_texture_epoch + 1:
 		invalidate()
+	if _profile_publication:
+		_profile_texture_callback_usec += Time.get_ticks_usec() - profile_started
+		_profile_texture_callback_count += 1
 
 
 func begin_publication(value: Texture2D, plane: Image, payload: Image, supported: bool,

@@ -1,0 +1,199 @@
+{
+  "schema": "cybersand.007.padded-copy-independent-review.v1",
+  "reviewer": "render_simplification specialist",
+  "reviewed_parent_base": "34d73255e24ee8da2fba016e54f58525c9a43809",
+  "reviewed_main_sha256": "274cf2740b6b08f91da5d0c4d8651268f5058244fb3ed7a2caded4ba9a6f39f5",
+  "reviewed_state": "Initially reviewed parent working bytes now authenticated identical to committed a3cc9d7331286bb229c016749a4e048f15685155; combined union remains separate",
+  "probe_sha256": "8bfe91cc5c46e75a033f72ee0be5246085859c39a1d756406d73702123e6bc30",
+  "component_raw_sha256": "27b6fd30c987d7c0d25ed4c8ff136612d49517b237e4648b5af91404f570b404",
+  "component_raw_path": "/workspace/library-files/cybersand-007-workspace/evidence/parent/padded-copy-pilot/raw.json",
+  "semantics": {
+    "equal_mapping": "destination[r*row_bytes+b] = source[data_offset+r*row_stride+b]",
+    "row_bounds": "0<=r<patch_height,0<=b<row_bytes",
+    "prerequisites": "unchanged full validation: positive dimensions, matching channels, world bounds, nonnegative offset, stride>=row_bytes, required_end<=payload.size",
+    "minimum_required_end": "data_offset+(patch_height-1)*row_stride+row_bytes",
+    "unchanged": [
+      "exact whole-image fast path",
+      "tight row slice path",
+      "literal byte loop below16 bytes",
+      "input payload ownership",
+      "previous-image retention",
+      "patch Image creation and ordered blit",
+      "publication identities and GPU slots",
+      "native authority and render acknowledgement"
+    ]
+  },
+  "existing_controls": {
+    "test_render_full_upload.gd": "Existing padded8x8 RG8 case reaches exactly16-byte selected path; padded R8 remains8-byte literal arm. Includes immutable input, later payload mutation, retained images, slots, current/previous content and malformed refusals. Parent exact-source complete-stage replay independently inspected:264 assertions pass selected and264 pass literal.",
+    "test_render_patch_handoff_regression.gd": "Preserves empty/truncated/out-of-world rejection, accumulated payload immutability, last pixel and explicit post-upload acknowledgement. It does not contain a padded>=16-byte row. Parent exact-source complete-stage replay independently inspected:pass, exit0."
+  },
+  "scope": "Source-semantic independent review plus bounded import setup investigation. Component CPU timing does not establish upload-call or gameplay improvement.",
+  "import_investigation": {
+    "original_parent_observation": "One reduced-specimen editor import SIGABRT(-6) after class registration; retained by parent",
+    "matched_fresh_runs": [
+      {
+        "arm": "render_only_native",
+        "command": [
+          "/workspace/library-files/cybersand-007-workspace/render-runtime/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/library-files/cybersand-007-workspace/render-import-review/render_only_native",
+          "--editor",
+          "--import",
+          "--quit"
+        ],
+        "returncode": 0,
+        "elapsed_sec": 5.252016251004534,
+        "main_present": false,
+        "native_present": true,
+        "log_sha256": "f21efa544a80fc4a3eb290b4e8c79c260ec6bc8fbaabb629dcba9cb63f04fc52",
+        "script_errors": 0,
+        "engine_errors": 0
+      },
+      {
+        "arm": "render_only_no_native",
+        "command": [
+          "/workspace/library-files/cybersand-007-workspace/render-runtime/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/library-files/cybersand-007-workspace/render-import-review/render_only_no_native",
+          "--editor",
+          "--import",
+          "--quit"
+        ],
+        "returncode": 0,
+        "elapsed_sec": 4.025414896001166,
+        "main_present": false,
+        "native_present": false,
+        "log_sha256": "f21efa544a80fc4a3eb290b4e8c79c260ec6bc8fbaabb629dcba9cb63f04fc52",
+        "script_errors": 0,
+        "engine_errors": 0
+      },
+      {
+        "arm": "empty_project",
+        "command": [
+          "/workspace/library-files/cybersand-007-workspace/render-runtime/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/library-files/cybersand-007-workspace/render-import-review/empty_project",
+          "--editor",
+          "--import",
+          "--quit"
+        ],
+        "returncode": 0,
+        "elapsed_sec": 3.919958817998122,
+        "main_present": false,
+        "native_present": false,
+        "log_sha256": "480495d80feef6b4a104a237e1466f281bb17e5f8d0c93b7eef0ea61645d9495",
+        "script_errors": 0,
+        "engine_errors": 0
+      },
+      {
+        "arm": "partial_main_literal_B",
+        "command": [
+          "/workspace/library-files/cybersand-007-workspace/render-runtime/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/library-files/cybersand-007-workspace/render-import-review/partial_main_literal_B",
+          "--editor",
+          "--import",
+          "--quit"
+        ],
+        "returncode": 0,
+        "elapsed_sec": 4.726610162004363,
+        "main_sha256": "dac4662748d63901a17630e69a2068789861598c8670af96e81f0d03dbcd98e0",
+        "main_present": true,
+        "native_present": true,
+        "log_sha256": "7dc20db7fd70262b7e8d62b1eb352ccc25631ca478098c165dfdc01baf6b5fd6",
+        "script_errors": 0,
+        "engine_errors": 0
+      },
+      {
+        "arm": "partial_main_parent_patch",
+        "command": [
+          "/workspace/library-files/cybersand-007-workspace/render-runtime/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/library-files/cybersand-007-workspace/render-import-review/partial_main_parent_patch",
+          "--editor",
+          "--import",
+          "--quit"
+        ],
+        "returncode": 0,
+        "elapsed_sec": 3.8446219069955987,
+        "main_sha256": "274cf2740b6b08f91da5d0c4d8651268f5058244fb3ed7a2caded4ba9a6f39f5",
+        "main_present": true,
+        "native_present": true,
+        "log_sha256": "7dc20db7fd70262b7e8d62b1eb352ccc25631ca478098c165dfdc01baf6b5fd6",
+        "script_errors": 0,
+        "engine_errors": 0
+      }
+    ],
+    "conclusion": "Five fresh controls exit0; original SIGABRT not reproduced. Partial Main B/candidate import logs identical; missing transitive dependencies mean these imports do not execute or qualify Main. No causal attribution to copy loop is supported."
+  },
+  "reviewed_main_source_path": "/workspace/library-files/cybersand-007-workspace/parent-cpu-specimen/scripts/main.gd",
+  "authenticated_source_commit": "a3cc9d7331286bb229c016749a4e048f15685155",
+  "parent_executed_original_controls": {
+    "identity": {
+      "main_sha256": "274cf2740b6b08f91da5d0c4d8651268f5058244fb3ed7a2caded4ba9a6f39f5",
+      "base_application": "dea8c13bedfd2fc8c58e1303ee634b5aa2b6ef80",
+      "native_sha256": "4972dd5a2addc801bf7fe35f35e168ca23aa9aa5bbe3e8faa56d1849d560bf0c",
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+    },
+    "tests": [
+      {
+        "name": "selected",
+        "returncode": 0,
+        "seconds": 3.180730258995027,
+        "errors": [],
+        "tail": [
+          "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)",
+          "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org",
+          "",
+          "\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m",
+          "RENDER_FULL_UPLOAD: 264 assertions, 0 failures"
+        ]
+      },
+      {
+        "name": "literal",
+        "returncode": 0,
+        "seconds": 3.033817804993305,
+        "errors": [],
+        "tail": [
+          "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)",
+          "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org",
+          "",
+          "\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m",
+          "RENDER_FULL_UPLOAD: 264 assertions, 0 failures"
+        ]
+      },
+      {
+        "name": "handoff",
+        "returncode": 0,
+        "seconds": 2.5334883609975805,
+        "errors": [],
+        "tail": [
+          "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)",
+          "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org",
+          "",
+          "\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m",
+          "Render patch handoff regression passed"
+        ]
+      }
+    ],
+    "logs": [
+      {
+        "file": "/workspace/library-files/cybersand-007-workspace/evidence/parent/padded-copy-main-complete/selected.log",
+        "sha256": "6708e88d3f0a852a695eb895f561f653cf1be22343679df868b02c6c920a0c88"
+      },
+      {
+        "file": "/workspace/library-files/cybersand-007-workspace/evidence/parent/padded-copy-main-complete/literal.log",
+        "sha256": "6708e88d3f0a852a695eb895f561f653cf1be22343679df868b02c6c920a0c88"
+      },
+      {
+        "file": "/workspace/library-files/cybersand-007-workspace/evidence/parent/padded-copy-main-complete/handoff.log",
+        "sha256": "08263aedb595ff899a3fe56ccdf61b3337c034a5b930b1214bc9b8d008a7a51a"
+      }
+    ]
+  }
+}

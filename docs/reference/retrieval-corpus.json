@@ -3,6 +3,8 @@
   "reviewed": "2026-12-04",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
+    "operations/cumulative-stability008.md",
+    "operations/performance-purge-007.md",
     "operations/cumulative-mechanical-owner-evaluation.md",
     "architecture/workbench-mechanical-material.md",
     "architecture/cumulative-workbench-mechanics.md",

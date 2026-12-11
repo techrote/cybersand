@@ -1,0 +1,107 @@
+name: Admission003 performance purge007 Water Lab and retained evidence
+on:
+  push:
+    branches: [integration/admission-003-performance-purge-007]
+    paths: ['.github/performance-purge-007-waterlab-request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: performance-purge-007-waterlab-controls
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+jobs:
+  waterlab:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/admission-003-performance-purge-007'
+    runs-on: windows-2022
+    timeout-minutes: 65
+    steps:
+      - name: Preserve exact source bytes
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            tools/ci
+            tools/admission_003/performance_purge_007
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Validate exact supplemental request and provider policy
+        shell: pwsh
+        run: |
+          python -m py_compile tools/admission_003/performance_purge_007/render/run_waterlab_controls.py tools/admission_003/performance_purge_007/render/read_waterlab_controls.py tools/admission_003/performance_purge_007/render/windows_recovery_reference.py
+          if ($LASTEXITCODE -ne 0) { throw 'Supplemental source syntax failed' }
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { throw 'Provider policy failed' }
+          python -c "import json,pathlib; r=json.loads(pathlib.Path('.github/performance-purge-007-waterlab-request.json').read_text()); assert r['package_artifact']==16474547187 and r['source']=='cb372da107f94e37d151ad29543889fec035fc38' and r['case_count']==4 and r['seconds']==10 and r['merge_authorized'] is False; print(r)"
+          if ($LASTEXITCODE -ne 0) { throw 'Fixed supplemental request differs' }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: CYBERSAND-007-Recovery-001-selected-007-Windows
+          run-id: 48687454983
+          github-token: ${{ github.token }}
+          path: build/portable
+      - name: Exercise actual Water Feel Apply and Reset in four fresh processes
+        shell: pwsh
+        timeout-minutes: 50
+        run: |
+          python tools/admission_003/performance_purge_007/render/run_waterlab_controls.py --package build/portable/CYBERSAND-007-selected-007-Windows.zip --recovery-module tools/admission_003/performance_purge_007/render/windows_recovery_reference.py --output build/waterlab-controls
+          if ($LASTEXITCODE -ne 0) { throw 'Supplemental Water Feel control failed; retain raw evidence' }
+      - name: Preserve every observation and failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 8
+        with:
+          name: cybersand007-waterlab-controls-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            build/waterlab-controls/receipts/
+            .github/performance-purge-007-waterlab-request.json
+          retention-days: 90
+          if-no-files-found: error
+          compression-level: 3
+  retained-evidence:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/admission-003-performance-purge-007'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            tools/ci
+            tools/admission_003/performance_purge_007
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Read authenticated existing artifacts without executing the application
+        timeout-minutes: 8
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          python -m py_compile tools/admission_003/performance_purge_007/read_retained_evidence.py
+          python tools/ci/check_ci_provider_policy.py
+          python tools/admission_003/performance_purge_007/read_retained_evidence.py --output build/retained-readback
+      - name: Preserve authenticated readback and complete callback population
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cybersand007-retained-evidence-readback-${{ github.sha }}-${{ github.run_id }}
+          path: build/retained-readback/
+          retention-days: 90
+          if-no-files-found: error
+          compression-level: 3

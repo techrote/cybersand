@@ -1,0 +1,56 @@
+{
+  "schema": "cybersand007.native-specialist-hosted-source-review.v1",
+  "reviewed_support_source": "1c6e9463a442310097b1f31663fd29725f59dc15",
+  "application_source": "cb372da107f94e37d151ad29543889fec035fc38",
+  "application_tree": "9d606375f66f302450c3b725839c341a6dc55152",
+  "production_godot_tree": "b6c50acd27c115ea18d8c56f998c42236b405fb6",
+  "scope": "Read-only source/compatibility review; no syntax or runtime result implied",
+  "reviewer": "native_publication specialist",
+  "reviewed_blobs": {
+    "prepare_hosted_controls.py": "e3aaf4102db3302f2697b13e4d8e5faf7e5c06a1",
+    "run_main60_control.py": "5693df75c1d16912493ead1a1ff0a326a71b0f7e",
+    "run_hosted_render_controls.py": "093c95d90d69ba0279285678d0c81f12a70248ed",
+    "render/run_render_controls.py": "e78d99b1ab25b6658f47046f974494c57848ca0a",
+    "original_execution_policy.py": "6d515e4afd6b0902bd1743dcaf10c83b7c041046",
+    "original_package_portable.py": "c12635141ffb5148d643175781bfc89e09a00721"
+  },
+  "findings": [
+    {
+      "id": "native-custody",
+      "status": "source-review-pass",
+      "detail": "Original retained runtime guard plus full 163 raw Git file/mode scope against genuine 5fea; no fresh-source claim; exact EC375 Rapier retained."
+    },
+    {
+      "id": "input-receipt",
+      "status": "source-review-pass",
+      "detail": "Producer binds outer artifact, selected inner, original PACKAGE and 1,920 immutable files; consumers independently pin producer receipt SHA and rejoin all 3 runtime LFS identities."
+    },
+    {
+      "id": "engine-dependencies",
+      "status": "source-review-pass",
+      "detail": "Original package stage_engine places vcruntime140.dll at package root. Staging copies root DLLs to inputs/godot-4.7, the exact sibling directory of official inputs/godot-4.7.zip extraction. Original archive SHA512/version admission remains mandatory."
+    },
+    {
+      "id": "module-binding",
+      "status": "source-review-pass",
+      "detail": "Loading rendering adapter does not import original runner early. Original helpers bind to application checkout and verify paths; runner.ROOT is not mutated."
+    },
+    {
+      "id": "watchdog-parent-scale",
+      "status": "fixed-and-source-reviewed",
+      "detail": "Original execution policy scale must equal 1 before engine preparation."
+    },
+    {
+      "id": "import-aggregate",
+      "status": "fixed-and-source-reviewed",
+      "detail": "Render wrapper passes its original monotonic began to admission_started, so preflight and 1,200 s import consume the same 5,400 s aggregate."
+    },
+    {
+      "id": "cleanup-admission",
+      "status": "fixed-and-source-reviewed",
+      "detail": "Uses unchanged original execution_policy.godot_process_cleanup_seconds():3*(30+3*10)+3*10+3*10=240 s at scale 1. Each render case requires remaining >= 1200 + original cleanup + 120. No case deadline shortened."
+    }
+  ],
+  "actual_execution": "Original-control run 48692024718 is in progress; execution outcomes must be read separately.",
+  "no_merge_authorization": true
+}

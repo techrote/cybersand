@@ -7,6 +7,7 @@ extends RefCounted
 const VariantSource = preload("res://scripts/palette_material_domain_variant.gd")
 const Selector = preload("res://scripts/palette_shader_selector.gd")
 const CompanionScript = preload("res://scripts/vapour_source_certificate.gd")
+const ExactUpload = preload("res://scripts/exact_material_upload.gd")
 const MAX_PIXELS := 4194304
 const MAX_BYTES := 8388608
 const MAX_TEXTURES := 2
@@ -44,6 +45,23 @@ var _prefix_pair_key: Array[int] = []
 var _prefix_pair: Dictionary = {}
 var region_prefix_predicates := 0
 var region_prefix_elapsed_usec := 0
+var exact_upload_enabled := OS.get_environment("CYBERSAND_EXACT_MATERIAL_UPLOAD") == "1"
+var _exact_upload_engine_supported := ExactUpload.engine_is_supported()
+var exact_upload_reuses := 0
+var exact_upload_avoided_bytes := 0
+var exact_upload_comparison_usec := 0
+var last_exact_upload_reused := false
+var _content_revision := 0
+var _content_generation := 0
+## Opt-in CPU wall-call diagnostics, never GPU execution timing.
+var _profile_publication := OS.get_environment("CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES") == "1"
+var _profile_last: Dictionary = {}
+var _profile_texture_callback_usec := 0
+var _profile_texture_callback_count := 0
+
+
+func publication_boundary_profile() -> Dictionary:
+	return _profile_last.duplicate(true)
 
 
 static func valid_plane(plane: Image) -> bool:
@@ -81,7 +99,10 @@ static func classify(plane: Image) -> PackedByteArray:
 
 
 func retire() -> void:
-	for record: Dictionary in _records.values(): record.valid = false
+	for record: Dictionary in _records.values():
+		record.valid = false
+		record.bytes = PackedByteArray()
+	_content_generation += 1
 	_restore("retired")
 	_invalidate_region_consumers()
 	for record: Dictionary in _records.values():
@@ -172,6 +193,7 @@ func _source_shader_changed() -> void:
 
 
 func _changed(id: int) -> void:
+	var profile_started := Time.get_ticks_usec() if _profile_publication else 0
 	if not _records.has(id): return
 	var record: Dictionary = _records[id]
 	record.epoch += 1
@@ -180,6 +202,10 @@ func _changed(id: int) -> void:
 		if _active_id != 0: _active_poisoned = true
 		_restore("foreign_or_nested_texture_update")
 		_invalidate_region_consumers()
+
+	if _profile_publication:
+		_profile_texture_callback_usec += Time.get_ticks_usec() - profile_started
+		_profile_texture_callback_count += 1
 
 
 func _known(value: Texture2D) -> Dictionary:
@@ -210,7 +236,8 @@ func create_texture(source: Image, companion: RefCounted = null) -> ImageTexture
 	var callback := _changed.bind(id)
 	_records[id] = {"texture":weakref(value), "callback":callback, "epoch":0, "valid":false,
 		"rid":RID(), "extent":source.get_size(), "format":source.get_format(), "domain":PackedByteArray(),
-		"region":Rect2i(), "region_bytes":PackedByteArray(), "region_domain":PackedByteArray()}
+		"region":Rect2i(), "region_bytes":PackedByteArray(), "region_domain":PackedByteArray(),
+		"bytes":PackedByteArray(), "content_revision":0}
 	value.changed.connect(callback)
 	return value if _publish(value, source, true, companion) else null
 
@@ -264,6 +291,13 @@ func _can_retain_publication(value: ImageTexture, domain: PackedByteArray, compa
 
 
 func _publish(value: ImageTexture, source: Image, initializing: bool, companion: RefCounted) -> bool:
+	var profile_started := Time.get_ticks_usec() if _profile_publication else 0
+	var profile_mark := profile_started
+	var profile: Dictionary = _profile_last
+	if _profile_publication:
+		profile = {"stage":"preflight", "complete":false}
+		_profile_last = profile
+	last_exact_upload_reused = false
 	var record := _known(value)
 	if OS.get_thread_caller_id() != OS.get_main_thread_id() or _active_id != 0 or _restoring \
 			or record.is_empty() or not valid_plane(source) \
@@ -280,24 +314,51 @@ func _publish(value: ImageTexture, source: Image, initializing: bool, companion:
 		return false
 	# This private Image is the exact object submitted. The caller's mutable
 	# plane is never queued. Image/PackedByteArray copy-on-write owns its bytes.
+	if _profile_publication:
+		profile["preflight_usec"] = Time.get_ticks_usec() - profile_mark
+		profile_mark = Time.get_ticks_usec()
 	var payload: Image = source.duplicate()
+	if _profile_publication:
+		profile["payload_duplicate_usec"] = Time.get_ticks_usec() - profile_mark
+		profile_mark = Time.get_ticks_usec()
+	var bytes := payload.get_data() if exact_upload_enabled and _exact_upload_engine_supported else PackedByteArray()
+	var compared := Time.get_ticks_usec()
+	var exact_epoch: int = record.epoch
+	var identical: bool = exact_upload_enabled and _exact_upload_engine_supported and not initializing and not _valid_record(value).is_empty() \
+		and _publication_callbacks_are_owned(value, companion) \
+		and value.property_list_changed.get_connections().is_empty() and not value.is_blocking_signals() \
+		and not record.bytes.is_empty() and record.bytes == bytes
+	exact_upload_comparison_usec = Time.get_ticks_usec() - compared if exact_upload_enabled else 0
+	var content_revision: int = record.content_revision if identical else 0
+	if _profile_publication:
+		profile["exact_upload_precheck_usec"] = Time.get_ticks_usec() - profile_mark
 	var started := Time.get_ticks_usec()
-	var domain := classify(payload)
+	var domain: PackedByteArray = record.domain if identical else classify(payload)
 	classification_usec = Time.get_ticks_usec() - started
-	classified_bytes += payload.get_data_size()
+	if not identical: classified_bytes += payload.get_data_size()
 	var region_started := Time.get_ticks_usec()
 	var region_bytes := PackedByteArray()
 	var region_domain := PackedByteArray()
-	if _capture_region.has_area() and Rect2i(Vector2i.ZERO, payload.get_size()).encloses(_capture_region):
+	if identical and record.region == _capture_region:
+		region_bytes = record.region_bytes
+		region_domain = record.region_domain
+	elif _capture_region.has_area() and Rect2i(Vector2i.ZERO, payload.get_size()).encloses(_capture_region):
 		var region_payload := payload.get_region(_capture_region)
 		region_bytes = region_payload.get_data()
 		region_domain = classify(region_payload)
 	region_capture_usec = Time.get_ticks_usec() - region_started if _capture_region.has_area() else 0
+	if _profile_publication:
+		profile["domain_classification_usec"] = classification_usec
+		profile["region_capture_usec"] = Time.get_ticks_usec() - region_started
+		profile_mark = Time.get_ticks_usec()
 	var region_preserved: bool = not initializing and not _valid_record(value).is_empty() \
 		and record.region == _capture_region and not region_bytes.is_empty() \
 		and record.region_bytes == region_bytes and record.region_domain == region_domain
 	var retain_binding := not initializing and (not _capture_region.has_area() or region_preserved) \
 		and _can_retain_publication(value, domain, companion)
+	if _profile_publication:
+		profile["retain_binding_precheck_usec"] = Time.get_ticks_usec() - profile_mark
+		profile_mark = Time.get_ticks_usec()
 	_active_id = value.get_instance_id()
 	_active_epoch = record.epoch
 	_active_poisoned = false
@@ -309,13 +370,48 @@ func _publish(value: ImageTexture, source: Image, initializing: bool, companion:
 	# synchronously revoke through _changed, even when their bytes happen to match.
 	if not retain_binding: _restore("publication_changing")
 	if not region_preserved: _invalidate_region_consumers()
+	if _profile_publication:
+		profile["retirement_and_invalidation_usec"] = Time.get_ticks_usec() - profile_mark
+		profile_mark = Time.get_ticks_usec()
 	# The existing zero-vapour proof observes the very same immutable payload and
 	# synchronous texture epoch. This preserves that independent optimization;
 	# it never receives another mutable source or a substitute queued Image.
 	var companion_token: int = companion.begin_publication(value, source, payload, true, initializing) if companion != null else 0
+	if _profile_publication:
+		profile["companion_begin_usec"] = Time.get_ticks_usec() - profile_mark
+		profile_mark = Time.get_ticks_usec()
+	# Binding/refusal callbacks above are observable. Recheck the exact old
+	# epoch and callback ownership immediately before retaining its backing.
+	identical = identical and _active_id == value.get_instance_id() and not _active_poisoned \
+		and _active_epoch == exact_epoch and record.epoch == exact_epoch \
+		and not _known(value).is_empty() and value.get_rid() == record.rid \
+		and _publication_callbacks_are_owned(value, companion) \
+		and value.property_list_changed.get_connections().is_empty() and not value.is_blocking_signals()
+	if _profile_publication:
+		profile["exact_upload_final_check_usec"] = Time.get_ticks_usec() - profile_mark
+		profile["domain_callback_before_usec"] = _profile_texture_callback_usec
+		profile["domain_callback_before_count"] = _profile_texture_callback_count
+		profile["companion_callback_before_usec"] = int(companion.get("_profile_texture_callback_usec")) if companion != null else 0
+		profile["companion_callback_before_count"] = int(companion.get("_profile_texture_callback_count")) if companion != null else 0
+		profile_mark = Time.get_ticks_usec()
 	if initializing: value.set_image(payload)
+	elif identical: ExactUpload.notify_identical(value)
 	else: value.update(payload)
+	if _profile_publication:
+		profile["texture_call_inclusive_usec"] = Time.get_ticks_usec() - profile_mark
+		profile["publication_call_kind"] = "set_image" if initializing else ("exact_notify" if identical else "update")
+		profile["image_texture_update_usec"] = profile.texture_call_inclusive_usec if not initializing and not identical else 0
+		profile["image_texture_set_image_usec"] = profile.texture_call_inclusive_usec if initializing else 0
+		profile["identical_notify_usec"] = profile.texture_call_inclusive_usec if not initializing and identical else 0
+		profile["domain_callback_usec"] = _profile_texture_callback_usec - int(profile.domain_callback_before_usec)
+		profile["domain_callback_count"] = _profile_texture_callback_count - int(profile.domain_callback_before_count)
+		profile["companion_callback_usec"] = (int(companion.get("_profile_texture_callback_usec")) if companion != null else 0) - int(profile.companion_callback_before_usec)
+		profile["companion_callback_count"] = (int(companion.get("_profile_texture_callback_count")) if companion != null else 0) - int(profile.companion_callback_before_count)
+		profile_mark = Time.get_ticks_usec()
 	if companion != null: companion.finish_publication(companion_token, value, source, true)
+	if _profile_publication:
+		profile["companion_finish_usec"] = Time.get_ticks_usec() - profile_mark
+		profile_mark = Time.get_ticks_usec()
 	var accepted: bool = not _active_poisoned and record.epoch == _active_epoch + 1 \
 		and value.get_size() == Vector2(record.extent) and value.get_format() == record.format \
 		and domain.size() == VariantSource.MASK_BYTES and value.changed.is_connected(record.callback)
@@ -326,6 +422,27 @@ func _publish(value: ImageTexture, source: Image, initializing: bool, companion:
 	record.region = _capture_region if accepted and region_domain.size() == VariantSource.MASK_BYTES else Rect2i()
 	record.region_bytes = region_bytes if record.region.has_area() else PackedByteArray()
 	record.region_domain = region_domain if record.region.has_area() else PackedByteArray()
+	if accepted and exact_upload_enabled and _exact_upload_engine_supported:
+		if content_revision == 0:
+			# Two private slots may hold the exact same complete input. Sharing an
+			# identity requires byte equality, never just a publication serial/hash.
+			for other: Dictionary in _records.values():
+				if other != record and other.valid and other.extent == record.extent \
+						and other.format == record.format and not other.bytes.is_empty() and other.bytes == bytes:
+					content_revision = other.content_revision
+					break
+			if content_revision == 0:
+				_content_revision += 1
+				content_revision = _content_revision
+		record.bytes = bytes
+		record.content_revision = content_revision
+	else:
+		record.bytes = PackedByteArray()
+		record.content_revision = 0
+	last_exact_upload_reused = identical
+	if identical:
+		exact_upload_reuses += 1
+		exact_upload_avoided_bytes += bytes.size()
 	publication_count += 1
 	# A successful full upload remains a successful publication when the optional
 	# proof is unavailable. Only the specialization loses admission.
@@ -339,7 +456,30 @@ func _publish(value: ImageTexture, source: Image, initializing: bool, companion:
 			retained_publications += 1
 		else:
 			_restore("publication_binding_changed")
+	if _profile_publication:
+		profile["postcheck_and_retention_usec"] = Time.get_ticks_usec() - profile_mark
+		profile["total_usec"] = Time.get_ticks_usec() - profile_started
+		profile["complete"] = true
+		profile["initializing"] = initializing
+		profile["publication_count"] = publication_count
+		profile["retained_binding"] = retain_binding
+		profile["accepted"] = accepted
+		profile["stage"] = "complete"
+		profile["scope"] = "Elapsed CPU wall calls including possible waits/descheduling, not GPU execution. Texture call includes synchronous notifications. Known-callback durations are inclusive sums and can overlap under reentry; do not subtract them to infer engine or GPU work."
+		_profile_last = profile
 	return value.get_rid().is_valid()
+
+
+func pair_content_identity(current: Texture2D, previous: Texture2D) -> Dictionary:
+	# These are copied scalar input identities, not a final-render certificate.
+	# Time, LUTs, camera, bodies and targets still belong to their consumer.
+	if not exact_upload_enabled or not _exact_upload_engine_supported: return {}
+	var a := _valid_record(current)
+	var b := _valid_record(previous)
+	if a.is_empty() or b.is_empty() or a.extent != b.extent or a.format != b.format \
+			or a.bytes.is_empty() or b.bytes.is_empty() or a.content_revision <= 0 or b.content_revision <= 0:
+		return {}
+	return {"current":a.content_revision, "previous":b.content_revision, "generation":_content_generation}
 
 
 func pair_domain(current: Texture2D, previous: Texture2D) -> PackedByteArray:
@@ -529,11 +669,17 @@ func bind(material: ShaderMaterial, drawable: TextureRect, current: Texture2D,
 func status() -> Dictionary:
 	var variant: Shader = _bound_variant.get_ref() as Shader if _bound_variant != null else null
 	var identity := Selector.material_domain_identity(variant)
-	return {"reason":reason, "active":not identity.is_empty(),
+	var result := {"reason":reason, "active":not identity.is_empty(),
 		"absent_families":identity.get("absent_families", 0), "publication_count":publication_count,
 		"retained_publications":retained_publications,
 		"classification_usec":classification_usec, "classified_bytes":classified_bytes,
 		"captured_region":_capture_region, "region_capture_usec":region_capture_usec, "region_revision":_region_revision,
 		"region_exact_prefix":_region_exact_prefix, "proved_prefix_region":_prefix_pair.get("region",Rect2i()),
 		"region_prefix_predicates":region_prefix_predicates, "region_prefix_elapsed_usec":region_prefix_elapsed_usec,
+		"exact_upload_enabled":exact_upload_enabled, "exact_upload_reuses":exact_upload_reuses,
+		"exact_upload_engine_supported":_exact_upload_engine_supported,
+		"exact_upload_avoided_bytes":exact_upload_avoided_bytes, "exact_upload_comparison_usec":exact_upload_comparison_usec,
+		"last_exact_upload_reused":last_exact_upload_reused,
 		"scope":"complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"}
+	if _profile_publication: result["publication_boundaries"] = publication_boundary_profile()
+	return result

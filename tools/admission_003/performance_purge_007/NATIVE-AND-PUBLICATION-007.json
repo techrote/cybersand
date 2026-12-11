@@ -1,0 +1,575 @@
+{
+  "schema": "cybersand.007.native-publication-checkpoint.v1",
+  "branch": "mission007/native",
+  "base": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "production_native_inputs_changed": false,
+  "native_rebuilt": false,
+  "main_advanced": false,
+  "physical_gpu_acceptance": false,
+  "files": {
+    "godot/scripts/vapour_source_certificate.gd": "10ddfafbf6d2d870777d3942806fe5469004ed708d65103c4121e179895bd42b",
+    "godot/scripts/simulation_worker.gd": "1884068b02715973d930a838cdfc098e0c47a385f981d68c339907a70994a8b4",
+    "godot/scripts/shared_workbench.gd": "8e28a598ab1b0ab01f352dfdf2e9f4225260f83f6beb848a87b5ff845a3bd3b9",
+    "godot/scripts/main.gd": "2409ab9dba733b4a8ab4c6a958fe1ce92d7a3ecf94892eb72f5155dc7fa3beb4",
+    "godot/tests/test_vapour_seed_scan.gd": "dbaa38137c814786044b33e215355edd9a78714f86d0905e6ae9f98e497233f1",
+    "godot/tests/test_completed_step_paint_status.gd": "873552f55980ec3ba7235a92dadc8e55a72c3a92ce5400e1337d5ed8acd1e8f6",
+    "godot/tests/test_vapour_consumer_scoped_proof.gd": "8706fa34aa8f201b052b0ac5952f709431d3983968a0d5f7fb12abcc0ae0d369"
+  },
+  "features": [
+    {
+      "name": "Vapour RG8 seed classification",
+      "introduced": "51e591b1d0e26e8fc6b20f52a06d1d9586268f6e",
+      "implementation": "a88f1ac3261f6645af51a0662cc069588e5ba9e3",
+      "disposition": "SIMPLIFY",
+      "visual_change": false,
+      "runtime_change": "Existing exact native32byte bitmap replaces per-scan complete-image RG8-to-R8 conversion; every publication guard and literal fallback retained",
+      "evidence": "seed-scan-abba.json",
+      "physical_performance_pending": true
+    },
+    {
+      "name": "Completed Step current owner status",
+      "implementation": "522210f43d8a803570e9b14239154c97ad7e88c6",
+      "disposition": "OPTIONAL",
+      "default": false,
+      "selector": "CYBERSAND_NATIVE_STEP_STATUS=completed_owner",
+      "scope_decision": "Original Step admission test expects paint status to retain ticking phase; proposed private current-owner view changes that interpretation without changing immutable snapshots or ACK authority",
+      "cpu_effect": "Second ABBA whole-processCPU+2.77%; includes startup and hash observer; owner CPU unavailable",
+      "evidence": [
+        "step-status-abba/summary.json",
+        "step-status-process-cpu-abba/summary.json"
+      ]
+    },
+    {
+      "name": "Consumer-needed vapour proof",
+      "implementation": "d12b43948",
+      "disposition": "OPTIONAL",
+      "default": false,
+      "selector": "CYBERSAND_VAPOUR_PROOF_POLICY=consumer_needed",
+      "gate_effect": "Original rendered gate58/59; retained quality-toggle skipped-state assertion fails; separate actual-pixel controls21/21",
+      "evidence": [
+        "vapour-original-consumer_needed/process.json",
+        "vapour-consumer-control-v2/process.json"
+      ]
+    },
+    {
+      "name": "006B owner priority",
+      "implementation": "02ee99eb882890301af2946c4566ab8b64e587eb",
+      "disposition": "OPTIONAL",
+      "default": false,
+      "selectors": [
+        "CYBERSAND_NATIVE_OWNER_POLICY=owner_plus_one",
+        "CYBERSAND_NATIVE_CADENCE_MODE=published_poll"
+      ],
+      "source_runtime_custody": "006b-arm/manifest.json",
+      "scope": "Physical target comparison pending; CPU/frame-tail/participation limitations retained"
+    },
+    {
+      "name": "Wave inert-column/zero-flux and no-wet metadata",
+      "introduction_sources": [
+        "06807a3a484738f612015458c3f61bd2a154814a",
+        "c877383205797aab4408250f6c942867d93e702b",
+        "1957805834dbd07361e5f68b9ee78f3041d9aa9e"
+      ],
+      "disposition": "RETAIN",
+      "reason": "Longer same-host repeat did not reproduce stable adverse short-run observation; no native change selected to fix unproven regression",
+      "physical_performance_pending": true
+    }
+  ],
+  "limits": [
+    "Eleven unticketed historical Step observations unresolved; original hosted operands unavailable",
+    "Ten additional006B worker-participation differences across seven widths unadjudicated",
+    "Historical121-138ms upload interval not reproduced or causally closed on physicalWindows",
+    "Software results do not establish physicalGPU performance or authorize feature rejection",
+    "Original startup and broader qualification obligations remain with final cumulative candidate"
+  ],
+  "raw_evidence_inventory": [
+    {
+      "path": "006b-arm/006b-cadence-production.patch",
+      "bytes": 87855,
+      "sha256": "271d903f2aab9818f3ebde2973355b0557bfcbe675a898f428e8e7c8b8cc3807"
+    },
+    {
+      "path": "006b-arm/manifest.json",
+      "bytes": 54805,
+      "sha256": "cfaf0692929bfec634a2ce1180527116d1ca6dee454b8701a224c5575b71d98e"
+    },
+    {
+      "path": "006b-arm/overlay/godot/scripts/simulation_worker.gd",
+      "bytes": 305542,
+      "sha256": "e75895ad2573ce4fe156009617453ab6999ec65f1be7935ab63835ad2428815a"
+    },
+    {
+      "path": "006b-arm/producer-independent-review-v3.json",
+      "bytes": 48046,
+      "sha256": "d2b33bd151f4d7d6b2deedd9801dc8f46ba8b199e4daa59858f9a638f9a8cf04"
+    },
+    {
+      "path": "006b-arm/producer/16424516814/source-sha.txt",
+      "bytes": 41,
+      "sha256": "23009b7efc583b9fe8c633b84b2de60cdc0dc0772ec67a51a62b6570225a2244"
+    },
+    {
+      "path": "006b-arm/producer/16424516814/toolchain.txt",
+      "bytes": 203,
+      "sha256": "a857b6a8e0a6385e1aeb82531e445eb6f50868c5538d831302ef1d6a4c2b713d"
+    },
+    {
+      "path": "006b-arm/producer/16425640956/candidate-provenance.json",
+      "bytes": 19425,
+      "sha256": "11f52a1fdc4ce875a1a9d45a96dc8fe8a1a59db53b0795a1ae795c478ce79a04"
+    },
+    {
+      "path": "006b-arm/producer/16425640956/source-sha.txt",
+      "bytes": 41,
+      "sha256": "23009b7efc583b9fe8c633b84b2de60cdc0dc0772ec67a51a62b6570225a2244"
+    },
+    {
+      "path": "006b-arm/producer/16425640956/toolchain.txt",
+      "bytes": 141,
+      "sha256": "f98fdba363587b356edff2f39e9ed1ec133eea37829be352d5737c0a3b869b16"
+    },
+    {
+      "path": "completed-step-status-controls-v2.log",
+      "bytes": 2651,
+      "sha256": "a8b3d1e91e7ff8d46e563d193ccea2780e9fc81e9f9a654aff56d3524247a9b7"
+    },
+    {
+      "path": "completed-step-status-controls.log",
+      "bytes": 3048,
+      "sha256": "ce3659b21754d2c0d296d981fd84394d42b6ac84857958140bae3f37c4fc0a57"
+    },
+    {
+      "path": "historical-upload-partition/custody/16425858355-receipt.json",
+      "bytes": 4179,
+      "sha256": "2cb79f9661b50decab8934cb39453bb4201c6770f2182a2503a4ff4877f9ada8"
+    },
+    {
+      "path": "historical-upload-partition/custody/16425858355/acquisition/install.json",
+      "bytes": 807,
+      "sha256": "74b4b0b6a8dc772c6f3eec9fdc10c8f09621b0a0ed2e4d83f0a3c936f05ebcf6"
+    },
+    {
+      "path": "historical-upload-partition/custody/16425858355/windows-candidate/candidate-provenance.json",
+      "bytes": 19425,
+      "sha256": "11f52a1fdc4ce875a1a9d45a96dc8fe8a1a59db53b0795a1ae795c478ce79a04"
+    },
+    {
+      "path": "historical-upload-partition/custody/16425947632-receipt.json",
+      "bytes": 4182,
+      "sha256": "8eed8980f52710e4eef756b5d3e25653f4743bd039c3e2b0ca58b2d42582799f"
+    },
+    {
+      "path": "historical-upload-partition/custody/16425947632/acquisition/install.json",
+      "bytes": 807,
+      "sha256": "74b4b0b6a8dc772c6f3eec9fdc10c8f09621b0a0ed2e4d83f0a3c936f05ebcf6"
+    },
+    {
+      "path": "historical-upload-partition/custody/16425947632/windows-candidate/candidate-provenance.json",
+      "bytes": 19425,
+      "sha256": "11f52a1fdc4ce875a1a9d45a96dc8fe8a1a59db53b0795a1ae795c478ce79a04"
+    },
+    {
+      "path": "historical-upload-partition/raw/16425858355/01-reference/actual-step-boundaries.json",
+      "bytes": 1663293,
+      "sha256": "7e8ff74a9ce52db2f995cc0d188d30949a112c48c7077a165708f8ee9a716f5b"
+    },
+    {
+      "path": "historical-upload-partition/raw/16425858355/02-candidate/actual-step-boundaries.json",
+      "bytes": 1673504,
+      "sha256": "678927d29780da55c8bc8376488e76b5582ccf9f2f227d0502559e4444c2b62c"
+    },
+    {
+      "path": "historical-upload-partition/raw/16425858355/03-candidate/actual-step-boundaries.json",
+      "bytes": 1673423,
+      "sha256": "50365493bb9e5a95012038a713eb862dc8132b02cbc85586b12453b78737b469"
+    },
+    {
+      "path": "historical-upload-partition/raw/16425858355/04-reference/actual-step-boundaries.json",
+      "bytes": 1663357,
+      "sha256": "1414eb4bd89cfb52f6e0440e6919d87eb6c574e60132a8121d36a0a9a2bbfd92"
+    },
+    {
+      "path": "historical-upload-partition/raw/16425947632/01-reference/actual-step-boundaries.json",
+      "bytes": 1522655,
+      "sha256": "4fe09c98201085b4580799bb1dff90a1a3fbc3166bde823ab3ff55ecf7d34478"
+    },
+    {
+      "path": "historical-upload-partition/raw/16425947632/02-candidate/actual-step-boundaries.json",
+      "bytes": 1532437,
+      "sha256": "fa56c2483738bcc9876e5603d2a5905af28a85211162ad3d6dae3ce70a0ee736"
+    },
+    {
+      "path": "historical-upload-partition/raw/16425947632/03-candidate/actual-step-boundaries.json",
+      "bytes": 1532499,
+      "sha256": "5749cd2d4f6bba0f88c94d947f239fa2120faa2f74c9d65e13dcea02a14a475b"
+    },
+    {
+      "path": "historical-upload-partition/raw/16425947632/04-reference/actual-step-boundaries.json",
+      "bytes": 1522541,
+      "sha256": "4aeddf3ed5f50a04ea1ed7ef78ce3ba0c0e05104a2a127c2581bdb0a00900f97"
+    },
+    {
+      "path": "historical-upload-partition/summary.json",
+      "bytes": 1619695,
+      "sha256": "78705aad410ae6bd14f136a7b77107f13deb22f2fe103a75142788632f7d326f"
+    },
+    {
+      "path": "import.log",
+      "bytes": 221,
+      "sha256": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8"
+    },
+    {
+      "path": "native-patch-shapes-initial-observer-refcount-error.log",
+      "bytes": 666,
+      "sha256": "28ec8a352ebdc276d3009d3e9211feaa21505eef563621276b2d462ae84e9fc5"
+    },
+    {
+      "path": "native-patch-shapes.json",
+      "bytes": 23450,
+      "sha256": "3bb8db119d2c36e45f1e7dcf10c4e74e4425ce3b391ff51278fbbd34886700da"
+    },
+    {
+      "path": "native-patch-shapes.log",
+      "bytes": 264,
+      "sha256": "b80eaf646d1e41bd9e10ae3e53e27bfe0b342cefac076584ad848f43a64bb363"
+    },
+    {
+      "path": "original-step-completion.log",
+      "bytes": 832,
+      "sha256": "136840e2a976e997c11dc2ef4ce9b289b1341ddbf79949114b49b6b08643c6b8"
+    },
+    {
+      "path": "original-vapour-certificate.log",
+      "bytes": 279,
+      "sha256": "ea1229ee4f0ae0b6e0b9d0e28fcfff7ef8187c6ed7a61722f5e82e104e9d1616"
+    },
+    {
+      "path": "publication-graphical-small-shader/Xorg.log",
+      "bytes": 54513,
+      "sha256": "f1dae4f037078487313bb2cd292a01e793a72e81700d812dcc03e895ddd01ced"
+    },
+    {
+      "path": "publication-graphical-small-shader/display.log",
+      "bytes": 2079,
+      "sha256": "ec5ead9d53048e7f3e9f3acc1a5e80381ddfed5c08c27bd6f20e2507d40ecee3"
+    },
+    {
+      "path": "publication-graphical-small-shader/process.json",
+      "bytes": 598,
+      "sha256": "8a0b83b5362e372893048a8a1de9255437da00d1b6b3b33ac16abad35a6464cc"
+    },
+    {
+      "path": "publication-graphical-small-shader/process.log",
+      "bytes": 516,
+      "sha256": "38648dc2f48ed75ccc413d36a6032e507277f912d11c0c7ca90fda37624ade9d"
+    },
+    {
+      "path": "publication-graphical/Xorg.log",
+      "bytes": 54350,
+      "sha256": "42d77886a609b6a648c05ed37e10c15ea7901fce916d627f4a5d26f00d6d904b"
+    },
+    {
+      "path": "publication-graphical/display.log",
+      "bytes": 2066,
+      "sha256": "c26d341113219c66102f228571d1cf661a82a9042d17356a2dddb8c0a1460023"
+    },
+    {
+      "path": "publication-graphical/process.json",
+      "bytes": 565,
+      "sha256": "47f6404e2d2a50a7e08f2221e190fc343864b5e707b0dbab80b00eee387f6e88"
+    },
+    {
+      "path": "publication-graphical/process.log",
+      "bytes": 1579,
+      "sha256": "51004b67b3a6df0bb43abd8159fd0ec5105a46c330e8a40aad81d22748fb16f1"
+    },
+    {
+      "path": "publication-headless.json",
+      "bytes": 116501,
+      "sha256": "e0b3afdd6f1f941ca056f08409cf11beec000499928a13da8254137241512dc6"
+    },
+    {
+      "path": "publication-headless.log",
+      "bytes": 235,
+      "sha256": "b814f633fbf012a3ee3893ef7d5ffe699b06726539aed4263287ef7fc94878fc"
+    },
+    {
+      "path": "seed-scan-abba.json",
+      "bytes": 10643,
+      "sha256": "5acbcee491fd31f671cc11901f1316499ec1df12a3725279ec49c4b3ba7b3f25"
+    },
+    {
+      "path": "seed-scan-abba.log",
+      "bytes": 264,
+      "sha256": "315983cd8399c34cb6cd9535d433671233fac02b0f4c4034cb6610a18a710a4b"
+    },
+    {
+      "path": "seed-scan-correctness.log",
+      "bytes": 284,
+      "sha256": "2e13dd6daec568f63d7c87de38b46efeac3fda0271639e9036a16fd306dbf415"
+    },
+    {
+      "path": "seed-scan-missing-native.log",
+      "bytes": 134,
+      "sha256": "d1e4193b0dfd070832326541a07784fca68a103dbbe3093449e3bf68c72fdb28"
+    },
+    {
+      "path": "seed-scan-source-intake.json",
+      "bytes": 1120,
+      "sha256": "54f9b173e0ba27a77ecb1aba89e95e5b0805671b4982d1be6ec005e998a09729"
+    },
+    {
+      "path": "step-status-abba/0-literal-readback.json",
+      "bytes": 129905,
+      "sha256": "7f8fff209615e2aeac7269b607fba5c20a6b443f3528156f249e38f4c78eeecb"
+    },
+    {
+      "path": "step-status-abba/0-literal.json",
+      "bytes": 1696726,
+      "sha256": "be740885fbaf2078a3e2f4eb3d642d01e9aa7f4e93cd09961b818ea8c92003d4"
+    },
+    {
+      "path": "step-status-abba/0-literal.log",
+      "bytes": 2279,
+      "sha256": "8216b3d587e65203f0b76e44592a116b112f861fe38c6b3754e707aad8556420"
+    },
+    {
+      "path": "step-status-abba/1-completed_owner-readback.json",
+      "bytes": 129892,
+      "sha256": "64b1822f453adfdaa2e90931ee86827dd007b5a6b1bf28763900c095dbad9645"
+    },
+    {
+      "path": "step-status-abba/1-completed_owner.json",
+      "bytes": 1698905,
+      "sha256": "608487bcde0b93013d721c5cf50b192057912aae826cd619cf761e45e70e6477"
+    },
+    {
+      "path": "step-status-abba/1-completed_owner.log",
+      "bytes": 2287,
+      "sha256": "42c44440f24cded2b6550cdb24814dff3d2f403b04d89868a0969c85726294e3"
+    },
+    {
+      "path": "step-status-abba/2-completed_owner-readback.json",
+      "bytes": 129895,
+      "sha256": "2fbb9ab93e22901016f17a7119a0ba0a522d4b087fd6b853de3e15c2a848b1e6"
+    },
+    {
+      "path": "step-status-abba/2-completed_owner.json",
+      "bytes": 1700304,
+      "sha256": "0f66d03a77b2debb680437608e8f3d952deb7db3eb6e8081fade07bda87d5c9a"
+    },
+    {
+      "path": "step-status-abba/2-completed_owner.log",
+      "bytes": 2287,
+      "sha256": "98d6a4143b3e300716cf4eb8e28ee41a38405d6bd07d9b837f0b1325a3b60fc5"
+    },
+    {
+      "path": "step-status-abba/3-literal-readback.json",
+      "bytes": 129895,
+      "sha256": "651f319f8ee3f527bd9e92ac706466591343a5ac936b3043d52a54a818536f9c"
+    },
+    {
+      "path": "step-status-abba/3-literal.json",
+      "bytes": 1699496,
+      "sha256": "dd0d06e867262dcc2119a5dc9767bc3a963ddf4dce906ebfb89314e52615fbae"
+    },
+    {
+      "path": "step-status-abba/3-literal.log",
+      "bytes": 2279,
+      "sha256": "f7422a162b881c40f088ea3845de0c55e5af117d7af0d64b4614dfbde7d1ff23"
+    },
+    {
+      "path": "step-status-abba/manifest.json",
+      "bytes": 4341,
+      "sha256": "7f20b11b65940f1c3f1465b6774024376fc67d6d30e420460db00fac19f4328c"
+    },
+    {
+      "path": "step-status-abba/summary.json",
+      "bytes": 41584,
+      "sha256": "171e79d83968db5ec769b64a4d3abaa599576f3c7723d8b3db88a8ef97833c0f"
+    },
+    {
+      "path": "step-status-process-cpu-abba/0-literal-readback.json",
+      "bytes": 129904,
+      "sha256": "13b3518942e3665f7e60c25cc4f820deeba741336bbe9d6f8d755c9a2dc6d89a"
+    },
+    {
+      "path": "step-status-process-cpu-abba/0-literal.json",
+      "bytes": 1702314,
+      "sha256": "eba25de6fc7332da4a6fdf8dc40569c90e8172d1aaa43cc506f5fc9aea9dc253"
+    },
+    {
+      "path": "step-status-process-cpu-abba/0-literal.log",
+      "bytes": 2291,
+      "sha256": "631f52fbc5c662701d13b39c7e415ad41d10c8a3d0bf097bb08cf35fe2bba896"
+    },
+    {
+      "path": "step-status-process-cpu-abba/1-completed_owner-readback.json",
+      "bytes": 129895,
+      "sha256": "f27aa468a8fabf19116b27ef0584747abbb7044074d6d50247ea555cfb1a9a61"
+    },
+    {
+      "path": "step-status-process-cpu-abba/1-completed_owner.json",
+      "bytes": 1698116,
+      "sha256": "04c226b8b1ca00760b04b8cab9706add1091cfee10236b38d8e98672af3306cc"
+    },
+    {
+      "path": "step-status-process-cpu-abba/1-completed_owner.log",
+      "bytes": 2299,
+      "sha256": "6974cb2acf21ec5f722b8d9116f73a91d2a603fe1ac9b4232740451bbe91049e"
+    },
+    {
+      "path": "step-status-process-cpu-abba/2-completed_owner-readback.json",
+      "bytes": 129891,
+      "sha256": "748418f3c706e8e2fa1fcdc078049c8f8d9b3f85ec0d240b12c5b9e39e4df212"
+    },
+    {
+      "path": "step-status-process-cpu-abba/2-completed_owner.json",
+      "bytes": 1701055,
+      "sha256": "08d2689dfd89b7305cc79c7e897506110f7596386964eb6d39f9bd3bae0dfca4"
+    },
+    {
+      "path": "step-status-process-cpu-abba/2-completed_owner.log",
+      "bytes": 2299,
+      "sha256": "dcb7f383e7940c04c8992f52890732edd3905addad1accd14edcf8cc51abb84c"
+    },
+    {
+      "path": "step-status-process-cpu-abba/3-literal-readback.json",
+      "bytes": 129892,
+      "sha256": "76481d47f41be3ea244f7e4e86465203bd49db04c2fd6555e43a9f61b9041726"
+    },
+    {
+      "path": "step-status-process-cpu-abba/3-literal.json",
+      "bytes": 1703234,
+      "sha256": "111e50785d34d3aa83c1b5a07383d1d5b80b7a516386a044340b7e70dfa3dc43"
+    },
+    {
+      "path": "step-status-process-cpu-abba/3-literal.log",
+      "bytes": 2291,
+      "sha256": "abf44e168cc1aede4156d3171cd95e510b1349be3071b9e2bd4d23dd16d0d02f"
+    },
+    {
+      "path": "step-status-process-cpu-abba/manifest.json",
+      "bytes": 7324,
+      "sha256": "21ffd16c5c189d33742ce9d1f744271f2968acd08bdcea1e0e584856efd47543"
+    },
+    {
+      "path": "step-status-process-cpu-abba/summary.json",
+      "bytes": 37782,
+      "sha256": "19a62bb3de422e01f87801aa7ddfe1afca7296323920ea7281b4683bf6065fc4"
+    },
+    {
+      "path": "vapour-consumer-control-v2/Xorg.log",
+      "bytes": 54205,
+      "sha256": "6b2f12814016eb299e8c8b7647cafbcf3499c440627dec73a2dbd30e0d14398a"
+    },
+    {
+      "path": "vapour-consumer-control-v2/display.log",
+      "bytes": 2071,
+      "sha256": "43b783c6dfb5ce270348015a8e58623a5121999404f389814eefc9ee04f97982"
+    },
+    {
+      "path": "vapour-consumer-control-v2/process.json",
+      "bytes": 596,
+      "sha256": "8056abd9fd51658109a0ccfa4423ded63df84c73c8e9a477ab3ec70ec7e828e0"
+    },
+    {
+      "path": "vapour-consumer-control-v2/process.log",
+      "bytes": 587,
+      "sha256": "6facd7452532ca8d9eb47cdbab80e64062fcea91ec189a5d04feb4bc77d3225a"
+    },
+    {
+      "path": "vapour-consumer-control/Xorg.log",
+      "bytes": 54202,
+      "sha256": "aad954c92f9e80b0dddafb37fac510db958c2720d412df7e62caa5de2dc0a742"
+    },
+    {
+      "path": "vapour-consumer-control/display.log",
+      "bytes": 2068,
+      "sha256": "3c504935cdc5f65597f7eef8823a34e81e2245e6300108cf32cb029659668582"
+    },
+    {
+      "path": "vapour-consumer-control/process.json",
+      "bytes": 596,
+      "sha256": "a18ef31f457e9277265ec3f35351bf1d1a1d4f613cc7c54ae312fed2b36804cd"
+    },
+    {
+      "path": "vapour-consumer-control/process.log",
+      "bytes": 911,
+      "sha256": "483f458fbe0c8a82ab5c86a0721b985c9dcb799b6faf8c87a289e8f39db11052"
+    },
+    {
+      "path": "vapour-original-consumer_needed/Xorg.log",
+      "bytes": 54210,
+      "sha256": "31e0d81622eacfa21d75e499f3f76a577cdd2c61dddf159f78bb9fe94ffba732"
+    },
+    {
+      "path": "vapour-original-consumer_needed/display.log",
+      "bytes": 2076,
+      "sha256": "36cce33f1b6b1d653ade3f48fd522ea93f5bd6384b79b6562ce4225946ab9656"
+    },
+    {
+      "path": "vapour-original-consumer_needed/process.json",
+      "bytes": 594,
+      "sha256": "e4ee406b9640a3e6d1614e25707a8d1e4bf991f13a04f9fa715eb3085eb308b9"
+    },
+    {
+      "path": "vapour-original-consumer_needed/process.log",
+      "bytes": 946,
+      "sha256": "724f6cb3b498431808f10054ab642b0a7380557e883ebec656afd5b74a285c46"
+    },
+    {
+      "path": "vapour-original-published/Xorg.log",
+      "bytes": 54204,
+      "sha256": "10981c42a49b8bf709ab59520fe43f179c40619c53629f258f3ef8fd8ee2183c"
+    },
+    {
+      "path": "vapour-original-published/display.log",
+      "bytes": 2070,
+      "sha256": "43a0d8e142d053d37a608316744ca5c707558fce139213f1c0d1a6a9533e6b92"
+    },
+    {
+      "path": "vapour-original-published/process.json",
+      "bytes": 593,
+      "sha256": "708e87cea84fa19c9024cf557f251818f55a12cae1068a726bd6f352ae663670"
+    },
+    {
+      "path": "vapour-original-published/process.log",
+      "bytes": 584,
+      "sha256": "969fdf9d499c0710d77ef8918328712fca50306f3020da9330e9fee25765a8df"
+    }
+  ],
+  "historical_upload_partition": {
+    "path": "historical-upload-partition/summary.json",
+    "schema": "CYBERSAND-007-HISTORICAL-UPLOAD-PARTITION-V1",
+    "backend_mean_share_percent": [
+      99.0854,
+      99.0586,
+      98.9931,
+      99.0449
+    ],
+    "gpu_execution_attributed": false,
+    "physical_owner_hardware": false,
+    "original_run": "48589240923",
+    "original_artifacts": [
+      "16425858355",
+      "16425947632"
+    ]
+  },
+  "native_padded_patches": {
+    "path": "native-patch-shapes.json",
+    "record_count": 40,
+    "failures": 0,
+    "padded_reachable_extent": [
+      317,
+      259
+    ],
+    "visible_row_bytes": 122,
+    "stride_bytes_observed": [
+      124,
+      126,
+      128
+    ],
+    "gameplay_frequency_claim": false
+  }
+}

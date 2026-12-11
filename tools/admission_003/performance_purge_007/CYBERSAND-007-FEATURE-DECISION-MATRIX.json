@@ -1,0 +1,270 @@
+{
+  "schema": "cybersand.performance-purge007.feature-decision-matrix.v1",
+  "as_of_utc": "2026-12-11T04:47:53Z",
+  "disposition": "Experimental / Draft / HOLD",
+  "merge_authorized": false,
+  "product_source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+  "product_tree": "40a3a1639493967862c950aaf5d8a23217368def",
+  "accepted_main": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+  "published_B": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "physical_gpu_acceptance": false,
+  "policy": "Hardware-accelerated gameplay decides substantial graphical feature retention. Software-renderer results are not extrapolated to TITAN RTX. No valuable graphical feature has been permanently removed.",
+  "decisions": [
+    {
+      "id": "dual-material-history",
+      "feature": "Current/previous material histories",
+      "disposition": "RETAIN",
+      "configuration": "Existing accepted-main presentation preserved",
+      "user_facing_benefit": "Supports interpolation and coherent current/previous presentation",
+      "performance_effect": "No isolated owner-GPU cost established; inherited direct rendering was expensive on llvmpipe",
+      "conditions_and_limits": "No removal or single-history default before physical and visual comparison"
+    },
+    {
+      "id": "material-effects",
+      "feature": "Material finishes and animated effects",
+      "disposition": "RETAIN",
+      "configuration": "Existing graphical material behavior preserved",
+      "user_facing_benefit": "Distinct material appearance, animation and authored effects",
+      "performance_effect": "The 68.487ms direct simple-finish arm and 54.592ms cached full-effects arm change both material finish and cache architecture; this is a confounded software comparison, not isolated finish cost.",
+      "conditions_and_limits": "Preserve ablation as a comparison; no visual downgrade selected"
+    },
+    {
+      "id": "hdr-glow-composition",
+      "feature": "HDR emission, glow and composition",
+      "disposition": "RETAIN",
+      "configuration": "Existing inherited rendering preserved",
+      "user_facing_benefit": "Bright emissive material response and final visual composition",
+      "performance_effect": "Accepted main already contains these mechanisms; 007 has not measured their isolated physical cost",
+      "conditions_and_limits": "Owner hardware and representative screenshots required for substantial scope changes"
+    },
+    {
+      "id": "palette-grid-cache",
+      "feature": "Bounded palette grid cache",
+      "disposition": "RETAIN",
+      "configuration": "Existing guarded cache retained",
+      "user_facing_benefit": "Avoids repeated expensive material evaluation over physical pixels",
+      "performance_effect": "Fixed-input llvmpipe Water: main direct145.340ms, B direct144.883ms, B cache54.592ms; not gameplay FPS",
+      "conditions_and_limits": "Do not remove useful cache based on surrounding architecture complexity"
+    },
+    {
+      "id": "compact-rgba",
+      "feature": "Single RGBA16F palette cache storage",
+      "disposition": "OPTIONAL",
+      "configuration": "Default OFF; rgba-only or render-union profile",
+      "user_facing_benefit": "Same material evaluation and final pixels with one cached sample instead of RGB/alpha pair",
+      "performance_effect": "The original 33 compact numerical cases passed on Linux and Windows ANGLE/WARP. Historical cb372 public Apply failed inherited native constructor options; 8eed installed all four correct mode1/2 worlds but failed the later Pause projection, with zero accepted timed frames. Those failures remain preserved. On selected311, the unchanged four-cell public Apply/reset campaign passed: coverage-paired33 frames/335 final native ticks, coverage-RGBA51/494, oriented-RGBA51/468, oriented-paired32/374. Paired cache declined before/after; compact RGBA was active at968×548 with its source-bound writer before/after. This demonstrates the actual comparison paths at the original480×270 Water Lab view. Completed work differs, and no final-trajectory equivalence or physical GPU speedup is established.",
+      "conditions_and_limits": "Ordinary PF mode0 already fits the paired cache at the tested normal view. The capacity cliff applies to Water Lab coverage/oriented modes1/2. Full-history original tolerance results must not be described as bit-exact. Physical performance remains unmeasured."
+    },
+    {
+      "id": "vapour-seed-scan",
+      "feature": "Vapour source seed classification",
+      "disposition": "SIMPLIFY",
+      "configuration": "Enabled in experimental CPU candidate; literal fallback retained",
+      "user_facing_benefit": "Preserves exact Smoke/Steam presence without duplicate RG8-to-R8 conversion",
+      "performance_effect": "1084 assertions/541 cases; roughly2.7x isolated scan improvement across512/1024/2048 extents",
+      "conditions_and_limits": "No native source change; old/refused helper andR8 paths retain literal behavior"
+    },
+    {
+      "id": "padded-row-copy",
+      "feature": "Validated padded-row image compaction",
+      "disposition": "SIMPLIFY",
+      "configuration": "Enabled only for rows>=16bytes; literal and narrow paths retained",
+      "user_facing_benefit": "Same patch bytes with less interpreted per-byte copying",
+      "performance_effect": "528 measured/oracle samples;16x1024rows560.88->108.67us;4096x128rows16824.54->490us; no gameplay-frequency estimate",
+      "conditions_and_limits": "Independent source review, native packet occurrence and original264/264 upload+handoff controls passed"
+    },
+    {
+      "id": "006a-neighbours",
+      "feature": "006A Water neighbour reuse",
+      "disposition": "OPTIONAL",
+      "configuration": "Default OFF; water-only or render-union profile",
+      "user_facing_benefit": "Eliminates duplicate four-neighbour material-ID gather without visual change",
+      "performance_effect": "Original donor software Water mean improvement2.1783%; no physical acceleration established; combined numerical controls passed",
+      "conditions_and_limits": "Integrated source guard and vapour hash overlap reconciled; Windows source OFF/ON108 assertions each and focused original numerical controls passed. Physical combined application comparison remains required."
+    },
+    {
+      "id": "006c-upload",
+      "feature": "006C exact material upload reuse",
+      "disposition": "OPTIONAL",
+      "configuration": "Default OFF; upload-only or render-union profile",
+      "user_facing_benefit": "Can skip an identical owned texture transfer while preserving synchronous certification",
+      "performance_effect": "Original donor active-scene adverse results retained. Combined Windows exact-upload114 assertions/18actualreadbacks PASS; actual hardware cost/benefit unmeasured.",
+      "conditions_and_limits": "Complete ownership/bytes/callback guards retained; do not make universal default"
+    },
+    {
+      "id": "006c-emission",
+      "feature": "006C emission reuse",
+      "disposition": "OPTIONAL",
+      "configuration": "Default OFF; emission-only or render-union profile",
+      "user_facing_benefit": "Can avoid repeated identical emission work",
+      "performance_effect": "Combined Windows1081 assertions/86scenarios/362rawHDRfiles passed. Donor active botanical/mechanical overhead remains adverse evidence; no owner GPU result.",
+      "conditions_and_limits": "Preserve all adverse evidence and retain literal rendering"
+    },
+    {
+      "id": "publication-certificates",
+      "feature": "Material-domain and vapour ownership certificates",
+      "disposition": "RETAIN",
+      "configuration": "Current safety proofs preserved; CPU seed operation simplified separately",
+      "user_facing_benefit": "Protects cached rendering against mutable images, shader changes, foreign and nested updates",
+      "performance_effect": "New retained WARP Water profile: domain classification mean1.088ms, companion begin1.297ms, payloadduplicate2.789us, measured domain/companioncallbacks15.263/0.789us; these do not dominate the237.634msImageTexture.update interval.",
+      "conditions_and_limits": "Preserve proofs. Callback spans inclusive/overlapping; current measurements do not isolate driver or physicalGPU work."
+    },
+    {
+      "id": "publication-diagnostics",
+      "feature": "Publication subcall clocks",
+      "disposition": "OPTIONAL",
+      "configuration": "Default OFF; publication-profile",
+      "user_facing_benefit": "Distinguishes CPU duplication/classification/retirement/texture calls/callbacks",
+      "performance_effect": "Exact-source WindowsOFF/ONfunctionalPASS;19one-to-one complete ONprofiles. Added status acquisition mean139.842us outsideouteruploadclock. Diagnostic remains optional and changes scheduling.",
+      "conditions_and_limits": "Kit004 common observer lacks complete per-upload nested populations; separate executed a5observer retains all19. No OFF/ONFPS inference; CPU wall spans may overlap."
+    },
+    {
+      "id": "full-image-publication",
+      "feature": "Full-image texture publication and two texture slots",
+      "disposition": "RETAIN",
+      "configuration": "Original authority path preserved",
+      "user_facing_benefit": "Presents exact completed images while retaining previous history",
+      "performance_effect": "Inherited before006C. New WARP Water mean outerupload245.989ms; actualImageTexture.update237.634ms,96.60%outer. Payloadduplicate2.789us and measuredcallbacks are small. No ownerhardware measurement.",
+      "conditions_and_limits": "Do not call update-call wall time GPUexecution. No texture set_image/allocation call occurred in these19samples; internaldriverallocation/waits remainunmeasured."
+    },
+    {
+      "id": "snapshot-generation-ownership",
+      "feature": "Snapshot, generation and retirement authority",
+      "disposition": "RETAIN",
+      "configuration": "No authority relaxation",
+      "user_facing_benefit": "Safe cancellation, replacement, completed-image identity and lifecycle",
+      "performance_effect": "Snapshot/retirement subcosts not fully isolated; existing metrics should guide changes",
+      "conditions_and_limits": "Original generation,Step,retirement,reopen and mechanical lifecycle controls remain applicable"
+    },
+    {
+      "id": "006b-owner-priority",
+      "feature": "006B scoped owner_plus_one policy",
+      "disposition": "OPTIONAL",
+      "configuration": "Separate genuine02ee runtime comparison; no primary default",
+      "user_facing_benefit": "Can reduce runnable-owner scheduling delay",
+      "performance_effect": "Donor ready-to-runningp9958.3314->0.0348ms, restored priority58.4104ms; throughput+3.94% in one fixed-work case; CPU/frame tails adverse",
+      "conditions_and_limits": "Genuine02ee runtime required; combined physical rendering tradeoff pending",
+      "participation_review": "007 bounded source review classifies recorded counters as task-claim scheduling observations. Original false/UNRESOLVED receipts and owner admission decision remain unchanged; original sweep also changed waiting policy."
+    },
+    {
+      "id": "006b-deadline-wait",
+      "feature": "006B alternative remaining-deadline waiting",
+      "disposition": "OPTIONAL",
+      "configuration": "Isolated comparison; published_poll remains preferred experiment",
+      "user_facing_benefit": "Alternative waiting behavior",
+      "performance_effect": "No clear combined-product benefit established here",
+      "conditions_and_limits": "Original high-resolution timer is already functional; no timer redevelopment selected"
+    },
+    {
+      "id": "006b-quiescence-default",
+      "feature": "006B copy/lock Step quiescence as default",
+      "disposition": "REJECT",
+      "configuration": "Not integrated as a default; source33617b retained",
+      "user_facing_benefit": "Repairs immediate gallery status predicates",
+      "performance_effect": "Increases copying, locking and CPU; exact historic failing operands absent",
+      "conditions_and_limits": "Reject default promotion, not status correctness; original implementation remains recoverable"
+    },
+    {
+      "id": "simple-step-owner-view",
+      "feature": "007 authoritative completed-owner Step status view",
+      "disposition": "OPTIONAL",
+      "configuration": "Separate source522210f4; not primary",
+      "user_facing_benefit": "Can reflect acknowledged paused owner without new image/snapshot copying",
+      "performance_effect": "1024actualMainSteps retained identical work/physical/image digest; immediate predicates improved, but CPU/tails adverse and original copied-packet contract differs",
+      "conditions_and_limits": "Original268-check default contract remains unchanged;11unticketed cases not closed"
+    },
+    {
+      "id": "native-water-solver",
+      "feature": "Accepted native Water solvers and throughput paths",
+      "disposition": "RETAIN",
+      "configuration": "No solver or cap/cadence change",
+      "user_facing_benefit": "Accepted Water behavior and controls",
+      "performance_effect": "13440 measured native ticks across two campaigns; all matched physical/work identities; initial short Wave regression not reproduced in longer repeat",
+      "conditions_and_limits": "No speculative native rebuild or scheduling claim from noisy short runs"
+    },
+    {
+      "id": "botanical-mechanical-features",
+      "feature": "Active botanical and mechanical features",
+      "disposition": "RETAIN",
+      "configuration": "Preserved and included in physical comparison planning",
+      "user_facing_benefit": "New growth and coupled-body functionality",
+      "performance_effect": "Donor active-scene adverse observations retained; feature-equivalent main comparisons may be unavailable",
+      "conditions_and_limits": "Preserve graphical features pending physical evidence. Original Mature Windows1200deadline failed during damage response after32768growth+257rest; originalgate remainsFAIL. Separate inherited mechanical snapshot copies have an isolated validatedsimplification."
+    },
+    {
+      "id": "regional-reuse",
+      "feature": "Regional presentation reuse",
+      "disposition": "OPTIONAL",
+      "configuration": "Inherited default OFF",
+      "user_facing_benefit": "Potential reuse of unchanged bounded regions",
+      "performance_effect": "Proof and active costs remain conditional; compactRGBA conservatively refuses static-region reuse",
+      "conditions_and_limits": "No weakened proof; literal path remains available"
+    },
+    {
+      "id": "native-projection-shortcuts",
+      "feature": "Existing native projection and inactive-feature shortcuts",
+      "disposition": "RETAIN",
+      "configuration": "Unchanged B implementation",
+      "user_facing_benefit": "Skips authoritatively empty chunks/absent work where already proven",
+      "performance_effect": "Several proposed native shortcuts already present; no duplicate native change. Physical-usable snapshot overhead now separately measured in isolated C1/C2CPU experiment.",
+      "conditions_and_limits": "Do not rebuild to duplicate existing optimizations; collect existing snapshot/projection counters first"
+    },
+    {
+      "id": "usable-discarded-snapshot",
+      "feature": "Discarded physical-usable Step snapshot",
+      "disposition": "SIMPLIFY",
+      "configuration": "C2 structural change retained in selected311; sealed C2source950 and Kit004cb372 remain exact CPU comparison products.",
+      "user_facing_benefit": "Avoids constructing a full detached return value when the existing worker deliberately ignores it; publicstep API unchanged",
+      "performance_effect": "Same-host ABC/CBA suspended-owner worker call mean47.501->29.043us(one),260.093->157.546us(eight),6961.374->118.344us(sparse6/4096); no solver or gameplayFPS claim",
+      "conditions_and_limits": "Inherited accepted-main inefficiency. The original baseline/C1/C2 experiment passed848 assertions per source and preserved complete detached owner snapshots/native revisions. The separate C2 source95016ff passed generation24, Step268, retirement118, mechanical156 and original Main125, plus both portable launch profiles. These are retained C2 observations, not newly executed311 cases. Selected311 keeps the structural source change; its actual affected controls and ordinary launch results have their own receipts. No solver or physical FPS claim. The C2 experiment required no native rebuild; the later Water constructor correction used genuine7e.",
+      "lock_scope": "Parent source review: eliminated discarded snapshot was constructed while the existing owner mutex was held. Reduced work is established; lock contention or response latency was not measured."
+    },
+    {
+      "id": "usable-duplicate-publication",
+      "feature": "Duplicate base actor copy during physical snapshot publication",
+      "disposition": "SIMPLIFY",
+      "configuration": "C2 structural change retained in selected311; sealed C2source950 and Kit004cb372 remain exact CPU comparison products.",
+      "user_facing_benefit": "Builds detached published actor rows once and preserves copying of every other owner field",
+      "performance_effect": "Snapshotmean17.635->16.194us(one),97.450->84.648us(eight),6030.132->68.758us(sparse6/4096);432retained64-callblocks across experiment; block tails not individual-call latency",
+      "conditions_and_limits": "Inherited accepted-main inefficiency. The original baseline/C1/C2 experiment passed848 assertions per source and preserved complete detached owner snapshots/native revisions. The separate C2 source95016ff passed generation24, Step268, retirement118, mechanical156 and original Main125, plus both portable launch profiles. These are retained C2 observations, not newly executed311 cases. Selected311 keeps the structural source change; its actual affected controls and ordinary launch results have their own receipts. No solver or physical FPS claim. The C2 experiment required no native rebuild; the later Water constructor correction used genuine7e."
+    },
+    {
+      "id": "consumer-needed-vapour-proof",
+      "feature": "Disabled-consumer vapour proof policy",
+      "disposition": "OPTIONAL",
+      "configuration": "Separate recoverable d12b43948; defaultOFF and excludedprimary",
+      "user_facing_benefit": "Can decline proof work while trail consumer disabled, retaining literalrendering onreenable",
+      "performance_effect": "Originalrendered58/59 retained, quality-toggle skipped-state assertionfails; independentactualpixel21/21passes. No ownerperformance established.",
+      "conditions_and_limits": "Do not rewrite originaltest; source scope decision required. Normallyenabledconsumer and selectednativebitmap alreadyremoveavoidablecost."
+    },
+    {
+      "id": "legacy-native-water-options",
+      "feature": "Legacy Water destination construction and native ownership",
+      "disposition": "SIMPLIFY",
+      "configuration": "Selected311 uses genuinely compiled7e native; original five native controls and341 supplemental checks, ordinary launches and focused actual owner/four-cell controls passed.",
+      "user_facing_benefit": "Preserves valid PressureFlow construction while allowing admitted legacy Water destinations to replace the prior world safely",
+      "performance_effect": "Original four public Apply/reset cases were rejected before any accepted frame population; no FPS or solver-throughput improvement claimed",
+      "conditions_and_limits": "Four bridge constructors byte-identical on accepted main. Candidate clears only destination-incompatible options and releases prior Workbench ownership only after admitted legacy replacement. Original validation and full163input custody retained. Full163native/build input equality binds7e to311; no second native rebuild. Correctness repair is not a measured gameplay performance gain."
+    },
+    {
+      "id": "water-request-completion",
+      "feature": "Public Water request completion and retained actor lifecycle",
+      "disposition": "SIMPLIFY",
+      "configuration": "Selected311 after actual owner42/0 and all four unchanged public Water cells passed in run48712081208.",
+      "user_facing_benefit": "Uses existing request serial/generation authority, preserves previous actor and pause state on refusal, retires stale body/sample metadata only after success",
+      "performance_effect": "Correctness and functional-access repair; no physical performance acceptance claimed",
+      "conditions_and_limits": "Actual refusals retain previous owner, success retires copied Workbench state, and real reference bodies continue:3 bodies/27 result values, tick0→3. Original request/generation/Step predicates unchanged. Eight earlier original application controls remain8eed evidence, not new311 execution."
+    },
+    {
+      "id": "generic-pause-ack-projection",
+      "feature": "Existing exclusive-owner pause acknowledgement in legacy Water snapshots",
+      "disposition": "SIMPLIFY",
+      "configuration": "Selected311; common projection of the existing owner scalar. Focused actual owner42/0, original paused-intent302/0, original Step268/0 and all4public Water cells passed.",
+      "user_facing_benefit": "Makes already-authoritative generic Pause acknowledgement available after the old Workbench extent is correctly retired",
+      "performance_effect": "Functional status correction only; moves one existing scalar with no new copy, lock, native work or scheduler policy",
+      "conditions_and_limits": "Authenticated8eed raw shows all4native contexts paused but ACK absent; exact old failures are retained. Fresh311 owner control records request4→5/ACK5 with native and snapshot paused. Existing ACK writers, generation/Step fences and strict helper predicates unchanged. Accepted-main already contains the conditional projection; first introduction was not bisected. The11historical unticketed observations remain unresolved."
+    }
+  ],
+  "production_godot_tree": "de1dcdf3ee69ec53a7a8df2efb0e0b409a37e31e",
+  "delivery_status": "Seven-source Kit004 plus selected Water Lab Candidate002; earlier C2 and8eed products retained with their own source-scoped results"
+}

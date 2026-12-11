@@ -517,10 +517,13 @@ func construction_status() -> bool:
 		return false
 	native = wave().get("construction_options",{}).duplicate(true)
 	require(native.get("pressure_gas_compartment_capacity",0) == 1024,"native default PF capacity")
+	spray.refresh(host.tower_context)
+	require(spray._pf_capacity_applied.text == "native 1024","visible capacity reports native default")
 	spray._pf_c2048.button_pressed = true
 	spray.refresh(host.tower_context)
 	require(spray._wave_status.text.contains("STAGED") and spray._wave_status.tooltip_text.contains("PF compartment capacity"),
 		"unapplied PF capacity is visibly staged")
+	require(spray._pf_capacity_applied.text == "native 1024","staged C2048 does not fabricate native application")
 	before = generation()
 	spray._apply_wave()
 	await until(idle,"same-law capacity refusal settled")
@@ -532,6 +535,8 @@ func construction_status() -> bool:
 		return false
 	require(wave().get("construction_options",{}).get("pressure_gas_compartment_capacity",0) == 2048,
 		"fresh constructor actually applies PF capacity")
+	spray.refresh(host.tower_context)
+	require(spray._pf_capacity_applied.text == "native 2048","visible capacity confirms fresh native C2048")
 	observe("construction_status_pressure_capacity")
 	spray._stage_plain_freemass()
 	before = generation()

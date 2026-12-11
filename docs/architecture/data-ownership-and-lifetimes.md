@@ -6,7 +6,7 @@ status: Current
 scope: Current resource owners, mutation windows, publication retirement and allocation limits; proposed resources are explicitly separated
 keywords: [ownership, lifetime, chunks, immutable lease, render handoff, body mask, queue]
 related-documents: [simulation-tick-and-threading.md, rendering-and-gameplay-bridges.md, ../reference/interfaces-and-message-contracts.md, ../reference/invariants.md]
-last-reviewed: 2026-12-07
+last-reviewed: 2026-12-11
 ---
 
 # Data ownership and lifetimes
@@ -381,6 +381,16 @@ separates the original hang, packed-storage proof and final source proof.
 Level export clears transient obstacles; coupling must be rebuilt before the
 next cellular tick. Import builds a validated candidate before replacing World.
 See [level saves](../reference/level-saves-and-replay.md) for the exact scope.
+
+**007 experimental Water successor:** the four legacy constructors in
+[CyberDemoBridge](../../godot/native_extension/cyber_demo_bridge.hpp) retire the
+old Workbench adapter/coupling owner only after candidate validation and the
+successful World swap. `import_physical_state` retains its separate path.
+Main keeps the old actor graph until matching request/applied/new-generation
+acknowledgement; worker packet retirement also follows successful installation.
+These source changes preserve exclusive ownership and immutable publication.
+The [source/runtime and qualification scope](../operations/performance-purge-007.md#workbench-to-water-feel-successor)
+does not imply complete host replay or accepted-main admission.
 
 **Approved:** future reconfiguration drains affected work before replacing
 storage, then resumes on a whole tick. **Planned:** active-only next buffers,

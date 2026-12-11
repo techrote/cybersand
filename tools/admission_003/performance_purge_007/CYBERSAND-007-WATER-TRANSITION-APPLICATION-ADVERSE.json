@@ -1,0 +1,130 @@
+{
+  "schema": "cybersand007.transition-portable-application-adverse.v1",
+  "application_source": "8eed45faa2033888e109a1a907e84950cec386f6",
+  "source_tree": "9c38075f3ed762ff246de1948956bdb9801c70ed",
+  "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+  "native_sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e",
+  "run": 48706916918,
+  "job": 149720300945,
+  "orchestration_source": "9b953c96e0731c510a920fa926ec20e0a2db3297",
+  "overall_status": "FAILED",
+  "independent_readback": "Delivery specialist read exact terminal job log and GitHub artifact metadata. Full operand extraction remains separate; no runtime causal conclusion is asserted.",
+  "artifact": {
+    "id": 16485171874,
+    "bytes": 10600402,
+    "sha256": "5574ab430d114ca217f29ce27927d60278cc10416dd24aac78290ce3c8975aa9",
+    "expires_at": "2027-03-11T03:35:21Z",
+    "url": "https://github.com/techrote/cybersand/actions/runs/48706916918/artifacts/16485171874"
+  },
+  "completed_original_scope": {
+    "processes": 9,
+    "includes_import": true,
+    "cases": [
+      {
+        "name": "test_water_feel_controller",
+        "scope": "Original transactional rejection/body collision and desktop/Web blind lifecycle",
+        "process_status": "PASS"
+      },
+      {
+        "name": "test_render_world_generation",
+        "assertions": 24,
+        "process_status": "PASS"
+      },
+      {
+        "name": "test_workbench_step_completion_admission",
+        "assertions": 268,
+        "process_status": "PASS"
+      },
+      {
+        "name": "test_workbench_response_retirement",
+        "assertions": 118,
+        "process_status": "PASS"
+      },
+      {
+        "name": "test_liquid_water_reference_body",
+        "assertions": 75,
+        "process_status": "PASS"
+      },
+      {
+        "name": "test_cumulative_mechanical_scene_lifecycle",
+        "assertions": 156,
+        "process_status": "PASS"
+      },
+      {
+        "name": "test_workbench_response_retirement_production_owned",
+        "assertions": 118,
+        "process_status": "PASS"
+      },
+      {
+        "name": "test_cumulative_mechanical_workbench",
+        "assertions": 125,
+        "display": "Windows",
+        "renderer": "ANGLE",
+        "process_status": "PASS"
+      }
+    ],
+    "counted_assertions": 884,
+    "uncounted_passed_controller": true,
+    "confirmation_scope": "Original process logs and application assertion markers verified; exact control.json case-reader fields are pending authenticated operand extraction",
+    "case_reader_readback": "PENDING"
+  },
+  "additive_owner": {
+    "name": "test_waterlab_owner_transition_007",
+    "status": "PARSE_REFUSAL",
+    "path": "godot/tests/test_waterlab_owner_transition_007.gd",
+    "line": 291,
+    "elapsed_seconds": 0.388,
+    "exit_code": 1,
+    "reason": "Variant inference warning treated as parse error",
+    "executed_behavior": false
+  },
+  "public_waterlab_cells": [
+    {
+      "fixture": "waterlab-coverage",
+      "rgba": false,
+      "status": "FAIL",
+      "reason": "native Pause acknowledgement: timeout",
+      "timed_frames": 0
+    },
+    {
+      "fixture": "waterlab-coverage",
+      "rgba": true,
+      "status": "FAIL",
+      "reason": "native Pause acknowledgement: timeout",
+      "timed_frames": 0
+    },
+    {
+      "fixture": "waterlab-oriented",
+      "rgba": true,
+      "status": "FAIL",
+      "reason": "native Pause acknowledgement: timeout",
+      "timed_frames": 0
+    },
+    {
+      "fixture": "waterlab-oriented",
+      "rgba": false,
+      "status": "FAIL",
+      "reason": "native Pause acknowledgement: timeout",
+      "timed_frames": 0
+    }
+  ],
+  "recommendation": "Retain separately qualified ordinary portable; hold selected recommendation and Water Feel owner add-on until actual failure operands and correction qualify",
+  "unchanged": {
+    "sealed_portable_sha256": "e737eadc28ec42373fb333511e13c1713294f30eb83f3328467d0e0f751c18cd",
+    "ordinary_launches": "Both already PASS; not repeated or invalidated by inference",
+    "native_direct_controls": "341/0 plus five retained original native cases remain separate PASS",
+    "kit004": true,
+    "c2": true
+  },
+  "wrapper": {
+    "branch": "integration/admission-003-performance-purge-007-waterlab-addon",
+    "source": "8ba2a3322006d163328ff7433df9b88a12b05c34",
+    "request_absent": true,
+    "executed": false,
+    "sealed": false,
+    "failed_gate_accepted": false
+  },
+  "physical_acceptance": false,
+  "merge_authorized": false,
+  "pr966_ready": false
+}

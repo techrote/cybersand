@@ -14,6 +14,7 @@ var _spray := CheckButton.new()
 var _jet := CheckButton.new()
 var _pf_gas := CheckButton.new()
 var _pf_c2048 := CheckButton.new()
+var _pf_capacity_applied := Label.new()
 var _pf_fast_gas := CheckButton.new()
 var _pf_bulk := CheckButton.new()
 var _pf_pour := CheckButton.new()
@@ -299,8 +300,10 @@ func build(owner: Control, parent: Control, row_factory: Callable, jet_point: Ca
 	_pf_gas.button_pressed = true
 	_pf_gas.tooltip_text = "PressureFlow gas topology. Off = gas-free PressureFlow: same surging in open/vented scenes at lower cost. Staged in the liquid selection."
 	_pf_gas.toggled.connect(_set_pressure_gas)
-	_pf_c2048.text = "PF 2048"
-	_pf_c2048.tooltip_text = "Explicit opt-in: 2048 gas compartments rather than 1024. Only available with gas-enabled PressureFlow Water."
+	_pf_c2048.text = "PF gas capacity 2048"
+	_pf_c2048.tooltip_text = "Off: ordinary 1024-compartment profile. On: explicit 2048-compartment profile for gas-enabled PressureFlow. Changing capacity requires a fresh World: use Load / reset scene (replaces the canvas). Apply preserves live state and refuses a mismatched capacity. Native capacity appears beside this control. Gas cadence and Water law are unchanged."
+	_pf_capacity_applied.text = "native unavailable"
+	_pf_capacity_applied.tooltip_text = "Actual native construction capacity. The checkbox stages a request; it does not change this readback until a fresh World is accepted."
 	_pf_c2048.button_pressed = int(host.workbench_water_options.get("pressure_gas_compartment_capacity",1024)) == 2048
 	_pf_c2048.toggled.connect(func(on: bool) -> void:
 		host.workbench_water_options["pressure_gas_compartment_capacity"] = 2048 if on else 1024)
@@ -328,6 +331,7 @@ func build(owner: Control, parent: Control, row_factory: Callable, jet_point: Ca
 	for toggle: CheckButton in [_ballistic, _signed, _face, _spray, _jet, _pf_gas, _pf_c2048, _pf_fast_gas, _pf_bulk, _pf_pour, _pf_inertia, _fine]:
 		toggle.focus_mode = Control.FOCUS_NONE
 		row.add_child(toggle)
+		if toggle == _pf_c2048: row.add_child(_pf_capacity_applied)
 	for spec: Array in SPINS:
 		var label := Label.new()
 		label.text = spec[1]
@@ -1042,6 +1046,12 @@ func _refresh_spill(wave: Dictionary, wave_requested: bool, changes: Array[Strin
 
 func _construction_status(wave: Dictionary, changes: Array[String], actual_values: Array[String]) -> void:
 	var actual: Dictionary = wave.get("construction_options",{})
+	var native_capacity: Variant = actual.get("pressure_gas_compartment_capacity")
+	_pf_capacity_applied.text = "native %d" % int(native_capacity) if native_capacity is int else "native unavailable"
+	var pressure_requested: bool = not _option_on("workbench_wave_flow") and _requested_water_family() == "pressure_flow_v1"
+	var requested_capacity: Variant = host.workbench_water_options.get("pressure_gas_compartment_capacity",1024)
+	var capacity_matches: bool = native_capacity is int and requested_capacity is int and native_capacity == requested_capacity
+	_pf_capacity_applied.modulate = Color(1.0,0.76,0.38) if pressure_requested and not capacity_matches else Color(0.72,0.90,0.80)
 	for spec: Array in CONSTRUCTION_SWITCHES:
 		var key: String = spec[0]
 		var requested: Variant = host.workbench_water_options.get(key,false)

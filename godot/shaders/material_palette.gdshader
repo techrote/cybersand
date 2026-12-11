@@ -1,5 +1,9 @@
 shader_type canvas_item;
+#ifdef CYBER_RGBA_CACHE_WRITE
+render_mode unshaded, blend_disabled;
+#else
 render_mode unshaded;
+#endif
 
 
 // Reuse distinct world samples, preserving final screen mapping and effects.
@@ -7,6 +11,8 @@ uniform sampler2D palette_cache_texture : filter_nearest, repeat_disable;
 uniform bool palette_cache_enabled = false;
 // Two opaque HDR texels retain raw RGB and alpha with the shared program.
 uniform bool palette_cache_write_enabled = false;
+// Explicit 007 alternative: an owned blend-disabled writer stores straight RGBA.
+uniform bool palette_cache_rgba_payload = false;
 uniform vec2 palette_cache_origin_px = vec2(0.0);
 uniform vec2 palette_cache_size_px = vec2(1.0);
 uniform float palette_cache_samples_per_cell = 2.0;
@@ -2721,7 +2727,11 @@ int water_add_ordered_sample(int mask, int sample_count, int rank, int subcell) 
 	return mask + 8;
 }
 
-int sampled_water_condition_byte(vec2 pixel, bool previous_snapshot) {
+int sampled_water_condition_byte(vec2 pixel, bool previous_snapshot
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+	, out int c006a_neighbour_id
+#endif
+) {
 	vec2 clamped_pixel = clamp(floor(pixel), vec2(0.0), world_size_px - vec2(1.0));
 	vec2 world_uv = (clamped_pixel + vec2(0.5)) / world_size_px;
 	vec2 cell_sample;
@@ -2731,6 +2741,9 @@ int sampled_water_condition_byte(vec2 pixel, bool previous_snapshot) {
 		cell_sample = textureLod(current_world_texture, world_uv, 0.0).rg;
 	}
 	int material_id = int(floor(cell_sample.r * 255.0 + 0.5));
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+	c006a_neighbour_id = material_id;
+#endif
 	if (material_id != 3) return 0;
 	return int(floor(cell_sample.g * 255.0 + 0.5));
 }
@@ -2739,7 +2752,15 @@ int water_oriented_mask(
 	int condition_byte,
 	vec2 world_pixel,
 	bool previous_snapshot
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+	, out bool c006a_neighbours_ready, out ivec4 c006a_neighbours
+#endif
 ) {
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+	c006a_neighbours_ready = false;
+	c006a_neighbours = ivec4(0);
+#endif
+
 	int samples = water_coverage_samples(condition_byte);
 	if (samples == 0) return 0;
 	// A full cell contains all four subcells for every gradient/orientation.
@@ -2748,14 +2769,30 @@ int water_oriented_mask(
 
 	int gradient_x = sampled_water_condition_byte(
 		world_pixel + vec2(1.0, 0.0), previous_snapshot
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+		, c006a_neighbours.w
+#endif
 	) - sampled_water_condition_byte(
 		world_pixel + vec2(-1.0, 0.0), previous_snapshot
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+		, c006a_neighbours.z
+#endif
 	);
 	int gradient_y = sampled_water_condition_byte(
 		world_pixel + vec2(0.0, 1.0), previous_snapshot
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+		, c006a_neighbours.y
+#endif
 	) - sampled_water_condition_byte(
 		world_pixel + vec2(0.0, -1.0), previous_snapshot
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+		, c006a_neighbours.x
+#endif
 	);
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+	// All four original explicit-LOD samples and ID decodes completed.
+	c006a_neighbours_ready = true;
+#endif
 	int magnitude_x = abs(gradient_x);
 	int magnitude_y = abs(gradient_y);
 	int magnitude = max(magnitude_x, magnitude_y);
@@ -2828,7 +2865,15 @@ int displayed_material_id(
 	vec2 world_pixel,
 	vec2 cell_fraction,
 	bool previous_snapshot
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+	, out bool c006a_neighbours_ready, out ivec4 c006a_neighbours
+#endif
 ) {
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+	c006a_neighbours_ready = false;
+	c006a_neighbours = ivec4(0);
+#endif
+
 	if (material_id != 3 || condition_projection_enabled <= 0.5) {
 		return material_id;
 	}
@@ -2840,7 +2885,11 @@ int displayed_material_id(
 	int samples = water_coverage_samples(condition_byte);
 	int mask = water_coverage_mask(samples);
 	if (water_presentation_mode >= 1.5) {
-		mask = water_oriented_mask(condition_byte, world_pixel, previous_snapshot);
+		mask = water_oriented_mask(condition_byte, world_pixel, previous_snapshot
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+			, c006a_neighbours_ready, c006a_neighbours
+#endif
+		);
 	}
 	int subcell_x = cell_fraction.x >= 0.5 ? 1 : 0;
 	int subcell_y = cell_fraction.y >= 0.5 ? 1 : 0;
@@ -3409,6 +3458,9 @@ vec4 material_colour(
 	float condition,
 	vec2 world_pixel,
 	bool previous_snapshot
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+	, bool c006a_neighbours_ready, ivec4 c006a_neighbours
+#endif
 ) {
 	int flair;
 	vec4 colour = material_base_colour(material_id, condition, world_pixel, flair);
@@ -3420,6 +3472,11 @@ vec4 material_colour(
 	bool local_finish_only = material_id >= 132 && material_id <= 197;
 	ivec4 neighbours = ivec4(0);
 	if (!local_finish_only) {
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+		if (c006a_neighbours_ready) {
+			neighbours = c006a_neighbours;
+		} else {
+#endif
 		// One gather from the snapshot being shaded feeds all neighbour users.
 		neighbours = ivec4(
 			sampled_material_id(world_pixel + vec2(0.0, -1.0), previous_snapshot),
@@ -3427,6 +3484,9 @@ vec4 material_colour(
 			sampled_material_id(world_pixel + vec2(-1.0, 0.0), previous_snapshot),
 			sampled_material_id(world_pixel + vec2(1.0, 0.0), previous_snapshot)
 		);
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+		}
+#endif
 	}
 	// A sampled Empty row with zero flair cannot use general finish work.
 	// Keep the live LUT, custom flair, and neighbour relief.
@@ -3551,8 +3611,9 @@ void fragment() {
 		}
 	} else if (palette_cache_write_enabled) {
 		inside_view = true;
-		cache_storage_pixel = floor(UV * palette_cache_size_px * vec2(2.0, 1.0));
-		vec2 logical_sample = vec2(floor(cache_storage_pixel.x * 0.5), cache_storage_pixel.y);
+		float cache_stride = palette_cache_rgba_payload ? 1.0 : 2.0;
+		cache_storage_pixel = floor(UV * palette_cache_size_px * vec2(cache_stride, 1.0));
+		vec2 logical_sample = vec2(floor(cache_storage_pixel.x / cache_stride), cache_storage_pixel.y);
 		continuous_world_pixel = palette_cache_origin_px
 			+ (logical_sample + vec2(0.5)) / palette_cache_samples_per_cell;
 	} else {
@@ -3585,8 +3646,9 @@ void fragment() {
 #else
 	if (palette_cache_write_enabled) {
 		inside_view = true;
-		cache_storage_pixel = floor(UV * palette_cache_size_px * vec2(2.0, 1.0));
-		vec2 logical_sample = vec2(floor(cache_storage_pixel.x * 0.5), cache_storage_pixel.y);
+		float cache_stride = palette_cache_rgba_payload ? 1.0 : 2.0;
+		cache_storage_pixel = floor(UV * palette_cache_size_px * vec2(cache_stride, 1.0));
+		vec2 logical_sample = vec2(floor(cache_storage_pixel.x / cache_stride), cache_storage_pixel.y);
 		continuous_world_pixel = palette_cache_origin_px
 			+ (logical_sample + vec2(0.5)) / palette_cache_samples_per_cell;
 	} else {
@@ -3634,19 +3696,30 @@ void fragment() {
 		&& all(greaterThanEqual(cache_pixel, vec2(0.0)))
 		&& all(lessThan(cache_pixel, palette_cache_size_px));
 	if (cached) {
-		ivec2 storage_pixel = ivec2(cache_pixel) * ivec2(2, 1);
-		vec3 cached_rgb = texelFetch(palette_cache_texture, storage_pixel, 0).rgb;
-		float cached_alpha = texelFetch(palette_cache_texture, storage_pixel + ivec2(1, 0), 0).r;
-		COLOR = vec4(cached_rgb, cached_alpha);
+		if (palette_cache_rgba_payload) {
+			COLOR = texelFetch(palette_cache_texture, ivec2(cache_pixel), 0);
+		} else {
+			ivec2 storage_pixel = ivec2(cache_pixel) * ivec2(2, 1);
+			vec3 cached_rgb = texelFetch(palette_cache_texture, storage_pixel, 0).rgb;
+			float cached_alpha = texelFetch(palette_cache_texture, storage_pixel + ivec2(1, 0), 0).r;
+			COLOR = vec4(cached_rgb, cached_alpha);
+		}
 	} else {
 	int stored_material_id = int(floor(cell_sample.r * 255.0 + 0.5));
 	float condition = cell_sample.g;
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+	bool c006a_current_neighbours_ready;
+	ivec4 c006a_current_neighbours;
+#endif
 	int material_id = displayed_material_id(
 		stored_material_id,
 		condition,
 		world_pixel,
 		cell_fraction,
 		false
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+		, c006a_current_neighbours_ready, c006a_current_neighbours
+#endif
 	);
 #ifdef CYBER_FULL_HISTORY_TRANSPORT
 	vec2 side_pixel = palette_side_raster
@@ -3677,7 +3750,11 @@ void fragment() {
 	vec4 colour =
 #endif
 	material_colour(inside_view ? material_id : 0,
-		inside_view ? condition : 0.0, world_pixel, false);
+		inside_view ? condition : 0.0, world_pixel, false
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+		, c006a_current_neighbours_ready, c006a_current_neighbours
+#endif
+	);
 #ifdef CYBER_FULL_HISTORY_TRANSPORT
 	}
 #endif
@@ -3696,12 +3773,20 @@ void fragment() {
 		vec2 previous_cell_sample = textureLod(previous_world_texture, world_uv, 0.0).rg;
 		int previous_stored_material_id = int(floor(previous_cell_sample.r * 255.0 + 0.5));
 		float previous_condition = previous_cell_sample.g;
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+		// The previous bounded finish does not consume neighbour IDs.
+		bool c006a_previous_neighbours_ready;
+		ivec4 c006a_previous_neighbours;
+#endif
 		int previous_material_id = displayed_material_id(
 			previous_stored_material_id,
 			previous_condition,
 			world_pixel,
 			cell_fraction,
 			true
+#if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
+			, c006a_previous_neighbours_ready, c006a_previous_neighbours
+#endif
 		);
 		if (previous_material_id != material_id && (
 				is_temporally_smoothed_material(material_id)
@@ -3788,8 +3873,14 @@ void fragment() {
 	if (palette_cache_write_enabled) {
 		// Alpha=1 stores the raw payload through the unchanged canvas blend.
 		// Separate alpha storage preserves transparent and HDR values.
+#ifdef CYBER_RGBA_CACHE_WRITE
+		// No framebuffer blend premultiplies RGB: one RGBA16F texel carries
+		// the same four half-float components as the literal opaque pair.
+		COLOR = colour;
+#else
 		COLOR = int(cache_storage_pixel.x) % 2 == 0
 			? vec4(colour.rgb, 1.0) : vec4(colour.a, 0.0, 0.0, 1.0);
+#endif
 	} else {
 		COLOR = colour;
 	}

@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 canonical-for: [workbench-water-lab-controls]
 scope: Water Lab controls, existing Wave behavior and candidate PF renaissance construction overrides
-last-reviewed: 2026-12-04
+last-reviewed: 2026-12-11
 related-documents: [wave-flow-evaluation.md, ../architecture/wave-flow-v1.md, ../architecture/pressure-optimization.md, ../reference/configuration-reference.md]
 ---
 
@@ -52,6 +52,23 @@ currently dormant family; an already active shared family keeps its current
 parameters, including its defaults. Native validation still decides admission.
 The [water ramp evaluation](../audits/2026-11-19-wave-water-ramp-003.md) compares the fresh settings against Sloshy + Max over-ledge on the same authored canvas.
 
+## Ordinary Water Feel transition candidate — 007
+
+The separate [007 Water successor](performance-purge-007.md#workbench-to-water-feel-successor)
+repairs the existing ordinary Water Feel Apply/Reset path after an explicit PF
+Workbench session. It preserves the PF launch settings and native validation;
+destination-incompatible PF construction options are cleared only in a private
+candidate. Refused preparation retains the old World and main-thread actor
+owner. Accepted installation requires the actual request serial and new
+generation before Main retires that owner and restores the Water presentation
+extent. A second pending Apply is refused.
+
+This is a source-specific experimental correction, not a new solver, alternate
+Water Lab menu or accepted default. Original public-controller and native
+controls retain their original scope. The `311da0ce` owner/pause/four-cell
+follow-up passed on hosted Windows; physical Windows/NVIDIA evaluation,
+broader platform qualification and accepted-main admission remain separate.
+
 ## PressureFlow renaissance controls
 
 **Owner-authorized #920 admission candidate, 2026-12-04.** The selected Water
@@ -76,6 +93,30 @@ In **Transport & spray**, these switches stage a construction change until
 PressureFlow speedup: turn it off to compare the ordinary PressureFlow kernel.
 The exact head-repair, lookup and fixed-point-gas optimizations operate
 separately. Check the native Applied/Requested readback after applying settings.
+
+### Explicit gas capacity
+
+In **Transport & spray**, **PF gas capacity 2048** selects the existing C2048
+construction profile. Off selects ordinary C1024. The adjacent **native 1024**
+or **native 2048** label comes from the accepted native World; a staged checkbox
+does not change that label. The fixed status also reports requested and native
+capacity and retains any refusal.
+
+Changing capacity requires a **fresh World**. Choose the capacity, then use
+**Solvers & scenes → Load / reset scene** to rebuild the authored comparison
+canvas. Save an authored canvas first if it is needed. **Apply solver / tuning**
+preserves live physical state and refuses a same-law capacity mismatch; it does
+not silently resize or discard gas compartments. A restored physical state must
+use its original capacity contract.
+
+The 008 portable configuration can select C2048 before a fresh launch. The
+equivalent explicit source launch is `--workbench
+--workbench-pressure-gas-capacity=2048`; `1024` selects the historical comparison.
+Only those two values are accepted. Absence retains the existing ordinary
+default. Accepted recovery settings and caller-supplied construction settings
+take precedence over a launch profile. Capacity is independent of solver,
+gas cadence, native optimizations and graphical options. Wave Flow and other
+non-PressureFlow laws retain their ordinary construction capacity.
 
 A saved starting canvas remains an authored starting recipe. Native exact
 B2 continuation requires the same construction options when restoring; its

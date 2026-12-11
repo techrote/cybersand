@@ -1,0 +1,112 @@
+{
+  "scope": "literal lexical preprocessing and exact source custody; not rendering or gameplay acceptance",
+  "literal_source": "546c6db3127be1846375a1e78c2ddbcdea758bb2",
+  "shader_sha256": "250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840",
+  "off_preprocessor_controls": [
+    {
+      "defines": [],
+      "exact_tokens": true,
+      "tokens": 36136,
+      "token_sha256": "7eb47370ac8a9aceb258a0c29645283f3b233af703f0ac9f3c9acf516c76e0db"
+    },
+    {
+      "defines": [
+        "CYBER_BOUNDED_CROSSFADE"
+      ],
+      "exact_tokens": true,
+      "tokens": 36620,
+      "token_sha256": "70b911a48c1118da2a41505ca6678f1353dc2e6f82e94ba020270632fb267f98"
+    },
+    {
+      "defines": [
+        "CYBER_BOUNDED_CROSSFADE",
+        "CYBER_FULL_HISTORY_TRANSPORT"
+      ],
+      "exact_tokens": true,
+      "tokens": 37676,
+      "token_sha256": "59cf1b1bf5cf304275712598fd5cff53e6f4897f06d49ffa67491628e4cb4cc7"
+    },
+    {
+      "defines": [
+        "CYBER_RGBA_CACHE_WRITE"
+      ],
+      "exact_tokens": true,
+      "tokens": 36106,
+      "token_sha256": "0e5ea664e45e2c0630935717998fb994c1a0a996003a15a867706a05e66d3991"
+    },
+    {
+      "defines": [
+        "CYBER_BOUNDED_CROSSFADE",
+        "CYBER_RGBA_CACHE_WRITE"
+      ],
+      "exact_tokens": true,
+      "tokens": 36590,
+      "token_sha256": "940236b45178198a7371611cee8784469a7919e4535461204a848d67daa1b6e0"
+    }
+  ],
+  "006c_production_sources": [
+    {
+      "path": "godot/scripts/main.gd",
+      "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "sha256": "6b29725318f728fb3cba3967064deae71bc6c6b9cd87c7894ff1874da38b214d",
+      "exact": true
+    },
+    {
+      "path": "godot/scripts/palette_material_domain_certificate.gd",
+      "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "sha256": "29feb0d05a230242d1f9cc95ffff1cfe652d6ed4dc9be620958802dfee30cf3b",
+      "exact": true
+    },
+    {
+      "path": "godot/scripts/exact_material_upload.gd",
+      "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "sha256": "8ac0d79371b00aa64d0d41e80698c4845d6582e423d2dbc4e72cdfe6844a06aa",
+      "exact": true
+    },
+    {
+      "path": "godot/scripts/emission_presentation_reuse.gd",
+      "source": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+      "sha256": "bfdf3a02c144c9bc8c3f93b070aa84733068614fb15ded2203dd08cfa946cc20",
+      "exact": true
+    }
+  ],
+  "unchanged_source_bodies": [
+    {
+      "function": "apply_vapour_trail",
+      "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "sha256": "60d29dccc542dd0ef76dedd1e67c95d157e10f2d9f4c47203c9dccca6f085640",
+      "exact": true
+    },
+    {
+      "function": "apply_building_finish",
+      "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "sha256": "a9998b43c4962bc65a3cefbfc018fa6a0c3e60ac65eb4a09506651d3a9974b1d",
+      "exact": true
+    },
+    {
+      "function": "apply_exotic_material_finish",
+      "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "sha256": "a7233affa851f62cac4d6b3336b6c9072e7398426ea01714b9fabab85766b99b",
+      "exact": true
+    },
+    {
+      "function": "apply_living_material_finish",
+      "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "sha256": "e24679be56536e1c773ee2a68fca18b755ce26cf7dba94cc3576a5dfa9802f85",
+      "exact": true
+    },
+    {
+      "function": "apply_laboratory_finish",
+      "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "sha256": "e597131570292927abf82e24f349ed2298b754fcb3370218db08dee2df1fa09a",
+      "exact": true
+    },
+    {
+      "function": "apply_megaflora_finish",
+      "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "sha256": "99a9c1ce2bfcf909ca5cc09026aba27fd34f0a22c60c797ffef3b9f4c7c9c97d",
+      "exact": true
+    }
+  ],
+  "verified_source": "4e10dc36f52dff1e381c317c50332588e327d46e"
+}

@@ -4,11 +4,34 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-12-09
+last-reviewed: 2026-12-11
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md]
 ---
 
 # Retrieval question index
+
+## Cumulative stability 008
+
+| Question | Canonical route |
+| --- | --- |
+| Why did the owner Water benchmark fail at tick 92, and does C2048 fix it? | [Demonstrated native failure](../operations/cumulative-stability008.md#the-demonstrated-native-failure) |
+| How do I choose C1024 or C2048 and confirm native application? | [Capacity selection and actual readback](../operations/cumulative-stability008.md#capacity-selection-and-actual-readback) |
+| Can one failed benchmark stop the rest or make partial results look successful? | [Independent benchmark evidence](../operations/cumulative-stability008.md#benchmark-execution-and-evidence) |
+| What remains between the evaluator and a reliable mainline clone? | [Delivery and admission scope](../operations/cumulative-stability008.md#delivery-and-admission-scope) |
+
+## Performance purge 007 — source, play and qualification
+
+| Question | Canonical route |
+|---|---|
+| Which evaluator is selected, and does a literal profile undo all source changes? | [Selected scope and source-specific comparisons](../operations/performance-purge-007.md#selected-experimental-scope) |
+| Why can PressureFlow Workbench fail when entering Water Feel, and what owns the transition? | [Experimental Water successor](../operations/performance-purge-007.md#workbench-to-water-feel-successor), [exclusive owner transitions](../architecture/data-ownership-and-lifetimes.md#which-transitions-require-exclusive-ownership) |
+| Does the common pause ACK change when Step is considered complete? | [Existing pause authority](../architecture/simulation-tick-and-threading.md#current-desktop-worker-loop), [worker fields](interfaces-and-message-contracts.md#godot-worker-surface) |
+| Can the new portable pass custody while committed B provenance remains stale? | [Separate runtime and repository gates](../operations/performance-purge-007.md#runtime-identity-and-repository-gates) |
+| Do software timing or task-participation observations authorize feature admission? | [Qualification limits and owner decisions](../operations/performance-purge-007.md#qualification-limits-and-owner-decisions) |
+
+The [007 supplemental questions](retrieval-questions-performance-purge-007.json)
+are a separately identified development population. The original frozen
+questions and challenge set remain unchanged.
 
 For the four-byte native GL atlas failure, blend-one floating-point endpoint
 semantics, repeated raw framebuffer equality and unchanged ANGLE program, use

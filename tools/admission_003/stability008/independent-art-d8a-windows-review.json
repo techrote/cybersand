@@ -1,0 +1,259 @@
+{
+  "schema": "cybersand008.specialist-c-original-art-review.v1",
+  "independent_review_status": "PASS",
+  "original_job_status": "FAIL",
+  "checks": [
+    {
+      "check": "authentic failed original job identity",
+      "pass": true
+    },
+    {
+      "check": "original successful step Materialize source-matched native runtime",
+      "pass": true
+    },
+    {
+      "check": "original successful step Authenticate official Godot 4.7",
+      "pass": true
+    },
+    {
+      "check": "original successful step Import and execute fresh user-data Workbench tests",
+      "pass": true
+    },
+    {
+      "check": "original successful step Execute fresh collaborative native and displayed owner-control gates",
+      "pass": true
+    },
+    {
+      "check": "original successful step Materialize and check fresh packaging inputs",
+      "pass": true
+    },
+    {
+      "check": "original package failure retained",
+      "pass": true
+    },
+    {
+      "check": "installed smoke never claimed",
+      "pass": true
+    },
+    {
+      "check": "exact original license404 observed",
+      "pass": true
+    },
+    {
+      "check": "authentic artifact SHA/size",
+      "pass": true
+    },
+    {
+      "check": "native source and bytes admitted",
+      "pass": true
+    },
+    {
+      "check": "test_art_batch_native.stdout.log sole original result",
+      "pass": true
+    },
+    {
+      "check": "native positive erase batch148 checks",
+      "pass": true
+    },
+    {
+      "check": "test_art_undo.stdout.log sole original result",
+      "pass": true
+    },
+    {
+      "check": "native erase undo redo260 checks",
+      "pass": true
+    },
+    {
+      "check": "headless exactsource full9case cohort",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-headless/test_art_owned_transport natural complete case",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-headless/test_art_owned_transport original raw log SHA",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-headless/test_art_conversation_preparation natural complete case",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-headless/test_art_conversation_preparation original raw log SHA",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-headless/test_art_conversation_apply_preparation natural complete case",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-headless/test_art_conversation_apply_preparation original raw log SHA",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-headless/test_art_authoring_proposal natural complete case",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-headless/test_art_authoring_proposal original raw log SHA",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-headless/test_art_creative_cohort natural complete case",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-headless/test_art_creative_cohort original raw log SHA",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-headless/test_art_collaborative_native natural complete case",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-headless/test_art_collaborative_native original raw log SHA",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-headless/test_art_collaboration_authority natural complete case",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-headless/test_art_collaboration_authority original raw log SHA",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-headless/test_art_collaboration_session natural complete case",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-headless/test_art_collaboration_session original raw log SHA",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-headless/test_art_collaboration_workspace natural complete case",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-headless/test_art_collaboration_workspace original raw log SHA",
+      "pass": true
+    },
+    {
+      "check": "displayed exactsource full9case cohort",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-displayed/test_art_owned_transport natural complete case",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-displayed/test_art_owned_transport original raw log SHA",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-displayed/test_art_conversation_preparation natural complete case",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-displayed/test_art_conversation_preparation original raw log SHA",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-displayed/test_art_conversation_apply_preparation natural complete case",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-displayed/test_art_conversation_apply_preparation original raw log SHA",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-displayed/test_art_authoring_proposal natural complete case",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-displayed/test_art_authoring_proposal original raw log SHA",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-displayed/test_art_creative_cohort natural complete case",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-displayed/test_art_creative_cohort original raw log SHA",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-displayed/test_art_collaborative_native natural complete case",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-displayed/test_art_collaborative_native original raw log SHA",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-displayed/test_art_collaboration_authority natural complete case",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-displayed/test_art_collaboration_authority original raw log SHA",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-displayed/test_art_collaboration_session natural complete case",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-displayed/test_art_collaboration_session original raw log SHA",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-displayed/test_art_collaboration_workspace natural complete case",
+      "pass": true
+    },
+    {
+      "check": "art-collaborative-displayed/test_art_collaboration_workspace original raw log SHA",
+      "pass": true
+    }
+  ],
+  "source": "d8a1166528af8d2e60119610e529b0301ea69909",
+  "tree": "96e9b4a51929d1e4210c0db46987d360777f41c9",
+  "workflow_run": 48845359205,
+  "platform": "windows",
+  "job_id": 150197176668,
+  "artifact_id": 16557566559,
+  "artifact_sha256": "1d99e2f0214bac7a049e7760d168bd6abb61a170ad6bc12160abb24453f731a8",
+  "native_batch_checks": 148,
+  "native_undo_checks": 260,
+  "collaborative_populations": {
+    "headless": {
+      "cases": 9,
+      "status": "passed",
+      "source": {
+        "commit": "d8a1166528af8d2e60119610e529b0301ea69909",
+        "tracked_source_clean": true,
+        "tree": "96e9b4a51929d1e4210c0db46987d360777f41c9"
+      },
+      "seconds": 65.218
+    },
+    "displayed": {
+      "cases": 9,
+      "status": "passed",
+      "source": {
+        "commit": "d8a1166528af8d2e60119610e529b0301ea69909",
+        "tracked_source_clean": true,
+        "tree": "96e9b4a51929d1e4210c0db46987d360777f41c9"
+      },
+      "seconds": 437.437
+    }
+  },
+  "failure_classification": "Legacy Art evaluator dependency download HTTP404; application, native, and displayed cohorts passed. Original package not built and installed smoke not reached. Original overall FAIL is retained.",
+  "failure_excerpt": [
+    "2026-12-11T18:46:04.0916483Z \u001b[36;1mif ($LASTEXITCODE -ne 0) { throw 'Microsoft runtime licence download failed' }\u001b[0m\r",
+    "2026-12-11T18:46:04.9358055Z curl: (22) The requested URL returned error: 404\r",
+    "2026-12-11T18:46:05.1144292Z \u001b[31;1m\u001b[0m\u001b[36;1m\u001b[36;1m  11 | \u001b[0m \u2026 EXITCODE -ne 0) { \u001b[36;1mthrow 'Microsoft runtime licence download failed'\u001b[0m }\u001b[0m\r",
+    "2026-12-11T18:46:05.1146534Z \u001b[31;1m\u001b[0m\u001b[36;1m\u001b[36;1m\u001b[0m\u001b[36;1m\u001b[0m\u001b[36;1m\u001b[31;1m\u001b[31;1m\u001b[36;1m     | \u001b[31;1mMicrosoft runtime licence download failed\u001b[0m\r",
+    "2026-12-11T18:46:05.1548604Z ##[error]Process completed with exit code 1.\r"
+  ],
+  "scope": "Original job and archive independently inspected. Native/source identities and all18 collaborative outcomes/raw logs verified. Does not qualify a new package, source successor, physical owner acceptance or merge."
+}

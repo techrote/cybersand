@@ -1,0 +1,112 @@
+{
+  "id": "water-transition-007",
+  "name": "Workbench and Water Lab transition candidate",
+  "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+  "tree": "9c38075f3ed762ff246de1948956bdb9801c70ed",
+  "godot_tree": "9239816519d61fb53ce59486864abb722cddeb04",
+  "branch": "integration/admission-003-performance-purge-007-water-transition-candidate",
+  "file": "CYBERSAND-007-Workbench-WaterLab-Candidate-Windows.zip",
+  "bytes": 109986080,
+  "sha256": "e737eadc28ec42373fb333511e13c1713294f30eb83f3328467d0e0f751c18cd",
+  "run": 48705969633,
+  "job": 149717137005,
+  "artifact": 16484187542,
+  "outer_bytes": 109986302,
+  "outer_sha256": "dd1f7f0fc713e3c0bb1497e2f1099e07da99f76aff11616a8bf069fe46501a39",
+  "package_sha256": "160e4b9fae2d0aad281439115c0584db650367240d2cc78a7c460a04694e50ef",
+  "url": "https://github.com/techrote/cybersand/actions/runs/48705969633/artifacts/16484187542",
+  "status": "PASS native focused controls and ordinary portable launches; FAIL combined application pause acknowledgement and additive observer parse; not selected",
+  "selected_experimental": false,
+  "immutable_files": 1955,
+  "native_compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+  "native_sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e",
+  "rapier_compiled_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+  "ordinary": [
+    {
+      "profile": "candidate",
+      "status": "PASS",
+      "returncode": 0,
+      "readiness": true,
+      "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+      "generation": 2,
+      "first_draw_generation": 2,
+      "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "source_bound": true,
+      "source_file_bound": true,
+      "log_sha256": "309ca0da3785b82463446e8771b712bb29dc7357745051875973a14964e4c849"
+    },
+    {
+      "profile": "literal",
+      "status": "PASS",
+      "returncode": 0,
+      "readiness": true,
+      "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+      "generation": 2,
+      "first_draw_generation": 2,
+      "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "source_bound": true,
+      "source_file_bound": true,
+      "log_sha256": "b688411212030e52a7ec7fbb973dd331ee7e51a562d6e8895a7ceb095fa893ab"
+    }
+  ],
+  "profile_scope": [
+    "This separately named portable contains genuine newly compiled7e DLL275a, not retained5fea or006B02ee bytes.",
+    "Original fresh producer archive/manifests/full163-input custody, original committed B pointer/provenance, original guard readbacks and full combined source patch are preserved inside provenance/.",
+    "Candidate and literal both retain C2, constructor and owner handoff source corrections. Literal changes existing007 path settings; source reversion is supplied by separate C2/Kit004 products.",
+    "Actual ordinary launches requested one worker and reached a paused native tick0 world with completed first draw; they are not active gameplay benchmarks.",
+    "Candidate63.829s includes first import/startup; literal12.562s followed in the same extracted application. Do not compare them as profile performance or originalMain60/cold90.",
+    "Actual renderer was ANGLE Microsoft Basic Render Driver. No TITAN RTX or physical GPU acceptance was established.",
+    "All1955 immutable files, PACKAGE.json/companion and the original sealed archive remained exact after both ordinary launches.",
+    "All four actual WaterLab installs reached the correct generation/policy/completed image; later native Pause acknowledgement failed because the legacy snapshot omitted the existing ACK field. The additive owner fixture also failed to parse. C2 remains selected and this sealed source is not silently corrected."
+  ],
+  "entrypoints": {
+    "000PLAY.bat": "Ordinary Workbench, default candidate existingCPU settings; optional graphics experiments OFF",
+    "001CONFIGURE.bat": "Candidate or literal existing007 options; both retain source corrections",
+    "002BENCHMARK.bat": "Original common observer; not a Water Feel mode1/2 world selector",
+    "003VERIFY.bat": "Complete delivered file integrity without starting gameplay"
+  },
+  "evidence": {
+    "id": 16483349255,
+    "name": "cybersand007-constructor-portable-controls-48705969633",
+    "bytes": 251194,
+    "sha256": "e68147a0e239825c243e1c3d6cfdcc285ab01d839187bc4fe2d9e8e936415b00",
+    "expires_at": "2027-03-11T03:27:54Z",
+    "download": "https://github.com/techrote/cybersand/actions/runs/48705969633/artifacts/16483349255"
+  },
+  "application_control_run": 48706916918,
+  "physical_owner_acceptance": false,
+  "merge_authorized": false,
+  "expires_at": "2027-03-11T03:27:54Z",
+  "application_control_result": {
+    "status": "FAILED; eight unchanged originals and import passed, additive owner observer parse failed, four WaterLab cells failed pause acknowledgement after successful installation",
+    "run": 48706916918,
+    "job": 149720300945,
+    "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+    "tree": "9c38075f3ed762ff246de1948956bdb9801c70ed",
+    "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+    "source_runtime_unchanged": true,
+    "original_tests_unchanged": true,
+    "original_watchdogs_unchanged": true,
+    "artifact": {
+      "id": 16485171874,
+      "bytes": 10600402,
+      "sha256": "5574ab430d114ca217f29ce27927d60278cc10416dd24aac78290ce3c8975aa9",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48706916918/artifacts/16485171874"
+    },
+    "readback": {
+      "run": 48710351019,
+      "job": 149731793812,
+      "source": "80e5eaed2434fd39e0c7f650a737720ba2bce67e",
+      "status": "passed",
+      "application_executed": false,
+      "artifact": 16485845204,
+      "bytes": 362632,
+      "sha256": "db071a3bb09fd750045b9c92d75895b25b11e6864b376ae26f2ee3b371b89ac8",
+      "raw_json_preserved": 24
+    },
+    "report": "WATER-APPLICATION-FAILURE-OPERANDS-007.json",
+    "formal_source_transfer": false,
+    "physical_gpu_acceptance": false
+  },
+  "as_of_utc": "2026-12-11T04:08:43Z"
+}
