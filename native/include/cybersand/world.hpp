@@ -361,6 +361,17 @@ public:
     [[nodiscard]] SimulationBackend backend() const noexcept;
     [[nodiscard]] Material get(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] Material stored_material(std::int64_t x, std::int64_t y) const noexcept;
+    struct StoredPayload {
+        Material material{};
+        std::uint16_t state_a{};
+        std::uint8_t state_b{};
+        std::int16_t temperature{};
+        bool operator==(const StoredPayload&) const = default;
+    };
+    // Exclusive external-owner copied observation. Exactly the four stored_*
+    // queries, including masked cells and ambient fallback, with one lookup.
+    // Does not expose mutable Cell/thermal storage or transfer authority.
+    [[nodiscard]] StoredPayload stored_payload(std::int64_t x, std::int64_t y) const noexcept;
     // Exclusive owner, between ticks. Read one bounded contiguous row of the
     // actual stored IDs and separate transient occupancy. No visual projection,
     // lazy allocation, mutation, or pointer into World storage escapes.
@@ -397,6 +408,22 @@ public:
     // Exclusive owner readback of authoritative thermal storage, including
     // cells hidden by a transient body mask. Does not expose mutable storage.
     [[nodiscard]] std::int16_t stored_temperature(std::int64_t x, std::int64_t y) const noexcept;
+
+    // Read-only identities from the existing opt-in ObjectShard journal. These
+    // witness actual writes (including equal-payload ABA), not material custody
+    // or permission to mutate. Ordinary Worlds return an unavailable witness.
+    // watch_generation also fences disposal/re-attachment of a Coordinator in
+    // the same World; the journal's internal incarnation alone cannot do so.
+    struct StoredMutationWitness {
+        std::uint64_t watch_generation{}, incarnation{}, revision{};
+        [[nodiscard]] bool available() const noexcept {
+            return watch_generation != 0 && incarnation != 0 && revision != 0;
+        }
+        bool operator==(const StoredMutationWitness&) const = default;
+    };
+    [[nodiscard]] StoredMutationWitness stored_mutation_frontier() const noexcept;
+    [[nodiscard]] StoredMutationWitness stored_mutation_witness(
+        std::int64_t x, std::int64_t y) const noexcept;
 
     void set(std::int64_t x, std::int64_t y, Material material);
     [[nodiscard]] bool set_cell_state(std::int64_t x, std::int64_t y, Material material,
@@ -771,6 +798,7 @@ private:
     // It observes committed serial writes and owner-merged worker effects only;
     // it never grants a worker transfer or Godot authority.
     std::unique_ptr<object_shard::MutationJournal> object_shard_mutations_;
+    std::uint64_t object_shard_mutation_watch_generation_{};
     void enable_object_shard_mutation_watch(RectI64 bounds);
 
     struct Chunk;

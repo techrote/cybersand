@@ -1,6 +1,8 @@
 #include "cybersand/object_shard_coordinator.hpp"
+#include "cybersand/object_shard_microfragment.hpp"
 #include "cybersand/object_shard_mutation.hpp"
 #include "cybersand/object_shard_contact.hpp"
+#include "cybersand/object_shard_native_contact.hpp"
 #include "cybersand/material_lifecycle.hpp"
 #include "cybersand/material_rules.hpp"
 #include "cybersand/interaction_rules.hpp"
@@ -46,8 +48,7 @@ std::uint64_t ack_fingerprint(const Acknowledgement& a) noexcept {
     return h;
 }
 bool coherent_payload(Payload p) noexcept {
-    return valid_material(static_cast<std::uint16_t>(p.material)) &&
-        (p.material == Material::Water || p.state_a <= 255);
+    return material_mechanical::native_state_width(p.material,p.state_a);
 }
 constexpr std::array<std::pair<int, int>, 4> kCardinal{{{-1,0},{1,0},{0,-1},{0,1}}};
 std::uint64_t transfer_fingerprint(const TransferRequest& r,bool incoming) noexcept {
@@ -103,6 +104,7 @@ struct Coordinator::Pending {
     Handle shard{};
     Handle source_parent{};
     std::uint64_t parent_material_revision{}, parent_geometry_revision{}, parent_pose_serial{}, parent_payload_digest{};
+    std::uint64_t parent_topology_revision{}, parent_world_incarnation{};
     std::uint64_t source_mask_digest{}, source_shape_digest{}, source_body_generation{}, action_fingerprint{};
     std::uint64_t transaction{}, payload_digest{}, captured_tick{}, watch_incarnation{}, watch_revision{};
     std::vector<Captured> cells;
@@ -143,6 +145,25 @@ Coordinator::Coordinator(Config config, World* owner_world)
         config_.max_rotation_per_step > .25 || config_.relocation_probe_budget==0 ||
         config_.relocation_probe_budget>kMaximumRelocationProbes)
         throw std::invalid_argument("ObjectShard Lab configuration outside bounded M0-M2 envelope");
+    if (config_.original_initial) {
+        const auto& f=*config_.original_initial;
+        if (!attached_ || owner_world->completed_tick_index()!=0 || config_.scenario!=0 ||
+            bounds!=Bounds{0,0,192,128} || f.origin_x!=64 || f.origin_y!=32 ||
+            f.indices.empty() || f.indices.size()>64 ||
+            (static_cast<unsigned>(f.material)!=7 && static_cast<unsigned>(f.material)!=43 &&
+             static_cast<unsigned>(f.material)!=62) ||
+            !std::isfinite(f.angle) || !std::isfinite(f.vx) || !std::isfinite(f.vy) || !std::isfinite(f.omega) ||
+            (f.angle!=0.0 && f.angle!=0.35) || std::abs(f.vx)>256 || std::abs(f.vy)>256 || std::abs(f.omega)>2.0)
+            throw std::invalid_argument("Original scientific fixture outside authenticated v1 envelope");
+        auto sorted=f.indices;
+        std::sort(sorted.begin(),sorted.end());
+        if (std::adjacent_find(sorted.begin(),sorted.end())!=sorted.end() ||
+            std::any_of(sorted.begin(),sorted.end(),[&](std::uint32_t at){
+                return at>=area || at%bounds.width<64 || at%bounds.width>=128 ||
+                    at/bounds.width<32 || at/bounds.width>=96;
+            }))
+            throw std::invalid_argument("Original scientific fixture coordinates invalid");
+    }
     discovery_ = std::make_unique<ComponentDiscovery>(config_.world_bounds, config_.limits, attached_);
     component_.reserve(config_.limits.max_area);
     proposed_mask_.resize(area); materials_.resize(area);
@@ -209,7 +230,7 @@ void Coordinator::initialize_attached_world(World& owner) {
     // The host created, reserved, configured and ticked this same World. No
     // scenario authoring, tick, simulation-region change or private World.
     if (owner.has_failed() || owner.is_tick_in_progress() || owner.object_shard_mutations_ ||
-        owner.completed_tick_index() == 0 || owner.config().chunk_size < 1 ||
+        (owner.completed_tick_index() == 0 && !config_.original_initial) || owner.config().chunk_size < 1 ||
         !owner.simulation_region().has_value() ||
         config_.limits.max_shards > OwnerReadback::kBodySlots ||
         owner.transient_occupancy_capacity() < config_.limits.max_total_area)
@@ -224,6 +245,11 @@ void Coordinator::initialize_attached_world(World& owner) {
     immutable_occupancy_.reserve(owner.transient_occupancy_capacity());
     immutable_occupancy_backup_.reserve(owner.transient_occupancy_capacity());
     shard_occupancy_.reserve(std::min<std::size_t>(region.area(), config_.limits.max_total_area * 4U));
+    // Native motion has its own fixed4096 claim ceiling. Full-body storage
+    // area is not a reason to reserve a larger contact sidecar.
+    protected_motion_claims_.reserve(kProtectedMotionClaimCapacity);
+    protected_motion_serial_scratch_.reserve(kProtectedMotionClaimCapacity);
+    protected_motion_relocations_.reserve(kProtectedMotionClaimCapacity);
     proposed_indices_.reserve(shard_occupancy_.capacity());
     vacated_destinations_.reserve(shard_occupancy_.capacity());
     reserved_destination_indices_.reserve(relocations_.capacity());
@@ -297,11 +323,12 @@ bool Coordinator::resident(std::int64_t x, std::int64_t y) const noexcept {
     return x >= b.x && y >= b.y && x < b.x + b.width && y < b.y + b.height;
 }
 bool Coordinator::immutable_occupied(std::int64_t x, std::int64_t y) const noexcept {
-    const auto found=std::lower_bound(immutable_occupancy_.begin(),immutable_occupancy_.end(),
+    const auto cells=effective_immutable_occupancy();
+    const auto found=std::lower_bound(cells.begin(),cells.end(),
         std::pair{y,x},[](const auto& cell,const auto& key) {
             return std::pair{cell.y,cell.x}<key;
         });
-    return found!=immutable_occupancy_.end() && found->x==x && found->y==y;
+    return found!=cells.end() && found->x==x && found->y==y;
 }
 bool Coordinator::protected_world_edit(std::int64_t x, std::int64_t y) const noexcept {
     if (world_->transient_obstacle_at(x,y)) return true;
@@ -313,7 +340,7 @@ bool Coordinator::protected_world_edit(std::int64_t x, std::int64_t y) const noe
 }
 Payload Coordinator::inspect_world(std::int64_t x, std::int64_t y) const noexcept {
     if (!world_) return {};
-    return {world_->stored_material(x,y), world_->stored_state_a(x,y), world_->stored_state_b(x,y), world_->stored_temperature(x,y)};
+    return material_mechanical::inspect_stored<Payload>(*world_,x,y);
 }
 std::uint64_t Coordinator::world_witness(std::int64_t x,std::int64_t y) const noexcept {
     if (!world_ || !world_->object_shard_mutations_) return 0;
@@ -369,11 +396,28 @@ void Coordinator::preserve_material_point_velocity(Handle handle, MassProperties
     // velocity and every surviving point's velocity, matching the actual
     // Rapier mass/COM installer rather than amplifying spin after a small cut.
 }
-bool Coordinator::paused() const noexcept {
-    if (!world_ || quarantined_ || pending_->present ||
+bool Coordinator::fragment_hold_pending() const noexcept {
+    const auto stage=registry_.fragment_hold().stage;
+    return (stage==FragmentHoldStage::Complete &&
+            (registry_.fragment_hold().reservation.destination==FragmentDestination::Microfragment ||
+             registry_.fragment_hold().reservation.destination==FragmentDestination::NativeDebris)) ||
+        stage==FragmentHoldStage::Reserved || stage==FragmentHoldStage::CommittedHeld ||
+        stage==FragmentHoldStage::Quarantined ||
+        fragment_placement_.stage==FragmentPlacementBarrier::Stage::Reserved ||
+        fragment_placement_.stage==FragmentPlacementBarrier::Stage::PartiallyCommitted ||
+        fragment_placement_.stage==FragmentPlacementBarrier::Stage::WorldCommitted ||
+        fragment_placement_.stage==FragmentPlacementBarrier::Stage::Quarantined;
+}
+bool Coordinator::non_fragment_barrier_pending() const noexcept {
+    if (!world_ || quarantined_ || pending_->present || native_edit_pending() || microfragment_split_pending() ||
         (motion_contacts_.pending && !motion_contacts_.applying)) return true;
+    for (const auto& micro:registry_.microfragments())
+        if (micro.quarantined || micro.retirement_pending) return true;
     for (const auto& b : bodies_) if (b.geometry_pending) return true;
     return false;
+}
+bool Coordinator::paused() const noexcept {
+    return non_fragment_barrier_pending() || fragment_hold_pending();
 }
 void Coordinator::clear_motion_contacts() noexcept {
     motion_contacts_.pending=false;motion_contacts_.applying=false;
@@ -430,16 +474,31 @@ OwnerReadback Coordinator::m4_owner_readback() const noexcept {
 }
 
 Result Coordinator::edit(std::int64_t x, std::int64_t y, Payload value) {
-    if (paused()) return finish({Outcome::Fenced, {}, 0, Phase::Empty, "Lab promotion/geometry barrier"});
+    if (paused() || microfragment_active()) return finish({Outcome::Fenced, {}, 0, Phase::Empty, "Lab promotion/geometry barrier"});
     if (!resident(x,y)) return finish({Outcome::NotResident});
-    if (!coherent_payload(value) || (value.material==Material::Water &&
-        (value.state_a==0 || value.state_a>world_->config().water_experiment_policy.maximum() ||
-         value.state_b>world_->config().water_experiment_policy.coherence_ticks()))) return finish({Outcome::Unsupported});
+    // Native authoring eligibility is distinct from fragment eligibility:
+    // the cumulative World owns both developmental bytes of Megaflora.
+    if (!material_mechanical::native_edit_eligible(value,
+        world_->config().water_experiment_policy.maximum(),
+        world_->config().water_experiment_policy.coherence_ticks(),
+        world_->whole_cell_water_enabled(),world_->wave_flow_enabled()))
+        return finish({Outcome::Unsupported});
+    if (world_->has_failed()) return finish({Outcome::Fenced});
     if (protected_world_edit(x,y)) return finish({Outcome::DestinationUnavailable});
+    return write_authored_world_cell(x,y,value);
+}
+Result Coordinator::write_authored_world_cell(std::int64_t x,std::int64_t y,Payload value) {
     if (inspect_world(x,y) == value) return finish({Outcome::Accepted,{},0,Phase::Empty,"unchanged World cell"});
     // All cell/temperature storage is reserved at construction.
     const auto before=world_->stored_material(x,y);
-    (void)world_->set_cell_state(x,y,value.material,value.state_a,value.state_b);
+    const bool changed=world_->set_cell_state(x,y,value.material,value.state_a,value.state_b);
+    if (!changed) {
+        // False can mean an unchanged tuple (temperature-only edit), or a
+        // refused write. A refusal must never create an authored ledger credit.
+        const auto actual=inspect_world(x,y);
+        if (actual.material!=value.material || actual.state_a!=value.state_a ||
+            actual.state_b!=value.state_b) return finish({Outcome::Unsupported});
+    }
     world_->set_temperature(x,y,value.temperature);
     if (before!=value.material) {
         // Authored replacement is a new inventory identity. Same-Fire state
@@ -450,6 +509,47 @@ Result Coordinator::edit(std::int64_t x, std::int64_t y, Payload value) {
         if (value.material!=Material::Empty) ++accounting_.authored_created[static_cast<std::uint8_t>(value.material)];
     }
     return finish({});
+}
+Result Coordinator::diagnostic_obstruction_edit_v3(const FragmentReservation& reservation,
+        std::uint32_t source_index,World::StoredMutationWitness witness,Payload expected,Payload value) {
+    if(!attached_ || !world_ || owner_tick_admitted_ || world_->is_tick_in_progress() ||
+        non_fragment_barrier_pending() || microfragment_active() || !protected_motion_claims_.empty())
+        return finish({Outcome::Fenced});
+    if(world_->has_failed() || world_->object_shard_mutations_->exhausted()) return finish({Outcome::Quarantined});
+    const auto& hold=registry_.fragment_hold();const auto& barrier=fragment_hold_barrier_;
+    if(hold.stage!=FragmentHoldStage::Complete || hold.reservation!=reservation ||
+        reservation.destination!=FragmentDestination::NativeDebris || reservation.world_incarnation!=world_incarnation_ ||
+        world_->completed_tick_index()!=reservation.captured_tick || hold.world_credited_atoms ||
+        hold.committed_atoms!=hold.capture.atoms.size() || !barrier.freeze_received || !barrier.geometry_received ||
+        (fragment_placement_.stage!=FragmentPlacementBarrier::Stage::Empty &&
+         fragment_placement_.stage!=FragmentPlacementBarrier::Stage::Retired)) return finish({Outcome::Stale});
+    const auto* parent=registry_.find(reservation.source);const auto* physical=body(reservation.source);
+    if(!parent || !physical || !physical->has_body || physical->geometry_pending || parent->geometry_dirty() ||
+        physical->pose!=barrier.installed.pose || parent->payload_digest()!=barrier.installed.payload_digest ||
+        parent->geometry().mask_digest!=barrier.installed.mask_digest ||
+        parent->geometry().shape_digest!=barrier.installed.shape_digest) return finish({Outcome::Stale});
+    const Payload empty{Material::Empty,0,0,200},brick{Material::RedBrick,0,0,200};
+    const bool inserting=expected==empty&&value==brick,removing=expected==brick&&value==empty;
+    if(!inserting&&!removing) return finish({Outcome::Unsupported});
+    const auto atom=std::find_if(hold.capture.atoms.begin(),hold.capture.atoms.end(),
+        [&](const auto& candidate){return candidate.source_index==source_index;});
+    const auto& pose=barrier.source_pose;
+    if(atom==hold.capture.atoms.end() || atom->payload!=brick || !hold.capture.source_bounds.width ||
+        pose.rotation!=0 || pose.x!=std::floor(pose.x) || pose.y!=std::floor(pose.y)) return finish({Outcome::Stale});
+    const auto x=static_cast<std::int64_t>(pose.x)+source_index%hold.capture.source_bounds.width;
+    const auto y=static_cast<std::int64_t>(pose.y)+source_index/hold.capture.source_bounds.width;
+    if(!resident(x,y) || world_->transient_obstacle_at(x,y) || inspect_world(x,y)!=expected ||
+        !witness.available() || world_->stored_mutation_witness(x,y)!=witness) return finish({Outcome::Stale});
+    if(inserting ? diagnostic_obstruction_.active :
+        !diagnostic_obstruction_.active || diagnostic_obstruction_.transaction!=reservation.transaction ||
+        diagnostic_obstruction_.generation!=reservation.generation || diagnostic_obstruction_.source_index!=source_index ||
+        diagnostic_obstruction_.witness!=witness) return finish({Outcome::Stale});
+    const auto result=write_authored_world_cell(x,y,value);
+    if(result.outcome!=Outcome::Accepted) return result;
+    if(inserting) diagnostic_obstruction_={true,reservation.transaction,reservation.generation,source_index,
+        world_->stored_mutation_witness(x,y)};
+    else diagnostic_obstruction_={};
+    return result;
 }
 Result Coordinator::ignite(std::int64_t x, std::int64_t y) {
     auto p = inspect_world(x,y);
@@ -486,7 +586,7 @@ Result Coordinator::act_on_shard(const ShardEditRequest& r, ShardAction action) 
         const auto* current=registry_.find(r.shard);
         return remember({result,r.shard,r.sequence,current ? current->phase() : Phase::Empty,detail},fingerprint);
     };
-    if (paused()) return done(Outcome::Fenced,"material/physics installation barrier");
+    if (paused() || (microfragment_active() && action!=ShardAction::Inspect)) return done(Outcome::Fenced,"material/physics installation barrier");
     auto* shard=registry_.find(r.shard);auto* b=body(r.shard);
     // Keep stale/refusal semantics; identify exactly which native witness
     // failed instead of misclassifying an uncertain material edit.
@@ -590,7 +690,7 @@ BatchEditResult Coordinator::act_on_shard_batch(std::span<const ShardEditRequest
         metrics_.batch_geometry_ns+=out.stats.geometry_ns;
         return out;
     };
-    if (paused()) return done(Outcome::Fenced,"material/physics installation barrier");
+    if (paused() || (microfragment_active() && !micro_edit_dispatch_)) return done(Outcome::Fenced,"material/physics installation barrier");
     auto* shard=registry_.find(first.shard);auto* physical=body(first.shard);
     if (!shard || !physical || !physical->has_body || shard->phase()!=Phase::Active)
         return done(Outcome::Stale,"no active installed shard body");
@@ -710,7 +810,7 @@ BatchEditResult Coordinator::act_on_world_batch(std::uint64_t session,std::uint6
         metrics_.batch_mutation_ns+=out.stats.mutation_ns;
         return out;
     };
-    if (paused()) return done(Outcome::Fenced,"material/physics installation barrier");
+    if (paused() || microfragment_active()) return done(Outcome::Fenced,"material/physics installation barrier");
     if (world_->object_shard_mutations_->exhausted())
         return done(Outcome::GenerationExhausted,"World material witness generation exhausted");
     if (material_revision!=world_material_revision()) return done(Outcome::Stale,"World material revision changed");
@@ -805,6 +905,17 @@ Outcome Coordinator::capture_component(std::uint32_t root) {
         !discovery_->members(root,component_)) return Outcome::Stale;
     const auto w = config_.world_bounds.width;
     const auto b = config_.world_bounds;
+    const bool original=config_.original_initial.has_value() && world_->completed_tick_index()==0;
+    if (original) {
+        const auto& fixture=*config_.original_initial;
+        if (component_.size()!=fixture.indices.size() ||
+            !std::is_permutation(component_.begin(),component_.end(),fixture.indices.begin()))
+            return Outcome::Unsupported;
+        for (auto at:component_) {
+            if (inspect_world(b.x+at%w,b.y+at/w)!=Payload{fixture.material,0,0,200})
+                return Outcome::Unsupported;
+        }
+    }
     // One Empty ring provides spatial product carriers without changing the
     // stable lattice origin as structural edges erode.
     Bounds bounds{b.x+candidate.min_x-1,b.y+candidate.min_y-1,
@@ -816,7 +927,7 @@ Outcome Coordinator::capture_component(std::uint32_t root) {
     // carrier allocations; other complete candidates remain selectable.
     for (const auto at:component_) {
         const auto x=b.x+at%w,y=b.y+at/w;const auto p=inspect_world(x,y);
-        if (!structural_material_supported(p.material) || !coherent_payload(p) || world_->transient_obstacle_at(x,y))
+        if (!material_mechanical::structural_capture_eligible(p) || world_->transient_obstacle_at(x,y))
             return Outcome::Unsupported;
     }
     Handle handle;
@@ -827,11 +938,13 @@ Outcome Coordinator::capture_component(std::uint32_t root) {
     for (const auto at : component_) {
         const auto x = b.x + at % w, y = b.y + at / w;
         const auto p = inspect_world(x,y);
-        if (!structural_material_supported(p.material) || !coherent_payload(p) || world_->transient_obstacle_at(x,y)) {
+        if (!material_mechanical::structural_capture_eligible(p) || world_->transient_obstacle_at(x,y)) {
             (void)registry_.cancel_precommit(handle); return Outcome::Unsupported;
         }
         const auto local = static_cast<std::uint32_t>((y-bounds.y)*bounds.width + x-bounds.x);
-        if (shard->set_cell(local,p,Role::Structural,world_->completed_tick_index()) != Outcome::Accepted) {
+        const auto seeded=original ? registry_.seed_original_structural(handle,local,p) :
+            shard->set_cell(local,p,Role::Structural,world_->completed_tick_index());
+        if (seeded != Outcome::Accepted) {
             (void)registry_.cancel_precommit(handle); return Outcome::Capacity;
         }
         pending_->cells.push_back({x,y,local,p,world_->object_shard_mutations_->witness(x,y)});
@@ -852,18 +965,563 @@ Outcome Coordinator::capture_component(std::uint32_t root) {
     if (slot == bodies_.end()) { (void)registry_.cancel_precommit(handle); pending_->present=false; return Outcome::Capacity; }
     *slot = {}; slot->shard=handle; slot->transaction=pending_->transaction; slot->body_generation=handle.generation;
     slot->pose={handle,handle.generation,shard->geometry().revision,0,static_cast<double>(bounds.x),static_cast<double>(bounds.y)};
+    if (original) {
+        const auto& f=*config_.original_initial;
+        const auto dx=static_cast<double>(bounds.x-f.origin_x),dy=static_cast<double>(bounds.y-f.origin_y);
+        const auto c=std::cos(f.angle),s=std::sin(f.angle);
+        slot->pose.x=static_cast<double>(f.origin_x)+c*dx-s*dy;
+        slot->pose.y=static_cast<double>(f.origin_y)+s*dx+c*dy;
+        slot->pose.rotation=f.angle; slot->pose.vx=f.vx; slot->pose.vy=f.vy;
+        slot->pose.angular_velocity=f.omega;
+    }
     slot->previous_pose=slot->pose;
     pause_started_ns_=now_ns(); pause_calls_=0;
     return Outcome::Accepted;
 }
 
+Outcome Coordinator::inspect_fragment(Handle parent_handle, FragmentCandidate& result) {
+    result={};
+    if (!attached_ || !world_) return Outcome::Unsupported;
+    if (paused() || owner_tick_admitted_ || world_->is_tick_in_progress()) return Outcome::Busy;
+    if (world_->has_failed() || world_->completed_tick_index()==0 ||
+        world_->object_shard_mutations_->exhausted()) return Outcome::Quarantined;
+    const auto* parent=registry_.find(parent_handle); const auto* physical=body(parent_handle);
+    if (!parent || !physical || !physical->has_body ||
+        physical->pose.shard!=parent_handle || physical->pose.body_generation!=physical->body_generation ||
+        physical->pose.geometry_revision!=parent->geometry().revision) return Outcome::Stale;
+    FragmentCandidate candidate;
+    const auto ready=registry_.capture_fragment(parent_handle,world_->completed_tick_index(),candidate.capture);
+    if (ready!=Outcome::Accepted) return ready;
+    candidate.watch_incarnation=world_->object_shard_mutations_->incarnation();
+    candidate.watch_revision=world_->object_shard_mutations_->revision();
+    candidate.composition=accepted_composition_;
+    candidate.parent_pose=physical->pose; candidate.parent_mass=parent->geometry().mass;
+    candidate.proposed_pose=physical->pose;
+    candidate.proposed_pose.shard={}; candidate.proposed_pose.body_generation=0;
+    candidate.proposed_pose.geometry_revision=0; candidate.proposed_pose.pose_serial=0;
+    const auto dx=static_cast<double>(candidate.capture.bounds.x-parent->bounds().x);
+    const auto dy=static_cast<double>(candidate.capture.bounds.y-parent->bounds().y);
+    const auto cs=std::cos(physical->pose.rotation),sn=std::sin(physical->pose.rotation);
+    candidate.proposed_pose.x+=cs*dx-sn*dy; candidate.proposed_pose.y+=sn*dx+cs*dy;
+    const auto com_dx=dx+candidate.capture.mass.com_x-candidate.parent_mass.com_x;
+    const auto com_dy=dy+candidate.capture.mass.com_y-candidate.parent_mass.com_y;
+    const auto world_dx=cs*com_dx-sn*com_dy,world_dy=sn*com_dx+cs*com_dy;
+    candidate.proposed_pose.vx-=physical->pose.angular_velocity*world_dy;
+    candidate.proposed_pose.vy+=physical->pose.angular_velocity*world_dx;
+    result=std::move(candidate);
+    return Outcome::Accepted;
+}
+
+Outcome Coordinator::prepare_original_compact(Handle source,FragmentCandidate& candidate,FragmentReservation& result) {
+    result={};candidate={};
+    if (!attached_ || !world_ || !config_.original_initial || world_->completed_tick_index()!=0 ||
+        world_->is_tick_in_progress() || world_->has_failed() || paused() || owner_tick_admitted_ ||
+        microfragment_active() || m4_owner_readback().active_count!=1 || next_transaction_==UINT64_MAX)
+        return Outcome::Fenced;
+    const auto* physical=body(source);
+    if (!physical || !physical->has_body || physical->geometry_pending || physical->pose.pose_serial!=0)
+        return Outcome::Stale;
+    const auto captured=registry_.capture_original_whole(source,candidate.capture);
+    if (captured!=Outcome::Accepted) return captured;
+    const auto& fixture=*config_.original_initial;
+    if (candidate.capture.atoms.size()!=fixture.indices.size()) return Outcome::Stale;
+    for (const auto& a:candidate.capture.atoms) {
+        const auto x=candidate.capture.bounds.x+a.local_index%candidate.capture.bounds.width;
+        const auto y=candidate.capture.bounds.y+a.local_index/candidate.capture.bounds.width;
+        const auto at=static_cast<std::uint32_t>(y*config_.world_bounds.width+x);
+        if (std::find(fixture.indices.begin(),fixture.indices.end(),at)==fixture.indices.end() ||
+            a.payload!=Payload{fixture.material,0,0,200}) return Outcome::Stale;
+    }
+    const auto domain=microfragment_domain();
+    if (domain!=Outcome::Accepted) return domain;
+    std::array<Rect,kMicrofragmentShapes> cover{};std::uint32_t count{};
+    // Exact-original compact qualification must preserve the canonical
+    // full-body row decomposition, not merely the same occupied cell set.
+    // Production compact preparation uses the same restriction. Transposed
+    // exact-union covers remain historical geometry controls; their changed
+    // contact manifolds have no coherent-body physical admission.
+    const auto geometry=microfragment_detail::row_run_cover(candidate.capture,cover,count);
+    if (geometry!=Outcome::Accepted) return geometry;
+    if (pending_conflict(config_.world_bounds) || !ingress_fences_.empty() || !exposures_.empty() ||
+        !world_->transient_composition_current(accepted_composition_)) return Outcome::Fenced;
+    candidate.parent_pose=physical->pose;candidate.proposed_pose=physical->pose;
+    candidate.parent_mass=candidate.capture.mass;
+    candidate.watch_incarnation=world_->object_shard_mutations_->incarnation();
+    candidate.watch_revision=world_->object_shard_mutations_->revision();
+    candidate.composition=accepted_composition_;
+    micro_slot_occupancy_[0].reserve(kMicrofragmentAtoms*9U);
+    micro_occupancy_.reserve(kMicrofragmentTotalAtoms*9U);
+    micro_composed_immutable_.reserve(immutable_occupancy_.capacity());
+    const auto reserved=registry_.reserve_fragment_hold(FragmentCapture(candidate.capture),next_transaction_,
+        candidate.composition.revision,candidate.composition.world_token,result,FragmentDestination::Microfragment);
+    if (reserved!=Outcome::Accepted) return reserved;
+    ++next_transaction_;
+    fragment_hold_barrier_={};fragment_hold_barrier_.source_pose=physical->pose;
+    fragment_hold_barrier_.destination_pose=physical->pose;fragment_hold_barrier_.composition=candidate.composition;
+    fragment_hold_barrier_.watch_incarnation=candidate.watch_incarnation;
+    fragment_hold_barrier_.watch_revision=candidate.watch_revision;
+    return Outcome::Accepted;
+}
+
+Outcome Coordinator::admit_original_compact(const MicrofragmentInstallation& installation,const FragmentPhysicalReceipt& frozen) {
+    const auto& hold=registry_.fragment_hold_;
+    const auto& barrier=fragment_hold_barrier_;
+    const auto& o=installation.observation;
+    const auto& r=installation.reservation;
+    if (!config_.original_initial || !attached_ || !world_ || quarantined_ || world_->has_failed() ||
+        world_->is_tick_in_progress() || world_->completed_tick_index()!=0 || owner_tick_admitted_ ||
+        hold.stage!=FragmentHoldStage::Reserved || hold.reservation!=r || r.micro_slot!=0 ||
+        r.destination!=FragmentDestination::Microfragment || frozen.reservation!=r ||
+        frozen.kind!=FragmentPhysicalKind::SourceFrozen || frozen.completed_tick!=0 || !frozen.resource_id ||
+        frozen.pose!=barrier.source_pose || o.completed_tick!=0 || o.physics_step!=0 ||
+        world_->object_shard_mutations_->incarnation()!=barrier.watch_incarnation ||
+        world_->object_shard_mutations_->revision()!=barrier.watch_revision ||
+        !world_->transient_composition_current(barrier.composition)) return Outcome::Stale;
+    auto* physical=body(r.source);const auto* parent=registry_.find(r.source);
+    if (!physical || !physical->has_body || physical->geometry_pending || physical->pose!=frozen.pose ||
+        !parent || parent->payload_digest()!=frozen.payload_digest ||
+        parent->geometry().mask_digest!=frozen.mask_digest || parent->geometry().shape_digest!=frozen.shape_digest ||
+        registry_.validate_fragment_capture(hold.capture,0)!=Outcome::Accepted) return Outcome::Stale;
+    if (!o.resource.resource_id || !o.resource.space_id || !o.resource.owner_generation ||
+        o.resource.resource_id==frozen.resource_id || o.resource.destination_generation!=r.generation ||
+        o.transaction!=r.transaction || o.reservation_generation!=r.generation ||
+        o.component_digest!=hold.capture.component_digest || o.geometry_revision!=kMicrofragmentGeometryRevision ||
+        !o.pose_serial || !microfragment_detail::finite(o) ||
+        !microfragment_detail::exact_geometry(hold.capture,installation)) return Outcome::Invalid;
+    const auto& pose=barrier.destination_pose;
+    if (!microfragment_detail::close(o.x,pose.x) || !microfragment_detail::close(o.y,pose.y) ||
+        !microfragment_detail::close(std::remainder(o.rotation-pose.rotation,6.283185307179586),0.) ||
+        !microfragment_detail::close(o.vx,pose.vx) || !microfragment_detail::close(o.vy,pose.vy) ||
+        !microfragment_detail::close(o.angular_velocity,pose.angular_velocity)) return Outcome::Stale;
+    const auto domain=microfragment_domain();if (domain!=Outcome::Accepted) return domain;
+    const auto projected=build_microfragment_mask(hold.capture,o,0);
+    if (projected!=Outcome::Accepted) return projected;
+    // The source has been independently observed detached; the replacement
+    // raw RID is installed but not authoritative. Recompose once, not a tick.
+    physical->has_body=false;
+    const auto mask=rebuild_mask(false);
+    if (mask!=Outcome::Accepted) {
+        physical->has_body=true;
+        if (mask==Outcome::Quarantined) {quarantined_=true;return mask;}
+        micro_slot_occupancy_[0].clear();(void)merge_microfragment_occupancy();
+        return mask;
+    }
+    const auto credited=registry_.credit_original_compact(installation);
+    if (credited!=Outcome::Accepted) {
+        // A mask has committed: hold the real source inventory and destination
+        // resource, never replay or manufacture a successful transfer.
+        quarantined_=true;return Outcome::Quarantined;
+    }
+    *physical={};fragment_hold_barrier_={};
+    return Outcome::Accepted;
+}
+
+Outcome Coordinator::prepare_fragment_hold(Handle parent_handle,FragmentReservation& result) {
+    return prepare_grid_fragment_hold(parent_handle,result,FragmentDestination::ReferenceHold);
+}
+
+Outcome Coordinator::prepare_native_debris_hold(Handle parent_handle,FragmentReservation& result) {
+    return prepare_grid_fragment_hold(parent_handle,result,FragmentDestination::NativeDebris);
+}
+
+Outcome Coordinator::prepare_grid_fragment_hold(Handle parent_handle,FragmentReservation& result,
+        FragmentDestination destination) {
+    result={};
+    const bool native_debris=destination==FragmentDestination::NativeDebris;
+    if (!native_debris && destination!=FragmentDestination::ReferenceHold) return Outcome::Unsupported;
+    if (registry_.fragment_hold().stage!=FragmentHoldStage::Empty) return Outcome::Capacity;
+    if (next_transaction_==std::numeric_limits<std::uint64_t>::max()) return Outcome::GenerationExhausted;
+    FragmentCandidate candidate;
+    const auto captured=inspect_fragment(parent_handle,candidate);
+    if (captured!=Outcome::Accepted) return captured;
+    // The original reference holder remains stationary. The separately typed
+    // native destination accepts finite translation at exact release cells;
+    // no rotation, projection repair or implicit motion discard is admitted.
+    const auto& source_pose=candidate.parent_pose;
+    if ((!native_debris && (source_pose.vx!=0. || source_pose.vy!=0.)) ||
+        !std::isfinite(source_pose.vx) || !std::isfinite(source_pose.vy) || source_pose.angular_velocity!=0. ||
+        source_pose.rotation!=0. || !std::isfinite(source_pose.x) || !std::isfinite(source_pose.y) ||
+        source_pose.x!=std::floor(source_pose.x) || source_pose.y!=std::floor(source_pose.y))
+        return Outcome::Unsupported;
+    const auto source_bounds=candidate.capture.source_bounds;
+    if (native_debris) {
+        // Leave a complete maximum storage extent before integer conversion.
+        // This also avoids overflow while adding an authenticated local index.
+        constexpr double margin=65536.;
+        constexpr double low=static_cast<double>(std::numeric_limits<std::int64_t>::min())+margin;
+        constexpr double high=static_cast<double>(std::numeric_limits<std::int64_t>::max())-margin;
+        if (source_pose.x<low || source_pose.x>high || source_pose.y<low || source_pose.y>high)
+            return Outcome::NotResident;
+    }
+    if (pending_conflict({static_cast<std::int64_t>(source_pose.x),static_cast<std::int64_t>(source_pose.y),
+            source_bounds.width,source_bounds.height})) return Outcome::PendingEvent;
+    // This is not a production material/size selection rule.
+    for (const auto& atom:candidate.capture.atoms) {
+        if (atom.role!=Role::Structural ||
+            (atom.payload.material!=Material::RedBrick &&
+             (!native_debris || (atom.payload.material!=Material::Wood && atom.payload.material!=Material::SteelPlate))))
+            return Outcome::Unsupported;
+        if (native_debris) {
+            if (atom.payload.state_a || atom.payload.state_b || atom.payload.temperature!=200)
+                return Outcome::Unsupported;
+            const auto x=static_cast<std::int64_t>(source_pose.x)+atom.source_index%source_bounds.width;
+            const auto y=static_cast<std::int64_t>(source_pose.y)+atom.source_index/source_bounds.width;
+            if (!resident(x,y)) return Outcome::NotResident;
+        }
+    }
+    for (const auto& fence:ingress_fences_)
+        if (fence.shard_id==parent_handle.id) return Outcome::PendingEvent;
+    for (const auto& exposure:exposures_)
+        if (exposure.shard==parent_handle && !exposure.consumed &&
+            exposure.expiry_tick>=candidate.capture.captured_tick) return Outcome::PendingEvent;
+    if (!world_->transient_composition_current(candidate.composition)) return Outcome::Stale;
+    const auto reserved=registry_.reserve_fragment_hold(std::move(candidate.capture),next_transaction_,
+        candidate.composition.revision,candidate.composition.world_token,result,destination);
+    if (reserved!=Outcome::Accepted) return reserved;
+    ++next_transaction_;
+    fragment_hold_barrier_={};
+    fragment_hold_barrier_.source_pose=candidate.parent_pose;
+    fragment_hold_barrier_.composition=candidate.composition;
+    fragment_hold_barrier_.watch_incarnation=candidate.watch_incarnation;
+    fragment_hold_barrier_.watch_revision=candidate.watch_revision;
+    return Outcome::Accepted;
+}
+
+Outcome Coordinator::cancel_fragment_hold(const FragmentReservation& reservation) noexcept {
+    const auto outcome=registry_.cancel_fragment_hold(reservation);
+    if (outcome==Outcome::Cancelled) {
+        fragment_hold_barrier_={};
+        if (reservation.destination==FragmentDestination::Microfragment) {
+            if (reservation.micro_slot<kMicrofragmentSlots) micro_slot_occupancy_[reservation.micro_slot].clear();
+        }
+    }
+    return outcome;
+}
+
+Outcome Coordinator::acknowledge_fragment_hold(const FragmentPhysicalReceipt& receipt) {
+    const auto& hold=registry_.fragment_hold();
+    auto& barrier=fragment_hold_barrier_;
+    if (receipt.reservation!=hold.reservation || hold.stage==FragmentHoldStage::Empty ||
+        !receipt.resource_id) return Outcome::Stale;
+    if (receipt.kind==FragmentPhysicalKind::SourceFrozen && barrier.freeze_received)
+        return receipt==barrier.frozen ? Outcome::Accepted : Outcome::Stale;
+    if (receipt.kind==FragmentPhysicalKind::SourceGeometryInstalled && barrier.geometry_received)
+        return receipt==barrier.installed ? Outcome::Accepted : Outcome::Stale;
+    if (hold.stage==FragmentHoldStage::Quarantined || quarantined_) return Outcome::Quarantined;
+    if (!world_ || world_->has_failed() || world_->is_tick_in_progress() || owner_tick_admitted_ ||
+        world_->completed_tick_index()!=hold.reservation.captured_tick ||
+        receipt.completed_tick!=hold.reservation.captured_tick ||
+        world_->object_shard_mutations_->incarnation()!=barrier.watch_incarnation ||
+        world_->object_shard_mutations_->revision()!=barrier.watch_revision ||
+        world_->object_shard_mutations_->exhausted() ||
+        !world_->transient_composition_current(barrier.composition)) return Outcome::Stale;
+    auto* parent=registry_.find(hold.reservation.source);auto* physical=body(hold.reservation.source);
+    if (!parent || !physical || !physical->has_body || physical->body_generation!=receipt.pose.body_generation ||
+        parent->world_incarnation()!=hold.reservation.world_incarnation ||
+        receipt.payload_digest!=parent->payload_digest() ||
+        receipt.mask_digest!=parent->geometry().mask_digest ||
+        receipt.shape_digest!=parent->geometry().shape_digest) return Outcome::Stale;
+    if (receipt.kind==FragmentPhysicalKind::SourceFrozen) {
+        if (hold.stage!=FragmentHoldStage::Reserved || physical->geometry_pending ||
+            physical->pose!=barrier.source_pose || receipt.pose!=barrier.source_pose)
+            return Outcome::Stale;
+        const auto bounds=hold.capture.source_bounds;
+        if (pending_conflict({static_cast<std::int64_t>(receipt.pose.x),static_cast<std::int64_t>(receipt.pose.y),
+                bounds.width,bounds.height})) return Outcome::PendingEvent;
+        const auto old_mass=parent->geometry().mass;
+        const auto committed=registry_.commit_fragment_hold(receipt.reservation,receipt.completed_tick);
+        if (committed!=Outcome::Accepted) {
+            if (committed==Outcome::Quarantined) quarantined_=true;
+            return committed;
+        }
+        preserve_material_point_velocity(parent->handle(),old_mass);
+        physical->geometry_pending=true;physical->geometry_pending_tick=receipt.completed_tick;
+        physical->geometry_pending_ns=now_ns();physical->fragment_deferred=false;
+        barrier.frozen=receipt;barrier.freeze_received=true;
+        return Outcome::Accepted;
+    }
+    if (receipt.kind!=FragmentPhysicalKind::SourceGeometryInstalled ||
+        hold.stage!=FragmentHoldStage::CommittedHeld || !barrier.freeze_received ||
+        receipt.resource_id!=barrier.frozen.resource_id || !physical->geometry_pending)
+        return Outcome::Stale;
+    auto expected=physical->pose;
+    expected.geometry_revision=parent->geometry().revision;
+    if (receipt.pose!=expected) return Outcome::Stale;
+    const Acknowledgement installed{parent->handle(),receipt.reservation.transaction,
+        receipt.pose.body_generation,receipt.payload_digest,receipt.pose.geometry_revision,
+        receipt.mask_digest,receipt.shape_digest,AckKind::GeometryInstalled,{}};
+    const auto applied=apply_geometry_ack(installed);
+    if (applied.outcome!=Outcome::Accepted ||
+        registry_.complete_fragment_hold(receipt.reservation)!=Outcome::Accepted) {
+        registry_.fragment_hold_.stage=FragmentHoldStage::Quarantined;
+        (void)registry_.quarantine(parent->handle());quarantined_=true;
+        return Outcome::Quarantined;
+    }
+    barrier.installed=receipt;barrier.geometry_received=true;
+    return Outcome::Accepted;
+}
+
+Outcome Coordinator::prepare_fragment_placement(const FragmentReservation& source,FragmentPlacementReservation& result) {
+    result={};
+    if (!attached_ || !world_) return Outcome::Unsupported;
+    const auto& hold=registry_.fragment_hold();
+    const bool native_completion=source.destination==FragmentDestination::NativeDebris &&
+        hold.stage==FragmentHoldStage::Complete && hold.reservation==source;
+    const bool placement_pending=fragment_placement_.stage==FragmentPlacementBarrier::Stage::Reserved ||
+        fragment_placement_.stage==FragmentPlacementBarrier::Stage::PartiallyCommitted ||
+        fragment_placement_.stage==FragmentPlacementBarrier::Stage::WorldCommitted ||
+        fragment_placement_.stage==FragmentPlacementBarrier::Stage::Quarantined;
+    // A translating destination keeps every ordinary owner operation paused
+    // after geometry acknowledgement. Only this exact forward credit may
+    // cross that hold barrier; unrelated barriers remain closed.
+    if ((native_completion ? non_fragment_barrier_pending() || placement_pending : paused()) ||
+        owner_tick_admitted_ || world_->is_tick_in_progress()) return Outcome::Busy;
+    if (hold.stage!=FragmentHoldStage::Complete || hold.reservation!=source ||
+        source.world_incarnation!=world_incarnation_ || !fragment_hold_barrier_.geometry_received ||
+        hold.inventory().empty()) return Outcome::Stale;
+    if (source.destination!=FragmentDestination::ReferenceHold && !native_completion) return Outcome::Unsupported;
+    if (native_completion && world_->completed_tick_index()!=source.captured_tick) return Outcome::Stale;
+    const auto* parent=registry_.find(source.source);const auto* physical=body(source.source);
+    if (!parent || !physical || !physical->has_body || physical->geometry_pending ||
+        parent->geometry_dirty() || parent->applied_physics_revision()!=parent->geometry().revision ||
+        physical->pose.geometry_revision!=parent->geometry().revision) return Outcome::Stale;
+    if (world_->has_failed() || world_->object_shard_mutations_->exhausted()) return Outcome::Quarantined;
+    if (next_transaction_==UINT64_MAX) return Outcome::GenerationExhausted;
+    if (!world_->transient_composition_current(accepted_composition_)) return Outcome::Stale;
+    // Exactly grid-aligned release cells retain the source mapping. A native
+    // debris destination carries finite translation into its reserved motion
+    // adapter; the original reference destination remains nonmoving.
+    // Preserve the captured schedule as lineage, not a new World clock.
+    const auto& pose=fragment_hold_barrier_.source_pose;
+    if ((!native_completion && (pose.vx!=0. || pose.vy!=0.)) ||
+        !std::isfinite(pose.vx) || !std::isfinite(pose.vy) || pose.angular_velocity!=0. || pose.rotation!=0. ||
+        !std::isfinite(pose.x) || !std::isfinite(pose.y) ||
+        pose.x!=std::floor(pose.x) || pose.y!=std::floor(pose.y)) return Outcome::Unsupported;
+    // A conservative research-only upper bound: even one rectangle per hard
+    // cell must fit. Never admit a placement that can exceed the global cap.
+    const auto& ledger=world_->quantity_ledger();
+    std::uint64_t hard=0;
+    for (std::size_t i=1;i<kQuantityMaterialSlots;++i)
+        if (MaterialRules::is_hard_surface(static_cast<Material>(i))) hard+=ledger.material_cells[i];
+    if (hard>32768 || hold.inventory().size()>32768-hard) return Outcome::Capacity;
+    FragmentPlacementBarrier staged;
+    staged.reservation={source,next_transaction_,world_->completed_tick_index(),
+        world_->object_shard_mutations_->incarnation(),world_material_revision(),
+        accepted_composition_.revision,accepted_composition_.world_token};
+    staged.composition=accepted_composition_;
+    staged.credited_watch_revision=staged.reservation.watch_revision;
+    // Reference custody may legitimately outlive a native tick before placing.
+    // Bind the currently applied source here; resuming any prefix must preserve
+    // this exact material/geometry frontier without freezing an old due clock.
+    staged.source_payload_digest=parent->payload_digest();
+    staged.source_material_revision=parent->material_revision();
+    staged.source_topology_revision=parent->topology_revision();
+    staged.source_mask_digest=parent->geometry().mask_digest;
+    staged.source_shape_digest=parent->geometry().shape_digest;
+    staged.source_pose=physical->pose;
+    try {
+        staged.targets.reserve(hold.inventory().size());
+        staged.terrain.reserve(terrain_.size());
+        for (const auto& atom:hold.inventory()) {
+            if (atom.role!=Role::Structural ||
+                (atom.payload.material!=Material::RedBrick &&
+                 (!native_completion || (atom.payload.material!=Material::Wood && atom.payload.material!=Material::SteelPlate))))
+                return Outcome::Unsupported;
+            if (native_completion && (atom.payload.state_a || atom.payload.state_b || atom.payload.temperature!=200))
+                return Outcome::Unsupported;
+            const auto x=static_cast<std::int64_t>(pose.x)+atom.source_index%hold.capture.source_bounds.width;
+            const auto y=static_cast<std::int64_t>(pose.y)+atom.source_index/hold.capture.source_bounds.width;
+            if (!resident(x,y)) return Outcome::NotResident;
+            if (pending_conflict({x,y,1,1})) return Outcome::PendingEvent;
+            if (inspect_world(x,y).material!=Material::Empty || immutable_occupied(x,y) ||
+                world_->transient_obstacle_at(x,y) || owned_material_at(x,y)) return Outcome::DestinationUnavailable;
+            staged.targets.push_back({x,y,world_witness(x,y)});
+        }
+    } catch (const std::bad_alloc&) {return Outcome::Capacity;}
+    staged.stage=FragmentPlacementBarrier::Stage::Reserved;
+    result=staged.reservation;fragment_placement_=std::move(staged);++next_transaction_;
+    return Outcome::Accepted;
+}
+
+Outcome Coordinator::cancel_fragment_placement(const FragmentPlacementReservation& reservation) noexcept {
+    auto& placement=fragment_placement_;
+    if (placement.reservation!=reservation) return Outcome::Stale;
+    if (placement.stage!=FragmentPlacementBarrier::Stage::Reserved) return Outcome::Fenced;
+    placement={};return Outcome::Cancelled;
+}
+
+std::span<const TerrainReceipt> Coordinator::fragment_placement_terrain() const noexcept {
+    return fragment_placement_.terrain;
+}
+
+Outcome Coordinator::commit_fragment_placement(const FragmentPlacementReservation& reservation) {
+    // Preserve the original whole-known-suffix operation and its idempotent
+    // completed receipt. Explicit bounded callers use their observed cursor.
+    FragmentPlacementProgress progress;
+    const auto credited=fragment_placement_.stage==FragmentPlacementBarrier::Stage::Retired
+        ? static_cast<std::uint32_t>(fragment_placement_.targets.size())
+        : registry_.fragment_hold_.world_credited_atoms;
+    return advance_fragment_placement(reservation,credited,UINT32_MAX,progress);
+}
+
+Outcome Coordinator::advance_fragment_placement(const FragmentPlacementReservation& reservation,
+        std::uint32_t expected_credited,std::uint32_t max_additional,FragmentPlacementProgress& progress) {
+    progress={};
+    auto& placement=fragment_placement_;auto& hold=registry_.fragment_hold_;
+    using Stage=FragmentPlacementBarrier::Stage;
+    if (placement.reservation!=reservation || !reservation.transaction) return Outcome::Stale;
+    const auto total=static_cast<std::uint32_t>(placement.targets.size());
+    const auto observed_prefix=[&]() {
+        return placement.stage==Stage::Retired ? total : hold.world_credited_atoms;
+    };
+    progress.placement_transaction=reservation.transaction;
+    progress.completed_tick=reservation.completed_tick;
+    progress.credited_before=observed_prefix();progress.total_atoms=total;
+    const auto report=[&](Outcome outcome) {
+        progress.credited_after=observed_prefix();
+        // Expose the actual return frontier even on a refused foreign edit.
+        // The separate stored credited_watch_revision remains the resume fence.
+        progress.watch_revision=world_ ? world_material_revision() : placement.credited_watch_revision;
+        progress.world_committed=placement.stage==Stage::WorldCommitted || placement.stage==Stage::Retired;
+        return outcome;
+    };
+    if (placement.stage==Stage::Quarantined || quarantined_) return report(Outcome::Quarantined);
+    // A repeated/late bounded request cannot silently consume another budget.
+    if (expected_credited!=observed_prefix()) return report(Outcome::Stale);
+    if (!max_additional) return report(Outcome::Invalid);
+    if (placement.stage==Stage::WorldCommitted || placement.stage==Stage::Retired) return report(Outcome::Accepted);
+    if ((placement.stage!=Stage::Reserved && placement.stage!=Stage::PartiallyCommitted) ||
+        hold.stage!=FragmentHoldStage::Complete ||
+        hold.reservation!=reservation.source || !world_ || world_->has_failed() ||
+        world_->is_tick_in_progress() || owner_tick_admitted_ ||
+        reservation.source.world_incarnation!=world_incarnation_ ||
+        world_->completed_tick_index()!=reservation.completed_tick ||
+        world_->object_shard_mutations_->incarnation()!=reservation.watch_incarnation ||
+        world_material_revision()!=placement.credited_watch_revision ||
+        !world_->transient_composition_current(placement.composition) ||
+        total!=hold.committed_atoms || total!=hold.capture.atoms.size() ||
+        hold.world_credited_atoms>total) return report(Outcome::Stale);
+    const auto* parent=registry_.find(reservation.source.source);
+    const auto* physical=body(reservation.source.source);
+    if (!parent || !physical || !physical->has_body || physical->geometry_pending ||
+        parent->geometry_dirty() || parent->applied_physics_revision()!=parent->geometry().revision ||
+        parent->payload_digest()!=placement.source_payload_digest ||
+        parent->material_revision()!=placement.source_material_revision ||
+        parent->topology_revision()!=placement.source_topology_revision ||
+        parent->geometry().revision!=placement.source_pose.geometry_revision ||
+        parent->geometry().mask_digest!=placement.source_mask_digest ||
+        parent->geometry().shape_digest!=placement.source_shape_digest ||
+        physical->pose!=placement.source_pose) return report(Outcome::Stale);
+    for (std::size_t i=0;i<placement.targets.size();++i) {
+        const auto& target=placement.targets[i];
+        if (world_witness(target.x,target.y)!=target.witness) return report(Outcome::Stale);
+        const auto actual=inspect_world(target.x,target.y);
+        if (i<hold.world_credited_atoms) {
+            if (actual!=hold.capture.atoms[i].payload) return report(Outcome::Stale);
+        } else if (actual.material!=Material::Empty) return report(Outcome::DestinationUnavailable);
+        if (immutable_occupied(target.x,target.y) ||
+            world_->transient_obstacle_at(target.x,target.y) || owned_material_at(target.x,target.y))
+            return report(Outcome::DestinationUnavailable);
+        if (pending_conflict({target.x,target.y,1,1})) return report(Outcome::PendingEvent);
+    }
+    // Exact material credit and its numerical temperature can each publish a
+    // witness. Reserve headroom for the whole remaining suffix before writing
+    // even a bounded prefix; do not intentionally create an unfinishable hold.
+    const auto remaining=total-hold.world_credited_atoms;
+    if (!world_->object_shard_mutations_->can_observe(2ULL*remaining,remaining))
+        return report(Outcome::GenerationExhausted);
+    const auto fault=[&]() {
+        placement.stage=Stage::Quarantined;hold.stage=FragmentHoldStage::Quarantined;
+        placement.credited_watch_revision=world_material_revision();
+        quarantined_=true;return report(Outcome::Quarantined);
+    };
+    const auto stop=hold.world_credited_atoms+std::min(max_additional,remaining);
+    for (auto index=hold.world_credited_atoms;index<stop;++index) {
+        auto& target=placement.targets[index];
+        const auto payload=hold.capture.atoms[index].payload;
+        // Same exclusive World write/temperature contract as reabsorption.
+        // The destination is verified empty first; no external paint or erase.
+        bool returned=false;
+        try {
+            returned=world_->write_cell(target.x,target.y,payload.material,payload.state_a,payload.state_b,nullptr,false);
+        } catch (...) {
+            const auto actual=inspect_world(target.x,target.y);
+            if (actual.material==payload.material && actual.state_a==payload.state_a && actual.state_b==payload.state_b) {
+                ++hold.world_credited_atoms;
+                ++accounting_.emitted[static_cast<std::uint8_t>(payload.material)];
+            }
+            return fault();
+        }
+        if (!returned) {
+            const auto actual=inspect_world(target.x,target.y);
+            if (actual.material==payload.material && actual.state_a==payload.state_a && actual.state_b==payload.state_b) {
+                ++hold.world_credited_atoms;
+                ++accounting_.emitted[static_cast<std::uint8_t>(payload.material)];
+            }
+            return fault();
+        }
+        // Material authority changes once the actual credit succeeds, BEFORE
+        // temperature or geometry operations that could fail. No rollback.
+        ++hold.world_credited_atoms;
+        ++accounting_.emitted[static_cast<std::uint8_t>(payload.material)];
+        placement.stage=Stage::PartiallyCommitted;
+        try {world_->set_temperature(target.x,target.y,payload.temperature);}
+        catch (...) {return fault();}
+        if (inspect_world(target.x,target.y)!=payload) return fault();
+        target.witness=world_witness(target.x,target.y);
+        placement.credited_watch_revision=world_material_revision();
+    }
+    // World owns this exact prefix; Registry still owns the held suffix. No
+    // terrain installation, motion claim or native interval is admitted yet.
+    if (hold.world_credited_atoms<total) return report(Outcome::Accepted);
+    try {
+        rebuild_terrain();
+        const auto bounds=config_.world_bounds;const auto columns=(bounds.width+63U)/64U;
+        for (const auto& target:placement.targets) {
+            const auto tile=static_cast<std::uint32_t>((target.y-bounds.y)/64)*columns+
+                static_cast<std::uint32_t>((target.x-bounds.x)/64);
+            const auto receipt=terrain_[tile].identity;
+            if (std::find(placement.terrain.begin(),placement.terrain.end(),receipt)==placement.terrain.end())
+                placement.terrain.push_back(receipt);
+        }
+        std::sort(placement.terrain.begin(),placement.terrain.end(),[](const auto& a,const auto& b){return a.id<b.id;});
+    } catch (...) {return fault();}
+    placement.credited_watch_revision=world_material_revision();
+    placement.stage=Stage::WorldCommitted;
+    return report(Outcome::Accepted);
+}
+
+Outcome Coordinator::acknowledge_fragment_placement(const FragmentPlacementReservation& reservation,
+        std::span<const TerrainReceipt> installed) {
+    auto& placement=fragment_placement_;using Stage=FragmentPlacementBarrier::Stage;
+    if (placement.reservation!=reservation || !reservation.transaction ||
+        installed.size()!=placement.terrain.size() ||
+        !std::equal(installed.begin(),installed.end(),placement.terrain.begin())) return Outcome::Stale;
+    if (placement.stage==Stage::Retired) return Outcome::Accepted;
+    if (placement.stage!=Stage::WorldCommitted || !world_ || world_->has_failed() ||
+        world_->is_tick_in_progress() || owner_tick_admitted_ ||
+        world_->completed_tick_index()!=reservation.completed_tick ||
+        world_->object_shard_mutations_->incarnation()!=reservation.watch_incarnation ||
+        world_material_revision()!=placement.credited_watch_revision ||
+        registry_.fragment_hold().reservation!=reservation.source ||
+        !registry_.fragment_hold().inventory().empty()) return Outcome::Stale;
+    // Adapter must supply installed physical terrain identities. The native
+    // unit test only exercises this validation with synthetic receipts.
+    registry_.fragment_hold_={};fragment_hold_barrier_={};placement.stage=Stage::Retired;
+    return Outcome::Accepted;
+}
+
 Outcome Coordinator::capture_fragment(Handle parent_handle) {
-    auto* parent=registry_.find(parent_handle);auto* parent_body=body(parent_handle);
-    if (!parent || !parent_body || !parent_body->has_body) return Outcome::Stale;
+    FragmentCandidate candidate;
+    const auto captured=inspect_fragment(parent_handle,candidate);
+    if (captured!=Outcome::Accepted) return captured;
+    // The actual common extraction has already succeeded. Rigid admission is
+    // only one possible consumer; this checkpoint still defers other carriers.
     auto slot=std::find_if(bodies_.begin(),bodies_.end(),[](const auto& value){return value.shard.id==0;});
     if (slot==bodies_.end()) return Outcome::Capacity;
+    auto* parent=registry_.find(parent_handle);auto* parent_body=body(parent_handle);
     Handle child_handle;
-    const auto ready=registry_.prepare_fragment(parent_handle,world_->completed_tick_index(),child_handle);
+    const auto ready=registry_.stage_fragment(candidate.capture,world_->completed_tick_index(),child_handle);
     if (ready!=Outcome::Accepted) return ready;
     const auto* child=registry_.find(child_handle);
     pending_->fragment_fences.clear();
@@ -894,22 +1552,18 @@ Outcome Coordinator::capture_fragment(Handle parent_handle) {
     pending_->parent_material_revision=parent->material_revision();
     pending_->parent_geometry_revision=parent->geometry().revision;
     pending_->parent_pose_serial=parent_body->pose.pose_serial;
-    pending_->parent_payload_digest=parent->payload_digest();
+    pending_->parent_payload_digest=candidate.capture.payload_digest;
+    pending_->parent_topology_revision=candidate.capture.topology_revision;
+    pending_->parent_world_incarnation=candidate.capture.world_incarnation;
+    pending_->source_mask_digest=candidate.capture.mask_digest;
+    pending_->source_shape_digest=candidate.capture.shape_digest;
+    pending_->source_body_generation=candidate.parent_pose.body_generation;
     pending_->cells.clear();pending_->terrain.clear();pending_->acknowledgements={};
     *slot={};slot->shard=child_handle;slot->source_parent=parent_handle;
     slot->transaction=pending_->transaction;slot->body_generation=child_handle.generation;
-    const auto dx=static_cast<double>(child->bounds().x-parent->bounds().x);
-    const auto dy=static_cast<double>(child->bounds().y-parent->bounds().y);
-    const auto cs=std::cos(parent_body->pose.rotation),sn=std::sin(parent_body->pose.rotation);
-    slot->pose=parent_body->pose;slot->pose.shard=child_handle;
+    slot->pose=candidate.proposed_pose;slot->pose.shard=child_handle;
     slot->pose.body_generation=child_handle.generation;slot->pose.pose_serial=0;
     slot->pose.geometry_revision=child->geometry().revision;
-    slot->pose.x+=cs*dx-sn*dy;slot->pose.y+=sn*dx+cs*dy;
-    const auto com_dx=dx+child->geometry().mass.com_x-parent->geometry().mass.com_x;
-    const auto com_dy=dy+child->geometry().mass.com_y-parent->geometry().mass.com_y;
-    const auto world_dx=cs*com_dx-sn*com_dy,world_dy=sn*com_dx+cs*com_dy;
-    slot->pose.vx-=parent_body->pose.angular_velocity*world_dy;
-    slot->pose.vy+=parent_body->pose.angular_velocity*world_dx;
     slot->previous_pose=slot->pose;
     pause_started_ns_=now_ns();pause_calls_=0;
     return Outcome::Accepted;
@@ -957,6 +1611,9 @@ Outcome Coordinator::prepare_reabsorption(const ShardEditRequest& request) {
             (obstacle && obstacle!=own_id) || inspect_world(x,y).material!=Material::Empty)
             return Outcome::DestinationUnavailable;
         const auto value=shard->payload(at);
+        // Registry capacity is wider than the World authoring domain. Refuse
+        // before committing any native credit or retiring source inventory.
+        if (!material_mechanical::native_return_eligible(value)) return Outcome::Unsupported;
         const auto admitted=shard->validate_cell_write(at,{Material::Empty,0,0,value.temperature},Role::Empty,tick);
         if (admitted!=Outcome::Accepted) return admitted;
         reserved_destinations_[index]=1;
@@ -982,8 +1639,8 @@ Outcome Coordinator::prepare_reabsorption(const ShardEditRequest& request) {
                         static_cast<std::size_t>(x-config_.world_bounds.x);
                     if (!reserved_destinations_[index]) continue;
                     const auto dx=static_cast<double>(x)+.5-cx,dy=static_cast<double>(y)+.5-cy;
-                    if (std::abs(dx)<half+.5-1e-9 && std::abs(dy)<half+.5-1e-9 &&
-                        std::abs(dx*cs+dy*sn)<half+.5-1e-9 && std::abs(-dx*sn+dy*cs)<half+.5-1e-9)
+                    if (std::abs(dx)<half+.5 && std::abs(dy)<half+.5 &&
+                        std::abs(dx*cs+dy*sn)<half+.5 && std::abs(-dx*sn+dy*cs)<half+.5)
                         return Outcome::DestinationUnavailable;
                 }
         }
@@ -1177,7 +1834,8 @@ Result Coordinator::prepare_next() {
     if (next_transaction_==std::numeric_limits<std::uint64_t>::max()) return finish({Outcome::GenerationExhausted});
     if (paused()) return finish({Outcome::Busy, pending_->shard, pending_->transaction,
         pending_->present ? registry_.find(pending_->shard)->phase() : Phase::Suspended, "barrier already pending"});
-    if (world_->has_failed() || world_->is_tick_in_progress() || world_->completed_tick_index()==0 ||
+    if (world_->has_failed() || world_->is_tick_in_progress() ||
+        (world_->completed_tick_index()==0 && !config_.original_initial) ||
         world_->object_shard_mutations_->exhausted()) return finish({Outcome::Quarantined});
     if (attached_) for (const auto& shard:registry_.shards()) {
         if (shard.phase()!=Phase::Active || !shard.geometry().split_pending) continue;
@@ -1261,7 +1919,14 @@ bool Coordinator::validate_prepared() const noexcept {
     if (pending_->source_parent.id) {
         const auto* parent=registry_.find(pending_->source_parent);const auto* physical=body(pending_->source_parent);
         return shard && parent && physical && physical->has_body && parent->phase()==Phase::Active &&
+            parent->world_incarnation()==pending_->parent_world_incarnation &&
             parent->material_revision()==pending_->parent_material_revision &&
+            parent->topology_revision()==pending_->parent_topology_revision &&
+            parent->geometry().mask_digest==pending_->source_mask_digest &&
+            parent->geometry().shape_digest==pending_->source_shape_digest &&
+            physical->body_generation==pending_->source_body_generation &&
+            physical->pose.body_generation==pending_->source_body_generation &&
+            physical->pose.geometry_revision==pending_->parent_geometry_revision &&
             parent->geometry().revision==pending_->parent_geometry_revision &&
             parent->applied_physics_revision()==pending_->parent_geometry_revision &&
             physical->pose.pose_serial==pending_->parent_pose_serial &&
@@ -1362,7 +2027,27 @@ Result Coordinator::quarantine(Handle h,const char* detail) noexcept {
     return finish({Outcome::Quarantined,h,pending_->transaction,Phase::Quarantined,detail});
 }
 
+Result Coordinator::apply_geometry_ack(const Acknowledgement& a) {
+    auto* shard=registry_.find(a.shard);auto* b=body(a.shard);
+    if (!shard || !b) return finish({Outcome::Stale,a.shard,a.transaction});
+    const auto& geometry=shard->geometry();
+    if (!shard->chemistry_allowed() || !b->has_body || a.body_generation!=b->body_generation || a.geometry_revision!=geometry.revision ||
+        a.mask_digest!=geometry.mask_digest || a.shape_digest!=geometry.shape_digest)
+        return finish({Outcome::Stale,a.shard,a.transaction,shard->phase(),"stale geometry receipt"});
+    const auto result=shard->acknowledge_geometry(a.geometry_revision,a.mask_digest,a.shape_digest);
+    if (result==Outcome::Accepted) {
+        if (rebuild_mask(false)!=Outcome::Accepted) return quarantine(a.shard,"new geometry mask application failed");
+        b->geometry_pending=false; b->pose.geometry_revision=geometry.revision;
+        if (b->geometry_pending_ns) metrics_.maximum_geometry_wait_ns=std::max(metrics_.maximum_geometry_wait_ns,now_ns()-b->geometry_pending_ns);
+        metrics_.maximum_geometry_age=std::max(metrics_.maximum_geometry_age,world_->completed_tick_index()-b->geometry_pending_tick);
+        b->geometry_pending_ns=0;
+    }
+    return finish({result,a.shard,a.transaction,shard->phase()});
+}
+
 Result Coordinator::acknowledge(const Acknowledgement& a) {
+    if (fragment_hold_pending()) return finish({Outcome::Fenced,a.shard,a.transaction,
+        Phase::Suspended,"experimental fragment hold requires transaction-bound physical receipts"});
     if (static_cast<unsigned>(a.kind)>static_cast<unsigned>(AckKind::ReabsorptionComplete))
         return finish({Outcome::Invalid,a.shard,a.transaction,Phase::Empty,"unknown acknowledgement kind"});
     if (a.kind==AckKind::ReabsorptionFrozen || a.kind==AckKind::ReabsorptionComplete)
@@ -1374,20 +2059,7 @@ Result Coordinator::acknowledge(const Acknowledgement& a) {
     auto* shard=registry_.find(a.shard); auto* b=body(a.shard);
     if (!shard || !b) return finish({Outcome::Stale,a.shard,a.transaction});
     const auto& geometry=shard->geometry();
-    if (a.kind==AckKind::GeometryInstalled) {
-        if (!shard->chemistry_allowed() || !b->has_body || a.body_generation!=b->body_generation || a.geometry_revision!=geometry.revision ||
-            a.mask_digest!=geometry.mask_digest || a.shape_digest!=geometry.shape_digest)
-            return finish({Outcome::Stale,a.shard,a.transaction,shard->phase(),"stale geometry receipt"});
-        const auto result=shard->acknowledge_geometry(a.geometry_revision,a.mask_digest,a.shape_digest);
-        if (result==Outcome::Accepted) {
-            if (rebuild_mask(false)!=Outcome::Accepted) return quarantine(a.shard,"new geometry mask application failed");
-            b->geometry_pending=false; b->pose.geometry_revision=geometry.revision;
-            if (b->geometry_pending_ns) metrics_.maximum_geometry_wait_ns=std::max(metrics_.maximum_geometry_wait_ns,now_ns()-b->geometry_pending_ns);
-            metrics_.maximum_geometry_age=std::max(metrics_.maximum_geometry_age,world_->completed_tick_index()-b->geometry_pending_tick);
-            b->geometry_pending_ns=0;
-        }
-        return finish({result,a.shard,a.transaction,shard->phase()});
-    }
+    if (a.kind==AckKind::GeometryInstalled) return apply_geometry_ack(a);
     if (a.kind==AckKind::BodyRetired) {
         if (shard->phase()!=Phase::Draining || shard->counts().structural || a.body_generation!=b->body_generation ||
             a.geometry_revision!=geometry.revision || a.mask_digest!=geometry.mask_digest || a.shape_digest!=geometry.shape_digest)
@@ -1471,16 +2143,31 @@ Result Coordinator::cancel(std::uint64_t transaction) {
 
 void Coordinator::rebuild_terrain() {
     const auto source_revision=world_->hard_surface_revision();
-    if (terrain_source_revision_==source_revision) return;
+    if (terrain_source_revision_==source_revision &&
+        terrain_claim_geometry_revision_==protected_claim_geometry_revision_) return;
     const auto start=now_ns(); const auto bounds=config_.world_bounds;
     const auto columns=(bounds.width+63U)/64U;
     for (std::size_t index=0;index<terrain_.size();++index) {
         auto& tile=terrain_[index]; tile.x=bounds.x+static_cast<std::int64_t>(index%columns)*64;
         tile.y=bounds.y+static_cast<std::int64_t>(index/columns)*64;
         std::uint64_t digest=1469598103934665603ULL;
-        for (unsigned y=0;y<64;++y) for (unsigned x=0;x<64;++x) {
-            const bool solid=resident(tile.x+x,tile.y+y) && MaterialRules::is_hard_surface(world_->stored_material(tile.x+x,tile.y+y));
-            terrain_scratch_[y*64+x]=solid ? 1U : 0U; hash_word(digest,solid);
+        for (unsigned y=0;y<64;++y) {
+            auto claim=std::lower_bound(protected_motion_claims_.begin(),protected_motion_claims_.end(),
+                std::pair{tile.y+y,tile.x},[](const ProtectedMotionClaim& value,const auto& key) {
+                    return std::pair{value.y,value.x}<key;
+                });
+            for (unsigned x=0;x<64;++x) {
+                const auto wx=tile.x+x,wy=tile.y+y;
+                while(claim!=protected_motion_claims_.end() && std::pair{claim->y,claim->x}<std::pair{wy,wx}) ++claim;
+                // A live finite-mass native particle cannot simultaneously be
+                // installed as infinite-mass Rapier terrain. Only an exact
+                // authenticated custody witness excludes the stored cell.
+                const bool moving=claim!=protected_motion_claims_.end() && claim->x==wx && claim->y==wy &&
+                    claim->relocatable && claim->witness==world_->stored_mutation_witness(wx,wy) &&
+                    claim->payload==inspect_world(wx,wy);
+                const bool solid=!moving && resident(wx,wy) && MaterialRules::is_hard_surface(world_->stored_material(wx,wy));
+                terrain_scratch_[y*64+x]=solid ? 1U : 0U; hash_word(digest,solid);
+            }
         }
         if (tile.identity.revision && tile.identity.digest==digest) continue;
         tile.identity={static_cast<std::uint32_t>(index),tile.identity.revision+1,digest};
@@ -1499,12 +2186,15 @@ void Coordinator::rebuild_terrain() {
     }
     metrics_.terrain_ns+=now_ns()-start;
     terrain_source_revision_=source_revision;
+    terrain_claim_geometry_revision_=protected_claim_geometry_revision_;
 }
 
 // One derived World mask is shared by all bodies. Contact history is captured
 // before conservative relocation, so a brief Water touch cannot be erased by
 // the mechanical overlap solver before the next combustion opportunity.
 Outcome Coordinator::rebuild_mask(bool capture_contact) {
+    const auto micro_merge=merge_microfragment_occupancy();
+    if (micro_merge!=Outcome::Accepted) return micro_merge;
     // A recomposition invalidates the exact-pose chemistry observation, even
     // if the same World coordinate later contains a different local cell.
     if (world_->object_shard_mutations_) world_->object_shard_mutations_->end_owner_chemistry_tick();
@@ -1531,9 +2221,10 @@ Outcome Coordinator::rebuild_mask(bool capture_contact) {
             const auto maxy=static_cast<std::int64_t>(std::floor(cy+half));
             for (auto y=miny;y<=maxy;++y) for (auto x=minx;x<=maxx;++x) {
                 const auto dx=static_cast<double>(x)+.5-cx,dy=static_cast<double>(y)+.5-cy;
-                // SAT for rotated unit square against an axis-aligned cell.
-                if (std::abs(dx)>=half+.5-1e-9 || std::abs(dy)>=half+.5-1e-9 ||
-                    std::abs(dx*c+dy*s)>=half+.5-1e-9 || std::abs(-dx*s+dy*c)>=half+.5-1e-9) continue;
+                // Positive-area SAT for binary64 reconstructed squares, with
+                // no fitted shrinkage of physical occupancy.
+                if (std::abs(dx)>=half+.5 || std::abs(dy)>=half+.5 ||
+                    std::abs(dx*c+dy*s)>=half+.5 || std::abs(-dx*s+dy*c)>=half+.5) continue;
                 if (!resident(x,y)) return Outcome::NotResident;
                 const auto wi=static_cast<std::size_t>(y-wb.y)*wb.width+static_cast<std::size_t>(x-wb.x);
                 const auto id=static_cast<std::uint16_t>(slot+1);
@@ -1619,12 +2310,15 @@ Outcome Coordinator::rebuild_mask(bool capture_contact) {
         automatic_ingress(false);
         if (quarantined_) return Outcome::Quarantined;
     }
-    const auto result=reconcile_overlap();
+    const auto result=reconcile_overlap(capture_contact);
     if (result!=Outcome::Accepted && result!=Outcome::Quarantined) {
-        if (attached_ && capture_contact && motion_diagnostic_.precommit_refusal &&
-            std::string_view(motion_diagnostic_.stage)=="displacement_plan" &&
-            (std::string_view(motion_diagnostic_.predicate)=="no_destination_within_radius" ||
-             std::string_view(motion_diagnostic_.predicate)=="relocation_probe_budget")) {
+        const auto stage=std::string_view(motion_diagnostic_.stage);
+        const auto predicate=std::string_view(motion_diagnostic_.predicate);
+        const bool recoverable_contact=
+            (stage=="displacement_plan" &&
+                (predicate=="no_destination_within_radius" || predicate=="relocation_probe_budget")) ||
+            (stage=="protected_motion_claim" && predicate=="live_native_motion_claim");
+        if (attached_ && capture_contact && motion_diagnostic_.precommit_refusal && recoverable_contact) {
             // Capture before rollback, but grant no continuation until
             // accept_motion has also proved unchanged World/composition/tick.
             motion_contacts_.exposures.assign(exposures_.begin()+static_cast<std::ptrdiff_t>(exposure_start),exposures_.end());
@@ -1655,7 +2349,285 @@ Outcome Coordinator::rebuild_mask(bool capture_contact) {
     return result;
 }
 
-Outcome Coordinator::reconcile_overlap() {
+Outcome Coordinator::plan_protected_contact(std::size_t claim_index,std::uint32_t& probes,
+        std::span<const ProtectedContactOwner> owners) {
+    const auto& initial=protected_motion_claims_[claim_index];
+    const auto wb=config_.world_bounds;
+    const auto at=static_cast<std::size_t>(initial.y-wb.y)*wb.width+static_cast<std::size_t>(initial.x-wb.x);
+    const ProtectedContactOwner* selected_owner=nullptr;
+    const auto refuse=[&](Outcome outcome,const char* predicate) {
+        auto& d=motion_diagnostic_;d.valid=true;d.stage="protected_motion_claim";d.predicate=predicate;
+        d.source_x=initial.x;d.source_y=initial.y;d.precommit_refusal=true;
+        d.relocation_probes=probes;d.planned_relocations=static_cast<std::uint32_t>(relocations_.size());
+        if(selected_owner) {d.shard=selected_owner->after.shard;d.before=selected_owner->before;d.attempted=selected_owner->after;}
+        return outcome;
+    };
+    const contact::Vec native_center{static_cast<double>(initial.x)+.5,static_cast<double>(initial.y)+.5};
+    native_contact::SweptContact hit{};
+    double other_contact_lower=std::numeric_limits<double>::infinity();
+    for(const auto& candidate:owners) {
+        if(probes==config_.relocation_probe_budget) return refuse(Outcome::Capacity,"contact_owner_probe_budget");
+        ++probes;++metrics_.relocation_probes;
+        const contact::Vec local_com{candidate.mass.com_x,candidate.mass.com_y};
+        const contact::Vec first{candidate.first_com_x,candidate.first_com_y},last{candidate.last_com_x,candidate.last_com_y};
+        // The sum of physical circumradii bounds every orientation throughout
+        // the COM-linear sweep. This is broad phase only, never a contact
+        // epsilon or an enlarged physical motion envelope.
+        if(native_center.x<candidate.min_x || native_center.x>candidate.max_x ||
+            native_center.y<candidate.min_y || native_center.y>candidate.max_y) continue;
+        auto remaining=config_.relocation_probe_budget-probes;
+        const auto current=native_contact::sweep(contact_pose(candidate.before),contact_pose(candidate.after),
+            local_com,candidate.shapes,native_center,remaining);
+        probes=config_.relocation_probe_budget-remaining;metrics_.relocation_probes+=current.probes;
+        if(!current.valid) {selected_owner=&candidate;return refuse(current.exhausted?Outcome::Capacity:Outcome::DestinationUnavailable,
+            current.initial_penetration?"claim_already_penetrated":current.exhausted?"contact_sweep_budget":"contact_sweep_invalid");}
+        if(!current.hit) continue;
+        const auto pose_at=contact::interpolated_pose(contact_pose(candidate.before),contact_pose(candidate.after),current.fraction,local_com);
+        const auto center_at=contact::to_world(contact::frame(pose_at),local_com);
+        const auto angle=candidate.after.rotation-candidate.before.rotation;
+        const auto closing=(last.x-first.x-angle*(native_center.y-center_at.y))*current.normal.x+
+            (last.y-first.y+angle*(native_center.x-center_at.x))*current.normal.y;
+        if(current.fraction==0 && closing<=0) {
+            bool overlaps=false;const auto frame=contact::frame(contact_pose(candidate.after));
+            for(const auto rect:candidate.shapes) {
+                if(probes==config_.relocation_probe_budget)return refuse(Outcome::Capacity,"contact_owner_probe_budget");
+                ++probes;++metrics_.relocation_probes;
+                overlaps=overlaps||native_contact::separation(frame,rect,native_center).gap<0;
+            }
+            if(!overlaps)continue;
+        }
+        if(!initial.relocatable) {selected_owner=&candidate;return refuse(Outcome::DestinationUnavailable,"live_native_motion_claim");}
+        // Defer ambiguity until every owner has been swept. Two later
+        // contacts may have overlapping brackets while a subsequent owner has
+        // a uniquely earlier contact; visitation order cannot create a HOLD.
+        if(!selected_owner || current.fraction<hit.fraction) {
+            if(selected_owner)other_contact_lower=std::min(other_contact_lower,hit.fraction_lower);
+            selected_owner=&candidate;hit=current;
+        } else other_contact_lower=std::min(other_contact_lower,current.fraction_lower);
+    }
+    if(!selected_owner) {
+        if(proposed_mask_[at] || immutable_occupied(initial.x,initial.y))
+            return refuse(Outcome::DestinationUnavailable,"protected_claim_without_physical_contact");
+        return Outcome::Accepted;
+    }
+    if(!(hit.fraction<other_contact_lower))
+        return refuse(Outcome::Unsupported,"simultaneous_contact_requires_coupled_response");
+    const auto& owner=*selected_owner;const auto& analytic=owner.mass;
+    const auto contact_rect=owner.shapes[hit.shape_index];
+    const auto final_frame=contact::frame(contact_pose(owner.after));
+    const auto contact_center=contact::to_world(final_frame,{contact_rect.x+contact_rect.width*.5,contact_rect.y+contact_rect.height*.5});
+    const auto outward_support=contact_rect.width*.5*std::abs(final_frame.cosine*hit.normal.x+final_frame.sine*hit.normal.y)+
+        contact_rect.height*.5*std::abs(-final_frame.sine*hit.normal.x+final_frame.cosine*hit.normal.y)+
+        .5*(std::abs(hit.normal.x)+std::abs(hit.normal.y));
+    const auto beyond_contact=[&](std::int64_t x,std::int64_t y) {
+        return (static_cast<double>(x)+.5-contact_center.x)*hit.normal.x+
+            (static_cast<double>(y)+.5-contact_center.y)*hit.normal.y>=outward_support;
+    };
+    const auto foreign_immutable=[&](std::int64_t x,std::int64_t y) {
+        const auto cells=effective_immutable_occupancy();
+        const auto found=std::lower_bound(cells.begin(),cells.end(),std::pair{y,x},
+            [](const auto& cell,const auto& key){return std::pair{cell.y,cell.x}<key;});
+        return found!=cells.end()&&found->x==x&&found->y==y&&
+            (owner.compact_slot==UINT32_MAX || found->body_id!=microfragment_body_id(owner.compact_slot));
+    };
+    // A chain is translated through adjacent carrier cells. The free terminal
+    // run and every swept carrier are reserved first; no cell tunnels through
+    // unclaimed hard matter, soft matter, immutable bodies, or another plan.
+    constexpr std::size_t maximum_chain=64;
+    std::array<std::size_t,maximum_chain> selected{};
+    std::size_t selected_count=0;
+    int selected_dx=0,selected_dy=0;
+    std::array<std::pair<int,int>,4> directions{{{1,0},{0,1},{-1,0},{0,-1}}};
+    for(std::size_t i=1;i<directions.size();++i) {
+        const auto value=directions[i];std::size_t index=i;
+        const auto score=value.first*hit.normal.x+value.second*hit.normal.y;
+        while(index && directions[index-1].first*hit.normal.x+directions[index-1].second*hit.normal.y<score) {
+            directions[index]=directions[index-1];--index;
+        }
+        directions[index]=value;
+    }
+    const auto already_planned=[&](std::uint64_t serial) {
+        return std::any_of(protected_motion_relocations_.begin(),protected_motion_relocations_.end(),
+            [&](const auto& receipt){return receipt.claim.serial==serial;});
+    };
+    const int maximum_translation=std::min(8,std::max(1,static_cast<int>(std::ceil(owner.corner_motion))+1));
+    for (int distance=1;distance<=maximum_translation && !selected_count;++distance) {
+        for (const auto& [dx,dy]:directions) {
+            if (dx*hit.normal.x+dy*hit.normal.y<=0) continue;
+            std::size_t count=0;int empty_run=0;bool complete=false;
+            for (std::size_t position=0;position<maximum_chain+static_cast<std::size_t>(distance);++position) {
+                if(probes==config_.relocation_probe_budget) return refuse(Outcome::Capacity,"contact_chain_probe_budget");
+                ++probes;++metrics_.relocation_probes;
+                const auto x=initial.x+static_cast<std::int64_t>(position)*dx;
+                const auto y=initial.y+static_cast<std::int64_t>(position)*dy;
+                if (!resident(x,y) || foreign_immutable(x,y)) break;
+                const auto index=static_cast<std::size_t>(y-wb.y)*wb.width+static_cast<std::size_t>(x-wb.x);
+                const auto full_mask=proposed_mask_[index];
+                if(position && full_mask && (owner.compact_slot!=UINT32_MAX || full_mask>bodies_.size() ||
+                    bodies_[full_mask-1].shard!=owner.after.shard)) break;
+                // A minimum-ID raster can hide another full or compact owner
+                // in a different part of this same carrier. Intermediate
+                // relocation cells must clear every foreign exact shape too.
+                // The initial carrier's overlap is the swept contact already
+                // adjudicated above; every newly traversed carrier is fenced.
+                bool foreign_shape=false;
+                const contact::Vec carrier_center{static_cast<double>(x)+.5,static_cast<double>(y)+.5};
+                for(const auto& other:owners) {
+                    if(!position || &other==selected_owner || carrier_center.x<other.min_x || carrier_center.x>other.max_x ||
+                        carrier_center.y<other.min_y || carrier_center.y>other.max_y)continue;
+                    const auto frame=contact::frame(contact_pose(other.after));
+                    for(const auto rect:other.shapes) {
+                        if(probes==config_.relocation_probe_budget)return refuse(Outcome::Capacity,"contact_foreign_owner_probe_budget");
+                        ++probes;++metrics_.relocation_probes;
+                        if(native_contact::separation(frame,rect,carrier_center).gap<0){foreign_shape=true;break;}
+                    }
+                    if(foreign_shape)break;
+                }
+                if(foreign_shape)break;
+                if (reserved_destinations_[index]) break;
+                const auto found=std::lower_bound(protected_motion_claims_.begin(),protected_motion_claims_.end(),std::pair{y,x},
+                    [](const ProtectedMotionClaim& claim,const auto& key){return std::pair{claim.y,claim.x}<key;});
+                if(found!=protected_motion_claims_.end() && found->x==x && found->y==y) {
+                    if(!found->relocatable || already_planned(found->serial) ||
+                        !found->witness.available() || world_->stored_mutation_witness(x,y)!=found->witness ||
+                        inspect_world(x,y)!=found->payload) break;
+                    if(count==maximum_chain) break;
+                    selected[count++]=static_cast<std::size_t>(found-protected_motion_claims_.begin());empty_run=0;
+                } else {
+                    if (world_->stored_material(x,y)!=Material::Empty) break;
+                    if (++empty_run>=distance) {complete=true;break;}
+                }
+            }
+            if(!complete || !count || !beyond_contact(initial.x+distance*dx,initial.y+distance*dy)) continue;
+            for(std::size_t member=0;member<count && complete;++member) {
+                const auto& claim=protected_motion_claims_[selected[member]];
+                const auto x=claim.x+distance*dx,y=claim.y+distance*dy;
+                if(!resident(x,y) || immutable_occupied(x,y)) {complete=false;break;}
+                const auto index=static_cast<std::size_t>(y-wb.y)*wb.width+static_cast<std::size_t>(x-wb.x);
+                complete=!proposed_mask_[index]&&!reserved_destinations_[index]&&!ingress_exclusion_[index];
+            }
+            if(complete){selected_count=count;selected_dx=distance*dx;selected_dy=distance*dy;break;}
+        }
+    }
+    if(!selected_count) return refuse(Outcome::DestinationUnavailable,"contact_chain_destination_unavailable");
+    const contact::Vec chain_axis{selected_dx?double(selected_dx>0?1:-1):0,
+        selected_dy?double(selected_dy>0?1:-1):0};
+    if(selected_count>protected_motion_relocations_.capacity()-protected_motion_relocations_.size() ||
+        selected_count>relocations_.capacity()-relocations_.size())
+        return refuse(Outcome::Capacity,"contact_chain_inventory_capacity");
+    std::size_t response_index=0;
+    while(response_index<protected_motion_response_count_ &&
+        (protected_motion_responses_[response_index].compact_slot!=owner.compact_slot ||
+         (owner.compact_slot==UINT32_MAX && protected_motion_responses_[response_index].before.shard!=owner.after.shard)))
+        ++response_index;
+    if(response_index==protected_motion_responses_.size()) return refuse(Outcome::Capacity,"contact_response_capacity");
+    const auto before=response_index<protected_motion_response_count_ ? protected_motion_responses_[response_index].after : owner.after;
+    MassProperties mass{static_cast<double>(static_cast<float>(analytic.mass)),
+        static_cast<double>(static_cast<float>(analytic.com_x)),static_cast<double>(static_cast<float>(analytic.com_y)),
+        static_cast<double>(static_cast<float>(analytic.inertia))};
+    const auto com=contact::to_world(contact::frame(contact_pose(owner.after)),{mass.com_x,mass.com_y});
+    const contact::Vec center{static_cast<double>(initial.x)+.5,static_cast<double>(initial.y)+.5};
+    std::array<contact::Vec,maximum_chain> velocities{};
+    for(std::size_t i=0;i<selected_count;++i) {
+        const auto& claim=protected_motion_claims_[selected[i]];
+        velocities[i]={claim.velocity_qx*(60.0/256.0),
+            (15*claim.velocity_qy+claim.velocity_residual)*(1.0/64.0)};
+    }
+    const auto response=native_contact::chain_response_axes(mass,{before.vx,before.vy,before.angular_velocity},com,center,
+        hit.normal,chain_axis,std::span(velocities.data(),selected_count));
+    if(!response.valid) return refuse(Outcome::Unsupported,"contact_unilateral_chain_response_invalid");
+    struct QuantizedVelocity {std::int32_t x{},y{};std::int8_t residual{};};
+    std::array<QuantizedVelocity,maximum_chain> next_velocities{};
+    double impulse_x=0,impulse_y=0,quantization=0,projection_angular_change=0;
+    std::array<contact::Vec,maximum_chain> actual_velocities{};
+    for(std::size_t i=0;i<selected_count;++i) {
+        const auto v=velocities[i];
+        const double desired_x=response.native_velocities[i].x,desired_y=response.native_velocities[i].y;
+        const double scaled_x=desired_x*(256.0/60.0),scaled_y=desired_y*64.0;
+        // The open half-unit rounding cells are exactly the velocities whose
+        // rounded lattice values fit the persistent speed cap. Check before
+        // llround so finite extreme solver values cannot trigger its domain
+        // error or acquire platform-dependent integer conversion behavior.
+        if(!(scaled_x>-2048.5&&scaled_x<2048.5&&scaled_y>-30720.5&&scaled_y<30720.5))
+            return refuse(Outcome::Unsupported,"contact_velocity_capacity");
+        const auto qx=std::llround(scaled_x);
+        const auto vy15=std::llround(scaled_y);
+        const auto qy=std::llround(static_cast<double>(vy15)/15.0);
+        const auto residual=static_cast<std::int8_t>(vy15-qy*15);
+        if(qx < -2048 || qx>2048 || qy < -2048 || qy>2048 || vy15 < -30720 || vy15>30720)
+            return refuse(Outcome::Unsupported,"contact_velocity_capacity");
+        next_velocities[i]={static_cast<std::int32_t>(qx),static_cast<std::int32_t>(qy),residual};
+        const double actual_x=static_cast<double>(qx)*(60.0/256.0),actual_y=static_cast<double>(vy15)*(1.0/64.0);
+        actual_velocities[i]={actual_x,actual_y};
+        projection_angular_change+=selected_dx*actual_y-selected_dy*actual_x;
+        impulse_x+=actual_x-v.x;impulse_y+=actual_y-v.y;
+        quantization=std::max(quantization,contact::magnitude(actual_x-desired_x,actual_y-desired_y));
+    }
+    if(selected_count>1) {
+        double suffix_impulse=0;
+        for(std::size_t i=selected_count;i>0;--i) {
+            suffix_impulse+=(actual_velocities[i-1].x-velocities[i-1].x)*chain_axis.x+
+                (actual_velocities[i-1].y-velocities[i-1].y)*chain_axis.y;
+            if(suffix_impulse<0) return refuse(Outcome::Unsupported,"contact_quantization_requires_tension");
+        }
+    }
+    if(impulse_x*hit.normal.x+impulse_y*hit.normal.y<0)
+        return refuse(Outcome::Unsupported,"contact_quantization_requires_tensile_body_impulse");
+    const double torque=(center.x-com.x)*impulse_y-(center.y-com.y)*impulse_x;
+    const native_contact::Velocity unrounded{before.vx-impulse_x/mass.mass,
+        before.vy-impulse_y/mass.mass,before.angular_velocity-torque/mass.inertia};
+    auto after=before;
+    after.vx=static_cast<float>(unrounded.x);after.vy=static_cast<float>(unrounded.y);
+    after.angular_velocity=static_cast<float>(unrounded.angular);after.sleeping=false;
+    const auto energy=native_contact::energy_check(mass,{before.vx,before.vy,before.angular_velocity},
+        unrounded,{after.vx,after.vy,after.angular_velocity},
+        std::span(velocities.data(),selected_count),std::span(actual_velocities.data(),selected_count));
+    if(!energy.admissible) return refuse(Outcome::Unsupported,"contact_quantization_adds_energy");
+    const bool first_response=response_index==protected_motion_response_count_;
+    const double repeated_body_energy=first_response ? 0 :
+        .5*mass.mass*(before.vx*before.vx+before.vy*before.vy)+.5*mass.inertia*before.angular_velocity*before.angular_velocity;
+    auto& accumulated=protected_motion_responses_[response_index];
+    if(first_response) {
+        accumulated={};accumulated.before=owner.after;accumulated.mass=mass.mass;accumulated.inertia=mass.inertia;
+        accumulated.compact_slot=owner.compact_slot;accumulated.compact_before=owner.compact;
+        ++protected_motion_response_count_;
+    }
+    accumulated.after=after;
+    if(owner.compact_slot!=UINT32_MAX) {
+        accumulated.compact_after=owner.compact;accumulated.compact_after.vx=after.vx;
+        accumulated.compact_after.vy=after.vy;accumulated.compact_after.angular_velocity=after.angular_velocity;
+        accumulated.compact_after.sleeping=after.sleeping;
+    }
+    accumulated.impulse_x+=impulse_x;accumulated.impulse_y+=impulse_y;
+    accumulated.angular_impulse+=torque;accumulated.energy_before+=energy.before-repeated_body_energy;
+    accumulated.energy_after+=energy.after-repeated_body_energy;accumulated.quantization_error=std::max(accumulated.quantization_error,quantization);
+    accumulated.backend_rounding_energy_bound+=energy.backend_rounding_bound;
+    accumulated.numerical_energy_bound+=energy.numerical_bound;
+    accumulated.projection_angular_change+=projection_angular_change;
+    accumulated.solver_constraints+=response.active_constraints;accumulated.solver_additions+=response.additions;
+    accumulated.solver_residual=std::max(accumulated.solver_residual,response.maximum_constraint_residual);
+    accumulated.solver_residual_bound=std::max(accumulated.solver_residual_bound,response.constraint_roundoff_bound);
+    // Tail-first moves make every destination genuinely Empty at its commit.
+    for(std::size_t cursor=selected_count;cursor>0;--cursor) {
+        const auto i=cursor-1;const auto& claim=protected_motion_claims_[selected[i]];
+        const auto tx=claim.x+selected_dx,ty=claim.y+selected_dy;
+        const auto index=static_cast<std::size_t>(ty-wb.y)*wb.width+static_cast<std::size_t>(tx-wb.x);
+        if(!reserved_destinations_[index]) {
+            if(reserved_destination_indices_.size()<reserved_destination_indices_.capacity())
+                reserved_destination_indices_.push_back(static_cast<std::uint32_t>(index));
+            else reserved_destinations_dense_=true;
+            reserved_destinations_[index]=1;
+        }
+        const auto contact_index=static_cast<std::uint32_t>(protected_motion_relocations_.size());
+        const auto [qx,qy,residual]=next_velocities[i];
+        protected_motion_relocations_.push_back({claim,tx,ty,qx,qy,residual,{},owner.after.shard,hit.normal.x,hit.normal.y,
+            hit.fraction,hit.fraction_lower,qx*(60.0/256.0)-velocities[i].x,(15*qy+residual)*(1.0/64.0)-velocities[i].y,owner.compact_slot});
+        relocations_.push_back({claim.x,claim.y,tx,ty,claim.payload,contact_index});
+    }
+    return Outcome::Accepted;
+}
+
+Outcome Coordinator::reconcile_overlap(bool capture_contact) {
     ScopedTime timing{metrics_.relocation_ns};
     const auto wb=config_.world_bounds;
     World::TransientCompositionReceipt composed;
@@ -1713,6 +2685,8 @@ Outcome Coordinator::reconcile_overlap() {
     clear_marks(reserved_destinations_,reserved_destination_indices_,reserved_destinations_dense_);
     clear_marks(ingress_exclusion_,ingress_exclusion_indices_,ingress_exclusion_dense_);
     relocations_.clear();
+    protected_motion_relocations_.clear();
+    protected_motion_response_count_=0;
     // Mechanical displacement is not a lodging authority. Never move World
     // material into a pocket's capture column: doing so could manufacture an
     // "already inside" witness after an otherwise correctly refused entry.
@@ -1737,6 +2711,63 @@ Outcome Coordinator::reconcile_overlap() {
             }
         }
     }
+    std::array<ProtectedContactOwner,OwnerReadback::kBodySlots+kMicrofragmentSlots> contact_owners{};
+    std::size_t contact_owner_count=0;
+    const auto add_contact_owner=[&](PoseSample before,PoseSample after,const MassProperties& mass,
+            std::span<const Rect> shapes,std::uint32_t compact_slot=UINT32_MAX,
+            MicrofragmentObservation compact=MicrofragmentObservation{}) {
+        if(contact_owner_count==contact_owners.size() || shapes.empty()) return false;
+        auto& owner=contact_owners[contact_owner_count++];
+        owner.before=capture_contact?before:after;owner.after=after;owner.shapes=shapes;
+        // The selected backend installs correctly rounded binary32 material
+        // properties; its COM is the physical centre of the interpolated sweep.
+        owner.mass={static_cast<float>(mass.mass),static_cast<float>(mass.com_x),
+            static_cast<float>(mass.com_y),static_cast<float>(mass.inertia)};
+        owner.compact_slot=compact_slot;owner.compact=compact;
+        for(const auto rect:shapes) {
+            const auto dx=std::max(std::abs(double(rect.x)-owner.mass.com_x),std::abs(double(rect.x+rect.width)-owner.mass.com_x));
+            const auto dy=std::max(std::abs(double(rect.y)-owner.mass.com_y),std::abs(double(rect.y+rect.height)-owner.mass.com_y));
+            owner.radius=std::max(owner.radius,contact::magnitude(dx,dy));
+        }
+        const auto first=contact::to_world(contact::frame(contact_pose(owner.before)),{owner.mass.com_x,owner.mass.com_y});
+        const auto last=contact::to_world(contact::frame(contact_pose(after)),{owner.mass.com_x,owner.mass.com_y});
+        owner.corner_motion=contact::magnitude(last.x-first.x,last.y-first.y)+owner.radius*std::abs(after.rotation-owner.before.rotation);
+        owner.first_com_x=first.x;owner.first_com_y=first.y;owner.last_com_x=last.x;owner.last_com_y=last.y;
+        const auto radius=owner.radius+contact::magnitude(.5,.5);
+        owner.min_x=std::min(first.x,last.x)-radius;owner.max_x=std::max(first.x,last.x)+radius;
+        owner.min_y=std::min(first.y,last.y)-radius;owner.max_y=std::max(first.y,last.y)+radius;
+        return std::isfinite(owner.radius)&&std::isfinite(owner.corner_motion);
+    };
+    if(!protected_motion_claims_.empty()) {
+        for(const auto& physical:bodies_) if(physical.has_body) {
+            const auto* shard=registry_.find(physical.shard);
+            if(!shard || !add_contact_owner(physical.previous_pose,physical.pose,shard->geometry().mass,shard->geometry().shapes))
+                return reject(Outcome::Stale,"protected_motion_claim","contact_owner_geometry",0,true);
+        }
+        const auto as_pose=[](const MicrofragmentObservation& observation) {
+            PoseSample pose{};pose.x=observation.x;pose.y=observation.y;pose.rotation=observation.rotation;
+            pose.vx=observation.vx;pose.vy=observation.vy;pose.angular_velocity=observation.angular_velocity;
+            pose.sleeping=observation.sleeping;pose.pose_serial=observation.pose_serial;
+            pose.geometry_revision=observation.geometry_revision;return pose;
+        };
+        for(std::uint32_t slot=0;slot<kMicrofragmentSlots;++slot) {
+            const auto& micro=registry_.microfragments_[slot];if(!micro.active)continue;
+            const auto& before=micro_cohort_dispatch_?micro_contact_origins_[slot]:micro.observation;
+            if(!add_contact_owner(as_pose(before),as_pose(micro.observation),micro.capture.mass,
+                std::span(micro.installed.shapes.data(),micro.installed.shape_count),slot,micro.observation))
+                return reject(Outcome::Stale,"protected_motion_claim","contact_compact_geometry",0,true);
+        }
+        // Every live carrier participates in the swept broad phase, including
+        // contacts whose endpoint masks no longer overlap. Raster body IDs do
+        // not choose which finite mass receives the impulse.
+        for(std::size_t index=0;index<protected_motion_claims_.size();++index) {
+            const auto serial=protected_motion_claims_[index].serial;
+            if(std::any_of(protected_motion_relocations_.begin(),protected_motion_relocations_.end(),
+                [&](const auto& move){return move.claim.serial==serial;}))continue;
+            const auto result=plan_protected_contact(index,probes,std::span(contact_owners.data(),contact_owner_count));
+            if(result!=Outcome::Accepted)return result;
+        }
+    }
     // Reserve every destination before moving the first World inventory cell.
     // Static terrain is Rapier's responsibility; movable material is displaced
     // by its canonical World move, preserving all World-owned solver sidecars.
@@ -1745,6 +2776,20 @@ Outcome Coordinator::reconcile_overlap() {
         const auto at=attached_ ? static_cast<std::size_t>(proposed_indices_[entry]) : entry;
         if (!proposed_mask_[at]) continue;
         const auto x=wb.x+static_cast<std::int64_t>(at%wb.width),y=wb.y+static_cast<std::int64_t>(at/wb.width);
+        const auto claim=std::lower_bound(protected_motion_claims_.begin(),protected_motion_claims_.end(),
+            std::pair{y,x},[](const ProtectedMotionClaim& a,const auto& key) {
+                return std::pair{a.y,a.x}<key;
+            });
+        if (claim!=protected_motion_claims_.end() && claim->x==x && claim->y==y) {
+            const bool planned=std::any_of(protected_motion_relocations_.begin(),protected_motion_relocations_.end(),
+                [&](const auto& move){return move.claim.serial==claim->serial;});
+            if(!planned) {
+                const auto result=plan_protected_contact(static_cast<std::size_t>(claim-protected_motion_claims_.begin()),probes,
+                    std::span(contact_owners.data(),contact_owner_count));
+                if(result!=Outcome::Accepted) return result;
+            }
+            continue;
+        }
         // Most occupied raster cells are empty native space or retained hard
         // terrain. Neither requires a relocation payload; read state and
         // temperature only for an actual movable native carrier.
@@ -1848,7 +2893,7 @@ Outcome Coordinator::reconcile_overlap() {
         // One native ownership transaction, including the GCR domain. A GCR
         // proxy and mutable shard cannot silently claim the same cell.
         motion_diagnostic_.composition_attempted=true;
-        composed = world_->compose_transient_obstacles(immutable_occupancy_,
+        composed = world_->compose_transient_obstacles(effective_immutable_occupancy(),
             shard_occupancy_, kFirstMutableBodyId);
         motion_diagnostic_.composition_outcome=static_cast<std::int32_t>(composed.outcome);
         motion_diagnostic_.occupancy_committed=composed.outcome==World::TransientCompositionOutcome::Applied ||
@@ -1887,11 +2932,21 @@ Outcome Coordinator::reconcile_overlap() {
             // A commit attempt is not recoverable even if a later verification
             // fails. Never project a physical body past potentially moved cells.
             motion_diagnostic_.material_committed=true;
-            if (inspect_world(move.from_x,move.from_y)!=move.payload ||
+            if ((move.protected_contact!=UINT32_MAX &&
+                    world_->stored_mutation_witness(move.from_x,move.from_y)!=
+                        protected_motion_relocations_[move.protected_contact].claim.witness) ||
+                inspect_world(move.from_x,move.from_y)!=move.payload ||
                 !world_->relocate_stored_cell(move.from_x,move.from_y,move.to_x,move.to_y) ||
                 inspect_world(move.to_x,move.to_y)!=move.payload)
                 return reject(Outcome::Quarantined,"displacement_commit","relocation_payload_or_commit_mismatch",
                     static_cast<std::size_t>(move.from_y-wb.y)*wb.width+static_cast<std::size_t>(move.from_x-wb.x),false);
+            if(move.protected_contact!=UINT32_MAX) {
+                auto& contact=protected_motion_relocations_[move.protected_contact];
+                contact.destination_witness=world_->stored_mutation_witness(move.to_x,move.to_y);
+                if(!contact.destination_witness.available())
+                    return reject(Outcome::Quarantined,"displacement_commit","contact_destination_witness_missing",
+                        static_cast<std::size_t>(move.from_y-wb.y)*wb.width+static_cast<std::size_t>(move.from_x-wb.x),false);
+            }
             if (move.payload.material==Material::Fire) {
                 // Mechanical movement preserves both cadence anchor and claim.
                 // The next real World tick starts a new opportunity inventory.
@@ -1900,6 +2955,33 @@ Outcome Coordinator::reconcile_overlap() {
             }
         }
     } catch (...) {return reject(Outcome::Quarantined,"displacement_commit","relocation_commit_exception",0,false);}
+    if(!protected_motion_relocations_.empty()) {
+        // Resolve every old index before changing the row-major census. This
+        // keeps simultaneous chain swaps independent of mutation order.
+        protected_motion_serial_scratch_.clear();
+        for(const auto& receipt:protected_motion_relocations_) {
+            const auto found=std::lower_bound(protected_motion_claims_.begin(),protected_motion_claims_.end(),
+                std::pair{receipt.claim.y,receipt.claim.x},[](const ProtectedMotionClaim& value,const auto& key) {
+                    return std::pair{value.y,value.x}<key;
+                });
+            if(found==protected_motion_claims_.end() || *found!=receipt.claim)
+                return reject(Outcome::Quarantined,"displacement_commit","contact_census_identity_changed",0,false);
+            protected_motion_serial_scratch_.push_back(static_cast<std::uint64_t>(found-protected_motion_claims_.begin()));
+        }
+        for(std::size_t i=0;i<protected_motion_relocations_.size();++i) {
+            const auto& receipt=protected_motion_relocations_[i];
+            auto& claim=protected_motion_claims_[protected_motion_serial_scratch_[i]];
+            claim.x=receipt.to_x;claim.y=receipt.to_y;claim.witness=receipt.destination_witness;
+            claim.velocity_qx=receipt.velocity_qx;claim.velocity_qy=receipt.velocity_qy;
+            claim.velocity_residual=receipt.velocity_residual;
+        }
+        std::sort(protected_motion_claims_.begin(),protected_motion_claims_.end(),
+            [](const ProtectedMotionClaim& a,const ProtectedMotionClaim& b){return std::pair{a.y,a.x}<std::pair{b.y,b.x};});
+        if(protected_claim_geometry_revision_==UINT64_MAX)
+            return reject(Outcome::Quarantined,"displacement_commit","contact_census_revision_exhausted",0,false);
+        ++protected_claim_geometry_revision_;
+        rebuild_terrain();
+    }
     // A search or refused preflight is not a fluid interaction witness. These
     // counters publish only completely committed native carrier relocations.
     metrics_.relocated_cells+=relocations_.size();
@@ -1987,6 +3069,11 @@ Outcome Coordinator::apply_poses(std::span<const PoseSample> poses) {
 }
 
 Result Coordinator::accept_motion(std::span<const PoseSample> poses) {
+    if(protected_motion_response_pending_)
+        return finish({Outcome::Fenced,{},0,Phase::Suspended,"reciprocal native contact response acknowledgement required"});
+    if (microfragment_active() && !micro_cohort_dispatch_)
+        return finish({Outcome::Fenced,{},0,Phase::Suspended,
+            "active microfragment requires the complete same-frontier mechanical cohort"});
     motion_diagnostic_={};
     const bool continuing=motion_contacts_.applying;
     if (motion_contacts_.pending && !continuing) {
@@ -2015,11 +3102,17 @@ Result Coordinator::accept_motion(std::span<const PoseSample> poses) {
         motion_diagnostic_.contact_rolled_back && motion_diagnostic_.poses_restored &&
         !motion_diagnostic_.composition_attempted && !motion_diagnostic_.material_committed &&
         !motion_diagnostic_.occupancy_committed && accepted!=Outcome::Quarantined;
+    const auto diagnostic_stage=std::string_view(motion_diagnostic_.stage);
+    const auto diagnostic_predicate=std::string_view(motion_diagnostic_.predicate);
+    const bool recoverable_contact=
+        (diagnostic_stage=="displacement_plan" &&
+            (diagnostic_predicate=="no_destination_within_radius" ||
+             diagnostic_predicate=="relocation_probe_budget")) ||
+        (diagnostic_stage=="protected_motion_claim" &&
+            diagnostic_predicate=="live_native_motion_claim");
     motion_diagnostic_.recoverable=motion_diagnostic_.precommit_refusal &&
         motion_diagnostic_.valid && motion_diagnostic_.occupancy_unchanged &&
-        std::string_view(motion_diagnostic_.stage)=="displacement_plan" &&
-        (std::string_view(motion_diagnostic_.predicate)=="no_destination_within_radius" ||
-         std::string_view(motion_diagnostic_.predicate)=="relocation_probe_budget") &&
+        recoverable_contact &&
         motion_diagnostic_.material_revision_before==motion_diagnostic_.material_revision_after &&
         motion_diagnostic_.semantic_tick_before==motion_diagnostic_.semantic_tick_after;
     if (accepted==Outcome::Accepted && continuing) {
@@ -2038,12 +3131,16 @@ Result Coordinator::accept_motion(std::span<const PoseSample> poses) {
     if (accepted != Outcome::Accepted) return finish({accepted, {}, 0, Phase::Suspended,
         motion_diagnostic_.valid ? motion_diagnostic_.predicate :
             "actual motion segment refused; no semantic tick advanced"});
+    protected_motion_response_pending_=!protected_motion_relocations_.empty();
     return finish({Outcome::Accepted, {}, 0, Phase::Active,
         "motion segment occupancy and contact applied; semantic tick unchanged"});
 }
 
 Result Coordinator::constrain_motion(std::span<const PoseSample> poses, MotionConstraintPolicy policy,
         std::span<const std::uint64_t> owner_ids) {
+    if (microfragment_active())
+        return finish({Outcome::Fenced,{},0,Phase::Suspended,
+            "microfragment corrective cohort motion is not yet qualified"});
     const auto reject=[&](const char* predicate) {
         motion_diagnostic_={};motion_diagnostic_.valid=true;
         motion_diagnostic_.stage="contact_continuation";motion_diagnostic_.predicate=predicate;
@@ -2133,11 +3230,20 @@ Result Coordinator::constrain_motion(std::span<const PoseSample> poses, MotionCo
 }
 
 Result Coordinator::begin_owner_world_tick() {
-    if (!attached_ || quarantined_ || paused() || world_->has_failed() ||
+    if (!attached_ || quarantined_ || paused() || protected_motion_response_pending_ || world_->has_failed() ||
         world_->is_tick_in_progress() || owner_tick_admitted_ ||
         world_->completed_tick_index() != last_owner_tick_)
         return finish({Outcome::Fenced, {}, 0, Phase::Suspended,
             "only an idle exact same-World owner may authorize its next native tick"});
+    if (microfragment_active() && microfragment_domain()!=Outcome::Accepted)
+        return finish({Outcome::Fenced,{},0,Phase::Suspended,
+            "microfragment requires its admitted dry material domain"});
+    for (const auto& micro:registry_.microfragments()) if (micro.active && (micro.quarantined || !micro.segments_since_tick ||
+        micro.segments_since_tick>16 || micro.completed_native_tick!=world_->completed_tick_index() ||
+        micro.observation.completed_tick!=world_->completed_tick_index() ||
+        micro.observation.physics_step<=micro.last_completed_physics_step))
+        return finish({Outcome::Fenced,{},0,Phase::Suspended,
+            "microfragment requires actual completed motion and its admitted dry material domain"});
     last_owner_population_ = world_->quantity_ledger().material_cells;
     // The normal material tick consumes pre-existing Fire opportunity claims
     // exactly once. The Coordinator does NOT call World::tick() here.
@@ -2145,6 +3251,8 @@ Result Coordinator::begin_owner_world_tick() {
         fire_opportunities_, fire_opportunity_tick_);
     begin_acid_tick();
     begin_lava_tick();
+    // The live finite-mass census persists across this tick. The owner must
+    // refresh it from the same lane before publishing post-tick terrain.
     owner_tick_admitted_ = true;
     return finish({});
 }
@@ -2178,6 +3286,11 @@ Result Coordinator::after_owner_world_tick(std::span<const PoseSample> poses) {
             static_cast<std::int64_t>(last_owner_population_[m]);
     last_owner_population_ = current;
     last_owner_tick_ = world_->completed_tick_index();
+    for (auto& micro:registry_.microfragments_) if (micro.active) {
+        micro.completed_native_tick=last_owner_tick_;
+        micro.last_completed_physics_step=micro.observation.physics_step;
+        micro.segments_since_tick=0;
+    }
     owner_tick_admitted_ = false;
     ++metrics_.steps;
     try {
@@ -2207,6 +3320,152 @@ Result Coordinator::after_owner_world_tick(std::span<const PoseSample> poses) {
     return finish({});
 }
 
+std::uint16_t Coordinator::body_occupancy_id(Handle handle) const noexcept {
+    const auto* current=body(handle);
+    if(!current || !current->has_body) return 0;
+    const auto index=static_cast<std::size_t>(current-bodies_.data());
+    if(index>=OwnerReadback::kBodySlots)return 0;
+    return static_cast<std::uint16_t>(kFirstMutableBodyId+index);
+}
+
+Result Coordinator::set_protected_motion_claims(
+    std::span<const ProtectedMotionClaim> claims) {
+    if (!attached_) return finish({Outcome::Unsupported});
+    if (paused() || protected_motion_response_pending_ || world_->has_failed() || world_->is_tick_in_progress())
+        return finish({Outcome::Fenced});
+    if (claims.size()>kProtectedMotionClaimCapacity || claims.size()>protected_motion_claims_.capacity())
+        return finish({Outcome::Capacity});
+    for (std::size_t i=0;i<claims.size();++i) {
+        const auto& claim=claims[i];
+        if (!claim.serial || !resident(claim.x,claim.y) ||
+            inspect_world(claim.x,claim.y)!=claim.payload ||
+            (claim.relocatable && (!claim.witness.available() ||
+                world_->stored_mutation_witness(claim.x,claim.y)!=claim.witness ||
+                claim.velocity_qx < -2048 || claim.velocity_qx>2048 ||
+                claim.velocity_qy < -2048 || claim.velocity_qy>2048 ||
+                claim.velocity_residual < -7 || claim.velocity_residual>7 ||
+                15LL*claim.velocity_qy+claim.velocity_residual < -30720 ||
+                15LL*claim.velocity_qy+claim.velocity_residual > 30720)) ||
+            (i && std::pair{claims[i-1].y,claims[i-1].x}>=std::pair{claim.y,claim.x}))
+            return finish({Outcome::Stale,{},0,Phase::Suspended,
+                "native motion claims must be current, unique and row-major ordered"});
+    }
+    protected_motion_serial_scratch_.clear();
+    for(const auto& claim:claims) protected_motion_serial_scratch_.push_back(claim.serial);
+    std::sort(protected_motion_serial_scratch_.begin(),protected_motion_serial_scratch_.end());
+    if(std::adjacent_find(protected_motion_serial_scratch_.begin(),protected_motion_serial_scratch_.end())!=protected_motion_serial_scratch_.end())
+        return finish({Outcome::Stale,{},0,Phase::Suspended,"native motion claim identities must be unique"});
+    bool geometry_changed=claims.size()!=protected_motion_claims_.size();
+    for(std::size_t i=0;i<claims.size() && !geometry_changed;++i)
+        geometry_changed=claims[i].x!=protected_motion_claims_[i].x ||
+            claims[i].y!=protected_motion_claims_[i].y || claims[i].relocatable!=protected_motion_claims_[i].relocatable;
+    if(geometry_changed && protected_claim_geometry_revision_==UINT64_MAX)
+        return quarantine({},"native claim geometry revision exhausted");
+    protected_motion_claims_.assign(claims.begin(),claims.end());
+    if(geometry_changed) ++protected_claim_geometry_revision_;
+    rebuild_terrain();
+    return finish({});
+}
+
+Result Coordinator::acknowledge_protected_motion_response(std::span<const PoseSample> poses,
+        std::span<const MicrofragmentObservation> compact) {
+    const auto refuse=[&](const char* detail){return finish({Outcome::Stale,{},0,Phase::Suspended,detail});};
+    if(!attached_ || !protected_motion_response_pending_ || protected_motion_relocations_.empty() ||
+        quarantined_ || world_->has_failed() || world_->is_tick_in_progress() ||
+        !world_->transient_composition_current(accepted_composition_))
+        return refuse("current committed native contact required");
+    std::size_t required=0;
+    for(const auto& b:bodies_) if(b.has_body) ++required;
+    if(poses.size()!=required || poses.size()>OwnerReadback::kBodySlots) return refuse("complete response roster required");
+    std::array<Handle,OwnerReadback::kBodySlots> seen{};
+    std::size_t seen_count=0;
+    std::uint64_t serial=0;
+    for(const auto& pose:poses) {
+        const auto* current=body(pose.shard);
+        if(!current || !current->has_body || current->geometry_pending ||
+            std::find(seen.begin(),seen.begin()+static_cast<std::ptrdiff_t>(seen_count),pose.shard)!=seen.begin()+static_cast<std::ptrdiff_t>(seen_count))
+            return refuse("current unique response owner required");
+        seen[seen_count++]=pose.shard;
+        auto expected=current->pose;
+        for(const auto& response:protected_motion_responses()) if(response.before.shard==pose.shard) expected=response.after;
+        if(pose.body_generation!=expected.body_generation || pose.geometry_revision!=expected.geometry_revision ||
+            pose.pose_serial<=current->pose.pose_serial || (serial && serial!=pose.pose_serial) ||
+            pose.x!=expected.x || pose.y!=expected.y || pose.rotation!=expected.rotation ||
+            pose.vx!=expected.vx || pose.vy!=expected.vy || pose.angular_velocity!=expected.angular_velocity ||
+            pose.sleeping!=expected.sleeping)
+            return refuse("exact velocity-only response readback required");
+        serial=pose.pose_serial;
+    }
+    if(compact.size()!=registry_.microfragment_count() || compact.size()>kMicrofragmentSlots)
+        return refuse("complete compact response roster required");
+    std::array<std::uint32_t,kMicrofragmentSlots> compact_slots{};
+    for(std::size_t index=0;index<compact.size();++index) {
+        const auto& observation=compact[index];std::uint32_t slot=0;
+        while(slot<kMicrofragmentSlots && (!registry_.microfragments_[slot].active ||
+            registry_.microfragments_[slot].observation.resource!=observation.resource))++slot;
+        if(slot==kMicrofragmentSlots || std::find(compact_slots.begin(),compact_slots.begin()+static_cast<std::ptrdiff_t>(index),slot)!=
+            compact_slots.begin()+static_cast<std::ptrdiff_t>(index)) return refuse("current unique compact response owner required");
+        compact_slots[index]=slot;auto expected=registry_.microfragments_[slot].observation;
+        for(const auto& response:protected_motion_responses()) if(response.compact_slot==slot) expected=response.compact_after;
+        if(observation!=expected) return refuse("exact compact velocity-only response readback required");
+    }
+    for(const auto& relocation:protected_motion_relocations_) {
+        if(inspect_world(relocation.to_x,relocation.to_y)!=relocation.claim.payload ||
+            world_->stored_mutation_witness(relocation.to_x,relocation.to_y)!=relocation.destination_witness ||
+            world_->transient_obstacle_at(relocation.to_x,relocation.to_y)!=0)
+            return refuse("native contact custody changed before acknowledgement");
+    }
+    for(const auto& pose:poses) body(pose.shard)->pose=pose;
+    for(std::size_t index=0;index<compact.size();++index)registry_.microfragments_[compact_slots[index]].observation=compact[index];
+    protected_motion_response_pending_=false;
+    return finish({Outcome::Accepted,{},0,Phase::Active,"reciprocal contact response acknowledged at unchanged pose and time"});
+}
+
+Result Coordinator::apply_native_boundary_response(std::span<const PoseSample> before,
+        std::span<const PoseSample> after,std::span<const MicrofragmentObservation> micro_before,
+        std::span<const MicrofragmentObservation> micro_after) {
+    const auto refuse=[&](const char* detail){return finish({Outcome::Fenced,{},0,Phase::Suspended,detail});};
+    if(!attached_ || quarantined_ || protected_motion_response_pending_ || !owner_tick_admitted_ ||
+        !world_ || world_->has_failed() || world_->is_tick_in_progress() ||
+        world_->completed_tick_index()!=last_owner_tick_+1 || (before.empty() && micro_before.empty()) ||
+        before.size()!=after.size() || before.size()>OwnerReadback::kBodySlots ||
+        micro_before.size()!=micro_after.size() || micro_before.size()>kMicrofragmentSlots)
+        return refuse("same completed native boundary required");
+    for(std::size_t i=0;i<before.size();++i) {
+        const auto* current=body(before[i].shard);
+        if(!current || !current->has_body || current->geometry_pending || current->pose!=before[i])
+            return refuse("exact native boundary response origin required");
+        for(std::size_t j=0;j<i;++j) if(before[j].shard==before[i].shard)
+            return refuse("unique native boundary response owner required");
+        auto expected=before[i];expected.vx=after[i].vx;expected.vy=after[i].vy;
+        expected.angular_velocity=after[i].angular_velocity;expected.sleeping=after[i].sleeping;
+        if(after[i]!=expected || !std::isfinite(after[i].vx) || !std::isfinite(after[i].vy) ||
+            !std::isfinite(after[i].angular_velocity) || after[i].sleeping)
+            return refuse("finite velocity-only native boundary response required");
+    }
+    std::array<std::size_t,kMicrofragmentSlots> micro_indices{};
+    for(std::size_t i=0;i<micro_before.size();++i) {
+        std::size_t slot=0;
+        while(slot<registry_.microfragments_.size() &&
+            registry_.microfragments_[slot].observation.resource!=micro_before[i].resource) ++slot;
+        if(slot==registry_.microfragments_.size()) return refuse("native boundary compact resource required");
+        const auto& current=registry_.microfragments_[slot];
+        if(!current.active || current.quarantined || current.retirement_pending || current.observation!=micro_before[i])
+            return refuse("exact native boundary compact origin required");
+        for(std::size_t j=0;j<i;++j) if(micro_indices[j]==slot)
+            return refuse("unique native boundary compact owner required");
+        micro_indices[i]=slot;
+        auto expected=micro_before[i];expected.vx=micro_after[i].vx;expected.vy=micro_after[i].vy;
+        expected.angular_velocity=micro_after[i].angular_velocity;expected.sleeping=micro_after[i].sleeping;
+        if(micro_after[i]!=expected || !std::isfinite(micro_after[i].vx) || !std::isfinite(micro_after[i].vy) ||
+            !std::isfinite(micro_after[i].angular_velocity) || micro_after[i].sleeping)
+            return refuse("finite velocity-only compact boundary response required");
+    }
+    for(const auto& pose:after) body(pose.shard)->pose=pose;
+    for(std::size_t i=0;i<micro_after.size();++i) registry_.microfragments_[micro_indices[i]].observation=micro_after[i];
+    return finish({Outcome::Accepted,{},0,Phase::Active,"native boundary reciprocal response recorded without additional time"});
+}
+
 Result Coordinator::set_immutable_occupancy(
     std::span<const World::TransientCompositionCell> cells) {
     if (!attached_) return finish({Outcome::Unsupported});
@@ -2216,6 +3475,10 @@ Result Coordinator::set_immutable_occupancy(
         return finish({Outcome::Capacity});
     for (std::size_t i=0;i<cells.size();++i) {
         const auto& cell=cells[i];
+        if (microfragment_active() && cell.body_id<=kMicrofragmentBodyId &&
+            cell.body_id>kMicrofragmentBodyId-kMicrofragmentSlots &&
+            registry_.microfragments_[kMicrofragmentBodyId-cell.body_id].active)
+            return finish({Outcome::Capacity,{},0,Phase::Suspended,"experimental microfragment mask ID is occupied"});
         if (cell.body_id==0 || cell.body_id>=kFirstMutableBodyId ||
             (i && std::pair{cells[i-1].y,cells[i-1].x}>=std::pair{cell.y,cell.x}))
             return finish({Outcome::Invalid,{},0,Phase::Suspended,
@@ -2252,7 +3515,8 @@ Result Coordinator::set_immutable_occupancy(
 }
 
 bool Coordinator::can_detach() const noexcept {
-    if (!attached_ || !world_ || pending_->present || owner_tick_admitted_ ||
+    if (!attached_ || !world_ || pending_->present || native_edit_pending() || owner_tick_admitted_ ||
+        registry_.fragment_hold().stage!=FragmentHoldStage::Empty || microfragment_active() ||
         world_->is_tick_in_progress()) return false;
     for (const auto& shard:registry_.shards())
         if (shard.owns_inventory() || (shard.phase()!=Phase::Empty && shard.phase()!=Phase::Retired))
@@ -2907,12 +4171,19 @@ Result Coordinator::reset(std::uint32_t scenario,std::uint64_t seed) {
     accounting_.reset_water_quanta+=world_disposed.water_visible+world_disposed.water_overfill+world_disposed.water_ballistic;
     for (const auto& shard:registry_.shards()) if (shard.owns_inventory())
         for (std::size_t at=0;at<shard.area();++at) if (shard.occupied(at)) ++accounting_.reset_disposed[static_cast<std::uint8_t>(shard.payload(at).material)];
+    for (const auto& atom:registry_.fragment_hold().inventory())
+        ++accounting_.reset_disposed[static_cast<std::uint8_t>(atom.payload.material)];
+    for (const auto& micro:registry_.microfragments()) for (const auto& atom:micro.inventory())
+        ++accounting_.reset_disposed[static_cast<std::uint8_t>(atom.payload.material)];
     Counts disposed;
     const auto session=new_session();
     const auto result=registry_.reset(session,session,disposed);
     if (result!=Outcome::Accepted) return finish({result});
     session_=session;world_incarnation_=session;config_.scenario=scenario;config_.seed=seed;
     pending_->present=false;pending_->cells.clear();pending_->terrain.clear();
+    fragment_hold_barrier_={};fragment_placement_={};micro_retirement_={};micro_split_={};native_edit_={};
+    micro_occupancy_.clear();micro_composed_immutable_.clear();
+    for (auto& cells:micro_slot_occupancy_) cells.clear();
     for (auto& b:bodies_) b={};
     for (auto& r:receipts_) r={};
     for (auto& t:terrain_) {t.identity={};t.rectangles.clear();}
@@ -2960,9 +4231,15 @@ const Snapshot& Coordinator::snapshot(bool include_world) {
         pending_->terrain.capacity()*sizeof(TerrainReceipt)+pending_->fragment_fences.capacity()*sizeof(PocketFence)+terrain_scratch_.capacity()+
         reserved_destinations_.capacity()+ingress_exclusion_.capacity()+relocations_.capacity()*sizeof(Relocation)+
         vacated_destinations_.capacity()*sizeof(std::uint32_t)+
+        protected_motion_claims_.capacity()*sizeof(ProtectedMotionClaim)+
+        protected_motion_serial_scratch_.capacity()*sizeof(std::uint64_t)+
+        protected_motion_relocations_.capacity()*sizeof(ProtectedMotionRelocation)+
         (bodies_.capacity()+body_backup_.capacity())*sizeof(BodyView)+terrain_.capacity()*sizeof(TerrainChunk)+
-        (immutable_occupancy_.capacity()+immutable_occupancy_backup_.capacity()+shard_occupancy_.capacity())*
+        (immutable_occupancy_.capacity()+immutable_occupancy_backup_.capacity()+shard_occupancy_.capacity()+
+            micro_occupancy_.capacity()+micro_composed_immutable_.capacity())*
             sizeof(World::TransientCompositionCell)+
+        fragment_placement_.targets.capacity()*sizeof(FragmentPlacementBarrier::Target)+
+        fragment_placement_.terrain.capacity()*sizeof(TerrainReceipt)+
         world_->object_shard_mutations_->storage_bytes();
     for (const auto& tile:terrain_) metrics_.coordinator_bytes+=tile.rectangles.capacity()*sizeof(Rect);
     metrics_.live_bytes=memory.live_bytes+metrics_.coordinator_bytes+metrics_.world_bytes;
@@ -2974,7 +4251,8 @@ const Snapshot& Coordinator::snapshot(bool include_world) {
     snapshot_.last_result=last_result_;
     if (include_world) snapshot_.world_materials=materials_;
     snapshot_.terrain_chunks=terrain_;
-    snapshot_.shards=registry_.shards();snapshot_.bodies=bodies_;snapshot_.accounting=accounting_;snapshot_.admission=admission_;
+    snapshot_.shards=registry_.shards();snapshot_.fragment_hold=&registry_.fragment_hold();
+    snapshot_.microfragment=&registry_.microfragment();snapshot_.microfragments=registry_.microfragments();snapshot_.bodies=bodies_;snapshot_.accounting=accounting_;snapshot_.admission=admission_;
     if (pending_->present && !pending_->reabsorption) snapshot_.promotion={true,pending_->shard,pending_->transaction,pending_->payload_digest,
         pending_->captured_tick,registry_.find(pending_->shard)->phase(),pending_->terrain,pending_->source_parent};
     if (pending_->present && pending_->reabsorption) snapshot_.reabsorption={true,pending_->world_committed,pending_->shard,
@@ -2983,5 +4261,10 @@ const Snapshot& Coordinator::snapshot(bool include_world) {
     metrics_.snapshot_ns+=now_ns()-start;snapshot_.metrics=metrics_;snapshot_.lifetime_metrics=lifetime_metrics();
     return snapshot_;
 }
+
+#include "object_shard_microfragment.inc"
+#include "object_shard_microfragment_retirement.inc"
+#include "object_shard_microfragment_split.inc"
+#include "object_shard_native_edit_with_micro.inc"
 
 } // namespace cybersand::object_shard

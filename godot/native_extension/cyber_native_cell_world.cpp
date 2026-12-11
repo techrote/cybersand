@@ -3,12 +3,14 @@
 #include "presentation_particle_bounds.hpp"
 #include "presentation_material_domain.hpp"
 #include "cybersand/hard_surface_rectangles.hpp"
+#include "cyber_object_shard_m5_state.hpp"
 
 #include "cybersand/material_rules.hpp"
 #include "cybersand/behaviour_evaluation_profiles.hpp"
 #include "cybersand/default_demo_recipe.hpp"
 
 #include <godot_cpp/core/class_db.hpp>
+#include <godot_cpp/core/object.hpp>
 #include <godot_cpp/classes/project_settings.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 #include <godot_cpp/variant/rect2i.hpp>
@@ -179,9 +181,11 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("mechanical_segment_prepare", "request"), &CyberNativeCellWorld::mechanical_segment_prepare);
     ClassDB::bind_method(D_METHOD("mechanical_segment_commit", "identity", "poses", "workbench_sample"),
         &CyberNativeCellWorld::mechanical_segment_commit, DEFVAL(Dictionary()));
+    ClassDB::bind_method(D_METHOD("mechanical_segment_constrain", "identity", "poses", "compact"),
+        &CyberNativeCellWorld::mechanical_segment_constrain, DEFVAL(Array()));
     ClassDB::bind_method(D_METHOD("mechanical_interval_complete", "request"), &CyberNativeCellWorld::mechanical_interval_complete);
     ClassDB::bind_method(D_METHOD("mechanical_interval_cancel", "request"), &CyberNativeCellWorld::mechanical_interval_cancel);
-    ClassDB::bind_method(D_METHOD("mechanical_interval_status"), &CyberNativeCellWorld::mechanical_interval_status);
+    ClassDB::bind_method(D_METHOD("mechanical_interval_status", "include_readback"), &CyberNativeCellWorld::mechanical_interval_status, DEFVAL(true));
     ClassDB::bind_method(D_METHOD("get_material_audition_state"), &CyberNativeCellWorld::get_material_audition_state);
     ClassDB::bind_method(D_METHOD("apply_material_audition", "request"), &CyberNativeCellWorld::apply_material_audition);
     ClassDB::bind_method(D_METHOD("diagnostic_reset", "options"), &CyberNativeCellWorld::diagnostic_reset);
@@ -244,8 +248,10 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("simulation_tick"),
                          &CyberNativeCellWorld::simulation_tick);
     ClassDB::bind_method(D_METHOD("object_shard_attach", "bounds"), &CyberNativeCellWorld::object_shard_attach);
+    ClassDB::bind_method(D_METHOD("object_shard_attach_original_fixture", "bounds", "origin", "cells", "material",
+        "angle", "vx", "vy", "omega"), &CyberNativeCellWorld::object_shard_attach_original_fixture);
     ClassDB::bind_method(D_METHOD("object_shard_status"), &CyberNativeCellWorld::object_shard_status);
-    ClassDB::bind_method(D_METHOD("object_shard_snapshot", "include_world"), &CyberNativeCellWorld::object_shard_snapshot, DEFVAL(true));
+    ClassDB::bind_method(D_METHOD("object_shard_snapshot", "include_world", "full_evidence"), &CyberNativeCellWorld::object_shard_snapshot, DEFVAL(true), DEFVAL(true));
     ClassDB::bind_method(D_METHOD("object_shard_workbench_action", "request"), &CyberNativeCellWorld::object_shard_workbench_action);
     ClassDB::bind_method(D_METHOD("object_shard_edit_cell", "cell", "material", "state_a", "state_b", "temperature"), &CyberNativeCellWorld::object_shard_edit_cell);
     ClassDB::bind_method(D_METHOD("object_shard_inspect_cell", "cell"), &CyberNativeCellWorld::object_shard_inspect_cell);
@@ -260,6 +266,9 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_erase_shard", "receipt"), &CyberNativeCellWorld::object_shard_erase_shard);
     ClassDB::bind_method(D_METHOD("object_shard_ignite_shard", "id", "generation", "cell"), &CyberNativeCellWorld::object_shard_ignite_shard);
     ClassDB::bind_method(D_METHOD("object_shard_retire"), &CyberNativeCellWorld::object_shard_retire);
+    ClassDB::bind_method(D_METHOD("object_shard_m5_action", "operation", "identity", "source_body", "terrain_nodes", "full_evidence"), &CyberNativeCellWorld::object_shard_m5_action, DEFVAL(true));
+    ClassDB::bind_method(D_METHOD("object_shard_m5_status"), &CyberNativeCellWorld::object_shard_m5_status);
+    ClassDB::bind_method(D_METHOD("object_shard_m5_presentation_status", "include_motion"), &CyberNativeCellWorld::object_shard_m5_presentation_status, DEFVAL(false));
     ClassDB::bind_method(D_METHOD("has_failed"), &CyberNativeCellWorld::has_failed);
     ClassDB::bind_method(D_METHOD("get_attempted_tick_index"),
                          &CyberNativeCellWorld::get_attempted_tick_index);
@@ -567,6 +576,21 @@ Dictionary CyberNativeCellWorld::gameplay_water_options() {
 }
 
 bool CyberNativeCellWorld::reset_demo_world(bool gameplay_water) {
+    // Refuse foreign callers before touching either owner state or error text.
+    // A false shard_owner() result must never turn into permission to replace
+    // another thread's live authoritative World.
+    if ((mechanical_.bound && !mechanical_owner()) ||
+        (shard_lab_.is_valid() && shard_owner_thread_!=std::thread::id{} &&
+         shard_owner_thread_!=std::this_thread::get_id())) return false;
+    if (object_shard_m5_ && object_shard_m5_->pending()) {
+        last_tick_error_="M5 pending transfer requires forward completion before World replacement";
+        return false;
+    }
+    if (shard_lab_.is_valid() && shard_lab_->coordinator_ && shard_lab_->coordinator_->microfragment_active() &&
+        (!object_shard_m5_ || !object_shard_m5_->micro_resources_retired())) {
+        last_tick_error_="M5 active microfragment requires acknowledged owner disposal before World replacement";
+        return false;
+    }
     if (active_resident_handle_!=0) {
         last_tick_error_="Resident active World requires an admitted handoff before reset";
         return false;
@@ -656,6 +680,7 @@ void CyberNativeCellWorld::reset_demo_coupling_parameters() noexcept {
 
 void CyberNativeCellWorld::retire_shard_for_world_replacement() noexcept {
     // Must happen before World pointer swap or owner destruction.
+    object_shard_m5_.reset();
     if (mechanical_.bound || mechanical_.phase != MechanicalPhase::Idle) mechanical_.phase = MechanicalPhase::Retired;
     mechanical_.bound = false;
     mechanical_.owner = {};
@@ -674,6 +699,33 @@ bool CyberNativeCellWorld::object_shard_retire() {
 }
 
 Dictionary CyberNativeCellWorld::object_shard_attach(Rect2i bounds) {
+    return object_shard_attach_impl(bounds,std::nullopt);
+}
+
+Dictionary CyberNativeCellWorld::object_shard_attach_original_fixture(Rect2i bounds, Vector2i origin,
+        const Array& cells, std::int64_t material, double angle, double vx, double vy, double omega) {
+    Dictionary refused;refused["ok"]=false;refused["outcome"]="OriginalFixtureAttachmentRefused";
+    if (!diagnostic_fixture_ || !world_ || world_->completed_tick_index()!=0 ||
+        !Thread::is_main_thread() || bounds!=Rect2i(0,0,192,128) || extent_!=Vector2i(192,128) ||
+        origin!=Vector2i(64,32) || cells.is_empty() || cells.size()>64 ||
+        (material!=7 && material!=43 && material!=62))
+        return refused;
+    cybersand::object_shard::OriginalInitialFixture fixture;
+    fixture.origin_x=origin.x; fixture.origin_y=origin.y;
+    fixture.material=static_cast<cybersand::Material>(material);
+    fixture.angle=angle;fixture.vx=vx;fixture.vy=vy;fixture.omega=omega;
+    fixture.indices.reserve(static_cast<std::size_t>(cells.size()));
+    for (std::int64_t i=0;i<cells.size();++i) {
+        if (cells[i].get_type()!=Variant::VECTOR2I) return refused;
+        const Vector2i point=cells[i];
+        if (point.x<0 || point.x>=64 || point.y<0 || point.y>=64) return refused;
+        fixture.indices.push_back(static_cast<std::uint32_t>((origin.y+point.y)*192+origin.x+point.x));
+    }
+    return object_shard_attach_impl(bounds,std::move(fixture));
+}
+
+Dictionary CyberNativeCellWorld::object_shard_attach_impl(Rect2i bounds,
+        std::optional<cybersand::object_shard::OriginalInitialFixture> original) {
     Dictionary refused;
     refused["ok"] = false;
     refused["outcome"] = "SameWorldAttachmentRefused";
@@ -689,7 +741,7 @@ Dictionary CyberNativeCellWorld::object_shard_attach(Rect2i bounds) {
         static_cast<std::int64_t>(bounds.size.x) * bounds.size.y > 1048576 ||
         bounds.position.x < 0 || bounds.position.y < 0 ||
         bounds.get_end().x > extent_.x || bounds.get_end().y > extent_.y ||
-        world_->completed_tick_index() == 0)
+        (world_->completed_tick_index() == 0 && !original))
         return refused;
     try {
         for (const auto& body:current_bodies_)
@@ -708,6 +760,7 @@ Dictionary CyberNativeCellWorld::object_shard_attach(Rect2i bounds) {
         config.limits.max_area=16384;
         config.limits.max_total_area=static_cast<std::uint32_t>(std::min<std::size_t>(65536,config.world_bounds.area()));
         config.limits.max_shapes=512;
+        config.original_initial=std::move(original);
         shard_gcr_mask_.assign(static_cast<std::size_t>(extent_.x)*extent_.y,0);
         shard_gcr_cells_.reserve(shard_gcr_mask_.size());
         Ref<CyberObjectShardLab> pending = Ref<CyberObjectShardLab>(memnew(CyberObjectShardLab));
@@ -759,8 +812,12 @@ Dictionary CyberNativeCellWorld::object_shard_status() const {
     return status;
 }
 
-Dictionary CyberNativeCellWorld::object_shard_snapshot(bool include_world) {
-    return shard_owner() ? shard_lab_->snapshot(include_world) : Dictionary{};
+Dictionary CyberNativeCellWorld::object_shard_snapshot(bool include_world, bool full_evidence) {
+    if (!shard_owner()) return {};
+    // Aggregate pending() includes every M5 custody barrier, including compact
+    // split/retirement extensions. Never select a bounded read in that state.
+    full_evidence = full_evidence || (object_shard_m5_ && object_shard_m5_->pending());
+    return shard_lab_->snapshot(include_world, full_evidence);
 }
 Dictionary CyberNativeCellWorld::object_shard_workbench_action(const Dictionary& request) {
     if (mechanical_mutation_fenced()) return mechanical_result(false, "native_interval_prepared");
@@ -935,7 +992,40 @@ bool CyberNativeCellWorld::simulation_tick() {
                 return false;
             }
         }
+        if (!object_shard_m5_prepare_native_contacts()) return false;
+        if (object_shard_m5_ && object_shard_m5_->debris &&
+            !object_shard_m5_->debris->begin_interval(mechanical_.segment_count ? mechanical_.segment_count : 1)) {
+            // A partially prepared native interval retains claims, material,
+            // rational phases and pending reciprocal responses. The mechanical
+            // owner enters HOLD; revocation cannot masquerade as contact.
+            if(object_shard_m5_->debris->preparation_pending()) {
+                mechanical_.material_effects_committed=true;
+                auto& boundary=object_shard_m5_->native_boundary;
+                boundary.held=true;
+                if(!boundary.hold_reason)boundary.hold_reason="native_contact_preparation_pending";
+            }
+            return false;
+        }
+        const bool measure_m5_native=object_shard_m5_ && object_shard_m5_->debris;
+        std::chrono::steady_clock::time_point m5_native_started{};
+        if(measure_m5_native)m5_native_started=std::chrono::steady_clock::now();
         last_stats_ = world_->tick();
+        const auto m5_native_elapsed=measure_m5_native
+            ? static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
+                std::chrono::steady_clock::now()-m5_native_started).count()) : 0;
+        // Reconcile the lane at the completed World frontier before material
+        // service derives static terrain. Live hard-cell claims remain mobile;
+        // only genuinely retired/deposited cells return to static terrain.
+        if (object_shard_m5_ && object_shard_m5_->debris &&
+            !object_shard_m5_->debris->finish_interval(m5_native_elapsed)) {
+            record_native_failure("M5 motion completion", "completed native frontier mismatch");
+            return false;
+        }
+        if (shard_owner() && !object_shard_m5_publish_motion_claims()) {
+            record_native_failure("M5 motion census", "completed claim identity mismatch");
+            return false;
+        }
+        if (!object_shard_m5_apply_native_contacts()) return false;
         if (shard_owner()) {
             const auto advanced = shard_lab_->after_owner_tick();
             if (!advanced.get("ok", false)) {
@@ -2760,6 +2850,18 @@ double CyberNativeCellWorld::density_scale(cybersand::Material material, double 
 }
 
 bool CyberNativeCellWorld::diagnostic_reset(const Dictionary& options) {
+    if ((mechanical_.bound && !mechanical_owner()) ||
+        (shard_lab_.is_valid() && shard_owner_thread_!=std::thread::id{} &&
+         shard_owner_thread_!=std::this_thread::get_id())) return false;
+    if (object_shard_m5_ && object_shard_m5_->pending()) {
+        last_tick_error_="M5 pending transfer requires forward completion before World replacement";
+        return false;
+    }
+    if (shard_lab_.is_valid() && shard_lab_->coordinator_ && shard_lab_->coordinator_->microfragment_active() &&
+        (!object_shard_m5_ || !object_shard_m5_->micro_resources_retired())) {
+        last_tick_error_="M5 active microfragment requires acknowledged owner disposal before World replacement";
+        return false;
+    }
     if (active_resident_handle_!=0) {
         last_tick_error_="Resident active World requires an admitted handoff before diagnostic reset";
         return false;
@@ -3867,5 +3969,7 @@ std::int64_t CyberNativeCellWorld::get_tick_failure_count() const {
 #include "water_spray_coupling.inc"
 #include "material_audition_adapter.inc"
 #include "mechanical_native_interval.inc"
+#include "object_shard_m5_adapter.inc"
+#include "object_shard_m5_native_boundary.inc"
 
 }  // namespace godot

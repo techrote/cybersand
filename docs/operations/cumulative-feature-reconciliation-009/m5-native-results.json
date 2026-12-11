@@ -1,0 +1,166 @@
+{
+  "source": "935e91f8febbc21a088764d9557dde8c79b311db",
+  "tree": "1f6dbfcce918b59be53c67eedcf2e84b1f09c832",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "flags": "-std=c++20 -O2 -g0 -pthread",
+  "source_build_commands": 17,
+  "results": [
+    {
+      "name": "storage",
+      "return_code": 0,
+      "seconds": 0.00830763200065121,
+      "binary_sha256": "a4cfec0d0ec0691bcf20f27113092c30dbfc3c9f3c5588bf5ffd29e70241e0cb",
+      "log_sha256": "08cd0cd401d94e191b62c5464fb300b5a3295da06621aa1578ee2c97ab77e4af",
+      "checks": 13672,
+      "failures": 0
+    },
+    {
+      "name": "contact",
+      "return_code": 0,
+      "seconds": 0.005744538000726607,
+      "binary_sha256": "55b1fd668d21eacadf074ff48b0c1f14cf998756712164b140f41e1f03fb5140",
+      "log_sha256": "4ab39b2cb4f62fc38c50ec587757377b8e955cc23e1c6ce48a09e9206f3e0fa4",
+      "checks": 81540,
+      "failures": 0
+    },
+    {
+      "name": "native_contact",
+      "return_code": 0,
+      "seconds": 0.005293527003232157,
+      "binary_sha256": "b12c2511967dcd1dc1ef9061c7621b208613107a6aeb39af347057dda49fda33",
+      "log_sha256": "8f4669d848835faaab84c59d44b41e8936470cc5ea566e538312f3001765ce11",
+      "checks": 1263,
+      "failures": 0
+    },
+    {
+      "name": "chemistry",
+      "return_code": 0,
+      "seconds": 0.4213568679988384,
+      "binary_sha256": "74f56ff7a8447132e317a38e3c7119b5342b73c68da7a13a3414521ab4f8f651",
+      "log_sha256": "2d35caaa4a544d9506e6dde2d02f2755c412f9e3144be43123ff54572ed26983",
+      "checks": 7778,
+      "failures": 0
+    },
+    {
+      "name": "coordinator",
+      "return_code": 0,
+      "seconds": 3.3849716170007014,
+      "binary_sha256": "9109bc3499ab16e3b93e5eccd5d20ae208e602fce66afd03de4ea4b5e742920d",
+      "log_sha256": "900b003c2908c4e88b4544c2103dcc7305a2af21268783bbfee804be4c9f6aa1",
+      "checks": 562843,
+      "failures": 0
+    },
+    {
+      "name": "admission",
+      "return_code": 0,
+      "seconds": 0.06602893299714196,
+      "binary_sha256": "79a86e63a684181e97b27b9302b0cd215048089d392167c364cfc064c8d3db88",
+      "log_sha256": "0c2146664d17b4b84bafc5991477b1ca0ba6d1b105078c4b9920bbc8b1bad4bb",
+      "checks": 28092,
+      "failures": 0
+    },
+    {
+      "name": "external_fire",
+      "return_code": 0,
+      "seconds": 0.08388573299816926,
+      "binary_sha256": "7a72a7053080ee592175ead34e1e2c779432165ce2fc2e2674d0e4dbe91faa6e",
+      "log_sha256": "5b531f9c6206bf021ec4220f257a77e142760eb55a3b7198eeedd012fe1d218f",
+      "checks": 7261,
+      "failures": 0
+    },
+    {
+      "name": "material_census",
+      "return_code": 0,
+      "seconds": 0.013233810001111124,
+      "binary_sha256": "8edd8dc46ef4aa975c83c9e01d2c080e36162adbc265f9100ab1bb747aa01fec",
+      "log_sha256": "bc98dfa5150a268ac350e75a7f7cdc254bb8eb5d575fdfc0b1fadc09b5f0ae54",
+      "checks": 22,
+      "failures": 0
+    },
+    {
+      "name": "digest_cache",
+      "return_code": 0,
+      "seconds": 0.006182042001455557,
+      "binary_sha256": "68de46240d082912bd44c521419a49e50aaed11405695817e9ed83d4db410b43",
+      "log_sha256": "825ad6b1389b01d25005aa710ce422c9281391e73a5e186521470074d3ca8f61",
+      "checks": 2621,
+      "failures": 0
+    },
+    {
+      "name": "stored_payload",
+      "return_code": 0,
+      "seconds": 0.11164477800048189,
+      "binary_sha256": "9132c1a780a4ddc34003ac752968ecc21f9fdf98399f3fab2e2dee97ebf208c1",
+      "log_sha256": "46cf30beaa597765a6ae5610ab13916a72667478ffd9b4c9d66c4b150d290d57",
+      "checks": 27396,
+      "failures": 0
+    },
+    {
+      "name": "material_compatibility",
+      "return_code": 0,
+      "seconds": 0.042205923000437906,
+      "binary_sha256": "b669c8b044ff443a2ca5e5f3a73799c763837a04d0f71bfb70ff88b2b4e3a6c0",
+      "log_sha256": "50372d3d40a985f1063c0723daf7b0b27edd953c88cfa86cf263843039b056d1",
+      "checks": 1296,
+      "failures": 0
+    }
+  ],
+  "status": "PASS",
+  "scope": "Eleven standalone resulting-source native fixtures. No original405 mechanical equivalence, owner physical acceptance, release runtime or Windows qualification is claimed.",
+  "total_checks": 733784,
+  "failures": 0,
+  "timing_scope": "Observed local elapsed durations; not a performance admission.",
+  "native_input_equivalence": {
+    "scope_paths": [
+      "native/include",
+      "native/src",
+      "native/tests",
+      "tools/objectshard_m5"
+    ],
+    "identical": true,
+    "sources": [
+      {
+        "commit": "935e91f8febbc21a088764d9557dde8c79b311db",
+        "input_tree_listing_sha256": "667300ad00e0ab1f81152e59d6375916c88234bcb3349fbd010243e67f8746f1"
+      },
+      {
+        "commit": "b686ac6082d12c6d4bbfb5441f6b097222221943",
+        "input_tree_listing_sha256": "667300ad00e0ab1f81152e59d6375916c88234bcb3349fbd010243e67f8746f1"
+      },
+      {
+        "commit": "b3abff64ac8fff3dae093f52709fd27d997fadf3",
+        "input_tree_listing_sha256": "667300ad00e0ab1f81152e59d6375916c88234bcb3349fbd010243e67f8746f1"
+      }
+    ]
+  },
+  "build_command_template": [
+    "g++",
+    "-std=c++20",
+    "-O2",
+    "-g0",
+    "-pthread",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Wconversion",
+    "-Wshadow",
+    "-Inative/include",
+    "-c",
+    "native/src/{world,material_rules,scheduler_geometry,settled_world_discovery,object_shard,object_shard_coordinator}.cpp",
+    "-o",
+    "<outside-repository>/{source}.o"
+  ],
+  "link_command_template": [
+    "g++",
+    "-std=c++20",
+    "-O2",
+    "-g0",
+    "-pthread",
+    "-Inative/include",
+    "native/tests/test_object_shard_{fixture}.cpp",
+    "<six_exact_objects>",
+    "-o",
+    "<outside-repository>/{fixture}"
+  ],
+  "run_command_template": "Execute each of the11 resulting fixture binaries sequentially with a240second per-process timeout."
+}

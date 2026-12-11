@@ -1,6 +1,8 @@
 #pragma once
 
 #include "cybersand/precision_storage.hpp"
+#include "cybersand/material_mechanical_compat.hpp"
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <span>
@@ -73,6 +75,96 @@ struct MassProperties {
     // local lattice origin, and square-cell intrinsic inertia is 1/6.
     double mass{}, com_x{}, com_y{}, inertia{};
 };
+// Experimental M5 capture is a detached, nonauthoritative value. It may
+// describe an island when every rigid slot is occupied; it reserves nothing.
+struct FragmentAtom {
+    std::uint32_t source_index{}, local_index{};
+    Payload payload{};
+    Role role{};
+    CellSchedule schedule{};
+};
+struct FragmentCapture {
+    Handle source{};
+    Bounds source_bounds{}, bounds{};
+    std::uint64_t world_incarnation{}, captured_tick{}, material_revision{},
+        topology_revision{}, geometry_revision{}, mask_digest{}, shape_digest{}, payload_digest{};
+    std::uint64_t component_digest{}; // canonical exact atom tuples, indices and clocks
+    std::uint32_t component_root{}; // one plus the row-major structural seed
+    MassProperties mass{}; // relative to the captured (padded) bounds
+    std::vector<FragmentAtom> atoms;
+};
+// Experimental admission vocabulary. Reference custody and one separately
+// budgeted microfragment use this Registry; ordinary rigid admission is unchanged.
+inline constexpr std::uint32_t kFragmentAdmissionVersion=1;
+enum class FragmentDestination : std::uint8_t { Rigid, NativeDebris, Microfragment, ReferenceHold, Deferred };
+enum class FragmentHoldStage : std::uint8_t { Empty, Reserved, CommittedHeld, Complete, Quarantined };
+struct FragmentReservation {
+    std::uint32_t version{kFragmentAdmissionVersion};
+    FragmentDestination destination{FragmentDestination::Deferred};
+    Handle source{};
+    std::uint64_t transaction{}, generation{}, world_incarnation{}, captured_tick{};
+    std::uint64_t payload_digest{}, component_digest{}, geometry_revision{}, occupancy_revision{}, occupancy_world_token{};
+    std::uint32_t reserved_atoms{};
+    // Experimental destination slot. Prepared reservations own no matter.
+    // Generation remains the monotonic transaction generation, never an index.
+    std::uint32_t micro_slot{UINT32_MAX};
+    bool operator==(const FragmentReservation&) const = default;
+};
+// One bounded in-flight/reference custody record IN the existing Registry.
+// A reservation is never inventory. Only the successful debit prefix owns
+// material, excluding the exact prefix already credited to native World.
+// This inert holder has no contact, chemistry or debris motion model.
+struct FragmentHold {
+    FragmentHoldStage stage{FragmentHoldStage::Empty};
+    FragmentReservation reservation{};
+    FragmentCapture capture{};
+    std::uint32_t committed_atoms{}, world_credited_atoms{};
+    [[nodiscard]] std::span<const FragmentAtom> inventory() const noexcept {
+        return std::span<const FragmentAtom>{capture.atoms.data(),committed_atoms}.subspan(world_credited_atoms);
+    }
+};
+
+// Bounded experimental compact destinations inside this Registry. These are not
+// Shard slot and does not increase any ordinary coherent-body budget.
+// Physical resources and collision masks are derived and own zero atoms.
+inline constexpr std::uint32_t kMicrofragmentSlots = 4;
+inline constexpr std::uint32_t kMicrofragmentAtoms = 64;
+inline constexpr std::uint32_t kMicrofragmentShapes = 16;
+inline constexpr std::uint32_t kMicrofragmentTotalAtoms = kMicrofragmentSlots*kMicrofragmentAtoms;
+inline constexpr std::uint32_t kMicrofragmentTotalShapes = kMicrofragmentSlots*kMicrofragmentShapes;
+inline constexpr std::uint64_t kMicrofragmentGeometryRevision = 1;
+struct MicrofragmentResource {
+    std::uint64_t resource_id{}, space_id{}, owner_generation{}, destination_generation{};
+    bool operator==(const MicrofragmentResource&) const = default;
+};
+struct MicrofragmentObservation {
+    MicrofragmentResource resource{};
+    std::uint64_t transaction{}, reservation_generation{}, component_digest{}, geometry_revision{};
+    std::uint64_t completed_tick{}, physics_step{}, pose_serial{};
+    double x{}, y{}, rotation{}, vx{}, vy{}, angular_velocity{};
+    bool sleeping{};
+    bool operator==(const MicrofragmentObservation&) const = default;
+};
+struct MicrofragmentInstallation {
+    FragmentReservation reservation{};
+    MicrofragmentObservation observation{};
+    MassProperties mass{};
+    std::array<Rect, kMicrofragmentShapes> shapes{};
+    std::uint32_t shape_count{};
+};
+struct MicrofragmentCustody {
+    bool active{}, quarantined{}, retirement_pending{};
+    FragmentCapture capture;
+    MicrofragmentInstallation installed{};
+    MicrofragmentObservation observation{}, rejected_observation{};
+    std::uint64_t completed_native_tick{}, last_completed_physics_step{};
+    std::uint32_t segments_since_tick{}, world_credited_atoms{};
+    [[nodiscard]] std::span<const FragmentAtom> inventory() const noexcept {
+        return active ? std::span<const FragmentAtom>{capture.atoms}.subspan(world_credited_atoms)
+            : std::span<const FragmentAtom>{};
+    }
+};
+
 struct Geometry {
     std::uint64_t revision{}, material_revision{}, topology_revision{};
     // shape_digest binds the exact rectangle cover AND unit-mass carrier
@@ -98,6 +190,7 @@ struct StructuralEditTiming {
 };
 
 class Registry;
+class Coordinator;
 class GeometryScratch;
 
 class Shard {
@@ -164,6 +257,11 @@ private:
     std::uint64_t world_incarnation_{}, captured_tick_{};
     std::uint64_t material_revision_{}, topology_revision_{}, applied_physics_revision_{};
     std::uint64_t geometry_dirty_tick_{};
+    // Exact derived readback, owned by the same exclusive Registry owner.
+    // Scheduling participates in the digest but not material_revision_, so
+    // every payload/clock writer invalidates explicitly (including set_due).
+    mutable std::uint64_t cached_payload_digest_{};
+    mutable bool payload_digest_dirty_{true};
     Bounds bounds_{};
     Phase phase_{Phase::Empty};
     bool authoritative_{}, geometry_dirty_{};
@@ -213,6 +311,10 @@ public:
     // cargo carriers, without taking inventory from its current owner. The
     // largest island remains with the parent. Captured clocks and lattice
     // coordinates survive the later exclusive parent-to-child transfer.
+    // Exclusive owner only. Success returns a copy of the exact island and
+    // source fence; no owner allocation or inventory mutation takes place.
+    [[nodiscard]] Outcome capture_fragment(Handle parent, std::uint64_t semantic_tick,
+        FragmentCapture& result);
     [[nodiscard]] Outcome prepare_fragment(Handle parent, std::uint64_t semantic_tick,
         Handle& child);
     [[nodiscard]] Outcome commit_fragment(Handle parent, Handle child,
@@ -240,6 +342,17 @@ public:
     [[nodiscard]] Outcome retire(Handle handle) noexcept;
     [[nodiscard]] Outcome rebuild_geometry(Handle handle, std::uint64_t semantic_tick) noexcept;
     [[nodiscard]] Counts inventory_counts() const noexcept;
+    [[nodiscard]] const FragmentHold& fragment_hold() const noexcept { return fragment_hold_; }
+    // Compatibility observation for the historical one-slot specimens. New
+    // consumers must iterate microfragments() for complete material custody.
+    [[nodiscard]] const MicrofragmentCustody& microfragment() const noexcept {
+        for (const auto& slot:microfragments_) if (slot.active) return slot;
+        return microfragments_[0];
+    }
+    [[nodiscard]] std::span<const MicrofragmentCustody> microfragments() const noexcept { return microfragments_; }
+    [[nodiscard]] std::uint32_t microfragment_count() const noexcept {
+        std::uint32_t count=0;for (const auto& slot:microfragments_) count+=slot.active;return count;
+    }
     [[nodiscard]] MemoryUsage memory_usage() const noexcept;
     // Explicit whole-session disposal. Returns exact disposed role counts; old
     // handles remain invalid even when their roster slots are reused.
@@ -247,6 +360,29 @@ public:
         std::uint64_t new_world_incarnation, Counts& disposed) noexcept;
 
 private:
+    friend class Coordinator;
+    // Only explicit scientific creation before World debit or reservation.
+    [[nodiscard]] Outcome seed_original_structural(Handle handle, std::size_t index, Payload value) noexcept;
+    // Bounded whole-component capture/credit, only invoked by the explicit
+    // original tick-zero Coordinator transaction.
+    [[nodiscard]] Outcome capture_original_whole(Handle handle, FragmentCapture& result);
+    [[nodiscard]] Outcome credit_original_compact(const MicrofragmentInstallation& installation) noexcept;
+    // Only the exclusive Coordinator and the legacy rigid wrapper may stage
+    // their own fresh capture. External copies confer no transfer authority.
+    [[nodiscard]] Outcome stage_fragment(const FragmentCapture& capture,
+        std::uint64_t semantic_tick, Handle& child);
+    [[nodiscard]] Outcome validate_fragment_capture(const FragmentCapture& capture,
+        std::uint64_t tick) const noexcept;
+    [[nodiscard]] Outcome reserve_fragment_hold(FragmentCapture&& capture, std::uint64_t transaction,
+        std::uint64_t occupancy_revision, std::uint64_t occupancy_world_token, FragmentReservation& result,
+        FragmentDestination destination = FragmentDestination::ReferenceHold);
+    [[nodiscard]] Outcome commit_fragment_hold(const FragmentReservation& reservation, std::uint64_t tick) noexcept;
+    [[nodiscard]] Outcome cancel_fragment_hold(const FragmentReservation& reservation) noexcept;
+    [[nodiscard]] Outcome complete_fragment_hold(const FragmentReservation& reservation) noexcept;
+    [[nodiscard]] Outcome credit_microfragment(const MicrofragmentInstallation& installation) noexcept;
+    std::array<MicrofragmentCustody,kMicrofragmentSlots> microfragments_{};
+    FragmentHold fragment_hold_{};
+    std::uint64_t fragment_hold_generation_{};
     Limits limits_{};
     std::uint64_t session_{}, world_incarnation_{}, next_id_{};
     std::vector<Shard> shards_;
@@ -260,18 +396,7 @@ private:
 [[nodiscard]] const char* phase_name(Phase value) noexcept;
 [[nodiscard]] bool valid_bounds(Bounds bounds) noexcept;
 [[nodiscard]] constexpr bool structural_material_supported(Material material) noexcept {
-    // Explicitly admitted inert architecture and the continuing Wood lifecycle.
-    // Do not infer admission from hard-surface appearance or MaterialState.
-    switch (material) {
-    case Material::Wood: case Material::Wall: case Material::RedBrick:
-    case Material::Concrete: case Material::GraniteBlock:
-    case Material::IndustrialBrick: case Material::ReinforcedConcrete:
-    case Material::SteelPlate: case Material::PaintedSteel:
-    case Material::CorrugatedSteel: case Material::SteelGrating:
-    case Material::CeramicTile: case Material::ChemicalGlass: case Material::DarkGlass:
-        return true;
-    default: return false;
-    }
+    return material_mechanical::structural_supported(material);
 }
 
 } // namespace cybersand::object_shard

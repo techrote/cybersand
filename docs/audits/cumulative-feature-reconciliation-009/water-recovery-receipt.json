@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "mission": "CUMULATIVE-FEATURE-RECONCILIATION-009",
-  "recorded_utc": "2026-12-11T22:20:28.388730+00:00",
+  "recorded_utc": "2026-12-11T22:28:05.424213+00:00",
   "source_runtime": {
     "source_commit": "3924c8b18847081c1d73a9b5cb988aec166ec1da",
     "source_tree": "596a9c618293a43f2f97fce2c343c64e5f19cfde",
@@ -363,9 +363,13 @@
         "slosh short ripples and shallow front",
         "slosh admission identity and worker parity"
       ],
-      "executed_here": false,
-      "status": "PENDING; not inferred from Godot942 assertions or Windows core215 tests",
-      "source_sha256": "4d980af234f37d082819fc56e66735338f4c13bd647efb093b2b9090d78973a1"
+      "executed_here": true,
+      "status": "PASS34/34 on distinct M5 source",
+      "source_sha256": "4d980af234f37d082819fc56e66735338f4c13bd647efb093b2b9090d78973a1",
+      "executed_on_initial_foundation": false,
+      "resulting_source_commit": "b3abff64ac8fff3dae093f52709fd27d997fadf3",
+      "resulting_source_tree": "ccda8e3eebbbf099489deb737b2dab7c7c10b956",
+      "receipt": "water-m5-receipt.json"
     },
     {
       "source": "native/tests/test_wave_spill.cpp",
@@ -420,9 +424,13 @@
         "paused region does not spill",
         "thin film is not thrown"
       ],
-      "executed_here": false,
-      "status": "PENDING; not inferred from Godot942 assertions or Windows core215 tests",
-      "source_sha256": "d354b7430d9cf492b02443f467cee3cbb2e5fc2b656f73855a09e168d8c32deb"
+      "executed_here": true,
+      "status": "FAIL2/47 on distinct M5 source;45 passed; pinned base-law and earlier-spill identity failures retained",
+      "source_sha256": "d354b7430d9cf492b02443f467cee3cbb2e5fc2b656f73855a09e168d8c32deb",
+      "executed_on_initial_foundation": false,
+      "resulting_source_commit": "b3abff64ac8fff3dae093f52709fd27d997fadf3",
+      "resulting_source_tree": "ccda8e3eebbbf099489deb737b2dab7c7c10b956",
+      "receipt": "water-m5-receipt.json"
     }
   ],
   "retained_apparatus": [
@@ -448,6 +456,23 @@
     "Owner-deferred Sand/Water compartment exhaustion under C2048.",
     "Historical angled and shallow-angle Waterwall adverse observations.",
     "009 first full Workbench attempt killed exit137 under resource pressure; no functional pass attributed.",
-    "009 second full Workbench attempt outer timeout124 after wrongly expecting evolved overfilled Wave to convert to PF; original refusal log retained. Positive representable conversions and negative ownership refusal subsequently passed without changing native admission."
-  ]
+    "009 second full Workbench attempt outer timeout124 after wrongly expecting evolved overfilled Wave to convert to PF; original refusal log retained. Positive representable conversions and negative ownership refusal subsequently passed without changing native admission.",
+    "M5 native spill control: disabled spill reproduces the base law fails pinned identity atscene0/substeps1/workers1.",
+    "M5 native spill control: stream draw zero is the earlier spill World fails pinned identity atballistic0/share0. Cause and pre-M5 status not established by these runs; not owner-deferred PF."
+  ],
+  "m5_preservation_supplement": {
+    "receipt": "water-m5-receipt.json",
+    "source_commit": "b3abff64ac8fff3dae093f52709fd27d997fadf3",
+    "source_tree": "ccda8e3eebbbf099489deb737b2dab7c7c10b956",
+    "native_runtime_sha256": "6f02e28506837b202c87e7414626ee30b8749086ae1e94282e1e53d2a3ffa1c2",
+    "interface_status": "PASS all four suites",
+    "native_flow": {
+      "passed": 34,
+      "failed": 0
+    },
+    "native_spill": {
+      "passed": 45,
+      "failed": 2
+    }
+  }
 }

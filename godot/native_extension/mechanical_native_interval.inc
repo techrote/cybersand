@@ -1,5 +1,8 @@
 // Production opt-in native half of the mechanical interval. This code runs on
 // the existing exclusive World owner. It never advances Rapier or borrows RIDs.
+namespace m5_bridge {
+Dictionary micro_observation(const cybersand::object_shard::MicrofragmentObservation& observation);
+}
 namespace mechanical_interval_detail {
 constexpr std::uint64_t maximum_identity = 9'007'199'254'740'991ULL;
 constexpr double semantic_delta = 1.0 / 60.0;
@@ -35,7 +38,12 @@ bool CyberNativeCellWorld::mechanical_owner() const noexcept {
 bool CyberNativeCellWorld::mechanical_mutation_fenced() const noexcept {
     if (mechanical_.bound && !mechanical_owner()) return true;
     if (mechanical_.internal_operation || mechanical_.committing_tick) return false;
-    return mechanical_.phase == MechanicalPhase::Prepared ||
+    // Controlled edits revoke claims before mutation. Unmediated same-payload
+    // ABA is refused while claims or committed transfer custody remain.
+    if (object_shard_m5_ && (object_shard_m5_->pending() ||
+        (object_shard_m5_->debris && object_shard_m5_->debris->active()!=0))) return true;
+    if (shard_owner() && shard_lab_->coordinator_->microfragment_active()) return true;
+    return mechanical_.phase == MechanicalPhase::Prepared || mechanical_.phase == MechanicalPhase::Constraint ||
         mechanical_.phase == MechanicalPhase::AwaitingNativeTick ||
         mechanical_.phase == MechanicalPhase::Partial || mechanical_.phase == MechanicalPhase::Held;
 }
@@ -163,7 +171,7 @@ Dictionary CyberNativeCellWorld::mechanical_readback() const {
     return out;
 }
 
-Dictionary CyberNativeCellWorld::mechanical_interval_status() const {
+Dictionary CyberNativeCellWorld::mechanical_interval_status(bool include_readback) const {
     Dictionary out;
     if (!mechanical_owner()) { out["ok"] = false; out["reason"] = "native_owner_thread"; return out; }
     const char* phase = "idle";
@@ -171,6 +179,7 @@ Dictionary CyberNativeCellWorld::mechanical_interval_status() const {
     case MechanicalPhase::Idle: break;
     case MechanicalPhase::Ready: phase = "ready"; break;
     case MechanicalPhase::Prepared: phase = "prepared"; break;
+    case MechanicalPhase::Constraint: phase = "constraint"; break;
     case MechanicalPhase::AwaitingNativeTick: phase = "awaiting_native_tick"; break;
     case MechanicalPhase::Complete: phase = "complete"; break;
     case MechanicalPhase::Cancelled: phase = "cancelled"; break;
@@ -200,7 +209,13 @@ Dictionary CyberNativeCellWorld::mechanical_interval_status() const {
     out["committed_native_operations"] = static_cast<std::int64_t>(mechanical_.committed_native_operations);
     out["native_tick_completed"] = mechanical_.phase == MechanicalPhase::Complete;
     out["fault"] = mechanical_.fault;
-    out["readback"] = mechanical_readback();
+    // Internal scalar-frontier checks do not consume a second cohort export.
+    // Authoritative commit still takes its own independent fresh readback.
+    // Adverse held/partial/retired states always retain complete diagnostics.
+    if (include_readback || mechanical_.phase == MechanicalPhase::Constraint || mechanical_.phase == MechanicalPhase::Held ||
+        mechanical_.phase == MechanicalPhase::Partial || mechanical_.phase == MechanicalPhase::Retired)
+        out["readback"] = mechanical_readback();
+    else out["observation_scope"] = "native-interval-frontier";
     return out;
 }
 
@@ -239,21 +254,115 @@ Dictionary CyberNativeCellWorld::mechanical_owner_bind(const Dictionary& request
 }
 
 Dictionary CyberNativeCellWorld::mechanical_owner_retire(const Dictionary& request) {
+    if (!mechanical_owner()) return mechanical_result(false,"native_owner_thread");
+    const bool split_disposal=object_shard_m5_&&object_shard_m5_->micro_split.pending()&&
+        object_shard_m5_->micro_split.disposal_requested&&!object_shard_m5_->micro_retirement.pending()&&
+        !object_shard_m5_->native_edit.pending&&!object_shard_m5_->continuing_geometry.pending&&
+        (object_shard_m5_->phase==ObjectShardM5State::Phase::Idle||
+         object_shard_m5_->phase==ObjectShardM5State::Phase::Complete||
+         object_shard_m5_->phase==ObjectShardM5State::Phase::Cancelled);
+    if (object_shard_m5_ && object_shard_m5_->pending() && !split_disposal)
+        return mechanical_result(false, "m5_pending_custody_requires_live_owner");
     using namespace mechanical_interval_detail;
     std::uint64_t generation{};
     if (!mechanical_owner() || !exact_keys(request, {"generation"}) ||
         !integer(request, "generation", generation, true) || !mechanical_.bound ||
         generation != mechanical_.generation || liquid_policy_session_generation_ != mechanical_.native_generation)
         return mechanical_result(false, "native_owner_identity");
+    // The admitted compact body has no scene node. Retire this exact stored
+    // resource here, on its actual owner, before permitting whole-World disposal.
+    // The Registry inventory remains authoritative until that explicit disposal;
+    // this is not deposition or natural material retirement.
+    if (shard_owner() && shard_lab_->coordinator_->microfragment_active()) {
+        if (!Thread::is_main_thread() || !object_shard_m5_)
+            return mechanical_result(false, "m5_micro_retirement_owner_required");
+        auto& state=*object_shard_m5_;
+        if (!state.micro_resources_retired()) {
+            auto* server=PhysicsServer2D::get_singleton();
+            if(!server)return mechanical_result(false,"m5_micro_retirement_server_required");
+            const auto slots=shard_lab_->coordinator_->registry().microfragments();
+            // Validate the complete roster before the first irreversible free.
+            for(std::size_t slot=0;slot<slots.size();++slot)if(slots[slot].active) {
+                const auto& stored=state.micro_resources[slot];
+                if(!stored.resource.is_valid()||
+                    stored.resource.get_id()!=slots[slot].observation.resource.resource_id||
+                    stored.transaction!=slots[slot].observation.transaction||
+                    stored.destination_generation!=slots[slot].observation.resource.destination_generation)
+                    return mechanical_result(false,"m5_micro_retirement_resource_required");
+            }
+            std::array<std::uint64_t,cybersand::object_shard::kMicrofragmentSlots> seen{};
+            std::size_t seen_count=0;
+            for(std::size_t slot=0;slot<slots.size();++slot) {
+                const auto& stored=state.micro_resources[slot];if(!stored.resource.is_valid())continue;
+                for(std::size_t at=0;at<seen_count;++at)if(seen[at]==stored.resource.get_id())
+                    return mechanical_result(false,"m5_micro_retirement_duplicate_resource");
+                seen[seen_count++]=stored.resource.get_id();
+                if(slots[slot].active)continue;
+                const auto& split=state.micro_split;bool attributed=false;
+                if(split_disposal) {
+                    attributed=slot==split.source_slot&&stored.resource.get_id()==split.source.resource.resource_id&&
+                        stored.transaction==split.source.transaction&&stored.destination_generation==split.source.resource.destination_generation;
+                    for(std::size_t child=0;child<2;++child)if(split.reserved[child]) {
+                        const auto& reserved=split.children[child].reservation;
+                        if(slot==reserved.micro_slot&&stored.transaction==reserved.transaction&&
+                            stored.destination_generation==reserved.generation)attributed=true;
+                    }
+                }
+                if(!attributed||server->body_get_object_instance_id(stored.resource)!=0||
+                    (server->body_get_space(stored.resource).is_valid()&&server->body_get_space(stored.resource)!=state.space))
+                    return mechanical_result(false,"m5_micro_retirement_unattributed_held_resource");
+            }
+            Array rows;
+            for(std::size_t slot=0;slot<slots.size();++slot) {
+                auto& prior=state.micro_resources[slot];
+                if(!prior.resource.is_valid()&&bool(prior.retirement.get("body_freed",false))) {
+                    rows.push_back(prior.retirement.duplicate(true));continue;
+                }
+                if(!prior.resource.is_valid())continue;
+                auto& stored=state.micro_resources[slot];Dictionary retired;
+                retired["slot"]=int(slot);
+                retired["transaction"]=String::utf8(std::to_string(stored.transaction).c_str());
+                retired["destination_generation"]=String::utf8(std::to_string(stored.destination_generation).c_str());
+                retired["resource_id"]=String::utf8(std::to_string(stored.resource.get_id()).c_str());
+                retired["space_id"]=String::utf8(std::to_string(server->body_get_space(stored.resource).get_id()).c_str());
+                retired["owner_generation"]=String::utf8(std::to_string(mechanical_.generation).c_str());
+                retired["completed_tick"]=String::utf8(std::to_string(world_->completed_tick_index()).c_str());
+                retired["shape_count"]=server->body_get_shape_count(stored.resource);
+                retired["material_slot_active_at_disposal"]=slots[slot].active;
+                if(split_disposal)retired["split_transaction"]=String::utf8(std::to_string(state.micro_split.transaction).c_str());
+                retired["body_freed"]=false;retired["scope"]="explicit_whole_owner_disposal";
+                retired["natural_material_retirement"]=false;stored.retirement=retired;rows.push_back(retired);
+                server->free_rid(stored.resource);stored.resource=RID();retired["body_freed"]=true;
+            }
+            if(rows.is_empty())return mechanical_result(false,"m5_micro_retirement_roster_missing");
+            // The first receipt remains a compatibility view; every resource
+            // has its own retained identity in the complete receipt cohort.
+            state.micro_resource_retirement=Dictionary(rows[0]).duplicate(true);
+            state.micro_resource_retirement["resources"]=rows;
+            state.micro_resource_retirement["all_bodies_freed"]=true;
+        }
+    }
+    if(split_disposal) {
+        // Raw RIDs are absent, but pooled references and full scene bodies may
+        // still exist. Keep native reset fenced until their actual closure is
+        // acknowledged by the same bound split helper and owner.
+        object_shard_m5_->micro_split.phase=ObjectShardM5State::MicroSplit::Phase::ResourcesDisposed;
+        object_shard_m5_->micro_resource_retirement["split_material_disposal"]="only upon explicit World replacement; Registry custody retained";
+    }
     // The material/consumed-time ledger survives mechanical resource retirement.
     // Reconstructing another solver from these values is not solver rollback.
     mechanical_.material_effects_committed = mechanical_.material_effects_committed || mechanical_material_changed();
     mechanical_.phase = MechanicalPhase::Held;
     mechanical_.fault = "native_owner_retired_requires_world_replacement";
-    return mechanical_result(true, "native_owner_retired");
+    auto result=mechanical_result(true, "native_owner_retired");
+    if(object_shard_m5_&&!object_shard_m5_->micro_resource_retirement.is_empty())
+        result["m5_micro_resource_retirement"]=object_shard_m5_->micro_resource_retirement.duplicate(true);
+    return result;
 }
 
 Dictionary CyberNativeCellWorld::mechanical_interval_begin(const Dictionary& request) {
+    if (object_shard_m5_ && object_shard_m5_->pending())
+        return mechanical_result(false, "m5_transfer_pending");
     using namespace mechanical_interval_detail;
     if (!mechanical_owner()) return mechanical_result(false, "native_owner_thread");
     if (!world_ || world_->has_failed() || world_->is_tick_in_progress())
@@ -319,7 +428,9 @@ Dictionary CyberNativeCellWorld::mechanical_segment_prepare(const Dictionary& re
     mechanical_.material_effects_committed = mechanical_.material_effects_committed || mechanical_material_changed();
     mechanical_.prepared_revision = revision_;
     mechanical_.prepared_material_revision = static_cast<std::int64_t>(proof["material_revision"]);
-    mechanical_.prepared_cohort = Array(proof["cohort"]).duplicate(true);
+    // mechanical_readback constructed this detached cohort for this private
+    // call. Retain it until commit; no public response exposes this Array.
+    mechanical_.prepared_cohort = Array(proof["cohort"]);
     mechanical_.prepared_delta = segment + 1U == mechanical_.segment_count
         ? mechanical_.interval_delta - mechanical_.consumed_delta
         : mechanical_.interval_delta / static_cast<double>(mechanical_.segment_count);
@@ -370,7 +481,12 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
         return mechanical_hold("native_workbench_sample_required");
     }
     if (shard_owner()) {
-        native_result = object_shard_accept_motion(poses);
+        if (!object_shard_m5_publish_motion_claims()) {
+            mechanical_.internal_operation = false;
+            return mechanical_hold("native_motion_claim_frontier");
+        }
+        native_result = shard_lab_->coordinator_->microfragment_active()
+            ? object_shard_m5_accept_motion(poses) : object_shard_accept_motion(poses);
         mechanical_.internal_operation = false;
         const auto material_after = shard_lab_->coordinator_->world_material_revision();
         mechanical_.material_effects_committed = mechanical_.material_effects_committed ||
@@ -384,6 +500,67 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
         }
         mechanical_.occupancy_committed = true;
         ++mechanical_.committed_native_operations;
+        auto& coordinator=*shard_lab_->coordinator_;
+        if(coordinator.protected_motion_response_pending()) {
+            if(!object_shard_m5_ || !object_shard_m5_->debris ||
+                !object_shard_m5_->debris->accept_owner_relocations(coordinator.protected_motion_relocations()))
+                return mechanical_hold("native_contact_claim_commit_refused");
+            Array responses,relocations;
+            for(const auto& response:coordinator.protected_motion_responses()) {
+                Dictionary row;const auto& pose=response.after;
+                row["representation"]=response.compact_slot==UINT32_MAX?"full":"compact";
+                if(response.compact_slot!=UINT32_MAX) {
+                    row["slot"]=static_cast<int64_t>(response.compact_slot);
+                    row["compact_before"]=m5_bridge::micro_observation(response.compact_before);
+                    row["compact_after"]=m5_bridge::micro_observation(response.compact_after);
+                }
+                row["session"]=static_cast<std::int64_t>(pose.shard.session);
+                row["id"]=static_cast<std::int64_t>(pose.shard.id);
+                row["generation"]=static_cast<std::int64_t>(pose.shard.generation);
+                row["body_generation"]=static_cast<std::int64_t>(pose.body_generation);
+                row["geometry_revision"]=static_cast<std::int64_t>(pose.geometry_revision);
+                row["pose_serial"]=static_cast<std::int64_t>(pose.pose_serial);
+                row["x"]=pose.x;row["y"]=pose.y;row["rotation"]=pose.rotation;
+                row["before_vx"]=response.before.vx;row["before_vy"]=response.before.vy;
+                row["before_angular_velocity"]=response.before.angular_velocity;
+                row["vx"]=pose.vx;row["vy"]=pose.vy;row["angular_velocity"]=pose.angular_velocity;
+                row["sleeping"]=pose.sleeping;row["mass"]=response.mass;row["inertia"]=response.inertia;
+                row["native_impulse_x"]=response.impulse_x;row["native_impulse_y"]=response.impulse_y;
+                row["native_angular_impulse"]=response.angular_impulse;
+                row["energy_before"]=response.energy_before;row["energy_after"]=response.energy_after;
+                row["velocity_quantization_error"]=response.quantization_error;
+                row["backend_rounding_energy_bound"]=response.backend_rounding_energy_bound;
+                row["numerical_energy_bound"]=response.numerical_energy_bound;
+                row["lattice_projection_angular_change"]=response.projection_angular_change;
+                row["contact_solver"]="bounded-unilateral-body-cardinal-chain-v1";
+                row["active_contact_constraints"]=static_cast<int64_t>(response.solver_constraints);
+                row["contact_solver_additions"]=static_cast<int64_t>(response.solver_additions);
+                row["contact_constraint_residual"]=response.solver_residual;
+                row["contact_constraint_roundoff_bound"]=response.solver_residual_bound;
+                responses.push_back(row);
+            }
+            for(const auto& move:coordinator.protected_motion_relocations()) {
+                Dictionary row;row["claim_serial"]=static_cast<std::int64_t>(move.claim.serial);
+                row["owner_representation"]=move.owner_compact_slot==UINT32_MAX?"full":"compact";
+                row["owner_compact_slot"]=static_cast<int64_t>(move.owner_compact_slot);
+                row["material"]=static_cast<int>(move.claim.payload.material);
+                row["from_x"]=move.claim.x;row["from_y"]=move.claim.y;row["to_x"]=move.to_x;row["to_y"]=move.to_y;
+                row["normal_x"]=move.normal_x;row["normal_y"]=move.normal_y;
+                row["contact_fraction_lower"]=move.contact_fraction_lower;row["contact_fraction"]=move.contact_fraction;
+                row["impulse_x"]=move.impulse_x;row["impulse_y"]=move.impulse_y;
+                row["destination_witness_revision"]=static_cast<std::int64_t>(move.destination_witness.revision);
+                relocations.push_back(row);
+            }
+            mechanical_.phase=MechanicalPhase::Constraint;
+            auto pending=mechanical_result(false,"native_motion_response_required");
+            pending["recoverable"]=true;pending["identity"]=mechanical_identity(false);
+            pending["native_result"]=native_result;pending["contact_responses"]=responses;
+            pending["claim_relocations"]=relocations;
+            pending["contact_law"]="finite-mass-inelastic-native-lattice-v1";
+            pending["pose_rewind"]=false;pending["additional_mechanical_time"]=0.0;
+            return pending;
+        }
+        if(!object_shard_m5_publish_motion_claims()) return mechanical_hold("native_completed_claim_frontier");
     } else {
         mechanical_.internal_operation = false;
         if (!poses.is_empty()) return mechanical_hold("native_coherent_roster_unattached");
@@ -404,7 +581,10 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
         ? MechanicalPhase::AwaitingNativeTick : MechanicalPhase::Ready;
     auto result = mechanical_result(true, "native_segment_committed");
     result["identity"] = identity.duplicate(true);
-    result["native_result"] = native_result.duplicate(true);
+    // The completed native receipt is a fresh value, with no stored authority
+    // behind its arrays. Transfer it into this fresh response without copying
+    // the complete pose echo a second time. Caller identity remains detached.
+    result["native_result"] = native_result;
     return result;
 } catch (const std::exception& error) {
     mechanical_.internal_operation = false;
@@ -414,6 +594,84 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
     mechanical_.internal_operation = false;
     record_native_failure("native mechanical segment commit", "unknown native exception");
     return mechanical_hold("native_segment_exception");
+}
+
+Dictionary CyberNativeCellWorld::mechanical_segment_constrain(
+        const Dictionary& identity, const Array& poses, const Array& compact) try {
+    using namespace mechanical_interval_detail;
+    if (!mechanical_owner() || mechanical_.phase!=MechanicalPhase::Constraint ||
+        !same_dictionary(identity,mechanical_identity(false)))
+        return mechanical_result(false,"native_constraint_identity");
+    if (!mechanical_world_matches() ||
+        poses.size()>static_cast<std::int64_t>(cybersand::object_shard::OwnerReadback::kBodySlots))
+        return mechanical_hold("native_constraint_frontier");
+    if(!shard_owner() || !shard_lab_->coordinator_->protected_motion_response_pending() ||
+        !object_shard_m5_ || !object_shard_m5_->debris ||
+        object_shard_m5_->debris->copy_motion_claims(object_shard_m5_->debris_claim_scratch)==std::numeric_limits<std::size_t>::max())
+        return mechanical_hold("native_response_current_claims_required");
+    std::array<cybersand::object_shard::PoseSample,cybersand::object_shard::OwnerReadback::kBodySlots> copied{};
+    for(std::int64_t index=0;index<poses.size();++index) {
+        if(poses[index].get_type()!=Variant::DICTIONARY) return mechanical_hold("native_response_pose_schema");
+        const Dictionary row=poses[index];auto& pose=copied[static_cast<std::size_t>(index)];
+        if(!exact_keys(row,{"session","id","generation","body_generation","geometry_revision","pose_serial",
+            "x","y","rotation","vx","vy","angular_velocity","sleeping"}) ||
+            !integer(row,"session",pose.shard.session,true) || !integer(row,"id",pose.shard.id,true) ||
+            !integer(row,"generation",pose.shard.generation,true) ||
+            !integer(row,"body_generation",pose.body_generation,true) ||
+            !integer(row,"geometry_revision",pose.geometry_revision,true) || !integer(row,"pose_serial",pose.pose_serial,true))
+            return mechanical_hold("native_response_pose_identity");
+        for(const auto* name:{"x","y","rotation","vx","vy","angular_velocity"})
+            if(row[name].get_type()!=Variant::FLOAT && row[name].get_type()!=Variant::INT)
+                return mechanical_hold("native_response_pose_scalar");
+        if(row["sleeping"].get_type()!=Variant::BOOL) return mechanical_hold("native_response_pose_sleep");
+        pose.x=row["x"];pose.y=row["y"];pose.rotation=row["rotation"];pose.vx=row["vx"];pose.vy=row["vy"];
+        pose.angular_velocity=row["angular_velocity"];pose.sleeping=row["sleeping"];
+    }
+    std::array<cybersand::object_shard::MicrofragmentObservation,cybersand::object_shard::kMicrofragmentSlots> compact_copied{};
+    std::size_t compact_count=0;
+    if(!object_shard_m5_contact_readback(compact,compact_copied,compact_count))
+        return mechanical_hold("native_compact_response_readback_refused");
+    const auto accepted=shard_lab_->coordinator_->acknowledge_protected_motion_response(
+        std::span(copied.data(),static_cast<std::size_t>(poses.size())),std::span(compact_copied.data(),compact_count));
+    if(accepted.outcome!=cybersand::object_shard::Outcome::Accepted)
+        return mechanical_hold("native_response_readback_refused");
+    if(!object_shard_m5_publish_motion_claims()) return mechanical_hold("native_response_claim_frontier");
+    const auto proof=mechanical_readback();
+    if(!proof.get("world_healthy",false) || proof.get("geometry_pending",true))
+        return mechanical_hold("native_response_owner_readback");
+    Array echoes;const Array cohort=proof["cohort"];
+    for(std::int64_t index=0;index<cohort.size();++index) {
+        Dictionary echo=Dictionary(cohort[index]).duplicate(true);
+        echo["has_body"]=true;echo["position_x"]=echo["x"];echo["position_y"]=echo["y"];
+        echo.erase("x");echo.erase("y");echoes.push_back(echo);
+    }
+    Dictionary native_result;native_result["ok"]=true;native_result["applied"]=true;
+    native_result["semantic_tick"]=get_tick_index();native_result["pose_echo_contract"]="bounded-owner-readback-v1";
+    native_result["pose_echo_complete"]=echoes.size()==poses.size();native_result["applied_pose_echoes"]=echoes;
+    native_result["contact_law"]="finite-mass-inelastic-native-lattice-v1";
+    native_result["pose_rewind"]=false;native_result["additional_mechanical_time"]=0.0;
+    if(compact_count) {
+        native_result["microfragment_observation_cohort"]=compact.duplicate(true);
+        native_result["microfragment_observation"]=Dictionary(compact[0]).duplicate(true);
+    }
+    mechanical_.occupancy_committed=true;
+    ++mechanical_.committed_native_operations;
+    ++mechanical_.completed_segments;
+    mechanical_.phase=mechanical_.completed_segments==mechanical_.segment_count
+        ? MechanicalPhase::AwaitingNativeTick : MechanicalPhase::Ready;
+    auto result=mechanical_result(true,"native_segment_response_committed");
+    result["identity"]=identity.duplicate(true);
+    result["native_result"]=native_result;
+    result["velocity_response_applied"]=true;
+    return result;
+} catch (const std::exception& error) {
+    mechanical_.internal_operation=false;
+    record_native_failure("native mechanical contact continuation",error.what());
+    return mechanical_hold("native_constraint_exception");
+} catch (...) {
+    mechanical_.internal_operation=false;
+    record_native_failure("native mechanical contact continuation","unknown native exception");
+    return mechanical_hold("native_constraint_exception");
 }
 
 Dictionary CyberNativeCellWorld::mechanical_interval_complete(const Dictionary& request) {

@@ -30,7 +30,7 @@ public:
     [[nodiscard]] Dictionary prepare_next();
     [[nodiscard]] Dictionary acknowledge(const Dictionary& receipt);
     [[nodiscard]] Dictionary cancel(std::int64_t transaction);
-    [[nodiscard]] Dictionary snapshot(bool include_world = true);
+    [[nodiscard]] Dictionary snapshot(bool include_world = true, bool full_evidence = true);
     [[nodiscard]] Dictionary inspect(Vector2i position) const;
     [[nodiscard]] Dictionary capabilities() const;
     [[nodiscard]] Dictionary metrics() const;
@@ -65,7 +65,8 @@ private:
     [[nodiscard]] Dictionary result(const cybersand::object_shard::Result& value) const;
     [[nodiscard]] Dictionary fail(const char* reason);
     [[nodiscard]] Dictionary advance_native(const Array& poses, bool semantic_step,
-        const String& constraint_policy = String(), const Array& owner_ids = Array());
+        const String& constraint_policy = String(), const Array& owner_ids = Array(),
+        std::span<const cybersand::object_shard::MicrofragmentObservation> micro = {});
 };
 
 } // namespace godot

@@ -140,8 +140,8 @@ above; no native admission rule or original 133-check population was weakened.
 | Original owner vertical Waterwall | **NOT RERUN.** Historical `setup-water-wall.json` SHA-256 `925096d1e9984b855b5465309ef12869a47e29052e0cabd5a25788a051b77107` remains identified by the retained 2026-11-17 audit |
 | Original owner angled Waterwall | **NOT RERUN.** Exact owner fixture identity not newly authenticated; historical adverse observations remain outstanding |
 | Original owner shallow-angle Waterwall | **NOT RERUN.** Exact owner fixture identity not newly authenticated; historical adverse observations remain outstanding |
-| Native Wave flow | Original `native/tests/test_wave_flow.cpp`, 34 named cases, pending resulting-source execution when this report was written |
-| Native Wave spill | Original `native/tests/test_wave_spill.cpp`, 47 named cases, byte-identical to #679, pending resulting-source execution when this report was written |
+| Native Wave flow | Original `native/tests/test_wave_flow.cpp`, **34/34 PASS** on the distinct M5 candidate described below; not run on the earlier foundation runtime |
+| Native Wave spill | Original `native/tests/test_wave_spill.cpp`, byte-identical to #679; **45 PASS, 2 FAIL** on the distinct M5 candidate described below |
 | Godot synthetic spill and prepared capacity | The 942-check population executed. It includes a raised reservoir/ledge, native conservation, lava interaction, generic ballistics, body-push reaction, controls and application Apply. It is not the original owner Waterwall map population |
 | Water Dynamics original headless profile population | All 12 transitions executed on `lip-006`. The separate accessibility test loads `coast-006` paused. The full eleven-environment graphical physical campaign was not repeated |
 
@@ -152,13 +152,58 @@ opposing pool faces**, **floor gain requires real level terrain and conserves
 both shares**, **crest Apply adopts the replacement flight law**, **full face
 covers dry and falling receivers**, **waterfall lands fills and rejoins**, and
 ten Oil interaction cases. Their complete registered names and source hashes are
-in the receipt; pending tests are not implied by compilation or the Godot count.
+in the receipt. These cases ran in their own binaries, independently of the
+Godot assertion count. All ten Oil cases, the full-face/deep-feed/floor/crest
+cases and the flow/slosh cases passed on that M5 candidate. Two historical hash
+oracle cases failed and remain explicit qualifications below.
 
 Existing native `wave_waterwall` and the graphical
 `workbench_waterwall_capture.gd`/`workbench_waterwall_crest_probe.gd` apparatus
 remain available. No owner canvas is silently substituted for another angle.
 Physical divergence and the historical angled/shallow-angle observations are
 retained for later owner acceptance.
+
+## M5 candidate preservation supplement
+
+The [separate M5 receipt](water-m5-receipt.json) binds a second execution to
+`b3abff64ac8fff3dae093f52709fd27d997fadf3`, tree
+`ccda8e3eebbbf099489deb737b2dab7c7c10b956`, and freshly built native runtime
+`6f02e28506837b202c87e7414626ee30b8749086ae1e94282e1e53d2a3ffa1c2`.
+The committed Rapier runtime remains the `e2be5d3866…` identity above. Test and
+Water application bytes were independently compared with the selected commit,
+and both runtime hashes were independently recomputed before execution.
+
+| M5 resulting-source case | Result |
+| --- | --- |
+| Actual Fast Lip/PF/Raw Apply, retained-cell conversions, 120 ticks and explicit refusal | PASS, 8.038 seconds |
+| Original Water Dynamics profile population | PASS 12/12, 9.937 seconds |
+| Original Godot spill plus unchanged native capacity controls | PASS 942 assertions, 6.306 seconds |
+| Actual displayed Water accessibility, including compact viewport and coast/Midge transition | PASS 33 assertions and three fresh framebuffer captures, 13.511 seconds |
+| Original native Wave flow binary | PASS 34/34, 21.959 seconds |
+| Original native Wave spill binary | **45 PASS, 2 FAIL**, 33.889 seconds; exit 1 |
+
+The failed original controls are:
+
+- **disabled spill reproduces the base law**: the combined physical/state/content
+  oracle diverged from the pinned base law at scene 0, substeps 1, workers 1.
+- **stream draw zero is the earlier spill World**: the physical/state oracle
+  diverged from the pinned spill World at ballistic 0, share 0.
+
+The existing assertions do not identify which hash stream first diverged.
+These runs alone do not establish whether the discrepancy predates M5 or is
+caused by the current integration. They are not classified as deferred
+PressureFlow defects. No golden constant, fixture or tolerance was changed.
+Passing application controls and the other 45 spill cases do not cancel these
+failures. The native runner used `CYBERSAND_PHYSICAL_HASH_ORACLE`; its exact
+commands, object hashes and terminal lines are retained in the M5 receipt.
+
+The M5 object source was
+`935e91f8febbc21a088764d9557dde8c79b311db`, tree
+`1f6dbfcce918b59be53c67eedcf2e84b1f09c832`. A Git comparison independently
+confirmed that its native/GDExtension inputs equal the tested `b3abff64` source.
+These later results remain separate from the earlier `608d4215…` runtime
+evidence and are interface preservation evidence, not complete M5 or physical
+Water acceptance.
 
 ## Continuation and disposition
 
