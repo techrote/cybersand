@@ -1,6 +1,6 @@
 {
   "schema": "cybersand007.waterlab-successor-portable-delivery.v1",
-  "status": "ordinary_portable_and_focused_public_waterlab_pass_owner_wrapper_pending",
+  "status": "ordinary_portable_focused_public_waterlab_and_owner_wrapper_pass",
   "disposition": "Experimental / Draft / HOLD",
   "merge_authorized": false,
   "physical_acceptance": false,
@@ -141,7 +141,7 @@
       "waterlab_cases": "Initial public transitions succeeded; all four later pause acknowledgements failed with zero timed frames"
     },
     "followup_scope": "Authenticate and retain predecessor original passes and adverse records separately; execute only the corrected owner/pause/Step prerequisites and unchanged four Water Feel cells on source311. Do not describe all fourteen predecessor processes as rerun on311.",
-    "owner_addon": "Final source3be01fb2b761e85e966a582ab487790792a3bc37; first attempt stopped before any PS5/application at an overbroad mutable-bootstrap precondition, now corrected under review; first actual wrapper route pending",
+    "owner_addon": "PASS separate cold-import owner wrapper run48714141730 on exact source311 evaluator; PS5, all four plans, menu, full integrity and one actual oriented/RGBA cell passed without rebuilding or changing the evaluator",
     "physical_target": "Unexecuted Windows11 / Ryzen5600X / TITAN RTX comparison",
     "complete_original_campaign": "Not run by this portable construction",
     "accepted_main_and_PR966": "Unchanged; no merge or Ready authorization",
@@ -168,12 +168,33 @@
       "source_runtime_unchanged": true,
       "complete_native_inputs": 163,
       "scope": "Actual new source311 affected prerequisites and strict WaterFeel cells; previous source8eed original observations and failures retained separately; no all14 rerun or physical GPU claim"
+    },
+    "owner_addon_delivery": {
+      "source": "3be01fb2b761e85e966a582ab487790792a3bc37",
+      "receipt_source": "8b43906f288cf9cccc16cdaf4d977d6f81cc95ec",
+      "run": 48714141730,
+      "artifact": 16487446251,
+      "outer_bytes": 27756,
+      "outer_sha256": "df2346474bdd34d96f982ea97af85880e9c49856883a91dd7aca525598be32b3",
+      "file": "CYBERSAND-007-WaterFeel-Transition-Addon-001.zip",
+      "bytes": 24805,
+      "sha256": "ddd84c19fc69d7acd29121b3825396d4d4a199bf599d4c69b80eca91ab8e1ec3",
+      "download": "https://github.com/techrote/cybersand/actions/runs/48714141730/artifacts/16487446251",
+      "raw_artifact": 16487111869,
+      "raw_sha256": "88edf772f1b189025273be10014410f4eb448b50e0bb401451d2551765b4e397",
+      "tested_workers": 1,
+      "owner_worker_choices": [
+        1,
+        4,
+        6
+      ],
+      "physical_acceptance": false
     }
   },
   "usage": {
     "ordinary": "Extract the inner ZIP fully and run 000PLAY.bat. 001CONFIGURE.bat selects the package's explicit configurations; 003VERIFY.bat verifies immutable contents.",
     "literal": "Literal restores the declared presentation/CPU reference options; it retains the native transition correction, pause-ACK correction and C2 copy correction and is not identical to published B.",
-    "waterlab": "Ordinary Water Lab controls remain accessible. This package's ordinary-play pass does not qualify the new external mode1/mode2 benchmark add-on; its separately pinned launcher remains gated on actual follow-up.",
+    "waterlab": "Ordinary Water Lab controls remain accessible. The separately sealed WaterFeel Transition Addon001 supplies controlled coverage/oriented paired/RGBA benchmark choices without Python or environment editing; its own fresh-import route passed. It does not replace ordinary world selection.",
     "physical": "Use owner physical results for performance decisions. Hosted software adapter results establish only the declared functional paths."
   }
 }
