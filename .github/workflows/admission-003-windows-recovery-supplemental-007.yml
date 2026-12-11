@@ -59,11 +59,11 @@ jobs:
         run: |
           python tools/admission_003/performance_purge_007/windows_recovery.py --request .github/windows-recovery-existing-007.json --arm selected-007 --output build/windows-recovery --stage integrity
           if ($LASTEXITCODE -ne 0) { throw 'Supplemental product integrity failed' }
-      - name: D Existing benchmark launcher and actual Water Lab availability
+      - name: Water Lab navigation only; retain earlier passing benchmarks
         shell: pwsh
         timeout-minutes: 16
         run: |
-          python tools/admission_003/performance_purge_007/supplemental_recovery.py
+          python tools/admission_003/performance_purge_007/supplemental_recovery.py --water-only
           if ($LASTEXITCODE -ne 0) { throw 'Supplemental route failed; separate ordinary-play qualification and product delivery remain intact' }
       - name: Retain every supplemental raw case and UI witness
         if: always()

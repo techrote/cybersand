@@ -7,6 +7,7 @@ var recovery_tabs: Array[Dictionary] = []
 var recovery_toolbar_found := false
 var recovery_opened := false
 var recovery_closed := false
+var recovery_workspace: Dictionary = {}
 
 func run() -> void:
 	root.content_scale_size = Vector2i.ZERO
@@ -36,8 +37,43 @@ func run() -> void:
 		await recovery_finish()
 		return
 	var entry: Button = entries[0]
+	# The current ordinary Workbench reparents this same action into the
+	# Tools & settings shelf. Navigate that real UI before testing reachability.
+	var workspace: Node = panel.workspace_layout
+	if not require(workspace != null and workspace.tabs != null and workspace.shelf != null,
+		"ordinary Workbench control shelf is available"):
+		await recovery_finish()
+		return
+	var groups: TabContainer = workspace.tabs
+	var tools_index := -1
+	for index: int in groups.get_tab_count():
+		if groups.get_tab_title(index) == "Tools & settings":
+			tools_index = index
+	recovery_workspace = {"initial_tab":groups.current_tab,
+		"initial_tab_title":groups.get_tab_title(groups.current_tab),
+		"initial_collapsed":workspace.collapsed,
+		"initial_entry_visible":entry.is_visible_in_tree(),"initial_entry_disabled":entry.disabled,
+		"entry_path":str(entry.get_path()),
+		"owner_route":"Controls (expand if hidden) > Tools & settings > Labs > Water Lab"}
+	if not require(tools_index >= 0,"Tools & settings group contains the ordinary Water Lab route"):
+		await recovery_finish()
+		return
+	require(groups.get_tab_control(tools_index).is_ancestor_of(entry),
+		"the preserved Water Lab button belongs to Tools & settings")
+	# Existing public presentation controls, as used by the original Wave test.
+	workspace.set_collapsed(false)
+	groups.current_tab = tools_index
+	await process_frame
+	await process_frame
+	workspace.shelf.ensure_control_visible(entry)
+	await process_frame
+	recovery_workspace["selected_tab"] = groups.current_tab
+	recovery_workspace["selected_tab_title"] = groups.get_tab_title(groups.current_tab)
+	recovery_workspace["controls_expanded"] = not workspace.collapsed
+	recovery_workspace["entry_visible_after_navigation"] = entry.is_visible_in_tree()
+	recovery_workspace["entry_disabled_after_navigation"] = entry.disabled
 	recovery_toolbar_found = entry.is_visible_in_tree() and not entry.disabled
-	require(recovery_toolbar_found,"Water Lab toolbar entry is visible and enabled")
+	require(recovery_toolbar_found,"Water Lab entry is visible and enabled after ordinary Tools & settings navigation")
 	require(entry.get_global_rect().size.x > 0.0 and entry.get_global_rect().size.y > 0.0,
 		"Water Lab toolbar entry has actual layout geometry")
 	# Invoke the actual connected toolbar action; this is not a mouse-device test.
@@ -84,6 +120,7 @@ func recovery_finish() -> void:
 		"original_test_sha256":FileAccess.get_sha256("res://tests/test_workbench_wave.gd"),
 		"assertions":checks,"failure_details":failures.duplicate(),
 		"toolbar_visible_enabled":recovery_toolbar_found,
+		"workspace_navigation":recovery_workspace,
 		"window_opened":recovery_opened,"window_closed":recovery_closed,
 		"tabs":recovery_tabs,"window_size":[root.size.x,root.size.y],
 		"driver":RenderingServer.get_current_rendering_driver_name(),

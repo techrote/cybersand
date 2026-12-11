@@ -1,0 +1,52 @@
+{
+  "schema": "cybersand007.water-ui-navigation-correction.v1",
+  "failed_run": 48688432479,
+  "failed_job": 149657260374,
+  "application_source": "cb372da107f94e37d151ad29543889fec035fc38",
+  "apparatus_source": "1575a638d9c27882436f7132dad0b0efacb43cdf",
+  "original_helper_git_blob": "31306983ad596f5a81540f0b60ac3baf34b95a52",
+  "original_result": {
+    "status": "FAIL",
+    "assertions": 32,
+    "failures": [
+      "Water Lab toolbar entry is visible and enabled"
+    ],
+    "ordinary_window_opened": true,
+    "ordinary_window_closed": true,
+    "all_five_tabs_selected": true,
+    "native_status_visible_all_five": true,
+    "process_returncode": 1,
+    "timed_out": false,
+    "seconds": 10.593999999999994
+  },
+  "retained_passing_supplemental": [
+    "candidate Water10s one worker actual002BENCHMARK.bat",
+    "literal Water10s one worker actual002BENCHMARK.bat",
+    "render-union Water10s one worker actual002BENCHMARK.bat"
+  ],
+  "cause": "The external helper located the correct button but tested its visibility before navigating the current Workbench's Tools & settings tab. It then emitted the hidden button's connected signal directly, so the actual Water Lab opened despite the failed reachability assertion.",
+  "source_evidence": {
+    "workspace_layout_git_blob": "6d6f3582212a404dee23ed0de64d5d85c8029f55",
+    "source_operations": [
+      "Mount creates Paint & save, Actors & sources, Tools & settings tabs",
+      "Mount reparents original Water Lab button into Tools & settings / Labs row by identity",
+      "Default Classic workspace selects tab0 Paint & save; the Tools & settings button is in an inactive tab"
+    ],
+    "preferences_git_blob": "d3695eee575d898eba1a1caa1d3dd3625c388c99",
+    "original_test_pattern": "test_workbench_wave.gd already calls workspace_layout.set_collapsed(false) and selects Actors & sources by title before accessing main-window fields"
+  },
+  "corrected_helper_git_blob": "058bec356e89f45fa4983f912bcbd02c7d1d8fb5",
+  "correction": [
+    "Record initial tab/title/collapsed/entry visibility/disabled/path",
+    "Find Tools & settings by actual title and require original button ancestry",
+    "Expand using existing public workspace control",
+    "Select actual Tools & settings group and ensure button is scrolled into view",
+    "Retain strict visible/enabled and layout geometry predicates before opening Water Lab",
+    "Keep original five-tab/control predicates and open/close/natural-retirement checks"
+  ],
+  "owner_route": "Expand Controls if hidden, select Tools & settings, then Labs -> Water Lab…",
+  "scope": "Supplemental external helper and online guidance only; no product bytes, native implementation, launcher, Water controls or acceptance predicates changed",
+  "corrected_execution_status": "Pending separate Water-UI-only replay; the original failure remains retained",
+  "physical_acceptance": false,
+  "merge_authorized": false
+}

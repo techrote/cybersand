@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Supplemental owner-entrypoint/UI checks; never replace ordinary launch or admission."""
-import json,os,pathlib,shutil,sys
-from windows_recovery import batch_command,read_json,run_owned,sha,write_json
+import argparse,json,os,pathlib,shutil,sys
+from windows_recovery import batch_command,read_json,run_owned,sha,write_json,validate_ready
 HERE=pathlib.Path(__file__).resolve().parent
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--water-only",action="store_true",help="Reuse prior benchmark results; import via ordinary launcher then check only Water Lab navigation")
+    args=parser.parse_args()
     output=pathlib.Path("build/windows-recovery").resolve()
     extracted=output/"extracted"
     manifest=read_json(extracted/"PACKAGE.json")
@@ -11,7 +14,18 @@ def main():
     if manifest["arm"]!="selected-007" or manifest["source_commit"]!="cb372da107f94e37d151ad29543889fec035fc38":raise ValueError("Wrong selected product")
     receipts=output/"receipts/supplemental";receipts.mkdir()
     report={"schema":"cybersand.windows-recovery.supplemental.v1","source":manifest["source_commit"],"tree":manifest["source_tree"],"benchmark":[],"water_controls":{"status":"NOT RUN"},"physical_acceptance":False,"original_gate_acceptance":False,"merge_authorized":False}
-    for profile in ("candidate","literal","render-union"):
+    report["scope"]="Water UI only; benchmark results retained from run48688432479" if args.water_only else "Benchmark owner routes and Water UI"
+    if args.water_only:
+        folder=receipts/"ordinary-preparation";folder.mkdir()
+        preparation=run_owned(batch_command(extracted,"000PLAY.bat","-Smoke","-Workers","1"),extracted,folder/"ordinary-play.log",300)
+        report["ordinary_preparation"]=preparation
+        write_json(receipts/"supplemental-execution.json",report)
+        print("ORDINARY_PREPARATION",json.dumps(preparation),flush=True)
+        if preparation["status"]!="PASS":raise ValueError("Original ordinary import/launch preparation failed")
+        ready=read_json(extracted/"logs/ordinary-play-ready.json")
+        validate_ready(ready,manifest["source_commit"])
+        write_json(folder/"original-readiness.json",ready)
+    for profile in (() if args.water_only else ("candidate","literal","render-union")):
         folder=receipts/profile;folder.mkdir()
         existing=set((extracted/"results").glob("*/"))
         row={"profile":profile,"fixture":"water","workers":1,"seconds":10,"status":"FAIL"}
@@ -44,11 +58,17 @@ def main():
     row={"status":"FAIL","scope":"Actual Water Lab availability/navigation only; no solver Apply, pointer-device or physical acceptance"}
     try:
         row["process"]=run_owned(command,extracted,folder/"process.log",180)
-        if row["process"]["status"]!="PASS":raise ValueError("Water UI helper process failed")
         result=read_json(folder/"water-controls.json")
+        row["result"]=result
+        if row["process"]["status"]!="PASS":raise ValueError("Water UI helper process failed")
         if result.get("ok") is not True or result.get("source")!=manifest["source_commit"]:raise ValueError("Water controls witness failed")
         row.update(status="PASS",result=result)
     except Exception as e:row["error"]=type(e).__name__+": "+str(e)
+    changed=[name for name,digest in manifest["files_sha256"].items() if sha(extracted/name)!=digest]
+    row["post_run_immutable_inputs"]={"status":"PASS" if not changed else "FAIL","files":len(manifest["files_sha256"]),"changed":changed}
+    if changed:
+        row["status"]="FAIL"
+        row["error"]="Immutable product changed during supplemental execution"
     report["water_controls"]=row
     report["status"]="PASS" if all(r["status"]=="PASS" for r in report["benchmark"]) and row["status"]=="PASS" else "FAIL"
     write_json(receipts/"supplemental-execution.json",report)
