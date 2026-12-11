@@ -2,10 +2,10 @@
   "schema": "cybersand.cumulative-feature-preservation.v1",
   "mission": "CUMULATIVE-FEATURE-RECONCILIATION-009",
   "disposition": "Draft/HOLD",
-  "generated_utc": "2026-12-11T23:07:58.063430+00:00",
+  "generated_utc": "2026-12-11T23:24:12.687017+00:00",
   "authoritative_cumulative_source": {
-    "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-    "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+    "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+    "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
   },
   "inventory": {
     "retrieved_utc": "2026-12-11T22:07:54Z",
@@ -232,8 +232,8 @@
     "Blocked by a specific technical dependency"
   ],
   "standing_constraints": [
-    "Persistent8-byte Cell",
-    "32768 global rectangle cap",
+    "Persistent 8-byte Cell",
+    "32,768 global rectangle cap",
     "Existing save contracts",
     "One authoritative World/native owner",
     "Generation-fenced commands",
@@ -544,8 +544,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Bounded resulting-source execution plus source composition review; individual receipts bind exact tested sources and limits",
         "functional_pass_claimed": false,
@@ -568,6 +568,16 @@
           {
             "path": "docs/operations/cumulative-feature-reconciliation-009/windows-native-743d-receipt.json",
             "summary": "Exact published `743d` source: Windows native core 215tests and 12additional strict deadline repetitions pass underMSVC14.52.37025. No Windows GDExtension/app/evaluator claim.",
+            "exact_source_and_runtime_in_receipt": true
+          },
+          {
+            "path": "docs/operations/cumulative-feature-reconciliation-009/final-source-equivalence.json",
+            "summary": "Exact final product mapping: whole Godot tree equals tested local `d973`, while native/GDExtension/addons and build inputs equal published M5 `743d`. Original receipt identities and all failures remain distinct.",
+            "exact_source_and_runtime_in_receipt": true
+          },
+          {
+            "path": "docs/audits/cumulative-feature-reconciliation-009/final-static-gate-receipt.json",
+            "summary": "Direct checks on published b9c: documentation, closed material source custody and M11 pass; repository provenance retains exactly five delivery blockers. Static checks do not qualify runtime behavior.",
             "exact_source_and_runtime_in_receipt": true
           }
         ]
@@ -4987,8 +4997,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Bounded resulting-source execution plus source composition review; individual receipts bind exact tested sources and limits",
         "functional_pass_claimed": false,
@@ -5015,7 +5025,12 @@
           },
           {
             "path": "docs/audits/cumulative-feature-reconciliation-009/water-m5-receipt.json",
-            "summary": "Four original Water interface/displayed gates pass on fresh M5 native 6f02.",
+            "summary": "Four original Water interface/displayed gates pass on fresh M5 native `6f02`.",
+            "exact_source_and_runtime_in_receipt": true
+          },
+          {
+            "path": "docs/audits/cumulative-feature-reconciliation-009/material-strata-qualification.json",
+            "summary": "The original material-mechanical descriptor fixture adds 134,455 passing checks on exact published M5 inputs, separately from the 733,784 checks across the original 11 native fixtures.",
             "exact_source_and_runtime_in_receipt": true
           }
         ]
@@ -6742,7 +6757,7 @@
         },
         {
           "path": "tools/material_catalogue/botanical_optimizations.py",
-          "result_blob": "525adabd1d76eaa1d4021df9aad05d6cb52cc09b",
+          "result_blob": "3c846301274015dd62f3d27bbf96a0f432bd661c",
           "donors": [
             {
               "pr": 967,
@@ -6769,7 +6784,7 @@
         },
         {
           "path": "tools/material_catalogue/botanical_successor.py",
-          "result_blob": "3236133c4ebc8e78090445ab47154fabf120dbcc",
+          "result_blob": "be727e70855d25a0cf76482090bf7aceebb544e8",
           "donors": [
             {
               "pr": 967,
@@ -6792,7 +6807,7 @@
               "blob": "3236133c4ebc8e78090445ab47154fabf120dbcc"
             }
           ],
-          "source_comparison": "exact selected donor blob"
+          "source_comparison": "different cumulative blob; explicit programme source review governs"
         },
         {
           "path": "tools/material_catalogue/capability_benchmark.cpp",
@@ -7201,7 +7216,7 @@
         },
         {
           "path": "tools/material_catalogue/test_botanical_optimizations.py",
-          "result_blob": "fca22e58804b235ab11a429fcf79593a3298cd9a",
+          "result_blob": "d8cb31eec472936ba4589aa0915dbeee89972936",
           "donors": [
             {
               "pr": 967,
@@ -7228,7 +7243,7 @@
         },
         {
           "path": "tools/material_catalogue/test_botanical_successor.py",
-          "result_blob": "cd10c2af4661c79e75869c111e5f22cd47adb243",
+          "result_blob": "33d4a4f1a64efcf20aa76b5ffda2f3526ddebbc0",
           "donors": [
             {
               "pr": 967,
@@ -7251,7 +7266,7 @@
               "blob": "cd10c2af4661c79e75869c111e5f22cd47adb243"
             }
           ],
-          "source_comparison": "exact selected donor blob"
+          "source_comparison": "different cumulative blob; explicit programme source review governs"
         },
         {
           "path": "tools/material_catalogue/test_catalogue_successor.py",
@@ -10668,8 +10683,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -11926,8 +11941,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -12660,8 +12675,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -13385,8 +13400,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -20514,8 +20529,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -21178,8 +21193,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -22254,8 +22269,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Bounded resulting-source execution plus source composition review; individual receipts bind exact tested sources and limits",
         "functional_pass_claimed": false,
@@ -22674,8 +22689,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Bounded resulting-source execution plus source composition review; individual receipts bind exact tested sources and limits",
         "functional_pass_claimed": false,
@@ -23054,8 +23069,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Bounded resulting-source execution plus source composition review; individual receipts bind exact tested sources and limits",
         "functional_pass_claimed": false,
@@ -23125,9 +23140,9 @@
         }
       ],
       "known_limitations": [
-        "Actual scalar author 1440 plus fresh reopen 469 pass after scoped d973adapter repair, including TaperLine/all-plane hashes and continued edits.",
-        "Original native-burst writer twice SIGKILL-9 without completed receipt; native reopen unstarted. Unknown cause remains open; no pass or numerical failure inferred.",
-        "Native/scalar alternatives and explicit hotpath switch retained; no default or broadperformance promotion."
+        "Actual scalar author 1,440 plus fresh reopen 469 pass after the admitted private adapter repair, including Taper Line, all-plane hashes and continued edits.",
+        "Original native-burst writer twice SIGKILL (-9) without completed receipt; native reopen unstarted. Cause remains unknown; no pass or numerical failure is inferred.",
+        "Native/scalar alternatives and the explicit hotpath switch are retained; no default or broad performance promotion."
       ],
       "actual_integrated_implementation_locations": [
         {
@@ -23710,8 +23725,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Bounded resulting-source execution plus source composition review; individual receipts bind exact tested sources and limits",
         "functional_pass_claimed": false,
@@ -23723,7 +23738,12 @@
           },
           {
             "path": "docs/audits/cumulative-feature-reconciliation-009/material-strata-qualification.json",
-            "summary": "Transactional authoring patch 131 assertions pass; ordinary Taper/preview/native-burst validation is separately pending.",
+            "summary": "Transactional authoring patch 131 assertions pass. Native-burst writer/reopen remains incomplete; ordinary scalar authoring and Taper Line have their own original receipt.",
+            "exact_source_and_runtime_in_receipt": true
+          },
+          {
+            "path": "docs/audits/cumulative-feature-reconciliation-009/creative-strata-receipt.json",
+            "summary": "Original scalar author 1,440 and fresh reopen 469 pass, including actual 16,384-cell edit, 595/382-cell Taper Line work, all-plane hashes and continued editing. Original native-burst author/reopen is incomplete.",
             "exact_source_and_runtime_in_receipt": true
           }
         ]
@@ -23733,7 +23753,7 @@
       ],
       "disposition": "Integrated but awaiting resulting-source qualification",
       "named_omissions": [],
-      "source_review": "Native editing/TaperLine is recovered through #970/#949. The #950 authoritative World row-copy function, row oracle and application benchmark are exact to their selected source; actual dispatcher and consolidated 003workflow were inspected. See native-authoring-source-audit.json.",
+      "source_review": "Native editing and Taper Line are recovered through #970/#949. The #950 authoritative World row-copy function, row oracle and application benchmark are exact to their selected source; the actual dispatcher and consolidated 003 workflow were inspected. Original scalar author/reopen now has bounded resulting-source qualification on the admitted shader repair. Native-burst acceptance remains incomplete.",
       "intended_cumulative_admission_stage": "009",
       "scope_note": "Presence and blob equality are inventory evidence only. This row does not infer feature preservation, runtime access or qualification from ancestry or filenames."
     },
@@ -23778,10 +23798,10 @@
         }
       ],
       "known_limitations": [
-        "Published `743d` has the new STRATA adapter defect; committed successor `d973` repairs it with passing focused and scalar author/reopen evidence. This is a corrected integration defect, not owner-deferred physics.",
-        "Original native-burst author: two SIGKILL-9 attempts without terminal results; reopen unstarted. Separate ordinary STRATA controls SIGKILL-9 after controls-opened marker; no terminal result or reducer. Cause unknown.",
+        "The STRATA adapter integration defect is repaired and published in `b9c2bce5`; this is a completed integration correction, not owner-deferred physics.",
+        "Original native-burst author: two SIGKILL (-9) attempts without terminal results; reopen unstarted. Separate ordinary STRATA controls SIGKILL (-9) after controls-opened marker; no terminal result or reducer. Cause unknown.",
         "#953 hierarchical sampler remains unadmitted.",
-        "No17ordinaryMain install/reopen qualification."
+        "Seventeen native generation paths are qualified; ordinary Main install/reopen of all 17 environments is not qualified."
       ],
       "actual_integrated_implementation_locations": [
         {
@@ -24988,7 +25008,7 @@
         },
         {
           "path": "godot/scripts/depth/workbench_strata_presentation.gd",
-          "result_blob": "f9e0f511826d251ee6e9e0389ffd9e23d370e728",
+          "result_blob": "0f5367a9e8cdeee96e4b4a0619888339727ae388",
           "donors": [
             {
               "pr": 946,
@@ -26475,30 +26495,34 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
-        "kind": "Actual native catalogue/generation and authored document/layer execution; ordinary integration defect remains explicit",
+        "kind": "Actual native catalogue/generation, authored document/layer execution and bounded scalar author/reopen after the admitted private shader repair; incomplete ordinary/native-burst cohorts remain explicit",
         "functional_pass_claimed": false,
         "test_receipts": [
           {
             "path": "docs/audits/cumulative-feature-reconciliation-009/material-strata-qualification.json",
-            "summary": "17 distinct environment IDs: 11worldgen285 checks+6 native-district 6402 checks; STRATA document 176/layers 111.",
+            "summary": "All 17 distinct environment IDs execute native generation: 11 worldgen environments with 285 checks plus six native districts with 6,402 checks; authored document 176 and layers 111 pass. This is not 17 ordinary Main install/reopen processes.",
+            "exact_source_and_runtime_in_receipt": true
+          },
+          {
+            "path": "docs/audits/cumulative-feature-reconciliation-009/creative-strata-receipt.json",
+            "summary": "Exact shader-repair Godot source: scalar author 1,440 and fresh-process reopen 469 pass; two native-burst writer SIGKILL attempts and one ordinary-controls SIGKILL attempt are incomplete, cause unknown.",
             "exact_source_and_runtime_in_receipt": true
           }
         ]
       },
       "outstanding_integration_dependencies": [
-        "Preserve d973private adapter fix, original scalar receipts and all incomplete native/control attempts in the final common checkpoint.",
+        "Complete the original native-burst and ordinary controls qualification while preserving the passing scalar author/reopen receipts and all incomplete attempts.",
         "Continue #953 sampler admission in mission 012."
       ],
       "disposition": "Partially integrated, with named omissions",
       "named_omissions": [
-        "Publish/admit the bounded STRATA shader correction with its exact scoped evidence.",
-        "Complete original native-burst author/reopen and full ordinary STRATA controls qualification; current attempts incomplete.",
-        "#953 GEN007hierarchical sampler adoption."
+        "Complete original native-burst author/reopen and full ordinary STRATA controls qualification; current attempts are incomplete.",
+        "#953 GEN007 hierarchical sampler adoption."
       ],
-      "source_review": "Original #946's 17-environment catalogue and actual native generation survive: eleven worldgen 285 checks plus six native district 6402 checks. Authored document 176 and native layer 111 checks pass. At published `743d`, the retained 008palette cache writer exposes a duplicate-output seam in the private STRATA adapter. The bounded successor `d973` repairs that seam and 15focused controls plus actual scalar author 1440/fresh reopen 469 qualify its scope. Native-burst author and the separate ordinary-controls campaign remain incomplete after external SIGKILL with unknown cause. No17ordinaryMain install claim. Separate #953 GEN007 sampler remains unadmitted.",
+      "source_review": "The original #946 catalogue and all 17 actual native generation paths survive: 11 worldgen environments with 285 checks and six native districts with 6,402 checks. Authored document 176 and native layer 111 checks pass. The duplicate-output seam inherited from the 008 palette cache writer is corrected by the bounded private adapter repair, now admitted in final product `b9c2bce5`. Fifteen focused source controls and original scalar author 1,440/fresh reopen 469 pass on its exact Godot source. Native-burst author and ordinary controls remain incomplete after external SIGKILL with unknown cause. No 17-scenario ordinary Main install/reopen qualification is claimed. Separate #953 GEN007 sampler remains unadmitted.",
       "intended_cumulative_admission_stage": "012",
       "scope_note": "Presence and blob equality are inventory evidence only. This row does not infer feature preservation, runtime access or qualification from ancestry or filenames."
     },
@@ -27285,8 +27309,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -27435,8 +27459,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Actual cumulative M5 native/application configuration, worker and refusal tests",
         "functional_pass_claimed": false,
@@ -27540,8 +27564,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Actual cumulative M5 native/application configuration, worker and refusal tests",
         "functional_pass_claimed": false,
@@ -29962,8 +29986,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -30432,8 +30456,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -30630,8 +30654,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -32527,8 +32551,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -32615,7 +32639,8 @@
         }
       ],
       "known_limitations": [
-        "Recover relevant #971 residuals; verify startup, native/native-scalar switches, live metrics, save/reopen and generation replacement."
+        "Broader original Art/session and cumulative platform cohorts remain to be qualified.",
+        "Original native-burst authoring is incomplete after two SIGKILL attempts; native reopen is unstarted, with no cause established."
       ],
       "actual_integrated_implementation_locations": [
         {
@@ -33988,7 +34013,7 @@
         },
         {
           "path": "godot/scripts/depth/workbench_strata_presentation.gd",
-          "result_blob": "f9e0f511826d251ee6e9e0389ffd9e23d370e728",
+          "result_blob": "0f5367a9e8cdeee96e4b4a0619888339727ae388",
           "donors": [
             {
               "pr": 939,
@@ -34006,7 +34031,7 @@
               "blob": "f9e0f511826d251ee6e9e0389ffd9e23d370e728"
             }
           ],
-          "source_comparison": "exact selected donor blob"
+          "source_comparison": "different cumulative blob; explicit programme source review governs"
         },
         {
           "path": "godot/scripts/depth/workbench_strata_scenes.gd",
@@ -37701,21 +37726,30 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
-        "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
+        "kind": "Bounded resulting-source execution; scope and exact identities are retained in each receipt",
         "functional_pass_claimed": false,
-        "test_receipts": []
+        "test_receipts": [
+          {
+            "path": "docs/audits/cumulative-feature-reconciliation-009/foundation-water-qualification.json",
+            "summary": "Targeted actual ownership, generation, live receipt/adoption and paused-Step gates pass with their exact source identities.",
+            "exact_source_and_runtime_in_receipt": true
+          },
+          {
+            "path": "docs/audits/cumulative-feature-reconciliation-009/creative-strata-receipt.json",
+            "summary": "Original scalar author/reopen passes with all-plane persistence hashes and continued editing. Native-burst and full ordinary STRATA controls remain incomplete.",
+            "exact_source_and_runtime_in_receipt": true
+          }
+        ]
       },
       "outstanding_integration_dependencies": [
-        "Recover relevant #971 residuals; verify startup, native/native-scalar switches, live metrics, save/reopen and generation replacement."
+        "Complete the remaining original Art/session cohorts and native-burst save/reopen qualification without repeating the completed source reconciliation."
       ],
       "disposition": "Integrated but awaiting resulting-source qualification",
-      "named_omissions": [
-        "Recover relevant #971 residuals; verify startup, native/native-scalar switches, live metrics, save/reopen and generation replacement."
-      ],
-      "source_review": "Source composition and remaining obligations are reviewed in the programme scope; donor blob inventory is supporting evidence only.",
+      "named_omissions": [],
+      "source_review": "The relevant #971 Workbench/Art residuals and 008 lifecycle/ownership corrections are joined in the common source. Targeted owner, generation, receipt and pause/step gates pass; actual scalar author/reopen preserves all-plane hashes and continued editing after the admitted private shader repair. This does not qualify every original Art/session cohort.",
       "intended_cumulative_admission_stage": "009",
       "scope_note": "Presence and blob equality are inventory evidence only. This row does not infer feature preservation, runtime access or qualification from ancestry or filenames."
     },
@@ -37777,7 +37811,8 @@
       ],
       "known_limitations": [
         "No fresh Windows M5 GDExtension/application/evaluator or production runtime promotion.",
-        "Broader cumulative release and browser/WASM qualification remains mission 014."
+        "Five repository provenance blockers remain: Windows native source coverage/hash drift; Linux native source coverage/hash drift; Workbench native-definition admission pin; Windows SWARM definition-input rebuild; Linux SWARM definition-input rebuild. Backend provenance passes.",
+        "Broader cumulative release and browser/WASM qualification remains mission 014. Documentation/M11 and lexical retrieval checks are static evidence, not product execution."
       ],
       "actual_integrated_implementation_locations": [
         {
@@ -51112,21 +51147,27 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
-        "kind": "Existing CI/delivery source preserved, exact core-nativeWindows checkpoint executed; app/runtime publication remains separate",
+        "kind": "Existing CI/delivery source preserved; exact Windows core-native checkpoint and final published-source static gates executed; application/runtime publication remains separate",
         "functional_pass_claimed": false,
         "test_receipts": [
           {
             "path": "docs/operations/cumulative-feature-reconciliation-009/windows-native-743d-receipt.json",
             "summary": "Exact published `743d` source: Windows native core 215tests and 12additional strict deadline repetitions pass underMSVC14.52.37025. No Windows GDExtension/app/evaluator claim.",
             "exact_source_and_runtime_in_receipt": true
+          },
+          {
+            "path": "docs/audits/cumulative-feature-reconciliation-009/final-static-gate-receipt.json",
+            "summary": "Published b9c static gates: 273 documents, 5,856 links, 955 anchors and 33 questions pass; 37 protected material inputs and M11 18 records/28 historic hashes pass. Repository provenance fails on five retained production delivery blockers.",
+            "exact_source_and_runtime_in_receipt": true
           }
         ]
       },
       "outstanding_integration_dependencies": [
-        "New cumulative source requires fresh native/extension/runtime custody; no inherited or relabelled executable qualification."
+        "Rebuild and qualify exact cumulative production runtimes through the existing delivery infrastructure, then reconcile the five retained provenance blockers without relabelling stale binaries.",
+        "Complete later Windows application/evaluator and browser/WASM qualification on the selected source before any authorized runtime promotion."
       ],
       "disposition": "Integrated but awaiting resulting-source qualification",
       "named_omissions": [
@@ -51164,7 +51205,7 @@
         }
       ],
       "known_limitations": [
-        "Three-way merge and actual functional preservation; do not reimplement individual donors."
+        "Existing source consolidation is complete; bounded receipts do not establish full cumulative product qualification."
       ],
       "actual_integrated_implementation_locations": [
         {
@@ -52021,7 +52062,7 @@
         },
         {
           "path": "godot/scripts/depth/workbench_strata_presentation.gd",
-          "result_blob": "f9e0f511826d251ee6e9e0389ffd9e23d370e728",
+          "result_blob": "0f5367a9e8cdeee96e4b4a0619888339727ae388",
           "donors": [
             {
               "pr": 970,
@@ -52029,7 +52070,7 @@
               "blob": "f9e0f511826d251ee6e9e0389ffd9e23d370e728"
             }
           ],
-          "source_comparison": "exact selected donor blob"
+          "source_comparison": "different cumulative blob; explicit programme source review governs"
         },
         {
           "path": "godot/scripts/depth/workbench_strata_scenes.gd",
@@ -53075,8 +53116,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Bounded resulting-source execution plus source composition review; individual receipts bind exact tested sources and limits",
         "functional_pass_claimed": false,
@@ -53094,11 +53135,11 @@
         ]
       },
       "outstanding_integration_dependencies": [
-        "Three-way merge and actual functional preservation; do not reimplement individual donors."
+        "Complete broader original programme cohorts and cumulative cross-platform runtime qualification; no further three-way foundation reconciliation is required."
       ],
       "disposition": "Integrated but awaiting resulting-source qualification",
       "named_omissions": [],
-      "source_review": "Source composition and remaining obligations are reviewed in the programme scope; donor blob inventory is supporting evidence only.",
+      "source_review": "The existing five-feature consolidation is joined with #974 and #971; the three-way source merge is complete. Targeted resulting-source receipts qualify bounded interfaces and preservation; broader original feature cohorts remain separate.",
       "intended_cumulative_admission_stage": "009",
       "scope_note": "Presence and blob equality are inventory evidence only. This row does not infer feature preservation, runtime access or qualification from ancestry or filenames."
     },
@@ -53130,7 +53171,7 @@
         }
       ],
       "known_limitations": [
-        "Resolve overlap against #974/#970 and validate resulting native/application interfaces."
+        "Existing source consolidation is complete; bounded receipts do not establish full cumulative product qualification."
       ],
       "actual_integrated_implementation_locations": [
         {
@@ -53879,7 +53920,7 @@
         },
         {
           "path": "godot/scripts/depth/workbench_strata_presentation.gd",
-          "result_blob": "f9e0f511826d251ee6e9e0389ffd9e23d370e728",
+          "result_blob": "0f5367a9e8cdeee96e4b4a0619888339727ae388",
           "donors": [
             {
               "pr": 971,
@@ -53887,7 +53928,7 @@
               "blob": "f9e0f511826d251ee6e9e0389ffd9e23d370e728"
             }
           ],
-          "source_comparison": "exact selected donor blob"
+          "source_comparison": "different cumulative blob; explicit programme source review governs"
         },
         {
           "path": "godot/scripts/depth/workbench_strata_scenes.gd",
@@ -60611,8 +60652,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Bounded resulting-source execution plus source composition review; individual receipts bind exact tested sources and limits",
         "functional_pass_claimed": false,
@@ -60630,11 +60671,11 @@
         ]
       },
       "outstanding_integration_dependencies": [
-        "Resolve overlap against #974/#970 and validate resulting native/application interfaces."
+        "Complete broader original programme cohorts and cumulative cross-platform runtime qualification; no further three-way foundation reconciliation is required."
       ],
       "disposition": "Integrated but awaiting resulting-source qualification",
       "named_omissions": [],
-      "source_review": "Source composition and remaining obligations are reviewed in the programme scope; donor blob inventory is supporting evidence only.",
+      "source_review": "The parallel portfolio implementation is joined; overlap with #974/#970 is resolved in the common source. Targeted resulting-source receipts qualify bounded interfaces and preservation; broader original feature cohorts remain separate.",
       "intended_cumulative_admission_stage": "009",
       "scope_note": "Presence and blob equality are inventory evidence only. This row does not infer feature preservation, runtime access or qualification from ancestry or filenames."
     },
@@ -60705,7 +60746,7 @@
         },
         {
           "path": "docs/README.md",
-          "result_blob": "c2ee4bfd7a98788f5906ebe5bd86367ddded8272",
+          "result_blob": "6603e3d5b3e08a56239832d22b723c69cffa42c3",
           "donors": [
             {
               "pr": 915,
@@ -60722,7 +60763,7 @@
         },
         {
           "path": "docs/operations/cybersand-codex-development-handover.md",
-          "result_blob": "bc2063f39aa39f1df03058dfc12e0803e107bced",
+          "result_blob": "71923f9ba6b547cd7fa7a521b10642a0523a09af",
           "donors": [
             {
               "pr": 915,
@@ -60787,7 +60828,7 @@
         },
         {
           "path": "docs/reference/retrieval-corpus.json",
-          "result_blob": "6972c5ed87d664fc4803e2ae695d405c9705a767",
+          "result_blob": "cb619e23b3aec99a5dd230ef949b87630092a49d",
           "donors": [
             {
               "pr": 915,
@@ -60804,7 +60845,7 @@
         },
         {
           "path": "docs/reference/retrieval-index.md",
-          "result_blob": "cebc5d23a0cc9ad635de1859d4bbc30ab570eba4",
+          "result_blob": "1e954935733516fdf0ab201e1ba97cbb2c85519c",
           "donors": [
             {
               "pr": 915,
@@ -60845,7 +60886,7 @@
         },
         {
           "path": "docs/reference/status-and-roadmap.md",
-          "result_blob": "fde1da82c391b3e927be68dc09d3d6aed3800246",
+          "result_blob": "a238b79254b590408e1b57bdd9aecd33ee0f9125",
           "donors": [
             {
               "pr": 915,
@@ -60910,8 +60951,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -65623,8 +65664,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -66025,7 +66066,7 @@
         },
         {
           "path": "godot/scripts/depth/workbench_strata_presentation.gd",
-          "result_blob": "f9e0f511826d251ee6e9e0389ffd9e23d370e728",
+          "result_blob": "0f5367a9e8cdeee96e4b4a0619888339727ae388",
           "donors": [
             {
               "pr": 767,
@@ -70609,8 +70650,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -74615,8 +74656,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -74948,8 +74989,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -75225,8 +75266,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -76889,8 +76930,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -76963,8 +77004,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -77123,8 +77164,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -77309,8 +77350,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -78229,8 +78270,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -79287,8 +79328,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -79919,8 +79960,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -80514,8 +80555,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -81038,8 +81079,8 @@
       ],
       "resulting_source_evidence": {
         "source": {
-          "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-          "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+          "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+          "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
         },
         "kind": "Authenticated source composition and explicit source review; runtime outcomes require separate receipts",
         "functional_pass_claimed": false,
@@ -81060,14 +81101,14 @@
   "pr_coverage": [
     {
       "number": 976,
-      "title": "[Draft/HOLD] CUMULATIVE-FEATURE-RECONCILIATION-009 \u2014 common foundation, Water recovery and M5 intake",
+      "title": "[Draft/HOLD] CUMULATIVE-FEATURE-RECONCILIATION-009 \u2014 common foundation, Water recovery and M5 source admission",
       "state": "open",
       "draft": true,
-      "updated_at": "2026-12-11T22:51:23Z",
+      "updated_at": "2026-12-11T23:16:43Z",
       "created_at": "2026-12-11T21:59:34Z",
       "merged_at": null,
-      "head": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-      "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9",
+      "head": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+      "tree": "d7531287a12adf8ec576ae9df40acca43306d073",
       "branch": "integration/cumulative-feature-reconciliation-009",
       "base": "8976cc81968f7ef3cbf41d024580e59879a71f61",
       "url": "https://github.com/techrote/cybersand/pull/976",
@@ -85076,19 +85117,36 @@
       "role": "009_m5_published",
       "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
       "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+    },
+    {
+      "role": "009_strata_repair_executed_local",
+      "commit": "d973a95a7b8facace898d82f7be5829c4c91ba82",
+      "tree": "2861b16c678525fdbc38ce79b0139b9ea6245ccc",
+      "identity_kind": "Local executed commit; complete Godot tree is preserved in final published product"
+    },
+    {
+      "role": "009_final_product_published",
+      "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+      "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
     }
   ],
   "scoped_source_corrections": [
     {
       "scope": "STRATA private shader adapter and original scalar author/reopen",
-      "implementation_commit": "d973a95a7",
+      "implementation_commit": "d973a95a7b8facace898d82f7be5829c4c91ba82",
       "implementation_tree": "2861b16c678525fdbc38ce79b0139b9ea6245ccc",
-      "status": "Committed working successor to published743d; final publication/evidence follow-up is separate.",
-      "preserved_inputs": "Global palette and native runtime remain unchanged.",
-      "positive_evidence": "15focused shader seam controls; original scalar author1440 and fresh reopen469 pass.",
-      "incomplete_evidence": "Native-burst author twice SIGKILL-9 without terminal result; native reopen unstarted. Ordinary STRATA control run SIGKILL-9 after controls-opened marker; no terminal receipt/reducer. Cause unknown.",
-      "ordinary_17_install_claimed": false
+      "implementation_identity_kind": "Local executed source; full Godot subtree is identical to the published final product",
+      "status": "Admitted in the published final product; no source repair remains awaiting publication",
+      "published_product": {
+        "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+        "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
+      },
+      "preserved_inputs": "Global palette, native/GDExtension/addon sources and selected runtime remain unchanged.",
+      "positive_evidence": "15 focused shader controls; original scalar author 1,440 and fresh-process reopen 469 pass.",
+      "incomplete_evidence": "Native-burst author twice SIGKILL (-9) without terminal result; native reopen unstarted. Ordinary STRATA controls SIGKILL (-9) after controls-opened marker; no terminal receipt or reducer. Cause unknown.",
+      "ordinary_17_install_claimed": false,
+      "canonical_receipt": "docs/audits/cumulative-feature-reconciliation-009/creative-strata-receipt.json"
     }
   ],
-  "resulting_source_evidence_policy": "Receipts retain their exact executed source/tree, toolchain and runtime. M5native935e/b3ab tests bridge to the published743d source through documented unchanged inputs and36-unit preprocessor equality after nine EOF-only normalizations. Later changes require their own interface/behavior evidence. No fullM5, original405, newWindows evaluator, owner acceptance or PF correction is implied."
+  "resulting_source_evidence_policy": "Receipts retain their exact executed source/tree, toolchain and runtime. The final published product b9c2bce5 has a complete Godot subtree identical to the locally executed d973 shader-repair source, and unchanged native/GDExtension/addon inputs from published M5 743d80e1. Earlier M5 native/engine results on 935e91f8 and b3abff64 bridge to 743d through unchanged inputs and 36-unit preprocessor equality after nine EOF-only normalizations. final-source-equivalence.json records each exact object. Failed and incomplete suites remain failed or incomplete. No full M5, original 405 equivalence, new Windows evaluator, owner acceptance or PF correction is implied."
 }

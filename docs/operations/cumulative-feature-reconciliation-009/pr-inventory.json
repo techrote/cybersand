@@ -1,18 +1,18 @@
 [
   {
     "number": 976,
-    "title": "[Draft/HOLD] CUMULATIVE-FEATURE-RECONCILIATION-009 \u2014 common foundation, Water recovery and M5 intake",
+    "title": "[Draft/HOLD] CUMULATIVE-FEATURE-RECONCILIATION-009 \u2014 common foundation, Water recovery and M5 source admission",
     "state": "open",
     "draft": true,
-    "updated_at": "2026-12-11T22:51:23Z",
+    "updated_at": "2026-12-11T23:16:43Z",
     "created_at": "2026-12-11T21:59:34Z",
     "merged_at": null,
-    "head": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
+    "head": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
     "branch": "integration/cumulative-feature-reconciliation-009",
     "base": "8976cc81968f7ef3cbf41d024580e59879a71f61",
     "url": "https://github.com/techrote/cybersand/pull/976",
-    "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9",
-    "authentication_update_note": "Integration PR metadata refreshed after bounded initial portfolio census, at M5 source publication."
+    "tree": "d7531287a12adf8ec576ae9df40acca43306d073",
+    "authentication_update_note": "Integration PR source refreshed after initial portfolio census; exact final product publication independently verified."
   },
   {
     "number": 974,

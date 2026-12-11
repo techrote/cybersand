@@ -46,14 +46,19 @@
           },
           {
             "path": "docs/audits/cumulative-feature-reconciliation-009/water-m5-receipt.json",
-            "summary": "Four original Water interface/displayed gates pass on fresh M5 native6f02.",
+            "summary": "Four original Water interface/displayed gates pass on fresh M5 native 6f02.",
+            "exact_source_and_runtime_in_receipt": true
+          },
+          {
+            "path": "docs/audits/cumulative-feature-reconciliation-009/material-strata-qualification.json",
+            "summary": "The original material-mechanical descriptor fixture adds 134,455 passing checks on exact published M5 inputs, separately from the 733,784 checks across the original 11 native fixtures.",
             "exact_source_and_runtime_in_receipt": true
           }
         ]
       },
       "user_accessible_entry_points": [
         {
-          "route": "Ordinary Material Workshop \u2192 Destruction Workshop (Experimental)",
+          "route": "Ordinary Material Workshop → Destruction Workshop (Experimental)",
           "availability": "Admitted explicit source route; existing ordinary default retained",
           "resulting_source_runtime_verified": false,
           "verified_scope": "Actual UI signal/scene target source-inspected. The ordinary-to-experimental click was not separately automated."
@@ -99,9 +104,9 @@
     "waveflow": {
       "disposition": "Integrated but awaiting resulting-source qualification",
       "qualification_status": "Partial resulting-source qualification: native flow, named spill behaviours, configurations and user access verified; two original native spill pins fail on both common and M5 sources, and owner physical Waterwall populations were not rerun.",
-      "source_review": "Existing accepted wave/spill/crest/deep-feed/downhill/Oil source survives. Exact #922FastLip recipe is applied through actual prepared-world capacity handling and native settings; #929controls/native tests are recovered.003 rounds, coast 256, throw 512, budget 1024, 32768capacity are exercised, not UI labels alone.",
+      "source_review": "Existing accepted wave/spill/crest/deep-feed/downhill/Oil source survives. Exact #922 FastLip recipe is applied through actual prepared-world capacity handling and native settings; #929 controls/native tests are recovered.003 rounds, coast 256, throw 512, budget 1024, 32768capacity are exercised, not UI labels alone.",
       "known_limitations": [
-        "Original native spill 47 cases execute 45pass/2pin failures, reproduced on common 85cd and M5 with byte-identical observer output. No golden or law change.",
+        "Original native spill 47 cases execute 45pass/2pin failures, reproduced on common `85cd` and M5 with byte-identical observer output. No golden or law change.",
         "Original owner vertical, angled and shallow-angle Waterwall physical populations were not rerun; historical angled/shallow adverse observations retained.",
         "No claim of comprehensive Water physical acceptance or new solver correction."
       ],
@@ -127,7 +132,7 @@
           },
           {
             "path": "docs/audits/cumulative-feature-reconciliation-009/water-m5-receipt.json",
-            "summary": "All four Water interface/displayed gates rerun successfully on `b3ab`/native 6f02.",
+            "summary": "All four Water interface/displayed gates rerun successfully on `b3ab`/native `6f02`.",
             "exact_source_and_runtime_in_receipt": true
           }
         ]
@@ -169,7 +174,7 @@
         "test_receipts": [
           {
             "path": "docs/audits/cumulative-feature-reconciliation-009/foundation-water-qualification.json",
-            "summary": "Fresh native/GDExtension build, targeted ownership/receipt/custody tests and exact pre-M5 Windows215 native evidence; different source identities retained.",
+            "summary": "Fresh native/GDExtension build, targeted ownership/receipt/custody tests and exact pre-M5 Windows 215 native evidence; different source identities retained.",
             "exact_source_and_runtime_in_receipt": true
           },
           {
@@ -184,7 +189,17 @@
           },
           {
             "path": "docs/operations/cumulative-feature-reconciliation-009/windows-native-743d-receipt.json",
-            "summary": "Exact published 743d source: Windows native core 215tests and 12additional strict deadline repetitions pass underMSVC14.52.37025. No Windows GDExtension/app/evaluator claim.",
+            "summary": "Exact published `743d` source: Windows native core 215tests and 12additional strict deadline repetitions pass underMSVC14.52.37025. No Windows GDExtension/app/evaluator claim.",
+            "exact_source_and_runtime_in_receipt": true
+          },
+          {
+            "path": "docs/operations/cumulative-feature-reconciliation-009/final-source-equivalence.json",
+            "summary": "Exact final product mapping: whole Godot tree equals tested local `d973`, while native/GDExtension/addons and build inputs equal published M5 `743d`. Original receipt identities and all failures remain distinct.",
+            "exact_source_and_runtime_in_receipt": true
+          },
+          {
+            "path": "docs/audits/cumulative-feature-reconciliation-009/final-static-gate-receipt.json",
+            "summary": "Direct checks on published b9c: documentation, closed material source custody and M11 pass; repository provenance retains exactly five delivery blockers. Static checks do not qualify runtime behavior.",
             "exact_source_and_runtime_in_receipt": true
           }
         ]
@@ -199,12 +214,12 @@
       ]
     },
     "native_authoring": {
-      "source_review": "Native editing/TaperLine is recovered through #970/#949. The #950authoritative World row-copy function, row oracle and application benchmark are exact to their selected source; actual dispatcher and consolidated 003workflow were inspected. See native-authoring-source-audit.json.",
+      "source_review": "Native editing and Taper Line are recovered through #970/#949. The #950 authoritative World row-copy function, row oracle and application benchmark are exact to their selected source; the actual dispatcher and consolidated 003 workflow were inspected. Original scalar author/reopen now has bounded resulting-source qualification on the admitted shader repair. Native-burst acceptance remains incomplete.",
       "named_omissions": [],
       "known_limitations": [
-        "Actual scalar author 1440 plus fresh reopen 469 pass after scoped d973adapter repair, including TaperLine/all-plane hashes and continued edits.",
-        "Original native-burst writer twice SIGKILL-9 without completed receipt; native reopen unstarted. Unknown cause remains open; no pass or numerical failure inferred.",
-        "Native/scalar alternatives and explicit hotpath switch retained; no default or broadperformance promotion."
+        "Actual scalar author 1,440 plus fresh reopen 469 pass after the admitted private adapter repair, including Taper Line, all-plane hashes and continued edits.",
+        "Original native-burst writer twice SIGKILL (-9) without completed receipt; native reopen unstarted. Cause remains unknown; no pass or numerical failure is inferred.",
+        "Native/scalar alternatives and the explicit hotpath switch are retained; no default or broad performance promotion."
       ],
       "resulting_source_evidence": {
         "kind": "Bounded resulting-source execution plus source composition review; individual receipts bind exact tested sources and limits",
@@ -217,7 +232,12 @@
           },
           {
             "path": "docs/audits/cumulative-feature-reconciliation-009/material-strata-qualification.json",
-            "summary": "Transactional authoring patch 131 assertions pass; ordinary Taper/preview/native-burst validation is separately pending.",
+            "summary": "Transactional authoring patch 131 assertions pass. Native-burst writer/reopen remains incomplete; ordinary scalar authoring and Taper Line have their own original receipt.",
+            "exact_source_and_runtime_in_receipt": true
+          },
+          {
+            "path": "docs/audits/cumulative-feature-reconciliation-009/creative-strata-receipt.json",
+            "summary": "Original scalar author 1,440 and fresh reopen 469 pass, including actual 16,384-cell edit, 595/382-cell Taper Line work, all-plane hashes and continued editing. Original native-burst author/reopen is incomplete.",
             "exact_source_and_runtime_in_receipt": true
           }
         ]
@@ -228,7 +248,7 @@
     },
     "portfolio_documentation": {
       "named_omissions": [],
-      "source_review": "Selected #914map-authoring guides and #915portfolio/backlog tools are enumerated explicitly, including docs/README, operation guides, retrieval records and tools/portfolio. Controlling 009register preserves prior evidence while providing the next admission decisions.",
+      "source_review": "Selected #914 map-authoring guides and #915 portfolio/backlog tools are enumerated explicitly, including docs/README, operation guides, retrieval records and tools/portfolio. Controlling 009register preserves prior evidence while providing the next admission decisions.",
       "applicable_original_acceptance_tests": [
         "tools/portfolio/test_backlog_register.py",
         ".github/workflows/documentation.yml"
@@ -252,7 +272,14 @@
             "exact_source_and_runtime_in_receipt": true
           }
         ]
-      }
+      },
+      "source_review": "The existing five-feature consolidation is joined with #974 and #971; the three-way source merge is complete. Targeted resulting-source receipts qualify bounded interfaces and preservation; broader original feature cohorts remain separate.",
+      "outstanding_integration_dependencies": [
+        "Complete broader original programme cohorts and cumulative cross-platform runtime qualification; no further three-way foundation reconciliation is required."
+      ],
+      "known_limitations": [
+        "Existing source consolidation is complete; bounded receipts do not establish full cumulative product qualification."
+      ]
     },
     "portfolio_consolidation": {
       "disposition": "Integrated but awaiting resulting-source qualification",
@@ -272,7 +299,14 @@
             "exact_source_and_runtime_in_receipt": true
           }
         ]
-      }
+      },
+      "source_review": "The parallel portfolio implementation is joined; overlap with #974/#970 is resolved in the common source. Targeted resulting-source receipts qualify bounded interfaces and preservation; broader original feature cohorts remain separate.",
+      "outstanding_integration_dependencies": [
+        "Complete broader original programme cohorts and cumulative cross-platform runtime qualification; no further three-way foundation reconciliation is required."
+      ],
+      "known_limitations": [
+        "Existing source consolidation is complete; bounded receipts do not establish full cumulative product qualification."
+      ]
     },
     "wet_sand": {
       "disposition": "Experimental, retained as opt-in",
@@ -314,29 +348,33 @@
     },
     "strata": {
       "disposition": "Partially integrated, with named omissions",
-      "source_review": "Original #946's 17-environment catalogue and actual native generation survive: eleven worldgen 285 checks plus six native district 6402 checks. Authored document 176 and native layer 111 checks pass. At published 743d, the retained 008palette cache writer exposes a duplicate-output seam in the private STRATA adapter. The bounded successor `d973` repairs that seam and 15focused controls plus actual scalar author 1440/fresh reopen 469 qualify its scope. Native-burst author and the separate ordinary-controls campaign remain incomplete after external SIGKILL with unknown cause. No17ordinaryMain install claim. Separate #953GEN007 sampler remains unadmitted.",
+      "source_review": "The original #946 catalogue and all 17 actual native generation paths survive: 11 worldgen environments with 285 checks and six native districts with 6,402 checks. Authored document 176 and native layer 111 checks pass. The duplicate-output seam inherited from the 008 palette cache writer is corrected by the bounded private adapter repair, now admitted in final product `b9c2bce5`. Fifteen focused source controls and original scalar author 1,440/fresh reopen 469 pass on its exact Godot source. Native-burst author and ordinary controls remain incomplete after external SIGKILL with unknown cause. No 17-scenario ordinary Main install/reopen qualification is claimed. Separate #953 GEN007 sampler remains unadmitted.",
       "known_limitations": [
-        "Published 743d has the new STRATA adapter defect; committed successor `d973` repairs it with passing focused and scalar author/reopen evidence. This is a corrected integration defect, not owner-deferred physics.",
-        "Original native-burst author: two SIGKILL-9 attempts without terminal results; reopen unstarted. Separate ordinary STRATA controls SIGKILL-9 after controls-opened marker; no terminal result or reducer. Cause unknown.",
-        "#953hierarchical sampler remains unadmitted.",
-        "No17ordinaryMain install/reopen qualification."
+        "The STRATA adapter integration defect is repaired and published in `b9c2bce5`; this is a completed integration correction, not owner-deferred physics.",
+        "Original native-burst author: two SIGKILL (-9) attempts without terminal results; reopen unstarted. Separate ordinary STRATA controls SIGKILL (-9) after controls-opened marker; no terminal result or reducer. Cause unknown.",
+        "#953 hierarchical sampler remains unadmitted.",
+        "Seventeen native generation paths are qualified; ordinary Main install/reopen of all 17 environments is not qualified."
       ],
       "named_omissions": [
-        "Publish/admit the bounded STRATA shader correction with its exact scoped evidence.",
-        "Complete original native-burst author/reopen and full ordinary STRATA controls qualification; current attempts incomplete.",
-        "#953GEN007hierarchical sampler adoption."
+        "Complete original native-burst author/reopen and full ordinary STRATA controls qualification; current attempts are incomplete.",
+        "#953 GEN007 hierarchical sampler adoption."
       ],
       "outstanding_integration_dependencies": [
-        "Preserve d973private adapter fix, original scalar receipts and all incomplete native/control attempts in the final common checkpoint.",
-        "Continue #953sampler admission in mission 012."
+        "Complete the original native-burst and ordinary controls qualification while preserving the passing scalar author/reopen receipts and all incomplete attempts.",
+        "Continue #953 sampler admission in mission 012."
       ],
       "resulting_source_evidence": {
-        "kind": "Actual native catalogue/generation and authored document/layer execution; ordinary integration defect remains explicit",
+        "kind": "Actual native catalogue/generation, authored document/layer execution and bounded scalar author/reopen after the admitted private shader repair; incomplete ordinary/native-burst cohorts remain explicit",
         "functional_pass_claimed": false,
         "test_receipts": [
           {
             "path": "docs/audits/cumulative-feature-reconciliation-009/material-strata-qualification.json",
-            "summary": "17 distinct environment IDs: 11worldgen285 checks+6 native-district 6402 checks; STRATA document 176/layers 111.",
+            "summary": "All 17 distinct environment IDs execute native generation: 11 worldgen environments with 285 checks plus six native districts with 6,402 checks; authored document 176 and layers 111 pass. This is not 17 ordinary Main install/reopen processes.",
+            "exact_source_and_runtime_in_receipt": true
+          },
+          {
+            "path": "docs/audits/cumulative-feature-reconciliation-009/creative-strata-receipt.json",
+            "summary": "Exact shader-repair Godot source: scalar author 1,440 and fresh-process reopen 469 pass; two native-burst writer SIGKILL attempts and one ordinary-controls SIGKILL attempt are incomplete, cause unknown.",
             "exact_source_and_runtime_in_receipt": true
           }
         ]
@@ -344,24 +382,61 @@
     },
     "ci_delivery": {
       "resulting_source_evidence": {
-        "kind": "Existing CI/delivery source preserved, exact core-nativeWindows checkpoint executed; app/runtime publication remains separate",
+        "kind": "Existing CI/delivery source preserved; exact Windows core-native checkpoint and final published-source static gates executed; application/runtime publication remains separate",
         "functional_pass_claimed": false,
         "test_receipts": [
           {
             "path": "docs/operations/cumulative-feature-reconciliation-009/windows-native-743d-receipt.json",
-            "summary": "Exact published 743d source: Windows native core 215tests and 12additional strict deadline repetitions pass underMSVC14.52.37025. No Windows GDExtension/app/evaluator claim.",
+            "summary": "Exact published `743d` source: Windows native core 215tests and 12additional strict deadline repetitions pass underMSVC14.52.37025. No Windows GDExtension/app/evaluator claim.",
+            "exact_source_and_runtime_in_receipt": true
+          },
+          {
+            "path": "docs/audits/cumulative-feature-reconciliation-009/final-static-gate-receipt.json",
+            "summary": "Published b9c static gates: 273 documents, 5,856 links, 955 anchors and 33 questions pass; 37 protected material inputs and M11 18 records/28 historic hashes pass. Repository provenance fails on five retained production delivery blockers.",
             "exact_source_and_runtime_in_receipt": true
           }
         ]
       },
       "known_limitations": [
         "No fresh Windows M5 GDExtension/application/evaluator or production runtime promotion.",
-        "Broader cumulative release and browser/WASM qualification remains mission 014."
+        "Five repository provenance blockers remain: Windows native source coverage/hash drift; Linux native source coverage/hash drift; Workbench native-definition admission pin; Windows SWARM definition-input rebuild; Linux SWARM definition-input rebuild. Backend provenance passes.",
+        "Broader cumulative release and browser/WASM qualification remains mission 014. Documentation/M11 and lexical retrieval checks are static evidence, not product execution."
+      ],
+      "outstanding_integration_dependencies": [
+        "Rebuild and qualify exact cumulative production runtimes through the existing delivery infrastructure, then reconcile the five retained provenance blockers without relabelling stale binaries.",
+        "Complete later Windows application/evaluator and browser/WASM qualification on the selected source before any authorized runtime promotion."
       ]
+    },
+    "workbench_art": {
+      "source_review": "The relevant #971 Workbench/Art residuals and 008 lifecycle/ownership corrections are joined in the common source. Targeted owner, generation, receipt and pause/step gates pass; actual scalar author/reopen preserves all-plane hashes and continued editing after the admitted private shader repair. This does not qualify every original Art/session cohort.",
+      "named_omissions": [],
+      "known_limitations": [
+        "Broader original Art/session and cumulative platform cohorts remain to be qualified.",
+        "Original native-burst authoring is incomplete after two SIGKILL attempts; native reopen is unstarted, with no cause established."
+      ],
+      "outstanding_integration_dependencies": [
+        "Complete the remaining original Art/session cohorts and native-burst save/reopen qualification without repeating the completed source reconciliation."
+      ],
+      "resulting_source_evidence": {
+        "kind": "Bounded resulting-source execution; scope and exact identities are retained in each receipt",
+        "functional_pass_claimed": false,
+        "test_receipts": [
+          {
+            "path": "docs/audits/cumulative-feature-reconciliation-009/foundation-water-qualification.json",
+            "summary": "Targeted actual ownership, generation, live receipt/adoption and paused-Step gates pass with their exact source identities.",
+            "exact_source_and_runtime_in_receipt": true
+          },
+          {
+            "path": "docs/audits/cumulative-feature-reconciliation-009/creative-strata-receipt.json",
+            "summary": "Original scalar author/reopen passes with all-plane persistence hashes and continued editing. Native-burst and full ordinary STRATA controls remain incomplete.",
+            "exact_source_and_runtime_in_receipt": true
+          }
+        ]
+      }
     }
   },
-  "required_retained_source": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
-  "resulting_source_evidence_policy": "Receipts retain their exact executed source/tree, toolchain and runtime. M5native935e/b3ab tests bridge to the published743d source through documented unchanged inputs and36-unit preprocessor equality after nine EOF-only normalizations. Later changes require their own interface/behavior evidence. No fullM5, original405, newWindows evaluator, owner acceptance or PF correction is implied.",
+  "required_retained_source": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+  "resulting_source_evidence_policy": "Receipts retain their exact executed source/tree, toolchain and runtime. The final published product b9c2bce5 has a complete Godot subtree identical to the locally executed d973 shader-repair source, and unchanged native/GDExtension/addon inputs from published M5 743d80e1. Earlier M5 native/engine results on 935e91f8 and b3abff64 bridge to 743d through unchanged inputs and 36-unit preprocessor equality after nine EOF-only normalizations. final-source-equivalence.json records each exact object. Failed and incomplete suites remain failed or incomplete. No full M5, original 405 equivalence, new Windows evaluator, owner acceptance or PF correction is implied.",
   "integration_lineage": [
     {
       "role": "accepted_main",
@@ -427,18 +502,35 @@
       "role": "009_m5_published",
       "commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
       "tree": "e10b12a43559c556fc7cc0d0ceedf96df42ee2e9"
+    },
+    {
+      "role": "009_strata_repair_executed_local",
+      "commit": "d973a95a7b8facace898d82f7be5829c4c91ba82",
+      "tree": "2861b16c678525fdbc38ce79b0139b9ea6245ccc",
+      "identity_kind": "Local executed commit; complete Godot tree is preserved in final published product"
+    },
+    {
+      "role": "009_final_product_published",
+      "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+      "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
     }
   ],
   "scoped_source_corrections": [
     {
       "scope": "STRATA private shader adapter and original scalar author/reopen",
-      "implementation_commit": "d973a95a7",
+      "implementation_commit": "d973a95a7b8facace898d82f7be5829c4c91ba82",
       "implementation_tree": "2861b16c678525fdbc38ce79b0139b9ea6245ccc",
-      "status": "Committed working successor to published743d; final publication/evidence follow-up is separate.",
-      "preserved_inputs": "Global palette and native runtime remain unchanged.",
-      "positive_evidence": "15focused shader seam controls; original scalar author1440 and fresh reopen469 pass.",
-      "incomplete_evidence": "Native-burst author twice SIGKILL-9 without terminal result; native reopen unstarted. Ordinary STRATA control run SIGKILL-9 after controls-opened marker; no terminal receipt/reducer. Cause unknown.",
-      "ordinary_17_install_claimed": false
+      "implementation_identity_kind": "Local executed source; full Godot subtree is identical to the published final product",
+      "status": "Admitted in the published final product; no source repair remains awaiting publication",
+      "published_product": {
+        "commit": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+        "tree": "d7531287a12adf8ec576ae9df40acca43306d073"
+      },
+      "preserved_inputs": "Global palette, native/GDExtension/addon sources and selected runtime remain unchanged.",
+      "positive_evidence": "15 focused shader controls; original scalar author 1,440 and fresh-process reopen 469 pass.",
+      "incomplete_evidence": "Native-burst author twice SIGKILL (-9) without terminal result; native reopen unstarted. Ordinary STRATA controls SIGKILL (-9) after controls-opened marker; no terminal receipt or reducer. Cause unknown.",
+      "ordinary_17_install_claimed": false,
+      "canonical_receipt": "docs/audits/cumulative-feature-reconciliation-009/creative-strata-receipt.json"
     }
   ]
 }
