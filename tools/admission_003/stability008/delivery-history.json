@@ -1,0 +1,83 @@
+{
+  "schema": "cybersand008.delivery-attempts.v1",
+  "disposition": "Draft/HOLD; final package qualification pending ordinary fixture correction",
+  "attempts": [
+    {
+      "run": 48830019327,
+      "source": "3ff643510890361aca7ddc6ed50de65f9708e11f",
+      "result": "FAIL",
+      "cause": "Construction guard could not resolve tools/toolchains/g++ in sparse checkout",
+      "correction": "Restore required build-input path to Windows sparse checkout; keep original native guards unchanged",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48830019327"
+    },
+    {
+      "run": 48830530193,
+      "source": "bdb3eb092b55534f7d7e55917f8d88b13dacb066",
+      "result": "FAIL",
+      "cause": "Windows PowerShell5.1 Start-Process returned no retained exit code after successful first import",
+      "correction": "Own a System.Diagnostics.Process handle with concurrent output drains and explicit integer ExitCode",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48830530193"
+    },
+    {
+      "run": 48832095493,
+      "source": "73af6ff3f6158a2a570ecf0bd07d6e6cc9343f15",
+      "result": "FAIL",
+      "cause": "GDScript could not infer new capacity_matches UI variable type; ordinary Workbench did not mount",
+      "correction": "Explicit bool types for capacity_matches and pressure_requested",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48832095493"
+    },
+    {
+      "run": 48833141651,
+      "source": "51ba0648f4cf0a903b40d99bbc6c59f1a5834731",
+      "result": "FAIL",
+      "cause": "Two new ordinary recipes violated existing Workbench minimum512 per canvas side; all other mandatory exercised gates passed",
+      "correction": "Use512x512 only for new ordinary recipes; retain authored material populations and original stress recipe; classify refused construction as application_failure",
+      "functional_evidence_artifact": 16550042374,
+      "functional_evidence_bytes": 2163804,
+      "functional_evidence_sha256": "7867f39c183455e5baeec2e3e9e393aa24557b44f23754dd1de32a411244bcaa",
+      "portable_artifact": 16550346896,
+      "portable_inner_bytes": 110576144,
+      "portable_inner_sha256": "192d0361b5da342d10647d3253794ff441b43923f1cd483c323596d9964e1002",
+      "passed_gates": [
+        "fresh extraction and immutable integrity before/after",
+        "ordinary rendered candidate/literal/C1024 Workbench readiness with actual native capacity",
+        "original Workbench1277 assertions",
+        "owner transition42checks",
+        "numeric profile selection",
+        "exact Water C2048 sixworkers182ticks",
+        "C1024 boundary92 then independent empty",
+        "application failure sentinel then independent empty",
+        "natural process termination"
+      ],
+      "not_qualified": [
+        "new ordinary gameplay-water",
+        "new ordinary gameplay-mixed"
+      ],
+      "water_c2048": {
+        "completed_native_ticks": 182,
+        "native_observation_window_usec": 30841300,
+        "completed_intervals": 93,
+        "requested_workers": 6,
+        "effective_workers": 6,
+        "applied_capacity": 2048,
+        "native_ticks_per_second": 5.901177965909349,
+        "mean_fps": 3.0467662900273838,
+        "renderer": "opengl3_angle",
+        "adapter_class": "Microsoft Basic Render Driver software rendering",
+        "physical_acceptance": false
+      },
+      "c1024": {
+        "last_valid_tick": 91,
+        "failed_tick_index": 92,
+        "tick_failure_count": 1,
+        "last_tick_error": "simulation_tick failed: pressure gas compartment capacity exhausted",
+        "phase": "warmup",
+        "timed_frames": 0,
+        "process_exit_code": 1,
+        "next_fixture": "empty",
+        "next_fixture_outcome": "PASS"
+      },
+      "url": "https://github.com/techrote/cybersand/actions/runs/48833141651"
+    }
+  ]
+}

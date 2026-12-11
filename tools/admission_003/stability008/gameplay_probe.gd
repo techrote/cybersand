@@ -220,7 +220,9 @@ func verify_applied_capacity(stage: String) -> bool:
 
 func make_recipe() -> Dictionary:
 	var extent := Vector2i(1024,512)
-	if fixture in ["gameplay-water","gameplay-mixed"]: extent = Vector2i(512,384)
+	# Workbench's accepted canvas contract starts at 512 on each side. Keep
+	# ordinary authored material populations small within that valid canvas.
+	if fixture in ["gameplay-water","gameplay-mixed"]: extent = Vector2i(512,512)
 	if fixture in ["water","capacity-control","sandwater","camera"]: extent = Vector2i(2048,1024)
 	if fixture == "ocean": extent = Vector2i(4096,1024)
 	var bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")

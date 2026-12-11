@@ -28,6 +28,7 @@ ASTRA_COMPLETION_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-003"
 ASTRA_COLUMN_SUCCESSOR_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-003-EXACT-COLUMN-SUCCESSOR"
 ASTRA_PALETTE_COMPLETION_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-004"
 ASTRA_PALETTE_BACKEND_COMPLETION_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-005"
+STABILITY_CLOSURE_MISSION = "CUMULATIVE-STABILITY-AND-MERGE-CLOSURE-008"
 # This single new path belongs exclusively to the accepted-liquid source join.
 LIQUID_PREFLIGHT_ONLY_PATHS = frozenset(("native/src/world_inertial.inc",))
 # Renderer source admission is exclusive to this later programme. It cannot
@@ -99,6 +100,9 @@ MISSION_PATHS = {
     # Native GL endpoint arithmetic is restored only in the exact palette.
     # This does not admit native compiled inputs or change scientific authority.
     ASTRA_PALETTE_BACKEND_COMPLETION_MISSION: PALETTE_ADMISSION_PATHS,
+    # Recover the two retained 007 optional-renderer implementations. This
+    # source-custody closure neither changes defaults nor admits native laws.
+    STABILITY_CLOSURE_MISSION: PALETTE_ADMISSION_PATHS,
 }
 MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2,
                  NATIVE_CONVERGENCE_MISSION: 3, MECHANICAL_CONVERGENCE_MISSION: 4,
@@ -108,7 +112,8 @@ MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION
                  ASTRA_COMPLETION_MISSION: 9,
                  ASTRA_COLUMN_SUCCESSOR_MISSION: 10,
                  ASTRA_PALETTE_COMPLETION_MISSION: 11,
-                 ASTRA_PALETTE_BACKEND_COMPLETION_MISSION: 12}
+                 ASTRA_PALETTE_BACKEND_COMPLETION_MISSION: 12,
+                 STABILITY_CLOSURE_MISSION: 13}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 
@@ -369,6 +374,25 @@ TRANSITIONS += (
      "to_lf_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
      "record": "docs/audits/cumulative-foundation-definitive-admission-003/2026-12-09-completion005-native-gl-endpoint-source-admission.md",
      "mission": ASTRA_PALETTE_BACKEND_COMPLETION_MISSION},
+)
+
+
+# The cumulative 007 application already carries both reviewed optional shader
+# mechanisms, but omitted this independent catalogue-source registration. Bind
+# their exact retained commits without altering the earlier lock or any oracle.
+TRANSITIONS += (
+    {"path": "godot/shaders/material_palette.gdshader",
+     "source_commit": "dea8c13bedfd2fc8c58e1303ee634b5aa2b6ef80",
+     "from_lf_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+     "to_lf_sha256": "5c9235de94958dfd1e9d806fff9362892873a91d9ddfc371071a2a0ffaf954c5",
+     "record": "docs/audits/cumulative-stability-and-merge-closure-008/2026-12-11-retained-007-palette-source-admission.md",
+     "mission": STABILITY_CLOSURE_MISSION},
+    {"path": "godot/shaders/material_palette.gdshader",
+     "source_commit": "5d0cf68a91ceae671802b2a01ed488e8e09d7577",
+     "from_lf_sha256": "5c9235de94958dfd1e9d806fff9362892873a91d9ddfc371071a2a0ffaf954c5",
+     "to_lf_sha256": "250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840",
+     "record": "docs/audits/cumulative-stability-and-merge-closure-008/2026-12-11-retained-007-palette-source-admission.md",
+     "mission": STABILITY_CLOSURE_MISSION},
 )
 
 

@@ -218,12 +218,16 @@ if ($Benchmark) {
                     $summary.error = @($observation.failures) -join '; '
                     if ($observation.source -ne $manifest.source_commit -or $observation.native_sha256 -ne $manifest.runtime.native.sha256) {
                         $summary.failure_class = 'identity_mismatch'
+                    } elseif ($observation.unsupported) {
+                        $summary.failure_class = 'required_fixture_unsupported'
+                    } elseif ($null -eq $summary.applied_gas_capacity -and ($process.exit_code -ne 0 -or -not $observation.ok)) {
+                        # A refused recipe has no applied world. Preserve its real
+                        # application error instead of claiming a capacity mismatch.
+                        $summary.failure_class = 'application_failure'
                     } elseif ($summary.applied_gas_capacity -ne $summary.requested_gas_capacity) {
                         $summary.failure_class = 'capacity_application_mismatch'
                     } elseif ($process.exit_code -ne 0 -or -not $observation.ok) {
                         $summary.failure_class = 'application_failure'
-                    } elseif ($observation.unsupported) {
-                        $summary.failure_class = 'required_fixture_unsupported'
                     } elseif (-not $observation.observation_complete -or $intervals.Count -lt 2) {
                         $summary.failure_class = 'incomplete_observation'
                     } else {
