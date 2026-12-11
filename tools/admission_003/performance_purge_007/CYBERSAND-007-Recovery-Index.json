@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.performance-purge007.recovery-index.v1",
-  "as_of_utc": "2026-12-11T04:34:04Z",
+  "as_of_utc": "2026-12-11T04:47:53Z",
   "disposition": "Experimental / Draft / HOLD",
   "merge_authorized": false,
   "accepted_main": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
@@ -10,7 +10,7 @@
   "selected_godot_tree": "de1dcdf3ee69ec53a7a8df2efb0e0b409a37e31e",
   "assigned_branch": "integration/admission-003-performance-purge-007",
   "principal_pr": "https://github.com/techrote/cybersand/pull/966",
-  "branch_checkpoint_before_this_update": "30a015a34b5e5587959582028d9df4b0dcf332f6",
+  "branch_checkpoint_before_this_update": "9cfa524a892beccd700ff1d11cc8915c3169ecdf",
   "current_downloads": "WINDOWS-PRODUCT-INDEX.json",
   "products": [
     {
@@ -264,7 +264,7 @@
       "entrypoints": {
         "000PLAY.bat": "Ordinary Workbench play",
         "001CONFIGURE.bat": "Candidate or literal existing007 settings",
-        "002BENCHMARK.bat": "Original common gameplay observer; public Water Feel modes require separately authenticated add-on",
+        "002BENCHMARK.bat": "Original common gameplay observer; use separately delivered Water Feel add-on for public mode1/2 comparisons",
         "003VERIFY.bat": "Full immutable package integrity"
       },
       "bytes": 110193923,
@@ -349,7 +349,8 @@
       },
       "native_equivalence": "WATER-PAUSE-NATIVE-EQUIVALENCE.json",
       "source_patch": "WATER-PAUSE-PROJECTION-007.patch",
-      "profile_scope": "Both profiles retain C2 structural copy changes and the native/owner/common-ACK corrections. Literal selects existing rendering/seed/padded reference settings; separately authenticated source products provide code comparisons."
+      "profile_scope": "Both profiles retain C2 structural copy changes and the native/owner/common-ACK corrections. Literal selects existing rendering/seed/padded reference settings; separately authenticated source products provide code comparisons.",
+      "external_waterfeel_addon": "https://github.com/techrote/cybersand/actions/runs/48714141730/artifacts/16487446251"
     }
   ],
   "product_retention_expires": "2027-03-11",
@@ -398,7 +399,10 @@
     "mature": "FAILED original1200second deadline; unchanged",
     "cold90": "Not closed for this selected source",
     "full_original_campaign": "Not rerun; original109jobs/1376descriptors retained",
-    "physical_owner_acceptance": false
+    "physical_owner_acceptance": false,
+    "repository_gate": "FAILED on frozen9cfa: Windows/Linux B native-source provenance differs; original checks preserved",
+    "documentation_gate": "Original docs/M11/provider/whitespace and three retrieval processes completed successfully; source unchanged",
+    "documentation_result": "FINAL-DOCUMENTATION-GATES-007.json"
   },
   "local_raw_at_risk": {
     "host_status": "failed / exec-server502",
@@ -434,7 +438,13 @@
     "WATERLAB-PAUSE-ACK-INDEPENDENT-REVIEW-007.json",
     "WATERLAB-PAUSE-ACK-INDEPENDENT-REVIEW-007.md",
     "WATER-PAUSE-PROJECTION-007.patch",
-    "WATER-PAUSE-NATIVE-EQUIVALENCE.json"
+    "WATER-PAUSE-NATIVE-EQUIVALENCE.json",
+    "CYBERSAND-007-WATERFEEL-OWNER-ADDON-DELIVERY.json",
+    "CYBERSAND-007-WATERFEEL-OWNER-ADDON-DELIVERY.md",
+    "CYBERSAND-007-INDEPENDENT-SOURCE-REVIEW.json",
+    "FINAL-DOCUMENTATION-GATES-007.json",
+    "FINAL-DOCUMENTATION-GATES-007.md",
+    "CYBERSAND-007-DELIVERY-CLOSURE-017.json"
   ],
   "restrictions": [
     "No merge or Ready transition",
@@ -655,7 +665,7 @@
     "entrypoints": {
       "000PLAY.bat": "Ordinary Workbench play",
       "001CONFIGURE.bat": "Candidate or literal existing007 settings",
-      "002BENCHMARK.bat": "Original common gameplay observer; public Water Feel modes require separately authenticated add-on",
+      "002BENCHMARK.bat": "Original common gameplay observer; use separately delivered Water Feel add-on for public mode1/2 comparisons",
       "003VERIFY.bat": "Full immutable package integrity"
     },
     "bytes": 110193923,
@@ -740,7 +750,8 @@
     },
     "native_equivalence": "WATER-PAUSE-NATIVE-EQUIVALENCE.json",
     "source_patch": "WATER-PAUSE-PROJECTION-007.patch",
-    "profile_scope": "Both profiles retain C2 structural copy changes and the native/owner/common-ACK corrections. Literal selects existing rendering/seed/padded reference settings; separately authenticated source products provide code comparisons."
+    "profile_scope": "Both profiles retain C2 structural copy changes and the native/owner/common-ACK corrections. Literal selects existing rendering/seed/padded reference settings; separately authenticated source products provide code comparisons.",
+    "external_waterfeel_addon": "https://github.com/techrote/cybersand/actions/runs/48714141730/artifacts/16487446251"
   },
   "waterlab_failure": "WATERLAB-FAILURE-OPERANDS-007.json",
   "mature_windows_analysis": "MATURE-WINDOWS-ADVERSE-ADDENDUM-007.json",
@@ -1622,5 +1633,130 @@
     "patch": "WATER-PAUSE-PROJECTION-007.patch",
     "native_equivalence": "WATER-PAUSE-NATIVE-EQUIVALENCE.json",
     "source_recovery": "The new sealed002 portable retains the exact8eed-to311 source patch; the producer applied it to a freshGit index and reconstructed fulltree40a3a1639493967862c950aaf5d8a23217368def."
+  },
+  "waterfeel_owner_addon": {
+    "id": "waterfeel-owner-addon-001",
+    "status": "PASS actual external launcher route and strict reader",
+    "source": "3be01fb2b761e85e966a582ab487790792a3bc37",
+    "run": 48714141730,
+    "job": 149744393465,
+    "artifact": 16487446251,
+    "file": "CYBERSAND-007-WaterFeel-Transition-Addon-001.zip",
+    "bytes": 24805,
+    "sha256": "ddd84c19fc69d7acd29121b3825396d4d4a199bf599d4c69b80eca91ab8e1ec3",
+    "manifest_sha256": "547717a700e08d8092251ba5b405f711adb7307c1f8d96825dee062afdb0fe6a",
+    "outer_bytes": 27756,
+    "outer_sha256": "df2346474bdd34d96f982ea97af85880e9c49856883a91dd7aca525598be32b3",
+    "url": "https://github.com/techrote/cybersand/actions/runs/48714141730/artifacts/16487446251",
+    "expires_at": "2027-03-11T04:33:35Z",
+    "required_product_source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+    "required_package_sha256": "367f7393c195198e844890ee3df15c22468a6668f64aacc0f8dd203ba7f15340",
+    "sealed_evaluator_modified": false,
+    "native_build": false,
+    "no_python_required": true,
+    "entrypoints": [
+      "000WATERLAB.bat",
+      "001CHOOSE-WATERLAB.bat",
+      "002VERIFY-WATERLAB.bat"
+    ],
+    "defaults": {
+      "cases": [
+        "coverage paired",
+        "coverage RGBA",
+        "oriented RGBA",
+        "oriented paired"
+      ],
+      "workers": 1,
+      "seconds_per_case": 30
+    },
+    "worker_choices": [
+      1,
+      4,
+      6
+    ],
+    "seconds_range": [
+      10,
+      300
+    ],
+    "optional_physical_target_flag": "-RequireTitanRTX",
+    "actual_validation": {
+      "status": "PASS",
+      "raw_frames": 40,
+      "raw_frame_population_usec": 10027172,
+      "upload_calls": 38,
+      "native_tick_at_final_pause": 389,
+      "native_tick_scope": "Final native tick, not measured-window delta; no throughput rate inferred",
+      "native_windows_powershell": 5,
+      "planned_choices": 4,
+      "actual_cases": 1,
+      "natural_zero_exit": true,
+      "source_runtime_unchanged": true,
+      "immutable_files": 1962,
+      "software_adapter": true,
+      "physical_acceptance": false
+    },
+    "evidence": {
+      "artifact": 16487111869,
+      "bytes": 744053,
+      "sha256": "88edf772f1b189025273be10014410f4eb448b50e0bb401451d2551765b4e397",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48714141730/artifacts/16487111869"
+    },
+    "report": "CYBERSAND-007-WATERFEEL-OWNER-ADDON-DELIVERY.json",
+    "previous_failed_wrapper": {
+      "run": 48713618387,
+      "artifact": 16487535924,
+      "bytes": 451093,
+      "sha256": "758e67e4717bd312fe7d9840f96d06fa83c8898562363ec7a883bac735748394",
+      "application_executed": false,
+      "reason": "Fresh-state preflight overmatched the three declared mutable Godot bootstrap files; retained failure"
+    },
+    "merge_authorized": false
+  },
+  "documentation_gate": {
+    "schema": "cybersand007.final-documentation-gates.v1",
+    "source": "9cfa524a892beccd700ff1d11cc8915c3169ecdf",
+    "tree": "4c224a0c466bd1bd102270e7b54b160c32978ea4",
+    "godot_tree": "de1dcdf3ee69ec53a7a8df2efb0e0b409a37e31e",
+    "source_integrity_unchanged": true,
+    "dirty_status": "",
+    "input_drift": [],
+    "original_step_outcomes": {
+      "provider": "success",
+      "docs": "success",
+      "m11": "success",
+      "repository": "failure",
+      "frozen": "success",
+      "challenges": "success",
+      "supplement": "success",
+      "whitespace": "success"
+    },
+    "all_original_steps_success": false,
+    "failed_steps_remain_failed": true,
+    "native_build": false,
+    "engine_execution": false,
+    "LFS_materialization": false,
+    "accepted_runtime_publication": false,
+    "merge_authorized": false,
+    "retrieval_scope": "Executed lexical metrics are not complete context/answer correctness.",
+    "repository_scope": "Unmodified pointer-mode original gate; B native-input drift is not waived.",
+    "run": 48714888458,
+    "job": 149746874008,
+    "orchestration_source": "31e5856a79eeec5ccae2e8a7e2d02c9e2b082768",
+    "overall_job_conclusion": "failure",
+    "artifact": {
+      "id": 16487499876,
+      "bytes": 1638889,
+      "sha256": "4fb8e6b0e5d816ed3366d5fba8edba4e9276d083dc342199da098abb4a926e1b",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48714888458/artifacts/16487499876"
+    },
+    "repository_errors": [
+      "windows production native provenance: Native compiled source coverage or hashes differ",
+      "linux production native provenance: Native compiled source coverage or hashes differ"
+    ],
+    "gate_mode": "Original committed-pointer mode;20runtime pointers and no materialized binaries",
+    "source_scope": "Checks executed on9cfa524a exactselectedGodotde1. Later receipt/report-only changes are not claimed to be new gate execution.",
+    "future_runtime_work": "Selected Windows uses separately authenticated7e overlay. Fresh Linux7e runtime and accepted-runtime publication remain outstanding.",
+    "apparatus_limit": "Dormant admission budget:2700+300operation+300finalintegrity+600upload can exceed3600job. Actual256seconds left3344seconds, so no effect on this execution. Original clocks unchanged; no rerun.",
+    "report": "FINAL-DOCUMENTATION-GATES-007.json"
   }
 }

@@ -181,8 +181,9 @@ Kit004 contains seven exact source arms and 25 profiles:
 | Exact 006B | `940f9b4e5731da2df3831e94fc73f01db6d38406` | `02ee99eb882890301af2946c4566ab8b64e587eb` |
 | Exact 006C | `97ade22179d0e3bfbed51e735a467394b6e61ba2` | Same genuine B native |
 | Kit004 earlier CPU candidate / C2 reference | `cb372da107f94e37d151ad29543889fec035fc38` | Same genuine B native |
-| Retained C2 CPU-copy standalone | `95016ffcb4cb6315a30498928ff9cd7ee1645e35` | Same genuine B native |
 | Optional ABC comparison | `92a0f370a2bfe0acd7121483c4a8293ee16a0110` | Genuine `02ee99eb...` |
+
+C2 source95016ff is a separately sealed CPU reference with the genuine B native runtime. Selected Candidate002 source311da0ce is another separate product with genuine7e native. Neither is silently inserted into Kit004's seven-source inventory.
 
 Only 006B and ABC receive the explicitly authenticated original 006B producer
 overlay. Its full 167-file/mode compiled-input scope matches; the old committed B
@@ -256,7 +257,7 @@ Kit004 does not contain the later Extended observer, actual Water Feel modes1/2
 supplement, complete per-upload nested diagnostic observer or palette-cache-off
 profiles. Its common mechanical recipe is `water_evaluation`, and its botanical
 recipe is young woodland. A separately sealed cache/publication add-on is now delivered, as described below.
-The public Water Feel supplement now passes on selected311. Its separate owner launcher is under bounded validation at this checkpoint. Sealed Kit004 is not modified
+The public Water Feel supplement now passes on selected311. Its separate owner launcher has now passed its actual external Windows route. Sealed Kit004 is not modified
 in place.
 
 ## Delivered cache and publication add-on
@@ -515,6 +516,28 @@ The complete four timed populations contain33/51/51/32draw intervals for coverag
 
 [The full focused report](waterlab_lifecycle/PAUSE-FOLLOWUP-RESULT-007.md) separates those new processes from retained8eed evidence. [The independent source review](WATERLAB-PAUSE-ACK-INDEPENDENT-REVIEW-007.md), [exact patch](WATER-PAUSE-PROJECTION-007.patch), [native equivalence](WATER-PAUSE-NATIVE-EQUIVALENCE.json), [product receipt](CYBERSAND-007-WATERLAB-SUCCESSOR-PRODUCT.json) and unchanged original raw archives preserve the recovery chain. Original Mature remains FAILED and the109job/1,376descriptor campaign has not been repeated or replaced by these focused results.
 
-The assigned integration copies the selected application's exact Godot tree while updating canonical docs and source-scoped reports. The repository's committed B runtime pointer remains its historical B identity; the new evaluator carries the explicit authenticated7e overlay. A bounded original repository/documentation check is planned on the frozen integration commit. Any current-input/provenance discrepancy remains a real result, distinct from the passed portable native custody; no historical pointer or guard is relabelled to manufacture a pass.
+The assigned integration copies the selected application's exact Godot tree while updating canonical docs and source-scoped reports. The repository's committed B runtime pointer remains its historical B identity; the new evaluator carries the explicit authenticated7e overlay. The bounded original repository/documentation check has completed on frozen integration9cfa. It reports exactly the anticipated Windows/Linux native-input/provenance discrepancies, distinct from the passed portable native custody. No historical pointer or guard was relabelled to manufacture a pass; the exact result is recorded below.
 
-The external Water Lab owner launcher is being validated separately. Its first attempt stopped before any application process because a fresh-state precondition rejected the portable's three declared mutable bootstrap files. The narrow correction authenticates and preserves those exact files, then removes only their disposable test copies before fresh import. Sealed package bytes and all1,962 immutable files remain unchanged. That preflight failure remains recorded and does not invalidate the already executed ordinary/focused product results.
+The external Water Lab owner launcher has passed its separate actual Windows route. Its first attempt stopped before any application process because a fresh-state precondition rejected the portable's three declared mutable bootstrap files. The narrow correction authenticates and preserves those exact files, then removes only their disposable test copies before fresh import. Sealed package bytes and all1,962 immutable files remain unchanged. That preflight failure remains recorded and does not invalidate the already executed ordinary/focused product results.
+
+
+## Delivered Water Feel owner comparison add-on
+
+[Water Feel comparison add-on001](https://github.com/techrote/cybersand/actions/runs/48714141730/artifacts/16487446251) is now delivered for exact Candidate002. It contains the original public Water helper and three no-Python entrypoints: `000WATERLAB.bat`, `001CHOOSE-WATERLAB.bat` and `002VERIFY-WATERLAB.bat`. Keep it separate from the evaluator and select that evaluator folder. The default four-case campaign requests30seconds and one worker; explicit choices support coverage/oriented, paired/RGBA, one/four/six workers and10–300seconds. Optional `-RequireTitanRTX` refuses an actual off-target adapter. Ordinary play remains the evaluator's own `000PLAY.bat`.
+
+[Run48714141730](https://github.com/techrote/cybersand/actions/runs/48714141730), job149744393465, passed actual native PowerShell5 parsing, the integrity batch, all four plans, interactive menu, paths with spaces and one actual oriented/RGBA invocation following fresh import. It recorded40frame observations and38uploads across10,027,172microseconds; the native tick at final pause was389. That final tick is not a measured-window delta and no native-throughput rate is inferred. The process exited naturally with zero. The compact cache remained source-bound and active at968×548; all1,962 immutable files, package/helper/source/runtime identities remained exact.
+
+The actual adapter was ANGLE/Microsoft Basic Render Driver and was explicitly classified as software. Its raw population establishes the external launcher's behavior, not TITAN RTX speed, GPU execution or displayed input latency. The original first bootstrap-preflight failure remains retained. Only the disposable authenticated mutable bootstrap copies were removed before fresh import; no sealed product file or original predicate was weakened.
+
+The inner add-on ZIP is24,805bytes, SHA256 `ddd84c19fc69d7acd29121b3825396d4d4a199bf599d4c69b80eca91ab8e1ec3`. [Its complete raw controls](https://github.com/techrote/cybersand/actions/runs/48714141730/artifacts/16487111869) are744,053bytes, SHA256 `88edf772f1b189025273be10014410f4eb448b50e0bb401451d2551765b4e397`. [The owner usage and exact receipt](CYBERSAND-007-WATERFEEL-OWNER-ADDON-DELIVERY.md) preserve its package binding, effective environment, original helper, source chain, raw images and failure history. The four-cell successor campaign was not repeated to validate the wrapper.
+
+
+## Final original repository and documentation result
+
+The one [original bounded check suite](https://github.com/techrote/cybersand/actions/runs/48714888458), job149746874008, executed on frozen integration `9cfa524a892beccd700ff1d11cc8915c3169ecdf`, tree `4c224a0c466bd1bd102270e7b54b160c32978ea4`, exact selected Godot tree `de1dcdf3ee69ec53a7a8df2efb0e0b409a37e31e`. Provider policy, documentation structure, historical M11 integrity, the unchanged33-question and170-question retrieval populations, the additive six-question population, whitespace and final source integrity all completed successfully. The retrieval results measure lexical ranking, not a full answer-correctness acceptance.
+
+**The overall job remains FAILED.** The unchanged repository checker reported exactly two errors: `windows production native provenance: Native compiled source coverage or hashes differ` and the corresponding Linux error. It checked20 genuine committed runtime pointers with zero materialized binaries. Those pointers retain B's original compiled identity while the selected application contains the new native constructor inputs. The delivered Windows package explicitly installs the genuinely compiled7e overlay and passes its full163-input custody. A fresh Linux7e runtime and accepted runtime publication remain outstanding; neither historical hashes nor original checker predicates were changed to hide this.
+
+The final guard found no modified source, checker, original fixture or historical record. The complete artifact16487499876 is1,638,889bytes, SHA256 `4fb8e6b0e5d816ed3366d5fba8edba4e9276d083dc342199da098abb4a926e1b`. [The exact result and limitations](FINAL-DOCUMENTATION-GATES-007.md) retain the failures separately from the passed product. The60-minute apparatus had a dormant worst-case evidence-reserve arithmetic gap; actual execution took256seconds with3,344seconds remaining, so it did not affect this run. No original timeout was shortened and no duplicate suite was launched.
+
+The final reporting checkpoint adds delivery receipts and corrected source-scoped conclusions only; its application/native Godot tree stays exactly equal to the executed selected311 tree. These report updates are not represented as another execution of the original checks. PR966 remains Draft/HOLD, main remains05e8049054bc3b7ef8c87a809ffd1c57fcba972e, and no merge or Ready transition is authorized.

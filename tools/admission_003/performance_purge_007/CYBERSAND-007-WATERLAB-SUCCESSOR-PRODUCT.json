@@ -32,7 +32,7 @@
   "entrypoints": {
     "000PLAY.bat": "Ordinary Workbench play",
     "001CONFIGURE.bat": "Candidate or literal existing007 settings",
-    "002BENCHMARK.bat": "Original common gameplay observer; public Water Feel modes require separately authenticated add-on",
+    "002BENCHMARK.bat": "Original common gameplay observer; use separately delivered Water Feel add-on for public mode1/2 comparisons",
     "003VERIFY.bat": "Full immutable package integrity"
   },
   "bytes": 110193923,
@@ -117,5 +117,6 @@
   },
   "native_equivalence": "WATER-PAUSE-NATIVE-EQUIVALENCE.json",
   "source_patch": "WATER-PAUSE-PROJECTION-007.patch",
-  "profile_scope": "Both profiles retain C2 structural copy changes and the native/owner/common-ACK corrections. Literal selects existing rendering/seed/padded reference settings; separately authenticated source products provide code comparisons."
+  "profile_scope": "Both profiles retain C2 structural copy changes and the native/owner/common-ACK corrections. Literal selects existing rendering/seed/padded reference settings; separately authenticated source products provide code comparisons.",
+  "external_waterfeel_addon": "https://github.com/techrote/cybersand/actions/runs/48714141730/artifacts/16487446251"
 }

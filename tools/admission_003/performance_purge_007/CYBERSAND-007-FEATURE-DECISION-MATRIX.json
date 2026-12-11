@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.performance-purge007.feature-decision-matrix.v1",
-  "as_of_utc": "2026-12-11T04:34:04Z",
+  "as_of_utc": "2026-12-11T04:47:53Z",
   "disposition": "Experimental / Draft / HOLD",
   "merge_authorized": false,
   "product_source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
@@ -52,7 +52,7 @@
       "disposition": "OPTIONAL",
       "configuration": "Default OFF; rgba-only or render-union profile",
       "user_facing_benefit": "Same material evaluation and final pixels with one cached sample instead of RGB/alpha pair",
-      "performance_effect": "33 compact numerical cases passed on Linux and Windows ANGLE/WARP. Original public Apply oncb372 failed inherited constructor options. New8eed correctly installs all4 mode1/2 worlds, but later Pause checks fail because a shared status field is omitted; zero accepted timedframes. Conditional cache-cap advantage remains source-demonstrated; no physical GPU speedup established.",
+      "performance_effect": "The original 33 compact numerical cases passed on Linux and Windows ANGLE/WARP. Historical cb372 public Apply failed inherited native constructor options; 8eed installed all four correct mode1/2 worlds but failed the later Pause projection, with zero accepted timed frames. Those failures remain preserved. On selected311, the unchanged four-cell public Apply/reset campaign passed: coverage-paired33 frames/335 final native ticks, coverage-RGBA51/494, oriented-RGBA51/468, oriented-paired32/374. Paired cache declined before/after; compact RGBA was active at968×548 with its source-bound writer before/after. This demonstrates the actual comparison paths at the original480×270 Water Lab view. Completed work differs, and no final-trajectory equivalence or physical GPU speedup is established.",
       "conditions_and_limits": "Ordinary PF mode0 already fits the paired cache at the tested normal view. The capacity cliff applies to Water Lab coverage/oriented modes1/2. Full-history original tolerance results must not be described as bit-exact. Physical performance remains unmeasured."
     },
     {
@@ -216,7 +216,7 @@
       "configuration": "C2 structural change retained in selected311; sealed C2source950 and Kit004cb372 remain exact CPU comparison products.",
       "user_facing_benefit": "Avoids constructing a full detached return value when the existing worker deliberately ignores it; publicstep API unchanged",
       "performance_effect": "Same-host ABC/CBA suspended-owner worker call mean47.501->29.043us(one),260.093->157.546us(eight),6961.374->118.344us(sparse6/4096); no solver or gameplayFPS claim",
-      "conditions_and_limits": "Inherited accepted-main inefficiency. Original 848 assertions per source, complete detached owner snapshots/native revisions, generation24/Step268/retirement118/mechanical156/Main125 and both portable launch profiles passed. No native rebuild, solver change or physical FPS claim.",
+      "conditions_and_limits": "Inherited accepted-main inefficiency. The original baseline/C1/C2 experiment passed848 assertions per source and preserved complete detached owner snapshots/native revisions. The separate C2 source95016ff passed generation24, Step268, retirement118, mechanical156 and original Main125, plus both portable launch profiles. These are retained C2 observations, not newly executed311 cases. Selected311 keeps the structural source change; its actual affected controls and ordinary launch results have their own receipts. No solver or physical FPS claim. The C2 experiment required no native rebuild; the later Water constructor correction used genuine7e.",
       "lock_scope": "Parent source review: eliminated discarded snapshot was constructed while the existing owner mutex was held. Reduced work is established; lock contention or response latency was not measured."
     },
     {
@@ -226,7 +226,7 @@
       "configuration": "C2 structural change retained in selected311; sealed C2source950 and Kit004cb372 remain exact CPU comparison products.",
       "user_facing_benefit": "Builds detached published actor rows once and preserves copying of every other owner field",
       "performance_effect": "Snapshotmean17.635->16.194us(one),97.450->84.648us(eight),6030.132->68.758us(sparse6/4096);432retained64-callblocks across experiment; block tails not individual-call latency",
-      "conditions_and_limits": "Inherited accepted-main inefficiency. Original 848 assertions per source, complete detached owner snapshots/native revisions, generation24/Step268/retirement118/mechanical156/Main125 and both portable launch profiles passed. No native rebuild, solver change or physical FPS claim."
+      "conditions_and_limits": "Inherited accepted-main inefficiency. The original baseline/C1/C2 experiment passed848 assertions per source and preserved complete detached owner snapshots/native revisions. The separate C2 source95016ff passed generation24, Step268, retirement118, mechanical156 and original Main125, plus both portable launch profiles. These are retained C2 observations, not newly executed311 cases. Selected311 keeps the structural source change; its actual affected controls and ordinary launch results have their own receipts. No solver or physical FPS claim. The C2 experiment required no native rebuild; the later Water constructor correction used genuine7e."
     },
     {
       "id": "consumer-needed-vapour-proof",
