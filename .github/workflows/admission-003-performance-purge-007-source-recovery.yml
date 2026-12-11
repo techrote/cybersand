@@ -1,0 +1,58 @@
+name: CyberSand007 exact source recovery patches
+on:
+  push:
+    branches: [integration/admission-003-performance-purge-007-source-recovery]
+    paths:
+      - .github/performance-purge-007-source-recovery-request.json
+permissions:
+  contents: read
+concurrency:
+  group: purge007-source-recovery-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+jobs:
+  recovery:
+    name: Verify exact recoverable source trees
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out isolated recovery helpers
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+      - name: Use pinned Python major and minor
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Original provider policy and Python syntax
+        timeout-minutes: 3
+        run: |
+          python tools/ci/check_ci_provider_policy.py --root .
+          python -m py_compile tools/admission_003/performance_purge_007/build_source_recovery.py
+      - name: Recover and reconstruct each exact source tree
+        timeout-minutes: 12
+        run: |
+          python tools/admission_003/performance_purge_007/build_source_recovery.py --request .github/performance-purge-007-source-recovery-request.json --output build/source-recovery
+      - name: Preserve exact reconstruction results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cybersand007-source-recovery-checks-${{ github.run_id }}
+          path: |
+            build/source-recovery/SOURCE-RECOVERY-RESULT.json
+            .github/performance-purge-007-source-recovery-request.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Publish verified source recovery
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: CYBERSAND-007-Checkpoint013-Source-Recovery-${{ github.run_id }}
+          path: build/source-recovery/CYBERSAND-007-Checkpoint013-Source-Recovery.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90

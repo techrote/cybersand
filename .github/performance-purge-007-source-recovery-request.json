@@ -1,0 +1,99 @@
+{
+  "schema": "cybersand007.source-patch-recovery-request.v1",
+  "id": "checkpoint013-source-recovery-001",
+  "base": {
+    "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+    "tree": "907bb921f42375afae6b2b909019b5682c7a3ecc"
+  },
+  "documentation_source": "067fef081b46f6c67ac50ec41bb2b629a016b8de",
+  "arms": [
+    {
+      "id": "accepted-main",
+      "role": "accepted reference",
+      "source": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e"
+    },
+    {
+      "id": "selected-c2",
+      "role": "selected delivered experimental candidate",
+      "source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+      "tree": "dbf8919aa82bb04ae9a0c5b7e99236acf5950f46"
+    },
+    {
+      "id": "published-checkpoint013",
+      "role": "published report checkpoint; C2 production",
+      "source": "067fef081b46f6c67ac50ec41bb2b629a016b8de",
+      "tree": "fc9e15793f106b15596c9c82521623ea79155a82"
+    },
+    {
+      "id": "prior-007",
+      "role": "CPU reference delivered in Kit004",
+      "source": "cb372da107f94e37d151ad29543889fec035fc38",
+      "tree": "9d606375f66f302450c3b725839c341a6dc55152"
+    },
+    {
+      "id": "isolated-c1",
+      "role": "first actor-copy ablation",
+      "source": "fde8bff68e47b4ceaea6da4c861491b4f8d8af7f"
+    },
+    {
+      "id": "optional-abc",
+      "role": "optional donor integration, not accepted default",
+      "source": "92a0f370a2bfe0acd7121483c4a8293ee16a0110",
+      "tree": "50a4b5b714c404faa381b9465ad8b2c8c1c1a8c3"
+    },
+    {
+      "id": "donor-006a",
+      "role": "exact delivered donor",
+      "source": "7b787afcce87a8c0570496ccb218a2238affdd0e",
+      "tree": "b80c308a874e0348488f0d964955748cf51854c8"
+    },
+    {
+      "id": "donor-006b",
+      "role": "exact delivered donor",
+      "source": "940f9b4e5731da2df3831e94fc73f01db6d38406",
+      "tree": "bbf89b71f5702f690804f508f68264394ec4c91e"
+    },
+    {
+      "id": "donor-006c",
+      "role": "exact delivered donor",
+      "source": "97ade22179d0e3bfbed51e735a467394b6e61ba2",
+      "tree": "1c98096a76c4bb5d821c04145188578a1fc9a877"
+    },
+    {
+      "id": "native-water-transition",
+      "role": "genuine fresh compiled source; full application qualification separate",
+      "source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+      "tree": "38dfe45d00c096e176c24a340664a68ed153b593"
+    },
+    {
+      "id": "application-water-transition",
+      "role": "isolated application component; qualified runtime not inferred",
+      "source": "6aeb587e45db7d5d7fdeb07d81b701e414d4fd5f",
+      "tree": "c9c3b88d9cc01ee48d114f7ea9e32e69a9eb099e"
+    },
+    {
+      "id": "combined-water-transition",
+      "role": "isolated C3 candidate, controls pending at checkpoint013",
+      "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+      "tree": "9c38075f3ed762ff246de1948956bdb9801c70ed"
+    },
+    {
+      "id": "optional-006b-step-quiescence",
+      "role": "preserved rejected-as-default optional donor",
+      "source": "33617b3fdf2c1b4984e863c2afbe3d8ae5f6f9d1",
+      "tree": "34e51a3c188ea547bb4b67a899bc397b8092d175"
+    }
+  ],
+  "original_local_alternatives": {
+    "recovery": "https://chatgpt.com/library?file_id=libfile_37ae4954afc081919c6e0e07e074cdd0&account_id=personal",
+    "archive_sha256": "b5f249582e86f460a35c4ea4274af2cc4ac3d36e36731037c489bfadb35ddbb8",
+    "source_bundle_sha256": "33ab4d4e1e28d54d0456ed22944dc1f6d1f2e2713413dd4150c77814d7eb7f69",
+    "note": "Earlier local alternatives remain in the original recovery004; abbreviated local commit identifiers are not asserted to be public GitHub commits.",
+    "step_status_source": "522210f43d8a803570e9b14239154c97ad7e88c6",
+    "step_status_local_branch": "mission007/native"
+  },
+  "physical_acceptance": false,
+  "merge_authorized": false,
+  "full_campaign": false,
+  "native_build": false
+}
