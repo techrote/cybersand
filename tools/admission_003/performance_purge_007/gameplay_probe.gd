@@ -276,11 +276,8 @@ func timed_actions() -> void:
 		edit_sequence += 1
 		next_edit_usec = now+500000
 
-func active_fixture() -> bool:
-	return fixture in ["water","sandwater","ocean","botanical","mechanical"]
-
 func run_window() -> bool:
-	var active := active_fixture()
+	var active := fixture in ["water","sandwater","ocean","botanical","mechanical"]
 	if active and not bench.toggle_pause(): return fail("ordinary Play refused")
 	# Warm up the actual requested world and material program. Excluded entirely.
 	var warmup_end := Time.get_ticks_msec()+5000
@@ -348,7 +345,6 @@ func finish() -> void:
 	var library := "cybersand_native.windows.x86_64.dll" if OS.get_name()=="Windows" else "libcybersand_native.linux.x86_64.so"
 	var environment := {}
 	for key: String in ["CYBERSAND_PALETTE_RGBA_CACHE","CYBERSAND_VAPOUR_SEED_SCAN","CYBERSAND_WATER_NEIGHBOUR_REUSE_006A",
-		"CYBERSAND_RENDER_PADDED_COPY","CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES",
 		"CYBERSAND_EXACT_MATERIAL_UPLOAD","CYBERSAND_EXPERIMENTAL_EMISSION_REUSE","CYBERSAND_NATIVE_OWNER_POLICY",
 		"CYBERSAND_NATIVE_CADENCE_MODE","CYBERSAND_NATIVE_STEP_QUIESCENCE","CYBERSAND_NATIVE_STEP_STATUS",
 		"CYBERSAND_PALETTE_CACHE","CYBERSAND_PALETTE_MATERIAL_DOMAIN","CYBERSAND_PALETTE_STATIC_REGION_CACHE"]:
