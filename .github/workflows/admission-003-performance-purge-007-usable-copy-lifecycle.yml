@@ -1,0 +1,151 @@
+name: Admission003 performance purge007 C2 original application and portable
+on:
+  push:
+    branches: [integration/admission-003-performance-purge-007-usable-copy]
+    paths: ['.github/performance-purge-007-usable-copy-lifecycle-request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: performance-purge-007-usable-copy-lifecycle
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+jobs:
+  original-c2:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/admission-003-performance-purge-007-usable-copy'
+    runs-on: windows-2022
+    timeout-minutes: 240
+    steps:
+      - name: Preserve exact source bytes
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            tools/ci
+            tools/admission_003/performance_purge_007
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Compile support and enforce provider policy
+        shell: pwsh
+        run: |
+          python -m py_compile tools/admission_003/performance_purge_007/prepare_hosted_controls.py tools/admission_003/performance_purge_007/run_main60_control.py tools/admission_003/performance_purge_007/run_usable_copy_controls.py tools/admission_003/performance_purge_007/recover_copy_population.py tools/admission_003/performance_purge_007/assemble_c2_standalone.py tools/admission_003/performance_purge_007/verify_c2_portable.py
+          if ($LASTEXITCODE -ne 0) { throw 'Support syntax failed' }
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { throw 'CI provider policy failed' }
+          python -c "import json,pathlib; r=json.loads(pathlib.Path('.github/performance-purge-007-usable-copy-lifecycle-request.json').read_text()); assert r['source']=='95016ffcb4cb6315a30498928ff9cd7ee1645e35' and r['merge_authorized'] is False and r['native_build'] is False and r['mature_retry'] is False; print(r)"
+          if ($LASTEXITCODE -ne 0) { throw 'Fixed C2 request differs' }
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 95016ffcb4cb6315a30498928ff9cd7ee1645e35
+          path: apps/c2
+          fetch-depth: 1
+          filter: blob:none
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            godot
+            native
+            materials
+            tools
+            third_party
+            examples
+            fixtures
+            docs/reference
+            research/rapier-backend-repair-001
+            .github
+      - name: Recover exact compiled and literal reference objects
+        shell: pwsh
+        timeout-minutes: 10
+        run: |
+          foreach ($source in @('5feaf97c9bde0525b360bbb3f25a978d75aaddc6','cb372da107f94e37d151ad29543889fec035fc38')) {
+            git -C apps/c2 fetch --no-tags --depth=1 origin $source
+            if ($LASTEXITCODE -ne 0) { throw 'Original exact source recovery failed' }
+          }
+          python -c "import pathlib,subprocess; p=pathlib.Path('build/c2-control/source'); p.mkdir(parents=True); data=subprocess.check_output(['git','-C','apps/c2','diff','--binary','--full-index','cb372da107f94e37d151ad29543889fec035fc38','95016ffcb4cb6315a30498928ff9cd7ee1645e35','--']); (p/'C2-SOURCE-PATCH.diff').write_bytes(data)"
+          if ($LASTEXITCODE -ne 0) { throw 'Exact recoverable source patch unavailable' }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cybersand007-focused-authenticated-inputs-48692024718
+          run-id: 48692024718
+          github-token: ${{ github.token }}
+          path: build/exact-inputs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cybersand007-usable-copy-bb9dd1c418831e8440ca6dd34ac338b1866894dd-48696410064
+          run-id: 48696410064
+          github-token: ${{ github.token }}
+          path: build/prior-copy
+      - name: Preserve complete prior raw copy population without repeating measurements
+        shell: pwsh
+        run: |
+          python tools/admission_003/performance_purge_007/recover_copy_population.py --input build/prior-copy --output build/c2-control/prior-copy
+          if ($LASTEXITCODE -ne 0) { throw 'Original raw population or receipt join failed' }
+      - name: C2 original lifecycle and Main60 controls
+        shell: pwsh
+        timeout-minutes: 165
+        run: |
+          $began = python -c "import time; print(time.monotonic())"
+          if ($LASTEXITCODE -ne 0) { throw 'Shared campaign clock unavailable' }
+          python tools/admission_003/performance_purge_007/run_usable_copy_controls.py --repo apps/c2 --expected-source 95016ffcb4cb6315a30498928ff9cd7ee1645e35 --inputs build/exact-inputs --output build/c2-control/lifecycle --mode lifecycle --campaign-started $began
+          if ($LASTEXITCODE -ne 0) { throw 'Original C2 lifecycle population failed; preserve evidence' }
+          python -c "import sys,time; remaining=9000.0-(time.monotonic()-float(sys.argv[1])); assert remaining>=2700.0, 'Incomplete: original import/Main60/cleanup/metadata cannot fit remaining campaign budget'; print('Original Main60 admission seconds remaining:',remaining)" $began
+          if ($LASTEXITCODE -ne 0) { throw 'Original complete Main60 budget unavailable' }
+          python tools/admission_003/performance_purge_007/run_main60_control.py --repo apps/c2 --expected-source 95016ffcb4cb6315a30498928ff9cd7ee1645e35 --godot-archive build/exact-inputs/godot-4.7.zip --case main --observe-process-tree --output build/c2-control/main
+          if ($LASTEXITCODE -ne 0) { throw 'Original C2 Main60 failed; preserve evidence' }
+      - name: Assemble separately named C2 portable after original gates
+        shell: pwsh
+        timeout-minutes: 20
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python tools/admission_003/performance_purge_007/assemble_c2_standalone.py --repo apps/c2 --output build/c2-product
+          if ($LASTEXITCODE -ne 0) { throw 'Exact C2 standalone construction failed' }
+      - name: Original complete portable verification and ordinary candidate/literal play
+        shell: pwsh
+        timeout-minutes: 15
+        run: |
+          python tools/admission_003/performance_purge_007/verify_c2_portable.py --construction build/c2-product --output build/c2-launch
+          if ($LASTEXITCODE -ne 0) { throw 'Original C2 portable launch failed; keep artifact and adverse evidence' }
+      - name: Preserve original controls, raw populations and source custody
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 8
+        with:
+          name: cybersand007-c2-original-controls-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            build/c2-control/
+            build/c2-launch/receipts/
+            build/c2-launch/C2-PORTABLE-LAUNCH.json
+            build/c2-product/receipts/
+            build/c2-product/product/C2-PRODUCT.json
+            build/exact-inputs/qualification-inputs.json
+            tools/admission_003/performance_purge_007/USABLE-COPY-RESULTS-007.md
+            tools/admission_003/performance_purge_007/USABLE-COPY-RESULTS-007.json
+            .github/performance-purge-007-usable-copy-lifecycle-request.json
+          retention-days: 90
+          if-no-files-found: error
+          compression-level: 3
+      - name: Preserve exact separate C2 evaluator
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 8
+        with:
+          name: cybersand007-c2-copy-candidate-windows-${{ github.run_id }}
+          path: build/c2-product/product/CYBERSAND-007-C2-Copy-Candidate-Windows.zip
+          retention-days: 90
+          if-no-files-found: ignore
+          compression-level: 0

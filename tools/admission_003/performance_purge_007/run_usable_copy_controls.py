@@ -21,6 +21,8 @@ SOURCES = {
 }
 NAMES = ("test_usables", "test_physical_usables_runtime",
          "test_workbench_actor_equipment_extent", "test_workbench_actor_composition_native")
+LIFECYCLE_NAMES = ("test_render_world_generation", "test_workbench_step_completion_admission",
+                   "test_workbench_response_retirement", "test_cumulative_mechanical_scene_lifecycle")
 RECEIPT = "5a7a07a300cfc3f0d730e90f14610aea4a1893d712c8a5e7044d0cbfc382ecb8"
 ALLOWANCE = 9000.0
 OWNERS = {"one":[0], "eight":[0,1,2,3,4,5,6,7],
@@ -122,7 +124,7 @@ def main():
     parser.add_argument("--expected-source",choices=tuple(SOURCES),required=True)
     parser.add_argument("--inputs",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
-    parser.add_argument("--mode",choices=("controls","probe"),required=True)
+    parser.add_argument("--mode",choices=("controls","probe","lifecycle"),required=True)
     parser.add_argument("--campaign-started",type=float,required=True)
     parser.add_argument("--controls-receipt",type=Path)
     args = parser.parse_args()
@@ -154,12 +156,15 @@ def main():
             before=adapter.retained_state(repo,args.expected_source,original,common,custody)
             godot,engine=windows.prepare_godot(inputs/"godot-4.7.zip")
         report.update(before=before,engine=engine,adapter_sha256=runner.sha256(Path(__file__)))
-        if args.mode=="controls":
+        if args.mode in ("controls","lifecycle"):
+            require(args.mode!="lifecycle" or args.expected_source=="95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+                    "The additional lifecycle population is C2-only")
+            selected_names=NAMES if args.mode=="controls" else LIFECYCLE_NAMES
             discovered=runner.discover_cases()
             cases=[]
-            for name in NAMES:
+            for name in selected_names:
                 found=[case for case in discovered if case.name==name]
-                require(len(found)==1 and not found[0].requires_display,"Original focused registration differs")
+                require(len(found)==1,"Original focused registration differs")
                 cases.extend(found)
             cases.insert(0,runner.Case("import",("--editor","--quit"),
                                       runner.execution_policy.watchdog_seconds("godot_import_seconds"),3.0))
