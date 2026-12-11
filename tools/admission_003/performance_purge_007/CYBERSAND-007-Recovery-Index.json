@@ -1,16 +1,16 @@
 {
   "schema": "cybersand.performance-purge007.recovery-index.v1",
-  "as_of_utc": "2026-12-11T02:26:00Z",
+  "as_of_utc": "2026-12-11T02:47:00Z",
   "disposition": "Experimental / Draft / HOLD",
   "merge_authorized": false,
   "accepted_main": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
   "published_B": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
-  "selected_application": "cb372da107f94e37d151ad29543889fec035fc38",
-  "selected_tree": "9d606375f66f302450c3b725839c341a6dc55152",
-  "selected_godot_tree": "b6c50acd27c115ea18d8c56f998c42236b405fb6",
+  "selected_application": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+  "selected_tree": "dbf8919aa82bb04ae9a0c5b7e99236acf5950f46",
+  "selected_godot_tree": "ee4fcd87a78e5105663fe130a65fb2d4e31b2d35",
   "assigned_branch": "integration/admission-003-performance-purge-007",
   "principal_pr": "https://github.com/techrote/cybersand/pull/966",
-  "branch_checkpoint_before_this_update": "3f4686aa0f362621b3816ef8e4f4ed9f49a0c9c9",
+  "branch_checkpoint_before_this_update": "ad36796a9d10de0c33210bf00ba24d83ed37a988",
   "current_downloads": "WINDOWS-PRODUCT-INDEX.json",
   "products": [
     {
@@ -682,7 +682,8 @@
       "executed_for_candidate": false
     },
     "cold90": "Outstanding; ordinary readiness is not substituted",
-    "physical_owner_comparison": "Outstanding"
+    "physical_owner_comparison": "Outstanding",
+    "latest": "CYBERSAND-007-EXECUTED-FOCUSED-EVIDENCE.json"
   },
   "local_raw_at_risk": {
     "host_status": "failed / exec-server502",
@@ -808,10 +809,159 @@
   },
   "current_isolated_usable_copy": {
     "branch": "integration/admission-003-performance-purge-007-usable-copy",
-    "checkpoint": "bb9dd1c418831e8440ca6dd34ac338b1866894dd",
+    "checkpoint": "23407eaf61b28b135f1a9515b0eec679fadb0dba",
     "first": "fde8bff68e47b4ceaea6da4c861491b4f8d8af7f",
     "second": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
-    "selected_product_modified": false,
-    "application_followup": "pending"
-  }
+    "selected_product_modified": true,
+    "application_followup": "PASS",
+    "product": {
+      "id": "c2-007",
+      "name": "Selected 007 C2 CPU copy candidate",
+      "source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+      "tree": "dbf8919aa82bb04ae9a0c5b7e99236acf5950f46",
+      "godot_tree": "ee4fcd87a78e5105663fe130a65fb2d4e31b2d35",
+      "run": 48699589490,
+      "job": 149695514449,
+      "artifact": 16481055979,
+      "file": "CYBERSAND-007-C2-Copy-Candidate-Windows.zip",
+      "bytes": 103923774,
+      "sha256": "4d3de64332e7c82cc0c13b655e6accc8aa9cbe957580c792f57ba6e160fe71c9",
+      "outer_bytes": 103923974,
+      "outer_sha256": "15b650a415ba83f3c39909e297cbc89b7a0dca93fb4625d0fec3cadcca0e0e57",
+      "package_sha256": "777cd02d805fceb1fc5bbf2bb898444ef55edd49b686e90a58d7640df4fc6a85",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48699589490/artifacts/16481055979",
+      "status": "PASS — focused controls, construction and both actual ordinary launch routes",
+      "immutable_files": 1927,
+      "native_build": false,
+      "native_compiled_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+      "rapier_compiled_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "profile_scope": "Both profiles retain C2 source; literal switches only existing rendering/seed/padded settings. Compare cb372 candidate for the usable-copy reference.",
+      "physical_owner_acceptance": false,
+      "merge_authorized": false,
+      "expiry": "2027-03-11",
+      "ordinary": [
+        {
+          "profile": "candidate",
+          "status": "PASS",
+          "returncode": 0,
+          "readiness_ok": true,
+          "generation": 2,
+          "first_draw_generation": 2,
+          "first_requested_world_drawn": true,
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+          "log_sha256": "a6dc8f34a584eb0fa0692a173df19f3d6801abc75769e12d614b58060803120c"
+        },
+        {
+          "profile": "literal",
+          "status": "PASS",
+          "returncode": 0,
+          "readiness_ok": true,
+          "generation": 2,
+          "first_draw_generation": 2,
+          "first_requested_world_drawn": true,
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+          "log_sha256": "f8a0e3e3c00951e5107c3957f5a333ea8a05ab4ca80fcda8a0c47d09db30ccda"
+        }
+      ],
+      "original_controls": {
+        "generation": 24,
+        "step": 268,
+        "response_retirement": 118,
+        "mechanical_lifecycle": 156,
+        "main60": 125,
+        "failures": 0,
+        "original_assertions_and_watchdogs_unchanged": true
+      },
+      "evidence": {
+        "artifact": 16481740047,
+        "bytes": 8098054,
+        "sha256": "cc29911109faf6dfb84184c2256d8ecb6827908346dc761408843216033bf45c",
+        "url": "https://github.com/techrote/cybersand/actions/runs/48699589490/artifacts/16481740047"
+      },
+      "known_limits": [
+        "C2 literal mode retains both structural CPU copy changes; compare cb372 candidate for the old copy implementation.",
+        "No physical TITAN RTX result or sustained gameplay FPS claim.",
+        "Original Mature timeout remains failed; this actor-copy change has not demonstrated a Mature correction.",
+        "Public PF-bulk-to-Water-Feel Apply rejection was observed on cb372; C2 does not change that transition. Separate correction is under investigation."
+      ]
+    }
+  },
+  "previous_selected_application": "cb372da107f94e37d151ad29543889fec035fc38",
+  "selected_product": {
+    "id": "c2-007",
+    "name": "Selected 007 C2 CPU copy candidate",
+    "source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+    "tree": "dbf8919aa82bb04ae9a0c5b7e99236acf5950f46",
+    "godot_tree": "ee4fcd87a78e5105663fe130a65fb2d4e31b2d35",
+    "run": 48699589490,
+    "job": 149695514449,
+    "artifact": 16481055979,
+    "file": "CYBERSAND-007-C2-Copy-Candidate-Windows.zip",
+    "bytes": 103923774,
+    "sha256": "4d3de64332e7c82cc0c13b655e6accc8aa9cbe957580c792f57ba6e160fe71c9",
+    "outer_bytes": 103923974,
+    "outer_sha256": "15b650a415ba83f3c39909e297cbc89b7a0dca93fb4625d0fec3cadcca0e0e57",
+    "package_sha256": "777cd02d805fceb1fc5bbf2bb898444ef55edd49b686e90a58d7640df4fc6a85",
+    "url": "https://github.com/techrote/cybersand/actions/runs/48699589490/artifacts/16481055979",
+    "status": "PASS — focused controls, construction and both actual ordinary launch routes",
+    "immutable_files": 1927,
+    "native_build": false,
+    "native_compiled_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+    "rapier_compiled_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+    "profile_scope": "Both profiles retain C2 source; literal switches only existing rendering/seed/padded settings. Compare cb372 candidate for the usable-copy reference.",
+    "physical_owner_acceptance": false,
+    "merge_authorized": false,
+    "expiry": "2027-03-11",
+    "ordinary": [
+      {
+        "profile": "candidate",
+        "status": "PASS",
+        "returncode": 0,
+        "readiness_ok": true,
+        "generation": 2,
+        "first_draw_generation": 2,
+        "first_requested_world_drawn": true,
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+        "log_sha256": "a6dc8f34a584eb0fa0692a173df19f3d6801abc75769e12d614b58060803120c"
+      },
+      {
+        "profile": "literal",
+        "status": "PASS",
+        "returncode": 0,
+        "readiness_ok": true,
+        "generation": 2,
+        "first_draw_generation": 2,
+        "first_requested_world_drawn": true,
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+        "log_sha256": "f8a0e3e3c00951e5107c3957f5a333ea8a05ab4ca80fcda8a0c47d09db30ccda"
+      }
+    ],
+    "original_controls": {
+      "generation": 24,
+      "step": 268,
+      "response_retirement": 118,
+      "mechanical_lifecycle": 156,
+      "main60": 125,
+      "failures": 0,
+      "original_assertions_and_watchdogs_unchanged": true
+    },
+    "evidence": {
+      "artifact": 16481740047,
+      "bytes": 8098054,
+      "sha256": "cc29911109faf6dfb84184c2256d8ecb6827908346dc761408843216033bf45c",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48699589490/artifacts/16481740047"
+    },
+    "known_limits": [
+      "C2 literal mode retains both structural CPU copy changes; compare cb372 candidate for the old copy implementation.",
+      "No physical TITAN RTX result or sustained gameplay FPS claim.",
+      "Original Mature timeout remains failed; this actor-copy change has not demonstrated a Mature correction.",
+      "Public PF-bulk-to-Water-Feel Apply rejection was observed on cb372; C2 does not change that transition. Separate correction is under investigation."
+    ]
+  },
+  "waterlab_failure": "WATERLAB-FAILURE-OPERANDS-007.json",
+  "mature_windows_analysis": "MATURE-WINDOWS-ADVERSE-ADDENDUM-007.json"
 }

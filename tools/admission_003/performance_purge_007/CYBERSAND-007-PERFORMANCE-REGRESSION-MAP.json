@@ -1,7 +1,7 @@
 {
   "schema": "cybersand.performance-purge007.regression-map.v1",
-  "as_of_utc": "2026-12-11T02:26:00Z",
-  "product_source": "cb372da107f94e37d151ad29543889fec035fc38",
+  "as_of_utc": "2026-12-11T02:47:00Z",
+  "product_source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
   "accepted_main": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
   "published_B": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
   "merge_authorized": false,
@@ -279,7 +279,9 @@
       "actual_runtime_cost": "Same-host ABC/CBA suspended-owner worker call mean47.501->29.043us(one),260.093->157.546us(eight),6961.374->118.344us(sparse6/4096); no solver or gameplayFPS claim",
       "user_facing_benefit": "Avoids constructing a full detached return value when the existing worker deliberately ignores it; publicstep API unchanged",
       "recommendation": "SIMPLIFY",
-      "qualification": "Inherited in acceptedmain. Original848assertions/source and exact owner snapshots/native revision passed; Main/lifecycle followup pending; nativebinaryunchanged."
+      "qualification": "Inherited accepted-main inefficiency. Original 848 assertions per source, complete detached owner snapshots/native revisions, generation24/Step268/retirement118/mechanical156/Main125 and both portable launch profiles passed. No native rebuild, solver change or physical FPS claim.",
+      "selected_product": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+      "product_artifact": 16481055979
     },
     {
       "id": "usable-duplicate-publication",
@@ -292,7 +294,9 @@
       "actual_runtime_cost": "Snapshotmean17.635->16.194us(one),97.450->84.648us(eight),6030.132->68.758us(sparse6/4096);432retained64-callblocks across experiment; block tails not individual-call latency",
       "user_facing_benefit": "Builds detached published actor rows once and preserves copying of every other owner field",
       "recommendation": "SIMPLIFY",
-      "qualification": "Inherited accepted-main inefficiency, not cumulative regression. Full detachedowner snapshots/native revision equal; publicmutability/originalcontrols passed; applicationfollowup pending."
+      "qualification": "Inherited accepted-main inefficiency. Original 848 assertions per source, complete detached owner snapshots/native revisions, generation24/Step268/retirement118/mechanical156/Main125 and both portable launch profiles passed. No native rebuild, solver change or physical FPS claim.",
+      "selected_product": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+      "product_artifact": 16481055979
     },
     {
       "id": "consumer-needed-vapour-proof",
@@ -307,7 +311,7 @@
       "qualification": "Do not rewrite originaltest; source scope decision required. Normallyenabledconsumer and selectednativebitmap alreadyremoveavoidablecost."
     }
   ],
-  "production_godot_tree": "b6c50acd27c115ea18d8c56f998c42236b405fb6",
+  "production_godot_tree": "ee4fcd87a78e5105663fe130a65fb2d4e31b2d35",
   "observed_windows_presentation": {
     "source_run": 48679567466,
     "renderer": "ANGLE/D3D11 WARP",
@@ -567,5 +571,13 @@
     },
     "conclusion": "These payload duplication and measured callback spans do not dominate the retained WARP interval. ImageTexture.update inclusive wall time dominates. Driver wait, graphics execution, CPU scheduling and owner GPU effects remain unseparated.",
     "no_off_on_speedup_claim": true
+  },
+  "waterlab_transition_adverse": {
+    "source": "cb372da107f94e37d151ad29543889fec035fc38",
+    "status": "public Apply refused",
+    "cause_operand": "Water Apply + Reset rejected; pressure bulk transport requires PressureFlow Water, no wave_flow and <= 4x4 activity blocks per chunk",
+    "frame_population": 0,
+    "report": "WATERLAB-FAILURE-OPERANDS-007.json",
+    "recommendation": "Correct scoped construction-policy transition; retain all Water solvers and controls."
   }
 }

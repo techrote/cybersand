@@ -1,83 +1,122 @@
 # CyberSand 007 — owner evaluation
 
-**Experimental / Draft / HOLD.** No merge or accepted-default change is authorized.
+**Experimental / Draft / HOLD.** PR #966 remains Draft. No merge or accepted-default change is authorized.
 
-## Download and play
+## Downloads
 
-[Download seven-source Comparison Kit004](https://github.com/techrote/cybersand/actions/runs/48694062055/artifacts/16478630533).
-Extract the downloaded GitHub wrapper, then `CYBERSAND-007-Exact-Source-Comparison-Kit-004.zip`
-into a fresh folder. Keep `engine` and `arms` together. No manual engine,
-native DLL or runtime installation is needed.
+[Seven-source comparison kit](https://github.com/techrote/cybersand/actions/runs/48694062055/artifacts/16478630533)
+contains accepted main, published B, exact 006A/006B/006C, the earlier selected
+007 source and the optional ABC integration.
 
-- **000PLAY.bat:** ordinary selected CPU candidate.
-- **001COMPARE.bat:** choose accepted main, published B, exact006A/006B/006C, selected007 or optionalABC and an available profile.
-- **002BENCHMARK.bat:** declared14-entry physical sequence, forward then reverse.
-- **003SINGLE-BENCHMARK.bat:** choose a source/profile and individual workload.
-- **004COLLECT-RESULTS.bat:** collect complete retained evidence for return.
+[New C2 CPU-copy evaluator](https://github.com/techrote/cybersand/actions/runs/48699589490/artifacts/16481055979)
+contains the newly selected experimental application, source `95016ff...`.
+Download both for a direct comparison with the earlier `cb372...` candidate.
+The original seven-source kit is unchanged.
 
-The selected default preserves material finishes, both material histories, HDR
-emission/glow, Water choices and Workbench functionality. CompactRGBA, Water-neighbour
-reuse and exact upload/emission reuse are explicit optional profiles. Owner-plus-one
-uses the genuine006B native runtime only in006B/ABC; Stepquiescence remainsOFF.
+Extract each downloaded Actions wrapper, then its named inner ZIP into a separate
+fresh folder. No engine, DLL, Python or runtime installation is required.
+Keep the comparison kit's `engine` and `arms` folders together.
 
-Water Lab is at **Controls > Tools & settings > Labs > Water Lab**.
-Ordinary Water parameters remain available in Workbench. Each source keeps separate
-user data. Use compatible copied saves for manual same-world comparison.
+## Ordinary play and configuration
+
+In either product, **000PLAY.bat** opens ordinary play.
+
+The comparison kit provides:
+
+- **001COMPARE.bat:** choose one of seven sources and its available profiles.
+- **002BENCHMARK.bat:** run the declared 14-entry physical comparison sequence.
+- **003SINGLE-BENCHMARK.bat:** select an individual source, profile and workload.
+- **004COLLECT-RESULTS.bat:** collect the retained results.
+
+The separate C2 evaluator provides:
+
+- **001CONFIGURE.bat:** select its candidate or literal settings.
+- **002BENCHMARK.bat:** run its packaged common gameplay observer.
+- **003VERIFY.bat:** verify delivered file hashes.
+
+Both C2 profiles contain the structural CPU-copy improvements. Its literal setting
+restores existing seed, padded-copy and rendering selectors; it does not restore
+the discarded actor copies. Compare Kit004's `cb372...` candidate against C2's
+`95016ff...` candidate to isolate that change.
+
+Material finishes, both material histories, HDR emission and glow remain.
+Compact RGBA, Water-neighbour reuse, exact upload and emission reuse are optional
+comparison profiles. Owner-plus-one is available with the genuine 006B native
+runtime in the 006B/ABC arms. Step quiescence remains off.
+
+## Water and Workbench controls
+
+Water Lab is at **Controls > Tools & settings > Labs > Water Lab**. Ordinary Water
+solver and parameter settings remain available in Workbench. Each source uses
+separate user data; use compatible copied saves for manual comparisons.
+
+A specific public transition defect remains under correction: applying a Water
+Feel scenario from a PF bulk world can be rejected because the previous bulk
+construction options survive. Four new controls captured the refusal. Earlier
+navigation checks did not exercise this operation, and C2 does not claim to fix it.
+All original failure evidence is retained. Do not interpret the failed transition
+as a rendered performance result.
 
 ## Physical comparison
 
-Use the intended Windows11 / Ryzen5600X / TITAN RTX /1920×1080 machine.
-Keep the game foreground, other CyberSand instances closed, and the same display,
-power, solver, camera and worker settings across a paired comparison. Start with
-acceptedmain, B and selected007; then compare one optional mechanism at a time.
-The kit offers workers1/4/6, with6 requested by the default campaign.
+Use Windows 11, Ryzen 5 5600X, TITAN RTX and 1920×1080 for the intended acceptance
+comparison. Keep the game foreground and other CyberSand instances closed.
+Keep display, power, solver, camera and worker settings the same across each pair.
+
+Start with accepted main, B and the earlier 007 candidate, then compare the
+separate C2 candidate. Change one optional graphical or scheduling mechanism at a
+time. The kit offers one, four or six workers, with six requested by its default
+campaign.
 
 For a short initial campaign:
+
 `002BENCHMARK.bat -Seconds 10 -Repetitions 1 -Workers 6`
 
-For a better sustained comparison, use the default30-second windows and two
-forward/reverse repetitions, then repeat representative Water/SandWater, botanical,
-mechanical, moving-camera and editing conditions. Older-source unsupported
-features are reported rather than silently replaced by a different workload.
+Use the default 30-second windows and forward/reverse order for longer comparisons.
+Exercise Water, Sand/Water, botanical, mechanical, moving-camera and editing
+conditions. Unsupported older-source features must be distinguished from common
+workloads. All original solvers, physical work and capacity limits remain intact.
 
-The common observer excludes startup/warmup and freshly reinstalls active recipes
-at tickzero. Complete frame/upload populations, completed work, identities, actual
-view/content raster, settings and screenshots remain beside convenience summaries.
-Application draw intervals are not display scanout or measured GPU execution.
-NVIDIA utilization/memory is sampled only when the driver provides `nvidia-smi`.
+Startup and warmup are excluded by the common observer. It preserves complete
+frame and upload populations, completed work, source and runtime identities,
+actual view/content raster, settings and screenshots. Its frame intervals are
+application draw observations, not display scanout or measured GPU execution.
+NVIDIA utilization and memory are recorded only when the driver exposes them.
 
-Return the collected result ZIP together with any visible difference, input stall,
-frame spike or missing control. No ownerhardware performance result has yet been
-obtained, so no60FPS guarantee or graphical feature rejection is claimed.
+Return the collected result ZIP with any visible difference, input stall, frame
+spike or missing control. No TITAN RTX results have yet been obtained.
 
-## What this exact kit contains
+## Exact scope and verification
 
-Kit004 has **seven sources and25profiles**. Its common mechanical recipe is
-`water_evaluation`; its botanical recipe is youngwoodland. It does not include
-the later Extended observer, WaterFeelmode1/2 benchmark supplement, complete
-per-upload nested timers or cache-off profiles. Separate additive comparisons are
-under preparation and will have their own exact identities.
+Kit004 contains seven sources and 25 profiles. Its common mechanical recipe is
+`water_evaluation`; its botanical recipe is young woodland. It does not include
+the later Extended observer, Water Feel modes 1/2 supplement, complete nested
+publication timers, cache-off profiles or C2 production changes. Additional
+launchers have their own identities and execution receipts.
 
-The additional physical-usable copy candidate `95016ff...` has passed CPU/original
-controls but is outsideKit004 pending application/lifecycle followup. Do not
-interpret the current kit as already containing it.
+Kit004 passed ZIP CRC, 13,148 immutable checks, 12,899 exact-source payload checks,
+seven actual integrity batchfiles and 25 Windows PowerShell 5 profile parses.
+Its core and donor/ABC ordinary launch controls passed.
 
-## Verification and limits
+C2 passed 848 original usable controls per source in the three-source experiment,
+691 additional original application/lifecycle checks, and both packaged ordinary
+launches. All 1,927 immutable files and the manifest remained unchanged.
+Its native and Rapier runtimes retain their genuine compiled-source identities.
 
-The package passed fullCRC,13,148immutable checks,12,899source-payload checks,
-allseven actual integrity batchfiles and all25WindowsPowerShell5profile parses.
-Core and new donor/ABC ordinary launches passed their original readiness and
-natural-exit controls. These hosted launches useANGLE/WARP, not TITAN RTX.
+Hosted application checks used ANGLE/WARP. They establish the stated functional
+results, not hardware gameplay speed. The original Mature fixture failed its
+unchanged 1,200-second deadline after growth/rest. Original cold90, applicable
+broad qualification, historical participation and unticketed Step adjudication,
+and physical owner acceptance remain outstanding.
 
-OriginalMain60 and the focused numerical Windowsrender controls passed.
-The originalMature fixture **failed its unchanged1,200-second deadline** after
-growth/rest, duringdamage response. Originalcold90, applicable broad qualification,
-historical participation/unticketedStep adjudication and physicalowner acceptance
-remain separate. Nooriginalgate was rewritten.
+## Hashes and recovery
 
-InnerZIPSHA256:
-`6188e6c2dd7617d392e2e48284c9e856b463e7a8742e61ae6e6983c41de50620`.
-GitHubartifact retention currently ends **11March2027**.
-See [productindex](WINDOWS-PRODUCT-INDEX.json), [report](CYBERSAND-007-PERFORMANCE-PURGE-REPORT.md)
-and [recoveryindex](CYBERSAND-007-Recovery-Index.json) for exactsources, runtimes,
-available standaloneproducts, adverseevidence and preserved alternatives.
+| Inner ZIP | SHA256 |
+|---|---|
+| CYBERSAND-007-Exact-Source-Comparison-Kit-004.zip | `6188e6c2dd7617d392e2e48284c9e856b463e7a8742e61ae6e6983c41de50620` |
+| CYBERSAND-007-C2-Copy-Candidate-Windows.zip | `4d3de64332e7c82cc0c13b655e6accc8aa9cbe957580c792f57ba6e160fe71c9` |
+
+Current Actions artifact retention ends **11 March 2027**. The
+[product index](WINDOWS-PRODUCT-INDEX.json), [engineering report](CYBERSAND-007-PERFORMANCE-PURGE-REPORT.md)
+and [recovery index](CYBERSAND-007-Recovery-Index.json) identify all products, exact
+sources, genuine runtimes, preserved alternatives and adverse evidence.

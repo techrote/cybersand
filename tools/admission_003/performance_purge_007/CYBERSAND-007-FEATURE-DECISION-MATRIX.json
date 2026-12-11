@@ -1,10 +1,10 @@
 {
   "schema": "cybersand.performance-purge007.feature-decision-matrix.v1",
-  "as_of_utc": "2026-12-11T02:26:00Z",
+  "as_of_utc": "2026-12-11T02:47:00Z",
   "disposition": "Experimental / Draft / HOLD",
   "merge_authorized": false,
-  "product_source": "cb372da107f94e37d151ad29543889fec035fc38",
-  "product_tree": "9d606375f66f302450c3b725839c341a6dc55152",
+  "product_source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+  "product_tree": "dbf8919aa82bb04ae9a0c5b7e99236acf5950f46",
   "accepted_main": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
   "published_B": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
   "physical_gpu_acceptance": false,
@@ -212,19 +212,20 @@
       "id": "usable-discarded-snapshot",
       "feature": "Discarded physical-usable Step snapshot",
       "disposition": "SIMPLIFY",
-      "configuration": "Separate candidate fde8bff/95016ff; not in sealed cb372product",
+      "configuration": "Selected experimental C2 source950; separate portable. Immutable Kit004 retains cb372 reference.",
       "user_facing_benefit": "Avoids constructing a full detached return value when the existing worker deliberately ignores it; publicstep API unchanged",
       "performance_effect": "Same-host ABC/CBA suspended-owner worker call mean47.501->29.043us(one),260.093->157.546us(eight),6961.374->118.344us(sparse6/4096); no solver or gameplayFPS claim",
-      "conditions_and_limits": "Inherited in acceptedmain. Original848assertions/source and exact owner snapshots/native revision passed; Main/lifecycle followup pending; nativebinaryunchanged."
+      "conditions_and_limits": "Inherited accepted-main inefficiency. Original 848 assertions per source, complete detached owner snapshots/native revisions, generation24/Step268/retirement118/mechanical156/Main125 and both portable launch profiles passed. No native rebuild, solver change or physical FPS claim.",
+      "lock_scope": "Parent source review: eliminated discarded snapshot was constructed while the existing owner mutex was held. Reduced work is established; lock contention or response latency was not measured."
     },
     {
       "id": "usable-duplicate-publication",
       "feature": "Duplicate base actor copy during physical snapshot publication",
       "disposition": "SIMPLIFY",
-      "configuration": "Separate candidate95016ff; not in sealed cb372product",
+      "configuration": "Selected experimental C2 source950; separate portable. Immutable Kit004 retains cb372 reference.",
       "user_facing_benefit": "Builds detached published actor rows once and preserves copying of every other owner field",
       "performance_effect": "Snapshotmean17.635->16.194us(one),97.450->84.648us(eight),6030.132->68.758us(sparse6/4096);432retained64-callblocks across experiment; block tails not individual-call latency",
-      "conditions_and_limits": "Inherited accepted-main inefficiency, not cumulative regression. Full detachedowner snapshots/native revision equal; publicmutability/originalcontrols passed; applicationfollowup pending."
+      "conditions_and_limits": "Inherited accepted-main inefficiency. Original 848 assertions per source, complete detached owner snapshots/native revisions, generation24/Step268/retirement118/mechanical156/Main125 and both portable launch profiles passed. No native rebuild, solver change or physical FPS claim."
     },
     {
       "id": "consumer-needed-vapour-proof",
@@ -236,6 +237,6 @@
       "conditions_and_limits": "Do not rewrite originaltest; source scope decision required. Normallyenabledconsumer and selectednativebitmap alreadyremoveavoidablecost."
     }
   ],
-  "production_godot_tree": "b6c50acd27c115ea18d8c56f998c42236b405fb6",
-  "delivery_status": "Seven-source/25-profile Kit004 published and ordinary donor/ABC controls passed; original Main60 and focused Windows rendering passed; Mature original deadline failed. Supplemental WaterLab and isolated copy application controls pending."
+  "production_godot_tree": "ee4fcd87a78e5105663fe130a65fb2d4e31b2d35",
+  "delivery_status": "Seven-source Kit004 plus separately sealed and executed C2 portable"
 }

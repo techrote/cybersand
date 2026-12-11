@@ -4,7 +4,7 @@
 published Windows comparison kit and focused original controls. Main and PR #966
 remain unchanged. Hardware gameplay acceptance is outstanding.
 
-**Playable product:** [seven-source Windows Comparison Kit004](https://github.com/techrote/cybersand/actions/runs/48694062055/artifacts/16478630533),
+**Comparable reference product:** [seven-source Windows Comparison Kit004](https://github.com/techrote/cybersand/actions/runs/48694062055/artifacts/16478630533),
 200,105,780-byte inner ZIP, SHA256
 `6188e6c2dd7617d392e2e48284c9e856b463e7a8742e61ae6e6983c41de50620`.
 Extract the Actions wrapper and then the named kit ZIP. Run `000PLAY.bat`.
@@ -22,9 +22,13 @@ frame benchmarking.
 
 ## Current product decision
 
-Retain the original graphical presentation by default while simplifying two
-CPU operations: vapour-source classification and validated padded-row copying.
-The selected experimental launcher now uses this CPU candidate. Compact RGBA,
+The newly selected experimental CPU candidate is **C2, source `95016ffcb4cb6315a30498928ff9cd7ee1645e35`**.
+[Download its standalone Windows evaluator](https://github.com/techrote/cybersand/actions/runs/48699589490/artifacts/16481055979)
+and run `000PLAY.bat`. It retains the original graphical presentation and the earlier
+vapour-source classification and validated padded-row improvements. It additionally
+removes a discarded usable-owner snapshot and a duplicate actor-array copy.
+The sealed seven-source Kit004 retains `cb372...` as the exact earlier CPU reference.
+Its ordinary launcher has not been changed. Compact RGBA,
 006A Water-neighbour reuse, 006C exact upload reuse and 006C emission reuse are
 individually selectable, alongside their combined mode and the literal paths.
 The earlier sealed evaluator remains recoverable with its original profile.
@@ -80,8 +84,8 @@ framebuffers were exactly equal; the new 1920×1080/640×360 capacity case also
 matched direct rendering. Repeated canonical-source and private-writer mutation
 refusals passed. The original material-domain test passed 686 assertions.
 An initial wider-view timing comparison improved mean software frame intervals
-from 156.978 to 96.554 ms, with identical images. p99 did not improve. Actual Main,
-Windows ANGLE controls now passed as detailed below; physical owner testing remains outstanding.
+from 156.978 to 96.554 ms, with identical images. p99 did not improve. Actual Main and focused Windows ANGLE controls now passed
+as detailed below; physical owner testing remains outstanding.
 
 The native scan passed 1,084 assertions across 541 exact-byte cases and the 62
 original vapour-certificate assertions. Isolated scan timings improved roughly
@@ -175,7 +179,8 @@ Kit004 contains seven exact source arms and 25 profiles:
 | Exact 006A | `7b787afcce87a8c0570496ccb218a2238affdd0e` | Same genuine B native |
 | Exact 006B | `940f9b4e5731da2df3831e94fc73f01db6d38406` | `02ee99eb882890301af2946c4566ab8b64e587eb` |
 | Exact 006C | `97ade22179d0e3bfbed51e735a467394b6e61ba2` | Same genuine B native |
-| Selected CPU candidate | `cb372da107f94e37d151ad29543889fec035fc38` | Same genuine B native |
+| Kit004 earlier CPU candidate / C2 reference | `cb372da107f94e37d151ad29543889fec035fc38` | Same genuine B native |
+| New selected C2 standalone | `95016ffcb4cb6315a30498928ff9cd7ee1645e35` | Same genuine B native |
 | Optional ABC comparison | `92a0f370a2bfe0acd7121483c4a8293ee16a0110` | Genuine `02ee99eb...` |
 
 Only 006B and ABC receive the explicitly authenticated original 006B producer
@@ -184,7 +189,7 @@ pointers remain preserved as source-original provenance. The DLL is not relabele
 as compiled from the final donor or delivery helper commit. No native rebuild was
 needed.
 
-Root `000PLAY.bat` opens the selected CPU candidate. `001COMPARE.bat` selects
+Kit004's root `000PLAY.bat` opens its earlier `cb372...` CPU candidate. `001COMPARE.bat` selects
 sources/profiles. `002BENCHMARK.bat` runs the declared 14-entry physical sequence
 in forward/reverse order; `003SINGLE-BENCHMARK.bat` selects one comparison.
 `004COLLECT-RESULTS.bat` collects complete local results. Standalone accepted-main,
@@ -255,7 +260,7 @@ Kit004 is not modified in place.
 
 ## Focused correctness and adverse evidence
 
-Original focused source-exact controls passed for the selected source: generation
+Original focused source-exact controls passed for the earlier `cb372...` source: generation
 24, Step268, retirement118 and mechanical lifecycle156 assertions, totaling566.
 The ABC comparison at `92a0f370a2bfe0acd7121483c4a8293ee16a0110` also passed those566
 using the genuine `02ee99eb...` runtime. Primary canvas/write and separate-process
@@ -338,10 +343,72 @@ published rows. The measured operations use a suspended owner frame. These are
 CPU copy/call timings, not native solver throughput or gameplay FPS; reported
 tails are distributions of 64-call block averages, not single-call latency.
 
-C2 is a separate recoverable candidate, **not part of sealed Kit004 or its current
-ordinary default**. Focused C2-only application, generation, Step and lifecycle
-controls are underway before a separate evaluator decision. No graphical scope
-is reduced by either copy change.
+C2 is now the selected experimental CPU candidate and has a **separately sealed
+Windows evaluator**. It is not part of immutable Kit004. The exact C2 run
+[48699589490](https://github.com/techrote/cybersand/actions/runs/48699589490) passed
+original generation 24, Step 268, response-retirement 118, six mechanical lifecycle
+scenes 156 and graphical Main 125 checks: 691 additional original checks with
+unchanged fixtures and deadlines. Both extracted candidate/literal ordinary
+launch routes passed their original ready reader, matched completed draw generation
+2 and exited naturally with zero status. All 1,927 immutable files and the sealed
+manifest matched before and after execution. Full 163-file native/build byte and
+mode equivalence retained the genuine B native binary; no rebuild or relabeling.
+
+The inner evaluator is `CYBERSAND-007-C2-Copy-Candidate-Windows.zip`,
+103,923,774 bytes, SHA256
+`4d3de64332e7c82cc0c13b655e6accc8aa9cbe957580c792f57ba6e160fe71c9`.
+Both C2 profiles retain these structural copies being removed. Its literal setting
+restores the earlier seed/padded/render selectors only. Use Kit004's exact
+`cb372...` candidate as the CPU-copy reference. The
+[full isolated report](USABLE-COPY-RESULTS-007.md) and
+[432 original raw blocks](USABLE-COPY-RAW-POPULATION-007.json) remain available.
+
+The parent's independent source comparison found exactly three GDScript files,
+16 added and three removed lines. The discarded return was constructed while the
+existing owner mutex was held. Removing that work does not add or remove a lock;
+actual contention and input latency were not measured. The one-actor worst
+64-call snapshot block remains adverse: 20.250 versus 18.938 microseconds per call,
+despite lower mean and p95. No graphical scope is reduced. This change does not
+demonstrate a correction to the separate actor-free Mature deadline failure.
+
+## Actual Water Lab transition failure
+
+The four actual public Water Feel Apply/reset controls on `cb372...` failed.
+The original 180-second acknowledgement deadline, all generation/image/policy
+predicates and complete failure operands are retained. Every case produced zero
+accepted timed frames. [Run 48696967926](https://github.com/techrote/cybersand/actions/runs/48696967926)
+and the [read-only failure extraction](https://github.com/techrote/cybersand/actions/runs/48700107294)
+show the same application refusal:
+
+`Water Apply + Reset rejected; pressure bulk transport requires PressureFlow Water, no wave_flow and <= 4x4 activity blocks per chunk`
+
+The previous PF bulk options remained in the attempted Water Feel installation.
+The final native context stayed paused and idle, generation 3, Water mode 0,
+`water_active=false`, with no accepted Water policy or recipe identity. This is
+an actual rejected transition, not evidence of slow Water rendering. The original
+bootstrap, full contexts and all four failure operands are in the authenticated
+artifact; a concise exact extract is [here](WATERLAB-FAILURE-OPERANDS-007.json).
+
+A separate scoped application correction is under investigation. The helper will
+not silently switch to a different bootstrap, weaken its assertions or lengthen
+the timeout to make this defect disappear. Navigation and control visibility
+passed earlier, but those checks did not exercise Apply. C2 does not change this
+transition and is not represented as fixing it.
+
+## Mature progress attribution limits
+
+The preserved Windows failure log contains 115 distinct progress observations.
+After sorting by elapsed time and removing only repeated timeout-tail prints,
+the rest interval advances 251 acknowledged ticks in 60.830 seconds, while its
+sampled last-native-tick values are 0.0173–0.0297 ms. The damage interval advances
+676 ticks in 236.152 seconds. These sparse ten-second progress rows support
+investigating work outside native computation during acknowledged Step; they do
+not localize that delay to a GPU, a copy, or a particular graphical feature.
+
+The complete selected observations, exact derivation and source limitation are
+preserved in [MATURE-WINDOWS-ADVERSE-ADDENDUM-007.json](MATURE-WINDOWS-ADVERSE-ADDENDUM-007.json).
+They are not full per-frame or per-tick timing populations, and the original
+Mature result remains FAIL.
 
 ## Acceptance and remaining owner decisions
 
