@@ -1,0 +1,155 @@
+{
+  "schema": "cybersand007.waterlab-successor-portable-delivery.v1",
+  "status": "ordinary_portable_pass_public_waterlab_followup_pending",
+  "disposition": "Experimental / Draft / HOLD",
+  "merge_authorized": false,
+  "physical_acceptance": false,
+  "application": {
+    "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+    "tree": "40a3a1639493967862c950aaf5d8a23217368def",
+    "godot_tree": "de1dcdf3ee69ec53a7a8df2efb0e0b409a37e31e",
+    "source_branch": "integration/admission-003-performance-purge-007-water-pause-candidate",
+    "predecessor": "8eed45faa2033888e109a1a907e84950cec386f6",
+    "exact_changed_files": {
+      "godot/scripts/simulation_worker.gd": "ab22c11d87f48c7aac584987ba4f24437450e7f2",
+      "godot/tests/test_waterlab_owner_transition_007.gd": "b69e656e04bdd76e1b1c00f1dd81a96b4a50195b"
+    },
+    "scope": "Publish the existing owner-exclusive pause acknowledgement in the common snapshot after legacy ownership retirement; explicit WeakRef typing and actual operand capture in the additive owner fixture. No native, solver, shader, pause-request writer or Step predicate change."
+  },
+  "native": {
+    "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+    "compiled_tree": "38dfe45d00c096e176c24a340664a68ed153b593",
+    "sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e",
+    "bytes": 7893504,
+    "original_input_count": 163,
+    "definition_count": 153,
+    "equivalent_to_compiled_source": true,
+    "rebuild": false,
+    "producer_run": 48703192056,
+    "producer_artifact": 16482231391
+  },
+  "assembly": {
+    "source": "d05d336bb43ca7c7ea268592d647e0d4786259cc",
+    "tree": "eaece342a9804a6b2e54d10a709ad38139996899",
+    "run": 48711714219,
+    "job": 149736379078,
+    "status": "success",
+    "workflow_url": "https://github.com/techrote/cybersand/actions/runs/48711714219",
+    "carrier_artifact": 16484187542,
+    "carrier_inner_sha256": "e737eadc28ec42373fb333511e13c1713294f30eb83f3328467d0e0f751c18cd",
+    "source_delta_reconstructed_exact_tree": true
+  },
+  "product": {
+    "file": "CYBERSAND-007-WaterLab-Candidate-002-Windows.zip",
+    "bytes": 110193923,
+    "sha256": "1f0d00d371152073fe69546a200044cb9ec68605de9195b06cb58cc89d89a68c",
+    "arm": "waterlab-candidate-002",
+    "manifest_sha256": "367f7393c195198e844890ee3df15c22468a6668f64aacc0f8dd203ba7f15340",
+    "immutable_files": 1962,
+    "artifact": {
+      "id": 16485129541,
+      "bytes": 110194133,
+      "sha256": "92cd61502f48f5f6cb189823044c70830b3963061b276cf5e30660de20b0fd27",
+      "download": "https://github.com/techrote/cybersand/actions/runs/48711714219/artifacts/16485129541",
+      "expires": "2027-03-11T04:14:21Z"
+    }
+  },
+  "controls": {
+    "artifact": 16485453967,
+    "bytes": 251549,
+    "sha256": "ff236a1c9d24f4c4c158deea822e3934c9ec96d05297196c97a4d55fe63b6572",
+    "download": "https://github.com/techrote/cybersand/actions/runs/48711714219/artifacts/16485453967",
+    "source_inputs_unchanged": true,
+    "complete_archive_and_immutable_files": "PASS",
+    "actual_003VERIFY": "PASS",
+    "post_launch_manifest_and_all_files": "PASS",
+    "ordinary_profiles": [
+      {
+        "profile": "candidate",
+        "status": "PASS",
+        "natural_retirement": "PASS",
+        "returncode": 0,
+        "timed_out": false,
+        "whole_process_seconds": 42.702999999999975,
+        "whole_process_scope": "Setup, import/cache reuse, readiness and natural retirement; not sustained gameplay, Main60 or cold90 timing",
+        "log_sha256": "507aad9b606b64913dccc723a35a85eb9ff901881728db08776b8e09f755c159",
+        "readiness": {
+          "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+          "generation": 2,
+          "uploaded_generation": 2,
+          "uploaded_revision": 2,
+          "native_tick": 0,
+          "pending_hard_chunks": 0,
+          "workbench_installed": true,
+          "first_requested_world_drawn": true,
+          "palette_cache_active": true,
+          "rgba_payload_active": false,
+          "shader_source_bound": true,
+          "rendering_driver": "opengl3_angle",
+          "video_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "authored_actor_count": 0,
+          "physics_required": false
+        }
+      },
+      {
+        "profile": "literal",
+        "status": "PASS",
+        "natural_retirement": "PASS",
+        "returncode": 0,
+        "timed_out": false,
+        "whole_process_seconds": 8.328000000000031,
+        "whole_process_scope": "Setup, import/cache reuse, readiness and natural retirement; not sustained gameplay, Main60 or cold90 timing",
+        "log_sha256": "98ea116777a16d369fd410f4ec2851586ca59def5baa2c1faa114326781b3d78",
+        "readiness": {
+          "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+          "generation": 2,
+          "uploaded_generation": 2,
+          "uploaded_revision": 2,
+          "native_tick": 0,
+          "pending_hard_chunks": 0,
+          "workbench_installed": true,
+          "first_requested_world_drawn": true,
+          "palette_cache_active": true,
+          "rgba_payload_active": false,
+          "shader_source_bound": true,
+          "rendering_driver": "opengl3_angle",
+          "video_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "authored_actor_count": 0,
+          "physics_required": false
+        }
+      }
+    ],
+    "receipt_paths": [
+      "successor-product/receipts/SUCCESSOR-CONSTRUCTION.json",
+      "successor-product/product/SUCCESSOR-PRODUCT.json",
+      "successor-launch/SUCCESSOR-PORTABLE-LAUNCH.json",
+      "successor-launch/receipts/"
+    ]
+  },
+  "qualification": {
+    "ordinary_launch": "PASS on hosted Windows ANGLE Microsoft Basic Render Driver",
+    "public_waterlab": "PENDING separate focused follow-up run 48712081208; no success claim from these ordinary launches",
+    "retained_predecessor_gate": {
+      "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+      "run": 48706916918,
+      "artifact": 16485171874,
+      "sha256": "5574ab430d114ca217f29ce27927d60278cc10416dd24aac78290ce3c8975aa9",
+      "status": "failed",
+      "original_import_and_application_cases": 9,
+      "original_application_cases": 8,
+      "additive_owner": "parse refusal in prior fixture",
+      "waterlab_cases": "Initial public transitions succeeded; all four later pause acknowledgements failed with zero timed frames"
+    },
+    "followup_scope": "Authenticate and retain predecessor original passes and adverse records separately; execute only the corrected owner/pause/Step prerequisites and unchanged four Water Feel cells on source311. Do not describe all fourteen predecessor processes as rerun on311.",
+    "owner_addon": "Source prepared against this exact package, not yet executed or sealed",
+    "physical_target": "Unexecuted Windows11 / Ryzen5600X / TITAN RTX comparison",
+    "complete_original_campaign": "Not run by this portable construction",
+    "accepted_main_and_PR966": "Unchanged; no merge or Ready authorization"
+  },
+  "usage": {
+    "ordinary": "Extract the inner ZIP fully and run 000PLAY.bat. 001CONFIGURE.bat selects the package's explicit configurations; 003VERIFY.bat verifies immutable contents.",
+    "literal": "Literal restores the declared presentation/CPU reference options; it retains the native transition correction, pause-ACK correction and C2 copy correction and is not identical to published B.",
+    "waterlab": "Ordinary Water Lab controls remain accessible. This package's ordinary-play pass does not qualify the new external mode1/mode2 benchmark add-on; its separately pinned launcher remains gated on actual follow-up.",
+    "physical": "Use owner physical results for performance decisions. Hosted software adapter results establish only the declared functional paths."
+  }
+}
