@@ -1,0 +1,62 @@
+name: Admission 003 purge007 retained artifact inspection
+on:
+  push:
+    branches: [integration/admission-003-performance-purge-007-delivery-tools-001]
+    paths: ['.github/workflows/admission-003-performance-purge-007-artifact-read.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect-original-failure:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/admission-003-performance-purge-007-delivery-tools-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            tools/ci
+      - name: Check hosted provider policy
+        run: python3 tools/ci/check_ci_provider_policy.py
+      - name: Read authenticated retained failure only
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib,os,pathlib,shutil,urllib.request,urllib.parse,zipfile
+          class Redirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  out=super().redirect_request(req,fp,code,msg,headers,newurl)
+                  if out is not None and urllib.parse.urlsplit(req.full_url).netloc!=urllib.parse.urlsplit(newurl).netloc:
+                      out.remove_header('Authorization')
+                  return out
+          source='https://api.github.com/repos/techrote/cybersand/actions/artifacts/16468069974/zip'
+          request=urllib.request.Request(source,headers={'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],'Accept':'application/vnd.github+json','User-Agent':'cybersand007-retained-evidence-reader'})
+          archive=pathlib.Path('original-failure.zip')
+          with urllib.request.build_opener(Redirect).open(request,timeout=120) as response,archive.open('xb') as stream:
+              shutil.copyfileobj(response,stream)
+          with archive.open('rb') as stream:digest=hashlib.file_digest(stream,'sha256').hexdigest()
+          assert digest=='131a0efd218c994d6d2ef6efcc6e36d262a610da782fe2a004abec5bf0215165',digest
+          print('ORIGINAL_ARTIFACT_SHA256',digest,flush=True)
+          with zipfile.ZipFile(archive) as entries:
+              names=[n for n in entries.namelist() if n=='windows-execution.json' or n.startswith('receipts/')]
+              for name in names:
+                  if not name.endswith(('.json','.log','.txt')):continue
+                  path=pathlib.PurePosixPath(name)
+                  assert not path.is_absolute() and '..' not in path.parts,name
+                  data=entries.read(name)
+                  destination=pathlib.Path('inspection')/name
+                  destination.parent.mkdir(parents=True,exist_ok=True)
+                  destination.write_bytes(data)
+                  print('\nORIGINAL_MEMBER',name,'BYTES',len(data),'SHA256',hashlib.sha256(data).hexdigest(),flush=True)
+                  print(data.decode('utf-8-sig',errors='replace')[:100000],flush=True)
+          PY
+      - name: Preserve exact inspected receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: purge007-retained-failure16468069974-readback
+          path: inspection/
+          retention-days: 90
