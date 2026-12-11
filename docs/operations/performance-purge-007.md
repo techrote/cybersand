@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Experimental gameplay performance investigation and explicit feature selection; no merge authorization
 canonical-for: [performance-purge-007]
-last-reviewed: 2026-12-10
+last-reviewed: 2026-12-11
 related-documents: [cybersand-codex-development-handover.md, ../systems/material-appearance-and-rendering.md, ../reference/status-and-roadmap.md]
 ---
 
@@ -77,3 +77,11 @@ Original failures during hosted dependency acquisition remain evidence; source
 and package integrity checks alone do not constitute successful Windows execution
 or physical acceptance. Fresh owner approval is required after actual product
 comparison. PR #966 remains Draft/HOLD.
+
+## Windows delivery recovery — 11 December 2026
+
+The [recovery report](../../tools/admission_003/performance_purge_007/CYBERSAND-007-WINDOWS-DELIVERY-RECOVERY-REPORT.md) provides separate accepted-main, published-B and selected-007 Windows downloads, exact runtime/source identities and the delivery matrix. All three sealed products pass complete and extracted integrity, their actual verification/play BAT launchers, original Workbench readiness and natural retirement. Selected 007 also passes candidate/literal/render-union supplemental Water benchmarks and a 35-assertion Water Lab availability/navigation check. Those hosted Windows controls do not establish physical NVIDIA performance or original formal admission.
+
+The selected application's honest source remains checkpoint 5, `cb372da107f94e37d151ad29543889fec035fc38`; checkpoint 6 production roots are identical. Delivery-helper corrections are recorded separately. The [current owner guide](../../tools/admission_003/performance_purge_007/WINDOWS-DELIVERY-RECOVERY-OWNER-GUIDE.md) clarifies the existing Controls → Tools & settings → Labs → Water Lab route. Original literal paths, CPU candidate and individual graphical alternatives remain selectable. The earlier seven-arm comparison kit is retained unchanged.
+
+Recovery engineering is isolated on `integration/admission-003-windows-delivery-recovery-007`. Package delivery, supplemental controls, physical evaluation and inherited formal qualification remain separate. PR #966 stays Draft/HOLD; merge and main advance remain unauthorized.

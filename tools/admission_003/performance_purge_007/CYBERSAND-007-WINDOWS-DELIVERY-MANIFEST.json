@@ -1,0 +1,615 @@
+{
+  "schema": "cybersand.windows-delivery-recovery.delivery-manifest.v1",
+  "mission": "ADMISSION-003-CONVERGENCE-007-WINDOWS-DELIVERY-RECOVERY-001",
+  "repository": "techrote/cybersand",
+  "disposition": "Experimental / Draft / HOLD",
+  "merge_authorized": false,
+  "main_advance_authorized": false,
+  "application_identity_policy": "Original exact application commits/trees retained. Delivery helpers are corrected and separately identified; no native compilation or application-source relabelling.",
+  "package_construction": {
+    "run": 48687454983,
+    "job": 149653834621,
+    "source": "e95ebe7fe364d8b739f2d6748a4c5204e07c8246",
+    "job_status": "PASS",
+    "aggregate_run_status": "FAIL",
+    "aggregate_failure_scope": "Superseded command-line quoting in separate Windows harness; sealed package bytes succeeded and were reused unchanged."
+  },
+  "ordinary_qualification": {
+    "run": 48688080766,
+    "source": "d1eb31643209b477ca0b15748dabbf64a92eb021",
+    "status": "PASS",
+    "actual_launchers": [
+      "003VERIFY.bat",
+      "000PLAY.bat"
+    ],
+    "physical_performance": false
+  },
+  "predecessor": {
+    "checkpoint4": {
+      "commit": "5d0cf68a91ceae671802b2a01ed488e8e09d7577",
+      "tree": "537bf09ce458ee2482f264d34658c1ad9490b2b0"
+    },
+    "selected_application": {
+      "commit": "cb372da107f94e37d151ad29543889fec035fc38",
+      "tree": "9d606375f66f302450c3b725839c341a6dc55152"
+    },
+    "latest_published_checkpoint6": {
+      "commit": "7f0b08f2a058bdbc7bfbcc9e2b835de2f5035cd3",
+      "tree": "1bfd08f6752aff5fa5dd146f936fb57926168fb3"
+    },
+    "production_equivalence": "checkpoint5-checkpoint6-production-equivalence.json",
+    "adopted_checkpoint6_correction": "Direct PowerShell ConvertFrom-Json assignment without nested array wrapper"
+  },
+  "packages": [
+    {
+      "arm": "accepted-main",
+      "application_source": {
+        "commit": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "tree": "596592a843aaddbb3bca35fa20e0998bd19ccddc"
+      },
+      "archive": {
+        "file": "CYBERSAND-007-accepted-main-Windows.zip",
+        "bytes": 97536344,
+        "sha256": "3ae85bc0f03272c8c0adcbe62c9840709d5c0cb59a0ec215b6e6df2cc21401dd"
+      },
+      "download_artifact": {
+        "id": 16474467255,
+        "bytes": 97536536,
+        "sha256": "af3b800e50f97d0933bc0e9febb9e69e482a891b44107f99b62b7a99c47c44ae",
+        "url": "https://github.com/techrote/cybersand/actions/runs/48687454983/artifacts/16474467255",
+        "expires_at": "2027-03-11T01:07:00Z",
+        "archive_wrapper": "GitHub artifact ZIP contains the named standalone product ZIP. Unzip the wrapper, then extract the product ZIP."
+      },
+      "original_archive": {
+        "bytes": 101380104,
+        "sha256": "b73858aef400460bd1b0a0b92390255b528c448dc5b5e638ccac47c986591f29"
+      },
+      "runtime": {
+        "gentek": {
+          "bytes": 3283968,
+          "original_compiled_source": "5e34e0dd89c9d9f9511a2b6c2dca2550a5a56c9f",
+          "original_manifest": "godot/tools/swarm004-runtime.windows.json",
+          "original_manifest_sha256": "6d839d6ad535862f10b4dc94b344f0c188401c113d14e9113a3c7a1c15ec8d50",
+          "path": "godot/tools/gentek_reciprocal.exe",
+          "relevant_input_equivalence": {
+            "complete_original_custody": null,
+            "input_count": 52,
+            "matched": true,
+            "sha256": "84df47f69a0bcb669010d4b68b1681084fb541f2ab6ca8ec1b0a12fce646ff9a"
+          },
+          "sha256": "6da5e8c4f88783073dbeb3e0526b4434dc0183c056960e2c679ade03c68d484d"
+        },
+        "native": {
+          "bytes": 7020032,
+          "original_compiled_source": "a665623aca592cf760b07ac2dd66c5875dad9548",
+          "original_manifest": "godot/addons/cybersand_native/runtime-provenance.json",
+          "original_manifest_sha256": "ccc2bd7889e6117d9bc1bf70dee21ac0b6802fd39304facfb2808856514a383d",
+          "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "relevant_input_equivalence": {
+            "complete_original_custody": null,
+            "input_count": 1535,
+            "matched": true,
+            "sha256": "785c38cf035558bdba87d572a6b2f9758706d3e85271404d44ba05d8ceb8fe38"
+          },
+          "sha256": "a3a14a88a5f7f2944ea420a9022d52f726463d49bd09da8df8bdf869f86e0815"
+        },
+        "rapier": {
+          "bytes": 9987072,
+          "original_compiled_source": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+          "original_manifest": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+          "original_manifest_sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "relevant_input_equivalence": {
+            "complete_original_custody": null,
+            "input_count": 4,
+            "matched": true,
+            "sha256": "d2c2d0300d8b034db6a74601bb2be33f98cda62104fd2a04c271d97a66b9ca75"
+          },
+          "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+        }
+      },
+      "unchanged_original_members": 1607,
+      "allowed_delivery_helper_changes": [
+        "Launch.ps1",
+        "PACKAGE.json",
+        "PACKAGE.sha256",
+        "README-OWNER.md",
+        "WINDOWS-DELIVERY-RECOVERY-OWNER-GUIDE.md",
+        "provenance/delivery-recovery/correction.json",
+        "provenance/delivery-recovery/original-Launch.ps1",
+        "provenance/delivery-recovery/original-PACKAGE.json",
+        "provenance/delivery-recovery/original-PACKAGE.sha256",
+        "provenance/delivery-recovery/original-README-OWNER.md"
+      ],
+      "complete_package_verification": "PASS",
+      "extracted_package_integrity": {
+        "status": "PASS",
+        "file_count": 1612,
+        "manifest_sha256": "b1de61da840c222faf1bbcc375e9115f1cdfffeb7e03f07d6c73911d9b3111fe",
+        "crc": "PASS",
+        "paths": "PASS",
+        "actual_integrity_bat": {
+          "command": "C:\\Windows\\system32\\cmd.exe /d /s /c \"D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\extracted\\003VERIFY.bat\"",
+          "returncode": 0,
+          "timed_out": false,
+          "seconds": 7.3589999999999804,
+          "log": "D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\receipts\\verify.log",
+          "log_sha256": "de399005122a40e7b37f2be9b3344b5e74da8e9dbe62a6ca3be8a7079cba1366",
+          "native_powershell_module_path_reset": true,
+          "status": "PASS",
+          "diagnostic_tail": "CyberSand 007 | accepted-main | 05e8049054bc3b7ef8c87a809ffd1c57fcba972e\nExperimental / Draft / HOLD. No merge or physical acceptance is asserted.\nAll delivered file hashes match.\n"
+        }
+      },
+      "ordinary_windows_launch": "PASS",
+      "windows_evidence": {
+        "run": 48688080766,
+        "job": 149656020239,
+        "artifact_id": 16473959852,
+        "artifact_bytes": 327193,
+        "artifact_sha256": "6f0fcb07e8b657662ac9dec1c9b31a2350db28fe03d7bb0d5c288c63c2d32bce",
+        "url": "https://github.com/techrote/cybersand/actions/runs/48688080766/artifacts/16473959852"
+      },
+      "default_profile": "literal"
+    },
+    {
+      "arm": "published-B",
+      "application_source": {
+        "commit": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+        "tree": "907bb921f42375afae6b2b909019b5682c7a3ecc"
+      },
+      "archive": {
+        "file": "CYBERSAND-007-published-B-Windows.zip",
+        "bytes": 99591690,
+        "sha256": "58817b2bdb43caaa612ac4f249b2c3bbfd7144021bb48c944d7e724c55464f22"
+      },
+      "download_artifact": {
+        "id": 16474197812,
+        "bytes": 99591878,
+        "sha256": "9fa32ebe702ec1556a3f457c8e8a9b844e2a53d47a5eccfd1c53a9ed129ce519",
+        "url": "https://github.com/techrote/cybersand/actions/runs/48687454983/artifacts/16474197812",
+        "expires_at": "2027-03-11T01:07:00Z",
+        "archive_wrapper": "GitHub artifact ZIP contains the named standalone product ZIP. Unzip the wrapper, then extract the product ZIP."
+      },
+      "original_archive": {
+        "bytes": 103602385,
+        "sha256": "3eb1f7dbdb181dcf1a448dd5ea108a62e89c7e1e48ca11605297c2b894b05646"
+      },
+      "runtime": {
+        "gentek": {
+          "bytes": 3290624,
+          "original_compiled_source": "108592f32add50cfbc125168e8f1a1089f93b9be",
+          "original_manifest": "godot/tools/swarm004-runtime.windows.json",
+          "original_manifest_sha256": "5db8d17b07fefedd9e9dd3e08d8585a37946e343fbcdea01900fcc6fc01bd68a",
+          "path": "godot/tools/gentek_reciprocal.exe",
+          "relevant_input_equivalence": {
+            "complete_original_custody": null,
+            "input_count": 52,
+            "matched": true,
+            "sha256": "c93be00b85b57c646448aa60e081019ac00980edc45b802b29d981be790f2488"
+          },
+          "sha256": "1bff45147960e6b479e30978a975c3fb8eb8f4e6acb376223a3a7ba2b04a9440"
+        },
+        "native": {
+          "bytes": 7892480,
+          "original_compiled_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+          "original_manifest": "godot/addons/cybersand_native/runtime-provenance.json",
+          "original_manifest_sha256": "194cb0175f52668195d311dc5c0f8ec97c085a40d2c78cd759ab9cbb464b9284",
+          "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "relevant_input_equivalence": {
+            "complete_original_custody": {
+              "input_count": 163,
+              "original_compiled_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+              "scopes": [
+                "native/include",
+                "native/src",
+                "godot/native_extension",
+                "third_party/native-toolchain.lock.json",
+                "tools/build_pinned_godot_cpp.sh",
+                "tools/build_native_extension.sh",
+                "tools/build_native_extension_windows.sh",
+                "tools/requirements-build.txt",
+                "tools/toolchains",
+                "tools/verify_pinned_source_tree.py",
+                "tools/check_linux_runtime_floor.sh",
+                "tools/prepare_native_build_env.sh"
+              ],
+              "sha256": "73a7af447329a4833f23b17c2bb8fd3ef1c8110f009329159321a1b9cb4d4e78"
+            },
+            "input_count": 163,
+            "matched": true,
+            "sha256": "5f88ed3a77d0391ef7a12e81a223f7d7cfe816e5f57b88fc8636b4deac890af4"
+          },
+          "sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26"
+        },
+        "rapier": {
+          "bytes": 9985536,
+          "original_compiled_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+          "original_manifest": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+          "original_manifest_sha256": "e3cb737d72a4ef8f97319cb15976b87aed3297b02f693e2e9664730a86bfbc55",
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "relevant_input_equivalence": {
+            "complete_original_custody": null,
+            "input_count": 17,
+            "matched": true,
+            "sha256": "4e892d2e3f7ea86ccdebd05f4c7dfb55265dd0a2d4478ffe525ed30c9c065f17"
+          },
+          "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+        }
+      },
+      "unchanged_original_members": 1911,
+      "allowed_delivery_helper_changes": [
+        "Launch.ps1",
+        "PACKAGE.json",
+        "PACKAGE.sha256",
+        "README-OWNER.md",
+        "WINDOWS-DELIVERY-RECOVERY-OWNER-GUIDE.md",
+        "provenance/delivery-recovery/correction.json",
+        "provenance/delivery-recovery/original-Launch.ps1",
+        "provenance/delivery-recovery/original-PACKAGE.json",
+        "provenance/delivery-recovery/original-PACKAGE.sha256",
+        "provenance/delivery-recovery/original-README-OWNER.md"
+      ],
+      "complete_package_verification": "PASS",
+      "extracted_package_integrity": {
+        "status": "PASS",
+        "file_count": 1916,
+        "manifest_sha256": "6ecd3762219c9b406322b31aee2be29ab3ea8a43c7f980781d45eb77e2ef2bf0",
+        "crc": "PASS",
+        "paths": "PASS",
+        "actual_integrity_bat": {
+          "command": "C:\\Windows\\system32\\cmd.exe /d /s /c \"D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\extracted\\003VERIFY.bat\"",
+          "returncode": 0,
+          "timed_out": false,
+          "seconds": 9.062000000000012,
+          "log": "D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\receipts\\verify.log",
+          "log_sha256": "12ec6ecab4af4ec5649fd05ad8cc38eca350e1b01a2cf5e5563143e632d2a48e",
+          "native_powershell_module_path_reset": true,
+          "status": "PASS",
+          "diagnostic_tail": "CyberSand 007 | published-B | cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f\nExperimental / Draft / HOLD. No merge or physical acceptance is asserted.\nAll delivered file hashes match.\n"
+        }
+      },
+      "ordinary_windows_launch": "PASS",
+      "windows_evidence": {
+        "run": 48688080766,
+        "job": 149656021011,
+        "artifact_id": 16474029639,
+        "artifact_bytes": 391857,
+        "artifact_sha256": "641516a436e2d77d9df039fc60672a23d4737f43000d5b1bc392d19f1f46cb23",
+        "url": "https://github.com/techrote/cybersand/actions/runs/48688080766/artifacts/16474029639"
+      },
+      "default_profile": "literal"
+    },
+    {
+      "arm": "selected-007",
+      "application_source": {
+        "commit": "cb372da107f94e37d151ad29543889fec035fc38",
+        "tree": "9d606375f66f302450c3b725839c341a6dc55152"
+      },
+      "archive": {
+        "file": "CYBERSAND-007-selected-007-Windows.zip",
+        "bytes": 99631376,
+        "sha256": "b779ac805f5572be98b9268e2a8c47027f0ab2fbb1fb8c33ff959fef007d4ceb"
+      },
+      "download_artifact": {
+        "id": 16474547187,
+        "bytes": 99631566,
+        "sha256": "b1942ef2edf373efc0873dc91d3ce5d7d3ae9a855379445252087e84e7d84a96",
+        "url": "https://github.com/techrote/cybersand/actions/runs/48687454983/artifacts/16474547187",
+        "expires_at": "2027-03-11T01:07:00Z",
+        "archive_wrapper": "GitHub artifact ZIP contains the named standalone product ZIP. Unzip the wrapper, then extract the product ZIP."
+      },
+      "original_archive": {
+        "bytes": 103643779,
+        "sha256": "4f36154e39b34efca489192242af4789e74f9aa3043aac5a32ff8e351d13a1b7"
+      },
+      "runtime": {
+        "gentek": {
+          "bytes": 3290624,
+          "original_compiled_source": "108592f32add50cfbc125168e8f1a1089f93b9be",
+          "original_manifest": "godot/tools/swarm004-runtime.windows.json",
+          "original_manifest_sha256": "5db8d17b07fefedd9e9dd3e08d8585a37946e343fbcdea01900fcc6fc01bd68a",
+          "path": "godot/tools/gentek_reciprocal.exe",
+          "relevant_input_equivalence": {
+            "complete_original_custody": null,
+            "input_count": 52,
+            "matched": true,
+            "sha256": "c93be00b85b57c646448aa60e081019ac00980edc45b802b29d981be790f2488"
+          },
+          "sha256": "1bff45147960e6b479e30978a975c3fb8eb8f4e6acb376223a3a7ba2b04a9440"
+        },
+        "native": {
+          "bytes": 7892480,
+          "original_compiled_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+          "original_manifest": "godot/addons/cybersand_native/runtime-provenance.json",
+          "original_manifest_sha256": "194cb0175f52668195d311dc5c0f8ec97c085a40d2c78cd759ab9cbb464b9284",
+          "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "relevant_input_equivalence": {
+            "complete_original_custody": {
+              "input_count": 163,
+              "original_compiled_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+              "scopes": [
+                "native/include",
+                "native/src",
+                "godot/native_extension",
+                "third_party/native-toolchain.lock.json",
+                "tools/build_pinned_godot_cpp.sh",
+                "tools/build_native_extension.sh",
+                "tools/build_native_extension_windows.sh",
+                "tools/requirements-build.txt",
+                "tools/toolchains",
+                "tools/verify_pinned_source_tree.py",
+                "tools/check_linux_runtime_floor.sh",
+                "tools/prepare_native_build_env.sh"
+              ],
+              "sha256": "73a7af447329a4833f23b17c2bb8fd3ef1c8110f009329159321a1b9cb4d4e78"
+            },
+            "input_count": 163,
+            "matched": true,
+            "sha256": "5f88ed3a77d0391ef7a12e81a223f7d7cfe816e5f57b88fc8636b4deac890af4"
+          },
+          "sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26"
+        },
+        "rapier": {
+          "bytes": 9985536,
+          "original_compiled_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+          "original_manifest": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+          "original_manifest_sha256": "e3cb737d72a4ef8f97319cb15976b87aed3297b02f693e2e9664730a86bfbc55",
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "relevant_input_equivalence": {
+            "complete_original_custody": null,
+            "input_count": 17,
+            "matched": true,
+            "sha256": "4e892d2e3f7ea86ccdebd05f4c7dfb55265dd0a2d4478ffe525ed30c9c065f17"
+          },
+          "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+        }
+      },
+      "unchanged_original_members": 1921,
+      "allowed_delivery_helper_changes": [
+        "Launch.ps1",
+        "PACKAGE.json",
+        "PACKAGE.sha256",
+        "README-OWNER.md",
+        "WINDOWS-DELIVERY-RECOVERY-OWNER-GUIDE.md",
+        "provenance/delivery-recovery/correction.json",
+        "provenance/delivery-recovery/original-Launch.ps1",
+        "provenance/delivery-recovery/original-PACKAGE.json",
+        "provenance/delivery-recovery/original-PACKAGE.sha256",
+        "provenance/delivery-recovery/original-README-OWNER.md"
+      ],
+      "complete_package_verification": "PASS",
+      "extracted_package_integrity": {
+        "status": "PASS",
+        "file_count": 1926,
+        "manifest_sha256": "c90a8ce0524c60fc413d8fe8921b693ea0a433d7db8de2f524377a41489b0ae7",
+        "crc": "PASS",
+        "paths": "PASS",
+        "actual_integrity_bat": {
+          "command": "C:\\Windows\\system32\\cmd.exe /d /s /c \"D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\extracted\\003VERIFY.bat\"",
+          "returncode": 0,
+          "timed_out": false,
+          "seconds": 15.062000000000012,
+          "log": "D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\receipts\\verify.log",
+          "log_sha256": "a810d079b110dc9f97c764db8ce2c3203884634e188a2f2b7f4413be73ca8d68",
+          "native_powershell_module_path_reset": true,
+          "status": "PASS",
+          "diagnostic_tail": "CyberSand 007 | selected-007 | cb372da107f94e37d151ad29543889fec035fc38\nExperimental / Draft / HOLD. No merge or physical acceptance is asserted.\nAll delivered file hashes match.\n"
+        }
+      },
+      "ordinary_windows_launch": "PASS",
+      "windows_evidence": {
+        "run": 48688080766,
+        "job": 149656020216,
+        "artifact_id": 16475596520,
+        "artifact_bytes": 412103,
+        "artifact_sha256": "15fac116bfed5762158ba3f9d701a247e31605e56792c358469dc1701f028e3c",
+        "url": "https://github.com/techrote/cybersand/actions/runs/48688080766/artifacts/16475596520"
+      },
+      "default_profile": "candidate"
+    }
+  ],
+  "profiles": {
+    "source_request_git_blob": "4c195bdb3a7f7fa0e5d4f849f583a07836dfd6b1",
+    "resolved_request_sha256": "cb494fa6818f0b95b0d43750cbf131441b39d6501d5e43e71a69443b0d8554bd",
+    "profiles_sha256": "cb5211f2e5fdec0b84b7404ba25a2a45c4df2ce3f23c95a54cb531e6d0fd4b60",
+    "all_effective_values_preserved": true,
+    "selected_default": "candidate",
+    "selected": [
+      {
+        "name": "literal",
+        "environment": {
+          "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+          "CYBERSAND_VAPOUR_SEED_SCAN": "literal",
+          "CYBERSAND_RENDER_PADDED_COPY": "literal",
+          "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+          "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+          "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+          "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+        }
+      },
+      {
+        "name": "candidate",
+        "description": "Reviewed CPU seed classification and padded-row copy; original graphical features retained",
+        "environment": {
+          "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+          "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+          "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+          "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+          "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+          "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+          "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+        }
+      },
+      {
+        "name": "seed-only",
+        "description": "Equivalent native material bitmap scan with literal padded-row copy",
+        "environment": {
+          "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+          "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+          "CYBERSAND_RENDER_PADDED_COPY": "literal",
+          "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+          "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+          "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+          "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+        }
+      },
+      {
+        "name": "padded-only",
+        "description": "Bounded padded-row bulk copy with literal vapour seed scan",
+        "environment": {
+          "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+          "CYBERSAND_VAPOUR_SEED_SCAN": "literal",
+          "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+          "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+          "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+          "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+          "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+        }
+      },
+      {
+        "name": "rgba-only",
+        "description": "Optional single RGBA palette cache over the CPU candidate",
+        "environment": {
+          "CYBERSAND_PALETTE_RGBA_CACHE": "1",
+          "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+          "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+          "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+          "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+          "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+          "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+        }
+      },
+      {
+        "name": "water-only",
+        "description": "Optional 006A Water neighbour reuse over the CPU candidate",
+        "environment": {
+          "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+          "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+          "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+          "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "1",
+          "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+          "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+          "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+        }
+      },
+      {
+        "name": "upload-only",
+        "description": "Optional 006C exact material upload reuse over the CPU candidate",
+        "environment": {
+          "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+          "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+          "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+          "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+          "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+          "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+          "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+        }
+      },
+      {
+        "name": "emission-only",
+        "description": "Optional 006C emission reuse over the CPU candidate",
+        "environment": {
+          "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+          "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+          "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+          "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+          "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+          "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+          "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+        }
+      },
+      {
+        "name": "render-union",
+        "description": "Optional RGBA and 006A/006C union; physical comparison required",
+        "environment": {
+          "CYBERSAND_PALETTE_RGBA_CACHE": "1",
+          "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+          "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+          "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "1",
+          "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+          "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+          "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+        }
+      },
+      {
+        "name": "publication-profile",
+        "description": "CPU candidate with explicit publication subcall observer; observer adds overhead",
+        "environment": {
+          "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+          "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+          "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+          "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+          "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+          "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+          "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "1"
+        }
+      }
+    ],
+    "ordinary_graphical_alternatives_default": "OFF",
+    "publication_observer_default": "OFF",
+    "powershell_5_profile_loading": "PASS: 10 profiles, 70 exact environment mappings"
+  },
+  "owner_comparison": {
+    "target_os": "Windows 11",
+    "cpu": "AMD Ryzen 5 5600X",
+    "gpu": "NVIDIA TITAN RTX",
+    "window": [
+      1920,
+      1080
+    ],
+    "engine": "Godot 4.7",
+    "renderer": "Compatibility",
+    "driver": "ANGLE/D3D11",
+    "principal_native_workers": 6,
+    "worker_controls": [
+      1,
+      4,
+      6
+    ],
+    "ordinary_workers": "Use existing Workbench controls; do not infer actual native capacity from launcher argument alone.",
+    "physical_owner_performance": "NOT RUN",
+    "startup_excluded_from_sustained_results": true,
+    "metric": "Application post-draw intervals; not display scanout or individual GPU execution time.",
+    "fixtures": [
+      "ordinary painting and editing",
+      "large active Water",
+      "ocean Water",
+      "mixed materials",
+      "botanical",
+      "mechanical",
+      "moving camera",
+      "save and reopen"
+    ],
+    "water_lab_route": "Controls (expand if hidden) > Tools & settings > Labs > Water Lab"
+  },
+  "retained_comparison_kit": {
+    "filename": "CYBERSAND-007-Physical-Comparison-Kit-001.zip",
+    "bytes": 199988610,
+    "sha256": "59c510f5dd78ed85d221ca3e2808d56e740e5e732a9e4a7714f140e5ccc0e9a5",
+    "library_file_id": "libfile_faa71e3acdb88191b873f3a7f2d35537",
+    "url": "https://chatgpt.com/library?file_id=libfile_faa71e3acdb88191b873f3a7f2d35537&account_id=personal",
+    "selected_source": "dea8c13bedfd2fc8c58e1303ee634b5aa2b6ef80",
+    "modified": false,
+    "scope": "Historical seven-arm kit retained unchanged. Its selected arm is earlier than the delivered CPU candidate. Windows launch is not qualified here.",
+    "successor_kit": "NOT PRODUCED; current selected standalone is delivered independently."
+  },
+  "preserved": [
+    "Native vapour bitmap classification and literal fallback",
+    "Validated padded-row bulk copy, narrow-row literal branch, ownership and acknowledgement contracts",
+    "Original graphical effects and both material histories",
+    "RGBA16F palette, Water-neighbour, exact-upload and HDR-emission alternatives individually selectable",
+    "All Water solvers and parameters, Water Lab and ordinary Workbench",
+    "Save/reopen implementation",
+    "Persistent 8-byte Cell, native cell authority, immutable completed images",
+    "Generation fencing, safe retirement, main-thread Godot/Rapier ownership",
+    "Intended 60 Hz cadence and 32768 rectangle cap"
+  ],
+  "original_formal_qualification": "Existing obligations and historical adverse results retained; full formal campaign NOT RERUN by this delivery recovery.",
+  "recorded_utc": "2026-12-11 01:26:19 UTC",
+  "latest_delivery_tooling": {
+    "commit": "483261d29f9e42524279567962a50fc8ce65e49d",
+    "tree": "201cf82ff113b8f2ae2938a4fb9df01f06b32ee1",
+    "branch": "integration/admission-003-windows-delivery-recovery-007",
+    "scope": "Only GitHub workflow, delivery helpers, evidence and documentation. Final sealed ZIPs remain those from e95ebe7."
+  }
+}

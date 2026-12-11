@@ -1,0 +1,1719 @@
+{
+  "schema": "cybersand.windows-delivery-recovery.execution-matrix.v1",
+  "mission": "ADMISSION-003-CONVERGENCE-007-WINDOWS-DELIVERY-RECOVERY-001",
+  "disposition": "Experimental / Draft / HOLD",
+  "merge_authorized": false,
+  "physical_owner_performance": "NOT RUN",
+  "stage_definitions": {
+    "A": "Authenticated recovery and bounded delivery-helper repack",
+    "B": "Complete archive validation, extraction and actual003VERIFY",
+    "C": "Actual000PLAY with unchanged original readiness and natural retirement",
+    "D": "Supplemental benchmark and external Water Lab availability/navigation; independent of A-C",
+    "E": "Original formal qualification, unchanged and not rerun"
+  },
+  "arms": [
+    {
+      "arm": "accepted-main",
+      "application_source": {
+        "commit": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "tree": "596592a843aaddbb3bca35fa20e0998bd19ccddc"
+      },
+      "runtime": {
+        "gentek": {
+          "bytes": 3283968,
+          "original_compiled_source": "5e34e0dd89c9d9f9511a2b6c2dca2550a5a56c9f",
+          "original_manifest": "godot/tools/swarm004-runtime.windows.json",
+          "original_manifest_sha256": "6d839d6ad535862f10b4dc94b344f0c188401c113d14e9113a3c7a1c15ec8d50",
+          "path": "godot/tools/gentek_reciprocal.exe",
+          "relevant_input_equivalence": {
+            "complete_original_custody": null,
+            "input_count": 52,
+            "matched": true,
+            "sha256": "84df47f69a0bcb669010d4b68b1681084fb541f2ab6ca8ec1b0a12fce646ff9a"
+          },
+          "sha256": "6da5e8c4f88783073dbeb3e0526b4434dc0183c056960e2c679ade03c68d484d"
+        },
+        "native": {
+          "bytes": 7020032,
+          "original_compiled_source": "a665623aca592cf760b07ac2dd66c5875dad9548",
+          "original_manifest": "godot/addons/cybersand_native/runtime-provenance.json",
+          "original_manifest_sha256": "ccc2bd7889e6117d9bc1bf70dee21ac0b6802fd39304facfb2808856514a383d",
+          "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "relevant_input_equivalence": {
+            "complete_original_custody": null,
+            "input_count": 1535,
+            "matched": true,
+            "sha256": "785c38cf035558bdba87d572a6b2f9758706d3e85271404d44ba05d8ceb8fe38"
+          },
+          "sha256": "a3a14a88a5f7f2944ea420a9022d52f726463d49bd09da8df8bdf869f86e0815"
+        },
+        "rapier": {
+          "bytes": 9987072,
+          "original_compiled_source": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+          "original_manifest": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+          "original_manifest_sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "relevant_input_equivalence": {
+            "complete_original_custody": null,
+            "input_count": 4,
+            "matched": true,
+            "sha256": "d2c2d0300d8b034db6a74601bb2be33f98cda62104fd2a04c271d97a66b9ca75"
+          },
+          "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+        }
+      },
+      "archive": {
+        "file": "CYBERSAND-007-accepted-main-Windows.zip",
+        "bytes": 97536344,
+        "sha256": "3ae85bc0f03272c8c0adcbe62c9840709d5c0cb59a0ec215b6e6df2cc21401dd"
+      },
+      "complete_package_verification": "PASS",
+      "extracted_package_integrity": {
+        "status": "PASS",
+        "file_count": 1612,
+        "manifest_sha256": "b1de61da840c222faf1bbcc375e9115f1cdfffeb7e03f07d6c73911d9b3111fe",
+        "crc": "PASS",
+        "paths": "PASS",
+        "actual_integrity_bat": {
+          "command": "C:\\Windows\\system32\\cmd.exe /d /s /c \"D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\extracted\\003VERIFY.bat\"",
+          "returncode": 0,
+          "timed_out": false,
+          "seconds": 7.3589999999999804,
+          "log": "D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\receipts\\verify.log",
+          "log_sha256": "de399005122a40e7b37f2be9b3344b5e74da8e9dbe62a6ca3be8a7079cba1366",
+          "native_powershell_module_path_reset": true,
+          "status": "PASS",
+          "diagnostic_tail": "CyberSand 007 | accepted-main | 05e8049054bc3b7ef8c87a809ffd1c57fcba972e\nExperimental / Draft / HOLD. No merge or physical acceptance is asserted.\nAll delivered file hashes match.\n"
+        }
+      },
+      "ordinary_windows_launch": "PASS",
+      "workbench_readiness": "PASS",
+      "natural_retirement": "PASS",
+      "ordinary_profiles": [
+        {
+          "profile": "literal",
+          "ordinary_windows_launch": "PASS",
+          "workbench_readiness": "PASS",
+          "natural_retirement": "PASS",
+          "water_controls": "NOT RUN",
+          "scope": "Extracted 000PLAY.bat -Smoke with original readiness producer",
+          "default_profile_route": true,
+          "requested_workers_control": 1,
+          "process": {
+            "command": "C:\\Windows\\system32\\cmd.exe /d /s /c \"D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\extracted\\000PLAY.bat -Smoke -Workers 1\"",
+            "returncode": 0,
+            "timed_out": false,
+            "seconds": 74.86000000000001,
+            "log": "D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\receipts\\play-literal\\ordinary-play.log",
+            "log_sha256": "40f9c0fdca30cdefc52e3d3d5000a7e2466fd61a095c1d7e36e83b339c9bd43d",
+            "native_powershell_module_path_reset": true,
+            "status": "PASS",
+            "diagnostic_tail": "CyberSand 007 | accepted-main | 05e8049054bc3b7ef8c87a809ffd1c57fcba972e\nExperimental / Draft / HOLD. No merge or physical acceptance is asserted.\nPreparing the packaged project for first use...\nInitialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\r\nOpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Microsoft) - ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)\r\n\r\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\r\nSHARED_WORKBENCH_LAUNCH_READY\r\nSTRATA_WORKBENCH_LAUNCH_ADMITTED {\"extent\":[2048,2048],\"source_revision\":\"05e8049054bc3b7ef8c87a809ffd1c57fcba972e\",\"strata_enabled\":false,\"workbench_script\":\"res://scripts/shared_workbench.gd\",\"worker_id\":\"-9223371947012782538\",\"world_generation\":2}\r\nWORKBENCH_LAUNCH_READY {\"authored_actor_count\":0,\"material_publication\":{\"backend\":\"full\",\"backend_submit_usec\":889,\"byte_scope\":\"submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth\",\"candidate_tiles\":1,\"content_cache_usec\":2250,\"driver\":\"opengl3_angle\",\"fallback_reason\":\"\",\"full_image_slots\":2,\"full_image_slots_requested\":\"\",\"gpu_storage_format\":\"RG8\",\"image_patch_usec\":30,\"logical_source_format\":\"RG8\",\"mode\":\"full\",\"policy\":\"\",\"requested_mode\":\"full\",\"submitted_bytes\":8388608,\"tile_assembly_usec\":0,\"tile_count\":1,\"timing_aliases\":\"tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice\",\"timing_scope\":\"elapsed wall calls including possible waits/descheduling; not GPU completion\",\"updated_tiles\":1},\"native_rendezvous\":{\"enabled\":false,\"fixed_physics_delta\":0.0166666666666667,\"max_frame_wait_usec\":16667,\"mode\":\"off\",\"poll_usec\":250,\"render_marker_meaning\":\"Earlier RenderingServer calls returned; not GPU completion, scanout or a draw identity.\",\"render_overlap_available\":false,\"separate_render_thread\":false,\"waits_for_native_sample\":true},\"native_tick\":0,\"pending_hard_chunks\":0,\"physics_publication\":\"combined\",\"physics_required\":false,\"rapier_initialized\":false,\"snapshot_serial\":3173,\"source\":\"05e8049054bc3b7ef8c87a809ffd1c57fcba972e\",\"uploaded_revision\":2,\"workbench_installed\":true,\"world_generation\":2}\r\n"
+          },
+          "readiness": {
+            "authored_actor_count": 0,
+            "material_publication": {
+              "backend": "full",
+              "backend_submit_usec": 889,
+              "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+              "candidate_tiles": 1,
+              "content_cache_usec": 2250,
+              "driver": "opengl3_angle",
+              "fallback_reason": "",
+              "full_image_slots": 2,
+              "full_image_slots_requested": "",
+              "gpu_storage_format": "RG8",
+              "image_patch_usec": 30,
+              "logical_source_format": "RG8",
+              "mode": "full",
+              "policy": "",
+              "requested_mode": "full",
+              "submitted_bytes": 8388608,
+              "tile_assembly_usec": 0,
+              "tile_count": 1,
+              "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+              "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+              "updated_tiles": 1
+            },
+            "native_rendezvous": {
+              "enabled": false,
+              "fixed_physics_delta": 0.0166666666666667,
+              "max_frame_wait_usec": 16667,
+              "mode": "off",
+              "poll_usec": 250,
+              "render_marker_meaning": "Earlier RenderingServer calls returned; not GPU completion, scanout or a draw identity.",
+              "render_overlap_available": false,
+              "separate_render_thread": false,
+              "waits_for_native_sample": true
+            },
+            "native_tick": 0,
+            "pending_hard_chunks": 0,
+            "physics_publication": "combined",
+            "physics_required": false,
+            "rapier_initialized": false,
+            "snapshot_serial": 3173,
+            "source": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+            "uploaded_revision": 2,
+            "workbench_installed": true,
+            "world_generation": 2
+          },
+          "status": "PASS"
+        }
+      ],
+      "water_controls": {
+        "status": "NOT RUN",
+        "scope": "No fresh per-arm Water UI execution in ordinary-launch stage"
+      },
+      "optional_profiles": {
+        "status": "NOT APPLICABLE",
+        "scope": "Original literal-only source arm"
+      },
+      "supplemental_benchmark": {
+        "status": "NOT RUN",
+        "scope": "Final corrected wrapper not rerun for older arms"
+      },
+      "previous_checkpoint5_supplemental_benchmark": {
+        "status": "PASS",
+        "case_count": 8,
+        "scope": "Existing checkpoint5 source-specific receipts; not rerun on final wrapper"
+      },
+      "physical_owner_performance": "NOT RUN",
+      "original_formal_qualification": "NOT RUN",
+      "merge_authorized": false,
+      "execution_evidence": {
+        "run": 48688080766,
+        "job": 149656020239,
+        "artifact_id": 16473959852,
+        "artifact_bytes": 327193,
+        "artifact_sha256": "6f0fcb07e8b657662ac9dec1c9b31a2350db28fe03d7bb0d5c288c63c2d32bce",
+        "url": "https://github.com/techrote/cybersand/actions/runs/48688080766/artifacts/16473959852"
+      }
+    },
+    {
+      "arm": "published-B",
+      "application_source": {
+        "commit": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+        "tree": "907bb921f42375afae6b2b909019b5682c7a3ecc"
+      },
+      "runtime": {
+        "gentek": {
+          "bytes": 3290624,
+          "original_compiled_source": "108592f32add50cfbc125168e8f1a1089f93b9be",
+          "original_manifest": "godot/tools/swarm004-runtime.windows.json",
+          "original_manifest_sha256": "5db8d17b07fefedd9e9dd3e08d8585a37946e343fbcdea01900fcc6fc01bd68a",
+          "path": "godot/tools/gentek_reciprocal.exe",
+          "relevant_input_equivalence": {
+            "complete_original_custody": null,
+            "input_count": 52,
+            "matched": true,
+            "sha256": "c93be00b85b57c646448aa60e081019ac00980edc45b802b29d981be790f2488"
+          },
+          "sha256": "1bff45147960e6b479e30978a975c3fb8eb8f4e6acb376223a3a7ba2b04a9440"
+        },
+        "native": {
+          "bytes": 7892480,
+          "original_compiled_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+          "original_manifest": "godot/addons/cybersand_native/runtime-provenance.json",
+          "original_manifest_sha256": "194cb0175f52668195d311dc5c0f8ec97c085a40d2c78cd759ab9cbb464b9284",
+          "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "relevant_input_equivalence": {
+            "complete_original_custody": {
+              "input_count": 163,
+              "original_compiled_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+              "scopes": [
+                "native/include",
+                "native/src",
+                "godot/native_extension",
+                "third_party/native-toolchain.lock.json",
+                "tools/build_pinned_godot_cpp.sh",
+                "tools/build_native_extension.sh",
+                "tools/build_native_extension_windows.sh",
+                "tools/requirements-build.txt",
+                "tools/toolchains",
+                "tools/verify_pinned_source_tree.py",
+                "tools/check_linux_runtime_floor.sh",
+                "tools/prepare_native_build_env.sh"
+              ],
+              "sha256": "73a7af447329a4833f23b17c2bb8fd3ef1c8110f009329159321a1b9cb4d4e78"
+            },
+            "input_count": 163,
+            "matched": true,
+            "sha256": "5f88ed3a77d0391ef7a12e81a223f7d7cfe816e5f57b88fc8636b4deac890af4"
+          },
+          "sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26"
+        },
+        "rapier": {
+          "bytes": 9985536,
+          "original_compiled_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+          "original_manifest": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+          "original_manifest_sha256": "e3cb737d72a4ef8f97319cb15976b87aed3297b02f693e2e9664730a86bfbc55",
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "relevant_input_equivalence": {
+            "complete_original_custody": null,
+            "input_count": 17,
+            "matched": true,
+            "sha256": "4e892d2e3f7ea86ccdebd05f4c7dfb55265dd0a2d4478ffe525ed30c9c065f17"
+          },
+          "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+        }
+      },
+      "archive": {
+        "file": "CYBERSAND-007-published-B-Windows.zip",
+        "bytes": 99591690,
+        "sha256": "58817b2bdb43caaa612ac4f249b2c3bbfd7144021bb48c944d7e724c55464f22"
+      },
+      "complete_package_verification": "PASS",
+      "extracted_package_integrity": {
+        "status": "PASS",
+        "file_count": 1916,
+        "manifest_sha256": "6ecd3762219c9b406322b31aee2be29ab3ea8a43c7f980781d45eb77e2ef2bf0",
+        "crc": "PASS",
+        "paths": "PASS",
+        "actual_integrity_bat": {
+          "command": "C:\\Windows\\system32\\cmd.exe /d /s /c \"D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\extracted\\003VERIFY.bat\"",
+          "returncode": 0,
+          "timed_out": false,
+          "seconds": 9.062000000000012,
+          "log": "D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\receipts\\verify.log",
+          "log_sha256": "12ec6ecab4af4ec5649fd05ad8cc38eca350e1b01a2cf5e5563143e632d2a48e",
+          "native_powershell_module_path_reset": true,
+          "status": "PASS",
+          "diagnostic_tail": "CyberSand 007 | published-B | cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f\nExperimental / Draft / HOLD. No merge or physical acceptance is asserted.\nAll delivered file hashes match.\n"
+        }
+      },
+      "ordinary_windows_launch": "PASS",
+      "workbench_readiness": "PASS",
+      "natural_retirement": "PASS",
+      "ordinary_profiles": [
+        {
+          "profile": "literal",
+          "ordinary_windows_launch": "PASS",
+          "workbench_readiness": "PASS",
+          "natural_retirement": "PASS",
+          "water_controls": "NOT RUN",
+          "scope": "Extracted 000PLAY.bat -Smoke with original readiness producer",
+          "default_profile_route": true,
+          "requested_workers_control": 1,
+          "process": {
+            "command": "C:\\Windows\\system32\\cmd.exe /d /s /c \"D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\extracted\\000PLAY.bat -Smoke -Workers 1\"",
+            "returncode": 0,
+            "timed_out": false,
+            "seconds": 61.077999999999975,
+            "log": "D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\receipts\\play-literal\\ordinary-play.log",
+            "log_sha256": "c4848259107147d48f6d5d77184501d958edea9a72cabe6b4f7dafe91853001f",
+            "native_powershell_module_path_reset": true,
+            "status": "PASS",
+            "diagnostic_tail": "backend_submit_usec\":8959,\"byte_scope\":\"submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth\",\"candidate_tiles\":1,\"content_cache_usec\":673,\"driver\":\"opengl3_angle\",\"fallback_reason\":\"\",\"full_image_slots\":2,\"full_image_slots_requested\":\"\",\"gpu_storage_format\":\"RG8\",\"image_patch_usec\":11131,\"logical_source_format\":\"RG8\",\"material_domain\":{\"absent_families\":0,\"active\":false,\"captured_region\":\"[P: (0, 0), S: (0, 0)]\",\"classification_usec\":2839,\"classified_bytes\":29360128,\"proved_prefix_region\":\"[P: (0, 0), S: (0, 0)]\",\"publication_count\":5,\"reason\":\"publication_changing\",\"region_capture_usec\":0,\"region_exact_prefix\":false,\"region_prefix_elapsed_usec\":0,\"region_prefix_predicates\":0,\"region_revision\":0,\"retained_publications\":0,\"scope\":\"complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained\"},\"mode\":\"full\",\"palette_material_domain\":{\"absent_families\":31,\"active\":true,\"captured_region\":\"[P: (0, 0), S: (0, 0)]\",\"classification_usec\":2839,\"classified_bytes\":29360128,\"proved_prefix_region\":\"[P: (0, 0), S: (0, 0)]\",\"publication_count\":5,\"reason\":\"exact_current_previous_domain\",\"region_capture_usec\":0,\"region_exact_prefix\":false,\"region_prefix_elapsed_usec\":0,\"region_prefix_predicates\":0,\"region_revision\":0,\"retained_publications\":0,\"scope\":\"complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained\"},\"palette_material_domain_policy\":\"measured\",\"palette_material_domain_requested\":true,\"palette_static_region\":{\"active\":false,\"fills\":0,\"guarded_fill_returns\":0,\"guarded_reuse_returns\":0,\"halo\":8,\"logical_size\":\"(0, 0)\",\"max_storage_texels\":1048576,\"pending_draw\":false,\"reason\":\"owner_or_cache_unavailable\",\"reuse_updates\":0,\"scope\":\"exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly\"},\"palette_static_region_requested\":false,\"policy\":\"\",\"requested_mode\":\"full\",\"submitted_bytes\":8388608,\"tile_assembly_usec\":0,\"tile_count\":1,\"timing_aliases\":\"tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice\",\"timing_scope\":\"elapsed wall calls including possible waits/descheduling; not GPU completion\",\"updated_tiles\":1},\"native_rendezvous\":{\"enabled\":false,\"fixed_physics_delta\":0.0166666666666667,\"max_frame_wait_usec\":16667,\"mode\":\"off\",\"poll_usec\":250,\"render_marker_meaning\":\"Earlier RenderingServer calls returned; not GPU completion, scanout or a draw identity.\",\"render_overlap_available\":false,\"separate_render_thread\":false,\"waits_for_native_sample\":true},\"native_tick\":0,\"ok\":true,\"palette_cache\":{\"active\":true,\"experimental_full_history\":false,\"logical_size\":\"(485, 274)\",\"reason\":\"world_samples_reused\",\"rendering_contract\":\"selected_shader\",\"scope\":\"world-cell shading reuse or full physical side samples; no raster reduction\",\"shader_shared\":true,\"side_active\":false,\"side_raster\":false,\"side_shader_shared\":false,\"side_size\":\"(512, 512)\",\"size\":\"(970, 274)\"},\"palette_shader\":{\"absent_material_families\":31,\"full_history_transport\":false,\"program_specialization\":\"material_domain\",\"source_bound\":true,\"source_file_bound\":true,\"source_file_sha256\":\"884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673\",\"source_path\":\"res://shaders/material_palette.gdshader\",\"source_sha256\":\"884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673\",\"variant\":\"angle_bounded_crossfade\",\"variant_sha256\":\"5183825c90944969785061cf8a6e7932bf420a32d28252b6bb765ddc8951c1c3\"},\"pending_hard_chunks\":0,\"physics_publication\":\"combined\",\"physics_required\":false,\"process_id\":4772,\"production_owned_requested\":false,\"project_path\":\"D:/a/cybersand/cybersand/build/windows-recovery/extracted/godot/\",\"rapier_initialized\":false,\"rendering_driver\":\"opengl3_angle\",\"root_hdr_2d\":true,\"scene_path\":\"res://main.tscn\",\"snapshot_serial\":2067,\"source\":\"cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f\",\"uploaded_revision\":2,\"video_adapter\":\"ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)\",\"workbench_installed\":true,\"world_generation\":2}\r\n"
+          },
+          "readiness": {
+            "authored_actor_count": 0,
+            "executable_path": "D:/a/cybersand/cybersand/build/windows-recovery/extracted/Godot_v4.7-stable_win64.exe",
+            "first_requested_world_draw_generation": 2,
+            "first_requested_world_drawn": true,
+            "material_publication": {
+              "backend": "full",
+              "backend_submit_usec": 8959,
+              "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+              "candidate_tiles": 1,
+              "content_cache_usec": 673,
+              "driver": "opengl3_angle",
+              "fallback_reason": "",
+              "full_image_slots": 2,
+              "full_image_slots_requested": "",
+              "gpu_storage_format": "RG8",
+              "image_patch_usec": 11131,
+              "logical_source_format": "RG8",
+              "material_domain": {
+                "absent_families": 0,
+                "active": false,
+                "captured_region": "[P: (0, 0), S: (0, 0)]",
+                "classification_usec": 2839,
+                "classified_bytes": 29360128,
+                "proved_prefix_region": "[P: (0, 0), S: (0, 0)]",
+                "publication_count": 5,
+                "reason": "publication_changing",
+                "region_capture_usec": 0,
+                "region_exact_prefix": false,
+                "region_prefix_elapsed_usec": 0,
+                "region_prefix_predicates": 0,
+                "region_revision": 0,
+                "retained_publications": 0,
+                "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+              },
+              "mode": "full",
+              "palette_material_domain": {
+                "absent_families": 31,
+                "active": true,
+                "captured_region": "[P: (0, 0), S: (0, 0)]",
+                "classification_usec": 2839,
+                "classified_bytes": 29360128,
+                "proved_prefix_region": "[P: (0, 0), S: (0, 0)]",
+                "publication_count": 5,
+                "reason": "exact_current_previous_domain",
+                "region_capture_usec": 0,
+                "region_exact_prefix": false,
+                "region_prefix_elapsed_usec": 0,
+                "region_prefix_predicates": 0,
+                "region_revision": 0,
+                "retained_publications": 0,
+                "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+              },
+              "palette_material_domain_policy": "measured",
+              "palette_material_domain_requested": true,
+              "palette_static_region": {
+                "active": false,
+                "fills": 0,
+                "guarded_fill_returns": 0,
+                "guarded_reuse_returns": 0,
+                "halo": 8,
+                "logical_size": "(0, 0)",
+                "max_storage_texels": 1048576,
+                "pending_draw": false,
+                "reason": "owner_or_cache_unavailable",
+                "reuse_updates": 0,
+                "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+              },
+              "palette_static_region_requested": false,
+              "policy": "",
+              "requested_mode": "full",
+              "submitted_bytes": 8388608,
+              "tile_assembly_usec": 0,
+              "tile_count": 1,
+              "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+              "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+              "updated_tiles": 1
+            },
+            "native_rendezvous": {
+              "enabled": false,
+              "fixed_physics_delta": 0.0166666666666667,
+              "max_frame_wait_usec": 16667,
+              "mode": "off",
+              "poll_usec": 250,
+              "render_marker_meaning": "Earlier RenderingServer calls returned; not GPU completion, scanout or a draw identity.",
+              "render_overlap_available": false,
+              "separate_render_thread": false,
+              "waits_for_native_sample": true
+            },
+            "native_tick": 0,
+            "ok": true,
+            "palette_cache": {
+              "active": true,
+              "experimental_full_history": false,
+              "logical_size": "(485, 274)",
+              "reason": "world_samples_reused",
+              "rendering_contract": "selected_shader",
+              "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+              "shader_shared": true,
+              "side_active": false,
+              "side_raster": false,
+              "side_shader_shared": false,
+              "side_size": "(512, 512)",
+              "size": "(970, 274)"
+            },
+            "palette_shader": {
+              "absent_material_families": 31,
+              "full_history_transport": false,
+              "program_specialization": "material_domain",
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+              "variant": "angle_bounded_crossfade",
+              "variant_sha256": "5183825c90944969785061cf8a6e7932bf420a32d28252b6bb765ddc8951c1c3"
+            },
+            "pending_hard_chunks": 0,
+            "physics_publication": "combined",
+            "physics_required": false,
+            "process_id": 4772,
+            "production_owned_requested": false,
+            "project_path": "D:/a/cybersand/cybersand/build/windows-recovery/extracted/godot/",
+            "rapier_initialized": false,
+            "rendering_driver": "opengl3_angle",
+            "root_hdr_2d": true,
+            "scene_path": "res://main.tscn",
+            "snapshot_serial": 2067,
+            "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+            "uploaded_revision": 2,
+            "video_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "workbench_installed": true,
+            "world_generation": 2
+          },
+          "status": "PASS"
+        }
+      ],
+      "water_controls": {
+        "status": "NOT RUN",
+        "scope": "No fresh per-arm Water UI execution in ordinary-launch stage"
+      },
+      "optional_profiles": {
+        "status": "NOT APPLICABLE",
+        "scope": "Original literal-only source arm"
+      },
+      "supplemental_benchmark": {
+        "status": "NOT RUN",
+        "scope": "Final corrected wrapper not rerun for older arms"
+      },
+      "previous_checkpoint5_supplemental_benchmark": {
+        "status": "PASS",
+        "case_count": 8,
+        "scope": "Existing checkpoint5 source-specific receipts; not rerun on final wrapper"
+      },
+      "physical_owner_performance": "NOT RUN",
+      "original_formal_qualification": "NOT RUN",
+      "merge_authorized": false,
+      "execution_evidence": {
+        "run": 48688080766,
+        "job": 149656021011,
+        "artifact_id": 16474029639,
+        "artifact_bytes": 391857,
+        "artifact_sha256": "641516a436e2d77d9df039fc60672a23d4737f43000d5b1bc392d19f1f46cb23",
+        "url": "https://github.com/techrote/cybersand/actions/runs/48688080766/artifacts/16474029639"
+      }
+    },
+    {
+      "arm": "selected-007",
+      "application_source": {
+        "commit": "cb372da107f94e37d151ad29543889fec035fc38",
+        "tree": "9d606375f66f302450c3b725839c341a6dc55152"
+      },
+      "runtime": {
+        "gentek": {
+          "bytes": 3290624,
+          "original_compiled_source": "108592f32add50cfbc125168e8f1a1089f93b9be",
+          "original_manifest": "godot/tools/swarm004-runtime.windows.json",
+          "original_manifest_sha256": "5db8d17b07fefedd9e9dd3e08d8585a37946e343fbcdea01900fcc6fc01bd68a",
+          "path": "godot/tools/gentek_reciprocal.exe",
+          "relevant_input_equivalence": {
+            "complete_original_custody": null,
+            "input_count": 52,
+            "matched": true,
+            "sha256": "c93be00b85b57c646448aa60e081019ac00980edc45b802b29d981be790f2488"
+          },
+          "sha256": "1bff45147960e6b479e30978a975c3fb8eb8f4e6acb376223a3a7ba2b04a9440"
+        },
+        "native": {
+          "bytes": 7892480,
+          "original_compiled_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+          "original_manifest": "godot/addons/cybersand_native/runtime-provenance.json",
+          "original_manifest_sha256": "194cb0175f52668195d311dc5c0f8ec97c085a40d2c78cd759ab9cbb464b9284",
+          "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "relevant_input_equivalence": {
+            "complete_original_custody": {
+              "input_count": 163,
+              "original_compiled_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+              "scopes": [
+                "native/include",
+                "native/src",
+                "godot/native_extension",
+                "third_party/native-toolchain.lock.json",
+                "tools/build_pinned_godot_cpp.sh",
+                "tools/build_native_extension.sh",
+                "tools/build_native_extension_windows.sh",
+                "tools/requirements-build.txt",
+                "tools/toolchains",
+                "tools/verify_pinned_source_tree.py",
+                "tools/check_linux_runtime_floor.sh",
+                "tools/prepare_native_build_env.sh"
+              ],
+              "sha256": "73a7af447329a4833f23b17c2bb8fd3ef1c8110f009329159321a1b9cb4d4e78"
+            },
+            "input_count": 163,
+            "matched": true,
+            "sha256": "5f88ed3a77d0391ef7a12e81a223f7d7cfe816e5f57b88fc8636b4deac890af4"
+          },
+          "sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26"
+        },
+        "rapier": {
+          "bytes": 9985536,
+          "original_compiled_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+          "original_manifest": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+          "original_manifest_sha256": "e3cb737d72a4ef8f97319cb15976b87aed3297b02f693e2e9664730a86bfbc55",
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "relevant_input_equivalence": {
+            "complete_original_custody": null,
+            "input_count": 17,
+            "matched": true,
+            "sha256": "4e892d2e3f7ea86ccdebd05f4c7dfb55265dd0a2d4478ffe525ed30c9c065f17"
+          },
+          "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+        }
+      },
+      "archive": {
+        "file": "CYBERSAND-007-selected-007-Windows.zip",
+        "bytes": 99631376,
+        "sha256": "b779ac805f5572be98b9268e2a8c47027f0ab2fbb1fb8c33ff959fef007d4ceb"
+      },
+      "complete_package_verification": "PASS",
+      "extracted_package_integrity": {
+        "status": "PASS",
+        "file_count": 1926,
+        "manifest_sha256": "c90a8ce0524c60fc413d8fe8921b693ea0a433d7db8de2f524377a41489b0ae7",
+        "crc": "PASS",
+        "paths": "PASS",
+        "actual_integrity_bat": {
+          "command": "C:\\Windows\\system32\\cmd.exe /d /s /c \"D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\extracted\\003VERIFY.bat\"",
+          "returncode": 0,
+          "timed_out": false,
+          "seconds": 15.062000000000012,
+          "log": "D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\receipts\\verify.log",
+          "log_sha256": "a810d079b110dc9f97c764db8ce2c3203884634e188a2f2b7f4413be73ca8d68",
+          "native_powershell_module_path_reset": true,
+          "status": "PASS",
+          "diagnostic_tail": "CyberSand 007 | selected-007 | cb372da107f94e37d151ad29543889fec035fc38\nExperimental / Draft / HOLD. No merge or physical acceptance is asserted.\nAll delivered file hashes match.\n"
+        }
+      },
+      "ordinary_windows_launch": "PASS",
+      "workbench_readiness": "PASS",
+      "natural_retirement": "PASS",
+      "ordinary_profiles": [
+        {
+          "profile": "candidate",
+          "ordinary_windows_launch": "PASS",
+          "workbench_readiness": "PASS",
+          "natural_retirement": "PASS",
+          "water_controls": "NOT RUN",
+          "scope": "Extracted 000PLAY.bat -Smoke with original readiness producer",
+          "default_profile_route": true,
+          "requested_workers_control": 1,
+          "process": {
+            "command": "C:\\Windows\\system32\\cmd.exe /d /s /c \"D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\extracted\\000PLAY.bat -Smoke -Workers 1\"",
+            "returncode": 0,
+            "timed_out": false,
+            "seconds": 67.781,
+            "log": "D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\receipts\\play-candidate\\ordinary-play.log",
+            "log_sha256": "8f30b6a8301ec919178412f476689fda9927d6f9128c9db0ebb019f1044039a1",
+            "native_powershell_module_path_reset": true,
+            "status": "PASS",
+            "diagnostic_tail": "t_upload_avoided_bytes\":0,\"exact_upload_comparison_usec\":0,\"exact_upload_enabled\":false,\"exact_upload_engine_supported\":true,\"exact_upload_reuses\":0,\"last_exact_upload_reused\":false,\"proved_prefix_region\":\"[P: (0, 0), S: (0, 0)]\",\"publication_count\":5,\"reason\":\"publication_changing\",\"region_capture_usec\":0,\"region_exact_prefix\":false,\"region_prefix_elapsed_usec\":0,\"region_prefix_predicates\":0,\"region_revision\":0,\"retained_publications\":0,\"scope\":\"complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained\"},\"mode\":\"full\",\"palette_material_domain\":{\"absent_families\":31,\"active\":true,\"captured_region\":\"[P: (0, 0), S: (0, 0)]\",\"classification_usec\":3675,\"classified_bytes\":29360128,\"exact_upload_avoided_bytes\":0,\"exact_upload_comparison_usec\":0,\"exact_upload_enabled\":false,\"exact_upload_engine_supported\":true,\"exact_upload_reuses\":0,\"last_exact_upload_reused\":false,\"proved_prefix_region\":\"[P: (0, 0), S: (0, 0)]\",\"publication_count\":5,\"reason\":\"exact_current_previous_domain\",\"region_capture_usec\":0,\"region_exact_prefix\":false,\"region_prefix_elapsed_usec\":0,\"region_prefix_predicates\":0,\"region_revision\":0,\"retained_publications\":0,\"scope\":\"complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained\"},\"palette_material_domain_policy\":\"measured\",\"palette_material_domain_requested\":true,\"palette_static_region\":{\"active\":false,\"fills\":0,\"guarded_fill_returns\":0,\"guarded_reuse_returns\":0,\"halo\":8,\"logical_size\":\"(0, 0)\",\"max_storage_texels\":1048576,\"pending_draw\":false,\"reason\":\"owner_or_cache_unavailable\",\"reuse_updates\":0,\"scope\":\"exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly\"},\"palette_static_region_requested\":false,\"policy\":\"\",\"requested_mode\":\"full\",\"submitted_bytes\":8388608,\"tile_assembly_usec\":0,\"tile_count\":1,\"timing_aliases\":\"tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice\",\"timing_scope\":\"elapsed wall calls including possible waits/descheduling; not GPU completion\",\"updated_tiles\":1},\"native_rendezvous\":{\"enabled\":false,\"fixed_physics_delta\":0.0166666666666667,\"max_frame_wait_usec\":16667,\"mode\":\"off\",\"poll_usec\":250,\"render_marker_meaning\":\"Earlier RenderingServer calls returned; not GPU completion, scanout or a draw identity.\",\"render_overlap_available\":false,\"separate_render_thread\":false,\"waits_for_native_sample\":true},\"native_tick\":0,\"ok\":true,\"palette_cache\":{\"active\":true,\"experimental_full_history\":false,\"logical_size\":\"(485, 274)\",\"reason\":\"world_samples_reused\",\"rendering_contract\":\"selected_shader\",\"rgba_payload_active\":false,\"rgba_payload_requested\":false,\"rgba_writer_sha256\":\"\",\"rgba_writer_source_bound\":false,\"scope\":\"world-cell shading reuse or full physical side samples; no raster reduction\",\"shader_shared\":true,\"side_active\":false,\"side_raster\":false,\"side_shader_shared\":false,\"side_size\":\"(512, 512)\",\"size\":\"(970, 274)\"},\"palette_shader\":{\"absent_material_families\":31,\"full_history_transport\":false,\"program_specialization\":\"material_domain\",\"source_bound\":true,\"source_file_bound\":true,\"source_file_sha256\":\"250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840\",\"source_path\":\"res://shaders/material_palette.gdshader\",\"source_sha256\":\"250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840\",\"variant\":\"angle_bounded_crossfade\",\"variant_sha256\":\"290030d41702a98373e4a8791dbea6cbc4ceee39cc6b8bbc8dbba5e49f38a112\",\"water_neighbour_reuse_006a\":false},\"pending_hard_chunks\":0,\"physics_publication\":\"combined\",\"physics_required\":false,\"process_id\":5460,\"production_owned_requested\":false,\"project_path\":\"D:/a/cybersand/cybersand/build/windows-recovery/extracted/godot/\",\"rapier_initialized\":false,\"rendering_driver\":\"opengl3_angle\",\"root_hdr_2d\":true,\"scene_path\":\"res://main.tscn\",\"snapshot_serial\":2310,\"source\":\"cb372da107f94e37d151ad29543889fec035fc38\",\"uploaded_revision\":2,\"video_adapter\":\"ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)\",\"workbench_installed\":true,\"world_generation\":2}\r\n"
+          },
+          "readiness": {
+            "authored_actor_count": 0,
+            "executable_path": "D:/a/cybersand/cybersand/build/windows-recovery/extracted/Godot_v4.7-stable_win64.exe",
+            "first_requested_world_draw_generation": 2,
+            "first_requested_world_drawn": true,
+            "material_publication": {
+              "authoritative_bytes": 8388608,
+              "backend": "full",
+              "backend_submit_usec": 9561,
+              "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+              "candidate_tiles": 1,
+              "content_cache_usec": 905,
+              "driver": "opengl3_angle",
+              "emission_proof_requested": false,
+              "emission_proof_supported": false,
+              "emission_reuse": {
+                "active": false,
+                "content_strategy": "publication_identity",
+                "default_enabled": false,
+                "exact_content_reuses": 0,
+                "fills": 0,
+                "guarded_reuses": 0,
+                "invalidations": 0,
+                "pending_draw": false,
+                "program_valid": false,
+                "reason": "disabled",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+                "world_generation": -1,
+                "zero_emission_reuses": 0
+              },
+              "exact_material_upload": {
+                "avoided_bytes": 0,
+                "enabled": false,
+                "engine_supported": true,
+                "literal_uploads": 0,
+                "publications": 0,
+                "retained_bytes": 0,
+                "reused_uploads": 0,
+                "scope": "identical full input transfer only; all rendering and completion authority retained",
+                "textures": 0
+              },
+              "exact_upload_reused": false,
+              "fallback_reason": "",
+              "full_image_slots": 2,
+              "full_image_slots_requested": "",
+              "gpu_storage_format": "RG8",
+              "image_patch_usec": 10795,
+              "logical_source_format": "RG8",
+              "material_domain": {
+                "absent_families": 0,
+                "active": false,
+                "captured_region": "[P: (0, 0), S: (0, 0)]",
+                "classification_usec": 3675,
+                "classified_bytes": 29360128,
+                "exact_upload_avoided_bytes": 0,
+                "exact_upload_comparison_usec": 0,
+                "exact_upload_enabled": false,
+                "exact_upload_engine_supported": true,
+                "exact_upload_reuses": 0,
+                "last_exact_upload_reused": false,
+                "proved_prefix_region": "[P: (0, 0), S: (0, 0)]",
+                "publication_count": 5,
+                "reason": "publication_changing",
+                "region_capture_usec": 0,
+                "region_exact_prefix": false,
+                "region_prefix_elapsed_usec": 0,
+                "region_prefix_predicates": 0,
+                "region_revision": 0,
+                "retained_publications": 0,
+                "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+              },
+              "mode": "full",
+              "palette_material_domain": {
+                "absent_families": 31,
+                "active": true,
+                "captured_region": "[P: (0, 0), S: (0, 0)]",
+                "classification_usec": 3675,
+                "classified_bytes": 29360128,
+                "exact_upload_avoided_bytes": 0,
+                "exact_upload_comparison_usec": 0,
+                "exact_upload_enabled": false,
+                "exact_upload_engine_supported": true,
+                "exact_upload_reuses": 0,
+                "last_exact_upload_reused": false,
+                "proved_prefix_region": "[P: (0, 0), S: (0, 0)]",
+                "publication_count": 5,
+                "reason": "exact_current_previous_domain",
+                "region_capture_usec": 0,
+                "region_exact_prefix": false,
+                "region_prefix_elapsed_usec": 0,
+                "region_prefix_predicates": 0,
+                "region_revision": 0,
+                "retained_publications": 0,
+                "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+              },
+              "palette_material_domain_policy": "measured",
+              "palette_material_domain_requested": true,
+              "palette_static_region": {
+                "active": false,
+                "fills": 0,
+                "guarded_fill_returns": 0,
+                "guarded_reuse_returns": 0,
+                "halo": 8,
+                "logical_size": "(0, 0)",
+                "max_storage_texels": 1048576,
+                "pending_draw": false,
+                "reason": "owner_or_cache_unavailable",
+                "reuse_updates": 0,
+                "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+              },
+              "palette_static_region_requested": false,
+              "policy": "",
+              "requested_mode": "full",
+              "submitted_bytes": 8388608,
+              "tile_assembly_usec": 0,
+              "tile_count": 1,
+              "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+              "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+              "updated_tiles": 1
+            },
+            "native_rendezvous": {
+              "enabled": false,
+              "fixed_physics_delta": 0.0166666666666667,
+              "max_frame_wait_usec": 16667,
+              "mode": "off",
+              "poll_usec": 250,
+              "render_marker_meaning": "Earlier RenderingServer calls returned; not GPU completion, scanout or a draw identity.",
+              "render_overlap_available": false,
+              "separate_render_thread": false,
+              "waits_for_native_sample": true
+            },
+            "native_tick": 0,
+            "ok": true,
+            "palette_cache": {
+              "active": true,
+              "experimental_full_history": false,
+              "logical_size": "(485, 274)",
+              "reason": "world_samples_reused",
+              "rendering_contract": "selected_shader",
+              "rgba_payload_active": false,
+              "rgba_payload_requested": false,
+              "rgba_writer_sha256": "",
+              "rgba_writer_source_bound": false,
+              "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+              "shader_shared": true,
+              "side_active": false,
+              "side_raster": false,
+              "side_shader_shared": false,
+              "side_size": "(512, 512)",
+              "size": "(970, 274)"
+            },
+            "palette_shader": {
+              "absent_material_families": 31,
+              "full_history_transport": false,
+              "program_specialization": "material_domain",
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840",
+              "variant": "angle_bounded_crossfade",
+              "variant_sha256": "290030d41702a98373e4a8791dbea6cbc4ceee39cc6b8bbc8dbba5e49f38a112",
+              "water_neighbour_reuse_006a": false
+            },
+            "pending_hard_chunks": 0,
+            "physics_publication": "combined",
+            "physics_required": false,
+            "process_id": 5460,
+            "production_owned_requested": false,
+            "project_path": "D:/a/cybersand/cybersand/build/windows-recovery/extracted/godot/",
+            "rapier_initialized": false,
+            "rendering_driver": "opengl3_angle",
+            "root_hdr_2d": true,
+            "scene_path": "res://main.tscn",
+            "snapshot_serial": 2310,
+            "source": "cb372da107f94e37d151ad29543889fec035fc38",
+            "uploaded_revision": 2,
+            "video_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "workbench_installed": true,
+            "world_generation": 2
+          },
+          "status": "PASS"
+        },
+        {
+          "profile": "literal",
+          "ordinary_windows_launch": "PASS",
+          "workbench_readiness": "PASS",
+          "natural_retirement": "PASS",
+          "water_controls": "NOT RUN",
+          "scope": "Extracted 000PLAY.bat -Smoke with original readiness producer",
+          "default_profile_route": false,
+          "requested_workers_control": 1,
+          "process": {
+            "command": "C:\\Windows\\system32\\cmd.exe /d /s /c \"D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\extracted\\000PLAY.bat -Smoke -Workers 1 -Profile literal\"",
+            "returncode": 0,
+            "timed_out": false,
+            "seconds": 11.812000000000012,
+            "log": "D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\receipts\\play-literal\\ordinary-play.log",
+            "log_sha256": "aa941498f675e30fded28ec937be3915e91c4efdb54f96f5c04b68071a65dd3c",
+            "native_powershell_module_path_reset": true,
+            "status": "PASS",
+            "diagnostic_tail": "ct_upload_avoided_bytes\":0,\"exact_upload_comparison_usec\":0,\"exact_upload_enabled\":false,\"exact_upload_engine_supported\":true,\"exact_upload_reuses\":0,\"last_exact_upload_reused\":false,\"proved_prefix_region\":\"[P: (0, 0), S: (0, 0)]\",\"publication_count\":5,\"reason\":\"publication_changing\",\"region_capture_usec\":0,\"region_exact_prefix\":false,\"region_prefix_elapsed_usec\":0,\"region_prefix_predicates\":0,\"region_revision\":0,\"retained_publications\":0,\"scope\":\"complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained\"},\"mode\":\"full\",\"palette_material_domain\":{\"absent_families\":31,\"active\":true,\"captured_region\":\"[P: (0, 0), S: (0, 0)]\",\"classification_usec\":4119,\"classified_bytes\":29360128,\"exact_upload_avoided_bytes\":0,\"exact_upload_comparison_usec\":0,\"exact_upload_enabled\":false,\"exact_upload_engine_supported\":true,\"exact_upload_reuses\":0,\"last_exact_upload_reused\":false,\"proved_prefix_region\":\"[P: (0, 0), S: (0, 0)]\",\"publication_count\":5,\"reason\":\"exact_current_previous_domain\",\"region_capture_usec\":0,\"region_exact_prefix\":false,\"region_prefix_elapsed_usec\":0,\"region_prefix_predicates\":0,\"region_revision\":0,\"retained_publications\":0,\"scope\":\"complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained\"},\"palette_material_domain_policy\":\"measured\",\"palette_material_domain_requested\":true,\"palette_static_region\":{\"active\":false,\"fills\":0,\"guarded_fill_returns\":0,\"guarded_reuse_returns\":0,\"halo\":8,\"logical_size\":\"(0, 0)\",\"max_storage_texels\":1048576,\"pending_draw\":false,\"reason\":\"owner_or_cache_unavailable\",\"reuse_updates\":0,\"scope\":\"exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly\"},\"palette_static_region_requested\":false,\"policy\":\"\",\"requested_mode\":\"full\",\"submitted_bytes\":8388608,\"tile_assembly_usec\":0,\"tile_count\":1,\"timing_aliases\":\"tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice\",\"timing_scope\":\"elapsed wall calls including possible waits/descheduling; not GPU completion\",\"updated_tiles\":1},\"native_rendezvous\":{\"enabled\":false,\"fixed_physics_delta\":0.0166666666666667,\"max_frame_wait_usec\":16667,\"mode\":\"off\",\"poll_usec\":250,\"render_marker_meaning\":\"Earlier RenderingServer calls returned; not GPU completion, scanout or a draw identity.\",\"render_overlap_available\":false,\"separate_render_thread\":false,\"waits_for_native_sample\":true},\"native_tick\":0,\"ok\":true,\"palette_cache\":{\"active\":true,\"experimental_full_history\":false,\"logical_size\":\"(485, 274)\",\"reason\":\"world_samples_reused\",\"rendering_contract\":\"selected_shader\",\"rgba_payload_active\":false,\"rgba_payload_requested\":false,\"rgba_writer_sha256\":\"\",\"rgba_writer_source_bound\":false,\"scope\":\"world-cell shading reuse or full physical side samples; no raster reduction\",\"shader_shared\":true,\"side_active\":false,\"side_raster\":false,\"side_shader_shared\":false,\"side_size\":\"(512, 512)\",\"size\":\"(970, 274)\"},\"palette_shader\":{\"absent_material_families\":31,\"full_history_transport\":false,\"program_specialization\":\"material_domain\",\"source_bound\":true,\"source_file_bound\":true,\"source_file_sha256\":\"250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840\",\"source_path\":\"res://shaders/material_palette.gdshader\",\"source_sha256\":\"250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840\",\"variant\":\"angle_bounded_crossfade\",\"variant_sha256\":\"290030d41702a98373e4a8791dbea6cbc4ceee39cc6b8bbc8dbba5e49f38a112\",\"water_neighbour_reuse_006a\":false},\"pending_hard_chunks\":0,\"physics_publication\":\"combined\",\"physics_required\":false,\"process_id\":5640,\"production_owned_requested\":false,\"project_path\":\"D:/a/cybersand/cybersand/build/windows-recovery/extracted/godot/\",\"rapier_initialized\":false,\"rendering_driver\":\"opengl3_angle\",\"root_hdr_2d\":true,\"scene_path\":\"res://main.tscn\",\"snapshot_serial\":247,\"source\":\"cb372da107f94e37d151ad29543889fec035fc38\",\"uploaded_revision\":2,\"video_adapter\":\"ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)\",\"workbench_installed\":true,\"world_generation\":2}\r\n"
+          },
+          "readiness": {
+            "authored_actor_count": 0,
+            "executable_path": "D:/a/cybersand/cybersand/build/windows-recovery/extracted/Godot_v4.7-stable_win64.exe",
+            "first_requested_world_draw_generation": 2,
+            "first_requested_world_drawn": true,
+            "material_publication": {
+              "authoritative_bytes": 8388608,
+              "backend": "full",
+              "backend_submit_usec": 12502,
+              "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+              "candidate_tiles": 1,
+              "content_cache_usec": 1085,
+              "driver": "opengl3_angle",
+              "emission_proof_requested": false,
+              "emission_proof_supported": false,
+              "emission_reuse": {
+                "active": false,
+                "content_strategy": "publication_identity",
+                "default_enabled": false,
+                "exact_content_reuses": 0,
+                "fills": 0,
+                "guarded_reuses": 0,
+                "invalidations": 0,
+                "pending_draw": false,
+                "program_valid": false,
+                "reason": "disabled",
+                "retired": false,
+                "scope": "returned literal nonanimated emission; both immutable histories, exact content or zero endpoints; composite unchanged",
+                "world_generation": -1,
+                "zero_emission_reuses": 0
+              },
+              "exact_material_upload": {
+                "avoided_bytes": 0,
+                "enabled": false,
+                "engine_supported": true,
+                "literal_uploads": 0,
+                "publications": 0,
+                "retained_bytes": 0,
+                "reused_uploads": 0,
+                "scope": "identical full input transfer only; all rendering and completion authority retained",
+                "textures": 0
+              },
+              "exact_upload_reused": false,
+              "fallback_reason": "",
+              "full_image_slots": 2,
+              "full_image_slots_requested": "",
+              "gpu_storage_format": "RG8",
+              "image_patch_usec": 12972,
+              "logical_source_format": "RG8",
+              "material_domain": {
+                "absent_families": 0,
+                "active": false,
+                "captured_region": "[P: (0, 0), S: (0, 0)]",
+                "classification_usec": 4119,
+                "classified_bytes": 29360128,
+                "exact_upload_avoided_bytes": 0,
+                "exact_upload_comparison_usec": 0,
+                "exact_upload_enabled": false,
+                "exact_upload_engine_supported": true,
+                "exact_upload_reuses": 0,
+                "last_exact_upload_reused": false,
+                "proved_prefix_region": "[P: (0, 0), S: (0, 0)]",
+                "publication_count": 5,
+                "reason": "publication_changing",
+                "region_capture_usec": 0,
+                "region_exact_prefix": false,
+                "region_prefix_elapsed_usec": 0,
+                "region_prefix_predicates": 0,
+                "region_revision": 0,
+                "retained_publications": 0,
+                "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+              },
+              "mode": "full",
+              "palette_material_domain": {
+                "absent_families": 31,
+                "active": true,
+                "captured_region": "[P: (0, 0), S: (0, 0)]",
+                "classification_usec": 4119,
+                "classified_bytes": 29360128,
+                "exact_upload_avoided_bytes": 0,
+                "exact_upload_comparison_usec": 0,
+                "exact_upload_enabled": false,
+                "exact_upload_engine_supported": true,
+                "exact_upload_reuses": 0,
+                "last_exact_upload_reused": false,
+                "proved_prefix_region": "[P: (0, 0), S: (0, 0)]",
+                "publication_count": 5,
+                "reason": "exact_current_previous_domain",
+                "region_capture_usec": 0,
+                "region_exact_prefix": false,
+                "region_prefix_elapsed_usec": 0,
+                "region_prefix_predicates": 0,
+                "region_revision": 0,
+                "retained_publications": 0,
+                "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+              },
+              "palette_material_domain_policy": "measured",
+              "palette_material_domain_requested": true,
+              "palette_static_region": {
+                "active": false,
+                "fills": 0,
+                "guarded_fill_returns": 0,
+                "guarded_reuse_returns": 0,
+                "halo": 8,
+                "logical_size": "(0, 0)",
+                "max_storage_texels": 1048576,
+                "pending_draw": false,
+                "reason": "owner_or_cache_unavailable",
+                "reuse_updates": 0,
+                "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+              },
+              "palette_static_region_requested": false,
+              "policy": "",
+              "requested_mode": "full",
+              "submitted_bytes": 8388608,
+              "tile_assembly_usec": 0,
+              "tile_count": 1,
+              "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+              "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+              "updated_tiles": 1
+            },
+            "native_rendezvous": {
+              "enabled": false,
+              "fixed_physics_delta": 0.0166666666666667,
+              "max_frame_wait_usec": 16667,
+              "mode": "off",
+              "poll_usec": 250,
+              "render_marker_meaning": "Earlier RenderingServer calls returned; not GPU completion, scanout or a draw identity.",
+              "render_overlap_available": false,
+              "separate_render_thread": false,
+              "waits_for_native_sample": true
+            },
+            "native_tick": 0,
+            "ok": true,
+            "palette_cache": {
+              "active": true,
+              "experimental_full_history": false,
+              "logical_size": "(485, 274)",
+              "reason": "world_samples_reused",
+              "rendering_contract": "selected_shader",
+              "rgba_payload_active": false,
+              "rgba_payload_requested": false,
+              "rgba_writer_sha256": "",
+              "rgba_writer_source_bound": false,
+              "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+              "shader_shared": true,
+              "side_active": false,
+              "side_raster": false,
+              "side_shader_shared": false,
+              "side_size": "(512, 512)",
+              "size": "(970, 274)"
+            },
+            "palette_shader": {
+              "absent_material_families": 31,
+              "full_history_transport": false,
+              "program_specialization": "material_domain",
+              "source_bound": true,
+              "source_file_bound": true,
+              "source_file_sha256": "250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840",
+              "source_path": "res://shaders/material_palette.gdshader",
+              "source_sha256": "250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840",
+              "variant": "angle_bounded_crossfade",
+              "variant_sha256": "290030d41702a98373e4a8791dbea6cbc4ceee39cc6b8bbc8dbba5e49f38a112",
+              "water_neighbour_reuse_006a": false
+            },
+            "pending_hard_chunks": 0,
+            "physics_publication": "combined",
+            "physics_required": false,
+            "process_id": 5640,
+            "production_owned_requested": false,
+            "project_path": "D:/a/cybersand/cybersand/build/windows-recovery/extracted/godot/",
+            "rapier_initialized": false,
+            "rendering_driver": "opengl3_angle",
+            "root_hdr_2d": true,
+            "scene_path": "res://main.tscn",
+            "snapshot_serial": 247,
+            "source": "cb372da107f94e37d151ad29543889fec035fc38",
+            "uploaded_revision": 2,
+            "video_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "workbench_installed": true,
+            "world_generation": 2
+          },
+          "status": "PASS"
+        }
+      ],
+      "water_controls": {
+        "status": "PASS",
+        "assertions": 35,
+        "failures": [],
+        "scope": "Actual Water Lab availability/navigation only; no solver Apply, pointer-device or physical acceptance",
+        "owner_route": "Controls (expand if hidden) > Tools & settings > Labs > Water Lab",
+        "solver_apply": "NOT RUN",
+        "physical_pointer_input": "NOT RUN",
+        "run": 48689815291,
+        "profile": "candidate",
+        "after_execution_immutable_verification": {
+          "status": "PASS",
+          "files": 1926,
+          "changed": []
+        }
+      },
+      "optional_profiles": {
+        "status": "PASS",
+        "scope": "All ten profile identities and seven effective environment values per profile authenticated against original resolved request under PowerShell5; optional graphical mechanisms not all executed",
+        "powershell_version": "5.1.20348.5773",
+        "count": 10,
+        "environment_values_preserved": true,
+        "profiles_sha256": "cb5211f2e5fdec0b84b7404ba25a2a45c4df2ce3f23c95a54cb531e6d0fd4b60",
+        "resolved_request_sha256": "cb494fa6818f0b95b0d43750cbf131441b39d6501d5e43e71a69443b0d8554bd",
+        "checks": [
+          {
+            "profile": "literal",
+            "count": 7,
+            "names": [
+              "CYBERSAND_EXACT_MATERIAL_UPLOAD",
+              "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE",
+              "CYBERSAND_PALETTE_RGBA_CACHE",
+              "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES",
+              "CYBERSAND_RENDER_PADDED_COPY",
+              "CYBERSAND_VAPOUR_SEED_SCAN",
+              "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A"
+            ],
+            "status": "PASS"
+          },
+          {
+            "profile": "candidate",
+            "count": 7,
+            "names": [
+              "CYBERSAND_EXACT_MATERIAL_UPLOAD",
+              "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE",
+              "CYBERSAND_PALETTE_RGBA_CACHE",
+              "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES",
+              "CYBERSAND_RENDER_PADDED_COPY",
+              "CYBERSAND_VAPOUR_SEED_SCAN",
+              "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A"
+            ],
+            "status": "PASS"
+          },
+          {
+            "profile": "seed-only",
+            "count": 7,
+            "names": [
+              "CYBERSAND_EXACT_MATERIAL_UPLOAD",
+              "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE",
+              "CYBERSAND_PALETTE_RGBA_CACHE",
+              "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES",
+              "CYBERSAND_RENDER_PADDED_COPY",
+              "CYBERSAND_VAPOUR_SEED_SCAN",
+              "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A"
+            ],
+            "status": "PASS"
+          },
+          {
+            "profile": "padded-only",
+            "count": 7,
+            "names": [
+              "CYBERSAND_EXACT_MATERIAL_UPLOAD",
+              "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE",
+              "CYBERSAND_PALETTE_RGBA_CACHE",
+              "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES",
+              "CYBERSAND_RENDER_PADDED_COPY",
+              "CYBERSAND_VAPOUR_SEED_SCAN",
+              "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A"
+            ],
+            "status": "PASS"
+          },
+          {
+            "profile": "rgba-only",
+            "count": 7,
+            "names": [
+              "CYBERSAND_EXACT_MATERIAL_UPLOAD",
+              "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE",
+              "CYBERSAND_PALETTE_RGBA_CACHE",
+              "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES",
+              "CYBERSAND_RENDER_PADDED_COPY",
+              "CYBERSAND_VAPOUR_SEED_SCAN",
+              "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A"
+            ],
+            "status": "PASS"
+          },
+          {
+            "profile": "water-only",
+            "count": 7,
+            "names": [
+              "CYBERSAND_EXACT_MATERIAL_UPLOAD",
+              "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE",
+              "CYBERSAND_PALETTE_RGBA_CACHE",
+              "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES",
+              "CYBERSAND_RENDER_PADDED_COPY",
+              "CYBERSAND_VAPOUR_SEED_SCAN",
+              "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A"
+            ],
+            "status": "PASS"
+          },
+          {
+            "profile": "upload-only",
+            "count": 7,
+            "names": [
+              "CYBERSAND_EXACT_MATERIAL_UPLOAD",
+              "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE",
+              "CYBERSAND_PALETTE_RGBA_CACHE",
+              "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES",
+              "CYBERSAND_RENDER_PADDED_COPY",
+              "CYBERSAND_VAPOUR_SEED_SCAN",
+              "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A"
+            ],
+            "status": "PASS"
+          },
+          {
+            "profile": "emission-only",
+            "count": 7,
+            "names": [
+              "CYBERSAND_EXACT_MATERIAL_UPLOAD",
+              "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE",
+              "CYBERSAND_PALETTE_RGBA_CACHE",
+              "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES",
+              "CYBERSAND_RENDER_PADDED_COPY",
+              "CYBERSAND_VAPOUR_SEED_SCAN",
+              "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A"
+            ],
+            "status": "PASS"
+          },
+          {
+            "profile": "render-union",
+            "count": 7,
+            "names": [
+              "CYBERSAND_EXACT_MATERIAL_UPLOAD",
+              "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE",
+              "CYBERSAND_PALETTE_RGBA_CACHE",
+              "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES",
+              "CYBERSAND_RENDER_PADDED_COPY",
+              "CYBERSAND_VAPOUR_SEED_SCAN",
+              "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A"
+            ],
+            "status": "PASS"
+          },
+          {
+            "profile": "publication-profile",
+            "count": 7,
+            "names": [
+              "CYBERSAND_EXACT_MATERIAL_UPLOAD",
+              "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE",
+              "CYBERSAND_PALETTE_RGBA_CACHE",
+              "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES",
+              "CYBERSAND_RENDER_PADDED_COPY",
+              "CYBERSAND_VAPOUR_SEED_SCAN",
+              "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A"
+            ],
+            "status": "PASS"
+          }
+        ]
+      },
+      "supplemental_benchmark": {
+        "status": "PASS",
+        "run": 48688432479,
+        "actual_launcher": "002BENCHMARK.bat",
+        "profiles": [
+          "candidate",
+          "literal",
+          "render-union"
+        ],
+        "fixture": "water",
+        "view": "source-default",
+        "seconds": 10,
+        "repetitions": 1,
+        "requested_workers": 1,
+        "effective_workers": 1,
+        "physical_performance": false
+      },
+      "previous_checkpoint5_supplemental_benchmark": {
+        "status": "NOT RUN",
+        "case_count": 0,
+        "scope": "Existing checkpoint5 source-specific receipts; not rerun on final wrapper"
+      },
+      "physical_owner_performance": "NOT RUN",
+      "original_formal_qualification": "NOT RUN",
+      "merge_authorized": false,
+      "execution_evidence": {
+        "run": 48688080766,
+        "job": 149656020216,
+        "artifact_id": 16475596520,
+        "artifact_bytes": 412103,
+        "artifact_sha256": "15fac116bfed5762158ba3f9d701a247e31605e56792c358469dc1701f028e3c",
+        "url": "https://github.com/techrote/cybersand/actions/runs/48688080766/artifacts/16475596520"
+      }
+    }
+  ],
+  "selected_profile_loader_control": {
+    "schema": "cybersand.windows-recovery.profile-loader-control.v1",
+    "powershell_version": "5.1.20348.5773",
+    "source": "cb372da107f94e37d151ad29543889fec035fc38",
+    "original_outer_count": 1,
+    "original_first_type": "System.Object[]",
+    "original_environment_type": "System.Object[]",
+    "original_selected_count": 1,
+    "original_exposed_environment_properties": [
+      "Count",
+      "Length",
+      "LongLength",
+      "Rank",
+      "SyncRoot",
+      "IsReadOnly",
+      "IsFixedSize",
+      "IsSynchronized"
+    ],
+    "original_invalid_properties": [
+      "Count",
+      "Length",
+      "LongLength",
+      "Rank",
+      "SyncRoot",
+      "IsReadOnly",
+      "IsFixedSize",
+      "IsSynchronized"
+    ],
+    "original_failure_reproduced": true,
+    "corrected_count": 10,
+    "corrected_profile_checks": [
+      {
+        "profile": "literal",
+        "count": 7,
+        "names": [
+          "CYBERSAND_EXACT_MATERIAL_UPLOAD",
+          "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE",
+          "CYBERSAND_PALETTE_RGBA_CACHE",
+          "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES",
+          "CYBERSAND_RENDER_PADDED_COPY",
+          "CYBERSAND_VAPOUR_SEED_SCAN",
+          "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A"
+        ],
+        "status": "PASS"
+      },
+      {
+        "profile": "candidate",
+        "count": 7,
+        "names": [
+          "CYBERSAND_EXACT_MATERIAL_UPLOAD",
+          "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE",
+          "CYBERSAND_PALETTE_RGBA_CACHE",
+          "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES",
+          "CYBERSAND_RENDER_PADDED_COPY",
+          "CYBERSAND_VAPOUR_SEED_SCAN",
+          "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A"
+        ],
+        "status": "PASS"
+      },
+      {
+        "profile": "seed-only",
+        "count": 7,
+        "names": [
+          "CYBERSAND_EXACT_MATERIAL_UPLOAD",
+          "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE",
+          "CYBERSAND_PALETTE_RGBA_CACHE",
+          "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES",
+          "CYBERSAND_RENDER_PADDED_COPY",
+          "CYBERSAND_VAPOUR_SEED_SCAN",
+          "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A"
+        ],
+        "status": "PASS"
+      },
+      {
+        "profile": "padded-only",
+        "count": 7,
+        "names": [
+          "CYBERSAND_EXACT_MATERIAL_UPLOAD",
+          "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE",
+          "CYBERSAND_PALETTE_RGBA_CACHE",
+          "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES",
+          "CYBERSAND_RENDER_PADDED_COPY",
+          "CYBERSAND_VAPOUR_SEED_SCAN",
+          "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A"
+        ],
+        "status": "PASS"
+      },
+      {
+        "profile": "rgba-only",
+        "count": 7,
+        "names": [
+          "CYBERSAND_EXACT_MATERIAL_UPLOAD",
+          "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE",
+          "CYBERSAND_PALETTE_RGBA_CACHE",
+          "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES",
+          "CYBERSAND_RENDER_PADDED_COPY",
+          "CYBERSAND_VAPOUR_SEED_SCAN",
+          "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A"
+        ],
+        "status": "PASS"
+      },
+      {
+        "profile": "water-only",
+        "count": 7,
+        "names": [
+          "CYBERSAND_EXACT_MATERIAL_UPLOAD",
+          "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE",
+          "CYBERSAND_PALETTE_RGBA_CACHE",
+          "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES",
+          "CYBERSAND_RENDER_PADDED_COPY",
+          "CYBERSAND_VAPOUR_SEED_SCAN",
+          "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A"
+        ],
+        "status": "PASS"
+      },
+      {
+        "profile": "upload-only",
+        "count": 7,
+        "names": [
+          "CYBERSAND_EXACT_MATERIAL_UPLOAD",
+          "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE",
+          "CYBERSAND_PALETTE_RGBA_CACHE",
+          "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES",
+          "CYBERSAND_RENDER_PADDED_COPY",
+          "CYBERSAND_VAPOUR_SEED_SCAN",
+          "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A"
+        ],
+        "status": "PASS"
+      },
+      {
+        "profile": "emission-only",
+        "count": 7,
+        "names": [
+          "CYBERSAND_EXACT_MATERIAL_UPLOAD",
+          "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE",
+          "CYBERSAND_PALETTE_RGBA_CACHE",
+          "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES",
+          "CYBERSAND_RENDER_PADDED_COPY",
+          "CYBERSAND_VAPOUR_SEED_SCAN",
+          "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A"
+        ],
+        "status": "PASS"
+      },
+      {
+        "profile": "render-union",
+        "count": 7,
+        "names": [
+          "CYBERSAND_EXACT_MATERIAL_UPLOAD",
+          "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE",
+          "CYBERSAND_PALETTE_RGBA_CACHE",
+          "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES",
+          "CYBERSAND_RENDER_PADDED_COPY",
+          "CYBERSAND_VAPOUR_SEED_SCAN",
+          "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A"
+        ],
+        "status": "PASS"
+      },
+      {
+        "profile": "publication-profile",
+        "count": 7,
+        "names": [
+          "CYBERSAND_EXACT_MATERIAL_UPLOAD",
+          "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE",
+          "CYBERSAND_PALETTE_RGBA_CACHE",
+          "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES",
+          "CYBERSAND_RENDER_PADDED_COPY",
+          "CYBERSAND_VAPOUR_SEED_SCAN",
+          "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A"
+        ],
+        "status": "PASS"
+      }
+    ],
+    "profiles_sha256": "cb5211f2e5fdec0b84b7404ba25a2a45c4df2ce3f23c95a54cb531e6d0fd4b60",
+    "resolved_request_sha256": "cb494fa6818f0b95b0d43750cbf131441b39d6501d5e43e71a69443b0d8554bd",
+    "environment_values_preserved": true,
+    "merge_authorized": false,
+    "physical_acceptance": false
+  },
+  "supplemental": {
+    "run": 48688432479,
+    "job": 149657260374,
+    "source": "1575a638d9c27882436f7132dad0b0efacb43cdf",
+    "aggregate_status": "FAIL",
+    "benchmark": {
+      "status": "PASS",
+      "profiles": [
+        {
+          "profile": "candidate",
+          "fixture": "water",
+          "workers": 1,
+          "seconds": 10,
+          "status": "PASS",
+          "process": {
+            "command": "C:\\Windows\\system32\\cmd.exe /d /s /c \"D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\extracted\\002BENCHMARK.bat -Profile candidate -Fixture water -View source-default -Workers 1 -Seconds 10 -Repetitions 1\"",
+            "returncode": 0,
+            "timed_out": false,
+            "seconds": 100.10899999999998,
+            "log": "D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\receipts\\supplemental\\candidate\\benchmark.log",
+            "log_sha256": "3cd50d25c92cb01a723ca94897bdfc08ec8ea8ae4bd130129ee658c5a5929718",
+            "native_powershell_module_path_reset": true,
+            "status": "PASS",
+            "diagnostic_tail": "CyberSand 007 | selected-007 | cb372da107f94e37d151ad29543889fec035fc38\nExperimental / Draft / HOLD. No merge or physical acceptance is asserted.\nPreparing the packaged project for first use...\nMeasuring water, repetition 1\nInitialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\r\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\r\nOpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Microsoft) - ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)\r\n\r\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\r\nPURGE007_GAMEPLAY {\"failures\":[],\"fixture\":\"water\",\"frames\":30,\"ok\":true}\r\nwater: 3.03 FPS, p95 893.53 ms, p99 944.23 ms, 19 native ticks\nComplete raw intervals and observations: D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\extracted\\results\\20261211-011507-candidate-source-default-w1\n"
+          },
+          "summary": {
+            "source": "cb372da107f94e37d151ad29543889fec035fc38",
+            "arm": "selected-007",
+            "profile": "candidate",
+            "view": "source-default",
+            "fixture": "water",
+            "frames": 30,
+            "mean_fps": 3.034224842533845,
+            "mean_ms": 329.57346666666666,
+            "p50_ms": 300.65,
+            "p95_ms": 893.529,
+            "p99_ms": 944.231,
+            "worst_ms": 944.231,
+            "native_ticks": 19,
+            "requested_workers": 1,
+            "effective_workers": 1,
+            "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "physical_acceptance": false,
+            "scope": "Convenience reduction of complete post-draw intervals; independent reader and original qualification remain separate."
+          },
+          "raw_sha256": "f65e28dda269a82e9b34afc0dd134040f99d3c3e1148c0e223448abadb696b72",
+          "campaign": "20261211-011507-candidate-source-default-w1"
+        },
+        {
+          "profile": "literal",
+          "fixture": "water",
+          "workers": 1,
+          "seconds": 10,
+          "status": "PASS",
+          "process": {
+            "command": "C:\\Windows\\system32\\cmd.exe /d /s /c \"D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\extracted\\002BENCHMARK.bat -Profile literal -Fixture water -View source-default -Workers 1 -Seconds 10 -Repetitions 1\"",
+            "returncode": 0,
+            "timed_out": false,
+            "seconds": 47.452999999999975,
+            "log": "D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\receipts\\supplemental\\literal\\benchmark.log",
+            "log_sha256": "1c1dac04c1e4b3f9e1fa30e4756c0e757c62c4e04d8de0637b2aa78636fae9ce",
+            "native_powershell_module_path_reset": true,
+            "status": "PASS",
+            "diagnostic_tail": "CyberSand 007 | selected-007 | cb372da107f94e37d151ad29543889fec035fc38\nExperimental / Draft / HOLD. No merge or physical acceptance is asserted.\nMeasuring water, repetition 1\nInitialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\r\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\r\nOpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Microsoft) - ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)\r\n\r\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\r\nPURGE007_GAMEPLAY {\"failures\":[],\"fixture\":\"water\",\"frames\":30,\"ok\":true}\r\nwater: 3.00 FPS, p95 931.30 ms, p99 952.12 ms, 19 native ticks\nComplete raw intervals and observations: D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\extracted\\results\\20261211-011632-literal-source-default-w1\n"
+          },
+          "summary": {
+            "source": "cb372da107f94e37d151ad29543889fec035fc38",
+            "arm": "selected-007",
+            "profile": "literal",
+            "view": "source-default",
+            "fixture": "water",
+            "frames": 30,
+            "mean_fps": 3.003865373963216,
+            "mean_ms": 332.9044,
+            "p50_ms": 310.9915,
+            "p95_ms": 931.299,
+            "p99_ms": 952.115,
+            "worst_ms": 952.115,
+            "native_ticks": 19,
+            "requested_workers": 1,
+            "effective_workers": 1,
+            "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "physical_acceptance": false,
+            "scope": "Convenience reduction of complete post-draw intervals; independent reader and original qualification remain separate."
+          },
+          "raw_sha256": "10cfdfe1938c89d01290dff3e8c2b2c294437d77f26e990fcb6d99f09c0fc33d",
+          "campaign": "20261211-011632-literal-source-default-w1"
+        },
+        {
+          "profile": "render-union",
+          "fixture": "water",
+          "workers": 1,
+          "seconds": 10,
+          "status": "PASS",
+          "process": {
+            "command": "C:\\Windows\\system32\\cmd.exe /d /s /c \"D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\extracted\\002BENCHMARK.bat -Profile render-union -Fixture water -View source-default -Workers 1 -Seconds 10 -Repetitions 1\"",
+            "returncode": 0,
+            "timed_out": false,
+            "seconds": 97.719,
+            "log": "D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\receipts\\supplemental\\render-union\\benchmark.log",
+            "log_sha256": "9326a22e60c9b138887b76a2bea4456d202116e852589b448a554d25e1e5fdb5",
+            "native_powershell_module_path_reset": true,
+            "status": "PASS",
+            "diagnostic_tail": "CyberSand 007 | selected-007 | cb372da107f94e37d151ad29543889fec035fc38\nExperimental / Draft / HOLD. No merge or physical acceptance is asserted.\nMeasuring water, repetition 1\nInitialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\r\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\r\nOpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Microsoft) - ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)\r\n\r\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\r\nPURGE007_GAMEPLAY {\"failures\":[],\"fixture\":\"water\",\"frames\":39,\"ok\":true}\r\nwater: 3.96 FPS, p95 724.62 ms, p99 731.29 ms, 19 native ticks\nComplete raw intervals and observations: D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\extracted\\results\\20261211-011719-render-union-source-default-w1\n"
+          },
+          "summary": {
+            "source": "cb372da107f94e37d151ad29543889fec035fc38",
+            "arm": "selected-007",
+            "profile": "render-union",
+            "view": "source-default",
+            "fixture": "water",
+            "frames": 39,
+            "mean_fps": 3.9569046413375397,
+            "mean_ms": 252.72279487179483,
+            "p50_ms": 236.386,
+            "p95_ms": 724.619,
+            "p99_ms": 731.29,
+            "worst_ms": 731.29,
+            "native_ticks": 19,
+            "requested_workers": 1,
+            "effective_workers": 1,
+            "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "physical_acceptance": false,
+            "scope": "Convenience reduction of complete post-draw intervals; independent reader and original qualification remain separate."
+          },
+          "raw_sha256": "31cf5fbc350d128a57d10ad57817a1fb6db3bbb3fa989ea0985f04badd6a74ab",
+          "campaign": "20261211-011719-render-union-source-default-w1"
+        }
+      ]
+    },
+    "initial_water_ui": {
+      "status": "FAIL",
+      "scope": "Actual Water Lab availability/navigation only; no solver Apply, pointer-device or physical acceptance",
+      "process": {
+        "command": [
+          "D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\extracted\\Godot_v4.7-stable_win64_console.exe",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\extracted\\godot",
+          "--rendering-method",
+          "gl_compatibility",
+          "--rendering-driver",
+          "opengl3_angle",
+          "--resolution",
+          "1920x1080",
+          "--script",
+          "D:\\a\\cybersand\\cybersand\\tools\\admission_003\\performance_purge_007\\water_ui_smoke.gd",
+          "--",
+          "--workbench"
+        ],
+        "returncode": 1,
+        "timed_out": false,
+        "seconds": 10.593999999999994,
+        "log": "D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\receipts\\supplemental\\water-controls\\process.log",
+        "log_sha256": "ed7589a6b722b48e72c9cc0d848c22150999a88e93b5f97ae896e1fee8e8ced1",
+        "native_powershell_module_path_reset": true,
+        "status": "FAIL",
+        "diagnostic_tail": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\r\nOpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Microsoft) - ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)\r\n\r\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\r\nSHARED_WORKBENCH_LAUNCH_READY\r\nSTRATA_WORKBENCH_LAUNCH_ADMITTED {\"extent\":[2048,2048],\"source_revision\":\"cb372da107f94e37d151ad29543889fec035fc38\",\"strata_enabled\":false,\"workbench_script\":\"res://scripts/shared_workbench.gd\",\"worker_id\":\"-9223371939530144209\",\"world_generation\":2}\r\nERROR: WORKBENCH_WAVE: Water Lab toolbar entry is visible and enabled\r\n   at: push_error (core/variant/variant_utility.cpp:1023)\r\n   GDScript backtrace (most recent call first):\r\n       [0] require (res://tests/test_workbench_wave.gd:42)\r\n       [1] run (D:/a/cybersand/cybersand/tools/admission_003/performance_purge_007/water_ui_smoke.gd:40)\r\n       [2] until (res://tests/test_workbench_wave.gd:208)\r\nWATER_UI_AVAILABILITY {\"adapter\":\"ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)\",\"arm\":\"selected-007\",\"assertions\":32,\"driver\":\"opengl3_angle\",\"failure_details\":[\"Water Lab toolbar entry is visible and enabled\"],\"merge_authorized\":false,\"ok\":false,\"original_test\":\"res://tests/test_workbench_wave.gd\",\"original_test_sha256\":\"e393bfb652b2b28049b4e7af004fefd25f5aa2992de8b7c4b0ff35624e7ca812\",\"physical_acceptance\":false,\"profile\":\"candidate\",\"rendering_method\":\"gl_compatibility\",\"schema\":\"cybersand007.water-ui-availability.v1\",\"scope\":\"Actual ordinary Workbench Water controls availability and navigation; no solver Apply, physical pointer input, performance or original formal qualification\",\"source\":\"cb372da107f94e37d151ad29543889fec035fc38\",\"tabs\":[{\"index\":0,\"native_status_visible\":true,\"selected\":true,\"title\":\"Solvers & scenes\"},{\"index\":1,\"native_status_visible\":true,\"selected\":true,\"title\":\"Wave tuning\"},{\"index\":2,\"native_status_visible\":true,\"selected\":true,\"title\":\"Transport & spray\"},{\"index\":3,\"native_status_visible\":true,\"selected\":true,\"title\":\"Equipment\"},{\"index\":4,\"native_status_visible\":true,\"selected\":true,\"title\":\"Advanced policy\"}],\"toolbar_visible_enabled\":false,\"window_closed\":true,\"window_opened\":true,\"window_size\":[1920,1080]}\r\n"
+      },
+      "error": "ValueError: Water UI helper process failed"
+    },
+    "artifact": {
+      "id": 16476356222,
+      "name": "recovery-007-supplemental-48688432479",
+      "size_in_bytes": 4015920,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16476356222",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16476356222/zip",
+      "expired": false,
+      "created_at": "2026-12-11T01:19:06Z",
+      "expires_at": "2027-03-11T01:14:06Z",
+      "updated_at": "2026-12-11T01:19:06Z",
+      "digest": "sha256:1830cc4d8ea6788019729989ca9f24ea452f4f93edc15885450aa6bdc0d918a5",
+      "workflow_run": {
+        "id": 48688432479,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/admission-003-windows-delivery-recovery-007",
+        "head_sha": "1575a638d9c27882436f7132dad0b0efacb43cdf"
+      }
+    },
+    "note": "Initial UI failure retained. Benchmark cases passed independently. Corrected navigation witness separately recorded.",
+    "corrected_water_ui": {
+      "run": 48689815291,
+      "job": 149662002357,
+      "source": "483261d29f9e42524279567962a50fc8ce65e49d",
+      "status": "PASS",
+      "result": {
+        "status": "PASS",
+        "scope": "Actual Water Lab availability/navigation only; no solver Apply, pointer-device or physical acceptance",
+        "process": {
+          "command": [
+            "D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\extracted\\Godot_v4.7-stable_win64_console.exe",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\extracted\\godot",
+            "--rendering-method",
+            "gl_compatibility",
+            "--rendering-driver",
+            "opengl3_angle",
+            "--resolution",
+            "1920x1080",
+            "--script",
+            "D:\\a\\cybersand\\cybersand\\tools\\admission_003\\performance_purge_007\\water_ui_smoke.gd",
+            "--",
+            "--workbench"
+          ],
+          "returncode": 0,
+          "timed_out": false,
+          "seconds": 11.171999999999912,
+          "log": "D:\\a\\cybersand\\cybersand\\build\\windows-recovery\\receipts\\supplemental\\water-controls\\process.log",
+          "log_sha256": "27e91e499df526d5125fd930309c17e17604c0c27d9d98925e77cdffc6ed5089",
+          "native_powershell_module_path_reset": true,
+          "status": "PASS",
+          "diagnostic_tail": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\r\nOpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Microsoft) - ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)\r\n\r\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\r\nSHARED_WORKBENCH_LAUNCH_READY\r\nSTRATA_WORKBENCH_LAUNCH_ADMITTED {\"extent\":[2048,2048],\"source_revision\":\"cb372da107f94e37d151ad29543889fec035fc38\",\"strata_enabled\":false,\"workbench_script\":\"res://scripts/shared_workbench.gd\",\"worker_id\":\"-9223371939530144209\",\"world_generation\":2}\r\nWATER_UI_AVAILABILITY {\"adapter\":\"ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)\",\"arm\":\"selected-007\",\"assertions\":35,\"driver\":\"opengl3_angle\",\"failure_details\":[],\"merge_authorized\":false,\"ok\":true,\"original_test\":\"res://tests/test_workbench_wave.gd\",\"original_test_sha256\":\"e393bfb652b2b28049b4e7af004fefd25f5aa2992de8b7c4b0ff35624e7ca812\",\"physical_acceptance\":false,\"profile\":\"candidate\",\"rendering_method\":\"gl_compatibility\",\"schema\":\"cybersand007.water-ui-availability.v1\",\"scope\":\"Actual ordinary Workbench Water controls availability and navigation; no solver Apply, physical pointer input, performance or original formal qualification\",\"source\":\"cb372da107f94e37d151ad29543889fec035fc38\",\"tabs\":[{\"index\":0,\"native_status_visible\":true,\"selected\":true,\"title\":\"Solvers & scenes\"},{\"index\":1,\"native_status_visible\":true,\"selected\":true,\"title\":\"Wave tuning\"},{\"index\":2,\"native_status_visible\":true,\"selected\":true,\"title\":\"Transport & spray\"},{\"index\":3,\"native_status_visible\":true,\"selected\":true,\"title\":\"Equipment\"},{\"index\":4,\"native_status_visible\":true,\"selected\":true,\"title\":\"Advanced policy\"}],\"toolbar_visible_enabled\":true,\"window_closed\":true,\"window_opened\":true,\"window_size\":[1920,1080],\"workspace_navigation\":{\"controls_expanded\":true,\"entry_disabled_after_navigation\":false,\"entry_path\":\"/root/Main/Layout/@VBoxContainer@1231/WorkbenchControlShelf/WorkbenchControlGroups/Tools & settings/@HFlowContainer@2199/@Button@1247\",\"entry_visible_after_navigation\":true,\"initial_collapsed\":false,\"initial_entry_disabled\":false,\"initial_entry_visible\":false,\"initial_tab\":0,\"initial_tab_title\":\"Paint & save\",\"owner_route\":\"Controls (expand if hidden) > Tools & settings > Labs > Water Lab\",\"selected_tab\":2,\"selected_tab_title\":\"Tools & settings\"}}\r\n"
+        },
+        "result": {
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "arm": "selected-007",
+          "assertions": 35,
+          "driver": "opengl3_angle",
+          "failure_details": [],
+          "merge_authorized": false,
+          "ok": true,
+          "original_test": "res://tests/test_workbench_wave.gd",
+          "original_test_sha256": "e393bfb652b2b28049b4e7af004fefd25f5aa2992de8b7c4b0ff35624e7ca812",
+          "physical_acceptance": false,
+          "profile": "candidate",
+          "rendering_method": "gl_compatibility",
+          "schema": "cybersand007.water-ui-availability.v1",
+          "scope": "Actual ordinary Workbench Water controls availability and navigation; no solver Apply, physical pointer input, performance or original formal qualification",
+          "source": "cb372da107f94e37d151ad29543889fec035fc38",
+          "tabs": [
+            {
+              "index": 0,
+              "native_status_visible": true,
+              "selected": true,
+              "title": "Solvers & scenes"
+            },
+            {
+              "index": 1,
+              "native_status_visible": true,
+              "selected": true,
+              "title": "Wave tuning"
+            },
+            {
+              "index": 2,
+              "native_status_visible": true,
+              "selected": true,
+              "title": "Transport & spray"
+            },
+            {
+              "index": 3,
+              "native_status_visible": true,
+              "selected": true,
+              "title": "Equipment"
+            },
+            {
+              "index": 4,
+              "native_status_visible": true,
+              "selected": true,
+              "title": "Advanced policy"
+            }
+          ],
+          "toolbar_visible_enabled": true,
+          "window_closed": true,
+          "window_opened": true,
+          "window_size": [
+            1920,
+            1080
+          ],
+          "workspace_navigation": {
+            "controls_expanded": true,
+            "entry_disabled_after_navigation": false,
+            "entry_path": "/root/Main/Layout/@VBoxContainer@1231/WorkbenchControlShelf/WorkbenchControlGroups/Tools & settings/@HFlowContainer@2199/@Button@1247",
+            "entry_visible_after_navigation": true,
+            "initial_collapsed": false,
+            "initial_entry_disabled": false,
+            "initial_entry_visible": false,
+            "initial_tab": 0,
+            "initial_tab_title": "Paint & save",
+            "owner_route": "Controls (expand if hidden) > Tools & settings > Labs > Water Lab",
+            "selected_tab": 2,
+            "selected_tab_title": "Tools & settings"
+          }
+        },
+        "post_run_immutable_inputs": {
+          "status": "PASS",
+          "files": 1926,
+          "changed": []
+        }
+      },
+      "artifact": {
+        "id": 16476535585,
+        "name": "recovery-007-supplemental-48689815291",
+        "size_in_bytes": 314678,
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16476535585",
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/16476535585/zip",
+        "expired": false,
+        "created_at": "2026-12-11T01:25:45Z",
+        "expires_at": "2027-03-11T01:24:02Z",
+        "updated_at": "2026-12-11T01:25:45Z",
+        "digest": "sha256:5aa0af0479e6310a1894fd072348c63294a9c6b42ab94d7340be9c69dce81a4a",
+        "workflow_run": {
+          "id": 48689815291,
+          "repository_id": 1350077435,
+          "head_repository_id": 1350077435,
+          "head_branch": "integration/admission-003-windows-delivery-recovery-007",
+          "head_sha": "483261d29f9e42524279567962a50fc8ce65e49d"
+        }
+      },
+      "benchmarks_rerun": false
+    }
+  },
+  "historical_failures": [
+    {
+      "run": 48676269210,
+      "scope": "Checkpoint4 all3 arms",
+      "operation": "003VERIFY / Launch.ps1 hash verification",
+      "exception": "Get-FileHash is not recognized",
+      "cause": "PowerShell7 module search path inherited by Windows PowerShell5.1; no engine launch",
+      "resolution": "Checkpoint5 native Windows PowerShell module-path reset retained"
+    },
+    {
+      "run": 48679567466,
+      "scope": "Checkpoint5 selected-007",
+      "operation": "Launch.ps1 profile environment validation before import/Godot",
+      "exception": "Invalid profile environment name.",
+      "cause": "Array-subexpression around ConvertFrom-Json nested all10 profiles; array metadata properties rejected by unchanged environment-name whitelist",
+      "resolution": "Checkpoint6 direct assignment adopted; all70 exact values preserved"
+    },
+    {
+      "run": 48687220683,
+      "scope": "Recovery repack helper",
+      "operation": "Copy original ZIP members",
+      "exception": "Bad CRC-32 for original 000PLAY.bat read",
+      "cause": "Output ZIP writer mutated reused input ZipInfo metadata",
+      "resolution": "copy.copy(item) before output writer; all original/corrected members then independently verified",
+      "discard_partial_product": true
+    },
+    {
+      "run": 48687454983,
+      "scope": "Recovery Windows harness only; package-construction job passed",
+      "operation": "Actual003VERIFY through cmd.exe",
+      "exception": "Escaped quoted path is not recognized as an internal or external command",
+      "cause": "Argument-list quoting applied to manually quoted cmd /c string",
+      "resolution": "Complete raw command line supplied once; same sealed products passed final ordinary run48688080766"
+    },
+    {
+      "run": 48688432479,
+      "scope": "External selected Water UI helper",
+      "operation": "Toolbar visible+enabled assertion before navigating workspace tab",
+      "exception": "Water Lab toolbar entry is visible and enabled",
+      "cause": "Correct preserved button belongs to inactive Tools & settings tab while fresh default is Paint & save",
+      "resolution": "Navigate real Controls / Tools & settings / Labs then enforce unchanged predicate; product untouched",
+      "original_adverse_receipt_retained": true
+    }
+  ],
+  "recorded_utc": "2026-12-11 01:26:19 UTC"
+}

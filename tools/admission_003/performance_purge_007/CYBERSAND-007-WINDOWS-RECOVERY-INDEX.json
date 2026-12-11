@@ -1,0 +1,211 @@
+{
+  "schema": "cybersand.windows-delivery-recovery.index.v1",
+  "mission": "ADMISSION-003-CONVERGENCE-007-WINDOWS-DELIVERY-RECOVERY-001",
+  "recorded_utc": "2026-12-11 01:26:19 UTC",
+  "disposition": "Experimental / Draft / HOLD",
+  "merge_authorized": false,
+  "repository": "techrote/cybersand",
+  "recovery_branch": "integration/admission-003-windows-delivery-recovery-007",
+  "exact_corrective_tooling": {
+    "commit": "483261d29f9e42524279567962a50fc8ce65e49d",
+    "tree": "201cf82ff113b8f2ae2938a4fb9df01f06b32ee1",
+    "branch": "integration/admission-003-windows-delivery-recovery-007",
+    "scope": "Only GitHub workflow, delivery helpers, evidence and documentation. Final sealed ZIPs remain those from e95ebe7."
+  },
+  "closing_record_identity": "The containing Git commit identifies these closing records. Relative paths are resolved within that immutable commit.",
+  "files": [
+    {
+      "path": "CYBERSAND-007-WINDOWS-DELIVERY-RECOVERY-REPORT.md",
+      "role": "Owner-facing outcome, products and limitations"
+    },
+    {
+      "path": "CYBERSAND-007-WINDOWS-DELIVERY-MANIFEST.json",
+      "role": "Exact archive, application, runtime, profile and delivery identities"
+    },
+    {
+      "path": "CYBERSAND-007-WINDOWS-EXECUTION-MATRIX.json",
+      "role": "Separate A–E obligations, actual receipts and adverse-history retention"
+    },
+    {
+      "path": "WINDOWS-DELIVERY-RECOVERY-OWNER-GUIDE.md",
+      "role": "Double-click launch, actual Water route and physical comparison"
+    },
+    {
+      "path": "INDEPENDENT-PACKAGE-VERIFICATION-SUMMARY.json",
+      "blob": "b24b7fe10ef1bf78c500265a32c68ed641d27d78"
+    },
+    {
+      "path": "INDEPENDENT-WINDOWS-LAUNCH-REVIEW.json",
+      "blob": "9aa9c78c2339c115b51886d0bd759d4403d61cfa"
+    },
+    {
+      "path": "WINDOWS-DELIVERY-RECOVERY-FINAL-USABILITY-REVIEW.json",
+      "blob": "6a9523ccc59b96d1fea8678b07c18c989e863d4b"
+    },
+    {
+      "path": "SPECIALIST-2-SUPPLEMENTAL-FINAL-REVIEW.json",
+      "blob": "b27c1963cc33b43433559f911dd65f5a64975b47"
+    },
+    {
+      "path": "WINDOWS-DELIVERY-RECOVERY-WATER-UI-NAVIGATION-CORRECTION.json",
+      "blob": "d11b2d4811e0c978fbb0fe3585b09a2d6069bef0",
+      "scope": "Diagnosis before replay; actual final replay is in execution matrix"
+    },
+    {
+      "path": "checkpoint5-checkpoint6-production-equivalence.json",
+      "blob": "8e82df75878871876714714279fec294cfc538c6"
+    }
+  ],
+  "products": [
+    {
+      "arm": "accepted-main",
+      "archive": {
+        "file": "CYBERSAND-007-accepted-main-Windows.zip",
+        "bytes": 97536344,
+        "sha256": "3ae85bc0f03272c8c0adcbe62c9840709d5c0cb59a0ec215b6e6df2cc21401dd"
+      },
+      "download": {
+        "id": 16474467255,
+        "bytes": 97536536,
+        "sha256": "af3b800e50f97d0933bc0e9febb9e69e482a891b44107f99b62b7a99c47c44ae",
+        "url": "https://github.com/techrote/cybersand/actions/runs/48687454983/artifacts/16474467255",
+        "expires_at": "2027-03-11T01:07:00Z",
+        "archive_wrapper": "GitHub artifact ZIP contains the named standalone product ZIP. Unzip the wrapper, then extract the product ZIP."
+      }
+    },
+    {
+      "arm": "published-B",
+      "archive": {
+        "file": "CYBERSAND-007-published-B-Windows.zip",
+        "bytes": 99591690,
+        "sha256": "58817b2bdb43caaa612ac4f249b2c3bbfd7144021bb48c944d7e724c55464f22"
+      },
+      "download": {
+        "id": 16474197812,
+        "bytes": 99591878,
+        "sha256": "9fa32ebe702ec1556a3f457c8e8a9b844e2a53d47a5eccfd1c53a9ed129ce519",
+        "url": "https://github.com/techrote/cybersand/actions/runs/48687454983/artifacts/16474197812",
+        "expires_at": "2027-03-11T01:07:00Z",
+        "archive_wrapper": "GitHub artifact ZIP contains the named standalone product ZIP. Unzip the wrapper, then extract the product ZIP."
+      }
+    },
+    {
+      "arm": "selected-007",
+      "archive": {
+        "file": "CYBERSAND-007-selected-007-Windows.zip",
+        "bytes": 99631376,
+        "sha256": "b779ac805f5572be98b9268e2a8c47027f0ab2fbb1fb8c33ff959fef007d4ceb"
+      },
+      "download": {
+        "id": 16474547187,
+        "bytes": 99631566,
+        "sha256": "b1942ef2edf373efc0873dc91d3ce5d7d3ae9a855379445252087e84e7d84a96",
+        "url": "https://github.com/techrote/cybersand/actions/runs/48687454983/artifacts/16474547187",
+        "expires_at": "2027-03-11T01:07:00Z",
+        "archive_wrapper": "GitHub artifact ZIP contains the named standalone product ZIP. Unzip the wrapper, then extract the product ZIP."
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "role": "original-failure-diagnostics",
+      "run": 48685887906,
+      "id": 16474651336,
+      "bytes": 14497939,
+      "sha256": "7b6b1f00732bf0a98e657c36f905db7c2a57226a1e5fabf57db225da30a33223",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48685887906/artifacts/16474651336"
+    },
+    {
+      "role": "independent-package-receipts",
+      "run": 48687454983,
+      "id": 16474582228,
+      "bytes": 21405,
+      "sha256": "1c95ae17914341e7997fe03b57781e50dd400b4af1f1ee455ee64c67064f0802",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48687454983/artifacts/16474582228"
+    },
+    {
+      "role": "corrected-package-support",
+      "run": 48687454983,
+      "id": 16473639573,
+      "bytes": 37582,
+      "sha256": "37fdb7a1956bf7b8725b8b4d4fbb912f3a9e30656a085d78f0a05bcf376ce60e",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48687454983/artifacts/16473639573"
+    },
+    {
+      "role": "ordinary-launch-accepted-main",
+      "run": 48688080766,
+      "id": 16473959852,
+      "bytes": 327193,
+      "sha256": "6f0fcb07e8b657662ac9dec1c9b31a2350db28fe03d7bb0d5c288c63c2d32bce",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48688080766/artifacts/16473959852"
+    },
+    {
+      "role": "ordinary-launch-published-B",
+      "run": 48688080766,
+      "id": 16474029639,
+      "bytes": 391857,
+      "sha256": "641516a436e2d77d9df039fc60672a23d4737f43000d5b1bc392d19f1f46cb23",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48688080766/artifacts/16474029639"
+    },
+    {
+      "role": "ordinary-launch-selected-007",
+      "run": 48688080766,
+      "id": 16475596520,
+      "bytes": 412103,
+      "sha256": "15fac116bfed5762158ba3f9d701a247e31605e56792c358469dc1701f028e3c",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48688080766/artifacts/16475596520"
+    },
+    {
+      "role": "passing-benchmarks-and-initial-adverse-ui",
+      "run": 48688432479,
+      "id": 16476356222,
+      "bytes": 4015920,
+      "sha256": "1830cc4d8ea6788019729989ca9f24ea452f4f93edc15885450aa6bdc0d918a5",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48688432479/artifacts/16476356222"
+    },
+    {
+      "role": "corrected-water-ui",
+      "run": 48689815291,
+      "id": 16476535585,
+      "bytes": 314678,
+      "sha256": "5aa0af0479e6310a1894fd072348c63294a9c6b42ab94d7340be9c69dce81a4a",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48689815291/artifacts/16476535585"
+    }
+  ],
+  "original_carriers": [
+    {
+      "checkpoint": 4,
+      "run": 48676269210,
+      "artifact": 16468069974,
+      "bytes": 552129770,
+      "sha256": "131a0efd218c994d6d2ef6efcc6e36d262a610da782fe2a004abec5bf0215165",
+      "verification": "PASS; all three original inner hashes also authenticated",
+      "failure": "Windows PowerShell module path / Get-FileHash"
+    },
+    {
+      "checkpoint": 5,
+      "run": 48679567466,
+      "artifact": 16473380349,
+      "bytes": 566635405,
+      "sha256": "cdf3f72ed976088263c5d1889192a1ba6f9745b90d49e91379f6c96398618b46",
+      "verification": "PASS; all three original inner hashes also authenticated",
+      "failure": "Selected profile-array loading before import; main/B launch and8supplemental cases per arm PASS"
+    }
+  ],
+  "retained_historical_kit": {
+    "filename": "CYBERSAND-007-Physical-Comparison-Kit-001.zip",
+    "bytes": 199988610,
+    "sha256": "59c510f5dd78ed85d221ca3e2808d56e740e5e732a9e4a7714f140e5ccc0e9a5",
+    "library_file_id": "libfile_faa71e3acdb88191b873f3a7f2d35537",
+    "url": "https://chatgpt.com/library?file_id=libfile_faa71e3acdb88191b873f3a7f2d35537&account_id=personal",
+    "selected_source": "dea8c13bedfd2fc8c58e1303ee634b5aa2b6ef80",
+    "modified": false,
+    "scope": "Historical seven-arm kit retained unchanged. Its selected arm is earlier than the delivered CPU candidate. Windows launch is not qualified here.",
+    "successor_kit": "NOT PRODUCED; current selected standalone is delivered independently."
+  },
+  "physical_owner_performance": "NOT RUN",
+  "original_formal_qualification": "Not rerun; inherited obligations retained",
+  "no_new_canonical_runtime_pointers": true,
+  "no_main_change": true,
+  "download_scope": "Separate products; full mixed diagnostic carriers are optional evidence, not required to play."
+}

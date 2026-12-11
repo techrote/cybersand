@@ -1,6 +1,6 @@
 # CyberSand 007 — Windows play and comparison guide
 
-**Extract one complete standalone ZIP into its own folder, then double-click
+**For a GitHub artifact download, first unzip the outer wrapper to obtain the named standalone ZIP. Extract that complete standalone ZIP into its own folder, then double-click
 `000PLAY.bat`.** The engine, native simulation, Rapier and authoring dependencies
 are included. No Git checkout, compiler or separately installed Godot is needed.
 Keep the package's files together. First launch prepares local imports; later
@@ -8,7 +8,7 @@ launches reuse them.
 
 This evaluator remains **Experimental / Draft / HOLD**. The delivery report
 distinguishes package verification, actual Windows launch and physical performance.
-PR #966 remains held; merging is not authorized.
+PR #966 remains held; merging is not authorized. The [delivery report](CYBERSAND-007-WINDOWS-DELIVERY-RECOVERY-REPORT.md) contains the three separate downloads and exact qualification outcomes. This online guide clarifies the existing Water Lab navigation; previously sealed ZIP bytes remain unchanged.
 
 ## Choose the application
 
@@ -76,7 +76,7 @@ matched controls. In ordinary play, use the Workbench's existing pool-worker
 controls and record the actual applied capacity.
 
 1. Paint, erase and edit Sand and Water; exercise Pause, Step and Play.
-2. Open **Water Lab…** from the toolbar. Check **Solvers & scenes**, **Wave
+2. On the cumulative Workbench, expand **Controls** if hidden, then choose **Tools & settings → Labs → Water Lab…**. Fresh settings open **Paint & save**, so select the tools tab first. Older source arms retain their own layout. Check **Solvers & scenes**, **Wave
    tuning**, **Transport & spray**, **Equipment** and **Advanced policy**.
    Select the solver and parameters, press **Apply solver / tuning**, then
    inspect native applied values.

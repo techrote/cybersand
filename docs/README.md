@@ -22,6 +22,8 @@ and [regression map](../tools/admission_003/performance_purge_007/CYBERSAND-007-
 separate measured costs, inherited mechanisms and unresolved physical decisions.
 No merge or Ready transition is authorized.
 
+**Windows delivery recovery — 11 December 2026:** the [three separate portable downloads and execution status](../tools/admission_003/performance_purge_007/CYBERSAND-007-WINDOWS-DELIVERY-RECOVERY-REPORT.md) now cover verified original launchers and Workbench readiness. The [play/comparison guide](../tools/admission_003/performance_purge_007/WINDOWS-DELIVERY-RECOVERY-OWNER-GUIDE.md) gives the existing Water Lab route. Physical TITAN RTX evaluation and inherited admission obligations remain outstanding.
+
 ## PressureFlow renaissance admission — 2026-12-04
 
 The owner authorized [PR #920](https://github.com/techrote/cybersand/pull/920)

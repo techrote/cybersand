@@ -1,0 +1,341 @@
+{
+  "schema": "cybersand007.specialist2-supplemental-final-review.v1",
+  "reviewer": "Specialist 2 — Windows launch diagnosis and bounded correction",
+  "inspected_utc": "2026-12-11 01:26:28 UTC",
+  "repository": "techrote/cybersand",
+  "inspected_methods": [
+    "Independently re-fetched and parsed all three final ordinary-launch job logs",
+    "Independently parsed actual supplemental 002BENCHMARK process/result receipts",
+    "Inspected exact application workspace layout, preference defaults, original Water UI predicates and corrected external helper",
+    "Independently parsed completed UI-only replay receipt and artifact metadata"
+  ],
+  "ordinary_launch": {
+    "run": 48688080766,
+    "conclusion": "PASS",
+    "jobs": {
+      "accepted-main": 149656020239,
+      "published-B": 149656021011,
+      "selected-007": 149656020216
+    },
+    "results": {
+      "accepted-main": {
+        "integrity": {
+          "status": "PASS",
+          "source": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+          "tree": "596592a843aaddbb3bca35fa20e0998bd19ccddc",
+          "files": 1612,
+          "bat": "PASS"
+        },
+        "launch": {
+          "status": "PASS",
+          "profiles": [
+            {
+              "profile": "literal",
+              "launch": "PASS",
+              "readiness": "PASS",
+              "retirement": "PASS",
+              "defaultRoute": true,
+              "returncode": 0,
+              "timedOut": false,
+              "seconds": 74.86000000000001,
+              "log_sha256": "40f9c0fdca30cdefc52e3d3d5000a7e2466fd61a095c1d7e36e83b339c9bd43d"
+            }
+          ]
+        },
+        "control": [
+          {
+            "keys": [
+              "status",
+              "scope",
+              "errors",
+              "policy"
+            ]
+          }
+        ]
+      },
+      "published-B": {
+        "integrity": {
+          "status": "PASS",
+          "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+          "tree": "907bb921f42375afae6b2b909019b5682c7a3ecc",
+          "files": 1916,
+          "bat": "PASS"
+        },
+        "launch": {
+          "status": "PASS",
+          "profiles": [
+            {
+              "profile": "literal",
+              "launch": "PASS",
+              "readiness": "PASS",
+              "retirement": "PASS",
+              "defaultRoute": true,
+              "returncode": 0,
+              "timedOut": false,
+              "seconds": 61.077999999999975,
+              "log_sha256": "c4848259107147d48f6d5d77184501d958edea9a72cabe6b4f7dafe91853001f"
+            }
+          ]
+        },
+        "control": [
+          {
+            "keys": [
+              "status",
+              "scope",
+              "errors",
+              "policy"
+            ]
+          }
+        ]
+      },
+      "selected-007": {
+        "integrity": {
+          "status": "PASS",
+          "source": "cb372da107f94e37d151ad29543889fec035fc38",
+          "tree": "9d606375f66f302450c3b725839c341a6dc55152",
+          "files": 1926,
+          "bat": "PASS"
+        },
+        "launch": {
+          "status": "PASS",
+          "profiles": [
+            {
+              "profile": "candidate",
+              "launch": "PASS",
+              "readiness": "PASS",
+              "retirement": "PASS",
+              "defaultRoute": true,
+              "returncode": 0,
+              "timedOut": false,
+              "seconds": 67.781,
+              "log_sha256": "8f30b6a8301ec919178412f476689fda9927d6f9128c9db0ebb019f1044039a1"
+            },
+            {
+              "profile": "literal",
+              "launch": "PASS",
+              "readiness": "PASS",
+              "retirement": "PASS",
+              "defaultRoute": false,
+              "returncode": 0,
+              "timedOut": false,
+              "seconds": 11.812000000000012,
+              "log_sha256": "aa941498f675e30fded28ec937be3915e91c4efdb54f96f5c04b68071a65dd3c"
+            }
+          ]
+        },
+        "control": [
+          {
+            "keys": [
+              "status",
+              "scope",
+              "errors",
+              "policy"
+            ]
+          },
+          {
+            "keys": [
+              "schema",
+              "powershell_version",
+              "source",
+              "original_outer_count",
+              "original_first_type",
+              "original_environment_type",
+              "original_selected_count",
+              "original_exposed_environment_properties",
+              "original_invalid_properties",
+              "original_failure_reproduced",
+              "corrected_count",
+              "corrected_profile_checks",
+              "profiles_sha256",
+              "resolved_request_sha256",
+              "environment_values_preserved",
+              "merge_authorized",
+              "physical_acceptance"
+            ]
+          }
+        ]
+      }
+    },
+    "scope": "Actual extracted 003VERIFY.bat and 000PLAY.bat -Smoke, original readiness and natural retirement. No physical hardware or formal admission claim."
+  },
+  "supplemental_benchmark": {
+    "run": 48688432479,
+    "job": 149657260374,
+    "cases": [
+      {
+        "profile": "candidate",
+        "status": "PASS",
+        "actual_launcher": "002BENCHMARK.bat",
+        "returncode": 0,
+        "timed_out": false,
+        "fixture": "water",
+        "view": "source-default",
+        "requested_workers": 1,
+        "effective_workers": 1,
+        "native_ticks": 19,
+        "raw_sha256": "f65e28dda269a82e9b34afc0dd134040f99d3c3e1148c0e223448abadb696b72"
+      },
+      {
+        "profile": "literal",
+        "status": "PASS",
+        "actual_launcher": "002BENCHMARK.bat",
+        "returncode": 0,
+        "timed_out": false,
+        "fixture": "water",
+        "view": "source-default",
+        "requested_workers": 1,
+        "effective_workers": 1,
+        "native_ticks": 19,
+        "raw_sha256": "10cfdfe1938c89d01290dff3e8c2b2c294437d77f26e990fcb6d99f09c0fc33d"
+      },
+      {
+        "profile": "render-union",
+        "status": "PASS",
+        "actual_launcher": "002BENCHMARK.bat",
+        "returncode": 0,
+        "timed_out": false,
+        "fixture": "water",
+        "view": "source-default",
+        "requested_workers": 1,
+        "effective_workers": 1,
+        "native_ticks": 19,
+        "raw_sha256": "31cf5fbc350d128a57d10ad57817a1fb6db3bbb3fa989ea0985f04badd6a74ab"
+      }
+    ],
+    "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+    "note": "These three benchmark controls passed in the earlier aggregate-failed run; they were not rerun for the UI-only correction. Hosted results establish functional execution, not owner NVIDIA performance."
+  },
+  "initial_ui_failure_retained": {
+    "run": 48688432479,
+    "job": 149657260374,
+    "artifact_id": 16476356222,
+    "status": "FAIL",
+    "assertions": 32,
+    "failure": "Water Lab toolbar entry is visible and enabled",
+    "cause": "External helper searched all descendants while ordinary Workbench selected Paint & save tab 0. The unchanged Water Lab button belongs to Tools & settings tab 2, Labs row. Its connected action was invoked while its parent group was hidden.",
+    "correction_scope": "External helper uses existing public shelf and tab navigation before applying the unchanged visible-and-enabled predicate. Production UI and immutable product bytes remain unchanged."
+  },
+  "corrected_ui_only": {
+    "run": 48689815291,
+    "job": 149662002357,
+    "tooling_commit": "483261d29f9e42524279567962a50fc8ce65e49d",
+    "helper_blob": "058bec356e89f45fa4983f912bcbd02c7d1d8fb5",
+    "status": "PASS",
+    "process": {
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 11.171999999999912,
+      "log_sha256": "27e91e499df526d5125fd930309c17e17604c0c27d9d98925e77cdffc6ed5089"
+    },
+    "ordinary_preparation": {
+      "actual_launcher": "000PLAY.bat -Smoke -Workers 1",
+      "returncode": 0,
+      "timed_out": false,
+      "status": "PASS",
+      "log_sha256": "20ca855fe053c70ccd8c26c8005f1de3981290dc242d8debaa695bd04599e3d8"
+    },
+    "result": {
+      "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "arm": "selected-007",
+      "assertions": 35,
+      "driver": "opengl3_angle",
+      "failure_details": [],
+      "merge_authorized": false,
+      "ok": true,
+      "original_test": "res://tests/test_workbench_wave.gd",
+      "original_test_sha256": "e393bfb652b2b28049b4e7af004fefd25f5aa2992de8b7c4b0ff35624e7ca812",
+      "physical_acceptance": false,
+      "profile": "candidate",
+      "rendering_method": "gl_compatibility",
+      "schema": "cybersand007.water-ui-availability.v1",
+      "scope": "Actual ordinary Workbench Water controls availability and navigation; no solver Apply, physical pointer input, performance or original formal qualification",
+      "source": "cb372da107f94e37d151ad29543889fec035fc38",
+      "tabs": [
+        {
+          "index": 0,
+          "native_status_visible": true,
+          "selected": true,
+          "title": "Solvers & scenes"
+        },
+        {
+          "index": 1,
+          "native_status_visible": true,
+          "selected": true,
+          "title": "Wave tuning"
+        },
+        {
+          "index": 2,
+          "native_status_visible": true,
+          "selected": true,
+          "title": "Transport & spray"
+        },
+        {
+          "index": 3,
+          "native_status_visible": true,
+          "selected": true,
+          "title": "Equipment"
+        },
+        {
+          "index": 4,
+          "native_status_visible": true,
+          "selected": true,
+          "title": "Advanced policy"
+        }
+      ],
+      "toolbar_visible_enabled": true,
+      "window_closed": true,
+      "window_opened": true,
+      "window_size": [
+        1920,
+        1080
+      ],
+      "workspace_navigation": {
+        "controls_expanded": true,
+        "entry_disabled_after_navigation": false,
+        "entry_path": "/root/Main/Layout/@VBoxContainer@1231/WorkbenchControlShelf/WorkbenchControlGroups/Tools & settings/@HFlowContainer@2199/@Button@1247",
+        "entry_visible_after_navigation": true,
+        "initial_collapsed": false,
+        "initial_entry_disabled": false,
+        "initial_entry_visible": false,
+        "initial_tab": 0,
+        "initial_tab_title": "Paint & save",
+        "owner_route": "Controls (expand if hidden) > Tools & settings > Labs > Water Lab",
+        "selected_tab": 2,
+        "selected_tab_title": "Tools & settings"
+      }
+    },
+    "post_run_immutable_inputs": {
+      "status": "PASS",
+      "files": 1926,
+      "changed": []
+    },
+    "product_zip": {
+      "file": "CYBERSAND-007-selected-007-Windows.zip",
+      "source": "cb372da107f94e37d151ad29543889fec035fc38",
+      "tree": "9d606375f66f302450c3b725839c341a6dc55152",
+      "bytes": 99631376,
+      "sha256": "b779ac805f5572be98b9268e2a8c47027f0ab2fbb1fb8c33ff959fef007d4ceb",
+      "launch_profiles": [
+        "candidate",
+        "literal"
+      ]
+    },
+    "artifact": {
+      "id": 16476535585,
+      "bytes": 314678,
+      "sha256": "5aa0af0479e6310a1894fd072348c63294a9c6b42ab94d7340be9c69dce81a4a",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48689815291/artifacts/16476535585"
+    },
+    "exclusions": [
+      "No solver Apply transaction exercised",
+      "No physical pointer device tested",
+      "No physical NVIDIA performance evaluated",
+      "No original formal qualification replaced"
+    ]
+  },
+  "disposition": "Experimental / Draft / HOLD",
+  "merge_authorized": false,
+  "physical_owner_performance": "NOT RUN",
+  "principal_pr": 966,
+  "conclusion": "Ordinary product A–C outcomes remain independently established. Selected supplemental benchmark entry points and correctly navigated Water controls availability pass within their recorded limited scopes."
+}

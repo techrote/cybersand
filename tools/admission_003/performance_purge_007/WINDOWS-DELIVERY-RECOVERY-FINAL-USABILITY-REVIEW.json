@@ -1,0 +1,71 @@
+{
+  "schema": "cybersand007.windows-delivery-recovery.final-usability-review.v1",
+  "source_commit": "fc1220759d5fbf1c793e3926a62fb79980fd7108",
+  "review_scope": "Exact remote source review only; execution receipts remain separately authoritative",
+  "launcher_git_blob": "7e1226338e7d97991c4b877a441b8bb8d4ecadc8",
+  "launcher_profile_loading": "Direct assignment from ConvertFrom-Json; checkpoint6 implementation, without array-subexpression wrapper or proposed ForEach workaround",
+  "launcher_worker_default": 6,
+  "preserved_contracts": [
+    "All immutable input hashes",
+    "Profile-name and environment-name validation",
+    "Portable arm user-data",
+    "Original import and ordinary Workbench launch",
+    "Original readiness mechanism",
+    "Diagnostic profile separated from candidate"
+  ],
+  "request_git_blob": "4c195bdb3a7f7fa0e5d4f849f583a07836dfd6b1",
+  "selected_default": "candidate",
+  "candidate_environment": {
+    "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+    "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+    "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+    "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+    "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+    "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+    "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+  },
+  "candidate_graphics_off": true,
+  "candidate_cpu": {
+    "vapour": "native",
+    "padded": "bulk"
+  },
+  "helper": {
+    "git_blob": "31306983ad596f5a81540f0b60ac3baf34b95a52",
+    "original_test_git_blob": "47f15c0b771d9d6b458e10337282850ae37a634b",
+    "startup": "Exact original deferred feature_launcher -> ordinary Workbench two-scene sequence; initial installed predicate reused",
+    "existing_methods": [
+      "water_lab_ui",
+      "until",
+      "lab_button",
+      "Window.visible",
+      "Window.exclusive",
+      "TabContainer.get_tab_count/get_tab_title/current_tab",
+      "Button.pressed.emit",
+      "queue_free"
+    ],
+    "retirement": "Same original queue_free + two process frames + quit; no force-kill success",
+    "scope": "Control availability/navigation only; no Apply or physical pointer qualification",
+    "parser_review": "No source-level incompatibility identified in the original helper; actual Godot parse/execution still required"
+  },
+  "runner": {
+    "git_blob": "31387252a95b4256849ecd67686695b09d29dbbb",
+    "selected_only": true,
+    "requires": "Stage C or actual002BENCHMARK import in same extraction",
+    "reads_profile_from": "Verified package profiles.json",
+    "clears": "Inherited CYBERSAND_/MEGAFLORA_/ARCHITECTURE_ including launch quit flags; GH tokens",
+    "modifies_immutable_product": false,
+    "proof": "Before and after Launch.ps1 -VerifyOnly; helper invoked externally",
+    "process_bound": "Use parent existing owned-process300-second bound",
+    "outputs": [
+      "invocation.json",
+      "process.log",
+      "water-controls.json",
+      "water-controls.png"
+    ]
+  },
+  "production_changes": false,
+  "native_changes": false,
+  "physical_acceptance": false,
+  "merge_authorized": false,
+  "disposition": "Experimental / Draft / HOLD"
+}
