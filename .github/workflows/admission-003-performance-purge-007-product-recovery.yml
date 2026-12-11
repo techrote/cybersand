@@ -1,0 +1,168 @@
+name: Admission 003 purge007 playable product recovery
+on:
+  push:
+    branches: [integration/admission-003-performance-purge-007-delivery-tools-001]
+    paths: ['.github/workflows/admission-003-performance-purge-007-product-recovery.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover-proven-playable-products:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/admission-003-performance-purge-007-delivery-tools-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            tools/ci
+      - name: Check hosted provider policy
+        run: python3 tools/ci/check_ci_provider_policy.py
+      - name: Recover clean exact products with the proven launcher correction
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path,PurePosixPath
+          import hashlib,json,os,shutil,struct,urllib.request,urllib.parse,zipfile
+          out=Path('products');out.mkdir()
+          def sha(p):
+              with p.open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
+          def h(data):return hashlib.sha256(data).hexdigest()
+          def encoded(data):return (json.dumps(data,indent=2,sort_keys=True)+'\n').encode()
+          class Redirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  target=super().redirect_request(req,fp,code,msg,headers,newurl)
+                  if target is not None and urllib.parse.urlsplit(req.full_url).netloc!=urllib.parse.urlsplit(newurl).netloc:target.remove_header('Authorization')
+                  return target
+          original=Path('original005.zip')
+          request=urllib.request.Request('https://api.github.com/repos/techrote/cybersand/actions/artifacts/16473380349/zip',headers={'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],'Accept':'application/vnd.github+json','User-Agent':'cybersand007-authenticated-product-recovery'})
+          with urllib.request.build_opener(Redirect).open(request,timeout=120) as response,original.open('xb') as stream:shutil.copyfileobj(response,stream)
+          original_sha='cdf3f72ed976088263c5d1889192a1ba6f9745b90d49e91379f6c96398618b46'
+          assert sha(original)==original_sha and original.stat().st_size==566635405
+          inputs=[
+              ('accepted-main','05e8049054bc3b7ef8c87a809ffd1c57fcba972e','596592a843aaddbb3bca35fa20e0998bd19ccddc','b73858aef400460bd1b0a0b92390255b528c448dc5b5e638ccac47c986591f29',
+               'a3a14a88a5f7f2944ea420a9022d52f726463d49bd09da8df8bdf869f86e0815','a665623aca592cf760b07ac2dd66c5875dad9548',
+               'b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7','6da5e8c4f88783073dbeb3e0526b4434dc0183c056960e2c679ade03c68d484d'),
+              ('published-B','cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f','907bb921f42375afae6b2b909019b5682c7a3ecc','3eb1f7dbdb181dcf1a448dd5ea108a62e89c7e1e48ca11605297c2b894b05646',
+               'de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26','5feaf97c9bde0525b360bbb3f25a978d75aaddc6',
+               '8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22','1bff45147960e6b479e30978a975c3fb8eb8f4e6acb376223a3a7ba2b04a9440'),
+              ('selected-007','cb372da107f94e37d151ad29543889fec035fc38','9d606375f66f302450c3b725839c341a6dc55152','4f36154e39b34efca489192242af4789e74f9aa3043aac5a32ff8e351d13a1b7',
+               'de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26','5feaf97c9bde0525b360bbb3f25a978d75aaddc6',
+               '8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22','1bff45147960e6b479e30978a975c3fb8eb8f4e6acb376223a3a7ba2b04a9440')]
+          engine={'Godot_v4.7-stable_win64.exe':'b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8',
+                  'Godot_v4.7-stable_win64_console.exe':'d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c'}
+          before=b"$profiles = @(Get-Content (Join-Path $root 'profiles.json') -Raw | ConvertFrom-Json)"
+          after=b"$profiles = Get-Content (Join-Path $root 'profiles.json') -Raw | ConvertFrom-Json"
+          report={'schema':'cybersand007.hosted-product-recovery.v1','original_run':48679567466,'original_artifact':16473380349,
+                  'original_archive_sha256':original_sha,'causal_profile_control_run':48683840381,
+                  'new_application_execution':False,'physical_acceptance':False,'original_gate_acceptance':False,
+                  'merge_authorized':False,'disposition':'Experimental / Draft / HOLD','products':[]}
+          with zipfile.ZipFile(original) as carrier:
+              for arm,source,tree,zip_sha,native_sha,native_source,rapier_sha,cli_sha in inputs:
+                  member='packages/CYBERSAND-007-'+arm+'-Windows.zip'
+                  archive=Path('original-'+arm+'.zip')
+                  assert carrier.namelist().count(member)==1
+                  with carrier.open(member) as stream,archive.open('xb') as target:shutil.copyfileobj(stream,target)
+                  assert sha(archive)==zip_sha
+                  replacements={}
+                  with zipfile.ZipFile(archive) as z:
+                      names=z.namelist()
+                      assert len(names)==len(set(names)) and all(not PurePosixPath(n).is_absolute() and '..' not in PurePosixPath(n).parts for n in names)
+                      assert not any(n.startswith(('user-data/','logs/','results/')) for n in names)
+                      prior=z.read('PACKAGE.json');prior_sha=h(prior)
+                      assert prior_sha==z.read('PACKAGE.sha256').decode().strip()
+                      manifest=json.loads(prior)
+                      assert manifest['source_commit']==source and manifest['source_tree']==tree and manifest['arm']==arm
+                      assert manifest['runtime']['native']['sha256']==native_sha and manifest['runtime']['native']['original_compiled_source']==native_source
+                      assert manifest['runtime']['rapier']['sha256']==rapier_sha and manifest['runtime']['gentek']['sha256']==cli_sha
+                      for name,digest in manifest['files_sha256'].items():
+                          with z.open(name) as stream:assert hashlib.file_digest(stream,'sha256').hexdigest()==digest,name
+                      for name,digest in engine.items():assert manifest['files_sha256'][name]==digest
+                      assert set(names)<=set(manifest['files_sha256'])|set(manifest['bootstrap_files'])|{'PACKAGE.json','PACKAGE.sha256'}
+                      profiles=json.loads(z.read('profiles.json'))
+                      if arm=='selected-007':
+                          assert manifest['default_profile']=='candidate' and len(profiles)==10
+                          candidate=next(p for p in profiles if p['name']=='candidate')
+                          assert candidate['environment']=={'CYBERSAND_EXACT_MATERIAL_UPLOAD':'0','CYBERSAND_EXPERIMENTAL_EMISSION_REUSE':'0','CYBERSAND_PALETTE_RGBA_CACHE':'0','CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES':'0','CYBERSAND_RENDER_PADDED_COPY':'bulk','CYBERSAND_VAPOUR_SEED_SCAN':'native','CYBERSAND_WATER_NEIGHBOUR_REUSE_006A':'0'}
+                      else:assert manifest['default_profile']=='literal' and len(profiles)==1
+                      launcher=z.read('Launch.ps1');assert launcher.count(before)==1
+                      fixed=launcher.replace(before,after)
+                      correction={'original_archive_sha256':zip_sha,'original_manifest_sha256':prior_sha,'original_launcher_sha256':h(launcher),
+                                  'corrected_launcher_sha256':h(fixed),'causal_windows_control_run':48683840381}
+                      manifest['files_sha256']['Launch.ps1']=h(fixed)
+                      manifest['launcher_correction_007']=correction.copy()
+                      manifest['source_transformations'].append('Exactly proven WindowsPowerShell5 profile-array assignment correction; original package archive retained')
+                      payload=encoded(manifest);manifest_sha=h(payload)
+                      replacements={'Launch.ps1':fixed,'PACKAGE.json':payload,'PACKAGE.sha256':(manifest_sha+'\n').encode()}
+                      target=out/('CYBERSAND-007-'+arm+'-Windows-Recovered.zip')
+                      with zipfile.ZipFile(target,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=3) as product:
+                          for entry in z.infolist():
+                              if entry.is_dir():continue
+                              if entry.filename in replacements:product.writestr(entry.filename,replacements[entry.filename])
+                              else:
+                                  with z.open(entry) as stream,product.open(entry.filename,'w',force_zip64=True) as destination:shutil.copyfileobj(stream,destination)
+                  with zipfile.ZipFile(target) as product:
+                      assert product.testzip() is None
+                      assert h(product.read('PACKAGE.json'))==manifest_sha==product.read('PACKAGE.sha256').decode().strip()
+                      for name,digest in manifest['files_sha256'].items():
+                          with product.open(name) as stream:assert hashlib.file_digest(stream,'sha256').hexdigest()==digest,name
+                      for name in ['Godot_v4.7-stable_win64.exe',*[manifest['runtime'][kind]['path'] for kind in ('native','rapier','gentek')]]:
+                          with product.open(name) as stream:
+                              header=stream.read(4096);offset=struct.unpack_from('<I',header,0x3c)[0]
+                          assert header[:2]==b'MZ' and header[offset:offset+4]==b'PE\0\0' and struct.unpack_from('<H',header,offset+4)[0]==0x8664,name
+                  entry={'arm':arm,'source':source,'tree':tree,'file':target.name,'bytes':target.stat().st_size,'sha256':sha(target),
+                         'package_sha256':manifest_sha,'native_sha256':native_sha,'compiled_native_source':native_source,
+                         'immutable_files_verified':len(manifest['files_sha256']),'all_crc_pass':True,'pe64_images_verified':True,
+                         'correction':correction,'changed_members':sorted(replacements),
+                         'prior_execution':{'run':48683840381,'scope':'Identical one-line-corrected ordinary selected application reached READY; no gameplay population'} if arm=='selected-007' else {'run':48679567466,'scope':'Original ordinary application and eight supplemental common cases completed; one-profile source unaffected by correction'}}
+                  report['products'].append(entry)
+                  (out/(arm+'-RECEIPT.json')).write_bytes(encoded(entry))
+                  print(json.dumps(entry),flush=True)
+          (out/'RECOVERY.json').write_bytes(encoded(report))
+          (out/'SHA256SUMS.txt').write_text(''.join(row['sha256']+'  '+row['file']+'\n' for row in report['products']))
+          (out/'README.txt').write_text('CyberSand 007 recovered portable products - Experimental / Draft / HOLD.\nDownload the source artifact you want, then extract its inner portable ZIP into a new folder and double-click 000PLAY.bat. Engine, native simulation, Rapier and generator are included. 001CONFIGURE.bat selects the explicit profile; 002BENCHMARK.bat captures original frames. Accepted main is the principal reference. Selected007 defaults to CPU seed/padded-copy improvements with original B graphics; graphical alternatives remain optional.\nThese clean archives contain only original immutable package members plus the proven one-line launcher correction and renewed manifests. No import cache, authored saves or user data is bundled. Accepted main/B completed the original run005 supplemental cases; the identically corrected selected ordinary application reached READY in the separate control. This recovery job does not rerun applications, qualify a physical GPU or authorize a merge. Eight-arm kit003 remains the broader comparison delivery when accessible.\n')
+          PY
+      - name: Publish accepted-main portable reference
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cybersand007-recovered-accepted-main
+          path: |
+            products/CYBERSAND-007-accepted-main-Windows-Recovered.zip
+            products/accepted-main-RECEIPT.json
+            products/README.txt
+          compression-level: 0
+          retention-days: 90
+      - name: Publish published-B portable reference
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cybersand007-recovered-published-B
+          path: |
+            products/CYBERSAND-007-published-B-Windows-Recovered.zip
+            products/published-B-RECEIPT.json
+            products/README.txt
+          compression-level: 0
+          retention-days: 90
+      - name: Publish selected portable candidate
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cybersand007-recovered-selected-007
+          path: |
+            products/CYBERSAND-007-selected-007-Windows-Recovered.zip
+            products/selected-007-RECEIPT.json
+            products/README.txt
+          compression-level: 0
+          retention-days: 90
+      - name: Preserve recovery receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cybersand007-product-recovery-receipts
+          path: |
+            products/*RECEIPT.json
+            products/RECOVERY.json
+            products/SHA256SUMS.txt
+            products/README.txt
+          retention-days: 90
