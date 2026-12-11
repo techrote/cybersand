@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.windows-delivery-recovery.request.v1",
-  "request_id": "checkpoint5-independent-ordinary-launch-001",
+  "request_id": "checkpoint5-launcher-recovery-002-preserve-original-zip-metadata",
   "disposition": "Experimental / Draft / HOLD",
   "merge_authorized": false,
   "artifact": {

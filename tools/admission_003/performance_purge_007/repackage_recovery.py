@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Bounded launcher-only recovery of pinned checkpoint5 portable products."""
 from __future__ import annotations
-import hashlib,json,os,pathlib,shutil,sys,urllib.request,zipfile
+import copy,hashlib,json,os,pathlib,shutil,sys,urllib.request,zipfile
 import independent_package_verifier as independent
 from windows_recovery import SafeRedirect,safe_members,sha,write_json
 HERE=pathlib.Path(__file__).resolve().parent
@@ -61,7 +61,7 @@ def package(arm,config,root):
         with zipfile.ZipFile(product,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=3) as out:
             for item in z.infolist():
                 if item.filename in additions:continue
-                with z.open(item) as src,out.open(item,"w",force_zip64=True) as dst:shutil.copyfileobj(src,dst)
+                with z.open(item) as src,out.open(copy.copy(item),"w",force_zip64=True) as dst:shutil.copyfileobj(src,dst)
             for name,data in additions.items():
                 entry=zipfile.ZipInfo(name,(2026,12,11,0,0,0));entry.compress_type=zipfile.ZIP_DEFLATED;entry.external_attr=0o100644<<16
                 out.writestr(entry,data,compresslevel=3)
