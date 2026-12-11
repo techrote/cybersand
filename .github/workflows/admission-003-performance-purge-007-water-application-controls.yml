@@ -1,0 +1,131 @@
+name: CyberSand007 combined Water application controls
+on:
+  push:
+    branches: [integration/admission-003-performance-purge-007-water-application-controls]
+    paths:
+      - .github/performance-purge-007-water-application-request.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: purge007-water-application-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+jobs:
+  water-application:
+    name: Original application gates and public WaterLab transitions
+    runs-on: windows-2022
+    timeout-minutes: 210
+    steps:
+      - name: Preserve exact Git bytes and Windows long paths
+        timeout-minutes: 2
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check out isolated control apparatus
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: orchestration
+          lfs: false
+          persist-credentials: false
+      - name: Check out exact combined application
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 8eed45faa2033888e109a1a907e84950cec386f6
+          path: application
+          fetch-depth: 3
+          lfs: false
+          persist-credentials: false
+      - name: Fetch exact original provenance closure
+        timeout-minutes: 5
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($source in @(
+            '7e7eb82e0294cef0bb77d38a621ee171d1de5427',
+            'ec3755372b78ab6929c86492b8e2a9eeeb3cfe52',
+            '927cc44c46c9cfacd5017806d0f2bb51ea079a15',
+            '5feaf97c9bde0525b360bbb3f25a978d75aaddc6')) {
+            git -C application fetch --no-tags --depth=1 origin $source
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Review provider policy and compile apparatus
+        timeout-minutes: 5
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python orchestration/tools/ci/check_ci_provider_policy.py --root orchestration
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m py_compile orchestration/tools/admission_003/performance_purge_007/run_water_application_controls.py orchestration/tools/admission_003/performance_purge_007/prepare_hosted_controls.py orchestration/tools/admission_003/performance_purge_007/render/read_waterlab_controls.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Recover exact original shared inputs and genuine producer
+        timeout-minutes: 20
+        shell: python
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          import importlib.util, json, stat, shutil, zipfile
+          from pathlib import Path, PurePosixPath
+          request=json.loads(Path("orchestration/.github/performance-purge-007-water-application-request.json").read_text())
+          assert request == {"schema":"cybersand007.water-application-request.v1","id":"water-application-001","source":"8eed45faa2033888e109a1a907e84950cec386f6","compiled_source":"7e7eb82e0294cef0bb77d38a621ee171d1de5427","producer_run":48703192056,"producer_artifact":16482231391,"native_rebuild":False,"full_campaign":False,"merge_authorized":False}
+          path=Path("orchestration/tools/admission_003/performance_purge_007/prepare_hosted_controls.py")
+          spec=importlib.util.spec_from_file_location("original_inputs",path)
+          helper=importlib.util.module_from_spec(spec); spec.loader.exec_module(helper)
+          root=Path("build"); root.mkdir(exist_ok=False)
+          rows=(
+            ("shared",16475934204,91718572,"8e127ae48b21b64c68d96eb7d014647105bf813a71a9682b4ccaebf34e67420d"),
+            ("native",16482231391,2981837,"de3d713d561e84dd647daa4cff70c1a44094c82fcf922ac7848acd1df5e3a54a"))
+          custody=[]
+          for name,artifact,size,sha in rows:
+              archive=root/(name+".zip")
+              helper.download(f"https://api.github.com/repos/techrote/cybersand/actions/artifacts/{artifact}/zip",archive,True)
+              assert archive.stat().st_size==size and helper.sha(archive)==sha, "Exact original archive differs"
+              target=root/name;target.mkdir(exist_ok=False)
+              with zipfile.ZipFile(archive) as bundle:
+                  names=[entry.filename for entry in bundle.infolist()]
+                  assert len(names)==len(set(names))==len({name.casefold() for name in names}), "Duplicate archive member"
+                  for entry in bundle.infolist():
+                      relative=PurePosixPath(entry.filename)
+                      mode=entry.external_attr>>16
+                      assert not relative.is_absolute() and ".." not in relative.parts and "\\" not in entry.filename and ":" not in entry.filename and not stat.S_ISLNK(mode), "Unsafe archive member"
+                      if entry.is_dir():
+                          target.joinpath(*relative.parts).mkdir(parents=True,exist_ok=True)
+                          continue
+                      destination=target.joinpath(*relative.parts)
+                      destination.parent.mkdir(parents=True,exist_ok=True)
+                      with bundle.open(entry) as source,destination.open("xb") as output:
+                          shutil.copyfileobj(source,output,1024*1024)
+                  assert bundle.testzip() is None, "Original archive CRC failed"
+              custody.append({"name":name,"artifact":artifact,"bytes":size,"sha256":sha,"members":len(names)})
+          (root/"archive-custody.json").write_text(json.dumps(custody,sort_keys=True,indent=2)+"\n")
+          print("WATER_APPLICATION_INPUT_ARCHIVES "+json.dumps(custody))
+          print("WATER_APPLICATION_PRODUCER_READBACK_SHA256 "+helper.sha(root/"native/PRODUCER-READBACK.json"))
+      - name: Execute original app gates and unchanged four public WaterLab cells
+        timeout-minutes: 155
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python orchestration/tools/admission_003/performance_purge_007/run_water_application_controls.py --repo application --inputs build/shared --native-artifact build/native --output build/application-control
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Retain complete observations and genuine producer custody
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cybersand007-water-application-control-${{ github.run_id }}
+          path: |
+            build/application-control/
+            build/archive-custody.json
+            build/native/
+          if-no-files-found: warn
+          retention-days: 90

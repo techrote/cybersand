@@ -45,15 +45,16 @@ def same_world(actual, policy, policy_hash, recipe_hash, mode):
             "Original panel or native reset is still pending")
 
 
-def read_case(folder, manifest, helper_sha, fixture, rgba, expected_environment, seconds):
+def read_case(folder, manifest, helper_sha, fixture, rgba, expected_environment, seconds, *,
+              expected_source=SOURCE, expected_tree=TREE):
     folder = Path(folder)
     data = read_json(folder / "gameplay.json")
     require(data.get("schema") == "cybersand.performance-purge007.gameplay.v1", "Wrong raw schema")
     require(data.get("ok") is True and data.get("failures") == [] and not data.get("unsupported"),
             "Actual application did not complete the requested fixture")
-    require(manifest["source_commit"] == SOURCE and manifest["source_tree"] == TREE,
+    require(manifest["source_commit"] == expected_source and manifest["source_tree"] == expected_tree,
             "Wrong package source")
-    require(data.get("source") == SOURCE and data.get("fixture") == fixture,
+    require(data.get("source") == expected_source and data.get("fixture") == fixture,
             "Actual source/fixture differs")
     require(data.get("arm") == "selected-007" and
             data.get("profile") == ("waterlab-rgba" if rgba else "waterlab-paired"),
@@ -195,7 +196,7 @@ def read_case(folder, manifest, helper_sha, fixture, rgba, expected_environment,
         image = data.get(label, {})
         require(image.get("file") == label + ".png" and image.get("size") == [1920, 1080] and
                 sha(folder / image["file"]) == image.get("sha256"), "Actual framebuffer artifact differs")
-    return {"status": "PASS", "fixture": fixture, "rgba": rgba, "source": SOURCE,
+    return {"status": "PASS", "fixture": fixture, "rgba": rgba, "source": expected_source,
             "policy": policy, "policy_hash": policy_hash, "recipe_hash": recipe_hash,
             "generation": generation, "frames": len(frames), "native_ticks": final["tick"],
             "raw_frame_population_usec": elapsed_usec, "upload_calls": len(uploads),
