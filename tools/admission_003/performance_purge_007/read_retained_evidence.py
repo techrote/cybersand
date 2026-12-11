@@ -21,6 +21,7 @@ ARTIFACTS = (
     ("mature", 16476939360, 4709390, "3c4d64501a85756cd7e231f697baa4b868a6d9f883b09e0dc852b2130c3eac20"),
     ("publication", 16478466583, 5723276, "c689c8fe65b8841fe2e880661627fa362c3a6bc43dad9b218afefb0abebb0a37"),
 )
+WATERLAB_ARTIFACT = ("waterlab", 16480313575, 482688, "dd18e093b584b269d17dcc312ecde42c1203f6c72cb27069d4cfb0d8942795ec")
 SOURCE = "cb372da107f94e37d151ad29543889fec035fc38"
 
 def require(value, reason):
@@ -102,6 +103,27 @@ def read_artifact(artifact, archive, output):
                         {**brief(case), "name": case.get("name", case.get("case")),
                          "process": brief(case["process"]) if isinstance(case.get("process"), dict) else None}
                         for case in value["cases"] if isinstance(case, dict)]
+            if label == "waterlab" and value.get("schema") == "cybersand.performance-purge007.gameplay.v1":
+                require(value.get("source") == SOURCE, "Unexpected Water Feel source")
+                observed = {
+                    "member": name, "raw_sha256": hashlib.sha256(raw).hexdigest(),
+                    "actual_ok": value.get("ok"), "failures": value.get("failures"),
+                    "fixture": value.get("fixture"), "profile": value.get("profile"),
+                    "adapter": value.get("adapter"), "frames": len(value.get("frames", [])),
+                    "failure_operands": value.get("waterlab_acknowledgement_failure"),
+                    "installations": value.get("waterlab_supplement", {}).get("installations"),
+                    "selected_environment": value.get("waterlab_supplement", {}).get("selected_environment"),
+                    "expected_policy_hash": value.get("waterlab_supplement", {}).get("expected_policy_hash"),
+                    "expected_recipe_hash": value.get("waterlab_supplement", {}).get("expected_recipe_hash"),
+                    "bootstrap": value.get("waterlab_supplement", {}).get("bootstrap"),
+                    "native_context_before": value.get("native_context_before"),
+                    "native_context_after": value.get("native_context_after"),
+                    "physical_acceptance": False, "original_gate_acceptance": False,
+                }
+                result.setdefault("waterlab_observations", []).append(observed)
+                filename = "waterlab-raw-" + str(len(result["waterlab_observations"])) + ".json"
+                (output / filename).write_bytes(raw)
+                print("WATERLAB_OPERANDS", json.dumps(observed, allow_nan=False), flush=True)
             if label == "publication" and value.get("schema") == "cybersand.performance-purge007.gameplay.v1":
                 require(value.get("source") == SOURCE and value.get("ok") is True,
                         "Unexpected source or failed raw publication observer")
@@ -144,6 +166,7 @@ def read_artifact(artifact, archive, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--waterlab-only", action="store_true")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     report = {"schema": "cybersand007.retained-evidence-readback.v1", "status": "running",
@@ -151,12 +174,18 @@ def main():
               "physical_gpu_acceptance": False, "artifacts": [], "errors": []}
     try:
         with tempfile.TemporaryDirectory(prefix="cybersand007-retained-") as scratch:
-            for artifact in ARTIFACTS:
+            for artifact in ((WATERLAB_ARTIFACT,) if args.waterlab_only else ARTIFACTS):
                 archive = Path(scratch) / (artifact[0] + ".zip")
                 acquire(artifact, archive)
                 report["artifacts"].append(read_artifact(artifact, archive, args.output))
-        require(any("publication_callbacks" in row for row in report["artifacts"]),
-                "No retained complete publication population found")
+        if args.waterlab_only:
+            require(len(report["artifacts"]) == 1 and
+                    len(report["artifacts"][0].get("waterlab_observations", [])) == 4,
+                    "Expected four actual Water Feel failure records")
+            report["original_control_status"] = "FAIL; this job only authenticates and reads retained observations"
+        else:
+            require(any("publication_callbacks" in row for row in report["artifacts"]),
+                    "No retained complete publication population found")
         report["status"] = "passed"
     except Exception as error:
         report["status"] = "failed"
