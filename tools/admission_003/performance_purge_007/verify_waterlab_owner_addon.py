@@ -313,7 +313,8 @@ def validate(product,output,request):
             source_path=package_root/name
             require(source_path.is_file() and sha(source_path)==manifest["source_files"][name],
                 "Tracked bootstrap source bytes differ: "+name)
-            preserved=output/"original-bootstrap-copies"/name
+            # A non-hidden evidence filename survives the existing artifact uploader.
+            preserved=output/"original-bootstrap-copies"/(source_path.name.lstrip(".")+".original")
             preserved.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(source_path,preserved)
             require(sha(preserved)==manifest["source_files"][name],"Bootstrap preservation differs")
