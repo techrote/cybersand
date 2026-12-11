@@ -1,0 +1,284 @@
+{
+  "schema": "cybersand007.physical-supplement-delivery.v1",
+  "disposition": "Experimental / Draft / HOLD",
+  "product": {
+    "schema": "cybersand007.physical-supplement-product.v1",
+    "file": "CYBERSAND-007-Kit004-Comparison-Extras-001.zip",
+    "bytes": 23896,
+    "sha256": "b4c59b8a8f00659aeb479f55f2cc7b3fe8ce00c0349e8885ac7ff8899b7e8768",
+    "manifest_sha256": "e1c476062d7e03116096ff65eef1fec5b0116c0c459e0f85426f68831ac02d33",
+    "helper_source": "71669de7f7f42a8dcde28394c540a39fe8624bb5",
+    "observer_source": {
+      "commit": "a5a717963bad69d00051159b407075a24497f178",
+      "path": "tools/admission_003/performance_purge_007/diagnostic/gameplay_probe.gd",
+      "git_blob": "8521919ce8eab3009f4dd2eff387c901e8f4a35b",
+      "sha256": "61a4107d4e2b1287b730bd769519e762cfa02151cd905cf34447798aae644dac",
+      "original_executed_control": {
+        "run": 48693528299,
+        "job": 149674742597,
+        "artifact": 16478466583,
+        "artifact_sha256": "c689c8fe65b8841fe2e880661627fa362c3a6bc43dad9b218afefb0abebb0a37",
+        "scope": "Exact external observer OFF/ON on selected source; original controls remain separate"
+      }
+    },
+    "source_count_covered": 2,
+    "external_profiles": 6,
+    "sealed_kit004_modified": false,
+    "native_build": false,
+    "application_execution_by_builder": false,
+    "physical_acceptance": false,
+    "merge_authorized": false,
+    "validation": "Executed route controls are a separate receipt"
+  },
+  "source": {
+    "commit": "71669de7f7f42a8dcde28394c540a39fe8624bb5",
+    "tree": "e3fd0ea63c690d1c5a371bea2a72c31053ad553a",
+    "branch": "integration/admission-003-performance-purge-007-kit-004"
+  },
+  "execution": {
+    "run": 48700896536,
+    "job": 149699927806,
+    "conclusion": "success",
+    "workflow": ".github/workflows/admission-003-performance-purge-007-physical-supplement.yml",
+    "actual_application_processes": 2,
+    "actual_scope": "B and selected exact Kit004 arms, cache OFF, ordinary PressureFlow Water, source-default view, one worker, five requested sustained seconds; no source ranking"
+  },
+  "artifacts": [
+    {
+      "id": 16481362801,
+      "name": "cybersand007-independent-supplement-controls",
+      "bytes": 1287233,
+      "sha256": "184af4d76760d05347cb7f509ce6cf208e5322fe098800c088bc5d95707d4428",
+      "download": "https://github.com/techrote/cybersand/actions/runs/48700896536/artifacts/16481362801",
+      "expires_at": "2027-03-11T02:47:38Z"
+    },
+    {
+      "id": 16481073047,
+      "name": "CYBERSAND-007-Kit004-Comparison-Extras-001",
+      "bytes": 25552,
+      "sha256": "7c21ef0e21f3a7e324ec1ba741ede37f29a379acd87b51be46af0d84ca4f00eb",
+      "download": "https://github.com/techrote/cybersand/actions/runs/48700896536/artifacts/16481073047",
+      "expires_at": "2027-03-11T02:47:38Z"
+    }
+  ],
+  "source_artifact_bindings": {
+    "kit004": {
+      "artifact": 16478630533,
+      "inner_sha256": "6188e6c2dd7617d392e2e48284c9e856b463e7a8742e61ae6e6983c41de50620",
+      "unchanged": true,
+      "sources": 7,
+      "profiles": 25
+    },
+    "launcher_sha256": "6c5d39fa941c01aac8621482cf49bd8132aa4479401743be2a301ad1f548c38d",
+    "manifest_sha256": "e1c476062d7e03116096ff65eef1fec5b0116c0c459e0f85426f68831ac02d33",
+    "base_package_manifests": {
+      "published-B": "f17d9877f2c88f883307c6e2ff32125525cad7a7ea154fec51e2586a70aa3b45",
+      "selected-007": "717b388157daed596ae449a377a1f487a3b48d79dfc6fb6d6ab137ae2c842652"
+    }
+  },
+  "helpers": {
+    "zip_readback": "passed",
+    "native_windows_powershell_5_parser": "passed",
+    "actual_integrity_batch_with_spaces_in_paths": "passed",
+    "publication_off_on_executable_plan": "passed; no application execution for these two plan entries"
+  },
+  "cases": [
+    {
+      "choice": "b-palette-cache-off",
+      "arm": "published-B",
+      "status": "PASS",
+      "process": {
+        "command": [
+          "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "-NoLogo",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "D:\\a\\cybersand\\cybersand\\build\\supplement-controls\\add on with spaces\\CYBERSAND-007-Kit004-Comparison-Extras-001\\Compare-Extras.ps1",
+          "-KitRoot",
+          "D:\\a\\cybersand\\cybersand\\build\\supplement-controls\\kit with spaces",
+          "-Choice",
+          "b-palette-cache-off",
+          "-Fixture",
+          "water",
+          "-View",
+          "source-default",
+          "-Workers",
+          "1",
+          "-Seconds",
+          "5",
+          "-Repetitions",
+          "1"
+        ],
+        "returncode": 0,
+        "timed_out": false,
+        "natural_zero_exit": true,
+        "seconds": 129.64099999999996,
+        "log_sha256": "6fef4042a303f812d73aca718183d1605769309f2b1e3169c0e90a9ce123eaac",
+        "application_execution": true
+      },
+      "campaign_sha256": "e1539a40c6796ce0cb640122db4285c78c146b68fdfa740cb277dd79bf94ee0e",
+      "campaign_path": "add on with spaces\\CYBERSAND-007-Kit004-Comparison-Extras-001\\results\\20261211-024846-1b2c044e-b-palette-cache-off\\CAMPAIGN.json",
+      "receipt_sha256": "3c20ed119141dbe16ce065728dcd058cc79440108148a1b82dd624576290aba2",
+      "raw_sha256": "222d3664c7d9967f2327fe4be51333959df8ce6f64cf39de219a664738f6afaa",
+      "actual_cache": {
+        "active": false,
+        "experimental_full_history": false,
+        "logical_size": "(0, 0)",
+        "reason": "direct_path_cheaper_or_capacity",
+        "rendering_contract": "selected_shader",
+        "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+        "shader_shared": false,
+        "side_active": false,
+        "side_raster": false,
+        "side_shader_shared": false,
+        "side_size": "(512, 512)",
+        "size": "(512, 512)"
+      },
+      "actual_environment": {
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "",
+        "CYBERSAND_NATIVE_CADENCE_MODE": "",
+        "CYBERSAND_NATIVE_OWNER_POLICY": "",
+        "CYBERSAND_NATIVE_STEP_QUIESCENCE": "",
+        "CYBERSAND_NATIVE_STEP_STATUS": "",
+        "CYBERSAND_PALETTE_CACHE": "0",
+        "CYBERSAND_PALETTE_MATERIAL_DOMAIN": "",
+        "CYBERSAND_PALETTE_RGBA_CACHE": "",
+        "CYBERSAND_PALETTE_STATIC_REGION_CACHE": "",
+        "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "",
+        "CYBERSAND_RENDER_PADDED_COPY": "",
+        "CYBERSAND_VAPOUR_SEED_SCAN": "",
+        "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": ""
+      },
+      "hardware": {
+        "software_renderer_requested": false,
+        "titan_rtx": false,
+        "physical_acceptance": false,
+        "classification": "software",
+        "known_software_adapter": true,
+        "required": false,
+        "actual_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+      },
+      "frames": 3,
+      "native_ticks": 10,
+      "source_integrity_after": {
+        "status": "PASS",
+        "immutable_files": 1910,
+        "changed": []
+      }
+    },
+    {
+      "choice": "selected-palette-cache-off",
+      "arm": "selected-007",
+      "status": "PASS",
+      "process": {
+        "command": [
+          "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "-NoLogo",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "D:\\a\\cybersand\\cybersand\\build\\supplement-controls\\add on with spaces\\CYBERSAND-007-Kit004-Comparison-Extras-001\\Compare-Extras.ps1",
+          "-KitRoot",
+          "D:\\a\\cybersand\\cybersand\\build\\supplement-controls\\kit with spaces",
+          "-Choice",
+          "selected-palette-cache-off",
+          "-Fixture",
+          "water",
+          "-View",
+          "source-default",
+          "-Workers",
+          "1",
+          "-Seconds",
+          "5",
+          "-Repetitions",
+          "1"
+        ],
+        "returncode": 0,
+        "timed_out": false,
+        "natural_zero_exit": true,
+        "seconds": 127.375,
+        "log_sha256": "45ae273fda30106f99087b38dd1a0296cb020f39f0b9a61c33c81780e5c42d92",
+        "application_execution": true
+      },
+      "campaign_sha256": "a46b640cad41a0d45e964c23f8b95ed03ac326d8f454cc8a15ad738731c24366",
+      "campaign_path": "add on with spaces\\CYBERSAND-007-Kit004-Comparison-Extras-001\\results\\20261211-025055-4c34553c-selected-palette-cache-off\\CAMPAIGN.json",
+      "receipt_sha256": "eba2b7a2cc2e2891825ee5510225ffe73be6ed14226a10ec269fa02702fb84ed",
+      "raw_sha256": "dcea8b1c6580eac014669991879b368384d41e0e8522220386717b6337946927",
+      "actual_cache": {
+        "active": false,
+        "experimental_full_history": false,
+        "logical_size": "(0, 0)",
+        "reason": "direct_path_cheaper_or_capacity",
+        "rendering_contract": "selected_shader",
+        "rgba_payload_active": false,
+        "rgba_payload_requested": false,
+        "rgba_writer_sha256": "",
+        "rgba_writer_source_bound": false,
+        "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+        "shader_shared": false,
+        "side_active": false,
+        "side_raster": false,
+        "side_shader_shared": false,
+        "side_size": "(512, 512)",
+        "size": "(512, 512)"
+      },
+      "actual_environment": {
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+        "CYBERSAND_NATIVE_CADENCE_MODE": "",
+        "CYBERSAND_NATIVE_OWNER_POLICY": "",
+        "CYBERSAND_NATIVE_STEP_QUIESCENCE": "",
+        "CYBERSAND_NATIVE_STEP_STATUS": "",
+        "CYBERSAND_PALETTE_CACHE": "0",
+        "CYBERSAND_PALETTE_MATERIAL_DOMAIN": "",
+        "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+        "CYBERSAND_PALETTE_STATIC_REGION_CACHE": "",
+        "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0",
+        "CYBERSAND_RENDER_PADDED_COPY": "literal",
+        "CYBERSAND_VAPOUR_SEED_SCAN": "literal",
+        "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0"
+      },
+      "hardware": {
+        "software_renderer_requested": false,
+        "titan_rtx": false,
+        "physical_acceptance": false,
+        "classification": "software",
+        "known_software_adapter": true,
+        "required": false,
+        "actual_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+      },
+      "frames": 3,
+      "native_ticks": 10,
+      "source_integrity_after": {
+        "status": "PASS",
+        "immutable_files": 1920,
+        "changed": []
+      }
+    }
+  ],
+  "limits": [
+    "Exactly three displayed-frame intervals and ten native ticks were retained per actual new case. These are functional route checks, not a performance population suitable for ranking sources.",
+    "Actual adapter was ANGLE Microsoft Basic Render Driver. No software renderer was requested. No owner TITAN RTX physical acceptance is claimed.",
+    "The approximately 127–130 second process durations include acquisition verification, import/startup, warm-up and reporting. They are not sustained frame times or original cold90 results.",
+    "Only the two cache-OFF configurations executed here. The four other external configurations remain source/plan-bound; the byte-identical diagnostic observer has separate original OFF/ON execution at run48693528299.",
+    "Per-upload diagnostic observer copies status after the outer upload timer, records its own duration and may affect subsequent frames. Nested callback spans overlap; they are CPU wall timings, not GPU execution.",
+    "Water Feel coverage/oriented modes1/2, new native constructor, C2 standalone and later extended fixture implementations are not included in this add-on.",
+    "Original Main60, cold90, rendering numerical, native physical and lifecycle obligations are unchanged."
+  ],
+  "owner_usage": {
+    "extract": "Extract the add-on separately beside or within extracted Kit004; keep the add-on folder intact.",
+    "cache": "000CACHE-COMPARE.bat; select B or selected cache pair. Default30s,6workers,2repetitions forward/reverse.",
+    "diagnostic": "001PUBLICATION-DIAGNOSTIC.bat; instrumented selected candidate OFF/ON pair, keep separate from standard gameplay statistics.",
+    "verify": "002VERIFY-ADDON.bat",
+    "plan": "003PLAN-ADDON.bat",
+    "hardware": "Actual adapter is recorded. Other hardware remains usable but off-target. Optional -RequireTitanRTX enforces a TITAN RTX check without granting physical acceptance."
+  },
+  "physical_acceptance": false,
+  "merge_authorized": false,
+  "main_changed": false,
+  "pr966_ready": false
+}
