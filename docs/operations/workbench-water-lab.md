@@ -94,6 +94,30 @@ PressureFlow speedup: turn it off to compare the ordinary PressureFlow kernel.
 The exact head-repair, lookup and fixed-point-gas optimizations operate
 separately. Check the native Applied/Requested readback after applying settings.
 
+### Explicit gas capacity
+
+In **Transport & spray**, **PF gas capacity 2048** selects the existing C2048
+construction profile. Off selects ordinary C1024. The adjacent **native 1024**
+or **native 2048** label comes from the accepted native World; a staged checkbox
+does not change that label. The fixed status also reports requested and native
+capacity and retains any refusal.
+
+Changing capacity requires a **fresh World**. Choose the capacity, then use
+**Solvers & scenes → Load / reset scene** to rebuild the authored comparison
+canvas. Save an authored canvas first if it is needed. **Apply solver / tuning**
+preserves live physical state and refuses a same-law capacity mismatch; it does
+not silently resize or discard gas compartments. A restored physical state must
+use its original capacity contract.
+
+The 008 portable configuration can select C2048 before a fresh launch. The
+equivalent explicit source launch is `--workbench
+--workbench-pressure-gas-capacity=2048`; `1024` selects the historical comparison.
+Only those two values are accepted. Absence retains the existing ordinary
+default. Accepted recovery settings and caller-supplied construction settings
+take precedence over a launch profile. Capacity is independent of solver,
+gas cadence, native optimizations and graphical options. Wave Flow and other
+non-PressureFlow laws retain their ordinary construction capacity.
+
 A saved starting canvas remains an authored starting recipe. Native exact
 B2 continuation requires the same construction options when restoring; its
 fall-speed and inertia parcel state have separate native save/hash coverage.

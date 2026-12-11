@@ -634,6 +634,7 @@ and the owner launch in [`main.gd`](../../godot/scripts/main.gd) and
 
 | Construction option | Native default and admitted values | Scope |
 |---|---|---|
+| `pressure_gas_compartment_capacity` | 1024; explicit 1024 or 2048 | Existing PressureFlow gas construction profile. C2048 requires gas-enabled PressureFlow. No live resizing; exact restoration retains the capacity contract. |
 | `pressure_bulk_transport` | false; boolean | B2 alternate approximate Water transport on the PressureFlow head field. Requires PressureFlow Water, no Wave or B1, and at most 4×4 activity blocks per chunk. |
 | `pressure_bulk_ballistic_pour` | 0; integer 0..32 | Zero disables pour. A nonzero native request requires B2; actual parcel launch also needs Ballistic Water. The Workbench toggle stages 8 when enabled. |
 | `pressure_bulk_inertia` | false; boolean | Requires B2; selected lateral speed cap is `PressureFlowParameters::kBulkFlowCells` = 6 cells/tick. |
@@ -653,6 +654,20 @@ on and Wave off. **Fast PF gas remains off:** cadence 1, atmosphere threshold
 the other existing desktop entry points keep their selected gameplay profile.
 The exact O1/O1b derived repair budget above is a separate execution change,
 not activation of B2 or approximate gas.
+
+The 008 launch option `--workbench-pressure-gas-capacity=1024|2048` explicitly
+selects the existing gas capacity for a fresh `--workbench` session. It does not
+change the ordinary default, override caller-supplied capacity or replace
+accepted recovery settings. Unsupported values and conflicting flags refuse
+before World construction. Water Lab retains the same capacity checkbox and
+shows actual native capacity beside it; a capacity change needs **Load / reset
+scene**, while Apply retains its refusal of incompatible live state. This option
+does not select a solver, approximate gas cadence or a graphics profile.
+The ordinary launcher readiness receipt includes `water_options_requested`,
+`native_water_options`, `native_water_solver`, `native_workers_requested` and
+`native_workers_effective` from that installed World and its immutable completed
+snapshot. Package qualification must compare the native capacity with the
+selected profile; the requested value alone is not proof of application.
 
 `BallisticWaterConfig::capacity` remains 4,096 by default. The prepared Workbench
 path raises it to at least **32,768 parcel slots** when both PF bulk inertia and

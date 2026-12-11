@@ -2369,6 +2369,13 @@ func _ready() -> void:
 			# ballistic pour 8 and inertia. Other entry points retain the
 			# gameplay defaults; recovery and explicit selections remain above.
 			if OS.get_cmdline_user_args().has("--workbench"):
+				var capacity_profile: Dictionary = preload("res://scripts/workbench_launch_capacity.gd").parse(OS.get_cmdline_user_args())
+				if not capacity_profile.accepted:
+					push_error(str(capacity_profile.error))
+					get_tree().quit(2)
+					return
+				if capacity_profile.explicit and not defaults.has("pressure_gas_compartment_capacity"):
+					defaults.pressure_gas_compartment_capacity = int(capacity_profile.capacity)
 				defaults.merge({"pressure_bulk_transport": true, "pressure_bulk_ballistic_pour": 8, "pressure_bulk_inertia": true}, false)
 				defaults.workbench_ballistic = true
 				defaults.workbench_wave_flow = false  # PressureFlow Water, not Wave
@@ -2877,6 +2884,11 @@ func _write_launcher_ready_receipt() -> void:
 		"workbench_installed":true,"world_generation":last_uploaded_world_generation,
 		"uploaded_revision":last_uploaded_revision,"snapshot_serial":latest_snapshot.serial,
 		"native_tick":latest_snapshot.tick_index,"pending_hard_chunks":0,
+		"water_options_requested":workbench_water_options.duplicate(true),
+		"native_water_options":latest_snapshot.lab_context.get("wave_flow",{}).get("construction_options",{}).duplicate(true),
+		"native_water_solver":latest_snapshot.lab_context.get("liquid_solver_policy",{}).duplicate(true),
+		"native_workers_requested":latest_snapshot.native_worker_request,
+		"native_workers_effective":latest_snapshot.scheduler_thread_capacity_hint,
 		"physics_required":physics_required,"authored_actor_count":authored_actor_count,
 		"rapier_initialized":rapier_bridge.is_initialized(),
 		"native_rendezvous":native_rendezvous_status(),
