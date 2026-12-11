@@ -18,7 +18,8 @@ def main():
     report={"schema":"cybersand007.usable-copy-balanced.v1","status":"running","errors":[],
             "sources":list(SOURCES),"process_order":ORDER,"source_controls":[],"rows":[],
             "scope":"Same-host serial ABC/CBA; each pair projects to ABBA. CPU copy/advance only; no native solver tick or gameplay/GPU performance acceptance.",
-            "native_build":False,"physical_gpu_acceptance":False}
+            "native_build":False,"physical_gpu_acceptance":False,
+            "state_identity_scope":"Complete detached physical-usable owner snapshot plus native revision; not a native-cell physical hash"}
     try:
         for index,source in enumerate(SOURCES):
             control=json.loads((root/("controls-"+str(index))/"control.json").read_text())
@@ -41,7 +42,7 @@ def main():
             if fixtures is None:fixtures=identities
             require(identities==fixtures,"Cross-source physical-owner state or native revision differs")
             observations.append(raw)
-        report["physical_fixture_identities"]={name:values[0] for name,values in fixtures.items()}
+        report["owner_snapshot_sha256"]={name:values[0] for name,values in fixtures.items()}
         report["raw_blocks"]=sum(len(raw["raw_blocks"]) for raw in observations)
         for name in OWNERS:
             for operation in ("snapshot","worker_advance"):

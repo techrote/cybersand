@@ -19,7 +19,7 @@ func measured_call(operation: String) -> Dictionary:
 	if runtime.has_method("advance"):
 		runtime.call("advance",1.0 / 60.0, world, frame, [])
 		return {}
-	# Literal accepted-main/B worker behavior: advance, construct and discard
+	# Literal cb372 baseline worker behavior: advance, construct and discard
 	# the returned snapshot. Existing step() semantics are unchanged.
 	runtime.call("step",1.0 / 60.0, world, frame, [])
 	return {}
@@ -83,7 +83,8 @@ func probe_fixture(label: String, owners: Array) -> void:
 			copy_rows.append({"fixture":label,"operation":operation,"block":block,
 				"iterations":COPIES_PER_BLOCK,"elapsed_usec":elapsed,
 				"started_usec":began,"ended_usec":ended,
-				"actor_rows":owners.size(),"internal_actor_slots":int(owners.back())+1,
+				"actor_rows":owners.size(),"expected_internal_actor_slots":int(owners.back())+1,
+				"slot_count_scope":"inferred from the unchanged source first-frame allocation; not introspected",
 				"state_sha256":digest_value(after),"native_revision":native_revision})
 			if failures: return
 	fixture_rows.append({"fixture":label,"owners":owners,"state_sha256":expected,
@@ -115,6 +116,7 @@ func _run() -> void:
 		"blocks_per_operation":BLOCKS,"iterations_per_block":COPIES_PER_BLOCK,
 		"fixtures":fixture_rows,"raw_blocks":copy_rows,
 		"physical_gpu_acceptance":false,"full_application_performance":false,
+		"state_identity_scope":"Complete detached physical-usable owner snapshot plus native revision; not a native-cell physical hash",
 		"scope":"Read/copy and suspended physical-owner advance only, using actual original native fixture state. Original native solver receives no timed tick. Wrapper/dictionary overhead is included. Same-host ABBA and equal fixture hashes required before comparing CPU copy cost."}
 	if not output.is_empty():
 		var file := FileAccess.open(output,FileAccess.WRITE)

@@ -105,7 +105,7 @@ def validate_probe(raw, source, observer, repo, runner, engine):
                 "Missing/duplicate raw copy blocks")
         for row in rows:
             require(row["iterations"] == 64 and row["actor_rows"] == len(owners)
-                    and row["internal_actor_slots"] == owners[-1]+1
+                    and row["expected_internal_actor_slots"] == owners[-1]+1
                     and row["ended_usec"]-row["started_usec"] == row["elapsed_usec"]
                     and row["state_sha256"] == fixture["state_sha256"]
                     and row["native_revision"] == fixture["native_revision"]
