@@ -25,6 +25,8 @@ TREE="9c38075f3ed762ff246de1948956bdb9801c70ed"
 BASE="cb372da107f94e37d151ad29543889fec035fc38"
 COMPILED="7e7eb82e0294cef0bb77d38a621ee171d1de5427"
 RAPIER_SOURCE="ec3755372b78ab6929c86492b8e2a9eeeb3cfe52"
+RAPIER_RECORDED_APPLICATION="927cc44c46c9cfacd5017806d0f2bb51ea079a15"
+RETAINED_NATIVE_SOURCE="5feaf97c9bde0525b360bbb3f25a978d75aaddc6"
 ORIGINAL_HELPERS="93861842884ccfdda9e0909109490258ad66dfea"
 RECOVERY="483261d29f9e42524279567962a50fc8ce65e49d"
 RECOVERY_BLOB="5a5c7148a6afe5f9c5371b376e1549b95c516e9f"
@@ -77,7 +79,8 @@ def build(repo,output):
         require(git(repo,"rev-parse","HEAD").decode().strip()==SOURCE and
                 git(repo,"rev-parse","HEAD^{tree}").decode().strip()==TREE,
                 "Exact combined application checkout required")
-        for source in (BASE,COMPILED,RAPIER_SOURCE,ORIGINAL_HELPERS,RECOVERY):
+        for source in (BASE,COMPILED,RAPIER_SOURCE,RAPIER_RECORDED_APPLICATION,
+                       RETAINED_NATIVE_SOURCE,ORIGINAL_HELPERS,RECOVERY):
             fetch(repo,source)
         # Original helper bytes are read from immutable source. Only the reviewed
         # fresh-native packager/overlay and fixed new selection come from this job.
