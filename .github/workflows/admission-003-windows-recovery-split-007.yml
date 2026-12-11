@@ -1,0 +1,101 @@
+name: Admission 003 Windows recovery existing products
+on:
+  push:
+    branches: [integration/admission-003-windows-delivery-recovery-007]
+    paths:
+      - '.github/workflows/admission-003-windows-recovery-split-007.yml'
+      - 'tools/admission_003/performance_purge_007/recover_existing.py'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: admission-003-windows-recovery-existing-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  recover-existing-products:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/admission-003-windows-delivery-recovery-007'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        timeout-minutes: 2
+        with:
+          fetch-depth: 1
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            tools/ci
+            tools/admission_003/performance_purge_007
+      - name: Check provider policy
+        timeout-minutes: 1
+        run: python3 tools/ci/check_ci_provider_policy.py
+      - name: Recover original products and terminal diagnostics
+        timeout-minutes: 6
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/admission_003/performance_purge_007/recover_existing.py
+      - name: Preserve original failure and latest execution receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: recovery-007-terminal-diagnostics-${{ github.run_id }}
+          path: |
+            recovered/checkpoint4/diagnostics/
+            recovered/checkpoint5/diagnostics/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Preserve checkpoint5 accepted-main product
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: CYBERSAND-007-checkpoint5-accepted-main-Windows
+          path: recovered/checkpoint5/products/accepted-main/*.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 90
+      - name: Preserve checkpoint5 published-B product
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: CYBERSAND-007-checkpoint5-published-B-Windows
+          path: recovered/checkpoint5/products/published-B/*.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 90
+      - name: Preserve checkpoint5 selected-007 product
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: CYBERSAND-007-checkpoint5-selected-007-Windows
+          path: recovered/checkpoint5/products/selected-007/*.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 90
+      - name: Preserve checkpoint4 accepted-main product
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: CYBERSAND-007-checkpoint4-accepted-main-Windows
+          path: recovered/checkpoint4/products/accepted-main/*.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 90
+      - name: Preserve checkpoint4 published-B product
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: CYBERSAND-007-checkpoint4-published-B-Windows
+          path: recovered/checkpoint4/products/published-B/*.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 90
+      - name: Preserve checkpoint4 selected-007 product
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: CYBERSAND-007-checkpoint4-selected-007-Windows
+          path: recovered/checkpoint4/products/selected-007/*.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 90
