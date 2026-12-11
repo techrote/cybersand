@@ -1,3 +1,7 @@
+# Supplemental observer correction: get_cells() is the native R8 material projection;
+# take_render_snapshot() separately publishes RG8 material/condition bytes. Neither
+# representation changes the protected persistent 8-byte native Cell storage.
+# The prior309-check/32-failure observation remains preserved, not reinterpreted.
 extends SceneTree
 
 # Additive direct-native control. This SceneTree is the exclusive native owner:
@@ -38,7 +42,7 @@ func identity(world: Object) -> Dictionary:
 		"generation":int(world.get_liquid_policy_session_generation()),
 		"revision":int(world.get_revision()),"tick":int(world.get_tick_index()),
 		"attempted_tick":int(world.get_attempted_tick_index()),
-		"material_bytes":cells.size(),"material_rg_sha256":digest(cells),
+		"material_format":"R8","material_bytes":cells.size(),"material_r_sha256":digest(cells),
 		"policy":world.get_liquid_solver_policy(),
 		"water_semantics":world.get_water_experiment_policy(),
 		"construction_options":status.get("construction_options",{}),
@@ -78,8 +82,9 @@ func source_world(side: int, capacity: int) -> Object:
 		"source genuinely enables compatible PF-only options")
 	check(world.callv("prepare_workbench_coupling",sample_args()),
 		"source has an actual native Workbench owner")
-	check(world.get_cells().size()==side*side*2 and int(world.get_worker_threads())==1,
-		"source native authored extent and worker choice are effective")
+	check(world.get_cells().size()==side*side,
+		"source R8 material projection has the actual authored extent")
+	check(int(world.get_worker_threads())==1,"source native worker choice is effective")
 	return world
 
 func refusal(world: Object, label: String, method: String, arguments: Array) -> void:
@@ -102,7 +107,8 @@ func check_destination(world: Object, label: String, before: Dictionary,
 		label+": admitted replacement starts healthy at native tick zero")
 	check(int(after.generation)==int(before.generation)+1 and int(after.revision)>int(before.revision),
 		label+": one committed native generation and new revision")
-	check(after.material_bytes==1024*1024*2,label+": retired canvas publishes actual 1024-square extent")
+	check(after.material_format=="R8" and after.material_bytes==1024*1024,
+		label+": retired canvas R8 material projection has the actual 1024-square extent")
 	check(bool(after.wave_enabled)==expected_wave,label+": requested Wave destination remains explicit")
 	if preserve_pressure:
 		for key: String in ["pressure_bulk_transport","pressure_bulk_inertia",
@@ -116,9 +122,14 @@ func check_destination(world: Object, label: String, before: Dictionary,
 			label+": only incompatible PF destination controls are normalized")
 	var packet: Dictionary = world.take_render_snapshot(true)
 	var rects: PackedInt32Array = packet.get("rectangles",PackedInt32Array())
+	var render_cells: PackedByteArray = packet.get("cells",PackedByteArray())
 	check(not packet.get("failed",false) and rects.size()==6 and rects[0]==0 and rects[1]==0
 		and rects[2]==1024 and rects[3]==1024,
 		label+": native completed-image packet reflects destination extent")
+	check(int(packet.get("channels",0))==2 and packet.get("full_refresh",false)
+		and render_cells.size()==1024*1024*2 and rects.size()==6
+		and rects[4]==0 and rects[5]==1024*2,
+		label+": separate full RG8 completed-image payload has exact channels, bytes, offset and stride")
 	check(not world.callv("prepare_workbench_coupling",sample_args()),
 		label+": old Workbench ownership is retired")
 	var body := PackedFloat32Array()
@@ -136,7 +147,9 @@ func check_destination(world: Object, label: String, before: Dictionary,
 	check(world.simulation_tick() and int(world.get_tick_index())==1 and not world.has_failed(),
 		label+": exactly one real native tick completes after replacement")
 	records.append({"kind":"destination","label":label,"before":before,"after":after,
-		"completed_image_rectangles":Array(rects),"reference_body_results":Array(results),
+		"completed_image_rectangles":Array(rects),"completed_image_channels":int(packet.get("channels",0)),
+		"completed_image_format":"RG8","completed_image_bytes":render_cells.size(),
+		"completed_image_sha256":digest(render_cells),"reference_body_results":Array(results),
 		"post_tick":int(world.get_tick_index()),"post_tick_physical_hash":str(world.get_physical_state_hash()),
 		"post_tick_moves":int(world.get_moves_last_tick()),
 		"post_tick_scanned":int(world.get_scanned_last_tick())})
@@ -230,7 +243,7 @@ func run() -> void:
 	finish()
 
 func finish() -> void:
-	var record := {"schema":"cybersand007.native-constructor-transition.v1",
+	var record := {"schema":"cybersand007.native-constructor-transition.v2",
 		"ok":failures.is_empty(),"checks":checks,"failures":failures,"records":records,
 		"source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"native_sha256":FileAccess.get_sha256("res://addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"),

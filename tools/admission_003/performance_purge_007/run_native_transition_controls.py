@@ -130,7 +130,7 @@ def state(repo, candidate, original, custody):
 
 def validate_probe(path, repo, observer, runner, native_sha):
     raw=json.loads(path.read_text(encoding="utf-8"))
-    require(raw["schema"]=="cybersand007.native-constructor-transition.v1"
+    require(raw["schema"]=="cybersand007.native-constructor-transition.v2"
             and raw["ok"] is True and raw["checks"]>0 and raw["failures"]==[]
             and raw["source"]==SOURCE and raw["native_sha256"]==native_sha
             and raw["observer_sha256"]==runner.sha256(observer)
@@ -148,8 +148,13 @@ def validate_probe(path, repo, observer, runner, native_sha):
                 for row in refusals),"A refused native replacement changed authoritative state")
     require(all(row["post_tick"]==1 and row["after"]["tick"]==0
                 and row["after"]["generation"]==row["before"]["generation"]+1
-                and row["after"]["material_bytes"]==1024*1024*2
-                and row["completed_image_rectangles"][:4]==[0,0,1024,1024]
+                and row["after"]["material_format"]=="R8"
+                and row["after"]["material_bytes"]==1024*1024
+                and row["completed_image_rectangles"]==[0,0,1024,1024,0,2048]
+                and row["completed_image_format"]=="RG8"
+                and row["completed_image_channels"]==2
+                and row["completed_image_bytes"]==1024*1024*2
+                and len(row["completed_image_sha256"])==64
                 and len(row["reference_body_results"])==9 for row in destinations),
             "A successful native replacement lacks completed-image/body/work evidence")
     return {"checks":raw["checks"],"successful_destinations":16,"exact_refusals":12,
@@ -162,6 +167,8 @@ def main():
     parser.add_argument("--inputs",type=Path,required=True)
     parser.add_argument("--native-artifact",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
+    parser.add_argument("--prior-original-control",type=Path,
+                        help="Authenticate preserved passing original cases; execute only corrected additive probe")
     args=parser.parse_args()
     began=time.monotonic()
     repo=args.repo.resolve(strict=True);inputs=args.inputs.resolve(strict=True)
@@ -201,6 +208,41 @@ def main():
             found=[case for case in discovered if case.name==name]
             require(len(found)==1,"Original focused registration differs: "+name)
             originals.extend(found)
+        if args.prior_original_control is not None:
+            prior_path=args.prior_original_control.resolve(strict=True)
+            prior=json.loads(prior_path.read_text(encoding="utf-8"))
+            require(prior["schema"]=="cybersand007.native-transition-control.v1"
+                    and prior["source"]==SOURCE and prior["source_tree"]==TREE
+                    and prior["compiled_source"]==SOURCE and prior["native_sha256"]==NATIVE_SHA
+                    and prior["status"]=="failed" and prior["errors"]==[]
+                    and prior["source_runtime_unchanged"] is True,
+                    "Preserved original run source/runtime or adverse outcome differs")
+            prior_cases=[row for row in prior["cases"] if row["case"]["name"] in NAMES]
+            require(len(prior_cases)==len(NAMES)
+                    and {row["case"]["name"] for row in prior_cases}==set(NAMES)
+                    and all(row["failed"] is False for row in prior_cases),
+                    "Every unchanged original control must already have passed")
+            prior_observed=prior_path.parent/"01-native007_transition/observed.json"
+            observed=json.loads(prior_observed.read_text(encoding="utf-8"))
+            require(observed["schema"]=="cybersand007.native-constructor-transition.v1"
+                    and observed["source"]==SOURCE and observed["native_sha256"]==NATIVE_SHA
+                    and observed["checks"]==309 and len(observed["failures"])==32
+                    and observed["ok"] is False and len(observed["records"])==28,
+                    "Original adverse observer population differs")
+            retained=output/"prior-original-run";retained.mkdir()
+            shutil.copyfile(prior_path,retained/"control.json")
+            shutil.copyfile(prior_observed,retained/"observed.json")
+            report["preserved_original_control"]={
+                "run":48705613728,"job":149715891185,"artifact":16483418331,
+                "archive_bytes":6380689,
+                "archive_sha256":"f2dcc462a9d8e154cbc91cb24bfc2e5a6eb768c8a7022f8ebec77cf00e6fd09c",
+                "control_sha256":runner.sha256(prior_path),
+                "observer_sha256":runner.sha256(prior_observed),
+                "cases":[{"name":row["case"]["name"],"failed":row["failed"]} for row in prior_cases],
+                "original_overall_status":"failed","adverse_observer_checks":309,
+                "adverse_observer_failures":32,"original_cases_reexecuted":False}
+            print("NATIVE_TRANSITION_007_PRESERVED_ORIGINALS "+json.dumps(report["preserved_original_control"]),flush=True)
+            originals=[]
         cases=[runner.Case("import",("--editor","--quit"),
                            runner.execution_policy.watchdog_seconds("godot_import_seconds"),3.0),
                runner.Case("native007_transition",("--script",str(observer)),1200.0,3.0),*originals]
@@ -244,6 +286,7 @@ def main():
         report["status"]="failed" if any(row["failed"] for row in report["cases"]) else "passed"
     except Exception as error:
         report["status"]="failed";report["errors"].append(type(error).__name__+": "+str(error))
+    report["scope"]="Corrected supplemental observer plus preserved original controls" if args.prior_original_control else "Original and supplemental native controls"
     report["seconds"]=time.monotonic()-began
     save()
     print("NATIVE_TRANSITION_007_CONTROL "+json.dumps({key:report[key] for key in
