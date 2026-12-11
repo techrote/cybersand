@@ -10,6 +10,18 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+## Performance purge 007 — physical gameplay comparison
+
+The [007 owner route](operations/performance-purge-007.md) preserves PR #966 as
+Draft/HOLD and compares accepted main, published B and isolated experimental
+configurations. Hardware-accelerated Windows gameplay is the graphical
+performance authority. The experimental default simplifies two exact CPU
+operations while retaining graphical features; 006A/006B/006C and compact palette
+alternatives remain explicit comparisons. The [feature decisions](../tools/admission_003/performance_purge_007/CYBERSAND-007-FEATURE-DECISION-MATRIX.json)
+and [regression map](../tools/admission_003/performance_purge_007/CYBERSAND-007-PERFORMANCE-REGRESSION-MAP.json)
+separate measured costs, inherited mechanisms and unresolved physical decisions.
+No merge or Ready transition is authorized.
+
 ## PressureFlow renaissance admission — 2026-12-04
 
 The owner authorized [PR #920](https://github.com/techrote/cybersand/pull/920)

@@ -57,6 +57,11 @@ def run(command, cwd, log, timeout):
     expired = False
     with log.open('xb') as stream:
         child_environment = {key:value for key,value in os.environ.items() if key not in ('GITHUB_TOKEN','GH_TOKEN')}
+        # PowerShell 7's inherited module path can prevent Windows PowerShell 5
+        # from loading its own Utility module. Reset only this child boundary.
+        native_powershell = str(command[0]).replace('\\','/').rsplit('/',1)[-1].lower() == 'powershell.exe'
+        if native_powershell:
+            child_environment = {key:value for key,value in child_environment.items() if key.lower() != 'psmodulepath'}
         process = subprocess.Popen(command, cwd=cwd, stdout=stream, stderr=subprocess.STDOUT,
                                    env=child_environment,
                                    creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if sys.platform == 'win32' else 0)
@@ -70,6 +75,7 @@ def run(command, cwd, log, timeout):
                 process.kill()
             process.wait(timeout=15)
     row = {'command':command,'returncode':process.returncode,'timed_out':expired,
+           'native_powershell_module_path_reset':native_powershell,
            'seconds':time.monotonic()-began,'log':str(log),'log_sha256':package.sha(log)}
     package.write_json(log.with_suffix('.process.json'),row)
     if expired or process.returncode:
@@ -131,6 +137,22 @@ def original_runtime(repo, source, path, output):
         raise ValueError('No authenticated original producer/carrier is registered for this runtime')
     package.write_json(destination.parent/'acquisition.json',{'sha256':digest,'bytes':size,**custody})
     return destination
+
+
+def validate_ready(ready, source):
+    # The original Main receipt has no `ok` member. Its producer emits only
+    # after the real mounted-world/publication/physics readiness predicates.
+    if ready.get('source') != source or ready.get('workbench_installed') is not True:
+        raise ValueError('Extracted ordinary-play source or mounted Workbench differs')
+    for name in ('world_generation','uploaded_revision','snapshot_serial','native_tick','authored_actor_count'):
+        if type(ready.get(name)) is not int or ready[name] < 0:
+            raise ValueError('Invalid ordinary-play completed publication: '+name)
+    if ready.get('pending_hard_chunks') != 0 or ready.get('physics_required') is not (ready['authored_actor_count'] > 0):
+        raise ValueError('Ordinary-play physical installation is incomplete')
+    if ready['physics_required'] and ready.get('rapier_initialized') is not True:
+        raise ValueError('Required ordinary-play Rapier owner is unavailable')
+    if ready.get('material_publication',{}).get('driver') != 'opengl3_angle':
+        raise ValueError('Ordinary-play application did not use the requested ANGLE driver')
 
 
 def request(path):
@@ -256,8 +278,7 @@ def capture(args):
                 arm_result['verify'] = run(prefix+['-VerifyOnly'],extracted,base/'verify.log',90)
                 arm_result['ordinary_play'] = run(prefix+['-Smoke'],extracted,base/'ordinary-play.log',300)
                 ready = json.loads((extracted/'logs/ordinary-play-ready.json').read_text(encoding='utf-8-sig'))
-                if ready.get('ok') is not True or ready.get('source') != source or not ready.get('workbench_installed'):
-                    raise ValueError('Extracted ordinary-play readiness differs')
+                validate_ready(ready,source)
                 arm_result['ordinary_ready'] = ready
                 for profile in arm.get('benchmark_profiles',[arm.get('default_profile','literal')]):
                     for view in config.get('views',['source-default']):

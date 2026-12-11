@@ -237,7 +237,7 @@ def make_package(args) -> dict:
         shutil.copyfile(HERE / name, args.output / name)
     for name, switches in [("000PLAY.bat", ""), ("001CONFIGURE.bat", "-SelectProfile"),
                             ("002BENCHMARK.bat", "-Benchmark"), ("003VERIFY.bat", "-VerifyOnly")]:
-        text = ('@echo off\r\nsetlocal\r\n'
+        text = ('@echo off\r\nsetlocal\r\nset "PSModulePath="\r\n'
                 'powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0Launch.ps1" ' + switches + ' %*\r\n'
                 'set "cybersand_exit=%errorlevel%"\r\n'
                 'if not "%cybersand_exit%"=="0" pause\r\nexit /b %cybersand_exit%\r\n')

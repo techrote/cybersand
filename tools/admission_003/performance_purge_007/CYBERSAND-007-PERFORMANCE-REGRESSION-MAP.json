@@ -1,0 +1,273 @@
+{
+  "schema": "cybersand.performance-purge007.regression-map.v1",
+  "as_of_utc": "2026-12-10T23:55:00Z",
+  "product_source": "5d0cf68a91ceae671802b2a01ed488e8e09d7577",
+  "accepted_main": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+  "published_B": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "merge_authorized": false,
+  "physical_gpu_acceptance": false,
+  "claim_limit": "A mechanism's presence does not prove it introduced a regression. Unmeasured and untraced entries are explicit. CPU/submission/software-renderer/GPU timings are not interchangeable.",
+  "mechanisms": [
+    {
+      "mechanism": "Current/previous material histories",
+      "id": "dual-material-history",
+      "introduction_source": {
+        "present_by": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "origin": "Inherited accepted-main source; exact earlier introduction not established in this bounded intake"
+      },
+      "actual_runtime_cost": "No isolated owner-GPU cost established; inherited direct rendering was expensive on llvmpipe",
+      "user_facing_benefit": "Supports interpolation and coherent current/previous presentation",
+      "recommendation": "RETAIN",
+      "qualification": "No removal or single-history default before physical and visual comparison"
+    },
+    {
+      "mechanism": "Material finishes and animated effects",
+      "id": "material-effects",
+      "introduction_source": {
+        "present_by": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "origin": "Inherited material shader"
+      },
+      "actual_runtime_cost": "Software base-finish ablation was slower than cached full effects; no physical conclusion",
+      "user_facing_benefit": "Distinct material appearance, animation and authored effects",
+      "recommendation": "RETAIN",
+      "qualification": "Preserve ablation as a comparison; no visual downgrade selected"
+    },
+    {
+      "mechanism": "HDR emission, glow and composition",
+      "id": "hdr-glow-composition",
+      "introduction_source": {
+        "present_by": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "origin": "Inherited accepted-main rendering"
+      },
+      "actual_runtime_cost": "Accepted main already contains these mechanisms; 007 has not measured their isolated physical cost",
+      "user_facing_benefit": "Bright emissive material response and final visual composition",
+      "recommendation": "RETAIN",
+      "qualification": "Owner hardware and representative screenshots required for substantial scope changes"
+    },
+    {
+      "mechanism": "Bounded palette grid cache",
+      "id": "palette-grid-cache",
+      "introduction_source": {
+        "commit": "d362153a33058a6b570536745377053df045bd57"
+      },
+      "actual_runtime_cost": "Fixed-input llvmpipe Water: main direct145.340ms, B direct144.883ms, B cache54.592ms; not gameplay FPS",
+      "user_facing_benefit": "Avoids repeated expensive material evaluation over physical pixels",
+      "recommendation": "RETAIN",
+      "qualification": "Do not remove useful cache based on surrounding architecture complexity"
+    },
+    {
+      "mechanism": "Single RGBA16F palette cache storage",
+      "id": "compact-rgba",
+      "introduction_source": {
+        "paired_storage_commit": "fdcf4f6ae761a148efed41cd722ab8d75d6922cd",
+        "alternative_commit": "546c6db3127be1846375a1e78c2ddbcdea758bb2"
+      },
+      "actual_runtime_cost": "33 rendered numerical cases exactly matched; conditional cap issue at480x270 coverage modes1/2; physical gain unmeasured",
+      "user_facing_benefit": "Same material evaluation and final pixels with one cached sample instead of RGB/alpha pair",
+      "recommendation": "OPTIONAL",
+      "qualification": "Retain original cap, full-history paired path and exact source guards; ordinary PF mode0 has no demonstrated cap refusal"
+    },
+    {
+      "mechanism": "Vapour source seed classification",
+      "id": "vapour-seed-scan",
+      "introduction_source": {
+        "proof_introduction": "51e591b1d0e26e8fc6b20f52a06d1d9586268f6e",
+        "simplification_commit": "a88f1ac3261f6645af51a0662cc069588e5ba9e3"
+      },
+      "actual_runtime_cost": "1084 assertions/541 cases; roughly2.7x isolated scan improvement across512/1024/2048 extents",
+      "user_facing_benefit": "Preserves exact Smoke/Steam presence without duplicate RG8-to-R8 conversion",
+      "recommendation": "SIMPLIFY",
+      "qualification": "No native source change; old/refused helper andR8 paths retain literal behavior"
+    },
+    {
+      "mechanism": "Validated padded-row image compaction",
+      "id": "padded-row-copy",
+      "introduction_source": {
+        "present_by": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+        "exact_original_introduction": "not established",
+        "simplification_commit": "a3cc9d7331286bb229c016749a4e048f15685155"
+      },
+      "actual_runtime_cost": "528 measured/oracle samples;16x1024rows560.88->108.67us;4096x128rows16824.54->490us; no gameplay-frequency estimate",
+      "user_facing_benefit": "Same patch bytes with less interpreted per-byte copying",
+      "recommendation": "SIMPLIFY",
+      "qualification": "Independent source review, native packet occurrence and original264/264 upload+handoff controls passed"
+    },
+    {
+      "mechanism": "006A Water neighbour reuse",
+      "id": "006a-neighbours",
+      "introduction_source": {
+        "production": "097fff3b161694bce6f8ab658137e78035f8f13a",
+        "delivery": "7b787afcce87a8c0570496ccb218a2238affdd0e"
+      },
+      "actual_runtime_cost": "Original donor software Water mean improvement2.1783%; no physical acceleration established; combined numerical controls passed",
+      "user_facing_benefit": "Eliminates duplicate four-neighbour material-ID gather without visual change",
+      "recommendation": "OPTIONAL",
+      "qualification": "Keep only explicit experimental choice until actual combined application comparison"
+    },
+    {
+      "mechanism": "006C exact material upload reuse",
+      "id": "006c-upload",
+      "introduction_source": {
+        "production": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+        "delivery": "97ade22179d0e3bfbed51e735a467394b6e61ba2"
+      },
+      "actual_runtime_cost": "Original donor software presentation gain coexists with active-scene adverse results; not additive with other donors",
+      "user_facing_benefit": "Can skip an identical owned texture transfer while preserving synchronous certification",
+      "recommendation": "OPTIONAL",
+      "qualification": "Complete ownership/bytes/callback guards retained; do not make universal default"
+    },
+    {
+      "mechanism": "006C emission reuse",
+      "id": "006c-emission",
+      "introduction_source": {
+        "production": "af87ef98bf09f21efb32b8c0a2ab1c46b77c2634",
+        "delivery": "97ade22179d0e3bfbed51e735a467394b6e61ba2"
+      },
+      "actual_runtime_cost": "1081 original emission assertions and114 graphical upload assertions passed; active botanical/mechanical costs still require owner comparison",
+      "user_facing_benefit": "Can avoid repeated identical emission work",
+      "recommendation": "OPTIONAL",
+      "qualification": "Preserve all adverse evidence and retain literal rendering"
+    },
+    {
+      "mechanism": "Material-domain and vapour ownership certificates",
+      "id": "publication-certificates",
+      "introduction_source": {
+        "vapour": "51e591b1d0e26e8fc6b20f52a06d1d9586268f6e",
+        "material_domain": "589d697e1eee4e516347e899aae0bae21e1d0843"
+      },
+      "actual_runtime_cost": "Historical backend interval includes these routines; no individual culprit established for120ms boundary",
+      "user_facing_benefit": "Protects cached rendering against mutable images, shader changes, foreign and nested updates",
+      "recommendation": "RETAIN",
+      "qualification": "Measure subcalls before replacing proof machinery; never bypass source guards"
+    },
+    {
+      "mechanism": "Publication subcall clocks",
+      "id": "publication-diagnostics",
+      "introduction_source": {
+        "source": "640aeb383a30b2d7f509f92e3ad6e7d1c00e8c35"
+      },
+      "actual_runtime_cost": "Observer itself adds work;2089literal+2089exact controls and original686+96 controls passed",
+      "user_facing_benefit": "Distinguishes CPU duplication/classification/retirement/texture calls/callbacks",
+      "recommendation": "OPTIONAL",
+      "qualification": "Wall calls include waits/descheduling; callback sums overlap under reentry; not GPU timing"
+    },
+    {
+      "mechanism": "Full-image texture publication and two texture slots",
+      "id": "full-image-publication",
+      "introduction_source": {
+        "present_by": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "historical_application": "02ee99eb882890301af2946c4566ab8b64e587eb",
+        "engine": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88"
+      },
+      "actual_runtime_cost": "Inherited before006C; historical publication backend120.672–137.081ms on hostedANGLE. Godot4.7 Compatibility calls full glTexImage2D; actual driver allocation, wait and hardware GPU cost are unmeasured.",
+      "user_facing_benefit": "Presents exact completed images while retaining previous history",
+      "recommendation": "RETAIN",
+      "qualification": "Physical cost unmeasured; do not call whole backend GPU execution or attribute to006C"
+    },
+    {
+      "mechanism": "Snapshot, generation and retirement authority",
+      "id": "snapshot-generation-ownership",
+      "introduction_source": {
+        "present_by": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+        "origin": "Multiple inherited authorities; no single-introduction claim"
+      },
+      "actual_runtime_cost": "Snapshot/retirement subcosts not fully isolated; existing metrics should guide changes",
+      "user_facing_benefit": "Safe cancellation, replacement, completed-image identity and lifecycle",
+      "recommendation": "RETAIN",
+      "qualification": "Original generation,Step,retirement,reopen and mechanical lifecycle controls remain applicable"
+    },
+    {
+      "mechanism": "006B scoped owner_plus_one policy",
+      "id": "006b-owner-priority",
+      "introduction_source": {
+        "production": "02ee99eb882890301af2946c4566ab8b64e587eb",
+        "delivery": "940f9b4e5731da2df3831e94fc73f01db6d38406"
+      },
+      "actual_runtime_cost": "Donor ready-to-runningp9958.3314->0.0348ms, restored priority58.4104ms; throughput+3.94% in one fixed-work case; CPU/frame tails adverse",
+      "user_facing_benefit": "Can reduce runnable-owner scheduling delay",
+      "recommendation": "OPTIONAL",
+      "qualification": "Genuine02ee runtime required; combined physical rendering tradeoff pending"
+    },
+    {
+      "mechanism": "006B alternative remaining-deadline waiting",
+      "id": "006b-deadline-wait",
+      "introduction_source": {
+        "production": "02ee99eb882890301af2946c4566ab8b64e587eb"
+      },
+      "actual_runtime_cost": "No clear combined-product benefit established here",
+      "user_facing_benefit": "Alternative waiting behavior",
+      "recommendation": "OPTIONAL",
+      "qualification": "Original high-resolution timer is already functional; no timer redevelopment selected"
+    },
+    {
+      "mechanism": "006B copy/lock Step quiescence as default",
+      "id": "006b-quiescence-default",
+      "introduction_source": {
+        "production": "33617b3fdf2c1b4984e863c2afbe3d8ae5f6f9d1"
+      },
+      "actual_runtime_cost": "Increases copying, locking and CPU; exact historic failing operands absent",
+      "user_facing_benefit": "Repairs immediate gallery status predicates",
+      "recommendation": "REJECT",
+      "qualification": "Reject default promotion, not status correctness; original implementation remains recoverable"
+    },
+    {
+      "mechanism": "007 authoritative completed-owner Step status view",
+      "id": "simple-step-owner-view",
+      "introduction_source": {
+        "source": "522210f43d8a803570e9b14239154c97ad7e88c6"
+      },
+      "actual_runtime_cost": "1024actualMainSteps retained identical work/physical/image digest; immediate predicates improved, but CPU/tails adverse and original copied-packet contract differs",
+      "user_facing_benefit": "Can reflect acknowledged paused owner without new image/snapshot copying",
+      "recommendation": "OPTIONAL",
+      "qualification": "Original268-check default contract remains unchanged;11unticketed cases not closed"
+    },
+    {
+      "mechanism": "Accepted native Water solvers and throughput paths",
+      "id": "native-water-solver",
+      "introduction_source": {
+        "accepted": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "cumulative": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f"
+      },
+      "actual_runtime_cost": "13440 measured native ticks across two campaigns; all matched physical/work identities; initial short Wave regression not reproduced in longer repeat",
+      "user_facing_benefit": "Accepted Water behavior and controls",
+      "recommendation": "RETAIN",
+      "qualification": "No speculative native rebuild or scheduling claim from noisy short runs"
+    },
+    {
+      "mechanism": "Active botanical and mechanical features",
+      "id": "botanical-mechanical-features",
+      "introduction_source": {
+        "present_by": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+        "origin": "Multiple experimental families; earlier introduction attribution incomplete"
+      },
+      "actual_runtime_cost": "Donor active-scene adverse observations retained; feature-equivalent main comparisons may be unavailable",
+      "user_facing_benefit": "New growth and coupled-body functionality",
+      "recommendation": "RETAIN",
+      "qualification": "Do not infer TITAN RTX tradeoff from CPU/software contention; separate new-feature workload scope"
+    },
+    {
+      "mechanism": "Regional presentation reuse",
+      "id": "regional-reuse",
+      "introduction_source": {
+        "commit": "1829b110b649e54169fe10c781e7e6254b8afbac"
+      },
+      "actual_runtime_cost": "Proof and active costs remain conditional; compactRGBA conservatively refuses static-region reuse",
+      "user_facing_benefit": "Potential reuse of unchanged bounded regions",
+      "recommendation": "OPTIONAL",
+      "qualification": "No weakened proof; literal path remains available"
+    },
+    {
+      "mechanism": "Existing native projection and inactive-feature shortcuts",
+      "id": "native-projection-shortcuts",
+      "introduction_source": {
+        "source": "c877383205797aab4408250f6c942867d93e702b",
+        "present_by": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f"
+      },
+      "actual_runtime_cost": "Source review found several proposed optimizations already present; physical snapshot dictionary cost remains unmeasured",
+      "user_facing_benefit": "Skips authoritatively empty chunks/absent work where already proven",
+      "recommendation": "RETAIN",
+      "qualification": "Do not rebuild to duplicate existing optimizations; collect existing snapshot/projection counters first"
+    }
+  ]
+}
+
