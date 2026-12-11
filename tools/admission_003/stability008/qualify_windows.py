@@ -38,22 +38,33 @@ def main():
     def save(): pack.write(receipts/'PORTABLE-QUALIFICATION.json',report)
     def run(name,command,expected=0,input_text=None,timeout=1800):
         start=time.monotonic()
+        child_env=dict(os.environ)
+        # A Python launched by pwsh inherits its module path. Windows PS5.1
+        # must bootstrap its own compatible modules for CIM and Start-Job.
+        for key in list(child_env):
+            if key.casefold()=='psmodulepath': del child_env[key]
+        child_env.update(APPDATA=str(package/'user-data/AppData'),LOCALAPPDATA=str(package/'user-data/LocalAppData'),
+                         CYBERSAND_SOURCE_REVISION=manifest['source_commit'])
+        child=subprocess.Popen(command,cwd=package,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                               text=True,encoding='utf-8',errors='replace',env=child_env)
+        timed_out=False
         try:
-            result=subprocess.run(command,cwd=package,input=input_text,text=True,capture_output=True,
-                                  timeout=timeout,encoding='utf-8',errors='replace')
-            record={'name':name,'command':command,'returncode':result.returncode,'timed_out':False,
-                    'elapsed_seconds':time.monotonic()-start,'expected_exit':expected}
-            (receipts/(name+'.stdout.log')).write_text(result.stdout,encoding='utf-8')
-            (receipts/(name+'.stderr.log')).write_text(result.stderr,encoding='utf-8')
-            if result.returncode!=expected: errors.append(name+': unexpected exit '+str(result.returncode))
-        except subprocess.TimeoutExpired as error:
-            record={'name':name,'command':command,'returncode':None,'timed_out':True,
-                    'elapsed_seconds':time.monotonic()-start,'expected_exit':expected}
-            errors.append(name+': timeout')
-            for stream in ('stdout','stderr'):
-                content=getattr(error,stream) or b''
-                if isinstance(content,bytes): content=content.decode('utf-8','replace')
-                (receipts/(name+'.'+stream+'.log')).write_text(content,encoding='utf-8')
+            stdout,stderr=child.communicate(input_text or '',timeout=timeout)
+        except subprocess.TimeoutExpired:
+            timed_out=True
+            # Killing only cmd.exe/PowerShell would leave native owners alive and
+            # contaminate subsequent independent fixtures. Terminate the tree.
+            killed=subprocess.run(['taskkill.exe','/PID',str(child.pid),'/T','/F'],capture_output=True,
+                                  text=True,encoding='utf-8',errors='replace',timeout=30)
+            (receipts/(name+'.termination.log')).write_text(killed.stdout+killed.stderr,encoding='utf-8')
+            stdout,stderr=child.communicate(timeout=30)
+            errors.append(name+': timeout; process tree terminated')
+        record={'name':name,'command':command,'process_id':child.pid,'returncode':child.returncode,
+                'timed_out':timed_out,'elapsed_seconds':time.monotonic()-start,'expected_exit':expected}
+        (receipts/(name+'.stdout.log')).write_text(stdout,encoding='utf-8')
+        (receipts/(name+'.stderr.log')).write_text(stderr,encoding='utf-8')
+        if not timed_out and child.returncode!=expected:
+            errors.append(name+': unexpected exit '+str(child.returncode))
         report['processes'].append(record);save()
         return record
     ps=['powershell.exe','-NoLogo','-NoProfile','-ExecutionPolicy','Bypass','-File',str(package/'Launch.ps1')]
@@ -77,6 +88,22 @@ def main():
             pack.require(options.get('pressure_gas_cadence')==1,'Ordinary exact gas cadence differs')
             pack.require(observed.get('rendering_driver')=='opengl3_angle' and observed.get('video_adapter'),
                          'Ordinary rendered Windows adapter missing')
+        # Execute retained source-level functional controls against the delivered
+        # native/Rapier bytes, preserving their original assertions and results.
+        for script,marker in [('test_workbench_wave.gd','WORKBENCH_WAVE_RESULT '),
+                              ('test_waterlab_owner_transition_007.gd','WATERLAB_OWNER_TRANSITION ')]:
+            name=script.removesuffix('.gd')
+            run(name,[str(package/'Godot_v4.7-stable_win64_console.exe'),'--headless','--audio-driver','Dummy',
+                      '--path',str(package/'godot'),'--script','res://tests/'+script],timeout=600)
+            records=[]
+            for line in (receipts/(name+'.stdout.log')).read_text().splitlines():
+                if line.startswith(marker):
+                    try: records.append(json.loads(line[len(marker):]))
+                    except json.JSONDecodeError: pass
+            accepted=[item for item in records if item.get('ok') is True or
+                      (item.get('failures')==0 and item.get('assertions',0)>0)]
+            if not accepted: errors.append(name+': successful original result receipt missing')
+            pack.write(receipts/(name+'.results.json'),records)
         # Actual numeric selection under PS5 exercises flat profile decoding and
         # mutable settings persistence without editing the packaged profiles.
         run('configure-profile',ps+['-SelectProfile','-Smoke'],input_text='1\n',timeout=600)

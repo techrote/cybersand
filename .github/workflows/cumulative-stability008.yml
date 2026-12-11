@@ -17,6 +17,45 @@ env:
   PYTHONUTF8: '1'
   GODOT_SILENCE_ROOT_WARNING: '1'
 jobs:
+  native-capacity:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/cumulative-stability-and-merge-closure-008'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out exact native and apparatus source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            native
+            tools/admission_003/stability008
+      - name: Reproduce the owner boundary and sustained exact C2048 at one four and six workers
+        run: |
+          python3 tools/admission_003/stability008/test_read_campaign.py
+          python3 tools/admission_003/stability008/native_regression.py --repo . --output build/stability008-native --compiler g++-13 --workers 1,4,6 --ticks 900
+      - name: Preserve original pressure construction and CYPS contract controls
+        if: always()
+        run: |
+          mkdir -p build/stability008-native
+          g++-13 -std=c++20 -O2 -DNDEBUG -pthread -DCYBERSAND_PRESSURE_SETUP_CAPACITY_STANDALONE -Inative/include native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp native/tests/test_pressure_setup_capacity.cpp -o build/stability008-native/pressure-setup-capacity
+          build/stability008-native/pressure-setup-capacity > build/stability008-native/pressure-setup-capacity.log
+          cat build/stability008-native/pressure-setup-capacity.log
+      - name: Retain complete native observations including historical failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cybersand008-native-evidence-${{ github.run_id }}
+          path: |
+            build/stability008-native/*.json
+            build/stability008-native/*.jsonl
+            build/stability008-native/*.log
+            build/stability008-native/*.txt
+          if-no-files-found: warn
+          compression-level: 3
+          retention-days: 90
   portable:
     if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/cumulative-stability-and-merge-closure-008'
     runs-on: windows-2022
@@ -43,6 +82,7 @@ jobs:
             materials/catalogue/generated
             third_party
             tools/ci
+            tools/toolchains
             tools/rapier_production
             tools/cumulative_runtime_preflight
             tools/admission_003/performance_purge_007

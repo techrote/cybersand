@@ -1,0 +1,263 @@
+{
+  "schema": "cybersand008.cumulative-donor-review.v1",
+  "as_of_utc": "2026-12-11T16:50:46.035949+00:00",
+  "reviewer": "specialist C",
+  "selected_base": "fbe7076f729cc8ab3582ae4a2c520adc106e2c36",
+  "selected_tree": "b371c079171c5f3ae8a608234a4f4dea31d0d79e",
+  "foundation": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "main": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+  "authenticated_refs": [
+    {
+      "branch": "integration/cumulative-foundation-performance-closure-002",
+      "commit": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "tree": "907bb921f42375afae6b2b909019b5682c7a3ecc"
+    },
+    {
+      "branch": "integration/admission-003-performance-purge-007",
+      "commit": "fbe7076f729cc8ab3582ae4a2c520adc106e2c36",
+      "tree": "b371c079171c5f3ae8a608234a4f4dea31d0d79e"
+    },
+    {
+      "branch": "integration/admission-003-windows-delivery-recovery-007",
+      "commit": "e4c86e475757b78f9f54aea0281bfb5290759b2c",
+      "tree": "4e3a05208dc3a40a4beaf1a0f509e7f765cc1dc7"
+    },
+    {
+      "branch": "integration/admission-003-performance-purge-007-water-pause-candidate",
+      "commit": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+      "tree": "40a3a1639493967862c950aaf5d8a23217368def"
+    },
+    {
+      "branch": "integration/admission-003-performance-purge-007-waterlab-successor-portable",
+      "commit": "c1ebf8764f975cb622f008986d7760db88b433d3",
+      "tree": "27d331c59e323784da9317073bcf5540ba617844"
+    }
+  ],
+  "comparisons": {
+    "physical_app_to_selected_production_diff": [],
+    "native_producer_to_selected_native_diff": [],
+    "foundation_to_selected_native_kernel_diff": []
+  },
+  "preserved_features": {
+    "vapour_seed_scan": [
+      {
+        "path": "godot/scripts/vapour_source_certificate.gd",
+        "selected_base_blob": "cb348d55a7186abb573026a9af735c6806ef05e2",
+        "same_as_physical_app": true
+      }
+    ],
+    "bounded_padded_copy": [
+      {
+        "path": "godot/scripts/simulation_worker.gd",
+        "selected_base_blob": "ab22c11d87f48c7aac584987ba4f24437450e7f2",
+        "same_as_physical_app": true
+      },
+      {
+        "path": "godot/scripts/usable_runtime.gd",
+        "selected_base_blob": "f5781ce29fde5f380dd9f7ffa50d01f852fd6b18",
+        "same_as_physical_app": true
+      },
+      {
+        "path": "godot/scripts/physical_usable_runtime.gd",
+        "selected_base_blob": "1e6ef822045bbf3827c90973bfadaceac427eaae",
+        "same_as_physical_app": true
+      }
+    ],
+    "constructor_correction": [
+      {
+        "path": "godot/native_extension/cyber_demo_bridge.hpp",
+        "selected_base_blob": "edcd6b8ec44eba03db17f9e4ec3a8cde14b41b09",
+        "same_as_physical_app": true
+      },
+      {
+        "path": "godot/native_extension/cyber_native_cell_world.cpp",
+        "selected_base_blob": "b502e0c8c78726dec673f096ea3652ee31d0bd1f",
+        "same_as_physical_app": true
+      },
+      {
+        "path": "godot/native_extension/cyber_native_cell_world.hpp",
+        "selected_base_blob": "98227f278d40e1ecfe6595c72934f8adcd080fca",
+        "same_as_physical_app": true
+      }
+    ],
+    "water_owner_and_pause": [
+      {
+        "path": "godot/scripts/main.gd",
+        "selected_base_blob": "9eca714c435a0c11c481bebf569cebdb569a6a51",
+        "same_as_physical_app": true
+      },
+      {
+        "path": "godot/scripts/simulation_worker.gd",
+        "selected_base_blob": "ab22c11d87f48c7aac584987ba4f24437450e7f2",
+        "same_as_physical_app": true
+      },
+      {
+        "path": "godot/tests/test_waterlab_owner_transition_007.gd",
+        "selected_base_blob": "b69e656e04bdd76e1b1c00f1dd81a96b4a50195b",
+        "same_as_physical_app": true
+      }
+    ],
+    "optional_006a": [
+      {
+        "path": "godot/scripts/palette_shader_selector.gd",
+        "selected_base_blob": "a8596ecf5b57c33ad93cd28abaa11894349bb3b3",
+        "same_as_physical_app": true
+      },
+      {
+        "path": "godot/scripts/palette_material_domain_variant.gd",
+        "selected_base_blob": "c3b2dcf1e8dd59a4610ec58af2dbb2566b7a6bef",
+        "same_as_physical_app": true
+      },
+      {
+        "path": "godot/shaders/material_palette.gdshader",
+        "selected_base_blob": "2849ac5dfc753a1ea22781380859df3d719b7c1c",
+        "same_as_physical_app": true
+      }
+    ],
+    "optional_006c": [
+      {
+        "path": "godot/scripts/exact_material_upload.gd",
+        "selected_base_blob": "1edb7c517ad6cb99ac9b55fc8bbdcb561b9e4932",
+        "same_as_physical_app": true
+      },
+      {
+        "path": "godot/scripts/emission_presentation_reuse.gd",
+        "selected_base_blob": "dd939a97ce55536cb75f6690195b3f7a0d5bb7a1",
+        "same_as_physical_app": true
+      },
+      {
+        "path": "godot/scripts/palette_material_domain_certificate.gd",
+        "selected_base_blob": "39e286b1f85e94eee56388bb2e77b7fee9efd73b",
+        "same_as_physical_app": true
+      }
+    ],
+    "optional_compact_rgba": [
+      {
+        "path": "godot/scripts/palette_presentation_cache.gd",
+        "selected_base_blob": "163945a3c5dc1922dc8a1578927b12806ffb3823",
+        "same_as_physical_app": true
+      }
+    ],
+    "workbench_controls": [
+      {
+        "path": "godot/scripts/workbench_water_lab.gd",
+        "selected_base_blob": "ef704699cf5dd749bff70038ec116d9c3c26772d",
+        "same_as_physical_app": true
+      },
+      {
+        "path": "godot/scripts/workbench_water_spray_panel.gd",
+        "selected_base_blob": "b63c89b6f8efba80746ab93ebec45c4ccfc6eb24",
+        "same_as_physical_app": true
+      },
+      {
+        "path": "godot/scripts/shared_workbench.gd",
+        "selected_base_blob": "e5881848c62ac5b8c4ac434e3533842ca41108e6",
+        "same_as_physical_app": true
+      }
+    ],
+    "material_and_mechanical": [
+      {
+        "path": "godot/scripts/megaflora_starts.gd",
+        "selected_base_blob": "ca897d057dfe1bb612ef86685ad477b82ec3c38f",
+        "same_as_physical_app": true
+      },
+      {
+        "path": "godot/scripts/workbench_mechanical_controller.gd",
+        "selected_base_blob": "bc5b8cff74f385b3e4a96902887afb5b7de74d84",
+        "same_as_physical_app": true
+      },
+      {
+        "path": "godot/scripts/physical_actor_session.gd",
+        "selected_base_blob": "48ab452f76a9b491de04e7b305a98de99e01a5e7",
+        "same_as_physical_app": true
+      },
+      {
+        "path": "godot/scripts/workbench_setup.gd",
+        "selected_base_blob": "b3349c411fefab73b9b4cd7f794f307999ab4e1b",
+        "same_as_physical_app": true
+      }
+    ],
+    "capacity_and_cell_contract": [
+      {
+        "path": "native/include/cybersand/pressure_flow.hpp",
+        "selected_base_blob": "1b159fa5e53ceb091c67789342df55a8c41e9676",
+        "same_as_physical_app": true
+      },
+      {
+        "path": "native/include/cybersand/pressure_setup_capacity.hpp",
+        "selected_base_blob": "4ea315dfa22bbac5d599c8a246fd872762feefcb",
+        "same_as_physical_app": true
+      },
+      {
+        "path": "native/src/world.cpp",
+        "selected_base_blob": "145e21e153e0e6330868fbd620ab43ae3087fe21",
+        "same_as_physical_app": true
+      }
+    ]
+  },
+  "integration_decisions": [
+    {
+      "decision": "Use leading purge cumulative checkpoint rather than older portable infrastructure branch",
+      "reason": "Purge godot/native trees exactly match physically evaluated application; whole-branch portable merge would revert production files."
+    },
+    {
+      "decision": "Recover selected packaging helpers only",
+      "reason": "Packaging branches contain older application source; final package must overlay exact selected cumulative application."
+    },
+    {
+      "decision": "Retain native C1024 default and explicit C2048 construction",
+      "reason": "Select existing contract without changing gas physics or CYPS identity."
+    }
+  ],
+  "primary_exclusions": [
+    {
+      "feature": "006B owner-priority native runtime",
+      "reason": "Separate 02ee experiment with unresolved participation and CPU/frame-tail tradeoff; preserve 7e producer."
+    },
+    {
+      "feature": "006B quiescence default and separate completed-owner Step status view",
+      "reason": "Not admitted to primary; original copied-packet and ownership contract retained."
+    }
+  ],
+  "optional_profiles": {
+    "006A": {
+      "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "1"
+    },
+    "006C": {
+      "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+      "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1"
+    },
+    "compact_rgba": {
+      "CYBERSAND_PALETTE_RGBA_CACHE": "1"
+    }
+  },
+  "qualification": [
+    {
+      "test": "test_workbench_launch_capacity.gd",
+      "source": "842c3ff56c5963385b607632856972533ecd0eeb",
+      "runtime": "Godot 4.7.2 ed1daf0bf Linux headless",
+      "result": "PASS",
+      "checks": 13,
+      "scope": "explicit CLI parser; not native constructor execution"
+    },
+    {
+      "test": "test_selective_render_union_007.gd",
+      "source": "842c3ff56c5963385b607632856972533ecd0eeb",
+      "runtime": "Godot 4.7.2 ed1daf0bf Linux headless",
+      "result": "PASS",
+      "checks_per_arm": 108,
+      "arms": [
+        "default OFF",
+        "006A + exact upload ON"
+      ],
+      "scope": "source custody, guarded domain identity and retained option transitions; not rendering or speed"
+    }
+  ],
+  "outstanding": [
+    "source-matched ordinary Windows launch with actual C1024 and C2048 native readback",
+    "real Workbench Wave/WaterLab controls on final application",
+    "exact stress control and C2048 stability (A)",
+    "portable correctness and per-fixture recovery (B)",
+    "physical owner acceptance and explicit merge authorization"
+  ]
+}
