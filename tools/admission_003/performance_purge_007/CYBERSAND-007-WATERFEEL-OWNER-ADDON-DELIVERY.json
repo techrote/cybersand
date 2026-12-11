@@ -1,0 +1,635 @@
+{
+  "schema": "cybersand007.waterfeel-owner-addon-delivery.v1",
+  "status": "PASS",
+  "disposition": "Experimental / Draft / HOLD",
+  "source": "3be01fb2b761e85e966a582ab487790792a3bc37",
+  "source_tree": "452ee4b5bee5564e57c865a0548a2921d3b59017",
+  "run": 48714141730,
+  "job": 149744393465,
+  "product": {
+    "schema": "cybersand007.waterlab-owner-addon-product.v1",
+    "source": "3be01fb2b761e85e966a582ab487790792a3bc37",
+    "file": "CYBERSAND-007-WaterFeel-Transition-Addon-001.zip",
+    "bytes": 24805,
+    "sha256": "ddd84c19fc69d7acd29121b3825396d4d4a199bf599d4c69b80eca91ab8e1ec3",
+    "manifest_sha256": "547717a700e08d8092251ba5b405f711adb7307c1f8d96825dee062afdb0fe6a",
+    "members": 9,
+    "package": {
+      "arm": "waterlab-candidate-002",
+      "source_commit": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+      "source_tree": "40a3a1639493967862c950aaf5d8a23217368def",
+      "archive": {
+        "file": "CYBERSAND-007-WaterLab-Candidate-002-Windows.zip",
+        "bytes": 110193923,
+        "sha256": "1f0d00d371152073fe69546a200044cb9ec68605de9195b06cb58cc89d89a68c"
+      },
+      "artifact": {
+        "id": 16485129541,
+        "run": 48711714219,
+        "bytes": 110194133,
+        "sha256": "92cd61502f48f5f6cb189823044c70830b3963061b276cf5e30660de20b0fd27"
+      },
+      "manifest_sha256": "367f7393c195198e844890ee3df15c22468a6668f64aacc0f8dd203ba7f15340",
+      "immutable_files": 1962,
+      "native": {
+        "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+        "sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e",
+        "complete_native_inputs": 163
+      },
+      "custody": {
+        "orchestration_source": "d05d336bb43ca7c7ea268592d647e0d4786259cc",
+        "run": 48711714219,
+        "job": 149736379078,
+        "artifact": 16485453967,
+        "sha256": "ff236a1c9d24f4c4c158deea822e3934c9ec96d05297196c97a4d55fe63b6572",
+        "ordinary_profiles": [
+          "candidate",
+          "literal"
+        ],
+        "status": "PASS"
+      }
+    },
+    "helper": {
+      "source": "35bc43e7d40d73a1dd12417939514e7202e67a69",
+      "git_blob": "349dac2059400c519b05592c852ad199e5d929bb",
+      "sha256": "ae08951a910ca0f0316b710e25f272fc4f33b49edf78ffdd7c7302592f693f2b",
+      "addon_path": "gameplay_waterlab_probe.gd",
+      "base_observer": {
+        "packaged_path": "godot/mission007/gameplay_probe.gd",
+        "sha256": "19fdd78ac459661b52fc578f01784c71760a996803ca3ab07fd220e39cc355db"
+      }
+    },
+    "owner_entrypoints": [
+      "000WATERLAB.bat",
+      "001CHOOSE-WATERLAB.bat",
+      "002VERIFY-WATERLAB.bat"
+    ],
+    "default_cases": 4,
+    "sealed_evaluator_modified": false,
+    "native_build": false,
+    "application_executed_by_builder": false,
+    "physical_acceptance": false,
+    "merge_authorized": false,
+    "release": "Requires the explicit retained8eed and successor311 affected-control chain plus this wrapper validation; construction alone is not release",
+    "artifact": {
+      "id": 16487446251,
+      "bytes": 27756,
+      "sha256": "df2346474bdd34d96f982ea97af85880e9c49856883a91dd7aca525598be32b3",
+      "download": "https://github.com/techrote/cybersand/actions/runs/48714141730/artifacts/16487446251",
+      "expires": "2027-03-11T04:33:35Z"
+    }
+  },
+  "base_package": {
+    "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+    "tree": "40a3a1639493967862c950aaf5d8a23217368def",
+    "file": "CYBERSAND-007-WaterLab-Candidate-002-Windows.zip",
+    "bytes": 110193923,
+    "sha256": "1f0d00d371152073fe69546a200044cb9ec68605de9195b06cb58cc89d89a68c",
+    "manifest": "367f7393c195198e844890ee3df15c22468a6668f64aacc0f8dd203ba7f15340",
+    "immutable": 1962,
+    "artifact": 16485129541,
+    "run": 48711714219,
+    "outer_bytes": 110194133,
+    "outer_sha256": "92cd61502f48f5f6cb189823044c70830b3963061b276cf5e30660de20b0fd27",
+    "arm": "waterlab-candidate-002"
+  },
+  "controls": {
+    "artifact": 16487111869,
+    "bytes": 744053,
+    "sha256": "88edf772f1b189025273be10014410f4eb448b50e0bb401451d2551765b4e397",
+    "download": "https://github.com/techrote/cybersand/actions/runs/48714141730/artifacts/16487111869",
+    "paths": [
+      "build/waterlab-addon-controls/WATERLAB-OWNER-VALIDATION.json",
+      "build/waterlab-addon-controls/PS5-SYNTAX.json",
+      "build/waterlab-addon-controls/APPLICATION-GATE-READBACK.json",
+      "build/waterlab-addon-controls/application-control-original.json",
+      "build/waterlab-addon-controls/retained-8eed-control-original.json",
+      "build/waterlab-addon-controls/reviewed-successor-original.patch",
+      "build/waterlab-addon-controls/original-bootstrap-copies/",
+      "build/waterlab-addon-controls/actual oriented rgba/"
+    ],
+    "mandatory_controls": [
+      "Native Windows PowerShell5 parser",
+      "Actual002VERIFY-WATERLAB.bat",
+      "All four mode/presentation plans with equal non-RGBA environment within each mode",
+      "Actual001CHOOSE-WATERLAB.bat selection and plan with paths containing spaces",
+      "Fresh extraction with no imports/user settings and no repeated ordinary launch",
+      "Exact mutable bootstrap bytes preserved before cold preparation; original headless import outside timed window",
+      "One actual000WATERLAB.bat oriented/RGBA10seconds/oneworker naturalzero exit",
+      "Original strict WaterFeel reader executed unchanged with explicit expectedsource311/tree40a",
+      "Inherited software renderer overrides cleared inside launcher process and recorded",
+      "Post-run exact PACKAGE/1962 immutable inputs/helper/ZIP identities"
+    ],
+    "observed": {
+      "status": "PASS",
+      "errors": [],
+      "cases": [
+        {
+          "status": "PASS",
+          "fixture": "waterlab-oriented",
+          "rgba": true,
+          "process": {
+            "command": "\"C:\\Windows\\system32\\cmd.exe\" /d /s /c \"\"D:\\a\\cybersand\\cybersand\\build\\waterlab-addon-controls\\add on with spaces\\CYBERSAND-007-WaterFeel-Transition-Addon-001\\000WATERLAB.bat\" -PackageRoot \"D:\\a\\cybersand\\cybersand\\build\\waterlab-addon-controls\\evaluator with spaces\" -Fixture oriented -Profile rgba -Workers 1 -Seconds 10 -Output \"D:\\a\\cybersand\\cybersand\\build\\waterlab-addon-controls\\actual oriented rgba\"\"",
+            "returncode": 0,
+            "timed_out": false,
+            "natural_zero_exit": true,
+            "seconds": 134.92200000000003,
+            "log_sha256": "ac16bbc2c0ee5244a97810d53aa6ca0e3e2d01d3d4f681aa6d15a23dbfc8a4c9",
+            "application_execution": true
+          },
+          "strict_reader": {
+            "status": "PASS",
+            "fixture": "waterlab-oriented",
+            "rgba": true,
+            "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+            "policy": {
+              "coherence_ticks": 7,
+              "interface_mode": "oriented",
+              "mass_bits": 5,
+              "render_fill_levels": 4,
+              "rest_policy": "current-normalized-v1",
+              "scenario_id": "fast-dump",
+              "seed": 441,
+              "version": 1
+            },
+            "policy_hash": "9972fbdf7198ef8cfb26e2eba0d33eebf77758c07d7cd06b7ec12f6c163aa3b9",
+            "recipe_hash": "eee3cfe2c08a181509f56848dbc8229c92bd94495c990fa09a6a96c933d79a37",
+            "generation": 5,
+            "frames": 40,
+            "native_ticks": 389,
+            "raw_frame_population_usec": 10027172,
+            "upload_calls": 38,
+            "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "driver": "opengl3_angle",
+            "cache": {
+              "presentation_before": {
+                "active": true,
+                "experimental_full_history": false,
+                "logical_size": "(968, 548)",
+                "reason": "world_samples_reused",
+                "rendering_contract": "selected_shader",
+                "rgba_payload_active": true,
+                "rgba_payload_requested": true,
+                "rgba_writer_sha256": "7f4dbaf01173df4c1d4acc4021cd5f9dd964c2bd0ccf2507dd919b356048e186",
+                "rgba_writer_source_bound": true,
+                "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+                "shader_shared": false,
+                "side_active": false,
+                "side_raster": false,
+                "side_shader_shared": false,
+                "side_size": "(512, 512)",
+                "size": "(968, 548)"
+              },
+              "presentation_after": {
+                "active": true,
+                "experimental_full_history": false,
+                "logical_size": "(968, 548)",
+                "reason": "world_samples_reused",
+                "rendering_contract": "selected_shader",
+                "rgba_payload_active": true,
+                "rgba_payload_requested": true,
+                "rgba_writer_sha256": "7f4dbaf01173df4c1d4acc4021cd5f9dd964c2bd0ccf2507dd919b356048e186",
+                "rgba_writer_source_bound": true,
+                "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+                "shader_shared": false,
+                "side_active": false,
+                "side_raster": false,
+                "side_shader_shared": false,
+                "side_size": "(512, 512)",
+                "size": "(968, 548)"
+              }
+            },
+            "raw_sha256": "3bf127f9af7d77ba78b550b1610e3b224b7c3aef2f84b3e3ea04c55206ce2533",
+            "scope": "Functional original public Apply/reset plus real presentation-path control; no FPS ranking, physical GPU acceptance or original qualification replacement",
+            "physical_acceptance": false,
+            "original_gate_acceptance": false
+          },
+          "campaign_sha256": "ca49e761bf7561a29bb1451b0900f8a336f5468c1c9da41316b0fd5b3e068f24",
+          "helper_sha256": "ae08951a910ca0f0316b710e25f272fc4f33b49edf78ffdd7c7302592f693f2b",
+          "hardware": {
+            "actual_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "titan_rtx": false,
+            "known_software_adapter": true,
+            "require_titan_rtx": false,
+            "physical_acceptance": false,
+            "classification": "software"
+          },
+          "source_integrity_after": {
+            "status": "PASS",
+            "files": 1962,
+            "changed": [],
+            "manifest_identity_unchanged": true
+          },
+          "import_preparation": {
+            "outside_measurement": true,
+            "log_sha256": "94673c65bebc5e7cab2874a64e91636bb0c8accfb044ad66d719fa8b891c71a0",
+            "ordinary_smoke_reexecuted": false
+          },
+          "scope": "One actual external owner route; no GPU ranking or full campaign repeated"
+        }
+      ],
+      "source_runtime_unchanged": true
+    }
+  },
+  "bootstrap_preparation": {
+    "scope": "Only three declared mutable Godot bootstrap files were removed from the disposable test extraction after original archive/source_files checks and preservation. No immutable evaluator/source/runtime file or sealed archive was changed.",
+    "files": [
+      {
+        "path": "godot/.godot/.gdignore",
+        "bytes": 1,
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "preserved": "original-bootstrap-copies/gdignore.original",
+        "mutable_under_original_contract": true
+      },
+      {
+        "path": "godot/.godot/extension_list.cfg",
+        "bytes": 114,
+        "sha256": "74559a1fa37f0cc3ec8cdd83901f0ff4a1c98deff995b88509ff252dca7c1f4a",
+        "preserved": "original-bootstrap-copies/extension_list.cfg.original",
+        "mutable_under_original_contract": true
+      },
+      {
+        "path": "godot/.godot/global_script_class_cache.cfg",
+        "bytes": 24972,
+        "sha256": "a060b06ccc7ac2b197ca0a445720106c049e6a3c796419764d8946d3808996c1",
+        "preserved": "original-bootstrap-copies/global_script_class_cache.cfg.original",
+        "mutable_under_original_contract": true
+      }
+    ]
+  },
+  "application_evidence_chain": {
+    "artifact": 16485813376,
+    "run": 48712081208,
+    "receipt": {
+      "member": "application-control/control.json",
+      "bytes": 689173,
+      "sha256": "a9cfda3825dc8e6a27f7def00c3cac66fc4e7dc3a092dae31524f8fc8d046446",
+      "authentication": "SHA256-pinned complete archive and separately pinned member"
+    },
+    "status": "PASS",
+    "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+    "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+    "native_inputs": 163,
+    "new_prerequisites": [
+      {
+        "case": "import",
+        "status": "passed",
+        "returncode": 0,
+        "natural_completion": true
+      },
+      {
+        "case": "test_waterlab_owner_transition_007",
+        "status": "passed",
+        "returncode": 0,
+        "natural_completion": true
+      },
+      {
+        "case": "test_workbench_paused_step_intent",
+        "status": "passed",
+        "returncode": 0,
+        "natural_completion": true
+      },
+      {
+        "case": "test_workbench_step_completion_admission",
+        "status": "passed",
+        "returncode": 0,
+        "natural_completion": true
+      }
+    ],
+    "owner": {
+      "checks": 42,
+      "bodies": 3,
+      "native_values": 27,
+      "tick_before": 0,
+      "tick_after": 3,
+      "pause_before": 4,
+      "pause_submitted": 5,
+      "pause_ack": 5
+    },
+    "waterlab_cases": [
+      {
+        "status": "PASS",
+        "fixture": "waterlab-coverage",
+        "rgba": false,
+        "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+        "policy": {
+          "coherence_ticks": 7,
+          "interface_mode": "coverage",
+          "mass_bits": 5,
+          "render_fill_levels": 4,
+          "rest_policy": "current-normalized-v1",
+          "scenario_id": "fast-dump",
+          "seed": 441,
+          "version": 1
+        },
+        "policy_hash": "b1e1e46d78fa5fe5d0c54e47d05008345dde3bbdcff45e62eff394cd541bf486",
+        "recipe_hash": "eee3cfe2c08a181509f56848dbc8229c92bd94495c990fa09a6a96c933d79a37",
+        "generation": 5,
+        "frames": 33,
+        "native_ticks": 335,
+        "raw_frame_population_usec": 9995928,
+        "upload_calls": 33,
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "driver": "opengl3_angle",
+        "cache": {
+          "presentation_after": {
+            "active": false,
+            "experimental_full_history": false,
+            "logical_size": "(484, 274)",
+            "reason": "direct_path_cheaper_or_capacity",
+            "rendering_contract": "selected_shader",
+            "rgba_payload_active": false,
+            "rgba_payload_requested": false,
+            "rgba_writer_sha256": "",
+            "rgba_writer_source_bound": false,
+            "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+            "shader_shared": true,
+            "side_active": false,
+            "side_raster": false,
+            "side_shader_shared": false,
+            "side_size": "(512, 512)",
+            "size": "(968, 274)"
+          },
+          "presentation_before": {
+            "active": false,
+            "experimental_full_history": false,
+            "logical_size": "(484, 274)",
+            "reason": "direct_path_cheaper_or_capacity",
+            "rendering_contract": "selected_shader",
+            "rgba_payload_active": false,
+            "rgba_payload_requested": false,
+            "rgba_writer_sha256": "",
+            "rgba_writer_source_bound": false,
+            "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+            "shader_shared": true,
+            "side_active": false,
+            "side_raster": false,
+            "side_shader_shared": false,
+            "side_size": "(512, 512)",
+            "size": "(968, 274)"
+          }
+        },
+        "raw_sha256": "feb06c5e555b5a1179c94a32bd60aba10f483dab6655e038d543ebe61e6bf164",
+        "physical_acceptance": false
+      },
+      {
+        "status": "PASS",
+        "fixture": "waterlab-coverage",
+        "rgba": true,
+        "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+        "policy": {
+          "coherence_ticks": 7,
+          "interface_mode": "coverage",
+          "mass_bits": 5,
+          "render_fill_levels": 4,
+          "rest_policy": "current-normalized-v1",
+          "scenario_id": "fast-dump",
+          "seed": 441,
+          "version": 1
+        },
+        "policy_hash": "b1e1e46d78fa5fe5d0c54e47d05008345dde3bbdcff45e62eff394cd541bf486",
+        "recipe_hash": "eee3cfe2c08a181509f56848dbc8229c92bd94495c990fa09a6a96c933d79a37",
+        "generation": 5,
+        "frames": 51,
+        "native_ticks": 494,
+        "raw_frame_population_usec": 10082640,
+        "upload_calls": 51,
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "driver": "opengl3_angle",
+        "cache": {
+          "presentation_after": {
+            "active": true,
+            "experimental_full_history": false,
+            "logical_size": "(968, 548)",
+            "reason": "world_samples_reused",
+            "rendering_contract": "selected_shader",
+            "rgba_payload_active": true,
+            "rgba_payload_requested": true,
+            "rgba_writer_sha256": "7f4dbaf01173df4c1d4acc4021cd5f9dd964c2bd0ccf2507dd919b356048e186",
+            "rgba_writer_source_bound": true,
+            "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+            "shader_shared": false,
+            "side_active": false,
+            "side_raster": false,
+            "side_shader_shared": false,
+            "side_size": "(512, 512)",
+            "size": "(968, 548)"
+          },
+          "presentation_before": {
+            "active": true,
+            "experimental_full_history": false,
+            "logical_size": "(968, 548)",
+            "reason": "world_samples_reused",
+            "rendering_contract": "selected_shader",
+            "rgba_payload_active": true,
+            "rgba_payload_requested": true,
+            "rgba_writer_sha256": "7f4dbaf01173df4c1d4acc4021cd5f9dd964c2bd0ccf2507dd919b356048e186",
+            "rgba_writer_source_bound": true,
+            "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+            "shader_shared": false,
+            "side_active": false,
+            "side_raster": false,
+            "side_shader_shared": false,
+            "side_size": "(512, 512)",
+            "size": "(968, 548)"
+          }
+        },
+        "raw_sha256": "54dcf2a68b435beded26d777092fa043fd7fc0b84ab57d3eae88bb8babf91ee8",
+        "physical_acceptance": false
+      },
+      {
+        "status": "PASS",
+        "fixture": "waterlab-oriented",
+        "rgba": true,
+        "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+        "policy": {
+          "coherence_ticks": 7,
+          "interface_mode": "oriented",
+          "mass_bits": 5,
+          "render_fill_levels": 4,
+          "rest_policy": "current-normalized-v1",
+          "scenario_id": "fast-dump",
+          "seed": 441,
+          "version": 1
+        },
+        "policy_hash": "9972fbdf7198ef8cfb26e2eba0d33eebf77758c07d7cd06b7ec12f6c163aa3b9",
+        "recipe_hash": "eee3cfe2c08a181509f56848dbc8229c92bd94495c990fa09a6a96c933d79a37",
+        "generation": 5,
+        "frames": 51,
+        "native_ticks": 468,
+        "raw_frame_population_usec": 10071112,
+        "upload_calls": 49,
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "driver": "opengl3_angle",
+        "cache": {
+          "presentation_after": {
+            "active": true,
+            "experimental_full_history": false,
+            "logical_size": "(968, 548)",
+            "reason": "world_samples_reused",
+            "rendering_contract": "selected_shader",
+            "rgba_payload_active": true,
+            "rgba_payload_requested": true,
+            "rgba_writer_sha256": "7f4dbaf01173df4c1d4acc4021cd5f9dd964c2bd0ccf2507dd919b356048e186",
+            "rgba_writer_source_bound": true,
+            "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+            "shader_shared": false,
+            "side_active": false,
+            "side_raster": false,
+            "side_shader_shared": false,
+            "side_size": "(512, 512)",
+            "size": "(968, 548)"
+          },
+          "presentation_before": {
+            "active": true,
+            "experimental_full_history": false,
+            "logical_size": "(968, 548)",
+            "reason": "world_samples_reused",
+            "rendering_contract": "selected_shader",
+            "rgba_payload_active": true,
+            "rgba_payload_requested": true,
+            "rgba_writer_sha256": "7f4dbaf01173df4c1d4acc4021cd5f9dd964c2bd0ccf2507dd919b356048e186",
+            "rgba_writer_source_bound": true,
+            "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+            "shader_shared": false,
+            "side_active": false,
+            "side_raster": false,
+            "side_shader_shared": false,
+            "side_size": "(512, 512)",
+            "size": "(968, 548)"
+          }
+        },
+        "raw_sha256": "66e2cd1ee5e37eb3ae064f305f1e117d742c2fdc19d1b45aa2f2ef2cf2a14f78",
+        "physical_acceptance": false
+      },
+      {
+        "status": "PASS",
+        "fixture": "waterlab-oriented",
+        "rgba": false,
+        "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+        "policy": {
+          "coherence_ticks": 7,
+          "interface_mode": "oriented",
+          "mass_bits": 5,
+          "render_fill_levels": 4,
+          "rest_policy": "current-normalized-v1",
+          "scenario_id": "fast-dump",
+          "seed": 441,
+          "version": 1
+        },
+        "policy_hash": "9972fbdf7198ef8cfb26e2eba0d33eebf77758c07d7cd06b7ec12f6c163aa3b9",
+        "recipe_hash": "eee3cfe2c08a181509f56848dbc8229c92bd94495c990fa09a6a96c933d79a37",
+        "generation": 5,
+        "frames": 32,
+        "native_ticks": 374,
+        "raw_frame_population_usec": 10285894,
+        "upload_calls": 31,
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "driver": "opengl3_angle",
+        "cache": {
+          "presentation_after": {
+            "active": false,
+            "experimental_full_history": false,
+            "logical_size": "(484, 274)",
+            "reason": "direct_path_cheaper_or_capacity",
+            "rendering_contract": "selected_shader",
+            "rgba_payload_active": false,
+            "rgba_payload_requested": false,
+            "rgba_writer_sha256": "",
+            "rgba_writer_source_bound": false,
+            "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+            "shader_shared": true,
+            "side_active": false,
+            "side_raster": false,
+            "side_shader_shared": false,
+            "side_size": "(512, 512)",
+            "size": "(968, 274)"
+          },
+          "presentation_before": {
+            "active": false,
+            "experimental_full_history": false,
+            "logical_size": "(484, 274)",
+            "reason": "direct_path_cheaper_or_capacity",
+            "rendering_contract": "selected_shader",
+            "rgba_payload_active": false,
+            "rgba_payload_requested": false,
+            "rgba_writer_sha256": "",
+            "rgba_writer_source_bound": false,
+            "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+            "shader_shared": true,
+            "side_active": false,
+            "side_raster": false,
+            "side_shader_shared": false,
+            "side_size": "(512, 512)",
+            "size": "(968, 274)"
+          }
+        },
+        "raw_sha256": "227d3fee61f745458b491456b1e128d53790cc1cdd5784bdca3fe6141dc9f610",
+        "physical_acceptance": false
+      }
+    ],
+    "retained_previous": {
+      "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+      "overall_status": "failed",
+      "control_bytes": 639613,
+      "control_sha256": "86bb35bef4d73df6e7e4d3ed6cbf4fbfa477b7f11f98660e0b77d4dfea186e3a",
+      "original_application_passes": 8,
+      "original_import_pass": true,
+      "failed_owner_retained": true,
+      "failed_waterlab_cells_retained": 4
+    },
+    "scope": "Exact previously captured populations; no application execution by this readback, GPU ranking or original gate replacement"
+  },
+  "previous_failed_wrapper": {
+    "run": 48713618387,
+    "job": 149742714484,
+    "artifact": 16487535924,
+    "bytes": 451093,
+    "sha256": "758e67e4717bd312fe7d9840f96d06fa83c8898562363ec7a883bac735748394",
+    "status": "failed_before_any_application_or_PS5_control",
+    "reason": "Overbroad cold-extraction precondition rejected original tracked mutable Godot bootstrap files; exact new gate readback already passed"
+  },
+  "functionality": {
+    "ordinary_play": "Use the separately sealed evaluator's000PLAY.bat.",
+    "benchmark_choice": "This add-on selects controlled publicWaterFeel comparison fixtures, not an ordinary-play world selector.",
+    "entrypoints": [
+      "000WATERLAB.bat",
+      "001CHOOSE-WATERLAB.bat",
+      "002VERIFY-WATERLAB.bat"
+    ],
+    "default_cases": 4,
+    "choices": [
+      "coverage paired",
+      "coverage RGBA",
+      "oriented paired",
+      "oriented RGBA"
+    ],
+    "worker_choices": [
+      1,
+      4,
+      6
+    ],
+    "default_workers": 1,
+    "seconds_range": [
+      10,
+      300
+    ],
+    "default_seconds": 30,
+    "no_python_required": true,
+    "no_manual_environment_edit": true,
+    "waterlab_ui_controls_preserved": true,
+    "sealed_evaluator_modified": false,
+    "native_build": false
+  },
+  "limits": {
+    "physical_acceptance": false,
+    "merge_authorized": false,
+    "hardware_ranking": false,
+    "original_gate_replacement": false,
+    "all14_on_successor_claim": false,
+    "adapter": "Hosted ANGLE / Microsoft Basic Render Driver",
+    "metric_scope": "The one wrapper population is functional coverage only. Callback frame intervals are not GPU execution or displayed/scanout latency. Whole process134.922seconds includes import/preparation/warmup and is not a gameplay/startup qualification statistic. The actual retained measured population is10,027,172microseconds; no cross-source or cross-profile performance inference is made.",
+    "target": "Owner Windows11 / Ryzen5600X / TITAN RTX remains unexecuted. Other real adapters are usable but recorded off-target; optional RequireTitanRTX enforces requested adapter without granting acceptance.",
+    "qualification": "Exact prior source8eed original passes and failed overall campaign remain separate from new source311 affectedcontrols. Existing Kit004/C2/predecessor archives remain unchanged."
+  }
+}
