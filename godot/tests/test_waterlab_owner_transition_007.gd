@@ -352,7 +352,12 @@ func run() -> void:
 		and bool(worker.paint_state().get("paused",false)) \
 		and int(host.latest_snapshot.lab_context.get("workbench_pause_ack_serial",-1))>=water_pause_request,
 		"Water native pause and exact existing ticket acknowledge"): await finish();return
-	records.append({"phase":"reference_body_water","actual":census()})
+	records.append({"phase":"reference_body_water","actual":census(),
+		"reference_body_count":host.rigid_bodies.size(),
+		"native_body_result_values":host.latest_snapshot.rigid_body_results.size(),
+		"native_tick_before_play":water_tick,
+		"pause_request_before":before_water_pause,
+		"pause_request_submitted":water_pause_request})
 	await finish()
 
 func finish() -> void:
