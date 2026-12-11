@@ -1,0 +1,44 @@
+{
+  "schema": "cybersand007.kit004.ordinary-request.v1",
+  "request_id": "new-source-arms-001",
+  "artifact": 16478630533,
+  "artifact_sha256": "0687d030f217f857ff1f3a4c3fecec41c996f3669239f323b01d30a1c05bba4a",
+  "kit_sha256": "6188e6c2dd7617d392e2e48284c9e856b463e7a8742e61ae6e6983c41de50620",
+  "product_run": 48694062055,
+  "cases": [
+    {
+      "arm": "donor-006a",
+      "profile": "literal",
+      "required": true
+    },
+    {
+      "arm": "donor-006c",
+      "profile": "literal",
+      "required": true
+    },
+    {
+      "arm": "donor-006b",
+      "profile": "normal",
+      "required": true
+    },
+    {
+      "arm": "optional-abc",
+      "profile": "normal",
+      "required": true
+    },
+    {
+      "arm": "donor-006b",
+      "profile": "owner-plus-one",
+      "required": false
+    },
+    {
+      "arm": "optional-abc",
+      "profile": "owner-plus-one",
+      "required": false
+    }
+  ],
+  "repeated_core_arms": [],
+  "native_build": false,
+  "merge_authorized": false,
+  "physical_acceptance": false
+}
