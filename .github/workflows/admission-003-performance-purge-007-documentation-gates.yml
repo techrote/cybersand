@@ -1,0 +1,277 @@
+name: CyberSand007 final documentation and original provenance gates
+on:
+  push:
+    branches: [integration/admission-003-performance-purge-007-documentation-gates]
+    paths: [.github/performance-purge-007-documentation-request.json]
+permissions:
+  contents: read
+concurrency:
+  group: purge007-documentation-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+  PYTHONUTF8: '1'
+  CYBERSAND_007_DOCS_OUT: ${{ github.workspace }}/007-documentation-evidence
+jobs:
+  documentation:
+    name: Original read-only gates with committed-runtime failures retained
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: workspace/source
+    steps:
+      - name: Record job origin outside source
+        working-directory: ${{ github.workspace }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time
+          from datetime import datetime, timezone
+          from pathlib import Path
+          output=Path(os.environ["CYBERSAND_007_DOCS_OUT"])
+          output.mkdir(parents=True,exist_ok=False)
+          origin={"monotonic":time.monotonic(),"utc":datetime.now(timezone.utc).isoformat(),
+                  "run":os.environ["GITHUB_RUN_ID"],"attempt":os.environ["GITHUB_RUN_ATTEMPT"],
+                  "orchestration_source":os.environ["GITHUB_SHA"]}
+          (output/"job-origin.json").write_text(json.dumps(origin,indent=2)+"\n")
+          PY
+      - name: Check out reviewed orchestration
+        timeout-minutes: 3
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: orchestration
+          lfs: false
+          persist-credentials: false
+      - name: Check out original pinned companion
+        timeout-minutes: 3
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6a58311982941b75f46e22109a0829e5acb83c7e
+          path: workspace
+          lfs: false
+          persist-credentials: false
+      - name: Check out exact final assigned source
+        timeout-minutes: 3
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9cfa524a892beccd700ff1d11cc8915c3169ecdf
+          path: workspace/source
+          fetch-depth: 1
+          lfs: false
+          persist-credentials: false
+      - name: Fetch bounded original historical and provenance closure
+        timeout-minutes: 10
+        run: |
+          for source in 05ea45fda7bdd7b0150eb86c4922c202e89e08f4 ec3755372b78ab6929c86492b8e2a9eeeb3cfe52 927cc44c46c9cfacd5017806d0f2bb51ea079a15 5feaf97c9bde0525b360bbb3f25a978d75aaddc6 7e7eb82e0294cef0bb77d38a621ee171d1de5427 311da0ce40a1f18a0913cead9e554f1f259e0502 30a015a34b5e5587959582028d9df4b0dcf332f6; do
+            if ! git cat-file -e "$source^{commit}" 2>/dev/null; then
+              timeout 300 git -c filter.lfs.required=false fetch --no-tags --depth=1 origin "$source"
+            fi
+            git cat-file -e "$source^{commit}"
+          done
+      - name: Authenticate frozen source and unchanged original gate inputs
+        id: preflight
+        timeout-minutes: 5
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess, sys
+          from pathlib import Path
+          repo=Path.cwd().resolve()
+          output=Path(os.environ["CYBERSAND_007_DOCS_OUT"])
+          def git(*args):
+              return subprocess.check_output(["git",*args],text=True,timeout=300).strip()
+          orchestration=Path(os.environ["GITHUB_WORKSPACE"])/"orchestration"
+          assert subprocess.check_output(["git","-C",str(orchestration),"rev-parse","HEAD"],text=True,timeout=300).strip()==os.environ["GITHUB_SHA"]
+          request_path=orchestration/".github/performance-purge-007-documentation-request.json"
+          request=json.loads(request_path.read_text())
+          (output/"REQUEST.json").write_bytes(request_path.read_bytes())
+          (output/"WORKFLOW.yml").write_bytes((orchestration/".github/workflows/admission-003-performance-purge-007-documentation-gates.yml").read_bytes())
+          assert request == {"schema":"cybersand007.final-documentation-request.v1",
+              "id":"final-documentation-001","source":"9cfa524a892beccd700ff1d11cc8915c3169ecdf","tree":"4c224a0c466bd1bd102270e7b54b160c32978ea4",
+              "godot_tree":"de1dcdf3ee69ec53a7a8df2efb0e0b409a37e31e",
+              "native_build":False,"engine_execution":False,"full_lfs_materialization":False,
+              "expected_native_pointer_drift_retained":True,"merge_authorized":False}
+          assert git("rev-parse","HEAD") == request["source"]
+          assert git("rev-parse","HEAD^{tree}") == request["tree"]
+          assert git("rev-parse","HEAD:godot") == request["godot_tree"]
+          assert not git("status","--porcelain=v1","--untracked-files=all")
+          companion=repo.parent
+          companion_head=subprocess.check_output(["git","-C",str(companion),"rev-parse","HEAD"],text=True,timeout=300).strip()
+          companion_tree=subprocess.check_output(["git","-C",str(companion),"rev-parse","HEAD^{tree}"],text=True,timeout=300).strip()
+          assert companion_head == "6a58311982941b75f46e22109a0829e5acb83c7e"
+          assert companion_tree == "2d52f4046458ce90ce7a884d733cff5789b67f21"
+          pins=json.loads("{\"tools/ci/check_docs.py\":\"10d4793e6a0db8b1ac153c78a6acf5b2cc3effd2\",\"tools/ci/check_m11_consistency.py\":\"e708fee2656ba215f705f5d8f4efe49051e86ed8\",\"tools/ci/check_repository.py\":\"435f89d07f3ebaebb5bcc09a33e766b7fc611cbc\",\"tools/docs/retrieval_eval.py\":\"22c80abd1e5fda6d23f27409271c4320d38a9a3c\",\"tools/ci/execution_policy.py\":\"6d515e4afd6b0902bd1743dcaf10c83b7c041046\",\"godot/tests/support/ci_execution_policy.json\":\"62adc3c50ae9284f608dde8e690228c9f0a67ac3\",\"docs/reference/retrieval-questions.json\":\"67202640bef9dc9c8d1e6fa37a4f7e33c78331b9\",\"docs/reference/retrieval-challenges.json\":\"83bbd862630445d9448d4f502a82f350c155fff1\",\"docs/reference/retrieval-corpus.json\":\"f114a2e4eaae2ced30712d238e3bf32370fd4e69\",\"tools/ci/check_ci_provider_policy.py\":\"a34b78bec898939a1d2382eebf12987bb820c41f\"}")
+          actual={}
+          for path, expected in pins.items():
+              data=(repo/path).read_bytes()
+              blob=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+              assert blob == expected == git("rev-parse","HEAD:"+path), path
+              actual[path]={"git_blob":blob,"sha256":hashlib.sha256(data).hexdigest()}
+          policy=json.loads(subprocess.check_output([sys.executable,"tools/ci/execution_policy.py","identity"],text=True,timeout=300))
+          assert policy["scale"] == 1 and policy["watchdogs"]["operation_seconds"] == 300
+          receipt={"schema":"cybersand007.documentation-source-identity.v1","source":request["source"],
+              "tree":request["tree"],"godot_tree":request["godot_tree"],"source_clean":True,
+              "companion_source":companion_head,"companion_tree":companion_tree,
+              "checker_and_fixture_inputs":actual,"policy":policy,
+              "runtime_scope":"Original committed B pointers; no materialization or accepted runtime relabelling.",
+              "orchestration_source":os.environ["GITHUB_SHA"],"python":sys.version}
+          (output/"identity-before.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          print("DOCUMENTATION_SOURCE_IDENTITY "+json.dumps(receipt))
+          PY
+      - name: Validate original provider policy on the isolated orchestration
+        id: provider
+        if: always() && steps.preflight.outcome == 'success'
+        timeout-minutes: 7
+        run: |
+          python3 - <<'PY'
+          import json, os, time
+          from pathlib import Path
+          origin=json.loads((Path(os.environ["CYBERSAND_007_DOCS_OUT"])/"job-origin.json").read_text())
+          assert time.monotonic()-origin["monotonic"] <= 2700, "Full original300-second operation plus600-second evidence reserve does not fit"
+          PY
+          set -o pipefail
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/check_ci_provider_policy.py --root "$GITHUB_WORKSPACE/orchestration" 2>&1 | tee "$CYBERSAND_007_DOCS_OUT/provider.log"
+      - name: Run unchanged documentation structure gate
+        id: docs
+        if: always() && steps.preflight.outcome == 'success'
+        timeout-minutes: 7
+        run: |
+          python3 - <<'PY'
+          import json, os, time
+          from pathlib import Path
+          origin=json.loads((Path(os.environ["CYBERSAND_007_DOCS_OUT"])/"job-origin.json").read_text())
+          assert time.monotonic()-origin["monotonic"] <= 2700, "Full original300-second operation plus600-second evidence reserve does not fit"
+          PY
+          set -o pipefail
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/check_docs.py --json "$CYBERSAND_007_DOCS_OUT/check-docs.json" 2>&1 | tee "$CYBERSAND_007_DOCS_OUT/docs.log"
+      - name: Run unchanged historical M11 integrity gate
+        id: m11
+        if: always() && steps.preflight.outcome == 'success'
+        timeout-minutes: 7
+        run: |
+          python3 - <<'PY'
+          import json, os, time
+          from pathlib import Path
+          origin=json.loads((Path(os.environ["CYBERSAND_007_DOCS_OUT"])/"job-origin.json").read_text())
+          assert time.monotonic()-origin["monotonic"] <= 2700, "Full original300-second operation plus600-second evidence reserve does not fit"
+          PY
+          set -o pipefail
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/check_m11_consistency.py --json "$CYBERSAND_007_DOCS_OUT/check-m11.json" 2>&1 | tee "$CYBERSAND_007_DOCS_OUT/m11.log"
+      - name: Run unchanged committed runtime identity gate
+        id: repository
+        if: always() && steps.preflight.outcome == 'success'
+        timeout-minutes: 7
+        run: |
+          python3 - <<'PY'
+          import json, os, time
+          from pathlib import Path
+          origin=json.loads((Path(os.environ["CYBERSAND_007_DOCS_OUT"])/"job-origin.json").read_text())
+          assert time.monotonic()-origin["monotonic"] <= 2700, "Full original300-second operation plus600-second evidence reserve does not fit"
+          PY
+          set -o pipefail
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/check_repository.py --json "$CYBERSAND_007_DOCS_OUT/check-repository.json" 2>&1 | tee "$CYBERSAND_007_DOCS_OUT/repository.log"
+      - name: Evaluate unchanged frozen retrieval population
+        id: frozen
+        if: always() && steps.preflight.outcome == 'success'
+        timeout-minutes: 7
+        run: |
+          python3 - <<'PY'
+          import json, os, time
+          from pathlib import Path
+          origin=json.loads((Path(os.environ["CYBERSAND_007_DOCS_OUT"])/"job-origin.json").read_text())
+          assert time.monotonic()-origin["monotonic"] <= 2700, "Full original300-second operation plus600-second evidence reserve does not fit"
+          PY
+          set -o pipefail
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/docs/retrieval_eval.py --output "$CYBERSAND_007_DOCS_OUT/retrieval-frozen.json" 2>&1 | tee "$CYBERSAND_007_DOCS_OUT/retrieval-frozen.log"
+      - name: Evaluate unchanged challenge retrieval population
+        id: challenges
+        if: always() && steps.preflight.outcome == 'success'
+        timeout-minutes: 7
+        run: |
+          python3 - <<'PY'
+          import json, os, time
+          from pathlib import Path
+          origin=json.loads((Path(os.environ["CYBERSAND_007_DOCS_OUT"])/"job-origin.json").read_text())
+          assert time.monotonic()-origin["monotonic"] <= 2700, "Full original300-second operation plus600-second evidence reserve does not fit"
+          PY
+          set -o pipefail
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/docs/retrieval_eval.py --queries docs/reference/retrieval-challenges.json --output "$CYBERSAND_007_DOCS_OUT/retrieval-challenges.json" 2>&1 | tee "$CYBERSAND_007_DOCS_OUT/retrieval-challenges.log"
+      - name: Evaluate separate six-question 007 population
+        id: supplement
+        if: always() && steps.preflight.outcome == 'success'
+        timeout-minutes: 7
+        run: |
+          python3 - <<'PY'
+          import json, os, time
+          from pathlib import Path
+          origin=json.loads((Path(os.environ["CYBERSAND_007_DOCS_OUT"])/"job-origin.json").read_text())
+          assert time.monotonic()-origin["monotonic"] <= 2700, "Full original300-second operation plus600-second evidence reserve does not fit"
+          PY
+          set -o pipefail
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/docs/retrieval_eval.py --queries docs/reference/retrieval-questions-performance-purge-007.json --output "$CYBERSAND_007_DOCS_OUT/retrieval-007.json" 2>&1 | tee "$CYBERSAND_007_DOCS_OUT/retrieval-007.log"
+      - name: Check the original-base to final-source whitespace diff
+        id: whitespace
+        if: always() && steps.preflight.outcome == 'success'
+        timeout-minutes: 7
+        run: |
+          python3 - <<'PY'
+          import json, os, time
+          from pathlib import Path
+          origin=json.loads((Path(os.environ["CYBERSAND_007_DOCS_OUT"])/"job-origin.json").read_text())
+          assert time.monotonic()-origin["monotonic"] <= 2700, "Full original300-second operation plus600-second evidence reserve does not fit"
+          PY
+          set -o pipefail
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" git diff --check 30a015a34b5e5587959582028d9df4b0dcf332f6 HEAD 2>&1 | tee "$CYBERSAND_007_DOCS_OUT/whitespace.log"
+      - name: Preserve actual gate statuses and verify final source integrity
+        if: always() && steps.preflight.outcome == 'success'
+        timeout-minutes: 5
+        env:
+          GATE_PROVIDER: ${{ steps.provider.outcome }}
+          GATE_DOCS: ${{ steps.docs.outcome }}
+          GATE_M11: ${{ steps.m11.outcome }}
+          GATE_REPOSITORY: ${{ steps.repository.outcome }}
+          GATE_FROZEN: ${{ steps.frozen.outcome }}
+          GATE_CHALLENGES: ${{ steps.challenges.outcome }}
+          GATE_SUPPLEMENT: ${{ steps.supplement.outcome }}
+          GATE_WHITESPACE: ${{ steps.whitespace.outcome }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          output=Path(os.environ["CYBERSAND_007_DOCS_OUT"])
+          before=json.loads((output/"identity-before.json").read_text())
+          def git(*args):
+              return subprocess.check_output(["git",*args],text=True,timeout=300).strip()
+          states={name:os.environ["GATE_"+name.upper()] for name in
+                  ("provider","docs","m11","repository","frozen","challenges","supplement","whitespace")}
+          drift=[]
+          for path, row in before["checker_and_fixture_inputs"].items():
+              if hashlib.sha256(Path(path).read_bytes()).hexdigest() != row["sha256"]:
+                  drift.append(path)
+          clean=git("status","--porcelain=v1","--untracked-files=all")
+          unchanged=(git("rev-parse","HEAD")==before["source"]
+                  and git("rev-parse","HEAD^{tree}")==before["tree"] and not clean and not drift)
+          result={"schema":"cybersand007.final-documentation-gates.v1",
+              "source":before["source"],"tree":before["tree"],"godot_tree":before["godot_tree"],
+              "source_integrity_unchanged":unchanged,"dirty_status":clean,"input_drift":drift,
+              "original_step_outcomes":states,"all_original_steps_success":all(x=="success" for x in states.values()),
+              "failed_steps_remain_failed":True,"native_build":False,"engine_execution":False,
+              "LFS_materialization":False,"accepted_runtime_publication":False,"merge_authorized":False,
+              "retrieval_scope":"Lexical metrics and contexts only; actual expected-fact review remains separate.",
+              "repository_scope":"Unmodified pointer-mode original gate; B native-input drift is not waived."}
+          (output/"FINAL-DOCUMENTATION-GATES.json").write_text(json.dumps(result,indent=2)+"\n")
+          print("FINAL_DOCUMENTATION_GATES "+json.dumps(result))
+          assert unchanged, "Source changed during original read-only gates"
+          PY
+      - name: Retain complete original results and contexts
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cybersand007-final-documentation-${{ github.run_id }}
+          path: ${{ github.workspace }}/007-documentation-evidence/
+          if-no-files-found: warn
+          retention-days: 90

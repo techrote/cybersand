@@ -1,0 +1,12 @@
+{
+  "schema": "cybersand007.final-documentation-request.v1",
+  "id": "final-documentation-001",
+  "source": "9cfa524a892beccd700ff1d11cc8915c3169ecdf",
+  "tree": "4c224a0c466bd1bd102270e7b54b160c32978ea4",
+  "godot_tree": "de1dcdf3ee69ec53a7a8df2efb0e0b409a37e31e",
+  "native_build": false,
+  "engine_execution": false,
+  "full_lfs_materialization": false,
+  "expected_native_pointer_drift_retained": true,
+  "merge_authorized": false
+}
