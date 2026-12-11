@@ -68,10 +68,13 @@ function Invoke-Arm($selected, [string]$selectedProfile, [bool]$measuring, [bool
         Save-ComparisonRecord
     }
     $applicationExit = -1
+    $inheritedModulePath = $env:PSModulePath
     try {
+        Remove-Item Env:PSModulePath -ErrorAction SilentlyContinue
         & powershell.exe @arguments
         $applicationExit = $LASTEXITCODE
     } finally {
+        $env:PSModulePath = $inheritedModulePath
         if ($null -ne $run) {
             $run.completed_utc = (Get-Date).ToUniversalTime().ToString('o')
             $run.return_code = $applicationExit

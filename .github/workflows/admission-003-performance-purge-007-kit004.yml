@@ -1,0 +1,97 @@
+name: Admission 003 exact source comparison kit004
+on:
+  push:
+    branches: [integration/admission-003-performance-purge-007-kit-004]
+    paths: ['.github/performance-purge-007-kit004-request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cybersand007-kit004
+  cancel-in-progress: false
+jobs:
+  assemble-exact-kit:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/admission-003-performance-purge-007-kit-004'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      artifact_id: ${{ steps.product.outputs.artifact-id }}
+      artifact_sha: ${{ steps.product.outputs.artifact-digest }}
+      kit_sha: ${{ steps.assembly.outputs.kit_sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            .github
+            tools/ci
+            tools/admission_003/performance_purge_007
+      - name: Check provider policy and compile additive packaging tools
+        run: |
+          python3 tools/ci/check_ci_provider_policy.py
+          python3 -m py_compile tools/admission_003/performance_purge_007/assemble_comparison_004.py tools/admission_003/performance_purge_007/verify_comparison_004.py tools/admission_003/performance_purge_007/verify_windows_kit004.py tools/admission_003/performance_purge_007/bundle_comparison.py
+      - name: Assemble seven exact sources with original authenticated runtime producers
+        id: assembly
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GIT_LFS_SKIP_SMUDGE: '1'
+        run: python3 tools/admission_003/performance_purge_007/assemble_comparison_004.py --repo . --request .github/performance-purge-007-kit004-request.json --output build/kit004
+      - name: Publish playable seven-source kit
+        id: product
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: CYBERSAND-007-Exact-Source-Comparison-Kit-004
+          path: build/kit004/product/
+          compression-level: 0
+          retention-days: 90
+      - name: Retain assembly and complete independent readback
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cybersand007-kit004-source-runtime-readback
+          path: build/kit004/receipts/
+          retention-days: 90
+  verify-windows-launcher-and-collection:
+    needs: assemble-exact-kit
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - name: Preserve canonical helper text
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            .github
+            tools/ci
+            tools/admission_003/performance_purge_007
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Check provider policy
+        run: python tools/ci/check_ci_provider_policy.py
+      - name: Actual integrity BATs, complete PS5 profiles and local results collection
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CYBERSAND_KIT004_ARTIFACT: ${{ needs.assemble-exact-kit.outputs.artifact_id }}
+          CYBERSAND_KIT004_ARTIFACT_SHA: ${{ needs.assemble-exact-kit.outputs.artifact_sha }}
+          CYBERSAND_KIT004_SHA: ${{ needs.assemble-exact-kit.outputs.kit_sha }}
+        shell: pwsh
+        run: |
+          python tools/admission_003/performance_purge_007/verify_windows_kit004.py --output build/kit004-windows --artifact $env:CYBERSAND_KIT004_ARTIFACT --artifact-sha $env:CYBERSAND_KIT004_ARTIFACT_SHA --kit-sha $env:CYBERSAND_KIT004_SHA
+          if ($LASTEXITCODE -ne 0) { throw 'Preserve exact helper control failure; no application qualification is inferred' }
+      - name: Retain original helper receipts and logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cybersand007-kit004-windows-helper-controls
+          path: |
+            build/kit004-windows/WINDOWS-CONTROLS.json
+            build/kit004-windows/PS5-PROFILES.json
+            build/kit004-windows/*.log
+          retention-days: 90

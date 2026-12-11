@@ -61,9 +61,9 @@ def build(args):
         if entry['profile'] not in {p['name'] for p in profiles}:raise ValueError('Unknown campaign profile')
     for name in ('Compare.ps1','Collect-Results.ps1','README-COMPARISON.md'):shutil.copyfile(pack.HERE/name,args.output/name)
     for name,arguments in [('000PLAY.bat',''),('001COMPARE.bat','-Choose'),('002BENCHMARK.bat','-Benchmark -All'),('003SINGLE-BENCHMARK.bat','-Benchmark -Choose')]:
-        text='@echo off\r\nsetlocal\r\npowershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0Compare.ps1" '+arguments+' %*\r\nset "cybersand_exit=%errorlevel%"\r\nif not "%cybersand_exit%"=="0" pause\r\nexit /b %cybersand_exit%\r\n'
+        text='@echo off\r\nsetlocal\r\nset "PSModulePath="\r\npowershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0Compare.ps1" '+arguments+' %*\r\nset "cybersand_exit=%errorlevel%"\r\nif not "%cybersand_exit%"=="0" pause\r\nexit /b %cybersand_exit%\r\n'
         (args.output/name).write_bytes(text.encode())
-    (args.output/'004COLLECT-RESULTS.bat').write_bytes(b'@echo off\r\nsetlocal\r\npowershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0Collect-Results.ps1" %*\r\nset "cybersand_exit=%errorlevel%"\r\npause\r\nexit /b %cybersand_exit%\r\n')
+    (args.output/'004COLLECT-RESULTS.bat').write_bytes(b'@echo off\r\nsetlocal\r\nset "PSModulePath="\r\npowershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0Collect-Results.ps1" %*\r\nset "cybersand_exit=%errorlevel%"\r\npause\r\nexit /b %cybersand_exit%\r\n')
     record['root_files_sha256']={p.name:pack.sha(p) for p in args.output.iterdir() if p.is_file()}
     pack.write_json(args.output/'COMPARISON.json',record);(args.output/'COMPARISON.sha256').write_text(pack.sha(args.output/'COMPARISON.json')+'\n')
     with zipfile.ZipFile(args.zip,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=3) as archive:

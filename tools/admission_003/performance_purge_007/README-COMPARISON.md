@@ -1,105 +1,59 @@
-# CyberSand 007 — physical comparison kit
+# CyberSand 007 — exact source comparison kit 004
 
-Extract the whole ZIP into a new folder. Double-click **000PLAY.bat** for the
-selected performance candidate. **001COMPARE.bat** offers every exact source arm,
-then its explicitly available profiles. All engines and native dependencies are
-included; each arm retains separate saves, imports, settings, logs and results.
-Keep the `engine` and `arms` folders together. Standalone accepted-main and selected
-candidate ZIPs are also delivered separately.
+Extract the outer GitHub artifact, then extract **CYBERSAND-007-Exact-Source-Comparison-Kit-004.zip** into a new folder. Keep `engine` and `arms` together. Double-click **000PLAY.bat** for the selected CPU candidate. The pinned Godot engine, genuine native/Rapier runtimes, generator and licensed dependencies are included.
 
-This kit remains **Experimental / Draft / HOLD**. Main and PR #966 have not been
-merged or marked Ready. Hosted software observations do not establish physical
-TITAN RTX performance. The purpose of this delivery is to make that actual
-same-machine comparison straightforward.
+This is a new seven-source kit. It is not a byte-for-byte recovery of the unavailable local eight-arm kit 003. It remains **Experimental / Draft / HOLD**. PR #966 remains draft and merge authorization is withheld. No result from this package is physical TITAN RTX acceptance.
 
-## What to compare
+## Choose what to run
 
-| Source arm | Meaning and selectable mechanisms |
+| Launcher | Action |
 |---|---|
-| Accepted main | Exact accepted-main source and its genuine compiled native/Rapier runtimes. Principal reference. |
-| Published B | Exact cumulative published B, original literal paths. |
-| Selected 007 | Single RGBA palette payload and equivalent native bitmap seed scan; literal, scan-only and RGBA-only profiles are included. |
-| Exact 006A | Exact delivered donor with Water-neighbour gather reuse already present in its shader source. Its literal profile means that donor's own source defaults; compare against B to remove the mechanism. |
-| Exact 006B | Exact delivered donor with genuine native binary compiled from `02ee99eb...`; normal versus scoped owner-plus-one priority, both with published polling. |
-| Exact 006C | Exact delivered donor; literal, exact upload reuse, emission reuse and both mechanisms. |
-| Selective union | Source-guard-renewed 006A/006C plus optional compact palette payload. Each included switch is explicit in `profiles.json`. |
+| `000PLAY.bat` | Ordinary selected007 play: native vapour classification and bulk padded-row copy; original B graphics. |
+| `001COMPARE.bat` | Choose an exact source arm, then one of its explicit profiles. |
+| `002BENCHMARK.bat` | Same Water/source-default view across fourteen selected profiles, forward then reverse. Default 30 seconds per measured case and six requested native workers. |
+| `003SINGLE-BENCHMARK.bat` | Choose one source/profile and record the common observer's complete raw results. |
+| `004COLLECT-RESULTS.bat` | Collect original result populations, screenshots, logs, source/profile identities and campaign order into one ZIP under `exports`. No upload occurs. |
 
-The 006B source committed an older B runtime pointer. Its package therefore uses
-an explicit authenticated original-producer runtime overlay. The stale committed
-pointer and provenance are retained under `provenance/source-original`; the
-unaltered original `02ee99eb...` producer candidate manifest identifies the actual
-DLL. Full compiled native/build input equivalence is checked. This is not a new
-runtime-publication acceptance. It does not relabel the binary as compiled from
-the final donor delivery or the selected application source.
+Each arm has its own `000PLAY.bat`, `001CONFIGURE.bat`, `002BENCHMARK.bat` and `003VERIFY.bat`. Saves, imports, settings and results are separate per arm. First use imports that arm; allow it to finish.
 
-Optional 006B Step quiescence is not enabled by these profiles. Previous increased
-CPU, adverse frame tails, ten participation-counter differences across seven widths
-and eleven unticketed Step observations remain unresolved as documented. Optional
-006C active botanical/mechanical regressions also remain adverse evidence. No
-profile's availability recommends it as a production default.
+## Exact sources and alternatives
 
-## Physical campaign
+| Arm | Exact application source | What its profiles mean |
+|---|---|---|
+| accepted-main | `05e8049054bc3b7ef8c87a809ffd1c57fcba972e` | Principal accepted reference; source defaults. |
+| published-B | `cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f` | Cumulative B literal source defaults. |
+| donor-006a | `7b787afcce87a8c0570496ccb218a2238affdd0e` | Exact delivered shader donor. Its source already contains Water-neighbour reuse; its literal profile does not remove that code. Compare B to remove the donor mechanism. |
+| donor-006b | `940f9b4e5731da2df3831e94fc73f01db6d38406` | Genuine02ee native binary; normal versus scoped owner-plus-one priority, both published polling. |
+| donor-006c | `97ade22179d0e3bfbed51e735a467394b6e61ba2` | Exact delivered presentation donor: literal, upload reuse, emission reuse, both. |
+| selected-007 | `cb372da107f94e37d151ad29543889fec035fc38` | CPU candidate default; literal, seed-only, padded-only, RGBA-only, Water-only, upload-only, emission-only, render-union and publication diagnostic alternatives. |
+| optional-abc | `92a0f370a2bfe0acd7121483c4a8293ee16a0110` | Selected source plus genuine 02ee cadence. Literal, normal CPU candidate, owner-plus-one, and both corresponding render-union alternatives. |
 
-The intended target is Windows 11, Ryzen 5 5600X, TITAN RTX, 1920×1080, Godot 4.7
-Compatibility with ANGLE/D3D11. All arms use the same pinned engine. Close other
-CyberSand instances and keep the active game window in the foreground. Use the
-same machine, power settings and display configuration throughout.
+Historical isolated rendering union `689f12ac...` is not included because its exact Git object was unavailable remotely when this kit was assembled. Its original source remains recoverable in [mission recovery004](https://chatgpt.com/library?file_id=libfile_37ae4954afc081919c6e0e07e074cdd0&account_id=personal). Selected007's `render-union` profile provides the newer combination with its own truthful source identity.
 
-**002BENCHMARK.bat** runs the declared source/profile comparison sequence on the
-same host. It defaults to a 30-second Water measurement, six native workers and
-two repetitions, reversing arm order on the second repetition. Expect several
-minutes of genuine application setup and gameplay. **003SINGLE-BENCHMARK.bat**
-lets you choose one source/profile for the complete or individual workload.
+Only donor006B and optionalABC use the DLL compiled from `02ee99eb882890301af2946c4566ab8b64e587eb`, SHA256 `f3a0a66e09e1767a74323b354c884cec931160b18be2eb47034c2d87e65e89ad`. The original 157-definition producer manifest and full 167-file raw source/build equivalence are verified. Their stale committed B pointer and manifest remain under `provenance/source-original`; the unchanged producer records identify the actual binary. All other cumulative arms retain genuine 5fea native; accepted main retains its own genuine runtime.
 
-Examples, if a terminal is convenient:
+Optional Step quiescence and completed-owner Step-status experiments are disabled in cadence profiles. Cadence CPU/frame-tail concerns, the ten participation-counter differences and eleven unticketed Step observations remain unresolved. Presentation reuse's adverse botanical/mechanical evidence remains relevant. An available profile is an experiment, not a recommendation for admission.
 
-```
-002BENCHMARK.bat -Seconds 10 -Repetitions 1 -Workers 6
-002BENCHMARK.bat -Fixture editing -Workers 4
-003SINGLE-BENCHMARK.bat -Fixture all -Workers 6
-003SINGLE-BENCHMARK.bat -Fixture water -View overview -Workers 1
+## Run a physical comparison
+
+Use the same Windows 11 machine, 1920×1080 window, view, solver, content and settings for every comparison. The intended owner machine is Ryzen 5 5600X / TITAN RTX; no access to it is assumed. Keep ordinary source-default view and explicit overview as separate workloads.
+
+Examples from a command prompt in the kit folder:
+
+```bat
+003SINGLE-BENCHMARK.bat -Fixture water -View source-default -Workers 6 -Seconds 30 -Repetitions 2
+003SINGLE-BENCHMARK.bat -Fixture water -View overview -Workers 6 -Seconds 30 -Repetitions 2
+002BENCHMARK.bat -Fixture sandwater -Workers 4 -Seconds 30 -Repetitions 2
 ```
 
-The primary camera is the untouched fresh ordinary Workbench view. Overview is a
-separate labelled comparison, not a hidden smaller raster selected to make a cache
-fit. Actual logical view, content rectangle, screen scaling, Water presentation
-mode, shader identity and cache eligibility are recorded. Main and cumulative
-versions have different toolbar geometry; their content raster sizes can differ
-at the same 1920×1080 window and are reported rather than assumed equal.
+Native worker requests 1, 4, 6 are supported by the benchmark; effective counts are recorded. Ordinary play retains the application's worker controls: set and inspect the actual applied capacity there. Default kit comparisons request six workers. Use one/four as controlled alternatives.
 
-The common campaign includes empty/settled worlds, a large Water basin, ocean-size
-Water, Sand/Water, a material catalogue, moving camera, editing and save/reopen.
-Additional botanical and mechanical scenes are source-specific when unavailable
-in older versions. Original Mature still requires its original 32,768 physical
-growth ticks; this supplemental interactive campaign does not shorten or replace it.
+The common observer supports `empty`, `settled`, `water`, `sandwater`, `ocean`, `catalogue`, `camera`, `editing`, `reopen`, `botanical` and `mechanical`. Names describe specific existing recipes, not complete coverage: botanical starts young woodland; catalogue is a fixed common-material grid; mechanical calls the source's existing `water_evaluation` recipe. This kit does not include the later extended actor/material-atlas observer or the new Water Lab mode1/2 supplement. Original Mature 32,768-tick and other qualification gates are separate and unchanged.
 
-## Reading and returning results
+Retain every raw `gameplay.json`, PNG, host sample and process log. Timings are application post-draw callback intervals, not scanout or individual GPU execution time. Native ticks and actual work must be compared alongside frames. CPU submission intervals may include waits. The publication diagnostic profile in this common observer has before/after status snapshots; it does not contain the later complete per-upload nested-timer supplement.
 
-Each arm writes `results/<timestamp>-<profile>-<view>-w<workers>/`. `SUMMARY.csv`
-shows convenience FPS and frame-time reductions. Keep the complete `gameplay.json`
-files, PNGs, process logs and one-second host samples; summary numbers alone are
-insufficient. Exact source, engine, compiled native identity, requested/effective
-worker counts, actual settings and completed native ticks are retained.
+## Ordinary controls and scope
 
-After the comparison, double-click **004COLLECT-RESULTS.bat**. It collects the
-original results, screenshots, host samples, logs, exact package identities and
-campaign order into one ZIP under `exports`. Game binaries and authored saves are
-excluded. A SHA256 file accompanies the ZIP. This is a local collection operation;
-send the resulting ZIP with your observations. Failed and interrupted runs remain
-included so they can be investigated. The `campaigns` directory records the actual
-ordered application launches and their result directories.
+On the cumulative Workbench, expand **Controls** if hidden, select **Tools & settings**, then **Labs → Water Lab…**. Fresh settings start on Paint & save. All five Water tabs and existing solver/parameter controls remain accessible. Older source arms retain their own layout. Exercise brush editing, Pause/Step/Play, camera, save/reopen and admitted actors in ordinary play.
 
-Timing starts after warm-up. Active recipes are freshly installed again before
-measurement so every timed arm starts at native tick zero. Native work completed
-can differ at the end of a wall-time run; this is recorded and is not silently
-normalized. Rendering callbacks measure application pacing, not display scanout
-or individual GPU execution time. Editing latency is an in-view ordinary paint
-command to a drawn published image that contains the requested material, not a
-physical mouse-device or scanout measurement. NVIDIA utilization/video memory is
-sampled only if the installed driver provides `nvidia-smi`; missing data is explicit.
-
-For ordinary play, try the same saved world and controls in each compatible arm:
-paint, Pause/Step/Play, change an accepted Water solver and parameters, move the
-camera, open Water Lab, save and reopen. Record the selected arm/profile, any visible
-tradeoff, severe frame spike, stalled input or missing control. Send the complete
-results and observations before any recommendation to admit a new default.
+The three core applications already have separate Windows ordinary-launch evidence. This kit's assembly and ZIP/hash/PE checks do not rerun that campaign or establish physical performance. Its additional Windows verification checks the actual integrity launchers, PowerShell5 profile parsing and results collection; application imports/gameplay remain separately recorded obligations. No native compilation, solver change, shortened fixture or qualification relaxation is performed.

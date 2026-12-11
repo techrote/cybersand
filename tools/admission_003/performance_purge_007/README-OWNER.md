@@ -59,7 +59,7 @@ The campaign is additional engineering evidence. It does not replace original
 Main60, cold90, Mature, numerical, physical or lifecycle qualification gates.
 Do not judge the candidate only against B: compare it with accepted main as well.
 
-For a short manual session, paint Sand and Water, open Water Lab, change the solver,
+For a short manual session, paint Sand and Water, open Water Lab through Controls → Tools & settings → Labs, change the solver,
 Pause, Step, Play, move the camera, save, close and reopen. Record any missing
 controls, visible differences, severe spikes or stalled steps with the selected
 profile and the exact actions. Keep failure logs instead of repeatedly relaunching
@@ -71,10 +71,12 @@ until one attempt appears successful.
 `logs/first-import.log` records initial import. `profiles.json` lists every shipped
 environment setting. The **literal** profile restores original reference paths and
 clears inherited experimental variables. Accepted main and B launch that profile.
-The selected candidate's **candidate** profile enables the individually listed
-experimental optimizations; its literal profile retains the original upload and
-paired-cache paths. The optional scan-only and RGBA-only profiles isolate each
-change. Selection applies only to that launch.
+The selected candidate's **candidate** profile enables the equivalent native vapour
+classification and bulk padded-row copy while keeping B's original graphical paths.
+Its literal profile restores the original CPU loops. Seed-only, padded-only and
+individual graphical profiles isolate mechanisms. Exact006A's literal profile
+means that donor's own source defaults; compare published B to remove its baked-in
+Water-neighbour reuse. Selection applies only to that launch.
 No system-wide environment, registry or installed Godot files are modified.
 
 The optional command-line parameters are for convenience; ordinary use needs no
@@ -82,8 +84,13 @@ terminal. For example, `002BENCHMARK.bat -Fixture water -Seconds 60 -Repetitions
 runs only Water. The full result report distinguishes source correctness, package
 integrity, hosted execution, visual tradeoffs and physical owner acceptance.
 
-Use `-Workers 1`, `-Workers 4` or `-Workers 6` for a matched native width. The
-supplemental hosted default is one worker; the physical comparison bundle defaults
-to six. Requested and actually reported native capacity are retained. Ordinary
+Use `-Workers 1`, `-Workers 4` or `-Workers 6` for a matched native width. This kit's benchmark launchers default
+to six; controlled hosted measurements explicitly request one. Requested and actually reported native capacity are retained. Ordinary
 play keeps its established Workbench worker controls. `SUMMARY.csv` is a convenience
 reduction; preserve every original `gameplay.json`, PNG, process log and host sample.
+
+This kit includes the original common observer. The later extended actor/material
+atlas and Water Lab mode1/2 supplements are not included. The publication diagnostic
+has before/after status only; complete per-upload nested timer capture is a later
+separate instrumentation revision. Consult the root README-COMPARISON.md for exact
+source arms, defaults, caveats and the results collector.

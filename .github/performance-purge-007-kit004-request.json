@@ -1,0 +1,67 @@
+{
+  "schema": "cybersand007.comparison-kit004.v1",
+  "request_id": "kit004-001",
+  "arms": [
+    {
+      "name": "accepted-main",
+      "label": "Accepted main — principal reference",
+      "source": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "tree": "596592a843aaddbb3bca35fa20e0998bd19ccddc",
+      "runtime": "main"
+    },
+    {
+      "name": "published-B",
+      "label": "Published cumulative B — literal reference",
+      "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "tree": "907bb921f42375afae6b2b909019b5682c7a3ecc",
+      "runtime": "b"
+    },
+    {
+      "name": "donor-006a",
+      "label": "Exact 006A shader donor",
+      "source": "7b787afcce87a8c0570496ccb218a2238affdd0e",
+      "tree": "b80c308a874e0348488f0d964955748cf51854c8",
+      "runtime": "b"
+    },
+    {
+      "name": "donor-006b",
+      "label": "Exact 006B cadence donor — genuine 02ee native",
+      "source": "940f9b4e5731da2df3831e94fc73f01db6d38406",
+      "tree": "bbf89b71f5702f690804f508f68264394ec4c91e",
+      "runtime": "006b"
+    },
+    {
+      "name": "donor-006c",
+      "label": "Exact 006C presentation donor",
+      "source": "97ade22179d0e3bfbed51e735a467394b6e61ba2",
+      "tree": "1c98096a76c4bb5d821c04145188578a1fc9a877",
+      "runtime": "b"
+    },
+    {
+      "name": "selected-007",
+      "label": "Selected 007 — CPU candidate and individual graphics options",
+      "source": "cb372da107f94e37d151ad29543889fec035fc38",
+      "tree": "9d606375f66f302450c3b725839c341a6dc55152",
+      "runtime": "b"
+    },
+    {
+      "name": "optional-abc",
+      "label": "Optional ABC — selected source plus genuine 006B cadence",
+      "source": "92a0f370a2bfe0acd7121483c4a8293ee16a0110",
+      "tree": "50a4b5b714c404faa381b9465ad8b2c8c1c1a8c3",
+      "runtime": "006b"
+    }
+  ],
+  "merge_authorized": false,
+  "physical_acceptance": false,
+  "native_build": false,
+  "ordinary_three_arm_rerun": false,
+  "historical_union": {
+    "source": "689f12ac593bb7e546ccbdf99a3a7f8312037c4c",
+    "status": "not included; exact object unavailable on current remote",
+    "recovery": "https://chatgpt.com/library?file_id=libfile_37ae4954afc081919c6e0e07e074cdd0&account_id=personal"
+  },
+  "common_observer_source": "cb372da107f94e37d151ad29543889fec035fc38",
+  "extended_fixture_support": false,
+  "notes": "New seven-source kit004; not a byte-for-byte recovery of sealed local eight-arm003. Selected render-union profile remains selectable."
+}
