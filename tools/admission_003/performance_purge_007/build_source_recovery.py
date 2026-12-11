@@ -66,8 +66,11 @@ def main():
             require(not arm.get("tree") or tree==arm["tree"],"Target tree mismatch: "+arm["id"])
             patch=stage/"patches"/(arm["id"]+".patch")
             patch.parent.mkdir(exist_ok=True)
-            patch.write_bytes(git("diff","--binary","--full-index","--no-renames",
-                "--no-ext-diff","--no-textconv",base,source,"--"))
+            with patch.open("xb") as stream:
+                subprocess.run(["git","-C",str(ROOT),"diff","--binary","--full-index","--no-renames",
+                    "--no-ext-diff","--no-textconv",base,source,"--"],check=True,timeout=240,stdout=stream)
+            require(patch.stat().st_size<=64*1024*1024,"Source patch exceeds bounded64MiB: "+arm["id"])
+            print("SOURCE_PATCH_BYTES",arm["id"],patch.stat().st_size,flush=True)
             with tempfile.TemporaryDirectory(prefix="cybersand007-patch-index-") as tmp:
                 env={**os.environ,"GIT_INDEX_FILE":str(Path(tmp)/"index"),"GIT_LFS_SKIP_SMUDGE":"1"}
                 git("read-tree",base,env=env)
@@ -91,6 +94,7 @@ def main():
           "# CyberSand007 checkpoint013 source recovery\n\n"
           "Experimental / Draft / HOLD. This archive contains source patches and the published checkpoint013 reports, not Windows executables.\n\n"
           "Every patch is independent and applies to published B "+base+". Do not stack them. "
+          "Accepted main remains an exact source/portable reference; this archive does not include a giant reverse patch deleting B historical evidence. "
           "Use a fresh checkout or worktree at that exact base, then run "
           "git apply --index --binary patches/selected-c2.patch (substitute the chosen arm). "
           "Run git write-tree and compare with SOURCE-RECOVERY-RECEIPT.json. "

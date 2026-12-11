@@ -1,17 +1,12 @@
 {
   "schema": "cybersand007.source-patch-recovery-request.v1",
-  "id": "checkpoint013-source-recovery-001",
+  "id": "checkpoint013-source-recovery-002",
   "base": {
     "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
     "tree": "907bb921f42375afae6b2b909019b5682c7a3ecc"
   },
   "documentation_source": "067fef081b46f6c67ac50ec41bb2b629a016b8de",
   "arms": [
-    {
-      "id": "accepted-main",
-      "role": "accepted reference",
-      "source": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e"
-    },
     {
       "id": "selected-c2",
       "role": "selected delivered experimental candidate",
@@ -95,5 +90,12 @@
   "physical_acceptance": false,
   "merge_authorized": false,
   "full_campaign": false,
-  "native_build": false
+  "native_build": false,
+  "references_without_patch": [
+    {
+      "source": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "role": "accepted main performance baseline",
+      "reason": "Accepted main predates B. Reversing all B historical qualification evidence into one text patch exceeded Git apply's patch limit; accepted main remains an exact repository and portable reference, not a reconstructed reverse patch."
+    }
+  ]
 }

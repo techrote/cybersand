@@ -1,0 +1,12 @@
+{
+  "schema": "cybersand007.source-recovery-adverse.v1",
+  "run": 48706503724,
+  "job": 149718923244,
+  "status": "failed before any recovery archive publication",
+  "error": "git apply: patch too large",
+  "source": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+  "base": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "correction": "Preserve accepted main as an exact repository/product reference. Do not construct a reverse patch deleting unrelated B historical evidence. Keep independent full-tree patch verification for selected and retained post-B alternatives; stream patch bytes with a64MiB admission cap.",
+  "application_executed": false,
+  "production_changed": false
+}
