@@ -473,7 +473,6 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		return true
 
 	func physical_snapshot() -> Dictionary:
-		var result: Dictionary = super.snapshot()
 		var actors: Array = []
 		for pose: Dictionary in frame.get("actors", []):
 			var actor: Dictionary = _actors[int(pose.actor_id)].duplicate(true)
@@ -484,6 +483,7 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 				and str(pose.state) == "held" and int(pose.usable_index) >= 0 and float(actor.cooldown) <= 0.00001 \
 				and float(actor.charge) >= float(Catalog.entry(int(pose.usable_index)).get("cost", 0.0))
 			actors.append(actor)
+		var result: Dictionary = super._snapshot_with_actors(actors)
 		result.actors = actors
 		result.actor_count = actors.size()
 		result["epoch"] = epoch
