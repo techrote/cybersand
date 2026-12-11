@@ -20,7 +20,7 @@ Source review found that ordinary Water Apply retired the physical actor session
 
 This proposal:
 
-- Reuses existing scenario_request_serial and scenario_request_applied fields for ordinary Water requests. The next Main serial is greater than both its retained counter and the current published request serial.
+- Reuses existing scenario_request_serial and scenario_request_applied fields for ordinary Water requests. The next Main serial is greater than both its retained counter and the current published request serial. The existing public tower_command boundary assigns missing request metadata for its historical rejection-control shape before queuing; no unticketed packet is accepted. The initial immutable native snapshot supplies the generation if the worker has not yet published its paint context.
 - Requires matching completed request identity and a newer native generation before main-thread actor retirement. A matching refusal restores the original paused or playing state on the retained graph; a repeated pending Apply preserves the first request's pause origin. Old refusal and same-policy packets do not acknowledge a new request.
 - Holds old physical stepping and body publication while Water admission is pending.
 - Moves the existing actor retirement to successful acknowledgement, replaces stale Workbench route metadata, and uses the existing image-resize sequence for the fixed 1024-square legacy World.
@@ -37,7 +37,7 @@ The additive test uses the original 512-square two-barrel Water evaluation recip
 
 The test's explicit --expect-constructor-refusal arm is a causal control for the original binary, not a success claim for the repaired product. The positive arm requires the separately rebuilt native correction. No native tick, body pose, publication serial or completed image is fabricated. The Main control hashes only its completed image bytes and reads copied native snapshot identities; it never reads the live worker-owned World for a full physical-state hash. The separate exclusive native constructor controls cover native physical-state hashes. Retained real packets are passed to the bounded Water request reconciler only; they are not inserted into the material publication consumer.
 
-Run the existing generation, paused Step, response-retirement and mechanical lifecycle registrations unchanged on the selected combined source. The original Water Feel four-cell helper remains unchanged for the corrected candidate replay. The 32768-tick Mature fixture is not shortened or relabelled; this transition fix does not itself justify another full campaign.
+Run the existing Water controller, prepared Water host/reference-body, generation, paused Step, response-retirement and mechanical lifecycle registrations unchanged on the selected combined source. The original Water Feel four-cell helper remains unchanged for the corrected candidate replay. The 32768-tick Mature fixture is not shortened or relabelled; this transition fix does not itself justify another full campaign.
 
 ## Source and evidence limits
 

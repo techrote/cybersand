@@ -1621,7 +1621,8 @@ func water_lab_apply_result(result: Dictionary, blind_label: String = "") -> voi
 		if not refusal.is_empty():
 			microscenario_error = refusal
 			return
-	var previous_generation: int = int(simulation_worker.paint_state().get("generation",-1))
+	var previous_generation: int = int(simulation_worker.paint_state().get("generation",
+		latest_snapshot.physics_world_generation if latest_snapshot != null else -1))
 	if previous_generation < 0: return
 	var previous_paused: bool=paused
 	_microscenario_request_serial = maxi(_microscenario_request_serial,
@@ -1732,6 +1733,18 @@ func tower_command(command: Dictionary) -> bool:
 	if command.has("step"): paused = true
 	var request: Dictionary = command.duplicate(true)
 	request["scenario_mode"] = microscenario_mode
+	if request.has("water_reset") and not pending_water_apply.is_empty():
+		# This existing public command boundary also binds legacy pending
+		# rejection requests. Unticketed snapshots never receive authority.
+		if not pending_water_apply.has("serial"):
+			var generation: int = int(simulation_worker.paint_state().get("generation",
+				latest_snapshot.physics_world_generation if latest_snapshot != null else -1))
+			if generation < 0: return false
+			_microscenario_request_serial = maxi(_microscenario_request_serial,
+				int(tower_context.get("scenario_request_serial",0))) + 1
+			pending_water_apply["serial"] = _microscenario_request_serial
+			pending_water_apply["previous_generation"] = generation
+		request["scenario_request_serial"] = int(pending_water_apply.serial)
 	simulation_worker.queue_lab(request)
 	return true
 
@@ -4351,7 +4364,8 @@ func consume_worker_snapshot() -> void:
 
 
 func _reconcile_water_apply(snapshot: CyberSimulationSnapshot) -> void:
-	if snapshot == null or pending_water_apply.is_empty(): return
+	if snapshot == null or pending_water_apply.is_empty() \
+		or not pending_water_apply.has("serial") or not pending_water_apply.has("previous_generation"): return
 	var context: Dictionary = snapshot.lab_context
 	# These are the worker's existing completed request fields. A prior
 	# same-policy Reset or refusal is not this request's acknowledgement.
