@@ -22,5 +22,13 @@
     }
   ],
   "validation": "Both committed capture blobs decoded and matched unchanged stage_windows_vc_runtime.ps1 size/SHA pins",
-  "hosted_original_helper_execution": "pending selected-runtime campaign"
+  "hosted_original_helper_execution": {
+    "result": "PASS",
+    "run": 48840385249,
+    "job": 150185779512,
+    "staging_time_utc": "2026-12-11T18:01:33Z",
+    "version": "14.44.35211.0",
+    "runtime_sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+    "original_package_assembly_and_graphical_smoke": "PASS"
+  }
 }

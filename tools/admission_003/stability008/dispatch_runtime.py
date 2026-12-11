@@ -40,7 +40,7 @@ MODES = {
                            "0605e5e3b6f0f56999857d71066eb646eec93e80418f73f491cfb652fa9224d6",
                            {}),
     "art-workbench": ("art-session-logging.yml",
-                      "c6241290f61a316a259c1c9a84051d1a331a01312fc05597b7c14fbd5470de14",
+                      "6beb0b08c0a53ff7b0c72e4ac808452da88704db7b234cc842a36d8a64d08ae4",
                       {}),
 }
 MODE = "fresh"
