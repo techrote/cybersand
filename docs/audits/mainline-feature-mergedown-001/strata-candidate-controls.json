@@ -1,0 +1,115 @@
+{
+  "application_execution_claim": false,
+  "commands": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/ci/test_strata_worldgen_candidate.py"
+      ],
+      "exit_code": 0,
+      "log": "build/strata-candidate-controls/controls-normal.txt",
+      "log_sha256": "1ba217cf53379915310da875e646d945a20c01c77e244e4e51128487cf3b8b69",
+      "name": "controls-normal"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-O",
+        "tools/ci/test_strata_worldgen_candidate.py"
+      ],
+      "exit_code": 0,
+      "log": "build/strata-candidate-controls/controls-optimized.txt",
+      "log_sha256": "ca9adaa8311b834009d7f399daf482dd47bb12432a2e7f15608ed045b7f845af",
+      "name": "controls-optimized"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "py_compile",
+        "tools/ci/qualify_strata_worldgen.py",
+        "tools/ci/strata_worldgen_candidate.py",
+        "tools/ci/test_strata_worldgen_candidate.py"
+      ],
+      "exit_code": 0,
+      "log": "build/strata-candidate-controls/compile.txt",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "compile"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/ci/qualify_strata_worldgen.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "log": "build/strata-candidate-controls/cli.txt",
+      "log_sha256": "e4cb19cf4d64570837b19bbbde2bcce976b6c81cd907c9ff1ca01cc626f8f045",
+      "name": "cli"
+    },
+    {
+      "command": [
+        "/workspace/scratch/dcb732bf28af/feature-authoring/build/mainline-feature-authoring/workflow-validator/actionlint",
+        "-shellcheck=",
+        ".github/workflows/palette-shader-qualification.yml"
+      ],
+      "exit_code": 0,
+      "log": "build/strata-candidate-controls/actionlint.txt",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "actionlint"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/ci/check_ci_provider_policy.py"
+      ],
+      "exit_code": 0,
+      "log": "build/strata-candidate-controls/provider-policy.txt",
+      "log_sha256": "4e64d073155dc5a1655bf13eb2060b8f9930ba169e749c6ec486ba2248b1618f",
+      "name": "provider-policy"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "build/strata-candidate-controls/diff-whitespace.txt",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "diff-whitespace"
+    }
+  ],
+  "controls": {
+    "normal": 5,
+    "optimized": 5
+  },
+  "patch_base_commit": "46a41c5151c3d8c4c8b4cb274f6dea489902f44f",
+  "preservation": {
+    "donor_workflows_unchanged": true,
+    "metrics_execute_600_call_identical": true,
+    "original_require_predicates": 13,
+    "original_runner_sha256": "45717e9c33dc4b4e0887ec7b37ce32e719d1f085656029b7885f05d9ea50627e",
+    "renderer_command_identical": true,
+    "scene_constants_identical": true
+  },
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "schema": "strata-candidate-route-controls-v1",
+  "scope": "custody/control execution only; no graphical or build qualification claim",
+  "source_inputs_sha256": {
+    ".github/workflows/palette-shader-qualification.yml": "69a3b945cbc2a13f786ff0796696dcf184b85fbf497b6b0d97caf54437069853",
+    "docs/audits/mainline-feature-mergedown-001/palette-candidate-custody.md": "fad6844b7f37678c90d30bc55d9721257797efba5c35c2120297c6ef7038ffe5",
+    "docs/audits/mainline-feature-mergedown-001/strata-candidate-custody.md": "85d955b1ffdfd9f5f591880754cf96440c957b910e1532559adca35413ea0c28",
+    "tools/ci/qualify_strata_worldgen.py": "850d649dc7ebc8e2ac9c7507236956dd3f0710c713e11f297f2aa5a4f968ac8e",
+    "tools/ci/strata_worldgen_candidate.py": "e03c21f172332542fe9acc5b210409df5b3a709e982db7a643b36991ce022d08",
+    "tools/ci/test_strata_worldgen_candidate.py": "63fdbf557a9d8c9a0ca9e26213d06fbcb8424b722407b365cd57ce944c33d33b"
+  },
+  "status": "passed",
+  "workflow_validation": {
+    "actionlint": "1.7.12",
+    "bash_run_blocks": 11,
+    "dispatch_call_input_contract_equal": true,
+    "provider_policy": "passed",
+    "shellcheck": "disabled; bash syntax checked separately"
+  }
+}

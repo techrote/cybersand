@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Source-bound Linux/Windows owner, lifecycle, reconstruction and workload gate."""
 import argparse
+from contextlib import contextmanager
 import hashlib
 import json
 import os
@@ -10,11 +11,20 @@ import signal
 import subprocess
 import sys
 import time
+import tempfile
 import zipfile
 import run_workloads as workloads
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/ci"))
+
+
+@contextmanager
+def isolated_engine_profile():
+    """Every child, including a version/import probe, has private user roots."""
+    from run_godot_regressions import isolated_engine_environment
+    with tempfile.TemporaryDirectory(prefix="cybersand-qualified-profile-") as folder:
+        yield isolated_engine_environment(Path(folder))
 
 
 def prepare_engine(archive):
@@ -30,7 +40,9 @@ def prepare_engine(archive):
         bundle.extractall(folder)
     binary = folder / "Godot_v4.7-stable_linux.x86_64"
     binary.chmod(0o755)
-    version = workloads.output([str(binary), "--version"], ROOT)
+    with isolated_engine_profile() as env:
+        version = subprocess.check_output([str(binary), "--version"], cwd=ROOT,
+                                          env=env, text=True).strip()
     if version != lock["godot_version"]: raise ValueError("Godot version differs from lock")
     return binary, {"version": version, "archive_sha256": workloads.sha(archive), "binary_sha256": workloads.sha(binary)}
 
@@ -125,9 +137,12 @@ def execute(label, command, out, timeout, marker=None, cwd=None, *, process_star
     workloads.write(receipt, row)
     start = time.monotonic()
     log = out / (label + ".log")
-    with log.open("wb") as stream:
+    with isolated_engine_profile() as env, log.open("wb") as stream:
+
+        row["isolated_profile"] = {name: env[name] for name in
+            ("XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME", "APPDATA", "LOCALAPPDATA")}
         process = subprocess.Popen(command, cwd=run_cwd, stdout=stream, stderr=subprocess.STDOUT,
-            start_new_session=os.name != "nt", creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0)
+            env=env, start_new_session=os.name != "nt", creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0)
         row["pid"] = process.pid
         if process_started is not None:
             # Diagnostics receive only an identity and clock. The original

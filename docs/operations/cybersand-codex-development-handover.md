@@ -10,6 +10,10 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
+## Cumulative feature reconciliation 009 — current owner mandate
+
+Continue [009](cumulative-feature-reconciliation-009.md) on `integration/cumulative-feature-reconciliation-009`, Draft/HOLD. Recover the existing cumulative feature lineages, mature WaveFlow and ObjectShard M5 preparation. PressureFlow redevelopment is owner-deferred. The earlier 008 mandate below retains its historical source and delivery scope; future 010–014 work advances this same branch.
+
 ## Cumulative stability 008 — current owner mandate
 
 The 11 December owner instruction prioritises stability, functional preservation and delivery on `integration/cumulative-stability-and-merge-closure-008`. [Mission 008](cumulative-stability008.md) records the unchanged-law C2048 correction and independent benchmark recovery. Continue Draft PR #974, stacked on #966. Do not restart broad performance research, change ordinary C1024 defaults, mark Ready or merge. The earlier 007 mandate below retains its source/evidence scope.
@@ -83,6 +87,10 @@ hashes for Q and the literal endpoint successor. Other palette readers retain
 their original full-program requirements. Both original cold/warm case records
 replay successfully and forged identities are rejected; their original provider
 failure remains retained until the complete affected workflow executes again.
+## Parallel portfolio convergence — 2026-12-06, Draft/HOLD
+
+Continue `codex/parallel-portfolio-convergence-001` through [Draft #971](https://github.com/techrote/cybersand/pull/971). The [portfolio guide](parallel-portfolio-convergence-001.md) owns source/build/qualification and bounded Windows packets; [CI custody](parallel-portfolio-ci-001.md), [material compact state](../systems/material-behaviour-primitives.md) and [Workbench residuals](../audits/parallel-portfolio-convergence-001/workbench-residual.md) retain separate ownership. Preserve external #966/#970 and selected #947 pin. Freeze product/docs/build inputs before final qualification; late results belong in PR metadata and authenticated external receipts.
+
 
 ## PressureFlow production reconciliation — 2026-12-04
 
@@ -200,6 +208,13 @@ Workbench, material and vehicle feature stacks remain separate. Keep Draft/HOLD.
 Continue the single [production branch and Draft/HOLD PR #863](rapier-production-convergence.md). Preserve accepted-main maintenance, Godot 4.7 / addon 0.35.2 / Rapier2D 0.35.1, the cooperative BVH correction, Structures default OFF and original failed evidence. Candidate overlays require source/runtime custody; physical Windows acceptance is unavailable to hosted automation.
 
 Completion-003 retains the same Draft PR and adds source-bound [admission evidence](../../tools/rapier_production/completion-admission-register.json), strict current MSVC Job retirement, cross-World contact isolation, native property/roster frontiers and bounded owner diagnostics. The production runbook distinguishes passed candidate campaigns from pending final runtime publication, independently extracted Windows execution and physical owner acceptance.
+
+## Source-bound portfolio review — 2026-12-04
+
+The [offline backlog register](../tools/backlog-register.md) accepts complete
+captured REST pages and explicit exact-head reviews. Refresh main and selected
+heads before owner action. Keep historical decisions outside ordinary retrieval,
+preserve failures, and do not infer retirement from age or ancestry.
 
 ## RAMCACHE-STRATA-INTEGRATION-001 — 2026-11-28
 

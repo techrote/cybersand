@@ -183,10 +183,15 @@ class InventoryAndIdentity(unittest.TestCase):
             block = workflow.split('\n  ' + job + ':\n', 1)[1].split('\n  ' + following + ':\n', 1)[0]
             actual_metadata = len(re.findall(r'timeout-minutes: \$\{\{ matrix.metadata_step_minutes \}\}', block))
             self.assertIn('name: palette-lfs-runtime-${{ github.run_id }}-${{ github.run_attempt }}', block)
+            self.assertEqual(block.count("if: env.PALETTE_NATIVE_RUN_ID != ''"), 1)
             for row in c.hosted_plan()['include']:
                 if row['platform'] == platform:
-                    self.assertEqual(row['metadata_steps'], actual_metadata + 1,
+                    self.assertEqual(row['metadata_steps'], actual_metadata,
                                      'Retain every real metadata step and the existing scheduling reserve')
+            for row in c.hosted_plan(native_candidate=True)['include']:
+                if row['platform'] == platform:
+                    self.assertEqual(row['metadata_steps'], actual_metadata + 1,
+                                     'Explicit candidate mode reserves its additional artifact download')
         plan = workflow.split('\n  plan:\n', 1)[1].split('\n  linux:\n', 1)[0]
         parent = int(re.search(r'^    timeout-minutes: (\d+)$', plan, re.M).group(1))
         steps = sum(int(value) for value in re.findall(r'^        timeout-minutes: (\d+)$', plan, re.M))

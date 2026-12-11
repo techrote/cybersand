@@ -1,0 +1,32 @@
+{
+  "archive_bytes": 103957686,
+  "archive_filename": "CyberSand-Mainline-Feature-DRAFT.zip",
+  "archive_sha256": "0fef7fa862ed9e1ecb52c0bba5c457f5c43ab9503e1d72eb7f82b694681d519b",
+  "engine": {
+    "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+    "console": "Godot_v4.7-stable_win64_console.exe",
+    "custom_workbench_engine": "Retained independently; no custom-engine substitution or qualification claimed",
+    "gui": "Godot_v4.7-stable_win64.exe",
+    "selection": "foundation-official",
+    "selection_authority": [
+      ".github/workflows/mainline-runtime-publication.yml",
+      "tools/package_mainline_convergence.py",
+      "tools/package_production_convergence.py",
+      "tools/package_explore001_candidate.py"
+    ],
+    "version": "4.7.stable.official.5b4e0cb0f"
+  },
+  "immutable_files": 2766,
+  "manifest_sha256": "3d1f65ea131132ffbf1cf75a6dc3e4bce654acccb391eaa484129a02b05ce0eb",
+  "native_sha256": "242014e9a49559147111fec7a1a7c967139139e0b0dae99508f61548ffcfa7c9",
+  "schema": "mainline-feature-portable-assembly-v1",
+  "source_commit": "cf85f9e0a02474321cc60316ad3192adf31cf46f",
+  "source_tree": "cb6348a0ba57096b4b4c944cbfb7a763169ecd65",
+  "status": "assembled-not-execution-qualified",
+  "workflow": {
+    "GITHUB_REPOSITORY": "techrote/cybersand",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "47700488330",
+    "GITHUB_SHA": "cf85f9e0a02474321cc60316ad3192adf31cf46f"
+  }
+}

@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Experimental same-World coherent-material mode in ordinary Workbench; Draft/HOLD and source-specific qualification
 canonical-for: [cumulative-workbench-mechanics]
-last-reviewed: 2026-12-04
+last-reviewed: 2026-12-06
 related-documents: [mechanical-consumers.md, workbench-mechanical-material.md, ../operations/cumulative-mechanical-owner-evaluation.md]
 ---
 
@@ -221,6 +221,24 @@ was externally timed out at 120 seconds without a terminal receipt. Its later
 single-worker functional pass does not qualify Auto scaling or erase that run.
 The six-scene lifecycle passed 156 checks after this session-reliability join,
 including all twelve active-Structures actor-capture refusal checks.
+
+### Provisional portfolio capture interval guard
+
+The 6 December portfolio candidate retains the owned Timer and request serial,
+but completion now also requires the request's monotonic deadline. Benchmark
+admission binds that deadline to the actual first counter sample plus the original
+ten seconds. An early Timer delivery rearms only that same owned Timer for the
+remaining interval; it cannot write a completed report. Cancellation or a changed
+owner still takes priority and retires the deadline with the request. Explicit
+trace Stop remains available before automatic completion.
+
+The [portfolio CI record](../operations/parallel-portfolio-ci-001.md#hosted-engine-lab-interval-correction)
+retains three actual hosted failures in which the successor's completed report
+covered only 9.30–9.37 seconds despite positive native tick counts. The original
+native interval assertion, its 0.25-second tolerance and 90-second readiness wait
+remain unchanged. Eight additional copied-host controls supplement the original
+forty; they do not substitute for the unchanged 44-check actual-native session.
+This is provisional Draft/HOLD source, not final joined or physical acceptance.
 
 ### Deferred restart identity after refused navigation
 

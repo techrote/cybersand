@@ -76,6 +76,9 @@ var _roster := OptionButton.new()
 var _actor_action: String = ""
 var _liquid_action := false
 var _pending_request_serial := 0
+# Presentation receipt only: do not announce a loaded start until its existing
+# owner transaction acknowledges. Failure clears this alongside that request.
+var _authored_load_notice_serial := 0
 var _instances := OptionButton.new()
 var _material := OptionButton.new()
 var _response := OptionButton.new()
@@ -84,6 +87,9 @@ var _applied_camera_mode := 0
 var _focus_pending: bool = false
 var _brush := SpinBox.new()
 var _fire := CheckButton.new()
+var _material_options := MenuButton.new()
+var _material_options_pending_sequence: int = 0
+var _material_options_startup_checked: bool = false
 var _stream := CheckButton.new()
 var _fields := {}
 var _position := []
@@ -360,6 +366,18 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 		fire_enabled = enabled
 		if not applied.is_empty(): applied.fire = enabled)
 	row.add_child(_fire)
+	_material_options.text = "Material options"
+	_material_options.focus_mode = Control.FOCUS_NONE
+	_material_options.tooltip_text = "Opt-in native experiments. Checks show acknowledged state. Compact wet/profile state is not encoded by current physical saves; incompatible changes refuse."
+	var material_popup := _material_options.get_popup()
+	material_popup.hide_on_checkable_item_selection = false
+	for item: Array in [[1,"Wet Sand / absorption"],[101,"Damp cohesion"],
+			[102,"Heat drying"],[104,"Damp quench"],[108,"Mud slurry"],
+			[2,"Behaviour evaluation profiles"]]:
+		material_popup.add_check_item(item[1],item[0])
+	material_popup.about_to_popup.connect(_refresh_material_options)
+	material_popup.id_pressed.connect(_request_material_option)
+	row.add_child(_material_options)
 	# All Water configuration and equipment live in one bounded, scrollable window.
 	# Only a single entry point remains in the Workbench toolbar.
 	water_lab.build(self)
@@ -388,6 +406,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	row.add_child(_name)
 	var save_start_button := _button(row,"Save start [Ctrl+S]",save_setup)
 	var load_start_button := _button(row,"Load start",load_setup)
+	save_start_button.tooltip_text = water_lab.AUTHORED_WATER_SCOPE
+	load_start_button.tooltip_text = water_lab.AUTHORED_WATER_SCOPE
 	add_child(_generated_dialog)
 	_generated_dialog.mount(self)
 	paint_editor = PaintEditor.new()
@@ -1208,7 +1228,8 @@ func install_generated_start(candidate: Dictionary, packet: Dictionary) -> bool:
 	# Explicit dialog confirmation is the only replacement path. No partial
 	# native writes occur before the owner's acknowledged prepared commit.
 	if not apply(candidate,false,0,false,false,packet): return false
-	message = "Installing verified GEN-007 terrain…"
+	_authored_load_feedback(true)
+	message = "Installing verified GEN-007 terrain… " + water_lab.AUTHORED_WATER_SCOPE
 	return true
 
 func new_canvas() -> bool:
@@ -1276,6 +1297,18 @@ func load_material_audition_demo(scene_id: String) -> Dictionary:
 	return {"ok":true,"status":"pending","scene_id":scene_id}
 
 func installed(candidate: Dictionary) -> void:
+	var selected_material: int = int(candidate.material)
+	# Retained-cell settings replace the native owner, not the user's paint
+	# choice. The authored setup's smaller material field cannot represent every
+	# admitted native palette ID. Bind retention to the acknowledged request;
+	# fresh Load/Restore still select the authored candidate's material.
+	if _pending_retain_generated and _pending_request_serial > 0 \
+			and _pending_request_serial == int(host.pending_microscenario_apply.get("serial",0)) \
+			and paint_editor != null and paint_editor.material_id in host.simulation_worker.paint_materials():
+		selected_material = paint_editor.material_id
+	var authored_load: bool = _authored_load_notice_serial > 0 \
+		and _authored_load_notice_serial == int(host.pending_microscenario_apply.get("serial",0))
+	_authored_load_notice_serial = 0
 	if host._owner_gameplay != null:
 		host._owner_gameplay.spawn_phase("owner_installed",0,
 			{"actor_count":candidate.actors.size(),"selected_actor":candidate.selected,
@@ -1378,8 +1411,8 @@ func installed(candidate: Dictionary) -> void:
 	host.update_worker_frame_state()
 	if paint_editor != null:
 		paint_editor.installed()
-		paint_editor.select_material(int(applied.material))
-		_material.select(_material.get_item_index(int(applied.material)))
+		paint_editor.select_material(selected_material)
+		_material.select(_material.get_item_index(selected_material))
 	# Refreshing PAINT publishes its own tool status. The acknowledged native
 	# installation, actor action and inventory receipt must remain the common
 	# Workbench status after that refresh.
@@ -1432,6 +1465,9 @@ func installed(candidate: Dictionary) -> void:
 		_select_camera_mode(2)
 		set_camera(2)
 		message = "Ambient scene ready. Play, paint Oil or Water nearby, inspect decisions, and edit Behaviour profile. Save stores the authored profile; runtime timers restart on reopen."
+	if authored_load:
+		message = "Loaded authored start · %s. Applied Water: %s. %s" % [
+			_name.text,_water_identity(host.tower_context),water_lab.AUTHORED_WATER_SCOPE]
 	if is_instance_valid(_actor_panel): _actor_panel.refresh(true)
 	if reciprocal_panel != null: reciprocal_panel.native_installed(candidate)
 	if not OS.get_environment("MAT_AUDITION_LAUNCHER_RECEIPT").is_empty():
@@ -1791,7 +1827,9 @@ func save_setup() -> bool:
 		if not error.is_empty(): return refuse(error)
 	if reciprocal_panel != null:
 		var evidence_error: String = reciprocal_panel.save_evidence(_name.text)
-		if not evidence_error.is_empty(): message=evidence_error;return true
+		if not evidence_error.is_empty():
+			message = evidence_error + ". " + water_lab.AUTHORED_WATER_SCOPE
+			return true
 	if not layered:
 		message = ("Saved flattened material start · " if not _material_baseline.is_empty() else "Saved generated starting map · " if not _generated_active.is_empty()
 			else "Saved starting setup · ") + _name.text
@@ -1803,6 +1841,13 @@ func save_setup() -> bool:
 		var material_state: Dictionary = material_audition.material_audition_state()
 		if material_state.get("changes_behavior",false):
 			message += ". Material audition profile is separate: save it in Materials Lab and reapply after loading."
+	message += ". " + water_lab.AUTHORED_WATER_SCOPE
+	return true
+
+func _authored_load_feedback(accepted: bool) -> bool:
+	if not accepted: return false
+	_authored_load_notice_serial = int(host.pending_microscenario_apply.get("serial",0))
+	message = "Opening authored start. " + water_lab.AUTHORED_WATER_SCOPE
 	return true
 
 func load_setup() -> bool:
@@ -1811,30 +1856,30 @@ func load_setup() -> bool:
 	if layered.has("error"): return refuse(layered.error)
 	if layered.get("layered",false):
 		if host.simulation_worker.has_failed(): return refuse("Restart the application before loading into a fresh native owner.")
-		return ensure_strata().load_document(layered)
+		return _authored_load_feedback(ensure_strata().load_document(layered))
 	var flattened := MaterialBaseline.read_named(_name.text)
 	if flattened.has("error"): return refuse(flattened.error)
 	if flattened.get("flattened",false):
 		if host.simulation_worker.has_failed(): return refuse("Restart the application before loading into a fresh native owner.")
-		return apply(flattened.setup,false,0,false,false,{},flattened.baseline)
+		return _authored_load_feedback(apply(flattened.setup,false,0,false,false,{},flattened.baseline))
 	var generated := GeneratedMaps.read_named(_name.text)
 	if generated.has("error"): return refuse(generated.error)
 	if generated.get("generated",false):
 		_generated_dialog.open_saved(generated.setup,generated.generation)
-		return true
+		return _authored_load_feedback(true)
 	var result := Setup.read_named(_name.text)
 	# Until the owner saves their own file of the name, "my-canvas" opens the
 	# built-in water evaluation start, "bench-canvas" the whole-engine
 	# benchmark and "stress-canvas" the heavy-activity stress start. A saved
 	# file of the name always wins.
 	if _name.text in Setup.EQUIPMENT_LABELS and not FileAccess.file_exists(Setup._path(_name.text)):
-		return load_equipment_start(_name.text)
+		return _authored_load_feedback(load_equipment_start(_name.text))
 	if (_name.text in Setup.BUILTIN_LABELS or _name.text in Setup.ACTOR_LABELS) and not FileAccess.file_exists(Setup._path(_name.text)):
 		if _liquids == null or _liquids.bridge == null: return refuse("Native policy interface unavailable.")
 		result = {"setup":Setup.builtin(_name.text,_liquids.bridge.default_liquid_policy())}
 	if result.has("error"): return refuse(result.error)
-	if host.simulation_worker.has_failed(): return host.workbench_restart(result.setup)
-	return apply(result.setup)
+	if host.simulation_worker.has_failed(): return _authored_load_feedback(host.workbench_restart(result.setup))
+	return _authored_load_feedback(apply(result.setup))
 
 func art_authoring_state() -> Dictionary:
 	var layer_guard := strata_play_edit_reason()
@@ -2375,8 +2420,56 @@ func _world_input(event: InputEvent) -> void:
 func update_camera(presentation: Dictionary = {}) -> void:
 	if not applied.is_empty() and (_camera.selected == 1 or _focus_pending): focus_selected(presentation)
 
+func _refresh_material_options() -> void:
+	if host == null or host.simulation_worker == null: return
+	var state: Dictionary = host.simulation_worker.get_material_primitives_configuration()
+	var popup := _material_options.get_popup()
+	var enabled := bool(state.get("ok",false)) and bool(state.get("available",false)) \
+		and not bool(state.get("request_pending",false)) and _material_options_pending_sequence == 0
+	for index: int in range(popup.item_count):
+		var id := popup.get_item_id(index)
+		var checked := bool(state.get("sand_wetting_enabled",false)) if id == 1 else \
+			(bool(state.get("behaviour_primitives_enabled",false)) if id == 2 else \
+			(int(state.get("absorption_mechanisms",0)) & (id - 100)) != 0)
+		popup.set_item_checked(index,checked)
+		popup.set_item_disabled(index,not enabled)
+	if not _material_options_startup_checked:
+		_material_options_startup_checked = true
+		if not str(state.get("startup_refusal","")).is_empty():
+			refuse(str(state.startup_refusal))
+	if _material_options_pending_sequence > 0:
+		var receipt: Dictionary = state.get("requests",{}).get(_material_options_pending_sequence,{})
+		if int(receipt.get("sequence",-1)) == _material_options_pending_sequence:
+			host.simulation_worker.acknowledge_material_primitives_configuration(_material_options_pending_sequence)
+			_material_options_pending_sequence = 0
+			if receipt.get("status","") == "applied":
+				message = "Native material option applied to World generation %d." % int(receipt.observed_generation)
+			else:
+				refuse(str(receipt.get("reason","Native material option did not apply.")))
+
+
+func _request_material_option(id: int) -> void:
+	if host == null or host.simulation_worker == null: return
+	var state: Dictionary = host.simulation_worker.get_material_primitives_configuration()
+	var kind := "wetting" if id == 1 else ("profiles" if id == 2 else "mechanisms")
+	var value: Variant
+	if id == 1: value = not bool(state.get("sand_wetting_enabled",false))
+	elif id == 2: value = not bool(state.get("behaviour_primitives_enabled",false))
+	elif id in [101,102,104,108]: value = int(state.get("absorption_mechanisms",0)) ^ (id - 100)
+	else: return
+	var answer: Dictionary = host.simulation_worker.queue_material_primitives_configuration(
+		kind,value,int(state.get("world_generation",-1)))
+	if answer.get("accepted",false):
+		_material_options_pending_sequence = int(answer.sequence)
+		message = "Waiting for native material-configuration acknowledgment."
+	else:
+		refuse(str(answer.get("reason","Native material option refused.")))
+	_refresh_material_options()
+
+
 func _process(_delta: float) -> void:
 	if host == null: return
+	if _material_options_pending_sequence > 0 or not _material_options_startup_checked: _refresh_material_options()
 	if actor_interaction != null: actor_interaction.poll()
 	if _ambient_overlay_id > 0 and is_instance_valid(_ambient_overlay):
 		var control: Dictionary = host.physical_actor_session.workbench_control(_ambient_overlay_id) if host.physical_actor_session != null else {}
@@ -2387,6 +2480,7 @@ func _process(_delta: float) -> void:
 	if _pending_request_serial > 0 and host.pending_microscenario_apply.is_empty():
 		if is_instance_valid(strata): strata.play_apply_failed()
 		_pending_request_serial = 0
+		_authored_load_notice_serial = 0
 		_pending_generated.clear()
 		_pending_material_baseline.clear()
 		_pending_retain_generated = false

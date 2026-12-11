@@ -185,6 +185,57 @@ class ProcessReceiptTests(unittest.TestCase):
                 build.assert_not_called()
 
 
+class IndependentLauncherBoundaryTests(unittest.TestCase):
+    """Apparatus tests only; the hosted workflow executes the actual CMD."""
+
+    def test_rejects_related_working_directory_before_launch(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            installation = root / "package with spaces"
+            installation.mkdir()
+            write_package(installation)
+            for related in (root, installation):
+                args = argparse.Namespace(output=installation, evidence=root / "evidence",
+                                          launch_cwd=related)
+                with patch.object(package.retained.subprocess, "Popen") as launch:
+                    with self.assertRaisesRegex(ValueError, "unrelated"):
+                        package.retained.smoke(args)
+                    launch.assert_not_called()
+
+    def test_rejects_previous_profile_or_diagnostics_before_launch(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            installation = root / "package"
+            installation.mkdir()
+            outside = root / "unrelated"
+            outside.mkdir()
+            write_package(installation)
+            for stale in ("profile", "profile-local", "diagnostics"):
+                old = installation / stale
+                old.mkdir()
+                args = argparse.Namespace(output=installation, evidence=root / "evidence",
+                                          launch_cwd=outside)
+                with patch.object(package.retained.subprocess, "Popen") as launch:
+                    with self.assertRaisesRegex(ValueError, "fresh installation"):
+                        package.retained.smoke(args)
+                    launch.assert_not_called()
+                old.rmdir()
+
+    def test_rejects_previous_evidence_before_launch(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            installation, outside, evidence = (root / name for name in
+                                                ("package", "unrelated", "evidence"))
+            for path in (installation, outside, evidence):
+                path.mkdir()
+            write_package(installation)
+            args = argparse.Namespace(output=installation, evidence=evidence, launch_cwd=outside)
+            with patch.object(package.retained.subprocess, "Popen") as launch:
+                with self.assertRaises(FileExistsError):
+                    package.retained.smoke(args)
+                launch.assert_not_called()
+
+
 class SourceIdentityTests(unittest.TestCase):
     def setUp(self) -> None:
         temporary = tempfile.TemporaryDirectory()

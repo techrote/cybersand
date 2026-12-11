@@ -245,6 +245,18 @@ the presentation owner has processed that completion. The same bounded wait,
 stale-source assertions, retained-prefix checks and independent native readbacks
 still apply; a timeout remains a failed functional requirement.
 
+**Parallel portfolio candidate, 6 December 2026 — Draft/HOLD:** finite-plan
+continuation also retires its current-source projection when native admission
+refuses because human authoring is already pending. The copied refusal includes
+`human_authoring_busy`; waiting for the completed native revision would leave a
+stale preview during the admitted human transaction. This does not admit another
+Art batch or change native cells. The verified prefix stays in historical
+receipts, while further construction requires fresh context and approval. The
+original `test_art_workflow_extension.gd` retains its source-drift checks and adds
+exact one-batch/preserved-prefix assertions. These checks remain part of both
+the headless and displayed creative populations; package identity and a
+headless pass alone do not qualify graphical execution or physical input.
+
 `test_art_workflow_mode_comparison.gd` starts each mode from byte-identical native
 materials and the same admitted three-stage Relay Nine proposal. Its measured
 construction route uses the shipped button signals: plan review and its actual

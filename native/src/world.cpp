@@ -1,4 +1,5 @@
 #include "cybersand/world.hpp"
+#include "cybersand/absorption.hpp"
 #include "cybersand/bit_rows.hpp"
 #include "cybersand/fnv_zero_run.hpp"
 #include "cybersand/precision_storage.hpp"
@@ -981,6 +982,11 @@ World::World(WorldConfig config)
         wave_->scratch.reserve(config_.maximum_chunk_count * 2U);
     }
     if (config_.pressure_bulk_transport) reserve_pressure_bulk();
+    const auto requested_profiles = config_.behaviour_profiles;
+    if (!set_sand_wetting_enabled(config_.sand_wetting_enabled) ||
+        !set_absorption_mechanisms(config_.absorption_mechanisms) ||
+        (requested_profiles && !set_behaviour_profiles(requested_profiles->data(), requested_profiles->size())))
+        throw std::invalid_argument("incompatible experimental material configuration");
     initialize_settled_discovery();
 }
 
@@ -1012,6 +1018,7 @@ World& World::operator=(World&&) noexcept = default;
 
 void World::enable_object_shard_mutation_watch(RectI64 bounds) {
     require_healthy();
+    if (has_material_primitives()) throw std::logic_error("experimental material profiles cannot transfer compact state into ObjectShard");
     if (tick_in_progress_ || object_shard_mutations_ != nullptr ||
         bounds.width <= 0 || bounds.height <= 0 || bounds.width > 1024 || bounds.height > 1024 ||
         bounds.x < std::numeric_limits<std::int64_t>::min() + 1024 ||
@@ -1719,9 +1726,8 @@ RenderPublishResult RenderSnapshotExchange::publish(World& world) {
                     source_y * static_cast<std::size_t>(world.config_.chunk_size) + source_x];
                 output[column * 2U] = static_cast<std::uint8_t>(cell.material_value());
                 output[column * 2U + 1U] =
-                    project_visual_state(cell.material_value(), cell.state_a_value(),
-                                         cell.state_b_value(),
-                                         world.config_.water_experiment_policy);
+                    world.render_visual_state(cell.material_value(), cell.state_a_value(),
+                                              cell.state_b_value());
             }
         }
         // BW-001: in-flight parcels are presentation-only overlays of owned state.
@@ -2025,6 +2031,65 @@ Material World::stored_material(std::int64_t x, std::int64_t y) const noexcept {
     return material_at(x, y);
 }
 
+bool World::copy_stored_authoring_row(std::int64_t x, std::int64_t y,
+    std::span<Material> materials, std::span<std::uint16_t> bodies) const noexcept {
+    const auto count = materials.size();
+    if (tick_failed_ || tick_in_progress_ || count == 0 || count > 4096U ||
+        bodies.size() != count ||
+        x > std::numeric_limits<std::int64_t>::max() - static_cast<std::int64_t>(count - 1U))
+        return false;
+
+    // Walk resident chunk-row runs, including the same Empty value as
+    // stored_material for missing chunks. Chunk storage may have state/epoch
+    // bits, so copy decoded material values, not the raw cell bytes.
+    std::size_t processed = 0;
+    while (processed < count) {
+        const auto first = address(x + static_cast<std::int64_t>(processed), y);
+        const auto* chunk = find_chunk(first.chunk);
+        const auto run = std::min(count - processed,
+            static_cast<std::size_t>(config_.chunk_size - first.local_x));
+        auto* out = materials.data() + processed;
+        if (chunk == nullptr) {
+            std::fill_n(out, run, Material::Empty);
+        } else {
+            for (std::size_t i = 0; i < run; ++i)
+                out[i] = chunk->cells[first.index + i].material_value();
+        }
+        processed += run;
+    }
+
+    // Intersect the requested row with the authoritative dense actor mask.
+    // Unsigned subtraction is well-defined even for opposite int64 extremes;
+    // only narrow a distance after proving it fits the bounded row/domain.
+    std::fill(bodies.begin(), bodies.end(), std::uint16_t{0});
+    const auto& mask = *transient_obstacles_;
+    if (mask.region.width <= 0 || mask.region.height <= 0 ||
+        y < mask.region.y) return true;
+    const auto local_y = static_cast<std::uint64_t>(y) -
+                         static_cast<std::uint64_t>(mask.region.y);
+    if (local_y >= static_cast<std::uint64_t>(mask.region.height)) return true;
+    std::size_t leading = 0;
+    if (x < mask.region.x) {
+        const auto gap = static_cast<std::uint64_t>(mask.region.x) -
+                         static_cast<std::uint64_t>(x);
+        if (gap >= count) return true;
+        leading = static_cast<std::size_t>(gap);
+    }
+    const auto first_x = x + static_cast<std::int64_t>(leading);
+    const auto local_x = static_cast<std::uint64_t>(first_x) -
+                         static_cast<std::uint64_t>(mask.region.x);
+    const auto width = static_cast<std::uint64_t>(mask.region.width);
+    if (local_x >= width) return true;
+    // configure_transient_obstacles already checks width*height against
+    // size_t and provisions body_ids. Retain the scalar query's bounds guard.
+    const auto first_index = static_cast<std::size_t>(local_y * width + local_x);
+    if (first_index >= mask.body_ids.size()) return true;
+    const auto run = std::min({count - leading,
+        static_cast<std::size_t>(width - local_x), mask.body_ids.size() - first_index});
+    std::copy_n(mask.body_ids.data() + first_index, run, bodies.data() + leading);
+    return true;
+}
+
 std::uint16_t World::stored_state_a(std::int64_t x, std::int64_t y) const noexcept {
     const auto target = address(x, y);
     const auto* chunk = find_chunk(target.chunk);
@@ -2080,6 +2145,9 @@ std::uint8_t World::deterministic_random(std::int64_t x, std::int64_t y,
 
 bool World::rule_is_active(Material material, std::uint16_t state_a_value,
                            std::uint8_t state_b_value) const noexcept {
+    // Behaviour-profiled materials always run their primitives.
+    if (behaviour_profile_count_ != 0U &&
+        behaviour_slots_[static_cast<std::size_t>(material) & 0xFFU] != kNoBehaviour) return true;
     const auto& definition = MaterialRules::descriptor(material);
     if (!definition.current_rule_available) return false;
     const auto kernel = definition.kernel;
@@ -2456,6 +2524,10 @@ void World::set_with_quantity_kind(std::int64_t x, std::int64_t y, Material mate
     }
     if (previous_material != material) {
         chunk.cells[target.index] = Chunk::Cell::for_material(material);
+        if (behaviour_slots_[static_cast<std::uint8_t>(material)] != kNoBehaviour) {
+            chunk.cells[target.index].set_state_a(behaviour_initial_a(material));
+            chunk.cells[target.index].set_state_b(behaviour_initial_b(material));
+        }
         if (material == Material::Water) {
             chunk.cells[target.index].set_state_a(config_.water_experiment_policy.maximum());
         }
@@ -2488,8 +2560,13 @@ bool World::set_cell_state(std::int64_t x, std::int64_t y, Material material,
         ((wave_ == nullptr && state_a_value > config_.water_experiment_policy.maximum()) ||
          state_b_value > config_.water_experiment_policy.coherence_ticks()))
         throw std::invalid_argument("experimental Water state out of domain");
-    if (material != Material::Water && !megaflora::is_flora(material) && state_a_value > 255)
+    if (material != Material::Water && !megaflora::is_flora(material) && state_a_value > 255 &&
+        !(config_.absorption_state_owned && absorbs_anything(material)) &&
+        behaviour_slots_[static_cast<std::uint8_t>(material)] == kNoBehaviour)
         throw std::invalid_argument("non-Water byte state out of domain");
+    if (config_.absorption_state_owned && absorbs_anything(material) &&
+        behaviour_slots_[static_cast<std::uint8_t>(material)] == kNoBehaviour && absorption_wetness(state_a_value) != 0U &&
+        absorption_profile_for_slot(material, absorption_slot(state_a_value)) == nullptr) return false;
     if (tick_failed_) return false;
     if (!valid_material(static_cast<std::uint16_t>(material))) {
         throw std::invalid_argument("invalid material identifier");
@@ -2539,6 +2616,51 @@ std::optional<RectI64> World::simulation_region() const noexcept { return simula
 
 bool World::liquid_surface_adhesion_enabled() const noexcept {
     return liquid_surface_adhesion_enabled_;
+}
+
+void World::invalidate_material_configuration() noexcept {
+    for (auto& [coord, chunk] : chunks_) {
+        (void)coord;
+        chunk->active = true;
+        chunk->quiet_ticks = 0;
+        for (auto& block : chunk->activity_blocks) { block.active = true; block.quiet_ticks = 0; }
+        chunk->dirty = true;
+        chunk->dirty_min_x = chunk->dirty_min_y = 0;
+        chunk->dirty_max_x = chunk->dirty_max_y = config_.chunk_size - 1;
+    }
+    fence_discovery(soliding::ProducerReason::SemanticFence);
+}
+
+bool World::set_sand_wetting_enabled(bool enabled) noexcept {
+    if (tick_failed_ || tick_in_progress_) return false;
+    if (enabled && object_shard_mutations_ != nullptr) return false;
+    if (enabled && behaviour_profiles_) for (const auto& p : *behaviour_profiles_)
+        if (absorbs_anything(p.material)) return false;
+    if (enabled) config_.absorption_state_owned = true;
+    if (sand_wetting_enabled_ == enabled) return true;
+    sand_wetting_enabled_ = config_.sand_wetting_enabled = enabled;
+    invalidate_material_configuration();
+    return true;
+}
+
+bool World::sand_wetting_enabled() const noexcept { return sand_wetting_enabled_; }
+
+bool World::set_absorption_mechanisms(std::uint8_t mechanisms) noexcept {
+    if (tick_failed_ || tick_in_progress_ || (mechanisms & ~kAbsorbAllMechanisms) != 0U) return false;
+    if (absorption_mechanisms_ == mechanisms) return true;
+    absorption_mechanisms_ = config_.absorption_mechanisms = mechanisms;
+    invalidate_material_configuration();
+    return true;
+}
+
+std::uint8_t World::absorption_mechanisms() const noexcept { return absorption_mechanisms_; }
+
+std::uint8_t World::render_visual_state(Material material, std::uint16_t a, std::uint8_t b) const noexcept {
+    // Profiles own compact state; legacy appearance programs must not interpret
+    // energy/heading/support as the original kernel's burn/charge state.
+    if (behaviour_slots_[static_cast<std::uint8_t>(material)] != kNoBehaviour) return 0U;
+    if (absorbs_anything(material)) return sand_wetting_enabled_ ? absorption_visual(a) : 0U;
+    return project_visual_state(material, a, b, config_.water_experiment_policy);
 }
 
 std::size_t World::transient_occupancy_capacity() const noexcept {
@@ -4172,6 +4294,7 @@ bool World::botanical_cacheable(const KernelReadCursor& cursor, Material materia
     return true;
 }
 #endif
+#include "world_behaviours.inc"
 
 bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
     const auto source_address = address(x, y);
@@ -4188,6 +4311,11 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
     if (obstacle_at(x, y) != 0U) return false;
     const auto kernel = kMaterialKernels[static_cast<std::uint8_t>(material)];
     const KernelReadCursor cursor{*this, source_chunk, source_address, x, y};
+    if (behaviour_profile_count_ != 0U) {
+        const auto slot = behaviour_slots_[static_cast<std::size_t>(material) & 0xFFU];
+        if (slot != kNoBehaviour)
+            return update_behaviours((*behaviour_profiles_)[slot], material, x, y, effects, cursor);
+    }
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
     const bool botanical = kernel == RuleKernel::Megaflora;
     const bool cache_resident = botanical && !source_chunk->botanical_noop.empty();
@@ -5458,6 +5586,15 @@ std::size_t World::current_resident_reservation_bytes() const noexcept {
 
 std::uint64_t World::state_hash() const noexcept {
     std::uint64_t hash = 1469598103934665603ULL;
+    if (has_material_primitives()) {
+        hash_integer(hash, std::uint32_t{0x4D505231U});
+        hash_integer(hash, static_cast<std::uint8_t>(sand_wetting_enabled_));
+        hash_integer(hash, static_cast<std::uint8_t>(config_.absorption_state_owned));
+        hash_integer(hash, absorption_mechanisms_);
+        hash_integer(hash, static_cast<std::uint64_t>(behaviour_profile_count_));
+        if (behaviour_profiles_) for (const auto& p : *behaviour_profiles_)
+            hash_integer(hash, behaviour_profile_fingerprint(p));
+    }
     hash_integer(hash, tick_index_);
     hash_integer(hash, completed_tick_index_);
     hash_integer(hash, static_cast<std::uint8_t>(tick_failed_));
@@ -5718,9 +5855,7 @@ void World::copy_render_cells(RectI64 region, std::span<std::uint8_t> destinatio
                 const auto& cell = chunk->cells[first.index + static_cast<std::size_t>(offset)];
                 const auto material = cell.material_value();
                 out[byte] = static_cast<std::uint8_t>(material);
-                out[byte + 1U] = project_visual_state(material, cell.state_a_value(),
-                                                      cell.state_b_value(),
-                                                      config_.water_experiment_policy);
+                out[byte + 1U] = render_visual_state(material, cell.state_a_value(), cell.state_b_value());
             }
             processed += run;
         }

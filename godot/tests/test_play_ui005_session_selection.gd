@@ -7,6 +7,7 @@ const LiquidEditor = preload("res://scripts/liquid_comparison_panel.gd")
 var desktop: Control
 var accepted_sessions: int = 0
 var native_refusals: int = 0
+var graphical_layout_assertions: int = 0
 var rows: Array[Dictionary] = []
 
 
@@ -100,6 +101,7 @@ func exercise_selection(index: int, worker: CyberSimulationWorker) -> bool:
 	# The headless display reports a 1x1 usable popup area. Only a real
 	# display can qualify window bounds; do not count a skipped check as pass.
 	if DisplayServer.get_name() != "headless":
+		graphical_layout_assertions += 1
 		expect(panel.size.y <= mini(740, root.size.y - 32)
 			and panel.build_button.get_global_rect().end.y <= panel.size.y,
 			str(rig) + ": wrapped labels cannot expand the popup or hide its action bar")
@@ -248,6 +250,8 @@ func run() -> void:
 	var launcher: Button = desktop.microscenario_panel.launch_button.get_parent().get_node("PlayableSessionLauncher")
 	expect(root.get_visible_rect().encloses(launcher.get_global_rect()),
 		"shared Play launcher remains inside the actual host viewport")
+	# Click and assert within one frame. The next frame can hold for the cold shader
+	# compile, and real desktop input during that wait must not decide this check.
 	for pressed: bool in [true, false]:
 		var mouse := InputEventMouseButton.new()
 		mouse.position = launcher.get_global_rect().get_center()
@@ -255,9 +259,9 @@ func run() -> void:
 		mouse.button_index = MOUSE_BUTTON_LEFT
 		mouse.pressed = pressed
 		root.push_input(mouse, true)
-		await process_frame
 	expect(desktop.playable_session_panel.visible,
 		"real viewport mouse entry opens the integrated selector")
+	await process_frame
 	desktop.playable_session_panel.hide()
 	for index: int in Course.MECHANICAL_PRESETS.size():
 		if not ready: break
@@ -274,5 +278,8 @@ func run() -> void:
 		"real_host":"main.tscn+CyberSimulationWorker+main-thread-Rapier",
 		"synthetic_focus_and_device_enumeration":true, "physical_gamepad_qualified":false,
 		"window_layout_checked":DisplayServer.get_name() != "headless",
+		"graphical_layout_assertions":graphical_layout_assertions,
+		"actual_window_size":[root.size.x, root.size.y],
+		"actual_viewport_size":[root.get_visible_rect().size.x, root.get_visible_rect().size.y],
 		"rendered_pacing_measured":false, "human_feel_qualified":false}))
 	quit(0 if failures == 0 else 1)

@@ -1,10 +1,14 @@
 {
   "version": 1,
-  "reviewed": "2026-12-04",
+  "reviewed": "2026-12-06",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
+    "operations/cumulative-feature-reconciliation-009.md",
     "operations/cumulative-stability008.md",
     "operations/performance-purge-007.md",
+    "systems/material-behaviour-primitives.md",
+    "operations/parallel-portfolio-ci-001.md",
+    "operations/parallel-portfolio-convergence-001.md",
     "operations/cumulative-mechanical-owner-evaluation.md",
     "architecture/workbench-mechanical-material.md",
     "architecture/cumulative-workbench-mechanics.md",
@@ -256,6 +260,7 @@
     "operations/ambient-living-workbench.md",
     "systems/strata-workbench.md",
     "systems/strata-environments.md",
+    "operations/strata-worldgen-renaissance-004.md",
     "systems/strata-authoring.md",
     "operations/strata-workbench-evaluation.md",
     "systems/strata-optics.md",
@@ -263,7 +268,14 @@
     "operations/strata-optics-evaluation.md",
     "architecture/rapier-owned-physics-sessions.md",
     "operations/rapier-adversarial-lab.md",
-    "operations/rapier-production-convergence.md"
+    "operations/rapier-production-convergence.md",
+    "operations/map-authoring-walkthrough.md",
+    "operations/map-authoring-design-and-materials.md",
+    "operations/map-authoring-native-layers-and-programmes.md",
+    "operations/map-authoring-validation-and-acceptance.md",
+    "tools/backlog-register.md",
+    "operations/water-dynamics-evaluation.md",
+    "operations/mainline-feature-evaluation.md"
   ],
   "navigation": [
     "README.md",

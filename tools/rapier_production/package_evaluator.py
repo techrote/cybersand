@@ -135,7 +135,7 @@ def write_launchers(output, source, console, profile='production-physics'):
                 & $engine --headless --audio-driver Dummy --path (Join-Path $root 'godot') --script res://tests/test_rapier_production_workbench.gd -- @ownerArguments
             }
         } else {
-            & $engine --audio-driver Dummy --path (Join-Path $root 'godot') --rendering-method gl_compatibility --resolution 1920x1080 -- --workbench @ownerArguments
+            & $engine --audio-driver Dummy --path (Join-Path $root 'godot') --rendering-method gl_compatibility --resolution 1920x1080 -- --workbench --preserve-window-geometry @ownerArguments
         }
     } elseif ($Smoke) {
 '''

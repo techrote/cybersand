@@ -10,6 +10,15 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## Cumulative feature reconciliation 009
+
+| Question | Canonical route |
+| --- | --- |
+| Which branch owns the cumulative product and stages 010–014? | [Single source authority](../operations/cumulative-feature-reconciliation-009.md#current-mandate-and-source-authority) |
+| How were native authoring, Water settings and live worker receipts reconciled? | [Foundation conflict decisions](../operations/cumulative-feature-reconciliation-009.md#foundation-conflict-decisions) |
+| Does source integration or a diagnostic compile qualify a Windows evaluator? | [Qualification limits](../operations/cumulative-feature-reconciliation-009.md#qualification-and-runtime-limits) |
+| Which PressureFlow failures remain on HOLD? | [Retained adverse evidence](../operations/cumulative-feature-reconciliation-009.md#pressureflow-hold-and-retained-adverse-evidence) |
+
 ## Cumulative stability 008
 
 | Question | Canonical route |
@@ -72,6 +81,10 @@ owns when an ordinary full-image publication can prove zero vapour contribution.
 The [lifetime table](../architecture/data-ownership-and-lifetimes.md) and
 [test guide](../operations/testing-validation-and-replay.md) distinguish that
 private proof from native authority, sticky history and final-source qualification.
+## Parallel portfolio convergence — 2026-12-06, Draft/HOLD
+
+For pending admission, runtime and Windows obligations use the [portfolio guide](../operations/parallel-portfolio-convergence-001.md). For default-off wetness, signals, support, cargo and life lanes use [material primitives](../systems/material-behaviour-primitives.md). For preserved graphical assertions and geometry use [CI convergence](../operations/parallel-portfolio-ci-001.md). Scenario receipts retain their [canonical contract](../architecture/liquid-prepared-setup-and-receipts.md).
+
 
 ## Cumulative admission recovery 002 — Draft/HOLD
 
@@ -143,6 +156,21 @@ the unchanged frozen evaluation set.
 
 The [production runbook](../operations/rapier-production-convergence.md) owns source/runtime selection, mandatory qualification, explicit limitations and physical owner acceptance. The [owned-session contract](../architecture/rapier-owned-physics-sessions.md) owns command, completed observation, native response and reconstruction semantics. [Completion questions](retrieval-questions-rapier-completion.json) are additive to the unchanged frozen evaluation set; original negative evidence remains separately attributed.
 
+## Cumulative feature evaluation (Draft/HOLD)
+
+Retrieve [the cumulative owner guide](../operations/mainline-feature-evaluation.md) for ordinary control routes, Taper Line and acceleration selectors, Strata generation, Water laws/profiles and actual-rate measurement. Retrieve [the integration record](../audits/mainline-feature-mergedown-001/README.md) for exact donor/foundation identity and qualification limits; hosted development results are not owner admission.
+
+## Polished native map authoring
+
+For composition, circulation and source-backed material exhibits, use [design and materials](../operations/map-authoring-design-and-materials.md). For four-world ownership, bounded programmes and camera/input transforms, use [native integration](../operations/map-authoring-native-layers-and-programmes.md). The [walkthrough](../operations/map-authoring-walkthrough.md) connects those stages to [source-bound validation and owner acceptance](../operations/map-authoring-validation-and-acceptance.md). The [ten focused questions](retrieval-questions-map-authoring.json) are additive to the unchanged frozen and supplementary fixtures.
+
+## Backlog review and conditional retirement
+
+Use the [source-bound portfolio guide](../tools/backlog-register.md) for complete
+pagination, exact-head reviews, applicable gate evidence and failure/artifact
+custody. [Focused questions](retrieval-questions-backlog-register.json) supplement
+the unchanged frozen sets. Branch-target metadata is not scientific execution order.
+
 ## PUBPRES mainline convergence and ordinary Workbench
 
 The [current convergence runbook](../operations/pubpres-mainline-convergence.md)
@@ -208,6 +236,8 @@ Use the [owner workflow](../operations/world-steer-architecture.md) for harvesti
 For independent native tiles, 2×2/4×4 operation, Stop/replay, P0–P3 controls, source-grounded references, blinded review and Windows evaluator custody, use the [Batch Lab guide](../operations/world-steer-batch-lab.md). This is an M0–M2 Draft/HOLD candidate; model-quality and physical owner acceptance are separate. [Focused questions](retrieval-questions-batch-lab.json) are additive.
 
 ## Editable Strata layers in ordinary Workbench
+
+For **STRATA-WORLDGEN-RENAISSANCE-004 Draft/HOLD only**, use the [seeded environment candidate guide](../operations/strata-worldgen-renaissance-004.md). It describes proposed source additions and outstanding qualification, not accepted mainline behavior.
 
 For **STRATA-THEATRE-003 Draft/HOLD**, retrieve the [optical rendering and persistence contract](../systems/strata-optics.md),
 [composition guide](../operations/strata-optical-composition.md) and [owner walkthrough](../operations/strata-optics-evaluation.md).

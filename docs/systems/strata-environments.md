@@ -14,6 +14,8 @@ This document describes the successor's authored native environment library and 
 
 The implementation remains optional. The owner accepted Strata 003 on Windows 11 with an NVIDIA TITAN RTX and authorized adoption of its complete predecessor functionality on 28 November 2026. The [combined delivery guide](../operations/ramcache-strata-integration.md) records the resulting integration and its separate qualification. These source descriptions and deterministic recipe checks do not substitute for source-bound native, graphical or packaged evidence.
 
+**Experimental successor (Draft/HOLD):** the [004 candidate guide](../operations/strata-worldgen-renaissance-004.md) describes additional seeded composition recipes and the outstanding qualification gates. It does not alter the accepted environment library or the persistent-area boundary.
+
 ## Native environment library
 
 The five recipes in `godot/data/strata2/` are original, exact native material-ID constructions. They do not import an archived SANDMAPS native canvas, Gold nomination, active architecture branch or raster screenshot. Their generator is `tools/strata2_build_showcases.py`. Existing #769 examples remain independently selectable.

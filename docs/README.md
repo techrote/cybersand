@@ -10,6 +10,10 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+## Cumulative feature reconciliation 009
+
+The [single cumulative source route](operations/cumulative-feature-reconciliation-009.md) owns the authenticated #974/#970/#971 join, restored Water controls, feature preservation and successive 010–014 admission. Existing stability and donor evidence below retain their original source scope.
+
 ## Cumulative stability and delivery 008
 
 The [current 008 route](operations/cumulative-stability008.md) owns the exact PressureFlow capacity correction, recovered benchmark diagnostics, cumulative preservation and Windows evaluation. Native correctness evidence, hosted execution, committed runtime publication and owner acceptance remain explicit separate scopes.
@@ -29,6 +33,10 @@ and compact palette alternatives remain separately selectable comparisons. The [
 and [regression map](../tools/admission_003/performance_purge_007/CYBERSAND-007-PERFORMANCE-REGRESSION-MAP.json)
 separate measured costs, inherited mechanisms and unresolved physical decisions.
 No merge or Ready transition is authorized.
+## Parallel portfolio convergence — 2026-12-06, Draft/HOLD
+
+[Portfolio join and qualification](operations/parallel-portfolio-convergence-001.md), [CI/backlog](operations/parallel-portfolio-ci-001.md), [material state](systems/material-behaviour-primitives.md) and [Workbench residuals](audits/parallel-portfolio-convergence-001/workbench-residual.md) separate current source, historical evidence and pending final admission.
+
 
 ## PressureFlow renaissance admission — 2026-12-04
 
@@ -109,6 +117,12 @@ gates, and physical Workbench comparison routes. Owner acceptance remains pendin
 **Mechanical consumer convergence — Draft/HOLD:** [native intervals and dynamic material ownership](architecture/mechanical-consumers.md), [shared environmental commands and finite actuators](architecture/mechanical-consumer-adapters.md), and [cumulative qualification and delivery](operations/mechanical-consumer-convergence.md). [Successor PR #886](https://github.com/techrote/cybersand/pull/886) is stacked on #863; physical Windows owner acceptance remains outstanding.
 
 **Rapier production convergence and completion — Draft/HOLD:** [selected backend, owned Workbench transactions, bounded reconstruction and downstream adoption](operations/rapier-production-convergence.md). [Principal PR #863](https://github.com/techrote/cybersand/pull/863) requires physical Windows owner acceptance.
+
+**Polished native map authoring:** start with the [end-to-end walkthrough](operations/map-authoring-walkthrough.md), then [design and material mechanisms](operations/map-authoring-design-and-materials.md), [existing native layers and bounded programmes](operations/map-authoring-native-layers-and-programmes.md), and [validation and owner acceptance](operations/map-authoring-validation-and-acceptance.md). These guides use the existing Deepworks host as a scoped reference; they do not provide a generic map importer or qualify a new map.
+
+**Offline portfolio review:** the [source-bound backlog register](tools/backlog-register.md)
+validates complete captured pagination, exact-head reviews and conditional retirement
+custody. It grants no admission or gate-skipping authority.
 
 **RAMCACHE and Strata accepted-feature integration:** [mission boundaries, native custody, qualification and portable delivery](operations/ramcache-strata-integration.md), [RAMCACHE controls](operations/persistent-area-ramcache-evaluation.md), and [Strata Optics Lab](operations/strata-optics-evaluation.md). The owner accepted both original evaluators; final integrated evidence remains source-specific. Classic stays default; ObjectShard M4 and ongoing PUBPRES are excluded.
 
@@ -221,6 +235,8 @@ GIP-014-goblin-002 Draft/HOLD: start with the [owner decision packet](research/g
 and [exact-source qualification and remaining acceptance](research/ambient-001/mission-ledger.md).
 
 ## Strata Theatre in ordinary Workbench
+
+Experimental successor, **Draft/HOLD**: [Strata Worldgen Renaissance 004](operations/strata-worldgen-renaissance-004.md) — seeded four-plane recipes, existing native GEN-007 district integration and outstanding graphical/platform qualification.
 
 **STRATA-THEATRE-003, owner-accepted for optional use,** adds the integrated [Strata Optics Lab](systems/strata-optics.md),
 eleven editable profiles and presentation-only depth, atmosphere and clarity controls.
@@ -961,3 +977,7 @@ source-bound Windows ZIP, sidecar and PowerShell launcher. Native feasibility,
 a qualified foreign joint, Windows graphical qualification and physical owner
 NVIDIA acceptance are separate results. Programme #704 remains Draft/HOLD;
 SWARM-004/005 historical receipts and controls retain their original scope.
+
+## Cumulative feature evaluator (Draft/HOLD)
+
+The [five-feature owner guide](operations/mainline-feature-evaluation.md) explains the ordinary integrated Workbench, explicit native authoring, seventeen Strata environments and configurable Water Lab. Its [source and qualification record](audits/mainline-feature-mergedown-001/README.md) preserves the provisional foundation barrier, donor identities, controls, adverse results and remaining Windows delivery gates. This candidate is not accepted mainline.

@@ -29,6 +29,8 @@ var _last_key: int = -1
 var _revision: int = -1
 var _started_usec: int = 0
 var _slice_started_usec: int = 0
+var _native_slices: bool = false
+var _native_slice_calls: int = 0
 
 
 static func native_materials() -> PackedInt32Array:
@@ -91,6 +93,8 @@ static func request_error(request: Dictionary) -> String:
 
 func begin(request: Dictionary, extent: Vector2i, materials: PackedInt32Array) -> void:
 	command = request
+	# Experimental only; the old compiled library and production path remain the control.
+	_native_slices = OS.get_environment("CYBERSAND_PAINT_NATIVE_SLICES") == "1"
 	_cells = request.get("cells", PackedInt32Array())
 	_region = request.get("region", Rect2i())
 	_bounds = Rect2i(Vector2i.ZERO, extent)
@@ -155,6 +159,10 @@ func step(world: Variant, context: Dictionary) -> Dictionary:
 	if command.kind == "capture" and not _bounds.encloses(_region):
 		return _finish("refused", "Capture crosses the native canvas boundary.", context)
 	var stop: int = mini(count, (applied if status == "executing" else checked) + SLICE_CELLS)
+	if _native_slices:
+		if not world.has_method("paint_authoring_slice_v1"):
+			return _finish("refused", "Experimental native authoring slice ABI is absent; install the source-matched library.", context)
+		return _step_native_slice(world, context, stop)
 	if command.kind == "capture" and world.has_method(&"capture_stored_material_slice"):
 		# The same exclusive owner and every per-slice identity/cancellation fence
 		# above still apply. Native copies only this bounded read-only slice,
@@ -228,6 +236,57 @@ func step(world: Variant, context: Dictionary) -> Dictionary:
 	return {}
 
 
+# Same owner transaction and fences as the scalar reference. The native
+# method returns only values and the exact attempted prefix of this slice.
+func _step_native_slice(world: Variant, context: Dictionary, stop: int) -> Dictionary:
+	var executing := status == "executing"
+	var capturing: bool = str(command.kind) == "capture"
+	var offset := applied if executing else checked
+	var length := stop - offset
+	var expected := PackedInt32Array()
+	if executing:
+		expected = _before.slice(offset, stop)
+	elif not _expected.is_empty():
+		expected = _expected.slice(offset, stop)
+	var row: Dictionary = world.paint_authoring_slice_v1({
+		"mode": 0 if capturing else (2 if executing else 1),
+		"length": length, "offset": offset, "last_key": -1 if executing else _last_key,
+		"revision": _revision, "tick": int(context.tick),
+		"region": _region, "cells": PackedInt32Array() if capturing else _cells.slice(offset*3, stop*3),
+		"expected": expected, "allowed": _allowed, "source_allowed": _source_allowed,
+		"protected": _guards, "paint_allowed": bool(context.get("paint_allowed",false)),
+		"erase_allowed": bool(context.get("erase_allowed",false))})
+	_native_slice_calls += 1
+	var processed: int = int(row.processed)
+	var values: PackedInt32Array = row.values
+	# The versioned source-matched method owns this bounded prefix. A malformed
+	# result is not a success; never fall back and replay a possibly written slice.
+	assert(processed >= 0 and processed <= length and values.size() >= processed)
+	if executing:
+		for i: int in processed:
+			var actual: int = values[i]
+			_after[offset+i] = actual
+			if actual != _before[offset+i]: changed += 1
+		applied += processed
+		_revision = int(row.revision)
+		context.revision = _revision
+	else:
+		for i: int in processed: _before[offset+i] = values[i]
+		checked += processed
+		_last_key = int(row.last_key)
+	if str(row.termination) != "completed":
+		return _finish(str(row.termination), str(row.reason), context)
+	if processed != length:
+		return _finish("failed", "Incomplete native slice receipt.", context)
+	maximum_slice_usec = maxi(maximum_slice_usec, Time.get_ticks_usec() - _slice_started_usec)
+	if executing and applied == count:
+		return _finish("completed", "", context)
+	if not executing and checked == count:
+		if capturing: return _finish("completed", "", context)
+		status = "executing"
+	return {}
+
+
 func _finish(termination: String, reason: String, context: Dictionary) -> Dictionary:
 	status = "partial" if applied > 0 and termination != "completed" else termination
 	var result := {"operation_id": command.operation_id, "kind": command.kind,
@@ -241,6 +300,7 @@ func _finish(termination: String, reason: String, context: Dictionary) -> Dictio
 		"recovery_possible": int(context.generation) == int(command.expected_generation) \
 			and int(context.tick) == int(command.expected_tick) and int(context.revision) == _revision and bool(context.paused) \
 			and str(context.get("error", "")).is_empty()}
+	if _native_slices: result.native_slice_calls = _native_slice_calls
 	if command.kind == "capture":
 		result.region = _region
 		result.materials = _before if status == "completed" else PackedInt32Array()

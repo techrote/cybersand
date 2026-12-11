@@ -144,7 +144,7 @@ def observer_join_seconds() -> float:
             + policy.watchdog_seconds('terminate_grace_seconds') + 1)
 
 
-def budgets(platform_name: str, group: str, shard_index: int = 0) -> dict:
+def budgets(platform_name: str, group: str, shard_index: int = 0, *, native_candidate: bool = False) -> dict:
     values = policy.identity()['watchdogs']
     cases = cohort_plan(platform_name, group, shard_index)
     cleanup = policy.godot_process_cleanup_seconds()
@@ -176,7 +176,9 @@ def budgets(platform_name: str, group: str, shard_index: int = 0) -> dict:
     # evidence upload, and a separate hosted scheduling/teardown reserve. The
     # Windows checkout configuration is one additional bounded metadata step;
     # independent readback is already counted by readback_minutes below.
-    metadata_steps = 6 if platform_name == 'win32' else 5
+    # Explicit candidate mode downloads one additional independently selected
+    # artifact. Preserve every original case, setup and readback allowance.
+    metadata_steps = (6 if platform_name == 'win32' else 5) + int(native_candidate)
     total_minutes = suite_minutes + dependency_minutes + readback_minutes + metadata_steps * metadata_minutes
     minutes = max(math.ceil(values['hosted_job_minutes']), math.ceil(total_minutes / 10) * 10)
     require(minutes <= 360, 'Shader cohort exceeds hosted capacity; split its case inventory without shrinking allowances')
@@ -189,7 +191,7 @@ def budgets(platform_name: str, group: str, shard_index: int = 0) -> dict:
             'total_stage_minutes': total_minutes, 'cases': len(cases)}
 
 
-def reducer_budget() -> dict:
+def reducer_budget(*, native_candidate: bool = False) -> dict:
     values = policy.identity()['watchdogs']
     # Six complete source/archive/image readers, then the nine cross-backend
     # comparisons. This is independent of every execution cohort's readback.
@@ -198,17 +200,17 @@ def reducer_budget() -> dict:
     dependencies = math.ceil((values['dependency_prepare_seconds'] + values['operation_seconds']
                                + values['terminate_grace_seconds']) / 60)
     metadata = math.ceil(values['operation_seconds'] / 60)
-    total = readback + dependencies + 5 * metadata
+    total = readback + dependencies + (5 + 2 * int(native_candidate)) * metadata
     minutes = math.ceil(total / 10) * 10
     require(minutes <= 360, 'Shader reducer exceeds hosted capacity; preserve reader allowances when splitting')
     return {'job_minutes': minutes, 'readback_minutes': readback, 'dependency_minutes': dependencies,
             'metadata_step_minutes': metadata, 'total_stage_minutes': total}
 
 
-def hosted_plan() -> dict:
+def hosted_plan(*, native_candidate: bool = False) -> dict:
     return {'include': [{'platform': platform_name, 'group': group, 'shard_index': index,
                          'shard_count': 2 if group == 'visual' else 1,
-                         **budgets(platform_name, group, index)}
+                         **budgets(platform_name, group, index, native_candidate=native_candidate)}
                         for platform_name in ('linux', 'win32') for group in ('visual', 'main-cache')
                         for index in range(2 if group == 'visual' else 1)]}
 

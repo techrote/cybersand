@@ -17,6 +17,10 @@ upload. It schedules no native or Rapier work, changes no simulation deadline,
 backlog, Step credit or publication acknowledgement, and introduces no worker
 access to Godot resources. It may omit only an exactly zero history pass under
 the rendering contract; all unknown cases retain the ordinary presentation path.
+## Parallel portfolio convergence — 2026-12-06, Draft/HOLD
+
+The [material configuration boundary](../operations/parallel-portfolio-convergence-001.md#controls-and-native-ownership) is a value-only, generation-fenced mailbox on the existing exclusive native owner, serviced between turns including paused turns. Main reads copies. Authoring/replacement/lease custody fences admission; bounded terminal receipts survive until acknowledged. Existing snapshot retirement and failure rules remain.
+
 
 ## PLAY native worker observation and reference measurements
 

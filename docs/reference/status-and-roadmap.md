@@ -10,6 +10,10 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## Cumulative feature reconciliation 009 — source recovery, Draft/HOLD
+
+[009](../operations/cumulative-feature-reconciliation-009.md) joins the selected stability, five-feature and portfolio implementations into one cumulative branch. Resulting-source qualification remains distinct from donor evidence. ObjectShard M5 is the next gameplay admission, followed by materials, world/environmental recovery and vehicles; PressureFlow redevelopment remains on HOLD.
+
 ## Cumulative stability 008 — construction correction and delivery
 
 [Mission 008](../operations/cumulative-stability008.md) reproduces the owner C1024 failure at attempted tick 92 and qualifies explicit C2048 for 900 native ticks at one, four and six workers, with exact conservation and worker parity. The native implementation and ordinary default remain unchanged. Benchmark recovery, extracted Windows qualification and source/runtime publication are tracked separately. Draft PR #974 is stacked on #966; owner acceptance and explicit merge authorisation remain outstanding. Deferred stress-throughput tuning is not itself an admission blocker.
@@ -32,6 +36,10 @@ Run the original repository checker and retain any input/provenance failure
 beside the separate candidate-custody result. The owner has **withheld merge
 authorization**, superseding earlier conditional grants for PR #966. Keep
 Draft/HOLD regardless of CI outcome.
+## Parallel portfolio convergence — 2026-12-06, Draft/HOLD
+
+[Draft PR #971](https://github.com/techrote/cybersand/pull/971) contains provisional P5 source convergence across eight selected donors and three lanes. CI/input/window corrections, default-off primitives and Workbench/Art residuals are implemented. The [join guide](../operations/parallel-portfolio-convergence-001.md) requires the admitted foundation and completed relevant five-feature result before final exact-source qualification. No catalogue expansion, runtime publication, Ready promotion, merge, retirement or physical acceptance is authorized.
+
 
 ## PressureFlow renaissance production admission — 2026-12-04
 
@@ -264,9 +272,19 @@ Completion-003 retains the same Draft PR and adds source-bound [admission eviden
 
 The native body preparation successor bounds clearing and traversal by the highest admitted identity while retaining all 4,097 storage slots and sparse identity semantics. Local identical-state comparisons support fresh pinned desktop qualification; their GCC 14.2 build and compiler contention do not establish release performance. Actual scene-entry qualification now covers collision-bench staging after the SceneTree root finishes attachment; fresh extracted Windows execution remains required.
 
+## Offline portfolio verification — 2026-12-04
+
+**Draft/HOLD developer tooling:** the [backlog register](../tools/backlog-register.md)
+validates complete captured PR pages and source-bound review records, including
+explicit gate and retirement custody. It changes no product input, required gate
+or owner authority. Preliminary metadata, source inspection and deep semantic
+review have separate counts.
+
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 
 **Approved integration / implemented candidate:** [RAMCACHE-STRATA-INTEGRATION-001](../operations/ramcache-strata-integration.md) integrates #745 and the complete #776/#785 Strata lineage with accepted main. The owner physically accepted both original evaluators and waived only the optional-optics 90% retention gate. Classic remains default, original failed measurements remain preserved, and persistent-area/Strata composition is explicitly refused. Current-source qualification, actual main merges and the definitive package retain separate evidence in the mission record. ObjectShard M4, PUBPRES development and deferred UX remain outside this mission.
+
+**Separate experimental successor, Draft/HOLD:** [Strata Worldgen Renaissance 004](../operations/strata-worldgen-renaissance-004.md) proposes eleven seeded environments, including a bounded native GEN-007 quarter. Source publication is not graphical qualification, portable delivery or owner admission.
 
 ## GEN-006 persistent authored areas
 

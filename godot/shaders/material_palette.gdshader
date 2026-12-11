@@ -2675,6 +2675,27 @@ bool inside_rigid_body(vec2 world_pixel, vec4 body_data, float body_rotation) {
 	return abs(local_position.x) <= half_size.x && abs(local_position.y) <= half_size.y;
 }
 
+// Darkening tint per absorbing powder and liquid slot (absorption.hpp rows).
+vec3 absorption_tint(int material_id, int slot) {
+	if (material_id == 2 && slot == 1) return vec3(0.60, 0.57, 0.53); // Sand + Brine: greyer, salt-crusted
+	if (material_id == 14) return vec3(0.55, 0.42, 0.34); // Dust + Water: brown mud
+	if (material_id == 26) return vec3(0.62, 0.66, 0.78); // Gunpowder + Water: dull, cool
+	return vec3(0.46, 0.47, 0.54); // Sand + Water
+}
+
+bool absorbs_liquid(int material_id) {
+	return material_id == 2 || material_id == 14 || material_id == 26;
+}
+
+vec4 apply_absorption_tint(vec4 colour, int material_id, float condition) {
+	if (absorbs_liquid(material_id) && condition > 0.002) {
+		int packed = int(round(condition * 255.0));
+		float wet = float(packed & 63) / 63.0;
+		colour.rgb *= mix(vec3(1.0), absorption_tint(material_id, packed >> 6), clamp(wet * 2.0, 0.0, 1.0));
+	}
+	return colour;
+}
+
 bool is_temporally_smoothed_material(int material_id) {
 	return material_id == 2
 		|| material_id == 3
@@ -3522,7 +3543,8 @@ vec4 material_colour(
 	if (!local_finish_only) {
 		colour = apply_neighbour_relief(colour, material_id, neighbours);
 	}
-	return colour;
+	// The same snapshot-local tint serves direct, cached and previous finishes.
+	return apply_absorption_tint(colour, material_id, condition);
 }
 
 #ifdef CYBER_FULL_HISTORY_TRANSPORT
@@ -3807,6 +3829,7 @@ void fragment() {
 #ifdef CYBER_BOUNDED_CROSSFADE
 			previous_colour = material_base_colour(
 				previous_material_id, previous_condition, world_pixel, previous_flair);
+			previous_colour = apply_absorption_tint(previous_colour, previous_material_id, previous_condition);
 #else
 			previous_colour = material_colour(previous_material_id, previous_condition, world_pixel, true);
 #endif

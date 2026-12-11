@@ -18,6 +18,24 @@ import run_workloads
 
 
 class QualificationGuards(unittest.TestCase):
+    def test_actual_children_receive_separate_profiles_without_inherited_owner_paths(self):
+        names = ("XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME", "APPDATA", "LOCALAPPDATA")
+        child = "import json,os,pathlib; names=" + repr(names) + "; print(json.dumps({k:os.environ[k] for k in names})); [pathlib.Path(os.environ[k], 'child-owned').write_text('ok') for k in names]"
+        with tempfile.TemporaryDirectory() as temp, redirect_stdout(io.StringIO()):
+            out = Path(temp)
+            inherited = {key: str(out / ("owner-" + key)) for key in names}
+            with patch.dict(os.environ, inherited):
+                rows = [qualify.execute(label, [sys.executable,"-c",child], out, 5)
+                        for label in ("first-profile", "second-profile")]
+            observations = [json.loads((out / (label + ".log")).read_text())
+                            for label in ("first-profile", "second-profile")]
+            for row, observed in zip(rows, observations):
+                self.assertEqual(row["status"], "pass")
+                self.assertEqual(observed, row["isolated_profile"])
+                self.assertTrue(all(observed[key] != inherited[key] for key in names))
+            self.assertTrue(all(observations[0][key] != observations[1][key] for key in names))
+            self.assertFalse(any(Path(value).exists() for value in inherited.values()))
+
     def campaign(self, divergent):
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp) / "campaign"

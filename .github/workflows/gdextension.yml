@@ -3,7 +3,7 @@ name: GDExtension build and current Godot regression
 on:
   push:
     # Owner-authorized complete qualification while the integration stays Draft.
-    branches: [main, codex/wb-art-paint-integrated-20261111, qualification/ci-renaissance-gdextension-001, integration/production-convergence-closeout-001, preflight/cumulative-production-convergence-completion-002]
+    branches: [main, codex/wb-art-paint-integrated-20261111, qualification/ci-renaissance-gdextension-001, integration/production-convergence-closeout-001, preflight/cumulative-production-convergence-completion-002, integration/mainline-feature-mergedown-001]
     paths-ignore:
       - '.github/workflows/**'
       - 'docs/**'
@@ -161,6 +161,7 @@ jobs:
           python3 tools/ci/test_execution_telemetry.py
           python3 tools/ci/test_job_performance.py
           python3 tools/ci/test_godot_job_plan.py
+          python3 tools/ci/test_mainline_feature_context.py
           python3 tools/ci/test_godot_attempt_custody.py
           python3 tools/ci/test_download_godot_custody.py
           python3 tools/ci/test_godot_scheduling.py

@@ -2,6 +2,7 @@
 
 #include "cybersand/liquid_run_receipt_native_capture.hpp"
 #include "cybersand/quantity_ledger.hpp"
+#include "cybersand/absorption.hpp"
 #include "cybersand/liquid_construction_refusal.hpp"
 #include "cybersand/pressure_setup_capacity.hpp"
 
@@ -107,8 +108,27 @@ public:
             const auto quantity_regime = config.wave_flow.enabled
                 ? normalization::WaterQuantityRegime::WaveStored16
                 : whole ? normalization::WaterQuantityRegime::WholeCell : normalization::WaterQuantityRegime::Fractional;
+            // Only native-owned experimental layouts admit the existing 16-bit
+            // lane; ordinary normalization and every Water rule stay unchanged.
+            std::array<bool, 256> wide_state_materials{};
+            if (config.sand_wetting_enabled || config.absorption_state_owned) for (const auto& row : kAbsorptionProfiles)
+                wide_state_materials[static_cast<std::uint8_t>(row.powder)] = true;
+            if (config.behaviour_profiles) {
+                if (config.behaviour_profiles->size() > kMaxBehaviourProfiles)
+                    return refused(LiquidPolicyRefusalCode::CapacityRefused, "material profile capacity exceeded");
+                for (const auto& p : *config.behaviour_profiles)
+                    wide_state_materials[static_cast<std::uint8_t>(p.material)] = true;
+            }
+            if (config.sand_wetting_enabled || config.absorption_state_owned)
+                for (const auto& cell : input.cells)
+                    if (absorbs_anything(cell.material) &&
+                        (!config.behaviour_profiles || std::none_of(config.behaviour_profiles->begin(), config.behaviour_profiles->end(),
+                            [&](const auto& row) { return row.material == cell.material; })) &&
+                        absorption_wetness(cell.state_a) != 0U &&
+                        absorption_profile_for_slot(cell.material, absorption_slot(cell.state_a)) == nullptr)
+                        return refused(LiquidPolicyRefusalCode::MalformedPolicy, "unsupported absorption slot in prepared tuple");
             auto value = normalization::PreparedSetup::prepare(input,
-                quantity_regime, opt_in, limits);
+                quantity_regime, opt_in, limits, &wide_state_materials);
             if (const auto* rejected = std::get_if<normalization::Refusal>(&value)) {
                 auto code = LiquidPolicyRefusalCode::MalformedPolicy;
                 switch (rejected->code) {

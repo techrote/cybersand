@@ -7,6 +7,9 @@
             const auto [target_x, target_y] = neighbour(start + step);
             const auto target = cursor.visible(target_x, target_y);
             if (!may_pair_react(material, target)) continue;
+            // ENDAMPEN quench belongs before the existing quantity-accounted pair write.
+            if ((is_hot(material) && absorption_quenched(target, target_x, target_y)) ||
+                (is_hot(target) && absorption_quenched(material, x, y))) continue;
             const auto reaction =
                 material_audition_pair_reaction(material, target, probability_roll);
             if (!reaction.has_value()) continue;

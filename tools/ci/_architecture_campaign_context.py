@@ -1,10 +1,13 @@
-"""Private intake registration for existing Architecture and Batch qualification.
+"""Private intake registration for retained qualification contexts.
 
-These are the producer/reopen/render groups already invoked by batch_lab/qualify.py.
-This does not add cases, reducers, fallback inputs or a general dependency system.
+Keep Architecture/Batch producer groups and selected feature protocols intact
+when their existing fixtures are discovered by the shared platform runners.
 """
 
 from pathlib import Path
+import mainline_feature_context
+import water_dynamics_context
+import creative_gallery_context
 
 
 COMPONENTS = (
@@ -106,7 +109,9 @@ PALETTE_GRAPHICAL_CASES = frozenset({"test_palette_material_domain_render",
                                   "test_palette_static_region_cache_domain_render",
                                   "test_palette_static_region_prefix_render"}) | frozenset(
     f"test_palette_material_domain_masks_batch{batch}_render" for batch in range(1, 6))
-GRAPHICAL_CASES = PUBPRES_STOCK_GRAPHICAL_CASES | PALETTE_GRAPHICAL_CASES | frozenset({
+GRAPHICAL_CASES = (PUBPRES_STOCK_GRAPHICAL_CASES | PALETTE_GRAPHICAL_CASES
+                   | mainline_feature_context.GRAPHICAL_CASES | water_dynamics_context.GRAPHICAL_CASES
+                   | creative_gallery_context.GRAPHICAL_CASES) | frozenset({
     "test_architecture_stage_render", "test_native_module_catalogue_render",
     "test_architecture_flagships_render", "test_architecture_gameplay",
     "test_architecture_gameplay_reopen", "test_architecture_collaborative_ui",
@@ -117,6 +122,12 @@ GRAPHICAL_CASES = PUBPRES_STOCK_GRAPHICAL_CASES | PALETTE_GRAPHICAL_CASES | froz
     # This existing ordinary application experiment explicitly requires real
     # rendered frames. Headless dispatch cannot qualify its original contract.
     "test_megaflora_performance_app",
+    # PLAY-UI005 contains five display-only popup/layout predicates. Keeping it
+    # headless silently omits those original obligations on both platforms.
+    "test_play_ui005_session_selection",
+    # This additive opt-in material control reads real pixels and must retain
+    # Windows ANGLE execution as well as the automatic Linux render routing.
+    "test_material_primitive_render",
 })
 
 
@@ -135,6 +146,9 @@ def scheduling_units(cases):
             raise RuntimeError("Incomplete Architecture context component; missing=" + str(sorted(set(names) - present)))
         for name in names:
             registered[name] = names
+    registered.update(mainline_feature_context.group_members(cases))
+    registered.update(water_dynamics_context.group_members(cases))
+    registered.update(creative_gallery_context.group_members(cases))
     units = []
     seen = set()
     for case in cases:
@@ -151,19 +165,23 @@ def prepare_contexts(cases, output: Path) -> dict[str, dict[str, str]]:
     scheduling_units(cases)  # Refuse a missing producer before creating context.
     selected = {case.name for case in cases}
     active = [(component, names, paths) for component, names, paths in COMPONENTS if selected.intersection(names)]
+    contexts = mainline_feature_context.prepare_contexts(cases, output)
+    contexts.update(water_dynamics_context.prepare_contexts(cases, output))
+    contexts.update(creative_gallery_context.prepare_contexts(cases, output))
     if not active:
-        return {}
+        return contexts
     root = output.resolve() / "architecture-context"
     # A reused shard directory must never let a failed producer consume an old
     # successful run's manifests or authored starts.
     root.mkdir(exist_ok=False)
-    contexts = {}
     for component, names, paths in active:
         profile = root / "userdata" / component
         overrides = {name: str(root / relative) for name, relative in paths.items()}
         overrides.update({"APPDATA": str(profile / "appdata"),
                           "LOCALAPPDATA": str(profile / "localappdata"),
-                          "XDG_DATA_HOME": str(profile / "xdg-data")})
+                          "XDG_DATA_HOME": str(profile / "xdg-data"),
+                          "XDG_CONFIG_HOME": str(profile / "xdg-config"),
+                          "XDG_CACHE_HOME": str(profile / "xdg-cache")})
         if component in {"workbench-preferences", "workbench-canvas"}:
             # Match the dedicated Workbench qualification's exact profile layout.
             overrides.update(APPDATA=str(profile / "roaming"),
@@ -184,4 +202,7 @@ def prepare_contexts(cases, output: Path) -> dict[str, dict[str, str]]:
 
 def failed_dependencies(name: str, results: list[dict]) -> list[str]:
     statuses = {row["name"]: row.get("status") for row in results if row.get("role") == "case"}
-    return [producer for producer in DEPENDENCIES.get(name, ()) if statuses.get(producer) != "passed"]
+    return ([producer for producer in DEPENDENCIES.get(name, ()) if statuses.get(producer) != "passed"]
+            + mainline_feature_context.failed_dependencies(name, results)
+            + water_dynamics_context.failed_dependencies(name, results)
+            + creative_gallery_context.failed_dependencies(name, results))

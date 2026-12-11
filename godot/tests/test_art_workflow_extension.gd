@@ -458,6 +458,8 @@ func run() -> void:
 	if not check(review.get("ok",false),"real source-drift control reviews finite plan"): finish(); return
 	var results_before := FileAccess.get_file_as_string(panel.provider.log_path).count('"kind":"collaboration_verified_result"')
 	var drift_armed := {"value":true,"queued":false}
+	var drift_batch_before: int = panel.executor.batch_sequence
+	var drift_receipt_before: int = session.receipts.size()
 	var real_drift := func() -> void:
 		if drift_armed.value and FileAccess.get_file_as_string(panel.provider.log_path).count('"kind":"collaboration_verified_result"') > results_before:
 			drift_armed.value = false
@@ -476,6 +478,8 @@ func run() -> void:
 			"phase":session.workflow_state,"status":session.status,"actual_source":source(),"expected_source":session.execution_context.get("source",{}),"last_refusal":session._last_refusal}))
 	check(drift_retired,"actual native source drift retires remaining finite authority")
 	check(view.notice.text.contains("Readback: not verified"),"real source drift retires current-source proof while preserving the verified prefix receipt")
+	check(session.stage_index==1 and panel.executor.batch_sequence==drift_batch_before+1,"competing human authoring admits no successor native Art batch")
+	check(session.receipts.size()==mini(drift_receipt_before+1,session.MAX_RECEIPTS) and session.receipts.back().verified and session.receipts.back().stage=="structure","competing human authoring preserves the acknowledged verified prefix as historical evidence")
 	var future_cells := await observe(Rect2i(320,64,8,8))
 	check(future_cells.materials.count(0)==64,"native source drift leaves the second planned stage entirely untouched")
 	var drift_cell := await observe(Rect2i(420,100,1,1))

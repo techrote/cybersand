@@ -170,6 +170,10 @@ func load_scene(index: int, wave: bool) -> bool:
 	if not await pick(bench.water_spray._scene_picker,index): return false
 	var before := int(native().get("session_generation",-1))
 	if not await click(button("Load / reset scene",lab())): return false
+	var confirmation: ConfirmationDialog = bench.water_spray._comparison_confirmation
+	if not expect(confirmation.visible and int(native().get("session_generation",-1)) == before,
+		"scene replacement waits for explicit confirmation"): return false
+	if not await click(confirmation.get_ok_button()): return false
 	if not await until(func() -> bool: return installed() and int(native().get("session_generation",-1)) > before,
 		"new native comparison World "+str(Scenes.SCENES[index].id)): return false
 	if not await close_lab(): return false
@@ -275,4 +279,4 @@ func finish() -> void:
 	await process_frame
 	await process_frame
 	print("WORKBENCH_WAVE_RENDER ",JSON.stringify({"assertions":assertions,"failures":failures,"captures":captures.size()}))
-	quit(int(failures > 0 or captures.size() != 6))
+	quit(int(failures > 0 or captures.size() != Scenes.SCENES.size()+2))
