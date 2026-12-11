@@ -21,7 +21,7 @@ func measured_call(operation: String) -> Dictionary:
 		return {}
 	# Literal accepted-main/B worker behavior: advance, construct and discard
 	# the returned snapshot. Existing step() semantics are unchanged.
-	runtime.step(1.0 / 60.0, world, frame, [])
+	runtime.call("step",1.0 / 60.0, world, frame, [])
 	return {}
 
 func probe_fixture(label: String, owners: Array) -> void:
