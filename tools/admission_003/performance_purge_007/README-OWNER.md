@@ -23,7 +23,7 @@ Extract each downloaded Actions wrapper, then its named inner ZIP into a separat
 fresh folder. No engine, DLL, Python or runtime installation is required.
 Keep the comparison kit's `engine` and `arms` folders together.
 
-The separate [Workbench/Water Lab transition evaluator](https://github.com/techrote/cybersand/actions/runs/48705969633/artifacts/16484187542) is also available. It has passed native focused controls and both ordinary launch modes. Full combined application/Water Lab acceptance is still running; C2 remains the selected candidate until that completes. Its four numbered entrypoints match the C2 standalone.
+The separate [Workbench/Water Lab transition evaluator](https://github.com/techrote/cybersand/actions/runs/48705969633/artifacts/16484187542) is also available. It has passed native focused controls and both ordinary launch modes. The combined application check failed after successful initial Water installs: the legacy snapshot omitted the pause acknowledgement field. An additive owner observer also failed to parse. C2 remains selected while a bounded correction is checked; the downloadable8eed archive is preserved unchanged. Its four numbered entrypoints match the C2 standalone.
 
 ## Ordinary play and configuration
 

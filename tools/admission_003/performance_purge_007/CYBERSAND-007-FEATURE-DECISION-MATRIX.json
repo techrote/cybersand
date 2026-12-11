@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.performance-purge007.feature-decision-matrix.v1",
-  "as_of_utc": "2026-12-11T03:53:57Z",
+  "as_of_utc": "2026-12-11T04:08:43Z",
   "disposition": "Experimental / Draft / HOLD",
   "merge_authorized": false,
   "product_source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
@@ -52,7 +52,7 @@
       "disposition": "OPTIONAL",
       "configuration": "Default OFF; rgba-only or render-union profile",
       "user_facing_benefit": "Same material evaluation and final pixels with one cached sample instead of RGB/alpha pair",
-      "performance_effect": "33 compact numerical rendered cases passed on Linux and Windows ANGLE/WARP. Conditional storage-cap benefit at 480x270 Water Feel modes1/2 remains source-demonstrated. The four actual public Apply/reset controls failed before timing because of inherited PF bulk constructor options; zero accepted frame populations. A separate native correction is being developed. No physical GPU gain has been established.",
+      "performance_effect": "33 compact numerical cases passed on Linux and Windows ANGLE/WARP. Original public Apply oncb372 failed inherited constructor options. New8eed correctly installs all4 mode1/2 worlds, but later Pause checks fail because a shared status field is omitted; zero accepted timedframes. Conditional cache-cap advantage remains source-demonstrated; no physical GPU speedup established.",
       "conditions_and_limits": "Ordinary PF mode0 already fits the paired cache at the tested normal view. The capacity cliff applies to Water Lab coverage/oriented modes1/2. Full-history original tolerance results must not be described as bit-exact. Physical performance remains unmeasured."
     },
     {
@@ -241,7 +241,7 @@
       "id": "legacy-native-water-options",
       "feature": "Legacy Water destination construction and native ownership",
       "disposition": "SIMPLIFY",
-      "configuration": "Separate delivered8eed Windows candidate: native focused and actualordinary controls passed; full combined application controls pending; C2 remains selected",
+      "configuration": "Separate delivered8eed: native and actualordinary controls passed; all8 unchanged application controls passed; additiveowner parse and four later Pause checks failed. C2 remains selected pending bounded5f successor.",
       "user_facing_benefit": "Preserves valid PressureFlow construction while allowing admitted legacy Water destinations to replace the prior world safely",
       "performance_effect": "Original four public Apply/reset cases were rejected before any accepted frame population; no FPS or solver-throughput improvement claimed",
       "conditions_and_limits": "Four bridge constructors byte-identical on accepted main. Candidate clears only destination-incompatible options and releases prior Workbench ownership only after admitted legacy replacement. Original validation and full163input custody retained."
@@ -250,10 +250,19 @@
       "id": "water-request-completion",
       "feature": "Public Water request completion and retained actor lifecycle",
       "disposition": "SIMPLIFY",
-      "configuration": "Separate delivered8eed Windows candidate: native focused and actualordinary controls passed; full combined application controls pending; C2 remains selected",
+      "configuration": "Separate delivered8eed: native and actualordinary controls passed; all8 unchanged application controls passed; additiveowner parse and four later Pause checks failed. C2 remains selected pending bounded5f successor.",
       "user_facing_benefit": "Uses existing request serial/generation authority, preserves previous actor and pause state on refusal, retires stale body/sample metadata only after success",
       "performance_effect": "Correctness and functional-access repair; no physical performance acceptance claimed",
       "conditions_and_limits": "Original Water controller, pause/Step, generation, retirement, mechanical and Main obligations remain unchanged. Additive actual512-to1024transition and unchanged four-cell Water helper must pass before recommendation."
+    },
+    {
+      "id": "generic-pause-ack-projection",
+      "feature": "Existing exclusive-owner pause acknowledgement in legacy Water snapshots",
+      "disposition": "SIMPLIFY",
+      "configuration": "Proposed successor5f1f; not yet selected or claimed passing",
+      "user_facing_benefit": "Makes already-authoritative generic Pause acknowledgement available after the old Workbench extent is correctly retired",
+      "performance_effect": "Functional status correction only; moves one existing scalar with no new copy, lock, native work or scheduler policy",
+      "conditions_and_limits": "Authenticated8eed raw shows all4 Water contexts paused but ACK field absent. Existing request and ACK writers, generation/Step fences and strict helper predicates unchanged. Exact failing source/records remain preserved; original11unticketedStep observations are not waived."
     }
   ],
   "production_godot_tree": "ee4fcd87a78e5105663fe130a65fb2d4e31b2d35",

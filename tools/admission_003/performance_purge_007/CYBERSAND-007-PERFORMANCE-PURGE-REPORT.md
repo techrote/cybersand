@@ -420,8 +420,7 @@ artifact; a concise exact extract is [here](WATERLAB-FAILURE-OPERANDS-007.json).
 
 The parent independently compared all four relevant bridge constructors, including
 legacy level import: their entire bodies are byte-identical in accepted main and
-C2. This is an inherited defect. A separate scoped native correction is under
-investigation and requires a genuinely rebuilt DLL. The helper will
+C2. This is an inherited defect. The separately built7e correction and focused native controls are complete; the combined application result is recorded below. The helper will
 not silently switch to a different bootstrap, weaken its assertions or lengthen
 the timeout to make this defect disappear. Navigation and control visibility
 passed earlier, but those checks did not exercise Apply. C2 does not change this
@@ -468,7 +467,7 @@ unknown costs, superseded packages and available recovery. PR#966 remains
 Draft/HOLD. Fresh explicit owner approval is required for any admission.
 
 
-## Water transition correction — native and portable passed, application pending
+## Water transition correction — native and portable passed, application adverse
 
 The original four-cell Water Feel control failed all four actual Apply/reset cases before any accepted frame population. Its exact refusal exposed incompatible PressureFlow construction options surviving a legacy Water world replacement. Four Bridge constructors are byte-identical on accepted main and C2; the native reset has the same configuration-family problem. The first historical introduction has not been bisected. This is an inherited functional defect, not evidence of a 006C or C2 performance regression.
 
@@ -478,7 +477,7 @@ All five unchanged native controls passed: Water Feel host76, native body roster
 
 The failed309-check/32-failure first observer remains attached: it incorrectly treated get_cells()'s R8 material projection as RG8. Only that supplemental observer was corrected, with additional explicit RG8 packet checks; no original assertion or native implementation was changed. Two preceding source-closure setup failures also remain attached. The original five passing fixtures were authenticated rather than rerun. Full details and original adverse artifacts are in [NATIVE-CONSTRUCTOR-TRANSITION-007.json](NATIVE-CONSTRUCTOR-TRANSITION-007.json).
 
-The new standalone has passed the original integrity reader and both actual000PLAY profiles, with all1,955 files and its manifest unchanged. Original material-domain/cache source guards remained active and source-bound. These launch results used WARP and are not sustained FPS or cold90 qualification. The combined app control is separately executing the unchanged Water controller, generation/Step/retirement/mechanical/Main obligations, the additive real-owner lifecycle case and four unchanged strict public WaterLab cells. C2 remains selected until that source-bound application control succeeds.
+The new standalone has passed the original integrity reader and both actual000PLAY profiles, with all1,955 files and its manifest unchanged. Original material-domain/cache source guards remained active and source-bound. These launch results used WARP and are not sustained FPS or cold90 qualification. The combined app control completed with eight unchanged original controls and import passing (884 counted assertions plus the Water controller). The additive owner fixture failed to parse due to an inferred Variant treated as an error. All four unchanged strict public WaterLab cells installed the correct world, policy and completed image, then failed the native Pause acknowledgement predicate after warmup. No timed frame population was accepted. C2 remains selected; native and ordinary-launch passes do not override this application failure.
 
 ## 006B participation semantics and retained owner decision
 
@@ -493,3 +492,13 @@ For any future006B admission, the recommended owner decision is to treat these v
 [Checkpoint013 source recovery](https://github.com/techrote/cybersand/actions/runs/48707143986/artifacts/16484044428) contains twelve independent binary patches against exact published B, selected reports and the original432-block actor-copy population. Each patch was applied to a fresh Git index and required to reproduce its complete recorded target tree. The selected C2, previous007, C1 ablation, ABC, all three donors, native/app/combined Water corrections and optional006B quiescence are included. This verification covers source recovery only.
 
 The inner ZIP is5,055,627 bytes, SHA256 `b3c1e69b6e39dd3576136b48665bc720ac45d2d0cec9e01cf7bbaf83a110c91d`. Accepted main remains its exact repository/portable reference; an attempted reverse patch deleting B's unrelated historical evidence exceeded Git's patch limit and is not delivered. Earlier local-only alternatives remain in the authenticated recovery004 bundle; they are not falsely represented as public GitHub commits. Current hosted archives retain the stated11 March2027 expiry. Git-backed reports and source branches remain separately recoverable.
+
+## Exact follow-up Water application operands
+
+[Run48706916918](https://github.com/techrote/cybersand/actions/runs/48706916918) retained its original failed status and all raw logs. An [artifact-only readback](https://github.com/techrote/cybersand/actions/runs/48710351019) authenticated the10,600,402-byte original archive and recovered all24 JSON files without rerunning the application. The full control receipt is639,613 bytes, SHA256 `86bb35bef4d73df6e7e4d3ed6cbf4fbfa477b7f11f98660e0b77d4dfea186e3a`.
+
+Each initial Water install acknowledged generation4, native tick0, the intended mode1/2 and policy/recipe hash, and completed image serial4. The final native contexts were paused and Water-active at ticks660,553,520 and713. All four omitted `workbench_pause_ack_serial`; the unchanged helper reads a missing value as-1. Source inspection identifies the projection condition: the exclusive owner already advances its pause counter for generic paused non-stepping turns, but publishes it only when Workbench extent is nonzero. Correct legacy replacement now retires that extent. The proposed correction moves the existing scalar into common snapshot publication, preserving the actual request/ACK writers, Step fences and all original predicates. The failing raw did not separately record the submitted pause ticket, so the source explanation and the observed missing field are distinguished.
+
+The one-line additive observer parser correction explicitly annotates `WeakRef`; it changes no production code or assertion. These changes are not yet represented as passing or included in the sealed8eed product. The exact observations and original hashes are in [WATER-APPLICATION-FAILURE-OPERANDS-007.json](WATER-APPLICATION-FAILURE-OPERANDS-007.json). The eleven unticketed historical Step observations remain separate and unresolved.
+
+The narrowly scoped successor `5f1f260aa4067f2a7ff6d15bbc8aac24e59e77db` (Godot tree `857687808d0baa1717b62724a998398e4cff120a`) has been independently source-reviewed by the parent and native specialist. Relative to8eed, only the existing scalar publication and the additive owner fixture change. Actual successor results and a separately named portable remain pending; source review is not execution acceptance.

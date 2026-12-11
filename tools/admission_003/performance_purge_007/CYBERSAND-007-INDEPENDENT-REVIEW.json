@@ -1,6 +1,6 @@
 {
   "schema": "cybersand007.parent-independent-review.v1",
-  "as_of_utc": "2026-12-11T03:53:57Z",
+  "as_of_utc": "2026-12-11T04:08:43Z",
   "reviewer": "supervising parent, independently fetched public source and hosted receipts",
   "c2": {
     "source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
@@ -411,5 +411,43 @@
       }
     ],
     "conclusion": "Task-claim scheduling observations; original physical-work require predicates remain distinct from the frozen false equality audit. No waiver granted."
+  },
+  "water_application_failure_parent_readback": {
+    "artifact": {
+      "id": 16485171874,
+      "bytes": 10600402,
+      "sha256": "5574ab430d114ca217f29ce27927d60278cc10416dd24aac78290ce3c8975aa9",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48706916918/artifacts/16485171874"
+    },
+    "readback": {
+      "run": 48710351019,
+      "job": 149731793812,
+      "source": "80e5eaed2434fd39e0c7f650a737720ba2bce67e",
+      "status": "passed",
+      "application_executed": false,
+      "artifact": 16485845204,
+      "bytes": 362632,
+      "sha256": "db071a3bb09fd750045b9c92d75895b25b11e6864b376ae26f2ee3b371b89ac8",
+      "raw_json_preserved": 24
+    },
+    "original_control_sha256": "86bb35bef4d73df6e7e4d3ed6cbf4fbfa477b7f11f98660e0b77d4dfea186e3a",
+    "source_runtime_unchanged": true,
+    "scope": "Independent parent parsed original completed job log, artifact metadata and authenticated raw control/gameplay records. No original predicate, timeout or failed result changed."
+  },
+  "pause_projection_successor": {
+    "source": "5f1f260aa4067f2a7ff6d15bbc8aac24e59e77db",
+    "tree": "bd4946489c2aee02138039933bf5079969dfc74b",
+    "godot_tree": "857687808d0baa1717b62724a998398e4cff120a",
+    "changed_paths": [
+      "godot/scripts/simulation_worker.gd",
+      "godot/tests/test_waterlab_owner_transition_007.gd"
+    ],
+    "native_unchanged": true,
+    "status": "source reviewed; not runtime accepted",
+    "parent": "8eed45faa2033888e109a1a907e84950cec386f6",
+    "review": "Parent compared exact8eed ancestor→5f1f diff and full additivefixture tail. Worker change only moves existing scalar from conditional Workbench block into common lab_context. Existing writers/locks/Step authority untouched; new fixture strengthens fresh ticket proof. No originalhelper/predicate edits.",
+    "old_worker_blob": "4622872c203d67e1370edea9654f9ab7bcf1a874",
+    "new_worker_blob": "ab22c11d87f48c7aac584987ba4f24437450e7f2",
+    "new_fixture_blob": "473fea0eaa02d4e65972199330b1e8a234bf54d9"
   }
 }

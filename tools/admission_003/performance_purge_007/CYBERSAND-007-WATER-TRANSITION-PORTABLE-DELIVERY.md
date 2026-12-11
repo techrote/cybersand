@@ -1,6 +1,6 @@
 # Separate Workbench and Water Lab transition portable
 
-**Ordinary Windows launch and complete package integrity passed. Experimental / Draft / HOLD.** Direct native transition controls also passed. Recommendation as the selected application remains on hold until the separate public Water Lab and application lifecycle campaign passes.
+**Ordinary Windows launch and complete package integrity passed. Experimental / Draft / HOLD.** Direct native transition controls also passed. The subsequent public Water Lab application campaign failed, so recommendation as the selected application and release of its Water Feel add-on remain on hold.
 
 [Download the candidate archive](https://github.com/techrote/cybersand/actions/runs/48705969633/artifacts/16484187542). Extract the GitHub wrapper, then extract `CYBERSAND-007-Workbench-WaterLab-Candidate-Windows.zip` into a fresh folder. Start `000PLAY.bat` for ordinary Workbench play. Existing Kit004 and C2 folders remain independent.
 
@@ -36,7 +36,9 @@ The separate [native transition campaign](https://github.com/techrote/cybersand/
 
 The [12,842,598-byte native control archive](https://github.com/techrote/cybersand/actions/runs/48706775448/artifacts/16482763829), SHA256 `442458cfcb13bc65ba09db174821d1a5fbec7688622685bdeedf066c41a97748`, also preserves the earlier failed additive observer and its 32 assertions. That observer confused R8 cell data with an RG8 render snapshot; the corrected observer passed without changing production source or rebuilding the DLL. The original native cases had already passed.
 
-The combined application campaign at [run 48706916918](https://github.com/techrote/cybersand/actions/runs/48706916918) is separate. Its public Apply/reset, refusal/resume, reference body, original application controls and four strict Water Lab cells remain pending at this checkpoint. Ordinary playability does not substitute for those outcomes.
+The combined application campaign at [run 48706916918](https://github.com/techrote/cybersand/actions/runs/48706916918) completed with a failed overall result. Its original import, six original application cases, production-owned retirement variant and Main60 processes completed successfully. The exact control receipt's separate case-reader fields remain pending authenticated operand extraction. Seven counted original cases account for 884 assertions; the Water Feel controller also passed its unnumbered lifecycle checks. The additive owner test stopped at a Variant inference parse error, before exercising its behavior. All four coverage/oriented paired/RGBA cells stopped at the native Pause acknowledgement after warmup and recorded zero timed frames. These observations do not establish a rendering performance result or the root cause of the pause failure.
+
+[The complete adverse application archive](https://github.com/techrote/cybersand/actions/runs/48706916918/artifacts/16485171874) is 10,600,402 bytes, SHA256 `5574ab430d114ca217f29ce27927d60278cc10416dd24aac78290ce3c8975aa9`. It remains preserved. The separate Water Feel owner launcher is source-only and has not been released or executed. Its validation requires a successful complete application gate; this failed result cannot satisfy it. The sealed portable and its earlier ordinary launch results remain unchanged.
 
 ## Controls and comparison scope
 

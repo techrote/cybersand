@@ -1,0 +1,59 @@
+diff --git a/godot/scripts/simulation_worker.gd b/godot/scripts/simulation_worker.gd
+index 4622872c203d67e1370edea9654f9ab7bcf1a874..ab22c11d87f48c7aac584987ba4f24437450e7f2 100644
+--- a/godot/scripts/simulation_worker.gd
++++ b/godot/scripts/simulation_worker.gd
+@@ -5293,6 +5293,8 @@ func _publish_snapshot(
+ 	snapshot.lab_context = {
+ 		"tick":snapshot.tick_index,
+ 		"paused":paused,
++		# The existing frame-pause ticket also belongs to admitted Water/Lab Worlds.
++		"workbench_pause_ack_serial":_workbench_pause_ack_serial,
+ 		"visited_cells":snapshot.scanned_last_tick,
+ 		"active_blocks":snapshot.active_blocks_last_tick,
+ 		"moves":snapshot.moves_last_tick,
+@@ -5382,7 +5384,6 @@ func _publish_snapshot(
+ 		snapshot.lab_context["workbench_emitters"] = _workbench_emitter_receipts.duplicate(true)
+ 		_mutex.unlock()
+ 		snapshot.lab_context["workbench_step_serial"] = _workbench_step_serial
+-		snapshot.lab_context["workbench_pause_ack_serial"] = _workbench_pause_ack_serial
+ 		if _world.has_method(&"get_water_spray"):
+ 			var spray: Dictionary = _world.get_water_spray()
+ 			spray["receipt"] = _water_spray_receipt.duplicate(true)
+diff --git a/godot/tests/test_waterlab_owner_transition_007.gd b/godot/tests/test_waterlab_owner_transition_007.gd
+index 6650b7e63c425bf19aca38c9037241c6303f7111..473fea0eaa02d4e65972199330b1e8a234bf54d9 100644
+--- a/godot/tests/test_waterlab_owner_transition_007.gd
++++ b/godot/tests/test_waterlab_owner_transition_007.gd
+@@ -61,6 +61,8 @@ func census() -> Dictionary:
+ 		"snapshot_generation":snapshot.physics_world_generation if snapshot != null else -1,
+ 		"snapshot_tick":snapshot.tick_index if snapshot != null else -1,
+ 		"snapshot_serial":snapshot.serial if snapshot != null else -1,
++		"pause_request_serial":worker.workbench_pause_request_serial() if worker != null else -1,
++		"snapshot_pause_ack_serial":int(snapshot.lab_context.get("workbench_pause_ack_serial",-1)) if snapshot != null else -1,
+ 		"request_serial":host.tower_context.get("scenario_request_serial",0),
+ 		"request_applied":host.tower_context.get("scenario_request_applied",false),
+ 		"status":host.tower_context.get("status",""),
+@@ -288,7 +290,7 @@ func run() -> void:
+ 	refused_snapshot=host.latest_snapshot
+ 
+ 	before=retained_identity()
+-	var retained_actor := weakref(host.physical_actor_session)
++	var retained_actor: WeakRef = weakref(host.physical_actor_session)
+ 	var generation: int = int(before.generation)
+ 	var uploaded: int = host.last_uploaded_render_snapshot_serial
+ 	var accepted_serial := submit(resolved)
+@@ -342,9 +344,14 @@ func run() -> void:
+ 	if not await until(func() -> bool: return int(worker.paint_state().get("tick",-1))>=water_tick+3 \
+ 		and host.latest_snapshot.rigid_body_results.size()==27 and not worker.has_failed(),
+ 		"accepted Water and reference bodies complete actual native work"): await finish();return
++	var before_water_pause: int = worker.workbench_pause_request_serial()
+ 	if not check(bench.toggle_pause(),"Water ordinary Pause accepts"): await finish();return
++	var water_pause_request: int = worker.workbench_pause_request_serial()
++	if not check(water_pause_request>before_water_pause,"Water Pause submits a fresh existing owner ticket"): await finish();return
+ 	if not await until(func() -> bool: return host.latest_snapshot.paused \
+-		and bool(worker.paint_state().get("paused",false)),"Water native pause acknowledges"): await finish();return
++		and bool(worker.paint_state().get("paused",false)) \
++		and int(host.latest_snapshot.lab_context.get("workbench_pause_ack_serial",-1))>=water_pause_request,
++		"Water native pause and exact existing ticket acknowledge"): await finish();return
+ 	records.append({"phase":"reference_body_water","actual":census()})
+ 	await finish()
+ 

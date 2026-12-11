@@ -1,0 +1,593 @@
+{
+  "schema": "cybersand007.water-transition-application-adverse.v2",
+  "as_of_utc": "2026-12-11T04:04:47Z",
+  "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+  "tree": "9c38075f3ed762ff246de1948956bdb9801c70ed",
+  "godot_tree": "9239816519d61fb53ce59486864abb722cddeb04",
+  "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+  "native_sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e",
+  "run": 48706916918,
+  "job": 149720300945,
+  "status": "FAILED",
+  "source_runtime_unchanged": true,
+  "original_tests_unchanged": true,
+  "original_watchdogs_unchanged": true,
+  "artifact": {
+    "id": 16485171874,
+    "bytes": 10600402,
+    "sha256": "5574ab430d114ca217f29ce27927d60278cc10416dd24aac78290ce3c8975aa9",
+    "url": "https://github.com/techrote/cybersand/actions/runs/48706916918/artifacts/16485171874"
+  },
+  "cases": [
+    {
+      "name": "import",
+      "failed": false,
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 15.883,
+      "natural_completion": true,
+      "log_sha256": "f9b6e5d444e3d6a7f55ca3516e48e5a391279282426288a0d3c412d34e08a92f"
+    },
+    {
+      "name": "test_water_feel_controller",
+      "failed": false,
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 6.064,
+      "natural_completion": true,
+      "log_sha256": "5598f8bc94cdf9b774d1b91fe28da30001352477aaa2ded069c40b949d6952eb"
+    },
+    {
+      "name": "test_render_world_generation",
+      "failed": false,
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 5.969,
+      "natural_completion": true,
+      "log_sha256": "5e1cc138cdf98b6b15c11da3b41ac9d7972ef00e00164c6fae62ccfc8c5599c4"
+    },
+    {
+      "name": "test_workbench_step_completion_admission",
+      "failed": false,
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 9.125,
+      "natural_completion": true,
+      "log_sha256": "1439ea027cff39da8783af580e8e25e394f03b142ec665c6f03b6e1590761372"
+    },
+    {
+      "name": "test_workbench_response_retirement",
+      "failed": false,
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 6.526,
+      "natural_completion": true,
+      "log_sha256": "603b75ae838b260442d10fe038713ec94d7038734da13f972b77bede6fcc6b68"
+    },
+    {
+      "name": "test_liquid_water_reference_body",
+      "failed": false,
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 18.704,
+      "natural_completion": true,
+      "log_sha256": "98e926fe7d3bb8b82b8690376bfb21066498c32905a5404285b7ebdf67343caf"
+    },
+    {
+      "name": "test_cumulative_mechanical_scene_lifecycle",
+      "failed": false,
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 18.874,
+      "natural_completion": true,
+      "log_sha256": "5d4518651f910eab5af1a0c09be0c351607928abbfd9cf72aa88fcb7d1274d19"
+    },
+    {
+      "name": "test_workbench_response_retirement_production_owned",
+      "failed": false,
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 6.426,
+      "natural_completion": true,
+      "log_sha256": "c30777839a5114ca3357671d097de35c5e7d6afe463edda65e4b94deeec0a4bd"
+    },
+    {
+      "name": "test_cumulative_mechanical_workbench",
+      "failed": false,
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 51.976,
+      "natural_completion": true,
+      "log_sha256": "a12b5897982c35e09d46d10f37e853972f88def1c67cfedf160a59b13bd3cb3a"
+    },
+    {
+      "name": "test_waterlab_owner_transition_007",
+      "failed": true,
+      "status": "failed",
+      "returncode": 1,
+      "seconds": 0.388,
+      "natural_completion": true,
+      "log_sha256": "a66084f7bcc1db159a2819834225763f949d4a0b710839777bc55fa54c302e0b"
+    }
+  ],
+  "raw_control_sha256": "86bb35bef4d73df6e7e4d3ed6cbf4fbfa477b7f11f98660e0b77d4dfea186e3a",
+  "four_cells": [
+    {
+      "fixture": "waterlab-coverage",
+      "profile": "waterlab-paired",
+      "failures": [
+        "native Pause acknowledgement: timeout"
+      ],
+      "frames": 0,
+      "raw_member": "application-control/waterlab-00-waterlab-coverage-paired/gameplay.json",
+      "raw_sha256": "e33654ffc3d53fbe7e48ddd3add0e1b5550dd7fccbc7386812562389eece114a",
+      "before": {
+        "paused": true,
+        "tick": 0,
+        "water_active": false,
+        "workbench_pause_ack_serial": 1,
+        "scenario_request_serial": 2,
+        "scenario_request_applied": true
+      },
+      "after": {
+        "paused": true,
+        "tick": 660,
+        "water_active": true,
+        "scenario_request_serial": 3,
+        "scenario_request_applied": true,
+        "water_policy_hash": "b1e1e46d78fa5fe5d0c54e47d05008345dde3bbdcff45e62eff394cd541bf486",
+        "water_recipe_hash": "eee3cfe2c08a181509f56848dbc8229c92bd94495c990fa09a6a96c933d79a37"
+      },
+      "after_ack_field_present": false,
+      "installations": [
+        {
+          "actual": {
+            "bench_applied_empty": false,
+            "bench_busy": false,
+            "bench_present": true,
+            "camera": [
+              0,
+              0
+            ],
+            "camera_follow": false,
+            "generation": 4,
+            "host_paused": true,
+            "logical_view": [
+              480,
+              270
+            ],
+            "mode": 1,
+            "native_paint_state": {
+              "art_busy": false,
+              "authoring_generation": 1,
+              "busy": false,
+              "epoch": 7,
+              "erase_allowed": true,
+              "error": "Controlled Water experiments do not admit construction edits.",
+              "executing": false,
+              "extent": "(0, 0)",
+              "flatten_busy": false,
+              "generation": 4,
+              "legacy_busy": false,
+              "paint_allowed": true,
+              "paused": true,
+              "queued": false,
+              "receipt_ready": false,
+              "result_operation_id": 0,
+              "revision": 4,
+              "settings_revision": 3,
+              "status": "idle",
+              "tick": 0,
+              "transition_busy": false
+            },
+            "panel_visible": false,
+            "paused": true,
+            "pending_apply": false,
+            "pending_microscenario_apply": {},
+            "pending_water_apply": {},
+            "policy": {
+              "coherence_ticks": 7,
+              "interface_mode": "coverage",
+              "mass_bits": 5,
+              "render_fill_levels": 4,
+              "rest_policy": "current-normalized-v1",
+              "scenario_id": "fast-dump",
+              "seed": 441,
+              "version": 1
+            },
+            "policy_hash": "b1e1e46d78fa5fe5d0c54e47d05008345dde3bbdcff45e62eff394cd541bf486",
+            "recipe_hash": "eee3cfe2c08a181509f56848dbc8229c92bd94495c990fa09a6a96c933d79a37",
+            "revision": 4,
+            "snapshot_generation": 4,
+            "snapshot_paused": true,
+            "snapshot_present": true,
+            "snapshot_serial": 2229,
+            "snapshot_tick": 0,
+            "tick": 0,
+            "uploaded_generation": 4,
+            "uploaded_revision": 4,
+            "uploaded_serial": 4,
+            "water_active": true,
+            "world_extent": [
+              1024,
+              1024
+            ]
+          },
+          "elapsed_usec": 315285,
+          "expected_mode": 1,
+          "expected_policy_hash": "b1e1e46d78fa5fe5d0c54e47d05008345dde3bbdcff45e62eff394cd541bf486",
+          "expected_recipe_hash": "eee3cfe2c08a181509f56848dbc8229c92bd94495c990fa09a6a96c933d79a37",
+          "phase": "initial_apply",
+          "previous_generation": 3,
+          "previous_uploaded_serial": 3,
+          "status": "acknowledged"
+        }
+      ]
+    },
+    {
+      "fixture": "waterlab-coverage",
+      "profile": "waterlab-rgba",
+      "failures": [
+        "native Pause acknowledgement: timeout"
+      ],
+      "frames": 0,
+      "raw_member": "application-control/waterlab-01-waterlab-coverage-rgba/gameplay.json",
+      "raw_sha256": "78f6dae5bddffbcef00935cd341644316e8e307bd439ea8a80b2187a8770f5d5",
+      "before": {
+        "paused": true,
+        "tick": 0,
+        "water_active": false,
+        "workbench_pause_ack_serial": 1,
+        "scenario_request_serial": 2,
+        "scenario_request_applied": true
+      },
+      "after": {
+        "paused": true,
+        "tick": 553,
+        "water_active": true,
+        "scenario_request_serial": 3,
+        "scenario_request_applied": true,
+        "water_policy_hash": "b1e1e46d78fa5fe5d0c54e47d05008345dde3bbdcff45e62eff394cd541bf486",
+        "water_recipe_hash": "eee3cfe2c08a181509f56848dbc8229c92bd94495c990fa09a6a96c933d79a37"
+      },
+      "after_ack_field_present": false,
+      "installations": [
+        {
+          "actual": {
+            "bench_applied_empty": false,
+            "bench_busy": false,
+            "bench_present": true,
+            "camera": [
+              0,
+              0
+            ],
+            "camera_follow": false,
+            "generation": 4,
+            "host_paused": true,
+            "logical_view": [
+              480,
+              270
+            ],
+            "mode": 1,
+            "native_paint_state": {
+              "art_busy": false,
+              "authoring_generation": 1,
+              "busy": false,
+              "epoch": 7,
+              "erase_allowed": true,
+              "error": "Controlled Water experiments do not admit construction edits.",
+              "executing": false,
+              "extent": "(0, 0)",
+              "flatten_busy": false,
+              "generation": 4,
+              "legacy_busy": false,
+              "paint_allowed": true,
+              "paused": true,
+              "queued": false,
+              "receipt_ready": false,
+              "result_operation_id": 0,
+              "revision": 4,
+              "settings_revision": 3,
+              "status": "idle",
+              "tick": 0,
+              "transition_busy": false
+            },
+            "panel_visible": false,
+            "paused": true,
+            "pending_apply": false,
+            "pending_microscenario_apply": {},
+            "pending_water_apply": {},
+            "policy": {
+              "coherence_ticks": 7,
+              "interface_mode": "coverage",
+              "mass_bits": 5,
+              "render_fill_levels": 4,
+              "rest_policy": "current-normalized-v1",
+              "scenario_id": "fast-dump",
+              "seed": 441,
+              "version": 1
+            },
+            "policy_hash": "b1e1e46d78fa5fe5d0c54e47d05008345dde3bbdcff45e62eff394cd541bf486",
+            "recipe_hash": "eee3cfe2c08a181509f56848dbc8229c92bd94495c990fa09a6a96c933d79a37",
+            "revision": 4,
+            "snapshot_generation": 4,
+            "snapshot_paused": true,
+            "snapshot_present": true,
+            "snapshot_serial": 3771,
+            "snapshot_tick": 0,
+            "tick": 0,
+            "uploaded_generation": 4,
+            "uploaded_revision": 4,
+            "uploaded_serial": 4,
+            "water_active": true,
+            "world_extent": [
+              1024,
+              1024
+            ]
+          },
+          "elapsed_usec": 309050,
+          "expected_mode": 1,
+          "expected_policy_hash": "b1e1e46d78fa5fe5d0c54e47d05008345dde3bbdcff45e62eff394cd541bf486",
+          "expected_recipe_hash": "eee3cfe2c08a181509f56848dbc8229c92bd94495c990fa09a6a96c933d79a37",
+          "phase": "initial_apply",
+          "previous_generation": 3,
+          "previous_uploaded_serial": 3,
+          "status": "acknowledged"
+        }
+      ]
+    },
+    {
+      "fixture": "waterlab-oriented",
+      "profile": "waterlab-rgba",
+      "failures": [
+        "native Pause acknowledgement: timeout"
+      ],
+      "frames": 0,
+      "raw_member": "application-control/waterlab-02-waterlab-oriented-rgba/gameplay.json",
+      "raw_sha256": "4859008e57f1aea5fcecffd96cad2285555baddede0b46b2b2057c542f53ea1a",
+      "before": {
+        "paused": true,
+        "tick": 0,
+        "water_active": false,
+        "workbench_pause_ack_serial": 1,
+        "scenario_request_serial": 2,
+        "scenario_request_applied": true
+      },
+      "after": {
+        "paused": true,
+        "tick": 520,
+        "water_active": true,
+        "scenario_request_serial": 3,
+        "scenario_request_applied": true,
+        "water_policy_hash": "9972fbdf7198ef8cfb26e2eba0d33eebf77758c07d7cd06b7ec12f6c163aa3b9",
+        "water_recipe_hash": "eee3cfe2c08a181509f56848dbc8229c92bd94495c990fa09a6a96c933d79a37"
+      },
+      "after_ack_field_present": false,
+      "installations": [
+        {
+          "actual": {
+            "bench_applied_empty": false,
+            "bench_busy": false,
+            "bench_present": true,
+            "camera": [
+              0,
+              0
+            ],
+            "camera_follow": false,
+            "generation": 4,
+            "host_paused": true,
+            "logical_view": [
+              480,
+              270
+            ],
+            "mode": 2,
+            "native_paint_state": {
+              "art_busy": false,
+              "authoring_generation": 1,
+              "busy": false,
+              "epoch": 7,
+              "erase_allowed": true,
+              "error": "Controlled Water experiments do not admit construction edits.",
+              "executing": false,
+              "extent": "(0, 0)",
+              "flatten_busy": false,
+              "generation": 4,
+              "legacy_busy": false,
+              "paint_allowed": true,
+              "paused": true,
+              "queued": false,
+              "receipt_ready": false,
+              "result_operation_id": 0,
+              "revision": 4,
+              "settings_revision": 3,
+              "status": "idle",
+              "tick": 0,
+              "transition_busy": false
+            },
+            "panel_visible": false,
+            "paused": true,
+            "pending_apply": false,
+            "pending_microscenario_apply": {},
+            "pending_water_apply": {},
+            "policy": {
+              "coherence_ticks": 7,
+              "interface_mode": "oriented",
+              "mass_bits": 5,
+              "render_fill_levels": 4,
+              "rest_policy": "current-normalized-v1",
+              "scenario_id": "fast-dump",
+              "seed": 441,
+              "version": 1
+            },
+            "policy_hash": "9972fbdf7198ef8cfb26e2eba0d33eebf77758c07d7cd06b7ec12f6c163aa3b9",
+            "recipe_hash": "eee3cfe2c08a181509f56848dbc8229c92bd94495c990fa09a6a96c933d79a37",
+            "revision": 4,
+            "snapshot_generation": 4,
+            "snapshot_paused": true,
+            "snapshot_present": true,
+            "snapshot_serial": 4418,
+            "snapshot_tick": 0,
+            "tick": 0,
+            "uploaded_generation": 4,
+            "uploaded_revision": 4,
+            "uploaded_serial": 4,
+            "water_active": true,
+            "world_extent": [
+              1024,
+              1024
+            ]
+          },
+          "elapsed_usec": 311619,
+          "expected_mode": 2,
+          "expected_policy_hash": "9972fbdf7198ef8cfb26e2eba0d33eebf77758c07d7cd06b7ec12f6c163aa3b9",
+          "expected_recipe_hash": "eee3cfe2c08a181509f56848dbc8229c92bd94495c990fa09a6a96c933d79a37",
+          "phase": "initial_apply",
+          "previous_generation": 3,
+          "previous_uploaded_serial": 3,
+          "status": "acknowledged"
+        }
+      ]
+    },
+    {
+      "fixture": "waterlab-oriented",
+      "profile": "waterlab-paired",
+      "failures": [
+        "native Pause acknowledgement: timeout"
+      ],
+      "frames": 0,
+      "raw_member": "application-control/waterlab-03-waterlab-oriented-paired/gameplay.json",
+      "raw_sha256": "70b9da29d850163a2eff989f895d0094291d5dfed085b9abe6aacf94cd65b429",
+      "before": {
+        "paused": true,
+        "tick": 0,
+        "water_active": false,
+        "workbench_pause_ack_serial": 1,
+        "scenario_request_serial": 2,
+        "scenario_request_applied": true
+      },
+      "after": {
+        "paused": true,
+        "tick": 713,
+        "water_active": true,
+        "scenario_request_serial": 3,
+        "scenario_request_applied": true,
+        "water_policy_hash": "9972fbdf7198ef8cfb26e2eba0d33eebf77758c07d7cd06b7ec12f6c163aa3b9",
+        "water_recipe_hash": "eee3cfe2c08a181509f56848dbc8229c92bd94495c990fa09a6a96c933d79a37"
+      },
+      "after_ack_field_present": false,
+      "installations": [
+        {
+          "actual": {
+            "bench_applied_empty": false,
+            "bench_busy": false,
+            "bench_present": true,
+            "camera": [
+              0,
+              0
+            ],
+            "camera_follow": false,
+            "generation": 4,
+            "host_paused": true,
+            "logical_view": [
+              480,
+              270
+            ],
+            "mode": 2,
+            "native_paint_state": {
+              "art_busy": false,
+              "authoring_generation": 1,
+              "busy": false,
+              "epoch": 7,
+              "erase_allowed": true,
+              "error": "Controlled Water experiments do not admit construction edits.",
+              "executing": false,
+              "extent": "(0, 0)",
+              "flatten_busy": false,
+              "generation": 4,
+              "legacy_busy": false,
+              "paint_allowed": true,
+              "paused": true,
+              "queued": false,
+              "receipt_ready": false,
+              "result_operation_id": 0,
+              "revision": 4,
+              "settings_revision": 3,
+              "status": "idle",
+              "tick": 0,
+              "transition_busy": false
+            },
+            "panel_visible": false,
+            "paused": true,
+            "pending_apply": false,
+            "pending_microscenario_apply": {},
+            "pending_water_apply": {},
+            "policy": {
+              "coherence_ticks": 7,
+              "interface_mode": "oriented",
+              "mass_bits": 5,
+              "render_fill_levels": 4,
+              "rest_policy": "current-normalized-v1",
+              "scenario_id": "fast-dump",
+              "seed": 441,
+              "version": 1
+            },
+            "policy_hash": "9972fbdf7198ef8cfb26e2eba0d33eebf77758c07d7cd06b7ec12f6c163aa3b9",
+            "recipe_hash": "eee3cfe2c08a181509f56848dbc8229c92bd94495c990fa09a6a96c933d79a37",
+            "revision": 4,
+            "snapshot_generation": 4,
+            "snapshot_paused": true,
+            "snapshot_present": true,
+            "snapshot_serial": 2183,
+            "snapshot_tick": 0,
+            "tick": 0,
+            "uploaded_generation": 4,
+            "uploaded_revision": 4,
+            "uploaded_serial": 4,
+            "water_active": true,
+            "world_extent": [
+              1024,
+              1024
+            ]
+          },
+          "elapsed_usec": 315389,
+          "expected_mode": 2,
+          "expected_policy_hash": "9972fbdf7198ef8cfb26e2eba0d33eebf77758c07d7cd06b7ec12f6c163aa3b9",
+          "expected_recipe_hash": "eee3cfe2c08a181509f56848dbc8229c92bd94495c990fa09a6a96c933d79a37",
+          "phase": "initial_apply",
+          "previous_generation": 3,
+          "previous_uploaded_serial": 3,
+          "status": "acknowledged"
+        }
+      ]
+    }
+  ],
+  "readback": {
+    "run": 48710351019,
+    "job": 149731793812,
+    "source": "80e5eaed2434fd39e0c7f650a737720ba2bce67e",
+    "status": "passed",
+    "application_executed": false,
+    "artifact": 16485845204,
+    "bytes": 362632,
+    "sha256": "db071a3bb09fd750045b9c92d75895b25b11e6864b376ae26f2ee3b371b89ac8",
+    "raw_json_preserved": 24
+  },
+  "inference": "The existing owner-exclusive pause acknowledgement is advanced for all paused non-stepping turns, but exported only for nonzero Workbench extent. Correct Water owner retirement leaves extent zero. All four final native contexts are paused and omit the ACK field; the unchanged helper therefore reads -1. This supports a narrow common publication of the existing scalar, without changing ACK writers or predicates. The original failing raw does not separately record the submitted pause-ticket value.",
+  "additive_fixture_parser": {
+    "source": "bc998915047432bf840cf690df8b4672be1bc1bd",
+    "line": 291,
+    "error": "Variant inference treated as error for weakref()",
+    "correction": "Explicit WeakRef annotation only",
+    "production_changed": false,
+    "executed": false
+  },
+  "physical_gpu_acceptance": false,
+  "merge_authorized": false,
+  "selected_candidate": "C2 remains selected; 8eed ordinary and native PASS do not override application failure",
+  "unticketed_step_observations": "Eleven original observations remain unresolved; this defect is separately identified and does not waive them.",
+  "new_native_build_required": false,
+  "counted_original_assertions": 884,
+  "original_case_count_excluding_import": 8,
+  "original_process_count_including_import": 9,
+  "raw_control_bytes": 639613
+}

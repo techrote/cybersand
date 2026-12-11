@@ -1,6 +1,6 @@
 {
   "schema": "cybersand007.executed-focused-evidence.v1",
-  "as_of_utc": "2026-12-11T03:53:57Z",
+  "as_of_utc": "2026-12-11T04:08:43Z",
   "source": "cb372da107f94e37d151ad29543889fec035fc38",
   "scope": "Focused original controls and explicit diagnostics; no physical GPU acceptance or full campaign replacement",
   "merge_authorized": false,
@@ -735,7 +735,7 @@
     ]
   },
   "water_transition_candidate": {
-    "status": "ISOLATED / runtime validation pending / not selected for owner delivery",
+    "status": "ISOLATED; native and ordinary launches passed; combined application failed after successful initial Water installs; not selected",
     "source": "8eed45faa2033888e109a1a907e84950cec386f6",
     "tree": "9c38075f3ed762ff246de1948956bdb9801c70ed",
     "godot_tree": "9239816519d61fb53ce59486864abb722cddeb04",
@@ -1116,15 +1116,35 @@
     "expires_at": "2027-03-11T03:27:54Z"
   },
   "water_transition_application": {
-    "status": "RUNNING",
+    "status": "FAILED; eight unchanged originals and import passed, additive owner observer parse failed, four WaterLab cells failed pause acknowledgement after successful installation",
     "run": 48706916918,
     "job": 149720300945,
     "source": "8eed45faa2033888e109a1a907e84950cec386f6",
     "tree": "9c38075f3ed762ff246de1948956bdb9801c70ed",
     "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+    "source_runtime_unchanged": true,
     "original_tests_unchanged": true,
+    "original_watchdogs_unchanged": true,
+    "artifact": {
+      "id": 16485171874,
+      "bytes": 10600402,
+      "sha256": "5574ab430d114ca217f29ce27927d60278cc10416dd24aac78290ce3c8975aa9",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48706916918/artifacts/16485171874"
+    },
+    "readback": {
+      "run": 48710351019,
+      "job": 149731793812,
+      "source": "80e5eaed2434fd39e0c7f650a737720ba2bce67e",
+      "status": "passed",
+      "application_executed": false,
+      "artifact": 16485845204,
+      "bytes": 362632,
+      "sha256": "db071a3bb09fd750045b9c92d75895b25b11e6864b376ae26f2ee3b371b89ac8",
+      "raw_json_preserved": 24
+    },
+    "report": "WATER-APPLICATION-FAILURE-OPERANDS-007.json",
     "formal_source_transfer": false,
-    "scope": "Ten import/original/lifecycle processes plus four unchanged real WaterLab cells; no physical GPU performance acceptance"
+    "physical_gpu_acceptance": false
   },
   "participation_source_review": {
     "source_review_only": true,

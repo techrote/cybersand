@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.performance-purge007.regression-map.v1",
-  "as_of_utc": "2026-12-11T03:53:57Z",
+  "as_of_utc": "2026-12-11T04:08:43Z",
   "product_source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
   "accepted_main": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
   "published_B": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
@@ -610,5 +610,18 @@
     "recommendation": "Correct scoped construction-policy transition; retain all Water solvers and controls."
   },
   "native_transition_results": "NATIVE-CONSTRUCTOR-TRANSITION-007.json",
-  "participation_semantics_review": "006B-PARTICIPATION-SOURCE-REVIEW-007.json"
+  "participation_semantics_review": "006B-PARTICIPATION-SOURCE-REVIEW-007.json",
+  "water_transition_application_adverse": {
+    "report": "WATER-APPLICATION-FAILURE-OPERANDS-007.json",
+    "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+    "run": 48706916918,
+    "all_initial_installs_acknowledged": true,
+    "later_pause_ack_failed": true,
+    "accepted_timed_frames": 0,
+    "mechanism": "Common owner ACK is conditionally omitted for zero Workbench extent; after correct legacy owner retirement the consumer sees missing -1",
+    "attribution": "Source projection defect, not measured graphics cost; first original introduction not bisected",
+    "successor_source": "5f1f260aa4067f2a7ff6d15bbc8aac24e59e77db",
+    "successor_status": "SOURCE REVIEWED; execution pending",
+    "native_rebuild_needed": false
+  }
 }

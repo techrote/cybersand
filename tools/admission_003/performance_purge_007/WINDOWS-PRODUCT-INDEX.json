@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.performance-purge007.windows-products.v1",
-  "as_of_utc": "2026-12-11T03:53:57Z",
+  "as_of_utc": "2026-12-11T04:08:43Z",
   "disposition": "Experimental / Draft / HOLD",
   "merge_authorized": false,
   "physical_gpu_acceptance": false,
@@ -133,7 +133,7 @@
       "outer_sha256": "dd1f7f0fc713e3c0bb1497e2f1099e07da99f76aff11616a8bf069fe46501a39",
       "package_sha256": "160e4b9fae2d0aad281439115c0584db650367240d2cc78a7c460a04694e50ef",
       "url": "https://github.com/techrote/cybersand/actions/runs/48705969633/artifacts/16484187542",
-      "status": "PASS native focused scope, ordinary portable launches and integrity; combined application controls pending",
+      "status": "PASS native focused controls and ordinary portable launches; FAIL combined application pause acknowledgement and additive observer parse; not selected",
       "selected_experimental": false,
       "immutable_files": 1955,
       "native_compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
@@ -175,7 +175,7 @@
         "Candidate63.829s includes first import/startup; literal12.562s followed in the same extracted application. Do not compare them as profile performance or originalMain60/cold90.",
         "Actual renderer was ANGLE Microsoft Basic Render Driver. No TITAN RTX or physical GPU acceptance was established.",
         "All1955 immutable files, PACKAGE.json/companion and the original sealed archive remained exact after both ordinary launches.",
-        "Public Water Lab mode1/2, refusal/resume, reference-body and lifecycle outcomes require their separate functional campaign."
+        "All four actual WaterLab installs reached the correct generation/policy/completed image; later native Pause acknowledgement failed because the legacy snapshot omitted the existing ACK field. The additive owner fixture also failed to parse. C2 remains selected and this sealed source is not silently corrected."
       ],
       "entrypoints": {
         "000PLAY.bat": "Ordinary Workbench, default candidate existingCPU settings; optional graphics experiments OFF",
@@ -194,7 +194,38 @@
       "application_control_run": 48706916918,
       "physical_owner_acceptance": false,
       "merge_authorized": false,
-      "expires_at": "2027-03-11T03:27:54Z"
+      "expires_at": "2027-03-11T03:27:54Z",
+      "application_control_result": {
+        "status": "FAILED; eight unchanged originals and import passed, additive owner observer parse failed, four WaterLab cells failed pause acknowledgement after successful installation",
+        "run": 48706916918,
+        "job": 149720300945,
+        "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+        "tree": "9c38075f3ed762ff246de1948956bdb9801c70ed",
+        "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+        "source_runtime_unchanged": true,
+        "original_tests_unchanged": true,
+        "original_watchdogs_unchanged": true,
+        "artifact": {
+          "id": 16485171874,
+          "bytes": 10600402,
+          "sha256": "5574ab430d114ca217f29ce27927d60278cc10416dd24aac78290ce3c8975aa9",
+          "url": "https://github.com/techrote/cybersand/actions/runs/48706916918/artifacts/16485171874"
+        },
+        "readback": {
+          "run": 48710351019,
+          "job": 149731793812,
+          "source": "80e5eaed2434fd39e0c7f650a737720ba2bce67e",
+          "status": "passed",
+          "application_executed": false,
+          "artifact": 16485845204,
+          "bytes": 362632,
+          "sha256": "db071a3bb09fd750045b9c92d75895b25b11e6864b376ae26f2ee3b371b89ac8",
+          "raw_json_preserved": 24
+        },
+        "report": "WATER-APPLICATION-FAILURE-OPERANDS-007.json",
+        "formal_source_transfer": false,
+        "physical_gpu_acceptance": false
+      }
     }
   ],
   "repair": {
@@ -1770,7 +1801,7 @@
       "outer_sha256": "dd1f7f0fc713e3c0bb1497e2f1099e07da99f76aff11616a8bf069fe46501a39",
       "package_sha256": "160e4b9fae2d0aad281439115c0584db650367240d2cc78a7c460a04694e50ef",
       "url": "https://github.com/techrote/cybersand/actions/runs/48705969633/artifacts/16484187542",
-      "status": "PASS native focused scope, ordinary portable launches and integrity; combined application controls pending",
+      "status": "PASS native focused controls and ordinary portable launches; FAIL combined application pause acknowledgement and additive observer parse; not selected",
       "selected_experimental": false,
       "immutable_files": 1955,
       "native_compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
@@ -1812,7 +1843,7 @@
         "Candidate63.829s includes first import/startup; literal12.562s followed in the same extracted application. Do not compare them as profile performance or originalMain60/cold90.",
         "Actual renderer was ANGLE Microsoft Basic Render Driver. No TITAN RTX or physical GPU acceptance was established.",
         "All1955 immutable files, PACKAGE.json/companion and the original sealed archive remained exact after both ordinary launches.",
-        "Public Water Lab mode1/2, refusal/resume, reference-body and lifecycle outcomes require their separate functional campaign."
+        "All four actual WaterLab installs reached the correct generation/policy/completed image; later native Pause acknowledgement failed because the legacy snapshot omitted the existing ACK field. The additive owner fixture also failed to parse. C2 remains selected and this sealed source is not silently corrected."
       ],
       "entrypoints": {
         "000PLAY.bat": "Ordinary Workbench, default candidate existingCPU settings; optional graphics experiments OFF",
@@ -1831,7 +1862,38 @@
       "application_control_run": 48706916918,
       "physical_owner_acceptance": false,
       "merge_authorized": false,
-      "expires_at": "2027-03-11T03:27:54Z"
+      "expires_at": "2027-03-11T03:27:54Z",
+      "application_control_result": {
+        "status": "FAILED; eight unchanged originals and import passed, additive owner observer parse failed, four WaterLab cells failed pause acknowledgement after successful installation",
+        "run": 48706916918,
+        "job": 149720300945,
+        "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+        "tree": "9c38075f3ed762ff246de1948956bdb9801c70ed",
+        "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+        "source_runtime_unchanged": true,
+        "original_tests_unchanged": true,
+        "original_watchdogs_unchanged": true,
+        "artifact": {
+          "id": 16485171874,
+          "bytes": 10600402,
+          "sha256": "5574ab430d114ca217f29ce27927d60278cc10416dd24aac78290ce3c8975aa9",
+          "url": "https://github.com/techrote/cybersand/actions/runs/48706916918/artifacts/16485171874"
+        },
+        "readback": {
+          "run": 48710351019,
+          "job": 149731793812,
+          "source": "80e5eaed2434fd39e0c7f650a737720ba2bce67e",
+          "status": "passed",
+          "application_executed": false,
+          "artifact": 16485845204,
+          "bytes": 362632,
+          "sha256": "db071a3bb09fd750045b9c92d75895b25b11e6864b376ae26f2ee3b371b89ac8",
+          "raw_json_preserved": 24
+        },
+        "report": "WATER-APPLICATION-FAILURE-OPERANDS-007.json",
+        "formal_source_transfer": false,
+        "physical_gpu_acceptance": false
+      }
     },
     "water_transition_application": {
       "status": "RUNNING",
@@ -2280,7 +2342,7 @@
     ]
   },
   "pending_candidate": {
-    "status": "PASS native focused scope, ordinary portable launches and integrity; combined application controls pending",
+    "status": "PASS native focused controls and ordinary portable launches; FAIL combined application pause acknowledgement and additive observer parse; not selected",
     "source": "8eed45faa2033888e109a1a907e84950cec386f6",
     "tree": "9c38075f3ed762ff246de1948956bdb9801c70ed",
     "godot_tree": "9239816519d61fb53ce59486864abb722cddeb04",
@@ -2311,7 +2373,7 @@
       "outer_sha256": "dd1f7f0fc713e3c0bb1497e2f1099e07da99f76aff11616a8bf069fe46501a39",
       "package_sha256": "160e4b9fae2d0aad281439115c0584db650367240d2cc78a7c460a04694e50ef",
       "url": "https://github.com/techrote/cybersand/actions/runs/48705969633/artifacts/16484187542",
-      "status": "PASS native focused scope, ordinary portable launches and integrity; combined application controls pending",
+      "status": "PASS native focused controls and ordinary portable launches; FAIL combined application pause acknowledgement and additive observer parse; not selected",
       "selected_experimental": false,
       "immutable_files": 1955,
       "native_compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
@@ -2353,7 +2415,7 @@
         "Candidate63.829s includes first import/startup; literal12.562s followed in the same extracted application. Do not compare them as profile performance or originalMain60/cold90.",
         "Actual renderer was ANGLE Microsoft Basic Render Driver. No TITAN RTX or physical GPU acceptance was established.",
         "All1955 immutable files, PACKAGE.json/companion and the original sealed archive remained exact after both ordinary launches.",
-        "Public Water Lab mode1/2, refusal/resume, reference-body and lifecycle outcomes require their separate functional campaign."
+        "All four actual WaterLab installs reached the correct generation/policy/completed image; later native Pause acknowledgement failed because the legacy snapshot omitted the existing ACK field. The additive owner fixture also failed to parse. C2 remains selected and this sealed source is not silently corrected."
       ],
       "entrypoints": {
         "000PLAY.bat": "Ordinary Workbench, default candidate existingCPU settings; optional graphics experiments OFF",
@@ -2372,7 +2434,38 @@
       "application_control_run": 48706916918,
       "physical_owner_acceptance": false,
       "merge_authorized": false,
-      "expires_at": "2027-03-11T03:27:54Z"
+      "expires_at": "2027-03-11T03:27:54Z",
+      "application_control_result": {
+        "status": "FAILED; eight unchanged originals and import passed, additive owner observer parse failed, four WaterLab cells failed pause acknowledgement after successful installation",
+        "run": 48706916918,
+        "job": 149720300945,
+        "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+        "tree": "9c38075f3ed762ff246de1948956bdb9801c70ed",
+        "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+        "source_runtime_unchanged": true,
+        "original_tests_unchanged": true,
+        "original_watchdogs_unchanged": true,
+        "artifact": {
+          "id": 16485171874,
+          "bytes": 10600402,
+          "sha256": "5574ab430d114ca217f29ce27927d60278cc10416dd24aac78290ce3c8975aa9",
+          "url": "https://github.com/techrote/cybersand/actions/runs/48706916918/artifacts/16485171874"
+        },
+        "readback": {
+          "run": 48710351019,
+          "job": 149731793812,
+          "source": "80e5eaed2434fd39e0c7f650a737720ba2bce67e",
+          "status": "passed",
+          "application_executed": false,
+          "artifact": 16485845204,
+          "bytes": 362632,
+          "sha256": "db071a3bb09fd750045b9c92d75895b25b11e6864b376ae26f2ee3b371b89ac8",
+          "raw_json_preserved": 24
+        },
+        "report": "WATER-APPLICATION-FAILURE-OPERANDS-007.json",
+        "formal_source_transfer": false,
+        "physical_gpu_acceptance": false
+      }
     },
     "selected_experimental": false
   },
@@ -2499,5 +2592,17 @@
       "path": "tools/admission_003/performance_purge_007/SOURCE-RECOVERY-INDEPENDENT-REVIEW.json",
       "application_reexecuted": false
     }
+  },
+  "pending_pause_projection_successor": {
+    "source": "5f1f260aa4067f2a7ff6d15bbc8aac24e59e77db",
+    "tree": "bd4946489c2aee02138039933bf5079969dfc74b",
+    "godot_tree": "857687808d0baa1717b62724a998398e4cff120a",
+    "changed_paths": [
+      "godot/scripts/simulation_worker.gd",
+      "godot/tests/test_waterlab_owner_transition_007.gd"
+    ],
+    "native_unchanged": true,
+    "status": "source reviewed; not runtime accepted",
+    "parent": "8eed45faa2033888e109a1a907e84950cec386f6"
   }
 }
