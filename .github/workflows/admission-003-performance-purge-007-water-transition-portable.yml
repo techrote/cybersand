@@ -1,0 +1,107 @@
+name: CyberSand007 separate Workbench WaterLab candidate portable
+on:
+  push:
+    branches: [integration/admission-003-performance-purge-007-water-transition-portable]
+    paths:
+      - .github/performance-purge-007-water-transition-portable-request.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: purge007-water-transition-portable-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+jobs:
+  separate-portable:
+    name: Separate fresh-native portable and original ordinary launch controls
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - name: Preserve original Windows source checkout semantics
+        timeout-minutes: 2
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - name: Check out reviewed isolated packaging helpers
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: orchestration
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            tools/ci
+            tools/admission_003/performance_purge_007
+      - name: Check out exact combined application
+        timeout-minutes: 5
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 8eed45faa2033888e109a1a907e84950cec386f6
+          path: application
+          fetch-depth: 3
+          lfs: false
+          persist-credentials: false
+      - name: Use original Python version
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Enforce provider, syntax and exact fixed request
+        timeout-minutes: 5
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python orchestration/tools/ci/check_ci_provider_policy.py --root orchestration
+          if ($LASTEXITCODE -ne 0) { throw 'Provider policy failed' }
+          python -m py_compile orchestration/tools/admission_003/performance_purge_007/package_portable.py orchestration/tools/admission_003/performance_purge_007/constructor_native_overlay.py orchestration/tools/admission_003/performance_purge_007/assemble_constructor_standalone.py orchestration/tools/admission_003/performance_purge_007/verify_constructor_portable.py
+          if ($LASTEXITCODE -ne 0) { throw 'Portable helper syntax failed' }
+          python -c "import json,pathlib; r=json.loads(pathlib.Path('orchestration/.github/performance-purge-007-water-transition-portable-request.json').read_text()); assert r=={'schema':'cybersand007.constructor-portable-request.v1','id':'constructor-portable-001','source':'8eed45faa2033888e109a1a907e84950cec386f6','tree':'9c38075f3ed762ff246de1948956bdb9801c70ed','compiled_source':'7e7eb82e0294cef0bb77d38a621ee171d1de5427','producer_artifact':16482231391,'native_build':False,'full_campaign':False,'public_waterlab_success_inferred':False,'merge_authorized':False}"
+          if ($LASTEXITCODE -ne 0) { throw 'Fixed portable request differs' }
+      - name: Construct exact separate portable with original fresh runtime guards
+        timeout-minutes: 20
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python orchestration/tools/admission_003/performance_purge_007/assemble_constructor_standalone.py --repo application --output build/constructor-product
+          if ($LASTEXITCODE -ne 0) { throw 'Fresh constructor standalone construction failed' }
+      - name: Original complete portable verification and ordinary candidate literal play
+        timeout-minutes: 15
+        shell: pwsh
+        run: |
+          python orchestration/tools/admission_003/performance_purge_007/verify_constructor_portable.py --construction build/constructor-product --output build/constructor-launch
+          if ($LASTEXITCODE -ne 0) { throw 'Original portable ordinary launch failed' }
+      - name: Retain construction, original guards and actual ordinary observations
+        if: always()
+        timeout-minutes: 8
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cybersand007-constructor-portable-controls-${{ github.run_id }}
+          path: |
+            build/constructor-product/receipts/
+            build/constructor-product/product/CONSTRUCTOR-PRODUCT.json
+            build/constructor-product/pinned-helpers/constructor-original-guard-verification/
+            build/constructor-launch/receipts/
+            build/constructor-launch/CONSTRUCTOR-PORTABLE-LAUNCH.json
+            orchestration/.github/performance-purge-007-water-transition-portable-request.json
+          if-no-files-found: warn
+          compression-level: 3
+          retention-days: 90
+      - name: Retain separately named portable after actual ordinary launch success
+        timeout-minutes: 8
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: CYBERSAND-007-Workbench-WaterLab-Candidate-Windows-${{ github.run_id }}
+          path: build/constructor-product/product/CYBERSAND-007-Workbench-WaterLab-Candidate-Windows.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90

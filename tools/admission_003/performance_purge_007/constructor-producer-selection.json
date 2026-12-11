@@ -20,5 +20,6 @@
   "control_scope": "Successful original native producer only; runtime transition/application and portable controls remain separate.",
   "accepted_runtime_publication": false,
   "physical_acceptance": false,
-  "merge_authorized": false
+  "merge_authorized": false,
+  "producer_readback_sha256": "aaffb8340408930b83342fd0968015b3af5984bb45a551cc1e3e8fb413ecebdc"
 }

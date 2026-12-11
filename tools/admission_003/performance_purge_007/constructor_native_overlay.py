@@ -69,7 +69,8 @@ def verify(repo, selected, binary, git, sha, equivalence):
             and "native-candidate.json" in expected_names and "native-input-custody.json" in expected_names
             and "candidate-provenance.json" in expected_names, "Missing original fresh producer custody")
     require(files["native-candidate.json"]["sha256"] == selection["native_manifest_sha256"]
-            and files["native-input-custody.json"]["sha256"] == selection["native_custody_sha256"],
+            and files["native-input-custody.json"]["sha256"] == selection["native_custody_sha256"]
+            and files["PRODUCER-READBACK.json"]["sha256"] == selection["producer_readback_sha256"],
             "Pinned full producer records differ")
     require(binary.resolve() == (directory/NAME).resolve(), "Wrong fresh producer binary path")
     require(git(repo,"rev-parse","HEAD").decode().strip() == selected,

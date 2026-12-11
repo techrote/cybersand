@@ -1,13 +1,13 @@
 {
   "schema": "cybersand007.fresh-constructor-portable-plan.v1",
-  "status": "genuine native producer passed; portable construction and focused control receipts pending",
+  "status": "genuine native producer passed; standalone apparatus awaits source review and bounded execution",
   "original_helper_source": "93861842884ccfdda9e0909109490258ad66dfea",
   "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
   "compiled_tree": "38dfe45d00c096e176c24a340664a68ed153b593",
   "producer_run": 48703192056,
   "producer_job": 149707627370,
   "workflow_source": "8aef2171d6b24c8f55910d28ba85e3b862e17830",
-  "application_source": "Pending reviewed combined GDScript source; complete163 native inputs must match compiled7e",
+  "application_source": "8eed45faa2033888e109a1a907e84950cec386f6",
   "implementation": [
     "New explicit constructor007 route; existing B and006b02ee branches keep their original guards and manifests.",
     "Consumer must provide actual selected Git checkout, original fresh archive selection and all exact producer records.",
@@ -19,8 +19,8 @@
   ],
   "prerequisites": [
     "Successful genuine producer and exact archive/member/digest selection",
-    "Passed focused native transition receipts with exact new DLL identity",
-    "Reviewed and focused-control-qualified final GDScript application source",
+    "Focused native and publicapplication controls execute separately. Owner-facing recommendation requires their PASS; construction alone does not establish them.",
+    "Exact reviewed combined application8eed; full163 equality to compiled7e must pass original runtime working-byte guards",
     "Original full portable integrity reader and actual000PLAY natural-exit controls before delivery"
   ],
   "carrier": {
@@ -57,6 +57,8 @@
     "control_scope": "Successful original native producer only; runtime transition/application and portable controls remain separate.",
     "accepted_runtime_publication": false,
     "physical_acceptance": false,
-    "merge_authorized": false
-  }
+    "merge_authorized": false,
+    "producer_readback_sha256": "aaffb8340408930b83342fd0968015b3af5984bb45a551cc1e3e8fb413ecebdc"
+  },
+  "application_tree": "9c38075f3ed762ff246de1948956bdb9801c70ed"
 }

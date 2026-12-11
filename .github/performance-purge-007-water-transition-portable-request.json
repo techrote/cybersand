@@ -1,0 +1,12 @@
+{
+  "schema": "cybersand007.constructor-portable-request.v1",
+  "id": "constructor-portable-001",
+  "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+  "tree": "9c38075f3ed762ff246de1948956bdb9801c70ed",
+  "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+  "producer_artifact": 16482231391,
+  "native_build": false,
+  "full_campaign": false,
+  "public_waterlab_success_inferred": false,
+  "merge_authorized": false
+}
