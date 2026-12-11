@@ -25,7 +25,36 @@
     "artifact": 16485845204,
     "bytes": 362632,
     "sha256": "db071a3bb09fd750045b9c92d75895b25b11e6864b376ae26f2ee3b371b89ac8",
-    "parent_report": "All4 successful Water installations; later paused Water snapshots omit ACK; original request value was not separately recorded."
+    "parent_report": "All4 successful Water installations; later paused Water snapshots omit ACK; original request value was not separately recorded.",
+    "original_application_run": 48706916918,
+    "original_artifact": {
+      "id": 16485171874,
+      "bytes": 10600402,
+      "sha256": "5574ab430d114ca217f29ce27927d60278cc10416dd24aac78290ce3c8975aa9"
+    },
+    "confirmed_cells": 4,
+    "every_cell": {
+      "installed_generation": 4,
+      "installed_tick": 0,
+      "expected_mode_and_policy_hash": true,
+      "completed_image_uploaded": true,
+      "worker_workbench_extent": [
+        0,
+        0
+      ],
+      "later_snapshot_paused": true,
+      "later_water_active": true,
+      "pause_ack_field_present": false,
+      "bootstrap_pause_ack_serial": 1
+    },
+    "observed_later_ticks": [
+      660,
+      553,
+      520,
+      713
+    ],
+    "original_request_operand_separately_recorded": false,
+    "private_ack_operand_observed": false
   },
   "required_followup": [
     "unchanged original Step admission",
@@ -37,5 +66,28 @@
     "Moving the export does not manufacture the private ACK; the same owner writers must advance it.",
     "Eleven unticketed Step observations remain unresolved.",
     "No native solver or physical state interpretation changes."
-  ]
+  ],
+  "public_pause_submission": {
+    "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+    "path": "godot/scripts/shared_workbench.gd",
+    "blob": "e5881848c62ac5b8c4ac434e3533842ca41108e6",
+    "function": "toggle_pause",
+    "lines": "1916-1928",
+    "sequence": [
+      "toggle host.paused",
+      "mirror physical actor suspended state",
+      "synchronously call host.update_worker_frame_state",
+      "on Play publish current physical body state",
+      "return true"
+    ],
+    "observer_order": "The unchanged common observer calls toggle_pause before reading worker.workbench_pause_request_serial; it therefore samples the submitted ticket rather than an earlier request.",
+    "original_observer": {
+      "source": "cb372da107f94e37d151ad29543889fec035fc38",
+      "blob": "b2c360b02d4ef61cb7527a6aee0d5926200d28d5",
+      "path": "tools/admission_003/performance_purge_007/gameplay_probe.gd",
+      "function": "pause_ack",
+      "lines": "117-123"
+    }
+  },
+  "native_input_rationale": "Exact8eed→5f comparison changes only simulation_worker.gd and the supplemental GDScript fixture; all163 compiled native/build inputs remain outside that diff. The genuine7e/275 runtime remains applicable subject to the unchanged complete input verifier."
 }
