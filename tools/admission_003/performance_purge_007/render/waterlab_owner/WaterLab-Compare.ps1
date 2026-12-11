@@ -355,6 +355,8 @@ $report.plan = @($selectedCases | ForEach-Object {
 if ($PlanOnly) {
     $report.status = 'planned'; $report.application_executed = $false
     $report.source_integrity_after = Verify-Inputs $PackageRoot $manifest
+    $report.source_integrity_after.manifest_identity_unchanged = Is-Compatible $PackageRoot
+    if (-not $report.source_integrity_after.manifest_identity_unchanged) { $report.source_integrity_after.status = 'FAIL' }
     $report.addon_integrity_after = Addon-Integrity $addonIndex $indexSha
     Assert-Control ($report.source_integrity_after.status -eq 'PASS' -and $report.addon_integrity_after.status -eq 'PASS') 'Plan source integrity changed.'
     Write-Receipt (Join-Path $Output 'comparison.json') $report

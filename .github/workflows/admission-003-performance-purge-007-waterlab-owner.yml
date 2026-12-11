@@ -1,0 +1,79 @@
+name: Admission 003 Water Feel owner add-on
+on:
+  push:
+    branches: [integration/admission-003-performance-purge-007-waterlab-addon]
+    paths: ['.github/performance-purge-007-waterlab-owner-request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cybersand007-waterlab-owner-addon
+  cancel-in-progress: false
+jobs:
+  bounded-owner-wrapper:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/admission-003-performance-purge-007-waterlab-addon'
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - name: Preserve exact committed helper bytes
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            .github
+            tools/ci
+            tools/admission_003/performance_purge_007
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Provider policy and source syntax
+        shell: pwsh
+        run: |
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { throw 'Provider policy failed' }
+          python -m py_compile tools/admission_003/performance_purge_007/build_waterlab_owner_addon.py tools/admission_003/performance_purge_007/verify_waterlab_owner_addon.py
+          if ($LASTEXITCODE -ne 0) { throw 'Additive Python syntax failed' }
+      - name: Construct only the small external launcher archive
+        shell: pwsh
+        run: |
+          python tools/admission_003/performance_purge_007/build_waterlab_owner_addon.py --output build/waterlab-addon-product
+          if ($LASTEXITCODE -ne 0) { throw 'Add-on construction failed' }
+      - name: Authenticate full application gate and validate one actual new owner route
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python tools/admission_003/performance_purge_007/verify_waterlab_owner_addon.py --product build/waterlab-addon-product --output build/waterlab-addon-controls --request .github/performance-purge-007-waterlab-owner-request.json
+          if ($LASTEXITCODE -ne 0) { throw 'Owner wrapper validation failed; retain original raw evidence' }
+      - name: Publish validated external launcher
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: CYBERSAND-007-WaterFeel-Transition-Addon-001
+          path: build/waterlab-addon-product/
+          compression-level: 0
+          retention-days: 90
+      - name: Retain exact controls including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cybersand007-waterlab-owner-addon-controls
+          path: |
+            build/waterlab-addon-controls/WATERLAB-OWNER-VALIDATION.json
+            build/waterlab-addon-controls/PS5-SYNTAX.json
+            build/waterlab-addon-controls/*.log
+            build/waterlab-addon-controls/original_*py
+            build/waterlab-addon-controls/application-control-original.json
+            build/waterlab-addon-controls/all plans/
+            build/waterlab-addon-controls/menu plan/
+            build/waterlab-addon-controls/actual oriented rgba/
+            build/waterlab-addon-product/ADDON-PRODUCT.json
+            .github/performance-purge-007-waterlab-owner-request.json
+          compression-level: 6
+          retention-days: 90
