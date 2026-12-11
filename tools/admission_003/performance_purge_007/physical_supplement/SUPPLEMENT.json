@@ -1,0 +1,197 @@
+{
+  "schema": "cybersand007.kit004.physical-supplement.v1",
+  "disposition": "Experimental / Draft / HOLD",
+  "sealed_base_unchanged": true,
+  "physical_acceptance": false,
+  "merge_authorized": false,
+  "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+  "native_compiled_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+  "engine_gui_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+  "packages": [
+    {
+      "arm": "published-B",
+      "source_commit": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "source_tree": "907bb921f42375afae6b2b909019b5682c7a3ecc",
+      "manifest_sha256": "f17d9877f2c88f883307c6e2ff32125525cad7a7ea154fec51e2586a70aa3b45"
+    },
+    {
+      "arm": "selected-007",
+      "source_commit": "cb372da107f94e37d151ad29543889fec035fc38",
+      "source_tree": "9d606375f66f302450c3b725839c341a6dc55152",
+      "manifest_sha256": "717b388157daed596ae449a377a1f487a3b48d79dfc6fb6d6ab137ae2c842652"
+    }
+  ],
+  "observer_source": {
+    "commit": "a5a717963bad69d00051159b407075a24497f178",
+    "path": "tools/admission_003/performance_purge_007/diagnostic/gameplay_probe.gd",
+    "git_blob": "8521919ce8eab3009f4dd2eff387c901e8f4a35b",
+    "sha256": "61a4107d4e2b1287b730bd769519e762cfa02151cd905cf34447798aae644dac",
+    "original_executed_control": {
+      "run": 48693528299,
+      "job": 149674742597,
+      "artifact": 16478466583,
+      "artifact_sha256": "c689c8fe65b8841fe2e880661627fa362c3a6bc43dad9b218afefb0abebb0a37",
+      "scope": "Exact external observer OFF/ON on selected source; original controls remain separate"
+    }
+  },
+  "profiles": [
+    {
+      "name": "b-literal",
+      "arm": "published-B",
+      "kind": "cache",
+      "base_profile": "literal",
+      "overrides": {}
+    },
+    {
+      "name": "b-palette-cache-off",
+      "arm": "published-B",
+      "kind": "cache",
+      "base_profile": "literal",
+      "overrides": {
+        "CYBERSAND_PALETTE_CACHE": "0"
+      }
+    },
+    {
+      "name": "selected-literal",
+      "arm": "selected-007",
+      "kind": "cache",
+      "base_profile": "literal",
+      "overrides": {}
+    },
+    {
+      "name": "selected-palette-cache-off",
+      "arm": "selected-007",
+      "kind": "cache",
+      "base_profile": "literal",
+      "overrides": {
+        "CYBERSAND_PALETTE_CACHE": "0"
+      }
+    },
+    {
+      "name": "publication-off",
+      "arm": "selected-007",
+      "kind": "publication",
+      "base_profile": "candidate",
+      "overrides": {
+        "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+      }
+    },
+    {
+      "name": "publication-on",
+      "arm": "selected-007",
+      "kind": "publication",
+      "base_profile": "candidate",
+      "overrides": {
+        "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "1"
+      }
+    }
+  ],
+  "choices": [
+    {
+      "name": "b-cache-pair",
+      "kind": "cache",
+      "description": "Published B: literal grid-cache request versus direct rendering, forward/reverse pairs",
+      "sequence": [
+        "b-literal",
+        "b-palette-cache-off"
+      ]
+    },
+    {
+      "name": "selected-cache-pair",
+      "kind": "cache",
+      "description": "Selected source: literal grid-cache request versus direct rendering, forward/reverse pairs",
+      "sequence": [
+        "selected-literal",
+        "selected-palette-cache-off"
+      ]
+    },
+    {
+      "name": "b-literal",
+      "kind": "cache",
+      "description": "Published B literal profile",
+      "sequence": [
+        "b-literal"
+      ]
+    },
+    {
+      "name": "b-palette-cache-off",
+      "kind": "cache",
+      "description": "Published B literal profile plus palette cache OFF",
+      "sequence": [
+        "b-palette-cache-off"
+      ]
+    },
+    {
+      "name": "selected-literal",
+      "kind": "cache",
+      "description": "Selected literal profile",
+      "sequence": [
+        "selected-literal"
+      ]
+    },
+    {
+      "name": "selected-palette-cache-off",
+      "kind": "cache",
+      "description": "Selected literal profile plus palette cache OFF",
+      "sequence": [
+        "selected-palette-cache-off"
+      ]
+    },
+    {
+      "name": "publication-pair",
+      "kind": "publication",
+      "description": "Selected CPU candidate: exact publication observer OFF/ON, forward/reverse pairs",
+      "sequence": [
+        "publication-off",
+        "publication-on"
+      ]
+    },
+    {
+      "name": "publication-off",
+      "kind": "publication",
+      "description": "Selected CPU candidate with nested publication capture OFF",
+      "sequence": [
+        "publication-off"
+      ]
+    },
+    {
+      "name": "publication-on",
+      "kind": "publication",
+      "description": "Selected CPU candidate with nested publication capture ON; added observer cost",
+      "sequence": [
+        "publication-on"
+      ]
+    }
+  ],
+  "fixture_scope": "Existing common observer only. Mechanical is water_evaluation; botanical is young woodland. No Water Feel mode1/2 or extended actor fixtures.",
+  "ordinary_play_world_selection": false,
+  "source_validation": {
+    "launcher": "Validation belongs to the separate executed receipt; this source manifest does not grant qualification.",
+    "observer": "Exact previously executed a5a717963 diagnostic helper; reused unchanged"
+  },
+  "files_sha256": {
+    ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "Compare-Extras.ps1": "9097be45f62e169f58f03c55f0d8a6446de920cb25c6e016dbfaec093e2a1322",
+    "gameplay_probe.gd": "61a4107d4e2b1287b730bd769519e762cfa02151cd905cf34447798aae644dac",
+    "README-EXTRAS.md": "28af224b5f7f37c005f9f24766f425bc3fcb36e86eacbb8966c44f4f7981bc87",
+    "000CACHE-COMPARE.bat": "8da30052382cfa5c0c301ca09134a0c0b8eaf61a36d3afa9e47c1103647566b7",
+    "001PUBLICATION-DIAGNOSTIC.bat": "1e7a20d6716727982cb24d0f42e530fc2e3eb090d813f8356d93340cd44d1b6e",
+    "002VERIFY-ADDON.bat": "094834da598387913a02f81653c42b372c632952bce83ce6c225ddebcc64ad2f",
+    "003PLAN-ADDON.bat": "40a9a5e6538d4222e23154271c8ac762361c243c5a6861c0a220f9673af1612a"
+  },
+  "hardware_target": {
+    "os": "Windows 11",
+    "cpu": "AMD Ryzen 5 5600X",
+    "gpu": "NVIDIA TITAN RTX",
+    "window": [
+      1920,
+      1080
+    ],
+    "renderer": "gl_compatibility",
+    "driver": "opengl3_angle",
+    "owner_batches_require_actual_titan_adapter": false,
+    "forced_software_renderer": false,
+    "inherited_overrides": "Process-local ANGLE_DEFAULT_PLATFORM, LIBGL_ALWAYS_SOFTWARE, GALLIUM_DRIVER and MESA_LOADER_DRIVER_OVERRIDE are cleared and restored; names and effective absence are recorded without unrelated environment values.",
+    "optional_require_titan_rtx": true
+  }
+}

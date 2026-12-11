@@ -1,0 +1,113 @@
+{
+  "schema": "cybersand007.kit004.independent-ordinary-review.v1",
+  "run": 48694688660,
+  "job": 149678708767,
+  "status": "PASS",
+  "case_count": 6,
+  "cases": [
+    {
+      "arm": "donor-006a",
+      "profile": "literal",
+      "source": "7b787afcce87a8c0570496ccb218a2238affdd0e",
+      "checks": {
+        "passed": true,
+        "natural_zero_exit": true,
+        "one_actual_ready": true,
+        "draw_identity": true,
+        "actual_source": true,
+        "workbench": true,
+        "source_unchanged": true,
+        "native_split": true,
+        "actual_angle": true,
+        "priority_not_claimed": true
+      }
+    },
+    {
+      "arm": "donor-006c",
+      "profile": "literal",
+      "source": "97ade22179d0e3bfbed51e735a467394b6e61ba2",
+      "checks": {
+        "passed": true,
+        "natural_zero_exit": true,
+        "one_actual_ready": true,
+        "draw_identity": true,
+        "actual_source": true,
+        "workbench": true,
+        "source_unchanged": true,
+        "native_split": true,
+        "actual_angle": true,
+        "priority_not_claimed": true
+      }
+    },
+    {
+      "arm": "donor-006b",
+      "profile": "normal",
+      "source": "940f9b4e5731da2df3831e94fc73f01db6d38406",
+      "checks": {
+        "passed": true,
+        "natural_zero_exit": true,
+        "one_actual_ready": true,
+        "draw_identity": true,
+        "actual_source": true,
+        "workbench": true,
+        "source_unchanged": true,
+        "native_split": true,
+        "actual_angle": true,
+        "priority_not_claimed": true
+      }
+    },
+    {
+      "arm": "optional-abc",
+      "profile": "normal",
+      "source": "92a0f370a2bfe0acd7121483c4a8293ee16a0110",
+      "checks": {
+        "passed": true,
+        "natural_zero_exit": true,
+        "one_actual_ready": true,
+        "draw_identity": true,
+        "actual_source": true,
+        "workbench": true,
+        "source_unchanged": true,
+        "native_split": true,
+        "actual_angle": true,
+        "priority_not_claimed": true
+      }
+    },
+    {
+      "arm": "donor-006b",
+      "profile": "owner-plus-one",
+      "source": "940f9b4e5731da2df3831e94fc73f01db6d38406",
+      "checks": {
+        "passed": true,
+        "natural_zero_exit": true,
+        "one_actual_ready": true,
+        "draw_identity": true,
+        "actual_source": true,
+        "workbench": true,
+        "source_unchanged": true,
+        "native_split": true,
+        "actual_angle": true,
+        "priority_not_claimed": true
+      }
+    },
+    {
+      "arm": "optional-abc",
+      "profile": "owner-plus-one",
+      "source": "92a0f370a2bfe0acd7121483c4a8293ee16a0110",
+      "checks": {
+        "passed": true,
+        "natural_zero_exit": true,
+        "one_actual_ready": true,
+        "draw_identity": true,
+        "actual_source": true,
+        "workbench": true,
+        "source_unchanged": true,
+        "native_split": true,
+        "actual_angle": true,
+        "priority_not_claimed": true
+      }
+    }
+  ],
+  "application_repeated": false,
+  "physical_acceptance": false
+}
