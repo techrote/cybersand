@@ -189,7 +189,8 @@ class OptimizationCustody(unittest.TestCase):
                                optimization.FOUNDATION_DEFINITIVE_ADMISSION_MISSION,
                                optimization.ASTRA_PALETTE_COMPLETION_MISSION,
                                optimization.ASTRA_PALETTE_BACKEND_COMPLETION_MISSION,
-                               optimization.STABILITY_CLOSURE_MISSION):
+                               optimization.STABILITY_CLOSURE_MISSION,
+                               optimization.FEATURE_RECONCILIATION_MISSION):
                 self.assertNotIn(self.shader, paths)
             if mission != optimization.ADMISSION_CLOSURE_MISSION:
                 self.refuse([self.entry, {**shader, "mission": mission}])
@@ -541,6 +542,57 @@ class OptimizationCustody(unittest.TestCase):
         self.git("checkout", "--quiet", "-b", "unrelated-retained-renderer", self.base)
         self.write(self.shader, target)
         unrelated = self.commit("identical optional renderer on unrelated branch")
+        self.git("checkout", "--quiet", reviewed)
+        with self.assertRaisesRegex(guard.CompatibilityError, "outside ordered retained ancestry"):
+            self.check([self.entry, {**current, "source_commit": unrelated}])
+
+    def test_feature_reconciliation_has_exact_closed_scope_after_stability(self):
+        mission = optimization.FEATURE_RECONCILIATION_MISSION
+        self.assertEqual(optimization.MISSION_PATHS[mission], frozenset((
+            self.shader, self.header, self.path,
+            "native/src/world_base_kernels.inc", "native/src/world_pair_reaction.inc",
+            "native/src/world_pressure.inc", "native/src/world_rule_prelude.inc")))
+        self.assertGreater(optimization.MISSION_ORDER[mission],
+                           optimization.MISSION_ORDER[optimization.STABILITY_CLOSURE_MISSION])
+        prior = self.successor_entry(self.shader, mission=optimization.STABILITY_CLOSURE_MISSION)
+        native = self.successor_entry(self.path, mission=mission)
+        palette = self.successor_entry(self.shader, mission=mission)
+        entries = [self.entry, prior, native, palette]
+        result = self.check(entries)
+        self.assertEqual(result["transitions"], entries)
+        self.assertEqual(result["disposition"], "Draft/HOLD")
+        self.assertFalse(result["runtime_execution"])
+        for path in (self.wave, self.storage, self.catalogue,
+                     "native/src/world_megaflora.inc", "native/include/cybersand/megaflora.hpp"):
+            self.assertNotIn(path, optimization.MISSION_PATHS[mission])
+            self.refuse([self.entry, prior, native, {**palette, "path": path}])
+        resumed = self.successor_entry(self.shader, mission=optimization.STABILITY_CLOSURE_MISSION)
+        with self.assertRaisesRegex(guard.CompatibilityError, "earlier mission cannot resume"):
+            self.check([*entries, resumed])
+
+    def test_feature_reconciliation_preserves_hash_record_and_drift_refusals(self):
+        mission = optimization.FEATURE_RECONCILIATION_MISSION
+        current = self.successor_entry(self.header, mission=mission)
+        for field in ("from_lf_sha256", "to_lf_sha256"):
+            self.refuse([self.entry, {**current, field: "0" * 64}])
+        self.refuse([self.entry, {**current, "source_commit": current["source_commit"][:12]}])
+        self.write(self.header, b"unreviewed later integration bytes\n")
+        with self.assertRaisesRegex(guard.CompatibilityError, "unreviewed source-byte drift"):
+            self.check([self.entry, current])
+        self.git("checkout", "--", self.header)
+        record = self.root / current["record"]
+        self.write(current["record"], record.read_bytes().replace(mission.encode(), b"wrong mission"))
+        self.commit("mislabelled feature integration record")
+        with self.assertRaisesRegex(guard.CompatibilityError, "record omits"):
+            self.check([self.entry, current])
+
+    def test_feature_reconciliation_refuses_same_bytes_outside_retained_ancestry(self):
+        current = self.successor_entry(self.header, mission=optimization.FEATURE_RECONCILIATION_MISSION)
+        target = (self.root / self.header).read_bytes()
+        reviewed = self.git("rev-parse", "HEAD")
+        self.git("checkout", "--quiet", "-b", "unrelated-feature-integration", self.base)
+        self.write(self.header, target)
+        unrelated = self.commit("identical integration bytes on unrelated branch")
         self.git("checkout", "--quiet", reviewed)
         with self.assertRaisesRegex(guard.CompatibilityError, "outside ordered retained ancestry"):
             self.check([self.entry, {**current, "source_commit": unrelated}])

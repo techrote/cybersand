@@ -640,7 +640,7 @@ func _finish_stopped_live_scenarios() -> void:
 			receipt.completed_usec = Time.get_ticks_usec()
 	_mutex.unlock()
 
-func queue_lab(command: Dictionary, require_running: bool = false) -> bool:
+func queue_lab(command: Dictionary, require_running: bool = false, track_live_receipt: bool = true) -> bool:
 	# Legacy direct laboratory callers may stage a command before starting the
 	# owner. Live application callers require an accepting worker instead.
 	_mutex.lock()
@@ -658,7 +658,9 @@ func queue_lab(command: Dictionary, require_running: bool = false) -> bool:
 		_mutex.unlock()
 		return false
 	var serial: int = int(command.get("scenario_request_serial",0))
-	var track: bool = require_running and serial > 0 and str(command.get("controlled_liquid_setup",{}).get("persistent_operation_id","")).is_empty()
+	# The original Water Feel Main consumer owns its generation-fenced snapshot
+	# receipt. It must not reserve a second, unconsumed live-scenario receipt.
+	var track: bool = require_running and track_live_receipt and serial > 0 and str(command.get("controlled_liquid_setup",{}).get("persistent_operation_id","")).is_empty()
 	if track and (_live_scenario_receipts.has(serial) or _live_scenario_receipts.size() >= LIVE_SCENARIO_RECEIPT_CAPACITY):
 		_mutex.unlock()
 		return false

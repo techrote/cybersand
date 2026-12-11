@@ -47,6 +47,12 @@ func run() -> void:
 		finish()
 		return
 	worker.entered.wait()
+	# The ordinary Water snapshot consumer may supersede more requests than the
+	# live-receipt capacity without reserving outcomes that it does not consume.
+	for serial: int in range(1000,1000+worker.LIVE_SCENARIO_RECEIPT_CAPACITY+1):
+		check(worker.queue_lab(command(serial),true,false),"snapshot-owned supersession %d admits" % serial)
+		check(worker.live_scenario_outcome(serial).is_empty(),"snapshot-owned supersession creates no orphan receipt")
+	check(worker._live_scenario_receipts.is_empty(),"snapshot-only supersession cannot consume live-receipt capacity")
 	check(worker.queue_lab(command(1),true),"first live request enters the bounded mailbox")
 	var first: Dictionary = worker.live_scenario_outcome(1)
 	check(first.status == "pending" and first.revision > 0,"receipt carries caller serial and owner revision")
@@ -91,6 +97,7 @@ func run() -> void:
 	for serial: int in range(1,final_serial+1): worker.acknowledge_live_scenario_outcome(serial)
 	check(worker._live_scenario_receipts.is_empty(),"terminal acknowledgement releases the bounded population")
 	check(not worker.queue_lab(command(final_serial+1),true),"stopped live owner refuses new authority")
+	check(not worker.queue_lab(command(final_serial+2),true,false),"snapshot-only route still refuses a stopped required owner")
 	check(worker.queue_lab({"step":true}),"legacy prestart command route remains explicit")
 	worker.stop_worker()
 	check(worker._lab_request.is_empty(),"Stop retires a prestart command before any later owner start")

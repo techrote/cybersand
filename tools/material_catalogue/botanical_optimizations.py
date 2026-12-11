@@ -29,6 +29,7 @@ ASTRA_COLUMN_SUCCESSOR_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-003-EXACT-C
 ASTRA_PALETTE_COMPLETION_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-004"
 ASTRA_PALETTE_BACKEND_COMPLETION_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-005"
 STABILITY_CLOSURE_MISSION = "CUMULATIVE-STABILITY-AND-MERGE-CLOSURE-008"
+FEATURE_RECONCILIATION_MISSION = "CUMULATIVE-FEATURE-RECONCILIATION-009"
 # This single new path belongs exclusively to the accepted-liquid source join.
 LIQUID_PREFLIGHT_ONLY_PATHS = frozenset(("native/src/world_inertial.inc",))
 # Renderer source admission is exclusive to this later programme. It cannot
@@ -103,6 +104,17 @@ MISSION_PATHS = {
     # Recover the two retained 007 optional-renderer implementations. This
     # source-custody closure neither changes defaults nor admits native laws.
     STABILITY_CLOSURE_MISSION: PALETTE_ADMISSION_PATHS,
+    # Exact native-authoring/material-primitives join. Earlier scopes stay
+    # frozen; no Cell, catalogue, Wave law or botanical-law path is added.
+    FEATURE_RECONCILIATION_MISSION: frozenset((
+        'godot/shaders/material_palette.gdshader',
+        'native/include/cybersand/world.hpp',
+        'native/src/world.cpp',
+        'native/src/world_base_kernels.inc',
+        'native/src/world_pair_reaction.inc',
+        'native/src/world_pressure.inc',
+        'native/src/world_rule_prelude.inc',
+    )),
 }
 MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2,
                  NATIVE_CONVERGENCE_MISSION: 3, MECHANICAL_CONVERGENCE_MISSION: 4,
@@ -113,7 +125,8 @@ MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION
                  ASTRA_COLUMN_SUCCESSOR_MISSION: 10,
                  ASTRA_PALETTE_COMPLETION_MISSION: 11,
                  ASTRA_PALETTE_BACKEND_COMPLETION_MISSION: 12,
-                 STABILITY_CLOSURE_MISSION: 13}
+                 STABILITY_CLOSURE_MISSION: 13,
+                 FEATURE_RECONCILIATION_MISSION: 14}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 
@@ -393,6 +406,54 @@ TRANSITIONS += (
      "to_lf_sha256": "250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840",
      "record": "docs/audits/cumulative-stability-and-merge-closure-008/2026-12-11-retained-007-palette-source-admission.md",
      "mission": STABILITY_CLOSURE_MISSION},
+)
+
+
+# Exact three-lineage implementation already published at the 009 foundation.
+# These source-only entries do not qualify future M5 edits or runtime promotion.
+TRANSITIONS += (
+    {"path": 'godot/shaders/material_palette.gdshader',
+     "source_commit": '58d5ef00c211ce5b9fc08747721571b8f65929cd',
+     "from_lf_sha256": '250f59c5bfe619f701d3c2b0c1ff985ba15c6dbbd0e9dc58a2912ac8b377e840',
+     "to_lf_sha256": '919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396',
+     "record": 'docs/audits/cumulative-feature-reconciliation-009/material-source-admission.md',
+     "mission": FEATURE_RECONCILIATION_MISSION},
+    {"path": 'native/include/cybersand/world.hpp',
+     "source_commit": '58d5ef00c211ce5b9fc08747721571b8f65929cd',
+     "from_lf_sha256": '177ec06e2255911945f6a7c2d63cf725d7bb9443c6cc91175e63d5b06847dde6',
+     "to_lf_sha256": '32ca48821998716f94f35a0c8d10712e23a3809f43d1079fdecdf34d2a44caad',
+     "record": 'docs/audits/cumulative-feature-reconciliation-009/material-source-admission.md',
+     "mission": FEATURE_RECONCILIATION_MISSION},
+    {"path": 'native/src/world.cpp',
+     "source_commit": '58d5ef00c211ce5b9fc08747721571b8f65929cd',
+     "from_lf_sha256": '3288381112cd4ca8e9d89a560e1727935f1b6c08b3960390a4dae40b730f5d58',
+     "to_lf_sha256": 'ffa06ab159d6a3cf4f89c9c8e4f4ec3efd53e0e407d248c5730f2c21d253d320',
+     "record": 'docs/audits/cumulative-feature-reconciliation-009/material-source-admission.md',
+     "mission": FEATURE_RECONCILIATION_MISSION},
+    {"path": 'native/src/world_base_kernels.inc',
+     "source_commit": '58d5ef00c211ce5b9fc08747721571b8f65929cd',
+     "from_lf_sha256": 'a840189039f4700b5781d0701347b4f177842be0c90ce119b016e41334f841df',
+     "to_lf_sha256": '3fe49a01d592148eccebb45f7bd3d67195c19e4484f258ee09387804631c9cbe',
+     "record": 'docs/audits/cumulative-feature-reconciliation-009/material-source-admission.md',
+     "mission": FEATURE_RECONCILIATION_MISSION},
+    {"path": 'native/src/world_pair_reaction.inc',
+     "source_commit": '58d5ef00c211ce5b9fc08747721571b8f65929cd',
+     "from_lf_sha256": '0aef8af2eb4ae09c1aea80fb2c0ac2102f3cca5ab2a887c1aa6ba9604128c9d5',
+     "to_lf_sha256": 'ce8726dcfbbcef2cfdb39d8c3afad9ed14882be3ccb0abdae1aef2ac9f785bce',
+     "record": 'docs/audits/cumulative-feature-reconciliation-009/material-source-admission.md',
+     "mission": FEATURE_RECONCILIATION_MISSION},
+    {"path": 'native/src/world_pressure.inc',
+     "source_commit": '58d5ef00c211ce5b9fc08747721571b8f65929cd',
+     "from_lf_sha256": '0ffe9af55532fde62d45f6c994be72a3ccaaec211c125c92beb67bbaefa12a33',
+     "to_lf_sha256": 'e2570fdb4e48b12e8c30bac625072b20dc13e042f72fde0271468ce0727e3379',
+     "record": 'docs/audits/cumulative-feature-reconciliation-009/material-source-admission.md',
+     "mission": FEATURE_RECONCILIATION_MISSION},
+    {"path": 'native/src/world_rule_prelude.inc',
+     "source_commit": '58d5ef00c211ce5b9fc08747721571b8f65929cd',
+     "from_lf_sha256": 'd3ddfa25d15377239c8ac8bfc7ab90f668a4728badfa9704ee110a3e1b588478',
+     "to_lf_sha256": 'efcb968581e98f669f159bf88a5f9b5c60015c41bae6756596a7b08dd34fc5e5',
+     "record": 'docs/audits/cumulative-feature-reconciliation-009/material-source-admission.md',
+     "mission": FEATURE_RECONCILIATION_MISSION},
 )
 
 

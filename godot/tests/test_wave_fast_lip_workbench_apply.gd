@@ -35,11 +35,15 @@ func _require(ok: bool, reason: String) -> bool:
 	return ok
 
 
-func _until(predicate: Callable, reason: String) -> bool:
+func _until(predicate: Callable, reason: String, expect_refusal: bool = false) -> bool:
 	var deadline_ms: int = Time.get_ticks_msec() + mini(Watchdogs.milliseconds("complex_fixture_seconds"), 120000)
 	while not predicate.call() and Time.get_ticks_msec() < deadline_ms:
+		if not expect_refusal and not str(main.microscenario_error).is_empty(): break
 		await process_frame
-	return _require(bool(predicate.call()), "timeout: " + reason + "; " + str(main.microscenario_error))
+	var matched := bool(predicate.call())
+	if not matched:
+		print("WAVE_FAST_LIP_READBACK ",JSON.stringify({"generation":_generation(),"pending":not main.pending_microscenario_apply.is_empty(),"wave":_wave(),"error":str(main.microscenario_error)}))
+	return _require(matched, "unmatched native result: " + reason + "; " + str(main.microscenario_error))
 
 
 func _installed() -> bool:
@@ -90,7 +94,8 @@ func _raw_wave_applied() -> bool:
 	return _installed() and _water_is("freemass_v1","reference") and w.get("enabled") == true \
 		and int(w.get("substeps",-1)) == 1 and int(w.get("parameters",{}).get("coast",-1)) == 16 \
 		and s.get("enabled") == false and s.get("parcels") == false \
-		and int(s.get("parcels_capacity",0)) == 4096
+		and int(s.get("parcels_capacity",-1)) == 0 \
+		and w.get("construction_options",{}).get("workbench_ballistic") == false
 
 
 func _fast_lip_applied() -> bool:
@@ -149,6 +154,21 @@ func _performance_lifecycle_controls() -> void:
 	print("WAVE_FAST_LIP stage: performance lifecycle controls complete")
 
 
+func _retained_quantity(label: String) -> void:
+	var receipt: Dictionary = main.tower_context.get("liquid_construction_receipt",{}).get("workbench_conversion",{})
+	_require(int(receipt.get("water_before",0)) > 0 and int(receipt.get("water_before",-1)) == int(receipt.get("water_after",-2)),label+" retains nonempty Water quantity")
+	_require(int(receipt.get("clipped_material_cells",-1)) == 0,label+" clips no material cells")
+	print("WAVE_FAST_LIP_INVENTORY ",JSON.stringify({"transition":label,"generation":_generation(),"before":receipt.get("water_before"),"after":receipt.get("water_after"),"clipped":receipt.get("clipped_material_cells")}))
+
+
+func _stage_pf_reference() -> void:
+	panel.water_spray._choose_studio_solver(4)
+	panel.water_spray._pf_bulk.button_pressed = true
+	# Exercise the numeric control itself; it must reach the real native World.
+	panel.water_spray._pf_pour_rate.value = 8
+	panel.water_spray._pf_inertia.button_pressed = true
+
+
 func _run() -> void:
 	root.size = Vector2i(1280, 720)
 	change_scene_to_file("res://feature_launcher.tscn")
@@ -160,80 +180,94 @@ func _run() -> void:
 	if not await _until(_installed, "initial workbench"):
 		quit(1)
 		return
-	await _until(_ordinary_wave_applied, "unflagged gameplay Wave and bounded ordinary parcel pool")
-	# Start with the existing nonempty gallery reservoir, then exercise Apply
-	# while retaining its cells, rather than replacing an empty canvas.
+	await _until(_ordinary_wave_applied,"unflagged gameplay Wave and bounded ordinary parcel pool")
+	# Nonempty, still-representable authored Water is the positive conversion
+	# fixture. Evolved Wave overfill is tested separately as a retained refusal.
 	if _require(panel.load_water_comparison("lip-006"),"load retained-cell reservoir"):
 		await _until(_ordinary_wave_applied,"ordinary Wave reservoir installed")
-	var quantity := str(_wave().get("water_quantity", "0"))
-	_require(int(quantity) > 0,"nonempty retained-cell reservoir")
-	_require(panel.water_lab.window != null,"Water Lab remains mounted in ordinary Workbench")
-	_require(WaterPanel.FAST_LIP_DRAIN == SELECTED, "fast lip bundle changed")
+	var quantity := str(_wave().get("water_quantity","0"))
+	_require(int(quantity)>0,"nonempty retained-cell reservoir")
+	var was_collapsed: bool = panel.workspace_layout.collapsed
+	panel.workspace_layout.set_collapsed(true)
+	var water_button: Button = panel.workspace_layout._buttons.get("Water Lab…")
+	_require(water_button != null and water_button.is_visible_in_tree(),"Water Lab remains visible with control shelf collapsed")
+	if water_button != null: water_button.pressed.emit()
+	_require(panel.water_lab.window.visible,"ordinary Water Lab action opens its real controls")
+	panel.water_lab.window.hide()
+	_require(panel._performance.is_visible_in_tree(),"performance remains visible with controls collapsed")
+	panel.workspace_layout.set_collapsed(was_collapsed)
+	_require(WaterPanel.FAST_LIP_DRAIN == SELECTED,"fast lip bundle changed")
 	var before := _generation()
 	panel.water_spray.stage_fast_lip_drain()
-	_require(_generation() == before and _ordinary_wave_applied(), "staging does not replace native World")
+	_require(_generation() == before and _ordinary_wave_applied(),"staging does not replace native World")
 	for key: String in SELECTED:
-		_require(int(main.workbench_water_options.get(key, -1)) == int(SELECTED[key]), "not staged: " + key)
-	_require(bool(main.workbench_water_options.get("workbench_wave_flow", false)), "Wave not staged")
-	_require(bool(main.workbench_water_options.get("workbench_wave_spill_parcels", false)), "spill release not staged")
-	if _require(panel.water_spray._apply_wave(), "Apply refused: " + str(panel.message)):
-		await _until(func() -> bool: return _generation() > before and _fast_lip_applied(),
-			"new native World reads back the fast lip drain")
-		_require(str(_wave().get("water_quantity", "")) == quantity,"Apply retains reservoir Water quantity")
-		print("WAVE_FAST_LIP stage: applied ", JSON.stringify(_wave().get("spill", {}).get("parcels_capacity", 0)))
-		print("WAVE_FAST_LIP stage: configuration ", JSON.stringify({"coast":_wave().get("parameters",{}).get("coast"),
-			"rounds":_wave().get("substeps"),"speed":_wave().get("spill",{}).get("launch_speed"),
-			"budget":_wave().get("spill",{}).get("launch_budget"),"capacity":_wave().get("spill",{}).get("parcels_capacity"),
-			"generation":_generation()}))
-		main.paused = false
-		var start: int = int(main.latest_snapshot.tick_index) if main.latest_snapshot != null else 0
-		await _until(func() -> bool:
-			return main.latest_snapshot != null and int(main.latest_snapshot.tick_index) >= start + 120,
-			"fast lip Wave World advances 120 native ticks")
-		_require(str(main.microscenario_error).is_empty(), "workbench error: " + str(main.microscenario_error))
-		_require(bool(_wave().get("healthy", false)), "Wave World unhealthy")
-		print("WAVE_FAST_LIP stage: advanced ticks ", int(main.latest_snapshot.tick_index) - start if main.latest_snapshot != null else -1)
-		_require(panel._performance.is_visible_in_tree(),"ordinary Workbench performance is visible")
-		_require(panel._performance.text.contains("FPS") and panel._performance.text.contains("frame") and panel._performance.text.contains("native") and panel._performance.text.contains("workers"),"performance reports existing counters")
-		_require(float(panel._performance_tick_hz) > 0.0,"visible native rate measures advancing ticks")
-		print("WAVE_FAST_LIP stage: performance ",panel._performance.text.replace("\n"," | "))
-		main.paused = true
-		# Exercise the actual Water panel selection and construction path in both
-		# directions. Do not substitute a staged dictionary for the native receipt.
-		before = _generation()
-		panel.water_spray._choose_studio_solver(4)
-		panel.water_spray._pf_bulk.button_pressed = true
-		panel.water_spray._pf_pour.button_pressed = true
-		panel.water_spray._pf_inertia.button_pressed = true
-		_require(_fast_lip_applied() and _generation() == before, "PF selection remains staged")
-		if _require(panel.water_spray._apply_wave(), "PF bulk Apply refused"):
-			await _until(func() -> bool: return _generation() > before and _pf_bulk_applied(), "actual PF bulk inertia replacement")
-			print("WAVE_FAST_LIP stage: pf generation ", _generation())
-			before = _generation()
-			panel.water_spray.stage_fast_lip_drain()
-			_require(_pf_bulk_applied() and _generation() == before, "return to Wave remains staged")
-			if _require(panel.water_spray._apply_wave(), "return to Wave Apply refused"):
-				await _until(func() -> bool: return _generation() > before and _fast_lip_applied(), "actual return to Fast lip Wave")
-				print("WAVE_FAST_LIP stage: returned generation ", _generation())
-				before = _generation()
-				for index: int in WaterPanel.WAVE_PRESETS.size():
-					if WaterPanel.WAVE_PRESETS[index].get("gameplay",false):
-						panel.water_spray._select_wave_preset(index)
-				if _require(panel.water_spray._apply_wave(), "ordinary Wave Apply refused"):
-					await _until(func() -> bool: return _generation() > before and _ordinary_wave_applied(), "ordinary Wave retires high-capacity World")
-					print("WAVE_FAST_LIP stage: ordinary generation ", _generation())
-					before = _generation()
-					_require(panel.water_spray.stage_water_profile(11),"stage Raw Wave reference")
-					_require(_generation() == before,"raw selection remains staged")
-					if _require(panel.water_spray._apply_wave(),"Raw Wave Apply refused"):
-						await _until(func() -> bool: return _generation() > before and _raw_wave_applied(),"actual Raw Wave with spill disabled")
-						print("WAVE_FAST_LIP stage: raw generation ",_generation())
+		_require(int(main.workbench_water_options.get(key,-1)) == int(SELECTED[key]),"not staged: "+key)
+	_require(bool(main.workbench_water_options.get("workbench_wave_flow",false)),"Wave not staged")
+	_require(bool(main.workbench_water_options.get("workbench_wave_spill_parcels",false)),"spill release not staged")
+	if _require(panel.water_spray._apply_wave(),"Fast Lip Apply queued"):
+		await _until(func() -> bool: return _generation()>before and _fast_lip_applied(),"native Fast Lip configuration")
+		_retained_quantity("Gameplay → Fast Lip")
+		_require(str(_wave().get("water_quantity","")) == quantity,"Fast Lip retains reservoir quantity")
+		print("WAVE_FAST_LIP_CONFIG ",JSON.stringify({"coast":_wave().get("parameters",{}).get("coast"),"rounds":_wave().get("substeps"),"speed":_wave().get("spill",{}).get("launch_speed"),"budget":_wave().get("spill",{}).get("launch_budget"),"capacity":_wave().get("spill",{}).get("parcels_capacity"),"generation":_generation()}))
+	before = _generation()
+	_stage_pf_reference()
+	_require(_fast_lip_applied() and _generation() == before,"PF selection remains staged")
+	if _require(panel.water_spray._apply_wave(),"PF bulk Apply queued"):
+		await _until(func() -> bool: return _generation()>before and _pf_bulk_applied(),"actual PF bulk inertia and numeric pour8 replacement")
+		_retained_quantity("Fast Lip → PF bulk inertia")
+		print("WAVE_FAST_LIP_PF ",JSON.stringify(_wave().get("construction_options",{})))
+	before = _generation()
+	panel.water_spray.stage_fast_lip_drain()
+	_require(_pf_bulk_applied() and _generation() == before,"return to Wave remains staged")
+	if _require(panel.water_spray._apply_wave(),"return to Fast Lip Apply queued"):
+		await _until(func() -> bool: return _generation()>before and _fast_lip_applied(),"actual return to Fast Lip Wave")
+		_retained_quantity("PF bulk inertia → Fast Lip")
+	before = _generation()
+	for index: int in WaterPanel.WAVE_PRESETS.size():
+		if WaterPanel.WAVE_PRESETS[index].get("gameplay",false): panel.water_spray._select_wave_preset(index)
+	if _require(panel.water_spray._apply_wave(),"ordinary Wave Apply queued"):
+		await _until(func() -> bool: return _generation()>before and _ordinary_wave_applied(),"ordinary Wave retires high-capacity World")
+		_retained_quantity("Fast Lip → Gameplay")
+	before = _generation()
+	_require(panel.water_spray.stage_water_profile(11),"stage Raw Wave reference")
+	_require(_generation() == before,"raw selection remains staged")
+	if _require(panel.water_spray._apply_wave(),"Raw Wave Apply queued"):
+		await _until(func() -> bool: return _generation()>before and _raw_wave_applied(),"actual Raw Wave with spill and allocated parcel pool disabled")
+		_retained_quantity("Gameplay → Raw")
+		print("WAVE_FAST_LIP_RAW ",JSON.stringify({"rounds":_wave().get("substeps"),"coast":_wave().get("parameters",{}).get("coast"),"capacity":_wave().get("spill",{}).get("parcels_capacity"),"construction":_wave().get("construction_options",{})}))
+	before = _generation()
+	panel.water_spray.stage_fast_lip_drain()
+	if _require(panel.water_spray._apply_wave(),"Fast Lip run Apply queued"):
+		await _until(func() -> bool: return _generation()>before and _fast_lip_applied(),"Fast Lip restored before native ticks")
+		_retained_quantity("Raw → Fast Lip")
+	main.paused = false
+	var first: int = int(main.latest_snapshot.tick_index)
+	await _until(func() -> bool: return main.latest_snapshot != null and int(main.latest_snapshot.tick_index)>=first+120,"Fast Lip advances120 native ticks")
+	_require(str(main.microscenario_error).is_empty() and bool(_wave().get("healthy",false)),"running Fast Lip healthy")
+	_require(panel._performance.is_visible_in_tree(),"ordinary Workbench performance visible")
+	_require(panel._performance.text.contains("FPS") and panel._performance.text.contains("frame") and panel._performance.text.contains("native-phased") and panel._performance.text.contains("workers"),"performance reports existing counters and backend")
+	_require(float(panel._performance_tick_hz)>0.0,"visible rate measures advancing native ticks")
+	print("WAVE_FAST_LIP_PERFORMANCE ",panel._performance.text.replace("\n"," | "))
+	main.paused = true
+	await _until(func() -> bool: return main.latest_snapshot != null and main.latest_snapshot.paused,"native pause acknowledged before negative conversion")
+	# Preserve the first009 observation: evolved Wave may exceed PF cell
+	# capacity. Refusal must keep that World, its cellular revision and inventory.
+	before = _generation()
+	var revision: int = main.latest_snapshot.simulation_world_revision
+	var tick: int = main.latest_snapshot.tick_index
+	quantity = str(_wave().get("water_quantity","0"))
+	_stage_pf_reference()
+	if _require(panel.water_spray._apply_wave(),"overfilled PF request queued for native admission"):
+		await _until(func() -> bool: return _installed() and not str(main.microscenario_error).is_empty(),"expected overfilled Wave refusal",true)
+		_require(str(main.microscenario_error).contains("Retained Wave Water overfill exceeds"),"native refuses unrepresentable retained Water explicitly")
+		_require(_generation() == before and main.latest_snapshot.simulation_world_revision == revision and main.latest_snapshot.tick_index == tick,"refusal retains original World, cell revision and tick")
+		_require(_fast_lip_applied() and str(_wave().get("water_quantity","")) == quantity,"refusal retains native configuration and Water inventory")
+		print("WAVE_FAST_LIP_RETAINED_REFUSAL ",JSON.stringify({"generation":_generation(),"revision":main.latest_snapshot.simulation_world_revision,"tick":main.latest_snapshot.tick_index,"quantity":_wave().get("water_quantity"),"reason":str(main.microscenario_error)}))
+	panel.water_spray.stage_fast_lip_drain()
 	_performance_lifecycle_controls()
 	main.queue_free()
 	await process_frame
 	await process_frame
-	if failures.is_empty():
-		print("WAVE_FAST_LIP: 0 failures")
-	else:
-		print("WAVE_FAST_LIP_FAILURES ", JSON.stringify(failures))
+	if failures.is_empty(): print("WAVE_FAST_LIP: 0 failures")
+	else: print("WAVE_FAST_LIP_FAILURES ",JSON.stringify(failures))
 	quit(0 if failures.is_empty() else 1)

@@ -64,5 +64,5 @@ func _run() -> void:
 	main.queue_free()
 	await process_frame
 	await process_frame
-	print("WATER_DYNAMICS_GRAPHICAL_RESULT ",JSON.stringify({"scene":scene_id,"completed":results.size(),"required":11,"failures":failures}))
-	quit(0 if failures.is_empty() and results.size() == 11 else 1)
+	print("WATER_DYNAMICS_GRAPHICAL_RESULT ",JSON.stringify({"scene":scene_id,"completed":results.size(),"required":ProfilePanel.WATER_PROFILES.size(),"failures":failures}))
+	quit(0 if failures.is_empty() and results.size() == ProfilePanel.WATER_PROFILES.size() else 1)

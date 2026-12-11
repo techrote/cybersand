@@ -1653,7 +1653,7 @@ func water_lab_apply_result(result: Dictionary, blind_label: String = "") -> voi
 		"blind_label":blind_label,
 	}):
 		paused = previous_paused
-		_clear_pending_water_receipt()
+		pending_water_apply.clear()
 		if physical_actor_session != null: physical_actor_session.set_suspended(paused)
 		update_worker_frame_state()
 
@@ -1758,7 +1758,10 @@ func tower_command(command: Dictionary) -> bool:
 			pending_water_apply["serial"] = _microscenario_request_serial
 			pending_water_apply["previous_generation"] = generation
 		request["scenario_request_serial"] = int(pending_water_apply.serial)
-	if not simulation_worker.queue_lab(request, true): return false
+	# Ordinary Water Feel retains its existing serial/generation-bound snapshot
+	# consumer; prepared Water uses the live-scenario consumer through its own path.
+	var track_live_receipt: bool = not (request.has("water_reset") and not pending_water_apply.is_empty())
+	if not simulation_worker.queue_lab(request, true, track_live_receipt): return false
 	if command.has("step"): paused = true
 	return true
 
@@ -1781,7 +1784,7 @@ func tower_reset() -> void:
 	_clear_pending_microscenario_receipt()
 	_water_exit_request_serial += 1
 	pending_water_exit={"kind":"fresh","request_serial":_water_exit_request_serial}
-	_clear_pending_water_receipt()
+	pending_water_apply.clear()
 	tower_active = true
 	current_view_size = Vector2i(480,270)
 	paused = true
@@ -1817,7 +1820,7 @@ func tower_apply_profile(resolved: Dictionary) -> void:
 	_clear_pending_microscenario_receipt()
 	_water_exit_request_serial += 1
 	pending_water_exit={"kind":"profile","request_serial":_water_exit_request_serial}
-	_clear_pending_water_receipt()
+	pending_water_apply.clear()
 	paused = true
 	tower_command({"reset":true,"floor":tower_floor,"profile":resolved,
 		"water_exit_request_serial":_water_exit_request_serial})
@@ -4416,12 +4419,6 @@ func consume_worker_snapshot() -> void:
 	_consume_worker_snapshot(snapshot)
 
 
-func _clear_pending_water_receipt() -> void:
-	if pending_water_apply.has("serial"):
-		simulation_worker.acknowledge_live_scenario_outcome(int(pending_water_apply.serial))
-	pending_water_apply.clear()
-
-
 func _reconcile_water_apply(snapshot: CyberSimulationSnapshot) -> void:
 	if snapshot == null or pending_water_apply.is_empty() \
 		or not pending_water_apply.has("serial") or not pending_water_apply.has("previous_generation"): return
@@ -4431,7 +4428,7 @@ func _reconcile_water_apply(snapshot: CyberSimulationSnapshot) -> void:
 	if int(context.get("scenario_request_serial",0)) != int(pending_water_apply.serial): return
 	if not bool(context.get("scenario_request_applied",false)):
 		paused=bool(pending_water_apply.get("previous_paused",true))
-		_clear_pending_water_receipt()
+		pending_water_apply.clear()
 		if physical_actor_session != null: physical_actor_session.set_suspended(paused)
 		update_worker_frame_state()
 		if not paused and _workbench_frame_error.is_empty(): _publish_physical_body_state()
@@ -4466,7 +4463,7 @@ func _reconcile_water_apply(snapshot: CyberSimulationSnapshot) -> void:
 	character_position=Vector2(recipe.player_start)
 	$Layout/Title.text="CYBERSAND / EXPERIMENT TOWER / WATER FEEL"
 	_activate_water_body_scenario(bool(recipe.body_enabled))
-	_clear_pending_water_receipt()
+	pending_water_apply.clear()
 
 func _consume_worker_snapshot(snapshot: CyberSimulationSnapshot) -> void:
 	if snapshot == null or _consuming_worker_snapshot:

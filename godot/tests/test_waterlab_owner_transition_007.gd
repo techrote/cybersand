@@ -154,7 +154,10 @@ func submit(resolved: Dictionary) -> int:
 	host.water_experiment_panel.set_draft(resolved.policy)
 	if not check(host.water_experiment_panel.submit_draft(),"original validated Apply signal accepts"): return -1
 	host.water_experiment_panel.hide()
-	return int(host.pending_water_apply.get("serial",-1))
+	var serial: int = int(host.pending_water_apply.get("serial",-1))
+	check(serial > 0 and worker.live_scenario_outcome(serial).is_empty(),
+		"ordinary Water Apply retains its snapshot consumer without an unconsumed live receipt")
+	return serial
 
 func completed(serial: int) -> bool:
 	return host.pending_water_apply.is_empty() and host.latest_snapshot != null \

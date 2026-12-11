@@ -38,6 +38,11 @@ func matches_profile(index: int, previous_generation: int) -> bool:
 	if w.is_empty() or bool(w.get("enabled",false)) != bool(entry[1]): return false
 	if bool(entry[1]):
 		var spill: Dictionary = w.get("spill",{})
+		if index == 11:
+			return int(w.get("substeps",0)) == 1 and int(w.get("parameters",{}).get("coast",-1)) == 16 \
+				and not bool(spill.get("enabled",true)) and not bool(spill.get("parcels",true)) \
+				and int(spill.get("parcels_capacity",-1)) == 0 \
+				and w.get("construction_options",{}).get("workbench_ballistic") == false
 		var rounds := 3 if index == 6 else 2
 		var coast := 256 if index == 6 else (128 if index == 10 else 32)
 		var budget := 1024 if index == 6 else (512 if index == 10 else 128)
