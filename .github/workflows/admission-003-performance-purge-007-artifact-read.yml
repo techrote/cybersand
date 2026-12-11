@@ -25,25 +25,25 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
-          import hashlib,os,pathlib,shutil,urllib.request,urllib.parse,zipfile
+          import hashlib,json,os,pathlib,shutil,urllib.request,urllib.parse,zipfile
           class Redirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self,req,fp,code,msg,headers,newurl):
                   out=super().redirect_request(req,fp,code,msg,headers,newurl)
                   if out is not None and urllib.parse.urlsplit(req.full_url).netloc!=urllib.parse.urlsplit(newurl).netloc:
                       out.remove_header('Authorization')
                   return out
-          source='https://api.github.com/repos/techrote/cybersand/actions/artifacts/16468069974/zip'
+          source='https://api.github.com/repos/techrote/cybersand/actions/artifacts/16473380349/zip'
           request=urllib.request.Request(source,headers={'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],'Accept':'application/vnd.github+json','User-Agent':'cybersand007-retained-evidence-reader'})
           archive=pathlib.Path('original-failure.zip')
           with urllib.request.build_opener(Redirect).open(request,timeout=120) as response,archive.open('xb') as stream:
               shutil.copyfileobj(response,stream)
           with archive.open('rb') as stream:digest=hashlib.file_digest(stream,'sha256').hexdigest()
-          assert digest=='131a0efd218c994d6d2ef6efcc6e36d262a610da782fe2a004abec5bf0215165',digest
+          assert digest=='cdf3f72ed976088263c5d1889192a1ba6f9745b90d49e91379f6c96398618b46',digest
           print('ORIGINAL_ARTIFACT_SHA256',digest,flush=True)
           with zipfile.ZipFile(archive) as entries:
               names=[n for n in entries.namelist() if n=='windows-execution.json' or n.startswith('receipts/')]
               for name in names:
-                  if not name.endswith(('.json','.log','.txt')):continue
+                  if name.endswith('/'):continue
                   path=pathlib.PurePosixPath(name)
                   assert not path.is_absolute() and '..' not in path.parts,name
                   data=entries.read(name)
@@ -51,12 +51,18 @@ jobs:
                   destination.parent.mkdir(parents=True,exist_ok=True)
                   destination.write_bytes(data)
                   print('\nORIGINAL_MEMBER',name,'BYTES',len(data),'SHA256',hashlib.sha256(data).hexdigest(),flush=True)
-                  print(data.decode('utf-8-sig',errors='replace')[:100000],flush=True)
+                  if name=='windows-execution.json':
+                      decoded=json.loads(data)
+                      print(json.dumps({'ok':decoded.get('ok'),'arms':[{'name':a['name'],'ok':a.get('ok'),'error':a.get('error'),'ordinary_ready':a.get('ordinary_ready'),'cases':[{'fixture':c['fixture'],'profile':c['profile'],'view':c['view'],'ok':c.get('ok'),'error':c.get('error'),'summary':c.get('summary')} for c in a.get('cases',[])]} for a in decoded['arms']]},indent=2),flush=True)
+                  elif name.endswith('.log'):
+                      text=data.decode('utf-8-sig',errors='replace')
+                      if any(word in text for word in ('ERROR','Exception','failed','not recognized','PURGE007_GAMEPLAY')):
+                          print(text[-10000:],flush=True)
           PY
       - name: Preserve exact inspected receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: purge007-retained-failure16468069974-readback
+          name: purge007-retained-failure16473380349-readback
           path: inspection/
           retention-days: 90
