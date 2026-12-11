@@ -12,7 +12,7 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 ## Cumulative feature reconciliation 009 — source recovery, Draft/HOLD
 
-[009](../operations/cumulative-feature-reconciliation-009.md) joins the selected stability, five-feature and portfolio implementations into one cumulative branch. Resulting-source qualification remains distinct from donor evidence. ObjectShard M5 is the next gameplay admission, followed by materials, world/environmental recovery and vehicles; PressureFlow redevelopment remains on HOLD.
+[009](../operations/cumulative-feature-reconciliation-009.md) joins the selected stability, five-feature and portfolio implementations into one cumulative branch. Resulting-source qualification remains distinct from donor evidence. ObjectShard M5 source is admitted as opt-in with three original mechanical reducer failures; 010 closes its remaining acceptance before materials, world/environmental recovery and vehicles; PressureFlow redevelopment remains on HOLD.
 
 ## Cumulative stability 008 — construction correction and delivery
 

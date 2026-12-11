@@ -375,11 +375,70 @@
       "check": "git diff --quiet 935e91f8 b3abff64ac8fff3dae093f52709fd27d997fadf3 -- native godot/native_extension; exit0"
     }
   },
-  "failure_classification": "Two pinned historical hash-oracle cases fail. Their cause and whether they predate M5 are not established by these runs. They are not classified as owner-deferred PressureFlow defects; constants and original tests remain unchanged.",
+  "failure_classification": "Both original failures reproduce on published foundation85cd and M5b3ab at the first failing inputs. Print-only observer logs are byte-identical across arms: physical hashes differ from historical pins; state/content hashes match at observed points. This establishes inherited foundation pin divergence for these cases, not M5 introduction. Underlying cause and full historical hash compatibility remain unresolved; no oracle or tolerance change.",
   "qualification_limits": [
     "No original vertical/angled/shallow-angle owner Waterwall replay or physical acceptance.",
     "No performance acceptance from software-rendered timing.",
     "No production runtime promotion or Windows qualification.",
     "Passing application interfaces and45 native spill cases do not cancel the two pinned hash-oracle failures."
-  ]
+  ],
+  "bounded_pin_comparison": {
+    "scope": "Supplemental print-only observer; no original predicates, goldens or control populations modified. Original unmodified runs retained separately. Extra const hash reads do not change World state.",
+    "original_fixture_sha256": "d354b7430d9cf492b02443f467cee3cbb2e5fc2b656f73855a09e168d8c32deb",
+    "observer_fixture_sha256": "6f8be839fc2f2c851beaa0f1ec17918f5cccd7435c58457b78b71fed03465f81",
+    "rows": [
+      {
+        "arm": "foundation",
+        "source": "85cd549d4b88556256d9e82c604bebc602ae46ed",
+        "case": "disabled spill reproduces the base law",
+        "returncode": 1,
+        "command": [
+          "/dev/shm/cybersand009/wave-pin-observer/observer-foundation",
+          "--filter",
+          "disabled spill reproduces the base law"
+        ],
+        "log_sha256": "77127577ad2fce9813bc9e66589d8f772231aa1fd510f42d6c3ba06defdfa33e",
+        "output": "PIN_OBSERVER base scene=0 substeps=1 workers=1 physical_actual=a5e14a56ac287996 physical_expected=844fd61f59021a8a state_actual=25901bdfd968b993 state_expected=25901bdfd968b993 content_actual=fa45619fc83ac4cd content_expected=fa45619fc83ac4cd\nFAIL disabled spill reproduces the base law: spill-disabled Wave diverged from the pinned base law (scene 0, substeps 1, workers 1)\nWAVE_SPILL: 1 tests; 1 failures (47 registered)\n"
+      },
+      {
+        "arm": "foundation",
+        "source": "85cd549d4b88556256d9e82c604bebc602ae46ed",
+        "case": "stream draw zero is the earlier spill World",
+        "returncode": 1,
+        "command": [
+          "/dev/shm/cybersand009/wave-pin-observer/observer-foundation",
+          "--filter",
+          "stream draw zero is the earlier spill World"
+        ],
+        "log_sha256": "9da649520da5430b421691ca4445b006910165089078b82aa4969f7f130a2339",
+        "output": "PIN_OBSERVER stream ballistic=0 share=0 physical_actual=da3e0ecfe8efbf99 physical_expected=52e829f3cb1be141 state_actual=f005b77dbc1b9234 state_expected=f005b77dbc1b9234 content_actual=b44791811117ed51\nFAIL stream draw zero is the earlier spill World: stream_draw = 0 diverged from the pinned spill World (ballistic 0, share 0)\nWAVE_SPILL: 1 tests; 1 failures (47 registered)\n"
+      },
+      {
+        "arm": "m5",
+        "source": "b3abff64ac8fff3dae093f52709fd27d997fadf3",
+        "case": "disabled spill reproduces the base law",
+        "returncode": 1,
+        "command": [
+          "/dev/shm/cybersand009/wave-pin-observer/observer-m5",
+          "--filter",
+          "disabled spill reproduces the base law"
+        ],
+        "log_sha256": "77127577ad2fce9813bc9e66589d8f772231aa1fd510f42d6c3ba06defdfa33e",
+        "output": "PIN_OBSERVER base scene=0 substeps=1 workers=1 physical_actual=a5e14a56ac287996 physical_expected=844fd61f59021a8a state_actual=25901bdfd968b993 state_expected=25901bdfd968b993 content_actual=fa45619fc83ac4cd content_expected=fa45619fc83ac4cd\nFAIL disabled spill reproduces the base law: spill-disabled Wave diverged from the pinned base law (scene 0, substeps 1, workers 1)\nWAVE_SPILL: 1 tests; 1 failures (47 registered)\n"
+      },
+      {
+        "arm": "m5",
+        "source": "b3abff64ac8fff3dae093f52709fd27d997fadf3",
+        "case": "stream draw zero is the earlier spill World",
+        "returncode": 1,
+        "command": [
+          "/dev/shm/cybersand009/wave-pin-observer/observer-m5",
+          "--filter",
+          "stream draw zero is the earlier spill World"
+        ],
+        "log_sha256": "9da649520da5430b421691ca4445b006910165089078b82aa4969f7f130a2339",
+        "output": "PIN_OBSERVER stream ballistic=0 share=0 physical_actual=da3e0ecfe8efbf99 physical_expected=52e829f3cb1be141 state_actual=f005b77dbc1b9234 state_expected=f005b77dbc1b9234 content_actual=b44791811117ed51\nFAIL stream draw zero is the earlier spill World: stream_draw = 0 diverged from the pinned spill World (ballistic 0, share 0)\nWAVE_SPILL: 1 tests; 1 failures (47 registered)\n"
+      }
+    ]
+  }
 }

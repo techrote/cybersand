@@ -458,7 +458,7 @@
     "009 first full Workbench attempt killed exit137 under resource pressure; no functional pass attributed.",
     "009 second full Workbench attempt outer timeout124 after wrongly expecting evolved overfilled Wave to convert to PF; original refusal log retained. Positive representable conversions and negative ownership refusal subsequently passed without changing native admission.",
     "M5 native spill control: disabled spill reproduces the base law fails pinned identity atscene0/substeps1/workers1.",
-    "M5 native spill control: stream draw zero is the earlier spill World fails pinned identity atballistic0/share0. Cause and pre-M5 status not established by these runs; not owner-deferred PF."
+    "M5 native spill control: stream draw zero is the earlier spill World fails pinned identity atballistic0/share0. Same first failing values reproduce on85cd and M5; inherited foundation physical-hash pin divergence, not owner-deferred PF; root cause remains unresolved."
   ],
   "m5_preservation_supplement": {
     "receipt": "water-m5-receipt.json",
@@ -473,6 +473,7 @@
     "native_spill": {
       "passed": 45,
       "failed": 2
-    }
+    },
+    "bounded_pin_comparison": "Two original failures reproduce identically on85cd and M5 at first failing inputs; physical-hash-only mismatch while observed state/content match. Details inwater-m5-receipt.json."
   }
 }

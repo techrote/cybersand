@@ -18,6 +18,8 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 | How were native authoring, Water settings and live worker receipts reconciled? | [Foundation conflict decisions](../operations/cumulative-feature-reconciliation-009.md#foundation-conflict-decisions) |
 | Does source integration or a diagnostic compile qualify a Windows evaluator? | [Qualification limits](../operations/cumulative-feature-reconciliation-009.md#qualification-and-runtime-limits) |
 | Which PressureFlow failures remain on HOLD? | [Retained adverse evidence](../operations/cumulative-feature-reconciliation-009.md#pressureflow-hold-and-retained-adverse-evidence) |
+| Which M5 source is actually admitted, and which mechanical tests still fail? | [M5 and resulting-source limits](../operations/cumulative-feature-reconciliation-009.md#recovered-m5-and-resulting-source-preservation) |
+| Where are all 39 programme decisions and exact next donors recorded? | [Controlling feature register](../operations/cumulative-feature-reconciliation-009/feature-register.md) |
 
 ## Cumulative stability 008
 

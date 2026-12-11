@@ -190,9 +190,22 @@ The failed original controls are:
   diverged from the pinned spill World at ballistic 0, share 0.
 
 The existing assertions do not identify which hash stream first diverged.
-These runs alone do not establish whether the discrepancy predates M5 or is
-caused by the current integration. They are not classified as deferred
-PressureFlow defects. No golden constant, fixture or tolerance was changed.
+A subsequent bounded comparison reran both original cases on published
+foundation `85cd549d4b88556256d9e82c604bebc602ae46ed` and M5 `b3abff64`.
+Both fail at the same first input. A separate print-only observer, preserving
+the original predicates, reports byte-identical output across those arms:
+
+| First failing input | Actual physical hash | Historical pin | Other observed hashes |
+| --- | --- | --- | --- |
+| Base law, scene 0 / substeps 1 / workers 1 | `a5e14a56ac287996` | `844fd61f59021a8a` | State `25901bdfd968b993` and content `fa45619fc83ac4cd` match their pins |
+| Stream draw 0, ballistic 0 / share 0 | `da3e0ecfe8efbf99` | `52e829f3cb1be141` | State `f005b77dbc1b9234` matches its pin; content `b44791811117ed51` is identical across arms |
+
+This establishes inherited foundation physical-hash pin divergence at those
+observed inputs rather than a newly introduced M5 difference. It does not
+establish the root cause or restore full historical hash compatibility. The
+remaining samples behind each case's first failing predicate are not silently
+treated as passed. These failures are not classified as deferred PressureFlow
+defects. No golden constant, fixture or tolerance was changed.
 Passing application controls and the other 45 spill cases do not cancel these
 failures. The native runner used `CYBERSAND_PHYSICAL_HASH_ORACLE`; its exact
 commands, object hashes and terminal lines are retained in the M5 receipt.

@@ -1,6 +1,6 @@
 # CyberSand
 
-**Cumulative feature reconciliation 009 — Draft/HOLD:** continue the [single cumulative source route](docs/operations/cumulative-feature-reconciliation-009.md). This joins selected #974/#970/#971 implementation, restores Water access and prepares ObjectShard M5. Source integration is not final qualification; PressureFlow redevelopment remains on HOLD.
+**Cumulative feature reconciliation 009 — Draft/HOLD:** continue the [single cumulative source route](docs/operations/cumulative-feature-reconciliation-009.md). This joins selected #974/#970/#971 implementation, restores Water access and admits the recovered opt-in ObjectShard M5 source with three retained mechanical failures. Source integration is not final qualification; PressureFlow redevelopment remains on HOLD.
 
 **An extensible pixel-based world engine and integrated environment for creating, simulating, inhabiting and exploring artificial worlds.**
 

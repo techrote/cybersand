@@ -12,7 +12,7 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 ## Cumulative feature reconciliation 009 — current owner mandate
 
-Continue [009](cumulative-feature-reconciliation-009.md) on `integration/cumulative-feature-reconciliation-009`, Draft/HOLD. Recover the existing cumulative feature lineages, mature WaveFlow and ObjectShard M5 preparation. PressureFlow redevelopment is owner-deferred. The earlier 008 mandate below retains its historical source and delivery scope; future 010–014 work advances this same branch.
+Continue [009](cumulative-feature-reconciliation-009.md) on `integration/cumulative-feature-reconciliation-009`, Draft/HOLD. Recover the existing cumulative feature lineages, mature WaveFlow and the recovered opt-in ObjectShard M5 source. Its 11 native fixtures pass; five of eight original engine populations qualify, with three retained mechanical failures for 010. Use the [feature register](cumulative-feature-reconciliation-009/feature-register.md) to continue from the current branch without repeating donor discovery. PressureFlow redevelopment is owner-deferred. The earlier 008 mandate below retains its historical source and delivery scope; future 010–014 work advances this same branch.
 
 ## Cumulative stability 008 — current owner mandate
 

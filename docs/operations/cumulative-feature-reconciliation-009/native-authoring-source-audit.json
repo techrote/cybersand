@@ -1,0 +1,45 @@
+{
+  "donor": "bf38048ab4953845ef0ed03926a256191076bc28",
+  "result": "85cd549d4b88556256d9e82c604bebc602ae46ed",
+  "function": "World::copy_stored_authoring_row",
+  "exact_function_body": true,
+  "donor_function_sha256": "b6e3c16013d4dd51d9def5a93f18c99eaa433136d98b7bf22a7dfcd2f994489b",
+  "result_function_sha256": "b6e3c16013d4dd51d9def5a93f18c99eaa433136d98b7bf22a7dfcd2f994489b",
+  "native_runtime_selection": "CYBERSAND_PAINT_HOTPATH_004=1; default remains independent bounded path",
+  "source_review": "Actual native row-read dispatcher invokes authoritative World row-copy only for capture/preflight mode, maintains transient body occupancy and state checks, and never caches Apply sources. This code review is not a benchmark or runtime pass.",
+  "preserved_original_tests": [
+    {
+      "path": "native/bench/authoring_row.cpp",
+      "donor_blob": "b312ade5c5595e983c6df20fcd65148475f728c8",
+      "result_blob": "b312ade5c5595e983c6df20fcd65148475f728c8",
+      "exact": true
+    },
+    {
+      "path": "godot/tests/bench_native_authoring_hotpath_004.gd",
+      "donor_blob": "a5ff11a571bb04ad1d2af30a48445ba9d44bc1bc",
+      "result_blob": "a5ff11a571bb04ad1d2af30a48445ba9d44bc1bc",
+      "exact": true
+    },
+    {
+      "path": ".github/workflows/native-authoring-hotpath-004.yml",
+      "donor_blob": "7b094ce50d30432204cfeabdf42e26a2b32bed0e",
+      "result_blob": null,
+      "exact": false
+    },
+    {
+      "path": "tools/ci/summarize_native_authoring_hotpath_004.py",
+      "donor_blob": "f864585eadba778881a055f5b13912de5ca4baf6",
+      "result_blob": "f864585eadba778881a055f5b13912de5ca4baf6",
+      "exact": true
+    }
+  ],
+  "consolidated_workflow": {
+    "path": ".github/workflows/native-creative-authoring-003.yml",
+    "actual_invocations": [
+      "native/bench/authoring_row.cpp",
+      "godot/tests/bench_native_authoring_hotpath_004.gd",
+      "tools/ci/summarize_native_authoring_hotpath_004.py"
+    ],
+    "review": "The original separate004 workflow filename is absent because the oracle, sanitizer and matched ABI/application commands were consolidated into the existing003 workflow. No missing product implementation is inferred from that filename."
+  }
+}

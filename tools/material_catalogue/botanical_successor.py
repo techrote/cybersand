@@ -147,7 +147,12 @@ def check(root,lock,targets,repository,g):
     # Separately reviewed native optimisations cannot repin descriptors, storage,
     # liquid laws or these historical facts; their exact chain was checked above.
     identity=facts(before,frozen if optimization is not None else current,g)
-    require(g.native_capability_consumers(root)==[g.NATIVE_CAPABILITY_CONSUMER],'unadmitted capability consumer')
+    readers = None
+    if optimization is not None and optimization['mission'] == botanical_optimizations.OBJECTSHARD_RECONCILIATION_MISSION:
+        import mechanical_consumers
+        readers = mechanical_consumers.admitted(root, repository, optimization, g)
+    else:
+        require(g.native_capability_consumers(root)==[g.NATIVE_CAPABILITY_CONSUMER],'unadmitted capability consumer')
     catalogue=g._catalogue_json(current['materials/catalogue/catalogue.json']);generated=g.lf(current[g.NATIVE_CAPABILITY_HEADER]).decode()
     for field,symbol in (('hard_surface','kHardSurface'),('granular_support','kGranularSupport')):
         words=[0]*4
@@ -161,4 +166,6 @@ def check(root,lock,targets,repository,g):
         result['identity_source_commit']=commit
         result['source_commit']=optimization['source_commit']
         result['reviewed_optimizations']={key:value for key,value in optimization.items() if key!='sources'}
+    if readers is not None:
+        result['reviewed_capability_readers'] = readers
     return result

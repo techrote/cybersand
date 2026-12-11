@@ -30,6 +30,7 @@ ASTRA_PALETTE_COMPLETION_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-004"
 ASTRA_PALETTE_BACKEND_COMPLETION_MISSION = "ADMISSION-003-ASTRA-PRO-COMPLETION-005"
 STABILITY_CLOSURE_MISSION = "CUMULATIVE-STABILITY-AND-MERGE-CLOSURE-008"
 FEATURE_RECONCILIATION_MISSION = "CUMULATIVE-FEATURE-RECONCILIATION-009"
+OBJECTSHARD_RECONCILIATION_MISSION = "CUMULATIVE-FEATURE-RECONCILIATION-009-OBJECTSHARD-M5"
 # This single new path belongs exclusively to the accepted-liquid source join.
 LIQUID_PREFLIGHT_ONLY_PATHS = frozenset(("native/src/world_inertial.inc",))
 # Renderer source admission is exclusive to this later programme. It cannot
@@ -115,6 +116,10 @@ MISSION_PATHS = {
         'native/src/world_pressure.inc',
         'native/src/world_rule_prelude.inc',
     )),
+    # The actual M5 product checkpoint adds copied stored-payload observation
+    # and mutation-watch witnesses. It does not reopen rules or shader inputs.
+    OBJECTSHARD_RECONCILIATION_MISSION: frozenset((
+        "native/include/cybersand/world.hpp", "native/src/world.cpp")),
 }
 MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION: 2,
                  NATIVE_CONVERGENCE_MISSION: 3, MECHANICAL_CONVERGENCE_MISSION: 4,
@@ -126,7 +131,8 @@ MISSION_ORDER = {MISSION: 0, CONVERGENCE_MISSION: 1, PERFORMANCE_CLOSURE_MISSION
                  ASTRA_PALETTE_COMPLETION_MISSION: 11,
                  ASTRA_PALETTE_BACKEND_COMPLETION_MISSION: 12,
                  STABILITY_CLOSURE_MISSION: 13,
-                 FEATURE_RECONCILIATION_MISSION: 14}
+                 FEATURE_RECONCILIATION_MISSION: 14,
+                 OBJECTSHARD_RECONCILIATION_MISSION: 15}
 ABSENT = "0" * 64
 FIELDS = frozenset(("path", "source_commit", "from_lf_sha256", "to_lf_sha256", "record", "mission"))
 
@@ -454,6 +460,18 @@ TRANSITIONS += (
      "to_lf_sha256": 'efcb968581e98f669f159bf88a5f9b5c60015c41bae6756596a7b08dd34fc5e5',
      "record": 'docs/audits/cumulative-feature-reconciliation-009/material-source-admission.md',
      "mission": FEATURE_RECONCILIATION_MISSION},
+    {"path": "native/include/cybersand/world.hpp",
+     "source_commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
+     "from_lf_sha256": "32ca48821998716f94f35a0c8d10712e23a3809f43d1079fdecdf34d2a44caad",
+     "to_lf_sha256": "37e30b77c709e9e8cb6115a6857e997d5d314b3e24101b5b7a166e2169623546",
+     "record": "docs/audits/cumulative-feature-reconciliation-009/objectshard-world-source-admission.md",
+     "mission": OBJECTSHARD_RECONCILIATION_MISSION},
+    {"path": "native/src/world.cpp",
+     "source_commit": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
+     "from_lf_sha256": "ffa06ab159d6a3cf4f89c9c8e4f4ec3efd53e0e407d248c5730f2c21d253d320",
+     "to_lf_sha256": "3eec4000882a1a069b9452327e76d08ca64d3eda6b4490ed3a93ea299dd3ce74",
+     "record": "docs/audits/cumulative-feature-reconciliation-009/objectshard-world-source-admission.md",
+     "mission": OBJECTSHARD_RECONCILIATION_MISSION},
 )
 
 

@@ -12,7 +12,7 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 ## Cumulative feature reconciliation 009
 
-The [single cumulative source route](operations/cumulative-feature-reconciliation-009.md) owns the authenticated #974/#970/#971 join, restored Water controls, feature preservation and successive 010–014 admission. Existing stability and donor evidence below retain their original source scope.
+The [single cumulative source route](operations/cumulative-feature-reconciliation-009.md) owns the authenticated #974/#970/#971 join, restored Water controls, feature preservation, early opt-in M5 source admission and successive 010–014 qualification. The [39-programme feature register](operations/cumulative-feature-reconciliation-009/feature-register.md) records the remaining portfolio. Existing stability and donor evidence below retain their original source scope.
 
 ## Cumulative stability and delivery 008
 

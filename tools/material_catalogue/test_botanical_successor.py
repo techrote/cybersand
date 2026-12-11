@@ -13,6 +13,7 @@ from unittest.mock import patch
 import compatibility as guard
 import botanical_successor as botanical
 import botanical_optimizations
+import mechanical_consumers
 
 
 class BotanicalFacts(unittest.TestCase):
@@ -86,7 +87,7 @@ class BotanicalSourceBoundary(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         for name in (guard.MEGAFLORA_INPUTS | {str(guard.LOCK), "native/include/cybersand/world.hpp", "native/src/world_wave.inc"}
-                     | botanical_optimizations.ADDED_PATHS):
+                     | botanical_optimizations.ADDED_PATHS | mechanical_consumers.PATHS):
             target = self.root / name; target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes((guard.ROOT / name).read_bytes())
         self.route = copy.deepcopy(botanical.SUCCESSOR)
@@ -129,6 +130,44 @@ class BotanicalSourceBoundary(unittest.TestCase):
     def test_new_capability_consumer_refused(self):
         (self.root / "native/extra.cpp").write_text('#include "cybersand/material_capabilities.hpp"\n')
         self.refuse()
+
+    def test_each_recovered_reader_refuses_unregistered_drift(self):
+        for name in mechanical_consumers.PATHS:
+            with self.subTest(name=name):
+                path = self.root / name
+                before = path.read_bytes()
+                path.write_bytes(before + b"\n// unreviewed descriptor policy\n")
+                self.refuse()
+                path.write_bytes(before)
+
+    def test_each_recovered_reader_remains_required_and_regular(self):
+        for name in mechanical_consumers.PATHS:
+            with self.subTest(name=name):
+                path = self.root / name
+                before = path.read_bytes()
+                path.unlink()
+                self.refuse()
+                path.symlink_to(guard.ROOT / name)
+                self.refuse()
+                path.unlink()
+                path.write_bytes(before)
+
+    def test_reader_registration_cannot_expand_or_repin(self):
+        original = mechanical_consumers.REGISTRATION
+        for field, value in (("source_commit", "743d80e"), ("disposition", "Ready"),
+                             ("mission", "MEGAFLORA-002"),
+                             ("record", "docs/audits/nonexistent-reader-record.md")):
+            with self.subTest(field=field), patch.object(mechanical_consumers, "REGISTRATION", copy.deepcopy(original)):
+                mechanical_consumers.REGISTRATION[field] = value
+                self.refuse()
+        for operation in ("remove", "add", "repin"):
+            with self.subTest(operation=operation), patch.object(mechanical_consumers, "REGISTRATION", copy.deepcopy(original)):
+                pins = mechanical_consumers.REGISTRATION["inputs_lf_sha256"]
+                first = sorted(pins)[0]
+                if operation == "remove": pins.pop(first)
+                elif operation == "add": pins["native/new-reader.cpp"] = "0" * 64
+                else: pins[first] = "0" * 64
+                self.refuse()
 
     def test_symlinked_protected_input_refused(self):
         path = self.root / "native/include/cybersand/megaflora.hpp"
