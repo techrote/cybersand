@@ -482,7 +482,7 @@
   "physical_gpu_acceptance": false,
   "full_qualification": false,
   "original_gate_replacement": false,
-  "owner_wrapper_status": "First wrapper attempt refused before PS5/application because an overbroad cold-extraction precondition rejected three original mutable bootstrap files. Failure retained. Scoped package-contract correction edc0/9db source-reviewed; the one still-unexecuted owner route requires actual validation.",
+  "owner_wrapper_status": "PASS: the corrected separate owner launcher completed run48714141730/job149744393465 on source311 with the unchanged helper. No ordinary or four-cell campaign was repeated. Add-on artifact16487446251; raw artifact16487111869. The initial pre-application bootstrap refusal remains preserved. See CYBERSAND-007-WATERFEEL-OWNER-ADDON-DELIVERY.json for the distinct one-cell population and exact product hashes.",
   "merge_authorized": false,
   "principal_pr_disposition": "Draft/HOLD",
   "readback_only": {
