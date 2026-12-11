@@ -1603,6 +1603,7 @@ func water_controlled_run_active() -> bool:
 func water_lab_apply_result(result: Dictionary, blind_label: String = "") -> void:
 	if not result.get("ok",false): return
 	if not _water_blind_application_allowed(result,blind_label): return
+	if not pending_water_apply.is_empty(): return
 	if _liquid_water_active and tower_context.get("water_active",false):
 		_apply_prepared_liquid_water(microscenario_liquid_policy,microscenario_liquid_setup.get("normalization","") == "water-normalize-v1",
 			int(microscenario_liquid_setup.get("maximum_rule_radius",2)),result)
@@ -4360,6 +4361,7 @@ func _reconcile_water_apply(snapshot: CyberSimulationSnapshot) -> void:
 		pending_water_apply.clear()
 		if physical_actor_session != null: physical_actor_session.set_suspended(paused)
 		update_worker_frame_state()
+		if not paused and _workbench_frame_error.is_empty(): _publish_physical_body_state()
 		return
 	if not context.get("water_active",false) \
 		or str(context.get("water_policy_hash","")) != str(pending_water_apply.hash) \
