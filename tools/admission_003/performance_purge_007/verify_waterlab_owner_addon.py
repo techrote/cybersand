@@ -289,9 +289,14 @@ def validate(product,output,request):
                     "Original sealed evaluator carrier membership differs")
             with archive.open(PACKAGE["file"]) as source,inner.open("xb") as destination:shutil.copyfileobj(source,destination)
         require(inner.stat().st_size==PACKAGE["bytes"] and sha(inner)==PACKAGE["sha256"],"Original evaluator bytes differ")
+        bootstrap_allowed={"godot/.godot/.gdignore","godot/.godot/extension_list.cfg",
+            "godot/.godot/global_script_class_cache.cfg"}
         with zipfile.ZipFile(inner) as archive:
-            require(not any(n.startswith(("godot/.godot/","user-data/")) for n in archive.namelist()),
-                    "Fresh extraction may not carry import/settings caches")
+            cache_members={entry.filename for entry in archive.infolist()
+                if not entry.is_dir() and entry.filename.startswith("godot/.godot/")}
+            require(cache_members<=bootstrap_allowed
+                and not any(name.startswith("user-data/") for name in archive.namelist()),
+                "Fresh package contains an undeclared imported/settings cache")
         package_root=output/"evaluator with spaces"
         manifest,inspection=recovery.inspect_package(inner,PACKAGE,package_root)
         require(inspection["manifest_sha256"]==MANIFEST and inspection["archive_and_extracted_immutable_files"]==1962
@@ -299,10 +304,33 @@ def validate(product,output,request):
             and manifest["runtime"]["native"]["sha256"]==NATIVE
             and manifest["runtime"]["native"]["original_compiled_source"]==COMPILED,
             "Original package identity differs")
-        require(not (package_root/"godot/.godot").exists() and not (package_root/"user-data").exists(),
-                "Evaluator is not freshly extracted")
+        require(set(manifest["bootstrap_files"])==bootstrap_allowed
+            and cache_members=={name for name in manifest["source_files"] if name.startswith("godot/.godot/")}
+            and not cache_members.intersection(manifest["files_sha256"]),
+            "Mutable tracked bootstrap inventory differs from the original package contract")
+        bootstrap_receipts=[]
+        for name in sorted(cache_members):
+            source_path=package_root/name
+            require(source_path.is_file() and sha(source_path)==manifest["source_files"][name],
+                "Tracked bootstrap source bytes differ: "+name)
+            preserved=output/"original-bootstrap-copies"/name
+            preserved.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(source_path,preserved)
+            require(sha(preserved)==manifest["source_files"][name],"Bootstrap preservation differs")
+            bootstrap_receipts.append({"path":name,"bytes":source_path.stat().st_size,
+                "sha256":sha(source_path),"preserved":preserved.relative_to(output).as_posix(),
+                "mutable_under_original_contract":True})
+            source_path.unlink()
+        cache_root=package_root/"godot/.godot"
+        if cache_root.exists():cache_root.rmdir()
+        require(not cache_root.exists() and not (package_root/"user-data").exists(),
+                "Fresh-import test still contains a generated/settings cache")
         report["base_package"]={"artifact":CARRIER,"package":PACKAGE,"integrity":inspection,
-            "fresh_no_import_cache":True,"ordinary_launch_reexecuted":False}
+            "fresh_no_import_cache":True,"ordinary_launch_reexecuted":False,
+            "packaged_mutable_bootstrap":bootstrap_receipts,
+            "cold_import_preparation":"Authenticated tracked bootstrap copies retained separately, then removed only from disposable extraction before first actual import. Sealed archive and all1962 immutable files unchanged."}
+        print("WATERLAB_OWNER_COLD_IMPORT_PREPARATION",
+            json.dumps(report["base_package"]["packaged_mutable_bootstrap"]),flush=True)
         powershell=Path(os.environ["SystemRoot"])/"System32/WindowsPowerShell/v1.0/powershell.exe"
         parser=output/"parse-source.ps1"
         parser.write_text(

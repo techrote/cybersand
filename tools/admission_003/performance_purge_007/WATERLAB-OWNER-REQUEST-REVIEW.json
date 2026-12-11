@@ -1,6 +1,6 @@
 {
   "schema": "cybersand007.waterlab-owner-request.v1",
-  "request_id": "waterlab-owner-001",
+  "request_id": "waterlab-owner-002",
   "application_cases": 1,
   "actual_fixture": "waterlab-oriented",
   "actual_presentation": "rgba",
@@ -12,7 +12,7 @@
     "bytes": 10149844,
     "sha256": "012d46386538b7f87431a7750c3abb8cdc36bf96e7ae9c29914242f3a5da40b4",
     "receipt_member": "application-control/control.json",
-    "receipt_sha256": "derive_from_authenticated_archive_member"
+    "receipt_sha256": "a9cfda3825dc8e6a27f7def00c3cac66fc4e7dc3a092dae31524f8fc8d046446"
   },
   "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
   "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
@@ -21,5 +21,14 @@
   "repeat_ordinary_launches": false,
   "repeat_four_cell_campaign": false,
   "physical_acceptance": false,
-  "merge_authorized": false
+  "merge_authorized": false,
+  "previous_attempt": {
+    "run": 48713618387,
+    "job": 149742714484,
+    "artifact": 16487535924,
+    "bytes": 451093,
+    "sha256": "758e67e4717bd312fe7d9840f96d06fa83c8898562363ec7a883bac735748394",
+    "status": "failed_before_any_application_or_PS5_control",
+    "reason": "Overbroad cold-extraction precondition rejected original tracked mutable Godot bootstrap files; exact new gate readback already passed"
+  }
 }

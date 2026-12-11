@@ -1,0 +1,32 @@
+{
+  "schema": "cybersand007.waterlab-owner-cold-import-control-correction.v1",
+  "prior": {
+    "run": 48713618387,
+    "job": 149742714484,
+    "artifact": 16487535924,
+    "bytes": 451093,
+    "sha256": "758e67e4717bd312fe7d9840f96d06fa83c8898562363ec7a883bac735748394",
+    "status": "failed_before_any_application_or_PS5_control",
+    "reason": "Overbroad cold-extraction precondition rejected original tracked mutable Godot bootstrap files; exact new gate readback already passed"
+  },
+  "original_contract": {
+    "packager_bootstrap": [
+      "godot/.godot/.gdignore",
+      "godot/.godot/extension_list.cfg",
+      "godot/.godot/global_script_class_cache.cfg"
+    ],
+    "outside_immutable_manifest": true,
+    "source_hashes_preserved": true
+  },
+  "correction": [
+    "Permit only the original three tracked bootstrap names in the authenticated archive, and no user settings/import caches",
+    "Require exact declaration/source-file hashes and exclusion from the protected immutable ledger",
+    "Retain original bytes/hashes separately in test evidence, then remove only those mutable bootstrap files in the disposable extraction",
+    "Require .godot and user-data absent before PS5 plan/actual import, preserving a stronger cold-route test",
+    "Preserve unchanged sealed archive, manifest, all1962 immutable files and all source/native/application predicates"
+  ],
+  "actual_application_repeated": false,
+  "native_build": false,
+  "physical_acceptance": false,
+  "merge_authorized": false
+}

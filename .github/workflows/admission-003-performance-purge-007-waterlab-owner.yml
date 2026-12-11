@@ -69,6 +69,7 @@ jobs:
             build/waterlab-addon-controls/PS5-SYNTAX.json
             build/waterlab-addon-controls/*.log
             build/waterlab-addon-controls/original_*py
+            build/waterlab-addon-controls/original-bootstrap-copies/
             build/waterlab-addon-controls/APPLICATION-GATE-READBACK.json
             build/waterlab-addon-controls/application-control-original.json
             build/waterlab-addon-controls/retained-8eed-control-original.json
