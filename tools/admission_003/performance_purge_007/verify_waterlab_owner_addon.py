@@ -113,7 +113,10 @@ def verify_gate(spec,output):
     require(gate["schema"]=="cybersand007.water-transition-application-controls.v1"
         and gate["source"]==SOURCE and gate["source_tree"]==TREE and gate["compiled_source"]==COMPILED
         and gate["native_sha256"]==NATIVE and gate["status"]=="passed" and gate["errors"]==[]
-        and gate["source_runtime_unchanged"] is True,"Combined application gate did not pass")
+        and gate["source_runtime_unchanged"] is True
+        and gate["original_tests_unchanged"] is True and gate["original_watchdogs_unchanged"] is True
+        and gate["native_build_in_consumer"] is False and gate["accepted_runtime_publication"] is False
+        and gate["physical_gpu_acceptance"] is False,"Combined application gate did not pass")
     require(gate["before"]==gate["after"]
         and gate["before"]["full_native_input_custody"]["inputs"]==163
         and gate["before"]["full_native_input_custody"]["ok"] is True,

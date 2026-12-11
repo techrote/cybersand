@@ -325,6 +325,12 @@ Assert-Control (-not (Test-Path -LiteralPath $profilesRoot)) 'Fresh user profile
 New-Item -ItemType Directory -Path $profilesRoot | Out-Null
 $baseIdentity = [ordered]@{ arm = $manifest.arm; source_commit = $manifest.source_commit; source_tree = $manifest.source_tree;
     manifest_sha256 = $expectedManifest; immutable_files = 1955;
+    native_compiled_source = $manifest.runtime.native.original_compiled_source;
+    native_sha256 = $manifest.runtime.native.sha256;
+    complete_native_inputs = $manifest.runtime.native.explicit_producer_overlay.complete_scope_input_count;
+    engine_sha256 = $manifest.engine.'Godot_v4.7-stable_win64.exe'.sha256;
+    rapier_compiled_source = $manifest.runtime.rapier.original_compiled_source;
+    rapier_sha256 = $manifest.runtime.rapier.sha256;
     archive_sha256 = 'e737eadc28ec42373fb333511e13c1713294f30eb83f3328467d0e0f751c18cd' }
 $sourceHashes = [ordered]@{ helper = (File-Sha $helper); owner_launcher = (File-Sha $PSCommandPath);
     packaged_observer = $manifest.files_sha256.'godot/mission007/gameplay_probe.gd'; helper_git_blob = $expectedHelperBlob }
