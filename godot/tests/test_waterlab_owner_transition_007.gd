@@ -43,10 +43,18 @@ func body_state() -> Array:
 			float(PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY))])
 	return rows
 
+func copied_worker_owner() -> Dictionary:
+	worker._mutex.lock()
+	var result := {"extent":[worker._workbench_extent.x,worker._workbench_extent.y],
+		"sample_empty":worker._workbench_sample.is_empty()}
+	worker._mutex.unlock()
+	return result
+
 func census() -> Dictionary:
 	if host == null or not is_instance_valid(host): return {"host_present":false}
 	var state: Dictionary = worker.paint_state() if worker != null else {}
 	var snapshot: CyberSimulationSnapshot = host.latest_snapshot
+	var copied := copied_worker_owner()
 	return {"host_present":true,"native_paint_state":state,
 		"host_paused":host.paused,"snapshot_present":snapshot != null,
 		"snapshot_paused":snapshot.paused if snapshot != null else false,
@@ -78,8 +86,8 @@ func census() -> Dictionary:
 		"uploaded_serial":host.last_uploaded_render_snapshot_serial,
 		"rapier_initialized":host.rapier_bridge.is_initialized(),
 		"pending_hard_chunks":host.rapier_bridge.pending_hard_surface_chunks(),
-		"worker_workbench_extent":[worker._workbench_extent.x,worker._workbench_extent.y],
-		"worker_workbench_sample_empty":worker._workbench_sample.is_empty()}
+		"worker_workbench_extent":copied.extent,
+		"worker_workbench_sample_empty":copied.sample_empty}
 
 func until(predicate: Callable, label: String) -> bool:
 	var began := Time.get_ticks_msec()
@@ -104,6 +112,14 @@ func ordinary_ready() -> bool:
 		and int(state.get("revision",-1)) == host.last_uploaded_revision \
 		and not worker.has_failed()
 
+func completed_material_hash() -> String:
+	# Main owns these completed image bytes. This is not a native-cell or
+	# latent physical-state hash, and does not read the worker-owned World.
+	var digest := HashingContext.new()
+	if digest.start(HashingContext.HASH_SHA256) != OK: return ""
+	digest.update(host.image.get_data())
+	return digest.finish().hex_encode()
+
 func retained_identity() -> Dictionary:
 	return {"session":host.physical_actor_session.get_instance_id(),
 		"bridge":host.rapier_bridge.get_instance_id(),"body_state":body_state(),
@@ -111,7 +127,11 @@ func retained_identity() -> Dictionary:
 		"native_tick":int(worker.paint_state().get("tick",-1)),
 		"physical_tick":host.physical_actor_session.tick,
 		"manual_steps":host.rapier_bridge.manual_step_count(),
-		"native_physical_hash":str(worker._world.get_physical_state_hash()),
+		"completed_material_sha256":completed_material_hash(),
+		"completed_material_generation":host.last_uploaded_world_generation,
+		"completed_material_revision":host.last_uploaded_revision,
+		"native_snapshot_tick":host.latest_snapshot.tick_index,
+		"native_snapshot_generation":host.latest_snapshot.physics_world_generation,
 		"authored":bench.applied.duplicate(true),"paused":host.paused}
 
 func retained(before: Dictionary, label: String) -> bool:
@@ -120,7 +140,7 @@ func retained(before: Dictionary, label: String) -> bool:
 	var after := retained_identity()
 	records.append({"phase":label,"before":before,"after":after,"actual":census()})
 	return check(after == before and host._workbench_frame_error.is_empty() and not worker.has_failed(),
-		label+": native state, pose, owner, authored setup and pause unchanged")
+		label+": completed material, native tick/generation, pose, owner, authored setup and pause unchanged")
 
 func resolve_policy(scenario: String, mode: String) -> Dictionary:
 	return Profiles.resolve({},{},{"scenario_id":scenario,"mass_bits":5,"coherence_ticks":7,
@@ -171,6 +191,38 @@ func resume_retained_owner() -> bool:
 	if not check(bench.toggle_pause(),"retained ordinary Pause accepts"): return false
 	return await until(ordinary_ready,"retained owner pause and image acknowledge")
 
+func playing_owner_refusal(resolved: Dictionary) -> bool:
+	var identity: int = host.physical_actor_session.get_instance_id()
+	var generation := int(worker.paint_state().get("generation",-1))
+	var native_tick := int(worker.paint_state().get("tick",-1))
+	if not check(bench.toggle_pause(),"ordinary Play before refusal accepts"): return false
+	if not await until(func() -> bool: return int(worker.paint_state().get("tick",-1))>=native_tick+2,
+		"ordinary owner is actually playing before refusal"): return false
+	var previous_mode: String = host.microscenario_mode
+	host.microscenario_mode="007-explicit-invalid-mode"
+	var serial := submit(resolved)
+	host.microscenario_mode=previous_mode
+	if not check(serial>0 and not bool(host.pending_water_apply.get("previous_paused",true)),
+		"pending replacement retains the actual playing origin"): return false
+	var pending_before: Dictionary = host.pending_water_apply.duplicate(true)
+	host.water_lab_apply_result(resolved)
+	check(host.pending_water_apply==pending_before,"repeat Apply cannot overwrite playing origin")
+	if not await until(func() -> bool: return completed(serial),"playing owner's terminal refusal arrives"): return false
+	if not check(not host.paused and host.physical_actor_session != null \
+		and host.physical_actor_session.get_instance_id()==identity \
+		and int(worker.paint_state().get("generation",-1))==generation \
+		and not host.tower_context.get("scenario_request_applied",true),
+		"refusal restores Play on the retained native and physical owner"): return false
+	native_tick=int(worker.paint_state().get("tick",-1))
+	var physical_tick: int = host.physical_actor_session.tick
+	if not await until(func() -> bool: return int(worker.paint_state().get("tick",-1))>=native_tick+2 \
+		and host.physical_actor_session.tick>=physical_tick+2,
+		"restored Play completes native and physical work"): return false
+	if not check(bench.toggle_pause(),"ordinary Pause after restored Play accepts"): return false
+	if not await until(ordinary_ready,"restored owner returns to acknowledged Pause"): return false
+	records.append({"phase":"playing_owner_refusal_and_resume","actual":census()})
+	return true
+
 func run() -> void:
 	root.size = Vector2i(1920,1080)
 	var bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
@@ -201,6 +253,7 @@ func run() -> void:
 	var resolved := resolve_policy("fast-dump","coverage")
 	if not check(resolved.get("ok",false),"original Water policy resolves"): await finish();return
 	var before := retained_identity()
+	if not check(str(before.completed_material_sha256).length()==64,"completed material bytes have an actual SHA256"): await finish();return
 	var invalid: Dictionary = resolved.duplicate(true)
 	invalid.hash = "007-invalid-policy-hash"
 	host.water_lab_apply_result(invalid)
@@ -212,6 +265,9 @@ func run() -> void:
 	var refusal_serial := submit(resolved)
 	host.microscenario_mode=previous_mode
 	if not check(refusal_serial>0,"real owner rejection request has a serial"): await finish();return
+	var pending_before: Dictionary = host.pending_water_apply.duplicate(true)
+	host.water_lab_apply_result(resolved)
+	check(host.pending_water_apply==pending_before,"second pending Apply preserves original request and pause origin")
 	if not check(host.physical_actor_session != null and host.physical_actor_session.get_instance_id()==int(before.session),
 		"pending native decision preserves actual graph"): await finish();return
 	var before_sample := int(host.physical_actor_session.bridge._serial)
@@ -227,6 +283,9 @@ func run() -> void:
 	var refused_snapshot: CyberSimulationSnapshot = host.latest_snapshot
 	if not retained(before,"native_owner_refusal"): await finish();return
 	if not await resume_retained_owner(): await finish();return
+	if not await playing_owner_refusal(resolved): await finish();return
+	refusal_serial=int(host.tower_context.get("scenario_request_serial",-1))
+	refused_snapshot=host.latest_snapshot
 
 	before=retained_identity()
 	var retained_actor := weakref(host.physical_actor_session)
@@ -250,8 +309,9 @@ func run() -> void:
 		"accepted public Water Apply and complete image acknowledge"): await finish();return
 	if not await until(func() -> bool: return retained_actor.get_ref()==null,
 		"accepted replacement retires old actual actor graph"): await finish();return
-	check(host.physical_actor_session==null and worker._workbench_extent==Vector2i.ZERO \
-		and worker._workbench_sample.is_empty() and host.microscenario_definition.get("id","") != "workbench/blank",
+	var copied := copied_worker_owner()
+	check(host.physical_actor_session==null and copied.extent==[0,0] \
+		and copied.sample_empty and host.microscenario_definition.get("id","") != CyberMicroScenarioContract.WORKBENCH_ID,
 		"accepted Water replaces copied Workbench ownership and Main route")
 	records.append({"phase":"accepted_water_apply","actual":census()})
 
@@ -309,6 +369,7 @@ func finish() -> void:
 		"ok":failures.is_empty(),"checks":checks,"failures":failures,"records":records,
 		"expected_constructor_refusal":expected_constructor_refusal,
 		"source":source,"final_state":final_state,
+		"retained_state_scope":"completed material publication, immutable native tick/generation, actual Rapier poses and owner identity; not a full native physical-state hash",
 		"performance_measurement":false,"physical_gpu_acceptance":false,
 		"original_assertions_modified":false}
 	print("WATERLAB_OWNER_TRANSITION ",JSON.stringify(record))
