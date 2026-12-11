@@ -1,0 +1,23 @@
+{
+  "schema": "cybersand007.physical-supplement-control-request.v1",
+  "request_id": "addon-001",
+  "source_policy": "workflow head; fixed original package/observer pins in immutable source manifest",
+  "sealed_kit004_modified": false,
+  "application_cases": [
+    {
+      "arm": "published-B",
+      "profile": "b-palette-cache-off",
+      "seconds": 5,
+      "workers": 1
+    },
+    {
+      "arm": "selected-007",
+      "profile": "selected-palette-cache-off",
+      "seconds": 5,
+      "workers": 1
+    }
+  ],
+  "repeat_diagnostic_application_campaign": false,
+  "physical_acceptance": false,
+  "merge_authorized": false
+}

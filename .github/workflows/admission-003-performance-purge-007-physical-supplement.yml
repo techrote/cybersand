@@ -1,0 +1,73 @@
+name: Admission 003 independent physical comparison add-on
+on:
+  push:
+    branches: [integration/admission-003-performance-purge-007-kit-004]
+    paths: ['.github/performance-purge-007-physical-supplement-request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cybersand007-physical-supplement
+  cancel-in-progress: false
+jobs:
+  bounded-addon-validation:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/admission-003-performance-purge-007-kit-004'
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - name: Preserve exact helper bytes
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            .github
+            tools/ci
+            tools/admission_003/performance_purge_007
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Provider policy and additive source syntax
+        shell: pwsh
+        run: |
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { throw 'Provider policy failed' }
+          python -m py_compile tools/admission_003/performance_purge_007/build_physical_supplement.py tools/admission_003/performance_purge_007/verify_physical_supplement.py
+          if ($LASTEXITCODE -ne 0) { throw 'Additive Python syntax failed' }
+      - name: Seal the small independent add-on with exact observer readback
+        shell: pwsh
+        run: |
+          python tools/admission_003/performance_purge_007/build_physical_supplement.py --output build/physical-supplement-product
+          if ($LASTEXITCODE -ne 0) { throw 'Add-on sealing failed' }
+      - name: Native PS5 helper checks and only two cache-off application controls
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python tools/admission_003/performance_purge_007/verify_physical_supplement.py --product build/physical-supplement-product --output build/supplement-controls
+          if ($LASTEXITCODE -ne 0) { throw 'Add-on route validation failed; preserve original evidence' }
+      - name: Publish the validated independent add-on
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: CYBERSAND-007-Kit004-Comparison-Extras-001
+          path: build/physical-supplement-product/
+          compression-level: 0
+          retention-days: 90
+      - name: Retain exact raw controls and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cybersand007-independent-supplement-controls
+          path: |
+            build/supplement-controls/SUPPLEMENT-VALIDATION.json
+            build/supplement-controls/PS5-SYNTAX.json
+            build/supplement-controls/*.log
+            build/supplement-controls/add on with spaces/CYBERSAND-007-Kit004-Comparison-Extras-001/results/
+            build/physical-supplement-product/ADDON-PRODUCT.json
+          compression-level: 6
+          retention-days: 90

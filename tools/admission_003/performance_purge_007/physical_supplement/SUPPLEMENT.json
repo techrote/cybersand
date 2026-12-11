@@ -171,7 +171,7 @@
   },
   "files_sha256": {
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
-    "Compare-Extras.ps1": "9097be45f62e169f58f03c55f0d8a6446de920cb25c6e016dbfaec093e2a1322",
+    "Compare-Extras.ps1": "6c5d39fa941c01aac8621482cf49bd8132aa4479401743be2a301ad1f548c38d",
     "gameplay_probe.gd": "61a4107d4e2b1287b730bd769519e762cfa02151cd905cf34447798aae644dac",
     "README-EXTRAS.md": "28af224b5f7f37c005f9f24766f425bc3fcb36e86eacbb8966c44f4f7981bc87",
     "000CACHE-COMPARE.bat": "8da30052382cfa5c0c301ca09134a0c0b8eaf61a36d3afa9e47c1103647566b7",

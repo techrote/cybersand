@@ -249,7 +249,7 @@ try {
             Require ($raw.engine_file_sha256 -eq $index.engine_gui_sha256 -and $raw.driver -eq 'opengl3_angle' -and
                 $raw.rendering_method -eq 'gl_compatibility') 'The pinned ANGLE engine did not execute.'
             Require ((Json-Text $raw.window_size) -eq '[1920,1080]' -and $raw.physics_hz -eq 60 -and
-                $raw.rectangle_cap -eq 32768 -and $raw.workers -eq $Workers -and
+                $raw.rectangle_cap -eq 32768 -and $raw.workers -eq $Workers -and $raw.effective_workers -eq $Workers -and $raw.max_fps -eq 0 -and
                 $raw.fixture -eq $Fixture -and $raw.view_request -eq $View) 'Protected settings or requested fixture differ.'
             foreach ($actual in $raw.selected_environment.PSObject.Properties) {
                 $expected = if ($item.requested_environment.Contains($actual.Name)) { $item.requested_environment[$actual.Name] } else { '' }
@@ -259,7 +259,7 @@ try {
                 Require ($raw.selected_environment.PSObject.Properties.Name -contains $entry.Key) ('Observer omitted requested environment: ' + $entry.Key)
             }
             $frames = @($raw.frames)
-            Require ($frames.Count -ge 2 -and -not $raw.final.worker_failed) 'Incomplete frame population or failed native worker.'
+            Require ($frames.Count -ge 2 -and $raw.initial.worker_failed -eq $false -and $raw.final.worker_failed -eq $false -and $raw.initial.generation -eq $raw.final.generation) 'Incomplete frame population, changed generation or failed native worker.'
             for ($frameIndex=0; $frameIndex -lt $frames.Count; $frameIndex++) {
                 $frame = $frames[$frameIndex]
                 Require ($frame.interval_usec -gt 0 -and $frame.uploaded_generation -eq $raw.initial.generation) 'Invalid interval or displayed generation.'
@@ -294,7 +294,7 @@ try {
             $progress = @()
             $prior = [long]$raw.presentation_before.material_publication.palette_material_domain.publication_count
             foreach ($row in $raw.timed_upload_calls) {
-                Require (($row.end_usec-$row.start_usec) -eq $row.elapsed_usec -and $row.elapsed_usec -ge 0) 'Invalid outer upload timer.'
+                Require ($row.accepted -eq $true -and ($row.end_usec-$row.start_usec) -eq $row.elapsed_usec -and $row.elapsed_usec -ge 0) 'Rejected upload or invalid outer upload timer.'
                 if (-not $diagnosticEnabled) {
                     foreach ($name in $observerFields) { Require ($row.PSObject.Properties.Name -notcontains $name) 'OFF observer acquired nested diagnostic data.' }
                     continue
@@ -331,7 +331,7 @@ try {
             $receipt.presentation_after = $raw.presentation_after
             $intervals = @($raw.frames | ForEach-Object { [double]$_.interval_usec / 1000.0 } | Sort-Object)
             $total = ($intervals | Measure-Object -Sum).Sum
-            Require ($total -gt 0) 'Invalid complete frame duration.'
+            Require ($total -ge $Seconds*800.0) 'The recorded frame population ended early.'
             $receipt.summary = @{ frames=$intervals.Count; mean_draw_callback_fps=1000.0*$intervals.Count/$total;
                 mean_frame_ms=$total/$intervals.Count;
                 p50_frame_ms=($intervals[[Math]::Floor(($intervals.Count-1)/2)]+$intervals[[Math]::Floor($intervals.Count/2)])/2;
