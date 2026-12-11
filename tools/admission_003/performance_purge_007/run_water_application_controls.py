@@ -261,6 +261,7 @@ def retained_previous(path, archive, repo, prepared, original, output):
     (retained/"reviewed-successor.patch").write_bytes(patch)
     return {"scope":"Retained observations executed only on source8eed; not newly executed on the successor",
             "source":PREVIOUS_SOURCE,"source_tree":PREVIOUS_TREE,"status":"failed",
+            "compiled_source":COMPILED_SOURCE,"native_sha256":NATIVE_SHA,
             "artifact":PREVIOUS_ARTIFACT,"archive_bytes":PREVIOUS_ARCHIVE_BYTES,
             "archive_sha256":PREVIOUS_ARCHIVE_SHA,"control_member":PREVIOUS_MEMBER,
             "control_bytes":PREVIOUS_CONTROL_BYTES,"control_sha256":PREVIOUS_CONTROL_SHA,
