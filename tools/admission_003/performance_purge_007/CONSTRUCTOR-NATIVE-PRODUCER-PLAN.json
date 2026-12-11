@@ -1,0 +1,51 @@
+{
+  "schema": "cybersand007.constructor-producer-plan.v1",
+  "status": "new orchestration source review pending; original pinned producer steps inspected",
+  "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+  "compiled_tree": "38dfe45d00c096e176c24a340664a68ed153b593",
+  "original_windows_build": {
+    "run": 48586115226,
+    "job": 149293571617,
+    "source": "02ee99eb882890301af2946c4566ab8b64e587eb",
+    "workflow": ".github/workflows/admission-003-native-cadence-006b-candidate.yml",
+    "workflow_blob": "0ff8a907b1a94efa56b3f36c972aef6ac8cdc960",
+    "producer_job_conclusion": "success",
+    "unrelated_historical_campaign_failures": "preserved; not prerequisites of this isolated compiler job"
+  },
+  "original_full_custody_workflow": {
+    "path": ".github/workflows/cumulative-runtime-delivery-001.yml",
+    "git_blob": "e37aa5cf6f37dd169b6404524bd20acc437d488f"
+  },
+  "retained_steps": [
+    "Exact pinned LLVM-MinGW archive SHA, godot-cpp commit and SCons wheel requirement hashes",
+    "Original run_timed_command policy, compiler scripts, architecture/import readback; original cumulative producer's fixed two SCons workers and bounded two translation-unit workers",
+    "Original candidate-provenance.json/source-sha/toolchain/runtime.sha256",
+    "Original full native_runtime create/verify and cumulative capture/seal/verify of163 inputs"
+  ],
+  "differences": [
+    "One Windows producer only; no Linux build, unrelated historical cadence tests or fan-out application campaigns",
+    "Separate fixed-source application checkout; workflow Git SHA is recorded separately from compiled source. No workflow identity override.",
+    "Dynamic native_build_capacity was not used: it requires workflow head equality. Original cumulative two-worker setting and original compiler time allowances are retained.",
+    "Original retained DLL and Rapier pointers remain untouched; fresh candidate is not accepted publication",
+    "Supplemental producer-script byte checks do not replace the original native input scope"
+  ],
+  "consumer": {
+    "engine_rapier_rebuild": false,
+    "carrier_artifact": 16474547187,
+    "carrier_outer_sha256": "b1942ef2edf373efc0873dc91d3ce5d7d3ae9a855379445252087e84e7d84a96",
+    "carrier_inner_sha256": "b779ac805f5572be98b9268e2a8c47027f0ab2fbb1fb8c33ff959fef007d4ceb",
+    "note": "Compilation uses no engine or Rapier. Subsequent independently reviewed controls may recover these original dependencies; no consumer/application campaign is dispatched by this workflow."
+  },
+  "native_execution": false,
+  "physical_acceptance": false,
+  "merge_authorized": false,
+  "reviewed_native_delta": {
+    "comparison_base": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+    "parent": "c09271a33dbb1fc3352ea8ae6603ba03f00ed623",
+    "paths": {
+      "godot/native_extension/cyber_demo_bridge.hpp": "edcd6b8ec44eba03db17f9e4ec3a8cde14b41b09",
+      "godot/native_extension/cyber_native_cell_world.cpp": "b502e0c8c78726dec673f096ea3652ee31d0bd1f",
+      "godot/native_extension/cyber_native_cell_world.hpp": "98227f278d40e1ecfe6595c72934f8adcd080fca"
+    }
+  }
+}
