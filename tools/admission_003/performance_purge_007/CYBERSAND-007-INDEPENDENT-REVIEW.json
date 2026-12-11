@@ -1,6 +1,6 @@
 {
   "schema": "cybersand007.parent-independent-review.v1",
-  "as_of_utc": "2026-12-11T03:24:31Z",
+  "as_of_utc": "2026-12-11T03:53:57Z",
   "reviewer": "supervising parent, independently fetched public source and hosted receipts",
   "c2": {
     "source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
@@ -291,5 +291,125 @@
     "physical_acceptance": false,
     "merge_authorized": false,
     "pr966_disposition": "Draft/HOLD"
+  },
+  "water_transition_portable_parent_readback": {
+    "status": "PASS ordinary-only",
+    "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+    "native_compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+    "job": 149717137005,
+    "immutable_files": 1955,
+    "ordinary": [
+      {
+        "profile": "candidate",
+        "status": "PASS",
+        "returncode": 0,
+        "readiness": true,
+        "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+        "generation": 2,
+        "first_draw_generation": 2,
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "source_bound": true,
+        "source_file_bound": true,
+        "log_sha256": "309ca0da3785b82463446e8771b712bb29dc7357745051875973a14964e4c849"
+      },
+      {
+        "profile": "literal",
+        "status": "PASS",
+        "returncode": 0,
+        "readiness": true,
+        "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+        "generation": 2,
+        "first_draw_generation": 2,
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "source_bound": true,
+        "source_file_bound": true,
+        "log_sha256": "b688411212030e52a7ec7fbb973dd331ee7e51a562d6e8895a7ceb095fa893ab"
+      }
+    ],
+    "application_acceptance_transferred": false
+  },
+  "native_transition_parent_readback": {
+    "status": "PASS native-only",
+    "run": 48706775448,
+    "job": 149719830773,
+    "checks": 341,
+    "failures": 0,
+    "preserved_originals": 5,
+    "source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+    "combined_application_acceptance_transferred": false
+  },
+  "source_recovery_independent": {
+    "schema": "cybersand007.independent-source-recovery-review.v1",
+    "status": "PASS",
+    "reviewer": "independent_delivery",
+    "method": "Read-only source, successful job log and GitHub artifact metadata; no rerun",
+    "source": "56695c1e50cd2c8c5e92b30fde4b3f685a6ea852",
+    "helper_blob": "41121ecd2a462f2efd32f7340c64bc8c5f89e4e4",
+    "run": 48707143986,
+    "job": 149721069693,
+    "checks": [
+      "Exact B tree required before generation",
+      "All paths included with git diff --binary --full-index --no-renames --no-ext-diff --no-textconv",
+      "Each independent patch applied to fresh temporary GIT_INDEX_FILE initialized with B",
+      "git write-tree required to equal exact authenticated target tree, including modes",
+      "All12 actual target trees passed",
+      "Archive CRC and SHA256 recorded; product digest agreed with artifact metadata"
+    ],
+    "artifact": {
+      "id": 16484044428,
+      "bytes": 5055835,
+      "sha256": "535bad6901497b5927a0109af97cd4a6be9891998bc643bc575dc6c5f4741951"
+    },
+    "inner_archive": {
+      "file": "CYBERSAND-007-Checkpoint013-Source-Recovery.zip",
+      "bytes": 5055627,
+      "sha256": "b3c1e69b6e39dd3576136b48665bc720ac45d2d0cec9e01cf7bbaf83a110c91d"
+    },
+    "checks_artifact": {
+      "id": 16484375783,
+      "bytes": 5639,
+      "sha256": "015756168ab8884f22727f53517ebbb860b411e7408c3e7d3df085e33568fb21"
+    },
+    "limitations": [
+      "Independent patches require exact published B base and are not stacked",
+      "Accepted main is an exact external source/portable reference, not a reverse patch in this archive",
+      "LFS runtime payloads and application qualification remain separate",
+      "No source-recovery success confers runtime, hardware or merge acceptance"
+    ],
+    "physical_acceptance": false,
+    "merge_authorized": false
+  },
+  "application_apparatus_independent": {
+    "schema": "cybersand007.independent-water-application-apparatus-review.v1",
+    "reviewed_source": "c18b3eaf7c448d2b364f935641f5e5cfa2c756b0",
+    "runner_git_blob": "b431ab71f0cae88ee8d26b24326d2c7836e0686e",
+    "reader_git_blob": "fc26164b9cde527e4bb73c7dafacef97d4f69eba",
+    "status": "No concrete source/custody/API blocker identified; execution remains separately required",
+    "checks": [
+      "Exact8eed consumer vs compiled7e kept distinct; originalnative_runtime and full163 custody guard workingbytes before/after",
+      "Original retained Rapier checker and bounded exact Git source closure preserved",
+      "Original runner context_case_kwargs and basename log contract checked; source/runtime environment retained",
+      "Ten original/additive application processes plus four declared WaterLab cells; originalMain60 selection/command/readiness retained",
+      "Four strict WaterLab reader changes bind expectedsource/tree only; policy/reset/generation/completed-image/pause/cap/cadence/frame/upload/cache predicates unchanged",
+      "Supplemental base observer staged after originals, byte-authenticated and removed before final original source guard"
+    ],
+    "execution_performed_by_review": false,
+    "physical_acceptance": false,
+    "merge_authorized": false
+  },
+  "participation_parent_source_readback": {
+    "source": "d18f8f605a3beeb1071e08597352ea4df56f27b5",
+    "files": [
+      {
+        "blob": "2fc0e7f74fb7e01b834fb6c465a0d0c1dd027ec6"
+      },
+      {
+        "blob": "a9658035b13281401e448e390dc671deddf62ea5"
+      },
+      {
+        "blob": "f0e48b9828b80a5cebb40316482c8cf31739150c"
+      }
+    ],
+    "conclusion": "Task-claim scheduling observations; original physical-work require predicates remain distinct from the frozen false equality audit. No waiver granted."
   }
 }

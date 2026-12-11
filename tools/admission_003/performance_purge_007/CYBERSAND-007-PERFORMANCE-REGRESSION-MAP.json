@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.performance-purge007.regression-map.v1",
-  "as_of_utc": "2026-12-11T03:24:31Z",
+  "as_of_utc": "2026-12-11T03:53:57Z",
   "product_source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
   "accepted_main": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
   "published_B": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
@@ -608,5 +608,7 @@
     "frame_population": 0,
     "report": "WATERLAB-FAILURE-OPERANDS-007.json",
     "recommendation": "Correct scoped construction-policy transition; retain all Water solvers and controls."
-  }
+  },
+  "native_transition_results": "NATIVE-CONSTRUCTOR-TRANSITION-007.json",
+  "participation_semantics_review": "006B-PARTICIPATION-SOURCE-REVIEW-007.json"
 }

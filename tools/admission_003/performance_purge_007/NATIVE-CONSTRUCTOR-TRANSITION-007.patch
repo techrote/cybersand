@@ -1,0 +1,137 @@
+diff --git a/godot/native_extension/cyber_demo_bridge.hpp b/godot/native_extension/cyber_demo_bridge.hpp
+--- a/godot/native_extension/cyber_demo_bridge.hpp
++++ b/godot/native_extension/cyber_demo_bridge.hpp
+@@ -115,7 +115,8 @@ class CyberDemoBridge final : public RefCounted {
+         return result;
+     }
+ 
+-    static void install(CyberNativeCellWorld& adapter, std::unique_ptr<cybersand::World> candidate) {
++    static void install(CyberNativeCellWorld& adapter, std::unique_ptr<cybersand::World> candidate,
++                        bool legacy_demo = false) {
+         if (adapter.active_resident_handle_!=0)
+             throw std::invalid_argument("Resident active World requires an admitted handoff before replacement");
+         auto exchange = std::make_unique<cybersand::RenderSnapshotExchange>(
+@@ -125,6 +126,13 @@ class CyberDemoBridge final : public RefCounted {
+         // All fallible allocation and validation precede these no-throw swaps.
+         adapter.retire_shard_for_world_replacement();
+         adapter.world_.swap(candidate);
++        if (legacy_demo) {
++            // The candidate is admitted. Retire only the old Workbench owner;
++            // a refused construction never reaches these no-throw resets.
++            if (adapter.workbench_) adapter.reset_demo_coupling_parameters();
++            adapter.workbench_.reset();
++            adapter.extent_ = {CyberNativeCellWorld::kWorldWidth, CyberNativeCellWorld::kWorldHeight};
++        }
+         adapter.render_exchange_.swap(exchange);
+         adapter.retire_liquid_construction_identity();
+         ++adapter.liquid_policy_session_generation_;
+@@ -544,12 +552,11 @@ class CyberDemoBridge final : public RefCounted {
+             config.interaction_policy = {};
+             config.water_experiment_policy = cybersand::WaterExperimentPolicy{};
+             config.liquid_solver_policy = {};
+-            // A default-family rebuild cannot inherit a PF-only C2048 budget.
+-            config.pressure_gas_compartment_capacity = cybersand::PressureFlowParameters::kCompartmentCapacity;
++            CyberNativeCellWorld::discard_incompatible_pressure_options(config);
+             config.maximum_rule_radius = CyberNativeCellWorld::kProtectedCurrentRuleRadius;
+             auto candidate=cybersand::demo::construct(config,
+                 {rectangles.ptr(),static_cast<std::size_t>(rectangles.size())});
+-            install(*adapter.ptr(),std::move(candidate));
++            install(*adapter.ptr(),std::move(candidate), true);
+             return true;
+         } catch(const std::exception& error) { error_=error.what(); return false; }
+     }
+@@ -1021,6 +1028,7 @@ class CyberDemoBridge final : public RefCounted {
+                 static_cast<std::uint8_t>(policy[2]),
+                 cybersand::WaterRestPolicy::CurrentNormalizedV1);
+             config.liquid_solver_policy = liquid_policy;
++            CyberNativeCellWorld::discard_incompatible_pressure_options(config);
+             config.maximum_rule_radius = static_cast<std::int32_t>(maximum_rule_radius);
+             auto candidate = cybersand::demo::construct(
+                 config, {rectangles.ptr(), static_cast<std::size_t>(rectangles.size())});
+@@ -1080,7 +1088,7 @@ class CyberDemoBridge final : public RefCounted {
+                     }
+                 }
+             }
+-            install(*adapter.ptr(), std::move(candidate));
++            install(*adapter.ptr(), std::move(candidate), true);
+             return true;
+         } catch (const cybersand::LiquidPolicyRefused& refused) {
+             refuse_liquid_policy(refused.refusal());
+@@ -1172,12 +1180,11 @@ class CyberDemoBridge final : public RefCounted {
+             auto config = adapter->world_->config();
+             CyberNativeCellWorld::select_gameplay_water(config, false);
+             config.liquid_solver_policy = {};
+-            // A default-family rebuild cannot inherit a PF-only C2048 budget.
+-            config.pressure_gas_compartment_capacity = cybersand::PressureFlowParameters::kCompartmentCapacity;
++            CyberNativeCellWorld::discard_incompatible_pressure_options(config);
+             config.maximum_rule_radius = CyberNativeCellWorld::kProtectedCurrentRuleRadius;
+             auto candidate = cybersand::demo::reconstruct(config,
+                 {bytes.ptr(), static_cast<std::size_t>(bytes.size())});
+-            install(*adapter.ptr(), std::move(candidate));
++            install(*adapter.ptr(), std::move(candidate), true);
+             return true;
+         } catch (const std::exception& error) {
+             error_ = error.what();
+@@ -1197,12 +1204,11 @@ class CyberDemoBridge final : public RefCounted {
+             config.transport_policy = {}; // Ordinary demos retain production Baseline.
+             config.water_experiment_policy = cybersand::WaterExperimentPolicy{};
+             config.liquid_solver_policy = {};
+-            // A default-family rebuild cannot inherit a PF-only C2048 budget.
+-            config.pressure_gas_compartment_capacity = cybersand::PressureFlowParameters::kCompartmentCapacity;
++            CyberNativeCellWorld::discard_incompatible_pressure_options(config);
+             config.maximum_rule_radius = CyberNativeCellWorld::kProtectedCurrentRuleRadius;
+             auto candidate = cybersand::demo::construct(config,
+                 {rectangles.ptr(), static_cast<std::size_t>(rectangles.size())});
+-            install(*adapter.ptr(), std::move(candidate));
++            install(*adapter.ptr(), std::move(candidate), true);
+             return true;
+         } catch (const std::exception& error) {
+             error_ = error.what();
+diff --git a/godot/native_extension/cyber_native_cell_world.cpp b/godot/native_extension/cyber_native_cell_world.cpp
+--- a/godot/native_extension/cyber_native_cell_world.cpp
++++ b/godot/native_extension/cyber_native_cell_world.cpp
+@@ -439,6 +439,23 @@ void CyberNativeCellWorld::create_world() {
+     }
+ }
+ 
++// These are candidate-local construction options. A non-PressureFlow
++// destination cannot inherit PF-only bulk state or the C2048 reservation.
++// Retain compatible explicit PF settings; native admission still validates
++// the complete candidate before the existing atomic install swap.
++void CyberNativeCellWorld::discard_incompatible_pressure_options(cybersand::WorldConfig& config) {
++    const auto water = config.liquid_solver_policy.assignment(
++        static_cast<std::uint16_t>(cybersand::Material::Water));
++    const bool pressure_water = water &&
++        water->family == cybersand::LiquidSolverFamily::PressureFlowV1;
++    if (!pressure_water || !config.wave_flow.enabled) config.bulk_pressure_pockets = false;
++    if (pressure_water) return;
++    config.pressure_gas_compartment_capacity = cybersand::PressureFlowParameters::kCompartmentCapacity;
++    config.pressure_bulk_transport = false;
++    config.pressure_bulk_ballistic_pour = 0;
++    config.pressure_bulk_inertia = false;
++}
++
+ void CyberNativeCellWorld::select_gameplay_water(cybersand::WorldConfig& config, bool enabled) {
+     if (enabled || config.wave_flow.enabled) config.ballistic_water = {};
+     config.wave_flow = {};
+@@ -521,8 +538,7 @@ bool CyberNativeCellWorld::reset_demo_world(bool gameplay_water) {
+             config.water_experiment_policy = cybersand::WaterExperimentPolicy{};
+         }
+         select_gameplay_water(config, gameplay_water);
+-        // Resetting to FreeMass also retires the PF-only gas-capacity profile.
+-        config.pressure_gas_compartment_capacity = cybersand::PressureFlowParameters::kCompartmentCapacity;
++        discard_incompatible_pressure_options(config);
+         config.maximum_rule_radius = kProtectedCurrentRuleRadius;
+         if (workbench_) {
+             config.maximum_chunk_count = 128;
+diff --git a/godot/native_extension/cyber_native_cell_world.hpp b/godot/native_extension/cyber_native_cell_world.hpp
+--- a/godot/native_extension/cyber_native_cell_world.hpp
++++ b/godot/native_extension/cyber_native_cell_world.hpp
+@@ -552,6 +552,7 @@ class CyberNativeCellWorld final : public RefCounted {
+ 
+     [[nodiscard]] static bool character_box_collides_in(const cybersand::World* world, Vector2i extent, Vector2 origin, Vector2 size, std::int64_t mode);
+     static void select_gameplay_water(cybersand::WorldConfig& config, bool enabled);
++    static void discard_incompatible_pressure_options(cybersand::WorldConfig& config);
+     void create_world();
+     void retire_liquid_construction_identity();
+     void reset_demo_coupling_parameters() noexcept;

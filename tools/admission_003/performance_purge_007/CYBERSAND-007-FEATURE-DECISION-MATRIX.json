@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.performance-purge007.feature-decision-matrix.v1",
-  "as_of_utc": "2026-12-11T03:24:31Z",
+  "as_of_utc": "2026-12-11T03:53:57Z",
   "disposition": "Experimental / Draft / HOLD",
   "merge_authorized": false,
   "product_source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
@@ -143,7 +143,8 @@
       "configuration": "Separate genuine02ee runtime comparison; no primary default",
       "user_facing_benefit": "Can reduce runnable-owner scheduling delay",
       "performance_effect": "Donor ready-to-runningp9958.3314->0.0348ms, restored priority58.4104ms; throughput+3.94% in one fixed-work case; CPU/frame tails adverse",
-      "conditions_and_limits": "Genuine02ee runtime required; combined physical rendering tradeoff pending"
+      "conditions_and_limits": "Genuine02ee runtime required; combined physical rendering tradeoff pending",
+      "participation_review": "007 bounded source review classifies recorded counters as task-claim scheduling observations. Original false/UNRESOLVED receipts and owner admission decision remain unchanged; original sweep also changed waiting policy."
     },
     {
       "id": "006b-deadline-wait",
@@ -240,7 +241,7 @@
       "id": "legacy-native-water-options",
       "feature": "Legacy Water destination construction and native ownership",
       "disposition": "SIMPLIFY",
-      "configuration": "Isolated 8eed candidate; genuine7e Windows native build; runtime acceptance pending",
+      "configuration": "Separate delivered8eed Windows candidate: native focused and actualordinary controls passed; full combined application controls pending; C2 remains selected",
       "user_facing_benefit": "Preserves valid PressureFlow construction while allowing admitted legacy Water destinations to replace the prior world safely",
       "performance_effect": "Original four public Apply/reset cases were rejected before any accepted frame population; no FPS or solver-throughput improvement claimed",
       "conditions_and_limits": "Four bridge constructors byte-identical on accepted main. Candidate clears only destination-incompatible options and releases prior Workbench ownership only after admitted legacy replacement. Original validation and full163input custody retained."
@@ -249,7 +250,7 @@
       "id": "water-request-completion",
       "feature": "Public Water request completion and retained actor lifecycle",
       "disposition": "SIMPLIFY",
-      "configuration": "Isolated renderer6aeb component in 8eed; actual public controls pending; selected C2 unchanged",
+      "configuration": "Separate delivered8eed Windows candidate: native focused and actualordinary controls passed; full combined application controls pending; C2 remains selected",
       "user_facing_benefit": "Uses existing request serial/generation authority, preserves previous actor and pause state on refusal, retires stale body/sample metadata only after success",
       "performance_effect": "Correctness and functional-access repair; no physical performance acceptance claimed",
       "conditions_and_limits": "Original Water controller, pause/Step, generation, retirement, mechanical and Main obligations remain unchanged. Additive actual512-to1024transition and unchanged four-cell Water helper must pass before recommendation."

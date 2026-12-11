@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.performance-purge007.windows-products.v1",
-  "as_of_utc": "2026-12-11T03:24:31Z",
+  "as_of_utc": "2026-12-11T03:53:57Z",
   "disposition": "Experimental / Draft / HOLD",
   "merge_authorized": false,
   "physical_gpu_acceptance": false,
@@ -115,6 +115,86 @@
         "Original Mature timeout remains failed; this actor-copy change has not demonstrated a Mature correction.",
         "Public PF-bulk-to-Water-Feel Apply rejection was observed on cb372; C2 does not change that transition. Separate correction is under investigation."
       ]
+    },
+    {
+      "id": "water-transition-007",
+      "name": "Workbench and Water Lab transition candidate",
+      "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+      "tree": "9c38075f3ed762ff246de1948956bdb9801c70ed",
+      "godot_tree": "9239816519d61fb53ce59486864abb722cddeb04",
+      "branch": "integration/admission-003-performance-purge-007-water-transition-candidate",
+      "file": "CYBERSAND-007-Workbench-WaterLab-Candidate-Windows.zip",
+      "bytes": 109986080,
+      "sha256": "e737eadc28ec42373fb333511e13c1713294f30eb83f3328467d0e0f751c18cd",
+      "run": 48705969633,
+      "job": 149717137005,
+      "artifact": 16484187542,
+      "outer_bytes": 109986302,
+      "outer_sha256": "dd1f7f0fc713e3c0bb1497e2f1099e07da99f76aff11616a8bf069fe46501a39",
+      "package_sha256": "160e4b9fae2d0aad281439115c0584db650367240d2cc78a7c460a04694e50ef",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48705969633/artifacts/16484187542",
+      "status": "PASS native focused scope, ordinary portable launches and integrity; combined application controls pending",
+      "selected_experimental": false,
+      "immutable_files": 1955,
+      "native_compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+      "native_sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e",
+      "rapier_compiled_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "ordinary": [
+        {
+          "profile": "candidate",
+          "status": "PASS",
+          "returncode": 0,
+          "readiness": true,
+          "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+          "generation": 2,
+          "first_draw_generation": 2,
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "source_bound": true,
+          "source_file_bound": true,
+          "log_sha256": "309ca0da3785b82463446e8771b712bb29dc7357745051875973a14964e4c849"
+        },
+        {
+          "profile": "literal",
+          "status": "PASS",
+          "returncode": 0,
+          "readiness": true,
+          "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+          "generation": 2,
+          "first_draw_generation": 2,
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "source_bound": true,
+          "source_file_bound": true,
+          "log_sha256": "b688411212030e52a7ec7fbb973dd331ee7e51a562d6e8895a7ceb095fa893ab"
+        }
+      ],
+      "profile_scope": [
+        "This separately named portable contains genuine newly compiled7e DLL275a, not retained5fea or006B02ee bytes.",
+        "Original fresh producer archive/manifests/full163-input custody, original committed B pointer/provenance, original guard readbacks and full combined source patch are preserved inside provenance/.",
+        "Candidate and literal both retain C2, constructor and owner handoff source corrections. Literal changes existing007 path settings; source reversion is supplied by separate C2/Kit004 products.",
+        "Actual ordinary launches requested one worker and reached a paused native tick0 world with completed first draw; they are not active gameplay benchmarks.",
+        "Candidate63.829s includes first import/startup; literal12.562s followed in the same extracted application. Do not compare them as profile performance or originalMain60/cold90.",
+        "Actual renderer was ANGLE Microsoft Basic Render Driver. No TITAN RTX or physical GPU acceptance was established.",
+        "All1955 immutable files, PACKAGE.json/companion and the original sealed archive remained exact after both ordinary launches.",
+        "Public Water Lab mode1/2, refusal/resume, reference-body and lifecycle outcomes require their separate functional campaign."
+      ],
+      "entrypoints": {
+        "000PLAY.bat": "Ordinary Workbench, default candidate existingCPU settings; optional graphics experiments OFF",
+        "001CONFIGURE.bat": "Candidate or literal existing007 options; both retain source corrections",
+        "002BENCHMARK.bat": "Original common observer; not a Water Feel mode1/2 world selector",
+        "003VERIFY.bat": "Complete delivered file integrity without starting gameplay"
+      },
+      "evidence": {
+        "id": 16483349255,
+        "name": "cybersand007-constructor-portable-controls-48705969633",
+        "bytes": 251194,
+        "sha256": "e68147a0e239825c243e1c3d6cfdcc285ab01d839187bc4fe2d9e8e936415b00",
+        "expires_at": "2027-03-11T03:27:54Z",
+        "download": "https://github.com/techrote/cybersand/actions/runs/48705969633/artifacts/16483349255"
+      },
+      "application_control_run": 48706916918,
+      "physical_owner_acceptance": false,
+      "merge_authorized": false,
+      "expires_at": "2027-03-11T03:27:54Z"
     }
   ],
   "repair": {
@@ -638,7 +718,7 @@
   ],
   "focused_qualification": {
     "schema": "cybersand007.executed-focused-evidence.v1",
-    "as_of_utc": "2026-12-11T03:27:00Z",
+    "as_of_utc": "2026-12-11T03:53:57Z",
     "source": "cb372da107f94e37d151ad29543889fec035fc38",
     "scope": "Focused original controls and explicit diagnostics; no physical GPU acceptance or full campaign replacement",
     "merge_authorized": false,
@@ -1411,7 +1491,490 @@
         "reason": "Rapier recorded qualification source and native tree absent from shallow checkout",
         "engine_executed": false
       }
-    ]
+    ],
+    "fresh_native_transition": {
+      "schema": "cybersand007.native-constructor-transition-qualified.v1",
+      "as_of_utc": "2026-12-11T03:38:00Z",
+      "disposition": "Experimental / Draft / HOLD",
+      "merge_authorized": false,
+      "accepted_main": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "baseline_C2": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+      "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+      "compiled_tree": "38dfe45d00c096e176c24a340664a68ed153b593",
+      "production_branch": "integration/admission-003-performance-purge-007-native-transition",
+      "source_patch": {
+        "path": "NATIVE-CONSTRUCTOR-TRANSITION-007.patch",
+        "git_blob": "2adb912fd96382e8662832e9b525dac6b868eeda",
+        "validation": {
+          "base": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+          "source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+          "files": [
+            {
+              "path": "godot/native_extension/cyber_demo_bridge.hpp",
+              "adds": 17,
+              "deletes": 11,
+              "expected_blob": "edcd6b8ec44eba03db17f9e4ec3a8cde14b41b09",
+              "applied_exact": true
+            },
+            {
+              "path": "godot/native_extension/cyber_native_cell_world.cpp",
+              "adds": 18,
+              "deletes": 2,
+              "expected_blob": "b502e0c8c78726dec673f096ea3652ee31d0bd1f",
+              "applied_exact": true
+            },
+            {
+              "path": "godot/native_extension/cyber_native_cell_world.hpp",
+              "adds": 1,
+              "deletes": 0,
+              "expected_blob": "98227f278d40e1ecfe6595c72934f8adcd080fca",
+              "applied_exact": true
+            }
+          ]
+        }
+      },
+      "production_scope": {
+        "files": 3,
+        "additions": 36,
+        "deletions": 13,
+        "candidate_policy_sites": [
+          "CyberDemoBridge::build_water_world",
+          "CyberDemoBridge::build_tuned_world",
+          "CyberDemoBridge::build_world",
+          "CyberDemoBridge::import_level (CYSD1)",
+          "CyberNativeCellWorld::reset_demo_world"
+        ],
+        "legacy_owner_cleanup": "Four existing Bridge install calls explicitly mark legacy_demo; reset old Workbench ownership and extent only after all fallible construction/admission succeeds and World swaps.",
+        "import_physical_state": "Unchanged and unflagged",
+        "active_tick_or_solver_code_changed": false,
+        "persistent_cell_storage_changed": false
+      },
+      "provenance": {
+        "classification": "Inherited functional transition defect; no claim of a newly introduced cumulative performance regression",
+        "accepted_main_bridge_blob": "f52e5eecebe33f3682e9fa34d9d09704d048d541",
+        "C2_bridge_blob": "7d5e1951a7073c0e7648adebe968d660f9eda23a",
+        "accepted_main_native_cpp_blob": "b3f952bac564592d11aa06b665514246012edd2f",
+        "evidence": "Parent verified four full Bridge builders byte-identical accepted-main/C2. Exact accepted-main reset_demo_world also copies PF config then resets default policy and gas capacity without clearing bulk/pour/inertia. First historical introduction has not been bisected."
+      },
+      "producer": {
+        "run": 48703192056,
+        "job": 149707627370,
+        "orchestration": "8aef2171d6b24c8f55910d28ba85e3b862e17830",
+        "status": "success",
+        "artifact": {
+          "id": 16482231391,
+          "bytes": 2981837,
+          "sha256": "de3d713d561e84dd647daa4cff70c1a44094c82fcf922ac7848acd1df5e3a54a"
+        },
+        "native": {
+          "file": "cybersand_native.windows.x86_64.dll",
+          "bytes": 7893504,
+          "sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e"
+        },
+        "native_candidate_manifest_sha256": "6d6b24701c5e64564cbfb7cebfc4a50472c2b5aa1b731ae7849a5a8c51917481",
+        "native_custody_sha256": "31d2af94cf0b922ed8a22ea91522f35350c4daa7bd434a63aa383dee7094980e",
+        "producer_readback_sha256": "aaffb8340408930b83342fd0968015b3af5984bb45a551cc1e3e8fb413ecebdc",
+        "native_definition_inputs": 153,
+        "complete_raw_native_build_inputs": 163,
+        "retained_old_runtime_relabelled": false,
+        "additional_builds_after_producer": 0
+      },
+      "original_controls": {
+        "run": 48705613728,
+        "job": 149715891185,
+        "artifact": {
+          "id": 16483418331,
+          "bytes": 6380689,
+          "sha256": "f2dcc462a9d8e154cbc91cb24bfc2e5a6eb768c8a7022f8ebec77cf00e6fd09c"
+        },
+        "original_overall_status": "failed",
+        "reason": "All original controls passed; supplemental v1 observer misidentified native R8 get_cells projection as RG8.",
+        "source_runtime_unchanged": true,
+        "control_sha256": "04a69b1895f48ff3ffbcf1441908d49697201edfaaa0664cb19770d32da5c877",
+        "failed_observer_sha256": "0c309cf341b70ee618bbe43624208317f1f2bd5e7d30c579d892d0870053675e",
+        "cases": [
+          {
+            "name": "test_liquid_water_feel_host",
+            "status": "passed",
+            "assertions": 76,
+            "failures": 0
+          },
+          {
+            "name": "test_workbench_retained_pressure",
+            "status": "passed",
+            "terminal": "WORKBENCH_RETAINED_PRESSURE overfill=11 gas=20 failures=[]",
+            "assertion_count_reported": false,
+            "overfill_quantity": 11,
+            "gas_quantity": 20
+          },
+          {
+            "name": "test_native_body_roster_bounds",
+            "status": "passed",
+            "checks": 308,
+            "failures": 0
+          },
+          {
+            "name": "test_liquid_level_preparation",
+            "status": "passed",
+            "assertions": 493,
+            "failures": 0,
+            "completed": [
+              "legacy_preservation",
+              "mixed_workers",
+              "normalization",
+              "refusals_atomicity",
+              "thermal_payload",
+              "token_fences"
+            ]
+          },
+          {
+            "name": "test_liquid_physical_preparation",
+            "status": "passed",
+            "assertions": 32,
+            "failures": 0
+          }
+        ],
+        "counted_original_checks": 909,
+        "retained_pressure_assertion_count_reported": false,
+        "original_tests_modified": false,
+        "original_clocks_modified": false,
+        "reexecuted_in_followup": false
+      },
+      "corrected_native_control": {
+        "run": 48706775448,
+        "job": 149719830773,
+        "orchestration": "ef927122899b1efa9901d895831e8024c82371b8",
+        "status": "passed",
+        "observer_schema": "cybersand007.native-constructor-transition.v2",
+        "observer_blob": "1d38ea42241946ba4e03d0b5e2f91d194e9a6d9f",
+        "runner_blob": "6df0a373e932e7cca25c265e5566ec3cf07f4c4f",
+        "checks": 341,
+        "failures": 0,
+        "records": 28,
+        "successful_destinations": 16,
+        "exact_refusals": 12,
+        "source_runtime_unchanged": true,
+        "artifact": {
+          "id": 16482763829,
+          "bytes": 12842598,
+          "sha256": "442458cfcb13bc65ba09db174821d1a5fbec7688622685bdeedf066c41a97748"
+        },
+        "contains": [
+          "transition-control/control.json",
+          "transition-control/01-native007_transition/observed.json",
+          "transition-control/prior-original-run/control.json",
+          "transition-control/prior-original-run/observed.json",
+          "prior.zip",
+          "native/"
+        ],
+        "cohorts": [
+          {
+            "extent": [
+              512,
+              512
+            ],
+            "gas_capacity": 1024
+          },
+          {
+            "extent": [
+              2048,
+              2048
+            ],
+            "gas_capacity": 2048
+          }
+        ],
+        "successful_apis": [
+          "Water Feel",
+          "explicit compatible PF",
+          "tuned world",
+          "default world",
+          "gameplay world",
+          "CYSD1 reopen",
+          "native reset default",
+          "native reset gameplay"
+        ],
+        "refusals": [
+          "invalid water policy",
+          "invalid fill",
+          "invalid liquid policy",
+          "invalid transport",
+          "invalid rectangle",
+          "invalid legacy bytes"
+        ],
+        "evidence_scope": [
+          "Exact physical state hash/version, native generation/revision/tick/attempted tick, R8 material projection and construction/solver settings retained on refusal",
+          "Successful generation increases exactly once; native tick starts at zero and advances once",
+          "Full RG8 completed image has channels2,2097152bytes,1024x1024 rectangle,offset0,stride2048 and raw hash",
+          "Old Workbench owner retires only after successful replacement; reference-body occupancy/result sample serial and retirement work",
+          "Explicit PF preserves compatible bulk/inertia/pour/gas budget; default destination clears only incompatible PF-only fields",
+          "CYSD1 replay roundtrip remains exact"
+        ],
+        "performance_measurement": false
+      },
+      "adverse_history": [
+        {
+          "run": 48704704068,
+          "classification": "pre-engine source-closure failure",
+          "detail": "Original Rapier verifier required ec375 historical Git object; no engine execution.",
+          "artifact": 16482217266,
+          "sha256": "d38c93f4eaf0b721ca679318a0e5de526cbe3f7157067bdf7f3b231a0f2a4729"
+        },
+        {
+          "run": 48705056170,
+          "classification": "pre-engine source-closure failure",
+          "detail": "Original Rapier verifier also required qualified application927cc44; all three transitive source objects are now explicitly verified before staging.",
+          "artifact": 16484040129,
+          "sha256": "1104064ea3b90b3342e4850ec8a860ea0a080a5dd358661a068497d23cb6c553"
+        },
+        {
+          "run": 48705613728,
+          "classification": "supplemental observer error",
+          "checks": 309,
+          "failures": 32,
+          "detail": "Wrong R8/RG8 byte count in new observer; unchanged native production and original tests. Failed report and full raw archive retained."
+        }
+      ],
+      "application_scope": {
+        "combined_application": "8eed45faa2033888e109a1a907e84950cec386f6",
+        "combined_tree": "9c38075f3ed762ff246de1948956bdb9801c70ed",
+        "compiled_native_equivalence_required": true,
+        "qualification_owner": "Separate rendering/application specialist",
+        "combined_public_apply_lifecycle_result": "Pending separately; not inferred from these native-only controls",
+        "ordinary_portable_launch_result": "Reported separately by independent delivery",
+        "physical_gpu_acceptance": false,
+        "performance_gain_claimed": false
+      },
+      "limits": [
+        "No physical TITAN RTX gameplay timing is established by these controls.",
+        "One native tick per transition is functional evidence, not fixed-work or throughput measurement; the former finite simulation region can change active work.",
+        "bulk_pressure_pockets lacks a public prepared-options knob in this interface and is source-reviewed, not claimed as an exercised public API variant.",
+        "The original Mature1200-second deadline failure remains attached; this native correction does not claim to resolve it.",
+        "Eleven unticketed Step observations and ten006B worker-participation differences across seven widths remain unresolved and unwaived.",
+        "The original complete broad campaign is not replaced by these focused controls."
+      ]
+    },
+    "water_transition_portable": {
+      "id": "water-transition-007",
+      "name": "Workbench and Water Lab transition candidate",
+      "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+      "tree": "9c38075f3ed762ff246de1948956bdb9801c70ed",
+      "godot_tree": "9239816519d61fb53ce59486864abb722cddeb04",
+      "branch": "integration/admission-003-performance-purge-007-water-transition-candidate",
+      "file": "CYBERSAND-007-Workbench-WaterLab-Candidate-Windows.zip",
+      "bytes": 109986080,
+      "sha256": "e737eadc28ec42373fb333511e13c1713294f30eb83f3328467d0e0f751c18cd",
+      "run": 48705969633,
+      "job": 149717137005,
+      "artifact": 16484187542,
+      "outer_bytes": 109986302,
+      "outer_sha256": "dd1f7f0fc713e3c0bb1497e2f1099e07da99f76aff11616a8bf069fe46501a39",
+      "package_sha256": "160e4b9fae2d0aad281439115c0584db650367240d2cc78a7c460a04694e50ef",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48705969633/artifacts/16484187542",
+      "status": "PASS native focused scope, ordinary portable launches and integrity; combined application controls pending",
+      "selected_experimental": false,
+      "immutable_files": 1955,
+      "native_compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+      "native_sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e",
+      "rapier_compiled_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "ordinary": [
+        {
+          "profile": "candidate",
+          "status": "PASS",
+          "returncode": 0,
+          "readiness": true,
+          "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+          "generation": 2,
+          "first_draw_generation": 2,
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "source_bound": true,
+          "source_file_bound": true,
+          "log_sha256": "309ca0da3785b82463446e8771b712bb29dc7357745051875973a14964e4c849"
+        },
+        {
+          "profile": "literal",
+          "status": "PASS",
+          "returncode": 0,
+          "readiness": true,
+          "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+          "generation": 2,
+          "first_draw_generation": 2,
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "source_bound": true,
+          "source_file_bound": true,
+          "log_sha256": "b688411212030e52a7ec7fbb973dd331ee7e51a562d6e8895a7ceb095fa893ab"
+        }
+      ],
+      "profile_scope": [
+        "This separately named portable contains genuine newly compiled7e DLL275a, not retained5fea or006B02ee bytes.",
+        "Original fresh producer archive/manifests/full163-input custody, original committed B pointer/provenance, original guard readbacks and full combined source patch are preserved inside provenance/.",
+        "Candidate and literal both retain C2, constructor and owner handoff source corrections. Literal changes existing007 path settings; source reversion is supplied by separate C2/Kit004 products.",
+        "Actual ordinary launches requested one worker and reached a paused native tick0 world with completed first draw; they are not active gameplay benchmarks.",
+        "Candidate63.829s includes first import/startup; literal12.562s followed in the same extracted application. Do not compare them as profile performance or originalMain60/cold90.",
+        "Actual renderer was ANGLE Microsoft Basic Render Driver. No TITAN RTX or physical GPU acceptance was established.",
+        "All1955 immutable files, PACKAGE.json/companion and the original sealed archive remained exact after both ordinary launches.",
+        "Public Water Lab mode1/2, refusal/resume, reference-body and lifecycle outcomes require their separate functional campaign."
+      ],
+      "entrypoints": {
+        "000PLAY.bat": "Ordinary Workbench, default candidate existingCPU settings; optional graphics experiments OFF",
+        "001CONFIGURE.bat": "Candidate or literal existing007 options; both retain source corrections",
+        "002BENCHMARK.bat": "Original common observer; not a Water Feel mode1/2 world selector",
+        "003VERIFY.bat": "Complete delivered file integrity without starting gameplay"
+      },
+      "evidence": {
+        "id": 16483349255,
+        "name": "cybersand007-constructor-portable-controls-48705969633",
+        "bytes": 251194,
+        "sha256": "e68147a0e239825c243e1c3d6cfdcc285ab01d839187bc4fe2d9e8e936415b00",
+        "expires_at": "2027-03-11T03:27:54Z",
+        "download": "https://github.com/techrote/cybersand/actions/runs/48705969633/artifacts/16483349255"
+      },
+      "application_control_run": 48706916918,
+      "physical_owner_acceptance": false,
+      "merge_authorized": false,
+      "expires_at": "2027-03-11T03:27:54Z"
+    },
+    "water_transition_application": {
+      "status": "RUNNING",
+      "run": 48706916918,
+      "job": 149720300945,
+      "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+      "tree": "9c38075f3ed762ff246de1948956bdb9801c70ed",
+      "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+      "original_tests_unchanged": true,
+      "formal_source_transfer": false,
+      "scope": "Ten import/original/lifecycle processes plus four unchanged real WaterLab cells; no physical GPU performance acceptance"
+    },
+    "participation_source_review": {
+      "source_review_only": true,
+      "new_runtime_execution": false,
+      "conclusion": "The two observed counters are scheduling-dependent task-claim observations, not deterministic physical/work quantities.",
+      "document": "006B-PARTICIPATION-SOURCE-REVIEW-007.json",
+      "original_result_preserved": "all_protected_fields_equal=false / UNRESOLVED"
+    },
+    "source_recovery": {
+      "schema": "cybersand007.source-recovery-delivery.v1",
+      "status": "PASS",
+      "source": "56695c1e50cd2c8c5e92b30fde4b3f685a6ea852",
+      "run": 48707143986,
+      "job": 149721069693,
+      "documentation_source": "067fef081b46f6c67ac50ec41bb2b629a016b8de",
+      "archive": {
+        "file": "CYBERSAND-007-Checkpoint013-Source-Recovery.zip",
+        "bytes": 5055627,
+        "sha256": "b3c1e69b6e39dd3576136b48665bc720ac45d2d0cec9e01cf7bbaf83a110c91d"
+      },
+      "artifact": 16484044428,
+      "outer_bytes": 5055835,
+      "outer_sha256": "535bad6901497b5927a0109af97cd4a6be9891998bc643bc575dc6c5f4741951",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48707143986/artifacts/16484044428",
+      "expires_at": "2027-03-11T03:37:11Z",
+      "exact_tree_reconstruction": true,
+      "patch_count": 12,
+      "base": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "arms": [
+        {
+          "id": "selected-c2",
+          "role": "selected delivered experimental candidate",
+          "source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+          "tree": "dbf8919aa82bb04ae9a0c5b7e99236acf5950f46"
+        },
+        {
+          "id": "published-checkpoint013",
+          "role": "published report checkpoint; C2 production",
+          "source": "067fef081b46f6c67ac50ec41bb2b629a016b8de",
+          "tree": "fc9e15793f106b15596c9c82521623ea79155a82"
+        },
+        {
+          "id": "prior-007",
+          "role": "CPU reference delivered in Kit004",
+          "source": "cb372da107f94e37d151ad29543889fec035fc38",
+          "tree": "9d606375f66f302450c3b725839c341a6dc55152"
+        },
+        {
+          "id": "isolated-c1",
+          "role": "first actor-copy ablation",
+          "source": "fde8bff68e47b4ceaea6da4c861491b4f8d8af7f"
+        },
+        {
+          "id": "optional-abc",
+          "role": "optional donor integration, not accepted default",
+          "source": "92a0f370a2bfe0acd7121483c4a8293ee16a0110",
+          "tree": "50a4b5b714c404faa381b9465ad8b2c8c1c1a8c3"
+        },
+        {
+          "id": "donor-006a",
+          "role": "exact delivered donor",
+          "source": "7b787afcce87a8c0570496ccb218a2238affdd0e",
+          "tree": "b80c308a874e0348488f0d964955748cf51854c8"
+        },
+        {
+          "id": "donor-006b",
+          "role": "exact delivered donor",
+          "source": "940f9b4e5731da2df3831e94fc73f01db6d38406",
+          "tree": "bbf89b71f5702f690804f508f68264394ec4c91e"
+        },
+        {
+          "id": "donor-006c",
+          "role": "exact delivered donor",
+          "source": "97ade22179d0e3bfbed51e735a467394b6e61ba2",
+          "tree": "1c98096a76c4bb5d821c04145188578a1fc9a877"
+        },
+        {
+          "id": "native-water-transition",
+          "role": "genuine fresh compiled source; full application qualification separate",
+          "source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+          "tree": "38dfe45d00c096e176c24a340664a68ed153b593"
+        },
+        {
+          "id": "application-water-transition",
+          "role": "isolated application component; qualified runtime not inferred",
+          "source": "6aeb587e45db7d5d7fdeb07d81b701e414d4fd5f",
+          "tree": "c9c3b88d9cc01ee48d114f7ea9e32e69a9eb099e"
+        },
+        {
+          "id": "combined-water-transition",
+          "role": "isolated C3 candidate, controls pending at checkpoint013",
+          "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+          "tree": "9c38075f3ed762ff246de1948956bdb9801c70ed"
+        },
+        {
+          "id": "optional-006b-step-quiescence",
+          "role": "preserved rejected-as-default optional donor",
+          "source": "33617b3fdf2c1b4984e863c2afbe3d8ae5f6f9d1",
+          "tree": "34e51a3c188ea547bb4b67a899bc397b8092d175"
+        }
+      ],
+      "references_without_patch": [
+        {
+          "source": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+          "role": "accepted main performance baseline",
+          "reason": "Accepted main predates B. Reversing all B historical qualification evidence into one text patch exceeded Git apply's patch limit; accepted main remains an exact repository and portable reference, not a reconstructed reverse patch."
+        }
+      ],
+      "original_local_alternatives": {
+        "recovery": "https://chatgpt.com/library?file_id=libfile_37ae4954afc081919c6e0e07e074cdd0&account_id=personal",
+        "archive_sha256": "b5f249582e86f460a35c4ea4274af2cc4ac3d36e36731037c489bfadb35ddbb8",
+        "source_bundle_sha256": "33ab4d4e1e28d54d0456ed22944dc1f6d1f2e2713413dd4150c77814d7eb7f69",
+        "note": "Earlier local alternatives remain in the original recovery004; abbreviated local commit identifiers are not asserted to be public GitHub commits.",
+        "step_status_source": "522210f43d8a803570e9b14239154c97ad7e88c6",
+        "step_status_local_branch": "mission007/native"
+      },
+      "prior_setup_failure": {
+        "run": 48706503724,
+        "job": 149718923244,
+        "error": "git apply: patch too large for reverse deletion of B historical evidence",
+        "product_published": false
+      },
+      "physical_acceptance": false,
+      "merge_authorized": false,
+      "independent_review": {
+        "status": "PASS",
+        "source": "205806b4c98b0aa2fbc7dafa58e00a73c85d4036",
+        "blob": "7c0952b4a135c93c5b5197c199f11470814c4d9d",
+        "path": "tools/admission_003/performance_purge_007/SOURCE-RECOVERY-INDEPENDENT-REVIEW.json",
+        "application_reexecuted": false
+      }
+    }
   },
   "recommended_playable_candidate": {
     "id": "c2-007",
@@ -1717,7 +2280,7 @@
     ]
   },
   "pending_candidate": {
-    "status": "ISOLATED / runtime validation pending / not selected for owner delivery",
+    "status": "PASS native focused scope, ordinary portable launches and integrity; combined application controls pending",
     "source": "8eed45faa2033888e109a1a907e84950cec386f6",
     "tree": "9c38075f3ed762ff246de1948956bdb9801c70ed",
     "godot_tree": "9239816519d61fb53ce59486864abb722cddeb04",
@@ -1730,6 +2293,211 @@
     "original_failing_control_artifact": 16480313575,
     "original_tests_modified": false,
     "physical_acceptance": false,
-    "merge_authorized": false
+    "merge_authorized": false,
+    "product": {
+      "id": "water-transition-007",
+      "name": "Workbench and Water Lab transition candidate",
+      "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+      "tree": "9c38075f3ed762ff246de1948956bdb9801c70ed",
+      "godot_tree": "9239816519d61fb53ce59486864abb722cddeb04",
+      "branch": "integration/admission-003-performance-purge-007-water-transition-candidate",
+      "file": "CYBERSAND-007-Workbench-WaterLab-Candidate-Windows.zip",
+      "bytes": 109986080,
+      "sha256": "e737eadc28ec42373fb333511e13c1713294f30eb83f3328467d0e0f751c18cd",
+      "run": 48705969633,
+      "job": 149717137005,
+      "artifact": 16484187542,
+      "outer_bytes": 109986302,
+      "outer_sha256": "dd1f7f0fc713e3c0bb1497e2f1099e07da99f76aff11616a8bf069fe46501a39",
+      "package_sha256": "160e4b9fae2d0aad281439115c0584db650367240d2cc78a7c460a04694e50ef",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48705969633/artifacts/16484187542",
+      "status": "PASS native focused scope, ordinary portable launches and integrity; combined application controls pending",
+      "selected_experimental": false,
+      "immutable_files": 1955,
+      "native_compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+      "native_sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e",
+      "rapier_compiled_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "ordinary": [
+        {
+          "profile": "candidate",
+          "status": "PASS",
+          "returncode": 0,
+          "readiness": true,
+          "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+          "generation": 2,
+          "first_draw_generation": 2,
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "source_bound": true,
+          "source_file_bound": true,
+          "log_sha256": "309ca0da3785b82463446e8771b712bb29dc7357745051875973a14964e4c849"
+        },
+        {
+          "profile": "literal",
+          "status": "PASS",
+          "returncode": 0,
+          "readiness": true,
+          "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+          "generation": 2,
+          "first_draw_generation": 2,
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "source_bound": true,
+          "source_file_bound": true,
+          "log_sha256": "b688411212030e52a7ec7fbb973dd331ee7e51a562d6e8895a7ceb095fa893ab"
+        }
+      ],
+      "profile_scope": [
+        "This separately named portable contains genuine newly compiled7e DLL275a, not retained5fea or006B02ee bytes.",
+        "Original fresh producer archive/manifests/full163-input custody, original committed B pointer/provenance, original guard readbacks and full combined source patch are preserved inside provenance/.",
+        "Candidate and literal both retain C2, constructor and owner handoff source corrections. Literal changes existing007 path settings; source reversion is supplied by separate C2/Kit004 products.",
+        "Actual ordinary launches requested one worker and reached a paused native tick0 world with completed first draw; they are not active gameplay benchmarks.",
+        "Candidate63.829s includes first import/startup; literal12.562s followed in the same extracted application. Do not compare them as profile performance or originalMain60/cold90.",
+        "Actual renderer was ANGLE Microsoft Basic Render Driver. No TITAN RTX or physical GPU acceptance was established.",
+        "All1955 immutable files, PACKAGE.json/companion and the original sealed archive remained exact after both ordinary launches.",
+        "Public Water Lab mode1/2, refusal/resume, reference-body and lifecycle outcomes require their separate functional campaign."
+      ],
+      "entrypoints": {
+        "000PLAY.bat": "Ordinary Workbench, default candidate existingCPU settings; optional graphics experiments OFF",
+        "001CONFIGURE.bat": "Candidate or literal existing007 options; both retain source corrections",
+        "002BENCHMARK.bat": "Original common observer; not a Water Feel mode1/2 world selector",
+        "003VERIFY.bat": "Complete delivered file integrity without starting gameplay"
+      },
+      "evidence": {
+        "id": 16483349255,
+        "name": "cybersand007-constructor-portable-controls-48705969633",
+        "bytes": 251194,
+        "sha256": "e68147a0e239825c243e1c3d6cfdcc285ab01d839187bc4fe2d9e8e936415b00",
+        "expires_at": "2027-03-11T03:27:54Z",
+        "download": "https://github.com/techrote/cybersand/actions/runs/48705969633/artifacts/16483349255"
+      },
+      "application_control_run": 48706916918,
+      "physical_owner_acceptance": false,
+      "merge_authorized": false,
+      "expires_at": "2027-03-11T03:27:54Z"
+    },
+    "selected_experimental": false
+  },
+  "source_recovery": {
+    "schema": "cybersand007.source-recovery-delivery.v1",
+    "status": "PASS",
+    "source": "56695c1e50cd2c8c5e92b30fde4b3f685a6ea852",
+    "run": 48707143986,
+    "job": 149721069693,
+    "documentation_source": "067fef081b46f6c67ac50ec41bb2b629a016b8de",
+    "archive": {
+      "file": "CYBERSAND-007-Checkpoint013-Source-Recovery.zip",
+      "bytes": 5055627,
+      "sha256": "b3c1e69b6e39dd3576136b48665bc720ac45d2d0cec9e01cf7bbaf83a110c91d"
+    },
+    "artifact": 16484044428,
+    "outer_bytes": 5055835,
+    "outer_sha256": "535bad6901497b5927a0109af97cd4a6be9891998bc643bc575dc6c5f4741951",
+    "url": "https://github.com/techrote/cybersand/actions/runs/48707143986/artifacts/16484044428",
+    "expires_at": "2027-03-11T03:37:11Z",
+    "exact_tree_reconstruction": true,
+    "patch_count": 12,
+    "base": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+    "arms": [
+      {
+        "id": "selected-c2",
+        "role": "selected delivered experimental candidate",
+        "source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+        "tree": "dbf8919aa82bb04ae9a0c5b7e99236acf5950f46"
+      },
+      {
+        "id": "published-checkpoint013",
+        "role": "published report checkpoint; C2 production",
+        "source": "067fef081b46f6c67ac50ec41bb2b629a016b8de",
+        "tree": "fc9e15793f106b15596c9c82521623ea79155a82"
+      },
+      {
+        "id": "prior-007",
+        "role": "CPU reference delivered in Kit004",
+        "source": "cb372da107f94e37d151ad29543889fec035fc38",
+        "tree": "9d606375f66f302450c3b725839c341a6dc55152"
+      },
+      {
+        "id": "isolated-c1",
+        "role": "first actor-copy ablation",
+        "source": "fde8bff68e47b4ceaea6da4c861491b4f8d8af7f"
+      },
+      {
+        "id": "optional-abc",
+        "role": "optional donor integration, not accepted default",
+        "source": "92a0f370a2bfe0acd7121483c4a8293ee16a0110",
+        "tree": "50a4b5b714c404faa381b9465ad8b2c8c1c1a8c3"
+      },
+      {
+        "id": "donor-006a",
+        "role": "exact delivered donor",
+        "source": "7b787afcce87a8c0570496ccb218a2238affdd0e",
+        "tree": "b80c308a874e0348488f0d964955748cf51854c8"
+      },
+      {
+        "id": "donor-006b",
+        "role": "exact delivered donor",
+        "source": "940f9b4e5731da2df3831e94fc73f01db6d38406",
+        "tree": "bbf89b71f5702f690804f508f68264394ec4c91e"
+      },
+      {
+        "id": "donor-006c",
+        "role": "exact delivered donor",
+        "source": "97ade22179d0e3bfbed51e735a467394b6e61ba2",
+        "tree": "1c98096a76c4bb5d821c04145188578a1fc9a877"
+      },
+      {
+        "id": "native-water-transition",
+        "role": "genuine fresh compiled source; full application qualification separate",
+        "source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+        "tree": "38dfe45d00c096e176c24a340664a68ed153b593"
+      },
+      {
+        "id": "application-water-transition",
+        "role": "isolated application component; qualified runtime not inferred",
+        "source": "6aeb587e45db7d5d7fdeb07d81b701e414d4fd5f",
+        "tree": "c9c3b88d9cc01ee48d114f7ea9e32e69a9eb099e"
+      },
+      {
+        "id": "combined-water-transition",
+        "role": "isolated C3 candidate, controls pending at checkpoint013",
+        "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+        "tree": "9c38075f3ed762ff246de1948956bdb9801c70ed"
+      },
+      {
+        "id": "optional-006b-step-quiescence",
+        "role": "preserved rejected-as-default optional donor",
+        "source": "33617b3fdf2c1b4984e863c2afbe3d8ae5f6f9d1",
+        "tree": "34e51a3c188ea547bb4b67a899bc397b8092d175"
+      }
+    ],
+    "references_without_patch": [
+      {
+        "source": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "role": "accepted main performance baseline",
+        "reason": "Accepted main predates B. Reversing all B historical qualification evidence into one text patch exceeded Git apply's patch limit; accepted main remains an exact repository and portable reference, not a reconstructed reverse patch."
+      }
+    ],
+    "original_local_alternatives": {
+      "recovery": "https://chatgpt.com/library?file_id=libfile_37ae4954afc081919c6e0e07e074cdd0&account_id=personal",
+      "archive_sha256": "b5f249582e86f460a35c4ea4274af2cc4ac3d36e36731037c489bfadb35ddbb8",
+      "source_bundle_sha256": "33ab4d4e1e28d54d0456ed22944dc1f6d1f2e2713413dd4150c77814d7eb7f69",
+      "note": "Earlier local alternatives remain in the original recovery004; abbreviated local commit identifiers are not asserted to be public GitHub commits.",
+      "step_status_source": "522210f43d8a803570e9b14239154c97ad7e88c6",
+      "step_status_local_branch": "mission007/native"
+    },
+    "prior_setup_failure": {
+      "run": 48706503724,
+      "job": 149718923244,
+      "error": "git apply: patch too large for reverse deletion of B historical evidence",
+      "product_published": false
+    },
+    "physical_acceptance": false,
+    "merge_authorized": false,
+    "independent_review": {
+      "status": "PASS",
+      "source": "205806b4c98b0aa2fbc7dafa58e00a73c85d4036",
+      "blob": "7c0952b4a135c93c5b5197c199f11470814c4d9d",
+      "path": "tools/admission_003/performance_purge_007/SOURCE-RECOVERY-INDEPENDENT-REVIEW.json",
+      "application_reexecuted": false
+    }
   }
 }
