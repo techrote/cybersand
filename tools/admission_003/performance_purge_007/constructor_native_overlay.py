@@ -10,6 +10,8 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import stat
+import zipfile
 
 SOURCE = "7e7eb82e0294cef0bb77d38a621ee171d1de5427"
 TREE = "38dfe45d00c096e176c24a340664a68ed153b593"
@@ -38,18 +40,37 @@ def verify(repo, selected, binary, git, sha, equivalence):
     require(re.fullmatch("[0-9a-f]{64}",selection["archive_sha256"]) and
             type(selection["producer_artifact"]) is int and selection["producer_artifact"] > 0,
             "Fresh producer archive is not pinned")
+    archive_path=HERE/"native-constructor007-original.zip"
+    require(archive_path.stat().st_size == selection["archive_bytes"]
+            and sha(archive_path) == selection["archive_sha256"], "Original producer archive differs")
+    files={}
+    with zipfile.ZipFile(archive_path) as archive:
+        names=[entry.filename for entry in archive.infolist()]
+        require(len(names)==len(set(names))==len({name.casefold() for name in names}),
+                "Duplicate producer archive member")
+        for entry in archive.infolist():
+            name=entry.filename
+            require(not entry.is_dir() and Path(name).name == name and
+                    name not in ("",".","..") and "/" not in name and "\\" not in name
+                    and ":" not in name and not stat.S_ISLNK(entry.external_attr>>16),
+                    "Unsafe or unexpected producer record path")
+            data=archive.read(entry)
+            files[name]={"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()}
+        require(archive.testzip() is None, "Original producer archive CRC differs")
     directory = HERE/"native-overlay-constructor007"
-    for name, item in selection["files"].items():
-        require(Path(name).name == name and name not in ("",".",".."), "Unsafe producer record path")
+    for name,item in files.items():
         path=directory/name
         require(path.is_file() and not path.is_symlink() and path.stat().st_size == item["bytes"]
                 and sha(path) == item["sha256"], "Original fresh producer record changed: "+name)
-    expected_names=set(selection["files"])
+    expected_names=set(files)
     require({p.name for p in directory.iterdir() if p.is_file()} == expected_names,
             "Fresh producer file inventory changed")
     require(NAME in expected_names and "PRODUCER-READBACK.json" in expected_names
             and "native-candidate.json" in expected_names and "native-input-custody.json" in expected_names
             and "candidate-provenance.json" in expected_names, "Missing original fresh producer custody")
+    require(files["native-candidate.json"]["sha256"] == selection["native_manifest_sha256"]
+            and files["native-input-custody.json"]["sha256"] == selection["native_custody_sha256"],
+            "Pinned full producer records differ")
     require(binary.resolve() == (directory/NAME).resolve(), "Wrong fresh producer binary path")
     require(git(repo,"rev-parse","HEAD").decode().strip() == selected,
             "Fresh overlay requires actual selected source checkout, not an unrelated working tree")
@@ -73,7 +94,7 @@ def verify(repo, selected, binary, git, sha, equivalence):
             and record["size"] == full["size"] == selection["native"]["bytes"] == binary.stat().st_size,
             "Fresh producer manifests or binary disagree")
     for name, item in producer["files"].items():
-        require(name in selection["files"] and item == selection["files"][name],
+        require(name in files and item == files[name],
                 "Fresh producer internal readback differs: "+name)
     # Execute the original strict guards against the actual selected checkout.
     # They prove complete current/compiled input equality even when only GDScript
@@ -100,7 +121,8 @@ def verify(repo, selected, binary, git, sha, equivalence):
     definitions=equivalence(repo,selected,record,"native")
     require(definitions["input_count"] == 153, "Fresh native definition count differs")
     return {"producer_directory":directory,"producer_record":record,
-        "producer_files_sha256":{k:v["sha256"] for k,v in selection["files"].items()},
+        "producer_files_sha256":{k:v["sha256"] for k,v in files.items()},
+        "producer_archive_path":archive_path,"producer_archive_members":files,
         "verification_directory":verification,"selection":selection,
         "receipt":{"schema":"cybersand007.explicit-fresh-native-runtime-overlay.v1",
             "compiled_source":SOURCE,"compiled_tree":TREE,"producer_run":RUN,"producer_job":JOB,

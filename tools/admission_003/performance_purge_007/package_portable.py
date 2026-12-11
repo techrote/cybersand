@@ -247,6 +247,10 @@ def make_package(args) -> dict:
             source_files["godot/addons/cybersand_native/runtime-provenance.json"] = sha(native_manifest)
             write_json(args.output / "provenance/native-original-source-record.json", original_source_record)
             write_json(args.output / "provenance/native-producer-selection.json", overlay["selection"])
+            shutil.copyfile(overlay["producer_archive_path"],
+                            args.output / "provenance/native-producer-original.zip")
+            write_json(args.output / "provenance/native-producer-original-members.json",
+                       overlay["producer_archive_members"])
             shutil.copytree(overlay["verification_directory"],
                             args.output / "provenance/native-original-guard-verification")
     runtime = verify_runtime(args.output, args.repo, args.source)

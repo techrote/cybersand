@@ -1,0 +1,24 @@
+{
+  "schema": "cybersand007.fresh-constructor-producer-selection.v1",
+  "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+  "compiled_tree": "38dfe45d00c096e176c24a340664a68ed153b593",
+  "producer_run": 48703192056,
+  "producer_job": 149707627370,
+  "producer_attempt": 1,
+  "workflow_source": "8aef2171d6b24c8f55910d28ba85e3b862e17830",
+  "producer_conclusion": "success",
+  "producer_artifact": 16482231391,
+  "archive_bytes": 2981837,
+  "archive_sha256": "de3d713d561e84dd647daa4cff70c1a44094c82fcf922ac7848acd1df5e3a54a",
+  "native": {
+    "file": "cybersand_native.windows.x86_64.dll",
+    "bytes": 7893504,
+    "sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e"
+  },
+  "native_manifest_sha256": "6d6b24701c5e64564cbfb7cebfc4a50472c2b5aa1b731ae7849a5a8c51917481",
+  "native_custody_sha256": "31d2af94cf0b922ed8a22ea91522f35350c4daa7bd434a63aa383dee7094980e",
+  "control_scope": "Successful original native producer only; runtime transition/application and portable controls remain separate.",
+  "accepted_runtime_publication": false,
+  "physical_acceptance": false,
+  "merge_authorized": false
+}
