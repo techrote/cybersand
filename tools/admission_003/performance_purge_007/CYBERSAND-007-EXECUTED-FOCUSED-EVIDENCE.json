@@ -1,6 +1,6 @@
 {
   "schema": "cybersand007.executed-focused-evidence.v1",
-  "as_of_utc": "2026-12-11T02:47:00Z",
+  "as_of_utc": "2026-12-11T03:24:31Z",
   "source": "cb372da107f94e37d151ad29543889fec035fc38",
   "scope": "Focused original controls and explicit diagnostics; no physical GPU acceptance or full campaign replacement",
   "merge_authorized": false,
@@ -733,5 +733,45 @@
       "Targets only sealed Kit004 B and cb372; excludes C2 structural source and evolving Water Feel correction.",
       "No owner physical GPU acceptance."
     ]
-  }
+  },
+  "water_transition_candidate": {
+    "status": "ISOLATED / runtime validation pending / not selected for owner delivery",
+    "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+    "tree": "9c38075f3ed762ff246de1948956bdb9801c70ed",
+    "godot_tree": "9239816519d61fb53ce59486864abb722cddeb04",
+    "branch": "integration/admission-003-performance-purge-007-water-transition-candidate",
+    "native_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+    "native_sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e",
+    "renderer_source": "6aeb587e45db7d5d7fdeb07d81b701e414d4fd5f",
+    "native_equivalence": "WATER-TRANSITION-NATIVE-EQUIVALENCE.json",
+    "original_four_cell_helper_blob": "349dac2059400c519b05592c852ad199e5d929bb",
+    "original_failing_control_artifact": 16480313575,
+    "original_tests_modified": false,
+    "physical_acceptance": false,
+    "merge_authorized": false
+  },
+  "fresh_native_build": {
+    "status": "PASS build and original source/custody guards; no runtime acceptance",
+    "run": 48703192056,
+    "job": 149707627370,
+    "source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+    "artifact": 16482231391,
+    "dll_sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e"
+  },
+  "native_controls_setup_failures": [
+    {
+      "run": 48704704068,
+      "artifact": 16482217266,
+      "sha256": "d38c93f4eaf0b721ca679318a0e5de526cbe3f7157067bdf7f3b231a0f2a4729",
+      "reason": "Rapier compiled source ec375 missing from shallow checkout",
+      "engine_executed": false
+    },
+    {
+      "run": 48705056170,
+      "artifact": 16484040129,
+      "sha256": "1104064ea3b90b3342e4850ec8a860ea0a080a5dd358661a068497d23cb6c553",
+      "reason": "Rapier recorded qualification source and native tree absent from shallow checkout",
+      "engine_executed": false
+    }
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.performance-purge007.regression-map.v1",
-  "as_of_utc": "2026-12-11T02:47:00Z",
+  "as_of_utc": "2026-12-11T03:24:31Z",
   "product_source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
   "accepted_main": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
   "published_B": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
@@ -309,6 +309,35 @@
       "user_facing_benefit": "Can decline proof work while trail consumer disabled, retaining literalrendering onreenable",
       "recommendation": "OPTIONAL",
       "qualification": "Do not rewrite originaltest; source scope decision required. Normallyenabledconsumer and selectednativebitmap alreadyremoveavoidablecost."
+    },
+    {
+      "id": "legacy-native-water-options",
+      "mechanism": "Legacy Water destination construction and native ownership",
+      "introduction_source": {
+        "four_bridge_builders_present_by": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "exact_function_comparison": "WATERLAB-CONSTRUCTOR-SOURCE-REVIEW-007.json",
+        "native_correction": "7e7eb82e0294cef0bb77d38a621ee171d1de5427"
+      },
+      "actual_runtime_cost": "Original four public Apply/reset cases were rejected before any accepted frame population; no FPS or solver-throughput improvement claimed",
+      "user_facing_benefit": "Preserves valid PressureFlow construction while allowing admitted legacy Water destinations to replace the prior world safely",
+      "recommendation": "SIMPLIFY",
+      "qualification": "Four bridge constructors byte-identical on accepted main. Candidate clears only destination-incompatible options and releases prior Workbench ownership only after admitted legacy replacement. Original validation and full163input custody retained.",
+      "selected": false,
+      "isolated_candidate": "8eed45faa2033888e109a1a907e84950cec386f6"
+    },
+    {
+      "id": "water-request-completion",
+      "mechanism": "Public Water request completion and retained actor lifecycle",
+      "introduction_source": {
+        "observed_in": "cb372da107f94e37d151ad29543889fec035fc38",
+        "application_correction": "6aeb587e45db7d5d7fdeb07d81b701e414d4fd5f"
+      },
+      "actual_runtime_cost": "Correctness and functional-access repair; no physical performance acceptance claimed",
+      "user_facing_benefit": "Uses existing request serial/generation authority, preserves previous actor and pause state on refusal, retires stale body/sample metadata only after success",
+      "recommendation": "SIMPLIFY",
+      "qualification": "Original Water controller, pause/Step, generation, retirement, mechanical and Main obligations remain unchanged. Additive actual512-to1024transition and unchanged four-cell Water helper must pass before recommendation.",
+      "selected": false,
+      "isolated_candidate": "8eed45faa2033888e109a1a907e84950cec386f6"
     }
   ],
   "production_godot_tree": "ee4fcd87a78e5105663fe130a65fb2d4e31b2d35",

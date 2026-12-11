@@ -1,6 +1,6 @@
 {
   "schema": "cybersand.performance-purge007.feature-decision-matrix.v1",
-  "as_of_utc": "2026-12-11T02:47:00Z",
+  "as_of_utc": "2026-12-11T03:24:31Z",
   "disposition": "Experimental / Draft / HOLD",
   "merge_authorized": false,
   "product_source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
@@ -235,6 +235,24 @@
       "user_facing_benefit": "Can decline proof work while trail consumer disabled, retaining literalrendering onreenable",
       "performance_effect": "Originalrendered58/59 retained, quality-toggle skipped-state assertionfails; independentactualpixel21/21passes. No ownerperformance established.",
       "conditions_and_limits": "Do not rewrite originaltest; source scope decision required. Normallyenabledconsumer and selectednativebitmap alreadyremoveavoidablecost."
+    },
+    {
+      "id": "legacy-native-water-options",
+      "feature": "Legacy Water destination construction and native ownership",
+      "disposition": "SIMPLIFY",
+      "configuration": "Isolated 8eed candidate; genuine7e Windows native build; runtime acceptance pending",
+      "user_facing_benefit": "Preserves valid PressureFlow construction while allowing admitted legacy Water destinations to replace the prior world safely",
+      "performance_effect": "Original four public Apply/reset cases were rejected before any accepted frame population; no FPS or solver-throughput improvement claimed",
+      "conditions_and_limits": "Four bridge constructors byte-identical on accepted main. Candidate clears only destination-incompatible options and releases prior Workbench ownership only after admitted legacy replacement. Original validation and full163input custody retained."
+    },
+    {
+      "id": "water-request-completion",
+      "feature": "Public Water request completion and retained actor lifecycle",
+      "disposition": "SIMPLIFY",
+      "configuration": "Isolated renderer6aeb component in 8eed; actual public controls pending; selected C2 unchanged",
+      "user_facing_benefit": "Uses existing request serial/generation authority, preserves previous actor and pause state on refusal, retires stale body/sample metadata only after success",
+      "performance_effect": "Correctness and functional-access repair; no physical performance acceptance claimed",
+      "conditions_and_limits": "Original Water controller, pause/Step, generation, retirement, mechanical and Main obligations remain unchanged. Additive actual512-to1024transition and unchanged four-cell Water helper must pass before recommendation."
     }
   ],
   "production_godot_tree": "ee4fcd87a78e5105663fe130a65fb2d4e31b2d35",

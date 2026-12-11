@@ -464,3 +464,14 @@ The [feature matrix](CYBERSAND-007-FEATURE-DECISION-MATRIX.json),
 [recovery index](CYBERSAND-007-Recovery-Index.json) distinguish measured changes,
 unknown costs, superseded packages and available recovery. PR#966 remains
 Draft/HOLD. Fresh explicit owner approval is required for any admission.
+
+
+## Water transition correction — genuine rebuild, isolated acceptance pending
+
+The original four-cell Water Feel control failed all four actual Apply/reset cases before any accepted frame population. The retained error identifies incompatible PressureFlow bulk options surviving a switch to a legacy Water world. Direct source comparison establishes that all four bridge construction paths already exist byte-for-byte on accepted main; the additional native reset path has the same policy/options mismatch. This is an inherited functional defect, not evidence of a 006C or C2 performance regression.
+
+The isolated combined candidate is `8eed45faa2033888e109a1a907e84950cec386f6` (tree `9c38075f3ed762ff246de1948956bdb9801c70ed`). Native source `7e7eb82e0294cef0bb77d38a621ee171d1de5427` clears only destination-incompatible construction options and retires prior Workbench ownership only after legacy world admission. Its genuinely rebuilt Windows DLL is SHA256 `275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e`; producer run 48703192056 passed the original manifest and full 163-input custody guards. Exact Git scope/blob/mode review also proves all 163 native/build inputs match the combined application. Runtime working-byte verification remains mandatory.
+
+The application component binds public Water requests to the existing request serial and a newer native generation, retains the physical actor on refusal, and retires old samples/actors only after successful admission. It preserves original Water controller assertions, including their existing refusal request shape. The new lifecycle probe and unchanged four-cell helper must still pass on the combined source before this becomes a recommended portable product. The constructor-only native source does not establish frontend transition success.
+
+Two native control attempts stopped before engine execution because shallow checkouts lacked the Rapier verifier's transitive historical source objects. Their artifacts remain: 16482217266 (run 48704704068) and 16484040129 (run 48705056170). The next consumer recovers the exact bounded source closure and leaves all guards unchanged. These setup failures are not gameplay or native numerical results. Kit004, C2 and Comparison Extras remain unchanged and usable while this isolated correction is qualified.
