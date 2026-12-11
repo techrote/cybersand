@@ -1,5 +1,5 @@
 {
-  "schema": "cybersand007.usable-copy-balanced.v1",
+  "schema": "cybersand007.usable-copy-final-results.v1",
   "status": "passed",
   "errors": [],
   "sources": [
@@ -239,13 +239,197 @@
     "sparse_high_ids": "345fb1449bc54d7cc73a5895ac71a59847e6993edf3056fb9a8579e81ddbdd19"
   },
   "raw_blocks": 432,
-  "evidence": {
-    "run": 48696410064,
-    "job": 149684605670,
-    "artifact": 16478963738,
-    "artifact_bytes": 10910144,
-    "artifact_sha256": "7aa1bb52e0defb31673d2d356a3d92d2d425ebe9eb103bacea0056c43ae40f7d",
-    "raw_population": "Six complete observed.json files;432 blocks of64 calls each, none discarded",
-    "tail_scope": "p95/worst are64-call block-average tails, not individual-call or frame latency"
-  }
+  "application_sources": {
+    "baseline": {
+      "commit": "cb372da107f94e37d151ad29543889fec035fc38",
+      "tree": "9d606375f66f302450c3b725839c341a6dc55152"
+    },
+    "c1": {
+      "commit": "fde8bff68e47b4ceaea6da4c861491b4f8d8af7f",
+      "tree": "159d3434c3a6b056aea1fcd406461a3685439ac9"
+    },
+    "c2": {
+      "commit": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+      "tree": "dbf8919aa82bb04ae9a0c5b7e99236acf5950f46",
+      "godot_tree": "ee4fcd87a78e5105663fe130a65fb2d4e31b2d35"
+    }
+  },
+  "recommendation": "SIMPLIFY in a separate experimental cumulative candidate; no accepted-production promotion",
+  "accepted_main_attribution": {
+    "source": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+    "usable_runtime_blob": "73d5ba023278154548bd6778e883d47a5fadb8d8",
+    "physical_usable_runtime_blob": "b80564ac48a7f4bddb313d3de2085a31977044e6",
+    "worker_consume_function_identical": true,
+    "scope": "Source attribution only; timed literal baseline is cb372, not an accepted-main timing run."
+  },
+  "runtime": {
+    "native_compiled_source": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+    "native_sha256": "de886329ced1d4728801e4c025f9f70e869a610158820ffcbf9a36e752ce4b26",
+    "native_full_raw_input_count": 163,
+    "native_definition_count": 153,
+    "native_full_raw_modes_equal": true,
+    "rapier_compiled_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+    "rapier_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+    "rapier_original_definition_count": 17,
+    "fresh_native_build": false
+  },
+  "additional_original_c2_controls": {
+    "run": 48699589490,
+    "job": 149695514449,
+    "apparatus": "23407eaf61b28b135f1a9515b0eec679fadb0dba",
+    "status": "passed",
+    "checks": 691,
+    "original_deadlines_unchanged": true,
+    "cases": [
+      {
+        "name": "test_render_world_generation",
+        "checks": 24,
+        "failures": 0
+      },
+      {
+        "name": "test_workbench_step_completion_admission",
+        "checks": 268,
+        "failures": 0,
+        "scope": "Copied values and actual private protocol; no native/Rapier tick, timing or Mature acceptance."
+      },
+      {
+        "name": "test_workbench_response_retirement",
+        "checks": 118,
+        "failures": 0,
+        "scope": "Native/Rapier constructed ordering; worker thread intentionally not started."
+      },
+      {
+        "name": "test_cumulative_mechanical_scene_lifecycle",
+        "checks": 156,
+        "failures": 0,
+        "workers": [
+          1,
+          2,
+          4,
+          6,
+          1,
+          4
+        ],
+        "scenes": [
+          "timber-acid",
+          "fire-water",
+          "granular",
+          "living-edge",
+          "authoring",
+          "mixed-large"
+        ],
+        "native_ticks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "name": "test_cumulative_mechanical_workbench",
+        "selection": "Original default Main60",
+        "checks": 125,
+        "failures": 0,
+        "outer_seconds": 600,
+        "display": "Windows",
+        "renderer": "gl_compatibility",
+        "driver": "opengl3_angle",
+        "saved_captures_1920x1080": 2
+      }
+    ]
+  },
+  "portable": {
+    "status": "passed",
+    "artifact": 16481055979,
+    "run": 48699589490,
+    "outer_bytes": 103923974,
+    "outer_sha256": "15b650a415ba83f3c39909e297cbc89b7a0dca93fb4625d0fec3cadcca0e0e57",
+    "file": "CYBERSAND-007-C2-Copy-Candidate-Windows.zip",
+    "bytes": 103923774,
+    "sha256": "4d3de64332e7c82cc0c13b655e6accc8aa9cbe957580c792f57ba6e160fe71c9",
+    "package_sha256": "777cd02d805fceb1fc5bbf2bb898444ef55edd49b686e90a58d7640df4fc6a85",
+    "immutable_files": 1927,
+    "source_inputs_unchanged": true,
+    "ordinary_profiles": [
+      "candidate",
+      "literal"
+    ],
+    "ordinary_generation": 2,
+    "ordinary_uploaded_revision": 2,
+    "ordinary_natural_exit": 0,
+    "ordinary_driver": "opengl3_angle",
+    "scope": "Both C2 profiles retain the three-file structural copy changes. Compare exact cb372 candidate to exact950 candidate for this change. Startup durations are not ranked.",
+    "original_gate_receipts_and_source_patch_embedded": true
+  },
+  "custody_artifact": {
+    "id": 16481740047,
+    "bytes": 8098054,
+    "sha256": "cc29911109faf6dfb84184c2256d8ecb6827908346dc761408843216033bf45c",
+    "run": 48699589490
+  },
+  "raw_population": {
+    "file": "USABLE-COPY-RAW-POPULATION-007.json",
+    "git_blob": "797f15de1cb10140488de21217f3645e87619053",
+    "blocks": 432,
+    "timed_calls": 27648,
+    "original_files": [
+      {
+        "source": "cb372da107f94e37d151ad29543889fec035fc38",
+        "file": "probe-0-observed.json",
+        "sha256": "b78f6276e52bf3fea30da4976d1385ca2fbae9a7fa2b17a5f63df644002262d1"
+      },
+      {
+        "source": "fde8bff68e47b4ceaea6da4c861491b4f8d8af7f",
+        "file": "probe-1-observed.json",
+        "sha256": "632bfaf5f3d92079a8e1c26b43fc198390359d10b8c722897c3062543d776d90"
+      },
+      {
+        "source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+        "file": "probe-2-observed.json",
+        "sha256": "06e3bbe9a72ac082d4cb7f31d9526907a86357e9e3a7d8c27fceebe37525ee03"
+      },
+      {
+        "source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+        "file": "probe-3-observed.json",
+        "sha256": "f02d8566f116887f3c0b3c7fd688ed600a45eadcd4d091b20619acb5f09c8420"
+      },
+      {
+        "source": "fde8bff68e47b4ceaea6da4c861491b4f8d8af7f",
+        "file": "probe-4-observed.json",
+        "sha256": "d395f109128385924b13de315fa30bb24066dc0352b6a84154d09c6e2cbad25a"
+      },
+      {
+        "source": "cb372da107f94e37d151ad29543889fec035fc38",
+        "file": "probe-5-observed.json",
+        "sha256": "0829eafa081ce9fae355822ad347c0296fafc2b2e7261fda0cd8971498f5d6e3"
+      }
+    ],
+    "scope": "All original block values and initial detached owner snapshots retained without numeric rewriting or new measurements."
+  },
+  "source_reviews": {
+    "parent": "Reviewed exact three production file diffs and original source callsites; no ownership/API blocker",
+    "renderer": "Reviewed production950 and final apparatus; original metadata reserve and post-launch sealed manifest findings corrected before execution"
+  },
+  "retained_adverse": {
+    "small_snapshot_worst_block_usec_per_call": {
+      "baseline": 18.9375,
+      "c2": 20.25
+    },
+    "mature": {
+      "run": 48692024718,
+      "job": 149670202573,
+      "status": "failed",
+      "reason": "Original 1200.032-second case deadline; no terminal result after growth/rest and damage-response progress",
+      "c2_retry": false,
+      "c2_fix_claim": false
+    },
+    "worker_participation_inequalities_waived": false,
+    "unticketed_step_observations_resolved": false
+  },
+  "experimental_only": true,
+  "merge_authorized": false,
+  "full_qualification": false,
+  "physical_owner_acceptance": false
 }
