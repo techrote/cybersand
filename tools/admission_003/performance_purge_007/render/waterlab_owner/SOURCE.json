@@ -1,0 +1,64 @@
+{
+  "schema": "cybersand007.waterlab-owner-addon.source.v2",
+  "scope": "Separate owner launcher for exact combined8eed standalone; no sealed evaluator mutation or native rebuild",
+  "target_package": {
+    "arm": "water-transition-007",
+    "source_commit": "8eed45faa2033888e109a1a907e84950cec386f6",
+    "source_tree": "9c38075f3ed762ff246de1948956bdb9801c70ed",
+    "archive": {
+      "file": "CYBERSAND-007-Workbench-WaterLab-Candidate-Windows.zip",
+      "bytes": 109986080,
+      "sha256": "e737eadc28ec42373fb333511e13c1713294f30eb83f3328467d0e0f751c18cd"
+    },
+    "artifact": {
+      "id": 16484187542,
+      "run": 48705969633,
+      "bytes": 109986302,
+      "sha256": "dd1f7f0fc713e3c0bb1497e2f1099e07da99f76aff11616a8bf069fe46501a39"
+    },
+    "manifest_sha256": "160e4b9fae2d0aad281439115c0584db650367240d2cc78a7c460a04694e50ef",
+    "immutable_files": 1955,
+    "native": {
+      "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+      "sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e",
+      "complete_native_inputs": 163
+    },
+    "custody": {
+      "source": "205806b4c98b0aa2fbc7dafa58e00a73c85d4036",
+      "path": "tools/admission_003/performance_purge_007/CYBERSAND-007-WATER-TRANSITION-PORTABLE-DELIVERY.json",
+      "blob": "283912c0f079f245854446289f48dcb42df8f306"
+    }
+  },
+  "helper": {
+    "source": "35bc43e7d40d73a1dd12417939514e7202e67a69",
+    "git_blob": "349dac2059400c519b05592c852ad199e5d929bb",
+    "sha256": "ae08951a910ca0f0316b710e25f272fc4f33b49edf78ffdd7c7302592f693f2b",
+    "addon_path": "gameplay_waterlab_probe.gd",
+    "base_observer": {
+      "packaged_path": "godot/mission007/gameplay_probe.gd",
+      "sha256": "19fdd78ac459661b52fc578f01784c71760a996803ca3ab07fd220e39cc355db"
+    }
+  },
+  "source_lineage": {
+    "reviewed_owner_draft": "e46c1c82868ea7f32d6488505043f79e904154ed",
+    "identity_only_rebind": "a2b36d0f833d6afff4f8429933eae3f3aa20ae3a",
+    "executed_comparison_extras": "71669de7f7f42a8dcde28394c540a39fe8624bb5"
+  },
+  "observer_label": {
+    "arm": "selected-007",
+    "scope": "Compatibility label required by the unchanged independent Water Feel reader. Actual base_package arm/source/native are separately recorded and authenticated."
+  },
+  "validation_policy": {
+    "source_only_at_authoring": true,
+    "public_application_campaign": 48706916918,
+    "wrapper_control": "One actual oriented/RGBA invocation plus PS5 syntax, all-choice plans and complete before/after integrity. No repeated ordinary or four-cell campaign.",
+    "release_requires": [
+      "Exact combined application control PASS",
+      "Actual wrapper process and strict reader PASS",
+      "All sealed package and add-on inputs unchanged"
+    ]
+  },
+  "physical_acceptance": false,
+  "original_gate_acceptance": false,
+  "merge_authorized": false
+}
