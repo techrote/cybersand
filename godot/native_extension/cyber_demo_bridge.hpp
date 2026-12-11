@@ -544,8 +544,7 @@ public:
             config.interaction_policy = {};
             config.water_experiment_policy = cybersand::WaterExperimentPolicy{};
             config.liquid_solver_policy = {};
-            // A default-family rebuild cannot inherit a PF-only C2048 budget.
-            config.pressure_gas_compartment_capacity = cybersand::PressureFlowParameters::kCompartmentCapacity;
+            discard_incompatible_pressure_options(config);
             config.maximum_rule_radius = CyberNativeCellWorld::kProtectedCurrentRuleRadius;
             auto candidate=cybersand::demo::construct(config,
                 {rectangles.ptr(),static_cast<std::size_t>(rectangles.size())});
@@ -963,6 +962,23 @@ private:
             "Liquid solver policy refused; running world preserved: ", refusal.message()).c_str());
     }
 
+    // These are candidate-local construction options. A non-PressureFlow
+    // destination cannot inherit PF-only bulk state or the C2048 reservation.
+    // Retain compatible explicit PF settings; native admission still validates
+    // the complete candidate before the existing atomic install swap.
+    static void discard_incompatible_pressure_options(cybersand::WorldConfig& config) {
+        const auto water = config.liquid_solver_policy.assignment(
+            static_cast<std::uint16_t>(cybersand::Material::Water));
+        const bool pressure_water = water &&
+            water->family == cybersand::LiquidSolverFamily::PressureFlowV1;
+        if (!pressure_water || !config.wave_flow.enabled) config.bulk_pressure_pockets = false;
+        if (pressure_water) return;
+        config.pressure_gas_compartment_capacity = cybersand::PressureFlowParameters::kCompartmentCapacity;
+        config.pressure_bulk_transport = false;
+        config.pressure_bulk_ballistic_pour = 0;
+        config.pressure_bulk_inertia = false;
+    }
+
     [[nodiscard]] bool build_water_world(
         const Ref<CyberNativeCellWorld>& adapter,
         const PackedInt32Array& rectangles,
@@ -1021,6 +1037,7 @@ private:
                 static_cast<std::uint8_t>(policy[2]),
                 cybersand::WaterRestPolicy::CurrentNormalizedV1);
             config.liquid_solver_policy = liquid_policy;
+            discard_incompatible_pressure_options(config);
             config.maximum_rule_radius = static_cast<std::int32_t>(maximum_rule_radius);
             auto candidate = cybersand::demo::construct(
                 config, {rectangles.ptr(), static_cast<std::size_t>(rectangles.size())});
@@ -1172,8 +1189,7 @@ public:
             auto config = adapter->world_->config();
             CyberNativeCellWorld::select_gameplay_water(config, false);
             config.liquid_solver_policy = {};
-            // A default-family rebuild cannot inherit a PF-only C2048 budget.
-            config.pressure_gas_compartment_capacity = cybersand::PressureFlowParameters::kCompartmentCapacity;
+            discard_incompatible_pressure_options(config);
             config.maximum_rule_radius = CyberNativeCellWorld::kProtectedCurrentRuleRadius;
             auto candidate = cybersand::demo::reconstruct(config,
                 {bytes.ptr(), static_cast<std::size_t>(bytes.size())});
@@ -1197,8 +1213,7 @@ public:
             config.transport_policy = {}; // Ordinary demos retain production Baseline.
             config.water_experiment_policy = cybersand::WaterExperimentPolicy{};
             config.liquid_solver_policy = {};
-            // A default-family rebuild cannot inherit a PF-only C2048 budget.
-            config.pressure_gas_compartment_capacity = cybersand::PressureFlowParameters::kCompartmentCapacity;
+            discard_incompatible_pressure_options(config);
             config.maximum_rule_radius = CyberNativeCellWorld::kProtectedCurrentRuleRadius;
             auto candidate = cybersand::demo::construct(config,
                 {rectangles.ptr(), static_cast<std::size_t>(rectangles.size())});
