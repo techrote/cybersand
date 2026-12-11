@@ -1048,9 +1048,9 @@ func _construction_status(wave: Dictionary, changes: Array[String], actual_value
 	var actual: Dictionary = wave.get("construction_options",{})
 	var native_capacity: Variant = actual.get("pressure_gas_compartment_capacity")
 	_pf_capacity_applied.text = "native %d" % int(native_capacity) if native_capacity is int else "native unavailable"
-	var pressure_requested := not _option_on("workbench_wave_flow") and _requested_water_family() == "pressure_flow_v1"
+	var pressure_requested: bool = not _option_on("workbench_wave_flow") and _requested_water_family() == "pressure_flow_v1"
 	var requested_capacity: Variant = host.workbench_water_options.get("pressure_gas_compartment_capacity",1024)
-	var capacity_matches := native_capacity is int and requested_capacity is int and native_capacity == requested_capacity
+	var capacity_matches: bool = native_capacity is int and requested_capacity is int and native_capacity == requested_capacity
 	_pf_capacity_applied.modulate = Color(1.0,0.76,0.38) if pressure_requested and not capacity_matches else Color(0.72,0.90,0.80)
 	for spec: Array in CONSTRUCTION_SWITCHES:
 		var key: String = spec[0]

@@ -10,6 +10,10 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+## Cumulative stability and delivery 008
+
+The [current 008 route](operations/cumulative-stability008.md) owns the exact PressureFlow capacity correction, recovered benchmark diagnostics, cumulative preservation and Windows evaluation. Native correctness evidence, hosted execution, committed runtime publication and owner acceptance remain explicit separate scopes.
+
 ## Performance purge 007 — physical gameplay comparison
 
 The [007 owner route](operations/performance-purge-007.md) preserves PR #966 as

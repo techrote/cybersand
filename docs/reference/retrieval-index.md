@@ -10,6 +10,15 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## Cumulative stability 008
+
+| Question | Canonical route |
+| --- | --- |
+| Why did the owner Water benchmark fail at tick 92, and does C2048 fix it? | [Demonstrated native failure](../operations/cumulative-stability008.md#the-demonstrated-native-failure) |
+| How do I choose C1024 or C2048 and confirm native application? | [Capacity selection and actual readback](../operations/cumulative-stability008.md#capacity-selection-and-actual-readback) |
+| Can one failed benchmark stop the rest or make partial results look successful? | [Independent benchmark evidence](../operations/cumulative-stability008.md#benchmark-execution-and-evidence) |
+| What remains between the evaluator and a reliable mainline clone? | [Delivery and admission scope](../operations/cumulative-stability008.md#delivery-and-admission-scope) |
+
 ## Performance purge 007 — source, play and qualification
 
 | Question | Canonical route |

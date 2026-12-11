@@ -251,6 +251,7 @@ def validate(root: Path, package: dict | None = None,
                               "historical capacity boundary differs from the exact owner reproduction")
                     check(row.get("requested_gas_capacity") == row.get("applied_gas_capacity") == 1024,
                           "capacity control did not actually apply C1024")
+                    check(process.get("exit_code") != 0, "native fault returned process success")
                     check(not process.get("timed_out"), "failure control required forced termination")
                 elif name in expected_application_failures:
                     check(row.get("failure_class") == "application_failure", "application control failed for another reason")

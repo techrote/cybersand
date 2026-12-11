@@ -10,6 +10,10 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
+## Cumulative stability 008 — current owner mandate
+
+The 11 December owner instruction prioritises stability, functional preservation and delivery on `integration/cumulative-stability-and-merge-closure-008`. [Mission 008](cumulative-stability008.md) records the unchanged-law C2048 correction and independent benchmark recovery. Continue Draft PR #974, stacked on #966. Do not restart broad performance research, change ordinary C1024 defaults, mark Ready or merge. The earlier 007 mandate below retains its source/evidence scope.
+
 ## Performance purge 007 — superseding owner mandate
 
 The 10 December mandate expressly withdraws previous conditional merge

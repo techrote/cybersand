@@ -1,6 +1,8 @@
 
 # CyberSand
 
+The **cumulative stability mission 008** continues in [Draft PR #974](https://github.com/techrote/cybersand/pull/974), stacked on #966. Start with the [current stability and delivery route](docs/operations/cumulative-stability008.md) for the exact C1024 failure, supported C2048 correction, independent benchmarks and owner evaluation. Draft/HOLD remains; no merge is authorised.
+
 The **performance purge 007** continues [PR #966](https://github.com/techrote/cybersand/pull/966)
 on an experimental branch. Start with the [current owner route](docs/operations/performance-purge-007.md)
 for selected Water Lab Candidate 002, retained C2 and accepted-main comparisons,

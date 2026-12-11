@@ -10,6 +10,8 @@ related-documents: [cybersand-codex-development-handover.md, ../systems/material
 
 # Performance purge and selective convergence 007
 
+**Current successor:** [Cumulative stability 008](cumulative-stability008.md) supersedes open-ended optimisation as the immediate work objective. Preserve this page and its source-specific comparisons. Mission 008 corrects the demonstrated capacity failure, restores independent diagnostic collection and prepares the cumulative product for owner acceptance.
+
 The 10 December owner mandate prioritizes actual gameplay performance against
 accepted main. It authorizes isolated simplification or removal of experimental
 mechanisms, with recoverable sources and explicit functional/visual tradeoffs.

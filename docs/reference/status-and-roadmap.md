@@ -10,6 +10,10 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## Cumulative stability 008 — construction correction and delivery
+
+[Mission 008](../operations/cumulative-stability008.md) reproduces the owner C1024 failure at attempted tick 92 and qualifies explicit C2048 for 900 native ticks at one, four and six workers, with exact conservation and worker parity. The native implementation and ordinary default remain unchanged. Benchmark recovery, extracted Windows qualification and source/runtime publication are tracked separately. Draft PR #974 is stacked on #966; owner acceptance and explicit merge authorisation remain outstanding. Deferred stress-throughput tuning is not itself an admission blocker.
+
 ## Performance purge 007 — experimental selection and explicit hold
 
 **Current experimental selection; no accepted-main promotion:** the recommended

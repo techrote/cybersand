@@ -181,6 +181,17 @@ class CampaignReaderTests(unittest.TestCase):
         (self.root / "01-capacity-control/stderr.log").write_text("SCRIPT ERROR: Parse Error: test\n")
         self.assertFalse(self.result()["evidence_qualified"])
 
+    def test_native_fault_must_return_nonzero_process_status(self):
+        path = self.root / "01-capacity-control/process.json"
+        process = READER.read(path)
+        process["exit_code"] = 0
+        self.put(path, process)
+        row = self.campaign["cases"][0]
+        row["process_exit_code"] = 0
+        self.put(self.root / "01-capacity-control/summary.json", row)
+        self.save()
+        self.assertFalse(self.result()["evidence_qualified"])
+
 
 if __name__ == "__main__":
     unittest.main()
