@@ -288,7 +288,7 @@ func run() -> void:
 	refused_snapshot=host.latest_snapshot
 
 	before=retained_identity()
-	var retained_actor := weakref(host.physical_actor_session)
+	var retained_actor: WeakRef = weakref(host.physical_actor_session)
 	var generation: int = int(before.generation)
 	var uploaded: int = host.last_uploaded_render_snapshot_serial
 	var accepted_serial := submit(resolved)
