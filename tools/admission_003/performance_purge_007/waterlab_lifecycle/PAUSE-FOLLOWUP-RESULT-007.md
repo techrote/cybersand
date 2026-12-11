@@ -59,12 +59,27 @@ Its exact artifact is `16485171874`, 10,600,402 bytes, SHA256 `5574ab430d114ca21
 
 The successor adapter authenticated that old archive, receipt and original raw log hashes, and re-ran the original Main60 readiness readers against its retained raw log. It did not execute or relabel Main60 as a source311 result. The new receipt separates `retained_previous` from its newly executed `cases` and `waterlab_cases`.
 
+## Authenticated raw population readback
+
+The independent owner-wrapper validator read the already completed application artifact during [run 48713618387](https://github.com/techrote/cybersand/actions/runs/48713618387), job 149742714484. Its complete retained/successor gate readback passed before any application execution and recorded:
+
+| Water Lab arm | Timed frames | Native tick at final Pause | Raw frame-population µs | Upload calls | Actual cache path |
+|---|---:|---:|---:|---:|---|
+| Coverage, paired | 33 | 335 | 9,995,928 | 33 | Inactive; `direct_path_cheaper_or_capacity` |
+| Coverage, compact RGBA | 51 | 494 | 10,082,640 | 51 | Active 968 × 548, source-bound RGBA writer |
+| Oriented, compact RGBA | 51 | 468 | 10,071,112 | 49 | Active 968 × 548, source-bound RGBA writer |
+| Oriented, paired | 32 | 374 | 10,285,894 | 31 | Inactive; `direct_path_cheaper_or_capacity` |
+
+All four finished in generation 5. Before and after cache observations agree on each path, and experimental full-history was OFF. The actual original Water Lab controls therefore reach the intended mode-1/mode-2 comparison arms. The initial policy hashes and recipe agree within each mode. Native work completed differs between runs; no final-state equivalence, physical GPU improvement, or FPS ranking is inferred from this table. The JSON companion retains every raw gameplay SHA256, policy/recipe identity, and cache receipt.
+
+The readback artifact is `16487535924`, 451,093 bytes, SHA256 `758e67e4717bd312fe7d9840f96d06fa83c8898562363ec7a883bac735748394`. After that successful read-only gate, the first wrapper attempt refused its preparation precondition because the package legitimately contains three original mutable Godot bootstrap files. Its PowerShell and application case arrays were still empty. That adverse tooling result is retained; it does not alter the completed eight-process application result. A scoped correction authenticates and preserves those three original bytes, removes only their disposable mutable copies for the cold-import control, and leaves the sealed archive and 1,962 immutable inputs unchanged. The owner wrapper remains pending its actual route.
+
 ## Custody and remaining scope
 
 Original 153-input native-definition and full 163-input build custody, the actual installed native DLL, retained Rapier provenance and exact source identity passed before and after execution. The two-file source diff and whole-worker reversal were verified. The unchanged supplemental base observer was declared and removed before the original final source guard; no production source or guard was overwritten.
 
 The public helper remains Git blob `349dac2059400c519b05592c852ad199e5d929bb`, base observer `b2c360b02d4ef61cb7527a6aee0d5926200d28d5`, strict reader `fc26164b9cde527e4bb73c7dafacef97d4f69eba`. Original clocks and predicates are unchanged. The separately sealed source311 portable already passed ordinary candidate/literal launch and immutable-file validation through the delivery specialist; its owner-facing Water Lab add-on still requires its single PowerShell/menu/integrity/actual wrapper route at this report's publication.
 
-The new receipt member is `application-control/control.json`. Its inner hash will be derived and recorded by that one wrapper validator from the exact authenticated 10,149,844-byte archive, avoiding another application run.
+The new receipt member is `application-control/control.json`, **689,173 bytes**, SHA256 `a9cfda3825dc8e6a27f7def00c3cac66fc4e7dc3a092dae31524f8fc8d046446`. The owner-wrapper validator derived this identity from the exact authenticated 10,149,844-byte archive and unique member, then passed all retained/successor gate predicates before starting any application. No application was repeated for this readback.
 
 This focused result does not replace broad qualification, hardware gameplay acceptance, or owner admission. PR #966 remains **Draft/HOLD**; merge authorization remains withheld.
