@@ -22,7 +22,7 @@ frame benchmarking.
 
 ## Current product decision
 
-A separate [Workbench/Water Lab transition evaluator](https://github.com/techrote/cybersand/actions/runs/48705969633/artifacts/16484187542), application `8eed45f...`, is now available. Its genuine fresh native correction, both actual ordinary launch profiles and all 1,955 immutable file checks passed. The combined application lifecycle and four public WaterLab cells are still executing in run 48706916918. It is not yet selected as C2's successor, and ordinary readiness does not establish those transitions.
+A separate [Workbench/Water Lab transition evaluator](https://github.com/techrote/cybersand/actions/runs/48705969633/artifacts/16484187542), application `8eed45f...`, is now available. Its genuine fresh native correction, both actual ordinary launch profiles and all 1,955 immutable file checks passed. Run48706916918 passed all eight unchanged original application controls and import, then failed the additive owner observer's type inference and all four later WaterLab pause acknowledgements. Initial Water installs were correct. A source-reviewed bounded successor fixes the omitted status field; its execution remains pending. C2 remains selected, and the8eed archive is preserved unchanged.
 
 The newly selected experimental CPU candidate is **C2, source `95016ffcb4cb6315a30498928ff9cd7ee1645e35`**.
 [Download its standalone Windows evaluator](https://github.com/techrote/cybersand/actions/runs/48699589490/artifacts/16481055979)

@@ -1,0 +1,95 @@
+{
+  "schema": "cybersand007.native-git-scope-successor-review.v1",
+  "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+  "prior_candidate": "8eed45faa2033888e109a1a907e84950cec386f6",
+  "candidate_source": "5f1f260aa4067f2a7ff6d15bbc8aac24e59e77db",
+  "candidate_tree": "bd4946489c2aee02138039933bf5079969dfc74b",
+  "candidate_godot_tree": "857687808d0baa1717b62724a998398e4cff120a",
+  "method": "Exact ancestor comparison and pre-existing direct12-scope Git identity; both changed files are outside every native/build custody scope.",
+  "changed_paths": [
+    "godot/scripts/simulation_worker.gd",
+    "godot/tests/test_waterlab_owner_transition_007.gd"
+  ],
+  "overlapping_native_inputs": [],
+  "complete_input_count": 163,
+  "scopes": [
+    {
+      "path": "godot/native_extension",
+      "sha": "8cc06c60a9522035d7414fa6f2f228629a65b011",
+      "mode": "040000",
+      "type": "tree"
+    },
+    {
+      "path": "native/include",
+      "sha": "829ef96e368f9d36ffaaae7f931a6ba2de144931",
+      "mode": "040000",
+      "type": "tree"
+    },
+    {
+      "path": "native/src",
+      "sha": "6de50b9714b4adfda84983bed7eb727a1b2e27fb",
+      "mode": "040000",
+      "type": "tree"
+    },
+    {
+      "path": "third_party/native-toolchain.lock.json",
+      "sha": "26907e1dff6eee6de8438a35b3d1300537934554",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tools/build_native_extension_windows.sh",
+      "sha": "a04a2b1793848e68a86d09f8930c110cd6e5cf10",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "tools/build_native_extension.sh",
+      "sha": "314c6be0fe006dd7d85d9604edbb0f49719c3ada",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "tools/build_pinned_godot_cpp.sh",
+      "sha": "9a9f305a598c03f1a1648e2a78cdd5eb3a9d74ca",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "tools/check_linux_runtime_floor.sh",
+      "sha": "34f167867d54deb45dde088606d58fd82b13add1",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "tools/prepare_native_build_env.sh",
+      "sha": "5cb05558cdbf58fe7af8ac6f97fe87dd18d7706d",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "tools/requirements-build.txt",
+      "sha": "821fb1eea3b1029e16664f0babb61ae735e719fa",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tools/toolchains",
+      "sha": "8d0c870246ad4bde69aed2ca9c0014cbfec6c12f",
+      "mode": "040000",
+      "type": "tree"
+    },
+    {
+      "path": "tools/verify_pinned_source_tree.py",
+      "sha": "4bb67693722150fb8eb04118ce593632ee22556d",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "worker_exact_reversal": true,
+  "native_sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e",
+  "status": "PASS source equivalence",
+  "runtime_working_bytes_guard_required": true,
+  "native_rebuild": false,
+  "physical_acceptance": false
+}
