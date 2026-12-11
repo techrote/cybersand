@@ -5293,6 +5293,8 @@ func _publish_snapshot(
 	snapshot.lab_context = {
 		"tick":snapshot.tick_index,
 		"paused":paused,
+		# The existing frame-pause ticket also belongs to admitted Water/Lab Worlds.
+		"workbench_pause_ack_serial":_workbench_pause_ack_serial,
 		"visited_cells":snapshot.scanned_last_tick,
 		"active_blocks":snapshot.active_blocks_last_tick,
 		"moves":snapshot.moves_last_tick,
@@ -5382,7 +5384,6 @@ func _publish_snapshot(
 		snapshot.lab_context["workbench_emitters"] = _workbench_emitter_receipts.duplicate(true)
 		_mutex.unlock()
 		snapshot.lab_context["workbench_step_serial"] = _workbench_step_serial
-		snapshot.lab_context["workbench_pause_ack_serial"] = _workbench_pause_ack_serial
 		if _world.has_method(&"get_water_spray"):
 			var spray: Dictionary = _world.get_water_spray()
 			spray["receipt"] = _water_spray_receipt.duplicate(true)

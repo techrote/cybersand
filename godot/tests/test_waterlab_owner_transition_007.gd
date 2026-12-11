@@ -61,6 +61,8 @@ func census() -> Dictionary:
 		"snapshot_generation":snapshot.physics_world_generation if snapshot != null else -1,
 		"snapshot_tick":snapshot.tick_index if snapshot != null else -1,
 		"snapshot_serial":snapshot.serial if snapshot != null else -1,
+		"pause_request_serial":worker.workbench_pause_request_serial() if worker != null else -1,
+		"snapshot_pause_ack_serial":int(snapshot.lab_context.get("workbench_pause_ack_serial",-1)) if snapshot != null else -1,
 		"request_serial":host.tower_context.get("scenario_request_serial",0),
 		"request_applied":host.tower_context.get("scenario_request_applied",false),
 		"status":host.tower_context.get("status",""),
@@ -342,9 +344,14 @@ func run() -> void:
 	if not await until(func() -> bool: return int(worker.paint_state().get("tick",-1))>=water_tick+3 \
 		and host.latest_snapshot.rigid_body_results.size()==27 and not worker.has_failed(),
 		"accepted Water and reference bodies complete actual native work"): await finish();return
+	var before_water_pause: int = worker.workbench_pause_request_serial()
 	if not check(bench.toggle_pause(),"Water ordinary Pause accepts"): await finish();return
+	var water_pause_request: int = worker.workbench_pause_request_serial()
+	if not check(water_pause_request>before_water_pause,"Water Pause submits a fresh existing owner ticket"): await finish();return
 	if not await until(func() -> bool: return host.latest_snapshot.paused \
-		and bool(worker.paint_state().get("paused",false)),"Water native pause acknowledges"): await finish();return
+		and bool(worker.paint_state().get("paused",false)) \
+		and int(host.latest_snapshot.lab_context.get("workbench_pause_ack_serial",-1))>=water_pause_request,
+		"Water native pause and exact existing ticket acknowledge"): await finish();return
 	records.append({"phase":"reference_body_water","actual":census()})
 	await finish()
 
