@@ -99,5 +99,23 @@
     "conditional_scope": "if _workbench_extent != Vector2i.ZERO",
     "independently_fetched": true,
     "conclusion": "The conditional ACK projection exists in accepted main; the C3 successful Workbench retirement exposes it after entering Water. This bounded comparison does not establish its first introduction."
+  },
+  "frozen_followup_source": {
+    "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+    "tree": "40a3a1639493967862c950aaf5d8a23217368def",
+    "godot_tree": "de1dcdf3ee69ec53a7a8df2efb0e0b409a37e31e",
+    "worker_blob": "ab22c11d87f48c7aac584987ba4f24437450e7f2",
+    "supplemental_fixture_blob": "b69e656e04bdd76e1b1c00f1dd81a96b4a50195b",
+    "compared_to_reviewed_source": true,
+    "only_changed_path": "godot/tests/test_waterlab_owner_transition_007.gd",
+    "change": "Adds five final-record observation fields; existing assertions, worker, native inputs and production code are unchanged.",
+    "added_record_fields": [
+      "reference_body_count",
+      "native_body_result_values",
+      "native_tick_before_play",
+      "pause_request_before",
+      "pause_request_submitted"
+    ],
+    "execution_status": "Pending; no execution success inferred."
   }
 }

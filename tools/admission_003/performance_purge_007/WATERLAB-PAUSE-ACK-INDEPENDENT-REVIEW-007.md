@@ -37,6 +37,8 @@ The supplemental fixture explicitly types the observed `WeakRef` and adds public
 
 Run the unchanged original Step-admission control, the corrected supplemental owner-transition fixture and the four actual Water Lab cells. Preserve the previous raw failures. Do not infer execution success from this source review or from ordinary READY.
 
+The frozen follow-up source is `311da0ce40a1f18a0913cead9e554f1f259e0502`, tree `40a3a1639493967862c950aaf5d8a23217368def`, Godot tree `de1dcdf3ee69ec53a7a8df2efb0e0b409a37e31e`. Independent comparison against reviewed `5f1f260` confirms that only the supplemental fixture changes, to blob `b69e656e04bdd76e1b1c00f1dd81a96b4a50195b`. It adds five final-record observations: reference body count, native result-array length, pre-Play native tick, prior pause request and submitted pause request. Assertions and production code are unchanged; worker blob remains `ab22c11d87f48c7aac584987ba4f24437450e7f2`. The new observation values remain unexecuted at this review checkpoint.
+
 The exact 8eed→5f comparison changes only the worker GDScript and supplemental GDScript fixture. No compiled native/build input changes; the genuine 7e/275 DLL remains the applicable runtime under the unchanged complete 163-input verifier. No rebuild, new snapshot architecture, additional native work or synthetic acknowledgement is justified.
 
 The eleven unticketed Step observations remain unresolved. PR #966 remains Draft/HOLD.
