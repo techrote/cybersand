@@ -102,8 +102,11 @@ def run(command,cwd,log,timeout,application,stdin=None,extra_env=None):
 
 def verify_gate(spec,output):
     """Retain source8eed original observations and require successor affected controls."""
-    require(isinstance(spec["id"],int) and spec["id"]>0 and len(spec["sha256"])==64
-        and spec["bytes"]>0 and spec["run"]==48712081208,"Exact completed successor follow-up required")
+    expected_archive={"run":48712081208,"id":16485813376,"bytes":10149844,
+        "sha256":"012d46386538b7f87431a7750c3abb8cdc36bf96e7ae9c29914242f3a5da40b4",
+        "receipt_member":"application-control/control.json"}
+    require(all(spec.get(key)==value for key,value in expected_archive.items()),
+        "Exact completed successor follow-up archive/member required")
     archive=output/"application-controls-original.zip";download(spec,archive)
     with zipfile.ZipFile(archive) as opened:
         safe_archive(opened)
@@ -116,7 +119,17 @@ def verify_gate(spec,output):
         prefix=PurePosixPath(spec["receipt_member"]).parent
         prior_payload=opened.read(str(prefix/retained["raw_control_copy"]))
         patch_payload=opened.read(str(prefix/"retained-8eed/reviewed-successor.patch"))
-    require(hashlib.sha256(payload).hexdigest()==spec["receipt_sha256"],"Successor control receipt differs")
+    receipt_sha=hashlib.sha256(payload).hexdigest()
+    if spec.get("receipt_sha256")=="derive_from_authenticated_archive_member":
+        # Complete immutable archive SHA, exact unique member and CRC already bind these bytes.
+        # Preserve the computed inner identity for every later consumer; no unpinned input is used.
+        receipt_policy="SHA256-pinned complete archive plus exact unique member"
+    else:
+        require(receipt_sha==spec.get("receipt_sha256"),"Successor control receipt differs")
+        receipt_policy="SHA256-pinned complete archive and separately pinned member"
+    receipt_identity={"member":spec["receipt_member"],"bytes":len(payload),
+        "sha256":receipt_sha,"authentication":receipt_policy}
+    print("WATERLAB_OWNER_GATE_READBACK",json.dumps(receipt_identity),flush=True)
     (output/"application-control-original.json").write_bytes(payload)
     (output/"retained-8eed-control-original.json").write_bytes(prior_payload)
     (output/"reviewed-successor-original.patch").write_bytes(patch_payload)
@@ -201,7 +214,31 @@ def verify_gate(spec,output):
             {("waterlab-coverage",False),("waterlab-coverage",True),("waterlab-oriented",False),("waterlab-oriented",True)}
         and gate["waterlab_comparison"]["status"]=="PASS",
         "Successor public four-cell gate incomplete")
-    return {"artifact":spec,"status":"PASS","source":SOURCE,"compiled_source":COMPILED,
+    control_summary={"schema":"cybersand007.waterlab-owner-gate-readback.v1",
+        "source":SOURCE,"tree":TREE,"compiled_source":COMPILED,"native_sha256":NATIVE,
+        "artifact":spec,"receipt":receipt_identity,"status":"PASS","source_runtime_unchanged":True,
+        "native_inputs":proof["inputs"],
+        "new_prerequisites":[{"case":row["case"]["name"],"status":row["process"]["status"],
+            "returncode":row["process"]["returncode"],"natural_completion":row["process"]["natural_completion"]}
+            for row in gate["cases"]],
+        "owner":{"checks":owner["checks"],"bodies":body["reference_body_count"],
+            "native_values":body["native_body_result_values"],"tick_before":body["native_tick_before_play"],
+            "tick_after":actual["native_paint_state"]["tick"],"pause_before":body["pause_request_before"],
+            "pause_submitted":body["pause_request_submitted"],"pause_ack":actual["snapshot_pause_ack_serial"]},
+        "waterlab_cases":[{key:row[key] for key in ("status","fixture","rgba","source","policy",
+            "policy_hash","recipe_hash","generation","frames","native_ticks","raw_frame_population_usec",
+            "upload_calls","adapter","driver","cache","raw_sha256","physical_acceptance")}
+            for row in water],
+        "waterlab_comparison":gate["waterlab_comparison"],
+        "retained_previous":{"source":retained["source"],"overall_status":"failed",
+            "control_bytes":len(prior_payload),"control_sha256":retained["control_sha256"],
+            "original_application_passes":8,"original_import_pass":True,
+            "failed_owner_retained":True,"failed_waterlab_cells_retained":4},
+        "scope":"Exact previously captured populations; no application execution by this readback, GPU ranking or original gate replacement"}
+    write(output/"APPLICATION-GATE-READBACK.json",control_summary)
+    print("WATERLAB_OWNER_GATE_CONTROL",json.dumps(control_summary),flush=True)
+    return {"artifact":spec,"receipt":receipt_identity,"control_summary":control_summary,
+        "status":"PASS","source":SOURCE,"compiled_source":COMPILED,
         "new_prerequisite_processes":4,"new_waterlab_cells":4,"source_runtime_unchanged":True,
         "retained_previous":{"source":retained["source"],"overall_status":"failed",
             "control_sha256":retained["control_sha256"],"original_application_passes":8,
@@ -215,7 +252,11 @@ def validate(product,output,request):
     require(request["schema"]=="cybersand007.waterlab-owner-request.v1"
         and request["application_cases"]==1 and request["native_build"] is False
         and request["sealed_evaluator_modified"] is False and request["physical_acceptance"] is False
-        and request["merge_authorized"] is False,"Wrong bounded wrapper scope")
+        and request["merge_authorized"] is False and request["source"]==SOURCE
+        and request["compiled_source"]==COMPILED and request["actual_fixture"]=="waterlab-oriented"
+        and request["actual_presentation"]=="rgba" and request["seconds"]==10 and request["workers"]==1
+        and request["repeat_ordinary_launches"] is False and request["repeat_four_cell_campaign"] is False,
+        "Wrong bounded wrapper scope")
     report={"schema":"cybersand007.waterlab-owner-windows-control.v1","status":"running",
         "source":SOURCE,"source_tree":TREE,"compiled_source":COMPILED,"native_sha256":NATIVE,
         "helpers":[],"cases":[],"errors":[],"application_cases_expected":1,

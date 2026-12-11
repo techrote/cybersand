@@ -1,0 +1,25 @@
+{
+  "schema": "cybersand007.waterlab-owner-request.v1",
+  "request_id": "waterlab-owner-001",
+  "application_cases": 1,
+  "actual_fixture": "waterlab-oriented",
+  "actual_presentation": "rgba",
+  "seconds": 10,
+  "workers": 1,
+  "application_gate": {
+    "run": 48712081208,
+    "id": 16485813376,
+    "bytes": 10149844,
+    "sha256": "012d46386538b7f87431a7750c3abb8cdc36bf96e7ae9c29914242f3a5da40b4",
+    "receipt_member": "application-control/control.json",
+    "receipt_sha256": "derive_from_authenticated_archive_member"
+  },
+  "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+  "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+  "sealed_evaluator_modified": false,
+  "native_build": false,
+  "repeat_ordinary_launches": false,
+  "repeat_four_cell_campaign": false,
+  "physical_acceptance": false,
+  "merge_authorized": false
+}

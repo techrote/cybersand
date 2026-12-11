@@ -1,6 +1,6 @@
 {
   "schema": "cybersand007.waterlab-owner-final-binding-review.v1",
-  "status": "source_prepared_execution_pending",
+  "status": "source_prepared_focused_application_pass_wrapper_pending",
   "package": {
     "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
     "tree": "40a3a1639493967862c950aaf5d8a23217368def",
@@ -33,7 +33,6 @@
     "prior_status_remains": "failed"
   },
   "pending": [
-    "Focused successor application outcome",
     "Peer review of final package binding and split gate",
     "One native PS5/parser/menu/integrity and actual oriented/RGBA wrapper process"
   ],
@@ -41,5 +40,37 @@
   "sealed_package_mutation": false,
   "request_created": false,
   "physical_acceptance": false,
-  "merge_authorized": false
+  "merge_authorized": false,
+  "executed_application": {
+    "run": 48712081208,
+    "job": 149737609904,
+    "artifact": {
+      "run": 48712081208,
+      "id": 16485813376,
+      "bytes": 10149844,
+      "sha256": "012d46386538b7f87431a7750c3abb8cdc36bf96e7ae9c29914242f3a5da40b4",
+      "receipt_member": "application-control/control.json",
+      "receipt_sha256": "derive_from_authenticated_archive_member"
+    },
+    "status": "passed",
+    "owner_checks": 42,
+    "owner_failed": 0,
+    "owner_operands": {
+      "bodies": 3,
+      "native_values": 27,
+      "tick_before": 0,
+      "tick_after": 3,
+      "pause_before": 4,
+      "pause_submitted": 5,
+      "pause_ack": 5
+    },
+    "strict_cells_frames": [
+      33,
+      51,
+      51,
+      32
+    ],
+    "physical_gpu_acceptance": false
+  },
+  "inner_receipt_authentication": "Exact whole artifact SHA+size and exact unique member bind bytes; computed inner SHA and length must be recorded before gate consumption. No additional artifact-only job."
 }

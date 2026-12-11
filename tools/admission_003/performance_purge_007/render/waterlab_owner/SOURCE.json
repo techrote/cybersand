@@ -70,7 +70,17 @@
       "Authenticated split prior/successor evidence chain",
       "Actual wrapper process and strict reader PASS",
       "All sealed package and add-on inputs unchanged"
-    ]
+    ],
+    "successor_observed_status": "PASS in independent terminal readback; exact full receipt and raw/prior operands reverified by wrapper validator before execution",
+    "successor_artifact": {
+      "run": 48712081208,
+      "id": 16485813376,
+      "bytes": 10149844,
+      "sha256": "012d46386538b7f87431a7750c3abb8cdc36bf96e7ae9c29914242f3a5da40b4",
+      "receipt_member": "application-control/control.json",
+      "receipt_sha256": "derive_from_authenticated_archive_member"
+    },
+    "wrapper_control_status": "Pending"
   },
   "physical_acceptance": false,
   "original_gate_acceptance": false,
