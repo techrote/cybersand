@@ -1,0 +1,94 @@
+name: Admission 003 purge007 Windows launcher control
+on:
+  push:
+    branches: [integration/admission-003-performance-purge-007-delivery-tools-001]
+    paths: ['.github/workflows/admission-003-performance-purge-007-launcher-control.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-package-launcher:
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/admission-003-performance-purge-007-delivery-tools-001'
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            tools/ci
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Check hosted provider policy
+        shell: pwsh
+        run: |
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { throw 'Provider policy failed' }
+      - name: Compare inherited and native PowerShell module paths
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          @'
+          import hashlib,io,json,os,pathlib,shutil,subprocess,time,urllib.request,urllib.parse,zipfile
+          root=pathlib.Path('launcher-control').resolve();root.mkdir()
+          class Redirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  out=super().redirect_request(req,fp,code,msg,headers,newurl)
+                  if out is not None and urllib.parse.urlsplit(req.full_url).netloc!=urllib.parse.urlsplit(newurl).netloc:out.remove_header('Authorization')
+                  return out
+          req=urllib.request.Request('https://api.github.com/repos/techrote/cybersand/actions/artifacts/16468069974/zip',headers={'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],'Accept':'application/vnd.github+json','User-Agent':'cybersand007-exact-launcher-control'})
+          original=root/'original.zip'
+          with urllib.request.build_opener(Redirect).open(req,timeout=120) as response,original.open('xb') as stream:shutil.copyfileobj(response,stream)
+          with original.open('rb') as stream:digest=hashlib.file_digest(stream,'sha256').hexdigest()
+          assert digest=='131a0efd218c994d6d2ef6efcc6e36d262a610da782fe2a004abec5bf0215165',digest
+          environment={k:v for k,v in os.environ.items() if k not in ('GITHUB_TOKEN','GH_TOKEN')}
+          native={k:v for k,v in environment.items() if k.lower()!='psmodulepath'}
+          record={'original_artifact':16468069974,'archive_sha256':digest,'physical_acceptance':False,'inherited_psmodulepath':environment.get('PSModulePath'),'runs':[]}
+          def run(label,command,cwd,env,timeout=120):
+              began=time.monotonic()
+              result=subprocess.run(command,cwd=cwd,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=timeout)
+              path=root/(label+'.log');path.write_bytes(result.stdout)
+              row={'label':label,'returncode':result.returncode,'seconds':time.monotonic()-began,'command':command,'log_sha256':hashlib.sha256(result.stdout).hexdigest()}
+              record['runs'].append(row);(root/'CONTROL.json').write_text(json.dumps(record,indent=2))
+              print('CONTROL',json.dumps(row),flush=True);print(result.stdout.decode(errors='replace')[-30000:],flush=True)
+              return result.returncode
+          ps=shutil.which('powershell.exe');assert ps
+          command="[Console]::WriteLine('VERSION='+$PSVersionTable.PSVersion.ToString());[Console]::WriteLine('MODULEPATH='+$env:PSModulePath);try {$c=Get-Command Get-FileHash -ErrorAction Stop;[Console]::WriteLine('HASHCOMMAND='+$c.Source)} catch {[Console]::WriteLine($_.Exception.Message);exit 1}"
+          run('inherited-availability',[ps,'-NoLogo','-NoProfile','-NonInteractive','-Command',command],str(root),environment)
+          run('cleared-availability',[ps,'-NoLogo','-NoProfile','-NonInteractive','-Command',command],str(root),native)
+          expected={'accepted-main':'5dba4668a2a8815220c8f246ae86947067de553028c2b4da93f158bb78c7931d','published-B':'b1b4afed374f89e804ff9416868b7f5691b250fc09649b7ea59344e6fdea7548','selected-007':'afcecc94c6c6806c0eebf0d1c82ac5e9299a6a730067d601dbba1ac2bb4cabf8'}
+          cleared=[]
+          with zipfile.ZipFile(original) as outer:
+              for arm,expected_sha in expected.items():
+                  member='packages/CYBERSAND-007-'+arm+'-Windows.zip'
+                  path=root/(arm+'.zip')
+                  with outer.open(member) as stream,path.open('xb') as target:shutil.copyfileobj(stream,target)
+                  with path.open('rb') as stream:actual=hashlib.file_digest(stream,'sha256').hexdigest()
+                  assert actual==expected_sha,(arm,actual)
+                  extracted=root/arm
+                  with zipfile.ZipFile(path) as inner:inner.extractall(extracted)
+                  prefix=[ps,'-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',str(extracted/'Launch.ps1')]
+                  run(arm+'-inherited-verify',prefix+['-VerifyOnly'],str(extracted),environment)
+                  cleared.append(run(arm+'-cleared-verify',prefix+['-VerifyOnly'],str(extracted),native))
+          record['cleared_all_verified']=all(code==0 for code in cleared)
+          if record['cleared_all_verified']:
+              arm=root/'accepted-main'
+              run('accepted-main-cleared-ordinary-play',[ps,'-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',str(arm/'Launch.ps1'),'-Smoke'],str(arm),native,300)
+              if (arm/'logs').exists():shutil.copytree(arm/'logs',root/'ordinary-play-logs')
+          (root/'CONTROL.json').write_text(json.dumps(record,indent=2))
+          '@ | Set-Content -LiteralPath "$env:RUNNER_TEMP/purge007-launcher-control.py" -Encoding utf8
+          python "$env:RUNNER_TEMP/purge007-launcher-control.py"
+          if ($LASTEXITCODE -ne 0) { throw 'Retain launcher control failure' }
+      - name: Preserve exact launcher controls
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: purge007-exact-launcher-control
+          path: |
+            launcher-control/CONTROL.json
+            launcher-control/*.log
+            launcher-control/ordinary-play-logs/
+          retention-days: 90
