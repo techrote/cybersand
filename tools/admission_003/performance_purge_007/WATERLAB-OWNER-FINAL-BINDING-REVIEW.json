@@ -33,8 +33,7 @@
     "prior_status_remains": "failed"
   },
   "pending": [
-    "Peer review of final package binding and split gate",
-    "One native PS5/parser/menu/integrity and actual oriented/RGBA wrapper process"
+    "Actual native PS5/parser/menu/integrity and one oriented/RGBA wrapper process"
   ],
   "native_build": false,
   "sealed_package_mutation": false,
@@ -72,5 +71,16 @@
     ],
     "physical_gpu_acceptance": false
   },
-  "inner_receipt_authentication": "Exact whole artifact SHA+size and exact unique member bind bytes; computed inner SHA and length must be recorded before gate consumption. No additional artifact-only job."
+  "inner_receipt_authentication": "Exact whole artifact SHA+size and exact unique member bind bytes; computed inner SHA and length must be recorded before gate consumption. No additional artifact-only job.",
+  "peer_review": {
+    "reviewer": "render_simplification",
+    "source": "2abd111586924a91dae4d3bb44984bdfc9c9a793",
+    "status": "no_blocking_schema_api_custody_issue",
+    "confirmed": [
+      "Exact outer archive, unique member and derived SHA bind the receipt",
+      "Full prior status/observations, exact two-file source proof and source/native guards retained",
+      "Compact readback fields match actual90f and strictfc261 reader",
+      "One oriented/RGBA10s/worker1 route with no repeated ordinary/four-cell campaign"
+    ]
+  }
 }
