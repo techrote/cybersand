@@ -199,10 +199,14 @@ def make_package(args) -> dict:
     tree = git(args.repo, "rev-parse", args.source + "^{tree}").decode().strip()
     overlay = None
     if getattr(args, "native_overlay", None):
-        if args.native_overlay != "006b02ee":
+        if args.native_overlay == "006b02ee":
+            import native_overlay
+            overlay = native_overlay.verify(args.repo, args.source, args.native, git, sha, source_input_equivalence)
+        elif args.native_overlay == "constructor007":
+            import constructor_native_overlay
+            overlay = constructor_native_overlay.verify(args.repo, args.source, args.native, git, sha, source_input_equivalence)
+        else:
             raise ValueError("Unknown native producer overlay")
-        import native_overlay
-        overlay = native_overlay.verify(args.repo, args.source, args.native, git, sha, source_input_equivalence)
     args.verified_native_overlay = overlay
     args.output.mkdir(parents=True)
     source_files, hydrated = {}, {}
@@ -229,6 +233,22 @@ def make_package(args) -> dict:
         shutil.copytree(overlay["producer_directory"], producer)
         shutil.copyfile(producer / "candidate-provenance.json", native_manifest)
         write_json(args.output / "provenance/native-runtime-overlay.json", overlay["receipt"])
+        if args.native_overlay == "constructor007":
+            # Delivered candidate provenance is an explicit transformation; keep
+            # the original Git record and pointer as independently hashed files.
+            original_source_record = {
+                "source_commit":args.source,
+                "original_manifest_path":"godot/addons/cybersand_native/runtime-provenance.json",
+                "original_manifest_sha256":sha(original / "native-runtime-provenance.json"),
+                "original_pointer_sha256":sha(original / "native-runtime-pointer.txt"),
+                "delivered_manifest_sha256":sha(native_manifest),
+                "compiled_source":overlay["receipt"]["compiled_source"],
+                "accepted_runtime_publication":False}
+            source_files["godot/addons/cybersand_native/runtime-provenance.json"] = sha(native_manifest)
+            write_json(args.output / "provenance/native-original-source-record.json", original_source_record)
+            write_json(args.output / "provenance/native-producer-selection.json", overlay["selection"])
+            shutil.copytree(overlay["verification_directory"],
+                            args.output / "provenance/native-original-guard-verification")
     runtime = verify_runtime(args.output, args.repo, args.source)
     if overlay:
         runtime["native"]["explicit_producer_overlay"] = overlay["receipt"]
@@ -280,7 +300,10 @@ def make_package(args) -> dict:
                     "Supplemental mission007 observer and portable launchers added outside production paths"],
                 "frame_metric": "RenderingServer.frame_post_draw callback intervals; not measured scanout or GPU execution"}
     if overlay:
-        manifest["source_transformations"].append("Explicit original 006B producer DLL/candidate-manifest overlay; committed stale B pointer and provenance preserved under provenance/source-original")
+        if args.native_overlay == "constructor007":
+            manifest["source_transformations"].append("Explicit fresh7e constructor producer DLL and unchanged candidate manifest; original B pointer/provenance retained and bound in provenance/native-original-source-record.json; full original163-input guards executed")
+        else:
+            manifest["source_transformations"].append("Explicit original 006B producer DLL/candidate-manifest overlay; committed stale B pointer and provenance preserved under provenance/source-original")
     write_json(args.output / "PACKAGE.json", manifest)
     (args.output / "PACKAGE.sha256").write_text(sha(args.output / "PACKAGE.json") + "\n")
     if args.zip:
@@ -300,7 +323,7 @@ def main():
     parser.add_argument("--source", required=True)
     parser.add_argument("--arm", required=True)
     parser.add_argument("--native", type=Path, required=True)
-    parser.add_argument("--native-overlay", choices=["006b02ee"])
+    parser.add_argument("--native-overlay", choices=["006b02ee", "constructor007"])
     parser.add_argument("--rapier", type=Path, required=True)
     parser.add_argument("--cli", type=Path, required=True)
     parser.add_argument("--engine-package", type=Path, required=True)

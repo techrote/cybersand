@@ -1,0 +1,38 @@
+{
+  "schema": "cybersand007.fresh-constructor-portable-plan.v1",
+  "status": "source-only draft; producer and focused control receipts pending",
+  "original_helper_source": "93861842884ccfdda9e0909109490258ad66dfea",
+  "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+  "compiled_tree": "38dfe45d00c096e176c24a340664a68ed153b593",
+  "producer_run": 48703192056,
+  "producer_job": 149707627370,
+  "workflow_source": "8aef2171d6b24c8f55910d28ba85e3b862e17830",
+  "application_source": "Pending reviewed combined GDScript source; complete163 native inputs must match compiled7e",
+  "implementation": [
+    "New explicit constructor007 route; existing B and006b02ee branches keep their original guards and manifests.",
+    "Consumer must provide actual selected Git checkout, original fresh archive selection and all exact producer records.",
+    "Original native_runtime.verify and cumulative custody.verify execute unchanged against selected source; complete163 raw byte/mode equivalence and153 definitions are required.",
+    "Original committed native pointer/provenance are preserved under provenance/source-original; unchanged fresh candidate record becomes the delivered runtime manifest.",
+    "Delivered source file ledger explicitly records the transformed runtime manifest; separate provenance/native-original-source-record.json binds original Git bytes. The original portable reader remains unchanged.",
+    "Fresh full producer manifests/input custody and original guard logs remain independently recoverable.",
+    "Existing C2 andKit004 products are not modified."
+  ],
+  "prerequisites": [
+    "Successful genuine producer and exact archive/member/digest selection",
+    "Passed focused native transition receipts with exact new DLL identity",
+    "Reviewed and focused-control-qualified final GDScript application source",
+    "Original full portable integrity reader and actual000PLAY natural-exit controls before delivery"
+  ],
+  "carrier": {
+    "artifact": 16474547187,
+    "outer_sha256": "b1942ef2edf373efc0873dc91d3ce5d7d3ae9a855379445252087e84e7d84a96",
+    "inner_sha256": "b779ac805f5572be98b9268e2a8c47027f0ab2fbb1fb8c33ff959fef007d4ceb",
+    "manifest_sha256": "c90a8ce0524c60fc413d8fe8921b693ea0a433d7db8de2f524377a41489b0ae7",
+    "immutable_files": 1926,
+    "reuse": "Only authenticated pinnedengine/Rapier/CLI/VC licenses and resources; carrier native5fea is not used as the new DLL."
+  },
+  "native_rebuild_by_packager": false,
+  "application_execution": false,
+  "physical_acceptance": false,
+  "merge_authorized": false
+}
