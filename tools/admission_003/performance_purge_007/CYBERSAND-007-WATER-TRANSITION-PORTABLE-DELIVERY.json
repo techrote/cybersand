@@ -1,6 +1,6 @@
 {
   "schema": "cybersand007.water-transition-portable-delivery.v1",
-  "status": "ordinary-portable-pass; recommendation-held-pending-focused-application-controls",
+  "status": "ordinary-portable-pass; public-waterlab-qualification-failed; recommendation-held",
   "disposition": "Experimental / Draft / HOLD",
   "application": {
     "source": "8eed45faa2033888e109a1a907e84950cec386f6",
@@ -304,10 +304,62 @@
       "scope": "Direct native transitions and five original native cases on exact compiled7e; combined8eed public application controls remain separate"
     },
     "public_waterlab_and_owner_lifecycle": {
-      "status": "PENDING",
+      "status": "FAILED",
       "run": 48706916918,
-      "expected_source": "8eed45faa2033888e109a1a907e84950cec386f6",
-      "scope": "Six original application cases, response-retirement variant, Main60, owner lifecycle and four strict public Water Lab cells; owned by rendering specialist"
+      "job": 149720300945,
+      "artifact": {
+        "id": 16485171874,
+        "bytes": 10600402,
+        "sha256": "5574ab430d114ca217f29ce27927d60278cc10416dd24aac78290ce3c8975aa9",
+        "expires_at": "2027-03-11T03:35:21Z",
+        "url": "https://github.com/techrote/cybersand/actions/runs/48706916918/artifacts/16485171874"
+      },
+      "original_processes_passed": 9,
+      "counted_original_assertions_passed": 884,
+      "additive_owner": {
+        "name": "test_waterlab_owner_transition_007",
+        "status": "PARSE_REFUSAL",
+        "path": "godot/tests/test_waterlab_owner_transition_007.gd",
+        "line": 291,
+        "elapsed_seconds": 0.388,
+        "exit_code": 1,
+        "reason": "Variant inference warning treated as parse error",
+        "executed_behavior": false
+      },
+      "public_waterlab_cells": [
+        {
+          "fixture": "waterlab-coverage",
+          "rgba": false,
+          "status": "FAIL",
+          "reason": "native Pause acknowledgement: timeout",
+          "timed_frames": 0
+        },
+        {
+          "fixture": "waterlab-coverage",
+          "rgba": true,
+          "status": "FAIL",
+          "reason": "native Pause acknowledgement: timeout",
+          "timed_frames": 0
+        },
+        {
+          "fixture": "waterlab-oriented",
+          "rgba": true,
+          "status": "FAIL",
+          "reason": "native Pause acknowledgement: timeout",
+          "timed_frames": 0
+        },
+        {
+          "fixture": "waterlab-oriented",
+          "rgba": false,
+          "status": "FAIL",
+          "reason": "native Pause acknowledgement: timeout",
+          "timed_frames": 0
+        }
+      ],
+      "scope": "Exact8eed application-control campaign failed; no timed Water Feel population or selected recommendation. Original application/ordinary/native successes remain separately scoped.",
+      "durable_addendum": "CYBERSAND-007-WATER-TRANSITION-APPLICATION-ADVERSE.json",
+      "original_pass_scope": "Original process logs and application assertion markers verified; exact control.json case-reader fields are pending authenticated operand extraction",
+      "original_case_reader_readback": "PENDING"
     },
     "original_formal_qualification_in_this_job": "NOT RUN",
     "physical_owner_performance": "NOT RUN",
