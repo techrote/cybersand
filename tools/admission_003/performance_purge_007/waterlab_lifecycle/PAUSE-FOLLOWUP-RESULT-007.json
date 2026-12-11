@@ -1,0 +1,266 @@
+{
+  "schema": "cybersand007.water-pause-followup-result.v1",
+  "status": "passed",
+  "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+  "source_tree": "40a3a1639493967862c950aaf5d8a23217368def",
+  "godot_tree": "de1dcdf3ee69ec53a7a8df2efb0e0b409a37e31e",
+  "apparatus_source": "90f10374ea9478b316fc8d6dccd2b2b070aaceee",
+  "runner_blob": "a0cc88d037856957abeffb14807220bfbc9acd03",
+  "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+  "native_sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e",
+  "native_input_definitions": 153,
+  "complete_native_build_inputs": 163,
+  "native_rebuild": false,
+  "execution": {
+    "run": 48712081208,
+    "job": 149737609904,
+    "status": "success",
+    "new_processes": 8,
+    "driver": "opengl3_angle",
+    "renderer": "Godot 4.7 Compatibility",
+    "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+    "hardware_scope": "Hosted Windows software rendering; no physical GPU acceptance"
+  },
+  "artifact": {
+    "id": 16485813376,
+    "name": "cybersand007-water-pause-followup-48712081208",
+    "bytes": 10149844,
+    "sha256": "012d46386538b7f87431a7750c3abb8cdc36bf96e7ae9c29914242f3a5da40b4",
+    "control_member": "application-control/control.json",
+    "control_schema": "cybersand007.water-transition-pause-followup.v1",
+    "inner_control_sha256_scope": "To be derived from this exact authenticated archive by the single owner-wrapper validator; no extra application execution"
+  },
+  "new_prerequisites": [
+    {
+      "name": "import",
+      "status": "passed",
+      "scope": "Original fresh editor import"
+    },
+    {
+      "name": "test_waterlab_owner_transition_007",
+      "status": "passed",
+      "checks": 42,
+      "failures": 0,
+      "scope": "Actual native/owner/Rapier lifecycle and fresh pause acknowledgement"
+    },
+    {
+      "name": "test_workbench_paused_step_intent",
+      "status": "passed",
+      "checks": 302,
+      "failures": 0,
+      "scope": "Unchanged original controlled copied-packet authority fixture; no native timing acceptance"
+    },
+    {
+      "name": "test_workbench_step_completion_admission",
+      "status": "passed",
+      "checks": 268,
+      "failures": 0,
+      "scope": "Unchanged original Step protocol fixture; no native timing acceptance"
+    }
+  ],
+  "new_waterlab_cells": [
+    {
+      "fixture": "waterlab-coverage",
+      "rgba": false,
+      "status": "PASS",
+      "effective_mode": 1,
+      "timed_frames": 33,
+      "seconds_requested": 10,
+      "workers_required": 1,
+      "original_public_helper_unchanged": true,
+      "strict_reader_unchanged": true,
+      "raw_gameplay_member": "application-control/waterlab-00-waterlab-coverage-paired/gameplay.json",
+      "performance_scope": "Complete raw timed population retained; functional control only, not a GPU ranking"
+    },
+    {
+      "fixture": "waterlab-coverage",
+      "rgba": true,
+      "status": "PASS",
+      "effective_mode": 1,
+      "timed_frames": 51,
+      "seconds_requested": 10,
+      "workers_required": 1,
+      "original_public_helper_unchanged": true,
+      "strict_reader_unchanged": true,
+      "raw_gameplay_member": "application-control/waterlab-01-waterlab-coverage-rgba/gameplay.json",
+      "performance_scope": "Complete raw timed population retained; functional control only, not a GPU ranking"
+    },
+    {
+      "fixture": "waterlab-oriented",
+      "rgba": true,
+      "status": "PASS",
+      "effective_mode": 2,
+      "timed_frames": 51,
+      "seconds_requested": 10,
+      "workers_required": 1,
+      "original_public_helper_unchanged": true,
+      "strict_reader_unchanged": true,
+      "raw_gameplay_member": "application-control/waterlab-02-waterlab-oriented-rgba/gameplay.json",
+      "performance_scope": "Complete raw timed population retained; functional control only, not a GPU ranking"
+    },
+    {
+      "fixture": "waterlab-oriented",
+      "rgba": false,
+      "status": "PASS",
+      "effective_mode": 2,
+      "timed_frames": 32,
+      "seconds_requested": 10,
+      "workers_required": 1,
+      "original_public_helper_unchanged": true,
+      "strict_reader_unchanged": true,
+      "raw_gameplay_member": "application-control/waterlab-03-waterlab-oriented-paired/gameplay.json",
+      "performance_scope": "Complete raw timed population retained; functional control only, not a GPU ranking"
+    }
+  ],
+  "owner": {
+    "checks": 42,
+    "failures": [],
+    "expected_constructor_refusal": false,
+    "phases": [
+      "invalid_policy_before_queue",
+      "native_owner_refusal",
+      "playing_owner_refusal_and_resume",
+      "accepted_water_apply",
+      "same_policy_reset",
+      "reference_body_water"
+    ],
+    "raw_member": "application-control/01-test_waterlab_owner_transition_007/observed.json",
+    "source_hashes": {
+      "control_sha256": "a664482cc019a4452cfa64aaef0ec5667768a9627bdf50a126cc86bff74e39f9",
+      "main_sha256": "bbae9ca91226be919c84216383e18173c14e588601a0c6ffe32dc1152e46c5b1",
+      "worker_sha256": "7e9f7e0410e81149018565a149a1ac72412b074e37027301d9893a005fc62562"
+    },
+    "retained_state_scope": "completed material publication, immutable native tick/generation, actual Rapier poses and owner identity; not a full native physical-state hash",
+    "reference_bodies": 3,
+    "native_body_result_values": 27,
+    "native_tick_before_play": 0,
+    "native_tick_after_pause": 3,
+    "pause_request_before": 4,
+    "pause_request_submitted": 5,
+    "actual_pause_request": 5,
+    "published_pause_ack": 5,
+    "generation": 5,
+    "native_paused": true,
+    "snapshot_paused": true,
+    "uploaded_generation": 5,
+    "uploaded_revision": 17,
+    "uploaded_serial": 16,
+    "world_extent": [
+      1024,
+      1024
+    ],
+    "worker_workbench_extent": [
+      0,
+      0
+    ],
+    "worker_workbench_sample_empty": true,
+    "pending_water": {},
+    "pending_microscenario": {},
+    "pending_hard_chunks": 0
+  },
+  "retained_previous": {
+    "source": "8eed45faa2033888e109a1a907e84950cec386f6",
+    "source_tree": "9c38075f3ed762ff246de1948956bdb9801c70ed",
+    "overall_status": "failed",
+    "run": 48706916918,
+    "artifact": 16485171874,
+    "archive_bytes": 10600402,
+    "archive_sha256": "5574ab430d114ca217f29ce27927d60278cc10416dd24aac78290ce3c8975aa9",
+    "control_member": "application-control/control.json",
+    "control_bytes": 639613,
+    "control_sha256": "86bb35bef4d73df6e7e4d3ed6cbf4fbfa477b7f11f98660e0b77d4dfea186e3a",
+    "retained_copy": "application-control/retained-8eed/control.json",
+    "original_import_pass": true,
+    "original_application_passes": [
+      {
+        "name": "test_water_feel_controller",
+        "status": "passed",
+        "natural_completion": true,
+        "returncode": 0,
+        "log_sha256": "5598f8bc94cdf9b774d1b91fe28da30001352477aaa2ded069c40b949d6952eb"
+      },
+      {
+        "name": "test_render_world_generation",
+        "status": "passed",
+        "natural_completion": true,
+        "returncode": 0,
+        "log_sha256": "5e1cc138cdf98b6b15c11da3b41ac9d7972ef00e00164c6fae62ccfc8c5599c4"
+      },
+      {
+        "name": "test_workbench_step_completion_admission",
+        "status": "passed",
+        "natural_completion": true,
+        "returncode": 0,
+        "log_sha256": "1439ea027cff39da8783af580e8e25e394f03b142ec665c6f03b6e1590761372"
+      },
+      {
+        "name": "test_workbench_response_retirement",
+        "status": "passed",
+        "natural_completion": true,
+        "returncode": 0,
+        "log_sha256": "603b75ae838b260442d10fe038713ec94d7038734da13f972b77bede6fcc6b68"
+      },
+      {
+        "name": "test_liquid_water_reference_body",
+        "status": "passed",
+        "natural_completion": true,
+        "returncode": 0,
+        "log_sha256": "98e926fe7d3bb8b82b8690376bfb21066498c32905a5404285b7ebdf67343caf"
+      },
+      {
+        "name": "test_cumulative_mechanical_scene_lifecycle",
+        "status": "passed",
+        "natural_completion": true,
+        "returncode": 0,
+        "log_sha256": "5d4518651f910eab5af1a0c09be0c351607928abbfd9cf72aa88fcb7d1274d19"
+      },
+      {
+        "name": "test_workbench_response_retirement_production_owned",
+        "status": "passed",
+        "natural_completion": true,
+        "returncode": 0,
+        "log_sha256": "c30777839a5114ca3357671d097de35c5e7d6afe463edda65e4b94deeec0a4bd"
+      },
+      {
+        "name": "test_cumulative_mechanical_workbench",
+        "status": "passed",
+        "natural_completion": true,
+        "returncode": 0,
+        "log_sha256": "a12b5897982c35e09d46d10f37e853972f88def1c67cfedf160a59b13bd3cb3a"
+      }
+    ],
+    "failed_owner": "Additive owner fixture did not parse because WeakRef inference was a warning treated as an error; never claimed executed.",
+    "failed_waterlab_cells": 4,
+    "failed_waterlab_scope": "All four initial public Applies actually installed the correct mode/policy/generation/image. Each then failed the unchanged post-warmup pause predicate because the retired-Workbench snapshot omitted the existing ACK key. These failures remain unchanged.",
+    "main60_scope": "Original Main60 passed on source8eed and its original readiness readers were rechecked against retained raw logs. Main60 was not rerun or relabelled as executed on source311."
+  },
+  "change": {
+    "production": {
+      "path": "godot/scripts/simulation_worker.gd",
+      "before_blob": "4622872c203d67e1370edea9654f9ab7bcf1a874",
+      "after_blob": "ab22c11d87f48c7aac584987ba4f24437450e7f2",
+      "scope": "Move the existing pause ACK export from Workbench-only lab_context projection to the common snapshot. No new counter, ACK writer, wait, mutex, image copy, native input, Main or shader change."
+    },
+    "observer": {
+      "path": "godot/tests/test_waterlab_owner_transition_007.gd",
+      "before_blob": "6650b7e63c425bf19aca38c9037241c6303f7111",
+      "after_blob": "b69e656e04bdd76e1b1c00f1dd81a96b4a50195b",
+      "scope": "Explicit WeakRef type; actual request/ACK census and fresh pause assertion; five actual body/work/pause record fields."
+    },
+    "exact_two_file_difference": true,
+    "entire_worker_byte_reversal_verified": true
+  },
+  "original_public_helper_blob": "349dac2059400c519b05592c852ad199e5d929bb",
+  "original_base_observer_blob": "b2c360b02d4ef61cb7527a6aee0d5926200d28d5",
+  "strict_reader_blob": "fc26164b9cde527e4bb73c7dafacef97d4f69eba",
+  "original_watchdogs_unchanged": true,
+  "source_runtime_unchanged": true,
+  "final_guard_scope": "The executed adapter's terminal status passes only after original source/native/full163/Rapier custody before and after, retained old evidence authentication, two-file reversal, all eight new processes, strict four-cell comparison and declared observer removal pass.",
+  "performance_ranking": false,
+  "physical_gpu_acceptance": false,
+  "full_qualification": false,
+  "original_gate_replacement": false,
+  "owner_wrapper_status": "Separately source reviewed; one native PowerShell5/menu/integrity/actual oriented-RGBA route still required at report publication.",
+  "merge_authorized": false,
+  "principal_pr_disposition": "Draft/HOLD"
+}
