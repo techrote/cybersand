@@ -1,0 +1,400 @@
+{
+  "schema": "cybersand007.participation-source-review.v1",
+  "disposition": "Source interpretation; Experimental / Draft / HOLD",
+  "merge_authorized": false,
+  "source_review_only": true,
+  "new_campaigns": 0,
+  "new_runtime_execution": false,
+  "production_or_test_changes": false,
+  "technical_conclusion": "The two observed counters are scheduling-dependent task-claim observations, not deterministic physical/work quantities.",
+  "pool_blob_identical_at": [
+    "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+    "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+    "02ee99eb882890301af2946c4566ab8b64e587eb"
+  ],
+  "pool_blob": "2fc0e7f74fb7e01b834fb6c465a0d0c1dd027ec6",
+  "semantics": {
+    "dispatch_participation": "Masks reset before each nonempty dispatch; each pool worker sets its bit only after obtaining an actual task; popcount counts distinct claimants.",
+    "workers_observed": "last_stats_.worker_threads_observed: maximum distinct participants in any material or Wave dispatch of the last completed native tick; copied identically into statistics.values.worker_threads_observed.",
+    "maximum_participants": "WaveState diagnostics running maximum across Wave pass dispatches since that state was initialized; includes warmup and is not a per-measured-window or last-dispatch value.",
+    "configured_capacity": "workers_requested/get_worker_threads is configured capacity, not the number that actually claimed work.",
+    "scheduling_dependence": "Atomic fetch_add or mutex-protected next_claim determines which worker wins the next task; scheduling/wakeup timing can change participant count without changing the task set or completed physical work.",
+    "utilization": "Neither counter provides per-worker CPU time, utilization or load balance."
+  },
+  "original_contract_findings": [
+    "Original Workbench Wave requires actual Wave tasks and participation within1..configured team.",
+    "Native Wave fixtures explicitly require1 for the single-worker path and>1 for specified parallel coverage, alongside exact state/physical equality.",
+    "Pool tests deliberately hold three of four threads before task claim to require exactly1; once released, ordinary execution requires positive bounded participation and exact completed tasks.",
+    "Reviewed parity fixtures compare exact physical state, quantities and required work; they do not demand identical ordinary-run claimant counts.",
+    "The006B population observer lives outside the original test_*.gd registry and is separately invoked by its campaign.",
+    "No reviewed original assertion requires the ten exact cross-process participation values to be numerically equal."
+  ],
+  "original_sweep": {
+    "run": 48590716573,
+    "source": "02ee99eb882890301af2946c4566ab8b64e587eb",
+    "observer": "7421635608df45b5e2ab81e706bffb4c9d8c1f7d",
+    "processes": 64,
+    "pairs": 32,
+    "warmup_ticks_per_process": 120,
+    "measured_ticks_per_process": 180,
+    "reference": {
+      "wait": "published_poll",
+      "owner_policy": "normal"
+    },
+    "candidate": {
+      "wait": "interruptible_remaining_deadline",
+      "owner_policy": "owner_plus_one"
+    },
+    "causal_limit": "Both wait and owner priority differ; this sweep does not isolate owner_plus_one with published_poll.",
+    "physical_work_pairs_equal": true,
+    "original_status": "PHYSICAL_CORRECTNESS_PAIRS_COMPLETE",
+    "all_protected_fields_equal": false,
+    "scientific_participation_adjudication": "UNRESOLVED",
+    "blanket_scientific_or_participation_pass": false,
+    "participation_normalized": false,
+    "difference_count": 10,
+    "width_count": 7,
+    "joined_field_path_count": 15,
+    "independent_original_receipt_sha256": "08375465c7b2cc431a61ba082d77eadb3dc4e20a9a93a4749ad816d540c139f6",
+    "differences": [
+      {
+        "fields": [
+          {
+            "candidate": 5,
+            "field": "workers_observed",
+            "original_sidecar_field_paths": [
+              "terminal.wave.workers_observed",
+              "terminal.statistics.values.worker_threads_observed"
+            ],
+            "reference": 4
+          },
+          {
+            "candidate": 5,
+            "field": "maximum_participants",
+            "original_sidecar_field_paths": [
+              "terminal.wave.maximum_participants"
+            ],
+            "reference": 6
+          }
+        ],
+        "historical_four_differences_or_owner_exception_applies": false,
+        "original_sidecars": {
+          "candidate": {
+            "path": "w08-1-candidate/actual-fixed-work.json.population.json",
+            "sha256": "ac9e8a8d690ca148212fc6235ccba5172c7309b4018d1c44cbb6868c6923ae25"
+          },
+          "reference": {
+            "path": "w08-2-reference/actual-fixed-work.json.population.json",
+            "sha256": "4483542bb3203c9fc0b5bacb9129fc662fe9dcfe5673bcd5d013f9ee9e95a68d"
+          }
+        },
+        "status": "UNRESOLVED_PROTECTED_FIELD_INEQUALITY",
+        "width": 8
+      },
+      {
+        "fields": [
+          {
+            "candidate": 6,
+            "field": "maximum_participants",
+            "original_sidecar_field_paths": [
+              "terminal.wave.maximum_participants"
+            ],
+            "reference": 5
+          }
+        ],
+        "historical_four_differences_or_owner_exception_applies": false,
+        "original_sidecars": {
+          "candidate": {
+            "path": "w10-1-candidate/actual-fixed-work.json.population.json",
+            "sha256": "f7dec9272d274d1d5ca4b4b4adbb37e8ab62918f168f27a59684b51a9becc393"
+          },
+          "reference": {
+            "path": "w10-2-reference/actual-fixed-work.json.population.json",
+            "sha256": "95cedfac27f9ba493426a157f4f3e3961f6e581f72a67a30ad06386ff13cfa4e"
+          }
+        },
+        "status": "UNRESOLVED_PROTECTED_FIELD_INEQUALITY",
+        "width": 10
+      },
+      {
+        "fields": [
+          {
+            "candidate": 3,
+            "field": "workers_observed",
+            "original_sidecar_field_paths": [
+              "terminal.wave.workers_observed",
+              "terminal.statistics.values.worker_threads_observed"
+            ],
+            "reference": 4
+          },
+          {
+            "candidate": 5,
+            "field": "maximum_participants",
+            "original_sidecar_field_paths": [
+              "terminal.wave.maximum_participants"
+            ],
+            "reference": 6
+          }
+        ],
+        "historical_four_differences_or_owner_exception_applies": false,
+        "original_sidecars": {
+          "candidate": {
+            "path": "w12-1-candidate/actual-fixed-work.json.population.json",
+            "sha256": "d51e9b14210486aacb43ea814398c9507eb414ce0c46562d12fa685f9eef6e9f"
+          },
+          "reference": {
+            "path": "w12-2-reference/actual-fixed-work.json.population.json",
+            "sha256": "4d0d928fb258b37ed310a174e5b2db460e895e2f1224f4709c707c410c07239f"
+          }
+        },
+        "status": "UNRESOLVED_PROTECTED_FIELD_INEQUALITY",
+        "width": 12
+      },
+      {
+        "fields": [
+          {
+            "candidate": 4,
+            "field": "workers_observed",
+            "original_sidecar_field_paths": [
+              "terminal.wave.workers_observed",
+              "terminal.statistics.values.worker_threads_observed"
+            ],
+            "reference": 5
+          }
+        ],
+        "historical_four_differences_or_owner_exception_applies": false,
+        "original_sidecars": {
+          "candidate": {
+            "path": "w13-2-candidate/actual-fixed-work.json.population.json",
+            "sha256": "ee2f4e5ab6891bdde24438fe1e172cef99024a288892d6e1360312169e781bf4"
+          },
+          "reference": {
+            "path": "w13-1-reference/actual-fixed-work.json.population.json",
+            "sha256": "04ab6b9a42f60c6e8702f0867d41850b7c9877785a231d586ae77679271b6f20"
+          }
+        },
+        "status": "UNRESOLVED_PROTECTED_FIELD_INEQUALITY",
+        "width": 13
+      },
+      {
+        "fields": [
+          {
+            "candidate": 5,
+            "field": "workers_observed",
+            "original_sidecar_field_paths": [
+              "terminal.wave.workers_observed",
+              "terminal.statistics.values.worker_threads_observed"
+            ],
+            "reference": 4
+          },
+          {
+            "candidate": 5,
+            "field": "maximum_participants",
+            "original_sidecar_field_paths": [
+              "terminal.wave.maximum_participants"
+            ],
+            "reference": 6
+          }
+        ],
+        "historical_four_differences_or_owner_exception_applies": false,
+        "original_sidecars": {
+          "candidate": {
+            "path": "w21-2-candidate/actual-fixed-work.json.population.json",
+            "sha256": "88775485314a670a267891de3b8e58a0ec1b1b8c442356a16e8279a411dd246b"
+          },
+          "reference": {
+            "path": "w21-1-reference/actual-fixed-work.json.population.json",
+            "sha256": "1667ad477a3d8a00f13eecb6d1700491c01d95acdd4f44ede9cad1c22ba9d22d"
+          }
+        },
+        "status": "UNRESOLVED_PROTECTED_FIELD_INEQUALITY",
+        "width": 21
+      },
+      {
+        "fields": [
+          {
+            "candidate": 5,
+            "field": "workers_observed",
+            "original_sidecar_field_paths": [
+              "terminal.wave.workers_observed",
+              "terminal.statistics.values.worker_threads_observed"
+            ],
+            "reference": 4
+          }
+        ],
+        "historical_four_differences_or_owner_exception_applies": false,
+        "original_sidecars": {
+          "candidate": {
+            "path": "w26-1-candidate/actual-fixed-work.json.population.json",
+            "sha256": "0006385ce532a1dd534df6c672db1cc9ef1379c5b14de86b6ed1c01bd412b77b"
+          },
+          "reference": {
+            "path": "w26-2-reference/actual-fixed-work.json.population.json",
+            "sha256": "7e6069ffc8c8b7b770f5cdbcb35b9e00c8fd1c24c13dd0c48414e49fac2a9e5d"
+          }
+        },
+        "status": "UNRESOLVED_PROTECTED_FIELD_INEQUALITY",
+        "width": 26
+      },
+      {
+        "fields": [
+          {
+            "candidate": 4,
+            "field": "maximum_participants",
+            "original_sidecar_field_paths": [
+              "terminal.wave.maximum_participants"
+            ],
+            "reference": 5
+          }
+        ],
+        "historical_four_differences_or_owner_exception_applies": false,
+        "original_sidecars": {
+          "candidate": {
+            "path": "w32-1-candidate/actual-fixed-work.json.population.json",
+            "sha256": "398f0882362c87ff8e4aa76389e139cd461e858164f4f551356947b942c08f6b"
+          },
+          "reference": {
+            "path": "w32-2-reference/actual-fixed-work.json.population.json",
+            "sha256": "f9b4640301249aaaabb559bba94809773514a56c7a5e7fd1cde521f89ccf883c"
+          }
+        },
+        "status": "UNRESOLVED_PROTECTED_FIELD_INEQUALITY",
+        "width": 32
+      }
+    ]
+  },
+  "reader_interpretation": {
+    "physical_gate": "validate_campaign requires exact physical_work_identity_sha256 within each requested width.",
+    "participation_audit": "The same reader compares actual participant dictionaries and preserves all_protected_fields_equal=false; that field is not a require() predicate in this reader.",
+    "replay_gate": "The independent replay labels each difference UNRESOLVED_PROTECTED_FIELD_INEQUALITY and explicitly denies blanket scientific/participation acceptance.",
+    "scope_preserved": "No frozen record, value, expected count, original registration or reader has been edited or rerun."
+  },
+  "recommended_owner_decision": "For any future006B admission, explicitly accept these recorded values as scheduling-dependent diagnostic differences while retaining bounds, required parallel coverage, complete raw observations and exact physical/native-work gates. Otherwise leave006B optional/unselected. This source finding itself grants no admission or waiver and does not alter the frozen unresolved/false result.",
+  "remaining_limits": [
+    "Eleven unticketed Step observations remain unresolved and separate.",
+    "The existing dated scientific authorization has not been extended.",
+    "A physical owner-platform comparison must still decide the optional priority/wait policy's total frame/CPU/responsiveness tradeoff.",
+    "No new performance or determinism execution was performed for this source review."
+  ],
+  "sources": [
+    {
+      "path": "native/src/persistent_worker_pool.hpp",
+      "commit": "02ee99eb882890301af2946c4566ab8b64e587eb",
+      "blob": "2fc0e7f74fb7e01b834fb6c465a0d0c1dd027ec6",
+      "scope": "dispatch reset/completion and participating_workers; worker claim paths",
+      "lines": "69-109,137-190",
+      "url": "https://github.com/techrote/cybersand/blob/02ee99eb882890301af2946c4566ab8b64e587eb/native/src/persistent_worker_pool.hpp"
+    },
+    {
+      "path": "native/include/cybersand/world.hpp",
+      "commit": "02ee99eb882890301af2946c4566ab8b64e587eb",
+      "blob": "7e342b1fc4747aef2ddda231cfd17b523a062455",
+      "scope": "TickStats per-tick observation contract",
+      "lines": "203-219",
+      "url": "https://github.com/techrote/cybersand/blob/02ee99eb882890301af2946c4566ab8b64e587eb/native/include/cybersand/world.hpp"
+    },
+    {
+      "path": "native/src/world.cpp",
+      "commit": "02ee99eb882890301af2946c4566ab8b64e587eb",
+      "blob": "145e21e153e0e6330868fbd620ab43ae3087fe21",
+      "scope": "per-tick reset and phased maximum",
+      "lines": "5188-5248",
+      "url": "https://github.com/techrote/cybersand/blob/02ee99eb882890301af2946c4566ab8b64e587eb/native/src/world.cpp"
+    },
+    {
+      "path": "native/src/world_wave.inc",
+      "commit": "02ee99eb882890301af2946c4566ab8b64e587eb",
+      "blob": "78f39880ddf290af0dc11a35471ccbd72b5ba4b7",
+      "scope": "zero-initialized WaveState diagnostics and running maximum",
+      "lines": "196-197,365-369,1703-1705,1896-1920",
+      "url": "https://github.com/techrote/cybersand/blob/02ee99eb882890301af2946c4566ab8b64e587eb/native/src/world_wave.inc"
+    },
+    {
+      "path": "godot/native_extension/cyber_native_cell_world.cpp",
+      "commit": "02ee99eb882890301af2946c4566ab8b64e587eb",
+      "blob": "c206367508e05346824fdf7e5e5158c9cf8d3268",
+      "scope": "terminal GDScript fields export",
+      "lines": "3256-3265",
+      "url": "https://github.com/techrote/cybersand/blob/02ee99eb882890301af2946c4566ab8b64e587eb/godot/native_extension/cyber_native_cell_world.cpp"
+    },
+    {
+      "path": "godot/native_extension/cyber_observation_values.hpp",
+      "commit": "02ee99eb882890301af2946c4566ab8b64e587eb",
+      "blob": "f5d3184d3da6ac9c286fd12d01e8347124b017a6",
+      "scope": "independent mirrored count and explicit scope",
+      "lines": "60-99",
+      "url": "https://github.com/techrote/cybersand/blob/02ee99eb882890301af2946c4566ab8b64e587eb/godot/native_extension/cyber_observation_values.hpp"
+    },
+    {
+      "path": "native/tests/test_persistent_worker_pool.cpp",
+      "commit": "02ee99eb882890301af2946c4566ab8b64e587eb",
+      "blob": "3567c739ada84c87f57553e1f62a249a0525aa82",
+      "scope": "controlled delayed-worker exact count and ordinary bounds",
+      "lines": "94-136,160",
+      "url": "https://github.com/techrote/cybersand/blob/02ee99eb882890301af2946c4566ab8b64e587eb/native/tests/test_persistent_worker_pool.cpp"
+    },
+    {
+      "path": "native/tests/test_wave_flow.cpp",
+      "commit": "02ee99eb882890301af2946c4566ab8b64e587eb",
+      "blob": "def9103e5f6a66918291a446e01014604dfd133c",
+      "scope": "single-worker exact1, multi-worker >1, physical equality",
+      "lines": "297-312,921-925",
+      "url": "https://github.com/techrote/cybersand/blob/02ee99eb882890301af2946c4566ab8b64e587eb/native/tests/test_wave_flow.cpp"
+    },
+    {
+      "path": "native/tests/test_task_completion_world.cpp",
+      "commit": "02ee99eb882890301af2946c4566ab8b64e587eb",
+      "blob": "185ce10f599ca6002e080f79444b98a91ba3aa06",
+      "scope": "physical/work equality excludes scheduling counts",
+      "lines": "110-129",
+      "url": "https://github.com/techrote/cybersand/blob/02ee99eb882890301af2946c4566ab8b64e587eb/native/tests/test_task_completion_world.cpp"
+    },
+    {
+      "path": "godot/tests/test_workbench_wave.gd",
+      "commit": "02ee99eb882890301af2946c4566ab8b64e587eb",
+      "blob": "47f15c0b771d9d6b458e10337282850ae37a634b",
+      "scope": "actual tasks and bounded participation",
+      "lines": "259-265,665-670",
+      "url": "https://github.com/techrote/cybersand/blob/02ee99eb882890301af2946c4566ab8b64e587eb/godot/tests/test_workbench_wave.gd"
+    },
+    {
+      "path": "tools/ci/run_godot_regressions.py",
+      "commit": "02ee99eb882890301af2946c4566ab8b64e587eb",
+      "blob": "0dc0c8676d229871a2a23da0090562f87f040c3e",
+      "scope": "original test_*.gd discovery",
+      "lines": "269-285",
+      "url": "https://github.com/techrote/cybersand/blob/02ee99eb882890301af2946c4566ab8b64e587eb/tools/ci/run_godot_regressions.py"
+    },
+    {
+      "path": "tools/admission_003/native_cadence_006b/qualification_population.py",
+      "commit": "940f9b4e5731da2df3831e94fc73f01db6d38406",
+      "blob": "a9658035b13281401e448e390dc671deddf62ea5",
+      "scope": "exact pair configurations, physical equality and separate participation audit",
+      "lines": "28-36,178-219,313-344,439-449",
+      "url": "https://github.com/techrote/cybersand/blob/940f9b4e5731da2df3831e94fc73f01db6d38406/tools/admission_003/native_cadence_006b/qualification_population.py"
+    },
+    {
+      "path": "tools/admission_003/native_cadence_006b/qualification_population_replay.py",
+      "commit": "940f9b4e5731da2df3831e94fc73f01db6d38406",
+      "blob": "f0e48b9828b80a5cebb40316482c8cf31739150c",
+      "scope": "unchanged unresolved protected-field reporting",
+      "lines": "80-99,137-153",
+      "url": "https://github.com/techrote/cybersand/blob/940f9b4e5731da2df3831e94fc73f01db6d38406/tools/admission_003/native_cadence_006b/qualification_population_replay.py"
+    },
+    {
+      "path": "tools/admission_003/native_cadence_006b/qualification_population_controls.py",
+      "commit": "940f9b4e5731da2df3831e94fc73f01db6d38406",
+      "blob": "a10f5006f0647d7d77032222e1f49ec517f37d56",
+      "scope": "reader explicitly preserves different participants without altering physical identity",
+      "lines": "75-81,114-126",
+      "url": "https://github.com/techrote/cybersand/blob/940f9b4e5731da2df3831e94fc73f01db6d38406/tools/admission_003/native_cadence_006b/qualification_population_controls.py"
+    },
+    {
+      "path": "tools/admission_003/native_cadence_006b/qualification_population_02ee_result.json",
+      "commit": "940f9b4e5731da2df3831e94fc73f01db6d38406",
+      "blob": "597cc491be78f872cbfe2e42e5032f188bb66474",
+      "scope": "original complete ten-counter difference record and raw sidecar hashes",
+      "url": "https://github.com/techrote/cybersand/blob/940f9b4e5731da2df3831e94fc73f01db6d38406/tools/admission_003/native_cadence_006b/qualification_population_02ee_result.json"
+    }
+  ]
+}
