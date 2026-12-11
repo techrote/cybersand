@@ -2906,10 +2906,10 @@ func _consume_physical_usables(requests: Array, body_epoch: int, allowed: bool, 
 					return true
 			return false)
 		if allowed and not _paused and not _reset_requested and _lab_request.is_empty():
-			_physical_usables.step(FIXED_TIMESTEP, _world, frame, admitted,_physical_world_extent())
+			_physical_usables.advance(FIXED_TIMESTEP, _world, frame, admitted,_physical_world_extent())
 		else:
 			frame.suspended = true
-			_physical_usables.step(FIXED_TIMESTEP, _world, frame, admitted,_physical_world_extent())
+			_physical_usables.advance(FIXED_TIMESTEP, _world, frame, admitted,_physical_world_extent())
 	_mutex.unlock()
 
 

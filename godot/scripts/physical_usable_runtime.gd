@@ -510,6 +510,13 @@ func step(delta: float, world: Object, frame: Dictionary, requests: Array = [],
 	return snapshot()
 
 
+func advance(delta: float, world: Object, frame: Dictionary, requests: Array = [],
+		extent: Vector2i = Vector2i(1024,1024)) -> void:
+	# The worker publishes its detached snapshot at the completed-image boundary.
+	# Advancing there must not construct a second snapshot whose return is unused.
+	_engine.advance_physical(delta, world, frame, requests, extent)
+
+
 func snapshot() -> Dictionary:
 	return _engine.physical_snapshot()
 
