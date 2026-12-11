@@ -240,6 +240,48 @@ WorldConfig make_config(const Args& a, int w, int h) {
         cfg.ballistic_water.face_release = false;
         cfg.ballistic_water.capacity = static_cast<std::uint32_t>(a.num("bcap", wave.spill.launch_budget > 256 ? 32768 : 4096));
     }
+    if (cfg.wave_flow.enabled) {
+        // w.FIELD=N / ws.FIELD=N override Wave and Wave spill settings (bench sweeps).
+        auto& wave = cfg.wave_flow;
+        if (a.kv.count("w.active_rows")) wave.active_rows = static_cast<std::int32_t>(a.num("w.active_rows", 0));
+        if (a.kv.count("w.gain")) wave.gain = static_cast<std::int32_t>(a.num("w.gain", 0));
+        if (a.kv.count("w.gain_confined")) wave.gain_confined = static_cast<std::int32_t>(a.num("w.gain_confined", 0));
+        if (a.kv.count("w.stiffness")) wave.stiffness = static_cast<std::int32_t>(a.num("w.stiffness", 0));
+        if (a.kv.count("w.damp_shift")) wave.damp_shift = static_cast<std::int32_t>(a.num("w.damp_shift", 0));
+        if (a.kv.count("w.coast")) wave.coast = static_cast<std::int32_t>(a.num("w.coast", 0));
+        if (a.kv.count("w.level_shift")) wave.level_shift = static_cast<std::int32_t>(a.num("w.level_shift", 0));
+        if (a.kv.count("w.sleep_after")) wave.sleep_after = static_cast<std::int32_t>(a.num("w.sleep_after", 0));
+        if (a.kv.count("w.wake_peak")) wave.wake_peak = static_cast<std::int32_t>(a.num("w.wake_peak", 0));
+        if (a.kv.count("w.rest_head")) wave.rest_head = static_cast<std::int32_t>(a.num("w.rest_head", 0));
+        if (a.kv.count("w.stick")) wave.stick = static_cast<std::int32_t>(a.num("w.stick", 0));
+        if (a.kv.count("w.calm")) wave.calm = static_cast<std::int32_t>(a.num("w.calm", 0));
+        if (a.kv.count("w.calm_damp_shift")) wave.calm_damp_shift = static_cast<std::int32_t>(a.num("w.calm_damp_shift", 0));
+        if (a.kv.count("w.maximum_mass")) wave.maximum_mass = static_cast<std::int32_t>(a.num("w.maximum_mass", 0));
+        if (a.kv.count("w.empty_pour_shift")) wave.empty_pour_shift = static_cast<std::int32_t>(a.num("w.empty_pour_shift", 0));
+        if (a.kv.count("w.flow_share_shift")) wave.flow_share_shift = static_cast<std::int32_t>(a.num("w.flow_share_shift", 0));
+        if (a.kv.count("w.adhesion_shift")) wave.adhesion_shift = static_cast<std::int32_t>(a.num("w.adhesion_shift", 0));
+        if (a.kv.count("w.deep_gain")) wave.deep_gain = static_cast<std::int32_t>(a.num("w.deep_gain", 0));
+        if (a.kv.count("w.flux_smoothing")) wave.flux_smoothing = static_cast<std::int32_t>(a.num("w.flux_smoothing", 0));
+        if (a.kv.count("w.floor_gain")) wave.floor_gain = static_cast<std::int32_t>(a.num("w.floor_gain", 0));
+        if (a.kv.count("w.body_push")) wave.body_push = static_cast<std::int32_t>(a.num("w.body_push", 0));
+        if (a.kv.count("w.body_push_by_mass")) wave.body_push_by_mass = static_cast<std::int32_t>(a.num("w.body_push_by_mass", 0));
+        if (a.kv.count("w.substeps")) wave.substeps = static_cast<std::uint8_t>(a.num("w.substeps", 1));
+        if (a.kv.count("ws.fall")) wave.spill.fall = static_cast<std::int32_t>(a.num("ws.fall", 0));
+        if (a.kv.count("ws.share_shift")) wave.spill.share_shift = static_cast<std::int32_t>(a.num("ws.share_shift", 0));
+        if (a.kv.count("ws.draw")) wave.spill.draw = static_cast<std::int32_t>(a.num("ws.draw", 0));
+        if (a.kv.count("ws.deep_draw")) wave.spill.deep_draw = static_cast<std::int32_t>(a.num("ws.deep_draw", 0));
+        if (a.kv.count("ws.draw_head")) wave.spill.draw_head = static_cast<std::int32_t>(a.num("ws.draw_head", 0));
+        if (a.kv.count("ws.stream")) wave.spill.stream = static_cast<std::int32_t>(a.num("ws.stream", 0));
+        if (a.kv.count("ws.launch_min")) wave.spill.launch_min = static_cast<std::int32_t>(a.num("ws.launch_min", 0));
+        if (a.kv.count("ws.launch_budget")) wave.spill.launch_budget = static_cast<std::int32_t>(a.num("ws.launch_budget", 0));
+        if (a.kv.count("ws.launch_speed")) wave.spill.launch_speed = static_cast<std::int32_t>(a.num("ws.launch_speed", 0));
+        if (a.kv.count("ws.stream_share")) wave.spill.stream_share = static_cast<std::int32_t>(a.num("ws.stream_share", 0));
+        if (a.kv.count("ws.catch_falling")) wave.spill.catch_falling = static_cast<std::int32_t>(a.num("ws.catch_falling", 0));
+        if (a.kv.count("ws.stream_draw")) wave.spill.stream_draw = static_cast<std::int32_t>(a.num("ws.stream_draw", 0));
+        if (a.kv.count("ws.sheet_rate")) wave.spill.sheet_rate = static_cast<std::int32_t>(a.num("ws.sheet_rate", 0));
+        if (a.kv.count("ws.coyote_ticks")) wave.spill.coyote_ticks = static_cast<std::int32_t>(a.num("ws.coyote_ticks", 0));
+        if (a.kv.count("ws.full_face")) wave.spill.full_face = static_cast<std::int32_t>(a.num("ws.full_face", 0));
+    }
 #ifndef PF_RENAISSANCE_BASELINE
     if (variant == "bulk") { cfg.wave_flow.enabled = true; cfg.bulk_pressure_pockets = true; }
     if (variant == "b2") {

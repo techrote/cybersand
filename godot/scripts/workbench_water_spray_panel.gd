@@ -19,6 +19,7 @@ var _pf_fast_gas := CheckButton.new()
 var _pf_bulk := CheckButton.new()
 var _pf_pour := CheckButton.new()
 var _pf_pour_rate: SpinBox
+var _pf_transport_applied := Label.new()
 var _pf_inertia := CheckButton.new()
 var _face := CheckButton.new()
 var _fine := CheckButton.new()
@@ -158,7 +159,12 @@ const WAVE_PRESETS := [
 		"workbench_wave_calm":128,"workbench_wave_stick":128}},
 	{"label":"Gameplay default","values":{},"gameplay":true},
 ]
-# Explicit staging only; indices 0–6 are comparison references.
+# Claude #922 / #929: shared exact reference for the profile and direct button.
+const FAST_LIP_DRAIN := {
+	"workbench_wave_coast":256,"workbench_wave_substeps":3,
+	"workbench_wave_spill_launch_speed":512,"workbench_wave_spill_launch_budget":1024,
+}
+# Explicit staging only; original indices 0–10 retain their donor meaning.
 const WATER_PROFILES := [
 	["FreeMass · original",false,false,0,false],
 	["PF standard · calm reservoirs",false,false,0,false],
@@ -171,6 +177,7 @@ const WATER_PROFILES := [
 	["PF industrial drainage · pour 24",false,true,24,false],
 	["PF high-inertia waterfalls · pour 16",false,true,16,true],
 	["Wave balanced lip · exploratory",true,false,0,false],
+	["Raw Wave · reference (spill off)",true,false,0,false],
 ]
 const MAX_OVER_LEDGE := {
 	"workbench_wave_spill_sheet_rate":64,"workbench_wave_spill_coyote_ticks":4,
@@ -378,6 +385,10 @@ func build(owner: Control, parent: Control, row_factory: Callable, jet_point: Ca
 	_pf_pour_rate.tooltip_text = "PF bulk ballistic pour budget per band, 0–32. Zero disables. Staged only; 8 is the accepted reference."
 	_pf_pour_rate.value_changed.connect(func(value: float) -> void: _set_pf_pour_rate(int(value)))
 	row.add_child(_pf_pour_rate)
+	_pf_transport_applied.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_pf_transport_applied.text = "Applied PF transport: awaiting native readback"
+	spray_controls.add_child(_pf_transport_applied)
+	row = row_factory.call(spray_controls)
 	for spec: Array in SPINS:
 		var label := Label.new()
 		label.text = spec[1]
@@ -465,6 +476,8 @@ func _build_spill(tuning: Control, row_factory: Callable) -> void:
 	row.add_child(heading)
 	_max_over_ledge = _button(row,"Max over-ledge",_stage_max_over_ledge)
 	_max_over_ledge.tooltip_text = "Stage a falling sheet with outward spray and a brief crest overhang. Apply installs the bundle."
+	var fast := _button(row,"Fast lip drain",stage_fast_lip_drain)
+	fast.tooltip_text = "Stage Claude’s Fast Lip reference: gameplay Wave, coast 256, 3 rounds, throw speed 512 and 1024 throws per tick. Apply installs a native 32768-slot pool."
 	var explanation := Label.new()
 	explanation.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	explanation.text = "Max over-ledge stages the spill controls below. Gameplay default stages both Wave and spill. Other Wave presets affect only Wave tuning."
@@ -512,6 +525,11 @@ func _build_spill(tuning: Control, row_factory: Callable) -> void:
 	_spill_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_spill_status.text = "Waterwall spill · awaiting native readback"
 	tuning.add_child(_spill_status)
+
+# Reuse the selected Water Dynamics integration of the exact #922 bundle.
+# stage_water_profile retains #929’s pending-request guard and native ownership.
+func stage_fast_lip_drain() -> void:
+	stage_water_profile(6)
 
 func _stage_max_over_ledge() -> void:
 	_stage_spill_bundle(MAX_OVER_LEDGE)
@@ -896,11 +914,20 @@ func stage_water_profile(index: int) -> bool:
 		if not _option_on("workbench_wave_flow"): _set_wave(true)
 		if not _option_on("workbench_wave_flow"): return false
 		_wave.set_pressed_no_signal(true)
-		for i: int in WAVE_PRESETS.size():
-			if WAVE_PRESETS[i].get("gameplay",false): _select_wave_preset(i)
+		if index == 11:
+			# The historical v2 reference has no gameplay spill or parcel overlay.
+			_select_wave_preset(0)
+			_set_spill("workbench_wave_spill",false)
+			_construction("workbench_ballistic",false)
+			_ballistic.set_pressed_no_signal(false)
+			_construction("workbench_face_release",false)
+			_face.set_pressed_no_signal(false)
+		else:
+			for i: int in WAVE_PRESETS.size():
+				if WAVE_PRESETS[i].get("gameplay",false): _select_wave_preset(i)
 		var overrides := {}
 		if index == 6:
-			overrides = {"workbench_wave_coast":256,"workbench_wave_substeps":3,"workbench_wave_spill_launch_speed":512,"workbench_wave_spill_launch_budget":1024}
+			overrides = FAST_LIP_DRAIN
 		elif index == 10:
 			overrides = {"workbench_wave_coast":128,"workbench_wave_substeps":2,"workbench_wave_spill_launch_speed":384,"workbench_wave_spill_launch_budget":512}
 		for key: String in overrides:
@@ -1040,10 +1067,16 @@ func refresh(context: Dictionary) -> void:
 func _refresh_wave(context: Dictionary) -> void:
 	var wave: Dictionary = context.get("wave_flow",{})
 	if wave.is_empty() or not wave.get("enabled") is bool:
+		_pf_transport_applied.text = "Applied PF transport: native readback unavailable"
 		_wave_status.text = "Applied Water: awaiting native readback. Requested controls are not evidence of activation."
 		_wave_dialog_status.text = _wave_status.text
 		for label: Label in _wave_applied_fields.values(): label.text = "native unavailable"
 		return
+	var construction: Dictionary = wave.get("construction_options",{})
+	_pf_transport_applied.text = "Applied PF transport: bulk %s · pour %s · inertia %s · ballistic pool %s%s" % [
+		str(construction.get("pressure_bulk_transport","unavailable")),str(construction.get("pressure_bulk_ballistic_pour","unavailable")),
+		str(construction.get("pressure_bulk_inertia","unavailable")),str(wave.get("spill",{}).get("parcels_capacity","unavailable")),
+		" · inactive for Wave" if bool(wave.enabled) else ""]
 	var active := bool(wave.get("enabled",false))
 	var requested := _option_on("workbench_wave_flow")
 	var changes: Array[String] = []
@@ -1116,6 +1149,7 @@ func _refresh_wave(context: Dictionary) -> void:
 	var worker_failed: bool = host.simulation_worker != null and host.simulation_worker.has_failed()
 	if worker_failed or not bool(wave.get("healthy",true)):
 		outcome = "NATIVE WORLD FAILED · displayed values are last completed native readback"
+		_pf_transport_applied.text += " · LAST COMPLETED READBACK (World failed)"
 	_wave_status.text = "Applied: %s%s · requested: %s · %s\nNative tick %d · Wave ticks/rounds %d/%d · pool %d (request %d), observed %d, peak %d · %.3f ms · %d chunks / %d tasks" % [
 		applied_name," · %d rounds/tick" % int(wave.get("substeps",1)) if active else " · Wave OFF",requested_name,outcome,
 		int(wave.get("completed_tick",0)),int(wave.get("ticks",0)),int(wave.get("rounds",0)),native_workers,requested_workers,
@@ -1198,6 +1232,12 @@ func _construction_status(wave: Dictionary, changes: Array[String], actual_value
 		for spec: Array in FACE_SPINS:
 			_construction_number(actual,str(spec[0]),str(spec[1]),int(spec[5]),changes,actual_values)
 	if not _option_on("workbench_wave_flow") and _requested_water_family() == "pressure_flow_v1":
+		for spec: Array in [["pressure_bulk_transport","PF bulk"],["pressure_bulk_inertia","PF bulk inertia"]]:
+			var native_value: Variant = actual.get(spec[0])
+			var requested: Variant = host.workbench_water_options.get(spec[0],false)
+			if not native_value is bool or not requested is bool or native_value != requested: changes.append(str(spec[1]))
+			actual_values.append("%s: requested %s; native %s" % [spec[1],str(requested),str(native_value)])
+		_construction_number(actual,"pressure_bulk_ballistic_pour","PF pour rate",0,changes,actual_values)
 		_construction_number(actual,"pressure_gas_compartment_capacity","PF compartment capacity",1024,changes,actual_values)
 		_construction_number(actual,"pressure_gas_cadence","PF gas cadence",1,changes,actual_values)
 		_construction_number(actual,"pressure_gas_atmosphere_recheck","PF gas recheck",0,changes,actual_values)

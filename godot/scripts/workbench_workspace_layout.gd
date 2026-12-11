@@ -75,6 +75,7 @@ func mount(workbench: Control) -> void:
 	_move_button("Play / Pause [P]", quick_actions)
 	_move_button("Step [.]", quick_actions)
 	_move_button("Structures / Mechanics…", quick_actions)
+	_move_button("Water Lab…", quick_actions)
 	_label(quick_actions, "View")
 	_move(wb._camera, quick_actions)
 	_move_button("−", quick_actions)
@@ -163,7 +164,7 @@ func mount(workbench: Control) -> void:
 		_move_button(caption, row)
 	row = _flow(tools_page)
 	_label(row, "Labs")
-	for caption: String in ["Water Lab…", "Engine Lab…", "Batch Lab…", "Reciprocal assembly…"]:
+	for caption: String in ["Engine Lab…", "Batch Lab…", "Reciprocal assembly…"]:
 		_move_button(caption, row)
 	row = _flow(tools_page)
 	_label(row, "Canvas")

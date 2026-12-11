@@ -10,6 +10,46 @@ related-documents: [wave-flow-evaluation.md, ../architecture/wave-flow-v1.md, ..
 
 # Workbench Water Lab
 
+
+## Cumulative 009 Water recovery
+
+The ordinary Workbench's **Water Lab…** action stays in the visible quick-action
+row when the control shelf is collapsed, including vehicle and ocean starts.
+The separate live performance strip shows FPS, frame milliseconds, completed
+ticks per wall second from the named backend, tick/worker-step duration, render exchange,
+snapshot copy, texture upload, worker request/capacity and active Water law.
+It reads existing copied instrumentation. Pausing or replacing a World restarts
+the rate sample; scalar fallback is labelled explicitly. Worker participation retains its native sample tick and
+requires the existing Details sampling path.
+
+**Solvers & scenes → Stage Water profile** retains all eleven Water Dynamics
+donor profiles. An appended **Raw Wave · reference (spill off)** stages the
+historical v2 Wave parameter point with spill, ballistic Water and face release
+disabled. **Gameplay Wave** restores the accepted gameplay bundle. **Wave Fast
+Lip · reference** and **Wave tuning → Fast lip drain** stage the same exact
+Claude #922 bundle: coast 256, three rounds, throw speed 512 and 1024 releases.
+Apply installs the existing high-rate prepared-world rule with 32768 ballistic
+slots. These are explicit selections; launch defaults have not been promoted.
+
+**Transport & spray → Pour rate** remains numeric from 0 through 32; the accepted
+PF bulk-inertia reference uses 8. The adjacent **Applied PF transport** line
+shows copied native bulk, pour, inertia and ballistic capacity. Requested bulk,
+pour and inertia differences now participate in STAGED/APPLIED readback.
+Controls never establish activation without the native receipt. Apply retains
+authored materials while replacing law state; Wave momentum is reset.
+
+The recovered #929 tests cover real prepared capacity, cancellation, threshold
+256, disabled spill/release, quantity conservation and bidirectional PF/Wave
+replacement. The existing twelve Water Dynamics profile/Load transitions remain
+unchanged. Resulting-source execution is reported by mission 009 separately;
+source recovery alone is not functional or physical qualification.
+
+PressureFlow spiking, persistent oscillation, connected-column and fast-gas
+instability, sealed/evacuated-atmosphere sensitivity, and C2048 Sand/Water
+compartment exhaustion remain owner-deferred defects. Angled and shallow-angle
+Waterwall observations also remain adverse evidence. No numerical law, gas
+allocator, capacity escalation or solver default is changed by this recovery.
+
 The owner's evaluation found the top Workbench toolbar had become a stack of
 Water solver, comparison, live status, equipment and apparatus rows. Wave Flow was
 also absent from the older liquid-policy presets menu, making the correct
