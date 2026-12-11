@@ -1,0 +1,41 @@
+{
+  "schema": "cybersand007.pause-ack-source-review.v1",
+  "reviewed_source": "5f1f260aa4067f2a7ff6d15bbc8aac24e59e77db",
+  "reviewed_tree": "bd4946489c2aee02138039933bf5079969dfc74b",
+  "base_source": "8eed45faa2033888e109a1a907e84950cec386f6",
+  "base_worker_blob": "4622872c203d67e1370edea9654f9ab7bcf1a874",
+  "selected_worker_blob": "ab22c11d87f48c7aac584987ba4f24437450e7f2",
+  "supplemental_fixture_blob": "473fea0eaa02d4e65972199330b1e8a234bf54d9",
+  "worker_reversal_exact": true,
+  "ack_writer_statements_unchanged": [
+    "var _workbench_pause_ack_serial: int = 0 # Worker-exclusive, monotonic.",
+    "\t\t_workbench_pause_ack_serial = _workbench_pause_request_serial",
+    "\t\t\t_workbench_pause_ack_serial = pause_request_serial_at_entry"
+  ],
+  "control_and_step_authority_unchanged": true,
+  "native_inputs_changed": false,
+  "native_rebuild_required": false,
+  "original_waterlab_pause_predicate_changed": false,
+  "original_watchdogs_changed": false,
+  "new_runtime_execution_by_reviewer": false,
+  "source_verdict": "No blocking source/authority issue found; actual scoped follow-up remains required.",
+  "raw_confirmation": {
+    "run": 48710351019,
+    "job": 149731793812,
+    "artifact": 16485845204,
+    "bytes": 362632,
+    "sha256": "db071a3bb09fd750045b9c92d75895b25b11e6864b376ae26f2ee3b371b89ac8",
+    "parent_report": "All4 successful Water installations; later paused Water snapshots omit ACK; original request value was not separately recorded."
+  },
+  "required_followup": [
+    "unchanged original Step admission",
+    "corrected additive owner-transition fixture with fresh public pause request and ACK census",
+    "four actual Water Lab cells with unchanged common Pause predicate and clocks"
+  ],
+  "limits": [
+    "Source-only review, not an execution pass.",
+    "Moving the export does not manufacture the private ACK; the same owner writers must advance it.",
+    "Eleven unticketed Step observations remain unresolved.",
+    "No native solver or physical state interpretation changes."
+  ]
+}
