@@ -90,17 +90,36 @@ function Invoke-CyberProcess([string[]]$Arguments,[string]$Output,[int]$TimeoutS
         '"' + $_ + '"'
     })
     $began = Get-Date
-    $process = Start-Process -FilePath $engine -ArgumentList $quoted -WorkingDirectory $root -NoNewWindow `
-        -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru
+    # Own the Process handle from creation through exit. PS5.1 Start-Process
+    # without -Wait can lose ExitCode after WaitForExit (observed null in the
+    # retained first-import control), so do not infer success from that wrapper.
+    $startInfo = New-Object System.Diagnostics.ProcessStartInfo
+    $startInfo.FileName = $engine
+    $startInfo.Arguments = $quoted -join ' '
+    $startInfo.WorkingDirectory = $root
+    $startInfo.UseShellExecute = $false
+    $startInfo.CreateNoWindow = $true
+    $startInfo.RedirectStandardOutput = $true
+    $startInfo.RedirectStandardError = $true
+    $process = New-Object System.Diagnostics.Process
+    $process.StartInfo = $startInfo
+    if (-not $process.Start()) { throw 'Native process could not be started.' }
+    # Drain both pipes concurrently; a full stderr pipe cannot block the child.
+    $stdoutTask = $process.StandardOutput.ReadToEndAsync()
+    $stderrTask = $process.StandardError.ReadToEndAsync()
     $timedOut = -not $process.WaitForExit($TimeoutSeconds*1000)
     if ($timedOut) {
-        # The native process has no children, but use the Windows tree termination
-        # helper so a future child cannot outlive the timed-out fixture.
-        & taskkill.exe /PID $process.Id /T /F 1>$null 2>$null
+        $killer = Start-Process -FilePath 'taskkill.exe' -ArgumentList @('/PID',[string]$process.Id,'/T','/F') `
+            -NoNewWindow -Wait -PassThru -RedirectStandardOutput (Join-Path $Output 'termination.stdout.log') `
+            -RedirectStandardError (Join-Path $Output 'termination.stderr.log')
         $process.WaitForExit()
     }
-    $process.Refresh()
-    $receipt = [ordered]@{process_id=$process.Id; exit_code=$process.ExitCode; timed_out=$timedOut;
+    $encoding = New-Object System.Text.UTF8Encoding($false)
+    [IO.File]::WriteAllText($stdout,$stdoutTask.Result,$encoding)
+    [IO.File]::WriteAllText($stderr,$stderrTask.Result,$encoding)
+    $exitCode = $process.ExitCode
+    if ($null -eq $exitCode) { throw 'Native exit status was unavailable; success cannot be inferred.' }
+    $receipt = [ordered]@{process_id=$process.Id; exit_code=[int]$exitCode; timed_out=$timedOut;
         elapsed_seconds=((Get-Date)-$began).TotalSeconds; arguments=$Arguments;
         stdout='stdout.log'; stderr='stderr.log'; started_utc=$began.ToUniversalTime().ToString('o')}
     $receipt | ConvertTo-Json -Depth 8 | Set-Content (Join-Path $Output 'process.json') -Encoding utf8

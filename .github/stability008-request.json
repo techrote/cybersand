@@ -1,0 +1,11 @@
+{
+  "mission": "CUMULATIVE-STABILITY-AND-MERGE-CLOSURE-008",
+  "request": "managed-process-exit-and-independent-contract-correction",
+  "requested_utc": "2026-12-11T17:02:29.544481+00:00",
+  "retained_original_runs": [
+    48830019327,
+    48830530193
+  ],
+  "disposition": "Draft / HOLD",
+  "merge_authorized": false
+}

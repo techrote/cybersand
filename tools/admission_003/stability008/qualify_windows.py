@@ -63,6 +63,8 @@ def main():
                 'timed_out':timed_out,'elapsed_seconds':time.monotonic()-start,'expected_exit':expected}
         (receipts/(name+'.stdout.log')).write_text(stdout,encoding='utf-8')
         (receipts/(name+'.stderr.log')).write_text(stderr,encoding='utf-8')
+        if any(marker in stdout or marker in stderr for marker in ('SCRIPT ERROR:','FATAL:')):
+            errors.append(name+': script/runtime fatal diagnostic in actual output')
         if not timed_out and child.returncode!=expected:
             errors.append(name+': unexpected exit '+str(child.returncode))
         report['processes'].append(record);save()
@@ -113,7 +115,16 @@ def main():
                    ('water-c2048',['-Fixture','water','-Seconds','15','-MinimumTicks','180','-Workers','6'],set(),set()),
                    ('capacity-control',['-Fixture','capacity','-Seconds','15','-MinimumTicks','120','-Workers','6'],{'capacity-control'},set()),
                    ('runner-control',['-Fixture','controlled-failure,empty','-Seconds','5','-Workers','1'],set(),{'controlled-failure'})]
+        contracts={
+            'ordinary':{'fixtures':['empty','gameplay-water','gameplay-mixed','mechanical','editing','reopen'],
+                        'duration_seconds':5,'minimum_ticks':0,'requested_workers':6},
+            'water-c2048':{'fixtures':['water'],'duration_seconds':15,'minimum_ticks':180,'requested_workers':6},
+            'capacity-control':{'fixtures':['capacity-control','empty'],'duration_seconds':15,'minimum_ticks':120,'requested_workers':6},
+            'runner-control':{'fixtures':['controlled-failure','empty'],'duration_seconds':5,'minimum_ticks':0,'requested_workers':1},
+        }
         for name,arguments,native_failures,application_failures in campaigns:
+            contract={**contracts[name],'profile':'candidate','requested_gas_capacity':2048,'repetitions':1}
+            pack.write(receipts/('campaign-'+name+'.contract.json'),contract)
             before=set((package/'results').iterdir()) if (package/'results').exists() else set()
             run('benchmark-'+name,ps+['-Benchmark','-Profile','candidate',*arguments],
                 expected=1 if native_failures or application_failures else 0,timeout=1800)
@@ -123,7 +134,7 @@ def main():
                 errors.append(name+': campaign directory absent or ambiguous');continue
             campaign=fresh.pop()
             try:
-                verified=reader.validate(campaign,manifest,native_failures,application_failures)
+                verified=reader.validate(campaign,manifest,native_failures,application_failures,expected_contract=contract)
             except Exception as error:
                 verified={'evidence_qualified':False,'campaign_pass':False,'errors':[str(error)]}
             pack.write(receipts/('campaign-'+name+'.json'),verified)

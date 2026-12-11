@@ -9,7 +9,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import math
 from pathlib import Path
 import re
 
@@ -17,6 +16,13 @@ import re
 ACTIVE = {"water", "sandwater", "ocean", "botanical", "mechanical",
           "gameplay-water", "gameplay-mixed", "capacity-control"}
 FAULT_KEYS = ("failed_tick_index", "tick_failure_count", "last_tick_error")
+OWNER_EDITS = [[0, 1016, 2048, 8, 58], [0, 0, 8, 1024, 58], [2040, 0, 8, 1024, 58],
+               [16, 64, 682, 944, 3], [1024, 768, 1008, 248, 3], [1016, 704, 8, 200, 58]]
+PHYSICAL_OPTIONS = {"pressure_gas_cadence": 1, "pressure_gas_atmosphere_cells": 16384,
+                    "pressure_gas_atmosphere_recheck": 0, "pressure_bulk_transport": True,
+                    "pressure_bulk_inertia": True, "pressure_bulk_ballistic_pour": 8,
+                    "workbench_ballistic": True, "workbench_face_release": False,
+                    "workbench_fine_cores": False, "workbench_inertial_signed": False}
 
 
 def read(path: Path):
@@ -25,7 +31,8 @@ def read(path: Path):
 
 def validate(root: Path, package: dict | None = None,
              expected_native_failures: set[str] | None = None,
-             expected_application_failures: set[str] | None = None) -> dict:
+             expected_application_failures: set[str] | None = None,
+             expected_contract: dict | None = None) -> dict:
     errors: list[str] = []
     expected_native_failures = expected_native_failures or set()
     expected_application_failures = expected_application_failures or set()
@@ -43,6 +50,17 @@ def validate(root: Path, package: dict | None = None,
     require(campaign.get("schema") == "cybersand008.campaign.v1", "campaign schema")
     require(campaign.get("complete") is True, "campaign is not complete")
     require(host.get("physical_acceptance") is False, "host falsely claims physical acceptance")
+    # The producer cannot shorten its own required population and then certify
+    # itself. These expectations come from the invoking qualification plan.
+    require(expected_contract is not None, "external qualification contract is required")
+    if expected_contract is not None:
+        for key in ("fixtures", "repetitions", "requested_workers", "requested_gas_capacity",
+                    "duration_seconds", "minimum_ticks", "profile"):
+            value = host.get(key)
+            if key == "fixtures" and isinstance(value, str):
+                value = [value]  # Windows PowerShell can unwrap a single result.
+            require(key in expected_contract and value == expected_contract.get(key),
+                    f"host differs from external contract: {key}")
     rows = campaign.get("cases", [])
     fixtures = host.get("fixtures", [])
     if isinstance(fixtures, str):
@@ -91,20 +109,74 @@ def validate(root: Path, package: dict | None = None,
                 process_ids.add(process_id)
             for stream in ("stdout.log", "stderr.log"):
                 check((folder / stream).is_file(), f"missing {stream}")
+                if (folder / stream).is_file():
+                    raw = (folder / stream).read_text(encoding="utf-8-sig", errors="replace")
+                    check(re.search(r"^\s*(?:SCRIPT ERROR:|FATAL:)", raw, re.MULTILINE) is None,
+                          f"unrelated script/fatal error in {stream}")
             check(row.get("source") == host.get("source"), "application source differs")
             check(row.get("native_sha256") == host.get("native", {}).get("sha256"), "native binary differs")
             check(row.get("requested_workers") == host.get("requested_workers"), "worker request differs")
             check(row.get("requested_gas_capacity") in (1024, 2048), "unsupported requested capacity")
+            desired_capacity = 1024 if name == "capacity-control" else host.get("requested_gas_capacity")
+            check(row.get("requested_gas_capacity") == desired_capacity, "fixture capacity differs from external profile")
+            check(row.get("profile") == host.get("profile"), "fixture profile differs")
             check(row.get("physical_acceptance") is False, "case falsely claims physical acceptance")
             observation = load(folder / "gameplay.json")
             check(observation.get("source") == row.get("source"), "actual application source differs")
             check(observation.get("native_sha256") == row.get("native_sha256"), "actual native binary differs")
             check(observation.get("workers") == row.get("requested_workers"), "actual requested workers differ")
+            check(observation.get("requested_seconds") == host.get("duration_seconds"), "actual duration request differs")
+            check(observation.get("minimum_ticks") == host.get("minimum_ticks"), "actual native tick requirement differs")
             check(observation.get("applied_gas_capacity") == row.get("applied_gas_capacity"),
                   "actual gas capacity differs from summary")
             check(observation.get("applied_solver") == row.get("applied_solver"), "actual solver differs")
             check(observation.get("driver") == row.get("renderer") and observation.get("adapter") == row.get("adapter"),
                   "actual renderer differs")
+            if package:
+                expected_files = package.get("files_sha256", {})
+                check(observation.get("main_sha256") == expected_files.get("godot/scripts/main.gd"),
+                      "actual Main script differs from delivered package")
+                check(observation.get("observer_sha256") == expected_files.get("godot/mission008/gameplay_probe.gd"),
+                      "actual observer differs from delivered package")
+                engine_hashes = {item.get("sha256") for item in package.get("engine", {}).values()}
+                check(observation.get("engine_file_sha256") in engine_hashes, "actual engine differs from delivered package")
+
+            def check_physics(context, stage):
+                policy = context.get("liquid_solver_policy", {})
+                assignments = [item for item in policy.get("assignments", []) if item.get("material") == 3]
+                check(len(assignments) == 1, f"{stage}: Water solver assignment missing/ambiguous")
+                if assignments:
+                    check(assignments[0].get("applied_family") == "pressure_flow_v1" and
+                          assignments[0].get("applied_variant") == "cached_dormant",
+                          f"{stage}: actual PressureFlow family changed")
+                parameters = policy.get("family_parameters", {}).get("pressure_flow_v1", {})
+                check(parameters.get("gas_enabled") is True and parameters.get("compartment_capacity") == desired_capacity,
+                      f"{stage}: exact gas/capacity is not applied")
+                check(parameters.get("compartment_volume_limit") == 16384 and parameters.get("atmospheric_head_rows") == 32,
+                      f"{stage}: atmosphere law differs")
+                wave = context.get("wave_flow", {})
+                check(wave.get("enabled") is False and wave.get("scheduling_core_size") == 64,
+                      f"{stage}: native solver/core construction differs")
+                options = wave.get("construction_options", {})
+                check(options.get("pressure_gas_compartment_capacity") == desired_capacity, f"{stage}: actual capacity differs")
+                for key, value in PHYSICAL_OPTIONS.items():
+                    check(options.get(key) == value and type(options.get(key)) is type(value),
+                          f"{stage}: native physical setting differs: {key}")
+                spray = context.get("water_spray", {})
+                check(spray.get("capacity") == 32768 and spray.get("ballistic_enabled") is True,
+                      f"{stage}: ballistic storage/application differs")
+                if name in ("water", "capacity-control"):
+                    check(spray.get("water", {}).get("total") == 227916960, f"{stage}: owner Water accounting differs")
+            check_physics(observation.get("native_context_before", {}), "before")
+            check_physics(observation.get("native_context_after", {}), "after")
+            if name in ("water", "capacity-control"):
+                recipe = observation.get("recipe", {})
+                check(recipe.get("extent") == [2048, 1024] and recipe.get("edits") == OWNER_EDITS,
+                      "owner workload geometry differs")
+                check(not recipe.get("actors") and not recipe.get("source"), "owner workload contains extra actors/source")
+                check(recipe.get("normalize") is False, "owner authored geometry was normalized")
+                check(observation.get("native_context_before", {}).get("wave_flow", {}).get("water_cells") == 893792,
+                      "initial authored Water population differs")
             frames = observation.get("frames", [])
             check(len(frames) == row.get("frames"), "completed frame population differs")
             for index, frame in enumerate(frames):
@@ -147,6 +219,13 @@ def validate(root: Path, package: dict | None = None,
                       "PASS hides partial observation")
                 check(not observation.get("unsupported"), "PASS is an unsupported fixture")
                 check(len(frames) >= 2, "PASS has insufficient completed frames")
+                if frames:
+                    intervals = [frame.get("interval_usec", 0) for frame in frames]
+                    # The first draw starts the interval population, so at most
+                    # one observed frame interval can precede its coverage. This
+                    # imposes no rendering-FPS requirement on a slow renderer.
+                    check(sum(intervals) + max(intervals) >= host.get("duration_seconds", 0) * 1_000_000,
+                          "PASS measured frame intervals do not cover the requested duration")
                 check(bool(row.get("adapter")) and row.get("renderer") not in (None, "", "headless"),
                       "PASS has no graphical renderer")
                 check(observation.get("effective_workers") == row.get("requested_workers") == row.get("effective_workers"),
@@ -168,11 +247,16 @@ def validate(root: Path, package: dict | None = None,
                     if fault:
                         check("pressure gas compartment capacity exhausted" in fault.get("last_tick_error", ""),
                               "capacity control failed for another reason")
+                        check(fault.get("failed_tick_index") == 92 and fault.get("last_valid_tick") == 91,
+                              "historical capacity boundary differs from the exact owner reproduction")
                     check(row.get("requested_gas_capacity") == row.get("applied_gas_capacity") == 1024,
                           "capacity control did not actually apply C1024")
                     check(not process.get("timed_out"), "failure control required forced termination")
                 elif name in expected_application_failures:
                     check(row.get("failure_class") == "application_failure", "application control failed for another reason")
+                    check(any("intentional benchmark runner failure sentinel" in str(message)
+                              for message in observation.get("failures", [])),
+                          "application control did not report its explicit sentinel")
                     check(process.get("exit_code") != 0 and not process.get("timed_out"),
                           "application control did not fail naturally")
                 else:
@@ -186,6 +270,7 @@ def validate(root: Path, package: dict | None = None,
     return {"schema": "cybersand008.independent-reader.v1", "evidence_qualified": not errors,
             "campaign_pass": campaign.get("complete") is True and campaign.get("failed") is False and not errors,
             "diagnostic_control_scope": sorted(expected_native_failures | expected_application_failures),
+            "expected_contract": expected_contract,
             "source": host.get("source"), "native_sha256": host.get("native", {}).get("sha256"),
             "cases": outcomes, "errors": errors, "evidence_sha256": evidence,
             "physical_acceptance": False,
@@ -196,13 +281,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("campaign", type=Path)
     parser.add_argument("--package", type=Path)
+    parser.add_argument("--contract", type=Path, required=True,
+                        help="Independent expected fixture/settings JSON from the qualification plan")
     parser.add_argument("--expect-native-failure", action="append", default=[])
     parser.add_argument("--expect-application-failure", action="append", default=[])
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
         result = validate(args.campaign, read(args.package) if args.package else None,
-                          set(args.expect_native_failure), set(args.expect_application_failure))
+                          set(args.expect_native_failure), set(args.expect_application_failure), read(args.contract))
     except (OSError, ValueError, TypeError, KeyError) as error:
         result = {"schema": "cybersand008.independent-reader.v1", "evidence_qualified": False,
                   "campaign_pass": False, "errors": [str(error)], "physical_acceptance": False}
