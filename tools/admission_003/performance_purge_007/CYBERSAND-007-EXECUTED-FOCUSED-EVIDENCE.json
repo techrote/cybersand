@@ -697,5 +697,41 @@
   "cold90": "Outstanding; ordinary readiness is not substituted",
   "physical_owner_comparison": "Outstanding",
   "selected_application": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
-  "source_scope_note": "Earlier rendering/Mature/publication cases name cb372; C2 cases below name source950. Do not transfer unexecuted gates."
+  "source_scope_note": "Earlier rendering/Mature/publication cases name cb372; C2 cases below name source950. Do not transfer unexecuted gates.",
+  "comparison_extras": {
+    "run": 48700896536,
+    "job": 149699927806,
+    "artifact": 16481073047,
+    "evidence": {
+      "artifact": 16481362801,
+      "bytes": 1287233,
+      "sha256": "184af4d76760d05347cb7f509ce6cf208e5322fe098800c088bc5d95707d4428",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48700896536/artifacts/16481362801"
+    },
+    "status": "PASS functional",
+    "cases": [
+      {
+        "choice": "b-palette-cache-off",
+        "status": "PASS",
+        "frames": 3,
+        "native_ticks": 10,
+        "returncode": 0,
+        "immutable_files": 1910
+      },
+      {
+        "choice": "selected-palette-cache-off",
+        "status": "PASS",
+        "frames": 3,
+        "native_ticks": 10,
+        "returncode": 0,
+        "immutable_files": 1920
+      }
+    ],
+    "scope": [
+      "Only two new five-second cache-off application processes; three actual frames and ten native ticks each, functional evidence only.",
+      "Publication OFF/ON observer executed previously; new route syntax/integrity/plan checked without repeating that campaign.",
+      "Targets only sealed Kit004 B and cb372; excludes C2 structural source and evolving Water Feel correction.",
+      "No owner physical GPU acceptance."
+    ]
+  }
 }

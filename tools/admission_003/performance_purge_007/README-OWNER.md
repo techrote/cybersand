@@ -13,6 +13,12 @@ contains the newly selected experimental application, source `95016ff...`.
 Download both for a direct comparison with the earlier `cb372...` candidate.
 The original seven-source kit is unchanged.
 
+[Comparison Extras 001](https://github.com/techrote/cybersand/actions/runs/48700896536/artifacts/16481073047)
+adds cache-off and publication-diagnostic pairs for the kit's B and earlier 007
+sources. Extract it separately, start **000CACHE-COMPARE.bat** or
+**001PUBLICATION-DIAGNOSTIC.bat**, and choose the extracted kit folder if prompted.
+It does not change the original kit or add C2 to it.
+
 Extract each downloaded Actions wrapper, then its named inner ZIP into a separate
 fresh folder. No engine, DLL, Python or runtime installation is required.
 Keep the comparison kit's `engine` and `arms` folders together.
@@ -91,8 +97,8 @@ spike or missing control. No TITAN RTX results have yet been obtained.
 Kit004 contains seven sources and 25 profiles. Its common mechanical recipe is
 `water_evaluation`; its botanical recipe is young woodland. It does not include
 the later Extended observer, Water Feel modes 1/2 supplement, complete nested
-publication timers, cache-off profiles or C2 production changes. Additional
-launchers have their own identities and execution receipts.
+publication timers, cache-off profiles or C2 production changes. Comparison Extras 001 supplies the separate cache-off and nested-timing launchers
+with their own identities and execution receipts. Water Feel remains under correction.
 
 Kit004 passed ZIP CRC, 13,148 immutable checks, 12,899 exact-source payload checks,
 seven actual integrity batchfiles and 25 Windows PowerShell 5 profile parses.

@@ -1,0 +1,38 @@
+{
+  "schema": "cybersand007.waterlab-constructor-parent-review.v1",
+  "accepted_main": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+  "c2": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+  "path": "godot/native_extension/cyber_demo_bridge.hpp",
+  "main_blob": "f52e5eecebe33f3682e9fa34d9d09704d048d541",
+  "c2_blob": "7d5e1951a7073c0e7648adebe968d660f9eda23a",
+  "functions": [
+    {
+      "name": "build_water_world",
+      "main_length": 7402,
+      "current_length": 7402,
+      "identical": true,
+      "config_excerpt": "auto config = adapter->world_->config();\n            CyberNativeCellWorld::select_gameplay_water(config, false);\n            config.transport_policy = cybersand::TransportPolicy::unpack(\n                {profile.ptr(), static_cast<std::size_t>(profile.size())});\n            config.physics_diagnostics = {};\n            config.physics_diagnostics.enabled = true;\n            config.interaction_policy = {};\n            config.water_experiment_policy = cybersand::WaterExperimentPolicy(\n                static_cast<std::uint8_t>(policy[1]),\n                static_cast<std::uint8_t>(policy[2]),\n                cybersand::WaterRestPolicy::CurrentNormalizedV1);\n            config.liquid_solver_policy = liquid_policy;\n            config.maximum_rule_radius = static_cast<std::int32_t>(maximum_rule_radius);\n            "
+    },
+    {
+      "name": "build_world",
+      "main_length": 1291,
+      "current_length": 1291,
+      "identical": true,
+      "config_excerpt": "auto config = adapter->world_->config();\n            CyberNativeCellWorld::select_gameplay_water(config, gameplay_water);\n            config.transport_policy = {}; // Ordinary demos retain production Baseline.\n            config.water_experiment_policy = cybersand::WaterExperimentPolicy{};\n            config.liquid_solver_policy = {};\n            // A default-family rebuild cannot inherit a PF-only C2048 budget.\n            config.pressure_gas_compartment_capacity = cybersand::PressureFlowParameters::kCompartmentCapacity;\n            config.maximum_rule_radius = CyberNativeCellWorld::kProtectedCurrentRuleRadius;\n            "
+    },
+    {
+      "name": "build_tuned_world",
+      "main_length": 1419,
+      "current_length": 1419,
+      "identical": true,
+      "config_excerpt": "auto config = adapter->world_->config();\n            CyberNativeCellWorld::select_gameplay_water(config, false);\n            config.transport_policy = cybersand::TransportPolicy::unpack(\n                {profile.ptr(),static_cast<std::size_t>(profile.size())});\n            config.physics_diagnostics = {}; config.physics_diagnostics.enabled = true;\n            config.interaction_policy = {};\n            config.water_experiment_policy = cybersand::WaterExperimentPolicy{};\n            config.liquid_solver_policy = {};\n            // A default-family rebuild cannot inherit a PF-only C2048 budget.\n            config.pressure_gas_compartment_capacity = cybersand::PressureFlowParameters::kCompartmentCapacity;\n            config.maximum_rule_radius = CyberNativeCellWorld::kProtectedCurrentRuleRadius;\n            auto candidate=cybersand::demo::construct(config,\n                {rectangles.ptr(),static_cast<std::size_t>(rectangles.size())});\n            install(*adapter.ptr(),std::move(candidate));\n            return true;\n        } catch(const std::exception& error) { error_=error.what(); return false; }\n    "
+    },
+    {
+      "name": "import_level",
+      "main_length": 1161,
+      "current_length": 1161,
+      "identical": true,
+      "config_excerpt": "// CYSD1 encodes the legacy finite level, including its narrow Water carrier.\n            auto config = adapter->world_->config();\n            CyberNativeCellWorld::select_gameplay_water(config, false);\n            config.liquid_solver_policy = {};\n            // A default-family rebuild cannot inherit a PF-only C2048 budget.\n            config.pressure_gas_compartment_capacity = cybersand::PressureFlowParameters::kCompartmentCapacity;\n            config.maximum_rule_radius = CyberNativeCellWorld::kProtectedCurrentRuleRadius;\n            "
+    }
+  ]
+}

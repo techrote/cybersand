@@ -52,7 +52,7 @@
       "disposition": "OPTIONAL",
       "configuration": "Default OFF; rgba-only or render-union profile",
       "user_facing_benefit": "Same material evaluation and final pixels with one cached sample instead of RGB/alpha pair",
-      "performance_effect": "33 numerical compact cases passed on Linux and Windows ANGLE/WARP; paired/RGBA decoded frames equal at recorded precision. Conditional cap issue at480x270 Water Feel modes1/2; actual public Apply/reset four-cell supplement running. Physical gain unmeasured.",
+      "performance_effect": "33 compact numerical rendered cases passed on Linux and Windows ANGLE/WARP. Conditional storage-cap benefit at 480x270 Water Feel modes1/2 remains source-demonstrated. The four actual public Apply/reset controls failed before timing because of inherited PF bulk constructor options; zero accepted frame populations. A separate native correction is being developed. No physical GPU gain has been established.",
       "conditions_and_limits": "Ordinary PF mode0 already fits the paired cache at the tested normal view. The capacity cliff applies to Water Lab coverage/oriented modes1/2. Full-history original tolerance results must not be described as bit-exact. Physical performance remains unmeasured."
     },
     {

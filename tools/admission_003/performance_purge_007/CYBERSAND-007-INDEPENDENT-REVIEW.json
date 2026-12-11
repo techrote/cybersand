@@ -1,0 +1,113 @@
+{
+  "schema": "cybersand007.parent-independent-review.v1",
+  "as_of_utc": "2026-12-11T02:57:00Z",
+  "reviewer": "supervising parent, independently fetched public source and hosted receipts",
+  "c2": {
+    "source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+    "godot_tree": "ee4fcd87a78e5105663fe130a65fb2d4e31b2d35",
+    "compared_to": "cb372da107f94e37d151ad29543889fec035fc38",
+    "files": [
+      {
+        "path": "godot/scripts/physical_usable_runtime.gd",
+        "sha": "1e6ef822045bbf3827c90973bfadaceac427eaae",
+        "additions": 8,
+        "deletions": 1
+      },
+      {
+        "path": "godot/scripts/simulation_worker.gd",
+        "sha": "e83b303972b903f67ab8745f24ccb60351da2e9d",
+        "additions": 2,
+        "deletions": 2
+      },
+      {
+        "path": "godot/scripts/usable_runtime.gd",
+        "sha": "f5781ce29fde5f380dd9f7ffa50d01f852fd6b18",
+        "additions": 6,
+        "deletions": 0
+      }
+    ],
+    "integration_checkpoint": "946946c5f4f2d2de1d0d2b3ab40d31921bec76e6",
+    "exact_full_godot_tree_match": true,
+    "source_no_blocker": true,
+    "independently_read_execution": {
+      "run": 48699589490,
+      "job": 149695514449,
+      "controls": {
+        "generation": 24,
+        "step": 268,
+        "response_retirement": 118,
+        "mechanical_lifecycle": 156,
+        "main60": 125,
+        "failures": 0,
+        "original_assertions_and_watchdogs_unchanged": true
+      },
+      "ordinary": [
+        {
+          "profile": "candidate",
+          "status": "PASS",
+          "returncode": 0,
+          "readiness_ok": true,
+          "generation": 2,
+          "first_draw_generation": 2,
+          "first_requested_world_drawn": true,
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+          "log_sha256": "a6dc8f34a584eb0fa0692a173df19f3d6801abc75769e12d614b58060803120c"
+        },
+        {
+          "profile": "literal",
+          "status": "PASS",
+          "returncode": 0,
+          "readiness_ok": true,
+          "generation": 2,
+          "first_draw_generation": 2,
+          "first_requested_world_drawn": true,
+          "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
+          "log_sha256": "f8a0e3e3c00951e5107c3957f5a333ea8a05ab4ca80fcda8a0c47d09db30ccda"
+        }
+      ],
+      "immutable_files": 1927
+    },
+    "adverse": "One-actor worst snapshot block mean20.250us vs18.9375us retained; no individual latency or physical FPS claim."
+  },
+  "supplement": {
+    "source": "71669de7f7f42a8dcde28394c540a39fe8624bb5",
+    "manifest_sha256": "e1c476062d7e03116096ff65eef1fec5b0116c0c459e0f85426f68831ac02d33",
+    "launcher_blob": "f2729131aaf6c28133a4c9ecef294d57ccbfe7b7",
+    "observer_blob": "8521919ce8eab3009f4dd2eff387c901e8f4a35b",
+    "source_no_blocker": true,
+    "checks": [
+      "Original immutable manifest/payload verification before and after",
+      "Actual effective workers, frame cap,60Hz,32768cap,renderer/output",
+      "Stable generation/no worker failure; accepted uploads and >=80% draw window",
+      "Actual hardware classification with optional target requirement; no software request",
+      "Known renderer environment override names cleared/restored, not dumped"
+    ],
+    "run": 48700896536,
+    "job": 149699927806,
+    "status": "PASS",
+    "physical_acceptance": false
+  },
+  "waterlab": {
+    "original_failures": 4,
+    "accepted_frames": 0,
+    "original_failure_artifact": 16480313575,
+    "readback_run": 48700107294,
+    "source_review": "WATERLAB-CONSTRUCTOR-SOURCE-REVIEW-007.json",
+    "constructor_candidate": "c09271a33dbb1fc3352ea8ae6603ba03f00ed623",
+    "constructor_header": "64480b84a01e45bdc19cd41eaa62efbce280657a",
+    "source_review_result": "No blocker to bounded native build/test: normalization touches only candidate-local incompatible construction options; original validation and atomic swap remain.",
+    "execution_status": "native constructor candidate not yet executed",
+    "selection": false
+  },
+  "restrictions": {
+    "merge": false,
+    "ready": false,
+    "main_advance": false,
+    "physical_gpu_acceptance": false,
+    "original_mature": "FAIL retained",
+    "full_original_campaign": "NOT RERUN",
+    "cold90": "NOT SATISFIED"
+  }
+}

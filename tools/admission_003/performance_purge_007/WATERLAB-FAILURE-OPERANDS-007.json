@@ -557,5 +557,12 @@
         "micro_error": "pressure bulk transport requires PressureFlow Water, no wave_flow and <= 4x4 activity blocks per chunk"
       }
     }
-  ]
+  ],
+  "readback_artifact": {
+    "id": 16481790195,
+    "bytes": 171628,
+    "sha256": "605fca3a9129f283e63784a90d496d70bb0a0de86db2947adf7d6b7c9b7bd152",
+    "url": "https://github.com/techrote/cybersand/actions/runs/48700107294/artifacts/16481790195"
+  },
+  "inherited_source_review": "WATERLAB-CONSTRUCTOR-SOURCE-REVIEW-007.json"
 }

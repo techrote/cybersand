@@ -254,9 +254,36 @@ profile-reader defect and is superseded for use.
 Kit004 does not contain the later Extended observer, actual Water Feel modes1/2
 supplement, complete per-upload nested diagnostic observer or palette-cache-off
 profiles. Its common mechanical recipe is `water_evaluation`, and its botanical
-recipe is young woodland. Separate additive launchers are being prepared; they
-will receive distinct identities and execution receipts before delivery. Sealed
-Kit004 is not modified in place.
+recipe is young woodland. A separately sealed cache/publication add-on is now delivered, as described below.
+The Water Feel supplement remains under correction. Sealed Kit004 is not modified
+in place.
+
+## Delivered cache and publication add-on
+
+[Comparison Extras 001](https://github.com/techrote/cybersand/actions/runs/48700896536/artifacts/16481073047)
+adds six external configurations for Kit004's exact B and `cb372...` sources.
+Its `000CACHE-COMPARE.bat` compares literal and existing cache-off paths;
+`001PUBLICATION-DIAGNOSTIC.bat` compares publication observation off/on.
+Extract it separately and select the existing kit folder when prompted.
+No original application file or sealed profile is changed.
+
+The 23,896-byte inner ZIP SHA256 is
+`b4c59b8a8f00659aeb479f55f2cc7b3fe8ce00c0349e8885ac7ff8899b7e8768`.
+The executed helper source is `71669de7f7f42a8dcde28394c540a39fe8624bb5`.
+[Windows run 48700896536](https://github.com/techrote/cybersand/actions/runs/48700896536)
+passed native PowerShell 5 parsing, actual integrity batchfile and authenticated
+plan checks, followed by only two new cache-off application processes. B and
+the earlier selected source each retained three draw intervals and ten native
+ticks in their requested five-second window, with actual cache inactive,
+zero natural exit and all 1,910/1,920 original immutable files unchanged.
+
+These deliberately small WARP populations establish functional operation only.
+The complete external publication observer is byte-identical to the already
+executed `a5a7179...` OFF/ON control. This add-on's publication plan was checked
+without repeating that application campaign. Full frame/upload populations,
+accepted-work checks, images, source seals and actual adapter classification are
+retained. It does not include the evolving Water Feel or C2 source changes.
+See [the exact product and controls](CYBERSAND-007-COMPARISON-EXTRAS.json).
 
 ## Focused correctness and adverse evidence
 
@@ -389,7 +416,10 @@ an actual rejected transition, not evidence of slow Water rendering. The origina
 bootstrap, full contexts and all four failure operands are in the authenticated
 artifact; a concise exact extract is [here](WATERLAB-FAILURE-OPERANDS-007.json).
 
-A separate scoped application correction is under investigation. The helper will
+The parent independently compared all four relevant bridge constructors, including
+legacy level import: their entire bodies are byte-identical in accepted main and
+C2. This is an inherited defect. A separate scoped native correction is under
+investigation and requires a genuinely rebuilt DLL. The helper will
 not silently switch to a different bootstrap, weaken its assertions or lengthen
 the timeout to make this defect disappear. Navigation and control visibility
 passed earlier, but those checks did not exercise Apply. C2 does not change this
