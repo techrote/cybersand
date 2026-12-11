@@ -4,11 +4,30 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-09
+last-reviewed: 2026-12-11
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
+
+## Performance purge 007 — experimental selection and explicit hold
+
+**Current experimental selection; no accepted-main promotion:** the recommended
+standalone is `311da0ce`, described in the
+[canonical 007 route](../operations/performance-purge-007.md).
+Accepted main remains `05e8049054bc3b7ef8c87a809ffd1c57fcba972e`.
+The successor has genuine `7e7eb82` native bytes, passed ordinary portable
+controls and passed its focused owner, original pause/Step and four public Water
+cells. Eight original `8eed45fa` controls remain predecessor evidence. Sealed
+C2/Kit004/earlier Water products remain recoverable comparisons. Original Mature
+failure, cold startup, full applicable platform scope and physical-owner
+acceptance remain distinct from these focused passes.
+
+The new native artifact does not rewrite the committed B runtime publication.
+Run the original repository checker and retain any input/provenance failure
+beside the separate candidate-custody result. The owner has **withheld merge
+authorization**, superseding earlier conditional grants for PR #966. Keep
+Draft/HOLD regardless of CI outcome.
 
 ## PressureFlow renaissance production admission — 2026-12-04
 

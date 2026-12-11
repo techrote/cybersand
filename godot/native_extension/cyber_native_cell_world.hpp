@@ -552,6 +552,7 @@ private:
 
     [[nodiscard]] static bool character_box_collides_in(const cybersand::World* world, Vector2i extent, Vector2 origin, Vector2 size, std::int64_t mode);
     static void select_gameplay_water(cybersand::WorldConfig& config, bool enabled);
+    static void discard_incompatible_pressure_options(cybersand::WorldConfig& config);
     void create_world();
     void retire_liquid_construction_identity();
     void reset_demo_coupling_parameters() noexcept;

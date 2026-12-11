@@ -6,7 +6,7 @@ status: Current
 scope: Current C ABI, procedural-generation C++/Godot surfaces and private packed layouts; proposed gameplay/reconfiguration contracts remain distinct
 keywords: [C API v2, material_info_v3, material_info_v4, body packet, INPUT_STRIDE, RG8, gameplay command]
 related-documents: [../architecture/data-ownership-and-lifetimes.md, ../architecture/simulation-tick-and-threading.md, ../architecture/rendering-and-gameplay-bridges.md, level-saves-and-replay.md, ../architecture/pressure-optimization.md]
-last-reviewed: 2026-12-07
+last-reviewed: 2026-12-11
 ---
 
 # Interfaces and message contracts
@@ -337,6 +337,13 @@ not complete replay capture or process-memory accounting.
 `request_render_full_refresh` are GDScript methods, not a stable native ABI.
 Web calls its exclusive native adapter synchronously and does not instantiate
 this worker protocol. Source: [simulation_worker.gd](../../godot/scripts/simulation_worker.gd).
+
+**007 experimental successor:** `workbench_pause_request_serial()` returns the
+mutex-protected submitted frame-Pause ticket. The existing worker-exclusive
+`lab_context.workbench_pause_ack_serial` now appears in common Water/Workbench
+publication; its meaning and writers are unchanged. A consumer still needs the
+actual submitted ticket, paused state and applicable generation/control fences.
+Absence is not success. See the [threading contract](../architecture/simulation-tick-and-threading.md#current-desktop-worker-loop).
 Ownership and timing are defined by [lifetimes](../architecture/data-ownership-and-lifetimes.md)
 and [step order](../architecture/simulation-tick-and-threading.md).
 
@@ -1515,6 +1522,17 @@ and add `accepted`, `consumed`, `reason`, `changed_cells`, worker tick, charge a
 cooldown. `accept_equipment_feedback` admits only matching current identity and
 new readback; a matching pending token is consumed before applying recoil.
 Refused use cannot apply recoil or silently change item ownership.
+
+**007 C2 copy implementation retained in the selected successor:** owner-local
+`CyberPhysicalUsableRuntime.advance()` performs the same physical engine
+operation as `step()` without constructing a discarded return snapshot.
+The existing public `step()` continues returning its detached snapshot.
+Only the worker's two ignored-return calls use `advance()`; the completed
+publication boundary still obtains `physical_snapshot()`. Its actor rows and
+all other published owner collections remain detached. See
+[physical usable runtime](../../godot/scripts/physical_usable_runtime.gd),
+[shared snapshot assembly](../../godot/scripts/usable_runtime.gd) and the
+[source-specific comparison scope](../operations/performance-purge-007.md#selected-experimental-scope).
 
 `observation.equipment` exposes the physical grip/body pose, current and requested
 aim, limits, clearance, release/reattach readiness, selected usable, cooldown,

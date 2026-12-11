@@ -1603,24 +1603,40 @@ func water_controlled_run_active() -> bool:
 func water_lab_apply_result(result: Dictionary, blind_label: String = "") -> void:
 	if not result.get("ok",false): return
 	if not _water_blind_application_allowed(result,blind_label): return
+	if not pending_water_apply.is_empty(): return
 	if _liquid_water_active and tower_context.get("water_active",false):
 		_apply_prepared_liquid_water(microscenario_liquid_policy,microscenario_liquid_setup.get("normalization","") == "water-normalize-v1",
 			int(microscenario_liquid_setup.get("maximum_rule_radius",2)),result)
 		return
-	_force_sampled_player_for_lab()
 	var checked: Dictionary=CyberWaterExperimentProfiles.resolve({},{},result.policy)
 	if not checked.get("ok",false) or str(checked.hash)!=str(result.hash): return
 	var recipe: Dictionary=CyberWaterFeelScenarios.recipe(
 		str(checked.policy.scenario_id),int(checked.policy.seed))
 	if recipe.is_empty(): return
+	if workbench_mechanical_active() or workbench_mechanical_replacement_required():
+		microscenario_error = "Replace the Structures session before applying Water Feel; current owner retained"
+		return
+	if has_method(&"persistent_operation_allowed"):
+		var refusal: String = call(&"persistent_operation_allowed","replace_world",CyberMicroScenarioCatalogue.water(checked))
+		if not refusal.is_empty():
+			microscenario_error = refusal
+			return
+	var previous_generation: int = int(simulation_worker.paint_state().get("generation",
+		latest_snapshot.physics_world_generation if latest_snapshot != null else -1))
+	if previous_generation < 0: return
 	var previous_paused: bool=paused
+	_microscenario_request_serial = maxi(_microscenario_request_serial,
+		int(tower_context.get("scenario_request_serial",0))) + 1
 	pending_microscenario_apply.clear()
 	paused=true
+	if physical_actor_session != null: physical_actor_session.set_suspended(true)
 	pending_water_apply={"result":result.duplicate(true),"recipe":recipe.duplicate(true),
 		"blind_label":blind_label,"hash":str(checked.hash),
+		"serial":_microscenario_request_serial,"previous_generation":previous_generation,
 		"previous_paused":previous_paused}
 	tower_command({
 		"water_reset":true,
+		"scenario_request_serial":_microscenario_request_serial,
 		"water_policy":checked.policy,
 		"water_policy_hash":checked.hash,
 		"water_policy_provenance":result.get("provenance",{}),
@@ -1717,6 +1733,18 @@ func tower_command(command: Dictionary) -> bool:
 	if command.has("step"): paused = true
 	var request: Dictionary = command.duplicate(true)
 	request["scenario_mode"] = microscenario_mode
+	if request.has("water_reset") and not pending_water_apply.is_empty():
+		# This existing public command boundary also binds legacy pending
+		# rejection requests. Unticketed snapshots never receive authority.
+		if not pending_water_apply.has("serial"):
+			var generation: int = int(simulation_worker.paint_state().get("generation",
+				latest_snapshot.physics_world_generation if latest_snapshot != null else -1))
+			if generation < 0: return false
+			_microscenario_request_serial = maxi(_microscenario_request_serial,
+				int(tower_context.get("scenario_request_serial",0))) + 1
+			pending_water_apply["serial"] = _microscenario_request_serial
+			pending_water_apply["previous_generation"] = generation
+		request["scenario_request_serial"] = int(pending_water_apply.serial)
 	simulation_worker.queue_lab(request)
 	return true
 
@@ -2871,6 +2899,9 @@ func _physics_process(_delta: float) -> void:
 		workbench_mechanics.physics_tick()
 		return
 	if workbench_mechanical_replacement_required(): return
+	# Retain the old physical graph without stepping or publishing its body
+	# sample while the exclusive native owner decides the Water replacement.
+	if not pending_water_apply.is_empty(): return
 	if _flight_pacing: _service_held_flight_callback()
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("physics_callback_entry", Time.get_ticks_usec(), null,
@@ -4332,6 +4363,52 @@ func consume_worker_snapshot() -> void:
 	_consume_worker_snapshot(snapshot)
 
 
+func _reconcile_water_apply(snapshot: CyberSimulationSnapshot) -> void:
+	if snapshot == null or pending_water_apply.is_empty() \
+		or not pending_water_apply.has("serial") or not pending_water_apply.has("previous_generation"): return
+	var context: Dictionary = snapshot.lab_context
+	# These are the worker's existing completed request fields. A prior
+	# same-policy Reset or refusal is not this request's acknowledgement.
+	if int(context.get("scenario_request_serial",0)) != int(pending_water_apply.serial): return
+	if not bool(context.get("scenario_request_applied",false)):
+		paused=bool(pending_water_apply.get("previous_paused",true))
+		pending_water_apply.clear()
+		if physical_actor_session != null: physical_actor_session.set_suspended(paused)
+		update_worker_frame_state()
+		if not paused and _workbench_frame_error.is_empty(): _publish_physical_body_state()
+		return
+	if not context.get("water_active",false) \
+		or str(context.get("water_policy_hash","")) != str(pending_water_apply.hash) \
+		or snapshot.physics_world_generation <= int(pending_water_apply.previous_generation):
+		return
+	var applied: Dictionary=pending_water_apply
+	var recipe: Dictionary=applied.recipe
+	# Native admission has completed. Retire the old graph on its owning
+	# main thread, before installing the registered Water body layout.
+	_force_sampled_player_for_lab()
+	water_policy_resolved=applied.result.duplicate(true)
+	_liquid_water_active = false
+	water_policy_available=true
+	water_active_blind_label=str(applied.blind_label)
+	microscenario_definition=CyberMicroScenarioCatalogue.water(applied.result)
+	microscenario_liquid_policy=null
+	microscenario_liquid_setup={}
+	var extent := Vector2i(CyberCellWorld.WORLD_WIDTH,CyberCellWorld.WORLD_HEIGHT)
+	if world_extent != extent:
+		world_extent = extent
+		image = Image.create_empty(extent.x,extent.y,false,render_image_format)
+		create_render_textures()
+		world_view.texture = null if _initial_workbench_presentation_pending else texture
+		configure_material_textures(world_shader)
+	tower_active=true
+	current_view_size=Vector2i(480,270)
+	camera_follow_enabled=false
+	camera_origin=Vector2(recipe.camera_origin)
+	character_position=Vector2(recipe.player_start)
+	$Layout/Title.text="CYBERSAND / EXPERIMENT TOWER / WATER FEEL"
+	_activate_water_body_scenario(bool(recipe.body_enabled))
+	pending_water_apply.clear()
+
 func _consume_worker_snapshot(snapshot: CyberSimulationSnapshot) -> void:
 	if snapshot == null or _consuming_worker_snapshot:
 		return
@@ -4408,27 +4485,7 @@ func _consume_worker_snapshot(snapshot: CyberSimulationSnapshot) -> void:
 		microscenario_capture_seen = capture_serial
 		_write_microscenario_capture(tower_context.micro_capture)
 	_reconcile_water_exit(tower_context)
-	if not pending_water_apply.is_empty():
-		if tower_context.get("water_active",false) and str(
-			tower_context.get("water_policy_hash",""))==str(pending_water_apply.hash):
-			var applied: Dictionary=pending_water_apply
-			var recipe: Dictionary=applied.recipe
-			water_policy_resolved=applied.result.duplicate(true)
-			_liquid_water_active = false
-			water_policy_available=true
-			water_active_blind_label=str(applied.blind_label)
-			tower_active=true
-			current_view_size=Vector2i(480,270)
-			camera_follow_enabled=false
-			camera_origin=Vector2(recipe.camera_origin)
-			character_position=Vector2(recipe.player_start)
-			$Layout/Title.text="CYBERSAND / EXPERIMENT TOWER / WATER FEEL"
-			_activate_water_body_scenario(bool(recipe.body_enabled))
-			pending_water_apply.clear()
-		elif ("rejected" in str(tower_context.get("status","")).to_lower()
-			or "requires" in str(tower_context.get("status","")).to_lower()):
-			paused=bool(pending_water_apply.get("previous_paused",true))
-			pending_water_apply.clear()
+	if not pending_water_apply.is_empty(): _reconcile_water_apply(snapshot)
 	if tower_context.has("profile"): tower_profile = tower_context.profile
 	var published_player_profile: Dictionary = tower_context.get(
 		"player_environment_profile",
@@ -6974,7 +7031,7 @@ func _record_workbench_presentation_sample(sample: Dictionary) -> void:
 
 
 func _publish_physical_body_state() -> void:
-	if workbench_mechanical_active(): return
+	if workbench_mechanical_active() or not pending_water_apply.is_empty(): return
 	if shared_workbench != null and microscenario_definition.get("id","") == CyberMicroScenarioContract.WORKBENCH_ID:
 		if physical_actor_session != null:
 			var sample: Dictionary = physical_actor_session.pack_workbench_sample()

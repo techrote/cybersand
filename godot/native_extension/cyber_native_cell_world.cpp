@@ -439,6 +439,23 @@ void CyberNativeCellWorld::create_world() {
     }
 }
 
+// These are candidate-local construction options. A non-PressureFlow
+// destination cannot inherit PF-only bulk state or the C2048 reservation.
+// Retain compatible explicit PF settings; native admission still validates
+// the complete candidate before the existing atomic install swap.
+void CyberNativeCellWorld::discard_incompatible_pressure_options(cybersand::WorldConfig& config) {
+    const auto water = config.liquid_solver_policy.assignment(
+        static_cast<std::uint16_t>(cybersand::Material::Water));
+    const bool pressure_water = water &&
+        water->family == cybersand::LiquidSolverFamily::PressureFlowV1;
+    if (!pressure_water || !config.wave_flow.enabled) config.bulk_pressure_pockets = false;
+    if (pressure_water) return;
+    config.pressure_gas_compartment_capacity = cybersand::PressureFlowParameters::kCompartmentCapacity;
+    config.pressure_bulk_transport = false;
+    config.pressure_bulk_ballistic_pour = 0;
+    config.pressure_bulk_inertia = false;
+}
+
 void CyberNativeCellWorld::select_gameplay_water(cybersand::WorldConfig& config, bool enabled) {
     if (enabled || config.wave_flow.enabled) config.ballistic_water = {};
     config.wave_flow = {};
@@ -521,8 +538,7 @@ bool CyberNativeCellWorld::reset_demo_world(bool gameplay_water) {
             config.water_experiment_policy = cybersand::WaterExperimentPolicy{};
         }
         select_gameplay_water(config, gameplay_water);
-        // Resetting to FreeMass also retires the PF-only gas-capacity profile.
-        config.pressure_gas_compartment_capacity = cybersand::PressureFlowParameters::kCompartmentCapacity;
+        discard_incompatible_pressure_options(config);
         config.maximum_rule_radius = kProtectedCurrentRuleRadius;
         if (workbench_) {
             config.maximum_chunk_count = 128;

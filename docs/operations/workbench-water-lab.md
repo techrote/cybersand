@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 canonical-for: [workbench-water-lab-controls]
 scope: Water Lab controls, existing Wave behavior and candidate PF renaissance construction overrides
-last-reviewed: 2026-12-04
+last-reviewed: 2026-12-11
 related-documents: [wave-flow-evaluation.md, ../architecture/wave-flow-v1.md, ../architecture/pressure-optimization.md, ../reference/configuration-reference.md]
 ---
 
@@ -51,6 +51,23 @@ Remembered Water parameters return only where they belong to Water or to a
 currently dormant family; an already active shared family keeps its current
 parameters, including its defaults. Native validation still decides admission.
 The [water ramp evaluation](../audits/2026-11-19-wave-water-ramp-003.md) compares the fresh settings against Sloshy + Max over-ledge on the same authored canvas.
+
+## Ordinary Water Feel transition candidate — 007
+
+The separate [007 Water successor](performance-purge-007.md#workbench-to-water-feel-successor)
+repairs the existing ordinary Water Feel Apply/Reset path after an explicit PF
+Workbench session. It preserves the PF launch settings and native validation;
+destination-incompatible PF construction options are cleared only in a private
+candidate. Refused preparation retains the old World and main-thread actor
+owner. Accepted installation requires the actual request serial and new
+generation before Main retires that owner and restores the Water presentation
+extent. A second pending Apply is refused.
+
+This is a source-specific experimental correction, not a new solver, alternate
+Water Lab menu or accepted default. Original public-controller and native
+controls retain their original scope. The `311da0ce` owner/pause/four-cell
+follow-up passed on hosted Windows; physical Windows/NVIDIA evaluation,
+broader platform qualification and accepted-main admission remain separate.
 
 ## PressureFlow renaissance controls
 

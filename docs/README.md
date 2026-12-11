@@ -4,7 +4,7 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-12-09
+last-reviewed: 2026-12-11
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
@@ -15,9 +15,13 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 The [007 owner route](operations/performance-purge-007.md) preserves PR #966 as
 Draft/HOLD and compares accepted main, published B and isolated experimental
 configurations. Hardware-accelerated Windows gameplay is the graphical
-performance authority. The experimental default simplifies two exact CPU
-operations while retaining graphical features; 006A/006B/006C and compact palette
-alternatives remain explicit comparisons. The [feature decisions](../tools/admission_003/performance_purge_007/CYBERSAND-007-FEATURE-DECISION-MATRIX.json)
+performance authority. Selected experimental `311da0ce` retains graphical
+features, C2's exact CPU image/copy changes, and corrected Water constructor,
+owner-handoff and pause-acknowledgement paths. Its focused application and
+ordinary portable controls passed; earlier C2/Kit004/`8eed45fa` products remain
+sealed comparisons. Its genuine `7e7eb82` native runtime is an explicit
+experimental overlay, not accepted runtime publication. 006A/006B/006C
+and compact palette alternatives remain separately selectable comparisons. The [feature decisions](../tools/admission_003/performance_purge_007/CYBERSAND-007-FEATURE-DECISION-MATRIX.json)
 and [regression map](../tools/admission_003/performance_purge_007/CYBERSAND-007-PERFORMANCE-REGRESSION-MAP.json)
 separate measured costs, inherited mechanisms and unresolved physical decisions.
 No merge or Ready transition is authorized.

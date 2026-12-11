@@ -2,9 +2,9 @@
   "schema": "cybersand007.native-git-scope-successor-review.v1",
   "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
   "prior_candidate": "8eed45faa2033888e109a1a907e84950cec386f6",
-  "candidate_source": "5f1f260aa4067f2a7ff6d15bbc8aac24e59e77db",
-  "candidate_tree": "bd4946489c2aee02138039933bf5079969dfc74b",
-  "candidate_godot_tree": "857687808d0baa1717b62724a998398e4cff120a",
+  "candidate_source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+  "candidate_tree": "40a3a1639493967862c950aaf5d8a23217368def",
+  "candidate_godot_tree": "de1dcdf3ee69ec53a7a8df2efb0e0b409a37e31e",
   "method": "Exact ancestor comparison and pre-existing direct12-scope Git identity; both changed files are outside every native/build custody scope.",
   "changed_paths": [
     "godot/scripts/simulation_worker.gd",
@@ -91,5 +91,6 @@
   "status": "PASS source equivalence",
   "runtime_working_bytes_guard_required": true,
   "native_rebuild": false,
-  "physical_acceptance": false
+  "physical_acceptance": false,
+  "final_observer_change": "Test-only child adds actual reference-body and pause-ticket operands; same production worker ab22c11d87f48c7aac584987ba4f24437450e7f2."
 }

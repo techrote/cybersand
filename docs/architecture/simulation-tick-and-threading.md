@@ -6,7 +6,7 @@ status: Current
 scope: Desktop, Web and native stage ordering, fixed quanta, failure behavior and permitted thread access
 keywords: [fixed tick, desktop worker, Web synchronous, Rapier order, character order, tick failure, backlog]
 related-documents: [data-ownership-and-lifetimes.md, determinism-and-boundary-transfers.md, rigid-body-and-cellular-coupling.md, ../operations/web-threading.md]
-last-reviewed: 2026-12-07
+last-reviewed: 2026-12-11
 ---
 
 # Simulation tick and threading
@@ -174,6 +174,16 @@ fence inactive (`lockstep_fence_active` false: labs, MicroScenarios, prepared
 liquid), main does not hold and counts an unfenced step. The default launch
 keeps the asynchronous pacing above. See
 [coupled desktop determinism](determinism-and-boundary-transfers.md#coupled-desktop-determinism--2026-11-06).
+
+**007 experimental Water successor:** the existing
+`lab_context.workbench_pause_ack_serial` is published for Water as well as
+Workbench snapshots. Frame Pause requests already use that monotonic counter
+across owner modes. Its existing owner writers remain unchanged, including the
+generic requirement for a paused turn with no native tick; no Step ticket or
+ticking snapshot is reclassified. `SharedWorkbench.toggle_pause()` submits
+frame state synchronously before a caller can read the new request serial.
+The [source review and actual application scope](../operations/performance-purge-007.md#workbench-to-water-feel-successor)
+preserve the earlier missing-field failures and exact predicates.
 
 ### Short worker poll waits
 

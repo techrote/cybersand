@@ -4,11 +4,26 @@ status: Current
 document-kind: guide
 scope: Short onboarding sequence and checkpoint protocol; product intent, source identity and contracts have canonical homes
 canonical-for: [development-onboarding]
-last-reviewed: 2026-12-09
+last-reviewed: 2026-12-11
 related-documents: [source-checkpoint-and-recovery.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, microscenarios-programme.md, development-claims-remediation-programme.md, water-hybrid-pressure-extension-programme.md, github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Development handover
+
+## Performance purge 007 — superseding owner mandate
+
+The 10 December mandate expressly withdraws previous conditional merge
+authorization. Continue `integration/admission-003-performance-purge-007` under
+PR #966 as **Experimental / Draft / HOLD**. Do not mark Ready, merge or promote
+defaults from a successful gate. The earlier completion-through-merge wording
+below records that earlier assignment and grants no present authority.
+
+Use the [007 owner route](performance-purge-007.md) for selected experimental
+`311da0ce`, retained C2 comparisons, genuine `7e7eb82` runtime identity and
+unresolved gates. Ordinary portable and focused owner/pause/four-cell controls
+passed in separate hosted runs; eight original `8eed45fa` controls remain
+predecessor evidence, not new execution on this successor. Preserve original failed Mature and pause observations,
+the 006B participation differences and all historical source/runtime records.
 
 ## Cumulative foundation definitive admission 003 — 2026-12-06
 

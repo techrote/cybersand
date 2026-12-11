@@ -1,13 +1,16 @@
-# CyberSand 007 — performance purge, working engineering report
+# CyberSand 007 — performance purge and delivered experimental candidate
 
 **Experimental / Draft / HOLD. No merge authorization.** Updated after the
-published Windows comparison kit and focused original controls. Main and PR #966
-remain unchanged. Hardware gameplay acceptance is outstanding.
+published Windows comparison kit, selected Water Lab Candidate 002, and its
+focused owner/pause/Step/public Water controls. Main and PR #966 remain unchanged.
+Hardware gameplay acceptance is outstanding.
 
 **Comparable reference product:** [seven-source Windows Comparison Kit004](https://github.com/techrote/cybersand/actions/runs/48694062055/artifacts/16478630533),
 200,105,780-byte inner ZIP, SHA256
 `6188e6c2dd7617d392e2e48284c9e856b463e7a8742e61ae6e6983c41de50620`.
-Extract the Actions wrapper and then the named kit ZIP. Run `000PLAY.bat`.
+Extract the Actions wrapper and then the named kit ZIP. Its `000PLAY.bat` opens
+the earlier `cb372...` comparison source; `001COMPARE.bat` selects its seven arms.
+The selected latest application is the separately sealed Candidate 002 below.
 The complete exact-source inventory, alternative standalone downloads and hashes
 are in [WINDOWS-PRODUCT-INDEX.json](WINDOWS-PRODUCT-INDEX.json).
 
@@ -22,19 +25,15 @@ frame benchmarking.
 
 ## Current product decision
 
-A separate [Workbench/Water Lab transition evaluator](https://github.com/techrote/cybersand/actions/runs/48705969633/artifacts/16484187542), application `8eed45f...`, is now available. Its genuine fresh native correction, both actual ordinary launch profiles and all 1,955 immutable file checks passed. Run48706916918 passed all eight unchanged original application controls and import, then failed the additive owner observer's type inference and all four later WaterLab pause acknowledgements. Initial Water installs were correct. A source-reviewed bounded successor fixes the omitted status field; its execution remains pending. C2 remains selected, and the8eed archive is preserved unchanged.
+**Selected experimental product: [Water Lab Candidate 002](https://github.com/techrote/cybersand/actions/runs/48711714219/artifacts/16485129541), application `311da0ce40a1f18a0913cead9e554f1f259e0502`.** Extract the named inner ZIP and run `000PLAY.bat`. Its Godot tree is `de1dcdf3ee69ec53a7a8df2efb0e0b409a37e31e`; its genuine native compiled source is `7e7eb82e0294cef0bb77d38a621ee171d1de5427`. These identities are distinct and remain explicit. It is a recommended experimental evaluator, not an accepted production default.
 
-The newly selected experimental CPU candidate is **C2, source `95016ffcb4cb6315a30498928ff9cd7ee1645e35`**.
-[Download its standalone Windows evaluator](https://github.com/techrote/cybersand/actions/runs/48699589490/artifacts/16481055979)
-and run `000PLAY.bat`. It retains the original graphical presentation and the earlier
-vapour-source classification and validated padded-row improvements. It additionally
-removes a discarded usable-owner snapshot and a duplicate actor-array copy.
-The sealed seven-source Kit004 retains `cb372...` as the exact earlier CPU reference.
-Its ordinary launcher has not been changed. Compact RGBA,
-006A Water-neighbour reuse, 006C exact upload reuse and 006C emission reuse are
-individually selectable, alongside their combined mode and the literal paths.
-The earlier sealed evaluator remains recoverable with its original profile.
-No graphical feature has been permanently removed or rejected on software data.
+Both actual packaged ordinary profiles and all 1,962 immutable file checks passed. The separate [focused application follow-up](https://github.com/techrote/cybersand/actions/runs/48712081208) passed the actual owner fixture (42 checks), unchanged paused-intent (302), unchanged Step-completion (268), and all four public Water Feel cells after a fresh import. Eight original controls on the preceding `8eed45fa` remain retained evidence on that source; they were not relabelled as new execution on311. The full original campaign, original Mature failure, cold90 and physical-owner acceptance remain separate.
+
+The selected source retains C2's structural copy improvements, native-image material classification and validated padded-row compaction. It also corrects the inherited incompatible Water construction options, retires the prior native/actor owner only after successful replacement, and publishes the existing pause acknowledgement in the common snapshot. No solver, native work, Step authority, image authority or capacity limit was relaxed. The fresh native build was necessary for the constructor correction; the subsequent two GDScript changes preserve all 163 native/build inputs and reuse that genuine runtime.
+
+[The earlier C2 evaluator](https://github.com/techrote/cybersand/actions/runs/48699589490/artifacts/16481055979), source `95016ffcb4cb6315a30498928ff9cd7ee1645e35`, remains the isolated CPU-copy comparison. [The preceding Water evaluator](https://github.com/techrote/cybersand/actions/runs/48705969633/artifacts/16484187542), source `8eed45fa`, remains sealed with its original overall application failure. Kit004 preserves accepted main, published B, all three exact donors, earlier007 and optional ABC.
+
+Both material histories, material finishes, HDR emission, glow and composition remain. Compact RGBA, 006A Water-neighbour reuse, 006C exact upload reuse and emission reuse remain independently selectable default-OFF alternatives. Optional 006B policies require its genuine native arm. No substantial graphical feature has been permanently removed or rejected on software-renderer data. The two standalone profiles retain all selected source corrections; `literal` changes only the documented rendering, seed-scan and padded-copy selectors. Source comparisons use the separately authenticated products.
 
 The compact writer stores straight RGBA16F with framebuffer blending disabled.
 It evaluates one material fragment and fetches one cached texel per sample,
@@ -182,7 +181,7 @@ Kit004 contains seven exact source arms and 25 profiles:
 | Exact 006B | `940f9b4e5731da2df3831e94fc73f01db6d38406` | `02ee99eb882890301af2946c4566ab8b64e587eb` |
 | Exact 006C | `97ade22179d0e3bfbed51e735a467394b6e61ba2` | Same genuine B native |
 | Kit004 earlier CPU candidate / C2 reference | `cb372da107f94e37d151ad29543889fec035fc38` | Same genuine B native |
-| New selected C2 standalone | `95016ffcb4cb6315a30498928ff9cd7ee1645e35` | Same genuine B native |
+| Retained C2 CPU-copy standalone | `95016ffcb4cb6315a30498928ff9cd7ee1645e35` | Same genuine B native |
 | Optional ABC comparison | `92a0f370a2bfe0acd7121483c4a8293ee16a0110` | Genuine `02ee99eb...` |
 
 Only 006B and ABC receive the explicitly authenticated original 006B producer
@@ -257,7 +256,7 @@ Kit004 does not contain the later Extended observer, actual Water Feel modes1/2
 supplement, complete per-upload nested diagnostic observer or palette-cache-off
 profiles. Its common mechanical recipe is `water_evaluation`, and its botanical
 recipe is young woodland. A separately sealed cache/publication add-on is now delivered, as described below.
-The Water Feel supplement remains under correction. Sealed Kit004 is not modified
+The public Water Feel supplement now passes on selected311. Its separate owner launcher is under bounded validation at this checkpoint. Sealed Kit004 is not modified
 in place.
 
 ## Delivered cache and publication add-on
@@ -372,7 +371,7 @@ published rows. The measured operations use a suspended owner frame. These are
 CPU copy/call timings, not native solver throughput or gameplay FPS; reported
 tails are distributions of 64-call block averages, not single-call latency.
 
-C2 is now the selected experimental CPU candidate and has a **separately sealed
+C2 remains the isolated CPU comparison retained in the selected311 source and has a **separately sealed
 Windows evaluator**. It is not part of immutable Kit004. The exact C2 run
 [48699589490](https://github.com/techrote/cybersand/actions/runs/48699589490) passed
 original generation 24, Step 268, response-retirement 118, six mechanical lifecycle
@@ -467,7 +466,7 @@ unknown costs, superseded packages and available recovery. PR#966 remains
 Draft/HOLD. Fresh explicit owner approval is required for any admission.
 
 
-## Water transition correction — native and portable passed, application adverse
+## Preserved first Water transition candidate — native and portable passed, application adverse
 
 The original four-cell Water Feel control failed all four actual Apply/reset cases before any accepted frame population. Its exact refusal exposed incompatible PressureFlow construction options surviving a legacy Water world replacement. Four Bridge constructors are byte-identical on accepted main and C2; the native reset has the same configuration-family problem. The first historical introduction has not been bisected. This is an inherited functional defect, not evidence of a 006C or C2 performance regression.
 
@@ -477,7 +476,7 @@ All five unchanged native controls passed: Water Feel host76, native body roster
 
 The failed309-check/32-failure first observer remains attached: it incorrectly treated get_cells()'s R8 material projection as RG8. Only that supplemental observer was corrected, with additional explicit RG8 packet checks; no original assertion or native implementation was changed. Two preceding source-closure setup failures also remain attached. The original five passing fixtures were authenticated rather than rerun. Full details and original adverse artifacts are in [NATIVE-CONSTRUCTOR-TRANSITION-007.json](NATIVE-CONSTRUCTOR-TRANSITION-007.json).
 
-The new standalone has passed the original integrity reader and both actual000PLAY profiles, with all1,955 files and its manifest unchanged. Original material-domain/cache source guards remained active and source-bound. These launch results used WARP and are not sustained FPS or cold90 qualification. The combined app control completed with eight unchanged original controls and import passing (884 counted assertions plus the Water controller). The additive owner fixture failed to parse due to an inferred Variant treated as an error. All four unchanged strict public WaterLab cells installed the correct world, policy and completed image, then failed the native Pause acknowledgement predicate after warmup. No timed frame population was accepted. C2 remains selected; native and ordinary-launch passes do not override this application failure.
+The new standalone has passed the original integrity reader and both actual000PLAY profiles, with all1,955 files and its manifest unchanged. Original material-domain/cache source guards remained active and source-bound. These launch results used WARP and are not sustained FPS or cold90 qualification. The combined app control completed with eight unchanged original controls and import passing (884 counted assertions plus the Water controller). The additive owner fixture failed to parse due to an inferred Variant treated as an error. All four unchanged strict public WaterLab cells installed the correct world, policy and completed image, then failed the native Pause acknowledgement predicate after warmup. No timed frame population was accepted. At that checkpoint C2 remained selected; native and ordinary-launch passes did not override the8eed application failure. The later separately named311 product is selected only after its affected application controls passed.
 
 ## 006B participation semantics and retained owner decision
 
@@ -489,7 +488,7 @@ For any future006B admission, the recommended owner decision is to treat these v
 
 ## Recoverable selected source and alternatives
 
-[Checkpoint013 source recovery](https://github.com/techrote/cybersand/actions/runs/48707143986/artifacts/16484044428) contains twelve independent binary patches against exact published B, selected reports and the original432-block actor-copy population. Each patch was applied to a fresh Git index and required to reproduce its complete recorded target tree. The selected C2, previous007, C1 ablation, ABC, all three donors, native/app/combined Water corrections and optional006B quiescence are included. This verification covers source recovery only.
+[Checkpoint013 source recovery](https://github.com/techrote/cybersand/actions/runs/48707143986/artifacts/16484044428) contains twelve independent binary patches against exact published B, selected reports and the original432-block actor-copy population. Each patch was applied to a fresh Git index and required to reproduce its complete recorded target tree. The then-selected C2, previous007, C1 ablation, ABC, all three donors, native/app/combined Water corrections and optional006B quiescence are included. The later sealed002 portable additionally retains its exact8eed-to311 patch, applied to a fresh Git index to reproduce full target tree40a3a1639493967862c950aaf5d8a23217368def. This verification covers source recovery only.
 
 The inner ZIP is5,055,627 bytes, SHA256 `b3c1e69b6e39dd3576136b48665bc720ac45d2d0cec9e01cf7bbaf83a110c91d`. Accepted main remains its exact repository/portable reference; an attempted reverse patch deleting B's unrelated historical evidence exceeded Git's patch limit and is not delivered. Earlier local-only alternatives remain in the authenticated recovery004 bundle; they are not falsely represented as public GitHub commits. Current hosted archives retain the stated11 March2027 expiry. Git-backed reports and source branches remain separately recoverable.
 
@@ -499,6 +498,23 @@ The inner ZIP is5,055,627 bytes, SHA256 `b3c1e69b6e39dd3576136b48665bc720ac45d2d
 
 Each initial Water install acknowledged generation4, native tick0, the intended mode1/2 and policy/recipe hash, and completed image serial4. The final native contexts were paused and Water-active at ticks660,553,520 and713. All four omitted `workbench_pause_ack_serial`; the unchanged helper reads a missing value as-1. Source inspection identifies the projection condition: the exclusive owner already advances its pause counter for generic paused non-stepping turns, but publishes it only when Workbench extent is nonzero. Correct legacy replacement now retires that extent. The proposed correction moves the existing scalar into common snapshot publication, preserving the actual request/ACK writers, Step fences and all original predicates. The failing raw did not separately record the submitted pause ticket, so the source explanation and the observed missing field are distinguished.
 
-The one-line additive observer parser correction explicitly annotates `WeakRef`; it changes no production code or assertion. These changes are not yet represented as passing or included in the sealed8eed product. The exact observations and original hashes are in [WATER-APPLICATION-FAILURE-OPERANDS-007.json](WATER-APPLICATION-FAILURE-OPERANDS-007.json). The eleven unticketed historical Step observations remain separate and unresolved.
+The one-line additive observer parser correction explicitly annotates `WeakRef`; it changes no production code or assertion. The sealed8eed product is unchanged. These bounded changes subsequently passed their explicitly affected controls in the separately named311 product. The exact observations and original hashes are in [WATER-APPLICATION-FAILURE-OPERANDS-007.json](WATER-APPLICATION-FAILURE-OPERANDS-007.json). The eleven unticketed historical Step observations remain separate and unresolved.
 
-The narrowly scoped successor `5f1f260aa4067f2a7ff6d15bbc8aac24e59e77db` (Godot tree `857687808d0baa1717b62724a998398e4cff120a`) has been independently source-reviewed by the parent and native specialist. Relative to8eed, only the existing scalar publication and the additive owner fixture change. Actual successor results and a separately named portable remain pending; source review is not execution acceptance.
+The source-reviewed intermediate5f1f260 was followed by final application311da0ce, which adds observation-only fields to the same new owner fixture. The final source still differs from8eed in exactly two Godot files. The complete worker diff mechanically reverses to its predecessor bytes. The parent and native specialist independently reviewed the bounded status change; the actual successor results are recorded below.
+
+
+## Selected successor — executed outcome and exact source
+
+The [new ordinary delivery run48711714219](https://github.com/techrote/cybersand/actions/runs/48711714219) executed both real `000PLAY.bat` profiles, each with a natural zero exit, requested-world generation2 and first draw of that generation. All1,962 immutable files, the package manifest and source-bound material guards remained exact. Its initial candidate run includes fresh import whereas literal follows a populated cache; their total durations cannot compare profile speed. These are ordinary readiness controls, not cold90 or sustained frame-rate qualification.
+
+The inner `CYBERSAND-007-WaterLab-Candidate-002-Windows.zip` is110,193,923bytes, SHA256 `1f0d00d371152073fe69546a200044cb9ec68605de9195b06cb58cc89d89a68c`. PACKAGE SHA256 is `367f7393c195198e844890ee3df15c22468a6668f64aacc0f8dd203ba7f15340`. The original genuine7e Windows DLL is SHA256 `275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e`. Original153-definition and full163-input guards bind it to311; Rapier retains its genuine ec375 identity. No new Linux7e runtime or accepted-runtime publication is claimed.
+
+The [focused follow-up48712081208](https://github.com/techrote/cybersand/actions/runs/48712081208), job149737609904, completed exactly eight declared processes: fresh import, actual owner42/0, original paused-intent302/0, original Step268/0 and four public Water cells. The original protocol controls operate on their declared copied values. The owner fixture and public Water cells provide actual application/native execution. The owner record retained three reference bodies,27native result values, native tick0→3 and a fresh Pause request4→5 acknowledged as5, with both native and snapshot paused. Generation5 matched the uploaded generation; uploaded revision17/serial16 and retired Workbench extent0×0 were recorded.
+
+The complete four timed populations contain33/51/51/32draw intervals for coverage-paired, coverage-RGBA, oriented-RGBA and oriented-paired. They preserve actual native work, policy, recipe, images and upload observations. These short hosted WARP populations establish successful execution of the alternatives, not equal final physical trajectories or a TITAN RTX speed ranking. Startup/import are outside those populations. The complete artifact16485813376 is10,149,844bytes, SHA256 `012d46386538b7f87431a7750c3abb8cdc36bf96e7ae9c29914242f3a5da40b4`; its689,173byte control receipt has SHA256 `a9cfda3825dc8e6a27f7def00c3cac66fc4e7dc3a092dae31524f8fc8d046446`.
+
+[The full focused report](waterlab_lifecycle/PAUSE-FOLLOWUP-RESULT-007.md) separates those new processes from retained8eed evidence. [The independent source review](WATERLAB-PAUSE-ACK-INDEPENDENT-REVIEW-007.md), [exact patch](WATER-PAUSE-PROJECTION-007.patch), [native equivalence](WATER-PAUSE-NATIVE-EQUIVALENCE.json), [product receipt](CYBERSAND-007-WATERLAB-SUCCESSOR-PRODUCT.json) and unchanged original raw archives preserve the recovery chain. Original Mature remains FAILED and the109job/1,376descriptor campaign has not been repeated or replaced by these focused results.
+
+The assigned integration copies the selected application's exact Godot tree while updating canonical docs and source-scoped reports. The repository's committed B runtime pointer remains its historical B identity; the new evaluator carries the explicit authenticated7e overlay. A bounded original repository/documentation check is planned on the frozen integration commit. Any current-input/provenance discrepancy remains a real result, distinct from the passed portable native custody; no historical pointer or guard is relabelled to manufacture a pass.
+
+The external Water Lab owner launcher is being validated separately. Its first attempt stopped before any application process because a fresh-state precondition rejected the portable's three declared mutable bootstrap files. The narrow correction authenticates and preserves those exact files, then removes only their disposable test copies before fresh import. Sealed package bytes and all1,962 immutable files remain unchanged. That preflight failure remains recorded and does not invalidate the already executed ordinary/focused product results.

@@ -1,10 +1,10 @@
 {
   "schema": "cybersand.performance-purge007.feature-decision-matrix.v1",
-  "as_of_utc": "2026-12-11T04:08:43Z",
+  "as_of_utc": "2026-12-11T04:34:04Z",
   "disposition": "Experimental / Draft / HOLD",
   "merge_authorized": false,
-  "product_source": "95016ffcb4cb6315a30498928ff9cd7ee1645e35",
-  "product_tree": "dbf8919aa82bb04ae9a0c5b7e99236acf5950f46",
+  "product_source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+  "product_tree": "40a3a1639493967862c950aaf5d8a23217368def",
   "accepted_main": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
   "published_B": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
   "physical_gpu_acceptance": false,
@@ -213,7 +213,7 @@
       "id": "usable-discarded-snapshot",
       "feature": "Discarded physical-usable Step snapshot",
       "disposition": "SIMPLIFY",
-      "configuration": "Selected experimental C2 source950; separate portable. Immutable Kit004 retains cb372 reference.",
+      "configuration": "C2 structural change retained in selected311; sealed C2source950 and Kit004cb372 remain exact CPU comparison products.",
       "user_facing_benefit": "Avoids constructing a full detached return value when the existing worker deliberately ignores it; publicstep API unchanged",
       "performance_effect": "Same-host ABC/CBA suspended-owner worker call mean47.501->29.043us(one),260.093->157.546us(eight),6961.374->118.344us(sparse6/4096); no solver or gameplayFPS claim",
       "conditions_and_limits": "Inherited accepted-main inefficiency. Original 848 assertions per source, complete detached owner snapshots/native revisions, generation24/Step268/retirement118/mechanical156/Main125 and both portable launch profiles passed. No native rebuild, solver change or physical FPS claim.",
@@ -223,7 +223,7 @@
       "id": "usable-duplicate-publication",
       "feature": "Duplicate base actor copy during physical snapshot publication",
       "disposition": "SIMPLIFY",
-      "configuration": "Selected experimental C2 source950; separate portable. Immutable Kit004 retains cb372 reference.",
+      "configuration": "C2 structural change retained in selected311; sealed C2source950 and Kit004cb372 remain exact CPU comparison products.",
       "user_facing_benefit": "Builds detached published actor rows once and preserves copying of every other owner field",
       "performance_effect": "Snapshotmean17.635->16.194us(one),97.450->84.648us(eight),6030.132->68.758us(sparse6/4096);432retained64-callblocks across experiment; block tails not individual-call latency",
       "conditions_and_limits": "Inherited accepted-main inefficiency. Original 848 assertions per source, complete detached owner snapshots/native revisions, generation24/Step268/retirement118/mechanical156/Main125 and both portable launch profiles passed. No native rebuild, solver change or physical FPS claim."
@@ -241,30 +241,30 @@
       "id": "legacy-native-water-options",
       "feature": "Legacy Water destination construction and native ownership",
       "disposition": "SIMPLIFY",
-      "configuration": "Separate delivered8eed: native and actualordinary controls passed; all8 unchanged application controls passed; additiveowner parse and four later Pause checks failed. C2 remains selected pending bounded5f successor.",
+      "configuration": "Selected311 uses genuinely compiled7e native; original five native controls and341 supplemental checks, ordinary launches and focused actual owner/four-cell controls passed.",
       "user_facing_benefit": "Preserves valid PressureFlow construction while allowing admitted legacy Water destinations to replace the prior world safely",
       "performance_effect": "Original four public Apply/reset cases were rejected before any accepted frame population; no FPS or solver-throughput improvement claimed",
-      "conditions_and_limits": "Four bridge constructors byte-identical on accepted main. Candidate clears only destination-incompatible options and releases prior Workbench ownership only after admitted legacy replacement. Original validation and full163input custody retained."
+      "conditions_and_limits": "Four bridge constructors byte-identical on accepted main. Candidate clears only destination-incompatible options and releases prior Workbench ownership only after admitted legacy replacement. Original validation and full163input custody retained. Full163native/build input equality binds7e to311; no second native rebuild. Correctness repair is not a measured gameplay performance gain."
     },
     {
       "id": "water-request-completion",
       "feature": "Public Water request completion and retained actor lifecycle",
       "disposition": "SIMPLIFY",
-      "configuration": "Separate delivered8eed: native and actualordinary controls passed; all8 unchanged application controls passed; additiveowner parse and four later Pause checks failed. C2 remains selected pending bounded5f successor.",
+      "configuration": "Selected311 after actual owner42/0 and all four unchanged public Water cells passed in run48712081208.",
       "user_facing_benefit": "Uses existing request serial/generation authority, preserves previous actor and pause state on refusal, retires stale body/sample metadata only after success",
       "performance_effect": "Correctness and functional-access repair; no physical performance acceptance claimed",
-      "conditions_and_limits": "Original Water controller, pause/Step, generation, retirement, mechanical and Main obligations remain unchanged. Additive actual512-to1024transition and unchanged four-cell Water helper must pass before recommendation."
+      "conditions_and_limits": "Actual refusals retain previous owner, success retires copied Workbench state, and real reference bodies continue:3 bodies/27 result values, tick0→3. Original request/generation/Step predicates unchanged. Eight earlier original application controls remain8eed evidence, not new311 execution."
     },
     {
       "id": "generic-pause-ack-projection",
       "feature": "Existing exclusive-owner pause acknowledgement in legacy Water snapshots",
       "disposition": "SIMPLIFY",
-      "configuration": "Proposed successor5f1f; not yet selected or claimed passing",
+      "configuration": "Selected311; common projection of the existing owner scalar. Focused actual owner42/0, original paused-intent302/0, original Step268/0 and all4public Water cells passed.",
       "user_facing_benefit": "Makes already-authoritative generic Pause acknowledgement available after the old Workbench extent is correctly retired",
       "performance_effect": "Functional status correction only; moves one existing scalar with no new copy, lock, native work or scheduler policy",
-      "conditions_and_limits": "Authenticated8eed raw shows all4 Water contexts paused but ACK field absent. Existing request and ACK writers, generation/Step fences and strict helper predicates unchanged. Exact failing source/records remain preserved; original11unticketedStep observations are not waived."
+      "conditions_and_limits": "Authenticated8eed raw shows all4native contexts paused but ACK absent; exact old failures are retained. Fresh311 owner control records request4→5/ACK5 with native and snapshot paused. Existing ACK writers, generation/Step fences and strict helper predicates unchanged. Accepted-main already contains the conditional projection; first introduction was not bisected. The11historical unticketed observations remain unresolved."
     }
   ],
-  "production_godot_tree": "ee4fcd87a78e5105663fe130a65fb2d4e31b2d35",
-  "delivery_status": "Seven-source Kit004 plus separately sealed and executed C2 portable"
+  "production_godot_tree": "de1dcdf3ee69ec53a7a8df2efb0e0b409a37e31e",
+  "delivery_status": "Seven-source Kit004 plus selected Water Lab Candidate002; earlier C2 and8eed products retained with their own source-scoped results"
 }

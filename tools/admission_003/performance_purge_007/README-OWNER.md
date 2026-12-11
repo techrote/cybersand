@@ -1,130 +1,81 @@
 # CyberSand 007 — owner evaluation
 
-**Experimental / Draft / HOLD.** PR #966 remains Draft. No merge or accepted-default change is authorized.
+**Selected experimental product: Water Lab Candidate 002, source `311da0ce40a1f18a0913cead9e554f1f259e0502`. PR #966 remains Draft/HOLD. No merge or accepted-default change is authorized.**
 
-## Downloads
+## Downloads and first launch
 
-[Seven-source comparison kit](https://github.com/techrote/cybersand/actions/runs/48694062055/artifacts/16478630533)
-contains accepted main, published B, exact 006A/006B/006C, the earlier selected
-007 source and the optional ABC integration.
+| Product | Purpose |
+|---|---|
+| [Water Lab Candidate 002](https://github.com/techrote/cybersand/actions/runs/48711714219/artifacts/16485129541) | Recommended experimental ordinary play: CPU-copy improvements plus corrected Water construction, ownership and pause status. |
+| [Seven-source Comparison Kit004](https://github.com/techrote/cybersand/actions/runs/48694062055/artifacts/16478630533) | Accepted main, published B, exact006A/006B/006C, earlier007 and optional ABC. |
+| [Retained C2 evaluator](https://github.com/techrote/cybersand/actions/runs/48699589490/artifacts/16481055979) | Isolates the earlier structural CPU-copy change against Kit004's cb372 reference. |
+| [Comparison Extras001](https://github.com/techrote/cybersand/actions/runs/48700896536/artifacts/16481073047) | External cache-off and publication-timer pairs for Kit004's B and earlier007 arms. |
 
-[New C2 CPU-copy evaluator](https://github.com/techrote/cybersand/actions/runs/48699589490/artifacts/16481055979)
-contains the newly selected experimental application, source `95016ff...`.
-Download both for a direct comparison with the earlier `cb372...` candidate.
-The original seven-source kit is unchanged.
+Extract each downloaded Actions wrapper, then its named inner ZIP into a separate fresh folder. Run **000PLAY.bat** in Candidate002 for the latest ordinary game. The engine and genuine native/Rapier runtimes are included; no engine, DLL, Python or runtime installation is required. Keep the kit's `engine` and `arms` folders together.
 
-[Comparison Extras 001](https://github.com/techrote/cybersand/actions/runs/48700896536/artifacts/16481073047)
-adds cache-off and publication-diagnostic pairs for the kit's B and earlier 007
-sources. Extract it separately, start **000CACHE-COMPARE.bat** or
-**001PUBLICATION-DIAGNOSTIC.bat**, and choose the extracted kit folder if prompted.
-It does not change the original kit or add C2 to it.
+Kit004's **000PLAY.bat** deliberately opens its sealed earlier `cb372...` source. It does not contain C2 or Candidate002. Use **001COMPARE.bat** to select accepted main, B or a donor. Do not combine files from different products.
 
-Extract each downloaded Actions wrapper, then its named inner ZIP into a separate
-fresh folder. No engine, DLL, Python or runtime installation is required.
-Keep the comparison kit's `engine` and `arms` folders together.
+## Configuration and literal references
 
-The separate [Workbench/Water Lab transition evaluator](https://github.com/techrote/cybersand/actions/runs/48705969633/artifacts/16484187542) is also available. It has passed native focused controls and both ordinary launch modes. The combined application check failed after successful initial Water installs: the legacy snapshot omitted the pause acknowledgement field. An additive owner observer also failed to parse. C2 remains selected while a bounded correction is checked; the downloadable8eed archive is preserved unchanged. Its four numbered entrypoints match the C2 standalone.
+Candidate002 has four straightforward entrypoints:
 
-## Ordinary play and configuration
+- **000PLAY.bat** — ordinary Workbench play.
+- **001CONFIGURE.bat** — candidate or literal settings.
+- **002BENCHMARK.bat** — the original packaged common gameplay observer.
+- **003VERIFY.bat** — verify all1,962 immutable delivered files and the package manifest.
 
-In either product, **000PLAY.bat** opens ordinary play.
+Both Candidate002 profiles contain C2's structural copies and the Water constructor/owner/pause corrections. Literal restores documented rendering, seed-scan and padded-copy paths; it cannot undo source changes. Use the separately authenticated earlier products to compare those changes.
 
-The comparison kit provides:
+Kit004 provides **001COMPARE.bat**, **002BENCHMARK.bat** for its14-entry forward/reverse campaign, **003SINGLE-BENCHMARK.bat** for an individual source/profile/workload, and **004COLLECT-RESULTS.bat**. Its seven sources expose25 profiles. Owner-plus-one is available only with the genuine006B native runtime in006B/ABC arms. Step quiescence remains off.
 
-- **001COMPARE.bat:** choose one of seven sources and its available profiles.
-- **002BENCHMARK.bat:** run the declared 14-entry physical comparison sequence.
-- **003SINGLE-BENCHMARK.bat:** select an individual source, profile and workload.
-- **004COLLECT-RESULTS.bat:** collect the retained results.
-
-The separate C2 evaluator provides:
-
-- **001CONFIGURE.bat:** select its candidate or literal settings.
-- **002BENCHMARK.bat:** run its packaged common gameplay observer.
-- **003VERIFY.bat:** verify delivered file hashes.
-
-Both C2 profiles contain the structural CPU-copy improvements. Its literal setting
-restores existing seed, padded-copy and rendering selectors; it does not restore
-the discarded actor copies. Compare Kit004's `cb372...` candidate against C2's
-`95016ff...` candidate to isolate that change.
-
-Material finishes, both material histories, HDR emission and glow remain.
-Compact RGBA, Water-neighbour reuse, exact upload and emission reuse are optional
-comparison profiles. Owner-plus-one is available with the genuine 006B native
-runtime in the 006B/ABC arms. Step quiescence remains off.
+Material finishes, both material histories, HDR emission and glow remain. Compact RGBA, Water-neighbour reuse, exact upload reuse and emission reuse remain optional comparisons. No graphical feature was permanently removed on WARP or Linux software timing.
 
 ## Water and Workbench controls
 
-Water Lab is at **Controls > Tools & settings > Labs > Water Lab**. Ordinary Water
-solver and parameter settings remain available in Workbench. Each source uses
-separate user data; use compatible copied saves for manual comparisons.
+Water Lab is at **Controls > Tools & settings > Labs > Water Lab**. Ordinary Water solvers and parameter settings remain available in Workbench. Each source uses separate user data; compare compatible copies of saves.
 
-A specific public transition defect remains under correction: applying a Water
-Feel scenario from a PF bulk world can be rejected because the previous bulk
-construction options survive. Four new controls captured the refusal. Earlier
-navigation checks did not exercise this operation, and C2 does not claim to fix it.
-All original failure evidence is retained. Do not interpret the failed transition
-as a rendered performance result.
+Candidate002 corrects the observed PressureFlow Workbench-to-Water-Feel Apply/Reset refusal. It chooses destination-compatible construction options, keeps the existing world/actor owner on refusal, retires the old owner only after accepted replacement, and publishes the existing pause acknowledgement in the common snapshot. Actual Apply/Reset, reference bodies and fresh Pause passed the bounded hosted controls.
+
+The [earlier8eed evaluator](https://github.com/techrote/cybersand/actions/runs/48705969633/artifacts/16484187542) remains unchanged for recovery. Its native/ordinary controls passed but its combined application run failed the later pause-status check and an additive observer parse. These are preserved failures, not recommended owner entrypoints.
+
+A separate public Water Feel comparison add-on is undergoing its one actual launcher-route check at this checkpoint. Candidate002's included common observer is already usable; do not mistake it for that additional Water Feel mode1/2 campaign.
 
 ## Physical comparison
 
-Use Windows 11, Ryzen 5 5600X, TITAN RTX and 1920×1080 for the intended acceptance
-comparison. Keep the game foreground and other CyberSand instances closed.
-Keep display, power, solver, camera and worker settings the same across each pair.
+Use Windows11, Ryzen5 5600X, TITAN RTX and1920×1080 for the intended acceptance comparison. Keep the game foreground and use the same display, solver, world, camera, visual and worker settings across each pair.
 
-Start with accepted main, B and the earlier 007 candidate, then compare the
-separate C2 candidate. Change one optional graphical or scheduling mechanism at a
-time. The kit offers one, four or six workers, with six requested by its default
-campaign.
+Start with accepted main and B in Kit004, then its earlier007 source and the separate Candidate002. Use C2 when isolating its structural-copy change. Change one optional graphical or scheduling mechanism at a time. Kit004 offers one, four or six workers; its default campaign requests six.
 
 For a short initial campaign:
 
 `002BENCHMARK.bat -Seconds 10 -Repetitions 1 -Workers 6`
 
-Use the default 30-second windows and forward/reverse order for longer comparisons.
-Exercise Water, Sand/Water, botanical, mechanical, moving-camera and editing
-conditions. Unsupported older-source features must be distinguished from common
-workloads. All original solvers, physical work and capacity limits remain intact.
+Use the default30-second windows and forward/reverse order for longer comparisons. Exercise empty/settled worlds, large Water, ocean-scale Water, Sand/Water, young botanical woodland, the available mechanical recipe, moving camera, editing and reopening. Older-source unsupported features remain separate from common-functionality comparisons.
 
-Startup and warmup are excluded by the common observer. It preserves complete
-frame and upload populations, completed work, source and runtime identities,
-actual view/content raster, settings and screenshots. Its frame intervals are
-application draw observations, not display scanout or measured GPU execution.
-NVIDIA utilization and memory are recorded only when the driver exposes them.
+The observer excludes startup/warmup and retains complete frame/upload populations, actual work, source/runtime identities, effective settings, view/content raster and screenshots. Its intervals are application draw observations, not measured GPU execution or display scanout. NVIDIA utilization and memory are recorded only where the driver exposes them. Manual brush response and visible quality remain part of owner evaluation.
 
-Return the collected result ZIP with any visible difference, input stall, frame
-spike or missing control. No TITAN RTX results have yet been obtained.
+For Extras001, extract it separately and run **000CACHE-COMPARE.bat** or **001PUBLICATION-DIAGNOSTIC.bat**, selecting the extracted Kit004 folder when prompted. It does not modify Kit004 or add Candidate002 to it.
 
-## Exact scope and verification
+Return the collected result ZIP with visible differences, input stalls, frame spikes or missing controls. No TITAN RTX results have yet been obtained.
 
-Kit004 contains seven sources and 25 profiles. Its common mechanical recipe is
-`water_evaluation`; its botanical recipe is young woodland. It does not include
-the later Extended observer, Water Feel modes 1/2 supplement, complete nested
-publication timers, cache-off profiles or C2 production changes. Comparison Extras 001 supplies the separate cache-off and nested-timing launchers
-with their own identities and execution receipts. Water Feel remains under correction.
+## What has actually passed
 
-Kit004 passed ZIP CRC, 13,148 immutable checks, 12,899 exact-source payload checks,
-seven actual integrity batchfiles and 25 Windows PowerShell 5 profile parses.
-Its core and donor/ABC ordinary launch controls passed.
+Candidate002 passed both real ordinary launcher profiles, original integrity and source guards, the actual owner transition42/0, unchanged original paused-intent302/0, original Step268/0, and all four public Water cells. The latter retain33/51/51/32timed frames. Eight earlier original application controls and import remain8eed evidence; they are not relabelled as new execution on311.
 
-C2 passed 848 original usable controls per source in the three-source experiment,
-691 additional original application/lifecycle checks, and both packaged ordinary
-launches. All 1,927 immutable files and the manifest remained unchanged.
-Its native and Rapier runtimes retain their genuine compiled-source identities.
+The genuine new native DLL was compiled from7e7eb82; full163native/build inputs bind it to311, without a second build. Rapier remains its genuineec375 source. The original native controls and corrected341check supplemental constructor probe retain separate source scopes.
 
-Hosted application checks used ANGLE/WARP. They establish the stated functional
-results, not hardware gameplay speed. The original Mature fixture failed its
-unchanged 1,200-second deadline after growth/rest. Original cold90, applicable
-broad qualification, historical participation and unticketed Step adjudication,
-and physical owner acceptance remain outstanding.
+Kit004 passed CRC,13,148 immutable checks,12,899 exact-source payload checks, seven real integrity batchfiles,25 PowerShell5 profile parses and core/donor/ABC ordinary launches. C2 retains its separate original controls and measured CPU-copy evidence.
+
+Hosted execution used ANGLE/WARP. These are functional and bounded causal results, not hardware gameplay speed. The original Mature fixture still failed its unchanged1,200-second deadline. Original cold90, applicable broad qualification, the ten006B participation differences, eleven unticketed Step observations and physical-owner acceptance remain explicit.
 
 ## Hashes and recovery
 
 | Inner ZIP | SHA256 |
 |---|---|
+| CYBERSAND-007-WaterLab-Candidate-002-Windows.zip | `1f0d00d371152073fe69546a200044cb9ec68605de9195b06cb58cc89d89a68c` |
 | CYBERSAND-007-Exact-Source-Comparison-Kit-004.zip | `6188e6c2dd7617d392e2e48284c9e856b463e7a8742e61ae6e6983c41de50620` |
 | CYBERSAND-007-C2-Copy-Candidate-Windows.zip | `4d3de64332e7c82cc0c13b655e6accc8aa9cbe957580c792f57ba6e160fe71c9` |
 
-Current Actions artifact retention ends **11 March 2027**. The
-[product index](WINDOWS-PRODUCT-INDEX.json), [engineering report](CYBERSAND-007-PERFORMANCE-PURGE-REPORT.md)
-and [recovery index](CYBERSAND-007-Recovery-Index.json) identify all products, exact
-sources, genuine runtimes, preserved alternatives and adverse evidence.
+Current Actions artifact retention ends **11 March2027**. [The product index](WINDOWS-PRODUCT-INDEX.json), [engineering report](CYBERSAND-007-PERFORMANCE-PURGE-REPORT.md), [feature decisions](CYBERSAND-007-FEATURE-DECISION-MATRIX.json) and [recovery index](CYBERSAND-007-Recovery-Index.json) identify exact sources, genuine runtimes, preserved alternatives and all adverse evidence.
+
+The source recovery013 archive retains twelve full verified patches against B. Candidate002 additionally carries its exact8eed-to311 patch, actually reconstructed to its recorded Git tree. Earlier independent branches and rejected alternatives remain recoverable. Fresh explicit owner approval is required before any admission.

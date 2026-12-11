@@ -1,6 +1,14 @@
 
 # CyberSand
 
+The **performance purge 007** continues [PR #966](https://github.com/techrote/cybersand/pull/966)
+on an experimental branch. Start with the [current owner route](docs/operations/performance-purge-007.md)
+for selected Water Lab Candidate 002, retained C2 and accepted-main comparisons,
+and source/runtime limits. Its focused owner, pause/Step and public Water
+controls passed; broader qualification and physical-owner acceptance remain.
+**Merge authorization is withheld; PR #966 remains Draft/HOLD.**
+Earlier programme entries below retain their own dated scope.
+
 The **cumulative Workbench admission recovery — Draft/HOLD** continues
 [PR #895](https://github.com/techrote/cybersand/pull/895) in
 [PR #896](https://github.com/techrote/cybersand/pull/896). The
