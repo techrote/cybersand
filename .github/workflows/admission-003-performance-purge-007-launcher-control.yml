@@ -1,4 +1,4 @@
-name: Admission 003 purge007 Windows launcher control
+name: Admission 003 purge007 selected profile launch control
 on:
   push:
     branches: [integration/admission-003-performance-purge-007-delivery-tools-001]
@@ -7,7 +7,7 @@ permissions:
   contents: read
   actions: read
 jobs:
-  exact-package-launcher:
+  selected-profile-control:
     if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/admission-003-performance-purge-007-delivery-tools-001'
     runs-on: windows-2022
     timeout-minutes: 12
@@ -18,77 +18,100 @@ jobs:
           sparse-checkout: |
             .github
             tools/ci
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        with:
-          python-version: '3.12'
       - name: Check hosted provider policy
         shell: pwsh
-        run: |
-          python tools/ci/check_ci_provider_policy.py
-          if ($LASTEXITCODE -ne 0) { throw 'Provider policy failed' }
-      - name: Compare inherited and native PowerShell module paths
+        run: python tools/ci/check_ci_provider_policy.py
+      - name: Authenticate original package and test only profile-array correction
         shell: pwsh
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           @'
-          import hashlib,io,json,os,pathlib,shutil,subprocess,time,urllib.request,urllib.parse,zipfile
-          root=pathlib.Path('launcher-control').resolve();root.mkdir()
+          from pathlib import Path
+          import hashlib,json,os,re,shutil,subprocess,time,urllib.request,urllib.parse,zipfile
+          out=Path('control').resolve();out.mkdir()
+          def sha(p):
+              with p.open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
           class Redirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self,req,fp,code,msg,headers,newurl):
-                  out=super().redirect_request(req,fp,code,msg,headers,newurl)
-                  if out is not None and urllib.parse.urlsplit(req.full_url).netloc!=urllib.parse.urlsplit(newurl).netloc:out.remove_header('Authorization')
-                  return out
-          req=urllib.request.Request('https://api.github.com/repos/techrote/cybersand/actions/artifacts/16468069974/zip',headers={'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],'Accept':'application/vnd.github+json','User-Agent':'cybersand007-exact-launcher-control'})
-          original=root/'original.zip'
-          with urllib.request.build_opener(Redirect).open(req,timeout=120) as response,original.open('xb') as stream:shutil.copyfileobj(response,stream)
-          with original.open('rb') as stream:digest=hashlib.file_digest(stream,'sha256').hexdigest()
-          assert digest=='131a0efd218c994d6d2ef6efcc6e36d262a610da782fe2a004abec5bf0215165',digest
-          environment={k:v for k,v in os.environ.items() if k not in ('GITHUB_TOKEN','GH_TOKEN')}
-          native={k:v for k,v in environment.items() if k.lower()!='psmodulepath'}
-          record={'original_artifact':16468069974,'archive_sha256':digest,'physical_acceptance':False,'inherited_psmodulepath':environment.get('PSModulePath'),'runs':[]}
-          def run(label,command,cwd,env,timeout=120):
-              began=time.monotonic()
-              result=subprocess.run(command,cwd=cwd,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=timeout)
-              path=root/(label+'.log');path.write_bytes(result.stdout)
-              row={'label':label,'returncode':result.returncode,'seconds':time.monotonic()-began,'command':command,'log_sha256':hashlib.sha256(result.stdout).hexdigest()}
-              record['runs'].append(row);(root/'CONTROL.json').write_text(json.dumps(record,indent=2))
-              print('CONTROL',json.dumps(row),flush=True);print(result.stdout.decode(errors='replace')[-30000:],flush=True)
-              return result.returncode
+                  target=super().redirect_request(req,fp,code,msg,headers,newurl)
+                  if target is not None and urllib.parse.urlsplit(req.full_url).netloc!=urllib.parse.urlsplit(newurl).netloc:target.remove_header('Authorization')
+                  return target
+          req=urllib.request.Request('https://api.github.com/repos/techrote/cybersand/actions/artifacts/16473380349/zip',headers={'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],'Accept':'application/vnd.github+json','User-Agent':'cybersand007-profile-causal-control'})
+          archive=Path('original005.zip')
+          with urllib.request.build_opener(Redirect).open(req,timeout=120) as response,archive.open('xb') as stream:shutil.copyfileobj(response,stream)
+          assert sha(archive)=='cdf3f72ed976088263c5d1889192a1ba6f9745b90d49e91379f6c96398618b46'
+          original=Path('original-selected005.zip')
+          with zipfile.ZipFile(archive) as z, z.open('packages/CYBERSAND-007-selected-007-Windows.zip') as stream,original.open('xb') as target:shutil.copyfileobj(stream,target)
+          assert sha(original)=='4f36154e39b34efca489192242af4789e74f9aa3043aac5a32ff8e351d13a1b7'
+          project=Path('selected').resolve()
+          with zipfile.ZipFile(original) as z:
+              for n in z.namelist():assert not Path(n).is_absolute() and '..' not in Path(n).parts
+              z.extractall(project)
+          manifest_path=project/'PACKAGE.json'; manifest=json.loads(manifest_path.read_text())
+          original_manifest=sha(manifest_path)
+          assert original_manifest==(project/'PACKAGE.sha256').read_text().strip()
+          assert manifest['source_commit']=='cb372da107f94e37d151ad29543889fec035fc38'
+          for n,h in manifest['files_sha256'].items():assert sha(project/n)==h,n
+          shutil.copyfile(project/'profiles.json',out/'original-profiles.json')
+          probe=out/'profile-control.ps1'
+          probe.write_text(r'''param([string]$ProfilesPath,[string]$Output)
+          $ErrorActionPreference='Stop'
+          $oldRoot = @(Get-Content -LiteralPath $ProfilesPath -Raw | ConvertFrom-Json)
+          $newRoot = Get-Content -LiteralPath $ProfilesPath -Raw | ConvertFrom-Json
+          $oldSelection = @($oldRoot | Where-Object { $_.name -eq 'candidate' })
+          $newSelection = @($newRoot | Where-Object { $_.name -eq 'candidate' })
+          $oldNames = @($oldSelection[0].environment.PSObject.Properties | ForEach-Object { $_.Name })
+          $newNames = @($newSelection[0].environment.PSObject.Properties | ForEach-Object { $_.Name })
+          $allProfiles = @()
+          foreach ($profileItem in $newRoot) {
+              $names = @($profileItem.environment.PSObject.Properties | ForEach-Object { $_.Name })
+              if ($names.Count -ne 7 -or @($names | Where-Object { $_ -notmatch '^CYBERSAND_[A-Z0-9_]+$' }).Count -ne 0) { throw 'Direct-array profile has invalid environment' }
+              $allProfiles += [ordered]@{name=$profileItem.name;environment_names=$names}
+          }
+          $result=[ordered]@{powershell=$PSVersionTable.PSVersion.ToString();old_root_count=$oldRoot.Count;new_root_count=$newRoot.Count;
+              old_first_type=$oldRoot[0].GetType().FullName;new_first_type=$newRoot[0].GetType().FullName;
+              old_selected_environment_names=$oldNames;new_selected_environment_names=$newNames;profiles=$allProfiles}
+          $result | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $Output -Encoding utf8
+          if ($oldRoot.Count -ne 1 -or $newRoot.Count -ne 10 -or $newSelection.Count -ne 1 -or $newNames.Count -ne 7 -or @($oldNames | Where-Object { $_ -notmatch '^CYBERSAND_[A-Z0-9_]+$' }).Count -eq 0) { throw 'Expected causal difference did not reproduce' }
+          Write-Output 'Exact original ten-profile file: original nested enumeration fails and direct array enumeration passes.'
+          ''',encoding='utf-8')
+          env={k:v for k,v in os.environ.items() if k.upper() not in ('GITHUB_TOKEN','GH_TOKEN','PSMODULEPATH')}
           ps=shutil.which('powershell.exe');assert ps
-          command="[Console]::WriteLine('VERSION='+$PSVersionTable.PSVersion.ToString());[Console]::WriteLine('MODULEPATH='+$env:PSModulePath);try {$c=Get-Command Get-FileHash -ErrorAction Stop;[Console]::WriteLine('HASHCOMMAND='+$c.Source)} catch {[Console]::WriteLine($_.Exception.Message);exit 1}"
-          run('inherited-availability',[ps,'-NoLogo','-NoProfile','-NonInteractive','-Command',command],str(root),environment)
-          run('cleared-availability',[ps,'-NoLogo','-NoProfile','-NonInteractive','-Command',command],str(root),native)
-          expected={'accepted-main':'5dba4668a2a8815220c8f246ae86947067de553028c2b4da93f158bb78c7931d','published-B':'b1b4afed374f89e804ff9416868b7f5691b250fc09649b7ea59344e6fdea7548','selected-007':'afcecc94c6c6806c0eebf0d1c82ac5e9299a6a730067d601dbba1ac2bb4cabf8'}
-          cleared=[]
-          with zipfile.ZipFile(original) as outer:
-              for arm,expected_sha in expected.items():
-                  member='packages/CYBERSAND-007-'+arm+'-Windows.zip'
-                  path=root/(arm+'.zip')
-                  with outer.open(member) as stream,path.open('xb') as target:shutil.copyfileobj(stream,target)
-                  with path.open('rb') as stream:actual=hashlib.file_digest(stream,'sha256').hexdigest()
-                  assert actual==expected_sha,(arm,actual)
-                  extracted=root/arm
-                  with zipfile.ZipFile(path) as inner:inner.extractall(extracted)
-                  prefix=[ps,'-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',str(extracted/'Launch.ps1')]
-                  run(arm+'-inherited-verify',prefix+['-VerifyOnly'],str(extracted),environment)
-                  cleared.append(run(arm+'-cleared-verify',prefix+['-VerifyOnly'],str(extracted),native))
-          record['cleared_all_verified']=all(code==0 for code in cleared)
-          if record['cleared_all_verified']:
-              arm=root/'accepted-main'
-              run('accepted-main-cleared-ordinary-play',[ps,'-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',str(arm/'Launch.ps1'),'-Smoke'],str(arm),native,300)
-              if (arm/'logs').exists():shutil.copytree(arm/'logs',root/'ordinary-play-logs')
-          (root/'CONTROL.json').write_text(json.dumps(record,indent=2))
-          '@ | Set-Content -LiteralPath "$env:RUNNER_TEMP/purge007-launcher-control.py" -Encoding utf8
-          python "$env:RUNNER_TEMP/purge007-launcher-control.py"
-          if ($LASTEXITCODE -ne 0) { throw 'Retain launcher control failure' }
-      - name: Preserve exact launcher controls
+          def run(command,label,timeout):
+              started=time.monotonic()
+              with (out/(label+'.log')).open('wb') as log:result=subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,env=env,timeout=timeout)
+              row={'command':command,'returncode':result.returncode,'seconds':time.monotonic()-started,'log_sha256':sha(out/(label+'.log'))}
+              (out/(label+'.process.json')).write_text(json.dumps(row,indent=2)+'\n')
+              print(json.dumps(row),flush=True)
+              assert result.returncode==0,label
+              return row
+          run([ps,'-NoLogo','-NoProfile','-File',str(probe),'-ProfilesPath',str(project/'profiles.json'),'-Output',str(out/'PROFILE-CONTROL.json')],'profile-control',60)
+          path=project/'Launch.ps1';old=path.read_bytes()
+          before=b'$profiles = @(Get-Content (Join-Path $root \'profiles.json\') -Raw | ConvertFrom-Json)'
+          after=b'$profiles = Get-Content (Join-Path $root \'profiles.json\') -Raw | ConvertFrom-Json'
+          assert old.count(before)==1
+          path.write_bytes(old.replace(before,after))
+          manifest['files_sha256']['Launch.ps1']=sha(path)
+          manifest['source_transformations'].append('Causal WindowsPowerShell5 array-enumeration control: one additive Launch.ps1 assignment corrected; original ZIP preserved')
+          manifest_path.write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n')
+          (project/'PACKAGE.sha256').write_text(sha(manifest_path)+'\n')
+          (out/'PACKAGE-CONTROL.json').write_text(json.dumps({'original_archive_sha256':sha(original),'original_manifest_sha256':original_manifest,'corrected_manifest_sha256':sha(manifest_path),'original_launcher_sha256':hashlib.sha256(old).hexdigest(),'corrected_launcher_sha256':sha(path),'source':manifest['source_commit'],'native':manifest['runtime']['native'],'scope':'Only additive launcher assignment changed; no production source, native runtime or profile value changed'},indent=2)+'\n')
+          try:
+              run([ps,'-NoLogo','-NoProfile','-ExecutionPolicy','Bypass','-File',str(path),'-Smoke'],'ordinary-play',300)
+              ready=json.loads((project/'logs/ordinary-play-ready.json').read_text(encoding='utf-8-sig'))
+              assert ready['source']==manifest['source_commit'] and ready['workbench_installed'] is True and ready['pending_hard_chunks']==0
+              assert ready['material_publication']['driver']=='opengl3_angle'
+              print('CORRECTED_SELECTED_ORDINARY_READY',json.dumps(ready),flush=True)
+          finally:
+              if (project/'logs').exists():shutil.copytree(project/'logs',out/'ordinary-play-logs')
+          '@ | Set-Content -LiteralPath run-profile-control.py -Encoding utf8
+          python run-profile-control.py
+          if ($LASTEXITCODE -ne 0) { throw 'Retained profile causal control failed' }
+      - name: Preserve original causal receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: purge007-exact-launcher-control
-          path: |
-            launcher-control/CONTROL.json
-            launcher-control/*.log
-            launcher-control/ordinary-play-logs/
+          name: purge007-selected-profile-array-control
+          path: control/
           retention-days: 90
