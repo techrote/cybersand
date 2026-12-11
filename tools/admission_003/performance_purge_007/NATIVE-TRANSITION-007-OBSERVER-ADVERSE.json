@@ -1,0 +1,74 @@
+{
+  "schema": "cybersand007.native-transition-observer-adverse.v1",
+  "source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+  "source_tree": "38dfe45d00c096e176c24a340664a68ed153b593",
+  "native_sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e",
+  "apparatus": "3d7483a3ec3c8e2eb46198890f477d211b1f79f3",
+  "run": 48705613728,
+  "job": 149715891185,
+  "status": "failed",
+  "artifact": {
+    "id": 16483418331,
+    "bytes": 6380689,
+    "sha256": "f2dcc462a9d8e154cbc91cb24bfc2e5a6eb768c8a7022f8ebec77cf00e6fd09c"
+  },
+  "adverse_observer": {
+    "schema": "cybersand007.native-constructor-transition.v1",
+    "checks": 309,
+    "failures": 32,
+    "records": 28,
+    "diagnosis": "Supplemental observer incorrectly expected two bytes per cell from get_cells(), whose original implementation uses copy_material_cells/R8 and returns extent.x*extent.y bytes. Existing take_render_snapshot(true) uses copy_render_cells/RG8; all sixteen completed-image rectangle checks passed.",
+    "scope": "Observer format/count error; original failed status and every raw operand retained. No solver, native runtime, publication or original test changed.",
+    "before_material_hash_label": "material_rg_sha256 held R8 material-projection hash despite its misleading name",
+    "correction_schema": "cybersand007.native-constructor-transition.v2",
+    "correction": "Label get_cells material_format R8 and material_r_sha256; require one material byte per cell, and independently verify completed-image RG8 channels2/full_refresh/2097152bytes/offset0/stride2048 plus hash."
+  },
+  "original_controls": [
+    {
+      "name": "test_liquid_water_feel_host",
+      "status": "passed",
+      "assertions": 76,
+      "failures": 0
+    },
+    {
+      "name": "test_workbench_retained_pressure",
+      "status": "passed",
+      "terminal": "WORKBENCH_RETAINED_PRESSURE overfill=11 gas=20 failures=[]",
+      "assertion_count_reported": false,
+      "overfill_quantity": 11,
+      "gas_quantity": 20
+    },
+    {
+      "name": "test_native_body_roster_bounds",
+      "status": "passed",
+      "checks": 308,
+      "failures": 0
+    },
+    {
+      "name": "test_liquid_level_preparation",
+      "status": "passed",
+      "assertions": 493,
+      "failures": 0,
+      "completed": [
+        "legacy_preservation",
+        "mixed_workers",
+        "normalization",
+        "refusals_atomicity",
+        "thermal_payload",
+        "token_fences"
+      ]
+    },
+    {
+      "name": "test_liquid_physical_preparation",
+      "status": "passed",
+      "assertions": 32,
+      "failures": 0
+    }
+  ],
+  "original_counted_assertions_or_checks": 909,
+  "next_scope": "Authenticate original artifact and preserve exact original-control receipt, failed observer JSON and complete original ZIP; rerun only original import plus corrected additive probe.",
+  "genuine_native_rebuilt_again": false,
+  "original_tests_rewritten": false,
+  "physical_gpu_acceptance": false,
+  "merge_authorized": false
+}

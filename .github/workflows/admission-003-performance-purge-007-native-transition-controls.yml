@@ -79,14 +79,15 @@ jobs:
           import importlib.util, json, stat, shutil, zipfile
           from pathlib import Path, PurePosixPath
           request=json.loads(Path("orchestration/.github/performance-purge-007-native-transition-request.json").read_text())
-          assert request == {"schema":"cybersand007.native-transition-request.v1","id":"native-transition-003","source":"7e7eb82e0294cef0bb77d38a621ee171d1de5427","producer_run":48703192056,"producer_artifact":16482231391,"native_rebuild":False,"full_campaign":False,"merge_authorized":False}
+          assert request == {"schema":"cybersand007.native-transition-request.v1","id":"native-transition-004","source":"7e7eb82e0294cef0bb77d38a621ee171d1de5427","producer_run":48703192056,"producer_artifact":16482231391,"native_rebuild":False,"full_campaign":False,"merge_authorized":False,"probe_only":True,"prior_original_artifact":16483418331}
           path=Path("orchestration/tools/admission_003/performance_purge_007/prepare_hosted_controls.py")
           spec=importlib.util.spec_from_file_location("original_inputs",path)
           helper=importlib.util.module_from_spec(spec); spec.loader.exec_module(helper)
           root=Path("build"); root.mkdir(exist_ok=False)
           rows=(
             ("shared",16475934204,91718572,"8e127ae48b21b64c68d96eb7d014647105bf813a71a9682b4ccaebf34e67420d"),
-            ("native",16482231391,2981837,"de3d713d561e84dd647daa4cff70c1a44094c82fcf922ac7848acd1df5e3a54a"))
+            ("native",16482231391,2981837,"de3d713d561e84dd647daa4cff70c1a44094c82fcf922ac7848acd1df5e3a54a"),
+            ("prior",16483418331,6380689,"f2dcc462a9d8e154cbc91cb24bfc2e5a6eb768c8a7022f8ebec77cf00e6fd09c"))
           custody=[]
           for name,artifact,size,sha in rows:
               archive=root/(name+".zip")
@@ -112,12 +113,12 @@ jobs:
           (root/"archive-custody.json").write_text(json.dumps(custody,sort_keys=True,indent=2)+"\n")
           print("CONSTRUCTOR_INPUT_ARCHIVES "+json.dumps(custody))
           print("CONSTRUCTOR_ORIGINAL_PRODUCER_READBACK_SHA256 "+helper.sha(root/"native/PRODUCER-READBACK.json"))
-      - name: Execute original and exclusive native transition controls
+      - name: Execute corrected native observer and preserve passing original controls
         timeout-minutes: 155
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          python orchestration/tools/admission_003/performance_purge_007/run_native_transition_controls.py --repo application --inputs build/shared --native-artifact build/native --output build/transition-control
+          python orchestration/tools/admission_003/performance_purge_007/run_native_transition_controls.py --repo application --inputs build/shared --native-artifact build/native --output build/transition-control --prior-original-control build/prior/transition-control/control.json
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Retain complete observations and genuine producer custody
         if: always()
@@ -128,6 +129,7 @@ jobs:
           path: |
             build/transition-control/
             build/archive-custody.json
+            build/prior.zip
             build/native/
           if-no-files-found: warn
           retention-days: 90
