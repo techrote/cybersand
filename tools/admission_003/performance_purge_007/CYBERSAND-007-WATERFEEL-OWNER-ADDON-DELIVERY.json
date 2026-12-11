@@ -229,6 +229,12 @@
         }
       ],
       "source_runtime_unchanged": true
+    },
+    "field_scope": {
+      "native_ticks": "The unchanged strict reader reports final['tick']: the native tick observed at final pause. This is not a measured-window delta and must not be divided by the frame population duration to infer throughput.",
+      "raw_frame_population_usec": "Sum of the complete measured frame interval population, independent of the final native tick observation.",
+      "frames": "Count of consecutive measured frame observations.",
+      "upload_calls": "Count of accepted upload observations recorded within the measured window."
     }
   },
   "bootstrap_preparation": {
@@ -628,7 +634,7 @@
     "original_gate_replacement": false,
     "all14_on_successor_claim": false,
     "adapter": "Hosted ANGLE / Microsoft Basic Render Driver",
-    "metric_scope": "The one wrapper population is functional coverage only. Callback frame intervals are not GPU execution or displayed/scanout latency. Whole process134.922seconds includes import/preparation/warmup and is not a gameplay/startup qualification statistic. The actual retained measured population is10,027,172microseconds; no cross-source or cross-profile performance inference is made.",
+    "metric_scope": "The one wrapper population is functional coverage only. Callback frame intervals are not GPU execution or displayed/scanout latency. Whole process134.922seconds includes import/preparation/warmup and is not a gameplay/startup qualification statistic. Forty frame observations and38 uploads span10,027,172microseconds; the native tick observed at final pause was389. The native_ticks field is not a timed-window delta, and no native-throughput rate or cross-source/profile performance inference is made.",
     "target": "Owner Windows11 / Ryzen5600X / TITAN RTX remains unexecuted. Other real adapters are usable but recorded off-target; optional RequireTitanRTX enforces requested adapter without granting acceptance.",
     "qualification": "Exact prior source8eed original passes and failed overall campaign remain separate from new source311 affectedcontrols. Existing Kit004/C2/predecessor archives remain unchanged."
   }
