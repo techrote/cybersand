@@ -1,7 +1,7 @@
 {
   "schema": "cybersand.performance-purge007.regression-map.v1",
-  "as_of_utc": "2026-12-10T23:55:00Z",
-  "product_source": "5d0cf68a91ceae671802b2a01ed488e8e09d7577",
+  "as_of_utc": "2026-12-11T01:40:00Z",
+  "product_source": "cb372da107f94e37d151ad29543889fec035fc38",
   "accepted_main": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
   "published_B": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
   "merge_authorized": false,
@@ -27,7 +27,7 @@
         "present_by": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
         "origin": "Inherited material shader"
       },
-      "actual_runtime_cost": "Software base-finish ablation was slower than cached full effects; no physical conclusion",
+      "actual_runtime_cost": "The 68.487ms direct simple-finish arm and 54.592ms cached full-effects arm change both material finish and cache architecture; this is a confounded software comparison, not isolated finish cost.",
       "user_facing_benefit": "Distinct material appearance, animation and authored effects",
       "recommendation": "RETAIN",
       "qualification": "Preserve ablation as a comparison; no visual downgrade selected"
@@ -53,7 +53,7 @@
       "actual_runtime_cost": "Fixed-input llvmpipe Water: main direct145.340ms, B direct144.883ms, B cache54.592ms; not gameplay FPS",
       "user_facing_benefit": "Avoids repeated expensive material evaluation over physical pixels",
       "recommendation": "RETAIN",
-      "qualification": "Do not remove useful cache based on surrounding architecture complexity"
+      "qualification": "This is a fixed-input software comparison with matched common material planes and appearance table, not gameplay or physical GPU evidence. Main/B actual normal-view and overview WARP observations are conditional and have different content rasters."
     },
     {
       "mechanism": "Single RGBA16F palette cache storage",
@@ -149,7 +149,7 @@
       "actual_runtime_cost": "Observer itself adds work;2089literal+2089exact controls and original686+96 controls passed",
       "user_facing_benefit": "Distinguishes CPU duplication/classification/retirement/texture calls/callbacks",
       "recommendation": "OPTIONAL",
-      "qualification": "Wall calls include waits/descheduling; callback sums overlap under reentry; not GPU timing"
+      "qualification": "CPU wall-call components only. Callback spans may overlap. Existing common observer captures the outer upload interval; it does not yet retain every new nested publication diagnostic per upload."
     },
     {
       "mechanism": "Full-image texture publication and two texture slots",
@@ -268,6 +268,25 @@
       "recommendation": "RETAIN",
       "qualification": "Do not rebuild to duplicate existing optimizations; collect existing snapshot/projection counters first"
     }
-  ]
+  ],
+  "production_godot_tree": "b6c50acd27c115ea18d8c56f998c42236b405fb6",
+  "observed_windows_presentation": {
+    "source_run": 48679567466,
+    "renderer": "ANGLE/D3D11 WARP",
+    "water_mean_ms": {
+      "normal_view": {
+        "main": 477.694,
+        "b": 326.245,
+        "main_ticks": 18,
+        "b_ticks": 18
+      },
+      "overview": {
+        "main": 725.965,
+        "b": 968.337,
+        "main_ticks": 19,
+        "b_ticks": 17
+      }
+    },
+    "claim_limit": "Post-draw intervals, not GPU execution or scanout. Different source-default toolbar/content rasters are recorded. No physical ranking; adverse B overview retained."
+  }
 }
-

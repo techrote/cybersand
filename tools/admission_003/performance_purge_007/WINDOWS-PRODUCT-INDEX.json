@@ -1,0 +1,177 @@
+{
+  "schema": "cybersand.performance-purge007.windows-products.v1",
+  "as_of_utc": "2026-12-11T01:40:00Z",
+  "disposition": "Experimental / Draft / HOLD",
+  "merge_authorized": false,
+  "physical_gpu_acceptance": false,
+  "repair_source": "7c23b50f013164e819812c25ab6d2edb405dc1e0",
+  "recovery_run": 48686639734,
+  "recovery_job": 149651011619,
+  "recovery_conclusion": "success",
+  "expires_utc_date": "2027-03-11",
+  "products": [
+    {
+      "id": "accepted-main",
+      "name": "Accepted main",
+      "source": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "artifact": 16474309429,
+      "bytes": 101412405,
+      "sha256": "3fb7f984b849ed3e0f8807c80af777fc9700a0215e64607f67016974fefe0c7b",
+      "outer_bytes": 101415295,
+      "outer_sha256": "c3160a1eaf19671103811c456bd58fffc9f9cf3121c1c97a1aa121e96f75889a",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48686639734/artifacts/16474309429"
+    },
+    {
+      "id": "published-b",
+      "name": "Published cumulative B",
+      "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "artifact": 16473824682,
+      "bytes": 103640761,
+      "sha256": "c5ab7c0f0ca0bc0bbf3fbfcd43de4826ce30a8429b2de6ef4a7c8a9a0c205b0d",
+      "outer_bytes": 103643639,
+      "outer_sha256": "d71eb274cbb68441b6a8c079edbe237d7a1fcf2c74a2c31b0e94a05c810b72f0",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48686639734/artifacts/16473824682"
+    },
+    {
+      "id": "selected-007",
+      "name": "Selected performance 007",
+      "source": "cb372da107f94e37d151ad29543889fec035fc38",
+      "artifact": 16474179633,
+      "bytes": 103682373,
+      "sha256": "68b52bd51c683aad114230e644b029102d248fa5401af3ea4a826595e3768ea2",
+      "outer_bytes": 103685233,
+      "outer_sha256": "56080106a1268973a61b89b01eb8699bc8d057da3f8d03df539f862e62eeff8e",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48686639734/artifacts/16474179633"
+    }
+  ],
+  "repair": {
+    "scope": "Only the Windows PowerShell 5 profile-array assignment and renewed immutable manifests; application/runtime bytes unchanged",
+    "launch_ps1_sha256": "9bdedcbe4569d65297b7b7fde5bb4a02ca4b0d572d0547b3cc6062ccada23da9",
+    "immutable_files_verified": 5436,
+    "checks": [
+      "Whole inner ZIP CRC",
+      "Every immutable file hash",
+      "Manifest joins",
+      "Exact original source and runtime pins",
+      "PE64 executable identities"
+    ],
+    "application_rerun_in_recovery_job": false
+  },
+  "executed_evidence": {
+    "main_and_b": {
+      "run": 48679567466,
+      "job": 149626527919,
+      "ordinary_launches": "passed",
+      "original_common_cases": 16,
+      "renderer": "ANGLE/D3D11 WARP",
+      "scanout_or_physical_gpu": false
+    },
+    "selected": {
+      "run": 48683840381,
+      "job": 149641339427,
+      "ordinary_launch": "passed",
+      "change": "One-line profile-array parser repair",
+      "ready_seconds_including_import": 47.688,
+      "claim": "Readiness only, not original cold90 or gameplay FPS",
+      "renderer": "ANGLE/D3D11 WARP",
+      "scanout_or_physical_gpu": false
+    }
+  },
+  "receipt_artifact": {
+    "id": 16473469934,
+    "url": "https://github.com/techrote/cybersand/actions/runs/48686639734/artifacts/16473469934",
+    "bytes": 5603,
+    "sha256": "e7f84aac99fb8674eb35f0bdbdff5e4fcabb823816857f83dad903627cc24cc9"
+  },
+  "usage": [
+    "Extract the downloaded outer Actions artifact ZIP, then its inner portable ZIP into a new folder.",
+    "000PLAY.bat opens ordinary play.",
+    "001CONFIGURE.bat selects the arm's available profiles.",
+    "002BENCHMARK.bat runs the original common application observer."
+  ],
+  "selected_default": {
+    "vapour_seed_scan": "native material bitmap with literal fallbacks",
+    "padded_row_copy": "bulk only after existing validation and measured small-row threshold",
+    "rgba_cache": false,
+    "neighbour_reuse_006a": false,
+    "exact_upload_006c": false,
+    "emission_reuse_006c": false,
+    "native_build": "5feaf97c9bde0525b360bbb3f25a978d75aaddc6",
+    "rapier_build": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52"
+  },
+  "limitations": [
+    "The corrected fallback products contain the original common observer, not the later extended fixture/collector tools.",
+    "These three products do not include the 006B compiled runtime; that remains in the separate comparison kit/source arm.",
+    "No physical TITAN RTX gameplay result has been obtained.",
+    "Original Main60, Mature and focused Windows render controls are separate obligations.",
+    "Earlier kit001 retains its original bytes and profile-reader defect; use the corrected products above."
+  ],
+  "parallel_delivery_recovery": {
+    "source": "e4c86e475757b78f9f54aea0281bfb5290759b2c",
+    "read_by_parent": true,
+    "scope": "Separately corrected delivery wrappers around identical application source/runtime, not byte identity with parent fallback ZIPs",
+    "index_url": "https://github.com/techrote/cybersand/blob/e4c86e475757b78f9f54aea0281bfb5290759b2c/tools/admission_003/performance_purge_007/CYBERSAND-007-WINDOWS-RECOVERY-INDEX.json",
+    "ordinary_all_three_run": 48688080766,
+    "selected_profiles_run": 48688432479,
+    "selected_profiles": [
+      "candidate",
+      "literal",
+      "render-union"
+    ],
+    "water_lab_run": 48689815291,
+    "water_lab_assertions": 35,
+    "water_lab_tabs": 5,
+    "solver_apply_exercised": false,
+    "physical_gpu_acceptance": false,
+    "products": [
+      {
+        "arm": "accepted-main",
+        "archive": {
+          "file": "CYBERSAND-007-accepted-main-Windows.zip",
+          "bytes": 97536344,
+          "sha256": "3ae85bc0f03272c8c0adcbe62c9840709d5c0cb59a0ec215b6e6df2cc21401dd"
+        },
+        "download": {
+          "id": 16474467255,
+          "bytes": 97536536,
+          "sha256": "af3b800e50f97d0933bc0e9febb9e69e482a891b44107f99b62b7a99c47c44ae",
+          "url": "https://github.com/techrote/cybersand/actions/runs/48687454983/artifacts/16474467255",
+          "expires_at": "2027-03-11T01:07:00Z",
+          "archive_wrapper": "GitHub artifact ZIP contains the named standalone product ZIP. Unzip the wrapper, then extract the product ZIP."
+        }
+      },
+      {
+        "arm": "published-B",
+        "archive": {
+          "file": "CYBERSAND-007-published-B-Windows.zip",
+          "bytes": 99591690,
+          "sha256": "58817b2bdb43caaa612ac4f249b2c3bbfd7144021bb48c944d7e724c55464f22"
+        },
+        "download": {
+          "id": 16474197812,
+          "bytes": 99591878,
+          "sha256": "9fa32ebe702ec1556a3f457c8e8a9b844e2a53d47a5eccfd1c53a9ed129ce519",
+          "url": "https://github.com/techrote/cybersand/actions/runs/48687454983/artifacts/16474197812",
+          "expires_at": "2027-03-11T01:07:00Z",
+          "archive_wrapper": "GitHub artifact ZIP contains the named standalone product ZIP. Unzip the wrapper, then extract the product ZIP."
+        }
+      },
+      {
+        "arm": "selected-007",
+        "archive": {
+          "file": "CYBERSAND-007-selected-007-Windows.zip",
+          "bytes": 99631376,
+          "sha256": "b779ac805f5572be98b9268e2a8c47027f0ab2fbb1fb8c33ff959fef007d4ceb"
+        },
+        "download": {
+          "id": 16474547187,
+          "bytes": 99631566,
+          "sha256": "b1942ef2edf373efc0873dc91d3ce5d7d3ae9a855379445252087e84e7d84a96",
+          "url": "https://github.com/techrote/cybersand/actions/runs/48687454983/artifacts/16474547187",
+          "expires_at": "2027-03-11T01:07:00Z",
+          "archive_wrapper": "GitHub artifact ZIP contains the named standalone product ZIP. Unzip the wrapper, then extract the product ZIP."
+        }
+      }
+    ]
+  }
+}

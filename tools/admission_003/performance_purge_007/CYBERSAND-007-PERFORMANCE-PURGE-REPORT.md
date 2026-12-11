@@ -60,9 +60,10 @@ between the two sources; do not attribute this observation to the 006B donor.
 
 The rendering specialist's fixed-input software comparison found accepted-main
 and B direct Water shader costs close: 145.340 and 144.883 ms mean intervals.
-B's cache reduced this component to 54.592 ms. Removing material finishes gave
-68.487 ms, slower than keeping the cache. This provides no basis to select that
-visual downgrade; preserve the ablation for optional hardware comparison.
+B's cache reduced this component to 54.592 ms. The simple-finish direct arm gave
+68.487 ms, but it also changed the cache architecture. That comparison is
+confounded and does not isolate the cost of material finishes. Preserve the
+ablation for optional hardware comparison; no visual downgrade is selected.
 This uses matched common material planes and a common appearance table; it is
 not an accepted-main application comparison.
 
@@ -99,6 +100,9 @@ classification, retirement, texture calls, synchronous callbacks and retention.
 Its 2,089 literal and 2,089 exact-reuse direct controls passed, as did the original
 686 domain and 96 upload adversarial assertions. Callback times are inclusive
 and can overlap under reentry; subtracting them cannot infer GPU execution.
+The shipped common observer records the outer upload call. It does not yet
+retain every new nested diagnostic for every upload; an optional observer
+supplement remains separate and unexecuted.
 
 ## Regression provenance and scope
 
@@ -114,38 +118,113 @@ the inherited direct material evaluation when caching declines its bounds.
 006C upload/emission retention and 006A duplicate-neighbour elimination are now
 integrated behind explicit default-OFF selectors. Their original source guards
 remain active, including the reconciled vapour-source hashes. The combined
-render source passed the original full-history numerical bounds, 1,081 emission
-assertions and 114 actual graphical upload assertions. These donor percentages
+render source passed 48 opaque full-history cases within the unchanged original
+bounds: maximum alpha error 0, RGB error 0.00390625, relative error 0.0019305019,
+and one RGBA8 code. These 48 results are within tolerance, not bit-exact. Separate
+compact-cache comparisons were exact at their recorded precision. The combined
+source also passed 1,081 emission assertions and 114 actual graphical upload
+assertions on Linux software rendering. These donor percentages
 are never added together. No donor or candidate establishes owner TITAN RTX
 results. The optional simpler Step-status view remains a separate source because
 its measured tails and original contract differences do not justify promotion.
 
-## Acceptance and remaining work
+## Corrected playable Windows delivery
 
-The early Windows route packages accepted main, B and the selected source with
-original authenticated runtime manifests, simple launchers and an additive
-actual-application observer. Native compiled-source identities are preserved.
-The observer records complete post-draw frame populations, effective camera and
-cache state, native progress, upload boundaries and outside-window screenshots.
-An already delivered seven-arm kit also preserves exact 006A/B/C and the earlier
-selective rendering union; its genuine 006B DLL remains attributed to compiled
-source 02ee99eb882890301af2946c4566ab8b64e587eb. A later packaging run is a separate
-execution obligation, not a reason to relabel or rebuild authenticated binaries.
+Three corrected portable products are available in the
+[product index](WINDOWS-PRODUCT-INDEX.json): accepted main, published B, and selected
+007 at `cb372da107f94e37d151ad29543889fec035fc38`. Their source and native runtime
+identities are unchanged. Extract the outer Actions artifact, then the inner ZIP
+into a new directory. Use `000PLAY.bat` for ordinary play,
+`001CONFIGURE.bat` for that arm's profiles, and `002BENCHMARK.bat` for the original
+common observer. Water controls and Workbench behavior remain present.
 
-The first hosted attempts failed before application execution: an upstream
-Microsoft licence URL returned 404, a captured base64 licence acquired a Windows
-checkout newline, then three unauthenticated LFS operations timed out. Original
-failures are retained. Exact licensed bytes, a narrow immutable-file attribute,
-and pinned original runtime producer artifacts correct those separate defects
-without weakening any source, signature or binary hash guard.
+The original failures are retained in sequence: upstream licence URL404,
+immutable base64 newline mismatch, unauthenticated LFS timeouts, inherited
+PowerShell7 module paths in a PowerShell5 child, then a nested root JSON profile
+array in PowerShell5. The final defect occurred before Godot. Direct JSON
+assignment preserves the array of profile objects; the old wrapper produced a
+single nested array whose Count/Length/Rank members were misread as environment
+variables. Only that assignment and the immutable manifests changed in the final
+clean repack. No source guard, binary hash, profile-name guard or original test
+was weakened.
 
-Next decisions require the actual Main comparison, hosted extracted-package
-execution, applicable original rendering/lifecycle gates and owner physical
-gameplay evaluation. Original startup and numerical contracts remain registered.
-Historical failures, 006B worker-participation differences and eleven unticketed
-Step observations remain unresolved unless separately demonstrated otherwise.
+The causal Windows control `48683840381` demonstrated the old and corrected
+array shapes under PowerShell5, then reached the selected Workbench with a natural
+zero exit. The clean repack `48686639734` independently verified all 5,436 immutable
+files across the three products, complete inner ZIP CRCs, source/runtime pins,
+manifest joins and PE64 identities. That repack did not rerun the application.
+Accepted-main and B ordinary launches plus all 16 original common benchmark
+processes had already passed in `48679567466`.
 
-Preserve Water controls, Workbench editing, save/reopen, 60 Hz intent, 32,768
-rectangles, the 8-byte Cell and existing authority/fencing contracts. Do not mark
-PR #966 Ready or merge any candidate. The final matrix and recovery index will
-record exact source, feature decisions, raw populations and artifact hashes.
+A separate owner-authorized recovery branch at `e4c86e475757b78f9f54aea0281bfb5290759b2c`
+subsequently verified its corrected `003VERIFY.bat` and `000PLAY.bat` for all three
+products in run48688080766, candidate/literal/render-union Water observer profiles
+in48688432479, and35 Water Lab availability/navigation assertions across all five
+tabs in48689815291. The parent independently read its durable receipts. Those
+packages have distinct delivery-helper hashes; the application sources and
+compiled runtimes remain the same. This UI check did not exercise solver Apply.
+The initial helper's hidden-tab failure remains preserved. The exact usable
+route is Controls > Tools & settings > Labs > Water Lab.
+
+These are ANGLE/D3D11 WARP functional results. The 47.688-second selected readiness
+observation includes first import and startup; it is not sustained FPS or an
+original cold90 pass. Actual TITAN RTX gameplay remains unmeasured.
+
+The eight-arm003 comparison kit was sealed and independently read back locally:
+15,056 immutable files and ZIP joins passed. The execution host then failed, so
+that kit has not been uploaded. It must not be advertised as an accessible
+download. The earlier kit001 remains recoverable with its original profile-reader
+defect and is superseded for use by the corrected products. A separately named
+successor comparison kit is being prepared; its identity will be recorded only
+after actual publication.
+
+## Focused correctness and adverse evidence
+
+Original focused source-exact controls passed for the selected source: generation
+24, Step268, retirement118 and mechanical lifecycle156 assertions, totaling566.
+The ABC comparison at `92a0f370a2bfe0acd7121483c4a8293ee16a0110` also passed those566
+using the genuine `02ee99eb...` runtime. Primary canvas/write and separate-process
+reopen controls added199+37 assertions. These controls do not prove all threaded
+races or the complete campaign.
+
+Two attempts at the unchanged original Mature fixture failed with SIGKILL in the
+local host. The first reached growth tick1530; the second reached5587. The second
+observed the host OOM counter increase44 to45 at termination, with sampled
+engine-tree peak RSS1,421,094,912 bytes. This does not identify the killed process
+or attribute the host-wide shared-memory growth to a graphical feature. No
+original32768 growth ticks,257 rest steps,1200-second deadline or predicate was
+shortened. The [resource addendum](MATURE-LOCAL-RESOURCE-ADDENDUM-007.md) retains
+precise limits, overlap and raw-location custody. No third local retry is planned.
+
+A bounded dedicated Windows route stages already authenticated original
+dependencies once, then runs original Main60, original Mature and seven focused
+render controls. Source checkout remains exact `cb372...`; new adapters live
+outside it. The original import/case watchdogs and original result readers remain
+authoritative. Aggregate admission refuses to start a case without sufficient
+time; it does not shorten an admitted case. Source review is complete; actual
+execution results must be recorded separately.
+
+## Acceptance and remaining owner decisions
+
+The original complete109-job/1376-descriptor campaign has not been rerun for this
+candidate. Original cold90, applicable additional full-history/domain/lifecycle
+controls and physical owner comparison remain separate obligations. The current
+focused route does not replace the complete registration. Original numerical
+contracts, historical adverse evidence, the ten 006B participation differences
+across seven widths, and eleven unticketed Step observations remain unwaived.
+
+The three corrected products contain the original common observer. Extended
+botanical/mechanical/ocean/edit/reopen automation and full per-upload nested
+diagnostics must be identified by their actual delivered revision; do not infer
+them from a newer local tool. Raw post-draw frame intervals are application
+presentation observations, not display scanout or GPU execution. Native work,
+camera and content-raster differences must accompany comparisons.
+
+Preserve Water controls, Workbench editing, save/reopen,60Hz intent,32,768
+rectangles,the8-byte Cell and existing authority/fencing contracts. Retain the
+graphical features and default-OFF alternatives pending physical assessment.
+The [feature matrix](CYBERSAND-007-FEATURE-DECISION-MATRIX.json),
+[regression map](CYBERSAND-007-PERFORMANCE-REGRESSION-MAP.json) and
+[recovery index](CYBERSAND-007-Recovery-Index.json) distinguish measured changes,
+unknown costs, superseded packages and available recovery. PR#966 remains
+Draft/HOLD. Fresh explicit owner approval is required for any admission.

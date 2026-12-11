@@ -1,10 +1,10 @@
 {
   "schema": "cybersand.performance-purge007.feature-decision-matrix.v1",
-  "as_of_utc": "2026-12-10T23:55:00Z",
+  "as_of_utc": "2026-12-11T01:40:00Z",
   "disposition": "Experimental / Draft / HOLD",
   "merge_authorized": false,
-  "product_source": "5d0cf68a91ceae671802b2a01ed488e8e09d7577",
-  "product_tree": "537bf09ce458ee2482f264d34658c1ad9490b2b0",
+  "product_source": "cb372da107f94e37d151ad29543889fec035fc38",
+  "product_tree": "9d606375f66f302450c3b725839c341a6dc55152",
   "accepted_main": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
   "published_B": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
   "physical_gpu_acceptance": false,
@@ -25,7 +25,7 @@
       "disposition": "RETAIN",
       "configuration": "Existing graphical material behavior preserved",
       "user_facing_benefit": "Distinct material appearance, animation and authored effects",
-      "performance_effect": "Software base-finish ablation was slower than cached full effects; no physical conclusion",
+      "performance_effect": "The 68.487ms direct simple-finish arm and 54.592ms cached full-effects arm change both material finish and cache architecture; this is a confounded software comparison, not isolated finish cost.",
       "conditions_and_limits": "Preserve ablation as a comparison; no visual downgrade selected"
     },
     {
@@ -53,7 +53,7 @@
       "configuration": "Default OFF; rgba-only or render-union profile",
       "user_facing_benefit": "Same material evaluation and final pixels with one cached sample instead of RGB/alpha pair",
       "performance_effect": "33 rendered numerical cases exactly matched; conditional cap issue at480x270 coverage modes1/2; physical gain unmeasured",
-      "conditions_and_limits": "Retain original cap, full-history paired path and exact source guards; ordinary PF mode0 has no demonstrated cap refusal"
+      "conditions_and_limits": "Ordinary PF mode0 already fits the paired cache at the tested normal view. The capacity cliff applies to Water Lab coverage/oriented modes1/2. Full-history original tolerance results must not be described as bit-exact. Physical performance remains unmeasured."
     },
     {
       "id": "vapour-seed-scan",
@@ -208,6 +208,7 @@
       "performance_effect": "Source review found several proposed optimizations already present; physical snapshot dictionary cost remains unmeasured",
       "conditions_and_limits": "Do not rebuild to duplicate existing optimizations; collect existing snapshot/projection counters first"
     }
-  ]
+  ],
+  "production_godot_tree": "b6c50acd27c115ea18d8c56f998c42236b405fb6",
+  "delivery_status": "Three corrected portable Windows products delivered; source and native identities preserved; see WINDOWS-PRODUCT-INDEX.json. Eight-arm003 was sealed and independently read back locally, but upload remains blocked by the failed execution host."
 }
-

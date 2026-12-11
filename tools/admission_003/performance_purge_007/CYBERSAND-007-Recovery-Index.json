@@ -1,0 +1,187 @@
+{
+  "schema": "cybersand.performance-purge007.recovery-index.v1",
+  "as_of_utc": "2026-12-11T01:40:00Z",
+  "disposition": "Experimental / Draft / HOLD",
+  "merge_authorized": false,
+  "accepted_main": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+  "published_B": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+  "selected_application": "cb372da107f94e37d151ad29543889fec035fc38",
+  "selected_tree": "9d606375f66f302450c3b725839c341a6dc55152",
+  "selected_godot_tree": "b6c50acd27c115ea18d8c56f998c42236b405fb6",
+  "assigned_branch": "integration/admission-003-performance-purge-007",
+  "principal_pr": "https://github.com/techrote/cybersand/pull/966",
+  "branch_checkpoint_before_this_update": "7f0b08f2a058bdbc7bfbcc9e2b835de2f5035cd3",
+  "current_downloads": "WINDOWS-PRODUCT-INDEX.json",
+  "products": [
+    {
+      "id": "accepted-main",
+      "name": "Accepted main",
+      "source": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "artifact": 16474309429,
+      "bytes": 101412405,
+      "sha256": "3fb7f984b849ed3e0f8807c80af777fc9700a0215e64607f67016974fefe0c7b",
+      "outer_bytes": 101415295,
+      "outer_sha256": "c3160a1eaf19671103811c456bd58fffc9f9cf3121c1c97a1aa121e96f75889a",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48686639734/artifacts/16474309429"
+    },
+    {
+      "id": "published-b",
+      "name": "Published cumulative B",
+      "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "artifact": 16473824682,
+      "bytes": 103640761,
+      "sha256": "c5ab7c0f0ca0bc0bbf3fbfcd43de4826ce30a8429b2de6ef4a7c8a9a0c205b0d",
+      "outer_bytes": 103643639,
+      "outer_sha256": "d71eb274cbb68441b6a8c079edbe237d7a1fcf2c74a2c31b0e94a05c810b72f0",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48686639734/artifacts/16473824682"
+    },
+    {
+      "id": "selected-007",
+      "name": "Selected performance 007",
+      "source": "cb372da107f94e37d151ad29543889fec035fc38",
+      "artifact": 16474179633,
+      "bytes": 103682373,
+      "sha256": "68b52bd51c683aad114230e644b029102d248fa5401af3ea4a826595e3768ea2",
+      "outer_bytes": 103685233,
+      "outer_sha256": "56080106a1268973a61b89b01eb8699bc8d057da3f8d03df539f862e62eeff8e",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48686639734/artifacts/16474179633"
+    }
+  ],
+  "product_retention_expires": "2027-03-11",
+  "durable_recovery_004": {
+    "url": "https://chatgpt.com/library?file_id=libfile_37ae4954afc081919c6e0e07e074cdd0&account_id=personal",
+    "file_id": "libfile_37ae4954afc081919c6e0e07e074cdd0",
+    "bytes": 72172888,
+    "sha256": "b5f249582e86f460a35c4ea4274af2cc4ac3d36e36731037c489bfadb35ddbb8",
+    "verified_files": 3979,
+    "scope": "Original raw populations, adverse results, recoverable alternative implementations and source bundle as of checkpoint004; does not include every later local result."
+  },
+  "source_bundle_004": {
+    "bytes": 385377,
+    "sha256": "33ab4d4e1e28d54d0456ed22944dc1f6d1f2e2713413dd4150c77814d7eb7f69",
+    "requires": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+    "refs": 7,
+    "location": "Inside durable recovery004; preserves primary/native/render/diagnostic/ABC/delivery alternatives"
+  },
+  "abc_comparison": {
+    "branch": "integration/admission-003-performance-purge-007-abc-comparison",
+    "source": "92a0f370a2bfe0acd7121483c4a8293ee16a0110",
+    "tree": "50a4b5b714c404faa381b9465ad8b2c8c1c1a8c3",
+    "native_build": "02ee99eb882890301af2946c4566ab8b64e587eb",
+    "full_native_equivalence_files": 167,
+    "optional_step_quiescence": false,
+    "ordinary_policy": "normal / published_poll"
+  },
+  "local_eight_arm_003": {
+    "availability": "Sealed and independently read back before execution host failed; not uploaded and no downloadable file ID",
+    "bytes": 216876411,
+    "sha256": "7c26457925954611684c8e5eee90902cf80979d34a067e411a885ae4b657f74a",
+    "verified_immutable_files": 15056,
+    "windows_whole_kit_execution": false,
+    "local_path": "/workspace/library-files/cybersand-007-workspace/packages/CYBERSAND-007-Physical-Comparison-Kit-003.zip"
+  },
+  "superseded_kit001": {
+    "file_id": "libfile_faa71e3acdb88191b873f3a7f2d35537",
+    "reason": "Original immutable bytes retained; multi-profile PowerShell5 array-reader defect. Corrected downloads listed above supersede it for owner use."
+  },
+  "qualification": {
+    "original_main60": "Pending bounded hosted execution",
+    "original_mature": "Two local SIGKILL failures retained; second coincident hostOOM increment; no feature attribution. Pending dedicated Windows original1200s/32768+257 case.",
+    "focused_windows_render": "Pending seven-process bounded run; original predicates unchanged",
+    "full109_jobs1376_descriptors": "Not executed for selected candidate",
+    "original_cold90": "Outstanding; ordinary readiness is not substituted",
+    "physical_gpu_acceptance": false
+  },
+  "local_raw_at_risk": {
+    "host_status": "failed / exec-server502",
+    "scope": [
+      "Latest local Mature raw process populations",
+      "Later extended kit and collector",
+      "Some later functional and rendering raw files"
+    ],
+    "durable_metadata": "MATURE-LOCAL-RESOURCE-ADDENDUM-007.md and associated source reports",
+    "claim": "Do not describe these local raw files as uploaded until transfer succeeds"
+  },
+  "documentation": [
+    "CYBERSAND-007-PERFORMANCE-PURGE-REPORT.md",
+    "CYBERSAND-007-FEATURE-DECISION-MATRIX.json",
+    "CYBERSAND-007-PERFORMANCE-REGRESSION-MAP.json",
+    "MATURE-LOCAL-RESOURCE-ADDENDUM-007.md",
+    "render/GRAPHICS-EVIDENCE-SCOPE-ADDENDUM.md",
+    "WINDOWS-PRODUCT-INDEX.json"
+  ],
+  "restrictions": [
+    "No merge or Ready transition",
+    "No main advancement",
+    "No substantial graphical removal based solely on software rendering",
+    "Historical participation and unticketed Step observations remain unwaived"
+  ],
+  "parallel_delivery_recovery": {
+    "source": "e4c86e475757b78f9f54aea0281bfb5290759b2c",
+    "read_by_parent": true,
+    "scope": "Separately corrected delivery wrappers around identical application source/runtime, not byte identity with parent fallback ZIPs",
+    "index_url": "https://github.com/techrote/cybersand/blob/e4c86e475757b78f9f54aea0281bfb5290759b2c/tools/admission_003/performance_purge_007/CYBERSAND-007-WINDOWS-RECOVERY-INDEX.json",
+    "ordinary_all_three_run": 48688080766,
+    "selected_profiles_run": 48688432479,
+    "selected_profiles": [
+      "candidate",
+      "literal",
+      "render-union"
+    ],
+    "water_lab_run": 48689815291,
+    "water_lab_assertions": 35,
+    "water_lab_tabs": 5,
+    "solver_apply_exercised": false,
+    "physical_gpu_acceptance": false,
+    "products": [
+      {
+        "arm": "accepted-main",
+        "archive": {
+          "file": "CYBERSAND-007-accepted-main-Windows.zip",
+          "bytes": 97536344,
+          "sha256": "3ae85bc0f03272c8c0adcbe62c9840709d5c0cb59a0ec215b6e6df2cc21401dd"
+        },
+        "download": {
+          "id": 16474467255,
+          "bytes": 97536536,
+          "sha256": "af3b800e50f97d0933bc0e9febb9e69e482a891b44107f99b62b7a99c47c44ae",
+          "url": "https://github.com/techrote/cybersand/actions/runs/48687454983/artifacts/16474467255",
+          "expires_at": "2027-03-11T01:07:00Z",
+          "archive_wrapper": "GitHub artifact ZIP contains the named standalone product ZIP. Unzip the wrapper, then extract the product ZIP."
+        }
+      },
+      {
+        "arm": "published-B",
+        "archive": {
+          "file": "CYBERSAND-007-published-B-Windows.zip",
+          "bytes": 99591690,
+          "sha256": "58817b2bdb43caaa612ac4f249b2c3bbfd7144021bb48c944d7e724c55464f22"
+        },
+        "download": {
+          "id": 16474197812,
+          "bytes": 99591878,
+          "sha256": "9fa32ebe702ec1556a3f457c8e8a9b844e2a53d47a5eccfd1c53a9ed129ce519",
+          "url": "https://github.com/techrote/cybersand/actions/runs/48687454983/artifacts/16474197812",
+          "expires_at": "2027-03-11T01:07:00Z",
+          "archive_wrapper": "GitHub artifact ZIP contains the named standalone product ZIP. Unzip the wrapper, then extract the product ZIP."
+        }
+      },
+      {
+        "arm": "selected-007",
+        "archive": {
+          "file": "CYBERSAND-007-selected-007-Windows.zip",
+          "bytes": 99631376,
+          "sha256": "b779ac805f5572be98b9268e2a8c47027f0ab2fbb1fb8c33ff959fef007d4ceb"
+        },
+        "download": {
+          "id": 16474547187,
+          "bytes": 99631566,
+          "sha256": "b1942ef2edf373efc0873dc91d3ce5d7d3ae9a855379445252087e84e7d84a96",
+          "url": "https://github.com/techrote/cybersand/actions/runs/48687454983/artifacts/16474547187",
+          "expires_at": "2027-03-11T01:07:00Z",
+          "archive_wrapper": "GitHub artifact ZIP contains the named standalone product ZIP. Unzip the wrapper, then extract the product ZIP."
+        }
+      }
+    ]
+  }
+}

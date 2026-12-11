@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Experimental gameplay performance investigation and explicit feature selection; no merge authorization
 canonical-for: [performance-purge-007]
-last-reviewed: 2026-12-10
+last-reviewed: 2026-12-11
 related-documents: [cybersand-codex-development-handover.md, ../systems/material-appearance-and-rendering.md, ../reference/status-and-roadmap.md]
 ---
 
@@ -77,3 +77,22 @@ Original failures during hosted dependency acquisition remain evidence; source
 and package integrity checks alone do not constitute successful Windows execution
 or physical acceptance. Fresh owner approval is required after actual product
 comparison. PR #966 remains Draft/HOLD.
+
+
+## Corrected portable delivery checkpoint
+
+The [current product index](../../tools/admission_003/performance_purge_007/WINDOWS-PRODUCT-INDEX.json)
+provides corrected accepted-main, published-B and selected007 downloads. The
+PowerShell5 profile-array defect is fixed and all three ordinary application
+paths have executed successfully on hosted Windows. Exact sources and original
+compiled runtime identities remain unchanged. Earlier kit001 is retained for
+recovery and superseded for use. The locally sealed eight-arm003 kit has not been
+uploaded; its failed-host custody is explicit in the
+[recovery index](../../tools/admission_003/performance_purge_007/CYBERSAND-007-Recovery-Index.json).
+
+The bounded original Main60/Mature and rendering route preserves the original
+fixture work, clocks and readers. Its hosted status must be read from its actual
+receipt. Two local Mature SIGKILL outcomes remain adverse evidence, including
+the second run's coincident hostOOM increment. Neither proves graphical
+feature causation. Ordinary readiness does not replace cold90 or the original
+complete campaign.
