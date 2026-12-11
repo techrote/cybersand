@@ -131,6 +131,8 @@ func fail(message: String) -> bool:
 			if fault_file != null:
 				fault_file.store_string(JSON.stringify(fault,"\t")+"\n")
 				fault_file.close()
+			else:
+				result.diagnostic_write_error = "native-fault.json could not be written; stdout retains authoritative fault"
 			print("STABILITY008_NATIVE_FAULT ",JSON.stringify(fault))
 	if is_instance_valid(host) and worker != null and bench != null and host.latest_snapshot != null:
 		final_snapshot = state()
@@ -441,7 +443,10 @@ func persist_observation() -> void:
 		"warmup_frames":warmup_frames,"requested_seconds":seconds,"minimum_ticks":minimum_ticks,
 		"requested_gas_capacity":requested_capacity,"observation_complete":observation_complete,"recipe":recipe,
 		"initial":initial_snapshot,"final":final_snapshot,"frames":rows,"events":events,
-		"failures":failures,"ok":failures.is_empty(),"physical_acceptance":false,
+		"failures":failures,"ok":failures.is_empty() and observation_complete and not result.has("unsupported"),
+		"outcome":"PASS" if failures.is_empty() and observation_complete and not result.has("unsupported") else "FAIL",
+		"failure_class":"native_tick_failure" if result.has("native_fault") else ("application_failure" if not failures.is_empty() else ("" if observation_complete and not result.has("unsupported") else "incomplete_observation")),
+		"physical_acceptance":false,
 		"frame_scope":"Natural RenderingServer.frame_post_draw callback intervals, not display scanout or GPU execution",
 		"native_scope":"Latest published tick sampled at each draw; repeated ticks are not additional native work",
 		"call_scope":"Elapsed CPU-side calls including scheduling/waits; nested shader cost is included in Main",
@@ -453,12 +458,12 @@ func persist_observation() -> void:
 
 func finish() -> void:
 	persist_observation()
-	print("STABILITY008_GAMEPLAY ",JSON.stringify({"ok":failures.is_empty(),"fixture":fixture,"frames":rows.size(),"failures":failures}))
+	print("STABILITY008_GAMEPLAY ",JSON.stringify({"ok":result.get("ok",false),"fixture":fixture,"frames":rows.size(),"failures":failures}))
 	if is_instance_valid(host):
 		host.queue_free()
 		await process_frame
 		await process_frame
-	quit(0 if failures.is_empty() else 1)
+	quit(0 if bool(result.get("ok",false)) else 1)
 
 func run() -> void:
 	setup_started_usec = Time.get_ticks_usec()
