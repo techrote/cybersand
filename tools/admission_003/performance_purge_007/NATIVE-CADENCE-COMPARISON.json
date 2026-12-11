@@ -1,0 +1,81 @@
+{
+  "schema": "cybersand.performance-purge007.native-cadence-comparison.v1",
+  "disposition": "Experimental / Draft / HOLD",
+  "merge_authorized": false,
+  "physical_acceptance": false,
+  "base_product_source": "5d0cf68a91ceae671802b2a01ed488e8e09d7577",
+  "genuine_compiled_native_source": "02ee99eb882890301af2946c4566ab8b64e587eb",
+  "windows_dll_sha256": "f3a0a66e09e1767a74323b354c884cec931160b18be2eb47034c2d87e65e89ad",
+  "linux_so_sha256": "f40a3147e54539359e92b10c0c3f914de0cc91f26eac8b246983892e244ec314",
+  "original_producer_run": 48586115226,
+  "windows_producer_artifact": 16425640956,
+  "production_overlay": [
+    {
+      "path": "godot/native_extension/cyber_native_cadence_wait.hpp",
+      "sha": "e81c9f24c187c7901ff2d4c73a7ab497f0489edf",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "godot/native_extension/cyber_native_owner_policy.hpp",
+      "sha": "c23ae4b94e44c9d3d7448c4055b32ad2fbd2adc2",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "godot/native_extension/register_types.cpp",
+      "sha": "1a1faec1c26d1e7bf756041701c1381a38ff9d7f",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "godot/native_extension/scheduler_deadline_wait.hpp",
+      "sha": "69acffe9595c145e23ba0d61f3d9c0c1657e1819",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "godot/native_extension/worker_owner_priority_scope.hpp",
+      "sha": "be7278472a873ca08b37c8b0adadf6bfd653ea7f",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "godot/scripts/simulation_worker.gd",
+      "sha": "a0d04b6a8747bf46a76e306ca6a3ae18b5c5261c",
+      "type": "blob",
+      "mode": "100644"
+    }
+  ],
+  "source_equivalence": {
+    "total_runtime_build_inputs": 167,
+    "native_code_suffix_inputs": 157,
+    "comparison": "Exact raw Git blob identities and modes over native_overlay.py SCOPES; not whole-repository equality",
+    "native_extension_tree": "05faec74734d7a02d104631daa67cc6a2a9fa91c",
+    "native_include_tree": "829ef96e368f9d36ffaaae7f931a6ba2de144931",
+    "native_src_tree": "6de50b9714b4adfda84983bed7eb727a1b2e27fb"
+  },
+  "required_packaging": "Explicit --native-overlay 006b02ee with authenticated original producer DLL. Committed addon pointer/provenance remains original B and must not be treated as compiled for this source. Packager preserves original source pointer/provenance separately and installs original02ee manifest unchanged.",
+  "defaults": {
+    "owner_policy": "normal",
+    "cadence_mode": "published_poll",
+    "graphical_donors": "default OFF"
+  },
+  "optional_priority_profile": {
+    "CYBERSAND_NATIVE_OWNER_POLICY": "owner_plus_one",
+    "CYBERSAND_NATIVE_CADENCE_MODE": "published_poll"
+  },
+  "exclusions": [
+    "No optional33617 Step-quiescence application",
+    "No007 completed-owner Step-status view",
+    "No native rebuild or binary relabelling",
+    "No universal owner-priority promotion"
+  ],
+  "outstanding": [
+    "Actual combined application execution",
+    "Owner hardware comparison",
+    "Ten participation-counter inequalities across seven widths",
+    "Eleven unticketed historic observations",
+    "Original physical and qualification gates"
+  ]
+}

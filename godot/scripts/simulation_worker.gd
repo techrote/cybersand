@@ -48,6 +48,18 @@ const RENDER_CADENCE_TRACE_CAPACITY: int = 16384
 
 var _thread: Thread = Thread.new()
 var _mutex: Mutex = Mutex.new()
+# 006B experiments are explicitly opt-in. The published polling path remains
+# the default, and this reference is retained through every worker join.
+var _native_cadence_requested_mode: String = OS.get_environment("CYBERSAND_NATIVE_CADENCE_MODE")
+var _native_cadence_mode: String = "published_poll"
+var _native_cadence_wait: RefCounted
+# Owner priority is a separate default-OFF experiment. This selector never
+# changes the wait mode, simulation interval, publication or Step admission.
+var _owner_policy_requested_environment: String = OS.get_environment("CYBERSAND_NATIVE_OWNER_POLICY")
+var _owner_policy_requested: String = "owner_plus_one" if _owner_policy_requested_environment == "owner_plus_one" else "normal"
+var _owner_policy_loop_scope_serial: int = 0 # All access under _mutex.
+var _owner_policy_status: Dictionary = {} # Copied receipts only; no native handle.
+var _owner_policy_trace_enabled: bool = OS.get_environment("CYBERSAND_NATIVE_OWNER_POLICY_TRACE") == "1"
 var _material_audition := MaterialAuditionMailbox.new() # All access under _mutex.
 var _native_worker_request: int = int(ProjectSettings.get_setting("cybersand/native_worker_threads", 0))
 # The Linux test build uses the compiled native phased backend. Unsupported
@@ -79,6 +91,7 @@ func _init(gameplay_water: bool = false) -> void:
 	_physical_usable_cancelled_generations.fill(-1)
 	_gameplay_water = gameplay_water
 	_world = _create_world()
+	_configure_native_cadence_wait()
 var _character: CyberSampledCharacter = CyberSampledCharacter.new()
 var _actor_session: CyberActorPrototypeSession = ActorSession.new()
 var _usable_session: CyberUsableSession = UsableSession.new()
@@ -118,6 +131,10 @@ var _engine_lab_sample_wake: bool = true
 var _engine_lab_ack_gated_publication: bool = false
 # Trace state is exchanged only under _mutex. Each capture has a generation so
 # an owner turn begun before finish/restart cannot append to the new capture.
+# Read-only bounded observer. Disabled in every ordinary application route.
+var _cadence_wait_trace_enabled: bool = OS.get_environment("CYBERSAND_DIAG_CADENCE_WAIT_BOUNDARIES") == "1"
+var _cadence_wait_observing: bool = false
+var _cadence_wait_state: Dictionary = {}
 var _render_cadence_trace_active: bool = false
 var _render_cadence_trace_generation: int = 0
 var _render_cadence_trace_events: Array[Dictionary] = []
@@ -1728,6 +1745,71 @@ func _create_world():
 	return CyberCellWorld.new()
 
 
+func _configure_native_cadence_wait() -> void:
+	if _native_cadence_requested_mode not in ["native_inner_poll","interruptible_sliced_deadline","interruptible_remaining_deadline"] \
+			or OS.has_feature("web") or not ClassDB.class_exists(&"CyberNativeCadenceWait"):
+		return
+	var candidate: RefCounted = ClassDB.instantiate(&"CyberNativeCadenceWait")
+	if candidate == null: return
+	for method: StringName in [&"sequence",&"notify",&"available",&"wait_until_usec",&"statistics"]:
+		if not candidate.has_method(method): return
+	if _native_cadence_requested_mode == "interruptible_remaining_deadline" \
+			and not candidate.has_method(&"wait_until_remaining_usec"):
+		return
+	_native_cadence_wait = candidate
+	_native_cadence_mode = _native_cadence_requested_mode
+
+
+func _native_cadence_effective_mode() -> String:
+	if _native_cadence_wait == null: return "published_poll"
+	if _native_cadence_mode in ["interruptible_sliced_deadline","interruptible_remaining_deadline"] \
+			and not _native_cadence_wait.available():
+		return "published_poll"
+	return _native_cadence_mode
+
+
+func _notify_native_cadence_wait() -> void:
+	if _native_cadence_wait != null: _native_cadence_wait.notify()
+
+
+func get_owner_policy_status() -> Dictionary:
+	_mutex.lock()
+	var result: Dictionary = _owner_policy_status.duplicate(true)
+	if result.is_empty():
+		result = {"schema":"cybersand.owner-policy-scope.v1", "requested":_owner_policy_requested,
+			"requested_environment":_owner_policy_requested_environment, "loop_scope_serial":0,
+			"phase":"not_started", "effective":"normal", "instance_available":false,
+			"binding_available":ClassDB.class_exists(&"CyberNativeOwnerPolicy"), "native":{}}
+	_mutex.unlock()
+	return result
+
+
+func _emit_owner_policy_trace(event: String) -> void:
+	if not _owner_policy_trace_enabled: return
+	var accounting: Dictionary = {}
+	if ClassDB.class_exists(&"CyberNativeCadenceWait"):
+		accounting = ClassDB.class_call_static(&"CyberNativeCadenceWait",&"observe_thread")
+	accounting["observed_godot_usec"] = Time.get_ticks_usec()
+	print("ADMISSION_006B_OWNER_POLICY_SCOPE ",JSON.stringify({
+		"schema":"cybersand.006b.owner-policy-scope-trace.v1", "event":event,
+		"source_revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
+		"worker_instance_id":get_instance_id(),"policy":get_owner_policy_status(),"accounting":accounting,
+		"scope":"Bounded entry/finish diagnostic only; no per-tick event or timer-expiration attribution"}))
+
+
+func native_cadence_wait_status() -> Dictionary:
+	# Copied diagnostics only. Live native statistics are race-free individual
+	# counters, not a coherent transaction and never native work authority.
+	var mode: String = _native_cadence_effective_mode()
+	return {"mode":mode,"requested_mode":_native_cadence_requested_mode,
+		"slice_usec":TICK_INTERVAL_USEC if mode == "interruptible_remaining_deadline" else WORKBENCH_SAMPLE_POLL_USEC,
+		"clip_final_slice":mode == "interruptible_remaining_deadline",
+		"binding_available":not OS.has_feature("web") and ClassDB.class_exists(&"CyberNativeCadenceWait"),
+		"instance_available":_native_cadence_wait != null,
+		"deadline_wait_available":_native_cadence_wait != null and _native_cadence_wait.available(),
+		"statistics":_native_cadence_wait.statistics() if _native_cadence_wait != null else {}}
+
+
 func _configure_sampled_character(
 	spawn_position: Vector2,
 	enabled: bool,
@@ -1804,6 +1886,7 @@ func workbench_mechanical_acquire(expected_generation: int = -1) -> Dictionary:
 	# until the previous owner and every native pool job have completed.
 	_running = false
 	_mutex.unlock()
+	_notify_native_cadence_wait()
 	if _thread.is_started(): _thread.wait_to_finish()
 	_mutex.lock()
 	_running = true # Logical owner stays available to the existing edit mailboxes.
@@ -2024,6 +2107,7 @@ func stop_worker() -> void:
 	_persistent_stop_locked()
 	_resident_prefetch_cancelled = true
 	_mutex.unlock()
+	_notify_native_cadence_wait()
 	if not _thread.is_started():
 		_persistent_retire_candidate()
 		_retire_prepared_physical_liquid()
@@ -2230,6 +2314,7 @@ func _workbench_sample_pending() -> bool:
 func _workbench_owner_work_pending(pause_request: bool, settings_revision: int,
 		paint_epoch: int, art_epoch: int, pixel_interval_usec: int,
 		render_interval_usec: int, rebased_wait: bool) -> bool:
+	var observed_probe_started_usec: int = Time.get_ticks_usec() if _cadence_wait_observing else 0
 	# Wait only on copied owner state. Retirement and already admitted commands
 	# interrupt the same bounded poll as a fresh body sample; no World getter,
 	# main-thread object or second simulation owner participates in this wait.
@@ -2261,6 +2346,11 @@ func _workbench_owner_work_pending(pause_request: bool, settings_revision: int,
 				_acknowledged_render_snapshot_serial > _published_snapshot.render_acknowledged_serial
 				or _engine_lab_ack_gated_publication != _published_snapshot.render_publication_ack_gated)))
 	_mutex.unlock()
+	if observed_probe_started_usec > 0:
+		var observed_probe_usec: int = Time.get_ticks_usec()-observed_probe_started_usec
+		_cadence_wait_state["owner_probe_count"] += 1
+		_cadence_wait_state["owner_probe_total_usec"] += observed_probe_usec
+		_cadence_wait_state["owner_probe_max_usec"] = maxi(int(_cadence_wait_state.owner_probe_max_usec),observed_probe_usec)
 	return pending
 
 
@@ -2374,7 +2464,12 @@ func set_workbench_sample(value: Dictionary) -> Dictionary:
 		return result
 	else:
 		result = {"status":"no_requests","reason":""}
+	var previous_states: Variant = _workbench_sample.get("states",null)
 	_workbench_sample = value.duplicate(true)
+	var accepted_states: Variant = _workbench_sample.get("states",null)
+	var notify_fresh_sample: bool = accepted_states != null and accepted_states.size() > 10 \
+		and int(accepted_states[10]) >= 0 and (previous_states == null or previous_states.size() <= 10 \
+			or int(accepted_states[10]) != int(previous_states[10]))
 	# Requests belong to their bounded queues, never to repeatedly reused body
 	# samples. Their generation is checked again at the native consume boundary.
 	_workbench_sample.erase("equipment_requests")
@@ -2397,6 +2492,7 @@ func set_workbench_sample(value: Dictionary) -> Dictionary:
 					_workbench_emitters.append(intent)
 	if requested_usec > 0: _trace_workbench_admission_locked(requested_usec,value,result)
 	_mutex.unlock()
+	if notify_fresh_sample: _notify_native_cadence_wait()
 	return result
 
 func workbench_retired_sample_current(receipt: Dictionary) -> bool:
@@ -4187,10 +4283,61 @@ func _apply_emissions(local_emissions: Array, local_cell_emissions: Array) -> vo
 	_consume_art()
 
 func _worker_loop() -> void:
+	# The sole local reference owns restoration through both original early
+	# returns. Main-thread refusal still executes the original inline-test body.
+	# No scope or native handle is exposed through the copied status mailbox.
+	var scope: RefCounted
+	var native_status: Dictionary = {}
+	var binding_available: bool = ClassDB.class_exists(&"CyberNativeOwnerPolicy")
+	_mutex.lock()
+	_owner_policy_loop_scope_serial += 1
+	var loop_scope_serial: int = _owner_policy_loop_scope_serial
+	_owner_policy_status = {"schema":"cybersand.owner-policy-scope.v1", "requested":_owner_policy_requested,
+		"requested_environment":_owner_policy_requested_environment, "loop_scope_serial":loop_scope_serial,
+		"phase":"entering", "effective":"normal", "instance_available":false,
+		"binding_available":binding_available, "native":{}}
+	_mutex.unlock()
+	if _owner_policy_requested == "owner_plus_one":
+		if binding_available:
+			var candidate: Variant = ClassDB.instantiate(&"CyberNativeOwnerPolicy")
+			if candidate is RefCounted and candidate.has_method(&"enter_current_owner") \
+					and candidate.has_method(&"finish") and candidate.has_method(&"status"):
+				scope = candidate
+				native_status = scope.enter_current_owner()
+			else:
+				native_status = {"phase":"refused", "reason":"binding_contract_unavailable", "active":false}
+		else:
+			native_status = {"phase":"refused", "reason":"binding_unavailable", "active":false}
+	_mutex.lock()
+	if _owner_policy_loop_scope_serial == loop_scope_serial:
+		_owner_policy_status["phase"] = "running"
+		_owner_policy_status["instance_available"] = scope != null
+		_owner_policy_status["effective"] = "owner_plus_one" if bool(native_status.get("active",false)) \
+			else ("unresolved" if bool(native_status.get("restore_required",false)) else "normal")
+		_owner_policy_status["native"] = native_status.duplicate(true)
+	_mutex.unlock()
+	_emit_owner_policy_trace("entered")
+	_worker_loop_body()
+	if scope != null:
+		native_status = scope.finish()
+	_mutex.lock()
+	if _owner_policy_loop_scope_serial == loop_scope_serial:
+		_owner_policy_status["phase"] = "finished"
+		_owner_policy_status["effective"] = "normal" if not bool(native_status.get("restore_required",false)) else "unresolved"
+		_owner_policy_status["native"] = native_status.duplicate(true)
+	_mutex.unlock()
+	_emit_owner_policy_trace("finished")
+	# If explicit finish failed, final reference release makes the native
+	# destructor's bounded restoration retry before this Thread can be joined.
+	scope = null
+
+
+func _worker_loop_body() -> void:
 	var next_tick_usec: int = Time.get_ticks_usec()
 	var lockstep_hold_start_usec: int = -1
 	var lockstep_hold_timed_out: bool = false
 	while true:
+		var cadence_loop_entered_usec: int = Time.get_ticks_usec() if _cadence_wait_trace_enabled else 0
 		_completed_workbench_step_publication = false
 		_consume_persistent_prefetch()
 		var persistent_command := _consume_persistent_request()
@@ -4358,6 +4505,7 @@ func _worker_loop() -> void:
 			return
 
 		var step_start_usec: int = Time.get_ticks_usec()
+		_cadence_wait_observing = _cadence_wait_trace_enabled and local_trace_generation > 0
 		if local_lab.has("_paused_step_token") and not _check_paused_step_owner(local_lab,
 			local_reset_requested or not persistent_command.is_empty() \
 			or not local_emissions.is_empty() or not local_cell_emissions.is_empty() \
@@ -4700,6 +4848,10 @@ func _worker_loop() -> void:
 						"sample_wake":local_sample_wake,"deadline_usec":next_tick_usec,
 						"lateness_usec":maxi(0,native_tick_started_usec-next_tick_usec),
 						"scheduler_overruns":_worker_overruns}
+					if _cadence_wait_observing:
+						event["wait_boundaries"] = {"loop_entered_usec":cadence_loop_entered_usec,
+							"entry_latch_completed_usec":step_start_usec,"prior_wait":_cadence_wait_state.duplicate(),
+							"observation_only":true,"production_acceptance":false}
 					if trace_physics and workbench_serial >= 0:
 						event["session"] = local_workbench_sample.get("session",-1)
 						event["rigid_body_epoch"] = local_rigid_body_epoch
@@ -4768,17 +4920,40 @@ func _worker_loop() -> void:
 			# Main's publications pace a fenced owner; no wall-clock deadline.
 			next_tick_usec = Time.get_ticks_usec()
 			continue
+		if _cadence_wait_observing:
+			_cadence_wait_state = {"started_usec":Time.get_ticks_usec(),"ended_usec":0,
+				"tick":int(_world.tick_index),"world_generation":_world_generation,"trace_generation":local_trace_generation,
+				"deadline_before_usec":next_tick_usec,"deadline_after_usec":0,
+				"observer_schema":2,"requested_interval_usec":local_pixel_interval_usec,
+				"paused_request":local_pause_request,"native_ticked_this_turn":native_ticked_this_turn,
+				"workbench_body_sample":workbench_serial,"sample_wake":local_sample_wake,
+				"deadline_remaining_before_wait_usec":0,"deadline_error_after_wait_usec":null,
+				"delay_requested_total_usec":0,"delay_requested_max_usec":0,
+				"delay_excess_total_usec":0,"delay_early_return_count":0,"wake_reason":"no_wait",
+				"native_wait_mode":"published_poll","native_wait_outer_calls":0,
+				"native_wait_outer_total_usec":0,"native_wait_outer_max_usec":0,"native_wait_last_result":-1,
+				"owner_probe_count":0,"owner_probe_total_usec":0,"owner_probe_max_usec":0,
+				"delay_count":0,"delay_total_usec":0,"delay_max_usec":0,
+				"delay_max_started_usec":0,"delay_max_ended_usec":0,"os_delay_usec":0,
+				"overruns_before":_worker_overruns,"overruns_after":_worker_overruns,"route":"timer"}
+		else:
+			_cadence_wait_state = {}
 		if local_sample_wake and _wait_for_completed_workbench_sample(local_pause_request,
 				local_settings_revision, local_paint_epoch, local_art_epoch,
 				local_pixel_interval_usec, local_render_snapshot_interval_usec,
 				local_interest_center, local_view_origin, local_rigid_body_epoch,
 				local_idle_trace_generation, local_idle_trace_active):
+			if _cadence_wait_observing:
+				_cadence_wait_state["ended_usec"] = Time.get_ticks_usec()
+				_cadence_wait_state["route"] = "completed_sample"
 			# The completed sample already forbids another tick. When a new sample
 			# or command wakes this wait, immediately run the unchanged owner path.
 			next_tick_usec = Time.get_ticks_usec()
 			continue
 		next_tick_usec += local_pixel_interval_usec
 		var now_usec: int = Time.get_ticks_usec()
+		if _cadence_wait_observing:
+			_cadence_wait_state["deadline_remaining_before_wait_usec"] = maxi(0,next_tick_usec-now_usec)
 		if _workbench_extent != Vector2i.ZERO and not _simulation_failed and local_sample_wake:
 			# Workbench lock-step: Rapier steps only after this worker completes
 			# the published body sample. A free-running timer drifts in phase
@@ -4799,19 +4974,74 @@ func _worker_loop() -> void:
 					and bool(_workbench_result.get("valid",false))):
 				next_tick_usec = now_usec + local_pixel_interval_usec
 				rebased_wait = true
-			while now_usec < next_tick_usec and not _workbench_owner_work_pending(
-					local_pause_request, local_settings_revision, local_paint_epoch,
-					local_art_epoch, local_pixel_interval_usec, local_render_snapshot_interval_usec,
-					rebased_wait):
-				CyberNativeCellWorld.precise_delay_usec(WORKBENCH_SAMPLE_POLL_USEC)
-				now_usec = Time.get_ticks_usec()
+			var native_wait_mode: String = _native_cadence_effective_mode() if not rebased_wait else "published_poll"
+			if native_wait_mode != "published_poll":
+				while now_usec < next_tick_usec:
+					# Capture before the unchanged predicate. A notification racing
+					# with either the check or native entry is retained by sequence.
+					var expected_sequence: int = _native_cadence_wait.sequence()
+					if _workbench_owner_work_pending(local_pause_request, local_settings_revision,
+							local_paint_epoch, local_art_epoch, local_pixel_interval_usec,
+							local_render_snapshot_interval_usec, false):
+						break
+					var native_wait_started_usec: int = Time.get_ticks_usec() if _cadence_wait_observing else 0
+					# The bridge recomputes remaining time from this absolute Godot
+					# deadline at native entry. No return code authorizes a tick.
+					var native_wait_result: int
+					if native_wait_mode == "interruptible_remaining_deadline":
+						native_wait_result = _native_cadence_wait.wait_until_remaining_usec(next_tick_usec,expected_sequence)
+					else:
+						native_wait_result = _native_cadence_wait.wait_until_usec(next_tick_usec,
+							expected_sequence, WORKBENCH_SAMPLE_POLL_USEC, native_wait_mode == "native_inner_poll")
+					now_usec = Time.get_ticks_usec()
+					if _cadence_wait_observing:
+						var native_wait_elapsed_usec: int = now_usec-native_wait_started_usec
+						_cadence_wait_state["route"] = native_wait_mode
+						_cadence_wait_state["native_wait_mode"] = native_wait_mode
+						_cadence_wait_state["native_wait_outer_calls"] += 1
+						_cadence_wait_state["native_wait_outer_total_usec"] += native_wait_elapsed_usec
+						_cadence_wait_state["native_wait_outer_max_usec"] = maxi(int(_cadence_wait_state.native_wait_outer_max_usec),native_wait_elapsed_usec)
+						_cadence_wait_state["native_wait_last_result"] = native_wait_result
+			else:
+				while now_usec < next_tick_usec and not _workbench_owner_work_pending(
+						local_pause_request, local_settings_revision, local_paint_epoch,
+						local_art_epoch, local_pixel_interval_usec, local_render_snapshot_interval_usec,
+						rebased_wait):
+					var cadence_delay_started_usec: int = Time.get_ticks_usec() if _cadence_wait_observing else 0
+					CyberNativeCellWorld.precise_delay_usec(WORKBENCH_SAMPLE_POLL_USEC)
+					now_usec = Time.get_ticks_usec()
+					if _cadence_wait_observing:
+						var observed_delay_usec: int = now_usec-cadence_delay_started_usec
+						_cadence_wait_state["delay_count"] += 1
+						_cadence_wait_state["delay_total_usec"] += observed_delay_usec
+						_cadence_wait_state["delay_requested_total_usec"] += WORKBENCH_SAMPLE_POLL_USEC
+						_cadence_wait_state["delay_requested_max_usec"] = WORKBENCH_SAMPLE_POLL_USEC
+						_cadence_wait_state["delay_excess_total_usec"] += maxi(0,observed_delay_usec-WORKBENCH_SAMPLE_POLL_USEC)
+						if observed_delay_usec < WORKBENCH_SAMPLE_POLL_USEC:
+							_cadence_wait_state["delay_early_return_count"] += 1
+						if observed_delay_usec > int(_cadence_wait_state.delay_max_usec):
+							_cadence_wait_state["delay_max_usec"] = observed_delay_usec
+							_cadence_wait_state["delay_max_started_usec"] = cadence_delay_started_usec
+							_cadence_wait_state["delay_max_ended_usec"] = now_usec
+			if _cadence_wait_observing:
+				_cadence_wait_state["wake_reason"] = "owner_predicate" if now_usec < next_tick_usec else "deadline"
+				_cadence_wait_state["deadline_error_after_wait_usec"] = now_usec-next_tick_usec
 			next_tick_usec = mini(next_tick_usec, now_usec)
 		var wait_usec: int = next_tick_usec - now_usec
 		if wait_usec > 0:
+			var cadence_os_delay_started_usec: int = Time.get_ticks_usec() if _cadence_wait_observing else 0
 			OS.delay_usec(wait_usec)
+			if _cadence_wait_observing:
+				_cadence_wait_state["os_delay_usec"] = Time.get_ticks_usec()-cadence_os_delay_started_usec
+				_cadence_wait_state["wake_reason"] = "os_deadline"
+				_cadence_wait_state["deadline_error_after_wait_usec"] = Time.get_ticks_usec()-next_tick_usec
 		elif -wait_usec > local_pixel_interval_usec * MAX_BACKLOG_TICKS:
 			_worker_overruns += 1
 			next_tick_usec = now_usec
+		if _cadence_wait_observing:
+			_cadence_wait_state["deadline_after_usec"] = next_tick_usec
+			_cadence_wait_state["overruns_after"] = _worker_overruns
+			_cadence_wait_state["ended_usec"] = Time.get_ticks_usec()
 
 
 func _refresh_hard_surface_snapshot(force_refresh: bool, rigid_body_epoch: int, now_usec: int) -> float:

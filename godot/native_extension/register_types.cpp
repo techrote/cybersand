@@ -4,6 +4,10 @@
 #include "cyber_native_paint_planner.hpp"
 #include "cyber_object_shard_lab.hpp"
 #include "persistent_area_storage.hpp"
+#if !defined(__EMSCRIPTEN__)
+#include "cyber_native_cadence_wait.hpp"
+#include "cyber_native_owner_policy.hpp"
+#endif
 
 #include <gdextension_interface.h>
 #include <godot_cpp/core/class_db.hpp>
@@ -20,6 +24,10 @@ void initialize_cybersand_native(ModuleInitializationLevel level) {
     GDREGISTER_CLASS(CyberNativePaintPlanner);
     GDREGISTER_CLASS(CyberObjectShardLab);
     GDREGISTER_CLASS(CyberPersistentAreaStorage);
+#if !defined(__EMSCRIPTEN__)
+    GDREGISTER_CLASS(CyberNativeCadenceWait);
+    GDREGISTER_CLASS(CyberNativeOwnerPolicy);
+#endif
 }
 
 void uninitialize_cybersand_native(ModuleInitializationLevel level) {
