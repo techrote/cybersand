@@ -141,8 +141,27 @@ def main(argv=None):
                 "Original selected case, display requirement or outer deadline changed")
         require("--cumulative-scenes" not in cases[0].flags,
                 "The original default control must not silently select the gallery")
-        require(runner.architecture_context.windows_applicable(cases[0]),
-                "Original case is not Windows-applicable")
+        # The original Main selector explicitly promotes its discovered
+        # headless case to graphical600 and supplies ANGLE outside the older
+        # architecture whitelist. Validate that original executable command;
+        # applying the older whitelist again would reject the supported case.
+        selected_command = runner.case_command(str(godot), cases[0], platform="win32")
+        require("--headless" not in selected_command
+                and selected_command.count("--rendering-method") == 1
+                and selected_command[selected_command.index("--rendering-method") + 1]
+                    == "gl_compatibility"
+                and selected_command.count("--rendering-driver") == 1
+                and selected_command[selected_command.index("--rendering-driver") + 1]
+                    == "opengl3_angle",
+                "Original Windows selector did not produce graphical Compatibility/ANGLE")
+        report["windows_graphical_selection"] = {
+            "authority": "original.select_cases and original runner.case_command",
+            "historical_architecture_whitelist":
+                runner.architecture_context.windows_applicable(cases[0]),
+            "requested_rendering_method": "gl_compatibility",
+            "requested_rendering_driver": "opengl3_angle",
+            "command": selected_command,
+        }
         if args.case == "mature":
             fixture_path = repo / "godot/tests/fixtures/megaflora_performance_rest_cut.json"
             fixture = json.loads(fixture_path.read_text(encoding="utf-8"))

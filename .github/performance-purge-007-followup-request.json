@@ -1,0 +1,31 @@
+{
+  "schema": "cybersand007.focused-followup-request.v1",
+  "request": "main-selector-correction-and-publication-observer-001",
+  "source": "cb372da107f94e37d151ad29543889fec035fc38",
+  "cases": [
+    "main",
+    "publication-diagnostic"
+  ],
+  "input_run": 48692024718,
+  "input_artifact": 16475934204,
+  "input_artifact_sha256": "8e127ae48b21b64c68d96eb7d014647105bf813a71a9682b4ccaebf34e67420d",
+  "input_receipt_sha256": "5a7a07a300cfc3f0d730e90f14610aea4a1893d712c8a5e7044d0cbfc382ecb8",
+  "retained_adverse": {
+    "run": 48692024718,
+    "job": 149670202599,
+    "artifact": 16477926255,
+    "sha256": "fab3151cc0b412c75f862552254c0df0291f2ba7e901db8f07a57b4f15d4bb60",
+    "cause": "New adapter wrongly applied historical general Windows whitelist to the original explicitly promoted graphical Main60 selector; pre-import/pre-application failure"
+  },
+  "original_main_fixture_unchanged": true,
+  "original_mature_or_render_repeated": false,
+  "publication_diagnostic": {
+    "source_changed": false,
+    "observer": "Separate external script, explicit OFF/ON only",
+    "water_window_seconds": 6,
+    "workers": 1,
+    "scope": "Supplemental per-upload CPU wall-call observation, not physical GPU performance or original qualification"
+  },
+  "merge_authorized": false,
+  "physical_gpu_acceptance": false
+}
