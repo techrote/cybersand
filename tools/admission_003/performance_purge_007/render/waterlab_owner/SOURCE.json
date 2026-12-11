@@ -1,32 +1,39 @@
 {
   "schema": "cybersand007.waterlab-owner-addon.source.v2",
-  "scope": "Separate owner launcher for exact combined8eed standalone; no sealed evaluator mutation or native rebuild",
+  "scope": "Separate owner launcher for exact311 successor standalone; no sealed evaluator mutation or native rebuild",
   "target_package": {
-    "arm": "water-transition-007",
-    "source_commit": "8eed45faa2033888e109a1a907e84950cec386f6",
-    "source_tree": "9c38075f3ed762ff246de1948956bdb9801c70ed",
+    "arm": "waterlab-candidate-002",
+    "source_commit": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+    "source_tree": "40a3a1639493967862c950aaf5d8a23217368def",
     "archive": {
-      "file": "CYBERSAND-007-Workbench-WaterLab-Candidate-Windows.zip",
-      "bytes": 109986080,
-      "sha256": "e737eadc28ec42373fb333511e13c1713294f30eb83f3328467d0e0f751c18cd"
+      "file": "CYBERSAND-007-WaterLab-Candidate-002-Windows.zip",
+      "bytes": 110193923,
+      "sha256": "1f0d00d371152073fe69546a200044cb9ec68605de9195b06cb58cc89d89a68c"
     },
     "artifact": {
-      "id": 16484187542,
-      "run": 48705969633,
-      "bytes": 109986302,
-      "sha256": "dd1f7f0fc713e3c0bb1497e2f1099e07da99f76aff11616a8bf069fe46501a39"
+      "id": 16485129541,
+      "run": 48711714219,
+      "bytes": 110194133,
+      "sha256": "92cd61502f48f5f6cb189823044c70830b3963061b276cf5e30660de20b0fd27"
     },
-    "manifest_sha256": "160e4b9fae2d0aad281439115c0584db650367240d2cc78a7c460a04694e50ef",
-    "immutable_files": 1955,
+    "manifest_sha256": "367f7393c195198e844890ee3df15c22468a6668f64aacc0f8dd203ba7f15340",
+    "immutable_files": 1962,
     "native": {
       "compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
       "sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e",
       "complete_native_inputs": 163
     },
     "custody": {
-      "source": "205806b4c98b0aa2fbc7dafa58e00a73c85d4036",
-      "path": "tools/admission_003/performance_purge_007/CYBERSAND-007-WATER-TRANSITION-PORTABLE-DELIVERY.json",
-      "blob": "283912c0f079f245854446289f48dcb42df8f306"
+      "orchestration_source": "d05d336bb43ca7c7ea268592d647e0d4786259cc",
+      "run": 48711714219,
+      "job": 149736379078,
+      "artifact": 16485453967,
+      "sha256": "ff236a1c9d24f4c4c158deea822e3934c9ec96d05297196c97a4d55fe63b6572",
+      "ordinary_profiles": [
+        "candidate",
+        "literal"
+      ],
+      "status": "PASS"
     }
   },
   "helper": {
@@ -42,7 +49,8 @@
   "source_lineage": {
     "reviewed_owner_draft": "e46c1c82868ea7f32d6488505043f79e904154ed",
     "identity_only_rebind": "a2b36d0f833d6afff4f8429933eae3f3aa20ae3a",
-    "executed_comparison_extras": "71669de7f7f42a8dcde28394c540a39fe8624bb5"
+    "executed_comparison_extras": "71669de7f7f42a8dcde28394c540a39fe8624bb5",
+    "final_rebound_source": "311da0ce40a1f18a0913cead9e554f1f259e0502"
   },
   "observer_label": {
     "arm": "selected-007",
@@ -50,10 +58,16 @@
   },
   "validation_policy": {
     "source_only_at_authoring": true,
-    "public_application_campaign": 48706916918,
+    "retained_original_campaign": 48706916918,
+    "retained_original_source": "8eed45faa2033888e109a1a907e84950cec386f6",
+    "retained_original_overall_status": "failed",
+    "retained_original_passes": "Eight original application processes plus import, with exact previous failed owner/fourcells preserved",
+    "successor_affected_campaign": 48712081208,
+    "successor_source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+    "successor_scope": "New import, corrected actual owner lifecycle, original paused-intent/Step controls and four unchanged strict public WaterLab cells",
     "wrapper_control": "One actual oriented/RGBA invocation plus PS5 syntax, all-choice plans and complete before/after integrity. No repeated ordinary or four-cell campaign.",
     "release_requires": [
-      "Exact combined application control PASS",
+      "Authenticated split prior/successor evidence chain",
       "Actual wrapper process and strict reader PASS",
       "All sealed package and add-on inputs unchanged"
     ]

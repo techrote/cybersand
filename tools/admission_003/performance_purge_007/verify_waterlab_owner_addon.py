@@ -13,15 +13,15 @@ from pathlib import Path,PurePosixPath
 from build_waterlab_owner_addon import NAME,sha,require
 
 HERE=Path(__file__).resolve().parent
-SOURCE="8eed45faa2033888e109a1a907e84950cec386f6"
-TREE="9c38075f3ed762ff246de1948956bdb9801c70ed"
+SOURCE="311da0ce40a1f18a0913cead9e554f1f259e0502"
+TREE="40a3a1639493967862c950aaf5d8a23217368def"
 COMPILED="7e7eb82e0294cef0bb77d38a621ee171d1de5427"
 NATIVE="275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e"
-MANIFEST="160e4b9fae2d0aad281439115c0584db650367240d2cc78a7c460a04694e50ef"
-CARRIER={"id":16484187542,"bytes":109986302,
-    "sha256":"dd1f7f0fc713e3c0bb1497e2f1099e07da99f76aff11616a8bf069fe46501a39"}
-PACKAGE={"file":"CYBERSAND-007-Workbench-WaterLab-Candidate-Windows.zip",
-    "bytes":109986080,"sha256":"e737eadc28ec42373fb333511e13c1713294f30eb83f3328467d0e0f751c18cd",
+MANIFEST="367f7393c195198e844890ee3df15c22468a6668f64aacc0f8dd203ba7f15340"
+CARRIER={"id":16485129541,"bytes":110194133,
+    "sha256":"92cd61502f48f5f6cb189823044c70830b3963061b276cf5e30660de20b0fd27"}
+PACKAGE={"file":"CYBERSAND-007-WaterLab-Candidate-002-Windows.zip",
+    "bytes":110193923,"sha256":"1f0d00d371152073fe69546a200044cb9ec68605de9195b06cb58cc89d89a68c",
     "source":SOURCE,"tree":TREE}
 RECOVERY_BLOB="5a5c7148a6afe5f9c5371b376e1549b95c516e9f"
 READER_BLOB="fc26164b9cde527e4bb73c7dafacef97d4f69eba"
@@ -101,38 +101,112 @@ def run(command,cwd,log,timeout,application,stdin=None,extra_env=None):
         "application_execution":application}
 
 def verify_gate(spec,output):
+    """Retain source8eed original observations and require successor affected controls."""
     require(isinstance(spec["id"],int) and spec["id"]>0 and len(spec["sha256"])==64
-        and spec["bytes"]>0 and spec["run"]==48706916918,"Exact completed combined application gate required")
+        and spec["bytes"]>0 and spec["run"]==48712081208,"Exact completed successor follow-up required")
     archive=output/"application-controls-original.zip";download(spec,archive)
     with zipfile.ZipFile(archive) as opened:
         safe_archive(opened)
         payload=opened.read(spec["receipt_member"])
-    require(hashlib.sha256(payload).hexdigest()==spec["receipt_sha256"],"Application receipt bytes differ")
+        gate=json.loads(payload)
+        require(gate["schema"]=="cybersand007.water-transition-pause-followup.v1",
+                "Wrong successor follow-up schema")
+        retained=gate["retained_previous"]
+        require(retained["raw_control_copy"]=="retained-8eed/control.json","Wrong prior-control location")
+        prefix=PurePosixPath(spec["receipt_member"]).parent
+        prior_payload=opened.read(str(prefix/retained["raw_control_copy"]))
+        patch_payload=opened.read(str(prefix/"retained-8eed/reviewed-successor.patch"))
+    require(hashlib.sha256(payload).hexdigest()==spec["receipt_sha256"],"Successor control receipt differs")
     (output/"application-control-original.json").write_bytes(payload)
-    gate=json.loads(payload)
-    require(gate["schema"]=="cybersand007.water-transition-application-controls.v1"
-        and gate["source"]==SOURCE and gate["source_tree"]==TREE and gate["compiled_source"]==COMPILED
+    (output/"retained-8eed-control-original.json").write_bytes(prior_payload)
+    (output/"reviewed-successor-original.patch").write_bytes(patch_payload)
+    require(gate["source"]==SOURCE and gate["source_tree"]==TREE and gate["compiled_source"]==COMPILED
         and gate["native_sha256"]==NATIVE and gate["status"]=="passed" and gate["errors"]==[]
         and gate["source_runtime_unchanged"] is True
         and gate["original_tests_unchanged"] is True and gate["original_watchdogs_unchanged"] is True
         and gate["native_build_in_consumer"] is False and gate["accepted_runtime_publication"] is False
-        and gate["physical_gpu_acceptance"] is False,"Combined application gate did not pass")
-    require(gate["before"]==gate["after"]
-        and gate["before"]["full_native_input_custody"]["inputs"]==163
-        and gate["before"]["full_native_input_custody"]["ok"] is True,
-        "Original full source/native custody differs")
-    cases=gate["cases"]
-    require(len(cases)==10 and {row["case"]["name"] for row in cases}==ORIGINAL_NAMES
-        and all(row["failed"] is False for row in cases),"Original application/owner population incomplete")
+        and gate["physical_gpu_acceptance"] is False,"Successor affected-control gate did not pass")
+    proof=gate["before"]["full_native_input_custody"]
+    require(gate["before"]==gate["after"] and proof["inputs"]==163 and proof["ok"] is True
+        and proof["candidate_source"]==SOURCE and proof["build_source"]==COMPILED
+        and gate["before"]["native"]["runtime_sha256"]==NATIVE,
+        "Successor full native/source custody differs")
+    require(retained["source"]=="8eed45faa2033888e109a1a907e84950cec386f6"
+        and retained["source_tree"]=="9c38075f3ed762ff246de1948956bdb9801c70ed"
+        and retained["compiled_source"]==COMPILED and retained["native_sha256"]==NATIVE
+        and retained["status"]=="failed" and retained["artifact"]==16485171874
+        and retained["archive_bytes"]==10600402
+        and retained["archive_sha256"]=="5574ab430d114ca217f29ce27927d60278cc10416dd24aac78290ce3c8975aa9"
+        and retained["control_member"]=="application-control/control.json"
+        and retained["control_bytes"]==639613
+        and retained["control_sha256"]=="86bb35bef4d73df6e7e4d3ed6cbf4fbfa477b7f11f98660e0b77d4dfea186e3a",
+        "Original source/status/evidence identity was relabelled")
+    require(len(prior_payload)==retained["control_bytes"]
+        and hashlib.sha256(prior_payload).hexdigest()==retained["control_sha256"],
+        "Original source8eed control bytes differ")
+    prior=json.loads(prior_payload)
+    require(prior["source"]==retained["source"] and prior["source_tree"]==retained["source_tree"]
+        and prior["compiled_source"]==COMPILED and prior["native_sha256"]==NATIVE
+        and prior["status"]=="failed" and prior["source_runtime_unchanged"] is True
+        and prior["before"]==prior["after"]
+        and prior["before"]["full_native_input_custody"]["inputs"]==163,
+        "Original failed source8eed scope was lost")
+    expected_old=("import","test_water_feel_controller","test_render_world_generation",
+        "test_workbench_step_completion_admission","test_workbench_response_retirement",
+        "test_liquid_water_reference_body","test_cumulative_mechanical_scene_lifecycle",
+        "test_workbench_response_retirement_production_owned","test_cumulative_mechanical_workbench",
+        "test_waterlab_owner_transition_007")
+    require(tuple(row["case"]["name"] for row in prior["cases"])==expected_old,
+        "Retained prior application population differs")
+    require(retained["original_import_pass"]==prior["cases"][0]
+        and retained["original_application_passes"]==prior["cases"][1:-1]
+        and retained["failed_owner"]==prior["cases"][-1]
+        and retained["failed_waterlab_cases"]==prior["waterlab_cases"]
+        and retained["original_main60_reader_rechecked"] is True,
+        "Retained prior observations or original reader scope differ")
+    for row in prior["cases"][:-1]:
+        require(row["failed"] is False and row["process"]["returncode"]==0
+            and row["process"]["natural_completion"] is True and row["process"]["status"]=="passed"
+            and row["process"]["skip_messages"]==[],"A retained original process did not pass")
+    require(prior["cases"][-1]["failed"] is True and len(prior["waterlab_cases"])==4
+        and all(row["failed"] is True and row["status"]=="FAIL" for row in prior["waterlab_cases"]),
+        "Original adverse evidence was normalized")
+    delta=retained["source_equivalence"]
+    expected_blobs={
+        "godot/scripts/simulation_worker.gd":["4622872c203d67e1370edea9654f9ab7bcf1a874","ab22c11d87f48c7aac584987ba4f24437450e7f2"],
+        "godot/tests/test_waterlab_owner_transition_007.gd":["6650b7e63c425bf19aca38c9037241c6303f7111","b69e656e04bdd76e1b1c00f1dd81a96b4a50195b"]}
+    require(delta["changed_paths"]==list(expected_blobs) and delta["git_blobs"]==expected_blobs
+        and delta["worker_exact_reversal"] is True and delta["main_native_shader_changes"] is False
+        and hashlib.sha256(patch_payload).hexdigest()==delta["patch_sha256"],
+        "Exact reviewed two-file successor equivalence differs")
+    expected_new=("import","test_waterlab_owner_transition_007",
+        "test_workbench_paused_step_intent","test_workbench_step_completion_admission")
+    require(tuple(row["case"]["name"] for row in gate["cases"])==expected_new
+        and all(row["failed"] is False and row["process"]["returncode"]==0
+            and row["process"]["natural_completion"] is True and row["process"]["status"]=="passed"
+            for row in gate["cases"]),"Successor prerequisite population incomplete")
+    owner=gate["owner_lifecycle"]
+    body=owner["reference_body_and_pause_operands"];actual=body["actual"]
+    require(owner["status"]=="passed" and body["reference_body_count"]==3
+        and body["native_body_result_values"]==27
+        and actual["native_paint_state"]["tick"]>=body["native_tick_before_play"]+3
+        and body["pause_request_submitted"]>body["pause_request_before"]
+        and actual["pause_request_serial"]==body["pause_request_submitted"]
+        and actual["snapshot_pause_ack_serial"]>=body["pause_request_submitted"]
+        and actual["snapshot_paused"] is True and actual["native_paint_state"]["paused"] is True,
+        "Actual successor body/work/fresh-pause operands failed")
     water=gate["waterlab_cases"]
-    require(len(water)==4 and all(row["status"]=="PASS" and row["failed"] is False for row in water)
+    require(len(water)==4 and all(row["status"]=="PASS" and row["failed"] is False and row["source"]==SOURCE for row in water)
         and {(row["fixture"],row["rgba"]) for row in water}==
             {("waterlab-coverage",False),("waterlab-coverage",True),("waterlab-oriented",False),("waterlab-oriented",True)}
-        and gate["waterlab_comparison"]["status"]=="PASS"
-        and gate["owner_lifecycle"]["status"]=="passed","Public four-cell or owner lifecycle gate incomplete")
+        and gate["waterlab_comparison"]["status"]=="PASS",
+        "Successor public four-cell gate incomplete")
     return {"artifact":spec,"status":"PASS","source":SOURCE,"compiled_source":COMPILED,
-        "original_processes":10,"waterlab_cells":4,"source_runtime_unchanged":True,
-        "scope":"Authenticated prior gate only; no original cases rerun"}
+        "new_prerequisite_processes":4,"new_waterlab_cells":4,"source_runtime_unchanged":True,
+        "retained_previous":{"source":retained["source"],"overall_status":"failed",
+            "control_sha256":retained["control_sha256"],"original_application_passes":8,
+            "original_import_pass":True,"failed_owner_retained":True,"failed_waterlab_cells_retained":4},
+        "scope":"Authenticated retained source8eed observations plus newly executed successor affected controls. No claim of all14 cases newly run on the successor; no originals are rerun by this wrapper validator."}
 
 def validate(product,output,request):
     require(os.name=="nt","Native Windows PowerShell and actual application required")
@@ -150,7 +224,7 @@ def validate(product,output,request):
     def save():write(report_path,report)
     save()
     try:
-        report["prior_combined_application_gate"]=verify_gate(request["application_gate"],output)
+        report["application_evidence_chain"]=verify_gate(request["application_gate"],output)
         recovery=load_blob(RECOVERY_BLOB,output/"original_windows_recovery.py","water007_original_portable_reader")
         reader=load_blob(READER_BLOB,output/"original_read_waterlab_controls.py","water007_original_strict_reader")
         report["readers"]={RECOVERY_BLOB:sha(output/"original_windows_recovery.py"),
@@ -179,8 +253,8 @@ def validate(product,output,request):
                     "Fresh extraction may not carry import/settings caches")
         package_root=output/"evaluator with spaces"
         manifest,inspection=recovery.inspect_package(inner,PACKAGE,package_root)
-        require(inspection["manifest_sha256"]==MANIFEST and inspection["archive_and_extracted_immutable_files"]==1955
-            and manifest["arm"]=="water-transition-007"
+        require(inspection["manifest_sha256"]==MANIFEST and inspection["archive_and_extracted_immutable_files"]==1962
+            and manifest["arm"]=="waterlab-candidate-002"
             and manifest["runtime"]["native"]["sha256"]==NATIVE
             and manifest["runtime"]["native"]["original_compiled_source"]==COMPILED,
             "Original package identity differs")
@@ -245,8 +319,8 @@ def validate(product,output,request):
             "Actual owner wrapper failed; original raw results retained")
         case=campaign["cases"][0]
         require(case["status"]=="recorded" and case["fixture"]["name"]=="waterlab-oriented"
-            and case["profile"]=="waterlab-rgba" and case["base_package"]["arm"]=="water-transition-007"
-            and case["observer_arm"]=="selected-007" and case["package_arm"]=="water-transition-007",
+            and case["profile"]=="waterlab-rgba" and case["base_package"]["arm"]=="waterlab-candidate-002"
+            and case["observer_arm"]=="selected-007" and case["package_arm"]=="waterlab-candidate-002",
             "Owner wrapper actual identity differs")
         require(case["import"]["outside_measurement"] is True and case["import"]["ordinary_smoke_reexecuted"] is False,
             "Fresh import preparation was absent or ordinary campaign was repeated")

@@ -15,9 +15,9 @@ $ErrorActionPreference = 'Stop'
 $rendererOverrideNames = @('ANGLE_DEFAULT_PLATFORM','LIBGL_ALWAYS_SOFTWARE','GALLIUM_DRIVER','MESA_LOADER_DRIVER_OVERRIDE')
 $expectedNativeSource = '7e7eb82e0294cef0bb77d38a621ee171d1de5427'
 $expectedNativeSha = '275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e'
-$expectedManifest = '160e4b9fae2d0aad281439115c0584db650367240d2cc78a7c460a04694e50ef'
-$expectedSource = '8eed45faa2033888e109a1a907e84950cec386f6'
-$expectedTree = '9c38075f3ed762ff246de1948956bdb9801c70ed'
+$expectedManifest = '367f7393c195198e844890ee3df15c22468a6668f64aacc0f8dd203ba7f15340'
+$expectedSource = '311da0ce40a1f18a0913cead9e554f1f259e0502'
+$expectedTree = '40a3a1639493967862c950aaf5d8a23217368def'
 $expectedHelperBlob = '349dac2059400c519b05592c852ad199e5d929bb'
 $helper = Join-Path $PSScriptRoot 'gameplay_waterlab_probe.gd'
 
@@ -276,7 +276,7 @@ if (-not $PackageRoot) {
     else {
         Add-Type -AssemblyName System.Windows.Forms
         $picker = New-Object System.Windows.Forms.FolderBrowserDialog
-        $picker.Description = 'Choose the Workbench WaterLab Candidate portable folder containing 000PLAY.bat (standalone ZIP e737eadc...).'
+        $picker.Description = 'Choose the Workbench WaterLab Candidate portable folder containing 000PLAY.bat (standalone ZIP 1f0d00d3...).'
         $picker.ShowNewFolderButton = $false
         try {
             if ($picker.ShowDialog() -ne [Windows.Forms.DialogResult]::OK) { throw 'No evaluator folder was selected.' }
@@ -285,17 +285,17 @@ if (-not $PackageRoot) {
     }
 }
 $PackageRoot = [IO.Path]::GetFullPath($PackageRoot)
-Assert-Control (Is-Compatible $PackageRoot) 'This add-on requires the exact Workbench WaterLab Candidate with PACKAGE.json SHA160e4b9f...; older evaluators and Kit004 have separate manifests.'
+Assert-Control (Is-Compatible $PackageRoot) 'This add-on requires the exact WaterLab Candidate 002 with PACKAGE.json SHA367f7393...; older evaluators and Kit004 have separate manifests.'
 $manifest = Get-Content -LiteralPath (Join-Path $PackageRoot 'PACKAGE.json') -Raw | ConvertFrom-Json
 Assert-Control ($manifest.source_commit -eq $expectedSource -and $manifest.source_tree -eq $expectedTree -and
-    $manifest.arm -eq 'water-transition-007' -and $manifest.merge_authorized -eq $false -and
+    $manifest.arm -eq 'waterlab-candidate-002' -and $manifest.merge_authorized -eq $false -and
     $manifest.physical_gpu_acceptance -eq $false -and -not $manifest.bundle_engine_relative) 'Experimental standalone package identity differs.'
 Assert-Control ($manifest.runtime.native.original_compiled_source -eq $expectedNativeSource -and
     $manifest.runtime.native.sha256 -eq $expectedNativeSha -and
     $manifest.runtime.native.explicit_producer_overlay.complete_scope_equivalent -eq $true -and
     $manifest.runtime.native.explicit_producer_overlay.complete_scope_input_count -eq 163) 'Genuine fresh native runtime or complete input custody differs.'
 $before = Verify-Inputs $PackageRoot $manifest
-Assert-Control ($before.status -eq 'PASS' -and $before.files -eq 1955) 'A delivered immutable input changed. Re-extract the exact standalone evaluator.'
+Assert-Control ($before.status -eq 'PASS' -and $before.files -eq 1962) 'A delivered immutable input changed. Re-extract the exact standalone evaluator.'
 if ($VerifyOnly) {
     Write-Host 'Exact standalone package and all add-on helper hashes match; no application executed.'
     exit 0
@@ -324,14 +324,14 @@ $profilesRoot = $Output + '-profiles'
 Assert-Control (-not (Test-Path -LiteralPath $profilesRoot)) 'Fresh user profiles are required.'
 New-Item -ItemType Directory -Path $profilesRoot | Out-Null
 $baseIdentity = [ordered]@{ arm = $manifest.arm; source_commit = $manifest.source_commit; source_tree = $manifest.source_tree;
-    manifest_sha256 = $expectedManifest; immutable_files = 1955;
+    manifest_sha256 = $expectedManifest; immutable_files = 1962;
     native_compiled_source = $manifest.runtime.native.original_compiled_source;
     native_sha256 = $manifest.runtime.native.sha256;
     complete_native_inputs = $manifest.runtime.native.explicit_producer_overlay.complete_scope_input_count;
     engine_sha256 = $manifest.engine.'Godot_v4.7-stable_win64.exe'.sha256;
     rapier_compiled_source = $manifest.runtime.rapier.original_compiled_source;
     rapier_sha256 = $manifest.runtime.rapier.sha256;
-    archive_sha256 = 'e737eadc28ec42373fb333511e13c1713294f30eb83f3328467d0e0f751c18cd' }
+    archive_sha256 = '1f0d00d371152073fe69546a200044cb9ec68605de9195b06cb58cc89d89a68c' }
 $sourceHashes = [ordered]@{ helper = (File-Sha $helper); owner_launcher = (File-Sha $PSCommandPath);
     packaged_observer = $manifest.files_sha256.'godot/mission007/gameplay_probe.gd'; helper_git_blob = $expectedHelperBlob }
 $report = [ordered]@{ schema = 'cybersand007.physical-comparison-supplement.v1'; status = 'running';

@@ -44,7 +44,7 @@ jobs:
         run: |
           python tools/admission_003/performance_purge_007/build_waterlab_owner_addon.py --output build/waterlab-addon-product
           if ($LASTEXITCODE -ne 0) { throw 'Add-on construction failed' }
-      - name: Authenticate full application gate and validate one actual new owner route
+      - name: Authenticate retained and successor controls, then validate one new owner route
         shell: pwsh
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -70,6 +70,8 @@ jobs:
             build/waterlab-addon-controls/*.log
             build/waterlab-addon-controls/original_*py
             build/waterlab-addon-controls/application-control-original.json
+            build/waterlab-addon-controls/retained-8eed-control-original.json
+            build/waterlab-addon-controls/reviewed-successor-original.patch
             build/waterlab-addon-controls/all plans/
             build/waterlab-addon-controls/menu plan/
             build/waterlab-addon-controls/actual oriented rgba/

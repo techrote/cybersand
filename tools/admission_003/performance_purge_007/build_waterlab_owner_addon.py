@@ -32,9 +32,9 @@ def build(output):
     source=git("rev-parse","HEAD").decode().strip()
     members={name:git("show",source+":"+PREFIX+name) for name in FILES}
     identity=json.loads(members["SOURCE.json"])
-    require(identity["target_package"]["source_commit"]=="8eed45faa2033888e109a1a907e84950cec386f6"
-        and identity["target_package"]["manifest_sha256"]=="160e4b9fae2d0aad281439115c0584db650367240d2cc78a7c460a04694e50ef"
-        and identity["target_package"]["immutable_files"]==1955,"Wrong sealed evaluator binding")
+    require(identity["target_package"]["source_commit"]=="311da0ce40a1f18a0913cead9e554f1f259e0502"
+        and identity["target_package"]["manifest_sha256"]=="367f7393c195198e844890ee3df15c22468a6668f64aacc0f8dd203ba7f15340"
+        and identity["target_package"]["immutable_files"]==1962,"Wrong sealed evaluator binding")
     helper=members["gameplay_waterlab_probe.gd"]
     require(hashlib.sha1(b"blob "+str(len(helper)).encode()+b"\0"+helper).hexdigest()==HELPER_BLOB
         and hashlib.sha256(helper).hexdigest()==HELPER_SHA,"Original Water Feel helper bytes differ")
@@ -46,7 +46,7 @@ def build(output):
         "files_sha256":{name:hashlib.sha256(data).hexdigest() for name,data in sorted(members.items())},
         "original_public_helper_unchanged":True,"owner_python_required":False,
         "sealed_evaluator_modified":False,"native_build":False,"physical_acceptance":False,
-        "merge_authorized":False,"validation":"Separate executed route and full application receipts required"}
+        "merge_authorized":False,"validation":"Separate executed route and retained-original/successor-affected receipts required"}
     members["SUPPLEMENT.json"]=(json.dumps(index,indent=2,sort_keys=True,allow_nan=False)+"\n").encode()
     manifest_sha=hashlib.sha256(members["SUPPLEMENT.json"]).hexdigest()
     members["SUPPLEMENT.sha256"]=(manifest_sha+"\n").encode("ascii")
@@ -66,7 +66,7 @@ def build(output):
         "helper":identity["helper"],"owner_entrypoints":["000WATERLAB.bat","001CHOOSE-WATERLAB.bat","002VERIFY-WATERLAB.bat"],
         "default_cases":4,"sealed_evaluator_modified":False,"native_build":False,
         "application_executed_by_builder":False,"physical_acceptance":False,"merge_authorized":False,
-        "release":"Requires separate combined application PASS plus this wrapper validation; construction alone is not release"}
+        "release":"Requires the explicit retained8eed and successor311 affected-control chain plus this wrapper validation; construction alone is not release"}
     (output/"ADDON-PRODUCT.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n",encoding="utf-8")
     print("WATERLAB_OWNER_ADDON_PRODUCT",json.dumps(report),flush=True)
     return report

@@ -4,15 +4,15 @@
 
 ## Compatible evaluator
 
-Use **CYBERSAND-007-Workbench-WaterLab-Candidate-Windows.zip** from [the separately delivered candidate](https://github.com/techrote/cybersand/actions/runs/48705969633/artifacts/16484187542). All Godot, native, Rapier and Windows dependencies are already included. The owner needs no Python or environment-variable edits.
+Use **CYBERSAND-007-WaterLab-Candidate-002-Windows.zip** from [the separately delivered candidate](https://github.com/techrote/cybersand/actions/runs/48711714219/artifacts/16485129541). All Godot, native, Rapier and Windows dependencies are already included. The owner needs no Python or environment-variable edits.
 
 | Identity | Required value |
 |---|---|
-| Application | 8eed45faa2033888e109a1a907e84950cec386f6 |
-| Application tree | 9c38075f3ed762ff246de1948956bdb9801c70ed |
-| Inner evaluator ZIP | 109,986,080 bytes; SHA256 e737eadc28ec42373fb333511e13c1713294f30eb83f3328467d0e0f751c18cd |
-| PACKAGE.json | SHA256 160e4b9fae2d0aad281439115c0584db650367240d2cc78a7c460a04694e50ef |
-| Immutable evaluator files | 1,955 |
+| Application | 311da0ce40a1f18a0913cead9e554f1f259e0502 |
+| Application tree | 40a3a1639493967862c950aaf5d8a23217368def |
+| Inner evaluator ZIP | 110,193,923 bytes; SHA256 1f0d00d371152073fe69546a200044cb9ec68605de9195b06cb58cc89d89a68c |
+| PACKAGE.json | SHA256 367f7393c195198e844890ee3df15c22468a6668f64aacc0f8dd203ba7f15340 |
+| Immutable evaluator files | 1,962 |
 | Genuine compiled native source | 7e7eb82e0294cef0bb77d38a621ee171d1de5427 |
 | Native DLL SHA256 | 275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e |
 
@@ -60,10 +60,12 @@ Known software override variables are cleared only in the launcher's child-proce
 
 ## Source and qualification scope
 
-The unchanged external Water Feel helper is Git blob 349dac2059400c519b05592c852ad199e5d929bb, SHA256 ae08951a910ca0f0316b710e25f272fc4f33b49edf78ffdd7c7302592f693f2b. It extends the unchanged common observer already in the evaluator. The historical selected-007 observation label remains solely for compatibility with the original strict reader; every receipt also identifies the actual water-transition-007 package, source 8eed45f and compiled native 7e7eb82.
+The unchanged external Water Feel helper is Git blob 349dac2059400c519b05592c852ad199e5d929bb, SHA256 ae08951a910ca0f0316b710e25f272fc4f33b49edf78ffdd7c7302592f693f2b. It extends the unchanged common observer already in the evaluator. The historical selected-007 observation label remains solely for compatibility with the original strict reader; every receipt also identifies the actual waterlab-candidate-002 package, source 311da0c and compiled native 7e7eb82.
 
 This wrapper prepares the project through the existing Godot import route; it does not repeat an ordinary Smoke qualification. The public helper owns the actual benchmark lifecycle. The owner's PowerShell readback verifies its authority, source, recipe, environment and population checks. The separate hosted wrapper control also applies the unchanged strict Python reader to its one actual cell. Original application qualification and the four-cell campaign have independent receipts.
 
-Release of this add-on is gated on the combined application campaign and the wrapper's PS5, plan, integrity and one-cell functional controls. Merely having the source or a plan file does not establish execution. SOURCE.json and SUPPLEMENT.json retain the exact source and package bindings; the external delivery receipt records the executed outcome.
+Release of this add-on is gated on an explicit evidence chain: the original8eed application passes remain tied to that source and its overall failed campaign; the successor311 affected-control campaign must pass its new owner, pause/Step and four WaterLab cases. The wrapper must then pass PS5, plan, integrity and one-cell functional controls. This does not claim that all14 cases were rerun on the successor. Merely having the source or a plan file does not establish execution. SOURCE.json and SUPPLEMENT.json retain the exact source and package bindings; the external delivery receipt records the executed outcome.
+
+The separately sealed revision002 includes the reviewed common pause acknowledgement publication. Candidate and literal both retain that source correction. The original8eed archive and its failed post-warmup observations remain recoverable.
 
 The sealed application and its native runtime are never overwritten or rebuilt. PR #966 remains Draft/HOLD, and fresh owner approval is required for any admission.

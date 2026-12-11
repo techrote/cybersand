@@ -1,0 +1,45 @@
+{
+  "schema": "cybersand007.waterlab-owner-final-binding-review.v1",
+  "status": "source_prepared_execution_pending",
+  "package": {
+    "source": "311da0ce40a1f18a0913cead9e554f1f259e0502",
+    "tree": "40a3a1639493967862c950aaf5d8a23217368def",
+    "file": "CYBERSAND-007-WaterLab-Candidate-002-Windows.zip",
+    "bytes": 110193923,
+    "sha256": "1f0d00d371152073fe69546a200044cb9ec68605de9195b06cb58cc89d89a68c",
+    "manifest": "367f7393c195198e844890ee3df15c22468a6668f64aacc0f8dd203ba7f15340",
+    "immutable": 1962,
+    "artifact": 16485129541,
+    "run": 48711714219,
+    "outer_bytes": 110194133,
+    "outer_sha256": "92cd61502f48f5f6cb189823044c70830b3963061b276cf5e30660de20b0fd27",
+    "arm": "waterlab-candidate-002"
+  },
+  "prior_reviewed_owner_source": "8ba2a3322006d163328ff7433df9b88a12b05c34",
+  "binding_changes": [
+    "Exact application source311/tree40a, sealed manifest367f and1962 immutable files",
+    "New product artifact16485129541/wrapper92cd and inner1f0d; old8eed archive remains unchanged",
+    "One-cell wrapper route remains oriented/RGBA, fresh extraction and explicit headless import",
+    "Qualification gate now preserves exact8eed failed overall control and eight original application passes plus import, with exact successor two-file proof, then requires newly executed owner/pause/Step prerequisites and four unchanged public cells",
+    "Original strict reader and public helper bytes unchanged"
+  ],
+  "source_review": {
+    "successor_runner": "90f10374ea9478b316fc8d6dccd2b2b070aaceee",
+    "runner_blob": "a0cc88d037856957abeffb14807220bfbc9acd03",
+    "schema": "cybersand007.water-transition-pause-followup.v1",
+    "expected_new_processes": 8,
+    "expected_retained_original_application_passes": 8,
+    "retained_import": true,
+    "prior_status_remains": "failed"
+  },
+  "pending": [
+    "Focused successor application outcome",
+    "Peer review of final package binding and split gate",
+    "One native PS5/parser/menu/integrity and actual oriented/RGBA wrapper process"
+  ],
+  "native_build": false,
+  "sealed_package_mutation": false,
+  "request_created": false,
+  "physical_acceptance": false,
+  "merge_authorized": false
+}
