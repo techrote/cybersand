@@ -1,0 +1,46 @@
+{
+  "schema": "cybersand.windows-delivery-recovery.request.v1",
+  "request_id": "existing-corrected-products-ordinary-launch-001-raw-cmd-boundary",
+  "disposition": "Experimental / Draft / HOLD",
+  "merge_authorized": false,
+  "artifact": {
+    "id": 16473380349,
+    "run": 48679567466,
+    "bytes": 566635405,
+    "sha256": "cdf3f72ed976088263c5d1889192a1ba6f9745b90d49e91379f6c96398618b46"
+  },
+  "arms": {
+    "accepted-main": {
+      "file": "CYBERSAND-007-accepted-main-Windows.zip",
+      "source": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+      "bytes": 97536344,
+      "sha256": "3ae85bc0f03272c8c0adcbe62c9840709d5c0cb59a0ec215b6e6df2cc21401dd",
+      "launch_profiles": [
+        "literal"
+      ],
+      "tree": "596592a843aaddbb3bca35fa20e0998bd19ccddc"
+    },
+    "published-B": {
+      "file": "CYBERSAND-007-published-B-Windows.zip",
+      "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+      "tree": "907bb921f42375afae6b2b909019b5682c7a3ecc",
+      "bytes": 99591690,
+      "sha256": "58817b2bdb43caaa612ac4f249b2c3bbfd7144021bb48c944d7e724c55464f22",
+      "launch_profiles": [
+        "literal"
+      ]
+    },
+    "selected-007": {
+      "file": "CYBERSAND-007-selected-007-Windows.zip",
+      "source": "cb372da107f94e37d151ad29543889fec035fc38",
+      "tree": "9d606375f66f302450c3b725839c341a6dc55152",
+      "bytes": 99631376,
+      "sha256": "b779ac805f5572be98b9268e2a8c47027f0ab2fbb1fb8c33ff959fef007d4ceb",
+      "launch_profiles": [
+        "candidate",
+        "literal"
+      ]
+    }
+  },
+  "product_run": 48687454983
+}

@@ -1,0 +1,101 @@
+{
+  "schema": "cybersand.windows-delivery-recovery.production-tree-equivalence.v1",
+  "older_source": {
+    "commit": "cb372da107f94e37d151ad29543889fec035fc38",
+    "tree": "9d606375f66f302450c3b725839c341a6dc55152",
+    "url": "https://github.com/techrote/cybersand/commit/cb372da107f94e37d151ad29543889fec035fc38"
+  },
+  "newer_predecessor": {
+    "commit": "7f0b08f2a058bdbc7bfbcc9e2b835de2f5035cd3",
+    "tree": "1bfd08f6752aff5fa5dd146f936fb57926168fb3",
+    "parent": "cb372da107f94e37d151ad29543889fec035fc38",
+    "url": "https://github.com/techrote/cybersand/commit/7f0b08f2a058bdbc7bfbcc9e2b835de2f5035cd3"
+  },
+  "complete_top_level_changed_entries": [
+    {
+      "path": "tools",
+      "before": "3c5cd1a04ca16964417ea40be34a633110c12250",
+      "after": "33b9301cc3429c90ecce4364bfec6467eed7c689"
+    }
+  ],
+  "verified_payload_and_native_roots": [
+    {
+      "path": "godot",
+      "type": "tree",
+      "checkpoint5_object": "b6c50acd27c115ea18d8c56f998c42236b405fb6",
+      "checkpoint6_object": "b6c50acd27c115ea18d8c56f998c42236b405fb6",
+      "equal": true
+    },
+    {
+      "path": "native",
+      "type": "tree",
+      "checkpoint5_object": "53c97551ee3a45e1eb655ea6cb750ebc2b0b3a4b",
+      "checkpoint6_object": "53c97551ee3a45e1eb655ea6cb750ebc2b0b3a4b",
+      "equal": true
+    },
+    {
+      "path": "examples",
+      "type": "tree",
+      "checkpoint5_object": "a1a1118e18ebfa579143c4d259a75604e08d6cbc",
+      "checkpoint6_object": "a1a1118e18ebfa579143c4d259a75604e08d6cbc",
+      "equal": true
+    },
+    {
+      "path": "materials",
+      "type": "tree",
+      "checkpoint5_object": "1496a462bd271e3e5cb7c2414f49022fc4c1258c",
+      "checkpoint6_object": "1496a462bd271e3e5cb7c2414f49022fc4c1258c",
+      "equal": true
+    },
+    {
+      "path": "third_party",
+      "type": "tree",
+      "checkpoint5_object": "0cfbe984989521f5d690ddabb6045d6f332e03fc",
+      "checkpoint6_object": "0cfbe984989521f5d690ddabb6045d6f332e03fc",
+      "equal": true
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "checkpoint5_object": "003d2233498932e87d5d00ec2ac54daddb8182cd",
+      "checkpoint6_object": "003d2233498932e87d5d00ec2ac54daddb8182cd",
+      "equal": true
+    },
+    {
+      "path": "LICENSE_STATUS.md",
+      "type": "blob",
+      "checkpoint5_object": "02990b16026b63b91a0c498afc5c57c1010d5a2e",
+      "checkpoint6_object": "02990b16026b63b91a0c498afc5c57c1010d5a2e",
+      "equal": true
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "type": "blob",
+      "checkpoint5_object": "46cf8e2e1a8249b623bd13e2d28d96a7ef52f30a",
+      "checkpoint6_object": "46cf8e2e1a8249b623bd13e2d28d96a7ef52f30a",
+      "equal": true
+    },
+    {
+      "path": "docs",
+      "type": "tree",
+      "checkpoint5_object": "34eaea75a8ff805758c8d113f160f9447036eb44",
+      "checkpoint6_object": "34eaea75a8ff805758c8d113f160f9447036eb44",
+      "equal": true
+    }
+  ],
+  "source_payload_selection": [
+    "godot",
+    "examples/worldgen",
+    "materials/catalogue/generated",
+    "third_party",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE_STATUS.md",
+    "README.md",
+    "docs/operations/workbench-water-lab.md",
+    "docs/reference/configuration-reference.md"
+  ],
+  "method": "Authenticated exact Git root tree objects; identical directory Git object IDs recursively bind complete contents. No production root changed between checkpoint5 and checkpoint6. Only tools root changed.",
+  "package_identity_policy": "Keep original package source cb372da107f94e37d151ad29543889fec035fc38. Record delivery helper recovery separately; do not relabel original package as compiled or packaged at checkpoint6.",
+  "pass": true,
+  "merge_authorized": false
+}

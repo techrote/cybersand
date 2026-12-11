@@ -197,6 +197,9 @@ def run_owned(command, cwd, log, timeout):
         'seconds': time.monotonic() - began, 'log': str(log), 'log_sha256': sha(log),
         'native_powershell_module_path_reset': True,
         'status': 'PASS' if process.returncode == 0 and not timed_out else 'FAIL'}
+    with log.open('rb') as stream:
+        stream.seek(max(0, log.stat().st_size - 4096))
+        receipt['diagnostic_tail'] = stream.read().decode('utf-8', errors='replace')
     write_json(log.with_suffix('.process.json'), receipt)
     return receipt
 
@@ -204,8 +207,12 @@ def run_owned(command, cwd, log, timeout):
 def batch_command(extracted, name, *arguments):
     # Exercise the actual double-click entrypoint. Closed stdin prevents its
     # failure pause from blocking indefinitely.
-    return [os.environ.get('COMSPEC', 'cmd.exe'), '/d', '/s', '/c',
-        '"' + subprocess.list2cmdline([str(extracted / name), *arguments]) + '"']
+    # Supply cmd's complete raw command line: wrapping an already quoted /c
+    # expression in a Python argv list would apply C-runtime quote escaping a
+    # second time, which cmd does not interpret as a C-runtime argument vector.
+    executable = subprocess.list2cmdline([os.environ.get('COMSPEC', 'cmd.exe')])
+    payload = subprocess.list2cmdline([str(extracted / name), *arguments])
+    return executable + ' /d /s /c "' + payload + '"'
 
 
 def validate_ready(ready, source):
