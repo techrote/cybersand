@@ -102,7 +102,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Shared campaign clock unavailable' }
           python tools/admission_003/performance_purge_007/run_usable_copy_controls.py --repo apps/c2 --expected-source 95016ffcb4cb6315a30498928ff9cd7ee1645e35 --inputs build/exact-inputs --output build/c2-control/lifecycle --mode lifecycle --campaign-started $began
           if ($LASTEXITCODE -ne 0) { throw 'Original C2 lifecycle population failed; preserve evidence' }
-          python -c "import sys,time; remaining=9000.0-(time.monotonic()-float(sys.argv[1])); assert remaining>=2700.0, 'Incomplete: original import/Main60/cleanup/metadata cannot fit remaining campaign budget'; print('Original Main60 admission seconds remaining:',remaining)" $began
+          python -c "import sys,time; remaining=9000.0-(time.monotonic()-float(sys.argv[1])); assert remaining>=3000.0, 'Incomplete: original import1200 + Main600 + two cleanup240 + two metadata300 + evidence120 require3000 seconds'; print('Original Main60 admission seconds remaining:',remaining)" $began
           if ($LASTEXITCODE -ne 0) { throw 'Original complete Main60 budget unavailable' }
           python tools/admission_003/performance_purge_007/run_main60_control.py --repo apps/c2 --expected-source 95016ffcb4cb6315a30498928ff9cd7ee1645e35 --godot-archive build/exact-inputs/godot-4.7.zip --case main --observe-process-tree --output build/c2-control/main
           if ($LASTEXITCODE -ne 0) { throw 'Original C2 Main60 failed; preserve evidence' }

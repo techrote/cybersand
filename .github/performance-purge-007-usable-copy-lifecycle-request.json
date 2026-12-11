@@ -19,5 +19,14 @@
   "native_build": false,
   "merge_authorized": false,
   "primary_product_changed": false,
-  "portable_after_all_focused_gates_only": true
+  "portable_after_all_focused_gates_only": true,
+  "main60_admission_reserve": {
+    "seconds": 3000,
+    "original_import": 1200,
+    "original_case": 600,
+    "original_cleanup_per_process": 240,
+    "original_metadata_windows": 2,
+    "original_metadata_seconds_each": 300,
+    "evidence_reserve": 120
+  }
 }
