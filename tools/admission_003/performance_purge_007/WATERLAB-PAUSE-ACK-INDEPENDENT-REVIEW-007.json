@@ -89,5 +89,15 @@
       "lines": "117-123"
     }
   },
-  "native_input_rationale": "Exact8eed→5f comparison changes only simulation_worker.gd and the supplemental GDScript fixture; all163 compiled native/build inputs remain outside that diff. The genuine7e/275 runtime remains applicable subject to the unchanged complete input verifier."
+  "native_input_rationale": "Exact8eed→5f comparison changes only simulation_worker.gd and the supplemental GDScript fixture; all163 compiled native/build inputs remain outside that diff. The genuine7e/275 runtime remains applicable subject to the unchanged complete input verifier.",
+  "historical_provenance": {
+    "accepted_main_source": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+    "path": "godot/scripts/simulation_worker.gd",
+    "blob": "725667aef7e86ee2295bc9a49a712dd1e55f6d7e",
+    "exact_field_line": 4694,
+    "reviewed_range": "4660-4710",
+    "conditional_scope": "if _workbench_extent != Vector2i.ZERO",
+    "independently_fetched": true,
+    "conclusion": "The conditional ACK projection exists in accepted main; the C3 successful Workbench retirement exposes it after entering Water. This bounded comparison does not establish its first introduction."
+  }
 }

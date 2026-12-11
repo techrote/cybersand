@@ -6,15 +6,17 @@
 
 The original combined-app run `48706916918` retained eight passing original controls, a parser failure in the new owner fixture, and four Water Lab observations that stopped at the unchanged pause acknowledgement predicate. Its artifact is `16485171874`, SHA256 `5574ab430d114ca217f29ce27927d60278cc10416dd24aac78290ce3c8975aa9`.
 
-The parent's artifact-only readback, run `48710351019`, job `149731793812`, confirmed all four actual Water installations at generation4/tick0 with the expected mode, policy hash and completed image. Their old Workbench extent was zero. After warmup they were paused, Water-active, and at native ticks660/553/520/713, but the snapshot acknowledgement field was absent in every case. The bootstrap Workbench snapshot had acknowledgement1. The original failed observations did not separately record the new request serial or the private owner acknowledgement value; neither value is inferred here.
+The parent's artifact-only readback, run `48710351019`, job `149731793812`, confirmed all four actual Water installations at generation 4/tick 0 with the expected mode, policy hash and completed image. Their old Workbench extent was zero. After warmup they were paused, Water-active, and at native ticks 660/553/520/713, but the snapshot acknowledgement field was absent in every case. The bootstrap Workbench snapshot had acknowledgement 1. The original failed observations did not separately record the new request serial or the private owner acknowledgement value; neither value is inferred here.
 
-Readback artifact `16485845204` is362,632bytes, SHA256 `db071a3bb09fd750045b9c92d75895b25b11e6864b376ae26f2ee3b371b89ac8`. These raw facts are attributed to that parent readback; this specialist independently reviewed the exact source and patch.
+Readback artifact `16485845204` is 362,632 bytes, SHA256 `db071a3bb09fd750045b9c92d75895b25b11e6864b376ae26f2ee3b371b89ac8`. These raw facts are attributed to that parent readback; this specialist independently reviewed the exact source and patch.
 
 ## Authority and exact reversal
 
 The original [worker](https://github.com/techrote/cybersand/blob/8eed45faa2033888e109a1a907e84950cec386f6/godot/scripts/simulation_worker.gd) increments the pause request serial for frame intent in every world mode. The generic owner advances the acknowledgement only after consuming a paused turn that performed no native tick. The mechanical owner has its separate existing authority path.
 
 The snapshot previously exported this acknowledgement only inside the nonzero Workbench-extent block. Correctly retiring that Workbench owner therefore removed the field from Water snapshots while leaving the existing request and acknowledgement machinery intact.
+
+This conditional projection is inherited from [accepted main `05e8049`](https://github.com/techrote/cybersand/blob/05e8049054bc3b7ef8c87a809ffd1c57fcba972e/godot/scripts/simulation_worker.gd#L4669-L4694), worker blob `725667aef7e86ee2295bc9a49a712dd1e55f6d7e`, independently fetched for this review. C3’s successful Workbench retirement exposes it after entering Water. This bounded source comparison does not establish the field’s first introduction.
 
 The reviewed change moves that same scalar export into the common snapshot dictionary. I reversed the insertion and restored the former assignment; the **entire worker then exactly matched the original bytes**:
 
@@ -35,6 +37,6 @@ The supplemental fixture explicitly types the observed `WeakRef` and adds public
 
 Run the unchanged original Step-admission control, the corrected supplemental owner-transition fixture and the four actual Water Lab cells. Preserve the previous raw failures. Do not infer execution success from this source review or from ordinary READY.
 
-The exact8eed→5f comparison changes only the worker GDScript and supplemental GDScript fixture. No compiled native/build input changes; the genuine7e/275 DLL remains the applicable runtime under the unchanged complete163-input verifier. No rebuild, new snapshot architecture, additional native work or synthetic acknowledgement is justified.
+The exact 8eed→5f comparison changes only the worker GDScript and supplemental GDScript fixture. No compiled native/build input changes; the genuine 7e/275 DLL remains the applicable runtime under the unchanged complete 163-input verifier. No rebuild, new snapshot architecture, additional native work or synthetic acknowledgement is justified.
 
-The eleven unticketed Step observations remain unresolved. PR#966 remains Draft/HOLD.
+The eleven unticketed Step observations remain unresolved. PR #966 remains Draft/HOLD.
