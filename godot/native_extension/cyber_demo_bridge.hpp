@@ -115,7 +115,8 @@ class CyberDemoBridge final : public RefCounted {
         return result;
     }
 
-    static void install(CyberNativeCellWorld& adapter, std::unique_ptr<cybersand::World> candidate) {
+    static void install(CyberNativeCellWorld& adapter, std::unique_ptr<cybersand::World> candidate,
+                        bool legacy_demo = false) {
         if (adapter.active_resident_handle_!=0)
             throw std::invalid_argument("Resident active World requires an admitted handoff before replacement");
         auto exchange = std::make_unique<cybersand::RenderSnapshotExchange>(
@@ -125,6 +126,13 @@ class CyberDemoBridge final : public RefCounted {
         // All fallible allocation and validation precede these no-throw swaps.
         adapter.retire_shard_for_world_replacement();
         adapter.world_.swap(candidate);
+        if (legacy_demo) {
+            // The candidate is admitted. Retire only the old Workbench owner;
+            // a refused construction never reaches these no-throw resets.
+            if (adapter.workbench_) adapter.reset_demo_coupling_parameters();
+            adapter.workbench_.reset();
+            adapter.extent_ = {CyberNativeCellWorld::kWorldWidth, CyberNativeCellWorld::kWorldHeight};
+        }
         adapter.render_exchange_.swap(exchange);
         adapter.retire_liquid_construction_identity();
         ++adapter.liquid_policy_session_generation_;
@@ -544,11 +552,11 @@ public:
             config.interaction_policy = {};
             config.water_experiment_policy = cybersand::WaterExperimentPolicy{};
             config.liquid_solver_policy = {};
-            discard_incompatible_pressure_options(config);
+            CyberNativeCellWorld::discard_incompatible_pressure_options(config);
             config.maximum_rule_radius = CyberNativeCellWorld::kProtectedCurrentRuleRadius;
             auto candidate=cybersand::demo::construct(config,
                 {rectangles.ptr(),static_cast<std::size_t>(rectangles.size())});
-            install(*adapter.ptr(),std::move(candidate));
+            install(*adapter.ptr(),std::move(candidate), true);
             return true;
         } catch(const std::exception& error) { error_=error.what(); return false; }
     }
@@ -962,23 +970,6 @@ private:
             "Liquid solver policy refused; running world preserved: ", refusal.message()).c_str());
     }
 
-    // These are candidate-local construction options. A non-PressureFlow
-    // destination cannot inherit PF-only bulk state or the C2048 reservation.
-    // Retain compatible explicit PF settings; native admission still validates
-    // the complete candidate before the existing atomic install swap.
-    static void discard_incompatible_pressure_options(cybersand::WorldConfig& config) {
-        const auto water = config.liquid_solver_policy.assignment(
-            static_cast<std::uint16_t>(cybersand::Material::Water));
-        const bool pressure_water = water &&
-            water->family == cybersand::LiquidSolverFamily::PressureFlowV1;
-        if (!pressure_water || !config.wave_flow.enabled) config.bulk_pressure_pockets = false;
-        if (pressure_water) return;
-        config.pressure_gas_compartment_capacity = cybersand::PressureFlowParameters::kCompartmentCapacity;
-        config.pressure_bulk_transport = false;
-        config.pressure_bulk_ballistic_pour = 0;
-        config.pressure_bulk_inertia = false;
-    }
-
     [[nodiscard]] bool build_water_world(
         const Ref<CyberNativeCellWorld>& adapter,
         const PackedInt32Array& rectangles,
@@ -1037,7 +1028,7 @@ private:
                 static_cast<std::uint8_t>(policy[2]),
                 cybersand::WaterRestPolicy::CurrentNormalizedV1);
             config.liquid_solver_policy = liquid_policy;
-            discard_incompatible_pressure_options(config);
+            CyberNativeCellWorld::discard_incompatible_pressure_options(config);
             config.maximum_rule_radius = static_cast<std::int32_t>(maximum_rule_radius);
             auto candidate = cybersand::demo::construct(
                 config, {rectangles.ptr(), static_cast<std::size_t>(rectangles.size())});
@@ -1097,7 +1088,7 @@ private:
                     }
                 }
             }
-            install(*adapter.ptr(), std::move(candidate));
+            install(*adapter.ptr(), std::move(candidate), true);
             return true;
         } catch (const cybersand::LiquidPolicyRefused& refused) {
             refuse_liquid_policy(refused.refusal());
@@ -1189,11 +1180,11 @@ public:
             auto config = adapter->world_->config();
             CyberNativeCellWorld::select_gameplay_water(config, false);
             config.liquid_solver_policy = {};
-            discard_incompatible_pressure_options(config);
+            CyberNativeCellWorld::discard_incompatible_pressure_options(config);
             config.maximum_rule_radius = CyberNativeCellWorld::kProtectedCurrentRuleRadius;
             auto candidate = cybersand::demo::reconstruct(config,
                 {bytes.ptr(), static_cast<std::size_t>(bytes.size())});
-            install(*adapter.ptr(), std::move(candidate));
+            install(*adapter.ptr(), std::move(candidate), true);
             return true;
         } catch (const std::exception& error) {
             error_ = error.what();
@@ -1213,11 +1204,11 @@ public:
             config.transport_policy = {}; // Ordinary demos retain production Baseline.
             config.water_experiment_policy = cybersand::WaterExperimentPolicy{};
             config.liquid_solver_policy = {};
-            discard_incompatible_pressure_options(config);
+            CyberNativeCellWorld::discard_incompatible_pressure_options(config);
             config.maximum_rule_radius = CyberNativeCellWorld::kProtectedCurrentRuleRadius;
             auto candidate = cybersand::demo::construct(config,
                 {rectangles.ptr(), static_cast<std::size_t>(rectangles.size())});
-            install(*adapter.ptr(), std::move(candidate));
+            install(*adapter.ptr(), std::move(candidate), true);
             return true;
         } catch (const std::exception& error) {
             error_ = error.what();
