@@ -1,0 +1,36 @@
+{
+  "schema": "cybersand007.native-transition-preflight-adverse.v1",
+  "application_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+  "native_sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e",
+  "classification": "apparatus / incomplete historical Git closure, before engine or application execution",
+  "attempts": [
+    {
+      "run_id": 48704704068,
+      "job_id": 149712819424,
+      "apparatus": "046947262ee5b980a7c2b857eeb465f4eb160c74",
+      "missing_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "artifact_id": 16482217266,
+      "artifact_bytes": 2983498,
+      "artifact_sha256": "d38c93f4eaf0b721ca679318a0e5de526cbe3f7157067bdf7f3b231a0f2a4729"
+    },
+    {
+      "run_id": 48705056170,
+      "job_id": 149714003360,
+      "apparatus": "d5b82787a1adbfdcc4f9640918e4c6e6c8543f83",
+      "missing_source": "927cc44c46c9cfacd5017806d0f2bb51ea079a15",
+      "artifact_id": 16484040129,
+      "artifact_bytes": 2983494,
+      "artifact_sha256": "1104064ea3b90b3342e4850ec8a860ea0a080a5dd358661a068497d23cb6c553"
+    }
+  ],
+  "complete_reviewed_closure": {
+    "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52": "71e439cc1d3389568d8b5eddf1b2ee4d5fc63709",
+    "927cc44c46c9cfacd5017806d0f2bb51ea079a15": "d0a089b2f2d914bfb599963705f94f2f4524bb14",
+    "5feaf97c9bde0525b360bbb3f25a978d75aaddc6": "93d62fc4cb7436d8690ed5b91daaa82dd3882b71"
+  },
+  "reviewed_original_verifier": "tools/rapier_production/runtime_publication.py",
+  "reviewed_verifier_blob": "a7c5eabb05b4dbf7ab6c2efa154aedd6520d47a6",
+  "original_verifier_unchanged": true,
+  "source_runtime_fixtures_unchanged": true,
+  "original_producer_readback_sha256": "aaffb8340408930b83342fd0968015b3af5984bb45a551cc1e3e8fb413ecebdc"
+}

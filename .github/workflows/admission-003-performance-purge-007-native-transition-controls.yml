@@ -46,12 +46,21 @@ jobs:
           fetch-depth: 3
           lfs: false
           persist-credentials: false
-      - name: Fetch exact retained Rapier source for its original guard
-        timeout-minutes: 5
-        shell: pwsh
+      - name: Fetch and verify complete original Rapier source closure
+        timeout-minutes: 10
+        shell: python
         run: |
-          git -C application fetch --no-tags --depth=1 origin ec3755372b78ab6929c86492b8e2a9eeeb3cfe52
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          import json, subprocess
+          sources={
+            "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52":"71e439cc1d3389568d8b5eddf1b2ee4d5fc63709",
+            "927cc44c46c9cfacd5017806d0f2bb51ea079a15":"d0a089b2f2d914bfb599963705f94f2f4524bb14",
+            "5feaf97c9bde0525b360bbb3f25a978d75aaddc6":"93d62fc4cb7436d8690ed5b91daaa82dd3882b71"}
+          subprocess.run(["git","-C","application","fetch","--no-tags","--depth=1","origin",*sources],check=True,timeout=300)
+          for source,expected in sources.items():
+              actual=subprocess.check_output(["git","-C","application","rev-parse",source+"^{tree}"],text=True,timeout=30).strip()
+              assert actual==expected, "Original Rapier source closure tree differs"
+          assert subprocess.check_output(["git","-C","application","rev-parse","HEAD"],text=True,timeout=30).strip()=="7e7eb82e0294cef0bb77d38a621ee171d1de5427"
+          print("RAPIER_HISTORICAL_SOURCE_CLOSURE "+json.dumps(sources,sort_keys=True))
       - name: Review provider policy and compile apparatus
         timeout-minutes: 5
         shell: pwsh
@@ -70,7 +79,7 @@ jobs:
           import importlib.util, json, stat, shutil, zipfile
           from pathlib import Path, PurePosixPath
           request=json.loads(Path("orchestration/.github/performance-purge-007-native-transition-request.json").read_text())
-          assert request == {"schema":"cybersand007.native-transition-request.v1","id":"native-transition-002","source":"7e7eb82e0294cef0bb77d38a621ee171d1de5427","producer_run":48703192056,"producer_artifact":16482231391,"native_rebuild":False,"full_campaign":False,"merge_authorized":False}
+          assert request == {"schema":"cybersand007.native-transition-request.v1","id":"native-transition-003","source":"7e7eb82e0294cef0bb77d38a621ee171d1de5427","producer_run":48703192056,"producer_artifact":16482231391,"native_rebuild":False,"full_campaign":False,"merge_authorized":False}
           path=Path("orchestration/tools/admission_003/performance_purge_007/prepare_hosted_controls.py")
           spec=importlib.util.spec_from_file_location("original_inputs",path)
           helper=importlib.util.module_from_spec(spec); spec.loader.exec_module(helper)
