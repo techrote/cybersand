@@ -287,7 +287,7 @@ def capture(args):
                             item = {'fixture':fixture,'profile':profile,'view':view,'ok':False}
                             arm_result['cases'].append(item)
                             try:
-                                item['process'] = run(prefix+['-Benchmark','-Profile',profile,'-View',view,'-Fixture',fixture,'-Seconds',str(config['seconds']),'-Repetitions','1'],
+                                item['process'] = run(prefix+['-Benchmark','-Profile',profile,'-View',view,'-Fixture',fixture,'-Seconds',str(config['seconds']),'-Repetitions','1','-Workers','1'],
                                                       extracted,base/(label+'.log'),600)
                                 populations = sorted((extracted/'results').glob('*-'+profile+'-'+view+'-w1/01-'+fixture+'/gameplay.json'))
                                 if len(populations)!=1: raise ValueError('Expected exactly one original complete population')

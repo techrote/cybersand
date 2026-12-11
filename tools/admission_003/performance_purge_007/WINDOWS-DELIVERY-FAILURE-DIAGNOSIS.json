@@ -1,0 +1,445 @@
+{
+  "schema": "cybersand.windows-delivery-recovery.launch-diagnosis.v1",
+  "as_of_utc": "2026-12-11 01:04:40 UTC",
+  "original_checkpoint4": {
+    "source": "5d0cf68a91ceae671802b2a01ed488e8e09d7577",
+    "run": 48676269210,
+    "job": 149615008148,
+    "artifact": 16468069974,
+    "stage": "B extracted-launcher verification",
+    "arms": [
+      "accepted-main",
+      "published-B",
+      "selected-007"
+    ],
+    "exception": "CommandNotFoundException: Get-FileHash is not recognized",
+    "location": "Launch.ps1:17",
+    "ordinary_launch": "NOT RUN",
+    "workbench_readiness": "NOT RUN",
+    "supplemental_benchmark": "NOT RUN",
+    "correction_already_in_predecessor": "cb372da107f94e37d151ad29543889fec035fc38 resets inherited PSModulePath at WindowsPowerShell5 process boundary and in BAT wrappers; hash guards unchanged."
+  },
+  "latest_checkpoint5": {
+    "source": "cb372da107f94e37d151ad29543889fec035fc38",
+    "run": 48679567466,
+    "job": 149626527919,
+    "artifact": 16473380349,
+    "original_receipts_recovered_by": {
+      "run": 48685887906,
+      "job": 149648400443,
+      "commit": "5acf877d2dd022b57e88ef20479b14baaad27ed0"
+    },
+    "arms": [
+      {
+        "name": "accepted-main",
+        "source": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+        "archive": {
+          "bytes": 101380104,
+          "file": "CYBERSAND-007-accepted-main-Windows.zip",
+          "sha256": "b73858aef400460bd1b0a0b92390255b528c448dc5b5e638ccac47c986591f29"
+        },
+        "immutable_verification": "PASS",
+        "ordinary_launch": "PASS",
+        "workbench_readiness": "PASS",
+        "original_readiness": {
+          "authored_actor_count": 0,
+          "material_publication": {
+            "backend": "full",
+            "backend_submit_usec": 587,
+            "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+            "candidate_tiles": 1,
+            "content_cache_usec": 1292,
+            "driver": "opengl3_angle",
+            "fallback_reason": "",
+            "full_image_slots": 2,
+            "full_image_slots_requested": "",
+            "gpu_storage_format": "RG8",
+            "image_patch_usec": 34,
+            "logical_source_format": "RG8",
+            "mode": "full",
+            "policy": "",
+            "requested_mode": "full",
+            "submitted_bytes": 8388608,
+            "tile_assembly_usec": 0,
+            "tile_count": 1,
+            "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+            "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+            "updated_tiles": 1
+          },
+          "native_rendezvous": {
+            "enabled": false,
+            "fixed_physics_delta": 0.0166666666666667,
+            "max_frame_wait_usec": 16667,
+            "mode": "off",
+            "poll_usec": 250,
+            "render_marker_meaning": "Earlier RenderingServer calls returned; not GPU completion, scanout or a draw identity.",
+            "render_overlap_available": false,
+            "separate_render_thread": false,
+            "waits_for_native_sample": true
+          },
+          "native_tick": 0,
+          "pending_hard_chunks": 0,
+          "physics_publication": "combined",
+          "physics_required": false,
+          "rapier_initialized": false,
+          "snapshot_serial": 2904,
+          "source": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+          "uploaded_revision": 2,
+          "workbench_installed": true,
+          "world_generation": 2
+        },
+        "ordinary_process": {
+          "command": [
+            "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "-NoLogo",
+            "-NoProfile",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            "D:\\a\\cybersand\\cybersand\\build\\purge007-windows\\extracted\\accepted-main\\Launch.ps1",
+            "-Smoke"
+          ],
+          "log": "D:\\a\\cybersand\\cybersand\\build\\purge007-windows\\receipts\\accepted-main\\ordinary-play.log",
+          "log_sha256": "c83d7f4e946254dc93648a5d8cca1b9703029844a2e0835bec1f171b31715993",
+          "native_powershell_module_path_reset": true,
+          "returncode": 0,
+          "seconds": 73.29599999999999,
+          "timed_out": false
+        },
+        "supplemental_benchmark": {
+          "completed": 8,
+          "attempted": 8,
+          "cases": [
+            {
+              "fixture": "empty",
+              "view": "source-default",
+              "profile": "literal",
+              "ok": true
+            },
+            {
+              "fixture": "water",
+              "view": "source-default",
+              "profile": "literal",
+              "ok": true
+            },
+            {
+              "fixture": "catalogue",
+              "view": "source-default",
+              "profile": "literal",
+              "ok": true
+            },
+            {
+              "fixture": "editing",
+              "view": "source-default",
+              "profile": "literal",
+              "ok": true
+            },
+            {
+              "fixture": "empty",
+              "view": "overview",
+              "profile": "literal",
+              "ok": true
+            },
+            {
+              "fixture": "water",
+              "view": "overview",
+              "profile": "literal",
+              "ok": true
+            },
+            {
+              "fixture": "catalogue",
+              "view": "overview",
+              "profile": "literal",
+              "ok": true
+            },
+            {
+              "fixture": "editing",
+              "view": "overview",
+              "profile": "literal",
+              "ok": true
+            }
+          ]
+        },
+        "error": null
+      },
+      {
+        "name": "published-B",
+        "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+        "archive": {
+          "bytes": 103602385,
+          "file": "CYBERSAND-007-published-B-Windows.zip",
+          "sha256": "3eb1f7dbdb181dcf1a448dd5ea108a62e89c7e1e48ca11605297c2b894b05646"
+        },
+        "immutable_verification": "PASS",
+        "ordinary_launch": "PASS",
+        "workbench_readiness": "PASS",
+        "original_readiness": {
+          "authored_actor_count": 0,
+          "executable_path": "D:/a/cybersand/cybersand/build/purge007-windows/extracted/published-B/Godot_v4.7-stable_win64.exe",
+          "first_requested_world_draw_generation": 2,
+          "first_requested_world_drawn": true,
+          "material_publication": {
+            "backend": "full",
+            "backend_submit_usec": 9892,
+            "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+            "candidate_tiles": 1,
+            "content_cache_usec": 711,
+            "driver": "opengl3_angle",
+            "fallback_reason": "",
+            "full_image_slots": 2,
+            "full_image_slots_requested": "",
+            "gpu_storage_format": "RG8",
+            "image_patch_usec": 12082,
+            "logical_source_format": "RG8",
+            "material_domain": {
+              "absent_families": 0,
+              "active": false,
+              "captured_region": "[P: (0, 0), S: (0, 0)]",
+              "classification_usec": 3018,
+              "classified_bytes": 29360128,
+              "proved_prefix_region": "[P: (0, 0), S: (0, 0)]",
+              "publication_count": 5,
+              "reason": "publication_changing",
+              "region_capture_usec": 0,
+              "region_exact_prefix": false,
+              "region_prefix_elapsed_usec": 0,
+              "region_prefix_predicates": 0,
+              "region_revision": 0,
+              "retained_publications": 0,
+              "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+            },
+            "mode": "full",
+            "palette_material_domain": {
+              "absent_families": 31,
+              "active": true,
+              "captured_region": "[P: (0, 0), S: (0, 0)]",
+              "classification_usec": 3018,
+              "classified_bytes": 29360128,
+              "proved_prefix_region": "[P: (0, 0), S: (0, 0)]",
+              "publication_count": 5,
+              "reason": "exact_current_previous_domain",
+              "region_capture_usec": 0,
+              "region_exact_prefix": false,
+              "region_prefix_elapsed_usec": 0,
+              "region_prefix_predicates": 0,
+              "region_revision": 0,
+              "retained_publications": 0,
+              "scope": "complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"
+            },
+            "palette_material_domain_policy": "measured",
+            "palette_material_domain_requested": true,
+            "palette_static_region": {
+              "active": false,
+              "fills": 0,
+              "guarded_fill_returns": 0,
+              "guarded_reuse_returns": 0,
+              "halo": 8,
+              "logical_size": "(0, 0)",
+              "max_storage_texels": 1048576,
+              "pending_draw": false,
+              "reason": "owner_or_cache_unavailable",
+              "reuse_updates": 0,
+              "scope": "exact current/previous immutable0/1 region plus8-cell halo; all other pixels render directly"
+            },
+            "palette_static_region_requested": false,
+            "policy": "",
+            "requested_mode": "full",
+            "submitted_bytes": 8388608,
+            "tile_assembly_usec": 0,
+            "tile_count": 1,
+            "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+            "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+            "updated_tiles": 1
+          },
+          "native_rendezvous": {
+            "enabled": false,
+            "fixed_physics_delta": 0.0166666666666667,
+            "max_frame_wait_usec": 16667,
+            "mode": "off",
+            "poll_usec": 250,
+            "render_marker_meaning": "Earlier RenderingServer calls returned; not GPU completion, scanout or a draw identity.",
+            "render_overlap_available": false,
+            "separate_render_thread": false,
+            "waits_for_native_sample": true
+          },
+          "native_tick": 0,
+          "ok": true,
+          "palette_cache": {
+            "active": true,
+            "experimental_full_history": false,
+            "logical_size": "(485, 274)",
+            "reason": "world_samples_reused",
+            "rendering_contract": "selected_shader",
+            "scope": "world-cell shading reuse or full physical side samples; no raster reduction",
+            "shader_shared": true,
+            "side_active": false,
+            "side_raster": false,
+            "side_shader_shared": false,
+            "side_size": "(512, 512)",
+            "size": "(970, 274)"
+          },
+          "palette_shader": {
+            "absent_material_families": 31,
+            "full_history_transport": false,
+            "program_specialization": "material_domain",
+            "source_bound": true,
+            "source_file_bound": true,
+            "source_file_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+            "source_path": "res://shaders/material_palette.gdshader",
+            "source_sha256": "884200e385a08a6d89e54e55fe48f970ff5cfa7d30e3df7e317d080c77abc673",
+            "variant": "angle_bounded_crossfade",
+            "variant_sha256": "5183825c90944969785061cf8a6e7932bf420a32d28252b6bb765ddc8951c1c3"
+          },
+          "pending_hard_chunks": 0,
+          "physics_publication": "combined",
+          "physics_required": false,
+          "process_id": 6064,
+          "production_owned_requested": false,
+          "project_path": "D:/a/cybersand/cybersand/build/purge007-windows/extracted/published-B/godot/",
+          "rapier_initialized": false,
+          "rendering_driver": "opengl3_angle",
+          "root_hdr_2d": true,
+          "scene_path": "res://main.tscn",
+          "snapshot_serial": 2018,
+          "source": "cb7f122db4ef9bbfd0b49fcf71f80cd48998c48f",
+          "uploaded_revision": 2,
+          "video_adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "workbench_installed": true,
+          "world_generation": 2
+        },
+        "ordinary_process": {
+          "command": [
+            "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "-NoLogo",
+            "-NoProfile",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            "D:\\a\\cybersand\\cybersand\\build\\purge007-windows\\extracted\\published-B\\Launch.ps1",
+            "-Smoke"
+          ],
+          "log": "D:\\a\\cybersand\\cybersand\\build\\purge007-windows\\receipts\\published-B\\ordinary-play.log",
+          "log_sha256": "e48bff1d89e702ad0f8ff6d93a0e354d8a2939833f738cb49d73ac4cc7b1af74",
+          "native_powershell_module_path_reset": true,
+          "returncode": 0,
+          "seconds": 57.875000000000114,
+          "timed_out": false
+        },
+        "supplemental_benchmark": {
+          "completed": 8,
+          "attempted": 8,
+          "cases": [
+            {
+              "fixture": "empty",
+              "view": "source-default",
+              "profile": "literal",
+              "ok": true
+            },
+            {
+              "fixture": "water",
+              "view": "source-default",
+              "profile": "literal",
+              "ok": true
+            },
+            {
+              "fixture": "catalogue",
+              "view": "source-default",
+              "profile": "literal",
+              "ok": true
+            },
+            {
+              "fixture": "editing",
+              "view": "source-default",
+              "profile": "literal",
+              "ok": true
+            },
+            {
+              "fixture": "empty",
+              "view": "overview",
+              "profile": "literal",
+              "ok": true
+            },
+            {
+              "fixture": "water",
+              "view": "overview",
+              "profile": "literal",
+              "ok": true
+            },
+            {
+              "fixture": "catalogue",
+              "view": "overview",
+              "profile": "literal",
+              "ok": true
+            },
+            {
+              "fixture": "editing",
+              "view": "overview",
+              "profile": "literal",
+              "ok": true
+            }
+          ]
+        },
+        "error": null
+      },
+      {
+        "name": "selected-007",
+        "source": "cb372da107f94e37d151ad29543889fec035fc38",
+        "archive": {
+          "bytes": 103643779,
+          "file": "CYBERSAND-007-selected-007-Windows.zip",
+          "sha256": "4f36154e39b34efca489192242af4789e74f9aa3043aac5a32ff8e351d13a1b7"
+        },
+        "immutable_verification": "PASS",
+        "ordinary_launch": "FAIL",
+        "workbench_readiness": "NOT RUN",
+        "original_readiness": null,
+        "ordinary_process": null,
+        "supplemental_benchmark": {
+          "completed": 0,
+          "attempted": 0,
+          "cases": []
+        },
+        "error": "RuntimeError: Owned command failed; retain D:\\a\\cybersand\\cybersand\\build\\purge007-windows\\receipts\\selected-007\\ordinary-play.log"
+      }
+    ],
+    "selected_failure": {
+      "stage": "C launcher profile selection; before first import or engine start",
+      "exception": "Invalid profile environment name.",
+      "location": "Launch.ps1:65",
+      "actual_bad_log": "receipts/selected-007/ordinary-play.log",
+      "causal_hypothesis": "Windows PowerShell5 JSON root array is retained as one pipeline object by array-subexpression; selected[0].environment is then an array whose PSObject.Properties expose container metadata instead of CYBERSAND names.",
+      "remedy": "Assign ConvertFrom-Json output directly as proven by the predecessor; retain all profile values and original guards.",
+      "required_causal_control": "Original and corrected loader against exact ten-profile package in Windows PowerShell5; then genuine extracted 000PLAY.bat candidate and literal controls.",
+      "causal_control_status": "PASS in predecessor original control 48683840381"
+    }
+  },
+  "physical_owner_performance": "NOT RUN",
+  "original_formal_qualification": "NOT RUN",
+  "water_controls_runtime": "NOT RUN",
+  "merge_authorized": false,
+  "note": "Original accepted-main and B ordinary launch and16 supplemental cases are already successful; aggregate workflow failure does not erase these results. WARP observations establish software execution, not TITAN RTX performance.",
+  "latest_legitimate_checkpoint": {
+    "commit": "7f0b08f2a058bdbc7bfbcc9e2b835de2f5035cd3",
+    "tree": "1bfd08f6752aff5fa5dd146f936fb57926168fb3",
+    "parent": "cb372da107f94e37d151ad29543889fec035fc38",
+    "production_godot_tree": "b6c50acd27c115ea18d8c56f998c42236b405fb6",
+    "production_changes": false
+  },
+  "existing_causal_evidence": {
+    "run": 48683840381,
+    "job": 149641339427,
+    "artifact": 16473821652,
+    "artifact_bytes": 12745,
+    "artifact_sha256": "b4cd59b9ad26d653d9109fec576c18d6d990c22b8cea49dda301b0d7ddabf344",
+    "original_root_count": 1,
+    "corrected_root_count": 10,
+    "profiles": 10,
+    "environment_names_per_profile": 7,
+    "control_returncode": 0,
+    "ordinary_selected_returncode": 0,
+    "ordinary_selected_seconds": 47.688,
+    "selected_workbench_readiness": "PASS",
+    "source": "cb372da107f94e37d151ad29543889fec035fc38",
+    "scope": "Unchanged original selected package application with only one-line launcher correction and resealed helper hash; not final derivative ZIP execution"
+  }
+}

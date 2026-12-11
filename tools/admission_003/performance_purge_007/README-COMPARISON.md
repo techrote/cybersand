@@ -5,7 +5,16 @@ selected performance candidate. **001COMPARE.bat** offers every exact source arm
 then its explicitly available profiles. All engines and native dependencies are
 included; each arm retains separate saves, imports, settings, logs and results.
 Keep the `engine` and `arms` folders together. Standalone accepted-main and selected
-candidate ZIPs are also delivered separately.
+candidate ZIPs are also delivered separately, together with published B.
+
+The sealed `CYBERSAND-007-Physical-Comparison-Kit-001.zip` is preserved unchanged.
+Its selected arm is the earlier `dea8c13b...` scan/RGBA source. A successor kit, when
+delivered, identifies each exact application in `COMPARISON.json`; inspect that
+identity before comparing results. The latest standalone CPU candidate is a
+separate product and must not be labelled as the earlier kit's selected source.
+Kit 001 remains packaging-verified and Windows-launch-unqualified. Its launch
+helpers predate the recovery repair; use the recovered standalone packages for
+current Windows play. A successor kit must qualify its own updated helpers.
 
 This kit remains **Experimental / Draft / HOLD**. Main and PR #966 have not been
 merged or marked Ready. Hosted software observations do not establish physical
@@ -18,7 +27,7 @@ same-machine comparison straightforward.
 |---|---|
 | Accepted main | Exact accepted-main source and its genuine compiled native/Rapier runtimes. Principal reference. |
 | Published B | Exact cumulative published B, original literal paths. |
-| Selected 007 | Single RGBA palette payload and equivalent native bitmap seed scan; literal, scan-only and RGBA-only profiles are included. |
+| Selected 007 | In predecessor Kit 001, `dea8c13b...` with its earlier RGBA/seed profiles. In a successor, use the exact source and profile population declared in `COMPARISON.json` and that arm's `profiles.json`. |
 | Exact 006A | Exact delivered donor with Water-neighbour gather reuse already present in its shader source. Its literal profile means that donor's own source defaults; compare against B to remove the mechanism. |
 | Exact 006B | Exact delivered donor with genuine native binary compiled from `02ee99eb...`; normal versus scoped owner-plus-one priority, both with published polling. |
 | Exact 006C | Exact delivered donor; literal, exact upload reuse, emission reuse and both mechanisms. |
@@ -38,12 +47,29 @@ and eleven unticketed Step observations remain unresolved as documented. Optiona
 006C active botanical/mechanical regressions also remain adverse evidence. No
 profile's availability recommends it as a production default.
 
+## Latest standalone CPU candidate
+
+The latest selected-007 standalone defaults to native vapour classification and
+bounded padded-row copying while keeping all optional graphical mechanisms off.
+Its ten explicit profiles are `literal`, `candidate`, `seed-only`, `padded-only`,
+`rgba-only`, `water-only`, `upload-only`, `emission-only`, `render-union` and
+`publication-profile`. Exact environment values are sealed in its `profiles.json`.
+The publication observer adds overhead and is kept separate from normal play.
+The standalone `README-OWNER.md` describes those profiles and the four standalone
+launchers. Kit-root launchers have different roles, as described below.
+
 ## Physical campaign
 
 The intended target is Windows 11, Ryzen 5 5600X, TITAN RTX, 1920×1080, Godot 4.7
 Compatibility with ANGLE/D3D11. All arms use the same pinned engine. Close other
 CyberSand instances and keep the active game window in the foreground. Use the
 same machine, power settings and display configuration throughout.
+
+For initial feedback, ordinary play is sufficient: paint and edit, inspect large
+active and ocean-scale Water, dense mixed materials, active botanical starts,
+mechanical bodies and camera motion, then save and reopen. Open **Water Lab…** to
+choose and apply Water solvers and parameters freely. Match the applied settings
+and starting recipe for timed comparisons, and retain source-specific differences.
 
 **002BENCHMARK.bat** runs the declared source/profile comparison sequence on the
 same host. It defaults to a 30-second Water measurement, six native workers and

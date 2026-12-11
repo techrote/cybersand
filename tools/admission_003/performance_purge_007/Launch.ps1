@@ -7,7 +7,7 @@ param(
     [string]$View = 'source-default',
     [int]$Seconds = 30,
     [int]$Repetitions = 2,
-    [int]$Workers = 1,
+    [int]$Workers = 6,
     [switch]$Smoke
 )
 $ErrorActionPreference = 'Stop'
@@ -41,7 +41,7 @@ foreach ($file in $manifest.files_sha256.PSObject.Properties) {
 Write-Host ('CyberSand 007 | ' + $manifest.arm + ' | ' + $manifest.source_commit)
 Write-Host 'Experimental / Draft / HOLD. No merge or physical acceptance is asserted.'
 if ($VerifyOnly) { Write-Host 'All delivered file hashes match.'; exit 0 }
-$profiles = @(Get-Content (Join-Path $root 'profiles.json') -Raw | ConvertFrom-Json)
+$profiles = Get-Content (Join-Path $root 'profiles.json') -Raw | ConvertFrom-Json
 if ($Profile -eq '') { $Profile = [string]$manifest.default_profile }
 if ($SelectProfile) {
     for ($index = 0; $index -lt $profiles.Count; $index++) {

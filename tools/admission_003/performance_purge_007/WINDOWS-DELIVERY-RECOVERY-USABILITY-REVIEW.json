@@ -1,0 +1,306 @@
+{
+  "schema": "cybersand007.windows-delivery-recovery.owner-usability-review.v1",
+  "reviewed_utc": "2026-12-11",
+  "source_commit": "cb372da107f94e37d151ad29543889fec035fc38",
+  "source_tree": "9d606375f66f302450c3b725839c341a6dc55152",
+  "evidence_scope": "Static review of exact source and retained checkpoint-4 resolved profile receipt; no Windows or physical execution is inferred.",
+  "request": {
+    "path": ".github/performance-purge-007-request.json",
+    "git_blob": "4c195bdb3a7f7fa0e5d4f849f583a07836dfd6b1",
+    "request_id": "combined-main-B-selected-005-native-powershell-launch"
+  },
+  "selected_profiles": [
+    {
+      "name": "literal",
+      "description": "Literal reference paths",
+      "environment": {
+        "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+        "CYBERSAND_VAPOUR_SEED_SCAN": "literal",
+        "CYBERSAND_RENDER_PADDED_COPY": "literal",
+        "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+        "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+      }
+    },
+    {
+      "name": "candidate",
+      "description": "Reviewed CPU seed classification and padded-row copy; original graphical features retained",
+      "environment": {
+        "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+        "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+        "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+        "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+        "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+      }
+    },
+    {
+      "name": "seed-only",
+      "description": "Equivalent native material bitmap scan with literal padded-row copy",
+      "environment": {
+        "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+        "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+        "CYBERSAND_RENDER_PADDED_COPY": "literal",
+        "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+        "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+      }
+    },
+    {
+      "name": "padded-only",
+      "description": "Bounded padded-row bulk copy with literal vapour seed scan",
+      "environment": {
+        "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+        "CYBERSAND_VAPOUR_SEED_SCAN": "literal",
+        "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+        "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+        "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+      }
+    },
+    {
+      "name": "rgba-only",
+      "description": "Optional single RGBA palette cache over the CPU candidate",
+      "environment": {
+        "CYBERSAND_PALETTE_RGBA_CACHE": "1",
+        "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+        "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+        "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+        "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+      }
+    },
+    {
+      "name": "water-only",
+      "description": "Optional 006A Water neighbour reuse over the CPU candidate",
+      "environment": {
+        "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+        "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+        "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+        "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "1",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+        "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+      }
+    },
+    {
+      "name": "upload-only",
+      "description": "Optional 006C exact material upload reuse over the CPU candidate",
+      "environment": {
+        "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+        "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+        "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+        "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+        "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+      }
+    },
+    {
+      "name": "emission-only",
+      "description": "Optional 006C emission reuse over the CPU candidate",
+      "environment": {
+        "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+        "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+        "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+        "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+        "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+      }
+    },
+    {
+      "name": "render-union",
+      "description": "Optional RGBA and 006A/006C union; physical comparison required",
+      "environment": {
+        "CYBERSAND_PALETTE_RGBA_CACHE": "1",
+        "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+        "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+        "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "1",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "1",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "1",
+        "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "0"
+      }
+    },
+    {
+      "name": "publication-profile",
+      "description": "CPU candidate with explicit publication subcall observer; observer adds overhead",
+      "environment": {
+        "CYBERSAND_PALETTE_RGBA_CACHE": "0",
+        "CYBERSAND_VAPOUR_SEED_SCAN": "native",
+        "CYBERSAND_RENDER_PADDED_COPY": "bulk",
+        "CYBERSAND_WATER_NEIGHBOUR_REUSE_006A": "0",
+        "CYBERSAND_EXACT_MATERIAL_UPLOAD": "0",
+        "CYBERSAND_EXPERIMENTAL_EMISSION_REUSE": "0",
+        "CYBERSAND_PROFILE_PRESENTATION_BOUNDARIES": "1"
+      }
+    }
+  ],
+  "default_profile": "candidate",
+  "candidate_graphics_all_off": true,
+  "launcher_contracts": {
+    "000PLAY.bat": {
+      "action": "Ordinary Workbench",
+      "default_profile_from": "PACKAGE.json",
+      "renderer": "gl_compatibility",
+      "driver": "opengl3_angle",
+      "resolution": [
+        1920,
+        1080
+      ]
+    },
+    "001CONFIGURE.bat": {
+      "action": "Choose one shipped profile and launch",
+      "selection_persisted": false
+    },
+    "002BENCHMARK.bat": {
+      "action": "Supplemental gameplay observer",
+      "original_checkpoint5_default_workers": 1,
+      "recovery_requested_default_workers": 6,
+      "worker_controls": [
+        1,
+        4,
+        6
+      ],
+      "hosted_workers": 1
+    },
+    "003VERIFY.bat": {
+      "action": "PACKAGE identity + immutable input SHA256 validation",
+      "starts_game": false
+    }
+  },
+  "isolation": {
+    "between_arms": "Separate extraction directories isolate saves, settings, imports, logs and results",
+    "within_same_arm_profiles": "Share portable user-data; choose another fresh extraction for independent settings experiment",
+    "saved_settings": "user-data/AppData and user-data/LocalAppData",
+    "imports": "godot/.godot",
+    "logs": "logs",
+    "results": "results/<timestamp>-<profile>-<view>-w<workers>",
+    "inherited_variables": "CYBERSAND_, MEGAFLORA_, ARCHITECTURE_ cleared in child process before declared profile applied"
+  },
+  "worker_behavior": {
+    "ordinary_play": "Existing Workbench pool-worker controls own effective workers; CYBERSAND_007_WORKERS is observer input",
+    "benchmark": "Probe sets project native_worker_threads and ordinary setup workbench_worker_threads; actual scheduler_thread_capacity_hint recorded"
+  },
+  "water_controls": {
+    "static_source": "Water Lab permanent toolbar entry; five tabs; Apply solver / tuning and native applied readback",
+    "tabs": [
+      "Solvers & scenes",
+      "Wave tuning",
+      "Transport & spray",
+      "Equipment",
+      "Advanced policy"
+    ],
+    "actual_windows_interaction": "NOT RUN by usability specialist"
+  },
+  "campaign": {
+    "required_manual": [
+      "Workbench painting/editing",
+      "large active Water",
+      "ocean-scale Water",
+      "dense mixed materials",
+      "active botanical environments",
+      "mechanical bodies",
+      "moving camera",
+      "save and reopen"
+    ],
+    "fixtures": [
+      "empty",
+      "settled",
+      "water",
+      "sandwater",
+      "ocean",
+      "botanical",
+      "catalogue",
+      "mechanical",
+      "camera",
+      "editing",
+      "reopen"
+    ],
+    "active_measurement": "Warm up then reinstall identical tick-zero recipe; retain actual completed ticks",
+    "primary_view": "source-default",
+    "separate_view": "overview"
+  },
+  "telemetry": {
+    "recorded": [
+      "Exact source/profile",
+      "Native compiled source/hash",
+      "Renderer and adapter",
+      "Requested/effective workers",
+      "Native ticks",
+      "Full post-draw interval population",
+      "Mean FPS",
+      "p50/p95/p99/worst application interval",
+      "Actual camera/content rectangle/window",
+      "Raw PNGs/process logs",
+      "Host CPU/memory",
+      "NVIDIA utilization/VRAM when nvidia-smi available"
+    ],
+    "not_measured": [
+      "Display scanout",
+      "Individual GPU execution time",
+      "Physical input-device latency"
+    ],
+    "startup_in_sustained_statistics": false
+  },
+  "predecessor_kit": {
+    "filename": "CYBERSAND-007-Physical-Comparison-Kit-001.zip",
+    "bytes": 199988610,
+    "sha256": "59c510f5dd78ed85d221ca3e2808d56e740e5e732a9e4a7714f140e5ccc0e9a5",
+    "selected_source_prefix": "dea8c13b",
+    "disposition": "Preserve sealed bytes; earlier selected arm is not latest CPU candidate",
+    "windows_execution": "Not qualified; original launch helpers predate profile-array repair. Parent's exact-source execution matrix remains authoritative."
+  },
+  "demonstrated_documentation_defects": [
+    {
+      "path": "README-OWNER.md",
+      "issue": "Stale scan-only/RGBA-only description omitted padded CPU mechanism and current ten-profile population",
+      "correction": "Current behavior table and explicit CPU-only candidate"
+    },
+    {
+      "path": "README-COMPARISON.md",
+      "issue": "Unqualified Selected 007 description could conflate sealed earlier kit and current CPU candidate",
+      "correction": "State Kit001 exact earlier source; require COMPARISON/PACKAGE identity for successors"
+    }
+  ],
+  "merge_authorized": false,
+  "disposition": "Experimental / Draft / HOLD",
+  "not_qualified_by_this_static_review": [
+    "Ordinary Windows launch",
+    "Workbench readiness",
+    "Actual Water-control operation",
+    "Literal/candidate execution",
+    "Optional graphical profiles",
+    "Supplemental benchmark",
+    "Physical TITAN RTX performance"
+  ],
+  "launcher_recovery_review": {
+    "launch_git_blob": "74623f985e1e1ffd2a9b7661443cc8a50fa759c6",
+    "status": "Static review complete; Windows execution separately required",
+    "changes": [
+      "Explicit root-array enumeration after ConvertFrom-Json",
+      "Owner benchmark defaults to six workers"
+    ],
+    "preserved": [
+      "Immutable manifest and file hashes",
+      "Profile name/environment validation",
+      "Literal and candidate environment values",
+      "Original import/application execution",
+      "Original readiness mechanism",
+      "Supplemental observer metric limits"
+    ]
+  },
+  "water_source_review": {
+    "shared_workbench_git_blob": "e5881848c62ac5b8c4ac434e3533842ca41108e6",
+    "water_lab_git_blob": "ef704699cf5dd749bff70038ec116d9c3c26772d",
+    "original_wave_test_git_blob": "47f15c0b771d9d6b458e10337282850ae37a634b",
+    "controls": "One permanent toolbar entry; five named tabs; original controls reparented; fixed status/actions outside tabs; non-modal Window",
+    "supplemental_helper_git_blob": "31306983ad596f5a81540f0b60ac3baf34b95a52",
+    "runtime_status": "NOT RUN by this specialist"
+  }
+}

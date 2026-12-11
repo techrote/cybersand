@@ -5,6 +5,9 @@ The engine, native simulation, Rapier runtime and authoring generator are includ
 The first launch prepares the project; subsequent launches reuse its local imports.
 Water Lab, solver choices, Water parameters and ordinary Workbench controls remain
 available. Each package keeps its saves and settings in its own `user-data` folder.
+Imports, logs and results also remain inside that arm's extraction folder. Profiles
+within one arm share its saves and settings; use a separate extraction when an
+independent settings experiment is needed.
 
 This is an **experimental comparison package, Draft/HOLD**. Its source and binary
 identities are recorded in `PACKAGE.json`. The original runtime manifests identify
@@ -65,16 +68,46 @@ controls, visible differences, severe spikes or stalled steps with the selected
 profile and the exact actions. Keep failure logs instead of repeatedly relaunching
 until one attempt appears successful.
 
+Water Lab remains available from its permanent Workbench toolbar entry. Its
+**Solvers & scenes** tab provides the Water-law selector and pool-worker controls;
+**Wave tuning**, **Transport & spray**, **Equipment** and **Advanced policy** retain
+the other parameter groups. Press **Apply solver / tuning** and inspect native
+applied values after a change. Use six workers as the principal owner comparison,
+with one and four as controls. Save/reopen preserves an authored start, not an
+exact snapshot of every ongoing physical state.
+
 ## Results and configuration
 
 `results/<timestamp>-<profile>-<view>-w<workers>/` contains the host record and per-case data.
 `logs/first-import.log` records initial import. `profiles.json` lists every shipped
 environment setting. The **literal** profile restores original reference paths and
 clears inherited experimental variables. Accepted main and B launch that profile.
-The selected candidate's **candidate** profile enables the individually listed
-experimental optimizations; its literal profile retains the original upload and
-paired-cache paths. The optional scan-only and RGBA-only profiles isolate each
-change. Selection applies only to that launch.
+The latest selected application's **candidate** profile enables native vapour-source
+classification and bounded padded-row bulk copying. Its optional graphical
+mechanisms are all off: the original presentation, material histories and effects
+remain. The **literal** profile restores both literal CPU paths as well.
+
+| Latest selected-007 profile | Effective behavior |
+|---|---|
+| `literal` | Literal vapour scan and padded copy; optional graphics and publication observer off. |
+| `candidate` | Native vapour scan and bounded bulk copy; optional graphics and publication observer off. |
+| `seed-only` | Native vapour scan with literal padded copy. |
+| `padded-only` | Bounded bulk copy with literal vapour scan. |
+| `rgba-only` | CPU candidate plus compact RGBA cache. |
+| `water-only` | CPU candidate plus 006A Water-neighbour sample reuse. |
+| `upload-only` | CPU candidate plus 006C exact material-upload reuse. |
+| `emission-only` | CPU candidate plus 006C exact HDR emission reuse. |
+| `render-union` | CPU candidate plus all four optional graphical mechanisms. |
+| `publication-profile` | CPU candidate plus the explicit publication observer, which adds measurement overhead. |
+
+The delivered `profiles.json` is authoritative for that exact package. Accepted
+main and B retain their own profile populations. The separately sealed predecessor
+comparison kit retains selected source `dea8c13b...` and its earlier scan/RGBA
+profiles; it must not be reported as this latest CPU candidate.
+
+Selection applies only to that launch. A subsequent `000PLAY.bat` returns to the
+declared default. Start with literal versus candidate, then compare one optional
+graphical profile at a time. Keep publication-profile measurements separate.
 No system-wide environment, registry or installed Godot files are modified.
 
 The optional command-line parameters are for convenience; ordinary use needs no
@@ -82,8 +115,9 @@ terminal. For example, `002BENCHMARK.bat -Fixture water -Seconds 60 -Repetitions
 runs only Water. The full result report distinguishes source correctness, package
 integrity, hosted execution, visual tradeoffs and physical owner acceptance.
 
-Use `-Workers 1`, `-Workers 4` or `-Workers 6` for a matched native width. The
-supplemental hosted default is one worker; the physical comparison bundle defaults
-to six. Requested and actually reported native capacity are retained. Ordinary
+Use `-Workers 1`, `-Workers 4` or `-Workers 6` for a matched native width. Recovery
+standalone and comparison launchers default to six; hosted validation explicitly
+requests one. Earlier packages retain their original launcher defaults. Requested
+and actually reported native capacity are retained. Ordinary
 play keeps its established Workbench worker controls. `SUMMARY.csv` is a convenience
 reduction; preserve every original `gameplay.json`, PNG, process log and host sample.
