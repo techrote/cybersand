@@ -49,7 +49,12 @@ def main():
         launched=recovery.launch(config,"c2-007",output)
         report["ordinary_launch"]=launched
         require(launched["status"]=="PASS","Original ordinary launch/readiness failed")
-        manifest=json.loads((output/"extracted/PACKAGE.json").read_text())
+        manifest_bytes=(output/"extracted/PACKAGE.json").read_bytes()
+        manifest_sha=hashlib.sha256(manifest_bytes).hexdigest()
+        require(manifest_sha==integrity["manifest_sha256"]
+                and (output/"extracted/PACKAGE.sha256").read_text(encoding="ascii").strip()==manifest_sha,
+                "Original sealed manifest identity changed during ordinary play")
+        manifest=json.loads(manifest_bytes)
         require(manifest["source_commit"]==SOURCE and manifest["source_tree"]==TREE,
                 "Ordinary package source changed")
         for name,digest in manifest["files_sha256"].items():
