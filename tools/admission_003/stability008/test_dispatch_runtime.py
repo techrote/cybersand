@@ -163,5 +163,26 @@ class DispatchTests(unittest.TestCase):
         with patch.object(target,"git",return_value=b""):
             self.assertEqual(target.resolved_mode(Path("."),SOURCE,"selected"),"selected")
 
+    def test_published_art_is_exact_original_observer_without_inputs(self):
+        target.configure("art-workbench")
+        result=self.exercise()
+        self.assertEqual(result["workflow"],"art-session-logging.yml")
+        self.assertEqual(result["inputs"],{})
+        self.assertFalse(result["merge_authorized"])
+
+    def test_art_observer_requires_real_eight_path_publication(self):
+        changed=("\n".join(target.PUBLICATION_FILES)+"\n").encode()
+        with patch.object(target,"git",return_value=changed):
+            self.assertEqual(target.requested_mode(Path("."),SOURCE,"selected",True),"art-workbench")
+            with self.assertRaisesRegex(ValueError,"publication-only"):
+                target.requested_mode(Path("."),SOURCE,"published-checkout",True)
+        with patch.object(target,"git",return_value=b"godot/scripts/main.gd\n"):
+            with self.assertRaisesRegex(ValueError,"publication-only"):
+                target.requested_mode(Path("."),SOURCE,"selected",True)
+
+    def test_art_observer_cannot_be_armed_by_editing_runtime_request(self):
+        with self.assertRaisesRegex(ValueError,"Unsupported versioned"):
+            target.requested_mode(Path("."),SOURCE,"art-workbench")
+
 if __name__ == "__main__":
     unittest.main()

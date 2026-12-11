@@ -34,7 +34,10 @@ retain exact source identities and the failed C1024 control. They include
 physical equivalence, ordinary mixed-material runs, and the unchanged
 85-assertion construction/persistence regression.
 The [independent review](../../tools/admission_003/stability008/independent-native-review.json)
-checks 10,722 conditions across the original raw traces.
+checks 10,722 conditions across the original raw traces. The later
+[independent hosted review](../../tools/admission_003/stability008/hosted-native-independent-review.json)
+re-reads the authenticated hosted artifact, checks 10,810 conditions and binds
+actual case filenames, workers, source and trace hashes.
 
 The six authored rectangles, 893,792 Water cells and 227,916,960 Water units are
 unchanged. Actual Workbench construction includes its full thermal halo and
@@ -131,8 +134,31 @@ application qualification and publication tools remain the route to a reliable
 fresh clone. Do not relabel a retained binary as a new build or replace the
 original publication guards with a metadata-only assertion.
 
-The final handoff records actual portable qualification, remaining substantive
-or delivery blockers, required qualification and owner acceptance separately.
+The [benchmark qualification history](../../tools/admission_003/stability008/BENCHMARK-QUALIFICATION.md)
+records actual extracted-package execution, retained failed attempts and the
+qualified successor when available. Its [machine-readable history](../../tools/admission_003/stability008/delivery-history.json)
+keeps failed and completed populations separate. The [independent Windows review](../../tools/admission_003/stability008/independent-windows51ba-review.json)
+retains the intermediate source-specific result without converting its two
+ordinary-fixture failures into a complete pass. The later
+[qualified Windows review](../../tools/admission_003/stability008/independent-windows5418-review.json)
+checks the successful 5418 portable and its actual source, controls, fixture
+completion, preserved failures and immutable inputs. Final publication receipts and
+the live [Draft PR #974](https://github.com/techrote/cybersand/pull/974) record
+subsequent gate outcomes without changing the application after qualification.
+
+The runtime delivery adapter invokes the unchanged original fresh-build,
+selected-runtime and committed-checkout workflows. Its selected-only publisher
+requires the original seven application gates, exact artifact custody, the
+unchanged material compatibility guard, a single authorized repository push
+target and an atomic assigned-branch lease. It stages only the original eight
+runtime/provenance paths and uploads the actual LFS objects. No main update,
+Ready transition, physical acceptance or merge is implied.
+
+The [post-merge Claude handoff](../../tools/admission_003/stability008/POST-MERGE-CLAUDE-HANDOFF.md)
+binds the reproducible native evidence and separates deferred measurement work
+from correctness and delivery obligations. The final handoff records actual
+portable qualification, remaining substantive or delivery blockers, required
+qualification and owner acceptance separately.
 Deferred tuning of exact gas topology, repeated derived index work, worker
 scaling, bulk transport and presentation/native concurrency does not become a
 new admission requirement without a demonstrated correctness or usability issue.

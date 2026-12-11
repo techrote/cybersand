@@ -1,6 +1,6 @@
 {
   "schema": "cybersand008.delivery-attempts.v1",
-  "disposition": "Draft/HOLD; final package qualification pending ordinary fixture correction",
+  "disposition": "Qualified portable delivered; Draft/HOLD pending cumulative admission gates, physical owner acceptance and explicit merge authorization",
   "attempts": [
     {
       "run": 48830019327,
@@ -78,6 +78,49 @@
         "next_fixture_outcome": "PASS"
       },
       "url": "https://github.com/techrote/cybersand/actions/runs/48833141651"
+    },
+    {
+      "run": 48835840905,
+      "source": "5418b00bc9a997278a8f2eae5934d9c41676f2ca",
+      "tree": "07239bc2816b1f0c9f92f45b212404232f484ff9",
+      "result": "PASS",
+      "url": "https://github.com/techrote/cybersand/actions/runs/48835840905",
+      "portable_artifact": 16551429328,
+      "portable_inner_bytes": 110576310,
+      "portable_inner_sha256": "ba70913209c319239a03bd5afb4de68ae15cb6f71927522ebf5664f0a7631b3f",
+      "portable_outer_bytes": 110610622,
+      "portable_outer_sha256": "a02df9e4c36522f3bfd37d4f671b887b11fc476ac64eb08c63930307d4426819",
+      "functional_evidence_artifact": 16550768023,
+      "functional_evidence_bytes": 2591738,
+      "functional_evidence_sha256": "daedd942e4ff82d0076be49db803f571e387e475303975063e0ca2953c93ec8f",
+      "immutable_files_independently_verified": 1970,
+      "native_compiled_source": "7e7eb82e0294cef0bb77d38a621ee171d1de5427",
+      "native_sha256": "275aaca6e86d6db783e089e7cc3dd9030db19fa52a0fe38aa4f6834b668ce94e",
+      "water_c2048": {
+        "completed_native_ticks": 182,
+        "native_observation_window_usec": 23108605,
+        "completed_intervals": 85,
+        "requested_workers": 6,
+        "effective_workers": 6,
+        "applied_capacity": 2048,
+        "native_ticks_per_second": 7.875854037922237,
+        "mean_fps": 3.7395178564837277,
+        "physical_acceptance": false
+      },
+      "ordinary_water_ticks": 304,
+      "ordinary_mixed_ticks": 290,
+      "workbench_original_assertions": 1277,
+      "owner_transition_original_checks": 42,
+      "campaigns": {
+        "ordinary": "PASS",
+        "water-c2048": "PASS",
+        "capacity-control": "FAIL; diagnostic evidence qualified",
+        "runner-control": "FAIL; diagnostic evidence qualified"
+      },
+      "all_qualifier_processes_natural": true,
+      "immutable_package_unchanged": true,
+      "owner_physical_acceptance": false,
+      "merge_authorized": false
     }
   ]
 }

@@ -10,6 +10,7 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -38,6 +39,9 @@ MODES = {
     "published-checkout": ("cumulative-production-published-runtime.yml",
                            "0605e5e3b6f0f56999857d71066eb646eec93e80418f73f491cfb652fa9224d6",
                            {}),
+    "art-workbench": ("art-session-logging.yml",
+                      "c6241290f61a316a259c1c9a84051d1a331a01312fc05597b7c14fbd5470de14",
+                      {}),
 }
 MODE = "fresh"
 WORKFLOW, ORIGINAL_WORKFLOW_SHA256, INPUTS = MODES[MODE]
@@ -75,6 +79,15 @@ def resolved_mode(root, source, requested):
     if requested == "selected" and changed and changed <= PUBLICATION_FILES:
         return "published-checkout"
     return requested
+
+def requested_mode(root, source, requested, published_art=False):
+    require(requested in ("fresh", "selected", "published-checkout"), "Unsupported versioned runtime mode")
+    resolved = resolved_mode(root, source, requested)
+    if published_art:
+        require(requested == "selected" and resolved == "published-checkout",
+                "Art dispatch requires the original eight-path publication-only source")
+        return "art-workbench"
+    return resolved
 
 def identity(root, source):
     require(SHA.fullmatch(source), "Expected source must be a full lowercase SHA")
@@ -197,16 +210,22 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--expected-source", required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--published-art", action="store_true",
+                   help="Dispatch the unchanged Art observer only after an eight-path publication")
     args = p.parse_args(argv)
     request = json.loads((ROOT / REQUEST).read_text(encoding="utf-8"))
     require(set(request) == {"schema", "mode", "sequence", "purpose"}
             and request["schema"] == "cybersand008.runtime-request.v1"
             and isinstance(request["sequence"], int) and request["sequence"] > 0,
             "Unsupported runtime request")
-    configure(resolved_mode(ROOT, args.expected_source, request["mode"]))
+    configure(requested_mode(ROOT, args.expected_source, request["mode"], args.published_art))
     result = dispatch(ROOT, args.expected_source, args.output.resolve())
     print(json.dumps({k: result[k] for k in ("source", "tree", "status", "observed_new_run_ids",
                                            "qualification_complete", "accepted_runtime_publication")}))
+    github_output = os.environ.get("GITHUB_OUTPUT")
+    if github_output:
+        with Path(github_output).open("a", encoding="utf-8") as stream:
+            stream.write("mode=" + MODE + "\nsource=" + result["source"] + "\n")
     return 0
 
 if __name__ == "__main__":
