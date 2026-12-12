@@ -16,6 +16,7 @@ SCOPES = (
     'third_party/native-toolchain.lock.json', 'tools/build_pinned_godot_cpp.sh',
     'tools/build_native_extension.sh', 'tools/build_native_extension_windows.sh',
     'tools/requirements-build.txt', 'tools/toolchains',
+    'tools/ci/parallel_native_compile.py',
     'tools/verify_pinned_source_tree.py', 'tools/check_linux_runtime_floor.sh',
     'tools/prepare_native_build_env.sh',
 )

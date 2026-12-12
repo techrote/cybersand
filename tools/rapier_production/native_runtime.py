@@ -13,7 +13,7 @@ import native_candidate_identity
 NAMES = {'linux': 'libcybersand_native.linux.x86_64.so', 'windows': 'cybersand_native.windows.x86_64.dll'}
 INPUTS = ['third_party/native-toolchain.lock.json', 'tools/build_pinned_godot_cpp.sh',
           'tools/build_native_extension.sh', 'tools/build_native_extension_windows.sh',
-          'tools/requirements-build.txt', 'tools/toolchains/g++']
+          'tools/requirements-build.txt', 'tools/toolchains/g++', 'tools/ci/parallel_native_compile.py']
 
 
 def inputs(root, source):

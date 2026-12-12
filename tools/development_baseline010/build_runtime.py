@@ -17,6 +17,9 @@ import time
 
 import common as c
 
+sys.path.insert(0, str(c.ROOT / "tools/pubpres_playability_build"))
+from process_owner import bounded_process
+
 
 def build(platform: str, output: Path, evidence: Path) -> dict:
     c.require(os.environ.get("CYBERSAND_ALLOW_TOOLCHAIN_DRIFT", "0") == "0", "Pinned builds forbid toolchain drift")
@@ -32,12 +35,12 @@ def build(platform: str, output: Path, evidence: Path) -> dict:
         log = evidence / (label + ".log")
         started = time.monotonic()
         with log.open("w", encoding="utf-8") as stream:
-            process = subprocess.run(command, cwd=c.ROOT, stdout=stream, stderr=subprocess.STDOUT, timeout=timeout)
-        record = {"label": label, "command": command, "returncode": process.returncode,
+            code, timed_out = bounded_process(command, cwd=c.ROOT, env=dict(os.environ), stdout=stream, timeout=timeout)
+        record = {"label": label, "command": command, "returncode": code, "timed_out": timed_out,
                   "elapsed_seconds": time.monotonic() - started, "log_sha256": c.sha(log)}
         commands.append(record)
         c.write(evidence / "commands.json", commands)
-        if process.returncode:
+        if code or timed_out:
             print("\n".join(log.read_text(encoding="utf-8", errors="replace").splitlines()[-100:]), file=sys.stderr)
             raise ValueError("Source build failed: " + label)
 
