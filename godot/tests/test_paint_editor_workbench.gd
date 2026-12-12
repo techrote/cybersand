@@ -275,6 +275,10 @@ func author() -> void:
 	bench._set_view(Vector2.ZERO,Vector2i(480,270))
 	await process_frame
 	check(editor.get_parent()==bench and editor._overlay.get_parent()==host.world_view,"toolbar and overlay mounted")
+	bench._refresh_performance(host.tower_context)
+	check(bench._performance.get_parent()==bench and bench._performance.visible,"ordinary Workbench performance strip mounted")
+	check(bench._performance.text.contains("FPS ") and bench._performance.text.contains("frame ") and bench._performance.text.contains("Water ") and bench._performance.text.contains("workers "),"live snapshot performance fields present")
+	check(bench._performance_tick_hz==0.0,"paused tick rate does not imply simulation progress")
 	check(bench._material.item_count==131,"complete native palette without reserved10")
 	bench._brush.value=0
 	await gesture("Rectangle",Vector2i(40,40),Vector2i(47,47),58)

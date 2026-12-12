@@ -95,13 +95,12 @@ func _draw() -> void:
 		return
 	# Running edits publish actual disc samples; never preview an interpolated
 	# paused stroke across cells that were not admitted to the native queue.
-	if editor.dragging and not editor._live_stroke and tool in ["Brush", "Eraser"]:
+	if editor.dragging and not editor._live_stroke and (tool in ["Brush", "Eraser"] or (tool == "Taper Line" and erasing)):
 		_draw_stroke(editor.stroke, radius, tint, edge)
 	else:
 		_reset_stroke()
 	if tool == "Taper Line" and erasing and editor.dragging:
 		# Right-button drag submits an ordinary eraser stroke, not a tapered line.
-		_draw_stroke(editor.stroke, radius, tint, edge)
 		return
 	if tool in ["Brush", "Eraser", "Line", "Taper Line"]:
 		var from_cell: Vector2i = editor.anchor if editor.dragging and tool in ["Line", "Taper Line"] else cursor

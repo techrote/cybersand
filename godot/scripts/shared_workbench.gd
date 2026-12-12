@@ -91,6 +91,15 @@ var _liquids: CyberLiquidComparisonPanel
 var _detail_label := Label.new()
 var _name := LineEdit.new()
 var _status := Label.new()
+# Always visible in ordinary, vehicle and ocean Workbench sessions. Reads the
+# same immutable snapshot/Engine counters as the existing HUD and Engine Lab.
+var _performance := Label.new()
+var _performance_generation := -1
+var _performance_backend := ""
+var _performance_tick := -1
+var _performance_started_usec := 0
+var _performance_tick_hz := -1.0
+var _performance_was_stopped := true
 var _last_cell := Vector2i(-1,-1)
 var _drag_button := 0
 var _pan := false
@@ -413,6 +422,14 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_status.max_lines_visible = 2
 	_status.mouse_filter = Control.MOUSE_FILTER_PASS
 	add_child(_status)
+	_status.theme_changed.connect(_update_status_minimum_height)
+	_performance.name = "WorkbenchPerformance"
+	_performance.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_performance.max_lines_visible = 2
+	_performance.mouse_filter = Control.MOUSE_FILTER_PASS
+	add_child(_performance)
+	_performance.theme_changed.connect(_update_status_minimum_height)
+	_update_status_minimum_height()
 	DisplayServer.window_set_title("CyberSand · Development workbench")
 	_processor_label = "%s · %d logical CPUs" % [OS.get_processor_name(),OS.get_processor_count()]
 	var binary := "cybersand_native.windows.x86_64.dll" if OS.get_name() == "Windows" else "libcybersand_native.linux.x86_64.so"
@@ -1463,6 +1480,58 @@ func _water_identity(context: Dictionary) -> String:
 	return "pending"
 
 
+func _update_status_minimum_height() -> void:
+	# Status text refreshes independently of native publication and can wrap
+	# from one line to two after a selection, edit or owner receipt. Reserve
+	# both lines so that this ordinary update cannot move the canvas/camera
+	# between two otherwise identical submitted frames. Recompute from the
+	# effective theme so accessibility text scaling keeps its actual metrics.
+	var font: Font = _status.get_theme_font("font")
+	var line_height: float = font.get_height(_status.get_theme_font_size("font_size"))
+	_status.custom_minimum_size.y = ceilf(line_height * 2.0 + _status.get_theme_constant("line_spacing"))
+	_performance.custom_minimum_size.y = _status.custom_minimum_size.y
+
+func _refresh_performance(context: Dictionary) -> void:
+	var snapshot: CyberSimulationSnapshot = host.latest_snapshot
+	var now := Time.get_ticks_usec()
+	if snapshot == null:
+		_performance.text = "FPS %.0f · frame %.2f ms · waiting for simulation performance" % [Engine.get_frames_per_second(),host.frame_time_ms]
+		_performance.tooltip_text = _performance.text
+		_performance_started_usec = 0
+		_performance_tick_hz = -1.0
+		_performance_was_stopped = true
+		return
+	var generation := snapshot.render_world_generation
+	var tick := snapshot.tick_index
+	var backend := snapshot.backend_name
+	var reset := generation != _performance_generation or backend != _performance_backend or tick < _performance_tick
+	var stopped: bool = host.paused or snapshot.simulation_failed or not host.pending_microscenario_apply.is_empty()
+	if reset or stopped or _performance_was_stopped or _performance_started_usec == 0:
+		_performance_generation = generation
+		_performance_backend = backend
+		_performance_tick = tick
+		_performance_started_usec = now
+		_performance_tick_hz = 0.0 if stopped else -1.0
+	elif now - _performance_started_usec >= 1000000:
+		# Actual completed ticks per wall second, as in Engine Lab capture. A
+		# World replacement or pause starts a new sample instead of mixing owners.
+		_performance_tick_hz = float(tick-_performance_tick)*1000000.0/float(now-_performance_started_usec)
+		_performance_tick = tick
+		_performance_started_usec = now
+	_performance_was_stopped = stopped
+	var rate := "sampling" if _performance_tick_hz < 0.0 else "%.1f Hz" % _performance_tick_hz
+	var request := "Auto" if snapshot.native_worker_request <= 0 else str(snapshot.native_worker_request)
+	var workers := "%s requested / %d capacity" % [request,snapshot.scheduler_thread_capacity_hint]
+	var participation := snapshot.native_worker_participation
+	if not participation.is_empty() and int(participation.get("world_generation",-1)) == generation:
+		workers += " / %d observed at tick %d" % [int(participation.get("workers_observed",0)),int(participation.get("completed_tick",-1))]
+	if not backend.begins_with("native-"): workers = "scalar owner" if backend == "gdscript-serial-fallback" else backend
+	_performance.text = "FPS %.0f · frame %.2f ms · %s %s · tick %.2f ms · worker step %.2f ms · Water %s\nRender exchange %.2f ms · snapshot copy %.2f ms · upload %.2f ms · workers %s" % [
+		Engine.get_frames_per_second(),host.frame_time_ms,backend,rate,snapshot.simulation_time_ms,snapshot.worker_step_time_ms,_water_identity(context),
+		snapshot.render_exchange_time_ms,snapshot.snapshot_copy_time_ms,host.upload_time_ms,workers]
+	_performance.tooltip_text = _performance.text + "\nTick rate counts completed ticks from the named backend in this World over wall time; paused/preparing shows 0. Tick/worker/render timings are the latest copied sample. Observed worker participation is sampled by Details."
+
+
 func _details_visibility_changed() -> void:
 	_details_scroll.visible = _details.visible
 	if is_instance_valid(host):
@@ -2188,6 +2257,7 @@ func _process(_delta: float) -> void:
 	_status.text += " · pilot " + pilot_description()
 	_status.text += " · granular %s · active Water %s" % [gcr.get("response","pending"),_water_identity(context)]
 	_status.tooltip_text = _status.text
+	_refresh_performance(context)
 	water_spray.refresh(context)
 	equipment.refresh(context)
 	if _details.visible:
