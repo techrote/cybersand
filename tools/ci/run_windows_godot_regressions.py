@@ -19,6 +19,7 @@ import zipfile
 
 import run_godot_regressions as runner
 import execution_policy
+from native_candidate_identity import SOURCE_DIRS
 
 ROOT = runner.ROOT
 PROVENANCE = "godot/addons/cybersand_native/runtime-provenance.json"
@@ -98,7 +99,8 @@ def native_input_paths(root: Path) -> set[str]:
     suffixes = {".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx", ".inc", ".inl", ".tpp"}
     return {
         path.relative_to(root).as_posix()
-        for directory in ("native/include", "native/src", "godot/native_extension")
+        # Use the publisher's exact source-domain contract; do not admit arbitrary extras.
+        for directory in SOURCE_DIRS
         for path in (root / directory).rglob("*")
         if path.is_file() and path.suffix in suffixes
     }

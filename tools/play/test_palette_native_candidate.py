@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -99,6 +100,49 @@ class CandidateTests(unittest.TestCase):
                 self.assertEqual(c.sha(self.root / manifest['artifact']), manifest['sha256'])
                 self.assertEqual(self.git('show', 'HEAD:' + manifest['artifact']), pointer_before)
                 self.assertEqual(self.provenance.read_bytes(), provenance_before)
+
+    def test_overlay_rejects_hardlinked_runtime(self):
+        directory, manifest = self.candidate('linux')
+        output = self.base / 'evidence'
+        output.mkdir()
+        installed = self.root / manifest['artifact']
+        original = installed.read_bytes()
+        linked = self.base / 'other-runtime'
+        try:
+            os.link(installed, linked)
+        except OSError as error:
+            self.skipTest('Hardlinks unavailable: ' + str(error))
+        with self.assertRaisesRegex(ValueError, 'destination is aliased'):
+            subject.retain(self.root, directory, output, 'linux', self.source,
+                           self.tree, lambda: 30, self.origin)
+        self.assertEqual(linked.read_bytes(), original)
+        self.assertFalse((output / subject.DIRECTORY).exists())
+
+    def test_overlay_rejects_linked_destination_parent(self):
+        root = subject._checkout_root(self.root)
+        parent = root / 'godot/addons/cybersand_native/bin'
+        original = parent.with_name('real-bin')
+        parent.rename(original)
+        try:
+            parent.symlink_to(original, target_is_directory=True)
+        except OSError as error:
+            original.rename(parent)
+            self.skipTest('Directory symlinks unavailable: ' + str(error))
+        try:
+            with self.assertRaisesRegex(ValueError, 'destination is aliased'):
+                subject._overlay_target(root, 'godot/addons/cybersand_native/bin/' + subject.NAMES['linux'],
+                                        self.base, self.base / 'evidence')
+        finally:
+            parent.unlink()
+            original.rename(parent)
+
+    def test_overlay_refuses_overlapping_evidence(self):
+        root = subject._checkout_root(self.root)
+        directory, manifest = self.candidate('linux')
+        with self.assertRaisesRegex(ValueError, 'overlaps'):
+            subject._overlay_target(root, manifest['artifact'], directory, directory / subject.DIRECTORY)
+        with self.assertRaisesRegex(ValueError, 'escaped checkout'):
+            subject._overlay_target(root, '../outside.dll', directory, self.base / 'evidence')
 
     def test_wrong_source_tree_inputs_target_toolchain_and_artifact_refuse(self):
         directory, original = self.candidate('linux')

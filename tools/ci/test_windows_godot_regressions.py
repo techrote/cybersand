@@ -152,6 +152,8 @@ class RetainedRuntimeTests(unittest.TestCase):
             "native/include/cybersand/world.hpp": b"header\n",
             "native/src/world.cpp": b"implementation\n",
             "godot/native_extension/bridge.cpp": b"bridge\n",
+            "native/experiments/terramechanics/soil.cpp": b"soil\n",
+            "tools/objectshard_m5/native_debris/debris.hpp": b"debris\n",
             subject.NATIVE: b"MZ-native-fixture",
             subject.RAPIER: b"MZ-rapier-fixture",
             "godot/third_party/rapier2d.lock.json": b"{}\n",
@@ -186,7 +188,8 @@ class RetainedRuntimeTests(unittest.TestCase):
         identity = subject.verify_retained_runtime(self.root)
         self.assertEqual(identity["runtime_source_commit"], "a" * 40)
         self.assertEqual(identity["cybersand_runtime"]["sha256"], self.manifest["sha256"])
-        self.assertEqual(len(identity["native_source_inputs"]), 3)
+        self.assertEqual(len(identity["native_source_inputs"]), 5)
+        self.assertEqual(set(identity["native_source_inputs"]), subject.native_input_paths(self.root))
 
     def test_verified_candidate_requires_the_installed_candidate_bytes(self):
         # The right artifact cannot bless an unchanged retained installed DLL.
@@ -230,6 +233,33 @@ class RetainedRuntimeTests(unittest.TestCase):
 
     def test_removing_manifest_input_cannot_bypass_stale_source_check(self):
         self.manifest["source_inputs"].pop("native/src/world.cpp")
+        self.save_manifest()
+        with self.assertRaisesRegex(RuntimeError, "every current native source/header"):
+            subject.verify_retained_runtime(self.root)
+
+    def test_experimental_source_domains_require_exact_coverage_and_hashes(self):
+        for relative in ("native/experiments/terramechanics/soil.cpp",
+                         "tools/objectshard_m5/native_debris/debris.hpp"):
+            with self.subTest(relative=relative):
+                expected = self.manifest["source_inputs"].pop(relative)
+                self.save_manifest()
+                with self.assertRaisesRegex(RuntimeError, "every current native source/header"):
+                    subject.verify_retained_runtime(self.root)
+                self.manifest["source_inputs"][relative] = expected
+                self.save_manifest()
+                path = self.root / relative
+                original = path.read_bytes()
+                path.write_bytes(original + b"changed")
+                with self.assertRaisesRegex(RuntimeError, "requires rebuild for source input"):
+                    subject.verify_retained_runtime(self.root)
+                path.write_bytes(original)
+
+    def test_arbitrary_additional_manifest_source_is_refused(self):
+        relative = "outside/irrelevant.cpp"
+        path = self.root / relative
+        path.parent.mkdir()
+        path.write_bytes(b"not a registered build input")
+        self.manifest["source_inputs"][relative] = digest(path.read_bytes())
         self.save_manifest()
         with self.assertRaisesRegex(RuntimeError, "every current native source/header"):
             subject.verify_retained_runtime(self.root)

@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import stat
 import subprocess
 import sys
 
@@ -72,10 +73,54 @@ def verify(root: Path, directory: Path, platform_name: str, source: str, tree: s
     return manifest, before
 
 
+def _unaliased(path: Path) -> None:
+    """Reject filesystem links/reparse points without confusing normal path spelling."""
+    info = path.lstat()
+    c.require(not stat.S_ISLNK(info.st_mode)
+              and not (getattr(info, 'st_file_attributes', 0)
+                       & stat.FILE_ATTRIBUTE_REPARSE_POINT),
+              'Native overlay destination is aliased')
+
+
+def _checkout_root(root: Path) -> Path:
+    # An ordinary Windows temporary directory may be spelled with short-name
+    # components. Check the original ancestry for actual links, then establish
+    # one canonical base for all descendant comparisons.
+    absolute = root.absolute()
+    for path in (*absolute.parents, absolute):
+        _unaliased(path)
+    resolved = absolute.resolve(strict=True)
+    c.require(resolved.is_dir(), 'Native overlay checkout is not a directory')
+    return resolved
+
+
+def _overlay_target(root: Path, artifact: str, candidate: Path, destination: Path) -> Path:
+    relative = Path(artifact)
+    c.require(not relative.is_absolute() and not relative.drive
+              and '..' not in relative.parts and bool(relative.parts),
+              'Native overlay destination escaped checkout')
+    installed = root / relative
+    for path in (installed, *installed.parents):
+        if path == root:
+            break
+        _unaliased(path)
+    c.require(installed.is_file() and installed.resolve(strict=True) == installed
+              and installed.stat().st_nlink == 1 and installed.is_relative_to(root),
+              'Native overlay destination is aliased')
+    original = candidate.resolve(strict=True)
+    retained = destination.resolve()
+    c.require(not original.is_relative_to(retained) and not retained.is_relative_to(original)
+              and not installed.is_relative_to(original) and not installed.is_relative_to(retained),
+              'Native overlay destination overlaps retained candidate evidence')
+    return installed
+
+
 def retain(root: Path, candidate: Path, output: Path, platform_name: str,
            source: str, tree: str, remaining, expected_origin: dict | None = None) -> dict:
+    root = _checkout_root(root)
     manifest, files = verify(root, candidate, platform_name, source, tree, remaining, expected_origin)
     destination = output / DIRECTORY
+    installed = _overlay_target(root, manifest['artifact'], candidate, destination)
     destination.mkdir(exist_ok=False)
     for name in paths(platform_name):
         remaining()
@@ -83,9 +128,8 @@ def retain(root: Path, candidate: Path, output: Path, platform_name: str,
     c.require(ledger(destination, platform_name) == files, 'Original native candidate copy changed')
     # Replace only this working checkout's native payload. Git pointers and
     # retained provenance remain untouched and still appear in the source tar.
-    installed = root / manifest['artifact']
-    c.require(installed.parent.resolve() == installed.parent and not installed.is_symlink(),
-              'Native overlay destination is aliased')
+    c.require(_overlay_target(root, manifest['artifact'], candidate, destination) == installed,
+              'Native overlay destination changed during authentication')
     shutil.copyfile(destination / NAMES[platform_name], installed)
     c.require(c.sha(installed) == manifest['sha256'] and installed.stat().st_size == manifest['size'],
               'Installed palette native candidate differs from its authenticated build')
