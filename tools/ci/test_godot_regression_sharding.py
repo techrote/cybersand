@@ -1475,7 +1475,11 @@ class EngineProfileIsolationTests(unittest.TestCase):
                     record, failed = subject.run_case("unused", subject.Case('shared-'+str(index), (), 10, 1),
                                                       root, "case", env=environment)
                     self.assertFalse(failed)
-                    self.assertEqual(record["application_profile"], shared)
+                    # Windows temporary roots may be supplied through an 8.3 alias.
+                    # Compare the recorded canonical directories to the exact requested
+                    # directories, without changing the paths passed to the child.
+                    expected = {key: str(Path(value).resolve()) for key, value in shared.items()}
+                    self.assertEqual(record["application_profile"], expected)
                     self.assertEqual((root / record["log"]).read_text().strip(), str(index))
             self.assertTrue(all(Path(value).is_dir() for value in shared.values()))
 
