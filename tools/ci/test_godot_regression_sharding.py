@@ -11,6 +11,7 @@ import socket
 import sys
 import tempfile
 import time
+from types import SimpleNamespace
 import unittest
 from urllib.parse import urlsplit
 from unittest import mock
@@ -1304,7 +1305,7 @@ class ArchitectureContextTests(unittest.TestCase):
             for overrides in contexts.values():
                 for value in overrides.values():
                     self.assertTrue(Path(value).is_relative_to(output.resolve()))
-                for name in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME"):
+                for name in subject.PROFILE_DIRECTORIES:
                     self.assertTrue(Path(overrides[name]).is_dir())
             self.assertFalse(any(path.is_file() for path in output.rglob("*")))
             manifest = Path(contexts["test_architecture_gameplay"]["ARCHITECTURE_GAMEPLAY_MANIFEST"])
@@ -1322,7 +1323,7 @@ class ArchitectureContextTests(unittest.TestCase):
             provider = contexts["test_batch_lab_provider"]
             workbench = contexts["test_batch_lab_workbench"]
             ui = contexts["test_batch_lab_ui"]
-            for variable in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME"):
+            for variable in subject.PROFILE_DIRECTORIES:
                 self.assertEqual(provider[variable], workbench[variable])
                 self.assertNotEqual(provider[variable], ui[variable])
             self.assertNotEqual(provider["BATCH_LAB_EVIDENCE_DIR"], workbench["BATCH_LAB_EVIDENCE_DIR"])
@@ -1413,6 +1414,70 @@ class ArchitectureContextTests(unittest.TestCase):
                 self.assertEqual(row["status"], expected)
                 self.assertEqual(row["process_status"], expected)
                 self.assertEqual(row["failed_context_producers"], ["producer"])
+
+
+class EngineProfileIsolationTests(unittest.TestCase):
+    def test_process_receipt_observes_monotonic_clock_independently(self):
+        # Run a real child through the canonical producer, while giving only
+        # this module a distinct synthetic monotonic-clock observation. The
+        # process watchdog retains its real perf_counter clock throughout.
+        observed_monotonic = mock.Mock(side_effect=(1000.0, 1000.625))
+        clock = SimpleNamespace(perf_counter=time.perf_counter, monotonic=observed_monotonic)
+        with tempfile.TemporaryDirectory() as directory, redirect_stdout(io.StringIO()), \
+                mock.patch.object(subject, "time", clock), \
+                mock.patch.object(subject, "case_command", return_value=[sys.executable, "-c", "print('timing custody child')"]):
+            record, failed = subject.run_case("unused", subject.Case("clock-custody", (), 5, 1), Path(directory), "case")
+        self.assertFalse(failed)
+        self.assertTrue(record["natural_completion"])
+        self.assertEqual(record["monotonic_seconds"], 0.625)
+        self.assertEqual(observed_monotonic.call_count, 2)
+        self.assertGreaterEqual(record["seconds"], 0)
+        self.assertEqual(record["timeout_seconds"], 5)
+
+    def test_import_and_ordinary_children_never_use_inherited_owner_profiles(self):
+        with tempfile.TemporaryDirectory() as directory, redirect_stdout(io.StringIO()):
+            root = Path(directory)
+            inherited = {key: str(root / "owner" / name) for key, name in subject.PROFILE_DIRECTORIES.items()}
+            for value in inherited.values():
+                Path(value).mkdir(parents=True)
+            program = ("import os,json;from pathlib import Path;"
+                f"p={{key:os.environ[key] for key in {tuple(subject.PROFILE_DIRECTORIES)!r}}};"
+                "assert all(not (Path(v)/'written').exists() for v in p.values());"
+                "[(Path(v)/'written').write_text('isolated') for v in p.values()];"
+                "print(json.dumps(p))")
+            records = []
+            with mock.patch.dict(os.environ, inherited), mock.patch.object(subject, "case_command",
+                    return_value=[sys.executable, "-c", program]):
+                for name in ("import", "ordinary-profile-control"):
+                    record, failed = subject.run_case("unused", subject.Case(name, (), 10, 1), root, "case")
+                    self.assertFalse(failed)
+                    self.assertTrue(record["natural_completion"])
+                    self.assertEqual(json.loads((root / record["log"]).read_text()), record["application_profile"])
+                    records.append(record)
+            for record in records:
+                for key, value in record["application_profile"].items():
+                    self.assertNotEqual(value, inherited[key])
+                    self.assertFalse(Path(value).exists(), "temporary cache and profile must retire after child exit")
+                    self.assertFalse((Path(inherited[key]) / "written").exists())
+            self.assertTrue(all(records[0]["application_profile"][key] != records[1]["application_profile"][key]
+                                for key in inherited))
+
+    def test_explicit_component_profiles_share_data_config_and_cache_only_as_requested(self):
+        with tempfile.TemporaryDirectory() as directory, redirect_stdout(io.StringIO()):
+            root = Path(directory)
+            shared = {key: str(root / "shared" / name) for key, name in subject.PROFILE_DIRECTORIES.items()}
+            environment = {**os.environ, **shared}
+            program = ("import os,json;from pathlib import Path;"
+                "p=Path(os.environ['XDG_DATA_HOME'])/'continuation';"
+                "n=int(p.read_text())+1 if p.exists() else 1;p.write_text(str(n));print(n)")
+            with mock.patch.object(subject, "case_command", return_value=[sys.executable, "-c", program]):
+                for index in (1, 2):
+                    record, failed = subject.run_case("unused", subject.Case('shared-'+str(index), (), 10, 1),
+                                                      root, "case", env=environment)
+                    self.assertFalse(failed)
+                    self.assertEqual(record["application_profile"], shared)
+                    self.assertEqual((root / record["log"]).read_text().strip(), str(index))
+            self.assertTrue(all(Path(value).is_dir() for value in shared.values()))
 
 
 if __name__ == "__main__":
