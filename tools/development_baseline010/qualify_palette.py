@@ -76,6 +76,7 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
     source, tree = c.git("rev-parse", "HEAD"), c.git("rev-parse", "HEAD^{tree}")
     c.require(join["application_source"] == source and join["application_tree"] == tree and
               join["native_sha256"] == build["native_sha256"], "Palette source/runtime staging differs")
+    c.git("diff", "--exit-code", "HEAD", "--", "tools")
     immutable = c.inventory(package)
     c.write(output / "immutable-inputs.json", immutable)
     sys.path.insert(0, str(c.ROOT / "tools/ci"))
@@ -117,7 +118,7 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
                 if key.startswith(("CYBERSAND_", "FEATURE_AUTHORING_", "PAINT_", "STRATA_")) and key != policy.SCALE_ENV:
                     del env[key]
             env.update(CYBERSAND_SOURCE_REVISION=source, CYBERSAND_SOURCE_TREE=tree,
-                       CYBERSAND_SHADER_CACHE_STATE="cold-isolated-per-case",
+                       CYBERSAND_SHADER_CACHE_STATE="fresh-isolated-profile",
                        CYBERSAND_SHADER_CAPTURE=str(location / "captures"), CYBERSAND_PALETTE_STATIC_REGION_CACHE="0")
             process, failed = runner.run_case(str(godot), case, location, "case", env=env, observe_process_tree=True)
             row["process"] = process
@@ -161,6 +162,9 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
     try:
         c.verify_inventory(package, immutable)
         c.verify_runtime(runtime)
+        c.git("diff", "--exit-code", "HEAD", "--", "tools")
+        c.require(c.git("rev-parse", "HEAD") == source and c.git("rev-parse", "HEAD^{tree}") == tree,
+                  "Palette qualification source revision changed during execution")
         report["immutable_inputs_unchanged"] = True
     except Exception as error:
         report["errors"].append("final custody: " + type(error).__name__ + ": " + str(error))
