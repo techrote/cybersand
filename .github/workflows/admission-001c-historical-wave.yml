@@ -1,0 +1,52 @@
+name: 001C earlier accepted Claude native fidelity discriminator
+on:
+  push:
+    branches: [qualification/001c-historical-wave-fidelity]
+permissions:
+  contents: read
+concurrency:
+  group: 001c-historical-wave-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  matched-original-apparatus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: e0817d3fe5b83e69b8fd42b4f522788ac4c4c814
+          path: accepted-claude
+          lfs: false
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 27d41d8b8512bab6220be3e6ae707499a44ba84c
+          path: fast-lip-claude
+          lfs: false
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          sparse-checkout: tools/001c_historical
+          lfs: false
+          persist-credentials: false
+      - name: Build unchanged original apparatus twice from exact source
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          g++-13 --version > evidence/compiler.txt
+          for project in accepted-claude fast-lip-claude; do
+            git -C "$project" rev-parse HEAD HEAD^{tree} > "evidence/$project-source.txt"
+            test "$(git -C "$project" rev-parse HEAD:native/bench/wave_waterwall.cpp)" = 1e35a2d61c2170553664397948cebfb135e8f223
+            make -C "$project" CXX=g++-13 wave-waterwall > "evidence/$project-build.log" 2>&1
+            sha256sum "$project/build/wave_waterwall" >> evidence/binaries.sha256
+          done
+      - name: Compare original incline, waterfall and slosh apparatus before and after PF integration
+        run: python3 harness/tools/001c_historical/compare.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: 001c-historical-native-comparison-${{ github.run_id }}
+          path: evidence/
+          if-no-files-found: error
