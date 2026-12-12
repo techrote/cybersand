@@ -1,0 +1,12 @@
+{
+  "schema": "cumulative-010a-water-evidence-archive-v1",
+  "filename": "water-original-comparison-corrected-3c976d5f.zip",
+  "bytes": 4426401,
+  "sha256": "0f24074c4daf597398192ec1b4b6328f60e682c1f61a6f609dcbfda176ec7c67",
+  "members": 534,
+  "frames": 220,
+  "new_current_executions": 10,
+  "reused_original_executions": 10,
+  "comparison_sha256": "02ce8f8b7f43b7aa28ab23a7331ba835045440e57cd4c957540b25fb08b70632",
+  "scope": "Supporting standalone native evidence; not the principal Windows evaluator. Includes exact original and corrected-current sources/binaries, commands/logs/results, all 220 frames, original execution reuse custody, compiler dependencies and input reconciliation."
+}

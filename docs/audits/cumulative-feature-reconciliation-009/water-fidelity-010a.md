@@ -254,6 +254,19 @@ The published tree exactly matches the local `f8742373c41f3648f9867e41f2ca60f551
 freeze. The linked comparison record retains every frozen hash. Extension and
 Windows application runtime qualification remain separate.
 
+The subsequent required Windows strict-build correction changed an actual
+Water compiler input, `absorption.hpp`. A genuine rebuild from
+`3c976d5f0aa23e29c0cee20c090e9341eb188d1d` and ten fresh current executions now
+pass the same exact physical observations against the untouched, previously
+executed original reference. The [corrected-source record](water-native-comparison-010a/corrected-3c976d5f/README.md)
+preserves both campaigns, original reuse custody and all slower later timing
+observations without making a performance claim. Reconciliation to subsequent
+native recovery checkpoint `0a8001351518ba244e55403d6723961664143d07` matches all
+75 actual compiler inputs and both Make inputs. Its sole other materialized
+difference is the coordinator's Linux portability repair, outside this
+benchmark's compiler closure: 135 of 136 materialized files match, not all 136.
+This result does not qualify the coordinator, extension ABI or Windows apps.
+
 `stage_original_reference.py` stages the original source and runtime beside the
 cumulative source. It pins the hosted artifact API metadata, run, carrier,
 archive and member hashes; rechecks the full 116-input source binding; checks

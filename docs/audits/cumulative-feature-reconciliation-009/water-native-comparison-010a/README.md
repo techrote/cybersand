@@ -10,6 +10,11 @@ related-documents: [../water-fidelity-010a.md]
 
 # Original-source native Water comparison
 
+This is the retained first campaign. The [corrected-source campaign](corrected-3c976d5f/README.md)
+records the subsequent required native build correction, a genuine current
+rebuild and ten new current executions against these unchanged original
+observations. The freeze reconciliation below applies specifically to `c97ba10d`.
+
 **10/10 bounded pairs pass exact observed physical equality.** Twenty actual
 executions compared original Claude #922 against the committed cumulative
 World after the mechanical and boat World changes. This is a Linux standalone
@@ -103,7 +108,7 @@ bytes with SHA-256
 `evidence-archive.json` records that identity; it is not a hosted artifact ID or
 the principal Windows evaluator.
 
-Final native/build freeze reconciliation **passes** at published source
+First native/build freeze reconciliation **passes** at published source
 `c97ba10d7621ddcd65f3cc085f2255fc451c9d9d`, tree
 `df0a63f24a2fc77d304e3b055b9f3556bbf68580`. All 136 materialized source/build
 files match that frozen Git source byte-for-byte, including all 75
