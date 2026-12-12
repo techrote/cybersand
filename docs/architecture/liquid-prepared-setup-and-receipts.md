@@ -10,6 +10,31 @@ related-documents: [liquid-solver-family-policy.md, pressure-flow-v1.md, liquid-
 
 # Native liquid prepared setup, receipts and quantity accounting
 
+## Bounded SHA-256 compression extraction (admission 001A)
+
+Draft/HOLD candidate only. The construction-time identity implementation uses
+the exact retained donor header from stability #974, also unchanged in recovery
+#976, blob `6e95195226f0ed6b019db267552fb219398ac7fa`. Complete blocks are
+compressed directly, with CPUID-gated x86 SHA extensions on supported GCC/Clang
+targets and portable compression elsewhere. Canonical bytes, digest algorithms,
+receipt/persistence formats and policy/material identities are unchanged; this
+does not alter tick physics, World ownership or application defaults.
+
+The original donor SHA-256 known-answer, split-stream, empty-span and portable
+parity population is transplanted into the existing native test runner without
+changing other policy vectors. The exact header and extracted original test
+function were independently compiled in a Linux GCC 14.2 standalone harness:
+8,884 assertions each passed for normal, ASan+UBSan, and forced-portable
+compilation. The forced-portable arm is not actual MSVC or WASM evidence.
+On AMD EPYC 9V74, nine paired 9 MiB + 37 byte digest samples gave median 9.475 ms
+accelerated versus 34.283 ms portable; this is a compression-only measurement,
+not an application startup or simulation performance result.
+
+Fresh source-bound native and GDExtension builds, applicable original
+construction/receipt/persistence and application gates, and runtime producer
+provenance must qualify before admission. Historical binary and definition
+pins remain unchanged; no runtime promotion or owner acceptance is claimed.
+
 ## Combined Trial successor scope
 
 The [corrected-App Trial integration](../audits/2026-10-25-lcb003-trial-body-constructors.md#corrected-app-consumption--preparation-only--2026-10-25)
