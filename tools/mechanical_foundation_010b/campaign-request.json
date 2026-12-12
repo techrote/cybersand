@@ -1,9 +1,14 @@
 {
   "schema": "cybersand.mechanical-foundation-010b.request.v1",
-  "phase": "required-foundation",
+  "phase": "shared-core-and-qualified-m5-accounting",
   "product_predecessor": "b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
-  "purpose": "Original shared-owner, material, save/custody and bounded M5 controls on fresh Linux and Windows native builds",
+  "purpose": "Fresh Linux and Windows shared-owner/persistence, original contact accounting and bounded native boat core controls; fixes Windows executable identity lookup from run 48922116739",
   "full_m5_qualification": false,
   "runtime_publication": false,
-  "physical_owner_acceptance": false
+  "physical_owner_acceptance": false,
+  "source_predecessor": "029a556dd14b134d30d69db5176bea37932d03b6",
+  "required_core": "d4401d863d6015855b6a4d98a51bf798cdd268ea",
+  "optional_m5_accounting": "c7a8a4a859708254d070fdeef5dd783ee1c8c5fe",
+  "previous_run": 48922116739,
+  "vehicle_adapter_qualification": "Separate original 010C union and four-file shared custody guard evidence; no complete vehicle application in this branch"
 }

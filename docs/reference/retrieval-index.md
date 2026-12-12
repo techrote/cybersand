@@ -4,7 +4,7 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-12-11
+last-reviewed: 2026-12-12
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -100,6 +100,13 @@ physical owner acceptance. Historical audit evidence keeps its original scope.
 ## Cumulative mechanical reconciliation 001 — Draft/HOLD
 
 The [ordinary Workbench contract](../architecture/cumulative-workbench-mechanics.md) owns joined-worker custody, Structures enablement, authoring and retirement. The [material component](../architecture/workbench-mechanical-material.md) owns coherent admission and native continuity. The [owner route](../operations/cumulative-mechanical-owner-evaluation.md) describes six ordinary scenarios and authored-start persistence. PR #894 joins #892 cumulative native/material lineage with #886 implementation source. Fresh qualification and physical owner acceptance are distinct. CCD, general throughput, botanical maturity, coherent reconstruction and material-dependent mass remain open.
+
+For cumulative native Water exchange, bounded Wave forcing and paired boat
+checkpoint admission, retrieve the [shared boat interfaces](../architecture/wave-flow-v1.md#shared-boat-consumer-interfaces-010b010c-candidate)
+and [save/custody contract](level-saves-and-replay.md#bounded-native-boat-checkpoints).
+Native core availability is distinct from the joined 010C consumer plus companion
+adapter guards; active mechanical ownership and unpaired nonzero reservoirs
+remain explicit refusal boundaries.
 
 ## Ordinary Workbench production 002
 

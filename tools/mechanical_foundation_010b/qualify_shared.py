@@ -77,7 +77,7 @@ def main() -> None:
     godot = Path(godot).resolve()
     backend = json.loads((ROOT / f"godot/addons/godot-rapier2d/runtime-provenance.{args.platform}.json").read_text())
     m5.require(m5.digest(ROOT / backend["artifact"]) == backend["sha256"] and
-               engine["binary_sha256"] == backend["godot_sha256"] and
+               m5.digest(godot) == backend["godot_sha256"] and
                engine["version"] == backend["godot_version"], "Selected engine/backend identity differs")
     selected_backend = m5.qualify.selected_rapier()
     shutil.copy2(native["library"], ROOT / "godot" / native["runtime_path"])

@@ -1,0 +1,310 @@
+{
+  "schema": "cybersand.mechanical-foundation-010b.hosted-receipt.v1",
+  "source": "2e38637cb005e56d1dbc762d3cf42cb7aeece89e",
+  "tree": "dbf7b4824fd4e151f8cf5f2a0ec9065c7db16fa6",
+  "run_id": 48922116739,
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/48922116739",
+  "overall_status": "FAIL",
+  "overall_reason": "Windows shared harness KeyError binary_sha256 before fixture execution",
+  "toolchain_drift": false,
+  "runtime_publication": false,
+  "full_m5_qualification": false,
+  "physical_owner_acceptance": false,
+  "supplemental_source_files_verified_against_commit": 2095,
+  "platforms": {
+    "linux": {
+      "native_sha256": "ea28d6f1ad9279f6c166b83bc2e46ae9495c1a168ce1bfdb535585b2eb18cdea",
+      "native_source_inputs": 181,
+      "native_manifest_sha256": "c44907d58839bae0846cb0928d6660870a252cd66400a292e2277e0492afa022",
+      "native_build_custody_sha256": "b799a9c94ee2784e76ca2e6c011cbdbe5debcd724448c2bc037b7a4a7cab5fa0",
+      "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "campaigns": {
+        "shared": {
+          "status": "PASS",
+          "sha256": "d5611c5070f62fd0a0879a9c1d02eea183f8332c4112876fa93cf78e8ab2ff57",
+          "cases": [
+            {
+              "test": "test_mechanical_contact_roster_frontier.gd",
+              "test_sha256": "2a3ba4d15b68a40b44785db3de09462f6d57ad7808a59d21d40c73165cc8adec",
+              "checks": 40,
+              "independent_reducer": false,
+              "adverse_controls": 0
+            },
+            {
+              "test": "test_mechanical_member_roster.gd",
+              "test_sha256": "f75d1e04504680d9190edf17af3bf6293ba022f3c968ad8f9de0072304ad2afa",
+              "checks": 592,
+              "independent_reducer": false,
+              "adverse_controls": 0
+            },
+            {
+              "test": "test_mechanical_consumer_binding.gd",
+              "test_sha256": "b46caf0aa381e91f9109a94bbb4d245eb601351b04b436d472c265554aa90451",
+              "checks": 210,
+              "independent_reducer": false,
+              "adverse_controls": 0
+            },
+            {
+              "test": "test_mechanical_vehicle_consumers.gd",
+              "test_sha256": "e9ae67812eb4271c9c2bca47c9cb07537b47f2e00360d1765b6459d5c8c32c5f",
+              "checks": 3915,
+              "independent_reducer": false,
+              "adverse_controls": 0
+            },
+            {
+              "test": "test_mechanical_consumer_delivery.gd",
+              "test_sha256": "3276690d1d94114e461d3333809e9fbdce5704d53e4465253bf37089511aa34b",
+              "checks": 6792,
+              "independent_reducer": false,
+              "adverse_controls": 0
+            },
+            {
+              "test": "test_environmental_vehicle_mixed_segmented.gd",
+              "test_sha256": "0f3878c1670d5e6d2d274ff14fb42f39b5f9608d9bd99223d1ef37cedf4faa52",
+              "checks": 1487,
+              "independent_reducer": false,
+              "adverse_controls": 0
+            },
+            {
+              "test": "test_cumulative_mechanical_worker_lease.gd",
+              "test_sha256": "3c5c8ea489bcad14c617d5f7a813a8d91bbcdf50165d7f2990fa8b04f11f4753",
+              "checks": 2330,
+              "independent_reducer": false,
+              "adverse_controls": 0
+            },
+            {
+              "test": "test_native_mechanical_interval.gd",
+              "test_sha256": "91a605b2ae836c2ba6bbac731827f67504472cadf12a1305c3c852139b16a3e7",
+              "checks": 761,
+              "independent_reducer": false,
+              "adverse_controls": 0
+            },
+            {
+              "test": "test_mechanical_interval_lifecycle.gd",
+              "test_sha256": "2e3c28dd4f24ffe89f71ca0b9acb8d8b507f27d1fa61097dc85f49c5fb6c48cb",
+              "checks": 121,
+              "independent_reducer": false,
+              "adverse_controls": 0
+            },
+            {
+              "test": "test_workbench_mechanical_material.gd",
+              "test_sha256": "a937d46f8c74279ee3b8496b05dd4e71fbd778cec0837961cbd0a129286127fb",
+              "checks": 448,
+              "independent_reducer": false,
+              "adverse_controls": 0
+            },
+            {
+              "test": "test_workbench_mechanical_retirement.gd",
+              "test_sha256": "77d94b12600c922e1841e8ed54a5e4c47686155955884f169367d7eae427fe71",
+              "checks": 45,
+              "independent_reducer": false,
+              "adverse_controls": 0
+            },
+            {
+              "test": "test_mechanical_material_view_isolation.gd",
+              "test_sha256": "091dba72df57a8ef04b0555c3ffafd915044832ac6f07c9d54042579fc33b972",
+              "checks": 11,
+              "independent_reducer": false,
+              "adverse_controls": 0
+            },
+            {
+              "test": "test_mechanical_persistence_boundaries.gd",
+              "test_sha256": "0eb805eb916b8aff695ec302e082b7fdeb420ae4380149decdc02710d1f6c5cd",
+              "checks": 530,
+              "independent_reducer": true,
+              "adverse_controls": 0
+            }
+          ]
+        },
+        "m5": {
+          "status": "PASS",
+          "sha256": "36595fe36ba4edc4afb9dc236ae4f8cb7318ef918431e21cf85a72a4ecdf295f",
+          "cases": [
+            {
+              "test": "test_object_shard_m5_disabled.gd",
+              "test_sha256": "5863a94234f0e26eef6b40fbbd5bb3ef9ba3195e19795137849be5f8a87a917a",
+              "checks": 448,
+              "independent_reducer": true,
+              "adverse_controls": 0
+            },
+            {
+              "test": "test_object_shard_m5_continuing_mixed.gd",
+              "test_sha256": "f6c0304310ff0ff86203ed1b5ec5a88cb8b36ac18e4e049e58860a6950bf336e",
+              "checks": 1651,
+              "independent_reducer": true,
+              "adverse_controls": 28
+            },
+            {
+              "test": "test_object_shard_m5_cut_geometry_boundaries.gd",
+              "test_sha256": "6780587c7fbc4f493e376d4f892895f82868844cf28d366147f3f163643b2c86",
+              "checks": 410,
+              "independent_reducer": true,
+              "adverse_controls": 22
+            },
+            {
+              "test": "test_object_shard_m5_recut_retirement_reuse.gd",
+              "test_sha256": "5b442dabb3ae5627df0fef0ad5802d74f88a3b5a3797ef9659a2574c8711ae16",
+              "checks": 541,
+              "independent_reducer": true,
+              "adverse_controls": 21
+            },
+            {
+              "test": "test_object_shard_m5_recut_continuing_stress.gd",
+              "test_sha256": "647149adddf5d47e4384509da8eeeecd7f648b3232ef22830b5e30976a3adb0f",
+              "checks": 1022,
+              "independent_reducer": true,
+              "adverse_controls": 20
+            },
+            {
+              "test": "test_object_shard_m5_compact_ui_cancel.gd",
+              "test_sha256": "e8face23a205fd63f4c4ffb5bbb63ba102a6600a08fff541c3eb87c6f291dfd9",
+              "checks": 289,
+              "independent_reducer": true,
+              "adverse_controls": 17
+            },
+            {
+              "test": "test_object_shard_m5_material_eligibility.gd",
+              "test_sha256": "44ca675b82840f302b61f187f47a7e9e77e6f1eb2607985fc44f836f0133e784",
+              "checks": 598,
+              "independent_reducer": true,
+              "adverse_controls": 0
+            },
+            {
+              "test": "test_object_shard_m5_contact_erasure.gd",
+              "test_sha256": "2d1a1be8ea46c35e79ad83517a18989c9108929ec99afb925e4b1302b115d5f6",
+              "checks": 1449,
+              "independent_reducer": false,
+              "adverse_controls": 0
+            },
+            {
+              "test": "test_object_shard_m5_support_wake_lifecycle.gd",
+              "test_sha256": "04102e7dea207a76648ef4f576f0585edc546d0973ee59ad824aacf952c00d23",
+              "checks": 395,
+              "independent_reducer": false,
+              "adverse_controls": 0
+            }
+          ]
+        }
+      }
+    },
+    "windows": {
+      "native_sha256": "41b4c12b22cdfc95f58c4a14c5338adfb249c3b73238b75dd0ceb521b5d53f81",
+      "native_source_inputs": 181,
+      "native_manifest_sha256": "3111c958b248ec9588399e7749943c017454bfd7d9d8739436e20578a5c390dc",
+      "native_build_custody_sha256": "1b6cbc832bdb5c7ffd3f0d550377cbac5b542bc5a17c5dc2d2c82601379a7129",
+      "compiler": "clang version 23.1.0 (https://github.com/llvm/llvm-project.git ea7d852a70e8bdfaf601d6626a760f9771b2c4b4)",
+      "campaigns": {
+        "shared": {
+          "status": "NOT_EXECUTED",
+          "reason": "Harness failed on Windows-only engine metadata key before cases"
+        },
+        "m5": {
+          "status": "PASS",
+          "sha256": "0bdcbd550fdc19560f37af70d94ef45e21d46d5b65c230fa692f09c41b613caf",
+          "cases": [
+            {
+              "test": "test_object_shard_m5_disabled.gd",
+              "test_sha256": "5863a94234f0e26eef6b40fbbd5bb3ef9ba3195e19795137849be5f8a87a917a",
+              "checks": 448,
+              "independent_reducer": true,
+              "adverse_controls": 0
+            },
+            {
+              "test": "test_object_shard_m5_continuing_mixed.gd",
+              "test_sha256": "f6c0304310ff0ff86203ed1b5ec5a88cb8b36ac18e4e049e58860a6950bf336e",
+              "checks": 1651,
+              "independent_reducer": true,
+              "adverse_controls": 28
+            },
+            {
+              "test": "test_object_shard_m5_cut_geometry_boundaries.gd",
+              "test_sha256": "6780587c7fbc4f493e376d4f892895f82868844cf28d366147f3f163643b2c86",
+              "checks": 410,
+              "independent_reducer": true,
+              "adverse_controls": 22
+            },
+            {
+              "test": "test_object_shard_m5_recut_retirement_reuse.gd",
+              "test_sha256": "5b442dabb3ae5627df0fef0ad5802d74f88a3b5a3797ef9659a2574c8711ae16",
+              "checks": 541,
+              "independent_reducer": true,
+              "adverse_controls": 21
+            },
+            {
+              "test": "test_object_shard_m5_recut_continuing_stress.gd",
+              "test_sha256": "647149adddf5d47e4384509da8eeeecd7f648b3232ef22830b5e30976a3adb0f",
+              "checks": 1022,
+              "independent_reducer": true,
+              "adverse_controls": 20
+            },
+            {
+              "test": "test_object_shard_m5_compact_ui_cancel.gd",
+              "test_sha256": "e8face23a205fd63f4c4ffb5bbb63ba102a6600a08fff541c3eb87c6f291dfd9",
+              "checks": 289,
+              "independent_reducer": true,
+              "adverse_controls": 17
+            },
+            {
+              "test": "test_object_shard_m5_material_eligibility.gd",
+              "test_sha256": "44ca675b82840f302b61f187f47a7e9e77e6f1eb2607985fc44f836f0133e784",
+              "checks": 598,
+              "independent_reducer": true,
+              "adverse_controls": 0
+            },
+            {
+              "test": "test_object_shard_m5_contact_erasure.gd",
+              "test_sha256": "2d1a1be8ea46c35e79ad83517a18989c9108929ec99afb925e4b1302b115d5f6",
+              "checks": 1449,
+              "independent_reducer": false,
+              "adverse_controls": 0
+            },
+            {
+              "test": "test_object_shard_m5_support_wake_lifecycle.gd",
+              "test_sha256": "04102e7dea207a76648ef4f576f0585edc546d0973ee59ad824aacf952c00d23",
+              "checks": 395,
+              "independent_reducer": false,
+              "adverse_controls": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "id": 16594072161,
+      "name": "invariants",
+      "zip_sha256": "e12f05428f12e7b612870a408e686015c722b53dc4245d6aa7d4476c18b405e1",
+      "bytes": 19899116
+    },
+    {
+      "id": 16593572437,
+      "name": "native-windows",
+      "zip_sha256": "1fc9128027bbf2eee5e0f684a077b6d10ab8433c6470b21a11fb11c473acaaed",
+      "bytes": 3629044
+    },
+    {
+      "id": 16594322812,
+      "name": "native-linux",
+      "zip_sha256": "e7de6371d0555913375bae0ad09573ee285da003971e930e9ded63f1ed149e45",
+      "bytes": 3448091
+    },
+    {
+      "id": 16594124841,
+      "name": "engine-linux",
+      "zip_sha256": "862b4fb4d7e67c7a70410ace7a24882411129f0eb4f308b96918bbaeb9f3248d",
+      "bytes": 17474574
+    },
+    {
+      "id": 16593982843,
+      "name": "engine-windows",
+      "zip_sha256": "dcf98c33935d2570b37b2bb65a4f1e89d9df6cf265ed2e429a1bef4357f2d525",
+      "bytes": 17184782
+    }
+  ],
+  "native_invariants": {
+    "status": "PASS",
+    "sha256": "04cb0896c5cb5b2f7a01dc982a9bb3c5e92053286cdc312ba35da1a3aecb92a5",
+    "commands": 8
+  }
+}
