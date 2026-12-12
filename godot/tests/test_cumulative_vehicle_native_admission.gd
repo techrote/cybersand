@@ -33,11 +33,22 @@ func body_sample(serial: int = 0, center: Vector2 = Vector2(192,300),
 
 func finish_admission() -> void:
 	var binary := "cybersand_native.windows.x86_64.dll" if OS.get_name() == "Windows" else "libcybersand_native.linux.x86_64.so"
-	print("CUMULATIVE_VEHICLE_NATIVE_ADMISSION ",JSON.stringify({"ok":failures.is_empty(),
+	var result := {"ok":failures.is_empty(),
 		"checks":checks,"failures":failures,"records":records,
 		"native_sha256":FileAccess.get_sha256("res://addons/cybersand_native/bin/"+binary),
 		"source_revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
-		"scope":"actual private preparation, unpaired compartment refusal, token preservation, paired wet checkpoint and conservative bilge recovery"}))
+		"scope":"actual private preparation, unpaired compartment refusal, token preservation, paired wet checkpoint and conservative bilge recovery"}
+	var output := OS.get_environment("CYBERSAND_COUPLED_VEHICLES_OUTPUT")
+	if not output.is_empty():
+		if DirAccess.make_dir_recursive_absolute(output) != OK:
+			push_error("Vehicle native admission could not create its observation directory")
+			quit(1); return
+		var file := FileAccess.open(output.path_join("cumulative-vehicle-native-admission.json"),FileAccess.WRITE)
+		if file == null:
+			push_error("Vehicle native admission could not open its observation file")
+			quit(1); return
+		file.store_string(JSON.stringify(result,"\t")); file.close()
+	print("CUMULATIVE_VEHICLE_NATIVE_ADMISSION ",JSON.stringify(result))
 	quit(0 if failures.is_empty() else 1)
 
 func run() -> void:
