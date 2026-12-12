@@ -3,6 +3,7 @@
 #include "../../tools/objectshard_m5/native_debris/world_lane.hpp"
 #include <godot_cpp/classes/physics_server2d.hpp>
 #include <godot_cpp/classes/physics_direct_body_state2d.hpp>
+#include "object_shard_support_wake_graph.hpp"
 #include "cybersand/object_shard_microfragment.hpp"
 #include "cybersand/object_shard_coordinator.hpp"
 #include "cybersand/object_shard_native_contact.hpp"
@@ -52,6 +53,9 @@ struct ObjectShardM5State {
             std::uint64_t object{},resource{};
         };
         std::array<FullSupportWake,16> full_wakes{};
+        // Preserve conservative-cohort identity checks independently of wake selection.
+        std::array<FullSupportWake,16> full_nonwake_witnesses{};
+        std::uint32_t full_nonwake_count{};
         std::array<cybersand::object_shard::MicrofragmentObservation,
             cybersand::object_shard::kMicrofragmentSlots> compact_wakes{};
         std::uint32_t full_wake_count{},compact_wake_count{};
