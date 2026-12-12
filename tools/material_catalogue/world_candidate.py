@@ -19,6 +19,7 @@ from typing import Any
 
 import compiler
 import lab
+import mechanical_consumers
 import reaction_effects
 
 ROOT = lab.ROOT
@@ -140,7 +141,8 @@ def _stage(directory: Path, source: dict[str, bytes], catalogue: dict, *, candid
            definition: dict | None = None) -> dict:
     directory.mkdir()
     for name, value in source.items():
-        if name.startswith(("native/include/", "native/src/")) or name == PROBE or name in PROBE_SUPPORT:
+        if (name.startswith(("native/include/", "native/src/")) or name == PROBE
+                or name in PROBE_SUPPORT or name in mechanical_consumers.PATHS):
             destination = directory / name
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes(value)

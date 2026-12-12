@@ -186,7 +186,7 @@ class DevelopmentMechanicalReaderBoundary(unittest.TestCase):
             path.write_bytes((guard.ROOT / name).read_bytes())
         self.optimization = {
             "mission": botanical_optimizations.DEVELOPMENT_BASELINE_MISSION,
-            "source_commit": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+            "source_commit": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
             "base_source_commit": botanical_optimizations.BASE_SOURCE,
             "transitions": copy.deepcopy(list(botanical_optimizations.TRANSITIONS)),
         }
@@ -239,6 +239,12 @@ class DevelopmentMechanicalReaderBoundary(unittest.TestCase):
                 path.write_bytes(original)
         (self.root / "native/extra.cpp").write_text('#include "cybersand/material_capabilities.hpp"\n')
         with self.assertRaisesRegex(guard.CompatibilityError, "missing or unadmitted capability consumer"):
+            self.check()
+
+    def test_stale_source_cannot_label_the_current_transition_tail(self):
+        self.optimization["source_commit"] = "83608c95362ca6bd174b482b0ef62c6ccf25acbb"
+        with self.assertRaisesRegex(guard.CompatibilityError,
+                                   "retained M5 predecessor must precede the authenticated current source"):
             self.check()
 
 
