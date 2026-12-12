@@ -118,3 +118,23 @@ tests and audit evidence. None is in the producer's 299 compiled/build-input map
 `d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840`.
 Exact before/after input-map equality must be recorded with the committed
 validation; no runtime rebuild is justified by a source-review record alone.
+
+## Completed bounded validation
+
+The full ordinary `compatibility.py --check` passed on committed review
+`64b969063c3b23e8df39f3af7d43103c3e2a8fa9` in 11.352 seconds with natural exit
+zero. The retained result independently names current source `83608c95362ca6bd174b482b0ef62c6ccf25acbb`
+and reader source `743d80e1392d35f6c55c4155daf37fc72afe3ce5`; its
+`runtime_execution` remains false. All 68 exact-source custody tests and three
+focused retained-reader tests passed against the subsequently committed test
+bytes. `compiler.py --check` also passed without writing generated artifacts.
+The complete 299-entry native/build map and 52-entry SWARM definition map are
+identical to the published producer's inputs.
+
+The validation receipt
+`development-baseline-010a-source-admission-validation.json` records commands,
+execution/commit distinctions, source identities, failures and input equality.
+The complete gate result and input maps are retained separately. The first
+240-second cold-history timeout, intermediate consumer-dispatch failure and
+original hosted failure remain in the receipt and supporting archive. No
+unrelated botanical/runtime campaign was repeated or inferred from these checks.

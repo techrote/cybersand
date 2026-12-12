@@ -1,0 +1,116 @@
+{
+  "schema": "cumulative-010a-material-source-registration-validation-v1",
+  "disposition": "Draft/HOLD",
+  "runtime_execution": false,
+  "validated_review_commit": "64b969063c3b23e8df39f3af7d43103c3e2a8fa9",
+  "validated_review_tree": "1e0ff6e697a2d09724106fe1b5621d12132037f6",
+  "current_native_source": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+  "retained_reader_source": "743d80e1392d35f6c55c4155daf37fc72afe3ce5",
+  "retained_transition_count": 82,
+  "new_transition_count": 4,
+  "complete_compatibility_check": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "tools/material_catalogue/compatibility.py",
+      "--check"
+    ],
+    "returncode": 0,
+    "timed_out": false,
+    "elapsed_seconds": 11.35183947600035,
+    "source_commit": "64b969063c3b23e8df39f3af7d43103c3e2a8fa9",
+    "log_sha256": "90298f881a21ac627e014564317514442b0cf003c737c721622ed6950c49ca02",
+    "scope": "Complete unchanged source/identity gate plus explicit authenticated M5 predecessor dispatch; prior failures retained."
+  },
+  "compatibility_result_file": "development-baseline-010a-source-admission-gate.json",
+  "compatibility_result_sha256": "90298f881a21ac627e014564317514442b0cf003c737c721622ed6950c49ca02",
+  "native_input_equality_file": "development-baseline-010a-source-admission-inputs.json",
+  "native_input_equality_sha256": "146370f03634f4c371ea334f20293612d1dbd685efab4a18cd44a9cb49537ac3",
+  "native_build_inputs_equal": true,
+  "native_build_input_count": 299,
+  "swarm_definition_inputs_equal": true,
+  "swarm_definition_input_count": 52,
+  "swarm_definition_sha256": "d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840",
+  "custody_unit_controls": {
+    "command": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tools/material_catalogue",
+      "-p",
+      "test_botanical_optimizations.py"
+    ],
+    "tests": 68,
+    "failures": 0,
+    "returncode": 0,
+    "elapsed_seconds": 42.349,
+    "matched_commit": "60e40edeef84b634b49cb4ed661873e6564863e6",
+    "execution_state": "Review file bytes were tested before commit and then committed unchanged; terminal observed in tool session49462."
+  },
+  "retained_reader_controls": {
+    "command": [
+      "python",
+      "-m",
+      "unittest",
+      "test_botanical_successor.DevelopmentMechanicalReaderBoundary"
+    ],
+    "tests": 3,
+    "failures": 0,
+    "returncode": 0,
+    "elapsed_seconds": 0.167,
+    "matched_commit": "64b969063c3b23e8df39f3af7d43103c3e2a8fa9",
+    "execution_state": "Dispatch/test file bytes were tested before commit and then committed unchanged."
+  },
+  "shadow_compiler_check": {
+    "command": [
+      "python",
+      "tools/material_catalogue/compiler.py",
+      "--check"
+    ],
+    "returncode": 0,
+    "terminal": "shadow material catalogue matches authored source; production authority unchanged"
+  },
+  "retained_prior_failures": [
+    {
+      "source": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+      "run_id": 48929671241,
+      "job_id": 150488572575,
+      "error": "botanical optimisation: unreviewed source-byte drift: native/include/cybersand/world.hpp",
+      "log_sha256": "6af5003888c60db1e4154b11c21f982747c24de160294af984a23a37cec9dc64"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/material_catalogue/compatibility.py",
+        "--check"
+      ],
+      "returncode": 124,
+      "timed_out": true,
+      "elapsed_seconds": 240.0103950549992,
+      "source_commit": "60e40edeef84b634b49cb4ed661873e6564863e6",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/material_catalogue/compatibility.py",
+        "--check"
+      ],
+      "returncode": 1,
+      "timed_out": false,
+      "elapsed_seconds": 11.807120368000142,
+      "source_commit": "60e40edeef84b634b49cb4ed661873e6564863e6",
+      "log_sha256": "846bda5b8200979c75faf7486e7ef57803b78f7b9acd1df6efdf9ee4e5a81096",
+      "retry_scope": "Unchanged ordinary gate after exact retained source/audit blob hydration; first240s timeout retained separately.",
+      "error": "botanical successor: unadmitted capability consumer"
+    }
+  ],
+  "supporting_evidence_archive": {
+    "filename": "cybersand-010a-source-admission-evidence.zip",
+    "bytes": 103502,
+    "sha256": "44d8b4c3024f9f82e3922017846fde63b9a84b8a03b62c9681d7a0e2fbe958ca",
+    "members": 14
+  },
+  "scope": "Exact source-registration and reader custody only. All scientific/runtime outcomes remain separate; no historical hashes, descriptor identities, native bytes or runtime definitions changed."
+}
