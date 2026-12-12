@@ -48,3 +48,7 @@ The separate two-line correction `5fe388de4b4c9d6899a2a43f44e2a69866ea1891` expl
 ## Explicit terramechanics input custody
 
 The actual `68bc` build-time snapshot included all21 files under `native/experiments/terramechanics` before and after compilation; each matches both the consumer union and committed guard source. Its actual compile receipt includes `lab.cpp`. A separately dated compiler `-M` dependency audit identifies the seven terramechanics headers included by the adapter translation unit and the six source/header paths in the `lab.cpp` translation unit. Those dependency graphs were generated after the build at the schema-corrective source; the two added checkpoint lines do not alter those dependencies. This is explicit input evidence, not a claim that the inherited automated custody scope or pinned hosted provenance gate covered this path.
+
+## Subsequent optional continuity result
+
+The source-only unconfigured-driver observation above was subsequently reproduced and corrected as a separate optional increment. See [the actual counterexample and correction](unconfigured-driver-checkpoint.md). This later result does not change the original665d/68bc qualification scope recorded here.

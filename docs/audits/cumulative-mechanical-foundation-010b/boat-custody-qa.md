@@ -48,3 +48,7 @@ The selective native API extraction preserves the 198-slot material catalogue, 8
 C also independently executed the final ObjectShard contact-accounting comparison over B’s retained original/candidate engine records: six cases, 900 matched snapshots and 7,866 exact active payload readbacks; all 21 original reducer adverse controls and five comparison controls rejected. Original specimens and the original reducer are byte-identical to the cumulative source. This is independent reduction and source review, without a second C engine replay or a claim that the boat binary includes the later accounting increment.
 
 Full M5 scientific obligations remain separate. Entirely unconfigured actuator generation/phase continuity is an additional source-review question, not an engine-reproduced failure in this campaign; no universal future actuator-command equivalence is claimed here. No additional mechanical representation, free-vessel voyage or backend migration qualification is inferred from these focused results.
+
+## Subsequent optional continuity result
+
+The earlier source-review question about a never-configured actuator was subsequently reproduced and resolved in a separate [independent continuation audit](water-driver-checkpoint-qa.md). The required174/26 evidence and its original runtime scope above remain unchanged.

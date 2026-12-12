@@ -128,5 +128,55 @@
       }
     },
     "observed_utc": "2026-12-12T03:50:05.351485+00:00"
+  },
+  "final_delivery_successor": {
+    "observed_utc": "2026-12-12T04:14:31.182217+00:00",
+    "predecessor": "842c98090c3eea483458ba1612481bcd35d5bf43",
+    "scope": "Final hosted artifact audit, optional actuator evidence, canonical compatibility note and donor handoff only; no compiled/application/apparatus inputs changed from primary702a",
+    "input_sha256": {
+      "docs/reference/level-saves-and-replay.md": "b9d813f8973caa77c40eac607d948d51dc365d07ab23697a4a82228a57d7c46f",
+      "docs/audits/cumulative-development-baseline-010b/mechanical-foundation-handoff.md": "677ed3306a888191238b9853a150e5804e2ea3365c432d0616f3d411e2fe6fd6",
+      "docs/audits/cumulative-development-baseline-010b/hosted-core-accounting-independent-audit.md": "bdc25109a6fe1f2c9d100efb27f40803742a6a61e5c952e80c6fb69fb3fe66e5",
+      "docs/audits/cumulative-development-baseline-010b/hosted-core-accounting-independent-audit.json": "d17bf796febe8224c968899975181d52a49783a52fdb4c1501b2f7287bdccea1",
+      "docs/audits/cumulative-development-baseline-010b/unconfigured-driver-checkpoint.md": "d5d5780da7dc1e31ef65a316634367b861248ee8a04b6c1bf9002330d1a0772e",
+      "docs/audits/cumulative-development-baseline-010b/unconfigured-driver-checkpoint.json": "9dd8d7878ae7efae2bf931cce1befb6a80b40eb466076892a3d392849b894cd9",
+      "docs/audits/cumulative-mechanical-foundation-010b/water-driver-checkpoint-qa.md": "06a95a2b76cf70613ca93dfb05b6a47dec1800073274d6db8bce8d26cd8c3a6f",
+      "docs/audits/cumulative-mechanical-foundation-010b/water-driver-checkpoint-qa.json": "c25ee8f7cfd013a47fa33cbdaac60c9616e080f03ac990efb9d469217be1fe84",
+      "docs/audits/cumulative-development-baseline-010b/shared-boat-adapter-guards.md": "cd6da14720878b14e2cfb9ab0438c304bb49db03d42a99c12f2a8328e47e9d0d",
+      "docs/audits/cumulative-mechanical-foundation-010b/boat-custody-qa.md": "e245572674b7f19a65dc512680a2b12ccf51a1908971ad051e88f55b2c4e4a44"
+    },
+    "gates": {
+      "docs": {
+        "command": "python3 tools/ci/check_docs.py --json <receipt>",
+        "sha256": "9b2ed3e83bb1a120166ddb603290200a885c3f2dc674b1a138f721918c24c31e",
+        "status": "passed",
+        "errors": []
+      },
+      "repository": {
+        "command": "python3 tools/ci/check_repository.py --json <receipt>",
+        "sha256": "dfb4be46d156943fec9f055dff8e5aee34faecdda13e905a1ea25d6ca73eafea",
+        "status": "failed",
+        "errors": [
+          "windows production native provenance: Native compiled source coverage or hashes differ",
+          "linux production native provenance: Native compiled source coverage or hashes differ"
+        ]
+      },
+      "retrieval-wave": {
+        "command": "python3 tools/docs/retrieval_eval.py --queries docs/reference/retrieval-questions-wave-flow.json --output <receipt>",
+        "sha256": "1875c724ddfd50257d8ad047e18e62514aca45cf85f9f856255151d1a6c43b32",
+        "status": null,
+        "errors": [],
+        "summary": {
+          "questions": 12,
+          "canonical_hit_at_1": 8,
+          "canonical_hit_at_k": 12,
+          "mrr_at_k": 0.8333,
+          "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+        },
+        "unranked": []
+      }
+    },
+    "independent_handoff_review": "Specialist C reconciled all counts, required/optional dependencies and producer/platform scopes; no concrete error or overclaim found. No additional runtime campaign.",
+    "retained_gates": "Historical M11 and frozen/challenge retrieval results above remain recorded. Selected-runtime provenance still has exactly two holds; no pin relabelling or runtime promotion."
   }
 }

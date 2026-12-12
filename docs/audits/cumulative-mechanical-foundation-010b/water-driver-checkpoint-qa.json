@@ -1,0 +1,3986 @@
+{
+  "baseline_probe": {
+    "checks": 199,
+    "failures": [],
+    "records": [
+      {
+        "before_capture": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "capture_tick": 24,
+        "configured_disabled": false,
+        "continued": [
+          {
+            "source": {
+              "applied_flux": 589824,
+              "driver_ticks": 1,
+              "hash": "1928cd3cbc7d5ab1",
+              "last_delta_flux": 1024,
+              "phase": 1,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 1,
+            "target": {
+              "applied_flux": 589824,
+              "driver_ticks": 1,
+              "hash": "1928cd3cbc7d5ab1",
+              "last_delta_flux": 1024,
+              "phase": 1,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 1769472,
+              "driver_ticks": 2,
+              "hash": "81335f71fb5758c3",
+              "last_delta_flux": 2048,
+              "phase": 2,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 2,
+            "target": {
+              "applied_flux": 1769472,
+              "driver_ticks": 2,
+              "hash": "81335f71fb5758c3",
+              "last_delta_flux": 2048,
+              "phase": 2,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 3542016,
+              "driver_ticks": 3,
+              "hash": "7181027c88bbd35c",
+              "last_delta_flux": 3072,
+              "phase": 3,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 3,
+            "target": {
+              "applied_flux": 3542016,
+              "driver_ticks": 3,
+              "hash": "7181027c88bbd35c",
+              "last_delta_flux": 3072,
+              "phase": 3,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 5909504,
+              "driver_ticks": 4,
+              "hash": "73f7cfb6ff0e12fe",
+              "last_delta_flux": 4096,
+              "phase": 4,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 4,
+            "target": {
+              "applied_flux": 5909504,
+              "driver_ticks": 4,
+              "hash": "73f7cfb6ff0e12fe",
+              "last_delta_flux": 4096,
+              "phase": 4,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          }
+        ],
+        "dormant_ticks_after_reopen": 0,
+        "enabled_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "enabled_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "label": "unconfigured_immediate",
+        "reopened_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "reopened_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "restart": false,
+        "same_enable_command": {
+          "amplitude": 6.0,
+          "current": 0.25,
+          "enabled": true,
+          "period_ticks": 96,
+          "region": "[P: (416, 256), S: (8, 96)]"
+        }
+      },
+      {
+        "before_capture": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 7,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "capture_tick": 24,
+        "configured_disabled": false,
+        "continued": [
+          {
+            "source": {
+              "applied_flux": 589824,
+              "driver_ticks": 1,
+              "hash": "8613a8fa2bf5ac3e",
+              "last_delta_flux": 1024,
+              "phase": 1,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 1,
+            "target": {
+              "applied_flux": 4718592,
+              "driver_ticks": 1,
+              "hash": "2e915f346b8ac62f",
+              "last_delta_flux": 8192,
+              "phase": 8,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 1769472,
+              "driver_ticks": 2,
+              "hash": "f00269f0f5c0eeee",
+              "last_delta_flux": 2048,
+              "phase": 2,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 2,
+            "target": {
+              "applied_flux": 10027008,
+              "driver_ticks": 2,
+              "hash": "b859cb6479524f7b",
+              "last_delta_flux": 9216,
+              "phase": 9,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 3542016,
+              "driver_ticks": 3,
+              "hash": "58ff223291bb6c5f",
+              "last_delta_flux": 3072,
+              "phase": 3,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 3,
+            "target": {
+              "applied_flux": 15955968,
+              "driver_ticks": 3,
+              "hash": "3729d58b4402872e",
+              "last_delta_flux": 10240,
+              "phase": 10,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 5913600,
+              "driver_ticks": 4,
+              "hash": "eee805b8fe7b3ae5",
+              "last_delta_flux": 4096,
+              "phase": 4,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 4,
+            "target": {
+              "applied_flux": 22489088,
+              "driver_ticks": 4,
+              "hash": "3a9a974d830e7abb",
+              "last_delta_flux": 11264,
+              "phase": 11,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          }
+        ],
+        "dormant_ticks_after_reopen": 7,
+        "enabled_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "enabled_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 7,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "label": "unconfigured_delayed",
+        "reopened_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "reopened_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "restart": false,
+        "same_enable_command": {
+          "amplitude": 6.0,
+          "current": 0.25,
+          "enabled": true,
+          "period_ticks": 96,
+          "region": "[P: (416, 256), S: (8, 96)]"
+        }
+      },
+      {
+        "before_capture": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 24,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": false,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 31,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": false,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 31,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": false,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "capture_tick": 24,
+        "configured_disabled": true,
+        "continued": [
+          {
+            "source": {
+              "applied_flux": 10616832,
+              "driver_ticks": 1,
+              "hash": "18b87a2ea29eb657",
+              "last_delta_flux": 18432,
+              "phase": 32,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 1,
+            "target": {
+              "applied_flux": 10616832,
+              "driver_ticks": 1,
+              "hash": "18b87a2ea29eb657",
+              "last_delta_flux": 18432,
+              "phase": 32,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 20678656,
+              "driver_ticks": 2,
+              "hash": "20f690bbfd3d95b3",
+              "last_delta_flux": 17408,
+              "phase": 33,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 2,
+            "target": {
+              "applied_flux": 20678656,
+              "driver_ticks": 2,
+              "hash": "20f690bbfd3d95b3",
+              "last_delta_flux": 17408,
+              "phase": 33,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 30197760,
+              "driver_ticks": 3,
+              "hash": "c5d79963372f9bf0",
+              "last_delta_flux": 16384,
+              "phase": 34,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 3,
+            "target": {
+              "applied_flux": 30197760,
+              "driver_ticks": 3,
+              "hash": "c5d79963372f9bf0",
+              "last_delta_flux": 16384,
+              "phase": 34,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 39121920,
+              "driver_ticks": 4,
+              "hash": "79b65cb714e9e514",
+              "last_delta_flux": 15360,
+              "phase": 35,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 4,
+            "target": {
+              "applied_flux": 39121920,
+              "driver_ticks": 4,
+              "hash": "79b65cb714e9e514",
+              "last_delta_flux": 15360,
+              "phase": 35,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          }
+        ],
+        "dormant_ticks_after_reopen": 7,
+        "enabled_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 31,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "enabled_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 31,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "label": "configured_disabled_delayed",
+        "reopened_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 24,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": false,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "reopened_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 24,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": false,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "restart": false,
+        "same_enable_command": {
+          "amplitude": 6.0,
+          "current": 0.25,
+          "enabled": true,
+          "period_ticks": 96,
+          "region": "[P: (416, 256), S: (8, 96)]"
+        }
+      },
+      {
+        "before_capture": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 7,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "capture_tick": 24,
+        "configured_disabled": false,
+        "continued": [
+          {
+            "source": {
+              "applied_flux": 589824,
+              "driver_ticks": 1,
+              "hash": "8613a8fa2bf5ac3e",
+              "last_delta_flux": 1024,
+              "phase": 1,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 1,
+            "target": {
+              "applied_flux": 589824,
+              "driver_ticks": 1,
+              "hash": "8613a8fa2bf5ac3e",
+              "last_delta_flux": 1024,
+              "phase": 1,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 1769472,
+              "driver_ticks": 2,
+              "hash": "f00269f0f5c0eeee",
+              "last_delta_flux": 2048,
+              "phase": 2,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 2,
+            "target": {
+              "applied_flux": 1769472,
+              "driver_ticks": 2,
+              "hash": "f00269f0f5c0eeee",
+              "last_delta_flux": 2048,
+              "phase": 2,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 3542016,
+              "driver_ticks": 3,
+              "hash": "58ff223291bb6c5f",
+              "last_delta_flux": 3072,
+              "phase": 3,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 3,
+            "target": {
+              "applied_flux": 3542016,
+              "driver_ticks": 3,
+              "hash": "58ff223291bb6c5f",
+              "last_delta_flux": 3072,
+              "phase": 3,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 5913600,
+              "driver_ticks": 4,
+              "hash": "eee805b8fe7b3ae5",
+              "last_delta_flux": 4096,
+              "phase": 4,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 4,
+            "target": {
+              "applied_flux": 5913600,
+              "driver_ticks": 4,
+              "hash": "eee805b8fe7b3ae5",
+              "last_delta_flux": 4096,
+              "phase": 4,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          }
+        ],
+        "dormant_ticks_after_reopen": 7,
+        "enabled_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "enabled_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "label": "unconfigured_delayed_restart",
+        "reopened_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "reopened_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "restart": true,
+        "same_enable_command": {
+          "amplitude": 6.0,
+          "current": 0.25,
+          "enabled": true,
+          "period_ticks": 96,
+          "region": "[P: (416, 256), S: (8, 96)]",
+          "restart": true
+        }
+      }
+    ]
+  },
+  "baseline_receipt": {
+    "command": [
+      "/workspace/scratch/081358d8b52c/evidence-b/toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-union-app",
+      "--script",
+      "res://tests/test_unconfigured_boat_driver_probe.gd"
+    ],
+    "elapsed_seconds": 3.9173385359999884,
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "exit": 0,
+    "fixture_sha256": "3348e2378f8f287a9b0b042eca7f501ca59ec959f55ec9f92ccacaf166122e2f",
+    "log_sha256": "ced685dda58e2f4a74b87a04bd7432e0c34fd75219f426f88319624625c6ac11",
+    "marker_count": 1,
+    "native_sha256": "665d38e6cd99b3762673879d81f8a44c7ac37b8e64f2c0518311d7eecf3bf5db",
+    "producer_commit": "5fe388de4b4c9d6899a2a43f44e2a69866ea1891",
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "raw_log_scratch_path": "/workspace/scratch/081358d8b52c/specialist-a-evidence/unconfigured-driver-probe/frozen665d.log",
+    "scope": "Diagnostic first-enable continuity probe; process exit0 establishes preconditions only, not equality of every observed continuation",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "ced685dda58e2f4a74b87a04bd7432e0c34fd75219f426f88319624625c6ac11"
+  },
+  "candidate_probe": {
+    "checks": 199,
+    "failures": [],
+    "records": [
+      {
+        "before_capture": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "capture_tick": 24,
+        "configured_disabled": false,
+        "continued": [
+          {
+            "source": {
+              "applied_flux": 589824,
+              "driver_ticks": 1,
+              "hash": "1928cd3cbc7d5ab1",
+              "last_delta_flux": 1024,
+              "phase": 1,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 1,
+            "target": {
+              "applied_flux": 589824,
+              "driver_ticks": 1,
+              "hash": "1928cd3cbc7d5ab1",
+              "last_delta_flux": 1024,
+              "phase": 1,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 1769472,
+              "driver_ticks": 2,
+              "hash": "81335f71fb5758c3",
+              "last_delta_flux": 2048,
+              "phase": 2,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 2,
+            "target": {
+              "applied_flux": 1769472,
+              "driver_ticks": 2,
+              "hash": "81335f71fb5758c3",
+              "last_delta_flux": 2048,
+              "phase": 2,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 3542016,
+              "driver_ticks": 3,
+              "hash": "7181027c88bbd35c",
+              "last_delta_flux": 3072,
+              "phase": 3,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 3,
+            "target": {
+              "applied_flux": 3542016,
+              "driver_ticks": 3,
+              "hash": "7181027c88bbd35c",
+              "last_delta_flux": 3072,
+              "phase": 3,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 5909504,
+              "driver_ticks": 4,
+              "hash": "73f7cfb6ff0e12fe",
+              "last_delta_flux": 4096,
+              "phase": 4,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 4,
+            "target": {
+              "applied_flux": 5909504,
+              "driver_ticks": 4,
+              "hash": "73f7cfb6ff0e12fe",
+              "last_delta_flux": 4096,
+              "phase": 4,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          }
+        ],
+        "dormant_ticks_after_reopen": 0,
+        "enabled_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "enabled_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "label": "unconfigured_immediate",
+        "reopened_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "reopened_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "restart": false,
+        "same_enable_command": {
+          "amplitude": 6.0,
+          "current": 0.25,
+          "enabled": true,
+          "period_ticks": 96,
+          "region": "[P: (416, 256), S: (8, 96)]"
+        }
+      },
+      {
+        "before_capture": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "capture_tick": 24,
+        "configured_disabled": false,
+        "continued": [
+          {
+            "source": {
+              "applied_flux": 589824,
+              "driver_ticks": 1,
+              "hash": "8613a8fa2bf5ac3e",
+              "last_delta_flux": 1024,
+              "phase": 1,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 1,
+            "target": {
+              "applied_flux": 589824,
+              "driver_ticks": 1,
+              "hash": "8613a8fa2bf5ac3e",
+              "last_delta_flux": 1024,
+              "phase": 1,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 1769472,
+              "driver_ticks": 2,
+              "hash": "f00269f0f5c0eeee",
+              "last_delta_flux": 2048,
+              "phase": 2,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 2,
+            "target": {
+              "applied_flux": 1769472,
+              "driver_ticks": 2,
+              "hash": "f00269f0f5c0eeee",
+              "last_delta_flux": 2048,
+              "phase": 2,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 3542016,
+              "driver_ticks": 3,
+              "hash": "58ff223291bb6c5f",
+              "last_delta_flux": 3072,
+              "phase": 3,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 3,
+            "target": {
+              "applied_flux": 3542016,
+              "driver_ticks": 3,
+              "hash": "58ff223291bb6c5f",
+              "last_delta_flux": 3072,
+              "phase": 3,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 5913600,
+              "driver_ticks": 4,
+              "hash": "eee805b8fe7b3ae5",
+              "last_delta_flux": 4096,
+              "phase": 4,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 4,
+            "target": {
+              "applied_flux": 5913600,
+              "driver_ticks": 4,
+              "hash": "eee805b8fe7b3ae5",
+              "last_delta_flux": 4096,
+              "phase": 4,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          }
+        ],
+        "dormant_ticks_after_reopen": 7,
+        "enabled_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "enabled_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "label": "unconfigured_delayed",
+        "reopened_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "reopened_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "restart": false,
+        "same_enable_command": {
+          "amplitude": 6.0,
+          "current": 0.25,
+          "enabled": true,
+          "period_ticks": 96,
+          "region": "[P: (416, 256), S: (8, 96)]"
+        }
+      },
+      {
+        "before_capture": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 24,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": false,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 31,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": false,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 31,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": false,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "capture_tick": 24,
+        "configured_disabled": true,
+        "continued": [
+          {
+            "source": {
+              "applied_flux": 10616832,
+              "driver_ticks": 1,
+              "hash": "18b87a2ea29eb657",
+              "last_delta_flux": 18432,
+              "phase": 32,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 1,
+            "target": {
+              "applied_flux": 10616832,
+              "driver_ticks": 1,
+              "hash": "18b87a2ea29eb657",
+              "last_delta_flux": 18432,
+              "phase": 32,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 20678656,
+              "driver_ticks": 2,
+              "hash": "20f690bbfd3d95b3",
+              "last_delta_flux": 17408,
+              "phase": 33,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 2,
+            "target": {
+              "applied_flux": 20678656,
+              "driver_ticks": 2,
+              "hash": "20f690bbfd3d95b3",
+              "last_delta_flux": 17408,
+              "phase": 33,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 30197760,
+              "driver_ticks": 3,
+              "hash": "c5d79963372f9bf0",
+              "last_delta_flux": 16384,
+              "phase": 34,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 3,
+            "target": {
+              "applied_flux": 30197760,
+              "driver_ticks": 3,
+              "hash": "c5d79963372f9bf0",
+              "last_delta_flux": 16384,
+              "phase": 34,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 39121920,
+              "driver_ticks": 4,
+              "hash": "79b65cb714e9e514",
+              "last_delta_flux": 15360,
+              "phase": 35,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 4,
+            "target": {
+              "applied_flux": 39121920,
+              "driver_ticks": 4,
+              "hash": "79b65cb714e9e514",
+              "last_delta_flux": 15360,
+              "phase": 35,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          }
+        ],
+        "dormant_ticks_after_reopen": 7,
+        "enabled_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 31,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "enabled_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 31,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "label": "configured_disabled_delayed",
+        "reopened_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 24,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": false,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "reopened_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 24,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": false,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "restart": false,
+        "same_enable_command": {
+          "amplitude": 6.0,
+          "current": 0.25,
+          "enabled": true,
+          "period_ticks": 96,
+          "region": "[P: (416, 256), S: (8, 96)]"
+        }
+      },
+      {
+        "before_capture": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "capture_tick": 24,
+        "configured_disabled": false,
+        "continued": [
+          {
+            "source": {
+              "applied_flux": 589824,
+              "driver_ticks": 1,
+              "hash": "8613a8fa2bf5ac3e",
+              "last_delta_flux": 1024,
+              "phase": 1,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 1,
+            "target": {
+              "applied_flux": 589824,
+              "driver_ticks": 1,
+              "hash": "8613a8fa2bf5ac3e",
+              "last_delta_flux": 1024,
+              "phase": 1,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 1769472,
+              "driver_ticks": 2,
+              "hash": "f00269f0f5c0eeee",
+              "last_delta_flux": 2048,
+              "phase": 2,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 2,
+            "target": {
+              "applied_flux": 1769472,
+              "driver_ticks": 2,
+              "hash": "f00269f0f5c0eeee",
+              "last_delta_flux": 2048,
+              "phase": 2,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 3542016,
+              "driver_ticks": 3,
+              "hash": "58ff223291bb6c5f",
+              "last_delta_flux": 3072,
+              "phase": 3,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 3,
+            "target": {
+              "applied_flux": 3542016,
+              "driver_ticks": 3,
+              "hash": "58ff223291bb6c5f",
+              "last_delta_flux": 3072,
+              "phase": 3,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 5913600,
+              "driver_ticks": 4,
+              "hash": "eee805b8fe7b3ae5",
+              "last_delta_flux": 4096,
+              "phase": 4,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 4,
+            "target": {
+              "applied_flux": 5913600,
+              "driver_ticks": 4,
+              "hash": "eee805b8fe7b3ae5",
+              "last_delta_flux": 4096,
+              "phase": 4,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          }
+        ],
+        "dormant_ticks_after_reopen": 7,
+        "enabled_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "enabled_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "label": "unconfigured_delayed_restart",
+        "reopened_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "reopened_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "restart": true,
+        "same_enable_command": {
+          "amplitude": 6.0,
+          "current": 0.25,
+          "enabled": true,
+          "period_ticks": 96,
+          "region": "[P: (416, 256), S: (8, 96)]",
+          "restart": true
+        }
+      }
+    ]
+  },
+  "candidate_receipts": {
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "native_sha256": "528b33dc323c381ff9b81eb11803b899d431ea0315d04e5492664c708379e9df",
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "source": "137607a1c848e76c6dfcf3225c2e758be2cbeaaa",
+    "tests": [
+      {
+        "all_native_and_input_continuations_equal": true,
+        "command": [
+          "/workspace/scratch/081358d8b52c/evidence-b/toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-union-app",
+          "--script",
+          "res://tests/test_unconfigured_boat_driver_probe.gd"
+        ],
+        "elapsed_seconds": 3.655660899000395,
+        "execution_pass": true,
+        "exit": 0,
+        "fixture_sha256": "3348e2378f8f287a9b0b042eca7f501ca59ec959f55ec9f92ccacaf166122e2f",
+        "log_sha256": "818f38a9a2d7182aaa7fb4168f3e9441ce75d25739f16c7b62773f1072de3dc5",
+        "marker_count": 1,
+        "name": "unconfigured_boat_driver_probe",
+        "raw_log_scratch_path": "/workspace/scratch/081358d8b52c/specialist-a-evidence/unconfigured-driver-candidate/unconfigured_boat_driver_probe.log",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "818f38a9a2d7182aaa7fb4168f3e9441ce75d25739f16c7b62773f1072de3dc5",
+        "timeout_seconds": 180
+      },
+      {
+        "command": [
+          "/workspace/scratch/081358d8b52c/evidence-b/toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-union-app",
+          "--script",
+          "res://tests/test_pixelboats_driver_checkpoint_state.gd"
+        ],
+        "elapsed_seconds": 4.677946771000279,
+        "execution_pass": true,
+        "exit": 0,
+        "fixture_sha256": "3fd197e9f39e82f813e7b39b97d4bd9947b3519f8dc71b62946f103be8671b3d",
+        "log_sha256": "97aaacd15e67a2d6072cd663d7750aec69eefd206518f8df414fca9548e759df",
+        "marker_count": 1,
+        "name": "pixelboats_driver_checkpoint_state",
+        "raw_log_scratch_path": "/workspace/scratch/081358d8b52c/specialist-a-evidence/unconfigured-driver-candidate/pixelboats_driver_checkpoint_state.log",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "97aaacd15e67a2d6072cd663d7750aec69eefd206518f8df414fca9548e759df",
+        "timeout_seconds": 180
+      },
+      {
+        "command": [
+          "/workspace/scratch/081358d8b52c/evidence-b/toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-union-app",
+          "--script",
+          "res://tests/test_pixelboats_checkpoint.gd"
+        ],
+        "elapsed_seconds": 5.4379959099996995,
+        "execution_pass": true,
+        "exit": 0,
+        "fixture_sha256": "3d91f69fe59135ed562a62dd565530ce2c1af933bd9839c750f8cea01745a79d",
+        "log_sha256": "86b2d0b5909d8100a64536ab29a0c4a4a31c9da8d5bcc04c9410b98f3d3e8ab8",
+        "marker_count": 1,
+        "name": "pixelboats_checkpoint",
+        "raw_log_scratch_path": "/workspace/scratch/081358d8b52c/specialist-a-evidence/unconfigured-driver-candidate/pixelboats_checkpoint.log",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "86b2d0b5909d8100a64536ab29a0c4a4a31c9da8d5bcc04c9410b98f3d3e8ab8",
+        "terminal_summary": [
+          "PIXELBOATS_CHECKPOINT PASS checks=501 captured_tick=96 resumed_ticks=96 bytes=10049262 exact_native_state=true driver_phase_retained=true paused_body_publications=33 body_counterexamples=3 resumed_material_interaction=true"
+        ],
+        "timeout_seconds": 180
+      },
+      {
+        "command": [
+          "/workspace/scratch/081358d8b52c/evidence-b/toolchain/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-union-app",
+          "--script",
+          "res://tests/test_pixelboats_pressure_checkpoint.gd"
+        ],
+        "elapsed_seconds": 56.537778946999424,
+        "exit": 1,
+        "fixture_sha256": "37f8e7c95223dd5376756a0247fea2c128b11b15a82b0b89fb9a6b23d62df3b5",
+        "log_sha256": "963f8758a01d2a20464a03b6a51a00d5a4567d683d044392ca7fcce325f2c6a1",
+        "marker_count": 1,
+        "name": "pixelboats_pressure_checkpoint",
+        "negative_scope": "Unchanged original B2 format8 expectation; cumulative native format4 remains. This fixture is FAIL, not successful qualification.",
+        "raw_log_scratch_path": "/workspace/scratch/081358d8b52c/specialist-a-evidence/unconfigured-driver-candidate/pixelboats_pressure_checkpoint.log",
+        "retained_negative": true,
+        "stderr_sha256": "a111e2dcc99f5f1ac893eec43f65cb3022244640c0c5b5f18f10b1d4d27c711b",
+        "stdout_sha256": "9ed4f7c6ed93d4c739baceb033f9d39ce52881b5d4d3291bced7a3773dd36756",
+        "terminal_summary": [
+          "PIXELBOATS_PRESSURE_CHECKPOINT: 663 checks, 1 failures"
+        ],
+        "timeout_seconds": 180
+      }
+    ],
+    "unexpected_failure": false
+  },
+  "candidate_state": {
+    "checks": 312,
+    "failures": [],
+    "legacy_missing_marker": "configured semantics retained",
+    "records": [
+      {
+        "before_capture": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "capture_tick": 24,
+        "configured_disabled": false,
+        "continued": [
+          {
+            "source": {
+              "applied_flux": 589824,
+              "driver_ticks": 1,
+              "hash": "1928cd3cbc7d5ab1",
+              "last_delta_flux": 1024,
+              "phase": 1,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 1,
+            "target": {
+              "applied_flux": 589824,
+              "driver_ticks": 1,
+              "hash": "1928cd3cbc7d5ab1",
+              "last_delta_flux": 1024,
+              "phase": 1,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 1769472,
+              "driver_ticks": 2,
+              "hash": "81335f71fb5758c3",
+              "last_delta_flux": 2048,
+              "phase": 2,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 2,
+            "target": {
+              "applied_flux": 1769472,
+              "driver_ticks": 2,
+              "hash": "81335f71fb5758c3",
+              "last_delta_flux": 2048,
+              "phase": 2,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 3542016,
+              "driver_ticks": 3,
+              "hash": "7181027c88bbd35c",
+              "last_delta_flux": 3072,
+              "phase": 3,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 3,
+            "target": {
+              "applied_flux": 3542016,
+              "driver_ticks": 3,
+              "hash": "7181027c88bbd35c",
+              "last_delta_flux": 3072,
+              "phase": 3,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 5909504,
+              "driver_ticks": 4,
+              "hash": "73f7cfb6ff0e12fe",
+              "last_delta_flux": 4096,
+              "phase": 4,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 4,
+            "target": {
+              "applied_flux": 5909504,
+              "driver_ticks": 4,
+              "hash": "73f7cfb6ff0e12fe",
+              "last_delta_flux": 4096,
+              "phase": 4,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          }
+        ],
+        "dormant_ticks_after_reopen": 0,
+        "enabled_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "enabled_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "label": "unconfigured_immediate",
+        "reopened_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "reopened_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "restart": false,
+        "same_enable_command": {
+          "amplitude": 6.0,
+          "current": 0.25,
+          "enabled": true,
+          "period_ticks": 96,
+          "region": "[P: (416, 256), S: (8, 96)]"
+        }
+      },
+      {
+        "before_capture": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "capture_tick": 24,
+        "configured_disabled": false,
+        "continued": [
+          {
+            "source": {
+              "applied_flux": 589824,
+              "driver_ticks": 1,
+              "hash": "8613a8fa2bf5ac3e",
+              "last_delta_flux": 1024,
+              "phase": 1,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 1,
+            "target": {
+              "applied_flux": 589824,
+              "driver_ticks": 1,
+              "hash": "8613a8fa2bf5ac3e",
+              "last_delta_flux": 1024,
+              "phase": 1,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 1769472,
+              "driver_ticks": 2,
+              "hash": "f00269f0f5c0eeee",
+              "last_delta_flux": 2048,
+              "phase": 2,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 2,
+            "target": {
+              "applied_flux": 1769472,
+              "driver_ticks": 2,
+              "hash": "f00269f0f5c0eeee",
+              "last_delta_flux": 2048,
+              "phase": 2,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 3542016,
+              "driver_ticks": 3,
+              "hash": "58ff223291bb6c5f",
+              "last_delta_flux": 3072,
+              "phase": 3,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 3,
+            "target": {
+              "applied_flux": 3542016,
+              "driver_ticks": 3,
+              "hash": "58ff223291bb6c5f",
+              "last_delta_flux": 3072,
+              "phase": 3,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 5913600,
+              "driver_ticks": 4,
+              "hash": "eee805b8fe7b3ae5",
+              "last_delta_flux": 4096,
+              "phase": 4,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 4,
+            "target": {
+              "applied_flux": 5913600,
+              "driver_ticks": 4,
+              "hash": "eee805b8fe7b3ae5",
+              "last_delta_flux": 4096,
+              "phase": 4,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          }
+        ],
+        "dormant_ticks_after_reopen": 7,
+        "enabled_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "enabled_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "label": "unconfigured_delayed",
+        "reopened_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "reopened_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "restart": false,
+        "same_enable_command": {
+          "amplitude": 6.0,
+          "current": 0.25,
+          "enabled": true,
+          "period_ticks": 96,
+          "region": "[P: (416, 256), S: (8, 96)]"
+        }
+      },
+      {
+        "before_capture": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 24,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": false,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 31,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": false,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 31,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": false,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "capture_tick": 24,
+        "configured_disabled": true,
+        "continued": [
+          {
+            "source": {
+              "applied_flux": 10616832,
+              "driver_ticks": 1,
+              "hash": "18b87a2ea29eb657",
+              "last_delta_flux": 18432,
+              "phase": 32,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 1,
+            "target": {
+              "applied_flux": 10616832,
+              "driver_ticks": 1,
+              "hash": "18b87a2ea29eb657",
+              "last_delta_flux": 18432,
+              "phase": 32,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 20678656,
+              "driver_ticks": 2,
+              "hash": "20f690bbfd3d95b3",
+              "last_delta_flux": 17408,
+              "phase": 33,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 2,
+            "target": {
+              "applied_flux": 20678656,
+              "driver_ticks": 2,
+              "hash": "20f690bbfd3d95b3",
+              "last_delta_flux": 17408,
+              "phase": 33,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 30197760,
+              "driver_ticks": 3,
+              "hash": "c5d79963372f9bf0",
+              "last_delta_flux": 16384,
+              "phase": 34,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 3,
+            "target": {
+              "applied_flux": 30197760,
+              "driver_ticks": 3,
+              "hash": "c5d79963372f9bf0",
+              "last_delta_flux": 16384,
+              "phase": 34,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 39121920,
+              "driver_ticks": 4,
+              "hash": "79b65cb714e9e514",
+              "last_delta_flux": 15360,
+              "phase": 35,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 4,
+            "target": {
+              "applied_flux": 39121920,
+              "driver_ticks": 4,
+              "hash": "79b65cb714e9e514",
+              "last_delta_flux": 15360,
+              "phase": 35,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          }
+        ],
+        "dormant_ticks_after_reopen": 7,
+        "enabled_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 31,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "enabled_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 31,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "label": "configured_disabled_delayed",
+        "reopened_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 24,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": false,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "reopened_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 24,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": false,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "restart": false,
+        "same_enable_command": {
+          "amplitude": 6.0,
+          "current": 0.25,
+          "enabled": true,
+          "period_ticks": 96,
+          "region": "[P: (416, 256), S: (8, 96)]"
+        }
+      },
+      {
+        "before_capture": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "before_enable_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "capture_tick": 24,
+        "configured_disabled": false,
+        "continued": [
+          {
+            "source": {
+              "applied_flux": 589824,
+              "driver_ticks": 1,
+              "hash": "8613a8fa2bf5ac3e",
+              "last_delta_flux": 1024,
+              "phase": 1,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 1,
+            "target": {
+              "applied_flux": 589824,
+              "driver_ticks": 1,
+              "hash": "8613a8fa2bf5ac3e",
+              "last_delta_flux": 1024,
+              "phase": 1,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 1769472,
+              "driver_ticks": 2,
+              "hash": "f00269f0f5c0eeee",
+              "last_delta_flux": 2048,
+              "phase": 2,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 2,
+            "target": {
+              "applied_flux": 1769472,
+              "driver_ticks": 2,
+              "hash": "f00269f0f5c0eeee",
+              "last_delta_flux": 2048,
+              "phase": 2,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 3542016,
+              "driver_ticks": 3,
+              "hash": "58ff223291bb6c5f",
+              "last_delta_flux": 3072,
+              "phase": 3,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 3,
+            "target": {
+              "applied_flux": 3542016,
+              "driver_ticks": 3,
+              "hash": "58ff223291bb6c5f",
+              "last_delta_flux": 3072,
+              "phase": 3,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          },
+          {
+            "source": {
+              "applied_flux": 5913600,
+              "driver_ticks": 4,
+              "hash": "eee805b8fe7b3ae5",
+              "last_delta_flux": 4096,
+              "phase": 4,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            },
+            "step": 4,
+            "target": {
+              "applied_flux": 5913600,
+              "driver_ticks": 4,
+              "hash": "eee805b8fe7b3ae5",
+              "last_delta_flux": 4096,
+              "phase": 4,
+              "settings": {
+                "amplitude": 6.0,
+                "current": 0.25,
+                "enabled": true,
+                "period_ticks": 96,
+                "region": "[P: (416, 256), S: (8, 96)]"
+              },
+              "water": "25924320"
+            }
+          }
+        ],
+        "dormant_ticks_after_reopen": 7,
+        "enabled_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "enabled_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "e0f4e65b733cf8cd",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 6.0,
+            "current": 0.25,
+            "enabled": true,
+            "period_ticks": 96,
+            "region": "[P: (416, 256), S: (8, 96)]"
+          },
+          "water": "25924320"
+        },
+        "label": "unconfigured_delayed_restart",
+        "reopened_source": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "reopened_target": {
+          "applied_flux": 0,
+          "driver_ticks": 0,
+          "hash": "d4813abb782c6fff",
+          "last_delta_flux": 0,
+          "phase": 0,
+          "settings": {
+            "amplitude": 0.0,
+            "current": 0.0,
+            "enabled": false,
+            "period_ticks": 180,
+            "region": "[P: (0, 0), S: (0, 0)]"
+          },
+          "water": "25924320"
+        },
+        "restart": true,
+        "same_enable_command": {
+          "amplitude": 6.0,
+          "current": 0.25,
+          "enabled": true,
+          "period_ticks": 96,
+          "region": "[P: (416, 256), S: (8, 96)]",
+          "restart": true
+        }
+      }
+    ],
+    "refusals": {
+      "legacy": {
+        "after": {
+          "flooding": {
+            "cell_count": 168,
+            "generation": 2,
+            "owners": [],
+            "quantity": 0,
+            "tick": 18,
+            "version": 1
+          },
+          "generation": 2,
+          "native": {
+            "applied_flux": 0,
+            "driver_ticks": 0,
+            "hash": "0efda2a9e1581f1e",
+            "last_delta_flux": 0,
+            "phase": 2,
+            "settings": {
+              "amplitude": 0.0,
+              "current": 0.0,
+              "enabled": false,
+              "period_ticks": 180,
+              "region": "[P: (0, 0), S: (0, 0)]"
+            },
+            "water": "25924320"
+          },
+          "native_mask_reserved": 224
+        },
+        "before": {
+          "flooding": {
+            "cell_count": 168,
+            "generation": 2,
+            "owners": [],
+            "quantity": 0,
+            "tick": 16,
+            "version": 1
+          },
+          "generation": 2,
+          "native": {
+            "applied_flux": 0,
+            "driver_ticks": 0,
+            "hash": "1d66043eb24b1f03",
+            "last_delta_flux": 0,
+            "phase": 0,
+            "settings": {
+              "amplitude": 0.0,
+              "current": 0.0,
+              "enabled": false,
+              "period_ticks": 180,
+              "region": "[P: (0, 0), S: (0, 0)]"
+            },
+            "water": "25924320"
+          },
+          "native_mask_reserved": 224
+        },
+        "token": 1
+      },
+      "next_tick": {
+        "source": {
+          "flooding": {
+            "cell_count": 168,
+            "generation": 2,
+            "owners": [],
+            "quantity": 0,
+            "tick": 17,
+            "version": 1
+          },
+          "generation": 2,
+          "native": {
+            "applied_flux": 0,
+            "driver_ticks": 0,
+            "hash": "eb809b55e59617d1",
+            "last_delta_flux": 0,
+            "phase": 0,
+            "settings": {
+              "amplitude": 0.0,
+              "current": 0.0,
+              "enabled": false,
+              "period_ticks": 180,
+              "region": "[P: (0, 0), S: (0, 0)]"
+            },
+            "water": "25924320"
+          },
+          "native_mask_reserved": 262144
+        },
+        "target": {
+          "flooding": {
+            "cell_count": 168,
+            "generation": 2,
+            "owners": [],
+            "quantity": 0,
+            "tick": 17,
+            "version": 1
+          },
+          "generation": 2,
+          "native": {
+            "applied_flux": 0,
+            "driver_ticks": 0,
+            "hash": "eb809b55e59617d1",
+            "last_delta_flux": 0,
+            "phase": 0,
+            "settings": {
+              "amplitude": 0.0,
+              "current": 0.0,
+              "enabled": false,
+              "period_ticks": 180,
+              "region": "[P: (0, 0), S: (0, 0)]"
+            },
+            "water": "25924320"
+          },
+          "native_mask_reserved": 224
+        }
+      },
+      "rows": [
+        {
+          "after": {
+            "flooding": {
+              "cell_count": 168,
+              "generation": 2,
+              "owners": [],
+              "quantity": 0,
+              "tick": 16,
+              "version": 1
+            },
+            "generation": 2,
+            "native": {
+              "applied_flux": 0,
+              "driver_ticks": 0,
+              "hash": "1d66043eb24b1f03",
+              "last_delta_flux": 0,
+              "phase": 0,
+              "settings": {
+                "amplitude": 0.0,
+                "current": 0.0,
+                "enabled": false,
+                "period_ticks": 180,
+                "region": "[P: (0, 0), S: (0, 0)]"
+              },
+              "water": "25924320"
+            },
+            "native_mask_reserved": 224
+          },
+          "before": {
+            "flooding": {
+              "cell_count": 168,
+              "generation": 2,
+              "owners": [],
+              "quantity": 0,
+              "tick": 16,
+              "version": 1
+            },
+            "generation": 2,
+            "native": {
+              "applied_flux": 0,
+              "driver_ticks": 0,
+              "hash": "1d66043eb24b1f03",
+              "last_delta_flux": 0,
+              "phase": 0,
+              "settings": {
+                "amplitude": 0.0,
+                "current": 0.0,
+                "enabled": false,
+                "period_ticks": 180,
+                "region": "[P: (0, 0), S: (0, 0)]"
+              },
+              "water": "25924320"
+            },
+            "native_mask_reserved": 224
+          },
+          "defect": "nonbool_string",
+          "reason": "Liquid solver policy refused; running world preserved: malformed_policy: Checkpoint Water driver configured state must be boolean",
+          "token": 0,
+          "unchanged": true
+        },
+        {
+          "after": {
+            "flooding": {
+              "cell_count": 168,
+              "generation": 2,
+              "owners": [],
+              "quantity": 0,
+              "tick": 16,
+              "version": 1
+            },
+            "generation": 2,
+            "native": {
+              "applied_flux": 0,
+              "driver_ticks": 0,
+              "hash": "1d66043eb24b1f03",
+              "last_delta_flux": 0,
+              "phase": 0,
+              "settings": {
+                "amplitude": 0.0,
+                "current": 0.0,
+                "enabled": false,
+                "period_ticks": 180,
+                "region": "[P: (0, 0), S: (0, 0)]"
+              },
+              "water": "25924320"
+            },
+            "native_mask_reserved": 224
+          },
+          "before": {
+            "flooding": {
+              "cell_count": 168,
+              "generation": 2,
+              "owners": [],
+              "quantity": 0,
+              "tick": 16,
+              "version": 1
+            },
+            "generation": 2,
+            "native": {
+              "applied_flux": 0,
+              "driver_ticks": 0,
+              "hash": "1d66043eb24b1f03",
+              "last_delta_flux": 0,
+              "phase": 0,
+              "settings": {
+                "amplitude": 0.0,
+                "current": 0.0,
+                "enabled": false,
+                "period_ticks": 180,
+                "region": "[P: (0, 0), S: (0, 0)]"
+              },
+              "water": "25924320"
+            },
+            "native_mask_reserved": 224
+          },
+          "defect": "nonbool_integer",
+          "reason": "Liquid solver policy refused; running world preserved: malformed_policy: Checkpoint Water driver configured state must be boolean",
+          "token": 0,
+          "unchanged": true
+        },
+        {
+          "after": {
+            "flooding": {
+              "cell_count": 168,
+              "generation": 2,
+              "owners": [],
+              "quantity": 0,
+              "tick": 16,
+              "version": 1
+            },
+            "generation": 2,
+            "native": {
+              "applied_flux": 0,
+              "driver_ticks": 0,
+              "hash": "1d66043eb24b1f03",
+              "last_delta_flux": 0,
+              "phase": 0,
+              "settings": {
+                "amplitude": 0.0,
+                "current": 0.0,
+                "enabled": false,
+                "period_ticks": 180,
+                "region": "[P: (0, 0), S: (0, 0)]"
+              },
+              "water": "25924320"
+            },
+            "native_mask_reserved": 224
+          },
+          "before": {
+            "flooding": {
+              "cell_count": 168,
+              "generation": 2,
+              "owners": [],
+              "quantity": 0,
+              "tick": 16,
+              "version": 1
+            },
+            "generation": 2,
+            "native": {
+              "applied_flux": 0,
+              "driver_ticks": 0,
+              "hash": "1d66043eb24b1f03",
+              "last_delta_flux": 0,
+              "phase": 0,
+              "settings": {
+                "amplitude": 0.0,
+                "current": 0.0,
+                "enabled": false,
+                "period_ticks": 180,
+                "region": "[P: (0, 0), S: (0, 0)]"
+              },
+              "water": "25924320"
+            },
+            "native_mask_reserved": 224
+          },
+          "defect": "settings",
+          "reason": "Liquid solver policy refused; running world preserved: malformed_policy: Unconfigured checkpoint Water driver must retain canonical defaults and zero counters",
+          "token": 0,
+          "unchanged": true
+        },
+        {
+          "after": {
+            "flooding": {
+              "cell_count": 168,
+              "generation": 2,
+              "owners": [],
+              "quantity": 0,
+              "tick": 16,
+              "version": 1
+            },
+            "generation": 2,
+            "native": {
+              "applied_flux": 0,
+              "driver_ticks": 0,
+              "hash": "1d66043eb24b1f03",
+              "last_delta_flux": 0,
+              "phase": 0,
+              "settings": {
+                "amplitude": 0.0,
+                "current": 0.0,
+                "enabled": false,
+                "period_ticks": 180,
+                "region": "[P: (0, 0), S: (0, 0)]"
+              },
+              "water": "25924320"
+            },
+            "native_mask_reserved": 224
+          },
+          "before": {
+            "flooding": {
+              "cell_count": 168,
+              "generation": 2,
+              "owners": [],
+              "quantity": 0,
+              "tick": 16,
+              "version": 1
+            },
+            "generation": 2,
+            "native": {
+              "applied_flux": 0,
+              "driver_ticks": 0,
+              "hash": "1d66043eb24b1f03",
+              "last_delta_flux": 0,
+              "phase": 0,
+              "settings": {
+                "amplitude": 0.0,
+                "current": 0.0,
+                "enabled": false,
+                "period_ticks": 180,
+                "region": "[P: (0, 0), S: (0, 0)]"
+              },
+              "water": "25924320"
+            },
+            "native_mask_reserved": 224
+          },
+          "defect": "phase",
+          "reason": "Liquid solver policy refused; running world preserved: malformed_policy: Unconfigured checkpoint Water driver must retain canonical defaults and zero counters",
+          "token": 0,
+          "unchanged": true
+        },
+        {
+          "after": {
+            "flooding": {
+              "cell_count": 168,
+              "generation": 2,
+              "owners": [],
+              "quantity": 0,
+              "tick": 16,
+              "version": 1
+            },
+            "generation": 2,
+            "native": {
+              "applied_flux": 0,
+              "driver_ticks": 0,
+              "hash": "1d66043eb24b1f03",
+              "last_delta_flux": 0,
+              "phase": 0,
+              "settings": {
+                "amplitude": 0.0,
+                "current": 0.0,
+                "enabled": false,
+                "period_ticks": 180,
+                "region": "[P: (0, 0), S: (0, 0)]"
+              },
+              "water": "25924320"
+            },
+            "native_mask_reserved": 224
+          },
+          "before": {
+            "flooding": {
+              "cell_count": 168,
+              "generation": 2,
+              "owners": [],
+              "quantity": 0,
+              "tick": 16,
+              "version": 1
+            },
+            "generation": 2,
+            "native": {
+              "applied_flux": 0,
+              "driver_ticks": 0,
+              "hash": "1d66043eb24b1f03",
+              "last_delta_flux": 0,
+              "phase": 0,
+              "settings": {
+                "amplitude": 0.0,
+                "current": 0.0,
+                "enabled": false,
+                "period_ticks": 180,
+                "region": "[P: (0, 0), S: (0, 0)]"
+              },
+              "water": "25924320"
+            },
+            "native_mask_reserved": 224
+          },
+          "defect": "last_tick",
+          "reason": "Liquid solver policy refused; running world preserved: malformed_policy: Unconfigured checkpoint Water driver must retain canonical defaults and zero counters",
+          "token": 0,
+          "unchanged": true
+        },
+        {
+          "after": {
+            "flooding": {
+              "cell_count": 168,
+              "generation": 2,
+              "owners": [],
+              "quantity": 0,
+              "tick": 16,
+              "version": 1
+            },
+            "generation": 2,
+            "native": {
+              "applied_flux": 0,
+              "driver_ticks": 0,
+              "hash": "1d66043eb24b1f03",
+              "last_delta_flux": 0,
+              "phase": 0,
+              "settings": {
+                "amplitude": 0.0,
+                "current": 0.0,
+                "enabled": false,
+                "period_ticks": 180,
+                "region": "[P: (0, 0), S: (0, 0)]"
+              },
+              "water": "25924320"
+            },
+            "native_mask_reserved": 224
+          },
+          "before": {
+            "flooding": {
+              "cell_count": 168,
+              "generation": 2,
+              "owners": [],
+              "quantity": 0,
+              "tick": 16,
+              "version": 1
+            },
+            "generation": 2,
+            "native": {
+              "applied_flux": 0,
+              "driver_ticks": 0,
+              "hash": "1d66043eb24b1f03",
+              "last_delta_flux": 0,
+              "phase": 0,
+              "settings": {
+                "amplitude": 0.0,
+                "current": 0.0,
+                "enabled": false,
+                "period_ticks": 180,
+                "region": "[P: (0, 0), S: (0, 0)]"
+              },
+              "water": "25924320"
+            },
+            "native_mask_reserved": 224
+          },
+          "defect": "ticks",
+          "reason": "Liquid solver policy refused; running world preserved: malformed_policy: Unconfigured checkpoint Water driver must retain canonical defaults and zero counters",
+          "token": 0,
+          "unchanged": true
+        },
+        {
+          "after": {
+            "flooding": {
+              "cell_count": 168,
+              "generation": 2,
+              "owners": [],
+              "quantity": 0,
+              "tick": 16,
+              "version": 1
+            },
+            "generation": 2,
+            "native": {
+              "applied_flux": 0,
+              "driver_ticks": 0,
+              "hash": "1d66043eb24b1f03",
+              "last_delta_flux": 0,
+              "phase": 0,
+              "settings": {
+                "amplitude": 0.0,
+                "current": 0.0,
+                "enabled": false,
+                "period_ticks": 180,
+                "region": "[P: (0, 0), S: (0, 0)]"
+              },
+              "water": "25924320"
+            },
+            "native_mask_reserved": 224
+          },
+          "before": {
+            "flooding": {
+              "cell_count": 168,
+              "generation": 2,
+              "owners": [],
+              "quantity": 0,
+              "tick": 16,
+              "version": 1
+            },
+            "generation": 2,
+            "native": {
+              "applied_flux": 0,
+              "driver_ticks": 0,
+              "hash": "1d66043eb24b1f03",
+              "last_delta_flux": 0,
+              "phase": 0,
+              "settings": {
+                "amplitude": 0.0,
+                "current": 0.0,
+                "enabled": false,
+                "period_ticks": 180,
+                "region": "[P: (0, 0), S: (0, 0)]"
+              },
+              "water": "25924320"
+            },
+            "native_mask_reserved": 224
+          },
+          "defect": "applied_flux",
+          "reason": "Liquid solver policy refused; running world preserved: malformed_policy: Unconfigured checkpoint Water driver must retain canonical defaults and zero counters",
+          "token": 0,
+          "unchanged": true
+        },
+        {
+          "after": {
+            "flooding": {
+              "cell_count": 168,
+              "generation": 2,
+              "owners": [],
+              "quantity": 0,
+              "tick": 16,
+              "version": 1
+            },
+            "generation": 2,
+            "native": {
+              "applied_flux": 0,
+              "driver_ticks": 0,
+              "hash": "1d66043eb24b1f03",
+              "last_delta_flux": 0,
+              "phase": 0,
+              "settings": {
+                "amplitude": 0.0,
+                "current": 0.0,
+                "enabled": false,
+                "period_ticks": 180,
+                "region": "[P: (0, 0), S: (0, 0)]"
+              },
+              "water": "25924320"
+            },
+            "native_mask_reserved": 224
+          },
+          "before": {
+            "flooding": {
+              "cell_count": 168,
+              "generation": 2,
+              "owners": [],
+              "quantity": 0,
+              "tick": 16,
+              "version": 1
+            },
+            "generation": 2,
+            "native": {
+              "applied_flux": 0,
+              "driver_ticks": 0,
+              "hash": "1d66043eb24b1f03",
+              "last_delta_flux": 0,
+              "phase": 0,
+              "settings": {
+                "amplitude": 0.0,
+                "current": 0.0,
+                "enabled": false,
+                "period_ticks": 180,
+                "region": "[P: (0, 0), S: (0, 0)]"
+              },
+              "water": "25924320"
+            },
+            "native_mask_reserved": 224
+          },
+          "defect": "last_delta",
+          "reason": "Liquid solver policy refused; running world preserved: malformed_policy: Unconfigured checkpoint Water driver must retain canonical defaults and zero counters",
+          "token": 0,
+          "unchanged": true
+        },
+        {
+          "after": {
+            "flooding": {
+              "cell_count": 168,
+              "generation": 2,
+              "owners": [],
+              "quantity": 0,
+              "tick": 16,
+              "version": 1
+            },
+            "generation": 2,
+            "native": {
+              "applied_flux": 0,
+              "driver_ticks": 0,
+              "hash": "1d66043eb24b1f03",
+              "last_delta_flux": 0,
+              "phase": 0,
+              "settings": {
+                "amplitude": 0.0,
+                "current": 0.0,
+                "enabled": false,
+                "period_ticks": 180,
+                "region": "[P: (0, 0), S: (0, 0)]"
+              },
+              "water": "25924320"
+            },
+            "native_mask_reserved": 224
+          },
+          "before": {
+            "flooding": {
+              "cell_count": 168,
+              "generation": 2,
+              "owners": [],
+              "quantity": 0,
+              "tick": 16,
+              "version": 1
+            },
+            "generation": 2,
+            "native": {
+              "applied_flux": 0,
+              "driver_ticks": 0,
+              "hash": "1d66043eb24b1f03",
+              "last_delta_flux": 0,
+              "phase": 0,
+              "settings": {
+                "amplitude": 0.0,
+                "current": 0.0,
+                "enabled": false,
+                "period_ticks": 180,
+                "region": "[P: (0, 0), S: (0, 0)]"
+              },
+              "water": "25924320"
+            },
+            "native_mask_reserved": 224
+          },
+          "defect": "last_result",
+          "reason": "Liquid solver policy refused; running world preserved: malformed_policy: Unconfigured checkpoint Water driver must retain canonical defaults and zero counters",
+          "token": 0,
+          "unchanged": true
+        }
+      ]
+    }
+  },
+  "independent_reducer": {
+    "author_role": "Specialist C; independent reducer of Specialist A actual engine observations",
+    "repository_path": "tools/objectshard_m5/synthesis_qualification/reduce_driver_checkpoint_state.py",
+    "sha256": "9352b69bf6dad4081813d4fd582343c06ab6119ecbf85b74d4f75e855a65a773"
+  },
+  "independent_reduction": {
+    "actual_cases": 4,
+    "actual_native_water_quantity": 25924320,
+    "baseline_exit0_negative_rejected": true,
+    "baseline_rejection": "unconfigured_delayed: restored before_enable phase/native observation differs",
+    "corrupt_evidence_controls": [
+      "missing_case",
+      "duplicate_case",
+      "changed_dormant_interval",
+      "changed_capture_tick",
+      "changed_enable_command",
+      "restored_wrong_phase",
+      "continued_native_divergence",
+      "continued_water_loss",
+      "continued_input_divergence",
+      "source_trajectory_changed",
+      "missing_continued_step",
+      "focused_probe_disagreement",
+      "missing_refusal",
+      "malformed_capsule_admitted",
+      "refusal_changed_native",
+      "refusal_changed_generation",
+      "refusal_lost_reservation",
+      "refusal_changed_compartments",
+      "next_native_tick_diverged",
+      "legacy_semantics_changed"
+    ],
+    "corrupt_evidence_controls_rejected": 20,
+    "exact_enabled_native_continuation_steps": 16,
+    "focused_engine_checks": 312,
+    "legacy_missing_marker_phase_after_two_ticks": 2,
+    "malformed_capsules_refused": 9,
+    "next_tick_after_refusals_exact": true,
+    "ok": true,
+    "original_probe_checks": 199,
+    "original_source_observations_preserved": 32,
+    "schema": "cybersand.water-driver-checkpoint.independent-reduction.v1"
+  },
+  "limitations": [
+    "Local GCC 14/binutils diagnostic runtime with explicit toolchain drift; this is not a pinned hosted Windows/release qualification.",
+    "Independent reduction of A actual engine observations; C did not repeat the same engine campaign.",
+    "Original pressure checkpoint retains its cumulative B2 literal format assertion discrepancy; no pressure implementation or original oracle was modified.",
+    "Missing driver_configured marker intentionally preserves the historical configured interpretation; old capsules cannot recover an unrecorded never-configured distinction.",
+    "Ordinary boat installation explicitly requests restart=true. The counterexample concerns delayed first enable without restart through the supported native capsule API.",
+    "No joint qualification with the optional M5 contact-accounting increment is inferred."
+  ],
+  "schema": "cybersand.water-driver-checkpoint.independent-audit.v1",
+  "scope": "Optional native paired-checkpoint actuator-state correction; separate from the required mechanical foundation and required 174-check/26-adverse boat custody gate.",
+  "source_binding": {
+    "build_exit": 0,
+    "build_receipt_sha256": "71aac1f65899461e73516f64036b424db4a6afabe8de232e35663531170cd8b7",
+    "build_seconds": 202.5461652060003,
+    "canonical_source_map_sha256": "ecb4b8e74c14576df4bf29f7462e57847f0b9f977c1d41e75dbf227107e306f0",
+    "command": [
+      "bash",
+      "tools/build_native_extension.sh"
+    ],
+    "compiler": "g++-14 (Debian 14.2.0-19) 14.2.0",
+    "crlf_checkout_only_files": [
+      "tools/ci/actor_results_collector.ps1",
+      "tools/ci/check_windows_package_modules.ps1",
+      "tools/ci/stage_windows_vc_runtime.ps1",
+      "tools/ci/test_gen006_packaged_smoke.ps1",
+      "tools/ci/test_gen006_ramcache_packaged_smoke.ps1"
+    ],
+    "diagnostic_toolchain_drift": true,
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "fixture_commit": "61b14af162f38c9529c0a5521779f6431cf6545c",
+    "native_sha256": "528b33dc323c381ff9b81eb11803b899d431ea0315d04e5492664c708379e9df",
+    "producer_commit": "137607a1c848e76c6dfcf3225c2e758be2cbeaaa",
+    "producer_tree": "af851abe25b3e15af2809403a1c1c692f9a40876",
+    "rapier_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+    "raw_before_after_unchanged": true,
+    "rebase_proof": {
+      "implementation": "137607a1c848e76c6dfcf3225c2e758be2cbeaaa",
+      "paths": [
+        {
+          "candidate_sha256": "def0d03b74e7489518e469cfbf1c956d0f02c07de0579648bb68de7196e34dae",
+          "path": "godot/native_extension/cyber_native_cell_world.hpp",
+          "predecessor_sha256": "dd37d8eff06ce85ed649db1a9c9b1ea4c2ed4c665885d3c8e050bbed9bb66c5c",
+          "published_companion_predecessor_equal": true
+        },
+        {
+          "candidate_sha256": "73e0b9b9162804e6beb6b07c3961aedb9a2e56019e885af4e5c2fc3d7ea93a86",
+          "path": "godot/native_extension/cyber_prepared_liquid_world.hpp",
+          "predecessor_sha256": "8a27ad8dfcd2c643f794e53dfa1c35fc976d6ea914832f53208625d5c6615b71",
+          "published_companion_predecessor_equal": true
+        },
+        {
+          "candidate_sha256": "0f726dc2534edeadf8032e46bbfc2a0901be391900909e4134798160f0dd86c4",
+          "path": "godot/native_extension/pixelboats_checkpoint.inc",
+          "predecessor_sha256": "1143945fa86b3be5ce338f13a02eef6078a631aefbbd9e5e87e9904850a81ab5",
+          "published_companion_predecessor_equal": true
+        }
+      ],
+      "published_predecessor": "c8f5625833b0df2ec3aab7c8024552ab55313642"
+    },
+    "recorded_sources_match_producer": true,
+    "selected_environment": {
+      "CYBERSAND_ALLOW_TOOLCHAIN_DRIFT": "1",
+      "CYBERSAND_NATIVE_BUILD_EVIDENCE": "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-driver-build-v5/compiler",
+      "CYBERSAND_NATIVE_BUILD_JOBS": "2",
+      "CYBERSAND_NATIVE_OUTPUT": "/workspace/scratch/081358d8b52c/specialist-a-evidence/boat-driver-build-v5/libcybersand_native.linux.x86_64.so",
+      "GODOT_CPP_ROOT": "/workspace/scratch/b5ff5c354306/toolchain/godot-cpp",
+      "LINUX_CXX": "/usr/bin/g++-14"
+    },
+    "source_input_count": 1101,
+    "staged_fixture_dependencies": {
+      "scripts/microscenario_contract.gd": {
+        "commit": "137607a1c848e76c6dfcf3225c2e758be2cbeaaa",
+        "repository_path": "godot/scripts/microscenario_contract.gd",
+        "sha256": "40117a44ad8b154d2cc29ea6df5230576a2559357f5b08d8a7fe76a35e7e60ca"
+      },
+      "scripts/workbench_canvas_limits.gd": {
+        "commit": "137607a1c848e76c6dfcf3225c2e758be2cbeaaa",
+        "repository_path": "godot/scripts/workbench_canvas_limits.gd",
+        "sha256": "c165443fc83a37c1b87f5f5a2f3467ac365e6d09d8ad08404fae7fb102bc4de2"
+      },
+      "tests/fixtures/lcb/lcb.dam.water.freemass.reference.v1.json": {
+        "commit": "137607a1c848e76c6dfcf3225c2e758be2cbeaaa",
+        "repository_path": "godot/tests/fixtures/lcb/lcb.dam.water.freemass.reference.v1.json",
+        "sha256": "7c7c13125fcbf4e6f07317efa2190656840417c8ce328820adb7dfea7ba9f78e"
+      },
+      "tests/test_pixelboats_checkpoint.gd": {
+        "commit": "137607a1c848e76c6dfcf3225c2e758be2cbeaaa",
+        "repository_path": "godot/tests/test_pixelboats_checkpoint.gd",
+        "sha256": "3d91f69fe59135ed562a62dd565530ce2c1af933bd9839c750f8cea01745a79d"
+      },
+      "tests/test_pixelboats_driver_checkpoint_state.gd": {
+        "commit": "61b14af162f38c9529c0a5521779f6431cf6545c",
+        "repository_path": "godot/tests/test_pixelboats_driver_checkpoint_state.gd",
+        "sha256": "3fd197e9f39e82f813e7b39b97d4bd9947b3519f8dc71b62946f103be8671b3d"
+      },
+      "tests/test_unconfigured_boat_driver_probe.gd": {
+        "commit": "61b14af162f38c9529c0a5521779f6431cf6545c",
+        "repository_path": "tools/mechanical_foundation_010b/probes/unconfigured_driver_probe.gd",
+        "sha256": "3348e2378f8f287a9b0b042eca7f501ca59ec959f55ec9f92ccacaf166122e2f"
+      }
+    }
+  }
+}

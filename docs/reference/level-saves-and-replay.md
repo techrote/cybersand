@@ -72,8 +72,14 @@ calls keep their defaults; Wave6 uses its serialized witness settings. The nativ
 198-slot material catalogue, full botanical state, eight-byte Cell and existing
 32,768 terrain rectangle limit are retained. These changes do not extend the
 older CYSD1 wire format, serialize Rapier caches or prove arbitrary future input
-replay. The qualified original boat checkpoint configures its driver; equivalence
-of future commands after restoring a never-configured driver remains unqualified.
+replay. The qualified original boat checkpoint configures its driver. A separate
+optional [correction 548b1b37](https://github.com/techrote/cybersand/commit/548b1b373c472589f55d7ceca92ff6e1e54e3388) after companion `c8f5625833b0df2ec3aab7c8024552ab55313642`
+preserves a new capsule's explicit `driver_configured` state, including the first
+enable after stopped continuation. Without that correction, the frozen `665d…`
+runtime has an actual delayed-first-enable phase divergence. Missing markers in
+older capsules retain their historical configured interpretation; they cannot
+recover a distinction never recorded. The [optional audit](../audits/cumulative-development-baseline-010b/unconfigured-driver-checkpoint.md)
+records the exact source, counterexample, controls and compatibility boundary.
 
 The [adapter audit](../audits/cumulative-development-baseline-010b/shared-boat-adapter-guards.md)
 and [schema audit](../audits/cumulative-development-baseline-010b/shared-boat-schema-consistency.json)

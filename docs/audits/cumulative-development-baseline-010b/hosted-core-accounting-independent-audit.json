@@ -1,0 +1,1208 @@
+{
+  "artifacts": [
+    {
+      "expires_at": "2027-03-12T03:37:02Z",
+      "id": 16594989178,
+      "name": "mechanical-010b-invariants-48926109486-1",
+      "role": "invariants",
+      "size_in_bytes": 65721127,
+      "url": "https://github.com/techrote/cybersand/actions/runs/48926109486/artifacts/16594989178",
+      "zip_sha256": "6c261991ed74ed7b8540aed904e0102dd770ef2ee07ad06cc5f60f0d2af2c35b"
+    },
+    {
+      "expires_at": "2027-03-12T03:37:02Z",
+      "id": 16596182559,
+      "name": "mechanical-010b-native-linux-48926109486-1",
+      "role": "native-linux",
+      "size_in_bytes": 3462867,
+      "url": "https://github.com/techrote/cybersand/actions/runs/48926109486/artifacts/16596182559",
+      "zip_sha256": "70b16468209f48edea2cb3c5a79c65305890a8261ebf5d36eb96205fa92e1b52"
+    },
+    {
+      "expires_at": "2027-03-12T03:37:02Z",
+      "id": 16595049478,
+      "name": "mechanical-010b-native-windows-48926109486-1",
+      "role": "native-windows",
+      "size_in_bytes": 3643168,
+      "url": "https://github.com/techrote/cybersand/actions/runs/48926109486/artifacts/16595049478",
+      "zip_sha256": "a37232e382b8e7f7fafba0ea12be5caf3d75bb6dbc912487e4c0c13d2860085b"
+    },
+    {
+      "expires_at": "2027-03-12T03:37:02Z",
+      "id": 16596008231,
+      "name": "mechanical-010b-engine-linux-48926109486-1",
+      "role": "engine-linux",
+      "size_in_bytes": 18505182,
+      "url": "https://github.com/techrote/cybersand/actions/runs/48926109486/artifacts/16596008231",
+      "zip_sha256": "e626e89074e64c36c242f6aa3e550432dee034e533f83eca8124817a735e78bc"
+    },
+    {
+      "expires_at": "2027-03-12T03:37:02Z",
+      "id": 16595264168,
+      "name": "mechanical-010b-engine-windows-48926109486-1",
+      "role": "engine-windows",
+      "size_in_bytes": 18489988,
+      "url": "https://github.com/techrote/cybersand/actions/runs/48926109486/artifacts/16595264168",
+      "zip_sha256": "ebd8b07b344786805d52d1d4440654dc1ed6357ad07a2943be7e01e4f6e4d6e7"
+    }
+  ],
+  "audit_completed_at": "2026-12-12T04:10:30.896541+00:00",
+  "audit_environment_limitation": {
+    "exit_code": 130,
+    "historical_backend_registry_validation": "Executed successfully by both frozen hosted jobs; no local repeat claimed",
+    "interrupted_local_provenance_reads": 2,
+    "reason": "The retained backend verifier traversed the historical application registry and hydrated unrelated old Git blobs; these local preflights were interrupted, with no test failure or pass inferred"
+  },
+  "full_m5_qualification": false,
+  "full_marine_qualification": false,
+  "full_wave_flow_qualification": false,
+  "jobs": [
+    {
+      "conclusion": "success",
+      "id": 150476881170,
+      "name": "native-invariants",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "id": 150476881485,
+      "name": "native-build (windows)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "id": 150476881660,
+      "name": "native-build (linux)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "id": 150479077179,
+      "name": "engine-windows (windows, https://github.com/godotengine/godot-builds/releases/download/4.7-stable...",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "id": 150479077295,
+      "name": "engine-linux (linux, https://github.com/godotengine/godot-builds/releases/download/4.7-stable/God...",
+      "status": "completed"
+    }
+  ],
+  "limits": [
+    "Standalone native controls ran on Linux; Windows qualification here uses the separately built PE GDExtension and Windows engine fixtures",
+    "Contact erasure and support-wake lifecycle have engine assertions only, with no independent reducer in this dispatcher",
+    "No cross-platform trajectory identity, full vehicle application, comprehensive CCD or full M5/405-case scientific qualification is claimed",
+    "First contact-only candidate support-counter failure and historical native contact/cut failures remain in objectshard-corrections evidence",
+    "No automatic workflow rerun, source change, runtime promotion or mainline merge was performed"
+  ],
+  "method": [
+    "Matched every Actions artifact to this run, attempt and frozen source; rehashed every ZIP against the API digest",
+    "Rehashed actual retained ELF/PE binaries, same-build manifests, build custody and every raw process log",
+    "Compared all 2109 supplemental source inputs and all four qualification apparatus files against the frozen checkout",
+    "Verified 185 native source inputs and 64 compiled include inputs per platform through the original source-bound verifier",
+    "Independently hashed the pinned official Godot archives and executables; matched hosted engine identities and retained Rapier selection",
+    "Independently rehashed current Linux and Windows Rapier bytes against frozen manifest/LFS hashes; recovered the Windows bytes from their original retained artifact without replaying its historical application registry",
+    "Reparsed complete original logs and terminal records; replayed every registered independent reducer and exactly the adverse controls selected by the frozen campaign",
+    "Verified all ten M5 specimens and all eight M5 reducer files are byte-identical to b9c2bce5da53e061b402cc9865c7cfef3d58e0b7",
+    "Preserved complete continuing-stress references and their original 91 MB raw log; no physical records were removed"
+  ],
+  "native_invariants": {
+    "apparatus": {
+      ".github/workflows/cumulative-mechanical-foundation-010b.yml": "47d0aa7599331768e6f69033b0a0d87426dcc17bb6b17b54261668ae1012d900",
+      "tools/mechanical_foundation_010b/campaign-request.json": "e79ebc5a3af22cee7b49d0648c6aa4b097c2df57f917ac071d440b5e148c5849",
+      "tools/mechanical_foundation_010b/qualify_native.py": "5a3a6c9df746ab8f6ea7aa0890562c5fcd4b40db163cdfdebc25f4da1239d83d",
+      "tools/mechanical_foundation_010b/qualify_shared.py": "254e2d10097e7f195a64c745613838682d7c5259a283e77d0cf6348140e84b9d"
+    },
+    "campaign_sha256": "d182c0337b6530c24d4df3515bb6316e93b20fb638d85f9c8724424cb00fb982",
+    "commands_verified": 25,
+    "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "full_m5_qualification": false,
+    "full_marine_qualification": false,
+    "full_wave_flow_qualification": false,
+    "independent_auditor": "010B specialist B",
+    "known_negative_controls": [
+      {
+        "binary_sha256": "ebacdb6968c6312879c7252a4c2ac90ed96e1cd346c7bf4b961c9fd4c4979706",
+        "binary_size": 13055488,
+        "failure": "MARINE_WATER FAILED after 3014: global PF repair budget changed",
+        "joined": true,
+        "label": "marine-original-known-negative",
+        "log_sha256": "dad64b58b303ac110b84f42b447eb627e4d95a98dbacb70d42a1b16f04f72106",
+        "predecessor_evidence": "docs/audits/cumulative-development-baseline-010b/shared-boat-native-core.json",
+        "qualified": false,
+        "returncode": 1,
+        "status": "fail"
+      }
+    ],
+    "positive_native_controls": [
+      {
+        "binary_sha256": "5f5606690b11731a2dda1167cb98c215113f91ea14c8ac93fdad04bc6ad2c6aa",
+        "binary_size": 33328,
+        "checks": 134455,
+        "joined": true,
+        "label": "material-descriptor",
+        "log_sha256": "c5c67423c63e54661701e6b056799a2e47286274a7b3e16247f7fddd375b38ef",
+        "returncode": 0,
+        "status": "pass"
+      },
+      {
+        "binary_sha256": "f3cd84cd09060ea4eb36c2ce6ef82ada39f917100342d7e02f58079dd48c27eb",
+        "binary_size": 21056,
+        "checks": 13,
+        "joined": true,
+        "label": "support-wake-graph",
+        "log_sha256": "ea4e4420a83738e5eeeb40986fe27207be7410f717e8f23293c4d8ab5a1b3764",
+        "returncode": 0,
+        "status": "pass"
+      },
+      {
+        "binary_sha256": "3778aa5f8eba7a93410f084c16ac2002efc7e982865b678465d7a1ab6201a5d4",
+        "binary_size": 18979296,
+        "checks": 1296,
+        "joined": true,
+        "label": "material-compatibility",
+        "log_sha256": "50372d3d40a985f1063c0723daf7b0b27edd953c88cfa86cf263843039b056d1",
+        "returncode": 0,
+        "status": "pass"
+      },
+      {
+        "binary_sha256": "7b024bd9e99e0438ef4a4caacefabfd7e52b8014a5d3c7b3108d907a7aa5ee29",
+        "binary_size": 13828808,
+        "checks": 63606,
+        "joined": true,
+        "label": "cumulative-mechanical",
+        "log_sha256": "b40c6b052f6ff14674b6fa8160cc9a544dbc8f8661d91ebc55840ea61cdce9de",
+        "returncode": 0,
+        "status": "pass"
+      },
+      {
+        "absent_support_not_counted": true,
+        "binary_sha256": "4014c8f653da9a6b423496170d96ccda65e2960008444a2802a90c31a150d871",
+        "binary_size": 18247928,
+        "cases": 18,
+        "checks": 1860,
+        "joined": true,
+        "label": "prepared-support",
+        "log_sha256": "416eb39d87299e5c99a1a4233a87aceb92e35a4861fe22093de7b560e3c7bdfb",
+        "material_custody": "PASS",
+        "pending_retry": "REFUSED",
+        "returncode": 0,
+        "status": "pass",
+        "withdrawn_support_retained": true
+      },
+      {
+        "binary_sha256": "01c2f782a58ac574f413c3e6b8a9d50f2bbfba580238c27fc691845cc0769cd9",
+        "binary_size": 13055680,
+        "checks": 36096,
+        "joined": true,
+        "label": "mechanical-water-substrate",
+        "log_sha256": "3e2789f1ed8d23a029d96f4fd6609d575ead711ea880548870007deb697ca9b6",
+        "returncode": 0,
+        "status": "pass"
+      },
+      {
+        "binary_sha256": "ebe9e86e97ea078db350ccc8ddb1dd3ace83b7c90dab817e89ad3e5e5a2bc494",
+        "binary_size": 13055200,
+        "checks": 2903,
+        "joined": true,
+        "label": "hydromechanics",
+        "log_sha256": "b276335377972876e56f0011c15cab4c47a2104af92a34375d2147ea92eff75d",
+        "returncode": 0,
+        "status": "pass"
+      },
+      {
+        "binary_sha256": "0352cb59b90b45ac8541893bb927c85545dc538b25e6dd9666e5be3caab98d47",
+        "binary_size": 13044264,
+        "checks": 188819,
+        "joined": true,
+        "label": "pixelboat-compartments",
+        "log_sha256": "ca812665346c21a9577f0827d94b3d137dcef4a4cf2dc508517d5c5231b01d3a",
+        "relaxation_ticks": 12600,
+        "returncode": 0,
+        "status": "pass",
+        "transfer_cycles": 10000
+      },
+      {
+        "binary_sha256": "446316e945c85fae07bcc81b3977a27e875e84aa47ab7b15c70cebbd483898d4",
+        "binary_size": 13035136,
+        "captured_tick": 180,
+        "exact_hash": true,
+        "exact_water": true,
+        "joined": true,
+        "label": "wave-checkpoint",
+        "log_sha256": "19e8723268a9641bfe612d1deaf3274bab06b80d3c0988f286df1ee84e437a43",
+        "resumed_ticks": 128,
+        "returncode": 0,
+        "spill_mask_combinations": 4,
+        "status": "pass",
+        "worker_transition": "4_to_1"
+      },
+      {
+        "binary_sha256": "ff472c5707bfb2540b754b0ae8ae2c4c5f66a569195eed2b894a1f986a529b5f",
+        "binary_size": 13025816,
+        "checks": 234,
+        "exact_hash": true,
+        "exact_payload": true,
+        "joined": true,
+        "label": "wave-cumulative-material-checkpoint",
+        "log_sha256": "34c305a77f713bde3331abe0f7227ec8e0cc86445dda1f63be9023a2269d2909",
+        "resumed_ticks": 8,
+        "returncode": 0,
+        "species": 31,
+        "status": "pass",
+        "wave_modes": [
+          0,
+          1
+        ]
+      },
+      {
+        "binary_sha256": "823b6964725df969f5052cfbd8523247ff035f5f6e52347bb030507759274da4",
+        "binary_size": 13038008,
+        "checks": 30,
+        "joined": true,
+        "label": "marine-inlet-boundary",
+        "log_sha256": "43b2030a09570d1df8d7650d53f14a9cef63be657f093090456a4135d7a4f6e9",
+        "returncode": 0,
+        "status": "pass"
+      },
+      {
+        "binary_sha256": "27bd7a79024359828c31e51ae25050db5848af80b8076549c1013d7a23bf140f",
+        "binary_size": 14921168,
+        "executed_original_tests": 4,
+        "filter": "external Water",
+        "joined": true,
+        "label": "water-actuator",
+        "log_sha256": "94ddc5eac9b55e458e48623a9fe59e95d7ab73522dd3963765a25557e92ab523",
+        "original_registered_tests": 38,
+        "returncode": 0,
+        "status": "pass"
+      }
+    ],
+    "scope": "Twelve positive standalone native controls on pinned GCC13 Linux; full original marine suite remains failed and unqualified",
+    "source": "702ade8cf50921bbabab4b5cbeeed4dfe9c143f2",
+    "source_files_verified": 2109,
+    "status": "PASS_FOR_REGISTERED_FOCUSED_SCOPE",
+    "toolchain_drift": false,
+    "tree": "7c24022a386b9f6d6c65635c533c707cb12ffbbf"
+  },
+  "overall_status": "PASS_FOR_REGISTERED_FOCUSED_SCOPE",
+  "physical_owner_acceptance": false,
+  "pinned_backend_bytes": {
+    "linux": {
+      "format": "ELF x86_64",
+      "origin": "Existing retained materialization; exact frozen manifest and Git LFS object",
+      "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+      "size": 117219088
+    },
+    "scope": "Actual selected backend bytes rehashed; no historical application registry replay or runtime promotion",
+    "source": "702ade8cf50921bbabab4b5cbeeed4dfe9c143f2",
+    "windows": {
+      "format": "PE x86_64",
+      "member": "backend/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "original_artifact_id": 15663767459,
+      "original_artifact_run_id": 46987534903,
+      "original_artifact_source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+      "original_artifact_zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3",
+      "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+      "size": 9985536
+    }
+  },
+  "pinned_engine_bytes": {
+    "linux": {
+      "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+      "archive_size": 75664355,
+      "binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+    },
+    "scope": "Official archive bytes independently hashed; no engine execution or runtime promotion",
+    "source": "702ade8cf50921bbabab4b5cbeeed4dfe9c143f2",
+    "windows": {
+      "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+      "archive_size": 83764371,
+      "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8"
+    }
+  },
+  "platforms": {
+    "linux": {
+      "engine": {
+        "campaigns": {
+          "m5": {
+            "adverse_controls_rejected": 129,
+            "campaign_sha256": "38d7aa5ff6decf96fe7c1c4494779998920299b887ec1c14f3b0e6904e0d720a",
+            "cases": [
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 448,
+                "engine_process_verified": true,
+                "independent_reducer": true,
+                "independently_reproduced_reduction": true,
+                "original_reducer_byte_identical_to_b9c": true,
+                "original_specimen_byte_identical_to_b9c": true,
+                "qualification_scope": "Original assertions plus independently reproduced reducer",
+                "raw_log_sha256": "1ff6644eab2d99a4397cb011e2702658c43b16f090825f6e941313b6e485e2a5",
+                "reducer_path": "tools/objectshard_m5/synthesis_qualification/reduce_auxiliary.py",
+                "reducer_schema": "cybersand.m5.disabled-independent-reduction.v1",
+                "reducer_sha256": "799ea432c6b85db00e299f0c98d6dee5fa205207264d72a687c78db7e2dd3015",
+                "reduction_sha256": "bd560fe0d2cac93f309ff8b64dec62424e7cab189f512bdd79472f6cebc9ecbd",
+                "reproduced_reduction_canonical_sha256": "f90b33bc637028e5ff56f0ca389885bd2730bf9bfb5d3969948babc877b864f2",
+                "terminal_sha256": "e2b285be90ae54b49247fea23ead0aa6b74a6e37421f7f88a3c2335a1ada7d48",
+                "test": "test_object_shard_m5_disabled.gd",
+                "test_sha256": "5863a94234f0e26eef6b40fbbd5bb3ef9ba3195e19795137849be5f8a87a917a"
+              },
+              {
+                "adverse_controls_rejected": 28,
+                "checks": 1651,
+                "engine_process_verified": true,
+                "independent_reducer": true,
+                "independently_reproduced_reduction": true,
+                "original_reducer_byte_identical_to_b9c": true,
+                "original_specimen_byte_identical_to_b9c": true,
+                "qualification_scope": "Original assertions plus independently reproduced reducer",
+                "raw_log_sha256": "f6e74c1818405affeaa4ca8ede4c40c5bfc8464b8112de902457004d0750bc05",
+                "reducer_path": "tools/objectshard_m5/synthesis_qualification/reduce_continuing_mixed.py",
+                "reducer_schema": "cybersand.m5.renaissance-continuing-mixed-reduction.v1",
+                "reducer_sha256": "2c02850e3793e16452f9b3474b852b79d5df162cf1ccdaeb9f8be3eeb9b72d22",
+                "reduction_sha256": "1257a33faf23a40ce1321bc665401fcd178c8edffc43a50764a6165bfe71fc5b",
+                "reproduced_reduction_canonical_sha256": "124b82f064720cc7863ce0f9c01d01949cddeaf7494dbb73040f8df25ce1dbb5",
+                "terminal_sha256": "2d5f010a9aade309d8f30fd8ddc69ba0cff39c2c9863a4440fa7f75903706d82",
+                "test": "test_object_shard_m5_continuing_mixed.gd",
+                "test_sha256": "f6c0304310ff0ff86203ed1b5ec5a88cb8b36ac18e4e049e58860a6950bf336e"
+              },
+              {
+                "adverse_controls_rejected": 22,
+                "checks": 410,
+                "engine_process_verified": true,
+                "independent_reducer": true,
+                "independently_reproduced_reduction": true,
+                "original_reducer_byte_identical_to_b9c": true,
+                "original_specimen_byte_identical_to_b9c": true,
+                "qualification_scope": "Original assertions plus independently reproduced reducer",
+                "raw_log_sha256": "dd7621ed45f3df7f31469392fbf104abb738fd8cebb8da592c7b58ff01bcf7ea",
+                "reducer_path": "tools/objectshard_m5/synthesis_qualification/reduce_cut_geometry_boundaries.py",
+                "reducer_schema": "cybersand.m5.renaissance-cut-geometry-boundaries-reduction.v1",
+                "reducer_sha256": "1078e9f4cb212ec975c0b88b39d888bb81a0fd347f0062a1901d9149891d96f7",
+                "reduction_sha256": "fbbc8a6785146d6287a57719a48c0c09859bdbb1cc843df68478069ebb04ffd1",
+                "reproduced_reduction_canonical_sha256": "42839e37f45adb019df19bd3de39a245183bae7c29a4e7698abe96e6b9dcfa2d",
+                "terminal_sha256": "df99800e6aa6092413708e5974ce008a13013ce41448f7f4fb4bc1cbf808cdbe",
+                "test": "test_object_shard_m5_cut_geometry_boundaries.gd",
+                "test_sha256": "6780587c7fbc4f493e376d4f892895f82868844cf28d366147f3f163643b2c86"
+              },
+              {
+                "adverse_controls_rejected": 21,
+                "checks": 20542,
+                "engine_process_verified": true,
+                "independent_reducer": true,
+                "independently_reproduced_reduction": true,
+                "original_reducer_byte_identical_to_b9c": true,
+                "original_specimen_byte_identical_to_b9c": true,
+                "qualification_scope": "Original assertions plus independently reproduced reducer",
+                "raw_log_sha256": "f67d6459e00f43b1fec3ef92e285a449aa96d913d0c211a560752e01f312da03",
+                "reducer_path": "tools/objectshard_m5/native_debris/reduce_native_contact_support.py",
+                "reducer_schema": "cybersand.m5.native-completed-support-reduction.v1",
+                "reducer_sha256": "fdbea5a0fa2defa6049c510b2edaf60df4203094d3139014d7dd32e8d5f09fae",
+                "reduction_sha256": "f5a86359c45792d143c2ccfcb7b95b31ca248f399ba7c49f92551609f7757825",
+                "reproduced_reduction_canonical_sha256": "087468f502672b9d482d3f810a7ba13414d59190cf753b2843ed3ed2e485fa5e",
+                "terminal_sha256": "64f72437ccd0d0e367859db6291d233e183758c981a51e009b5819561a97214d",
+                "test": "test_object_shard_m5_native_contact_support.gd",
+                "test_sha256": "fef0a01a7df35746fb8a3fd44ae3f21c75148476a28ad57e924a47f80ec7c3cf"
+              },
+              {
+                "adverse_controls_rejected": 21,
+                "checks": 541,
+                "engine_process_verified": true,
+                "independent_reducer": true,
+                "independently_reproduced_reduction": true,
+                "original_reducer_byte_identical_to_b9c": true,
+                "original_specimen_byte_identical_to_b9c": true,
+                "qualification_scope": "Original assertions plus independently reproduced reducer",
+                "raw_log_sha256": "2972ea4f7f453b147b1d42e0f02fcde34176aa1fd36d99bef728ee89e103f5ce",
+                "reducer_path": "tools/objectshard_m5/synthesis_qualification/reduce_recut_retirement_reuse.py",
+                "reducer_schema": "cybersand.m5.recut-natural-retirement-reuse.v1",
+                "reducer_sha256": "8eb4043ceb3dedc9ed48893c107fe376aec28e2ea23b8e98c989f42c2d622baa",
+                "reduction_sha256": "7964c04fbd8102464cacf4162b26d6fa242a22b97681373130078ba3c13201c9",
+                "reproduced_reduction_canonical_sha256": "ebda5c91b901e24ba9b8fa83bc8d864737b0a6768ab786ef84eb4a50b39e936d",
+                "terminal_sha256": "5a42cba4e2422092173f2dd06af98d6f7e46b90e508297fb7244ae45476e0876",
+                "test": "test_object_shard_m5_recut_retirement_reuse.gd",
+                "test_sha256": "5b442dabb3ae5627df0fef0ad5802d74f88a3b5a3797ef9659a2574c8711ae16"
+              },
+              {
+                "adverse_controls_rejected": 20,
+                "checks": 1022,
+                "engine_process_verified": true,
+                "independent_reducer": true,
+                "independently_reproduced_reduction": true,
+                "original_reducer_byte_identical_to_b9c": true,
+                "original_specimen_byte_identical_to_b9c": true,
+                "qualification_scope": "Original assertions plus independently reproduced reducer",
+                "raw_log_sha256": "79508d059b9db47415825dbb6b72ac51bb4ebaae577e8ed097073bd806b84269",
+                "reducer_path": "tools/objectshard_m5/synthesis_qualification/reduce_recut_continuing_stress.py",
+                "reducer_schema": "cybersand.m5.recut-continuing-stress-reduction.v1",
+                "reducer_sha256": "32421330f4f2f51c000dbe6f47aa45c386de289be049b6362ddaf44de061eb5f",
+                "reduction_sha256": "a7e85d4a7b4046a1aad87999d6f265e9ed1f5975e0d08ab7f35726a160607888",
+                "reproduced_reduction_canonical_sha256": "18c170574da5195c33f07c107f49ea875e872793dac9b97f0e896091b3e112e9",
+                "terminal_sha256": "97dc1de0b9d431c93e6529b3c77496f5fb9eed8607dc50dd36a4184e0203571b",
+                "test": "test_object_shard_m5_recut_continuing_stress.gd",
+                "test_sha256": "647149adddf5d47e4384509da8eeeecd7f648b3232ef22830b5e30976a3adb0f"
+              },
+              {
+                "adverse_controls_rejected": 17,
+                "checks": 289,
+                "engine_process_verified": true,
+                "independent_reducer": true,
+                "independently_reproduced_reduction": true,
+                "original_reducer_byte_identical_to_b9c": true,
+                "original_specimen_byte_identical_to_b9c": true,
+                "qualification_scope": "Original assertions plus independently reproduced reducer",
+                "raw_log_sha256": "4f0a9e49b9bd9397d31f33fb70eb2fedf34dbb26f49aab99c8b5d67ce2dad1e2",
+                "reducer_path": "tools/objectshard_m5/synthesis_qualification/reduce_compact_ui_cancel.py",
+                "reducer_schema": "cybersand.m5.compact-ui-cancel.independent.v3",
+                "reducer_sha256": "aa4956ebaa72b04aed45767eec88e32e5b21cc5d74bb7448d0b00989daee8d57",
+                "reduction_sha256": "209b370c0481456e69138393887a08361ef94412d944b1a3191e599a1d78832e",
+                "reproduced_reduction_canonical_sha256": "be6a07a4f1738c59410b36da30af0007cb65fabb53d92b6e9d5b37f8c7c19e29",
+                "terminal_sha256": "bff1009e8b332d17b0f88ec5cb4bbee35a45389befcc57e672257ee25d8708c0",
+                "test": "test_object_shard_m5_compact_ui_cancel.gd",
+                "test_sha256": "e8face23a205fd63f4c4ffb5bbb63ba102a6600a08fff541c3eb87c6f291dfd9"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 598,
+                "engine_process_verified": true,
+                "independent_reducer": true,
+                "independently_reproduced_reduction": true,
+                "original_reducer_byte_identical_to_b9c": true,
+                "original_specimen_byte_identical_to_b9c": true,
+                "qualification_scope": "Original assertions plus independently reproduced reducer",
+                "raw_log_sha256": "270f042a82e573d5ba222986ac46cafe0804863ea8ad0c10006bead85fd2d3f9",
+                "reducer_path": "tools/objectshard_m5/synthesis_qualification/reduce_material_eligibility.py",
+                "reducer_schema": "cybersand.m5.material-eligibility-reduction.v1",
+                "reducer_sha256": "00c084ecc09eab41a3358937a6b692f43340947e8de3866ec4647e4c6704d137",
+                "reduction_sha256": "baf844229d5abee01c2684a9331ddb7134c0a83c467209bd9f46509d24383a72",
+                "reproduced_reduction_canonical_sha256": "457ab112ac766073568d83a0306aeaabb3cd41943cd382a8cdfe506cc32c3af5",
+                "terminal_sha256": "0f9ded99700c88380806f94f689c3d2bd53273eadec5f1ccaa7473f4f5f70e86",
+                "test": "test_object_shard_m5_material_eligibility.gd",
+                "test_sha256": "44ca675b82840f302b61f187f47a7e9e77e6f1eb2607985fc44f836f0133e784"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 1449,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "original_specimen_byte_identical_to_b9c": true,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "8e43e9ccf2bc729e6b870e1ef5fcfcd2e065aedc05a200f4e12fd92595dc4532",
+                "terminal_sha256": "82e90f4e2c0dc44e2d350ce83f2930269e80110f4e5954f7ac397cc2d0008a1a",
+                "test": "test_object_shard_m5_contact_erasure.gd",
+                "test_sha256": "2d1a1be8ea46c35e79ad83517a18989c9108929ec99afb925e4b1302b115d5f6"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 395,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "original_specimen_byte_identical_to_b9c": true,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "f3be2560b3c55503f13e59f17f5f1e262e72d379506de13490636adc0fded927",
+                "terminal_sha256": "e0db0d98e11f2726d51cd2646bbde2705415bbdc54258a9ef91fbfeaa9d4d646",
+                "test": "test_object_shard_m5_support_wake_lifecycle.gd",
+                "test_sha256": "04102e7dea207a76648ef4f576f0585edc546d0973ee59ad824aacf952c00d23"
+              }
+            ],
+            "engine_checks": 27345,
+            "independently_reproduced_reducers": 8,
+            "runtime": {
+              "backend_bytes_independently_rehashed": true,
+              "backend_custody": "Actual retained backend bytes independently rehashed and matched to hosted readback, frozen manifest and Git LFS pointer; historical registry verification was executed by the frozen hosted jobs, not repeated locally",
+              "backend_manifest_sha256": "4d6f29c2dfe81159a9f74789e2905257cdc764f33ffb00190c65ba747b9291e0",
+              "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+              "engine": {
+                "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+                "binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+                "version": "4.7.stable.official.5b4e0cb0f"
+              },
+              "engine_archive_bytes_independently_verified": true,
+              "native_sha256": "a304ded99f368fc4c091df0f2d02eb4a1e168c1811b74d59a99c8b3a32437b9f",
+              "receipt_sha256": "de8f6008495ad812ab4b7cebf878f97c474ddc438461af4ad8b5cdf5790a7eb7"
+            },
+            "source_files_verified": 2109,
+            "status": "PASS_FOR_REGISTERED_FOCUSED_SCOPE"
+          },
+          "shared": {
+            "adverse_controls_rejected": 14,
+            "campaign_sha256": "4c34568d4b4159236a9823e21b707a9a8933c41ca400de9c15150a1466973e9b",
+            "cases": [
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 40,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "bd0d3b07f55442d113ae9631e810f2603765495ba240a6839aa9ba5f62854094",
+                "terminal_sha256": "55b3083a9bb1979060ab3790f9dde6e2800beb37bdac23b260bde89c7a71421c",
+                "test": "test_mechanical_contact_roster_frontier.gd",
+                "test_sha256": "2a3ba4d15b68a40b44785db3de09462f6d57ad7808a59d21d40c73165cc8adec"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 592,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "e0c62be1fb53985dd21d957b57831c675a5bd1b82b64ac64c572112a4d0598a1",
+                "terminal_sha256": "24671b1cb33965c2bbd23773c71a9eef4f3a6d5d263ee0cf01222fe166e76ab2",
+                "test": "test_mechanical_member_roster.gd",
+                "test_sha256": "f75d1e04504680d9190edf17af3bf6293ba022f3c968ad8f9de0072304ad2afa"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 210,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "4b2c3d73963c576360c4dd7523c28656599d2a7c3da21a513d5cfd26a2ff4aca",
+                "terminal_sha256": "316c32d904960f9be6fb25992710b2126141975ce56ecef2943bf6c9b146cb91",
+                "test": "test_mechanical_consumer_binding.gd",
+                "test_sha256": "b46caf0aa381e91f9109a94bbb4d245eb601351b04b436d472c265554aa90451"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 3915,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "d3ac71702525b8d66b4a9958a3356c514f4699f7e9533637b3c6b9c75f6d3149",
+                "terminal_sha256": "6bf80f4652c8b3b768a591826180af6cdb37cb5a2aad031e7470a40bac77763b",
+                "test": "test_mechanical_vehicle_consumers.gd",
+                "test_sha256": "e9ae67812eb4271c9c2bca47c9cb07537b47f2e00360d1765b6459d5c8c32c5f"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 6792,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "d172fdb6dda7d5f0ae232029c950ae85e818dbb51bde58c2cd76adadbfee9d02",
+                "terminal_sha256": "19a31dddf4e3d6416a64e69c4f316fa323c590c3a631434dc09c89643b1bf451",
+                "test": "test_mechanical_consumer_delivery.gd",
+                "test_sha256": "3276690d1d94114e461d3333809e9fbdce5704d53e4465253bf37089511aa34b"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 1487,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "3ed7f1e45d69e9772677b43cb6dd3f486d5f76a03111ae24f5e6a21ac68fa985",
+                "terminal_sha256": "3476726fced54b8f0f5cf9f7e7d5e0e2138ebd98be82d7b1f4faada494631338",
+                "test": "test_environmental_vehicle_mixed_segmented.gd",
+                "test_sha256": "0f3878c1670d5e6d2d274ff14fb42f39b5f9608d9bd99223d1ef37cedf4faa52"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 2330,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "6203bee94e63786003655fa293ca06aa7327f9a832c1d15889d1263f46c6661a",
+                "terminal_sha256": "534d78518860074e9d257de5e804ab3a6f2c16cbc21e479a9c216038eaebaef0",
+                "test": "test_cumulative_mechanical_worker_lease.gd",
+                "test_sha256": "3c5c8ea489bcad14c617d5f7a813a8d91bbcdf50165d7f2990fa8b04f11f4753"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 761,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "e04f1cb13ffa646ed4396f53ad8346eb5e5e19aa60fa6f027d6181f8ef134f7a",
+                "terminal_sha256": "1e2d85a329d2f08e9a7db0abf649d66d03e618aae752b3de01b1542c7f666ae5",
+                "test": "test_native_mechanical_interval.gd",
+                "test_sha256": "91a605b2ae836c2ba6bbac731827f67504472cadf12a1305c3c852139b16a3e7"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 121,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "be1c716327bbbd2ea381c7b7328f28a94466650d4830e04a4bf20382a180e48b",
+                "terminal_sha256": "a81af9dfb89d2c6d40803bf559bc8e3e3f048780f68b203ee73ec6b971149e12",
+                "test": "test_mechanical_interval_lifecycle.gd",
+                "test_sha256": "2e3c28dd4f24ffe89f71ca0b9acb8d8b507f27d1fa61097dc85f49c5fb6c48cb"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 448,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "d2a2d543ffc08a0acc6aba9ac7112332fcea24ff7ba6400ece0d4b05374f5323",
+                "terminal_sha256": "249ca1a2149dfa29df0ad329649b64a089b4ab8810fccc257b523c052fba39e4",
+                "test": "test_workbench_mechanical_material.gd",
+                "test_sha256": "a937d46f8c74279ee3b8496b05dd4e71fbd778cec0837961cbd0a129286127fb"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 45,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "c40eb5d46ad877f10a04c181489db408e8c41d81d62c3e82886038c667ae4444",
+                "terminal_sha256": "ce84022e9c0c3d0f28d168b0a36dde7f48c6ce6b1a05c389735f4320b24f41fb",
+                "test": "test_workbench_mechanical_retirement.gd",
+                "test_sha256": "77d94b12600c922e1841e8ed54a5e4c47686155955884f169367d7eae427fe71"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 11,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "a1a9f2c65dac59cbca7a4597e811d5dcb5df572f94d0e3d9ad9c00f3cd00008b",
+                "terminal_sha256": "cd9ccf144c6fe331143516752ed4657a8ffd92c21d68eac739a680cea4f1d750",
+                "test": "test_mechanical_material_view_isolation.gd",
+                "test_sha256": "091dba72df57a8ef04b0555c3ffafd915044832ac6f07c9d54042579fc33b972"
+              },
+              {
+                "adverse_controls_rejected": 14,
+                "checks": 530,
+                "engine_process_verified": true,
+                "independent_reducer": true,
+                "independently_reproduced_reduction": true,
+                "qualification_scope": "Original assertions plus independently reproduced reducer",
+                "raw_log_sha256": "1b66ee8cb471afc98a3be232d1602a2ff9b601112720c0d0daef3bf56d4cdbf1",
+                "reducer_path": "tools/objectshard_m5/synthesis_qualification/reduce_persistence_boundaries.py",
+                "reducer_schema": "cybersand.mechanical-persistence.reduction.v1",
+                "reducer_sha256": "faa071000dfb2c82ebb0871e8ae3ba9811da309bab7758e0b872ce85b2e72533",
+                "reduction_sha256": "f2500c413ee0fe7c5b993f5a2315897a185289f475c169403a2c6042dece1615",
+                "reproduced_reduction_canonical_sha256": "7c09e18976d8a63e3ae26016bca63058fd7d8fb74387e125954db09d911fefe0",
+                "terminal_sha256": "f73db1eaf292ff140ac534c60778ce35b77ce43b5e03b42c8b152e0b6a2bf7c1",
+                "test": "test_mechanical_persistence_boundaries.gd",
+                "test_sha256": "0eb805eb916b8aff695ec302e082b7fdeb420ae4380149decdc02710d1f6c5cd"
+              }
+            ],
+            "engine_checks": 17282,
+            "independently_reproduced_reducers": 1,
+            "runtime": {
+              "backend_bytes_independently_rehashed": true,
+              "backend_custody": "Actual retained backend bytes independently rehashed and matched to hosted readback, frozen manifest and Git LFS pointer; historical registry verification was executed by the frozen hosted jobs, not repeated locally",
+              "backend_manifest_sha256": "4d6f29c2dfe81159a9f74789e2905257cdc764f33ffb00190c65ba747b9291e0",
+              "backend_sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+              "engine": {
+                "archive_sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+                "binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+                "version": "4.7.stable.official.5b4e0cb0f"
+              },
+              "engine_archive_bytes_independently_verified": true,
+              "native_sha256": "a304ded99f368fc4c091df0f2d02eb4a1e168c1811b74d59a99c8b3a32437b9f",
+              "receipt_sha256": "8fdec5d46bc2f05a1385bd1d4dde360c95b8067780bd33b729c874a7aa6fb58c"
+            },
+            "source_files_verified": 2109,
+            "status": "PASS_FOR_REGISTERED_FOCUSED_SCOPE"
+          }
+        },
+        "full_m5_qualification": false,
+        "independent_auditor": "010B specialist B",
+        "physical_owner_acceptance": false,
+        "platform": "linux",
+        "runtime_publication": false,
+        "source": "702ade8cf50921bbabab4b5cbeeed4dfe9c143f2",
+        "status": "PASS_FOR_REGISTERED_FOCUSED_SCOPE",
+        "tree": "7c24022a386b9f6d6c65635c533c707cb12ffbbf"
+      },
+      "native_build": {
+        "build_processes": [
+          {
+            "joined": true,
+            "label": "godot-cpp-build",
+            "log_sha256": "a67ae863d41cc2d68af3f11dd7b795d1850acebc6b8f53bc4f31331e00c6db89",
+            "returncode": 0,
+            "status": "pass"
+          },
+          {
+            "joined": true,
+            "label": "native-extension-build",
+            "log_sha256": "5793530e0f4bfc5ae950376fe6ee408077fd8d1ca85ab507b3d1b354ccd70157",
+            "returncode": 0,
+            "status": "pass"
+          }
+        ],
+        "compiled_include_inputs_verified": 64,
+        "independent_auditor": "010B specialist B",
+        "native_build_custody_sha256": "29426090a4388ab2cb85213977ec4f5aef0de9c9677f7c639247c2e23889c690",
+        "native_manifest_sha256": "4069048cccfb8e78f639591c721bf3f26ad7b9ade9ca9bb5235a31da40b82b4a",
+        "native_sha256": "a304ded99f368fc4c091df0f2d02eb4a1e168c1811b74d59a99c8b3a32437b9f",
+        "native_size": 8879008,
+        "native_source_inputs_verified": 185,
+        "platform": "linux",
+        "runtime_publication": false,
+        "source": "702ade8cf50921bbabab4b5cbeeed4dfe9c143f2",
+        "source_files_verified": 2109,
+        "status": "PASS",
+        "toolchain": {
+          "compiler": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+          "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+          "godot_cpp_library_sha256": "bc5f860471475c745ebad2b45988607a15c9a35c6996b0f08fea37570e6ef666",
+          "platform": "linux",
+          "scons": "4.10.1",
+          "toolchain_drift": false,
+          "windows_toolchain_archive_sha256": null
+        },
+        "tree": "7c24022a386b9f6d6c65635c533c707cb12ffbbf"
+      }
+    },
+    "windows": {
+      "engine": {
+        "campaigns": {
+          "m5": {
+            "adverse_controls_rejected": 129,
+            "campaign_sha256": "913b8267df5c1dfacc391145e325597a0c2a07b15b8a2ba25678f5dc0338ed18",
+            "cases": [
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 448,
+                "engine_process_verified": true,
+                "independent_reducer": true,
+                "independently_reproduced_reduction": true,
+                "original_reducer_byte_identical_to_b9c": true,
+                "original_specimen_byte_identical_to_b9c": true,
+                "qualification_scope": "Original assertions plus independently reproduced reducer",
+                "raw_log_sha256": "3d223dd2edfab7f3eedec2b727a3e69dbcdfb962cb1fea7ca839370577550e84",
+                "reducer_path": "tools/objectshard_m5/synthesis_qualification/reduce_auxiliary.py",
+                "reducer_schema": "cybersand.m5.disabled-independent-reduction.v1",
+                "reducer_sha256": "799ea432c6b85db00e299f0c98d6dee5fa205207264d72a687c78db7e2dd3015",
+                "reduction_sha256": "6e23e13c625133a483c03824cecdb8015b5f1a0838745993777cdaa38d32cd37",
+                "reproduced_reduction_canonical_sha256": "f90b33bc637028e5ff56f0ca389885bd2730bf9bfb5d3969948babc877b864f2",
+                "terminal_sha256": "5820354e839ae607c4081651d42dc25917783e196555ea8aaede2296e5cb7b91",
+                "test": "test_object_shard_m5_disabled.gd",
+                "test_sha256": "5863a94234f0e26eef6b40fbbd5bb3ef9ba3195e19795137849be5f8a87a917a"
+              },
+              {
+                "adverse_controls_rejected": 28,
+                "checks": 1651,
+                "engine_process_verified": true,
+                "independent_reducer": true,
+                "independently_reproduced_reduction": true,
+                "original_reducer_byte_identical_to_b9c": true,
+                "original_specimen_byte_identical_to_b9c": true,
+                "qualification_scope": "Original assertions plus independently reproduced reducer",
+                "raw_log_sha256": "862db2a42f24ebb12a1e6a150eec14d3b14f14f12151fc3e2e09c2fb42342d16",
+                "reducer_path": "tools/objectshard_m5/synthesis_qualification/reduce_continuing_mixed.py",
+                "reducer_schema": "cybersand.m5.renaissance-continuing-mixed-reduction.v1",
+                "reducer_sha256": "2c02850e3793e16452f9b3474b852b79d5df162cf1ccdaeb9f8be3eeb9b72d22",
+                "reduction_sha256": "353e628d6b50e8a257c6f7f9832f1ed0b731ffbc3859da5811e3b202c9ebc5cd",
+                "reproduced_reduction_canonical_sha256": "49785a7ade326ecd568ff4c503ab25926b4a1e25ff59fe084ba439932c9c2f47",
+                "terminal_sha256": "58b6f3c3bcd4d2090df329b35089e1ce2e473195932d9df89f7ee7fd673a943d",
+                "test": "test_object_shard_m5_continuing_mixed.gd",
+                "test_sha256": "f6c0304310ff0ff86203ed1b5ec5a88cb8b36ac18e4e049e58860a6950bf336e"
+              },
+              {
+                "adverse_controls_rejected": 22,
+                "checks": 410,
+                "engine_process_verified": true,
+                "independent_reducer": true,
+                "independently_reproduced_reduction": true,
+                "original_reducer_byte_identical_to_b9c": true,
+                "original_specimen_byte_identical_to_b9c": true,
+                "qualification_scope": "Original assertions plus independently reproduced reducer",
+                "raw_log_sha256": "55654e2531a6d6ea32d8281820b62f8d95e97d7a99effed4b05a5b5507030ad6",
+                "reducer_path": "tools/objectshard_m5/synthesis_qualification/reduce_cut_geometry_boundaries.py",
+                "reducer_schema": "cybersand.m5.renaissance-cut-geometry-boundaries-reduction.v1",
+                "reducer_sha256": "1078e9f4cb212ec975c0b88b39d888bb81a0fd347f0062a1901d9149891d96f7",
+                "reduction_sha256": "efbaf7d03b413dd8500390187e2be719c67b69de818c463b8b10c17302e0469a",
+                "reproduced_reduction_canonical_sha256": "42839e37f45adb019df19bd3de39a245183bae7c29a4e7698abe96e6b9dcfa2d",
+                "terminal_sha256": "84c231352f4eea836431ebb7793a31258b7a44177bdf90fe565929e6b62ee642",
+                "test": "test_object_shard_m5_cut_geometry_boundaries.gd",
+                "test_sha256": "6780587c7fbc4f493e376d4f892895f82868844cf28d366147f3f163643b2c86"
+              },
+              {
+                "adverse_controls_rejected": 21,
+                "checks": 20542,
+                "engine_process_verified": true,
+                "independent_reducer": true,
+                "independently_reproduced_reduction": true,
+                "original_reducer_byte_identical_to_b9c": true,
+                "original_specimen_byte_identical_to_b9c": true,
+                "qualification_scope": "Original assertions plus independently reproduced reducer",
+                "raw_log_sha256": "25b2cb03148fabe1b8e0d40ab1608e4d01bb111e9912afc03e89e87d75e2f2db",
+                "reducer_path": "tools/objectshard_m5/native_debris/reduce_native_contact_support.py",
+                "reducer_schema": "cybersand.m5.native-completed-support-reduction.v1",
+                "reducer_sha256": "fdbea5a0fa2defa6049c510b2edaf60df4203094d3139014d7dd32e8d5f09fae",
+                "reduction_sha256": "17e47dc595f49624bfc0fe25909bf4210079d2b469ecef5969b8ae93a59a7874",
+                "reproduced_reduction_canonical_sha256": "06451c077770ade86928f37aa1e59ec68f3c3a40c39b2832583e27b57d0f41f2",
+                "terminal_sha256": "7bf12349d416bd4edc7354dc5da4f2998673a5c91fc7f9ecedaa2add218f2844",
+                "test": "test_object_shard_m5_native_contact_support.gd",
+                "test_sha256": "fef0a01a7df35746fb8a3fd44ae3f21c75148476a28ad57e924a47f80ec7c3cf"
+              },
+              {
+                "adverse_controls_rejected": 21,
+                "checks": 541,
+                "engine_process_verified": true,
+                "independent_reducer": true,
+                "independently_reproduced_reduction": true,
+                "original_reducer_byte_identical_to_b9c": true,
+                "original_specimen_byte_identical_to_b9c": true,
+                "qualification_scope": "Original assertions plus independently reproduced reducer",
+                "raw_log_sha256": "5e53e1660fc6e8b1f489e8007c7ad79145f5beb1dccaf262aed4ab42d39172e2",
+                "reducer_path": "tools/objectshard_m5/synthesis_qualification/reduce_recut_retirement_reuse.py",
+                "reducer_schema": "cybersand.m5.recut-natural-retirement-reuse.v1",
+                "reducer_sha256": "8eb4043ceb3dedc9ed48893c107fe376aec28e2ea23b8e98c989f42c2d622baa",
+                "reduction_sha256": "bf4469a19a132ce4836d2b6c05f3c2a7456f611c5f4d9faf036661590d852f43",
+                "reproduced_reduction_canonical_sha256": "ebda5c91b901e24ba9b8fa83bc8d864737b0a6768ab786ef84eb4a50b39e936d",
+                "terminal_sha256": "fd51b91cb8065be75bd51681d904eb2e669def57097af3bf8385cd491e339ca8",
+                "test": "test_object_shard_m5_recut_retirement_reuse.gd",
+                "test_sha256": "5b442dabb3ae5627df0fef0ad5802d74f88a3b5a3797ef9659a2574c8711ae16"
+              },
+              {
+                "adverse_controls_rejected": 20,
+                "checks": 1022,
+                "engine_process_verified": true,
+                "independent_reducer": true,
+                "independently_reproduced_reduction": true,
+                "original_reducer_byte_identical_to_b9c": true,
+                "original_specimen_byte_identical_to_b9c": true,
+                "qualification_scope": "Original assertions plus independently reproduced reducer",
+                "raw_log_sha256": "86593f7aba94114197682ea1e918d234bee61278d9032834fbd5d70a6eddf3ac",
+                "reducer_path": "tools/objectshard_m5/synthesis_qualification/reduce_recut_continuing_stress.py",
+                "reducer_schema": "cybersand.m5.recut-continuing-stress-reduction.v1",
+                "reducer_sha256": "32421330f4f2f51c000dbe6f47aa45c386de289be049b6362ddaf44de061eb5f",
+                "reduction_sha256": "2cc1d68a0d996cbb50c721b1a691d765b0fb82d923a56a74e06dddeb04f861e9",
+                "reproduced_reduction_canonical_sha256": "18c170574da5195c33f07c107f49ea875e872793dac9b97f0e896091b3e112e9",
+                "terminal_sha256": "cce50677414589f927154473ef5316407ed2f0cce91a988a4d2b22a6c3c09b6e",
+                "test": "test_object_shard_m5_recut_continuing_stress.gd",
+                "test_sha256": "647149adddf5d47e4384509da8eeeecd7f648b3232ef22830b5e30976a3adb0f"
+              },
+              {
+                "adverse_controls_rejected": 17,
+                "checks": 289,
+                "engine_process_verified": true,
+                "independent_reducer": true,
+                "independently_reproduced_reduction": true,
+                "original_reducer_byte_identical_to_b9c": true,
+                "original_specimen_byte_identical_to_b9c": true,
+                "qualification_scope": "Original assertions plus independently reproduced reducer",
+                "raw_log_sha256": "a867f844086fa9df9543eb6be8fc4b3e98f24fa86731d17ed8e9d8c0ae50483c",
+                "reducer_path": "tools/objectshard_m5/synthesis_qualification/reduce_compact_ui_cancel.py",
+                "reducer_schema": "cybersand.m5.compact-ui-cancel.independent.v3",
+                "reducer_sha256": "aa4956ebaa72b04aed45767eec88e32e5b21cc5d74bb7448d0b00989daee8d57",
+                "reduction_sha256": "9af5fa54997cf29180a9263c8b32b8b6d7d948a2013ad6180e116565cd2041c0",
+                "reproduced_reduction_canonical_sha256": "bbcb5816609cd47ad2e8edb31aec2fb431fe02aae6cb9030d8996a7c1b4bbb99",
+                "terminal_sha256": "c8b9337f05606c061b92328e636c0166b31b935f0134060fa1367abe6360c66d",
+                "test": "test_object_shard_m5_compact_ui_cancel.gd",
+                "test_sha256": "e8face23a205fd63f4c4ffb5bbb63ba102a6600a08fff541c3eb87c6f291dfd9"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 598,
+                "engine_process_verified": true,
+                "independent_reducer": true,
+                "independently_reproduced_reduction": true,
+                "original_reducer_byte_identical_to_b9c": true,
+                "original_specimen_byte_identical_to_b9c": true,
+                "qualification_scope": "Original assertions plus independently reproduced reducer",
+                "raw_log_sha256": "e8fe6b6e0456e750f916f30972dcd218b88cfd2910a4e5bd6501883513f4ddd5",
+                "reducer_path": "tools/objectshard_m5/synthesis_qualification/reduce_material_eligibility.py",
+                "reducer_schema": "cybersand.m5.material-eligibility-reduction.v1",
+                "reducer_sha256": "00c084ecc09eab41a3358937a6b692f43340947e8de3866ec4647e4c6704d137",
+                "reduction_sha256": "97950bfa4ba301510002173e492d6768f3e4d93ff1572ca4d1fa7459a2824e39",
+                "reproduced_reduction_canonical_sha256": "457ab112ac766073568d83a0306aeaabb3cd41943cd382a8cdfe506cc32c3af5",
+                "terminal_sha256": "538450b83c58f834fede1dd30e8ef9bfcca2085a7a737c9597f3cd5002073374",
+                "test": "test_object_shard_m5_material_eligibility.gd",
+                "test_sha256": "44ca675b82840f302b61f187f47a7e9e77e6f1eb2607985fc44f836f0133e784"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 1449,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "original_specimen_byte_identical_to_b9c": true,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "ab35e00b17590d96fcb1df32c6e13d48a79c264e645f8004fc39b5148d0b3c0d",
+                "terminal_sha256": "545ca342f92a58ec7a002f638b8b074f9750d05e4aa04e92738c69616f7bb905",
+                "test": "test_object_shard_m5_contact_erasure.gd",
+                "test_sha256": "2d1a1be8ea46c35e79ad83517a18989c9108929ec99afb925e4b1302b115d5f6"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 395,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "original_specimen_byte_identical_to_b9c": true,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "38f0f3f3caad72dbba1190983778988eb443a596c03de27ac9d4f332c7b39480",
+                "terminal_sha256": "a3c3afb2869e3ca9082fc07feea4c2502d8f470969890200bfd8195c0caf427e",
+                "test": "test_object_shard_m5_support_wake_lifecycle.gd",
+                "test_sha256": "04102e7dea207a76648ef4f576f0585edc546d0973ee59ad824aacf952c00d23"
+              }
+            ],
+            "engine_checks": 27345,
+            "independently_reproduced_reducers": 8,
+            "runtime": {
+              "backend_bytes_independently_rehashed": true,
+              "backend_custody": "Actual retained backend bytes independently rehashed and matched to hosted readback, frozen manifest and Git LFS pointer; historical registry verification was executed by the frozen hosted jobs, not repeated locally",
+              "backend_manifest_sha256": "44236058a33cb6ade355f791dde5b0d6eab0b0b71bc268280a81b527afb33441",
+              "backend_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+              "engine": {
+                "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+                "archive_size": 83764371,
+                "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+                "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+                "version": "4.7.stable.official.5b4e0cb0f"
+              },
+              "engine_archive_bytes_independently_verified": true,
+              "native_sha256": "a604650040ccdbeb341c551eab4129bf7ecfe7add0d4b89bde39875f8cf51259",
+              "receipt_sha256": "4fd1c5f40213a67fafaf904caf3176a49f44224c71deee91cd292b4ce5f035eb"
+            },
+            "source_files_verified": 2109,
+            "status": "PASS_FOR_REGISTERED_FOCUSED_SCOPE"
+          },
+          "shared": {
+            "adverse_controls_rejected": 14,
+            "campaign_sha256": "7723cb21c779b5147d91ab5b773e8016c85426a247c8dd8d0edf1f01bbd03f56",
+            "cases": [
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 40,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "f7869a716736ac8fbbcdaf78bd44739fbaf1f99112de7e85ce8ed0c85ab839f5",
+                "terminal_sha256": "f2913e5b5ebdd7c77e813aede7d854927da17a09e5fec264306e3955739eb184",
+                "test": "test_mechanical_contact_roster_frontier.gd",
+                "test_sha256": "2a3ba4d15b68a40b44785db3de09462f6d57ad7808a59d21d40c73165cc8adec"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 592,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "11875dc81d49a6fd8ccb749dc79a612817bf9d726f1379c9b9b63e8081d295da",
+                "terminal_sha256": "29751b86e51a6eaf416c749d6e0e1cbdb18af3919eb43a33537fdad50964bf6e",
+                "test": "test_mechanical_member_roster.gd",
+                "test_sha256": "f75d1e04504680d9190edf17af3bf6293ba022f3c968ad8f9de0072304ad2afa"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 210,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "e635c52fa4beb7c2e50ec491b0bc4236071ab8fcfd5cc8cb7cc132345d82e4a9",
+                "terminal_sha256": "2cdf748cd25da3b2900ad3fbab46ea6412e8371f1a16fcaf009ec1d270474b64",
+                "test": "test_mechanical_consumer_binding.gd",
+                "test_sha256": "b46caf0aa381e91f9109a94bbb4d245eb601351b04b436d472c265554aa90451"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 3915,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "b08fe62b9ad0b864bf7d750b4fde2b855884e2591879b7b060c26baf11443b45",
+                "terminal_sha256": "cf103275782d6f9c80b7d7c523b0ea94abe87e43b25ad82af009f7c66b087345",
+                "test": "test_mechanical_vehicle_consumers.gd",
+                "test_sha256": "e9ae67812eb4271c9c2bca47c9cb07537b47f2e00360d1765b6459d5c8c32c5f"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 6792,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "fc739ee8f474a437e6677621bf95cadec10d6af50013f9303c20afa4a80aa889",
+                "terminal_sha256": "59106ace2356a412d31f44575b239ad5a449cd20dc9adef81996891e5c2d42d3",
+                "test": "test_mechanical_consumer_delivery.gd",
+                "test_sha256": "3276690d1d94114e461d3333809e9fbdce5704d53e4465253bf37089511aa34b"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 1487,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "832c98f65dd62232a3b363e4d44250466be9f797136c7b2911655f464ac8b363",
+                "terminal_sha256": "92a429776f845aedf7306cff71e26847fd74e75c5ea8c82cf30fe8350527f893",
+                "test": "test_environmental_vehicle_mixed_segmented.gd",
+                "test_sha256": "0f3878c1670d5e6d2d274ff14fb42f39b5f9608d9bd99223d1ef37cedf4faa52"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 2330,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "35142817bad5b4b5b21f4456ca3ac22a34fdfbf4172b186528c5246d58400d5e",
+                "terminal_sha256": "61326f3908a66be3a065463eca12b14f00171b4837fc7fc1dd9ac2a5f507497d",
+                "test": "test_cumulative_mechanical_worker_lease.gd",
+                "test_sha256": "3c5c8ea489bcad14c617d5f7a813a8d91bbcdf50165d7f2990fa8b04f11f4753"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 761,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "cc2ad0cec4f9d2bdbb790d50bef0406d98140d3737ab7401f9d9dc87850554a7",
+                "terminal_sha256": "c0f3050e6446bce16b0f9f1466afbf3c51e77f97589908c5aa132820e079f6b1",
+                "test": "test_native_mechanical_interval.gd",
+                "test_sha256": "91a605b2ae836c2ba6bbac731827f67504472cadf12a1305c3c852139b16a3e7"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 121,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "cf916134a8f09bd914c91083ce02a08b9033afb183962bacef4cbe8064e63f1a",
+                "terminal_sha256": "06d6f37460f32223bf45e40be3ea90c3c06a260818aa581f3c093afbeaf5a139",
+                "test": "test_mechanical_interval_lifecycle.gd",
+                "test_sha256": "2e3c28dd4f24ffe89f71ca0b9acb8d8b507f27d1fa61097dc85f49c5fb6c48cb"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 448,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "0236e01d2be10a2a66fe82322dcb3ebae7a284839557e4eb3efdd18ba6315ab9",
+                "terminal_sha256": "9dd083751fce1091e0baa1da2eeac9f9cd5885d85c1abeca0b0fe1b7241e39c6",
+                "test": "test_workbench_mechanical_material.gd",
+                "test_sha256": "a937d46f8c74279ee3b8496b05dd4e71fbd778cec0837961cbd0a129286127fb"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 45,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "756142e3e7c643810c6767907d66152a111b54935fda755cdc8b5f6d62b37461",
+                "terminal_sha256": "98b6df6024f1bb3317f8fd8ea8ed9fcc00ff22d5b2bc7313a88a029be9ca9266",
+                "test": "test_workbench_mechanical_retirement.gd",
+                "test_sha256": "77d94b12600c922e1841e8ed54a5e4c47686155955884f169367d7eae427fe71"
+              },
+              {
+                "adverse_controls_rejected": 0,
+                "checks": 11,
+                "engine_process_verified": true,
+                "independent_reducer": false,
+                "qualification_scope": "Engine assertions only; no independent reducer exists in this dispatcher",
+                "raw_log_sha256": "204bd42e938faa37c46fd5ff28b50d582c4c2b34645280e28412104fa2310d73",
+                "terminal_sha256": "c3426a81d7ffd26272bef4205e7dc18a80fbe276cc65a0a54449f4c416dcb50c",
+                "test": "test_mechanical_material_view_isolation.gd",
+                "test_sha256": "091dba72df57a8ef04b0555c3ffafd915044832ac6f07c9d54042579fc33b972"
+              },
+              {
+                "adverse_controls_rejected": 14,
+                "checks": 530,
+                "engine_process_verified": true,
+                "independent_reducer": true,
+                "independently_reproduced_reduction": true,
+                "qualification_scope": "Original assertions plus independently reproduced reducer",
+                "raw_log_sha256": "dfc5bcb6ce2d8d366031a193af871048b92be0d4a9b56176c780f76bd3492da3",
+                "reducer_path": "tools/objectshard_m5/synthesis_qualification/reduce_persistence_boundaries.py",
+                "reducer_schema": "cybersand.mechanical-persistence.reduction.v1",
+                "reducer_sha256": "faa071000dfb2c82ebb0871e8ae3ba9811da309bab7758e0b872ce85b2e72533",
+                "reduction_sha256": "c0a01044fe6d28c7737941e593f1bb3b670a5ff7e86b5f570e3ca9958b033408",
+                "reproduced_reduction_canonical_sha256": "7c09e18976d8a63e3ae26016bca63058fd7d8fb74387e125954db09d911fefe0",
+                "terminal_sha256": "804a219d9b9c2b6661b42df86e72469ebb3a1101d11f5bc353c069b5450e403c",
+                "test": "test_mechanical_persistence_boundaries.gd",
+                "test_sha256": "0eb805eb916b8aff695ec302e082b7fdeb420ae4380149decdc02710d1f6c5cd"
+              }
+            ],
+            "engine_checks": 17282,
+            "independently_reproduced_reducers": 1,
+            "runtime": {
+              "backend_bytes_independently_rehashed": true,
+              "backend_custody": "Actual retained backend bytes independently rehashed and matched to hosted readback, frozen manifest and Git LFS pointer; historical registry verification was executed by the frozen hosted jobs, not repeated locally",
+              "backend_manifest_sha256": "44236058a33cb6ade355f791dde5b0d6eab0b0b71bc268280a81b527afb33441",
+              "backend_sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+              "engine": {
+                "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+                "archive_size": 83764371,
+                "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+                "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+                "version": "4.7.stable.official.5b4e0cb0f"
+              },
+              "engine_archive_bytes_independently_verified": true,
+              "native_sha256": "a604650040ccdbeb341c551eab4129bf7ecfe7add0d4b89bde39875f8cf51259",
+              "receipt_sha256": "7b7a0c16a1d5fd166a1e915ab01045ffdb4bb21051b9d68d3a895f78a4d56b47"
+            },
+            "source_files_verified": 2109,
+            "status": "PASS_FOR_REGISTERED_FOCUSED_SCOPE"
+          }
+        },
+        "full_m5_qualification": false,
+        "independent_auditor": "010B specialist B",
+        "physical_owner_acceptance": false,
+        "platform": "windows",
+        "runtime_publication": false,
+        "source": "702ade8cf50921bbabab4b5cbeeed4dfe9c143f2",
+        "status": "PASS_FOR_REGISTERED_FOCUSED_SCOPE",
+        "tree": "7c24022a386b9f6d6c65635c533c707cb12ffbbf"
+      },
+      "native_build": {
+        "build_processes": [
+          {
+            "joined": true,
+            "label": "godot-cpp-build",
+            "log_sha256": "191619b49baacf44e9d65e6429763d9ca971cbe3638fa23a7e85d7d9cac331f9",
+            "returncode": 0,
+            "status": "pass"
+          },
+          {
+            "joined": true,
+            "label": "native-extension-build",
+            "log_sha256": "a9ec16d2899e5613be62d7d9350c2bc5b81c9b284d4f4632584ad2e7944715fa",
+            "returncode": 0,
+            "status": "pass"
+          }
+        ],
+        "compiled_include_inputs_verified": 64,
+        "independent_auditor": "010B specialist B",
+        "native_build_custody_sha256": "464754d93f4382286f9ef5e1bae4f79a3bfbc62c99789514aba5c7acebcb1865",
+        "native_manifest_sha256": "74b10966eceadbce2ece82cfb34b2f7cc142c9599d6c4c29bf49eae7c67a1703",
+        "native_sha256": "a604650040ccdbeb341c551eab4129bf7ecfe7add0d4b89bde39875f8cf51259",
+        "native_size": 9662464,
+        "native_source_inputs_verified": 185,
+        "platform": "windows",
+        "runtime_publication": false,
+        "source": "702ade8cf50921bbabab4b5cbeeed4dfe9c143f2",
+        "source_files_verified": 2109,
+        "status": "PASS",
+        "toolchain": {
+          "compiler": "clang version 23.1.0 (https://github.com/llvm/llvm-project.git ea7d852a70e8bdfaf601d6626a760f9771b2c4b4)",
+          "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
+          "godot_cpp_library_sha256": "fdf7fe12df8799db7a1482ece95480c1a22e554c43c3bdd0600c85013ae4ebd5",
+          "platform": "windows",
+          "scons": "4.10.1",
+          "toolchain_drift": false,
+          "windows_toolchain_archive_sha256": "cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65"
+        },
+        "tree": "7c24022a386b9f6d6c65635c533c707cb12ffbbf"
+      }
+    }
+  },
+  "preexisting_pressure_budget": {
+    "current_head_repair_cell_budget": 268435456,
+    "original_full_marine_assumption": 4194304,
+    "path": "native/include/cybersand/pressure_optimization.hpp",
+    "sha256": "be152aebec6790d9e7b902c6a951ce8624cffe88b05551b84bff16b0a34413fd",
+    "unchanged_from": "ebfcd94b10e35f7300e9dd22b0157e835385a5e5"
+  },
+  "previous_run": {
+    "overall_status": "FAIL",
+    "reason": "Windows shared harness KeyError binary_sha256 before fixture execution",
+    "retained_separately": "hosted-foundation-first-attempt.json",
+    "run_id": 48922116739,
+    "source": "2e38637cb005e56d1dbc762d3cf42cb7aeece89e"
+  },
+  "run_attempt": 1,
+  "run_completed_at": "2026-12-12T03:50:37Z",
+  "run_id": 48926109486,
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/48926109486",
+  "runtime_publication": false,
+  "schema": "cybersand.mechanical-foundation-010b.hosted-independent-audit.v1",
+  "source": "702ade8cf50921bbabab4b5cbeeed4dfe9c143f2",
+  "source_files_verified": 2109,
+  "tree": "7c24022a386b9f6d6c65635c533c707cb12ffbbf"
+}
