@@ -43,6 +43,9 @@ SOURCES = (
     "docs/operations/cumulative-development-baseline-010a/remaining-defects.md",
     "docs/audits/cumulative-development-baseline-010a/interface-preservation.md",
     "docs/audits/cumulative-feature-reconciliation-009/water-fidelity-010a.md",
+    "docs/audits/cumulative-feature-reconciliation-009/water-native-comparison-010a",
+    "docs/operations/pixelboats-cumulative-010c.md",
+    "docs/checkpoints/cumulative-development-baseline-010c-pixeltanks.md",
     "docs/operations/cumulative-feature-reconciliation-009/feature-register.md",
     "docs/operations/cumulative-feature-reconciliation-009/feature-register.json",
 )
@@ -254,6 +257,22 @@ def build_windows(args) -> dict:
     committed_guide = subprocess.check_output(["git", "-C", str(c.ROOT), "show", "HEAD:" + guide.relative_to(c.ROOT).as_posix()], timeout=60)
     c.require(guide.read_bytes() == committed_guide, "Owner guide differs from committed source")
     (target / "README-OWNER.md").write_bytes(committed_guide)
+    qualification = None
+    if args.qualification_evidence is not None:
+        evidence = args.qualification_evidence.resolve()
+        qualification = json.loads((evidence / "PUBLISHED-SOURCE-JOIN.json").read_text(encoding="utf-8"))
+        c.require(qualification.get("schema") == "cybersand-development-baseline010-published-join-v1" and
+                  qualification.get("status") == "PASS" and
+                  qualification.get("published_source") == join["application_source"] and
+                  qualification.get("published_tree") == join["application_tree"] and
+                  qualification.get("runtime_manifest_sha256") == c.sha(runtime / c.NAME),
+                  "Final qualification evidence does not bind the exact packaged source and runtime")
+        c.verify_inventory(evidence, qualification["files_sha256"])
+        c.require(c.inventory(evidence) == {**qualification["files_sha256"],
+                  "PUBLISHED-SOURCE-JOIN.json": c.sha(evidence / "PUBLISHED-SOURCE-JOIN.json")},
+                  "Final qualification payload has missing or unbound files")
+        shutil.copytree(evidence, target / "provenance/qualification")
+        shutil.copyfile(evidence / "QUALIFICATION-SUMMARY.md", target / "QUALIFICATION-SUMMARY.md")
     # The unchanged installed-module verifier reads its established manifest
     # filename. Bind that compatibility record inside the primary package
     # ledger; its module paths and hashes are exactly the same payload.
@@ -275,6 +294,8 @@ def build_windows(args) -> dict:
         "engine": {name: {"sha256": c.sha(target / name), "bytes": (target / name).stat().st_size}
                    for name in (args.engine.name, console.name)},
         "vc_runtime_sha256": vc_sha, "application_runtime_join": "provenance/APPLICATION-RUNTIME-JOIN.json",
+        "published_qualification_join": "provenance/qualification/PUBLISHED-SOURCE-JOIN.json" if qualification else None,
+        "publication_role": "principal published candidate" if qualification else "prepublication qualification evaluator",
         "supplemental_transformations": transformations, "source_built_runtime": True,
         "rebuilt_in_delivery_run": receipt["build_context"] == c.context(),
         "production_runtime_promotion": False, "physical_acceptance": False, "merge_authorized": False,
@@ -313,6 +334,7 @@ def main() -> int:
     parser.add_argument("--engine", type=Path)
     parser.add_argument("--engine-notices", type=Path)
     parser.add_argument("--vc-runtime", type=Path)
+    parser.add_argument("--qualification-evidence", type=Path)
     args = parser.parse_args()
     if args.command == "required-lfs":
         print(",".join(required_lfs(args.platform)))

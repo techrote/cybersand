@@ -190,6 +190,12 @@ def main() -> int:
         c.write(output / "PUBLICATION-FAILURE.json", record)
         raise
     print(json.dumps({key: record.get(key) for key in ("status", "qualified_source", "publication_commit", "publication_performed")}))
+    if record.get("status") == "PUBLISHED":
+        c.require(record.get("observed_remote_head") == record.get("publication_commit"),
+                  "Only a verified published commit may reach the final packaging job")
+        with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output_stream:
+            output_stream.write("publication_commit=" + record["publication_commit"] + "\n")
+            output_stream.write("publication_tree=" + record["publication_tree"] + "\n")
     return 0
 
 

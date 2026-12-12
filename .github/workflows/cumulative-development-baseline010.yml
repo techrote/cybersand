@@ -235,7 +235,7 @@ jobs:
         run: |
           python tools/development_baseline010/qualify_runtime.py --runtime build/baseline010-runtime --output build/baseline010-native-controls
           if ($LASTEXITCODE -ne 0) { throw 'Original native controls failed; retain evidence and continue independent product checks' }
-      - name: Construct and independently extract the source-matched principal evaluator
+      - name: Construct and independently extract the source-matched qualification evaluator
         id: package
         if: ${{ always() && steps.dependencies.outcome == 'success' && steps.runtime.outcome == 'success' }}
         shell: pwsh
@@ -298,7 +298,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ always() && steps.package.outcome == 'success' }}
         with:
-          name: CyberSand-010A-Windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ needs.request.outputs.publish_runtime == 'true' && 'baseline010-prepublication-Windows' || 'CyberSand-010A-Windows' }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: build/baseline010-delivery/product/
           if-no-files-found: error
           compression-level: 0
@@ -352,7 +352,7 @@ jobs:
         shell: pwsh
         run: |
           git config --global core.autocrlf false
-          git config --global core.eol crlf
+          git config --global core.eol lf
           git config --global core.longpaths true
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -391,13 +391,16 @@ jobs:
           retention-days: 90
 
   publish_candidate_runtime:
-    needs: [request, canonical_linux, canonical_windows]
+    needs: [request, canonical_linux, canonical_windows, linux_application, windows_delivery]
     if: needs.request.outputs.publish_runtime == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     permissions:
       contents: write
       actions: read
+    outputs:
+      publication_commit: ${{ steps.publication.outputs.publication_commit }}
+      publication_tree: ${{ steps.publication.outputs.publication_tree }}
     steps:
       - name: Preserve exact qualified source bytes
         run: git config --global core.autocrlf false
@@ -411,6 +414,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Authenticate both original registries and publish only the leased candidate
+        id: publication
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
@@ -426,4 +430,86 @@ jobs:
           path: build/baseline010-publication/
           if-no-files-found: warn
           compression-level: 3
+          retention-days: 90
+
+  final_published_windows:
+    needs: [request, publish_candidate_runtime]
+    if: needs.request.outputs.publish_runtime == 'true' && needs.publish_candidate_runtime.outputs.publication_commit != ''
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - name: Preserve canonical source bytes and long paths before checkout
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.publish_candidate_runtime.outputs.publication_commit }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: baseline010-runtime-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/baseline010-runtime
+      - name: Authenticate retained engine, backend and licensed Windows dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: --no-deps 'https://files.pythonhosted.org/packages/ff/cd/73a79ecdc822076002eb24b5e1e4a530b0bb5310fcb6d239abbec877110b/pillow-13.0.0-cp312-cp312-win_amd64.whl#sha256=ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b'
+          if ($LASTEXITCODE -ne 0) { throw 'Transport dependency installation failed' }
+          git lfs install --local
+          $Includes = python tools/development_baseline010/package.py required-lfs --platform windows
+          if ($LASTEXITCODE -ne 0) { throw 'Published payload inventory failed' }
+          git lfs pull --include="$Includes" --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Published assets were not materialized' }
+          curl.exe --fail --location --retry 3 --max-time 300 --output "$env:RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine archive download failed' }
+          python tools/development_baseline010/prepare_engine.py --archive "$env:RUNNER_TEMP/godot.zip" --evidence build/baseline010-final-engine.json
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine authentication failed' }
+          ./tools/pubpres_final/prepare_windows_dependencies.ps1 -Output "$env:RUNNER_TEMP/baseline010-dependencies"
+      - name: Authenticate the exact publication frontier and original qualification receipts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          python tools/development_baseline010/authenticate_published.py --qualified '${{ github.sha }}' --published '${{ needs.publish_candidate_runtime.outputs.publication_commit }}' --tree '${{ needs.publish_candidate_runtime.outputs.publication_tree }}' --runtime build/baseline010-runtime --output build/baseline010-final-qualification
+          if ($LASTEXITCODE -ne 0) { throw 'Published source and original qualification are not equivalent' }
+      - name: Construct and independently extract the one principal published evaluator
+        id: package
+        shell: pwsh
+        run: |
+          $Gui = Join-Path (Split-Path -Parent $env:GODOT_BIN) 'Godot_v4.7-stable_win64.exe'
+          python tools/development_baseline010/package.py build --runtime build/baseline010-runtime --engine $Gui --engine-notices "$env:RUNNER_TEMP/baseline010-dependencies/notices" --vc-runtime "$env:RUNNER_TEMP/baseline010-dependencies/vc" --qualification-evidence build/baseline010-final-qualification/payload --output build/baseline010-final-delivery
+          if ($LASTEXITCODE -ne 0) { throw 'Final published portable construction failed' }
+      - name: Execute the final extracted ordinary, Water, native-paint, tank and boat batches
+        if: ${{ always() && steps.package.outcome == 'success' }}
+        shell: pwsh
+        run: |
+          python tools/development_baseline010/qualify_windows.py --construction build/baseline010-final-delivery
+          if ($LASTEXITCODE -ne 0) { throw 'Final published extracted launcher qualification failed' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: baseline010-final-execution-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/baseline010-final-engine.json
+            build/baseline010-final-qualification/AUTHENTICATION.json
+            build/baseline010-final-qualification/payload/
+            build/baseline010-final-delivery/receipts/
+            build/baseline010-final-delivery/launcher-qualification/
+            build/baseline010-final-delivery/Independent Windows extraction/results/
+            build/baseline010-final-delivery/Independent Windows extraction/logs/
+          if-no-files-found: warn
+          retention-days: 90
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && steps.package.outcome == 'success' }}
+        with:
+          name: CyberSand-010A-Windows-${{ needs.publish_candidate_runtime.outputs.publication_commit }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/baseline010-final-delivery/product/
+          if-no-files-found: error
+          compression-level: 0
           retention-days: 90

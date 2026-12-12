@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""Join a qualified source to its exact eight-path runtime publication.
+
+This consumer runs inside the original qualification workflow. It does not
+change GITHUB_SHA, the original producer receipts, or the publication frontier.
+The final extracted Windows launcher receipt is produced after construction
+and remains a separate artifact rather than a circular claim inside its ZIP.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+
+import common as c
+import publish_runtime as publisher
+
+publication = publisher.publication
+fetch = publisher.fetch_builds
+REQUIRED_JOBS = ("canonical_linux", "canonical_windows", "linux_application", "windows_delivery", "publish_candidate_runtime")
+
+
+def verify_checkout(root: Path, qualified: str, published: str, tree: str) -> dict:
+    c.require(all(re.fullmatch(r"[0-9a-f]{40}", value) for value in (qualified, published, tree)),
+              "Exact source and tree identities are required")
+    c.require(c.git("rev-parse", "HEAD", root=root) == published and
+              c.git("rev-parse", "HEAD^{tree}", root=root) == tree,
+              "Final checkout differs from the published commit or tree")
+    c.require(c.git("rev-list", "--parents", "-n", "1", "HEAD", root=root) == published + " " + qualified,
+              "Published candidate must be the single direct child of the qualified source")
+    return publication.publication_frontier(root, qualified)
+
+
+def verify_jobs(listing: dict, source: str, run: str) -> dict:
+    c.require(listing.get("total_count", 101) <= 100, "Qualification job inventory requires explicit pagination")
+    checked = {}
+    for name in REQUIRED_JOBS:
+        matches = [job for job in listing.get("jobs", []) if job.get("name") == name]
+        c.require(len(matches) == 1, "Missing or ambiguous mandatory qualification job: " + name)
+        job = matches[0]
+        c.require(job.get("status") == "completed" and job.get("conclusion") == "success" and
+                  str(job.get("run_id")) == run and job.get("head_sha") == source,
+                  "Mandatory qualification job did not succeed on the exact source: " + name)
+        checked[name] = {key: job.get(key) for key in
+                         ("id", "name", "run_id", "head_sha", "status", "conclusion", "html_url", "started_at", "completed_at")}
+    return checked
+
+
+def validate_execution(report: dict, source: str, platform: str, native: dict, manifest_sha: str, kind: str) -> None:
+    schema = "cybersand-development-baseline010-" + kind + "-controls-v1"
+    c.require(report.get("schema") == schema and report.get("status") == "PASS" and
+              report.get("platform") == platform and report.get("native_sha256") == native["sha256"] and
+              report.get("runtime_manifest_sha256") == manifest_sha,
+              "Original " + kind + " execution is unsuccessful or bound to another runtime")
+    source_key = "source_commit" if kind == "application" else "consumer_source"
+    c.require(report.get(source_key) == source, "Original execution source differs from qualification")
+    if kind == "application":
+        c.require(report.get("actual_application_execution") is True and report.get("errors") == [] and
+                  bool(report.get("cases")) and all(row.get("status") == "PASS" for row in report["cases"]),
+                  "Original application execution has failed or missing cases")
+    else:
+        c.require(report.get("actual_target_os_execution") is True and bool(report.get("results")) and
+                  all(row.get("passed") is True for row in report["results"]),
+                  "Original native execution has failed or missing cases")
+
+
+def authenticate(args) -> dict:
+    context = c.context()
+    c.require(os.environ.get("GITHUB_SHA") == args.qualified,
+              "The real workflow source must remain the qualified source")
+    request = c.request()
+    c.require(request.get("mode") == "reuse" and all(request.get(key) is True for key in
+              ("deliver", "canonical_registry", "publish_runtime")), "Final publication request is not fully armed")
+    frontier = verify_checkout(c.ROOT, args.qualified, args.published, args.tree)
+    c.require(publisher.remote_head() == args.published, "The published candidate is no longer the authoritative tip")
+    runtime = c.verify_runtime(args.runtime.resolve())
+    c.require(runtime["platform"] == "windows", "Final evaluator requires the authenticated Windows producer")
+    output = args.output.resolve()
+    c.require(not output.exists(), "Keep previous final-source qualification attempts")
+    output.mkdir(parents=True)
+    payload = output / "payload"
+    payload.mkdir()
+    record = {"schema": "cybersand-development-baseline010-published-join-v1", "status": "RUNNING",
+              "qualified_source": args.qualified, "qualified_tree": c.git("rev-parse", args.qualified + "^{tree}"),
+              "published_source": args.published, "published_tree": args.tree,
+              "producer_source": runtime["source_commit"], "producer_tree": runtime["source_tree"],
+              "runtime_manifest_sha256": c.sha(args.runtime / c.NAME), "producer_context": runtime["build_context"],
+              "qualification_context": context, "publication_frontier": frontier,
+              "compiled_inputs_equal": True, "definition_inputs_equal": True, "runtime_relabelled": False,
+              "actual_final_windows_execution": False, "final_execution_receipt": "WINDOWS-LAUNCHER.json beside the principal ZIP",
+              "owner_physical_acceptance": False, "mainline_promotion": False,
+              "canonical": {}, "execution": {}, "artifacts": {}, "jobs": {}}
+    c.write(output / "AUTHENTICATION.json", record)
+    for platform in ("linux", "windows"):
+        record["canonical"][platform] = {}
+        for kind, verifier in (("native", publication.verify_native_provenance),
+                               ("backend", publication.verify_backend_provenance)):
+            path = c.ROOT / publication.PROVENANCE[kind][platform]
+            manifest = publication.payload(path.read_bytes())
+            result = verifier(c.ROOT, manifest, platform)
+            c.require(result["application_qualification_matches_current"] is True and
+                      result["qualified_application_source"] == args.qualified,
+                      "Published runtime does not qualify this application source")
+            result.update(manifest_sha256=c.sha(path), original_application_artifact=manifest["application_qualification"]["original_artifact"],
+                          original_process_count=len(manifest["application_qualification"]["rows"]))
+            record["canonical"][platform][kind] = result
+    endpoint = fetch.API + "/actions/runs/" + context["run_id"]
+    with fetch.request(endpoint + "/jobs?filter=latest&per_page=100") as response:
+        jobs = json.load(response)
+    record["jobs"] = verify_jobs(jobs, args.qualified, context["run_id"])
+    c.write(payload / "qualification-jobs.json", record["jobs"])
+    with fetch.request(endpoint + "/artifacts?per_page=100") as response:
+        listing = json.load(response)
+    c.require(listing.get("total_count", 101) <= 100, "Qualification artifact inventory requires explicit pagination")
+    for platform in ("linux", "windows"):
+        name = "baseline010-" + platform + "-execution-" + context["run_id"] + "-" + context["run_attempt"]
+        matches = [item for item in listing.get("artifacts", []) if item.get("name") == name]
+        c.require(len(matches) == 1, "Missing or ambiguous original execution archive: " + name)
+        metadata = matches[0]
+        publication.original_archive(metadata, args.qualified)
+        c.require(metadata.get("expired") is False and str(metadata["workflow_run"]["id"]) == context["run_id"],
+                  "Execution archive is expired or from another run")
+        archive_path = output / (platform + "-original-execution.zip")
+        publisher.download_original(metadata, archive_path)
+        original = publication.OriginalArchive(archive_path)
+        records = {}
+
+        def retain(basename: str) -> dict:
+            member = original.unique(basename)
+            raw = original.read(member)
+            report = publication.payload(raw)
+            target = payload / platform / basename
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(raw)
+            records[basename] = {"original_member": member, "sha256": hashlib.sha256(raw).hexdigest()}
+            return report
+
+        for kind, filename in (("application", "APPLICATION-CONTROLS.json"), ("native", "NATIVE-CONTROLS.json")):
+            report = retain(filename)
+            validate_execution(report, args.qualified, platform, record["canonical"][platform]["native"],
+                               request["producer"]["manifest_sha256"][platform], kind)
+            records[filename]["case_count"] = len(report["cases" if kind == "application" else "results"])
+        if platform == "windows":
+            launcher = retain("WINDOWS-LAUNCHER.json")
+            c.require(launcher.get("schema") == "cybersand-development-baseline010-windows-launcher-v1" and
+                      launcher.get("status") == "PASS" and launcher.get("errors") == [] and
+                      launcher.get("source_commit") == args.qualified and launcher.get("actual_windows_execution") is True,
+                      "Original extracted Windows launcher qualification did not pass")
+            benchmarks = retain("BENCHMARK-QUALIFICATION.json")
+            c.require(benchmarks.get("status") == "PASS" and benchmarks.get("source_commit") == args.qualified and
+                      benchmarks.get("errors") == [] and bool(benchmarks.get("campaigns")) and
+                      all(row.get("evidence_qualified") is True for row in benchmarks["campaigns"]),
+                      "Original benchmark evidence was not qualified")
+            records["BENCHMARK-QUALIFICATION.json"]["campaigns"] = [
+                {key: row.get(key) for key in ("name", "evidence_qualified", "campaign_pass")} for row in benchmarks["campaigns"]]
+            water = retain("parity.json")
+            c.require(water.get("schema") == "cumulative-010a-water-fidelity-v1" and
+                      water.get("pass") is True and water.get("errors") == [],
+                      "Original Claude source/runtime comparison did not pass")
+        record["execution"][platform] = records
+        record["artifacts"][platform] = metadata
+        c.write(payload / platform / "original-artifact.json", metadata)
+        c.write(output / "AUTHENTICATION.json", record)
+    rows = ["# CyberSand 010A — authenticated qualification summary", "",
+            "This development evaluator preserves the qualified cumulative product. Mainline merge and owner physical acceptance remain separate decisions.", "",
+            "| Identity | Exact value |", "| --- | --- |",
+            f"| Native and SWARM producer source | `{record['producer_source']}` |",
+            f"| Producer tree | `{record['producer_tree']}` |",
+            f"| Qualified application source | `{args.qualified}` |",
+            f"| Published and packaged source | `{args.published}` |",
+            f"| Published tree | `{args.tree}` |",
+            f"| Qualification workflow | {context['url']} |", "",
+            "The packaged source is the single direct child of the qualified application. Only the original eight native/backend runtime and provenance paths changed. All compiled inputs and the Workbench/SWARM definition inputs still equal the original producer. The original four publication verifiers accepted the current application identity.", "",
+            "## Executed qualification", "", "| Platform | Original canonical processes | Ordinary/product cases | Native/CLI controls |", "| --- | ---: | ---: | ---: |"]
+    for platform in ("linux", "windows"):
+        rows.append(f"| {platform.title()} | {record['canonical'][platform]['native']['original_process_count']} | "
+                    f"{record['execution'][platform]['APPLICATION-CONTROLS.json']['case_count']} | "
+                    f"{record['execution'][platform]['NATIVE-CONTROLS.json']['case_count']} |")
+    rows += ["", "The qualification source passed the actual extracted Windows batch launchers, configuration and loaded-module checks. Its original Claude owner-canvas comparison passed with the authenticated original source/runtime and unchanged physical comparison predicates. Exact original receipts and API artifact identities are under `provenance/qualification/`.", "",
+             "Benchmark evidence preserves each campaign result, including expected adverse failures. An accepted evidence record does not turn a failed campaign into successful gameplay.", "", "| Benchmark campaign | Evidence qualified | Campaign passed |", "| --- | --- | --- |"]
+    for row in record["execution"]["windows"]["BENCHMARK-QUALIFICATION.json"]["campaigns"]:
+        rows.append(f"| {row['name']} | {row['evidence_qualified']} | {row['campaign_pass']} |")
+    rows += ["", "## Final package execution", "",
+             "This summary is generated before the principal ZIP is independently extracted and executed. The separate `WINDOWS-LAUNCHER.json` delivered beside the ZIP records the actual final-source execution, manifest identity and individual batch/configuration/module results. `SHA256SUMS.txt` identifies the immutable ZIP. Do not infer that final check from this construction-time summary.", "",
+             "The committed 39-programme register and remaining-defect register retain their source-freeze findings and historical failures. These scoped application/runtime checks do not establish universal ObjectShard, Water, vehicle, performance or scientific completion.", ""]
+    (payload / "QUALIFICATION-SUMMARY.md").write_text("\n".join(rows), encoding="utf-8")
+    c.verify_runtime(args.runtime.resolve())
+    verify_checkout(c.ROOT, args.qualified, args.published, args.tree)
+    record.update(status="PASS", files_sha256=c.inventory(payload))
+    c.write(payload / "PUBLISHED-SOURCE-JOIN.json", record)
+    c.write(output / "AUTHENTICATION.json", record)
+    return record
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--qualified", required=True)
+    parser.add_argument("--published", required=True)
+    parser.add_argument("--tree", required=True)
+    parser.add_argument("--runtime", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    record = authenticate(args)
+    print(json.dumps({key: record[key] for key in ("status", "qualified_source", "published_source", "producer_source")}))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
