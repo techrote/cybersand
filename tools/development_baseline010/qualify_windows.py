@@ -70,7 +70,7 @@ def main() -> int:
         version = run("powershell-version", ["powershell.exe", "-NoLogo", "-NoProfile", "-Command", "$PSVersionTable.PSVersion.ToString()"], 60)
         c.require(version.strip().startswith("5.1."), "Ordinary batch launcher must execute under Windows PowerShell 5.1")
         run("initial-verify", ["cmd.exe", "/d", "/c", str(package / "003VERIFY.bat")], 120)
-        for profile in ("candidate", "claude-fast-lip", "native-slices"):
+        for profile, capacity in (("candidate", 2048), ("claude-fast-lip", 1024), ("native-slices", 2048)):
             ready = package / "logs/ordinary-play-ready.json"
             if ready.exists():
                 ready.unlink()
@@ -80,7 +80,7 @@ def main() -> int:
             c.require(observed.get("source") == manifest["source_commit"], "Ordinary source identity differs")
             c.require(observed.get("workbench_installed") is True and observed.get("first_requested_world_drawn") is True,
                       "Ordinary Workbench did not install and draw")
-            c.require(observed.get("native_water_options", {}).get("pressure_gas_compartment_capacity") == 2048,
+            c.require(observed.get("native_water_options", {}).get("pressure_gas_compartment_capacity") == capacity,
                       "Actual native capacity differs from explicitly selected profile")
             c.require(observed.get("rendering_driver") == "opengl3_angle" and observed.get("video_adapter"),
                       "Actual rendered Windows adapter missing")

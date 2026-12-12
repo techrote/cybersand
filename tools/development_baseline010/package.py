@@ -37,6 +37,7 @@ SOURCES = (
     "third_party/rapier-bvh-build.lock.json", "third_party/patches/rapier-0.35.1-cooperative-bvh-join.patch",
     "tools/admission_003/stability008", "tools/admission_003/performance_purge_007/collect_windows_metrics.ps1",
     "tools/development_baseline010", "tools/ci/check_windows_package_modules.ps1",
+    "tools/pubpres_playability_build/process_owner.py", "tools/swarm45/runtime_custody.py",
     "tools/water_dynamics", "native/bench/data/pf_renaissance", "native/bench/data/water_dynamics",
     "native/bench/wave_waterwall.cpp", "docs/operations/workbench-water-lab.md",
     "docs/operations/water-dynamics-evaluation.md",
@@ -198,29 +199,32 @@ def build_windows(args) -> dict:
     old = "$ordinaryArguments += @('--','--workbench',('--workbench-pressure-gas-capacity='+$capacity))"
     c.require(launcher.count(old) == 1 and launcher.count("CyberSand 008 | ") == 1, "Retained launcher changed; review before adapting")
     launcher = launcher.replace("CyberSand 008 | ", "CyberSand 010A | ")
-    launcher = launcher.replace(old, old + "\n$ordinaryArguments += @($selected[0].arguments)")
+    launcher = launcher.replace(old, "$ordinaryArguments += @('--','--workbench')\n"
+        "if (-not [bool]$selected[0].omit_capacity_argument) {\n"
+        "    $ordinaryArguments += @('--workbench-pressure-gas-capacity='+$capacity)\n}\n"
+        "$ordinaryArguments += @($selected[0].arguments)")
     (target / "Launch.ps1").write_text(launcher, encoding="utf-8", newline="\r\n")
     transformations = [{"source": launcher_source.relative_to(c.ROOT).as_posix(), "source_sha256": c.sha(launcher_source),
-                        "output": "Launch.ps1", "changes": ["010A label", "explicit profile CLI arguments after --workbench"]}]
+                        "output": "Launch.ps1", "changes": ["010A label", "explicit profile CLI arguments after --workbench", "historical launch omits capacity override"]}]
     shutil.copyfile(c.ROOT / "tools/admission_003/performance_purge_007/collect_windows_metrics.ps1", target / "collect_windows_metrics.ps1")
     probe = target / "godot/mission008"
     probe.mkdir()
     shutil.copyfile(c.ROOT / "tools/admission_003/stability008/gameplay_probe.gd", probe / "gameplay_probe.gd")
     profiles = [
         {"name": "candidate", "description": "Cumulative development baseline; scalar painting; PressureFlow with accessible Water Lab",
-         "gas_capacity": 2048, "environment": {"CYBERSAND_PAINT_NATIVE_SLICES": "0", "CYBERSAND_PAINT_NATIVE_BURST": "0"}, "arguments": []},
-        {"name": "claude-fast-lip", "description": "Historical Claude Fast Lip launch configuration on this cumulative product",
-         "gas_capacity": 2048, "environment": {"CYBERSAND_PAINT_NATIVE_SLICES": "0", "CYBERSAND_PAINT_NATIVE_BURST": "0"}, "arguments": ["--claude-fast-lip"]},
+         "gas_capacity": 2048, "omit_capacity_argument": False, "environment": {"CYBERSAND_PAINT_NATIVE_SLICES": "0", "CYBERSAND_PAINT_NATIVE_BURST": "0"}, "arguments": []},
+        {"name": "claude-fast-lip", "description": "Historical Claude Fast Lip launch; original source-default C1024, no capacity override",
+         "gas_capacity": 1024, "omit_capacity_argument": True, "environment": {"CYBERSAND_PAINT_NATIVE_SLICES": "0", "CYBERSAND_PAINT_NATIVE_BURST": "0"}, "arguments": ["--claude-fast-lip"]},
         {"name": "native-slices", "description": "Explicit native sliced authoring alternative; same Water and mechanical controls",
-         "gas_capacity": 2048, "environment": {"CYBERSAND_PAINT_NATIVE_SLICES": "1", "CYBERSAND_PAINT_NATIVE_BURST": "0"}, "arguments": []},
+         "gas_capacity": 2048, "omit_capacity_argument": False, "environment": {"CYBERSAND_PAINT_NATIVE_SLICES": "1", "CYBERSAND_PAINT_NATIVE_BURST": "0"}, "arguments": []},
         {"name": "native-burst-experimental", "description": "Experimental native burst; historical complete campaign remains unqualified",
-         "gas_capacity": 2048, "environment": {"CYBERSAND_PAINT_NATIVE_SLICES": "1", "CYBERSAND_PAINT_NATIVE_BURST": "1"}, "arguments": []},
+         "gas_capacity": 2048, "omit_capacity_argument": False, "environment": {"CYBERSAND_PAINT_NATIVE_SLICES": "1", "CYBERSAND_PAINT_NATIVE_BURST": "1"}, "arguments": []},
         {"name": "capacity-c1024", "description": "Historical capacity boundary control; original stress failure retained",
-         "gas_capacity": 1024, "environment": {"CYBERSAND_PAINT_NATIVE_SLICES": "0", "CYBERSAND_PAINT_NATIVE_BURST": "0"}, "arguments": []},
+         "gas_capacity": 1024, "omit_capacity_argument": False, "environment": {"CYBERSAND_PAINT_NATIVE_SLICES": "0", "CYBERSAND_PAINT_NATIVE_BURST": "0"}, "arguments": []},
     ]
     c.write(target / "profiles.json", profiles)
     launchers = {
-        "000PLAY.bat": "", "001CONFIGURE.bat": "-SelectProfile", "002BENCHMARK.bat": "-Benchmark",
+        "000PLAY.bat": "", "001CONFIGURE.bat": "-SelectProfile", "002BENCHMARK.bat": "-Benchmark -Profile candidate",
         "003VERIFY.bat": "-VerifyOnly", "004WATER-STRESS.bat": "-Benchmark -Profile candidate -Fixture water -MinimumTicks 180",
         "005ALL-STRESS.bat": "-Benchmark -Profile candidate -Fixture stress",
         "006CAPACITY-CONTROL.bat": "-Benchmark -Profile capacity-c1024 -Fixture capacity -MinimumTicks 120",
@@ -253,7 +257,9 @@ def build_windows(args) -> dict:
                       "bytes": receipt["cli_bytes"], "native_definition_sha256": receipt["native_definition_sha256"]},
             "rapier": {"sha256": c.sha(target / RAPIER["windows"]), "committed_lfs": True},
         },
-        "engine": {"version": version, "sha256": c.sha(target / args.engine.name), "console_sha256": c.sha(target / console.name)},
+        "engine_version": version,
+        "engine": {name: {"sha256": c.sha(target / name), "bytes": (target / name).stat().st_size}
+                   for name in (args.engine.name, console.name)},
         "vc_runtime_sha256": vc_sha, "application_runtime_join": "provenance/APPLICATION-RUNTIME-JOIN.json",
         "supplemental_transformations": transformations, "source_built_runtime": True,
         "rebuilt_in_delivery_run": receipt["build_context"] == c.context(),
