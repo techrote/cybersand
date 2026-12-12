@@ -125,6 +125,7 @@ GRAPHICAL_CASES = (PUBPRES_STOCK_GRAPHICAL_CASES | PALETTE_GRAPHICAL_CASES
     # PLAY-UI005 contains five display-only popup/layout predicates. Keeping it
     # headless silently omits those original obligations on both platforms.
     "test_play_ui005_session_selection",
+    "test_cumulative_vehicle_navigation",
     # This additive opt-in material control reads real pixels and must retain
     # Windows ANGLE execution as well as the automatic Linux render routing.
     "test_material_primitive_render",

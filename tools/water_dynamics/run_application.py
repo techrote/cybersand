@@ -56,7 +56,7 @@ def main():
             graphical=case.name.endswith("graphical")
             marker="WATER_DYNAMICS_GRAPHICAL_RESULT " if graphical else "WATER_DYNAMICS_PROFILE_RESULT "
             rows=[json.loads(l[len(marker):]) for l in log.splitlines() if l.startswith(marker)]
-            failed=len(rows)!=1 or rows[0].get("completed")!=(11 if graphical else 12) or rows[0].get("failures")!=[]
+            failed=len(rows)!=1 or rows[0].get("completed")!=12 or rows[0].get("failures")!=[]
             if graphical and not failed:
                 try:
                     record["frames_sha256"]=graphical_receipt(log,out/"frames",a.scene)["frames_sha256"]

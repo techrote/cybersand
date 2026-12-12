@@ -355,7 +355,7 @@ def water_receipt(receipt, footer, arm, source, runtime, evidence) -> dict:
     inventory = witnesses["E_inventory"]
     water_persistence_inventory(inventory)
     require(all(inventory.get(key) == value for key, value in
-                {"tabs": 5, "new_scenes": 11, "legacy_scenes": 4, "profiles": 11}.items()), "Water controls were lost")
+                {"tabs": 5, "new_scenes": 11, "legacy_scenes": 4, "owner_scenes": 1, "profiles": 12}.items()), "Water controls were lost")
     require(witnesses["E_confirmation"].get("cancel_preserved") is True
             and witnesses["E_confirmation"].get("stale_refused") is True, "Missing Water replacement guards")
     for name in ("B_native_water_paint", "C_native_erase", "C_native_terrain"):

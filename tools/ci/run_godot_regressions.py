@@ -302,7 +302,7 @@ PERSISTENT_PROFILE_CASES = frozenset({
 
 
 def _case_requires_display(name: str) -> bool:
-    return (name.endswith("_render") or name in architecture_context.GRAPHICAL_CASES
+    return (name == "test_cumulative_vehicle_navigation" or name.endswith("_render") or name in architecture_context.GRAPHICAL_CASES
             or name in mainline_feature_context.SCRIPTS.values()
             or name == water_dynamics_context.SCRIPT or name in creative_gallery_context.SCRIPTS.values())
 
