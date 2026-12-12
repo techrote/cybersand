@@ -193,13 +193,34 @@ void disabled_is_default_and_unsupported_is_refused() {
 
     World wave(config());
     require(wave.wave_flow_enabled(), "wave_flow not applied");
+    // CYPS6 was introduced with the accepted Wave checkpoint/boat integration.
+    // A supported checkpoint must now preserve exact state, not be refused.
+    const auto wave_before = wave.physical_state_hash();
+    const auto wave_ledger = wave.quantity_ledger();
+    const auto wave_image = wave.save_physical_state();
+    require(wave.physical_state_format_version() == 6U, "Wave did not advertise CYPS6");
+    require(wave.physical_state_hash() == wave_before && wave.quantity_ledger() == wave_ledger,
+            "Wave capture mutated state or quantity");
+    auto restored = World::restore_physical_state(config(1), wave_image);
+    require(restored->physical_state_hash() == wave_before && restored->quantity_ledger() == wave_ledger &&
+                restored->save_physical_state() == wave_image,
+            "Wave CYPS6 checkpoint failed exact canonical Restore");
     bool refused = false;
     try {
-        (void)wave.save_physical_state();
-    } catch (const std::logic_error&) {
+        (void)World::restore_physical_state(WorldConfig{}, wave_image);
+    } catch (const std::invalid_argument&) {
         refused = true;
     }
-    require(refused, "wave_flow physical-state save was not refused");
+    require(refused, "Wave CYPS6 load silently accepted a non-Wave execution request");
+    auto corrupt = wave_image;
+    corrupt[corrupt.size() / 2U] ^= 1U;
+    refused = false;
+    try {
+        (void)World::restore_physical_state(config(), corrupt);
+    } catch (const std::invalid_argument&) {
+        refused = true;
+    }
+    require(refused, "corrupt Wave checkpoint was not refused");
 
     // Refusal must also cover loading a legacy image with a Wave execution
     // request. Otherwise the loader can silently discard the requested law.
@@ -665,8 +686,30 @@ void physical_identity_names_wave_and_substeps() {
             "complete-state identity omitted Wave selection");
     require(one.physical_state_hash() != three.physical_state_hash(),
             "complete-state identity omitted Wave substeps");
-    require(one.physical_state_format_version() == 0U,
-            "unsupported Wave save advertised a legacy wire format");
+    require(one.physical_state_format_version() == 6U && three.physical_state_format_version() == 6U &&
+                ordinary.physical_state_format_version() != 6U,
+            "Wave and legacy physical wire formats were not distinguished");
+    // Preserve the original identity predicates and prove a nonempty exact
+    // continuation under each registered substep count, including worker change.
+    for (auto* source : {&one, &three}) {
+        box(*source, 32, 32);
+        rect(*source, 8, 20, 8, 11, Material::Water);
+        for (int tick = 0; tick < 5; ++tick) (void)source->tick();
+        const auto bytes = source->save_physical_state();
+        auto restored = World::restore_physical_state(config(4), bytes);
+        require(restored->config().wave_flow == source->config().wave_flow &&
+                    restored->physical_state_hash() == source->physical_state_hash() &&
+                    restored->quantity_ledger() == source->quantity_ledger() &&
+                    restored->save_physical_state() == bytes,
+                "CYPS6 did not preserve Wave configuration and exact state");
+        for (int tick = 0; tick < 8; ++tick) {
+            (void)source->tick();
+            (void)restored->tick();
+            require(restored->physical_state_hash() == source->physical_state_hash() &&
+                        restored->quantity_ledger() == source->quantity_ledger(),
+                    "CYPS6 resumed Wave trajectory differs");
+        }
+    }
 }
 
 void paused_flux_is_retained_and_edits_retire_faces() {
