@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "mission": "CUMULATIVE-DEVELOPMENT-BASELINE-010A",
-  "mode": "build",
-  "deliver": false,
-  "canonical_registry": false,
+  "mode": "reuse",
+  "deliver": true,
+  "canonical_registry": true,
   "additional_application_cases": [
     {
       "name": "mechanical-contact-roster-frontier",
@@ -114,8 +114,8 @@
       "graphical": false
     }
   ],
-  "disposition": "FINAL-REPOSITORY-ADMISSION-013 native build staging. Produce genuine pinned Linux and Windows native/SWARM artifacts for the narrowly qualified same-owner raster-corner correction; preserve prior producer and all historical Q9 evidence. This stage does not publish runtimes, construct an evaluator or confer repository admission. Subsequent reuse must pin actual archive/manifests and prove complete compiled/build-input equality, then execute both unchanged canonical registries, full application and independent Windows extraction/launcher checks before guarded publication and the owner-authorized normal mainline merge. Preserve Q9 shader selection and all controls, vehicle systems, experimental M5 and capacities; Q10 and compact-v2 remain excluded.",
-  "publish_runtime": false,
+  "disposition": "FINAL-REPOSITORY-ADMISSION-013 guarded qualification and publication. Reuse the genuine source 5f588bd3814366ba01bdc3ed602711acd4841ceb Linux/Windows producer 49037959067, attempt 1, independently authenticated by read-only inspection 49041874468 with complete original archive/member/custody and 299 compiled/build plus 52 definition input equality. Preserve the prior S3 producer, all historical Q9 failures and the retained backend bytes. Execute both unchanged complete canonical registries, full application/native/palette populations and independent Windows extraction/launcher checks before the existing guarded eight-path runtime publication and final resulting-source repository admission. Owner authority for the normal history-preserving expected-head merge is conditional on genuine applicable requirements passing. Preserve Q9 rendering, accessible controls, both vehicle systems, experimental M5 and all capacities; Q10 and compact-v2 remain excluded.",
+  "publish_runtime": true,
   "paint_trace": false,
   "previous_qualified_producer": {
     "run_id": 48937988579,
@@ -124,6 +124,15 @@
     "manifest_sha256": {
       "linux": "534d175268eaa8a6b992dad1c2676379d69bc576d76e92164182dab2cbc23086",
       "windows": "06a82de0a1300b75f8d9156638854d061f6da8b596c2165e6803140a370681ad"
+    }
+  },
+  "producer": {
+    "run_id": 49037959067,
+    "run_attempt": 1,
+    "source_commit": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+    "manifest_sha256": {
+      "linux": "2840b9bee6bc19e610125161c0d4d7b39454cf393361b31ecee90c45025c2547",
+      "windows": "d8308ec064907990329e569f2a18dd063934a7109a1ca55ae213157f1db335af"
     }
   }
 }

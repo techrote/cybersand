@@ -33,11 +33,11 @@
         "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241"
       },
       "native": {
-        "source": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
-        "run_id": 48937988579,
-        "artifact_id": 16601531890,
-        "zip_sha256": "997f2108c81dbb656459d2c52f941519056aacf8da57c1f3ae66b0840085a446",
-        "artifact_name": "baseline010-runtime-linux-48937988579-1",
+        "source": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+        "run_id": 49037959067,
+        "artifact_id": 16644259581,
+        "zip_sha256": "95fb3ce11eb1f28c9326d8d7a53c85e29a01233fe984f4f3aabe2e50c5c9a0c4",
+        "artifact_name": "baseline010-runtime-linux-49037959067-1",
         "manifest_member": "native/native-candidate.json"
       }
     },
@@ -51,17 +51,17 @@
         "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
       },
       "native": {
-        "source": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
-        "run_id": 48937988579,
-        "artifact_id": 16601347347,
-        "zip_sha256": "bac3990ce34a309d285ad02129bc64d97fa4073f3ea8317246aa8205a1f4b330",
-        "artifact_name": "baseline010-runtime-windows-48937988579-1",
+        "source": "5f588bd3814366ba01bdc3ed602711acd4841ceb",
+        "run_id": 49037959067,
+        "artifact_id": 16645495940,
+        "zip_sha256": "edd88cfad29dcd5af634808fcb137cbc422a10f2b18340e866046d26309e8d2e",
+        "artifact_name": "baseline010-runtime-windows-49037959067-1",
         "manifest_member": "native/native-candidate.json"
       }
     }
   },
   "schema": "cybersand.rapier-production.runtime-selection.v1",
-  "scope": "010A genuine S3 producer selection: exact sourceae8c4270, originalrun48937988579/attempt1, authenticated API artifact IDs and complete ZIP SHA256. Current compiled/build inputs and the complete original application registries must independently match. Retained Rapier backend selection remains unchanged. Draft/HOLD; no mainline merge or owner physical acceptance.",
+  "scope": "Admission013 genuine native producer selection: source 5f588bd3814366ba01bdc3ed602711acd4841ceb, original run 49037959067, attempt 1. Read-only hosted inspection 49041874468 authenticated both original provider archives, every runtime member, executable formats, 239 native custody entries, 299 compiled/build inputs and 52 definition inputs against combined source a9edbee99d3619c029d5c2604d055d0e9b1490bb. Prior S3 selection and failed historical outcomes remain retained; backend selections and bytes are unchanged. This selection alone is not application qualification, runtime publication, owner physical re-evaluation or mainline admission. The unchanged complete registries and all resulting-source gates remain mandatory.",
   "historical_development_009_selection": {
     "native_source": "51ba0648f4cf0a903b40d99bbc6c59f1a5834731",
     "native_run_id": 48833335735,
@@ -90,5 +90,29 @@
       }
     },
     "scope": "Genuine S2 producer and original Q1/Q2 outcomes retained. Superseded only after the strict-GCC World source correction and authenticated genuine S3 rebuild; no prior build or failed qualification receipt is relabelled."
+  },
+  "historical_development_010a_s3_selection": {
+    "native_source": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
+    "native_run_id": 48937988579,
+    "platforms": {
+      "linux": {
+        "source": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
+        "run_id": 48937988579,
+        "artifact_id": 16601531890,
+        "zip_sha256": "997f2108c81dbb656459d2c52f941519056aacf8da57c1f3ae66b0840085a446",
+        "artifact_name": "baseline010-runtime-linux-48937988579-1",
+        "manifest_member": "native/native-candidate.json"
+      },
+      "windows": {
+        "source": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
+        "run_id": 48937988579,
+        "artifact_id": 16601347347,
+        "zip_sha256": "bac3990ce34a309d285ad02129bc64d97fa4073f3ea8317246aa8205a1f4b330",
+        "artifact_name": "baseline010-runtime-windows-48937988579-1",
+        "manifest_member": "native/native-candidate.json"
+      }
+    },
+    "scope": "010A genuine S3 producer selection: exact sourceae8c4270, originalrun48937988579/attempt1, authenticated API artifact IDs and complete ZIP SHA256. Current compiled/build inputs and the complete original application registries must independently match. Retained Rapier backend selection remains unchanged. Draft/HOLD; no mainline merge or owner physical acceptance.",
+    "retained_at_source": "a9edbee99d3619c029d5c2604d055d0e9b1490bb"
   }
 }
