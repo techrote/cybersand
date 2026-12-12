@@ -33,12 +33,12 @@
         "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241"
       },
       "native": {
-        "source": "51ba0648f4cf0a903b40d99bbc6c59f1a5834731",
-        "run_id": 48833335735,
-        "artifact_id": 16550217608,
-        "zip_sha256": "6e736039564a51e4963946b5d62293d38b7a5bb264a6d872576980a0bc180302",
-        "artifact_name": "cumulative-runtime-native-linux-48833335735-1",
-        "manifest_member": "native-candidate.json"
+        "source": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+        "run_id": 48929659280,
+        "artifact_id": 16598186030,
+        "zip_sha256": "d73cc308e3e1402af055f00cccffe0da411527bde2ece7c0351046934cea2675",
+        "artifact_name": "baseline010-runtime-linux-48929659280-1",
+        "manifest_member": "native/native-candidate.json"
       }
     },
     "windows": {
@@ -51,15 +51,20 @@
         "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
       },
       "native": {
-        "source": "51ba0648f4cf0a903b40d99bbc6c59f1a5834731",
-        "run_id": 48833335735,
-        "artifact_id": 16550296833,
-        "zip_sha256": "7b4b59f28a93e1cf7d073485f0b90d1e391b5a07fd3d313cc2aceb7ec0b2cdda",
-        "artifact_name": "cumulative-runtime-native-windows-48833335735-1",
-        "manifest_member": "native-candidate.json"
+        "source": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+        "run_id": 48929659280,
+        "artifact_id": 16598175363,
+        "zip_sha256": "9440fcf489a0638b82cbfa22e2107bd20371f767659d1a37b7b4611b7281d4e0",
+        "artifact_name": "baseline010-runtime-windows-48929659280-1",
+        "manifest_member": "native/native-candidate.json"
       }
     }
   },
   "schema": "cybersand.rapier-production.runtime-selection.v1",
-  "scope": "Runtime-delivery preflight: explicit producer run/attempt; complete native input custody required."
+  "scope": "010A frozen genuine producer selection: exact source83608, original run48929659280/attempt1, API artifact IDs and full ZIP SHA256. Original canonical application admission and all current compiled/build inputs must independently match. Corrected retained Rapier backend selection is unchanged. Draft/HOLD; no mainline merge or owner physical acceptance.",
+  "historical_development_009_selection": {
+    "native_source": "51ba0648f4cf0a903b40d99bbc6c59f1a5834731",
+    "native_run_id": 48833335735,
+    "scope": "Original009 runtime selection retained as historical identity. Superseded only by independently authenticated genuine010A producer artifacts; no old receipt is relabelled."
+  }
 }

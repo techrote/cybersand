@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "mission": "CUMULATIVE-DEVELOPMENT-BASELINE-010A",
-  "mode": "build",
-  "deliver": false,
-  "canonical_registry": false,
+  "mode": "reuse",
+  "deliver": true,
+  "canonical_registry": true,
   "additional_application_cases": [
     {
       "name": "mechanical-contact-roster-frontier",
@@ -102,6 +102,15 @@
       "graphical": false
     }
   ],
-  "disposition": "Produce genuine frozen-input Linux and Windows native/CLI artifacts. Application qualification and portable delivery will pin these original producer receipts after successful builds. Mainline merge remains unauthorized.",
-  "publish_runtime": false
+  "disposition": "Reuse the authenticated genuine Linux and Windows producer83608 artifacts only while every compiled/build and ordered definition input matches. Execute both unchanged complete canonical registries and mandatory ordinary application/delivery checks. Candidate runtime publication requires their success, original eight-path frontier and expected-head lease; final Windows evaluator must independently extract and execute the exact published candidate. Mainline merge and owner physical acceptance remain unauthorized.",
+  "publish_runtime": true,
+  "producer": {
+    "run_id": 48929659280,
+    "run_attempt": 1,
+    "source_commit": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+    "manifest_sha256": {
+      "linux": "533179c29d3cbdb24a8e49f3a446064f35877ff63bb065b0cd7c149b92e97a47",
+      "windows": "cdfd2af4e5467cfde752bdad87be7e8580dded0849ffc19c6b1c8ba913993c42"
+    }
+  }
 }
