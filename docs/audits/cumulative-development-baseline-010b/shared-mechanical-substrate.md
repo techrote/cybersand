@@ -44,8 +44,10 @@ response and equal/opposite linear momentum. Both actual space leases retire.
 The existing `test_environmental_vehicle_mixed_segmented.gd` contact producer gains
 only the current `sample.status.roster_revision` field. Its physical predicates,
 original controller laws, environmental inputs, independent impulse ledger and
-full case population are unchanged. Its resulting native execution belongs to
-the integrated donor campaign; the focused no-native run below does not claim it.
+full case population are unchanged. The subsequent
+[native coupling qualification](shared-mechanical-native-coupling.md) executes
+this fixture with the recovered support-wake source and actual native World.
+The original focused no-native run below remains separately scoped.
 
 ## Actual qualification
 
