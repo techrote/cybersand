@@ -243,6 +243,31 @@ jobs:
           $Gui = Join-Path (Split-Path -Parent $env:GODOT_BIN) 'Godot_v4.7-stable_win64.exe'
           python tools/development_baseline010/package.py build --runtime build/baseline010-runtime --engine $Gui --engine-notices "$env:RUNNER_TEMP/baseline010-dependencies/notices" --vc-runtime "$env:RUNNER_TEMP/baseline010-dependencies/vc" --output build/baseline010-delivery
           if ($LASTEXITCODE -ne 0) { throw 'Source-matched portable construction failed' }
+      - name: Stage the authentic original Claude reference and compare actual launches
+        if: ${{ always() && steps.package.outcome == 'success' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $Package = Resolve-Path 'build/baseline010-delivery/Independent Windows extraction'
+          python tools/water_dynamics/stage_original_reference.py . build/baseline010-runtime build/baseline010-water-reference --package $Package
+          if ($LASTEXITCODE -ne 0) { throw 'Original Claude source/runtime staging failed; retain exact identity evidence' }
+          python tools/water_dynamics/run_cumulative_fidelity.py . build/baseline010-water-reference/original-922 $env:GODOT_BIN build/baseline010-water-comparison --timeout 900
+          if ($LASTEXITCODE -ne 0) { throw 'Original/cumulative Water comparison differs; preserve actual configurations and trajectories' }
+      - name: Retain bounded early original Water evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && steps.package.outcome == 'success' }}
+        with:
+          name: baseline010-water-early-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/baseline010-water-reference/reference-staging.json
+            build/baseline010-water-reference/original-run.json
+            build/baseline010-water-reference/original-artifact.json
+            build/baseline010-water-reference/reference-runtime/**/*.json
+            build/baseline010-water-reference/*.log
+            build/baseline010-water-comparison/
+          if-no-files-found: warn
+          retention-days: 90
       - name: Execute delivered batch launcher, configuration and actual module paths
         id: launcher
         if: ${{ always() && steps.package.outcome == 'success' }}
@@ -263,17 +288,6 @@ jobs:
         run: |
           python tools/development_baseline010/qualify_benchmarks.py --construction build/baseline010-delivery
           if ($LASTEXITCODE -ne 0) { throw 'Original benchmark evidence qualification failed; preserve every independent result' }
-      - name: Stage the authentic original Claude reference and compare actual launches
-        if: ${{ always() && steps.package.outcome == 'success' }}
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        shell: pwsh
-        run: |
-          $Package = Resolve-Path 'build/baseline010-delivery/Independent Windows extraction'
-          python tools/water_dynamics/stage_original_reference.py . build/baseline010-runtime build/baseline010-water-reference --package $Package
-          if ($LASTEXITCODE -ne 0) { throw 'Original Claude source/runtime staging failed; retain exact identity evidence' }
-          python tools/water_dynamics/run_cumulative_fidelity.py . build/baseline010-water-reference/original-922 $env:GODOT_BIN build/baseline010-water-comparison --timeout 900
-          if ($LASTEXITCODE -ne 0) { throw 'Original/cumulative Water comparison differs; preserve actual configurations and trajectories' }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
