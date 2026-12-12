@@ -27,6 +27,7 @@ def observe(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
     build = c.verify_runtime(runtime)
     c.require(build["platform"] == "windows", "Original Windows producer required")
     c.require(not output.exists(), "Preserve previous PAINT diagnostic evidence")
+    c.require(not (package / "godot/.godot").exists(), "Cold PAINT requires a freshly staged project with no earlier shader cache")
     output.mkdir(parents=True)
     join = json.loads((package / "provenance/APPLICATION-RUNTIME-JOIN.json").read_text(encoding="utf-8"))
     source, tree = c.git("rev-parse", "HEAD"), c.git("rev-parse", "HEAD^{tree}")
@@ -49,7 +50,9 @@ def observe(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
               "native_sha256": build["native_sha256"], "engine_sha256": c.sha(godot),
               "runtime_manifest_sha256": c.sha(runtime / c.NAME), "diagnostic_only": True,
               "qualification_credit": False, "publication_authorized": False,
-              "original_outer_deadline_seconds": 2400, "rendering_profile": rendering_profile.contract(),
+              "fresh_project_cache": True, "fresh_independent_user_data": True,
+              "staged_project": str(package), "user_data_root": str(output / "userdata"),
+              "original_outer_deadline_seconds": 2400, "rendering_profile": rendering_profile.contract(rendering_profile.EVALUATOR_POLICY),
               "fixture_sha256": c.sha(package / "godot/tests/test_paint_editor_workbench.gd"),
               "processes": [], "errors": []}
 
@@ -62,7 +65,7 @@ def observe(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
             if key.startswith(("CYBERSAND_", "FEATURE_AUTHORING_", "PAINT_", "STRATA_")) and key != policy.SCALE_ENV:
                 del env[key]
         env.update(CYBERSAND_SOURCE_REVISION=source, CYBERSAND_SOURCE_TREE=tree)
-        env[rendering_profile.VARIABLE] = rendering_profile.POLICY
+        env[rendering_profile.VARIABLE] = rendering_profile.EVALUATOR_POLICY
         return env
 
     def execute(label: str, flags: tuple[str, ...], env: dict, *, graphical: bool, timeout: int):

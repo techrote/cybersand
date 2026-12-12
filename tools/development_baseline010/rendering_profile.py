@@ -1,7 +1,8 @@
 """Bind the explicit 010A evaluator rendering policy to launch and evidence.
 
-The ordinary source default remains measured (31/7).  This package deliberately
-selects only 31/30/7, with the original certificate and fallback predicates.
+The ordinary source default remains measured (31/7).  The retained baseline010
+API remains available. The separate conservative evaluator selects program30
+for exact domains31/30 and program7 for domain7, retaining the complete proof.
 """
 from __future__ import annotations
 
@@ -13,6 +14,9 @@ import common as c
 VARIABLE = "CYBERSAND_PALETTE_MATERIAL_DOMAIN"
 POLICY = "baseline010"
 MASKS = (31, 30, 7)
+EVALUATOR_POLICY = "baseline010-conservative"
+CONSERVATIVE_MASKS = (30, 7)
+PROGRAM_FOR_DOMAIN = {31: 30, 30: 30, 7: 7}
 BASE_PROFILES = ("candidate", "claude-fast-lip", "native-slices", "native-burst-experimental",
                  "capacity-c1024", "pixeltanks", "pixelboats")
 
@@ -21,40 +25,52 @@ def same(left: object, right: object) -> bool:
     return json.dumps(left, sort_keys=True) == json.dumps(right, sort_keys=True)
 
 
-def contract() -> dict:
-    return {"schema": "cybersand-development-baseline010-rendering-profile-v1",
-            "environment": {VARIABLE: POLICY}, "allowed_absent_family_masks": list(MASKS),
+def contract(policy: str = POLICY) -> dict:
+    c.require(policy in (POLICY, EVALUATOR_POLICY), "Unknown explicit evaluator rendering policy")
+    record = {"schema": "cybersand-development-baseline010-rendering-profile-v1",
+            "environment": {VARIABLE: policy}, "allowed_absent_family_masks": list(MASKS),
             "historical_source_default": "measured", "historical_default_masks": [31, 7],
             "scope": "Main-owned material-domain certificate; independent tank renderer is not covered",
             "reversal_profiles": {"palette-measured": "", "palette-full": "0"},
             "all_masks_enabled": False, "performance_acceptance": False}
+    if policy == EVALUATOR_POLICY:
+        record.update(schema="cybersand-development-baseline010-rendering-profile-v2",
+                      allowed_absent_family_masks=list(CONSERVATIVE_MASKS),
+                      admitted_exact_absent_family_masks=list(MASKS),
+                      selected_program_for_exact_domain={str(k): v for k, v in PROGRAM_FOR_DOMAIN.items()},
+                      cold_startup_and_operation_deadlines_unchanged=True)
+        record["reversal_profiles"]["palette-baseline010"] = POLICY
+    return record
 
 
-def profiles(base: list[dict]) -> list[dict]:
+def profiles(base: list[dict], policy: str = POLICY) -> list[dict]:
     c.require([row.get("name") for row in base] == list(BASE_PROFILES), "Original launcher profile order changed")
     result = copy.deepcopy(base)
     for row in result:
-        row["environment"][VARIABLE] = POLICY
-    for name, value, description in (
+        row["environment"][VARIABLE] = policy
+    reversals = [
             ("palette-measured", "", "Scalar Workbench with historical measured palette masks 31/7"),
-            ("palette-full", "0", "Scalar Workbench with material-domain variants disabled; full canonical shader")):
+            ("palette-full", "0", "Scalar Workbench with material-domain variants disabled; full canonical shader")]
+    if policy == EVALUATOR_POLICY:
+        reversals.append(("palette-baseline010", POLICY, "Scalar Workbench with the retained baseline010 exact masks31/30/7"))
+    for name, value, description in reversals:
         row = copy.deepcopy(result[0])
         row.update(name=name, description=description)
         row["environment"][VARIABLE] = value
         result.append(row)
-    validate_profiles(result)
+    validate_profiles(result, policy)
     return result
 
 
-def validate_profiles(rows: list[dict]) -> None:
-    expected = {**{name: POLICY for name in BASE_PROFILES}, **contract()["reversal_profiles"]}
+def validate_profiles(rows: list[dict], policy: str = POLICY) -> None:
+    expected = {**{name: policy for name in BASE_PROFILES}, **contract(policy)["reversal_profiles"]}
     c.require([row.get("name") for row in rows] == list(expected), "Evaluator or reversal profile missing or reordered")
     for row in rows:
         c.require(row.get("environment", {}).get(VARIABLE) == expected[row["name"]],
                   "Launcher rendering policy differs: " + row["name"])
 
 
-def observations(value: object) -> list[dict]:
+def observations(value: object, policy: str = POLICY) -> list[dict]:
     """Retain actual Main status fields, never infer an active mask from a request."""
     result = []
 
@@ -62,12 +78,20 @@ def observations(value: object) -> list[dict]:
         if isinstance(item, dict):
             if "palette_material_domain_policy" in item:
                 state = item.get("palette_material_domain", {})
-                policy, active, mask = item["palette_material_domain_policy"], state.get("active"), state.get("absent_families")
-                c.require(policy == POLICY and type(active) is bool and type(mask) is int,
+                actual_policy, active, mask = item["palette_material_domain_policy"], state.get("active"), state.get("absent_families")
+                c.require(actual_policy == policy and type(active) is bool and type(mask) is int,
                           "Actual Main rendering policy or mask representation differs")
-                c.require(not active or mask in MASKS, "Actual active palette mask exceeds the evaluator policy")
-                result.append({"path": path, "policy": policy, "active": active,
-                               "absent_families": mask, "reason": state.get("reason")})
+                c.require(not active or mask in contract(policy)["allowed_absent_family_masks"],
+                          "Actual active palette mask exceeds the evaluator policy")
+                observation = {"path": path, "policy": actual_policy, "active": active,
+                               "absent_families": mask, "reason": state.get("reason")}
+                if policy == EVALUATOR_POLICY:
+                    exact = state.get("exact_absent_families")
+                    c.require(type(exact) is int and (not active or
+                              (exact in PROGRAM_FOR_DOMAIN and mask == PROGRAM_FOR_DOMAIN[exact] and mask & exact == mask)),
+                              "Conservative program lacks its exact complete-domain proof")
+                    observation["exact_absent_families"] = exact
+                result.append(observation)
             for key, child in item.items():
                 visit(child, path + "/" + str(key).replace("~", "~0").replace("/", "~1"))
         elif isinstance(item, list):
@@ -78,8 +102,8 @@ def observations(value: object) -> list[dict]:
     return result
 
 
-def validate_application(report: dict) -> None:
-    c.require(same(report.get("rendering_profile"), contract()),
+def validate_application(report: dict, policy: str = POLICY) -> None:
+    c.require(same(report.get("rendering_profile"), contract(policy)),
               "Application evidence does not name the exact evaluator rendering profile")
-    c.require(all(row.get("rendering_environment") == {VARIABLE: POLICY} for row in report["cases"]),
+    c.require(all(row.get("rendering_environment") == {VARIABLE: policy} for row in report["cases"]),
               "An application process used a different rendering environment")
