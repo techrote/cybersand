@@ -25,7 +25,10 @@ func fixture(pressure: bool) -> bool:
 	serial=0
 	flood=marine_defaults()
 	initial_quantity=_quantity()
-	_expect(world.get_physical_state_hash_version()==8,"bulk aperture fixture retains exact B2 native identity")
+	# This diagnostic construction does not enable ballistics or signed IN.
+	# It retains CYPS2/hash2; prepared ballistic voyages separately use CYPS4.
+	_expect(world.get_physical_state_hash_version()==2 and world.get_physical_state_format_version()==2,
+		"bulk aperture fixture retains its admitted CYPS2/hash2 native identity")
 	_expect(world.get_liquid_solver_policy().get("effective_water_solver","")=="pressure_bulk_b2_maritime_v1","bulk aperture fixture admits actual B2 Water law")
 	return _sample(flood)
 

@@ -34,7 +34,10 @@ func _initialize() -> void:
 		_expect(false,"PF bulk source-matched native runtime required")
 	else:
 		law_witness(true)
-		_expect(world.get_physical_state_hash_version()==8,"PF bulk has distinct native physical identity")
+		# This diagnostic B2 construction has ballistics disabled and retains
+		# CYPS2/hash2. Prepared ballistic voyages separately use CYPS4/hash4.
+		_expect(world.get_physical_state_hash_version()==2 and world.get_physical_state_format_version()==2,
+			"PF bulk diagnostic construction retains admitted CYPS2/hash2 identity")
 		var receipt: Dictionary=world.get_liquid_solver_policy()
 		_expect(receipt.get("effective_water_solver","")=="pressure_bulk_b2_maritime_v1","native admission identifies actual B2 law")
 		# The inherited refusal population deliberately invalidates the current

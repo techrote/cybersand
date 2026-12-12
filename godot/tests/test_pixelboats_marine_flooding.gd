@@ -54,7 +54,15 @@ func law_witness(pressure: bool) -> void:
 	var legacy: Dictionary=empty.duplicate(true)
 	legacy.owners[0].erase("transfer_ledger")
 	legacy.owners[0].erase("tank_credit")
-	_expect(bool(world.restore_pixelboat_flooding_state(legacy).accepted),"legacy exact cells migrate without inventing mechanism history")
+	# Public unpaired restore now admits only the exact live dry value. Legacy
+	# migration belongs to the paired native checkpoint and is exercised in
+	# test_mechanical_boat_boundaries with actual withdrawn Water.
+	_expect(not bool(world.restore_pixelboat_flooding_state(legacy).accepted)
+		and world.get_pixelboat_flooding_state()==empty,
+		"unpaired legacy value refuses without rewriting live mechanism history")
+	_expect(bool(world.restore_pixelboat_flooding_state(empty).accepted)
+		and world.get_pixelboat_flooding_state()==empty,
+		"exact current dry initialization remains admitted without mutation")
 	_step()
 	_expect(int(latest.quantity)==0,"closed v2 tanks start dry")
 	flood.tank_fill=0.5
