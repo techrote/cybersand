@@ -13,8 +13,9 @@ def main() -> int:
     value = c.request()
     context = c.context()
     c.require(c.git("rev-parse", "HEAD") == os.environ["GITHUB_SHA"], "Request checkout differs from workflow source")
-    c.require(type(value.get("deliver")) is bool and type(value.get("canonical_registry")) is bool,
-              "Request must explicitly select delivery and canonical registry")
+    c.require(type(value.get("deliver")) is bool and type(value.get("canonical_registry")) is bool and type(value.get("publish_runtime")) is bool,
+              "Request must explicitly select delivery, canonical registry and candidate publication")
+    c.require(not value["publish_runtime"] or value["canonical_registry"], "Publication requires the complete unchanged canonical registry")
     if value["canonical_registry"]:
         c.require(value["mode"] == "reuse", "Canonical registry requires committed exact original artifact selection")
         selected = json.loads((c.ROOT / "tools/cumulative_mechanical/runtime-selection.json").read_text())
@@ -24,7 +25,7 @@ def main() -> int:
                       row["manifest_member"] == "native/native-candidate.json", "Canonical native selection differs from the requested producer")
     producer = value.get("producer", {})
     outputs = {"mode": value["mode"], "deliver": str(value["deliver"]).lower(),
-               "canonical_registry": str(value["canonical_registry"]).lower(),
+               "canonical_registry": str(value["canonical_registry"]).lower(), "publish_runtime": str(value["publish_runtime"]).lower(),
                "runtime_run": str(producer.get("run_id", context["run_id"])),
                "runtime_attempt": str(producer.get("run_attempt", context["run_attempt"]))}
     if path := os.environ.get("GITHUB_OUTPUT"):

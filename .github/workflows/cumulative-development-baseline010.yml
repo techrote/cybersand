@@ -32,6 +32,7 @@ jobs:
       mode: ${{ steps.request.outputs.mode }}
       deliver: ${{ steps.request.outputs.deliver }}
       canonical_registry: ${{ steps.request.outputs.canonical_registry }}
+      publish_runtime: ${{ steps.request.outputs.publish_runtime }}
       runtime_run: ${{ steps.request.outputs.runtime_run }}
       runtime_attempt: ${{ steps.request.outputs.runtime_attempt }}
     steps:
@@ -324,7 +325,7 @@ jobs:
         shell: pwsh
         run: |
           git config --global core.autocrlf false
-          git config --global core.eol lf
+          git config --global core.eol crlf
           git config --global core.longpaths true
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -358,6 +359,44 @@ jobs:
         with:
           name: baseline010-canonical-windows-${{ github.run_id }}-${{ github.run_attempt }}
           path: build/baseline010-canonical/
+          if-no-files-found: warn
+          compression-level: 3
+          retention-days: 90
+
+  publish_candidate_runtime:
+    needs: [request, canonical_linux, canonical_windows]
+    if: needs.request.outputs.publish_runtime == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Preserve exact qualified source bytes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: true
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate both original registries and publish only the leased candidate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          python -m unittest discover -s tools/rapier_production -p test_runtime_publication.py
+          python -m unittest discover -s tools/development_baseline010 -p 'test_*.py'
+          python tools/development_baseline010/publish_runtime.py --output build/baseline010-publication --publish
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: baseline010-candidate-publication-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/baseline010-publication/
           if-no-files-found: warn
           compression-level: 3
           retention-days: 90

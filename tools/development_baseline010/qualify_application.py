@@ -75,6 +75,12 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
                 entry.update(status="FAIL", validation_error=detail)
                 break
 
+    def successful_receipt(receipt: dict) -> None:
+        counts = [receipt.get(key, 0) for key in ("checks", "assertions")]
+        c.require(receipt.get("failures") in (0, []) and receipt.get("ok", True) is True and
+                  any(type(value) is int and value > 0 for value in counts),
+                  "Original control did not report complete successful assertions")
+
     def case_env(name: str):
         env = environment(output / "userdata" / name)
         for key in list(env):
@@ -146,9 +152,7 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
                 entry, location, process = execute(label, ("--script", "res://tests/" + script), case_env(label),
                                                    graphical=False, timeout=600)
                 receipt = original.terminal_marker(location / process["log"], marker)
-                failures = receipt.get("failures")
-                c.require(receipt.get("ok") is True or (failures in (0, []) and
-                          max(receipt.get("checks", 0), receipt.get("assertions", 0)) > 0), "Original Water result did not pass")
+                successful_receipt(receipt)
                 entry["receipt"] = receipt
             except Exception as error:
                 failure(label, error)
@@ -162,8 +166,7 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
                 entry, location, process = execute(label, ("--script", "res://tests/" + script), case_env(label),
                     graphical=bool(case.get("graphical", False)), timeout=600)
                 receipt = original.terminal_marker(location / process["log"], case["marker"])
-                c.require(receipt.get("ok") is True or (receipt.get("failures") in (0, []) and
-                          max(receipt.get("checks", 0), receipt.get("assertions", 0)) > 0), "Supplemental original result did not pass")
+                successful_receipt(receipt)
                 entry["receipt"] = receipt
                 if script == "test_mechanical_persistence_boundaries.gd":
                     reducer_path = c.ROOT / "tools/objectshard_m5/synthesis_qualification/reduce_persistence_boundaries.py"

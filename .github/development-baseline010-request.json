@@ -22,7 +22,14 @@
       "script": "test_workbench_engine_lab.gd",
       "marker": "ENGINE_LAB_RESULT ",
       "graphical": true
+    },
+    {
+      "name": "cumulative-mechanical-workbench",
+      "script": "test_cumulative_mechanical_workbench.gd",
+      "marker": "CUMULATIVE_MECHANICAL_WORKBENCH ",
+      "graphical": true
     }
   ],
-  "disposition": "Infrastructure prepared; root will explicitly freeze source and arm actual builds. No mainline merge."
+  "disposition": "Infrastructure prepared; root will explicitly freeze source and arm actual builds. No mainline merge.",
+  "publish_runtime": false
 }

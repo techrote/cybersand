@@ -37,6 +37,9 @@ SOURCES = (
     "third_party/rapier-bvh-build.lock.json", "third_party/patches/rapier-0.35.1-cooperative-bvh-join.patch",
     "tools/admission_003/stability008", "tools/admission_003/performance_purge_007/collect_windows_metrics.ps1",
     "tools/development_baseline010", "tools/ci/check_windows_package_modules.ps1",
+    "tools/water_dynamics", "native/bench/data/pf_renaissance", "native/bench/data/water_dynamics",
+    "native/bench/wave_waterwall.cpp", "docs/operations/workbench-water-lab.md",
+    "docs/operations/water-dynamics-evaluation.md",
     "docs/operations/cumulative-feature-reconciliation-009/feature-register.md",
     "docs/operations/cumulative-feature-reconciliation-009/feature-register.json",
 )
@@ -95,7 +98,9 @@ def stage_source(runtime: Path, destination: Path) -> dict:
                       materialized.stat().st_size == int(pointer[2]), "Unmaterialized committed LFS payload: " + name)
             data = materialized.read_bytes()
             hydration[name] = {"sha256": pointer[1].decode(), "bytes": int(pointer[2]), "committed_pointer_sha256": original}
-        if name in RETAINED:
+        current_native_manifest = name == "godot/addons/cybersand_native/runtime-provenance" + (".linux" if platform == "linux" else "") + ".json"
+        exact_published_native = current_native_manifest and json.loads(data).get("sha256") == receipt["native_sha256"]
+        if name in RETAINED and not exact_published_native:
             target_name = "provenance/retained/" + name
             transformations.append({"path": name, "kind": "retained-historical-record", "retained_at": target_name,
                                     "original_blob_sha256": original})
@@ -106,6 +111,17 @@ def stage_source(runtime: Path, destination: Path) -> dict:
         path.write_bytes(data)
         source_files[target_name] = hashlib.sha256(data).hexdigest()
     c.require((destination / RAPIER[platform]).is_file(), "Missing materialized backend")
+    # A current canonical publication may remain at the live observer path only
+    # after the unchanged publication verifier authenticates it. Earlier records
+    # remain historical instead of being relabelled for the candidate bytes.
+    sys.path.insert(0, str(c.ROOT / "tools/rapier_production"))
+    import runtime_publication
+    backend_manifest = json.loads((c.ROOT / runtime_publication.PROVENANCE["backend"][platform]).read_text())
+    backend_proof = runtime_publication.verify_backend_provenance(c.ROOT, backend_manifest, platform)
+    current_native = destination / runtime_publication.PROVENANCE["native"][platform]
+    publication_proof = None
+    if current_native.exists():
+        publication_proof = runtime_publication.verify_native_provenance(c.ROOT, json.loads(current_native.read_text()), platform)
     generic.stage_generator_profiles(destination)
     provenance = destination / "provenance/runtime"
     provenance.mkdir(parents=True)
@@ -141,7 +157,8 @@ def stage_source(runtime: Path, destination: Path) -> dict:
         "native_sha256": receipt["native_sha256"], "cli_sha256": receipt["cli_sha256"],
         "native_definition_sha256": receipt["native_definition_sha256"],
         "source_files_sha256": source_files, "hydrated_lfs": hydration, "transformations": transformations,
-        "production_runtime_promotion": False,
+        "production_runtime_promotion": False, "retained_backend_verification": backend_proof,
+        "canonical_native_publication_verification": publication_proof,
     }
     c.write(destination / "provenance/APPLICATION-RUNTIME-JOIN.json", join)
     c.verify_runtime(runtime)
