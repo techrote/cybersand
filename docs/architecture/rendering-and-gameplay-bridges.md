@@ -44,6 +44,13 @@ Unknown values, constructors and unselected masks retain the complete program. T
 preserve the original controls and actual failed attempts.
 This source policy retains Experimental / Draft / HOLD and grants no admission.
 
+The explicitly selected `baseline010-compact-v2` trial retains the compact policy
+proof and every preceding constructor. Its separately sealed program30 factors
+only eight pure swirl calls in six mutually exclusive flair arms into two guarded
+calls. The original appearance dispatch, arguments, alpha and effect order remain.
+Main, current package selection and ordinary startup/operation deadlines are
+unchanged. See the [source-bound trial and pending Windows proof](../audits/cumulative-development-baseline-010a/compact-v2-recovery/README.md).
+
 The separate default-off regional cache may derive a shorter vertical prefix
 from byte-identical current and previous private captures. Complete Empty/Wall
 classification, both eight-cell neighbour margins and the existing storage cap

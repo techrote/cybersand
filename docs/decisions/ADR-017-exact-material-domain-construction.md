@@ -47,7 +47,8 @@ exotic and living finish families while retaining laboratory and megaflora.
 Both selections require the same complete immutable current/previous proof.
 Exact environment value `0` selects the complete original
 program; exact `1` enables the broader proved-mask investigation. Apart from the
-explicit `baseline010`, `baseline010-conservative` and `baseline010-compact` evaluators described below, unknown nonempty
+explicit `baseline010`, `baseline010-conservative`, `baseline010-compact` and
+`baseline010-compact-v2` selections described below, unknown nonempty
 values, unsupported publication modes, custom resources, edited source, foreign
 callbacks and exhausted capacities conservatively retain the complete program.
 Under the default measured policy, any other complete-domain mask restores that program before drawing; its
@@ -99,6 +100,14 @@ preserves the Q7 failures, 394 source/resource controls, the 36-row all-ID/live-
 HDR population, and the separate actual startup/mechanical obligations. Final
 full-source and portable receipts remain required; bounded controls do not
 declare owner hardware performance or promote the inherited default.
+
+The separate `baseline010-compact-v2` trial preserves every preceding constructor
+and the same complete-plane proof. It shares the eight pure swirl calls in six
+exclusive ordinary-flair arms through two unchanged calls, retaining their exact
+arguments and all colour/effect order. It does not alter Main, the canonical shader,
+startup deadlines or the current package default. The [source-bound trial record](../audits/cumulative-development-baseline-010a/compact-v2-recovery/README.md)
+retains Q9's mechanical failure and near-boundary PAINT result; fresh cold Windows
+and48 exact/adverse rendered rows are required before evaluator selection.
 
 When STRATA prepares its borrowed play palette, the actual Workbench controller
 first asks Main to release its domain binding. Prepared and retained layered

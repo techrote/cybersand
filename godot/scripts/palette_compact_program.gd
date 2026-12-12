@@ -47,3 +47,33 @@ static func transform(source: String, absent: int) -> String:
 			if body.count(before) != 1: return ""
 			result = result.substr(0, span.x) + body.replace(before, after) + result.substr(span.y)
 	return result
+
+
+## Separate sealed successor: factor only eight pure swirl calls, never colour
+## arithmetic or the enclosing ordinary-flair dispatch. The original constructor
+## above remains byte-identical and keeps its own cache identity.
+const CONSTRUCTION_V2 := "compact-v2"
+const COMPACT_V1_SHA256 := "6804cdc18d628362363a09d04aa71177528e9783dc6e57aeaa59d1c21f573e17"
+const COMPACT_V2_SHA256 := "107baf8ecb9f366fd8e5132352f469c496d6e1a468ec10db7547b12f9af37a63"
+const SWIRL_REWRITES: Array = [
+	["vec4 apply_material_flair(\n\tvec4 colour,\n\tint material_id,\n\tint flair,\n\tvec2 pixel,\n\tfloat condition,\n\tvec3 compact_cell\n) {\n", "vec4 apply_material_flair(\n\tvec4 colour,\n\tint material_id,\n\tint flair,\n\tvec2 pixel,\n\tfloat condition,\n\tvec3 compact_cell\n) {\n\t// Two unchanged pure flow-field calls cover the original six exclusive\n\t// flair arms. Their colour expressions and ordinary-flair entry guard stay\n\t// in place; unused fields are never evaluated.\n\tint compact_swirl_count = 0;\n\tvec2 compact_swirl_pixel_a = pixel;\n\tvec2 compact_swirl_pixel_b = pixel;\n\tfloat compact_swirl_speed_a = 0.0;\n\tfloat compact_swirl_speed_b = 0.0;\n\tswitch (flair) {\n\t\tcase 13:\n\t\t\tcompact_swirl_pixel_a = pixel / 9.0;\n\t\t\tcompact_swirl_speed_a = OIL_WAVE_RATE * 2.2;\n\t\t\tcompact_swirl_pixel_b = pixel / 4.0 + vec2(7.7, 2.9);\n\t\t\tcompact_swirl_speed_b = OIL_WAVE_RATE * 3.6;\n\t\t\tcompact_swirl_count = 2;\n\t\t\tbreak;\n\t\tcase 29:\n\t\t\tcompact_swirl_pixel_a = pixel / 9.0;\n\t\t\tcompact_swirl_speed_a = 0.11;\n\t\t\tcompact_swirl_count = 1;\n\t\t\tbreak;\n\t\tcase 39: {\n\t\t\tfloat speed = material_id == 12 ? 0.18 : 0.095;\n\t\t\tcompact_swirl_pixel_a = pixel / 6.5;\n\t\t\tcompact_swirl_speed_a = speed * 1.6;\n\t\t\tcompact_swirl_count = 1;\n\t\t\tbreak;\n\t\t}\n\t\tcase 40:\n\t\t\tcompact_swirl_pixel_a = pixel / 8.0;\n\t\t\tcompact_swirl_speed_a = 0.16;\n\t\t\tcompact_swirl_pixel_b = pixel / 3.5 + vec2(3.3, 8.1);\n\t\t\tcompact_swirl_speed_b = 0.27;\n\t\t\tcompact_swirl_count = 2;\n\t\t\tbreak;\n\t\tcase 43:\n\t\t\tcompact_swirl_pixel_a = pixel / 11.0;\n\t\t\tcompact_swirl_speed_a = 0.045;\n\t\t\tcompact_swirl_count = 1;\n\t\t\tbreak;\n\t\tcase 44:\n\t\t\tcompact_swirl_pixel_a = pixel / 8.0;\n\t\t\tcompact_swirl_speed_a = 0.05;\n\t\t\tcompact_swirl_count = 1;\n\t\t\tbreak;\n\t}\n\tfloat compact_swirl_a = 0.0;\n\tfloat compact_swirl_b = 0.0;\n\tif (compact_swirl_count > 0) {\n\t\tfloat compact_swirl_time = presentation_time();\n\t\tcompact_swirl_a = swirl_field(compact_swirl_pixel_a, compact_swirl_time, compact_swirl_speed_a);\n\t\tif (compact_swirl_count > 1) {\n\t\t\tcompact_swirl_b = swirl_field(compact_swirl_pixel_b, compact_swirl_time, compact_swirl_speed_b);\n\t\t}\n\t}\n"],
+	["swirl_field(pixel / 9.0, t, OIL_WAVE_RATE * 2.2)", "compact_swirl_a"],
+	["swirl_field(pixel / 4.0 + vec2(7.7, 2.9), t, OIL_WAVE_RATE * 3.6)", "compact_swirl_b"],
+	["swirl_field(pixel / 9.0, presentation_time(), 0.11)", "compact_swirl_a"],
+	["swirl_field(pixel / 6.5, presentation_time(), speed * 1.6)", "compact_swirl_a"],
+	["swirl_field(pixel / 8.0, t, 0.16)", "compact_swirl_a"],
+	["swirl_field(pixel / 3.5 + vec2(3.3, 8.1), t, 0.27)", "compact_swirl_b"],
+	["swirl_field(pixel / 11.0, presentation_time(), 0.045)", "compact_swirl_a"],
+	["swirl_field(pixel / 8.0, presentation_time(), 0.05)", "compact_swirl_a"],
+]
+
+
+static func transform_v2(source: String, absent: int) -> String:
+	var result: String = transform(source, absent)
+	if result.sha256_text() != COMPACT_V1_SHA256: return ""
+	for rewrite: Array in SWIRL_REWRITES:
+		var before: String = rewrite[0]
+		var after: String = rewrite[1]
+		if result.count(before) != 1: return ""
+		result = result.replace(before, after)
+	return result if result.sha256_text() == COMPACT_V2_SHA256 else ""
