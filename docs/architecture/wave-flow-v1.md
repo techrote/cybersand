@@ -735,3 +735,16 @@ Cost (ABBA ×2, 6 workers, mean ms per tick):
 On water-silly-adv2, PF bulk inertia costs 19.3 ms per tick, so the preset still runs 20% faster. The third round accounts for most of the increase.
 
 Making bulk Wave flow faster without more rounds would mean letting a donor send its whole cell through one face when its other face draws nothing. The flux pass updates faces in place across parallel half-chunk strips, so that change needs a start-of-round flux copy and is not made here.
+
+## Cumulative 010A launch fidelity (12 December 2026)
+
+The explicit `--workbench --claude-fast-lip` entry restores the original #922
+launch bundle and initial FreeMass policy guard without replacing the cumulative
+Workbench. Fast Lip's direct button and gallery profile 6 share the original
+gameplay-bundle, four-overrides, then Wave-enable ordering recovered in #977
+`95cf1722e3a61c39e790e3d64e59e22ece589624`. The cumulative compartment-capacity
+parser, PF bulk/pour 8/inertia selection, all twelve comparison profiles and
+ordinary launch defaults remain available. No native numerical source changes.
+Matching the staged values alone does not certify historical runtime fidelity;
+actual original-source comparison and renewed owner physical acceptance remain
+separate evidence. See the [owner comparison guide](../operations/water-dynamics-evaluation.md).

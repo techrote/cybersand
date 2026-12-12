@@ -28,6 +28,9 @@ const PlayerAcrobat = preload("res://scripts/player_acrobat_controller.gd")
 const FlightProfile = preload("res://scripts/physical_flight_profile.gd")
 const FlightController = preload("res://scripts/physical_flight_controller.gd")
 const SandboxCapacity = preload("res://scripts/workbench_sandbox_capacity.gd")
+const BoatProfile = preload("res://scripts/pixelboat_profile.gd")
+const BoatController = preload("res://scripts/pixelboat_controller.gd")
+const BoatRuntime = preload("res://scripts/pixelboat_runtime.gd")
 
 var rig_id: StringName = &""
 var actor_slot: int = 0
@@ -103,6 +106,13 @@ var _player_free_joints: Dictionary = {}
 var _flight_controller: RefCounted
 var _flight_capabilities: Dictionary = {}
 var _flight_mode_name: String = "passive_no_lease"
+var _boat_controller: RefCounted
+var _hydro_observation: Dictionary = {}
+var _hydro_received_step: int = -1000
+var _boat_state: Dictionary = {}
+var _boat_hydro_parts: Dictionary = {}
+var _boat_hydro_steps: Dictionary = {}
+var _boat_runtime: RefCounted
 
 
 static func validate_definition(definition: Dictionary) -> String:
@@ -284,6 +294,7 @@ static func _finite_number(value) -> bool:
 
 
 static func valid_action(action: Dictionary) -> bool:
+	if action.has("boat") and BoatController.normalized_buttons(action.boat).is_empty(): return false
 	for key: String in ["move", "aim"]:
 		if action.has(key) and not _finite_vector(action[key]):
 			return false
@@ -298,9 +309,11 @@ static func valid_action(action: Dictionary) -> bool:
 
 static func valid_review_options(options: Dictionary) -> bool:
 	if options.is_empty(): return true # Retained RFT reference authoring.
-	if options.size()<4 or options.size()>7: return false
+	if options.size()<4 or options.size()>9: return false
 	for key: Variant in options:
-		if key not in ["response","budget","mass_multiplier","inertia_multiplier","thrust_multiplier","torque_multiplier","boost_multiplier"]: return false
+		if key not in ["response","budget","mass_multiplier","inertia_multiplier","thrust_multiplier","torque_multiplier","boost_multiplier","boat","hydromechanics"]: return false
+	if options.has("boat") and not BoatProfile.validate_boat(options.boat).is_empty(): return false
+	if options.has("hydromechanics") and not BoatProfile.validate_hydro(options.hydromechanics).is_empty(): return false
 	if not options.get("response") is String or options.response not in ["LA","LA-EVENT-OFF","LA-SELECTIVE","RFT"]: return false
 	for key: String in ["budget","mass_multiplier","inertia_multiplier"]:
 		if not _finite_number(options.get(key)): return false
@@ -331,6 +344,8 @@ func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnati
 	var passive: bool = definition.get("id") == &"reference_barrel"
 	if not valid_review_options(review_options) or (not review_options.is_empty() and review_fleet_index==-1 and not passive and not workbench_physical):
 		return ERR_INVALID_DATA
+	if review_options.has("boat") and StringName(str(definition.get("id",""))) not in BoatProfile.IDS:
+		return ERR_INVALID_DATA
 	if workbench_physical:
 		# Only the exact prepared catalogue body may receive Workbench tuning.
 		# This flag does not admit arbitrary geometry or forge a compound hull.
@@ -346,7 +361,7 @@ func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnati
 		var expected: Dictionary = ReviewFleet.definition(review_fleet_index)
 		expected["equipment_managed"]=true
 		if definition!=expected: return ERR_INVALID_DATA
-	elif definition.parts.any(func(part: Dictionary) -> bool: return str(part.get("shape","rectangle"))=="rectangle_union"):
+	elif not workbench_physical and definition.parts.any(func(part: Dictionary) -> bool: return str(part.get("shape","rectangle"))=="rectangle_union"):
 		# Other actor owners must explicitly select the matching compound native
 		# publication path before they may construct a compound body.
 		return ERR_UNAVAILABLE
@@ -383,6 +398,20 @@ func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnati
 	_part_defs = _definition.parts
 	_player_controller = null
 	_flight_controller = null
+	_boat_controller = null
+	_boat_runtime = null
+	_boat_hydro_parts.clear()
+	_boat_hydro_steps.clear()
+	_hydro_observation.clear()
+	_hydro_received_step = -1000
+	_boat_state.clear()
+	if StringName(str(definition.id)) in BoatProfile.IDS:
+		if not workbench_physical:
+			fault="Motorboat requires the shared Workbench's native hydromechanical coupling."
+			return ERR_UNAVAILABLE
+		_boat_controller=BoatController.new()
+		if not _boat_controller.configure(review_options.get("boat",definition.boat),float(definition.get("boat_thrust",BoatProfile.FORCE))):
+			return ERR_INVALID_DATA
 	_flight_capabilities.clear()
 	_flight_mode_name = "passive_no_lease"
 	if _definition.has("flight_profile"):
@@ -487,6 +516,10 @@ func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnati
 			_parts[b].add_collision_exception_with(_parts[a])
 	for joint: Dictionary in _definition.get("joints", []):
 		_create_joint(joint, origin, starting_angle)
+	if _boat_controller != null:
+		_boat_runtime=BoatRuntime.new()
+		var hydro: Dictionary=review_options.get("hydromechanics",definition.get("hydromechanics",BoatProfile.hydro_defaults()))
+		if not _boat_runtime.configure(self,_boat_controller.tuning,float(hydro.density)): return ERR_INVALID_DATA
 	for mount: Dictionary in _definition.get("mounts", []):
 		var instance: Dictionary = mount.duplicate(true)
 		instance["attached"] = true
@@ -716,6 +749,9 @@ func advance(action: Dictionary, delta: float, allowed: bool = true) -> void:
 	if _flight_controller != null:
 		_advance_flight(action, delta, allowed)
 		return
+	if _boat_controller != null:
+		_advance_boat(action, delta, allowed)
+		return
 	if not is_finite(delta) or delta <= 0.0:
 		cancel()
 		refresh_observation()
@@ -853,9 +889,68 @@ func _advance_flight(action: Dictionary, delta: float, allowed: bool) -> void:
 
 
 func complete_step() -> void:
-	if _flight_controller != null and not _parts.is_empty():
-		PhysicsServer2D.body_set_constant_force(_parts[0].get_rid(), Vector2.ZERO)
-		PhysicsServer2D.body_set_constant_torque(_parts[0].get_rid(), 0.0)
+	if _boat_controller != null:
+		for body: RigidBody2D in _parts:
+			PhysicsServer2D.body_set_constant_force(body.get_rid(),Vector2.ZERO)
+			PhysicsServer2D.body_set_constant_torque(body.get_rid(),0.0)
+	elif _flight_controller != null and not _parts.is_empty():
+		PhysicsServer2D.body_set_constant_force(_parts[0].get_rid(),Vector2.ZERO)
+		PhysicsServer2D.body_set_constant_torque(_parts[0].get_rid(),0.0)
+
+func accept_hydromechanical_observation(value: Dictionary,part: int=0) -> void:
+	if part<0 or part>=_parts.size(): return
+	_boat_hydro_parts[part]=value.duplicate(true)
+	_boat_hydro_steps[part]=_tick
+	if part==0:
+		_hydro_observation=value.duplicate(true)
+		_hydro_received_step=_tick
+
+func set_pixelboat_parameters(value: Dictionary) -> bool:
+	return _boat_runtime!=null and _boat_runtime.parameters(value)
+
+func pixelboat_state() -> Dictionary:
+	return _boat_runtime.state() if _boat_runtime!=null else {}
+
+func pixelboat_flood_settings() -> Dictionary:
+	return _boat_runtime.flood_settings.duplicate(true) if _boat_runtime!=null else {}
+
+func accept_pixelboat_flooding(value: Dictionary) -> bool:
+	return _boat_runtime!=null and _boat_runtime.accept_flood(value)
+
+func prepare_pixelboat_checkpoint(value: Dictionary) -> bool:
+	return _boat_runtime!=null and _boat_runtime.checkpoint(value)
+
+func pixelboat_owns_water() -> bool:
+	return _boat_runtime!=null and _boat_runtime.owns_water()
+
+func pixelboat_external_drive(part: int) -> bool:
+	return _boat_runtime!=null and part>=0 and part<_boat_runtime.external_drives.size() and _boat_runtime.external_drives[part]
+
+func export_pixelboat_state() -> Dictionary:
+	return _boat_runtime.export_state() if _boat_runtime!=null else {}
+
+func restore_pixelboat_state(value: Dictionary) -> bool:
+	return _boat_runtime!=null and _boat_runtime.restore_state(value)
+
+func _advance_boat(action: Dictionary,delta: float,allowed: bool) -> void:
+	if not is_finite(delta) or delta<=0.0 or delta>MAX_DELTA:
+		cancel()
+		refresh_observation()
+		return
+	_update_detached(delta)
+	_refresh_states()
+	if not fault.is_empty(): return
+	_tick+=1
+	var admitted: Dictionary=action if allowed and valid_action(action) else {}
+	if admitted.is_empty():
+		_boat_controller.cancel()
+		_boat_runtime.cancel()
+	_action=admitted.duplicate(true)
+	# Passive apparatus remains physical when user control is revoked.
+	_boat_runtime.advance(admitted,delta)
+	_sense()
+	_publish_observation()
+	queue_redraw()
 
 
 func _apply_locomotion(family: String, buttons: Vector3i, dt: float, effort: float) -> void:
@@ -1755,6 +1850,9 @@ func _publish_observation() -> void:
 		"thruster_levels": _thruster_levels, "thrust_weights": _thrust_weights.duplicate(),
 		"applied_torque_impulse": _last_torque_impulse, "energy_used": _last_energy_used,
 		"ray_queries": _ray_count, "movement_limited": _movement_limited, "fault": fault}
+	if _boat_controller != null:
+		_observation["boat"]=_boat_state.duplicate(true)
+		_observation["hydromechanics"]=_hydro_observation.duplicate(true)
 	_observation.merge(_sensors)
 	if _player_controller != null:
 		_observation["player_movement"] = _player_controller.observation()
@@ -2025,6 +2123,13 @@ func cancel() -> void:
 	# Revocation discards future work/charge; it never performs a release action,
 	# erases momentum, resets a spring, or launches a charged leap.
 	charge = 0.0
+	if _boat_controller != null:
+		if _boat_runtime != null: _boat_runtime.cancel()
+		_boat_controller.cancel()
+		complete_step()
+		_boat_state.clear()
+		_last_impulse=Vector2.ZERO
+		_last_torque_impulse=0.0
 	if _flight_controller != null:
 		_flight_controller.cancel()
 		complete_step()
@@ -2108,6 +2213,10 @@ func close() -> void:
 	cancel()
 	_player_controller = null
 	_flight_controller = null
+	_boat_runtime = null
+	_boat_controller = null
+	_boat_hydro_parts.clear()
+	_boat_hydro_steps.clear()
 	_flight_capabilities.clear()
 	configured = false
 	for joint: Dictionary in _joints:
@@ -2136,4 +2245,3 @@ func close() -> void:
 	_thrusters.clear()
 	_thrust_weights.clear()
 	_observation.clear()
-

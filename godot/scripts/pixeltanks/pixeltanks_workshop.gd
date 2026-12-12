@@ -45,6 +45,7 @@ var _precision_drive: bool = false
 var _precision_button: Button
 var _terrain_assist_button: Button
 var _consolidated_soil_button: CheckButton
+var _bearing_soil_button: CheckButton
 var _terrain_assist: bool = false
 var _slow_credit: float = 0.0
 var _refresh_clock: float = 0.0
@@ -154,10 +155,8 @@ func _build_ui() -> void:
 	_button(heading,"Water settings",func() -> void: _water_panel.open())
 	_button(heading,"Controls · F1",_show_help)
 	_button(heading,"Engineering · F3",_toggle_diagnostics)
-	_button(heading,"Shared Workbench",func() -> void:
-		get_tree().set_meta("cybersand_feature","shared_workbench")
-		get_tree().change_scene_to_file("res://main.tscn"))
-	_button(heading,"Menu · F2",func() -> void: get_tree().change_scene_to_file("res://feature_launcher.tscn"))
+	_button(heading,"Shared Workbench",_open_shared_workbench)
+	_button(heading,"Menu · F2",_return_to_launcher)
 	var row := HFlowContainer.new()
 	root.add_child(row)
 	_vehicles = _picker(row,_vehicle_ids())
@@ -195,6 +194,13 @@ func _build_ui() -> void:
 		_consolidated_soil_button.text="Consolidated soil (next build)"
 		_consolidated_soil_button.tooltip_text="Experimental native compaction-dependent shear excavation. Applied only when building a new world; retained in continuation."
 		row.add_child(_consolidated_soil_button)
+		_bearing_soil_button=CheckButton.new()
+		_bearing_soil_button.text="Bearing V4 (next build)"
+		_bearing_soil_button.tooltip_text="Existing opt-in pressure consolidation, gravity-bounded berms and full-footprint redistribution. Stable default is off. Historical Windows strict held-load restart failed; ordinary mobility and work-cycle evidence is separate."
+		_bearing_soil_button.toggled.connect(func(on: bool) -> void:
+			_consolidated_soil_button.disabled=on
+			if on: _consolidated_soil_button.set_pressed_no_signal(false))
+		row.add_child(_bearing_soil_button)
 	_button(row,"Save continuation",_save)
 	_button(row,"Reopen",_load)
 	_advanced_controls.append(_button(row,"Export log",_export))
@@ -315,6 +321,8 @@ func _open(custom: bool = false) -> void:
 		"architecture":architecture,"definition":definition,"workers":int(_native_workers.value),
 		"water":_water_panel.requested()}
 	if is_instance_valid(_consolidated_soil_button) and _consolidated_soil_button.button_pressed: settings["consolidated_shear"]=true
+	if is_instance_valid(_bearing_soil_button) and _bearing_soil_button.button_pressed:
+		settings.merge({"pressure_consolidation":true,"gravity_bounded_berms":true,"bearing_redistribution":true},true)
 	if not runtime.configure(settings):
 		_message = runtime.last_error
 		return
@@ -352,6 +360,9 @@ func _sync_definition_controls() -> void:
 	_native_workers.value = int(runtime.world.get_worker_threads())
 	if _water_panel != null: _water_panel.sync_runtime()
 	if is_instance_valid(_consolidated_soil_button): _consolidated_soil_button.set_pressed_no_signal(bool(runtime.config.get("consolidated_shear",false)))
+	if is_instance_valid(_bearing_soil_button):
+		_bearing_soil_button.set_pressed_no_signal(bool(runtime.config.get("bearing_redistribution",false)))
+		_consolidated_soil_button.disabled=_bearing_soil_button.button_pressed
 	for key: String in _tuning: _tuning[key].value = float(definition[key])
 	var model_index: int = _vehicle_ids().find(str(definition.id))
 	if model_index>=0: _vehicles.select(model_index)
@@ -813,10 +824,29 @@ func _run_experiment() -> void:
 func _experiment_action() -> Dictionary:
 	return Experiments.input_for(_experiment_name,_experiment_tick,runtime.observation())
 
-func _exit_tree() -> void:
+func prepare_feature_navigation_exit() -> bool:
+	if _closed: return true
 	_closed = true
+	set_process(false)
+	set_physics_process(false)
 	if is_instance_valid(_canvas): _canvas.texture=null
 	if is_instance_valid(runtime): runtime.close()
+	return not is_instance_valid(runtime) or (runtime.world==null and runtime.bridge==null)
+
+func _return_to_launcher() -> void:
+	var navigation: Node=get_node_or_null("/root/FeatureNavigation")
+	if navigation!=null:
+		navigation.return_to_launcher()
+	elif prepare_feature_navigation_exit():
+		get_tree().change_scene_to_file("res://feature_launcher.tscn")
+
+func _open_shared_workbench() -> void:
+	if not prepare_feature_navigation_exit(): return
+	get_tree().set_meta("cybersand_feature","shared_workbench")
+	get_tree().change_scene_to_file("res://main.tscn")
+
+func _exit_tree() -> void:
+	if not _closed: prepare_feature_navigation_exit()
 
 
 func _open_definition() -> void:

@@ -908,6 +908,11 @@ func restore_state(state: Dictionary) -> Error:
 	for index: int in range(parts.size()):
 		var row: Dictionary = parts[index]
 		var rid: RID = _parts[index].get_rid()
+		# The cumulative bridge preserves the backend sleep flag on admission.
+		# Semantic continuation carries motion rather than opaque sleep caches;
+		# wake a reconstructed moving part before that bridge can reacquire it.
+		if float(row.velocity[0])!=0.0 or float(row.velocity[1])!=0.0 or float(row.angular_velocity)!=0.0:
+			PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING, false)
 		PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM,
 			Transform2D(float(row.angle), Vector2(float(row.position[0]), float(row.position[1]))))
 		PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,

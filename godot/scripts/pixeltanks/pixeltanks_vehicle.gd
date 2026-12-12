@@ -980,6 +980,10 @@ func restore_state(value: Dictionary) -> bool:
 			_released.append(released_body)
 			_rebuild_exclusions()
 		var body: RigidBody2D = _bodies[index]
+		# A saved moving body cannot retain a newly constructed sleep flag when
+		# the cumulative bridge reacquires its space without a physical step.
+		if float(row.state[3])!=0.0 or float(row.state[4])!=0.0 or float(row.state[5])!=0.0:
+			PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING, false)
 		PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM, Transform2D(float(row.state[2]), Vector2(float(row.state[0]), float(row.state[1]))))
 		PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, Vector2(float(row.state[3]), float(row.state[4])))
 		PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, float(row.state[5]))

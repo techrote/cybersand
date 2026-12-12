@@ -1,0 +1,97 @@
+---
+title: Development baseline 010A interface preservation
+status: Experimental
+document-kind: audit
+scope: Complete cumulative interface retention, authenticated Sol residuals and resulting-source qualification
+last-reviewed: 2026-12-12
+---
+
+# Development baseline 010A interface preservation
+
+This review starts from the complete #976 handover
+`0622eada8ac16ab5d67857ccc27a6a5e482a74b0`, tree
+`2430ac99c764a7c1ea213c5c1a5ea42e5bfc33f0`. It preserves the whole cumulative
+product; the smaller #978–#980 admission evaluators are residual donors, not a
+replacement foundation. The existing [39-programme register](../../operations/cumulative-feature-reconciliation-009/feature-register.md)
+retains programme ownership and all original failures. This is a focused
+interface comparison, not another portfolio census or production qualification.
+
+## Selected residuals and design choices
+
+The richer cumulative Workbench remains selected. It already contains #949's
+Taper Line and procedural authoring tools, #946's seventeen STRATA environments,
+the #971 workspace and Art corrections, native/scalar dispatch, full Water Lab,
+material options, mechanical controls and live performance display. Replacing
+`shared_workbench.gd` or its toolbar with #979 would discard working cumulative
+interfaces and ownership corrections.
+
+Only the useful residuals are admitted:
+
+- #979's performance sampling correction starts a fresh completed-tick sample
+  after pause/preparation or a missing snapshot. It changes presentation sampling,
+  not simulation scheduling, native workers or physical laws.
+- #979's original additional Taper checks are retained in the mounted PAINT
+  author/reopen and geometry populations. They cover directed preview spans,
+  authoritative native mask, Undo/Redo and fresh-process persistence. The
+  cumulative toolbar-ancestry and complete native-palette assertions remain;
+  the old 131-item palette assumption is not restored.
+- #978's SHA-256 and conservative serial-epoch certificate production changes
+  are already implemented cumulatively. The cumulative implementation additionally
+  retains bounded parallel clearing, sparse fallback and resident ordering.
+  Only its PF bulk and bulk-inertia test arms are added to the original epoch
+  fixture; all original families and Megaflora materials remain.
+
+Water launch/preset fidelity, genuine runtime rebuilds and the mechanical/vehicle
+donor integrations have separate source-bound records. No source-equivalence
+finding credits a donor's runtime pass to this resulting product.
+
+## Historical donor comparison
+
+The comparison uses exact Git contents, not PR titles or commit ancestry alone.
+
+| Interface | Authenticated donor | Cumulative finding |
+| --- | --- | --- |
+| Taper preview and procedural operations | #949 `7fe1c1c20c7dab08f81397cd5e6d6b8ba43091f9` | `workbench_paint_editor_overlay.gd` and `workbench_paint_procedural.gd` are byte-identical at intake. The shape helper retains its rasterizer; cumulative differences admit material IDs through 197 and enforce the existing canvas-side and 8,388,608-cell limits. |
+| Taper controller | #949, then #970 `ce884a652ffb65012570c510a08baf21f68228d0` | The cumulative controller retains all 21 tool names, four session stamp slots, secondary-material/procedural controls and directed taper. It also retains newer pointer transforms, bounded native context capture and source/receipt fencing. |
+| STRATA catalogues | #946 `3af38ea9635445c4e415fef8acd688859fd26649` | Both `strata_worldgen_scenes.gd` and `strata_native_districts.gd` are byte-identical: eleven seeded environments and six native district families. |
+| STRATA ordinary controls | #946 and #970 | Cumulative controls retain the stronger explicit replacement confirmation and current Play-owner fence. Changing or replacing the native owner invalidates stale proposals, even when the authored configuration is equal. The private opacity adapter preserves the later raw RGBA cache writer. |
+| Art and creative lifecycle | #971 `3cc50017a4dfecfe0920080e79d7a1343117132a` | Intake `art_batch_panel.gd`, `art_provider.gd`, `creative_plan_review.gd`, `workbench_file_transaction.gd` and `workbench_actions.gd` are byte-identical. Finite-plan/native approval, staged provider publication, cancellation, save integrity and command routes remain. |
+| Workspace | #971 | Cumulative workspace preserves the tabbed control shelf and explicit exit/retirement behaviour. Its only inspected workspace-layout difference moves Water Lab from the tools shelf to the permanent quick-action row. |
+| Reduced Workbench evaluator | #979 `9db74559980b7e4b2f44f8c2f46e154431f0d1c4` | Its scalar Taper implementation and live performance strip originate in the cumulative product. Selective sampling/test residuals are admitted; its smaller toolbar, catalogue and application are not substituted. |
+
+## Actual owner routes retained
+
+These are source-backed entry paths in the complete Workbench. Runtime evidence
+must separately establish which paths executed in the resulting evaluator.
+
+| Capability | Ordinary access and preserved behaviour |
+| --- | --- |
+| Play, pause and single-step | Permanent **Play / Pause [P]** and **Step [.]** actions. Step retains native request/acknowledgement ownership. |
+| Water Lab | Permanent **Water Lab…** action, including while the control shelf is collapsed. Five nonmodal tabs retain Solvers & scenes, Wave tuning, Transport & spray, Equipment and Advanced policy. Staged/applied status remains visible outside the tabs. |
+| Water solver and numerical settings | Water Lab retains explicit Apply, native readback, per-material advanced policy, numeric PF pour, Wave parameters, ballistic capacity/settings, workers and equipment. Profile choice does not remove the individual controls. |
+| Performance instrumentation | The permanent Workbench display reports FPS, frame time, completed native tickrate, native tick time, worker-step time, Water identity, render exchange/copy/upload and requested/capacity/observed workers. **Tools & settings → Engine Lab…** exposes the detailed current-session controls; **Details** retains deeper observations. |
+| Taper and creative tools | **Paint & save** contains Brush/Eraser, Line, Taper Line, selection/history and the complete procedural toolset. Taper keeps the full brush radius at the drag start and a one-cell tip at the end. Exact previews remain bounded to 16,384 cells; larger plans show bounds explicitly. |
+| Scalar/native authoring | Scalar/reference remains the default. Explicit fresh-session native-slice and native-burst environment selections retain their separate paths; the portable launcher menu exposes these choices without mutating a live native owner. Native burst retains its experimental qualification limits. |
+| STRATA | **Tools & settings → Strata Theatre…** retains Scenes, native district preview/install, layer controls and optics. Eleven named seeded scenes and six district families remain available. Native preview does not modify the current World; replacement requires acknowledgement through the existing owner. |
+| Materials and mechanics | **Tools & settings → Materials Lab…**, **Material options**, and the permanent **Structures / Mechanics…** action. Experimental operations keep their opt-in status, capacity outcomes and explicit incompatibility refusals. |
+| Actor configuration | **Actors & sources** retains Pilot, model placement/replacement/removal, instance selection, reset spawn, physical tuning, sources and **Configuration…**. |
+| Art and Architecture | **Tools & settings** retains **Art batches**, **Architecture…**, **Batch Lab…** and **Reciprocal assembly…**, without creating any provider session until its existing explicit action. |
+| Save and reopen | **Paint & save → Save start [Ctrl+S] / Load start**, plus **Tools & settings → Restore start**. These persist the supported authored starting document, not complete evolved physical continuation. Flatten remains a distinct explicit operation. |
+| Navigation and recovery | F2/Workspace opens the existing feature launcher through the owner-retirement path. Stop/Cancel remains outside the collapsed control shelf. |
+
+## Qualification boundary
+
+The 009 scalar cumulative author/reopen results, 001D PAINT/Art results and all
+historical negative observations retain their original source/runtime identities.
+They are not current-product passes. In particular, the original native-burst and
+ordinary STRATA SIGKILL attempts remain incomplete, with no inferred cause.
+
+The 010A integration must execute the changed mounted PAINT author/reopen and
+relevant current-source UI/Water/vehicle fixtures, check actual loaded native and
+Rapier modules, and inspect the independently extracted portable application.
+No relaxed original predicate, palette truncation, test deletion, historical
+hash rewrite or mainline merge is part of this source preservation increment.
+
+Resulting-source process receipts, tested commit/tree and platform identities
+are recorded in the 010A delivery evidence. A source inventory alone establishes
+neither visible accessibility nor physical owner acceptance.

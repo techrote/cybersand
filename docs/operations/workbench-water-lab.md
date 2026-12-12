@@ -29,7 +29,15 @@ disabled. **Gameplay Wave** restores the accepted gameplay bundle. **Wave Fast
 Lip · reference** and **Wave tuning → Fast lip drain** stage the same exact
 Claude #922 bundle: coast 256, three rounds, throw speed 512 and 1024 releases.
 Apply installs the existing high-rate prepared-world rule with 32768 ballistic
-slots. These are explicit selections; launch defaults have not been promoted.
+slots. These are explicit selections; ordinary launch defaults have not been promoted.
+The explicit `--workbench --claude-fast-lip` comparison entry restores Claude
+#922's initial gameplay Wave/Fast Lip bundle and FreeMass carrier. Plain
+`--workbench` retains PF bulk, pour 8 and inertia, including the cumulative
+compartment-capacity parser. Both the direct Fast lip drain button and gallery
+profile 6 stage gameplay and overrides before enabling Wave, matching #922's
+original order. Recovery envelopes and explicit caller selections retain
+priority. Actual original-source comparison and renewed physical acceptance
+remain separate from configuration recovery.
 
 **Transport & spray → Pour rate** remains numeric from 0 through 32; the accepted
 PF bulk-inertia reference uses 8. The adjacent **Applied PF transport** line
@@ -65,7 +73,7 @@ Open it to access a resizable, scrollable, non-modal five-tab Water Lab:
 
 | Tab | Controls |
 |---|---|
-| Solvers & scenes | One Water-law selector for FreeMass, Wave Flow, PressureFlow reference/cached/dormant and Inertial; fifteen authored comparison scenes, eleven staged profiles and pool workers |
+| Solvers & scenes | One Water-law selector for FreeMass, Wave Flow, PressureFlow reference/cached/dormant and Inertial; fifteen authored comparison scenes, twelve staged profiles and pool workers |
 | Wave tuning | Bounded Wave controls, Body push (Water force on Rapier actors), presets, Reset, Revert and native values |
 | Transport & spray | Ballistic, IN signed, face release and tuning, PF gas/capacity, Fast PF gas, PF bulk/pour/inertia, fine cores, impact spray, jet tuning |
 | Equipment | Valves, drains, nozzles, aiming, pumps, supply, placement and built-in equipment starts |
@@ -181,7 +189,8 @@ The pour rate now exposes the admitted 0–32 range. Wave Fast Lip reproduces th
 #922 parameter point (3 rounds, coast 256, throw 512, 1024 releases); balanced
 lip (2 rounds, coast 128, throw 384, 512 releases) is included in the selected qualified donor product `54f5c626`. Donor qualification does not qualify the cumulative Draft/HOLD implementation.
 High-rate Wave spill uses a bounded 32768-slot pool; ordinary gameplay Wave and
-all launch defaults are unchanged. A profile does not modify worker count,
+ordinary launch defaults are unchanged; `--claude-fast-lip` is an explicit
+comparison entry. A profile does not modify worker count,
 other material assignments, or introduce a new simulation owner.
 
 Measured short-run comparison: [native campaign reduction](../audits/water-dynamics-006/campaign-47511385100.md). Balanced Lip increases drainage over Gameplay Wave with modest median cost in these fixtures; high-inertia PF has the fastest drawdown but is costly in dense canals. Neither is a new default.

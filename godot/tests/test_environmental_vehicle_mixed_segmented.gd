@@ -63,6 +63,7 @@ func _contacts(candidate: RefCounted, sample: Dictionary) -> Array:
 			check(false, "ray hit unexpected support")
 			continue
 		hits.append({"generation": sample.snapshot.generation, "step": sample.snapshot.step,
+			"roster_revision": int(sample.status.roster_revision),
 			"point": hit.position, "normal": hit.normal, "compression": 16.0 - start.distance_to(hit.position),
 			"support": 1.0, "friction": 0.8, "support_id": 404, "support_velocity": Vector2.ZERO,
 			"bearing_suppressed": false})

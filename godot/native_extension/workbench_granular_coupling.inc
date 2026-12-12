@@ -59,14 +59,25 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
         next.owner_high_water = std::max(next.owner_high_water, static_cast<std::size_t>(id));
         next.owners[id] = {instance,generation,static_cast<int>(first),static_cast<int>(count),budget,gravity,row["external_drive"],local_com};
         auto& next_owner=next.owners[id];
+        if (row.has("dynamic_mass")) {
+            if (row["dynamic_mass"].get_type()!=Variant::BOOL) return false;
+            next_owner.dynamic_mass=static_cast<bool>(row["dynamic_mass"]);
+        }
         if (row.has("hydromechanics")) {
-            // The ordinary immutable Workbench path never opts into this
-            // experimental PixelTanks/Pixelboats mechanical component.
-            if (!mechanical_mass_updates || row["hydromechanics"].get_type()!=Variant::DICTIONARY ||
+            if (row["hydromechanics"].get_type()!=Variant::DICTIONARY ||
                 row.get("hydromechanical_probe",Variant()).get_type()!=Variant::VECTOR2) return false;
             const Dictionary hydro=row["hydromechanics"];
-            if (hydro.size()!=3 || !hydro.has("density") || !hydro.has("drag") || !hydro.has("slam")) return false;
-            next_owner.hydro={true,number(hydro,"density"),number(hydro,"drag"),number(hydro,"slam")};
+            if (hydro.size()!=3+static_cast<int>(hydro.has("planing"))+static_cast<int>(hydro.has("model")) ||
+                !hydro.has("density") || !hydro.has("drag") || !hydro.has("slam")) return false;
+            unsigned model_version=1;
+            if (hydro.has("model")) {
+                if (hydro["model"].get_type()!=Variant::STRING) return false;
+                const String model=hydro["model"];
+                if (model=="maritime-v2") model_version=2;
+                else if (model!="wet-surface-v1") return false;
+            }
+            next_owner.hydro={true,number(hydro,"density"),number(hydro,"drag"),number(hydro,"slam"),
+                hydro.has("planing")?number(hydro,"planing"):0.,model_version};
             next_owner.hydro_probe=row["hydromechanical_probe"];
             if (row.has("hydromechanical_com_offset")) {
                 if (row["hydromechanical_com_offset"].get_type()!=Variant::VECTOR2) return false;
@@ -76,14 +87,18 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
                 std::abs(next_owner.hydro_probe.x)>128. || std::abs(next_owner.hydro_probe.y)>128. ||
                 !next_owner.hydro_com_offset.is_finite() || std::abs(next_owner.hydro_com_offset.x)>32. ||
                 std::abs(next_owner.hydro_com_offset.y)>32.) return false;
-        } else if (row.has("hydromechanical_probe") || row.has("hydromechanical_com_offset")) return false;
+        } else if (row.has("hydromechanical_probe") || row.has("hydromechanical_com_offset") || next_owner.dynamic_mass) return false;
+        if (!parse_pixelboat_flood(next_owner,old.owners[id],row,old.session!=0)) return false;
         const auto& previous = old.owners[id];
+        const bool mutable_mass = mechanical_mass_updates || next_owner.dynamic_mass;
         if (old.session && (previous.instance != instance || previous.generation != generation ||
             previous.first != first || previous.count != count || previous.budget != budget ||
-            (!mechanical_mass_updates && previous.local_com != local_com) ||
-            previous.hydro != next_owner.hydro ||
-            (previous.hydro_probe+previous.hydro_com_offset).distance_squared_to(
-                next_owner.hydro_probe+next_owner.hydro_com_offset)>1e-8)) return false;
+            (!mutable_mass && previous.local_com != local_com) ||
+            previous.hydro != next_owner.hydro || previous.dynamic_mass != next_owner.dynamic_mass ||
+            (!mutable_mass && (previous.hydro_probe != next_owner.hydro_probe ||
+                previous.hydro_com_offset != next_owner.hydro_com_offset)) ||
+            (mutable_mass && (previous.hydro_probe+previous.hydro_com_offset).distance_squared_to(
+                next_owner.hydro_probe+next_owner.hydro_com_offset)>1e-8))) return false;
         for (auto proxy = first; proxy < first + count; ++proxy) {
             if (next.owner_of[proxy]) return false;
             next.owner_of[proxy] = static_cast<std::uint16_t>(id);
@@ -117,14 +132,24 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
         b.half_size = sampled_vec(v[4]*.5,v[5]*.5); b.velocity = sampled_vec(v[6],v[7]); b.angular_velocity=v[8];
         b.mass=v[9]; b.sample_serial=static_cast<int>(v[10]); b.inertia=v[11]; b.friction=v[14]; b.dt=v[15];
         const auto& previous = old.proxies[proxy];
+        const auto& owner=next.owners[next.owner_of[proxy]];
+        if (owner.dynamic_mass && (b.mass<.02 || b.mass>100. || b.inertia<.01 || b.inertia>1e6)) return false;
         if (old.session) {
             if (!previous.valid) return false;
-            if (!mechanical_mass_updates && (previous.mass != b.mass || previous.inertia != b.inertia ||
-                previous.friction != b.friction || old.geometry[proxy] != shape)) return false;
-            // Mechanical owners may change actual mass and COM at a tick boundary,
-            // but proxy topology and physical dimensions remain immutable.
-            if (mechanical_mass_updates && (old.geometry[proxy][2] != shape[2] ||
-                old.geometry[proxy][3] != shape[3])) return false;
+            if (!mechanical_mass_updates && previous.friction!=b.friction) return false;
+            if (!mechanical_mass_updates && !owner.dynamic_mass) {
+                if (previous.mass!=b.mass || previous.inertia!=b.inertia || old.geometry[proxy]!=shape) return false;
+            } else {
+                // Tank equipment and explicitly loaded hulls retain their
+                // admitted silhouette while mass and COM change at a boundary.
+                const auto& was=old.geometry[proxy];
+                if (was[2]!=shape[2] || was[3]!=shape[3]) return false;
+                if (owner.dynamic_mass) {
+                    const auto& previous_owner=old.owners[next.owner_of[proxy]];
+                    if (std::abs(was[0]+previous_owner.hydro_com_offset.x-shape[0]-owner.hydro_com_offset.x)>1e-4 ||
+                        std::abs(was[1]+previous_owner.hydro_com_offset.y-shape[1]-owner.hydro_com_offset.y)>1e-4) return false;
+                }
+            }
         }
         if (retained.sampled) {
             const int advance = (b.sample_serial - previous.sample_serial + 1'000'000) % 1'000'000;
@@ -334,7 +359,9 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
     using cybersand::gcr::Vec;
     using cybersand::gcr::length;
     const double gain=contact_gain_/1000.;
+    const bool maritime_water=owner.hydro.enabled && owner.hydro.model_version==2;
     Vec legacy{}, correction{};
+    Vec excluded_water_overlap{}, excluded_water_contacts{};
     std::int64_t gx_sum=0, gy_sum=0, ax_sum=0, ay_sum=0, event_moment=0, arrival_moment=0;
     double legacy_moment=0, legacy_cost=0, area=0, radius=0;
     std::int64_t arrivals=0, missing=0, misaligned=0, contacts=0, displaced=0, unresolved=0;
@@ -347,8 +374,12 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
         const auto& obs=observations_[proxy];
         const auto gx=world_->transient_granular_impulse_x(proxy), gy=world_->transient_granular_impulse_y(proxy);
         const auto ax=world_->transient_arrival_impulse_x(proxy), ay=world_->transient_arrival_impulse_y(proxy);
-        const Vec contributing{obs.impulse.x+(static_cast<double>(world_->transient_contact_impulse_x(proxy))-gx)*gain,
-                               obs.impulse.y+(static_cast<double>(world_->transient_contact_impulse_y(proxy))-gy)*gain};
+        const auto wx=maritime_water ? world_->transient_water_contact_impulse_x(proxy) : 0;
+        const auto wy=maritime_water ? world_->transient_water_contact_impulse_y(proxy) : 0;
+        const Vec contributing{obs.impulse.x+(static_cast<double>(world_->transient_contact_impulse_x(proxy))-gx-wx)*gain,
+                               obs.impulse.y+(static_cast<double>(world_->transient_contact_impulse_y(proxy))-gy-wy)*gain};
+        excluded_water_overlap=excluded_water_overlap+Vec{obs.water_overlap_excluded.x,obs.water_overlap_excluded.y};
+        excluded_water_contacts=excluded_water_contacts+Vec{wx*gain,wy*gain};
         legacy=legacy+contributing;
         legacy_cost+=length(contributing);
         // Point-aware displacement/pressure is already measured about this
@@ -410,9 +441,11 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
     Vec impulse=legacy*legacy_scale+event+passive.impulse;
     if (single) {
         const auto proxy=static_cast<std::uint16_t>(owner.first);
+        const auto wx=maritime_water ? world_->transient_water_contact_impulse_x(proxy) : 0;
+        const auto wy=maritime_water ? world_->transient_water_contact_impulse_y(proxy) : 0;
         Vector2 legacy32=observations_[proxy].impulse+sampled_vec(
-            (static_cast<double>(world_->transient_contact_impulse_x(proxy))-gx_sum)*gain,
-            (static_cast<double>(world_->transient_contact_impulse_y(proxy))-gy_sum)*gain);
+            (static_cast<double>(world_->transient_contact_impulse_x(proxy))-gx_sum-wx)*gain,
+            (static_cast<double>(world_->transient_contact_impulse_y(proxy))-gy_sum-wy)*gain);
         const double cost32=std::max(static_cast<double>(legacy32.length()),std::abs(legacy_moment)/radius);
         if (cost32>impulse_cap_) {
             if (static_cast<double>(legacy32.length())>=std::abs(legacy_moment)/radius)
@@ -451,6 +484,12 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
     row["passive_impulse"]=sampled_vec(passive.impulse.x,passive.impulse.y); row["passive_torque"]=passive.torque;
     row["passivity_rejected"]=passive.passive_rejected; row["nodes"]=passive.nodes;
     if (owner.hydro.enabled) row["hydromechanics"]=hydro;
+    if (maritime_water) {
+        row["water_force_policy"]="distributed-maritime-v2-plus-booked-parcel-momentum";
+        row["legacy_water_overlap_excluded"]=sampled_vec(excluded_water_overlap.x,excluded_water_overlap.y);
+        row["legacy_water_contacts_excluded"]=sampled_vec(excluded_water_contacts.x,excluded_water_contacts.y);
+    }
+    if (owner.flood.enabled) row["flooding"]=pixelboat_flood_result(id);
     return row;
 }
 

@@ -8,6 +8,8 @@
 #include "cybersand/hydromechanics.hpp"
 #include "cybersand/prepared_world.hpp"
 #include "cybersand/granular_contact_response.hpp"
+#include "cybersand/pixelboat_compartments.hpp"
+#include <limits>
 #include <godot_cpp/variant/packed_float64_array.hpp>
 
 #include <godot_cpp/classes/ref_counted.hpp>
@@ -17,6 +19,7 @@
 #include <godot_cpp/variant/packed_byte_array.hpp>
 #include <godot_cpp/variant/packed_float32_array.hpp>
 #include <godot_cpp/variant/packed_int32_array.hpp>
+#include <godot_cpp/variant/packed_int64_array.hpp>
 #include <godot_cpp/variant/string.hpp>
 #include <godot_cpp/variant/vector2.hpp>
 #include <godot_cpp/variant/vector2i.hpp>
@@ -194,11 +197,19 @@ public:
         const Array& bodies, std::int64_t session, std::int64_t epoch, bool resolve_overlaps);
     [[nodiscard]] Dictionary workbench_coupling_results() const;
     [[nodiscard]] String get_last_tick_error() const;
+    [[nodiscard]] Dictionary get_pixelboat_flooding_state() const;
+    [[nodiscard]] Dictionary restore_pixelboat_flooding_state(const Dictionary& saved);
     [[nodiscard]] Dictionary get_water_experiment_policy() const;
     // Copied experimental construction, quantity and worker diagnostics. The
     // caller is the exclusive World owner, between ticks.
     [[nodiscard]] Dictionary get_wave_flow_status() const;
     [[nodiscard]] Dictionary inspect_wave_flow_cell(Vector2i point) const;
+    // PIXELBOATS-001 generic bounded Water actuator. Exclusive owner commands
+    // and semantic-tick application; configuration never crosses a World reset.
+    [[nodiscard]] Dictionary set_water_driver(const Dictionary& settings);
+    [[nodiscard]] Dictionary get_water_driver() const;
+    void water_driver_before_tick();
+    [[nodiscard]] Dictionary capture_pixelboats_checkpoint() const;
     // Applied LCB-001 liquid solver policy receipt of the live World. The
     // generation counts committed World replacements; refusals never advance it.
     [[nodiscard]] Dictionary get_liquid_solver_policy() const;
@@ -343,6 +354,7 @@ private:
         // in linear-impulse units times one native cell. Workbench combines
         // it with the proxy-to-coherent-COM moment exactly once.
         double impulse_moment = 0.0;
+        Vector2 water_overlap_excluded{};
         Vector2 bearing{};
         Vector2 correction{};
         std::uint64_t contacts = 0;
@@ -410,6 +422,7 @@ private:
         return shard_lab_.is_valid() && shard_lab_->coordinator_ &&
             !shard_lab_->coordinator_->can_detach();
     }
+    [[nodiscard]] const char* mechanical_world_replacement_refusal() const noexcept;
     void retire_shard_for_world_replacement() noexcept;
     [[nodiscard]] bool compose_shard_with_workbench_occupancy();
     std::unique_ptr<cybersand::RenderSnapshotExchange> render_exchange_;
@@ -462,10 +475,62 @@ private:
     // observational binding discovers an invalid World. Keep the first cause.
     mutable std::uint64_t tick_failure_count_ = 0;
     std::uint64_t liquid_policy_session_generation_ = 0;
+    struct WaterDriverSettings {
+        bool enabled = false;
+        Rect2i region{};
+        std::uint32_t period_ticks = 180;
+        std::int32_t amplitude_q = 0, current_q = 0;
+    };
+    struct WaterDriverState {
+        WaterDriverSettings settings{};
+        std::uint64_t generation = UINT64_MAX, origin_tick = 0, last_tick = UINT64_MAX;
+        std::uint64_t ticks = 0, changed_faces = 0, skipped_faces = 0, saturated_faces = 0;
+        std::int64_t applied_flux = 0;
+        cybersand::WaveFlowImpulseResult last{};
+        std::int32_t last_delta_flux = 0;
+    };
+    WaterDriverState water_driver_{};
+    struct WaterWakeState {
+        std::uint64_t generation = UINT64_MAX, samples = 0, changed_faces = 0, skipped_faces = 0;
+        std::uint64_t last_changed_faces = 0, last_sample_points = 0, capacity_hits = 0;
+        std::int64_t applied_flux = 0;
+    };
+    WaterWakeState water_wake_{};
+    void impart_workbench_water_wake();
+    [[nodiscard]] static Dictionary water_driver_settings_dictionary(const WaterDriverSettings& settings);
     Vector2i extent_{kWorldWidth, kWorldHeight};
     // Configured authored actors can own multiple real parts, including released
     // equipment. Each physical body retains its own response and mask budget.
     static constexpr std::size_t kWorkbenchBodies = cybersand::World::kMaximumTransientBodies;
+    struct PixelboatFloodConfig {
+        bool enabled = false, bilge = false;
+        std::int32_t valve_mask = 0;
+        double ingress_per_second = 8, bilge_per_second = 12;
+        bool marine = false, emergency_blow = false, damage_enabled = false;
+        std::array<double,2> breaches{};
+        std::array<Vector2,2> breach_points{};
+        double tank_fill = -1, tank_trim = 0, tank_rate = 24;
+    };
+    enum PixelboatTransfer : std::size_t {
+        kLegacyIngress,kLegacyDischarge,kValveIngress,kBallastIngress,kBallastDischarge,
+        kBilgeDischarge,kEmergencyDischarge,kBreachIngress,kBreachDischarge,
+        kTrimTransfer,kManifoldTransfer,kPixelboatTransferCount
+    };
+    struct PixelboatFloodState {
+        cybersand::pixelboat::Compartments water{};
+        std::int64_t instance = 0;
+        std::uint64_t revision = 0, last_tick = UINT64_MAX;
+        std::uint64_t cumulative_ingress = 0, cumulative_discharge = 0;
+        std::uint32_t last_ingress = 0, last_discharge = 0;
+        std::array<double,2> ingress_credit{}, bilge_credit{};
+        std::array<double,2> breach_credit{};
+        std::array<std::uint64_t,kPixelboatTransferCount> transfer_ledger{};
+        double tank_credit=0;
+        Vector2 incoming_momentum{};
+        double last_dt = 1./60.;
+        std::uint16_t quantum = 255;
+        std::uint64_t dry_intakes = 0, blocked_outlets = 0;
+    };
     struct WorkbenchBody {
         std::int64_t instance = 0, generation = 0;
         std::int32_t first = 0, count = 0;
@@ -474,6 +539,8 @@ private:
         Vector2 local_com{};
         cybersand::hydro::Config hydro{};
         Vector2 hydro_probe{}, hydro_com_offset{};
+        bool dynamic_mass = false;
+        PixelboatFloodConfig flood{};
     };
     struct WorkbenchSample {
         BodyStates proxies{};
@@ -506,6 +573,7 @@ private:
     };
     struct Workbench {
         String response;
+        bool pressure_voyages = false;
         WorkbenchSample sample;
         // Reused heap-owned parse destination: no population-sized stack frame
         // or allocation during an ordinary physical publication.
@@ -514,6 +582,7 @@ private:
         std::uint64_t prepared_tick = 0;
         std::array<std::array<cybersand::gcr::Bin,8>,cybersand::World::kMaximumTransientBodies + 1> bins{};
         cybersand::gcr::CompoundWorkspace workspace{};
+        std::array<PixelboatFloodState,kWorkbenchBodies + 1> floods{};
     };
     std::unique_ptr<Workbench> workbench_;
     struct WaterSpraySettings {
@@ -553,6 +622,11 @@ private:
     static bool parse_workbench_sample(WorkbenchSample& out, const Workbench& retained,
         const PackedFloat64Array& states, const PackedFloat64Array& geometry, const Array& owners,
         std::int64_t session, std::int64_t epoch, bool mechanical_mass_updates = false);
+    static bool parse_pixelboat_flood(WorkbenchBody& next,const WorkbenchBody& previous,
+        const Dictionary& row,bool live);
+    void pixelboat_flooding_before_tick();
+    [[nodiscard]] Dictionary pixelboat_flood_result(std::size_t id) const;
+    static bool restore_pixelboat_flooding_value(Workbench& target,const Dictionary& saved,std::uint16_t quantum);
     void prepare_body_coupling(bool resolve_overlaps);
     void accumulate_workbench_contacts();
     bool authored_entry_normal(std::uint16_t proxy, std::int32_t x, std::int32_t y,
@@ -576,6 +650,8 @@ private:
         // its facts after the last construction write. Pending Worlds are only
         // read (const) until commit or discard. Unset for continuations.
         std::optional<std::uint64_t> candidate_physical_hash;
+        bool pixelboats_checkpoint = false;
+        WaterDriverState checkpoint_driver{};
         BodyStates initial_bodies{};
         PackedFloat32Array initial_body_input;
         String initial_body_digest, workbench_initial_digest;
@@ -586,6 +662,7 @@ private:
         bool reset_demo_coupling = false;
         bool retained_cadence = false, retained_window = true;
     };
+    static void stage_pixelboats_checkpoint(PendingLiquidWorld& pending,const Dictionary& saved);
     std::unique_ptr<PendingLiquidWorld> pending_liquid_world_;
     // The same exclusive desktop owner owns every inactive native allocation.
     // An active record has no payload; exactly one bundle is installed in this
@@ -653,7 +730,7 @@ private:
     [[nodiscard]] Dictionary diagnostic_hard_surface_packet_stats() const;
     static void rasterize_transform_in(cybersand::World& world, Vector2i extent, std::vector<std::int32_t>* indices,
         std::uint16_t body_id, Vector2 center, double rotation, Vector2 half_size,
-        std::vector<std::uint16_t>* staging_mask = nullptr);
+        std::vector<std::uint16_t>* staging_mask = nullptr, bool read_only = false);
     void parse_body_states(const PackedFloat32Array& states);
     void rasterize_body(const BodyState& body);
     void rasterize_body_sweep(const BodyState& body, const BodyState& previous);

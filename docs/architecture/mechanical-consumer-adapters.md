@@ -5,7 +5,7 @@ document-kind: contract
 canonical-for: [mechanical-consumer-adapters]
 scope: Draft/HOLD value adapters for captured mechanical consumers, original vessel and flight laws, and finite supported actuation
 keywords: [Rapier, vehicles, vessel, aircraft, traction, actuator, native, generation]
-last-reviewed: 2026-12-03
+last-reviewed: 2026-12-12
 related-documents: [rapier-owned-physics-sessions.md]
 ---
 
@@ -227,6 +227,24 @@ terrain or fixed support produces an explicit external-reaction receipt. That
 receipt is not a material displacement command or a claim of reciprocal native
 momentum/energy. Native bearing suppression, ground frames, finite drivetrain
 state, cargo and excavation remain the host's obligations.
+
+For a dynamic mechanical roster, every contact additionally carries the integer
+`roster_revision` from the same `sample.status` as its generation and step.
+`mechanical_environmental_forces.virtual_contacts` requires that revision before
+translating any contact. Geometry acknowledgement, body retirement and logical-ID
+reuse may all change the roster without consuming a mechanical step. Rebinding
+the consumer and issuing a fresh command envelope does not renew contact data
+captured against the previous geometry. Missing revision is `contact_schema`;
+a stale or non-integer revision is `stale_contact_roster`. Static rosters retain
+their original exact contact schema. Empty contact lists remain valid.
+
+The host must collect fresh contacts after rebinding a changed roster; it must
+not stamp old observations with a new revision. This fence concerns mechanical
+membership and geometry. Native terrain sampling, material revisions, bearing
+decisions and native reaction custody retain their separate host/native contracts.
+The [010B focused correction record](../audits/cumulative-development-baseline-010b/shared-mechanical-substrate.md)
+retains the actual stale-contact reproduction, current-source physical controls
+and the unchanged backend selection.
 
 ## Supported finite actuation
 

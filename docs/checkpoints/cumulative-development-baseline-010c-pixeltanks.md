@@ -58,4 +58,23 @@ The Water parity translation unit passed the same native syntax check. The Water
 
 The original `tools/pixeltanks/qualify.py` and Machinery qualification runner are retained, including their source/runtime/dependency/engine attestations and strong original predicates. Local execution on a different Godot patch build must be reported as diagnostic qualification and must not silently weaken those official gates.
 
+### Executed core application qualification
+
+The first source-built cumulative tank module is root commit `7a4e7fbe1`, SHA-256 `3fe93f69d235d8dc313bf9210d1cd9382a631c0070bf166386aa2de1bd84483c` (8,816,256 bytes). These runs used Godot `4.7.2.stable.official.ed1daf0bf`, GCC 14.2, pinned godot-cpp `101ae38034304346a46ea9ea84ae156d3e860496`, and the retained Linux Rapier SHA-256 `e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e`. This is hosted diagnostic evidence, separate from the original pinned-4.7 campaign.
+
+| Original fixture | Executed result | Actual progression / scope |
+| --- | --- | --- |
+| `equipment_native_terrain.gd` | 53 checks, zero failures | Real Rapier equipment and native cargo transfers with the cellular clock intentionally paused. |
+| `test_mechanogenesis_locomotion.gd` | 128 checks, zero failures | 10,326 coupled native/Rapier turns. |
+| `test_mechanogenesis.gd` | 26 checks, zero failures | 657 coupled turns; 202 conservative track relocations. Original bounded telemetry reported 639 incomplete metric turns; this is retained, not recast as complete soil measurement. |
+| `test_amphibian.gd` | 33 checks, zero failures | 2,583 coupled turns; wet contact begins at 327, supported floating at 417, dry return at 2,549. 1,578 supported floating turns and 1,966 wet-thrust turns. Native Water quantity remains exactly 9,720,600. |
+| `test_fleet.gd` | 49 checks, zero failures | 1,201 coupled turns in one native World with multiple physical assemblies. |
+| `test_mechanogenesis_frame_restore.gd` | Corrected run: 537 checks, zero failures | 872 coupled turns, real file reconstruction, subsequent process/physics frames and retirement. The initial run had ten loaded-equipment velocity failures. Clearing a reconstructed moving part's stale sleep flag before cumulative bridge reacquisition fixes the cause; original checks are unchanged. |
+| `test_mechanogenesis_workshop.gd` | 25 checks, zero failures, graphical | Actual ordinary Workshop, drive/pause/equipment controls, Expedition and Quarry Works, four real frame captures; Xorg/OpenGL llvmpipe software rendering. |
+| `test_cumulative_navigation.gd` | Passed | F2 after 12 coupled turns returns to the ordinary launcher; the native World weak reference expires and active Rapier objects are zero. |
+
+The original `test_terrain.gd` initially passed 122 of 123 checks. Its remaining failure identifies a required shared mechanical interface: `World::restore_physical_state(execution, bytes, transient_granular_arrivals=false)` must rebuild optional granular arrival observation on the unexposed tick-zero candidate, before restoring the saved tick. The donor supplies this exact bounded option; 010C root/010B own admission. Enabling observation after restoring a nonzero tick is correctly refused by the existing World. No test predicate is weakened.
+
+The Workshop now exposes the existing **Bearing V4 (next build)** selection, separate from the stable default. It selects the donor's pressure-consolidation, gravity-bounded-berm and bearing-redistribution bundle; the tooltip retains the historical Windows strict held-load failure. Ordinary Menu/F2 and Shared Workbench navigation retire the tank owner before scene removal.
+
 No M5 compact/debris completion, standalone evaluator, soil redesign, Water numerical change, runtime promotion, unrelated feature mergedown or mainline merge is part of this checkpoint. Hosted software rendering cannot establish owner hardware ocean or tank performance.

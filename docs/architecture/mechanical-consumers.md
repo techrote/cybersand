@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Draft/HOLD dynamic scene-backed rosters and actual native segmented intervals
 canonical-for: [mechanical-consumer-contracts]
-last-reviewed: 2026-12-03
+last-reviewed: 2026-12-12
 related-documents: [rapier-owned-physics-sessions.md, rigid-body-and-cellular-coupling.md, ../operations/rapier-production-convergence.md]
 ---
 
@@ -29,7 +29,12 @@ does not create another owner or secretly advance physics.
 successor before physical detachment. Each main-thread member contains a logical
 ID, a live same-space `RigidBody2D`, a positive sample extent, and a geometry
 revision. Duplicate identities/RIDs, foreign spaces, malformed properties and
-capacity excess refuse. The maximum is the existing 256 bodies and 1,024 shapes.
+capacity excess refuse. The low-level owner uses the shared coupling ceiling of
+4,096 bodies; dynamic reconciliation additionally limits the aggregate to 1,024
+shapes. The semantic reconstruction/capture route separately limits its admitted
+population to 256 bodies and 1,024 shapes. Those are different boundaries: the
+larger low-level capacity does not admit a larger standard vehicle consumer.
+The retained original roster campaign exercises populations through 256 bodies.
 Removed members are detached from the solver space before roster publication;
 their scene owner still retires the nodes. An unconfirmed detachment quarantines
 the session. There is no claim that committed retirement can always roll back.
@@ -104,7 +109,7 @@ native World; admitting a new fragment changes the roster revision, without
 creating a second solver owner. The scene-backed adapter currently bounds its
 material cohort to 16 bodies; the registered continuity population is
 0, 1, 2, 4, 6, 8 and 12 bodies. These bounds are distinct from the generic
-mechanical cohort's 256-body limit and its aggregate 1,024-shape limit.
+semantic consumer's 256-body limit and its aggregate 1,024-shape limit.
 
 | Native material stage | Authoritative inventory | Mechanical representation |
 | --- | --- | --- |

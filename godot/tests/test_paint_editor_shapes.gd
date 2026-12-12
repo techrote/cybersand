@@ -311,7 +311,7 @@ func _run() -> void:
 	_test_operation_budgets()
 	_test_adaptive_fill_bounds()
 
-	# These five accepted plans exercise the existing native owner once each.
+	# These six accepted plans exercise the existing native owner once each.
 	# A successful queue result by itself is NOT treated as an applied receipt.
 	var worker := CyberSimulationWorker.new()
 	var actual_native: bool = worker._world.get_class() == "CyberNativeCellWorld"
@@ -329,13 +329,13 @@ func _run() -> void:
 	)
 	var outside: Vector2i = Vector2i(822, 82)
 	var before: int = int(worker._world.material_at(outside.x, outside.y))
-	var emitted: Array[Dictionary] = [diagonal, filled, outline, thick, stencil]
+	var emitted: Array[Dictionary] = [diagonal, filled, outline, thick, stencil, taper]
 	var queued := true
 	for plan: Dictionary in emitted:
 		if not plan.get("accepted", false) or not worker.queue_emit_cells(
 			plan.cells, CyberCellWorld.NEON_MAGENTA):
 			queued = false
-	expect(queued, "five exact-cell plans admitted by existing worker")
+	expect(queued, "six exact-cell plans admitted by existing worker")
 	var start_error: Error = worker.start_worker(Vector2(150.0, 145.0))
 	expect(start_error == OK, "exclusive native worker started")
 	var snapshot: CyberSimulationSnapshot

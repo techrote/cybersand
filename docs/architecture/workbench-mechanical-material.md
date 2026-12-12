@@ -101,6 +101,23 @@ is in progress. Successful retirement fences the old native World and reports
 before native-only continuation. A new wrapper around that old World cannot
 make it valid again.
 
+The 010B source enforces that same capability boundary at the native bridge.
+`export_level`, `export_physical_state` and `capture_material_baseline` refuse
+while a structural coordinator or M5 ledger remains attached. The refusal
+precedes output allocation and the legacy level encoder's occupancy clearing.
+Saving the retained authored start remains available; these native-only formats
+do not become live coherent-body or compact-fragment saves.
+
+Direct physical import, prepared Apply, demo reset and diagnostic reset share
+one owner/resource replacement barrier. Pending transfers retain their existing
+forward-completion requirement. Active compact resources require acknowledged
+owner disposal, and an ordinary live coherent-body owner also requires its
+native retirement acknowledgement. A refused prepared Apply retains its token
+for explicit retry. `stop()` followed by deliberate World replacement remains
+supported: native retirement keeps the old ledger diagnosable, then the adapter
+releases its physical resources before the host reopens a fresh ordinary World.
+No Cell, material catalogue, save layout or rectangle capacity changes follow.
+
 `retirement_custody()` returns a strong value holder compatible with the ordinary
 Main retirement collector: `retry()` attempts only retirement, and `rows()`
 reports actual completion, retained native references, private viewports and
@@ -119,6 +136,16 @@ requirement to replace the retired native World. Ordinary explicit preflight
 retirement may continue to use synchronous `stop()` at a safe boundary.
 
 ## Executable qualification
+
+`test_mechanical_persistence_boundaries.gd` exercises all three native-only
+capture APIs twice for full, compact and pending custody, plus four actual
+replacement entry points for each representation. It records complete material
+counts/payloads, full and compact RIDs, shapes, terrain, occupancy and both clocks
+before and after each refusal. Native-only capture/reopen continuation and
+acknowledged owner retirement followed by ordinary simulation are positive
+controls. `reduce_persistence_boundaries.py` independently requires all fifteen
+cases and rejects adverse evidence mutations. This focused population does not
+qualify the remaining M5 contact/cut trajectories or full save reconstruction.
 
 `godot/tests/test_workbench_mechanical_material.gd` uses an actual native World
 and the selected Rapier engine. It checks no-effect admission refusals, same-World

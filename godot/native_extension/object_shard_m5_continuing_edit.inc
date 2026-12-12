@@ -159,6 +159,12 @@ if(operation=="cut") {
     for(std::size_t i=0;i<proof.copied_count;++i)
         if(proof.bodies[i].shard==handle){source=&proof.bodies[i];break;}
     if(!source)return refuse("m5_cut_completed_source_missing");
+    // A final-cell cut changes the full-body roster. The native-claim lane
+    // currently requires that roster to survive a paused continuing edit.
+    // Refuse before composition, witness reconciliation, or material debit;
+    // compact-only BodyRetired acknowledgement remains supported below.
+    if(shard->counts().structural<=1&&state.debris&&state.debris->active())
+        return refuse("m5_cut_retained_geometry_required");
     const RID admitted_space=source_node->get_world_2d()->get_space();
     const auto actual_source=body(source_node,*shard,source->pose,false,admitted_space);
     if(admitted_space!=state.space||!bool(actual_source.get("verified",false)))

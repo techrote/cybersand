@@ -118,10 +118,11 @@ class CyberDemoBridge final : public RefCounted {
 
     static void install(CyberNativeCellWorld& adapter, std::unique_ptr<cybersand::World> candidate,
                         bool legacy_demo = false) {
-        // The current Registry retains actual committed transfer custody.
-        // Refusing this replacement preserves it; no rollback is invented.
-        if (adapter.object_shard_m5_ && adapter.object_shard_m5_->pending())
-            throw std::invalid_argument("M5 pending transfer requires forward completion before World replacement");
+        // Share the actual resource/owner barrier with reset and prepared Apply.
+        // Neither completed compact custody nor an ordinary coherent body may
+        // disappear merely because the caller bypassed a Workbench control.
+        if (const auto* refusal = adapter.mechanical_world_replacement_refusal())
+            throw std::invalid_argument(refusal);
         if (adapter.active_resident_handle_!=0)
             throw std::invalid_argument("Resident active World requires an admitted handoff before replacement");
         auto exchange = std::make_unique<cybersand::RenderSnapshotExchange>(
@@ -513,6 +514,15 @@ public:
         return out;
     }
 
+    static void require_native_only_capture(const CyberNativeCellWorld& adapter) {
+        // These formats contain only native cells. The structural Registry,
+        // held transfers and actual physical bodies are separate authoritative
+        // material, including when M5 itself is disabled. UI refusal must also
+        // hold at this public bridge before copy_level can clear body occupancy.
+        if (adapter.shard_lab_.is_valid() || adapter.object_shard_m5_)
+            throw std::invalid_argument("Native-only capture cannot encode coherent material ownership; save the authored start or retire and replace this World");
+    }
+
     // Called by the existing exclusive simulation owner. Flatten receives one
     // owned immutable payload and receipt; capture never calls install(), clears
     // a mask, replaces World, resets tick, or changes physical/actor state.
@@ -523,6 +533,7 @@ public:
         try {
             if (adapter.is_null() || !adapter->world_ || !adapter->workbench_)
                 throw std::invalid_argument("Material baseline capture requires an installed native Workbench");
+            require_native_only_capture(*adapter.ptr());
             const auto extent = adapter->extent_;
             const auto length = cybersand::material_baseline::byte_count(extent.x, extent.y);
             PackedByteArray cells;
@@ -1114,6 +1125,7 @@ public:
             return bytes;
         }
         try {
+            require_native_only_capture(*adapter.ptr());
             bytes.resize(static_cast<std::int64_t>(cybersand::demo::kPayloadBytes));
             cybersand::demo::copy_level(*adapter->world_,
                 {bytes.ptrw(), static_cast<std::size_t>(bytes.size())});
@@ -1135,6 +1147,7 @@ public:
             return bytes;
         }
         try {
+            require_native_only_capture(*adapter.ptr());
             const auto saved = adapter->world_->save_physical_state();
             bytes.resize(static_cast<std::int64_t>(saved.size()));
             std::copy(saved.begin(), saved.end(), bytes.ptrw());
@@ -1155,7 +1168,8 @@ public:
         try {
             auto execution = adapter->world_->config();
             auto candidate = cybersand::World::restore_physical_state(
-                execution, {bytes.ptr(), static_cast<std::size_t>(bytes.size())});
+                execution, {bytes.ptr(), static_cast<std::size_t>(bytes.size())},
+                adapter->mechanical_terrain_ != nullptr && adapter->workbench_ != nullptr);
             const auto region = candidate->simulation_region();
             const auto adhesion = candidate->liquid_surface_adhesion_enabled();
             install(*adapter.ptr(), std::move(candidate));
