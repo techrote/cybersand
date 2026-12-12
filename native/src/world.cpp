@@ -2830,7 +2830,7 @@ void World::restore_transient_obstacles_checkpoint(const TransientObstacleCheckp
     std::vector<std::uint16_t> body_ids(area,0);
     std::vector<std::size_t> occupied;
     occupied.reserve(area);
-    for (const auto [index,id] : saved.occupied) {
+    for (const auto& [index,id] : saved.occupied) {
         body_ids[static_cast<std::size_t>(index)]=id;
         occupied.push_back(static_cast<std::size_t>(index));
     }
@@ -2838,7 +2838,7 @@ void World::restore_transient_obstacles_checkpoint(const TransientObstacleCheckp
     masks.body_ids=std::move(body_ids);
     masks.occupied_indices=std::move(occupied);
     masks.granular_wrenches=saved.granular_wrenches;
-    for (const auto [index,id] : saved.occupied) {
+    for (const auto& [index,id] : saved.occupied) {
         (void)index;
         masks.body_high_water=std::max(masks.body_high_water,id);
     }
