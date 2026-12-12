@@ -606,6 +606,7 @@ func bind(material: ShaderMaterial, drawable: TextureRect, current: Texture2D,
 		return false
 	var exact_absent := VariantSource.absent_families(domain)
 	var absent := VariantSource.program_absent_families(policy, exact_absent)
+	var construction := VariantSource.program_construction(policy, absent)
 	if absent <= 0 or (absent & exact_absent) != absent:
 		_restore("material_domain_policy_refused")
 		return false
@@ -628,6 +629,7 @@ func bind(material: ShaderMaterial, drawable: TextureRect, current: Texture2D,
 	# revoke it; metadata/code changes also invalidate the selector's identity.
 	# A new resource or missing observer must take the complete admission path.
 	if not domain_identity.is_empty() and domain_identity.absent_families == absent \
+			and domain_identity.get("construction", "") == construction \
 			and _bound_material != null and _bound_material.get_ref() == material \
 			and _bound_variant != null and _bound_variant.get_ref() == shader \
 			and _bound_source != null and _bound_source.get_ref() == source \
@@ -650,7 +652,7 @@ func bind(material: ShaderMaterial, drawable: TextureRect, current: Texture2D,
 	if source.code.sha256_text() != VariantSource.SOURCE_SHA256:
 		_restore("custom_or_changed_shader")
 		return false
-	var selected := Selector.material_domain_for_driver(source, driver, absent)
+	var selected := Selector.material_domain_for_driver(source, driver, absent, construction)
 	if Selector.material_domain_identity(selected).is_empty():
 		_restore("variant_source_refused")
 		return false
@@ -691,5 +693,8 @@ func status() -> Dictionary:
 		"exact_upload_avoided_bytes":exact_upload_avoided_bytes, "exact_upload_comparison_usec":exact_upload_comparison_usec,
 		"last_exact_upload_reused":last_exact_upload_reused,
 		"scope":"complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"}
+	if identity.has("construction"):
+		result["program_construction"] = identity.construction
+		result["program_sha256"] = identity.variant_sha256
 	if _profile_publication: result["publication_boundaries"] = publication_boundary_profile()
 	return result

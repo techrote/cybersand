@@ -11,7 +11,9 @@ const WATER_NEIGHBOUR_REUSE_DEFINE: String = "#define CYBER_WATER_NEIGHBOUR_REUS
 const ANGLE_DRIVER_NAME: String = "opengl3_angle"
 const SOURCE_META: StringName = &"cyber_palette_source"
 const MATERIAL_DOMAIN_META: StringName = &"cyber_palette_absent_families"
+const CONSTRUCTION_META: StringName = &"cyber_palette_construction"
 const MaterialDomain = preload("res://scripts/palette_material_domain_variant.gd")
+const CompactProgram = preload("res://scripts/palette_compact_program.gd")
 const MAX_MATERIAL_DOMAIN_SOURCES := 4
 
 static var _bounded_by_source: Dictionary = {}
@@ -29,7 +31,7 @@ static func _water_define(driver_name: String) -> String:
 	return WATER_NEIGHBOUR_REUSE_DEFINE if water_neighbour_reuse_for_driver(driver_name) else ""
 
 
-static func material_domain_for_driver(palette: Shader, driver_name: String, absent: int) -> Shader:
+static func material_domain_for_driver(palette: Shader, driver_name: String, absent: int, construction: String = "") -> Shader:
 	# Only an owned current/previous plane certificate may request this variant.
 	# It has no mutable uniform that can disable a missing family. Other drivers,
 	# edited resources and invalid masks retain the complete original programme.
@@ -39,6 +41,8 @@ static func material_domain_for_driver(palette: Shader, driver_name: String, abs
 	if absent < 0 or absent >= (1 << MaterialDomain.FAMILY_COUNT) \
 			or source.code.sha256_text() != MaterialDomain.SOURCE_SHA256:
 		return palette_for_driver(source, driver_name)
+	if construction not in ["", CompactProgram.CONSTRUCTION] or (not construction.is_empty() and absent != 30):
+		return palette_for_driver(source, driver_name)
 	var key := source.get_instance_id()
 	if not _domain_by_source.has(key) and _domain_by_source.size() >= MAX_MATERIAL_DOMAIN_SOURCES:
 		return palette_for_driver(source, driver_name)
@@ -47,36 +51,49 @@ static func material_domain_for_driver(palette: Shader, driver_name: String, abs
 			or entry.get("water_reuse") != water_neighbour_reuse_requested:
 		entry = {"source":source, "code":source.code, "variants":{}, "water_reuse":water_neighbour_reuse_requested}
 		_domain_by_source[key] = entry
-	# Five absent-family bits permit at most 31 variants per exact source. This
-	# extends existing source-resource custody; it is not a shader-text cache.
-	var selected: Dictionary = entry.variants.get(absent, {})
+	# Five absent-family bits permit 31 original variants, plus one separately
+	# sealed compact30 construction per exact source. This extends existing
+	# source-resource custody; it is not a shader-text cache.
+	var variant_key: Variant = absent if construction.is_empty() else construction + ":" + str(absent)
+	var selected: Dictionary = entry.variants.get(variant_key, {})
 	var variant: Shader = selected.get("shader") as Shader
+	var stored_construction: Variant = variant.get_meta(CONSTRUCTION_META, "") if variant != null else null
+	var construction_matches: bool = stored_construction is String and stored_construction == construction
 	if variant == null or variant.code != selected.get("code", "") or source_shader(variant) != source \
-			or variant.get_meta(MATERIAL_DOMAIN_META, 0) != absent:
-		var transformed: String = MaterialDomain.transform(source.code, absent)
+			or variant.get_meta(MATERIAL_DOMAIN_META, 0) != absent \
+			or not construction_matches:
+		var transformed: String = MaterialDomain.transform(source.code, absent) if construction.is_empty() \
+			else CompactProgram.transform(source.code, absent)
 		if transformed.is_empty(): return palette_for_driver(source, driver_name)
 		var expected := BOUNDED_CROSSFADE_DEFINE + _water_define(driver_name) + transformed
 		variant = Shader.new()
 		variant.code = expected
 		variant.set_meta(SOURCE_META, source)
 		variant.set_meta(MATERIAL_DOMAIN_META, absent)
-		entry.variants[absent] = {"shader":variant, "code":expected, "sha256":expected.sha256_text()}
+		if not construction.is_empty(): variant.set_meta(CONSTRUCTION_META, construction)
+		entry.variants[variant_key] = {"shader":variant, "code":expected, "sha256":expected.sha256_text()}
 	return variant
 
 
 static func material_domain_identity(palette: Shader) -> Dictionary:
 	if palette == null or not palette.has_meta(MATERIAL_DOMAIN_META): return {}
 	var absent: Variant = palette.get_meta(MATERIAL_DOMAIN_META)
+	var construction: Variant = palette.get_meta(CONSTRUCTION_META, "")
 	var source: Shader = source_shader(palette)
 	if not absent is int or source == palette: return {}
+	if not construction is String or construction not in ["", CompactProgram.CONSTRUCTION] \
+			or (not construction.is_empty() and absent != 30): return {}
 	var entry: Dictionary = _domain_by_source.get(source.get_instance_id(), {})
 	if entry.get("source") != source or entry.get("code") != source.code \
 			or entry.get("water_reuse") != water_neighbour_reuse_requested: return {}
-	var selected: Dictionary = entry.variants.get(absent, {})
+	var variant_key: Variant = absent if construction.is_empty() else construction + ":" + str(absent)
+	var selected: Dictionary = entry.variants.get(variant_key, {})
 	if selected.get("shader") != palette or selected.get("code") != palette.code: return {}
-	return {"absent_families":absent, "source":source, "source_sha256":MaterialDomain.SOURCE_SHA256,
+	var result := {"absent_families":absent, "source":source, "source_sha256":MaterialDomain.SOURCE_SHA256,
 		"water_neighbour_reuse_006a":water_neighbour_reuse_requested,
 		"variant_sha256":selected.sha256}
+	if not construction.is_empty(): result["construction"] = construction
+	return result
 
 
 static func uses_bounded_crossfade(driver_name: String = "") -> bool:
@@ -153,7 +170,7 @@ static func provenance(palette: Shader) -> Dictionary:
 		+ (FULL_HISTORY_TRANSPORT_DEFINE if transport else "") + WATER_NEIGHBOUR_REUSE_DEFINE)
 	var expected: String = code_for_driver(source, ANGLE_DRIVER_NAME, transport) if bounded else source.code
 	var file_hash: String = FileAccess.get_sha256(source.resource_path) if not source.resource_path.is_empty() else ""
-	return {
+	var result := {
 		"source_path":source.resource_path,
 		"source_sha256":source.code.sha256_text(),
 		"source_file_sha256":file_hash,
@@ -168,3 +185,5 @@ static func provenance(palette: Shader) -> Dictionary:
 		"water_neighbour_reuse_006a":water_reuse,
 		"source_bound":palette.code == expected or not domain.is_empty(),
 	}
+	if domain.has("construction"): result["program_construction"] = domain.construction
+	return result
