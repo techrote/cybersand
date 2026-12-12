@@ -47,13 +47,17 @@ func _mouse(viewport: Viewport, point: Vector2, pressed: bool, global_state: boo
 		_input_viewport(viewport).push_input(event,true)
 
 
-func _motion(viewport: Viewport, point: Vector2, relative: Vector2 = Vector2.ZERO, held: bool = false) -> void:
+func _motion(viewport: Viewport, point: Vector2, relative: Vector2 = Vector2.ZERO, held: bool = false, global_state: bool = false) -> void:
 	var event := InputEventMouseMotion.new()
 	event.position = _input_point(viewport,point)
 	event.global_position = event.position
 	event.relative = relative
 	event.button_mask = MOUSE_BUTTON_MASK_LEFT if held else 0
-	_input_viewport(viewport).push_input(event,true)
+	if global_state:
+		event.window_id = root.get_window_id()
+		Input.parse_input_event(event)
+	else:
+		_input_viewport(viewport).push_input(event,true)
 
 
 func _key(viewport: Viewport, code: Key, ctrl: bool = false, unicode_value: int = 0) -> void:
@@ -79,11 +83,32 @@ func _button(node: Node, caption: String) -> BaseButton:
 
 func _raw_click(control: Control, global_mouse: bool = false) -> void:
 	var point: Vector2 = control.get_global_transform_with_canvas() * (control.size * 0.5)
-	_motion(control.get_viewport(),point)
+	var pointer_route := {}
+	if global_mouse:
+		# parse_input_event updates Input but does not move the OS cursor. Keep
+		# the real pointer, global Input motion and button stream on one route;
+		# a native Windows popup must not see an unrelated outside pointer.
+		_input_viewport(control.get_viewport()).warp_mouse(_input_point(control.get_viewport(),point))
+		await process_frame
+		pointer_route = {"control":str(control.get_path()),"window_id":root.get_window_id(),
+			"requested":str(_input_point(control.get_viewport(),point)),
+			"viewport_mouse":str(root.get_mouse_position()),"screen_mouse":str(DisplayServer.mouse_get_position())}
+	_motion(control.get_viewport(),point,Vector2.ZERO,false,global_mouse)
+	if global_mouse: Input.flush_buffered_events()
 	_mouse(control.get_viewport(),point,true,global_mouse)
+	if global_mouse: Input.flush_buffered_events()
 	await process_frame
+	if global_mouse:
+		pointer_route.pressed = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+		if control is OptionButton: pointer_route.popup_after_press = control.get_popup().visible
 	_mouse(control.get_viewport(),point,false,global_mouse)
+	if global_mouse: Input.flush_buffered_events()
 	await process_frame
+	if global_mouse:
+		pointer_route.released = not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+		if control is OptionButton: pointer_route.popup_after_release = control.get_popup().visible
+		if not record.has("global_pointer_routes"): record.global_pointer_routes = []
+		record.global_pointer_routes.append(pointer_route)
 
 
 func _reveal(control: Control) -> void:
