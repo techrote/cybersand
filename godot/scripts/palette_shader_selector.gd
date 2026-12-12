@@ -41,7 +41,7 @@ static func material_domain_for_driver(palette: Shader, driver_name: String, abs
 	if absent < 0 or absent >= (1 << MaterialDomain.FAMILY_COUNT) \
 			or source.code.sha256_text() != MaterialDomain.SOURCE_SHA256:
 		return palette_for_driver(source, driver_name)
-	if construction not in ["", CompactProgram.CONSTRUCTION, CompactProgram.CONSTRUCTION_V2] or (not construction.is_empty() and absent != 30):
+	if construction not in ["", CompactProgram.CONSTRUCTION] or (not construction.is_empty() and absent != 30):
 		return palette_for_driver(source, driver_name)
 	var key := source.get_instance_id()
 	if not _domain_by_source.has(key) and _domain_by_source.size() >= MAX_MATERIAL_DOMAIN_SOURCES:
@@ -51,8 +51,8 @@ static func material_domain_for_driver(palette: Shader, driver_name: String, abs
 			or entry.get("water_reuse") != water_neighbour_reuse_requested:
 		entry = {"source":source, "code":source.code, "variants":{}, "water_reuse":water_neighbour_reuse_requested}
 		_domain_by_source[key] = entry
-	# Five absent-family bits permit 31 original variants, plus two separately
-	# sealed compact30 constructions per exact source. This extends existing
+	# Five absent-family bits permit 31 original variants, plus one separately
+	# sealed compact30 construction per exact source. This extends existing
 	# source-resource custody; it is not a shader-text cache.
 	var variant_key: Variant = absent if construction.is_empty() else construction + ":" + str(absent)
 	var selected: Dictionary = entry.variants.get(variant_key, {})
@@ -63,8 +63,7 @@ static func material_domain_for_driver(palette: Shader, driver_name: String, abs
 			or variant.get_meta(MATERIAL_DOMAIN_META, 0) != absent \
 			or not construction_matches:
 		var transformed: String = MaterialDomain.transform(source.code, absent) if construction.is_empty() \
-			else (CompactProgram.transform_v2(source.code, absent) if construction == CompactProgram.CONSTRUCTION_V2 \
-			else CompactProgram.transform(source.code, absent))
+			else CompactProgram.transform(source.code, absent)
 		if transformed.is_empty(): return palette_for_driver(source, driver_name)
 		var expected := BOUNDED_CROSSFADE_DEFINE + _water_define(driver_name) + transformed
 		variant = Shader.new()
@@ -82,7 +81,7 @@ static func material_domain_identity(palette: Shader) -> Dictionary:
 	var construction: Variant = palette.get_meta(CONSTRUCTION_META, "")
 	var source: Shader = source_shader(palette)
 	if not absent is int or source == palette: return {}
-	if not construction is String or construction not in ["", CompactProgram.CONSTRUCTION, CompactProgram.CONSTRUCTION_V2] \
+	if not construction is String or construction not in ["", CompactProgram.CONSTRUCTION] \
 			or (not construction.is_empty() and absent != 30): return {}
 	var entry: Dictionary = _domain_by_source.get(source.get_instance_id(), {})
 	if entry.get("source") != source or entry.get("code") != source.code \

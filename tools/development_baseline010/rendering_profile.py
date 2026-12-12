@@ -17,8 +17,6 @@ MASKS = (31, 30, 7)
 EVALUATOR_POLICY = "baseline010-conservative"
 COMPACT_POLICY = "baseline010-compact"
 COMPACT_PROGRAM30 = "ecddc4614c6ab54c3690a437611e759c19788a4c218adfbfbc97e73768d34df3"
-COMPACT_V2_POLICY = "baseline010-compact-v2"
-COMPACT_V2_PROGRAM30 = "7e38d19bea4180e7915ede19850813c7c83aa87b4ac05a0cc66382b251b86068"
 CONSERVATIVE_MASKS = (30, 7)
 PROGRAM_FOR_DOMAIN = {31: 30, 30: 30, 7: 7}
 BASE_PROFILES = ("candidate", "claude-fast-lip", "native-slices", "native-burst-experimental",
@@ -30,29 +28,25 @@ def same(left: object, right: object) -> bool:
 
 
 def contract(policy: str = POLICY) -> dict:
-    c.require(policy in (POLICY, EVALUATOR_POLICY, COMPACT_POLICY, COMPACT_V2_POLICY), "Unknown explicit evaluator rendering policy")
+    c.require(policy in (POLICY, EVALUATOR_POLICY, COMPACT_POLICY), "Unknown explicit evaluator rendering policy")
     record = {"schema": "cybersand-development-baseline010-rendering-profile-v1",
             "environment": {VARIABLE: policy}, "allowed_absent_family_masks": list(MASKS),
             "historical_source_default": "measured", "historical_default_masks": [31, 7],
             "scope": "Main-owned material-domain certificate; independent tank renderer is not covered",
             "reversal_profiles": {"palette-measured": "", "palette-full": "0"},
             "all_masks_enabled": False, "performance_acceptance": False}
-    if policy in (EVALUATOR_POLICY, COMPACT_POLICY, COMPACT_V2_POLICY):
+    if policy in (EVALUATOR_POLICY, COMPACT_POLICY):
         record.update(schema="cybersand-development-baseline010-rendering-profile-v2",
                       allowed_absent_family_masks=list(CONSERVATIVE_MASKS),
                       admitted_exact_absent_family_masks=list(MASKS),
                       selected_program_for_exact_domain={str(k): v for k, v in PROGRAM_FOR_DOMAIN.items()},
                       cold_startup_and_operation_deadlines_unchanged=True)
         record["reversal_profiles"]["palette-baseline010"] = POLICY
-    if policy in (COMPACT_POLICY, COMPACT_V2_POLICY):
+    if policy == COMPACT_POLICY:
         record.update(schema="cybersand-development-baseline010-rendering-profile-v3",
                       program_construction="compact-v1", compact_program30_sha256=COMPACT_PROGRAM30,
                       canonical_shader_unchanged=True)
         record["reversal_profiles"]["palette-conservative"] = EVALUATOR_POLICY
-    if policy == COMPACT_V2_POLICY:
-        record.update(schema="cybersand-development-baseline010-rendering-profile-v4",
-                      program_construction="compact-v2", compact_program30_sha256=COMPACT_V2_PROGRAM30)
-        record["reversal_profiles"]["palette-compact"] = COMPACT_POLICY
     return record
 
 
@@ -64,12 +58,10 @@ def profiles(base: list[dict], policy: str = POLICY) -> list[dict]:
     reversals = [
             ("palette-measured", "", "Scalar Workbench with historical measured palette masks 31/7"),
             ("palette-full", "0", "Scalar Workbench with material-domain variants disabled; full canonical shader")]
-    if policy in (EVALUATOR_POLICY, COMPACT_POLICY, COMPACT_V2_POLICY):
+    if policy in (EVALUATOR_POLICY, COMPACT_POLICY):
         reversals.append(("palette-baseline010", POLICY, "Scalar Workbench with the retained baseline010 exact masks31/30/7"))
-    if policy in (COMPACT_POLICY, COMPACT_V2_POLICY):
+    if policy == COMPACT_POLICY:
         reversals.append(("palette-conservative", EVALUATOR_POLICY, "Scalar Workbench with the retained conservative program30/7"))
-    if policy == COMPACT_V2_POLICY:
-        reversals.append(("palette-compact", COMPACT_POLICY, "Scalar Workbench with the retained compact-v1 program30/7"))
     for name, value, description in reversals:
         row = copy.deepcopy(result[0])
         row.update(name=name, description=description)
@@ -102,21 +94,19 @@ def observations(value: object, policy: str = POLICY) -> list[dict]:
                           "Actual active palette mask exceeds the evaluator policy")
                 observation = {"path": path, "policy": actual_policy, "active": active,
                                "absent_families": mask, "reason": state.get("reason")}
-                if policy in (EVALUATOR_POLICY, COMPACT_POLICY, COMPACT_V2_POLICY):
+                if policy in (EVALUATOR_POLICY, COMPACT_POLICY):
                     exact = state.get("exact_absent_families")
                     c.require(type(exact) is int and (not active or
                               (exact in PROGRAM_FOR_DOMAIN and mask == PROGRAM_FOR_DOMAIN[exact] and mask & exact == mask)),
                               "Conservative program lacks its exact complete-domain proof")
                     observation["exact_absent_families"] = exact
-                if policy in (COMPACT_POLICY, COMPACT_V2_POLICY) and active and mask == 30:
-                    construction, digest = (("compact-v2", COMPACT_V2_PROGRAM30) if policy == COMPACT_V2_POLICY
-                                            else ("compact-v1", COMPACT_PROGRAM30))
-                    c.require(state.get("program_construction") == construction and
-                              state.get("program_sha256") == digest,
+                if policy == COMPACT_POLICY and active and mask == 30:
+                    c.require(state.get("program_construction") == "compact-v1" and
+                              state.get("program_sha256") == COMPACT_PROGRAM30,
                               "Actual compact program construction or bound shader hash differs")
                     observation.update(program_construction=state["program_construction"],
                                        program_sha256=state["program_sha256"])
-                elif policy in (COMPACT_POLICY, COMPACT_V2_POLICY) and active:
+                elif policy == COMPACT_POLICY and active:
                     c.require(mask == 7 and "program_construction" not in state and "program_sha256" not in state,
                               "Compact policy must retain the original botanical program7")
                 result.append(observation)
