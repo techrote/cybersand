@@ -651,6 +651,7 @@ private:
         // read (const) until commit or discard. Unset for continuations.
         std::optional<std::uint64_t> candidate_physical_hash;
         bool pixelboats_checkpoint = false;
+        bool checkpoint_driver_configured = false;
         WaterDriverState checkpoint_driver{};
         BodyStates initial_bodies{};
         PackedFloat32Array initial_body_input;

@@ -1440,7 +1440,7 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
     ++adapter->liquid_policy_session_generation_;
     adapter->water_driver_ = pending->pixelboats_checkpoint
         ? pending->checkpoint_driver : CyberNativeCellWorld::WaterDriverState{};
-    if (pending->pixelboats_checkpoint)
+    if (pending->pixelboats_checkpoint && pending->checkpoint_driver_configured)
         adapter->water_driver_.generation = adapter->liquid_policy_session_generation_;
     // WCX/BW-001: counters describe one World; requested settings persist and are
     // ignored by a World without ballistic Water.

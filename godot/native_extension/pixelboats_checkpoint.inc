@@ -52,6 +52,7 @@ Dictionary CyberNativeCellWorld::capture_pixelboats_checkpoint() const {
         capsule["native_generation"]=static_cast<std::int64_t>(liquid_policy_session_generation_);
         capsule["water_driver"]=get_water_driver(); capsule["flooding"]=get_pixelboat_flooding_state();
         const bool current=water_driver_.generation==liquid_policy_session_generation_;
+        capsule["driver_configured"]=current;
         capsule["driver_last_tick"]=current && water_driver_.last_tick!=UINT64_MAX
             ? Variant(static_cast<std::int64_t>(water_driver_.last_tick)) : Variant(-1);
         capsule["simulation_window_enabled"]=simulation_window_enabled_;
@@ -94,6 +95,12 @@ void CyberNativeCellWorld::stage_pixelboats_checkpoint(PendingLiquidWorld& pendi
     const bool pressure=saved.get("schema",Variant())==Variant(2);
     if (!pressure && !pending.world->wave_flow_enabled())
         throw std::invalid_argument("Wave checkpoint schema requires the Wave native law");
+    // Older capsules did not distinguish an unconfigured driver from a
+    // configured disabled one. Preserve their original configured semantics.
+    const Variant driver_configured=saved.get("driver_configured",Variant(true));
+    if (driver_configured.get_type()!=Variant::BOOL)
+        throw std::invalid_argument("Checkpoint Water driver configured state must be boolean");
+    pending.checkpoint_driver_configured=static_cast<bool>(driver_configured);
     // Cumulative hash and format identities are independent. In particular,
     // retained B2 uses CYPS4 while material primitives reserve hash version8.
     const auto format=static_cast<std::int64_t>(pending.world->physical_state_format_version());
@@ -237,6 +244,17 @@ void CyberNativeCellWorld::stage_pixelboats_checkpoint(PendingLiquidWorld& pendi
     if (driver.get("applied_flux",Variant()).get_type()!=Variant::INT)
         throw std::invalid_argument("Checkpoint driver flux counter is invalid");
     state.applied_flux=static_cast<std::int64_t>(driver["applied_flux"]);
+    if (!pending.checkpoint_driver_configured) {
+        // False may only describe a genuinely never-configured state. Do not
+        // discard nondefault saved settings or counters under this marker.
+        if (Variant(settings)!=Variant(water_driver_settings_dictionary(WaterDriverSettings{})) ||
+            phase!=0 || last_tick!=-1 || state.ticks!=0 || state.changed_faces!=0 ||
+            state.skipped_faces!=0 || state.saturated_faces!=0 || state.applied_flux!=0 ||
+            driver.get("last_delta_flux",Variant())!=Variant(0) ||
+            driver.get("last",Variant())!=Variant(water_driver_result(cybersand::WaveFlowImpulseResult{})))
+            throw std::invalid_argument("Unconfigured checkpoint Water driver must retain canonical defaults and zero counters");
+        state=WaterDriverState{};
+    }
     pending.world=std::move(restored); pending.pixelboats_checkpoint=true;
     pending.source_checkpoint_sha256=sha;
     pending.source_checkpoint_tick=static_cast<std::uint64_t>(tick);
