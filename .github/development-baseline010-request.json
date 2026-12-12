@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "mission": "CUMULATIVE-DEVELOPMENT-BASELINE-010A",
-  "mode": "reuse",
-  "deliver": true,
-  "canonical_registry": true,
+  "mode": "build",
+  "deliver": false,
+  "canonical_registry": false,
   "additional_application_cases": [
     {
       "name": "mechanical-contact-roster-frontier",
@@ -102,15 +102,7 @@
       "graphical": false
     }
   ],
-  "disposition": "Re-execute complete source-matched qualification after the preserved failed Q run48932778947: the pure reciprocal reader imported the separately bounded historical132-slot renderer; the native boat conservation consumer added a decimal-string quantity to an integer; and the boat-boundary reducer import omitted its sibling module. Reuse original producer83608/run48929659280/attempt1 only while all compiled/build and ordered definition inputs match. All original canonical and actual application, launcher, benchmark and Water checks remain required. Candidate publication keeps the original eight-path frontier and expected-head lease; the final Windows evaluator must independently extract and execute the exact published candidate. Mainline merge and owner physical acceptance remain unauthorized.",
-  "publish_runtime": true,
-  "producer": {
-    "run_id": 48929659280,
-    "run_attempt": 1,
-    "source_commit": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
-    "manifest_sha256": {
-      "linux": "533179c29d3cbdb24a8e49f3a446064f35877ff63bb065b0cd7c149b92e97a47",
-      "windows": "cdfd2af4e5467cfde752bdad87be7e8580dded0849ffc19c6b1c8ba913993c42"
-    }
-  }
+  "disposition": "Build genuine resulting-source Linux and Windows runtimes after the two strict-GCC const-reference loop corrections. Preserve all S2, Q1 and Q2 producer and qualification outcomes. Delivery, canonical qualification and candidate publication remain disabled until the new actual archives and complete source-input identities are authenticated. The existing sixteen supplemental cases and original full registries are retained for subsequent application qualification. Mainline merge and owner physical acceptance remain unauthorized.",
+  "publish_runtime": false,
+  "producer": {}
 }
