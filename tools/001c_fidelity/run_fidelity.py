@@ -16,7 +16,7 @@ def run(label,checkout,mode,flags,script=None):
         (work/key).mkdir()
         env[key]=str(work/key)
     env["CLAUDE_PARITY_MODE"]=mode
-    env["CLAUDE_PARITY_FIXTURE"]=str(checkout/fixture_rel)
+    env["CLAUDE_PARITY_FIXTURE"]=str(exact_fixture)
     env["CLAUDE_PARITY_SETUP_EXPORT"]=str(work/"setup-claude-water-silly-adv2.json")
     args=[str(godot),"--headless","--path",str(checkout/"godot")]
     args+=["--script",script,"--",*flags] if script else ["--editor","--quit"]
@@ -44,13 +44,25 @@ def run(label,checkout,mode,flags,script=None):
         return result
     if script and "WAVE_FAST_LIP: 0 failures" not in log: raise RuntimeError(f"{label}: missing original apply terminal marker")
     return None
+# Windows text checkout may translate LF to CRLF. Authenticate the actual
+# committed blob on each frozen source and supply those exact bytes to Godot.
+exact_fixture=out/"exact-owner-canvas.txt"
+custody={}
 for name,checkout in (("reference",ref),("corrected",root)):
-    if sha(checkout/fixture_rel)!=expected: raise RuntimeError("original canvas bytes differ")
+    raw=subprocess.check_output(["git","-C",str(checkout),"show","HEAD:"+fixture_rel])
+    if hashlib.sha256(raw).hexdigest()!=expected: raise RuntimeError("committed original canvas bytes differ")
+    worktree=(checkout/fixture_rel).read_bytes()
+    if worktree.replace(b"\r\n",b"\n")!=raw:
+        raise RuntimeError("worktree differs beyond newline translation")
+    custody[name]={"blob_sha256":hashlib.sha256(raw).hexdigest(),"worktree_sha256":hashlib.sha256(worktree).hexdigest(),"newline_translation":worktree!=raw}
+    if exact_fixture.exists() and exact_fixture.read_bytes()!=raw: raise RuntimeError("cross-source fixture mismatch")
+    exact_fixture.write_bytes(raw)
     destination=checkout/"godot/tests/claude_fidelity_probe.gd"
     if destination.exists(): raise RuntimeError("external witness already exists")
     shutil.copyfile(probe,destination)
     if sha(destination)!=sha(probe): raise RuntimeError("harness byte identity mismatch")
     run(name+"-import",checkout,"",[],None)
+(out/"fixture-custody.json").write_text(json.dumps(custody,indent=2)+"\n",encoding="utf8")
 run("reference-original-apply",ref,"",[],"res://tests/test_wave_fast_lip_workbench_apply.gd")
 records={}
 for mode,order in (("launch",("reference","corrected")),("pf-return",("corrected","reference"))):
