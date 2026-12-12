@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Validate the explicit build/reuse request; never dispatch or publish a ref."""
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+
+import common as c
+
+
+def main() -> int:
+    value = c.request()
+    context = c.context()
+    c.require(c.git("rev-parse", "HEAD") == os.environ["GITHUB_SHA"], "Request checkout differs from workflow source")
+    c.require(type(value.get("deliver")) is bool and type(value.get("canonical_registry")) is bool,
+              "Request must explicitly select delivery and canonical registry")
+    if value["canonical_registry"]:
+        c.require(value["mode"] == "reuse", "Canonical registry requires committed exact original artifact selection")
+        selected = json.loads((c.ROOT / "tools/cumulative_mechanical/runtime-selection.json").read_text())
+        for platform in c.EXTENSIONS:
+            row = selected["platforms"][platform]["native"]
+            c.require(str(row["run_id"]) == str(value["producer"]["run_id"]) and row["source"] == value["producer"]["source_commit"] and
+                      row["manifest_member"] == "native/native-candidate.json", "Canonical native selection differs from the requested producer")
+    producer = value.get("producer", {})
+    outputs = {"mode": value["mode"], "deliver": str(value["deliver"]).lower(),
+               "canonical_registry": str(value["canonical_registry"]).lower(),
+               "runtime_run": str(producer.get("run_id", context["run_id"])),
+               "runtime_attempt": str(producer.get("run_attempt", context["run_attempt"]))}
+    if path := os.environ.get("GITHUB_OUTPUT"):
+        with Path(path).open("a", encoding="utf-8") as stream:
+            for name, item in outputs.items():
+                stream.write(name + "=" + item + "\n")
+    c.write(c.ROOT / "build/baseline010-request.json", {"source": c.git("rev-parse", "HEAD"), "tree": c.git("rev-parse", "HEAD^{tree}"),
+                                                        "request": value, "context": context, "outputs": outputs})
+    print(json.dumps(outputs))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

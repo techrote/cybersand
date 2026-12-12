@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "mission": "CUMULATIVE-DEVELOPMENT-BASELINE-010A",
+  "mode": "disabled",
+  "deliver": false,
+  "canonical_registry": false,
+  "additional_application_cases": [
+    {
+      "name": "mechanical-contact-roster-frontier",
+      "script": "test_mechanical_contact_roster_frontier.gd",
+      "marker": "MECHANICAL_CONTACT_ROSTER_FRONTIER ",
+      "graphical": false
+    }
+  ],
+  "disposition": "Infrastructure prepared; root will explicitly freeze source and arm actual builds. No mainline merge."
+}

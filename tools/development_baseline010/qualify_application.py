@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Run bounded original Workbench/authoring controls on the delivered source.
+
+The original process monitor and authoring reducer are called unchanged. This
+explicit scalar/reopen subset is not labelled the full ten-process programme.
+"""
+from __future__ import annotations
+
+import argparse
+import importlib
+import json
+import os
+from pathlib import Path
+import sys
+
+import common as c
+import package as pack
+
+
+def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
+    build = c.verify_runtime(runtime)
+    c.require(not output.exists(), "Preserve previous application evidence")
+    output.mkdir(parents=True)
+    join = json.loads((package / "provenance/APPLICATION-RUNTIME-JOIN.json").read_text(encoding="utf-8"))
+    c.require(join["runtime_manifest_sha256"] == c.sha(runtime / c.NAME), "Application runtime producer differs")
+    source = {"source_commit": join["application_source"], "source_tree": join["application_tree"]}
+    c.require(source["source_commit"] == c.git("rev-parse", "HEAD") and source["source_tree"] == c.git("rev-parse", "HEAD^{tree}"),
+              "Qualification helpers must come from the exact packaged application source")
+    immutable = pack.verify(package)["files_sha256"] if (package / "PACKAGE.json").exists() else c.inventory(package)
+    c.write(output / "immutable-inputs.json", immutable)
+    c.git("diff", "--exit-code", "HEAD", "--", "tools")
+    sys.path.insert(0, str(c.ROOT / "tools/ci"))
+    sys.path.insert(0, str(c.ROOT / "tools/mainline_feature"))
+    runner = importlib.import_module("run_godot_regressions")
+    policy = importlib.import_module("execution_policy")
+    environment = importlib.import_module("stress_physical_godot").case_environment
+    original = importlib.import_module("run_interactions")
+    # The unchanged runner accepts an explicitly staged project, as its original
+    # portable harness does. The full package inventory is checked around every
+    # child rather than pretending this extracted installation is a Git tree.
+    runner.ROOT = package
+    policy.ROOT, policy.POLICY_PATH = package, package / "godot/tests/support/ci_execution_policy.json"
+    report = {"schema": "cybersand-development-baseline010-application-controls-v1", "status": "RUNNING",
+              **source, "platform": build["platform"], "native_sha256": build["native_sha256"], "cli_sha256": build["cli_sha256"],
+              "runtime_build_source": build["source_commit"], "runtime_manifest_sha256": c.sha(runtime / c.NAME),
+              "actual_application_execution": True, "full_ten_process_programme": False,
+              "physical_acceptance": False, "cases": [], "errors": []}
+
+    def save():
+        c.write(output / "APPLICATION-CONTROLS.json", report)
+
+    def execute(label: str, flags: tuple[str, ...], env: dict, *, graphical: bool, timeout: int):
+        c.verify_inventory(package, immutable)
+        location = output / label
+        location.mkdir()
+        if graphical and os.name == "nt":
+            flags = ("--rendering-driver", "opengl3_angle", *flags)
+        case = runner.Case(label, flags, timeout, 60.0, requires_display=graphical)
+        process, failed = runner.run_case(str(godot), case, location, "case", env=env, observe_process_tree=True)
+        c.write(location / "process.json", process)
+        entry = {"label": label, "process": process, "status": "FAIL" if failed else "PASS"}
+        report["cases"].append(entry)
+        save()
+        if failed or process["status"] != "passed" or process["returncode"] != 0 or \
+                process.get("natural_completion") is not True or process.get("skip_messages"):
+            raise ValueError("Actual application did not pass with natural completion: " + label)
+        c.verify_inventory(package, immutable)
+        return entry, location, process
+
+    def failure(label: str, error: Exception):
+        detail = type(error).__name__ + ": " + str(error)
+        report["errors"].append(label + ": " + detail)
+        for entry in reversed(report["cases"]):
+            if entry["label"] == label:
+                entry.update(status="FAIL", validation_error=detail)
+                break
+
+    def case_env(name: str):
+        env = environment(output / "userdata" / name)
+        for key in list(env):
+            if key.startswith(("CYBERSAND_", "FEATURE_AUTHORING_", "PAINT_", "STRATA_")) and key != policy.SCALE_ENV:
+                del env[key]
+        env.update(CYBERSAND_SOURCE_REVISION=source["source_commit"], CYBERSAND_SOURCE_TREE=source["source_tree"])
+        return env
+
+    save()
+    try:
+        execute("project-import", ("--editor", "--import", "--quit"), case_env("import"), graphical=False, timeout=600)
+    except Exception as error:
+        failure("project-import", error)
+    if not report["errors"]:
+        # The concise Workbench pair and its real source assertions run first.
+        # An individual failure is preserved without suppressing the independent
+        # Water and cumulative scalar processes.
+        for phase in ("author", "reopen"):
+            label = "paint-" + phase
+            try:
+                env = case_env("paint-pair")
+                artifacts = output / (label + "-captures")
+                artifacts.mkdir()
+                env.update(PAINT_REOPEN="1" if phase == "reopen" else "", PAINT_CAPTURE_DIR=str(artifacts),
+                           PAINT_STARTUP_OUTPUT=str(artifacts / "startup.json"))
+                entry, location, process = execute(label, ("--script", "res://tests/test_paint_editor_workbench.gd"),
+                    env, graphical=True, timeout=2400)
+                receipt = original.terminal_marker(location / process["log"], "PAINT_EDITOR_WORKBENCH ")
+                c.require(type(receipt.get("checks")) is int and receipt["checks"] > 0 and receipt.get("failures") == [] and
+                          receipt.get("reopen") == (phase == "reopen"), "Incomplete ordinary painting/reopen receipt")
+                entry["receipt"] = receipt
+            except Exception as error:
+                failure(label, error)
+            save()
+        prior = None
+        for phase in ("author", "reopen"):
+            label = "cumulative-scalar-" + phase
+            try:
+                artifacts = output / (label + "-captures")
+                artifacts.mkdir()
+                env = case_env("cumulative-scalar-pair")
+                env.update(CYBERSAND_PAINT_NATIVE_SLICES="0", CYBERSAND_PAINT_NATIVE_BURST="0",
+                           CYBERSAND_PAINT_HOTPATH_004="0", CYBERSAND_PAINT_CONTRACT_GATES="0",
+                           CYBERSAND_PAINT_CONTRACT_SAME_CYCLE="0", FEATURE_AUTHORING_PHASE=phase,
+                           FEATURE_AUTHORING_ARM="scalar", FEATURE_AUTHORING_EVIDENCE=str(artifacts))
+                entry, location, process = execute(label,
+                    ("--script", "res://tests/test_mainline_feature_authoring.gd", "--", "--workbench"),
+                    env, graphical=True, timeout=max(480, policy.watchdog_seconds("graphical_case_seconds")))
+                footer = original.terminal_marker(location / process["log"], "MAINLINE_FEATURE_AUTHORING ")
+                receipt_file = artifacts / ("authoring-" + phase + ".json")
+                receipt = original.read_json(receipt_file)
+                captures = original.authoring_receipt(receipt, footer, phase, "scalar", source,
+                    {"native_sha256": build["native_sha256"]}, artifacts, prior)
+                identities = process.get("process_tree_resources", {}).get("process_identities", [])
+                c.require(receipt.get("process_id") in [identity[0] for identity in identities],
+                          "Reported authoring PID was not observed in the owned process tree")
+                entry.update(receipt_sha256=c.sha(receipt_file), captures=captures, checks=receipt["checks"])
+                if phase == "author":
+                    prior = receipt
+            except Exception as error:
+                failure(label, error)
+            save()
+        controls = [
+            ("workbench-wave", "test_workbench_wave.gd", "WORKBENCH_WAVE_RESULT "),
+            ("waterlab-owner-transition", "test_waterlab_owner_transition_007.gd", "WATERLAB_OWNER_TRANSITION "),
+        ]
+        for label, script, marker in controls:
+            try:
+                entry, location, process = execute(label, ("--script", "res://tests/" + script), case_env(label),
+                                                   graphical=False, timeout=600)
+                receipt = original.terminal_marker(location / process["log"], marker)
+                failures = receipt.get("failures")
+                c.require(receipt.get("ok") is True or (failures in (0, []) and
+                          max(receipt.get("checks", 0), receipt.get("assertions", 0)) > 0), "Original Water result did not pass")
+                entry["receipt"] = receipt
+            except Exception as error:
+                failure(label, error)
+            save()
+        for case in c.request().get("additional_application_cases", []):
+            label = case["name"]
+            try:
+                c.require(isinstance(label, str) and label.replace("-", "").isalnum(), "Invalid supplemental case label")
+                script = case["script"]
+                c.require(Path(script).name == script and script.endswith(".gd"), "Supplemental case must name a committed Godot test")
+                entry, location, process = execute(label, ("--script", "res://tests/" + script), case_env(label),
+                    graphical=bool(case.get("graphical", False)), timeout=600)
+                receipt = original.terminal_marker(location / process["log"], case["marker"])
+                c.require(receipt.get("ok") is True or (receipt.get("failures") in (0, []) and
+                          max(receipt.get("checks", 0), receipt.get("assertions", 0)) > 0), "Supplemental original result did not pass")
+                entry["receipt"] = receipt
+            except Exception as error:
+                failure(label, error)
+            save()
+    try:
+        c.verify_inventory(package, immutable)
+        c.verify_runtime(runtime)
+        report["immutable_inputs_unchanged"] = True
+    except Exception as error:
+        failure("final-immutable-inputs", error)
+        report["immutable_inputs_unchanged"] = False
+    report["status"] = "FAIL" if report["errors"] else "PASS"
+    save()
+    return report
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--godot", type=Path, required=True)
+    parser.add_argument("--package", type=Path, required=True)
+    parser.add_argument("--runtime", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    report = qualify(args.godot.resolve(), args.package.resolve(), args.runtime.resolve(), args.output.resolve())
+    print(json.dumps({"status": report["status"], "cases": len(report["cases"]), "errors": report["errors"]}))
+    return int(report["status"] != "PASS")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

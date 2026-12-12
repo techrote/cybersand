@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Execute retained native and CLI controls on their real target OS.
+
+This bounded development-baseline population preserves every original command,
+180-second child deadline and result marker. It is not full SWARM re-admission.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import subprocess
+import sys
+import time
+
+import common as c
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--runtime", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    runtime, output = args.runtime.resolve(), args.output.resolve()
+    receipt = c.verify_runtime(runtime)
+    platform = "windows" if os.name == "nt" else "linux"
+    c.require(receipt["platform"] == platform, "Native controls must execute on their target OS")
+    c.require(not output.exists(), "Preserve previous native evidence")
+    output.mkdir(parents=True)
+    sys.path.insert(0, str(c.ROOT / "tools/swarm45"))
+    original = c.module("baseline010_native_markers", c.ROOT / "tools/swarm45/native_checks.py")
+    results = []
+
+    def run(label: str, command: list[str], logical: str = "") -> None:
+        log = output / (label + ".log")
+        began = time.monotonic()
+        timed_out = False
+        with log.open("w", encoding="utf-8") as stream:
+            process = subprocess.Popen(command, cwd=c.ROOT, stdout=stream, stderr=subprocess.STDOUT,
+                                       start_new_session=os.name != "nt")
+            try:
+                process.wait(timeout=180)
+            except subprocess.TimeoutExpired:
+                timed_out = True
+                if os.name == "nt":
+                    subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"], stdout=stream, stderr=subprocess.STDOUT, timeout=30)
+                else:
+                    os.killpg(process.pid, signal.SIGKILL)
+                process.wait(timeout=30)
+        text = log.read_text(encoding="utf-8", errors="replace")
+        valid = original.marker_valid(logical, text) if logical else True
+        if label == "v1-v2-request":
+            valid = bool(re.search(r"Ran [1-9][0-9]* tests? in", text) and re.search(r"^OK$", text, re.MULTILINE)
+                         and "skipped" not in text.lower())
+        results.append({"name": label, "command": command, "returncode": process.returncode,
+                        "timed_out": timed_out, "deadline_seconds": 180,
+                        "elapsed_seconds": time.monotonic() - began, "log_sha256": c.sha(log),
+                        "passed": process.returncode == 0 and not timed_out and valid})
+        c.write(output / "results.json", results)
+
+    for logical, name in receipt["tests"].items():
+        binary = runtime / name
+        if platform == "linux":
+            binary.chmod(binary.stat().st_mode | 0o111)
+        run(logical, [str(binary)], logical)
+    cli = runtime / receipt["cli_file"]
+    if platform == "linux":
+        cli.chmod(cli.stat().st_mode | 0o111)
+    run("v1-v2-request", [sys.executable, "native/experiments/gentek_swarm/test_reciprocal_io.py", "--binary", str(cli), "-v"])
+    run("v3-request", [sys.executable, "tools/swarm005/test_v3_request.py", "--exe", str(cli), "--output", str(output / "v3")])
+    run("v4-request", [sys.executable, "tools/swarm006/test_v4_request.py", "--exe", str(cli), "--output", str(output / "v4"), "--source", receipt["source_commit"]])
+    c.verify_runtime(runtime)
+    passed = len(results) == len(receipt["tests"]) + 3 and all(row["passed"] for row in results)
+    report = {"schema": "cybersand-development-baseline010-native-controls-v1", "status": "PASS" if passed else "FAIL",
+              "platform": platform, "producer_source": receipt["source_commit"], "consumer_source": c.source()["source_commit"],
+              "build_context": receipt["build_context"], "native_sha256": receipt["native_sha256"],
+              "cli_sha256": receipt["cli_sha256"], "runtime_manifest_sha256": c.sha(runtime / c.NAME),
+              "actual_target_os_execution": True, "sanitizers": [], "full_scientific_programme_qualification": False,
+              "results": results}
+    c.write(output / "NATIVE-CONTROLS.json", report)
+    print(json.dumps({"status": report["status"], "platform": platform, "cases": len(results)}))
+    return int(not passed)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
