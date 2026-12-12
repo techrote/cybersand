@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <array>
 #include <cstdint>
+#include <cstddef>
 #include <iostream>
 #include <memory>
 #include <stdexcept>
@@ -45,9 +46,24 @@ WorldConfig config(unsigned workers, const std::string& family) {
     result.active_core_capacity = 512;
     if (family == "serial") result.backend = SimulationBackend::SerialInPlace;
     if (family == "wave") result.wave_flow.enabled = true;
-    if (family == "pressure") {
+    if (family == "pressure" || family == "pressure_bulk" || family == "pressure_bulk_inertia") {
         auto request = LiquidSolverPolicy::default_request();
         request[21] = 3;
+        if (family != "pressure") {
+            // Retain the accepted #920 gas-enabled PF policy arms recovered
+            // by #978 alongside the cumulative original Megaflora fixtures.
+            request[22] = 2;
+            const auto family_count_at = request.size() - 2U;
+            request[family_count_at] = 1;
+            request.insert(request.begin() + static_cast<std::ptrdiff_t>(family_count_at) + 1, {3, 1, 2, 1, 32});
+            result.pressure_bulk_transport = true;
+            if (family == "pressure_bulk_inertia") {
+                result.pressure_bulk_inertia = true;
+                result.pressure_bulk_ballistic_pour = 8;
+                result.ballistic_water.enabled = true;
+                result.ballistic_water.capacity = 4096;
+            }
+        }
         const auto decoded = LiquidSolverPolicy::decode(std::span<const std::int32_t>(request));
         require(decoded.accepted(), "pressure test policy must be admitted");
         result.liquid_solver_policy = *decoded.policy;
@@ -150,7 +166,7 @@ Observation run(const std::string& family, unsigned workers, bool trace) {
 int main(int argc, char** argv) {
     try {
         const bool trace = argc > 1 && std::string(argv[1]) == "--trace";
-        for (const std::string family : {"quiet", "flora", "freemass", "pressure", "wave", "serial"}) {
+        for (const std::string family : {"quiet", "flora", "freemass", "pressure", "wave", "serial", "pressure_bulk", "pressure_bulk_inertia"}) {
             const auto one = run(family, 1, trace);
             if (family != "serial") {
                 const auto four = run(family, 4, trace);
