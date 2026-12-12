@@ -106,9 +106,14 @@ schema and malformed-input assertion over the complete expanded population.
 The maritime merge retains the later material catalogue, Art, STRATA, native
 authoring, resident-area transactions, initial Fast Lip policy guard and corrected
 performance sampling. Water Lab staging remains independent of applying a
-configuration. A freshly created boat environment deliberately restores its
-marine profile, so a controlled Water comparison creates or resets the boat
-world **before** staging and applying the chosen complete Water profile. Tank
+configuration. Creating or restarting a selected boat environment deliberately restores its
+marine profile, so a controlled Water comparison creates that fresh boat world
+**before** staging and applying the chosen complete Water profile. The later
+010C checkpoint `544f9aa195d28358c225623be6dbe22d734a9eb7` makes **Restore scene
+start** retain the acknowledged Water policy and worker count, independently
+of unapplied widgets. Its tank adapter installs validated hydro declarations
+before the first environmental sample; voyage consumers require the actual
+cumulative CYPS4 pressure format rather than relabelling the old donor CYPS8. Tank
 PressureFlow gas is separately selectable and initially off; comparisons must
 match that condition explicitly.
 
@@ -170,3 +175,69 @@ the retained output SHA-256 is
 `365eec1159f1687479a9183f312f323f0a35951b5843172e6551be98834d6fee`.
 This diagnostic compiler result is separate from the pinned production runtime.
 Pinned platform execution must qualify the resulting complete native gate.
+
+
+## Corrected producer source and concrete build failures
+
+The first frozen producer was
+`c97ba10d7621ddcd65f3cc085f2255fc451c9d9d`, tree
+`df0a63f24a2fc77d304e3b055b9f3556bbf68580`. Its complete original Windows native
+gate succeeded in [run 48927016904](https://github.com/techrote/cybersand/actions/runs/48927016904),
+including the stronger Wave6 oracle above. Two concrete runtime-production
+failures require a corrected native build; neither is waived or relabelled.
+
+The Windows producer's unchanged strict authoring compile failed Clang 23's
+`-Werror,-Wsign-conversion` on the implicit signed promotion of an absorption
+slot before shifting it. The failed
+[run 48927007709, job 150480121898](https://github.com/techrote/cybersand/actions/runs/48927007709/job/150480121898)
+remains available as artifact `16596287525`, GitHub archive SHA-256
+`0136c22eef7b608bdc746d1b31462704066c8aa4c61fa43d493fb5041f1872b1`.
+The correction explicitly promotes the slot to `std::uint32_t`; the original
+strict fixture and warning flags remain unchanged. Independently compiled
+original and corrected headers produced exactly the same 65,536 output bytes
+for every `uint16_t` input, SHA-256
+`626acced431d751fe5c7cb30ed2c4dd17f2a1b7ff6752d41abaa7adf431c94a1`.
+The corrected header and original strict authoring fixture also passed a local
+GCC 14.2 strict syntax check. The required Clang 23 production execution remains
+a separate genuine rebuild obligation.
+
+The first Linux native module, SHA-256
+`a7c2181ecb283df088944e6623c3b51bde91ced0110801944e882b7c8cbc0faa`,
+imports `hypot@GLIBC_2.35`; the locked runtime ceiling remains GLIBC 2.34.
+The only remaining production `std::hypot` call was the compact-retirement
+projection norm. It now uses the already tested `contact::magnitude` helper,
+which scales finite bounded coordinates and uses `sqrt`. The unchanged admission
+bounds remain at most 0.05 cell at every occupied corner and 0.005 radians.
+A separate original-norm comparison passed 15,201 checks across 5,066 finite
+pairs, including exact and adjacent representable axis thresholds, diagonal
+thresholds, both angle signs and all occupied-corner offsets. Original and
+corrected norms made the same admission decision in every compared pair.
+
+The complete, unmodified native contact and coordinator fixtures were genuinely
+rebuilt from corrected source
+`0a8001351518ba244e55403d6723961664143d07` with GCC 14.2 and their original
+Makefile flags. Contact passed 81,540 checks; coordinator passed 562,843 checks,
+with zero failures. Both original retirement controls, including the
+1/1024-cell resting penetration, continuing cut, retained inventory and reuse,
+remain exercised. These native coordinator physical receipts are explicitly
+synthetic; they do not replace selected-engine mechanical qualification. Build
+warnings and complete outputs remain in the local source-bound evidence, and
+the pinned rebuilt ELF must independently pass the unchanged floor checker.
+
+Against the first frozen source, exactly two of the 299 compiled/build inputs
+changed: `native/include/cybersand/absorption.hpp` and
+`native/src/object_shard_microfragment_retirement.inc`. All 52 ordered SWARM
+definition inputs remain identical. The application-only vehicle reconciliation,
+receipt consumers and final-publication tooling do not change those compiled
+inputs. The corrected source therefore requires fresh native platform binaries;
+application-only successors may share them only after complete input equality.
+
+The first frozen Docs job also preserved a real-builder test failure: its
+fixture omitted the newly compiled `terramechanics/lab.cpp` and consequently
+refused before reaching its intended injected compiler error. The fixture now
+includes the actual twentieth translation unit, requires the exact twenty-input
+set and twenty-one records including linking, and retains every original
+failure, cleanup and binary-execution assertion. All fourteen original tests
+passed locally. The first frozen `check_docs` itself already passed 274 documents,
+447 claims and 5,873 links; this fixture reconciliation does not relax the
+canonical documentation checks.
