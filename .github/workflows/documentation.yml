@@ -3,7 +3,7 @@ name: Documentation and provenance
 on:
   push:
     # A dedicated frozen-source push permits full provenance checks while Draft.
-    branches: [main, qualification/ci-renaissance-documentation-001]
+    branches: [main, qualification/ci-renaissance-documentation-001, qualification/admission-001b-full]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
   workflow_dispatch:
@@ -75,6 +75,8 @@ jobs:
           timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/test_godot_regression_sharding.py EngineProfileIsolationTests
           timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/test_windows_godot_regressions.py VersionProfileIsolationTests
           timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/test_art_evaluator_packaging.py IndependentLauncherControls
+      - name: Verify source-built portable delivery custody contracts
+        run: timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/test_admission_windows_delivery.py
       - name: Validate current documentation
         run: timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/check_docs.py
       - name: Validate dependency pins and published runtime provenance

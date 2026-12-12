@@ -347,7 +347,11 @@ switch($Action){
    # Isolate only this evaluator's child processes. The stable source + native
    # identity makes two fresh launches reopen the same test starts without
    # reading or modifying another CyberSand user's ordinary save directory.
+   $qualificationSmoke=($env:CYBERSAND_ADMISSION_QUALIFICATION_SMOKE -ceq '1')
    $userBase=[Environment]::GetFolderPath('LocalApplicationData')
+   # The hosted caller supplies a fresh process-local profile. Never use the
+   # ordinary persistent owner location for this explicit bounded witness.
+   if($qualificationSmoke){$userBase=$env:LOCALAPPDATA}
    if([string]::IsNullOrWhiteSpace($userBase)){throw 'Windows user-local application data directory unavailable'}
    $tag=$ExpectedSource.Substring(0,12)+'-'+$x.native.Substring(0,12)
    $profileRoot=Join-Path $userBase ('CyberSand-Gentek80-Owner-'+$tag)
@@ -364,10 +368,20 @@ switch($Action){
    if($LASTEXITCODE -ne 0){throw 'Bundled Godot import failed, no GUI started'}
    $null=Verify $x.root $ExpectedSource $ExpectedManifestSha256
    Write-Output "ISOLATED OWNER PROFILE: $profileRoot (source/native matched)"
+   if($qualificationSmoke){
+     & $console --audio-driver Dummy --rendering-method gl_compatibility --rendering-driver opengl3_angle --path $project --quit-after 600 -- --workbench
+     $naturalExit=$LASTEXITCODE
+     Write-Output "PACKAGED WORKBENCH QUALIFICATION EXIT: $naturalExit"
+     if($naturalExit -ne 0){exit $naturalExit}
+     $null=Verify $x.root $ExpectedSource $ExpectedManifestSha256
+     exit 0
+   }
    $p=Start-Process -FilePath $gui -WorkingDirectory $x.root -ArgumentList @('--path',('"'+$project+'"'),'--','--workbench') -PassThru
    Write-Output "PACKAGED WORKBENCH STARTED: PID=$($p.Id); close this GUI to finish"
    $p.WaitForExit()
    Write-Output "PACKAGED WORKBENCH EXITED: PID=$($p.Id); exit=$($p.ExitCode)"
+   # A failing actual GUI must not become a successful PowerShell/CMD exit.
+   exit $p.ExitCode
  }
  'NewChecklist'{
    if(Test-Path -LiteralPath $ResultsDirectory){throw 'Checklist directory must be new'}

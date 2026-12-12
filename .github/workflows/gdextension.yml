@@ -3,7 +3,7 @@ name: GDExtension build and current Godot regression
 on:
   push:
     # Owner-authorized complete qualification while the integration stays Draft.
-    branches: [main, codex/wb-art-paint-integrated-20261111, qualification/ci-renaissance-gdextension-001]
+    branches: [main, codex/wb-art-paint-integrated-20261111, qualification/ci-renaissance-gdextension-001, qualification/admission-001b-full, qualification/admission-001c-delivery, qualification/admission-001d-delivery]
     paths-ignore:
       - '.github/workflows/**'
       - 'docs/**'
@@ -581,6 +581,9 @@ jobs:
 
   windows-coverage:
     name: windows sharded execution coverage
+    outputs:
+      coverage_id: ${{ steps.coverage_artifact.outputs.artifact-id }}
+      coverage_attempt: ${{ github.run_attempt }}
     needs: [ready_scope, execution-plan, windows-regression]
     if: >-
       always() && inputs.physical_actor_stress != true &&
@@ -651,6 +654,7 @@ jobs:
             --output build/windows-coverage.json 2>&1 | tee build/windows-coverage-verification.log
           test "$SHARD_RESULT" = "success"
       - name: Retain Windows exact-coverage receipt
+        id: coverage_artifact
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -660,6 +664,109 @@ jobs:
             build/windows-coverage.json
             build/windows-coverage-verification.log
             build/windows-play-readback/
+          if-no-files-found: warn
+          retention-days: 30
+
+  admission-portable-windows:
+    name: Source-matched admission Windows evaluator and extracted launch
+    needs: [windows-build, windows-coverage]
+    if: >-
+      github.event_name == 'push' &&
+      (github.ref == 'refs/heads/qualification/admission-001b-full' ||
+       github.ref == 'refs/heads/qualification/admission-001c-delivery' ||
+       github.ref == 'refs/heads/qualification/admission-001d-delivery') &&
+      needs.windows-build.result == 'success' && needs.windows-coverage.result == 'success'
+    runs-on: windows-2022
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONUTF8: '1'
+      NATIVE_ARTIFACT: ${{ needs.windows-build.outputs.native_id }}
+      RAPIER_ARTIFACT: ${{ needs.windows-build.outputs.rapier_id }}
+      PRODUCER_ATTEMPT: ${{ needs.windows-build.outputs.producer_attempt }}
+      COVERAGE_ARTIFACT: ${{ needs.windows-coverage.outputs.coverage_id }}
+      COVERAGE_ATTEMPT: ${{ needs.windows-coverage.outputs.coverage_attempt }}
+    steps:
+      - name: Checkout exact admitted source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Download original Windows candidate by producer ID
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-build.outputs.native_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/admission-native
+      - name: Download original Windows Rapier producer payload
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-build.outputs.rapier_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/admission-rapier
+      - name: Download independent original Windows coverage receipt
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.windows-coverage.outputs.coverage_id || '0' }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          merge-multiple: true
+          path: build/admission-coverage
+      - name: Materialize only verified Windows runtime dependencies
+        run: |
+          New-Item -ItemType Directory -Force build/admission-delivery-evidence | Out-Null
+          python tools/ci/lfs_runtime_artifact.py install --root . --expected-source $env:GITHUB_SHA --run-id $env:GITHUB_RUN_ID --attempt $env:PRODUCER_ATTEMPT --artifact build/admission-rapier --allowance-seconds 300 --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --output build/admission-delivery-evidence/rapier-install.json
+          if ($LASTEXITCODE -ne 0) { throw 'Rapier producer custody failed' }
+          python tools/ci/materialize_lfs.py --expected-source $env:GITHUB_SHA --include godot/tools/gentek_reciprocal.exe --output build/admission-delivery-evidence/swarm-acquisition --allowance-seconds 600
+          if ($LASTEXITCODE -ne 0) { throw 'Windows SWARM materialization failed' }
+          python tools/ci/check_swarm_runtime.py
+          if ($LASTEXITCODE -ne 0) { throw 'SWARM definition mismatch requires a genuine rebuild; no pin refresh' }
+      - name: Exercise original offline verifier and delivery custody controls
+        run: |
+          python tools/ci/test_admission_windows_delivery.py
+          if ($LASTEXITCODE -ne 0) { throw 'Delivery custody controls failed' }
+          python -m unittest discover -s tools/acceptance/tests -p test_gentek80_owner.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Original owner verifier adversity failed' }
+      - name: Acquire pinned engine and signed licensed runtime dependencies
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'admission-godot.zip'
+          curl.exe --fail --location --retry 3 --connect-timeout 60 --max-time 1200 --output $zip 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Official Godot archive acquisition failed' }
+          ./tools/pubpres_final/prepare_windows_dependencies.ps1 -Output (Join-Path $env:RUNNER_TEMP 'admission-dependencies')
+      - name: Build existing owner package and exercise exact extracted launcher
+        run: |
+          python tools/ci/admission_windows_delivery.py --native-candidate build/admission-native --coverage build/admission-coverage/windows-coverage.json --godot-archive (Join-Path $env:RUNNER_TEMP 'admission-godot.zip') --dependencies (Join-Path $env:RUNNER_TEMP 'admission-dependencies') --output build/admission-evaluator --evidence build/admission-delivery-evidence
+          if ($LASTEXITCODE -ne 0) { throw 'Source-matched package or independent launcher qualification failed' }
+      - name: Retain qualified experimental Windows evaluator
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: admission-windows-evaluator-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/admission-evaluator/*.zip
+            build/admission-evaluator/*.sha256
+            build/admission-delivery-evidence/delivery.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain original portable delivery evidence, including failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: admission-windows-delivery-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/admission-delivery-evidence/
           if-no-files-found: warn
           retention-days: 30
 
