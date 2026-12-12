@@ -111,6 +111,8 @@ The reference must be commit `27d41d8b8512bab6220be3e6ae707499a44ba84c`
 and tree `9bbcecd916194401354f71018fdb64ea80dc0d9f`. The runner records
 source, native-file and engine hashes, rejects uncommitted application/native
 changes, and installs the same external observation script in both projects.
+It repeats source/runtime and engine identity checks after execution; changed
+inputs invalidate the comparison even if its physical observations matched.
 It uses isolated user-data directories and the exact Git owner-canvas bytes.
 Windows CRLF checkout conversion is recorded explicitly; changes to geometry,
 whitespace or encoding are refused. The original Git fixture is never edited.

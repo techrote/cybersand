@@ -64,6 +64,11 @@ def identity(root: Path) -> dict:
             "runtime_identity_scope": "Files on disk; loaded-module/source coverage is a separate delivery gate."}
 
 
+def same_recorded_inputs(before: dict, after: dict) -> bool:
+    return not before["source_delta"] and not after["source_delta"] and all(
+        before[key] == after[key] for key in ("commit", "tree", "runtime_files"))
+
+
 def one_marker(log: str, marker: str) -> object:
     rows = [json.loads(line[len(marker):]) for line in log.splitlines() if line.startswith(marker)]
     if len(rows) != 1:
@@ -199,6 +204,33 @@ def main() -> int:
                 destination.unlink()
             else:
                 report["errors"].append(f"external witness changed before cleanup: {destination}")
+                report["pass"] = False
+        report["sources_after"] = {}
+        for lane, before in report["sources"].items():
+            try:
+                after = identity(roots[lane])
+                after["fixture_checkout_sha256"] = digest((roots[lane] / FIXTURE).read_bytes())
+                report["sources_after"][lane] = after
+                if not same_recorded_inputs(before, after):
+                    raise RuntimeError("source/runtime input changed during original comparison")
+                if "fixture_checkout_sha256" in before and before["fixture_checkout_sha256"] != after["fixture_checkout_sha256"]:
+                    raise RuntimeError("original owner fixture checkout changed during comparison")
+            except Exception as error:
+                report["errors"].append(f"{lane}: final input custody: {error}")
+                report["pass"] = False
+        if "godot_file_sha256" in report:
+            try:
+                report["godot_file_sha256_after"] = digest(engine.read_bytes())
+                if report["godot_file_sha256_after"] != report["godot_file_sha256"]:
+                    raise RuntimeError("engine input changed during original comparison")
+            except Exception as error:
+                report["errors"].append(f"final engine custody: {error}")
+                report["pass"] = False
+        fixture = out / "original-owner-canvas.txt"
+        if fixture.exists():
+            report["fixture_sha256_after"] = digest(fixture.read_bytes())
+            if report["fixture_sha256_after"] != FIXTURE_SHA256:
+                report["errors"].append("materialized original owner input changed during comparison")
                 report["pass"] = False
         write_json(out / "parity.json", report)
     print("CUMULATIVE_WATER_FIDELITY", json.dumps({key: report[key] for key in ("pass", "modes", "errors")}), flush=True)

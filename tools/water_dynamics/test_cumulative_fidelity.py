@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 import urllib.request
 
-from run_cumulative_fidelity import fixture_checkout_kind, one_marker
+from run_cumulative_fidelity import fixture_checkout_kind, one_marker, identity, same_recorded_inputs
 from stage_original_reference import ARTIFACT, RUN, CARRIER, WORKFLOW, ARCHIVE_SHA, ScopedRedirect, verify_metadata, hydrate_checkout
 
 
@@ -30,6 +30,33 @@ class EvidenceBoundaryTests(unittest.TestCase):
         for log in ("startup only", row + row):
             with self.subTest(log=log), self.assertRaises(ValueError):
                 one_marker(log, marker)
+
+    def test_completed_run_rejects_real_source_or_runtime_drift(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            def git(*args):
+                return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.DEVNULL)
+            git("config", "user.name", "Water custody fixture")
+            git("config", "user.email", "water-custody@example.invalid")
+            source = root / "native/src/world.cpp"
+            module = root / "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
+            for path, data in ((source, b"original source\n"), (module, b"custody-only test bytes")):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(data)
+            git("add", ".")
+            git("commit", "-qm", "Isolated source and file custody")
+            before = identity(root)
+            self.assertTrue(same_recorded_inputs(before, identity(root)))
+            source.write_bytes(b"changed source\n")
+            self.assertFalse(same_recorded_inputs(before, identity(root)))
+            git("checkout", "--", "native/src/world.cpp")
+            module.write_bytes(b"replaced custody-only test bytes")
+            self.assertFalse(same_recorded_inputs(before, identity(root)))
+            git("checkout", "--", "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll")
+            self.assertTrue(same_recorded_inputs(before, identity(root)))
+            git("commit", "--allow-empty", "-qm", "Changed revision")
+            self.assertFalse(same_recorded_inputs(before, identity(root)))
 
     def test_reference_requires_original_artifact_and_producer(self):
         run = {"id": RUN, "head_sha": CARRIER, "path": WORKFLOW, "repository": {"full_name": "techrote/cybersand"},
