@@ -20,6 +20,7 @@ import publish_runtime as publisher
 import water_evidence
 import rendering_profile
 import qualify_conservative_palette
+import qualify_compact_palette
 
 publication = publisher.publication
 fetch = publisher.fetch_builds
@@ -172,7 +173,7 @@ def authenticate(args) -> dict:
         for kind, filename in (("application", "APPLICATION-CONTROLS.json"), ("native", "NATIVE-CONTROLS.json")):
             report = retain(filename)
             validate_execution(report, args.qualified, platform, record["canonical"][platform]["native"],
-                               request["producer"]["manifest_sha256"][platform], kind, rendering_profile.EVALUATOR_POLICY)
+                               request["producer"]["manifest_sha256"][platform], kind, rendering_profile.COMPACT_POLICY)
             records[filename]["case_count"] = len(report["cases" if kind == "application" else "results"])
             if kind == "application":
                 prefix = records[filename]["original_member"].rsplit("/", 1)[0]
@@ -186,7 +187,7 @@ def authenticate(args) -> dict:
                     c.require(observation.get("file") == relative, "Original PAINT rendering observation path differs")
                     raw = original.read(prefix + "/" + relative)
                     c.require(hashlib.sha256(raw).hexdigest() == observation.get("sha256") and
-                              rendering_profile.same(rendering_profile.observations(publication.payload(raw), rendering_profile.EVALUATOR_POLICY), observation.get("observations")) and
+                              rendering_profile.same(rendering_profile.observations(publication.payload(raw), rendering_profile.COMPACT_POLICY), observation.get("observations")) and
                               bool(observation.get("observations")), "Original PAINT rendering observation differs")
                     target = payload / platform / "rendering" / (label + "-startup.json")
                     target.parent.mkdir(parents=True, exist_ok=True)
@@ -213,7 +214,7 @@ def authenticate(args) -> dict:
                       launcher.get("status") == "PASS" and launcher.get("errors") == [] and
                       launcher.get("source_commit") == args.qualified and launcher.get("actual_windows_execution") is True,
                       "Original extracted Windows launcher qualification did not pass")
-            c.require(rendering_profile.same(launcher.get("rendering_profile"), rendering_profile.contract(rendering_profile.EVALUATOR_POLICY)) and
+            c.require(rendering_profile.same(launcher.get("rendering_profile"), rendering_profile.contract(rendering_profile.COMPACT_POLICY)) and
                       set(launcher.get("rendering_observations", {})) ==
                       {"candidate", "claude-fast-lip", "native-slices", "pixelboats"},
                       "Extracted launcher rendering profile or actual Main observations are incomplete")
@@ -222,7 +223,7 @@ def authenticate(args) -> dict:
                 c.require(observation.get("file") == name, "Actual launcher rendering observation path differs")
                 raw = original.read(original.unique(name))
                 c.require(hashlib.sha256(raw).hexdigest() == observation.get("sha256") and
-                          rendering_profile.same(rendering_profile.observations(publication.payload(raw), rendering_profile.EVALUATOR_POLICY), observation.get("observations")) and
+                          rendering_profile.same(rendering_profile.observations(publication.payload(raw), rendering_profile.COMPACT_POLICY), observation.get("observations")) and
                           bool(observation.get("observations")), "Actual launcher rendering observation differs")
                 target = payload / platform / "rendering" / name
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -272,6 +273,11 @@ def authenticate(args) -> dict:
             native_sha=record["canonical"][platform]["native"]["sha256"],
             manifest_sha=request["producer"]["manifest_sha256"][platform],
             output=payload / platform / "conservative-program")
+        record["palette"][platform]["compact_program"] = qualify_compact_palette.validate_archive(
+            archive, source_root=c.ROOT, source=args.qualified, tree=record["qualified_tree"], platform=platform,
+            native_sha=record["canonical"][platform]["native"]["sha256"],
+            manifest_sha=request["producer"]["manifest_sha256"][platform],
+            output=payload / platform / "compact-program")
         c.write(output / "AUTHENTICATION.json", record)
     rows = ["# CyberSand 010A — authenticated qualification summary", "",
             "This development evaluator preserves the qualified cumulative product. Mainline merge and owner physical acceptance remain separate decisions.", "",
@@ -288,7 +294,7 @@ def authenticate(args) -> dict:
         rows.append(f"| {platform.title()} | {record['canonical'][platform]['native']['original_process_count']} | "
                     f"{record['execution'][platform]['APPLICATION-CONTROLS.json']['case_count']} | "
                     f"{record['execution'][platform]['NATIVE-CONTROLS.json']['case_count']} |")
-    rows += ["", "Both platforms also passed the unchanged palette source/ownership fixture covering all 31 source transforms, the original 59-row rendering population, and original five-row mask batch 2. Raw HDR equality and adverse controls are preserved. This bounded rendered subset includes the explicitly selected evaluator masks 31, 30 and 7; it is not admission of all 31 rendered variants or proof of a performance improvement. The source default remains measured (31/7). The delivered candidate and ordinary application campaign explicitly select baseline010-conservative: exact domains 31 and 30 use program 30, while domain 7 uses program 7. A separate campaign from a fresh project also passed 338 resource controls and 18 rendered rows covering R8/RG8, legacy/current-building/previous-building and three blend factors. Each row compares program 30 against the full canonical shader in lossless HDR and retains the changed-player adverse. The final consumer independently replays the raw logs, source identities, exact-domain proof and selected-program readbacks. The original PAINT startup and operation deadlines remain in force. The separate conservative rendering campaign uses fresh caches and provides no PAINT timing credit. Configure exposes the retained palette-measured, palette-full and palette-baseline010 reversals; independent tank rendering is outside this Main certificate policy.", "",
+    rows += ["", "Both platforms also passed the unchanged palette source/ownership fixture covering all 31 source transforms, the original 59-row rendering population, and original five-row mask batch 2. Raw HDR equality and adverse controls are preserved. This is a bounded rendered subset, not admission of all 31 rendered variants or proof of a general performance improvement. The source default remains measured (31/7). The delivered candidate and ordinary application campaign explicitly select baseline010-compact: exact domains 31 and 30 use the source-bound compact-v1 program 30, while domain 7 retains the original program 7. The full canonical shader remains unchanged. A separate campaign from a fresh project passed 394 resource controls and 36 rendered rows covering R8/RG8, six current/previous-plane and custom47 cases, and three blend factors. Every row compares the actual compact program against the full canonical shader in lossless HDR and retains the changed-player adverse. The final consumer independently replays these raw logs, source identities, exact-domain proof, constructor and programme hash readbacks. The retained conservative programme also passed its unchanged 338 resource controls and 18 rendered rows in another independent fresh project. All original PAINT startup and operation deadlines remain in force; these separate rendering campaigns provide no PAINT timing or warm-cache credit. Configure exposes the retained palette-measured, palette-full, palette-baseline010 and palette-conservative reversals. Independent tank rendering is outside this Main certificate policy.", "",
              "The qualification source passed the actual extracted Windows batch launchers, configuration and loaded-module checks. The unchanged original Claude whole-record identity comparison remains **FAIL**, with its actual exit code 1 and complete raw evidence retained. The separately named bounded development-fidelity assessment is **PASS**: both original/cumulative owner-canvas trajectories match exactly, common configuration fields are preserved, and only the exhaustively checked source-derived catalogue extensions and explicit construction readbacks differ. The final consumer independently recomputed this assessment from the original logs, result files, source proof and genuine runtime receipt. This finite comparison is not owner physical acceptance or universal solver qualification. Exact independent records and API artifact identities are under `provenance/qualification/windows/water/`.", "",
              "Benchmark evidence preserves each campaign result, including expected adverse failures. An accepted evidence record does not turn a failed campaign into successful gameplay.", "", "| Benchmark campaign | Evidence qualified | Campaign passed |", "| --- | --- | --- |"]
     for row in record["execution"]["windows"]["BENCHMARK-QUALIFICATION.json"]["campaigns"]:

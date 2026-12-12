@@ -453,7 +453,7 @@ jobs:
     needs: [request, runtime]
     if: ${{ !cancelled() && needs.request.outputs.deliver == 'true' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 100
+    timeout-minutes: 150
     steps:
       - name: Preserve exact palette source bytes
         shell: bash
@@ -498,6 +498,12 @@ jobs:
           set -euo pipefail
           python tools/development_baseline010/package.py stage --runtime build/baseline010-runtime --output build/baseline010-conservative-source
           xvfb-run -a -s '-screen 0 1920x1080x24' python tools/development_baseline010/qualify_conservative_palette.py --godot "$GODOT_BIN" --package build/baseline010-conservative-source --runtime build/baseline010-runtime --output build/baseline010-conservative-palette
+      - name: Execute independent compact resource and exact36 rendered controls on Linux
+        if: always() && steps.palette_stage.outcome == 'success'
+        run: |
+          set -euo pipefail
+          python tools/development_baseline010/package.py stage --runtime build/baseline010-runtime --output build/baseline010-compact-source
+          xvfb-run -a -s '-screen 0 1920x1080x24' python tools/development_baseline010/qualify_compact_palette.py --godot "$GODOT_BIN" --package build/baseline010-compact-source --runtime build/baseline010-runtime --output build/baseline010-compact-palette
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -506,6 +512,7 @@ jobs:
             build/baseline010-palette-engine.json
             build/baseline010-palette-controls/
             build/baseline010-conservative-palette/
+            build/baseline010-compact-palette/
           if-no-files-found: warn
           retention-days: 90
 
@@ -514,7 +521,7 @@ jobs:
     needs: [request, runtime]
     if: ${{ !cancelled() && needs.request.outputs.deliver == 'true' }}
     runs-on: windows-2022
-    timeout-minutes: 100
+    timeout-minutes: 150
     steps:
       - name: Preserve exact palette source bytes
         shell: bash
@@ -564,6 +571,14 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Independent conservative source staging failed' }
           python tools/development_baseline010/qualify_conservative_palette.py --godot "$env:GODOT_BIN" --package build/baseline010-conservative-source --runtime build/baseline010-runtime --output build/baseline010-conservative-palette
           if ($LASTEXITCODE -ne 0) { throw 'Conservative exact-domain/program rendering proof failed' }
+      - name: Execute independent compact resource and exact36 rendered controls on Windows
+        if: always() && steps.palette_stage.outcome == 'success'
+        shell: pwsh
+        run: |
+          python tools/development_baseline010/package.py stage --runtime build/baseline010-runtime --output build/baseline010-compact-source
+          if ($LASTEXITCODE -ne 0) { throw 'Independent compact source staging failed' }
+          python tools/development_baseline010/qualify_compact_palette.py --godot "$env:GODOT_BIN" --package build/baseline010-compact-source --runtime build/baseline010-runtime --output build/baseline010-compact-palette
+          if ($LASTEXITCODE -ne 0) { throw 'Compact exact-domain/program rendering proof failed' }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -572,6 +587,7 @@ jobs:
             build/baseline010-palette-engine.json
             build/baseline010-palette-controls/
             build/baseline010-conservative-palette/
+            build/baseline010-compact-palette/
           if-no-files-found: warn
           retention-days: 90
 

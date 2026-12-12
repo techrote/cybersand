@@ -5,6 +5,22 @@ import rendering_profile as policy
 
 
 class CompactObservedProgram(unittest.TestCase):
+    def test_compact_launcher_preserves_each_literal_reversal(self):
+        base = [{"name": name, "environment": {"EXISTING_CONTROL": "retained"},
+                 "arguments": ["--workbench"]} for name in policy.BASE_PROFILES]
+        result = policy.profiles(base, policy.COMPACT_POLICY)
+        self.assertEqual(len(result), 11)
+        self.assertEqual([(row["name"], row["environment"][policy.VARIABLE]) for row in result[-4:]],
+                         [("palette-measured", ""), ("palette-full", "0"),
+                          ("palette-baseline010", "baseline010"),
+                          ("palette-conservative", "baseline010-conservative")])
+        self.assertTrue(all(row["environment"]["EXISTING_CONTROL"] == "retained" for row in result))
+        self.assertTrue(all(policy.VARIABLE not in row["environment"] for row in base))
+        changed = copy.deepcopy(result)
+        changed[-1]["environment"][policy.VARIABLE] = policy.COMPACT_POLICY
+        with self.assertRaises(ValueError):
+            policy.validate_profiles(changed, policy.COMPACT_POLICY)
+
     def test_readback_requires_actual_compact_construction_and_shader(self):
         actual = {"palette_material_domain_policy": policy.COMPACT_POLICY,
                   "palette_material_domain": {"active": True, "exact_absent_families": 31,
