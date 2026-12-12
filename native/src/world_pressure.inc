@@ -2913,7 +2913,8 @@ std::vector<std::uint8_t> World::save_physical_state() const {
     return std::move(out.bytes);
 }
 
-std::unique_ptr<World> World::restore_physical_state(const WorldConfig& execution, std::span<const std::uint8_t> bytes) {
+std::unique_ptr<World> World::restore_physical_state(const WorldConfig& execution, std::span<const std::uint8_t> bytes,
+        bool transient_granular_arrivals) {
     if (execution.sand_wetting_enabled || execution.absorption_state_owned || execution.absorption_mechanisms != 0U ||
         (execution.behaviour_profiles && !execution.behaviour_profiles->empty()))
         throw std::invalid_argument("CYPS cannot reinterpret an ordinary save under experimental material profiles");
@@ -3038,6 +3039,10 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
     if (format == 6U) {
         w.enable_granular_arrival_witness((extensions & 32U) != 0U);
         w.enable_transient_granular_wrenches((extensions & 64U) != 0U);
+    } else if (transient_granular_arrivals) {
+        // Host-owned legacy restoration reconstructs only cold observation.
+        // It neither alters the physical state nor imports prior contact claims.
+        w.enable_granular_arrival_witness(true);
     }
     const auto maximum_water = w.config_.water_experiment_policy.maximum();
     const auto coherence_limit = w.config_.water_experiment_policy.coherence_ticks();
@@ -3121,7 +3126,7 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
         const auto allowed_flags = ((extensions & 1U) != 0U ? 7U : 3U) |
             (format == 6U ? 8U : 0U) | ((extensions & 32U) != 0U ? 16U : 0U);
         if ((flags & ~allowed_flags) != 0U) refuse_state("unknown chunk flags");
-        if (((flags & 16U) != 0U) != w.granular_arrival_enabled_)
+        if (format == 6U && ((flags & 16U) != 0U) != w.granular_arrival_enabled_)
             refuse_state("arrival witness sidecar presence mismatch");
         if (((flags & 8U) != 0U) != (w.wave_ != nullptr)) refuse_state("Wave sidecar presence mismatch");
         if (((flags & 4U)!=0U)!=w.inertial_enabled_) refuse_state("IN sidecar presence mismatch");
