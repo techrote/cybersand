@@ -34,17 +34,22 @@ capacity, preset ordering and actual applied settings also matter. The native
 burst authoring profile in Configure remains experimental; its historical
 complete authoring campaign is not declared qualified here.
 
-The 010A launch profiles explicitly select `baseline010-conservative`. It uses
-the existing building-capable palette program for ordinary and building worlds,
-with both actual world snapshots checked before binding. This avoids changing
-programs on the first building edit; it does not guarantee a startup speedup.
-Simulation settings and stored materials are unaffected. **Configure 8 →
-palette-measured** restores the previous measured graphics selection, and
+The 010A launch profiles explicitly select `baseline010-compact`. It keeps a
+building-capable palette program across ordinary and building worlds, with both
+actual world snapshots checked before binding. Its separately identified
+generated program shares equivalent finish calculations while preserving the
+canonical shader, material appearance, live appearance settings and simulation.
+This addresses the observed first-draw cost; the package receipts record the
+actual startup and editing results, rather than promising a particular frame rate.
+
+**Configure 8 → palette-measured** restores the previous measured selection.
 **Configure 9 → palette-full** uses the complete palette program.
-**Configure 10 → palette-baseline010** restores the earlier explicit31/30/7
-program selection. These are comparison and reversal options. The independent tank renderer is
-outside this Main palette policy. The exact selection, observed active mask
-and qualification scope are retained with the package receipts.
+**Configure 10 → palette-baseline010** restores the earlier explicit 31/30/7
+selection. **Configure 11 → palette-conservative** retains the original
+building-capable program without the compact construction. These are comparison
+and reversal options. The independent tank renderer is outside this Main palette
+policy. The exact policy, complete material-domain mask, selected program,
+construction identity and qualification scope are retained in the receipts.
 
 ## Ordinary Workbench
 

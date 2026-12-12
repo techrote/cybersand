@@ -10,6 +10,30 @@ The subsequent source-bound Q5 PAINT trace on `f3082948` / [run 48948588507](htt
 
 The bounded Q6 candidate `e792cb52` / [run 48950722045](https://github.com/techrote/cybersand/actions/runs/48950722045) then passed the unchanged Windows PAINT 85 checks naturally. Actual readiness was55.807258s within the original 60s boundary; the same 40-cell Outline completed in 0.261973s with program 30 retained. A separate fresh project passed 338 resource controls and 18 exact/adverse HDR rows. These source-bound diagnostic results preserve the failed Q4/Q5 attempts and do not replace the final full application, publication or portable receipts.
 
+The later full Q7 source `475d9f45c1f6c2d3b812c86aedb713452b3f80ea`
+passed 22/25 Windows application cases. Full scalar authoring and reopen passed
+1440/469 checks, including the actual material-popup route. PAINT instead failed
+its original 60-second installation boundary at 62.386471 seconds; its first
+requested-world draw interval alone was 61.668273 seconds with the correct
+conservative program already selected. Reopen consequently lacked the authored
+witness. Ordinary mechanical authored-start installation also failed its
+unchanged boundary. These failures remain admission blockers for that source;
+late readiness is not a pass. The [compact recovery record](../../audits/cumulative-development-baseline-010a/compact-program-recovery/README.md)
+retains the exact archive and the separately sealed generated-program proposal.
+
+The independent Q8 trial on `00dd2449762603dbc5c547dc49d28c3c7274c52c`
+/ [run 48955884370](https://github.com/techrote/cybersand/actions/runs/48955884370)
+then passed all three bounded Windows arms. Original PAINT passed 85 checks with
+readiness at 41.996901 seconds, leaving 18.003099 seconds under its unchanged
+60-second limit; all 17 gestures completed within 0.579650 seconds against the
+original 30-second limit. A separate fresh project passed all 124 original
+ordinary mechanical controls, including their unchanged startup predicate.
+Its 68.787-second total process time is not a separate startup measurement.
+A third fresh project passed 394 resource controls and all 36 exact HDR rows
+with their 36 adverse controls. Actual readbacks bind `compact-v1` and its
+generated SHA-256. These hosted diagnostic results preserve the earlier
+failures and grant no full-product, owner-performance or publication credit.
+
 This is a source-integration register. Unchanged programmes retain their prior omissions and obligations; they do not create a new universal prerequisite for this development baseline. Mainline policy and serious product defects remain separately binding.
 
 | Programme | Inherited disposition | 010A source action |
@@ -34,12 +58,12 @@ This is a source-integration register. Unchanged programmes retain their prior o
 | Salva hybrid liquids | Required outstanding integration | Unchanged from the original register; no new integration or qualification is claimed for this programme. |
 | Thermodynamics | Required outstanding integration | Unchanged from the original register; no new integration or qualification is claimed for this programme. |
 | Web/Desktop convergence | Partially integrated, with named omissions | Unchanged from the original register; no new integration or qualification is claimed for this programme. |
-| Workbench and Art reliability | Integrated but awaiting resulting-source qualification | Richer cumulative Workbench, Art, 198-slot materials, configuration, lifecycle and scenario navigation retained rather than replaced by reduced evaluators. Integrated tickrate reset and original mounted authoring controls; permanent Water/mechanical/metrics access remains part of the actual application campaign. Original scalar input adapters now synchronize the pointer and keep popup press/release within one input transaction; they retain real keyboard selection and every original assertion. Q4 popup and Q5 PAINT failures remain source-bound history. |
+| Workbench and Art reliability | Integrated but awaiting resulting-source qualification | Richer cumulative Workbench, Art, 198-slot materials, configuration, lifecycle and scenario navigation retained rather than replaced by reduced evaluators. Integrated tickrate reset and original mounted authoring controls; permanent Water/mechanical/metrics access remains part of the actual application campaign. Original scalar input adapters now synchronize the pointer and keep popup press/release within one input transaction; they retain real keyboard selection and every original assertion. Q4 popup and Q5 PAINT failures remain source-bound history. Exact Q7 full Windows scalar authoring/reopen passed 1440/469 controls; its separate PAINT and mechanical startup failures remain retained. |
 | CI and runtime delivery | Integrated but awaiting resulting-source qualification | Genuine Linux/Windows producer, complete compiled-input receipts, authenticated licensed dependencies, original canonical registries, source-matched application reuse and final eight-path runtime publication implemented. Principal Windows package is built from the published source and independently extracted/executed. |
 | Five-feature consolidation | Integrated but awaiting resulting-source qualification | Complete selected consolidation ancestry and product tree retained, then joined with attributable 010B/010C donors. No reconstruction from reduced Sol evaluators. |
 | Parallel portfolio consolidation | Integrated but awaiting resulting-source qualification | Complete selected portfolio product retained, including opt-in materials and cumulative interface ownership; all inherited omissions remain explicit. |
 | Portfolio and map authoring documentation | Integrated but awaiting resulting-source qualification | Unchanged from the original register; no new integration or qualification is claimed for this programme. |
-| Rendering and observer performance | Partially integrated, with named omissions | Recovered the exact cumulative palette source pin and canonical STRATA borrowed-owner handoff. Retained measured31/7 and explicit baseline01031/30/7, then added the separately named baseline010-conservative mapping31→30,30→30,7→7 after the actual failed PAINT trace. Both complete immutable histories must prove every removed family absent. Original shader arithmetic, ownership refusals, rendered populations and startup/operation deadlines remain. |
+| Rendering and observer performance | Partially integrated, with named omissions | Recovered the exact cumulative palette source pin and canonical STRATA borrowed-owner handoff. Retained measured31/7 and explicit baseline01031/30/7, then added the separately named baseline010-conservative mapping31→30,30→30,7→7 after the actual failed PAINT trace. Both complete immutable histories must prove every removed family absent. Original shader arithmetic, ownership refusals, rendered populations and startup/operation deadlines remain. Q7 then exposed a 62.386471-second ordinary startup failure. The separate baseline010-compact construction retains the same exact-domain mapping and all older constructors; seventeen source-sealed rewrites share equivalent cell-search/burn calculations and remove only proved-impossible family guards. Actual construction and generated-program identity are independently bound. The original canonical shader, native inputs and every inherited fixture remain unchanged. |
 | Physical progression and presentation | Integrated but awaiting resulting-source qualification | Unchanged from the original register; no new integration or qualification is claimed for this programme. |
 | GENTEK reciprocal Swarm | Integrated but awaiting resulting-source qualification | All 52 definition inputs remain equal at the corrected native freeze; ordered definition SHA is retained. Fresh CLI consumers and actual bindings are checked with the producer/application receipts rather than relabelling the historical binaries. |
 | Actor Compose recovery | Integrated but awaiting resulting-source qualification | Unchanged from the original register; no new integration or qualification is claimed for this programme. |

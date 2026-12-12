@@ -32,8 +32,14 @@ must remain a subset of exact absent bits; both are reported independently.
 An eligible31↔30 publication can therefore retain the same existing program,
 while every foreign-resource and reentrant refusal remains. Package
 configuration exposes `palette-measured`, `palette-full` and
-`palette-baseline010` reversals. Unknown values and unselected masks retain
-the complete program. The exact
+`palette-baseline010` reversals. The separate `baseline010-compact` value uses
+the same exact-domain projection but selects source-sealed `compact-v1` only
+for program30. It shares mutually exclusive cell-search and burn calculations
+without altering the canonical shader, live LUT semantics or original effect
+order. Actual construction and generated-program identity are reported and
+checked independently of the family mask. `palette-conservative` restores the
+previous constructor. All previous policies and program7 remain unchanged.
+Unknown values, constructors and unselected masks retain the complete program. The exact
 [development choice and qualification scope](../audits/cumulative-development-baseline-010a/presentation-owner-recovery/README.md)
 preserve the original controls and actual failed attempts.
 This source policy retains Experimental / Draft / HOLD and grants no admission.

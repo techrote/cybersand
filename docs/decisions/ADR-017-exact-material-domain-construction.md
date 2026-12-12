@@ -47,7 +47,7 @@ exotic and living finish families while retaining laboratory and megaflora.
 Both selections require the same complete immutable current/previous proof.
 Exact environment value `0` selects the complete original
 program; exact `1` enables the broader proved-mask investigation. Apart from the
-explicit `baseline010` and `baseline010-conservative` evaluators described below, unknown nonempty
+explicit `baseline010`, `baseline010-conservative` and `baseline010-compact` evaluators described below, unknown nonempty
 values, unsupported publication modes, custom resources, edited source, foreign
 callbacks and exhausted capacities conservatively retain the complete program.
 Under the default measured policy, any other complete-domain mask restores that program before drawing; its
@@ -76,6 +76,29 @@ startup and30-second operations must both pass. Q5's actual trace located its
 30.786-second frame gap after the owned guard, with program30 already selected;
 that wall boundary does not isolate GPU execution. The original failure and
 bounded supplemental proof are retained in the [source review](../audits/cumulative-development-baseline-010a/presentation-owner-recovery/conservative-program-review.json).
+
+The separately sealed `baseline010-compact` construction follows Q7's actual
+startup failure: the first requested-world draw spanned 61.668273 seconds and
+readiness took 62.386471 seconds, exceeding the unchanged 60-second boundary.
+Its domain mapping stays 31→30, 30→30 and 7→7. Only program30 is reconstructed
+with seventeen exact source-guarded rewrites: four impossible family dispatch
+arms are removed, the mutually exclusive building/Plant cell calculations share
+the unchanged pure search body, and the building/structured burn flags feed one
+unchanged burn call in its original effect order. Every live legacy flair,
+building finish, condition, alpha operation and custom appearance LUT remains.
+Empty/unknown custom Plant finishes and suppressed structured finishes retain
+their original dispatch guards. This is no prewarming or deadline exception.
+
+The canonical shader and every earlier constructor remain byte-identical.
+Construction identity is independently bound to the source resource, generated
+bytes and selector cache, so an equal family mask cannot retain a different
+constructor. Configure's `palette-conservative` reverses this construction
+while retaining the previous domain projection. The [compact source and runtime
+record](../audits/cumulative-development-baseline-010a/compact-program-recovery/README.md)
+preserves the Q7 failures, 394 source/resource controls, the 36-row all-ID/live-LUT
+HDR population, and the separate actual startup/mechanical obligations. Final
+full-source and portable receipts remain required; bounded controls do not
+declare owner hardware performance or promote the inherited default.
 
 When STRATA prepares its borrowed play palette, the actual Workbench controller
 first asks Main to release its domain binding. Prepared and retained layered

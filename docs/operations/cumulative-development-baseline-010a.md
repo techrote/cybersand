@@ -155,6 +155,17 @@ The committed [owner guide](../../tools/development_baseline010/README-OWNER.md)
 is copied into the evaluator as `README-OWNER.md`. `003VERIFY.bat` verifies the
 immutable package; `000PLAY.bat` starts the ordinary cumulative Workbench.
 
+The rendering recovery is a named evaluator choice. `baseline010-compact`
+retains the exact complete-domain proof and previous policies while using a
+separately sealed generated program for ordinary/building worlds. It shares
+equivalent finish calculations; the canonical shader, native simulation and
+appearance controls are preserved. Configure provides measured, full,
+baseline010 and conservative reversals. The [source and failed-run record](../audits/cumulative-development-baseline-010a/compact-program-recovery/README.md)
+distinguishes Q7's successful full scalar route from its failed PAINT/mechanical
+startup. No original readiness/operation boundary is changed or moved outside
+measurement. Actual final qualification and independent extraction remain the
+only delivery authority.
+
 ## Admission and rollback
 
 No mainline merge is performed by this mission. The final recommendation must

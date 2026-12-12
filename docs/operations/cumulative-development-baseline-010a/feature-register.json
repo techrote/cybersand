@@ -204,7 +204,7 @@
       "id": "workbench_art",
       "programme": "Workbench and Art reliability",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
-      "010a_source_action": "Richer cumulative Workbench, Art, 198-slot materials, configuration, lifecycle and scenario navigation retained rather than replaced by reduced evaluators. Integrated tickrate reset and original mounted authoring controls; permanent Water/mechanical/metrics access remains part of the actual application campaign. Original scalar input adapters now synchronize the pointer and keep popup press/release within one input transaction; they retain real keyboard selection and every original assertion. Q4 popup and Q5 PAINT failures remain source-bound history.",
+      "010a_source_action": "Richer cumulative Workbench, Art, 198-slot materials, configuration, lifecycle and scenario navigation retained rather than replaced by reduced evaluators. Integrated tickrate reset and original mounted authoring controls; permanent Water/mechanical/metrics access remains part of the actual application campaign. Original scalar input adapters now synchronize the pointer and keep popup press/release within one input transaction; they retain real keyboard selection and every original assertion. Q4 popup and Q5 PAINT failures remain source-bound history. Exact Q7 full Windows scalar authoring/reopen passed 1440/469 controls; its separate PAINT and mechanical startup failures remain retained.",
       "resulting_source_qualification": "Source integration is recorded here. Actual applicable corrected-runtime and application results are identified by the final package qualification summary and original receipts; inherited scientific obligations remain separately scoped.",
       "inherited_obligations_retained": true,
       "original_register_id": "workbench_art"
@@ -249,7 +249,7 @@
       "id": "rendering",
       "programme": "Rendering and observer performance",
       "inherited_disposition": "Partially integrated, with named omissions",
-      "010a_source_action": "Recovered the exact cumulative palette source pin and canonical STRATA borrowed-owner handoff. Retained measured31/7 and explicit baseline01031/30/7, then added the separately named baseline010-conservative mapping31→30,30→30,7→7 after the actual failed PAINT trace. Both complete immutable histories must prove every removed family absent. Original shader arithmetic, ownership refusals, rendered populations and startup/operation deadlines remain.",
+      "010a_source_action": "Recovered the exact cumulative palette source pin and canonical STRATA borrowed-owner handoff. Retained measured31/7 and explicit baseline01031/30/7, then added the separately named baseline010-conservative mapping31→30,30→30,7→7 after the actual failed PAINT trace. Both complete immutable histories must prove every removed family absent. Original shader arithmetic, ownership refusals, rendered populations and startup/operation deadlines remain. Q7 then exposed a 62.386471-second ordinary startup failure. The separate baseline010-compact construction retains the same exact-domain mapping and all older constructors; seventeen source-sealed rewrites share equivalent cell-search/burn calculations and remove only proved-impossible family guards. Actual construction and generated-program identity are independently bound. The original canonical shader, native inputs and every inherited fixture remain unchanged.",
       "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
       "original_register_id": "rendering",
@@ -267,6 +267,29 @@
         "prior_failures_remain_failures": true,
         "performance_acceptance": false,
         "scope": "Resource execution establishes proof/ownership only. The separate actual Windows trial and final complete application/package receipts govern graphical and delivery claims."
+      },
+      "010a_compact_followup": {
+        "review": "docs/audits/cumulative-development-baseline-010a/compact-program-recovery/README.md",
+        "diagnostic_source": "00dd2449762603dbc5c547dc49d28c3c7274c52c",
+        "policy": "baseline010-compact",
+        "construction": "compact-v1",
+        "program_sha256": "ecddc4614c6ab54c3690a437611e759c19788a4c218adfbfbc97e73768d34df3",
+        "source_resource_checks": 394,
+        "retained_source_controls": [
+          686,
+          106,
+          338
+        ],
+        "required_rendered_rows": 36,
+        "required_ordinary_mechanical_checks": 124,
+        "startup_deadline_seconds": 60,
+        "operation_deadline_seconds": 30,
+        "canonical_shader_unchanged": true,
+        "compiled_inputs_unchanged": 299,
+        "definition_inputs_unchanged": 52,
+        "actual_diagnostic_result": "PASS: original PAINT85, ordinary mechanical124, source/resource394 and36 exact/adverse HDR rows on exact Q8; final full application and portable qualification remain separately required.",
+        "final_full_application_and_portable_receipts_required": true,
+        "actual_receipt_record": "docs/audits/cumulative-development-baseline-010a/compact-program-recovery/q8-runtime-results.json"
       }
     },
     {
@@ -502,6 +525,120 @@
       "source_and_runtime_immutable": true,
       "full_qualification_credit": false,
       "scope": "Bounded diagnostic success; no claim about global driver-cache coldness, paired hardware speedup, owner FPS or full application/portable completion. Final complete source-bound qualification remains required."
+    },
+    "observed_q7": {
+      "source": "475d9f45c1f6c2d3b812c86aedb713452b3f80ea",
+      "tree": "8297005c63c0c5cba3d0ebe2f9b94cba63ded960",
+      "run_id": 48951896064,
+      "windows_application": {
+        "artifact_id": 16608276744,
+        "archive_bytes": 15515553,
+        "archive_sha256": "230d104da16116ccc0a99b47cad044cd86febe8dd10183d25efef8b477a5fc86",
+        "receipt_sha256": "7b77e5d3a97552248aa1346c7fa04cd8a2a309ae4018a3bf70a5e6bb181d25a5",
+        "passed": 22,
+        "total": 25,
+        "failed": [
+          "paint-author",
+          "paint-reopen",
+          "cumulative-mechanical-workbench"
+        ],
+        "scalar_author_checks": 1440,
+        "scalar_reopen_checks": 469,
+        "paint_startup_limit_ms": 60000,
+        "paint_actual_wait_usec": 62386471,
+        "paint_first_requested_world_draw_interval_usec": 61668273,
+        "paint_largest_main_callback_usec": 194867,
+        "late_readiness_accepted": false
+      },
+      "linux_application": {
+        "passed": 25,
+        "total": 25
+      },
+      "native_controls_each_platform": {
+        "passed": 14,
+        "total": 14
+      },
+      "canonical_registry_each_platform": {
+        "passed": 100,
+        "total": 100
+      },
+      "docs": {
+        "result": "PASS",
+        "material_catalogue_tests": 458,
+        "dependency_provenance_step": "SKIPPED due Draft"
+      },
+      "full_native_and_gdextension_ci": "Skipped while PR is Draft. Exact final-head applicable Native/GDExtension gates remain required before owner-authorized mainline admission. The green Native copy-292 job is not the full native gate.",
+      "final_windows_product_delivered": false,
+      "scope": "Exact failed Q7 remains failed. S3 production, historical 83608 full-native results, bounded graphics trials and final ordinary/publication/portable admission are separate claims."
+    },
+    "observed_q8_compact_trial": {
+      "source": "00dd2449762603dbc5c547dc49d28c3c7274c52c",
+      "tree": "b314bb0f4b52f5f4da56a4d75f386a3525e17c18",
+      "run_id": 48955884370,
+      "run_attempt": 1,
+      "native_source": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
+      "native_sha256": "dc7d49d96da2f918defe79f02f2db5f61c4f90e3d9c77e76138f54670f21a3d0",
+      "native_manifest_sha256": "06a82de0a1300b75f8d9156638854d061f6da8b596c2165e6803140a370681ad",
+      "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+      "policy": "baseline010-compact",
+      "construction": "compact-v1",
+      "generated_program_sha256": "ecddc4614c6ab54c3690a437611e759c19788a4c218adfbfbc97e73768d34df3",
+      "paint": {
+        "artifact_id": 16609485184,
+        "archive_bytes": 4803425,
+        "archive_sha256": "7e4223f0181afafa281ae94f64074c63d221efa64a8d701c85c913c831980127",
+        "receipt_sha256": "9e97f21ba95b59594c5b69e9ab4c8f0f9299c28977454ed4414b0d24dda5e882",
+        "fixture_sha256": "05c3cc51be2322b1972110e2eef27af64d90866cec915afca37b96a6e7d79a12",
+        "checks": 85,
+        "failures": [],
+        "natural_exit_code": 0,
+        "process_seconds": 70.234,
+        "original_startup_limit_ms": 60000,
+        "actual_ready_wait_usec": 41996901,
+        "deadline_margin_usec": 18003099,
+        "largest_draw_span_usec": 41285300,
+        "gestures": 17,
+        "largest_gesture_usec": 579650,
+        "original_operation_limit_ms": 30000,
+        "maximum_frame_gap_usec": 1203073
+      },
+      "mechanical": {
+        "artifact_id": 16609445251,
+        "archive_bytes": 4346712,
+        "archive_sha256": "a212663b3d61abcba22126ebdbe4ed727881e8acb5a886ba26c6acee1501fcf7",
+        "receipt_sha256": "4427238d4a9376910b5a94bbde8f734d3ec1e59170e6950cfee2575d17271a83",
+        "fixture_sha256": "e0f18effc32f444b5b5cf980725a2403e5b7bc2d0d1f5a70f8a138636dc8af27",
+        "checks": 124,
+        "failures": [],
+        "natural_exit_code": 0,
+        "process_seconds": 68.787,
+        "original_outer_limit_seconds": 600,
+        "original_startup_limit_ms": 60000,
+        "startup_duration_separately_measured": false
+      },
+      "render": {
+        "artifact_id": 16609731021,
+        "archive_bytes": 4552897,
+        "archive_sha256": "6ff6fa12050272b0f2085d0601b54d09b22f830575f6efbe51a2aaf22055fea0",
+        "receipt_sha256": "2976375a84ee44a19ad3fcf7f17e719619904f79cb12732671dd80288d89ebcc",
+        "resource_checks": 394,
+        "exact_hdr_rows": 36,
+        "adverse_rows": 36,
+        "all_three_processes_natural_exit_zero": true,
+        "actual_driver": "opengl3_angle",
+        "raw_logs_and_source_replayed": true,
+        "canonical_shader_sha256": "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396",
+        "source_fixture_sha256": "3fe9b4d58a38757b567eda18f61fc29a1f3f09e06ec5bcba655754af2abba800",
+        "render_fixture_sha256": "9d128e53b6b86d896b36552cd77d0fbc8b0000d5c363bfd52edf37f8981cc574",
+        "population": "R8/RG8; six complete current/previous and custom47 cases; three blend factors; all admitted IDs0–131 and198–255; thin/wide structured suppression; unchanged raw-HDR and changed-player adverse reader."
+      },
+      "all_three_campaigns_use_separate_fresh_projects_and_user_profiles": true,
+      "compiled_build_inputs_unchanged": 299,
+      "swarm_definition_inputs_unchanged": 52,
+      "full_qualification_credit": false,
+      "publication_authorized": false,
+      "owner_performance_acceptance": false,
+      "scope": "Actual hosted Windows diagnostic results only. No claim about global driver-cache coldness, paired hardware speedup, owner frame rate or complete final application/portable admission. Earlier Q4/Q5/Q7 failures remain failed; the subsequent full campaign and independently extracted final package remain required."
     }
   },
   "historical_source_checkpoints": [

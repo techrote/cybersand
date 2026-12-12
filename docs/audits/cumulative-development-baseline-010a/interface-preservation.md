@@ -170,6 +170,37 @@ substituted for those remaining controls.
 
 The subsequent bounded Q6 source `e792cb52f2fa3518004ae82e82d257072423298e` passed 85 unchanged Windows PAINT checks naturally, including original 60-second readiness at 55.807258s and the 40-cell Outline at 0.261973s. Its 17 gesture spans were all below 0.596s. Independently staged resource 338 and 18 exact/adverse HDR rows passed on actual ANGLE. The separate projects and user-data roots are recorded; this is no global driver-cache coldness or paired speedup claim. Full current-source qualification remains the final receipt authority.
 
+The later full Q7 source `475d9f45c1f6c2d3b812c86aedb713452b3f80ea`
+passed 22/25 Windows application cases. Full scalar authoring and reopen passed
+1440/469 checks, including the actual material-popup route. PAINT instead failed
+its original 60-second installation boundary at 62.386471 seconds; its first
+requested-world draw interval alone was 61.668273 seconds with the correct
+conservative program already selected. Reopen consequently lacked the authored
+witness. Ordinary mechanical authored-start installation also failed its
+unchanged boundary. These failures remain admission blockers for that source;
+late readiness is not a pass. The [compact recovery record](compact-program-recovery/README.md)
+retains the exact archive and the separately sealed generated-program proposal.
+
+The sealed compact successor changes only generated construction and its proof
+plumbing. It does not remove controls or alter the canonical shader/Main/native
+inputs. The complete source/ownership proof, all-ID live-LUT HDR population and
+actual cold ordinary routes are recorded separately. Earlier successful Linux
+captures establish their visible source-scoped interfaces, not final Windows
+admission or a performance guarantee.
+
+The independent Q8 trial on `00dd2449762603dbc5c547dc49d28c3c7274c52c`
+/ [run 48955884370](https://github.com/techrote/cybersand/actions/runs/48955884370)
+then passed all three bounded Windows arms. Original PAINT passed 85 checks with
+readiness at 41.996901 seconds, leaving 18.003099 seconds under its unchanged
+60-second limit; all 17 gestures completed within 0.579650 seconds against the
+original 30-second limit. A separate fresh project passed all 124 original
+ordinary mechanical controls, including their unchanged startup predicate.
+Its 68.787-second total process time is not a separate startup measurement.
+A third fresh project passed 394 resource controls and all 36 exact HDR rows
+with their 36 adverse controls. Actual readbacks bind `compact-v1` and its
+generated SHA-256. These hosted diagnostic results preserve the earlier
+failures and grant no full-product, owner-performance or publication credit.
+
 ## Wave6 admission test reconciliation
 
 The unchanged Windows native gate on published checkpoint

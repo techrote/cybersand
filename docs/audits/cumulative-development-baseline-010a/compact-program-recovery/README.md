@@ -51,7 +51,42 @@ The new rendered fixture uses36 multi-ID rows: R8/RG8, both current/previous
 histories, three blend weights, every legal admitted material ID, plus live47
 on Empty/unknown/building IDs and thin/wide structured suppression. It reuses
 the unchanged exact raw-HDR reader and changed-player adverse control. Local
-parsing is not graphical qualification. Actual Windows rendering, original
-cold PAINT60/30 boundaries and the independent ordinary mechanical fixture must
-pass before this policy can become the evaluator profile. No timing allowance
-or preparation outside those original boundaries is added.
+parsing alone was not graphical qualification. The actual Q8 trial below
+subsequently executed the unchanged Windows rendering, PAINT60/30 and ordinary
+mechanical controls. No timing allowance or preparation outside those original
+boundaries was added.
+
+## Actual bounded Q8 recovery
+
+The independent Q8 trial on `00dd2449762603dbc5c547dc49d28c3c7274c52c`
+/ [run 48955884370](https://github.com/techrote/cybersand/actions/runs/48955884370)
+then passed all three bounded Windows arms. Original PAINT passed 85 checks with
+readiness at 41.996901 seconds, leaving 18.003099 seconds under its unchanged
+60-second limit; all 17 gestures completed within 0.579650 seconds against the
+original 30-second limit. A separate fresh project passed all 124 original
+ordinary mechanical controls, including their unchanged startup predicate.
+Its 68.787-second total process time is not a separate startup measurement.
+A third fresh project passed 394 resource controls and all 36 exact HDR rows
+with their 36 adverse controls. Actual readbacks bind `compact-v1` and its
+generated SHA-256. These hosted diagnostic results preserve the earlier
+failures and grant no full-product, owner-performance or publication credit.
+
+The [complete identity and observation record](q8-runtime-results.json) retains
+all three API artifact identities, archive/receipt/fixture hashes, exact native
+and engine hashes, startup boundaries and scope. The PAINT archive is16609485184,
+mechanical16609445251 and rendered proof16609731021. The first draw still has
+material cost: its owned pre/post draw span was41.285300 seconds on this hosted
+software-rendering environment. This is not exclusive GPU attribution or a
+general startup guarantee. The complete final source must still pass its own
+application, rendering, canonical-publication and portable execution campaign.
+
+## Design choice and reversal
+
+The evaluator can explicitly select `baseline010-compact` after this bounded
+proof. It preserves the source default and each previous constructor. Configure
+8 `palette-measured`,9 `palette-full`,10 `palette-baseline010` and11
+`palette-conservative` expose their literal alternatives. The last option
+restores the previous conservative projection without the compact construction.
+Those alternatives retain their own known timing and qualification history.
+No owner-controlled default promotion, Ready transition or mainline merge is
+performed by selecting this development evaluator profile.

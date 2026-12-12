@@ -817,10 +817,10 @@ Sources: [main.gd](../../godot/scripts/main.gd),
 | `CYBERSAND_EXACT_MATERIAL_UPLOAD` | Experimental/HOLD, default OFF. Exact `1` enables 006C's owned complete-input equality proof before suppressing an identical R8/RG8 texture transfer. Both histories, observer notifications, source guards and literal fallback remain. This option has CPU proof costs and requires physical gameplay comparison. |
 | `CYBERSAND_EXPERIMENTAL_EMISSION_REUSE` | Experimental/HOLD, default OFF. Exact `1` enables 006C's returned emission-target proof. It is independent of exact-upload reuse; live composition, literal emission shader and both-history ownership remain. Time-dependent or unproved inputs execute the literal path. |
 | `CYBERSAND_PALETTE_FULL_HISTORY` | Experimental Main rendering contract: only exact `1` selects `CANONICAL_FULL_HISTORY`; default/off is `SELECTED_SHADER`, preserving P5's bounded previous colour on ANGLE and existing full previous finish on native OpenGL |
-| `CYBERSAND_PALETTE_MATERIAL_DOMAIN` | Experimental/HOLD candidate: unset/empty selects measured masks31 or7 from both complete histories. Mask31 excludes all five optional finish families; mask7 excludes building/exotic/living while retaining laboratory/megaflora. Exact `baseline010` selects only31/30/7; mask30 retains the building finish. Exact `baseline010-conservative` admits those same exact domains but selects program30 for exact31 or30, and program7 for exact7. It retains the building finish at startup without changing shader arithmetic. Exact `0` retains the complete original program; exact `1` enables all31 proved masks for investigation; other nonempty values refuse. Ordinary ANGLE two-slot full-image publication only. Prepared or retained STRATA compositions use their canonical borrowed-owner handoff. Unknown resources, callbacks, source edits, unselected masks, unsupported contracts and proof-capacity refusal preserve ordinary rendering. |
+| `CYBERSAND_PALETTE_MATERIAL_DOMAIN` | Experimental/HOLD candidate: unset/empty selects measured masks31 or7 from both complete histories. Mask31 excludes all five optional finish families; mask7 excludes building/exotic/living while retaining laboratory/megaflora. Exact `baseline010` selects only31/30/7; mask30 retains the building finish. Exact `baseline010-conservative` admits those same exact domains but selects program30 for exact31 or30, and program7 for exact7. It retains the building finish at startup without changing shader arithmetic. Exact `baseline010-compact` uses the same complete-domain mapping but selects the separately sealed `compact-v1` construction only for program30; program7 remains original. That construction shares mutually exclusive cell and burn calculations while preserving their arithmetic and effect order. Exact `0` retains the complete original program; exact `1` enables all31 proved masks for investigation; other nonempty values refuse. Ordinary ANGLE two-slot full-image publication only. Prepared or retained STRATA compositions use their canonical borrowed-owner handoff. Unknown resources, callbacks, source edits, unselected masks, unsupported contracts and proof-capacity refusal preserve ordinary rendering. |
 | `CYBERSAND_PALETTE_STATIC_REGION_CACHE` | Experimental/HOLD, off by default. Exact `1` requests one bounded static Empty/Wall region only when the ordinary complete-grid cache is ineligible. Main may shorten its height using complete byte equality of both private histories and at most ten bounded prefix predicates per changed revision. The entire eight-cell halo, live uniforms, custom-resource ownership and returned-target state must remain proved; every refused region uses the original direct shader. Existing 1,048,576 storage-texel and 32,768 rectangle caps are unchanged. |
 | `CYBERSAND_PALETTE_STATIC_REGION_TRACE` | Diagnostic only, off by default. Exact `1` emits at most128 source/process/Main-bound observations per lifetime at ten-second intervals and one retirement summary, including actual guarded returned reuse, drops and elapsed observer cost. It does not enable the cache or establish admission/performance by itself. |
-| Material-domain proof capacities | Two texture records, 4,194,304 pixels / 8,388,608 bytes per plane; four source identities × at most 31 variants. These limits do not change World capacity, image format or the 32,768-rectangle production cap. |
+| Material-domain proof capacities | Two texture records, 4,194,304 pixels / 8,388,608 bytes per plane; four source identities × at most 31 original variants plus one separately sealed compact program30 per source. These limits do not change World capacity, image format or the 32,768-rectangle production cap. |
 
 The [rendering contract](../systems/material-appearance-and-rendering.md#definitive-admission-003-full-history-candidate)
 separates this experimental picture from ordinary cache reuse. `CYBERSAND_PALETTE_CACHE=0`
@@ -842,9 +842,17 @@ complete current/previous proof; it does not alter that default. The separate
 existing program30 for both31 and30. Every removed family must still be absent
 from both complete planes. Readback separates `exact_absent_families` from the
 selected program's `absent_families`, including retained31↔30 publications.
-Configure's `palette-measured`, `palette-full` and `palette-baseline010`
-profiles restore the inherited default, complete program and original named
-31/30/7 selection respectively. STRATA preparation synchronously releases Main's domain
+The separate `baseline010-compact` policy keeps that same exact-domain mapping
+and ownership proof. Only selected program30 uses the source-sealed `compact-v1`
+construction. Its actual generated SHA-256 is
+`ecddc4614c6ab54c3690a437611e759c19788a4c218adfbfbc97e73768d34df3`;
+readback adds `program_construction` and `program_sha256` for that construction.
+Unknown construction metadata, source changes or unsupported masks refuse.
+The canonical shader, program7 and all earlier constructors remain unchanged.
+Configure's `palette-measured`, `palette-full`, `palette-baseline010` and
+`palette-conservative` profiles restore the inherited default, complete program,
+original named 31/30/7 selection and original conservative construction,
+respectively. STRATA preparation synchronously releases Main's domain
 binding before pinning its borrowed palette, and pending or retained
 compositions exclude further specialization until cancellation or retirement.
 See the [010A Design choices and scope](../audits/cumulative-development-baseline-010a/presentation-owner-recovery/README.md).
