@@ -3,6 +3,9 @@
   "reviewed": "2026-12-12",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
+    "operations/final-repository-admission-013.md",
+    "operations/final-repository-admission-013-rendering.md",
+    "operations/final-repository-admission-013-voyage.md",
     "operations/cumulative-development-baseline-010a.md",
     "operations/cumulative-feature-reconciliation-009.md",
     "operations/cumulative-stability008.md",
