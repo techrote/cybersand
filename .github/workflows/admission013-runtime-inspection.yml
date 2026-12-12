@@ -1,0 +1,135 @@
+name: Admission013 read-only producer authentication
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - .github/workflows/admission013-runtime-inspection.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: admission013-runtime-inspection-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+
+jobs:
+  inspect:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - name: Preserve exact source bytes and original paths
+        shell: pwsh
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: a9edbee99d3619c029d5c2604d055d0e9b1490bb
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate original producer archives without publication
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, os, shutil, sys, zipfile
+          from pathlib import Path
+          sys.path.insert(0, 'tools/development_baseline010')
+          import common as c
+          import publish_runtime as publisher
+          sys.path.insert(0, 'tools/rapier_production')
+          import native_runtime
+          custody = c.module('admission013_inspection_custody', c.ROOT / 'tools/cumulative_runtime_preflight/custody.py')
+          fetch = publisher.fetch_builds
+          source = '5f588bd3814366ba01bdc3ed602711acd4841ceb'
+          tree = '6fcd1dab1d5be7fe8494899a5e603e7fd8e87e6d'
+          consumer = 'a9edbee99d3619c029d5c2604d055d0e9b1490bb'
+          consumer_tree = '160492eaec86b328453b2e96c35defc6a6161390'
+          run_id = 49037959067
+          c.require(c.git('rev-parse', 'HEAD') == consumer and c.git('rev-parse', 'HEAD^{tree}') == consumer_tree, 'Inspection checkout differs')
+          base = c.ROOT / 'build/admission013-producer-inspection'
+          c.require(not base.exists(), 'Preserve prior inspection')
+          out = base / 'evidence'
+          out.mkdir(parents=True)
+          context = {name: os.environ.get(name) for name in ('GITHUB_REPOSITORY', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_SHA', 'GITHUB_REF', 'GITHUB_WORKFLOW_REF', 'GITHUB_EVENT_NAME')}
+          c.write(out / 'inspector-context.json', context)
+          with fetch.request(fetch.API + '/actions/runs/' + str(run_id)) as response:
+              run = json.load(response)
+          c.require(run['id'] == run_id and run['head_sha'] == source and run['run_attempt'] == 1 and run['status'] == 'completed' and run['conclusion'] == 'success' and run['path'].split('@')[0] == c.WORKFLOW and run['head_branch'] == c.BRANCH, 'Producer identity or result differs')
+          c.write(out / 'producer-run.json', run)
+          with fetch.request(fetch.API + '/actions/runs/' + str(run_id) + '/jobs?per_page=100') as response:
+              jobs = json.load(response)
+          c.require(jobs['total_count'] <= 100 and len(jobs['jobs']) == jobs['total_count'], 'Job census incomplete')
+          c.write(out / 'producer-jobs.json', jobs)
+          inputs = c.source()
+          c.require(len(inputs['compiled_inputs_sha256']) == 299 and len(inputs['native_definition_inputs_sha256']) == 52, 'Input population changed')
+          c.write(out / 'consumer-inputs.json', inputs)
+          expected = {
+              'linux': (16644259581, '95fb3ce11eb1f28c9326d8d7a53c85e29a01233fe984f4f3aabe2e50c5c9a0c4', 'e8ba4c7b494f7f977dd79472052b61c61f670b24857aafb4394cbe7090f3c885', '2d1b09c3d49fcdecbcabe467df6cb07e19b885454602f719d43f5ba0805521aa'),
+              'windows': (16645495940, 'edd88cfad29dcd5af634808fcb137cbc422a10f2b18340e866046d26309e8d2e', 'd05d5a0793cfa1d44f8ceca34830d2792e9fdcfcf599193a135bee481a0822a1', 'c5d08823456262ecede8fb4ab56002163a249050d6e5f4aab64027c173a06b8b'),
+          }
+          reports = {}
+          for platform, (artifact_id, zip_sha, native_sha, cli_sha) in expected.items():
+              matches = [job for job in jobs['jobs'] if job['name'] == 'runtime (' + platform + ')']
+              c.require(len(matches) == 1 and matches[0]['conclusion'] == 'success' and matches[0]['head_sha'] == source, 'Original producer job did not succeed')
+              name = 'baseline010-runtime-' + platform + '-' + str(run_id) + '-1'
+              with fetch.request(fetch.API + '/actions/artifacts/' + str(artifact_id)) as response:
+                  metadata = json.load(response)
+              selected = {'source': source, 'run_id': run_id, 'artifact_id': artifact_id, 'artifact_name': name, 'zip_sha256': zip_sha, 'manifest_member': 'native/native-candidate.json'}
+              fetch.metadata(selected, metadata)
+              stage = base / 'downloads' / platform
+              stage.mkdir(parents=True)
+              archive = stage / 'original.zip'
+              publisher.download_original(metadata, archive)
+              runtime = stage / 'runtime'
+              c.extract(archive, runtime)
+              receipt = c.verify_runtime(runtime, same_run=False)
+              c.require(receipt['source_commit'] == source and receipt['source_tree'] == tree and receipt['platform'] == platform, 'Original runtime source differs')
+              expected_context = {'repository': 'techrote/cybersand', 'branch': c.BRANCH, 'workflow': c.WORKFLOW, 'run_id': str(run_id), 'run_attempt': '1', 'url': 'https://github.com/techrote/cybersand/actions/runs/' + str(run_id)}
+              c.require(receipt['build_context'] == expected_context, 'Original producer context differs')
+              c.require(all(row['returncode'] == 0 and row['timed_out'] is False for row in receipt['commands']), 'Original build command failed')
+              c.require(receipt['actual_target_os_execution'] is False and receipt['production_runtime_promotion'] is False and receipt['full_scientific_programme_qualification'] is False, 'Original scope differs')
+              native = native_runtime.verify(c.ROOT, runtime / 'native/native-candidate.json', platform)
+              custody_result = custody.verify(c.ROOT, runtime / 'native/native-input-custody.json', runtime / 'native/native-candidate.json', platform)
+              c.require(receipt['native_sha256'] == native_sha and receipt['cli_sha256'] == cli_sha and native['runtime_sha256'] == native_sha, 'Binary identity differs from source-bound producer logs')
+              for relative in [receipt['cli_file'], *receipt['tests'].values()]:
+                  native_runtime.verify_executable(runtime / relative, platform)
+              with zipfile.ZipFile(archive) as zipped:
+                  members = {item.filename for item in zipped.infolist() if not item.is_dir()}
+              c.require(members == set(receipt['files_sha256']) | {c.NAME}, 'Runtime population differs')
+              evidence = out / platform
+              evidence.mkdir()
+              for path in runtime.rglob('*'):
+                  if path.is_file() and path.suffix in ('.json', '.log'):
+                      target = evidence / path.relative_to(runtime)
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copyfile(path, target)
+              c.write(evidence / 'artifact-metadata.json', metadata)
+              report = {'status': 'PASS', 'platform': platform, 'producer_source': source, 'producer_tree': tree, 'producer_run': run_id, 'producer_attempt': 1, 'consumer_source': consumer, 'consumer_tree': consumer_tree, 'artifact_id': artifact_id, 'artifact_name': name, 'zip_sha256': c.sha(archive), 'archive_bytes': archive.stat().st_size, 'runtime_manifest_sha256': c.sha(runtime / c.NAME), 'native_candidate_manifest_sha256': native['manifest_sha256'], 'native_input_custody_sha256': c.sha(runtime / 'native/native-input-custody.json'), 'native_sha256': native_sha, 'swarm_cli_sha256': cli_sha, 'compiled_inputs_count': 299, 'native_definition_inputs_count': 52, 'native_source_inputs_count': len(native['manifest']['source_inputs']), 'native_definition_sha256': receipt['native_definition_sha256'], 'custody': custody_result, 'all_runtime_members_authenticated': True, 'all_executable_formats_authenticated': True, 'complete_compiled_inputs_equal': True, 'complete_definition_inputs_equal': True, 'runtime_relabelled': False, 'target_os_execution_performed': False, 'runtime_publication_performed': False, 'inspector_context': context}
+              if platform == 'linux':
+                  c.require(report['runtime_manifest_sha256'] == '2840b9bee6bc19e610125161c0d4d7b39454cf393361b31ecee90c45025c2547', 'Independent Linux manifest correspondence differs')
+              c.write(evidence / 'AUTHENTICATION.json', report)
+              reports[platform] = report
+              print('ADMISSION013_AUTHENTICATED_RUNTIME ' + json.dumps(report, sort_keys=True), flush=True)
+          c.write(out / 'AUTHENTICATION.json', {'schema': 'cybersand-admission013-hosted-producer-inspection-v1', 'status': 'PASS', 'producer': run_id, 'platforms': reports, 'inspector_context': context, 'read_only': True, 'runtime_publication_performed': False})
+          print('ADMISSION013_MANIFEST_PINS ' + json.dumps({platform: report['runtime_manifest_sha256'] for platform, report in reports.items()}, sort_keys=True), flush=True)
+          PY
+      - name: Preserve complete original manifests and independent verification
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: admission013-producer-inspection-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/admission013-producer-inspection/evidence/
+          if-no-files-found: error
+          retention-days: 90
