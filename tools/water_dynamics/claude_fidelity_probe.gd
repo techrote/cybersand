@@ -138,8 +138,19 @@ func run() -> void:
 	if setup.is_empty():
 		await finish()
 		return
+	# The actual ordinary named Load route, not a private benchmark World.
+	var save_error: String = Setup.write_named("claude-water-silly-adv2",setup)
+	if not require(save_error.is_empty(),"write authentic owner fixture: "+save_error):
+		await finish()
+		return
+	var export_path := OS.get_environment("CLAUDE_PARITY_SETUP_EXPORT")
+	if not export_path.is_empty():
+		if not require(DirAccess.copy_absolute(ProjectSettings.globalize_path(Setup._path("claude-water-silly-adv2")),export_path) == OK,"export exact tested named setup"):
+			await finish()
+			return
+	bench._name.text = "claude-water-silly-adv2"
 	var before := generation()
-	if not require(bench.apply(setup),"load original exact owner canvas"):
+	if not require(bench.load_setup(),"load original exact owner canvas"):
 		await finish()
 		return
 	if not await until(func() -> bool: return is_fast() and generation() > before and int(wave().get("workers_requested",0)) == 6,"owner canvas and six native workers"):
