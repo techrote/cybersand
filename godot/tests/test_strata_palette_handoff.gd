@@ -1,8 +1,8 @@
 extends SceneTree
 
 # Resource ownership at the ordinary renderer/STRATA boundary. This uses the
-# genuine native material-domain classifier, but creates no simulation World
-# and makes no rendered-pixel or Windows startup-time claim.
+# genuine native material-domain classifier and cancels three static decorative
+# candidates. It makes no ordinary-Play, rendered-pixel or Windows timing claim.
 const Main = preload("res://scripts/main.gd")
 const Controller = preload("res://scripts/depth/workbench_strata_controller.gd")
 const Presentation = preload("res://scripts/depth/workbench_strata_presentation.gd")
@@ -94,6 +94,14 @@ func run() -> void:
 	var doc: Dictionary = Document.default_document(Vector2i(512,512))
 	doc.presentation.enabled = true
 	check(candidate.apply_document(doc) and host.world_shader != candidate._original_shader,"layered display borrows its prepared private material")
+	var replacement: Control = Presentation.new()
+	check(replacement.prepare(Vector2i(512,512)) and host.prepare_strata_palette_owner(controller) \
+		and replacement.prepare_host(host),"retained private adapter admits a replacement pinned to its canonical source")
+	candidate.detach()
+	check(host.world_shader.shader == canonical and replacement.mount(host),"previous detach and strict replacement adoption retain the same canonical resource")
+	candidate.free()
+	candidate = replacement
+	check(candidate.apply_document(doc),"replacement keeps the original layered presentation settings")
 	doc.presentation.enabled = false
 	check(candidate.apply_document(doc) and host.world_shader == candidate._original_shader \
 		and host._strata_borrows_play_palette(),"temporary flat inspection restores the exact owner without releasing its reservation")
@@ -101,6 +109,18 @@ func run() -> void:
 	candidate.free()
 	controller._layer_ready = false
 	check(not host._strata_borrows_play_palette(),"ordinary ownership can resume after composition retirement")
+	var cancelled: Dictionary = controller.layer_owner.prepare(doc,controller.layer_owner.generation())
+	check(cancelled.get("ok",false),"real decorative owner prepares the bounded cancellation candidate")
+	if cancelled.get("ok",false):
+		var abandoned: Control = Presentation.new()
+		check(abandoned.prepare(Vector2i(512,512)),"cancellation presentation is a real prepared resource")
+		controller._pending = {"token":cancelled.token,"presenter":abandoned}
+		check(host._strata_borrows_play_palette() and controller.layer_owner.stats().pending_native_world_count == 3,
+			"pending cancellation owns exactly three prepared decorative Worlds")
+		controller.cancel_candidate()
+		check(not is_instance_valid(abandoned) and not host._strata_borrows_play_palette() \
+			and controller.layer_owner.stats().pending_native_world_count == 0 \
+			and controller.layer_owner.stats().retired_worlds == 3,"ordinary cancellation retires its resources and releases palette custody")
 	var changed: Control = Presentation.new()
 	check(changed.prepare(Vector2i(512,512)) and changed.prepare_host(host),"adverse candidate pins canonical source")
 	var foreign_shader := Shader.new()
@@ -123,5 +143,5 @@ func run() -> void:
 	workbench.free()
 	host.free()
 	print("STRATA_PALETTE_HANDOFF_RESULT ",JSON.stringify({"checks":checks,"failures":failures,
-		"scope":"native-classified resource ownership; full rendered Workbench acceptance remains separate"}))
+		"scope":"native-classified resource ownership and static candidate cancellation; full rendered Workbench acceptance remains separate"}))
 	quit(0 if failures.is_empty() else 1)
