@@ -83,6 +83,7 @@ jobs:
           curl -fL --retry 3 --max-time 600 -o "$archive" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
           python -c 'import sys;from pathlib import Path;sys.path.insert(0,"tools/ci");from run_windows_godot_regressions import prepare_godot; print(prepare_godot(Path(sys.argv[1])))' "$archive"
       - name: Use frozen 001B licensed dependency helper, package exact source, verify and extract
+        id: assemble
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
@@ -104,14 +105,39 @@ jobs:
           ($manifestHash+'  candidate-manifest.json') | Set-Content build/001d-manifest.sha256 -Encoding ascii
           $validation=Join-Path $env:RUNNER_TEMP '001D Owner Extracted Package'
           & tools/acceptance/gentek80_owner.ps1 -Action Extract -ArchivePath $archive -ExpectedArchiveSha256 $archiveHash -Destination $validation -ExpectedSource $env:SOURCE_SHA -ExpectedManifestSha256 $manifestHash
+      - name: Verify actual shipped launcher independently from unrelated cwd
+        id: launch
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $validation=Join-Path $env:RUNNER_TEMP '001D Owner Extracted Package'
+          $manifestHash=(Get-FileHash build/paint-owner/candidate-manifest.json -Algorithm SHA256).Hash.ToLowerInvariant()
+          & ../carrier/tools/001d_owner/smoke.ps1 -Package $validation -Evidence build/001d-launcher -Source $env:SOURCE_SHA -ManifestHash $manifestHash
+      - name: Exact extracted author and reopen (original Windows headless contract)
+        id: headless
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $validation=Join-Path $env:RUNNER_TEMP '001D Owner Extracted Package'
+          $copy=Join-Path $env:RUNNER_TEMP '001D Headless Execution Copy'
+          Copy-Item -Recurse -LiteralPath $validation -Destination $copy
+          & ../carrier/tools/001d_owner/paint.ps1 -Package $copy -Evidence build/paint-extracted-headless -Source $env:SOURCE_SHA -Headless
+      - name: Separate displayed ANGLE author and reopen, original deadlines
+        id: displayed
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $validation=Join-Path $env:RUNNER_TEMP '001D Owner Extracted Package'
           $copy=Join-Path $env:RUNNER_TEMP '001D Graphical Execution Copy'
           Copy-Item -Recurse -LiteralPath $validation -Destination $copy
           & ../carrier/tools/001d_owner/paint.ps1 -Package $copy -Evidence build/paint-extracted-graphical -Source $env:SOURCE_SHA
-          & ../carrier/tools/001d_owner/smoke.ps1 -Package $validation -Evidence build/001d-launcher -Source $env:SOURCE_SHA -ManifestHash $manifestHash
-      - name: Retain only qualified source-bound portable ZIP and checksums
+      - name: Retain evaluation-only ZIP after assembly, actual launcher and extracted headless PASS
+        # Displayed failure remains a failing workflow and an admission HOLD.
+        # The owner can test the independently verified portable package on physical hardware.
+        if: always() && steps.assemble.outcome == 'success' && steps.launch.outcome == 'success' && steps.headless.outcome == 'success'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: 001d-owner-windows-${{ env.SOURCE_SHA }}-${{ github.run_attempt }}
+          name: 001d-owner-windows-evaluation-only-${{ env.SOURCE_SHA }}-${{ github.run_attempt }}
           path: |
             source/build/CyberSand-001D-Workbench-*-Windows.zip
             source/build/CyberSand-001D-Workbench-*-Windows.zip.sha256
@@ -123,6 +149,8 @@ jobs:
         with:
           name: 001d-windows-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
+            source/build/paint-extracted-headless/*.json
+            source/build/paint-extracted-headless/*.log
             source/build/paint-extracted-graphical/*.json
             source/build/paint-extracted-graphical/*.log
             source/build/paint-extracted-graphical/frames/
