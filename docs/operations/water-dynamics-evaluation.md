@@ -85,3 +85,22 @@ not establish every Water state or the unrecovered original ramp's behavior.
 The [010A fidelity record](../audits/cumulative-feature-reconciliation-009/water-fidelity-010a.md)
 retains historical run identities, the earlier pre-simulation failure, exact
 owner fixture coverage and the limits of each comparison.
+
+On the hosted Windows delivery job, the authenticated reference can be staged
+without rebuilding identical original inputs:
+
+```sh
+python tools/water_dynamics/stage_original_reference.py \
+  /path/to/cumulative /path/to/baseline010-runtime /path/to/new-reference \
+  --package /path/to/independently-extracted-principal-package
+python tools/water_dynamics/run_cumulative_fidelity.py \
+  /path/to/cumulative /path/to/new-reference/original-922 \
+  /path/to/Godot /path/to/new-comparison-evidence
+```
+
+The first command requires the hosted `GITHUB_TOKEN`, the canonical development
+runtime receipt and the matching principal package. It authenticates the fixed
+historical artifact and all 116 original source inputs, materializes original
+Rapier/CLI LFS bytes, and records its completed preparation separately. The
+comparison uses owned child process trees, retaining timeouts, cleanup failures
+and all simulation differences. It never marks the previous failed run passed.

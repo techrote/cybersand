@@ -106,10 +106,14 @@ has outer SHA-256
 | godot-cpp commit/tree | `101ae38034304346a46ea9ea84ae156d3e860496` / `1a7d1ea86a686531bde1db3538dda04b609fcc59` |
 | Recorded compiler | Clang 23.1.0; successful build, no toolchain drift allowance |
 
-Archive/member hashes above were checked locally. At this checkpoint the build
-receipt's entire 116-input coverage has not been independently rehashed from
-Git; the initial partial-clone attempt timed out. A runtime source-coverage
-claim must record its completed verification separately. Original MSVC tests
+Archive/member hashes above were checked locally. The initial partial-clone
+attempt to inspect all source inputs timed out and remains a failed attempt.
+After exact original blobs were materialized, an independent comparison
+completed: **all 116 original Git input SHA-256 values match both build and
+candidate provenance receipts**. The [coverage receipt](water-original-922-source-coverage.json)
+has SHA-256 `2391c5f3d497bad23729a7236e32f07f5bdc388e537e5eda92db3fd25a0f9411`.
+This establishes that reference build's declared source coverage; loaded-module
+checks remain a separate execution obligation. Original MSVC tests
 reported 81/81 in the hosted run. Corrected #977 app fixtures passed, but the
 paired owner comparison did not reach simulation.
 
@@ -118,9 +122,9 @@ paired owner comparison did not reach simulation.
 | Fixture | Authenticated identity | Recovery and limits |
 | --- | --- | --- |
 | `water-silly-adv2-canvas.txt` | SHA-256 `10124fe9a7fac8e483554e2b7d1afc35e0466a10d121ca0014c08948a723f276` | Original #922 Git bytes recovered; 1280×1024, 1,530 stamps, 29,325,255 Water units; ordinary named-Load witness exports `setup-claude-water-silly-adv2.json` |
-| `setup-water-wall.json` | SHA-256 `925096d1e9984b855b5465309ef12869a47e29052e0cabd5a25788a051b77107` | Original 10,740-byte owner save identified; previous #977 refusal at generator fingerprint is retained. Do not rewrite fingerprint `73ab32670533af11` to fabricate compatibility |
+| `setup-water-wall.json` | SHA-256 `925096d1e9984b855b5465309ef12869a47e29052e0cabd5a25788a051b77107` | Original 10,740-byte owner save recovered byte-for-byte under `native/bench/data/water_fidelity_original/`; previous #977 refusal at generator fingerprint is retained. Do not rewrite fingerprint `73ab32670533af11` to fabricate compatibility |
 | Original #677 owner ramp | SHA-256 `7aba8a47c926cc1911bc4ee519179c595b686692d5c78db8f103b8b62d311acb` | Historical 2048² / 9,773,895 Water-unit identity known; actual owner save not recovered |
-| `setup-oil-impinge.json` | SHA-256 `1fef170c458ea3928706a05d67295ff1da7ecf5923b498b990bde32b9b6b4ed2` | Recovered from original #679 evaluator; 4,584 bytes. Preserve its historical policy/format; no current-load qualification claimed |
+| `setup-oil-impinge.json` | SHA-256 `1fef170c458ea3928706a05d67295ff1da7ecf5923b498b990bde32b9b6b4ed2` | Recovered from original #679 evaluator under `native/bench/data/water_fidelity_original/`; 4,584 bytes. Preserve its historical policy/format; no current-load qualification claimed |
 | Angled/shallow-angle Waterwall owner saves | Not recovered | Remain missing; synthetic replacements must retain that label |
 
 The original #677 and #678 hosted portable archives contained no maps directory.
@@ -163,6 +167,21 @@ At this source checkpoint the harness adverse checks and Python compilation
 pass. The resulting-source paired runtime campaign remains to be executed on
 the frozen cumulative build. A passing current-profile test or the historical
 #679/#922 comparison must not be substituted for that campaign.
+
+`stage_original_reference.py` stages the original source and runtime beside the
+cumulative source. It pins the hosted artifact API metadata, run, carrier,
+archive and member hashes; rechecks the full 116-input source binding; checks
+the original Rapier and CLI against that original commit's LFS pointers; and
+keeps original and current modules in different projects. It verifies current
+runtime custody and the principal package's source/runtime join before installing
+only the corresponding current DLL/CLI into the candidate checkout.
+
+The comparator now uses the retained `OwnedProcess` implementation: Windows
+children enter a kill-on-close Job before execution and Linux adopts descendants
+within its scoped owner. Timeout, cancellation and a parent exiting with live
+descendants cannot leave a surviving Godot process. Existing timeout, detached
+descendant and cancellation adverse controls pass on Linux. Hosted Windows
+execution, including its Job behavior, remains the actual delivery obligation.
 
 ## Preserved failures and admission limits
 

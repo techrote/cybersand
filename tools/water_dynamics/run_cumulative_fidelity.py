@@ -13,7 +13,11 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pubpres_playability_build"))
+from process_owner import bounded_process
 
 REFERENCE_SHA = "27d41d8b8512bab6220be3e6ae707499a44ba84c"
 REFERENCE_TREE = "9bbcecd916194401354f71018fdb64ea80dc0d9f"
@@ -103,13 +107,12 @@ def main() -> int:
         started = time.monotonic()
         try:
             with (work / "stdout.log").open("w", encoding="utf-8") as stream:
-                process = subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT,
-                                         env=environment, timeout=args.timeout)
-            result["returncode"] = process.returncode
+                code, timed_out = bounded_process(command, stdout=stream, env=environment, timeout=args.timeout)
+            result.update(returncode=code, timed_out=timed_out, owned_process_tree=True)
             log = (work / "stdout.log").read_text(encoding="utf-8", errors="replace")
             result["stdout_sha256"] = digest((work / "stdout.log").read_bytes())
-            if process.returncode or "ERROR:" in log or "Parse Error:" in log:
-                raise RuntimeError(f"process or Godot error, exit {process.returncode}; retain stdout.log")
+            if code or timed_out or "ERROR:" in log or "Parse Error:" in log:
+                raise RuntimeError(f"process or Godot error, exit {code}, timeout {timed_out}; retain stdout.log")
             if script == "res://tests/claude_fidelity_probe.gd":
                 final = one_marker(log, "CLAUDE_FIDELITY_RESULT ")
                 if final["failures"] or final["mode"] != mode:
@@ -125,9 +128,14 @@ def main() -> int:
             elif script and "WAVE_FAST_LIP: 0 failures" not in log:
                 raise RuntimeError("original Apply witness lacks its success terminal")
             result["pass"] = True
-        except Exception as error:
+        except BaseException as error:
             result["error"] = str(error)
             report["errors"].append(f"{label}: {error}")
+            if not isinstance(error, Exception):
+                report["pass"] = False
+                write_json(work / "result.json", result)
+                report["runs"][label] = result
+                raise
         result["elapsed_seconds"] = time.monotonic() - started
         write_json(work / "result.json", result)
         report["runs"][label] = result
