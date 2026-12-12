@@ -21,7 +21,8 @@ import rendering_profile
 from request import paint_trace_mode
 
 
-def observe(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
+def observe(godot: Path, package: Path, runtime: Path, output: Path,
+            rendering_policy: str = rendering_profile.EVALUATOR_POLICY) -> dict:
     c.require(os.name == "nt", "This observation requires actual Windows execution")
     c.require(paint_trace_mode(c.request()), "Explicit diagnostic-only request required")
     build = c.verify_runtime(runtime)
@@ -52,7 +53,7 @@ def observe(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
               "qualification_credit": False, "publication_authorized": False,
               "fresh_project_cache": True, "fresh_independent_user_data": True,
               "staged_project": str(package), "user_data_root": str(output / "userdata"),
-              "original_outer_deadline_seconds": 2400, "rendering_profile": rendering_profile.contract(rendering_profile.EVALUATOR_POLICY),
+              "original_outer_deadline_seconds": 2400, "rendering_profile": rendering_profile.contract(rendering_policy),
               "fixture_sha256": c.sha(package / "godot/tests/test_paint_editor_workbench.gd"),
               "processes": [], "errors": []}
 
@@ -65,7 +66,7 @@ def observe(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
             if key.startswith(("CYBERSAND_", "FEATURE_AUTHORING_", "PAINT_", "STRATA_")) and key != policy.SCALE_ENV:
                 del env[key]
         env.update(CYBERSAND_SOURCE_REVISION=source, CYBERSAND_SOURCE_TREE=tree)
-        env[rendering_profile.VARIABLE] = rendering_profile.EVALUATOR_POLICY
+        env[rendering_profile.VARIABLE] = rendering_policy
         return env
 
     def execute(label: str, flags: tuple[str, ...], env: dict, *, graphical: bool, timeout: int):
@@ -107,6 +108,12 @@ def observe(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
         c.require(type(receipt.get("checks")) is int and receipt["checks"] > 0 and
                   receipt.get("failures") == [] and receipt.get("reopen") == "",
                   "Original PAINT author receipt failed")
+        startup = captures / "startup.json"
+        actual = rendering_profile.observations(json.loads(startup.read_text(encoding="utf-8")), rendering_policy)
+        c.require(bool(actual) and any(row["active"] for row in actual),
+                  "Cold PAINT never observed the explicitly requested active program")
+        report["rendering_observations"] = {"file": "paint-author-captures/startup.json",
+                                            "sha256": c.sha(startup), "observations": actual}
     except Exception as error:
         report["errors"].append(type(error).__name__ + ": " + str(error))
     finally:
@@ -131,8 +138,10 @@ def main() -> int:
     parser.add_argument("--package", type=Path, required=True)
     parser.add_argument("--runtime", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--policy", choices=(rendering_profile.EVALUATOR_POLICY, rendering_profile.COMPACT_POLICY),
+                        default=rendering_profile.EVALUATOR_POLICY)
     args = parser.parse_args()
-    result = observe(args.godot.resolve(), args.package.resolve(), args.runtime.resolve(), args.output.resolve())
+    result = observe(args.godot.resolve(), args.package.resolve(), args.runtime.resolve(), args.output.resolve(), args.policy)
     print("BASELINE010_PAINT_TRACE_RESULT", json.dumps(result), flush=True)
     return int(result["status"] != "PASS")
 
