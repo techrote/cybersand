@@ -38,7 +38,8 @@ loads. These staged application observations do not replace final execution on
 the corrected-source platform runtime. No test, timeout or display requirement
 was removed to obtain a successful result.
 
-`FILES.json` binds every adjacent retained output, probe and identity record.
+`FILES.json` binds every adjacent retained result, probe and identity record.
+`ARCHIVED-LOGS.json` binds the raw log archive members.
 The two large reproducible diagnostic source copies were removed only after all
 owned processes ended; their original Git sources, exact overlay, runtime artifact
 identities and all unique logs remain available.
@@ -50,3 +51,15 @@ All 299 native/build inputs and 52 definition inputs match. The unchanged Water
 access fixture passed sixteen checks and natural cleanup with no editor import;
 the corrected-runtime identity and original log are retained separately. This
 closes that Linux access/lifecycle control, not Windows or full package admission.
+
+## Raw log custody
+
+Generated `.log` files named by these observations are retained as exact members
+of `cybersand-010a-q3-generated-control-logs.zip`, rather than generated source
+checkout files. `ARCHIVED-LOGS.json` records each original path, byte count,
+SHA-256 and Git blob, together with the durable archive identity. All 25 members
+were independently read back and verified before removal from the checkout.
+The original failed and successful observations and their result records remain
+unchanged; the raw files also remain retrievable at immutable source commit
+`11c2e9c24c565f49def6eb471a8c4f982102ab90`. `FILES.json` binds the remaining
+tracked evidence and this archive index.

@@ -89,3 +89,15 @@ complete scalar pair now runs before the painting pair to expose this result
 earlier; both pair ASTs and every remaining module statement are unchanged,
 including the original receipt and persistence checks. The review record binds
 that ordering-only change.
+
+## Raw log custody
+
+Generated `.log` files named by these observations are retained as exact members
+of `cybersand-010a-q3-generated-control-logs.zip`, rather than generated source
+checkout files. `ARCHIVED-LOGS.json` records each original path, byte count,
+SHA-256 and Git blob, together with the durable archive identity. All 25 members
+were independently read back and verified before removal from the checkout.
+The original failed and successful observations and their result records remain
+unchanged; the raw files also remain retrievable at immutable source commit
+`11c2e9c24c565f49def6eb471a8c4f982102ab90`. `FILES.json` binds the remaining
+tracked evidence and this archive index.

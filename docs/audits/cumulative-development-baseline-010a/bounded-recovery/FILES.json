@@ -1,28 +1,17 @@
 {
   "files_sha256": {
-    "README.md": "0ff843cdd021de28e21577c300f65abe4d2a71a21442f292dcf9c0ad54f47a96",
+    "ARCHIVED-LOGS.json": "4759b2be13390aea210b6a00ded3e054c49525d9992da930daafa4c4c6f8fc24",
+    "README.md": "e81cf7f83f169c330e069026cd8435c5271618863abc10c6923ebdfebff46369",
     "absorption-all-states.cpp": "af2c22ebf9dd508d8989d13cae84d66a04d14c261e556ccaa7eeea0073103aa1",
     "absorption-equivalence.json": "7ba51514d207921c629feb10036425bd754d42d8cac940a4e72801fedbb0934a",
     "application-identity.json": "f1b44bf04024713b8303ddfb0c24549b4954b818ddfaef758bd2c8bbcefe4bb2",
     "application-processes.json": "d01db1c661021e8346dddf6aba77bea8e11ad5076ba8525c460612afe059e78d",
-    "boat-native-admission.log": "841d0d5bb4e3d870e701faf8016f76de26192ec86b61688e6cff48f08c933953",
-    "contact.log": "4ab39b2cb4f62fc38c50ec587757377b8e955cc23e1c6ce48a09e9206f3e0fa4",
-    "coordinator.log": "5057ec9515824f69573728367f1305cb9b1f5f6b791e881b137d8f7a4d61d102",
     "first-linux-floor-source.json": "8779f4a595b1f8511fb00c34d97522d853f56204e26c21f985fdf3c48c9b7fa6",
     "first-linux-floor.json": "a5fae480abbb094063d75904ca7806949de151bdfc219a6550c1b78fa64f95e8",
     "retirement-boundary.cpp": "d3b35a5124f82329e1197bb3e37d95a6800f8c4994ef4c4759100dd9d68a82a6",
     "retirement-boundary.json": "07bbe7668333460e589ae4caf6db7d7d72521f8f56258dfc020803c9cfadf2fa",
-    "retirement-build.log": "dc67e3f7ac2794ae22abe7ddc30c1804e5986e564c0151318e8f3b7c3b053f63",
-    "tank-water-profiles.log": "ffb54fb6a85211b647b253a9fafa12a3cdf0515313b0a7d52288e208f3481107",
-    "water-access-all-assertions-before-failure.log": "7308a461e77fdae793edf90725a0afa0986317441c4ca617a06a8ec42c2e6770",
     "water-access-corrected-runtime-identity.json": "34e3619d64621f69a7159d0295463c71eb2f8fbf7e4f2d3b9b37c9aa1abcabfc",
-    "water-access-corrected-runtime.log": "8e2a1595ac2d3324e70d3c85949a1b4125a915cf7a2e19a15ac6c20dcfaef218",
-    "water-access-current-scene-control.log": "e36ca1d844cecc414cf7010c0c772778e497adad7dcf1e2dfbd9ecb340ca85f0",
-    "water-access-ordinary-navigation.log": "79ede00705ee13a3b86ce66acbf82f1a4a5e495bcc3b6eca249a05dc4034b3c2",
-    "water-access-original-failure.log": "367958d975f10e5501ccaecba9d38547bf4c699b08d89227e8d7343db7723d30",
-    "water-access-product-fix-identity.json": "9c0619058950a4e8f6aac1b0da7ab91720d58b6c42e7141de074e263ce1f44be",
-    "water-access-product-fix.log": "8e2a1595ac2d3324e70d3c85949a1b4125a915cf7a2e19a15ac6c20dcfaef218",
-    "water-original-saves.log": "416b9a7d9bac0a07c0570b02e584216187fa1f70507acb75b6d38bdd10e82738"
+    "water-access-product-fix-identity.json": "9c0619058950a4e8f6aac1b0da7ab91720d58b6c42e7141de074e263ce1f44be"
   },
   "schema": "cybersand-bounded-recovery-evidence-v1"
 }

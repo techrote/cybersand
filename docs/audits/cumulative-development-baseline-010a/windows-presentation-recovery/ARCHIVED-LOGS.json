@@ -1,0 +1,41 @@
+{
+  "archive": "cybersand-010a-q3-generated-control-logs.zip",
+  "archive_bytes": 31536,
+  "archive_sha256": "22b378dd278837d30ca03d5ff5b648c920a08e6e748b724ca582dc5221e14d91",
+  "backing_file_id": "file_00000000be9081f4a3cb463644230cd9",
+  "library_file_id": "libfile_77fadf4b97508191abb3f0b5b3b0208a",
+  "library_version": 0,
+  "members": [
+    {
+      "bytes": 221,
+      "git_blob": "bb905f9224045a4d90ca22504bd487e6c9684ec9",
+      "path": "docs/audits/cumulative-development-baseline-010a/windows-presentation-recovery/paint-observer-parse.log",
+      "sha256": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8"
+    },
+    {
+      "bytes": 221,
+      "git_blob": "bb905f9224045a4d90ca22504bd487e6c9684ec9",
+      "path": "docs/audits/cumulative-development-baseline-010a/windows-presentation-recovery/popup-full-fixture-parse.log",
+      "sha256": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8"
+    },
+    {
+      "bytes": 2332,
+      "git_blob": "4e8a2ee9ba1467e9653b911adf1079787bd51c88",
+      "path": "docs/audits/cumulative-development-baseline-010a/windows-presentation-recovery/test_palette_material_domain.log",
+      "sha256": "992330e9661b73d9738c1e786b6634d635a7f181e82e4d730dee028b55dc3a5e"
+    },
+    {
+      "bytes": 2713,
+      "git_blob": "a7c255ca917d8f364b19472b1f6809b1b5a8a7fe",
+      "path": "docs/audits/cumulative-development-baseline-010a/windows-presentation-recovery/test_palette_shader_compile_bounds.log",
+      "sha256": "3254bdcd07d530d96f09228057f9736d54ac2654615aa23a975ad8ebeed45255"
+    }
+  ],
+  "original_base": "0622eada8ac16ab5d67857ccc27a6a5e482a74b0",
+  "raw_log_archive_population": 25,
+  "readback_verified": true,
+  "schema": "cybersand.archived-generated-logs.v1",
+  "scope": "Exact generated raw log bytes moved out of the source checkout after durable archive and independent complete member-hash verification. Original result JSON and test predicates are unchanged. The files remain available at their original immutable Git source commit as well.",
+  "source_commit": "11c2e9c24c565f49def6eb471a8c4f982102ab90",
+  "source_tree": "8968d9dc027db2986dc9f19c0989bffea101bfb8"
+}

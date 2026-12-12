@@ -1,12 +1,9 @@
 {
-  "README.md": "76647f86abdffbe00f8b6a4750910b1bfd71e2edee210af0863acf65f99ebf26",
+  "ARCHIVED-LOGS.json": "75b3c8db89d226029ccbabb1fbe71f373c12501c96cd329c96fe65aaf4dbd1db",
+  "README.md": "1aeb1a15a568c54e13c3d2a73b8ebbcd6cf3f2366d65ca39e3a7ccce8468a891",
   "catalogue-audit.json": "a98aae5f713864e31686d122d2a6d960d52258202b06e1f6864473266f9f983a",
-  "hosted-q-boat-reducer.log": "7d7d506fee57039d26a390e37b22446a0c58a35e651154c951679ef758d0e344",
   "hosted-q-failures.json": "5a0defa1caf18037af8177f03c06d0d911db846d403c117950753276d9049a59",
   "hosted-q-observation-reduction.json": "d29d1a82b0c82ec3e61a9af6a41220e68ffe58740ef201aafa4c01774104571c",
-  "hosted-q-original-import-failure.log": "cfd67d223ac3e064abcf99d0329efb311380a39b7ae21e25ce02f3e819c20385",
   "local-original-protocol-replay.json": "792979cccbb89e63646c381b3d0db92490239a25e5c0115d261df5a1ea7067bf",
-  "local-original-v1-v2.log": "5aa8f24c5a7f999635beca964870c2075e9aa3c62ce38570d163a9ef50659a36",
-  "original-import-failure.log": "2e97680ec88ad27bd34966b7f7b2d91dc8326378e784613093af04fa5c116177",
   "reader-boundary.json": "c303b85bea9990bd531c8de19c4d16af65333cf7ccc062373e107965e2ec97ad"
 }

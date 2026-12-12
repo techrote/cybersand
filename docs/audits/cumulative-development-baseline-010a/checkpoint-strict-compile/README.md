@@ -53,3 +53,15 @@ hashes, palette bounds, reserved-ID exclusion and full stored-grid accounting.
 This closes the five demonstrated local native World failures. The complete
 hosted documentation campaign and packaged-runtime qualification remain separate
 mandatory observations. No original Q2 failure is relabelled as a pass.
+
+## Raw log custody
+
+Generated `.log` files named by these observations are retained as exact members
+of `cybersand-010a-q3-generated-control-logs.zip`, rather than generated source
+checkout files. `ARCHIVED-LOGS.json` records each original path, byte count,
+SHA-256 and Git blob, together with the durable archive identity. All 25 members
+were independently read back and verified before removal from the checkout.
+The original failed and successful observations and their result records remain
+unchanged; the raw files also remain retrievable at immutable source commit
+`11c2e9c24c565f49def6eb471a8c4f982102ab90`. `FILES.json` binds the remaining
+tracked evidence and this archive index.

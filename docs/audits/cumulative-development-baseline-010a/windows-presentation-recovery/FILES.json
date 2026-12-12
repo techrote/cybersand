@@ -1,18 +1,15 @@
 {
-  "README.md": "cfcf4df7c30d525d625a7534d9a73f0e9ac32aa0ec35fd876db00bc3f920468c",
+  "ARCHIVED-LOGS.json": "ae1929e455a8bf713821ea70516adcc89a1ab79d5fbc57b9149f4d020e828c47",
+  "README.md": "53cfbab4b739a86b6487af90c4d75be1e4ae57eb9235fa25b8ba5dd495466669",
   "authoring-pair-order-review.json": "e3f0b25253be85554e1b3f2f39778f07ab0efb298f13fd8faa61bb50918ae548",
   "commands.json": "0d2d4b9e54d0a80282a828d47e75ab1bd5f0bd05cbe9b0ae7cd9b8fb078ef3ed",
   "local-runtime-identity.json": "607b4278847cd1c4bb81509b8424398d0e4c4a6d0b89261d5bd8e0dd938cfdd3",
   "observer-review.json": "f87254e8167e794efd144524376dde38ad86f0d6c03520376784ee904aa1c535",
   "original-q-paint-failure.json": "faa3a4161efca8307dae024d17abe0631e885b8e2729cf9d09c82664397bec50",
   "paint-observer-parse.json": "7f4edcd824dde6a0a17d3acac3c2d17c20abb5472e415f09c84d838159ca037e",
-  "paint-observer-parse.log": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8",
   "popup-full-fixture-parse.json": "76702e045272d998330eae67df0a20a3d4158e8ba5351da3a079fb6bc030058a",
-  "popup-full-fixture-parse.log": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8",
   "popup-input-review.json": "11b1b55a0892a73048d2f4adf59868a6fb8d8f97dbbe1a83e87c545e050d5579",
   "q2-windows-application-summary.json": "5017f1cf784b9256a35a92cb6f71a041e814c2b7285a9785cb591f779b436281",
   "retained-009-absorption-shader.diff": "3c5aef2385467fb9a9448f8d25bb2b39e960fb863f90851e27ebaea12057a1c6",
-  "source-review.json": "13b4ada0d1024bd6a9f317aabcea0505f903f9d4359f40764c3462001d748999",
-  "test_palette_material_domain.log": "992330e9661b73d9738c1e786b6634d635a7f181e82e4d730dee028b55dc3a5e",
-  "test_palette_shader_compile_bounds.log": "3254bdcd07d530d96f09228057f9736d54ac2654615aa23a975ad8ebeed45255"
+  "source-review.json": "13b4ada0d1024bd6a9f317aabcea0505f903f9d4359f40764c3462001d748999"
 }

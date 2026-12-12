@@ -11,3 +11,15 @@ The application consumer reported21/23 cases passed, while all23 actual engine p
 The mechanical boat boundary case had174 passing engine checks. Its dynamic reducer import omitted the reducer's sibling module directory. The harness now executes the unchanged original reducer through its ordinary CLI, preserving the independent reduction and all26 adverse controls. Re-reduction of the original actual Q log passes; the original Q report remains failed.
 
 `hosted-q-failures.json` preserves original status and exact failed commands. Local replay, original raw import failures, body identity, strict renderer refusal and actual-Q re-reduction are separate records here. All20 development custody/consumer controls pass. No native C++ source, compiled/build input or ordered52-input Workbench/SWARM definition changes. The next hosted application and delivery run must execute the corrected consumers; these records do not claim that run has passed.
+
+## Raw log custody
+
+Generated `.log` files named by these observations are retained as exact members
+of `cybersand-010a-q3-generated-control-logs.zip`, rather than generated source
+checkout files. `ARCHIVED-LOGS.json` records each original path, byte count,
+SHA-256 and Git blob, together with the durable archive identity. All 25 members
+were independently read back and verified before removal from the checkout.
+The original failed and successful observations and their result records remain
+unchanged; the raw files also remain retrievable at immutable source commit
+`11c2e9c24c565f49def6eb471a8c4f982102ab90`. `FILES.json` binds the remaining
+tracked evidence and this archive index.
