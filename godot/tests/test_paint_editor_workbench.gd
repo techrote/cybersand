@@ -2,6 +2,7 @@ extends SceneTree
 
 # Mounted ordinary Workbench gestures, native ACK and a fresh-process save.
 const Setup = preload("res://scripts/workbench_setup.gd")
+const AdmissionShapes = preload("res://scripts/workbench_paint_editor_shapes.gd")
 class FocusHost extends "res://scripts/main.gd":
 	var startup_observer: Callable
 	func _actor_window_has_focus() -> bool: return true
@@ -234,6 +235,12 @@ func gesture(tool: String,from: Vector2i,to: Vector2i,id: int=58,button: int=MOU
 	var move := InputEventMouseMotion.new()
 	move.position=local(to); move.relative=move.position-press.position
 	bench._world_input(move)
+	if tool == "Taper Line" and button == MOUSE_BUTTON_LEFT and DisplayServer.get_name() != "headless":
+		await process_frame
+		await RenderingServer.frame_post_draw
+		var plan: Dictionary = AdmissionShapes.line(from,to,editor.radius(),editor.extent(),16384,true)
+		check(editor._overlay._line_key==[from,to,editor.radius(),editor.extent(),true],"displayed Taper Line preview uses directed cache key")
+		check(plan.accepted and not editor._overlay._line_bounds_only and editor._overlay._line_spans==editor._overlay._cell_spans(plan.cells),"displayed Taper Line preview matches canonical cell spans")
 	var release := InputEventMouseButton.new()
 	release.button_index=button; release.pressed=false; release.position=local(to)
 	bench._world_input(release)
@@ -256,6 +263,17 @@ func frame(label: String) -> void:
 	await RenderingServer.frame_post_draw
 	check(root.get_texture().get_image().save_png(folder.path_join(label+".png"))==OK,"graphical framebuffer "+label)
 
+# Independent native capture of the directed shape, including untouched Empty cells.
+func taper_expected() -> PackedInt32Array:
+	var region := Rect2i(131,51,29,9)
+	var plan: Dictionary = AdmissionShapes.line(Vector2i(135,55),Vector2i(155,55),4,Vector2i(512,512),4096,true)
+	var ids := PackedInt32Array()
+	ids.resize(region.get_area())
+	for i: int in range(0,plan.cells.size(),2):
+		var p := Vector2i(plan.cells[i],plan.cells[i+1])-region.position
+		ids[p.y*region.size.x+p.x]=58
+	return ids
+
 func author() -> void:
 	var fresh: Dictionary=Setup.fresh(PackedInt32Array(bench.applied.liquid_policy),Vector2i(512,512))
 	check(bench.apply(fresh),"512 blank request")
@@ -264,6 +282,10 @@ func author() -> void:
 	await process_frame
 	check(bench.is_ancestor_of(editor) and editor.is_inside_tree()
 		and editor._overlay.get_parent()==host.world_view,"toolbar and overlay mounted")
+	bench._refresh_performance(host.tower_context)
+	check(bench.is_ancestor_of(bench._performance) and bench._performance.visible,"ordinary Workbench performance strip mounted")
+	check(bench._performance.text.contains("FPS ") and bench._performance.text.contains("frame ") and bench._performance.text.contains("Water ") and bench._performance.text.contains("workers "),"live snapshot performance fields present")
+	check(bench._performance_tick_hz==0.0,"paused tick rate does not imply simulation progress")
 	# The production workspace reparents this toolbar into its shelf, and the
 	# cumulative catalogue appends material IDs. Verify the exact native
 	# population instead of the predecessor's item count (which includes UI
@@ -285,6 +307,19 @@ func author() -> void:
 	await gesture("Rectangle",Vector2i(44,40),Vector2i(47,43),3)
 	await gesture("Brush",Vector2i(40,40),Vector2i(40,40),58,MOUSE_BUTTON_RIGHT)
 	await gesture("Line",Vector2i(50,55),Vector2i(70,63),77)
+	var taper_region := Rect2i(131,51,29,9)
+	var taper_before: PackedInt32Array = await capture(taper_region)
+	bench._brush.value=4
+	await gesture("Taper Line",Vector2i(135,55),Vector2i(155,55),58)
+	check(editor.last_receipt.get("status")=="completed","Taper Line native completion")
+	check(await capture(taper_region)==taper_expected(),"Taper Line directed native mask")
+	check(editor.undo(),"Taper Line Undo admitted")
+	await until(settled,"Taper Line Undo complete")
+	check(await capture(taper_region)==taper_before,"Taper Line Undo restores exact native IDs")
+	check(editor.redo(),"Taper Line Redo admitted")
+	await until(settled,"Taper Line Redo complete")
+	check(await capture(taper_region)==taper_expected(),"Taper Line Redo restores directed mask")
+	bench._brush.value=0
 	await gesture("Outline",Vector2i(80,40),Vector2i(90,50),81)
 	var outline: PackedInt32Array=await capture(Rect2i(80,40,11,11))
 	check(outline.size()==121 and outline[0]==81 and outline[60]==0,"outline preserves interior")
@@ -381,7 +416,9 @@ func author() -> void:
 	check(bench.applied.edits.size()<Setup.MAX_STAMPS,"construction capacity explicit")
 	check(bench.toggle_pause(),"play after edits")
 	await until(func()->bool:return int(host.simulation_worker.paint_state().tick)>0,"native tick advanced")
+	await until(func()->bool:return bench._performance_tick_hz>0.0,"completed native tickrate visible while playing",15000)
 	check(bench.toggle_pause(),"pause again")
+	await until(func()->bool:return bench._performance_tick_hz==0.0,"paused tickrate resets without mixing running sample",15000)
 	await process_frame
 	check(not editor.undo(),"simulation invalidates undo")
 	# A partial, unsavable suffix must not become saveable by changing settings
@@ -406,6 +443,7 @@ func reopen() -> void:
 	bench._name.text=SAVE_NAME
 	check(bench.load_setup(),"fresh-process named load")
 	if not await until(ready,"saved start installed"): return
+	check(await capture(Rect2i(131,51,29,9))==taper_expected(),"Taper Line persists across fresh-process reopen")
 	var mapped: PackedInt32Array=await capture(Rect2i(160,90,3,3))
 	check(mapped.size()==9 and mapped.count(131)==9,"fresh-process extended material persists")
 	var pasted: PackedInt32Array=await capture(Rect2i(44,44,8,8))

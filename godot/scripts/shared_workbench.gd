@@ -111,6 +111,7 @@ var _performance_backend := ""
 var _performance_tick := -1
 var _performance_started_usec := 0
 var _performance_tick_hz := -1.0
+var _performance_was_stopped := true
 var _last_cell := Vector2i(-1,-1)
 var _drag_button := 0
 var _pan := false
@@ -1582,13 +1583,14 @@ func _refresh_performance(context: Dictionary) -> void:
 		_performance.tooltip_text = _performance.text
 		_performance_started_usec = 0
 		_performance_tick_hz = -1.0
+		_performance_was_stopped = true
 		return
 	var generation := snapshot.render_world_generation
 	var tick := snapshot.tick_index
 	var backend := snapshot.backend_name
 	var reset := generation != _performance_generation or backend != _performance_backend or tick < _performance_tick
 	var stopped: bool = host.paused or snapshot.simulation_failed or not host.pending_microscenario_apply.is_empty()
-	if reset or stopped or _performance_started_usec == 0:
+	if reset or stopped or _performance_was_stopped or _performance_started_usec == 0:
 		_performance_generation = generation
 		_performance_backend = backend
 		_performance_tick = tick
@@ -1600,6 +1602,7 @@ func _refresh_performance(context: Dictionary) -> void:
 		_performance_tick_hz = float(tick-_performance_tick)*1000000.0/float(now-_performance_started_usec)
 		_performance_tick = tick
 		_performance_started_usec = now
+	_performance_was_stopped = stopped
 	var rate := "sampling" if _performance_tick_hz < 0.0 else "%.1f Hz" % _performance_tick_hz
 	var request := "Auto" if snapshot.native_worker_request <= 0 else str(snapshot.native_worker_request)
 	var workers := "%s requested / %d capacity" % [request,snapshot.scheduler_thread_capacity_hint]
