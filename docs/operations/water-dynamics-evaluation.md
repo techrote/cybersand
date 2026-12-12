@@ -49,3 +49,39 @@ The original owner angled and shallow-angle map saves have not been recovered.
 Synthetic incline fixtures must retain that label. The owner rejection of the
 earlier #977 evaluator remains in force; neither this integration correction
 nor a passing automated comparison substitutes for renewed physical acceptance.
+
+### Independent original-source witness
+
+The selections above run on the cumulative native implementation. They are
+**historical configuration selections within the current product**. The separate
+original-source witness runs the untouched #922 checkout and its own rebuilt
+native module, alongside the cumulative checkout and its corresponding module.
+Do not install the original module in the cumulative application.
+
+Run the retained external witness with both source-matched checkouts prepared:
+
+```sh
+python tools/water_dynamics/run_cumulative_fidelity.py \
+  /path/to/cumulative /path/to/original-922 /path/to/Godot /path/to/new-evidence
+```
+
+The reference must be commit `27d41d8b8512bab6220be3e6ae707499a44ba84c`
+and tree `9bbcecd916194401354f71018fdb64ea80dc0d9f`. The runner records
+source, native-file and engine hashes, rejects uncommitted application/native
+changes, and installs the same external observation script in both projects.
+It uses isolated user-data directories and the exact Git owner-canvas bytes.
+Windows CRLF checkout conversion is recorded explicitly; changes to geometry,
+whitespace or encoding are refused. The original Git fixture is never edited.
+
+The actual ordinary named Load path reconstructs the 1,530 authored stamps.
+The witness checks startup, six-worker native configuration, return from PF to
+Fast Lip, exact single-step acknowledgement, conserved Water quantity, and
+material/spill snapshots at ticks 0, 60, 120 and 300. Configuration and trajectory
+differences remain failed comparisons. The separate ordinary PF launch remains
+checked. Runtime files on disk are recorded here; delivery's loaded-module and
+source-coverage checks remain required. This is a bounded comparison and does
+not establish every Water state or the unrecovered original ramp's behavior.
+
+The [010A fidelity record](../audits/cumulative-feature-reconciliation-009/water-fidelity-010a.md)
+retains historical run identities, the earlier pre-simulation failure, exact
+owner fixture coverage and the limits of each comparison.

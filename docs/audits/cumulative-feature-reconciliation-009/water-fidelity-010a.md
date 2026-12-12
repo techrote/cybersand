@@ -1,0 +1,187 @@
+---
+title: Cumulative 010A original Water fidelity intake and comparator
+status: Current
+document-kind: audit
+scope: Original Claude source authentication, bounded launch recovery, historical artifacts and resulting-source comparison boundaries
+last-reviewed: 2026-12-12
+related-documents: [water-recovery.md, ../../operations/water-dynamics-evaluation.md, ../../operations/workbench-water-lab.md]
+---
+
+# Cumulative 010A Water fidelity
+
+The cumulative product keeps its complete Water Lab and native ownership. The
+010A Water source checkpoint restores the explicit original Fast Lip launch
+policy and staging order. It does not replace the cumulative native law with an
+older extraction. Historical profiles in the cumulative product and the
+independent original-source comparison are different forms of evidence.
+
+The source correction is `855be99e9440be1159d0d7189f21deb02e86ced2`, tree
+`b3cfabfb1e84d90a3d4940bdda8a8387072289c0`, based on #976 handover
+`0622eada8ac16ab5d67857ccc27a6a5e482a74b0`. It changes three application
+files and their three canonical Water documents; no native or extension input
+changes. Runtime qualification belongs to the resulting cumulative integration,
+including later mechanical and vehicle native changes.
+
+## Authenticated lineages
+
+Live repository intake on 12 December 2026 confirmed these heads and dispositions.
+The existing [009 recovery record](water-recovery.md) identifies the retained
+native and interface implementations in detail.
+
+| Original or donor | Authenticated source | Disposition relevant to this recovery |
+| --- | --- | --- |
+| [#672](https://github.com/techrote/cybersand/pull/672) exposed-face spill | `5c415245b6ccf45168a60f0afb5e3626618795b7` | Merged; retained native spill and controls |
+| [#676](https://github.com/techrote/cybersand/pull/676) ledge/deep slosh/crest | `57de8e73f93f10e63761b7e8d2430ddafcb970cb` | Merged; retained sheet, coyote and deep response |
+| [#677](https://github.com/techrote/cybersand/pull/677) ramp/gameplay | `f83e959e5ff2a5d14d8543c2e32a8f5666b1317f` | Merged; retained gameplay options/floor response |
+| [#678](https://github.com/techrote/cybersand/pull/678) full-face/downhill | `2beee34807b74a157eadce1adbbf12adab0c39bd` | Merged; retained full-face and fall-speed behavior |
+| [#679](https://github.com/techrote/cybersand/pull/679) Wave/Oil | `e0817d3fe5b83e69b8fd42b4f522788ac4c4c814` | Merged original historical reference |
+| [#920](https://github.com/techrote/cybersand/pull/920) PressureFlow | `cedeb5d48e85c7229dc8f92401d1cbfca4454e3d` | Merged as `05e8049054bc3b7ef8c87a809ffd1c57fcba972e`; accepted ordinary PF launch preserved |
+| [#922](https://github.com/techrote/cybersand/pull/922) original Fast Lip | `27d41d8b8512bab6220be3e6ae707499a44ba84c` | Open; exact original-source comparator, not an accepted-main declaration |
+| [#929](https://github.com/techrote/cybersand/pull/929) reconciliation | `a05c1ef49eecbc202de0f963c48a4652d4d85bc2` | Draft/HOLD; useful source donors `260e8242b4af6c49f5a678cc7d5f627e80bc4751` and `52e06d60946c938820e3a32f9a597193527d9338` already recovered by 009 |
+| [#947](https://github.com/techrote/cybersand/pull/947) Water Dynamics | selected `54f5c6262127045820db8b59e403685b62487d77` | Selected product retained; live head `9f42706e0dab7921290af0010604144bda4e8294` remains Draft/HOLD |
+| [#977](https://github.com/techrote/cybersand/pull/977) reduced evaluator and correction | `676dc22503259c91a481960459f607027d270d0f` | Draft/HOLD; owner rejection retained, launch residuals selected only |
+
+The requested #672–#679 range is not entirely Water: #673 and #674 are SWARM
+work, and live #675 PR/issue lookups returned not found. They are not fabricated
+Water donors. The original #922 tree is
+`9bbcecd916194401354f71018fdb64ea80dc0d9f`.
+
+## Concrete launch discrepancies and retained product
+
+The rejected reduced evaluator did not reproduce the complete original launch:
+the initial Water policy and preset application order differed. Matching coast,
+rounds, throw speed and budget alone cannot establish behavioral fidelity.
+
+The bounded 010A change carries the useful correction from #977
+`95cf1722e3a61c39e790e3d64e59e22ece589624` into the richer cumulative tree:
+
+- Plain `--workbench` retains PF bulk, pour 8 and inertia, including the current
+  compartment-capacity parser and native refusal behavior.
+- Explicit `--workbench --claude-fast-lip` retains gameplay Wave, applies the
+  four original overrides and preserves the FreeMass carrier during initial
+  owner-policy selection. Recovery and caller-selected options keep priority.
+- Both the direct Fast Lip button and gallery profile 6 stage gameplay first,
+  then overrides, then enable Wave. Pending Apply still refuses concurrent
+  staging. The native acknowledgement still controls whether settings apply.
+- The twelve cumulative Water profiles, numeric PF pour 0–32, capacity controls,
+  Water Lab tabs, raw reference, shared instrumentation and scene navigation
+  remain in place. No old narrow-extraction UI replaces them.
+
+The resulting Water panel is byte-identical to corrected #977 blob
+`79c7623f3890da8fb670e122022a42c1e5309c01`; the other cumulative files receive
+small selective hunks. Native high-rate capacity, cancellation and apply/retain
+contracts stay owned by the existing native implementation. The historical
+four-value selection inside the cumulative product is **not** an original DLL.
+
+## Genuine historical comparator evidence
+
+The [historical native comparison run](https://github.com/techrote/cybersand/actions/runs/48919232187)
+at carrier `4f0500608e39fc5380aab05cd5634122eae4ed83` rebuilt original #679
+and exact #922 source. Job `150453925254` succeeded. Its artifact
+`16593011755` was downloaded and independently hashed:
+SHA-256 `9caaed33f8026b9331344727f9081f1e0d67979b79f8212c410d3d683646be1a`.
+
+The unchanged `native/bench/wave_waterwall.cpp` apparatus ran `flat_surge`,
+`uphill_surge`, `reservoir`, `falls` and `tank`, at gameplay and Fast Lip points,
+six workers, 600 ticks, with snapshots every 60 ticks. All ten #679/#922 pairs
+matched physical metric rows, release metrics, all eleven frame hashes and the
+final state hash exactly. Timing and scheduler work counters were recorded
+separately from physical equality. These synthetic incline scenarios are not
+the unrecovered owner ramp. This result establishes that bounded original-source
+comparison only; it does not transfer to the later cumulative native tree.
+
+An independent [original #922 Windows build](https://github.com/techrote/cybersand/actions/runs/48919013368)
+at carrier `03353915dd090f1ed720586bcb1bd26595495ef1` produced a rebuilt
+reference, rather than relying on the historical committed LFS runtime whose
+source binding was uncertain. Downloaded reference artifact `16592424712`
+has outer SHA-256
+`68d43a0a3397b2640536e6d0322606758db4685af7cd7c0ae55137553d75d325`.
+
+| Reference component | Exact identity |
+| --- | --- |
+| Native DLL | 7,020,032 bytes; SHA-256 `b5b34a7f2c598e025995dd37021952204030975b28a165aa8a0e9f1c6cd15514` |
+| Build receipt | `PUBPRES-RUNTIME.json`, SHA-256 `a0c3f7c969a46b82f8d63ea3d1b5e6442ec6cc9f57015dc8364391f95b02cc92` |
+| Candidate provenance | SHA-256 `9fdda78eb1fdf980c74216f8eab5d537304dc61af7a1c55cc0e54c75c9908225`; 116 declared source inputs |
+| Dependency receipt | SHA-256 `d27724d8bb6ceb358925633450209a2d0953c2064b905c160c54c05bf9f99514` |
+| godot-cpp commit/tree | `101ae38034304346a46ea9ea84ae156d3e860496` / `1a7d1ea86a686531bde1db3538dda04b609fcc59` |
+| Recorded compiler | Clang 23.1.0; successful build, no toolchain drift allowance |
+
+Archive/member hashes above were checked locally. At this checkpoint the build
+receipt's entire 116-input coverage has not been independently rehashed from
+Git; the initial partial-clone attempt timed out. A runtime source-coverage
+claim must record its completed verification separately. Original MSVC tests
+reported 81/81 in the hosted run. Corrected #977 app fixtures passed, but the
+paired owner comparison did not reach simulation.
+
+## Exact original owner maps and missing populations
+
+| Fixture | Authenticated identity | Recovery and limits |
+| --- | --- | --- |
+| `water-silly-adv2-canvas.txt` | SHA-256 `10124fe9a7fac8e483554e2b7d1afc35e0466a10d121ca0014c08948a723f276` | Original #922 Git bytes recovered; 1280×1024, 1,530 stamps, 29,325,255 Water units; ordinary named-Load witness exports `setup-claude-water-silly-adv2.json` |
+| `setup-water-wall.json` | SHA-256 `925096d1e9984b855b5465309ef12869a47e29052e0cabd5a25788a051b77107` | Original 10,740-byte owner save identified; previous #977 refusal at generator fingerprint is retained. Do not rewrite fingerprint `73ab32670533af11` to fabricate compatibility |
+| Original #677 owner ramp | SHA-256 `7aba8a47c926cc1911bc4ee519179c595b686692d5c78db8f103b8b62d311acb` | Historical 2048² / 9,773,895 Water-unit identity known; actual owner save not recovered |
+| `setup-oil-impinge.json` | SHA-256 `1fef170c458ea3928706a05d67295ff1da7ecf5923b498b990bde32b9b6b4ed2` | Recovered from original #679 evaluator; 4,584 bytes. Preserve its historical policy/format; no current-load qualification claimed |
+| Angled/shallow-angle Waterwall owner saves | Not recovered | Remain missing; synthetic replacements must retain that label |
+
+The original #677 and #678 hosted portable archives contained no maps directory.
+The #679 archive contained only the Oil map above. Searches of the saved owner
+files found the original vertical Waterwall save but not the original ramp or
+angled/shallow-angle saves. This is a bounded recovery result, not evidence that
+the owner never had those files.
+
+## Failed original comparison and corrected apparatus boundary
+
+The first paired Windows attempt, job `150455155512` in run `48919013368`,
+failed at `RuntimeError: original canvas bytes differ` before simulation.
+Original and corrected Git fixture blobs have the same exact SHA-256. Windows
+checkout line endings are the concrete suspected cause; the failed run did not
+record enough raw bytes to claim that diagnosis proved. Its retained evidence
+artifact `16592952661` has independently verified SHA-256
+`65bbaedd498d59f1bef5a95bd7d02d46de05f53662f51d8bd2cdf239ae868f7f`.
+
+`tools/water_dynamics/run_cumulative_fidelity.py` now obtains the canonical
+fixture from each exact Git revision, checks both against the pinned original
+hash, records each raw checkout hash, and accepts only identity or exact CRLF
+conversion. It materializes the original Git bytes externally for both apps;
+it does not edit an owner map, relax geometry equality, normalize simulator
+readback or alter a physical oracle. Adverse checks reject extra whitespace,
+changed geometry, bare carriage returns, BOMs and missing/duplicate terminals.
+
+The external witness `claude_fidelity_probe.gd` is copied byte-for-byte from
+#977 `676dc22503259c91a481960459f607027d270d0f`, Git blob
+`1c0bea05f8bedac76c4bd16f16617cb86220d5a7`, SHA-256
+`04b4cf48d45a23f1d58874a52a553296cc9b7824d6d5ba5977a52cdf4b319aa1`.
+It runs unchanged on exact #922 and the cumulative checkout, observes real
+Workbench ownership, uses ordinary named save/Load, and steps the owner canvas
+to ticks 0/60/120/300 with six workers. Full observed configuration, material
+SHA, total quantity, Water cells, rounds and spill counters compare exactly.
+Startup and PF-return are separate paired cases; the normal current PF entry
+has its own check. Per-run logs, commands, outcomes and identities survive any
+mismatch. These observations do not include every native hidden field.
+
+At this source checkpoint the harness adverse checks and Python compilation
+pass. The resulting-source paired runtime campaign remains to be executed on
+the frozen cumulative build. A passing current-profile test or the historical
+#679/#922 comparison must not be substituted for that campaign.
+
+## Preserved failures and admission limits
+
+The existing 009 standalone Wave result was 34/34; spill was 45/47. The retained
+failures include disabled-spill physical hash `a5e14a56ac287996` versus
+`844fd61f59021a8a`, and stream-draw-off physical hash `da3e0ecfe8efbf99`
+versus `52e829f3cb1be141`. Matching observed state/content hashes at those
+points do not waive their physical-hash failures or prove the complete cause.
+The same mismatch existed before M5. No pins or tests are weakened here.
+
+The owner's rejection of reduced #977 physical behavior remains active. The
+source correction, original-source comparison and eventual product execution
+are separate obligations. PressureFlow spiking, oscillation, connected-column,
+fast-gas and C2048 capacity limitations remain recorded. Workbench authored
+saves are recipes, not complete evolved Wave momentum checkpoints; compare
+fresh authored resets. A safe Wave-to-PF refusal on overfilled state must remain
+visible. No Wave research programme or PF redevelopment is commissioned here.
+
+For development admission, working ordinary Workbench, faithful source/runtime
+binding, accessible Water controls and safe refusals are mandatory product
+conditions. Renewed physical preference and unfinished experimental numerical
+work remain explicit owner decisions; they are not silently marked complete.
