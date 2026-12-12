@@ -35,6 +35,7 @@ jobs:
       publish_runtime: ${{ steps.request.outputs.publish_runtime }}
       runtime_run: ${{ steps.request.outputs.runtime_run }}
       runtime_attempt: ${{ steps.request.outputs.runtime_attempt }}
+      paint_trace: ${{ steps.request.outputs.paint_trace }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -59,7 +60,7 @@ jobs:
 
   runtime:
     needs: request
-    if: needs.request.outputs.mode != 'disabled'
+    if: needs.request.outputs.mode != 'disabled' && needs.request.outputs.paint_trace != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
@@ -130,6 +131,67 @@ jobs:
         with:
           name: baseline010-build-evidence-${{ matrix.platform }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: build/baseline010-build-evidence/
+          if-no-files-found: warn
+          retention-days: 90
+
+  paint_trace:
+    name: Diagnostic only - original Windows PAINT observation
+    needs: request
+    if: needs.request.outputs.paint_trace == 'true'
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - name: Preserve exact source bytes before checkout
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Retrieve the genuine frozen Windows producer without rebuilding
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.request.outputs.runtime_run }}
+          name: baseline010-runtime-windows-${{ needs.request.outputs.runtime_run }}-${{ needs.request.outputs.runtime_attempt }}
+          path: build/baseline010-runtime
+      - name: Authenticate the pinned engine and retained Windows backend
+        shell: pwsh
+        run: |
+          git lfs install --local
+          $Includes = python tools/development_baseline010/package.py required-lfs --platform windows
+          if ($LASTEXITCODE -ne 0) { throw 'Committed payload inventory failed' }
+          git lfs pull --include="$Includes" --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Required committed assets were not materialized' }
+          curl.exe --fail --location --retry 3 --max-time 300 --output "$env:RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine archive download failed' }
+          python tools/development_baseline010/prepare_engine.py --archive "$env:RUNNER_TEMP/godot.zip" --evidence build/baseline010-paint-trace-engine.json
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine authentication failed' }
+      - name: Stage the complete cumulative source with original producer custody
+        shell: pwsh
+        run: |
+          python tools/development_baseline010/package.py stage --runtime build/baseline010-runtime --output build/baseline010-paint-trace-source
+          if ($LASTEXITCODE -ne 0) { throw 'Exact source/runtime staging failed' }
+      - name: Observe original PAINT with unchanged assertions and deadlines
+        shell: pwsh
+        run: |
+          python tools/development_baseline010/trace_paint.py --godot "$env:GODOT_BIN" --package build/baseline010-paint-trace-source --runtime build/baseline010-runtime --output build/baseline010-paint-trace
+          if ($LASTEXITCODE -ne 0) { throw 'Original PAINT diagnostic failed; preserve the actual failure and trace' }
+      - name: Retain immediate diagnostic evidence without delivery or publication credit
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: baseline010-paint-trace-windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/baseline010-paint-trace-engine.json
+            build/baseline010-paint-trace/
           if-no-files-found: warn
           retention-days: 90
 

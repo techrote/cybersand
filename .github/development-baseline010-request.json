@@ -2,8 +2,8 @@
   "schema": 1,
   "mission": "CUMULATIVE-DEVELOPMENT-BASELINE-010A",
   "mode": "reuse",
-  "deliver": true,
-  "canonical_registry": true,
+  "deliver": false,
+  "canonical_registry": false,
   "additional_application_cases": [
     {
       "name": "mechanical-contact-roster-frontier",
@@ -114,8 +114,8 @@
       "graphical": false
     }
   ],
-  "disposition": "Q4: qualify the exact cumulative application with genuine S3 ae8c4270/run48937988579/attempt1 and unchanged299 compiled/build plus52 definition inputs. Preserve all S2/Q1/Q2/Q3 outcomes. Always execute the unchanged strict original922 comparator and retain its full whole-record identity FAIL and actual exit1. Independently require the exhaustive source-derived bounded development-fidelity assessment; missing or unexpected differences refuse. Freshly execute every original canonical, ordinary, native/CLI, palette and extracted portable gate. Publish only the leased candidate through the unchanged eight-path frontier, then independently execute the principal final-source Windows package. Mainline merge, universal solver qualification and owner physical acceptance remain unauthorized. The evaluator explicitly selects only palette masks31/30/7 via baseline010, with measured31/7 and full-shader Configure reversals. Preserve the unchanged23 application processes and original686/59/batch2 palette populations; add only the two120s resource/policy fixtures. The existing source default, all-mask diagnostic, native inputs and original deadlines remain unchanged.",
-  "publish_runtime": true,
+  "disposition": "Bounded original Windows PAINT author diagnostic only. Reuse genuine S3 ae8c4270/run48937988579/attempt1 after full299 compiled/build and52 definition equality. Stage the complete current cumulative product; retain original process ownership, fixture predicates and deadlines, plus read-only operation observations. Preserve actual failed exit and raw trace. No full application/canonical qualification, portable release, runtime publication, mainline merge, numerical or performance acceptance is authorized by this diagnostic.",
+  "publish_runtime": false,
   "producer": {
     "run_id": 48937988579,
     "run_attempt": 1,
@@ -124,5 +124,6 @@
       "linux": "534d175268eaa8a6b992dad1c2676379d69bc576d76e92164182dab2cbc23086",
       "windows": "06a82de0a1300b75f8d9156638854d061f6da8b596c2165e6803140a370681ad"
     }
-  }
+  },
+  "paint_trace": true
 }
