@@ -28,6 +28,54 @@
       "script": "test_cumulative_mechanical_workbench.gd",
       "marker": "CUMULATIVE_MECHANICAL_WORKBENCH ",
       "graphical": true
+    },
+    {
+      "name": "cumulative-vehicle-navigation",
+      "script": "test_cumulative_vehicle_navigation.gd",
+      "marker": "CUMULATIVE_VEHICLE_NAVIGATION ",
+      "graphical": true
+    },
+    {
+      "name": "cumulative-vehicle-water-controls",
+      "script": "test_cumulative_vehicle_water_controls.gd",
+      "marker": "CUMULATIVE_VEHICLE_WATER_CONTROLS ",
+      "graphical": true
+    },
+    {
+      "name": "pixeltanks-cumulative-water",
+      "script": "pixeltanks/test_cumulative_water_configuration.gd",
+      "marker": "PIXELTANKS_CUMULATIVE_WATER ",
+      "graphical": false
+    },
+    {
+      "name": "water-original-fixture",
+      "script": "test_water_original_fixture.gd",
+      "marker": "WATER_ORIGINAL_FIXTURE ",
+      "graphical": false
+    },
+    {
+      "name": "water-original-access",
+      "script": "test_water_original_access.gd",
+      "marker": "WATER_ORIGINAL_ACCESS ",
+      "graphical": false
+    },
+    {
+      "name": "m5-native-contact-support",
+      "script": "test_object_shard_m5_native_contact_support.gd",
+      "marker": "M5_RENAISSANCE_NATIVE_CONTACT ",
+      "graphical": false
+    },
+    {
+      "name": "m5-cut-geometry-boundaries",
+      "script": "test_object_shard_m5_cut_geometry_boundaries.gd",
+      "marker": "M5_RENAISSANCE_CUT_GEOMETRY_RESULT ",
+      "graphical": false
+    },
+    {
+      "name": "m5-continuing-mixed",
+      "script": "test_object_shard_m5_continuing_mixed.gd",
+      "marker": "M5_RENAISSANCE_MIXED_RESULT ",
+      "graphical": false
     }
   ],
   "disposition": "Infrastructure prepared; root will explicitly freeze source and arm actual builds. No mainline merge.",

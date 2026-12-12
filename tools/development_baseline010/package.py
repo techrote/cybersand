@@ -31,16 +31,11 @@ RAPIER = {
 }
 POINTER = re.compile(rb"version https://git-lfs.github.com/spec/v1\noid sha256:([0-9a-f]{64})\nsize ([0-9]+)\n")
 SOURCES = (
-    "godot", "examples/worldgen", "materials/catalogue/generated",
+    "godot", "native", "tools", "Makefile", "examples/worldgen", "materials/catalogue/generated",
     "THIRD_PARTY_NOTICES.md", "LICENSE_STATUS.md",
     "third_party/godot-runtime.lock.json", "third_party/native-toolchain.lock.json",
     "third_party/rapier-bvh-build.lock.json", "third_party/patches/rapier-0.35.1-cooperative-bvh-join.patch",
-    "tools/admission_003/stability008", "tools/admission_003/performance_purge_007/collect_windows_metrics.ps1",
-    "tools/development_baseline010", "tools/ci/check_windows_package_modules.ps1",
-    "tools/pubpres_playability_build/process_owner.py", "tools/swarm45/runtime_custody.py",
-    "tools/water_dynamics", "native/bench/data/pf_renaissance", "native/bench/data/water_dynamics",
-    "native/experiments/terramechanics", "tools/pixeltanks", "tools/machinery_lab",
-    "native/bench/wave_waterwall.cpp", "docs/operations/workbench-water-lab.md",
+    "docs/operations/workbench-water-lab.md",
     "docs/operations/water-dynamics-evaluation.md",
     "docs/operations/cumulative-feature-reconciliation-009/feature-register.md",
     "docs/operations/cumulative-feature-reconciliation-009/feature-register.json",
@@ -195,6 +190,11 @@ def build_windows(args) -> dict:
     for engine in (args.engine, console):
         shutil.copyfile(engine, target / engine.name)
     vc_sha = generic.stage_vc_runtime(args.vc_runtime, target)
+    license_recovery = args.vc_runtime.parent / "LICENSE-RECOVERY.json"
+    committed_recovery = c.ROOT / "tools/pubpres_final/dependency-capture/LICENSE-RECOVERY.json"
+    c.require(license_recovery.is_file() and c.sha(license_recovery) == c.sha(committed_recovery),
+              "Licensed dependency recovery record differs from the committed capture")
+    shutil.copyfile(license_recovery, target / "provenance/LICENSE-RECOVERY.json")
     launcher_source = c.ROOT / "tools/admission_003/stability008/Launch.ps1"
     launcher = launcher_source.read_text(encoding="utf-8")
     old = "$ordinaryArguments += @('--','--workbench',('--workbench-pressure-gas-capacity='+$capacity))"
@@ -222,6 +222,12 @@ def build_windows(args) -> dict:
          "gas_capacity": 2048, "omit_capacity_argument": False, "environment": {"CYBERSAND_PAINT_NATIVE_SLICES": "1", "CYBERSAND_PAINT_NATIVE_BURST": "1"}, "arguments": []},
         {"name": "capacity-c1024", "description": "Historical capacity boundary control; original stress failure retained",
          "gas_capacity": 1024, "omit_capacity_argument": False, "environment": {"CYBERSAND_PAINT_NATIVE_SLICES": "0", "CYBERSAND_PAINT_NATIVE_BURST": "0"}, "arguments": []},
+        {"name": "pixeltanks", "description": "PixelTanks: Amphibious Transition Laboratory with Amphibian; Water controls apply to its own native World",
+         "gas_capacity": 1024, "omit_capacity_argument": True, "environment": {"CYBERSAND_PAINT_NATIVE_SLICES": "0", "CYBERSAND_PAINT_NATIVE_BURST": "0"},
+         "arguments": ["--pixeltanks-mechanogenesis", "--pixeltanks-world=amphibious", "--pixeltanks-vehicle=amphibian"]},
+        {"name": "pixelboats", "description": "PixelBoats: Inlet Runner in Wavy Boats inlet; select Water profile after Create or Restart",
+         "gas_capacity": 1024, "omit_capacity_argument": True, "environment": {"CYBERSAND_PAINT_NATIVE_SLICES": "0", "CYBERSAND_PAINT_NATIVE_BURST": "0"},
+         "arguments": ["--pixelboats"]},
     ]
     c.write(target / "profiles.json", profiles)
     launchers = {
@@ -231,6 +237,7 @@ def build_windows(args) -> dict:
         "006CAPACITY-CONTROL.bat": "-Benchmark -Profile capacity-c1024 -Fixture capacity -MinimumTicks 120",
         "007CLAUDE-FAST-LIP.bat": "-Profile claude-fast-lip", "008NATIVE-PAINT.bat": "-Profile native-slices",
         "009SCALAR-PAINT.bat": "-Profile candidate",
+        "010PIXELTANKS.bat": "-Profile pixeltanks", "011PIXELBOATS.bat": "-Profile pixelboats",
     }
     for name, switches in launchers.items():
         (target / name).write_bytes(('@echo off\r\nsetlocal\r\nset "PSModulePath="\r\n'

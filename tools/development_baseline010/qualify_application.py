@@ -10,11 +10,21 @@ import argparse
 import importlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+import subprocess
 import sys
 
 import common as c
 import package as pack
+
+ORIGINAL_M5_REDUCERS = {
+    "test_object_shard_m5_native_contact_support.gd":
+        ("tools/objectshard_m5/native_debris/reduce_native_contact_support.py", (), "adverse_controls", 21),
+    "test_object_shard_m5_cut_geometry_boundaries.gd":
+        ("tools/objectshard_m5/synthesis_qualification/reduce_cut_geometry_boundaries.py", ("--adverse",), "adverse_controls", 22),
+    "test_object_shard_m5_continuing_mixed.gd":
+        ("tools/objectshard_m5/synthesis_qualification/reduce_continuing_mixed.py", ("--adverse",), "adverse_rejections", 28),
+}
 
 
 def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
@@ -162,9 +172,18 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
             try:
                 c.require(isinstance(label, str) and label.replace("-", "").isalnum(), "Invalid supplemental case label")
                 script = case["script"]
-                c.require(Path(script).name == script and script.endswith(".gd"), "Supplemental case must name a committed Godot test")
-                entry, location, process = execute(label, ("--script", "res://tests/" + script), case_env(label),
-                    graphical=bool(case.get("graphical", False)), timeout=600)
+                relative = PurePosixPath(script)
+                c.require(not relative.is_absolute() and relative.as_posix() == script and
+                          not {".", ".."}.intersection(relative.parts) and "\\" not in script and ":" not in script and
+                          script.endswith(".gd") and (package / "godot/tests" / script).is_file(),
+                          "Supplemental case must name a committed Godot test within res://tests")
+                env = case_env(label)
+                env["CYBERSAND_COUPLED_VEHICLES_OUTPUT"] = str(output / label / "observations")
+                flags = ("--script", "res://tests/" + script)
+                if script in ORIGINAL_M5_REDUCERS:
+                    flags += ("--", "--rapier-production-owned")
+                entry, location, process = execute(label, flags, env,
+                    graphical=bool(case.get("graphical", False)), timeout=1200 if script in ORIGINAL_M5_REDUCERS else 600)
                 receipt = original.terminal_marker(location / process["log"], case["marker"])
                 successful_receipt(receipt)
                 entry["receipt"] = receipt
@@ -174,6 +193,34 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
                     reduction = reducer.reduce_report(reducer.read_report(location / process["log"]))
                     c.write(location / "original-persistence-reduction.json", reduction)
                     entry.update(independent_reduction=reduction, reducer_sha256=c.sha(reducer_path))
+                if script in ORIGINAL_M5_REDUCERS:
+                    relative, arguments, adverse_key, adverse_count = ORIGINAL_M5_REDUCERS[script]
+                    reducer_path = c.ROOT / relative
+                    reduced = location / "original-m5-reduction.json"
+                    command = [sys.executable, str(reducer_path), str(location / process["log"]),
+                               "--output", str(reduced), *arguments]
+                    with (location / "original-m5-reducer.log").open("w", encoding="utf-8") as stream:
+                        completed = subprocess.run(command, cwd=c.ROOT, stdout=stream, stderr=subprocess.STDOUT, timeout=180)
+                    c.require(completed.returncode == 0, "Original M5 independent reducer refused actual engine evidence")
+                    reduction = json.loads(reduced.read_text(encoding="utf-8"))
+                    c.require(reduction.get("ok") is True and len(reduction.get(adverse_key, [])) == adverse_count,
+                              "Original M5 independent/adverse population was incomplete")
+                    entry.update(independent_reduction=reduction, reducer_sha256=c.sha(reducer_path),
+                                 reducer_log_sha256=c.sha(location / "original-m5-reducer.log"), reducer_command=command)
+                if script in ("test_cumulative_vehicle_navigation.gd", "test_cumulative_vehicle_water_controls.gd"):
+                    c.require(receipt.get("native_sha256") == build["native_sha256"], "Vehicle witness executed a different native binary")
+                if script == "test_cumulative_vehicle_navigation.gd":
+                    c.require(receipt.get("source_revision") == source["source_commit"] and
+                              receipt.get("same_ordinary_application_process") is True,
+                              "Vehicle navigation did not preserve the exact ordinary process/source witness")
+                    captures = receipt.get("captures", [])
+                    c.require(len(captures) >= 2, "Vehicle navigation did not retain both actual rendered captures")
+                    entry["captures_sha256"] = {}
+                    for name in captures:
+                        capture = Path(name).resolve()
+                        c.require(capture.is_relative_to(location.resolve()) and capture.is_file() and
+                                  capture.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"), "Missing or foreign vehicle framebuffer capture")
+                        entry["captures_sha256"][capture.relative_to(location).as_posix()] = c.sha(capture)
             except Exception as error:
                 failure(label, error)
             save()

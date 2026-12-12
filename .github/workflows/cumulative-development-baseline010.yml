@@ -45,6 +45,7 @@ jobs:
         run: |
           python3 tools/ci/check_ci_provider_policy.py
           python3 -m unittest discover -s tools/development_baseline010 -p 'test_*.py' -v
+          python3 -m unittest discover -s tools/ci -p test_retained_windows_licenses.py -v
       - name: Validate the explicit current-source request
         id: request
         run: python3 tools/development_baseline010/request.py
