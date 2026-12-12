@@ -235,6 +235,12 @@ func gesture(tool: String,from: Vector2i,to: Vector2i,id: int=58,button: int=MOU
 	var move := InputEventMouseMotion.new()
 	move.position=local(to); move.relative=move.position-press.position
 	bench._world_input(move)
+	if tool == "Taper Line" and button == MOUSE_BUTTON_LEFT and DisplayServer.get_name() != "headless":
+		await process_frame
+		await RenderingServer.frame_post_draw
+		var plan: Dictionary = AdmissionShapes.line(from,to,editor.radius(),editor.extent(),16384,true)
+		check(editor._overlay._line_key==[from,to,editor.radius(),editor.extent(),true],"displayed Taper Line preview uses directed cache key")
+		check(plan.accepted and not editor._overlay._line_bounds_only and editor._overlay._line_spans==editor._overlay._cell_spans(plan.cells),"displayed Taper Line preview matches canonical cell spans")
 	var release := InputEventMouseButton.new()
 	release.button_index=button; release.pressed=false; release.position=local(to)
 	bench._world_input(release)
@@ -396,7 +402,9 @@ func author() -> void:
 	check(bench.applied.edits.size()<Setup.MAX_STAMPS,"construction capacity explicit")
 	check(bench.toggle_pause(),"play after edits")
 	await until(func()->bool:return int(host.simulation_worker.paint_state().tick)>0,"native tick advanced")
+	await until(func()->bool:return bench._performance_tick_hz>0.0,"completed native tickrate visible while playing",15000)
 	check(bench.toggle_pause(),"pause again")
+	await until(func()->bool:return bench._performance_tick_hz==0.0,"paused tickrate resets without mixing running sample",15000)
 	await process_frame
 	check(not editor.undo(),"simulation invalidates undo")
 	# A partial, unsavable suffix must not become saveable by changing settings
