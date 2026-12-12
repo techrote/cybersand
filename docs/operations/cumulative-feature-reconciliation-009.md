@@ -10,7 +10,7 @@ related-documents: [cumulative-stability008.md, parallel-portfolio-convergence-0
 
 # Cumulative feature reconciliation 009
 
-## Retained 009 mandate and source authority
+## Current mandate and source authority
 
 The current delivery mandate is [010A](cumulative-development-baseline-010a.md). It keeps this complete source/register, authorizes genuine candidate runtime delivery and admits usable vehicles without waiting for definitive M5 completion. The permissions and ordering below record 009's original scope.
 
@@ -30,10 +30,12 @@ The earlier 008 executable used application source `5418b00bc9a997278a8f2eae5934
 
 ## Published engineering checkpoints
 
-[Draft PR #976](https://github.com/techrote/cybersand/pull/976) compares this one
-branch against the retained #974 stability branch. These are successive source
-checkpoints; source integration and the exact executed qualification below have
-separate scopes.
+[Draft PR #976](https://github.com/techrote/cybersand/pull/976) compared this one
+branch against the retained #974 stability branch during 009. On 12 December,
+010A retargeted the same PR to accepted main for complete development-baseline
+review; both retained histories remain ancestors. The table below records 009
+source checkpoints, with their original executed qualification kept separately
+scoped.
 
 | Checkpoint | Published commit | Tree | Scope |
 |---|---|---|---|
