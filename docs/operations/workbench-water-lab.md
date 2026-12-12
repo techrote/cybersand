@@ -98,7 +98,7 @@ The pour rate now exposes the admitted 0–32 range. Wave Fast Lip reproduces th
 #922 parameter point (3 rounds, coast 256, throw 512, 1024 releases); balanced
 lip (2 rounds, coast 128, throw 384, 512 releases) is an unqualified candidate.
 High-rate Wave spill uses a bounded 32768-slot pool; ordinary gameplay Wave and
-all launch defaults are unchanged. Fast lip drain is also a direct button on the Wave tab; Raw Wave (profile 11) is the historical v2 spill-off reference with ballistics disabled. Applied PF bulk, pour, inertia and allocated pool are reported from native readback, not staged requests. A profile does not modify worker count,
+all launch defaults are unchanged. Fast lip drain is also a direct button on the Wave tab; Raw Wave (profile 11) is the historical v2 spill-off reference with ballistics disabled. Applied PF bulk, pour, inertia and allocated pool are reported from native readback, not staged requests. The dedicated `--workbench --claude-fast-lip` evaluator restores Claude #922's initial Fast Lip/FreeMass selection; plain `--workbench` retains accepted main's PF launch. Both the direct Fast lip drain button and gallery Fast Lip use Claude's original staging order. A profile does not modify worker count,
 other material assignments, or introduce a new simulation owner.
 
 Historical donor short-run comparison (not qualification of 001C): [native campaign reduction](../audits/water-dynamics-006/campaign-47511385100.md). Balanced Lip increases drainage over Gameplay Wave with modest median cost in these fixtures; high-inertia PF has the fastest drawdown but is costly in dense canals. Neither is a new default.

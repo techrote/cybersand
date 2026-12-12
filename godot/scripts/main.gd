@@ -2209,14 +2209,16 @@ func _ready() -> void:
 				defaults.workbench_wave_spill_full_face = false
 			if defaults.get("workbench_face_release") == true or defaults.get("workbench_inertial_signed") == true:
 				defaults.workbench_wave_flow = false
-			# Owner-approved launch configuration (2026-12-04): --workbench
-			# opens PressureFlow Water (shared_workbench.gd) with PF bulk,
-			# ballistic pour 8 and inertia. Other entry points retain the
-			# gameplay defaults; recovery and explicit selections remain above.
+			# Preserve accepted main's ordinary PF launch. The explicit owner
+			# evaluator flag restores Claude #922's original launch bundle and
+			# retains PF bulk/pour8/inertia staged for later selection.
 			if OS.get_cmdline_user_args().has("--workbench"):
 				defaults.merge({"pressure_bulk_transport": true, "pressure_bulk_ballistic_pour": 8, "pressure_bulk_inertia": true}, false)
 				defaults.workbench_ballistic = true
-				defaults.workbench_wave_flow = false  # PressureFlow Water, not Wave
+				if OS.get_cmdline_user_args().has("--claude-fast-lip"):
+					defaults.merge(preload("res://scripts/workbench_water_spray_panel.gd").FAST_LIP_DRAIN, true)
+				else:
+					defaults.workbench_wave_flow = false  # PressureFlow Water, not Wave
 			workbench_water_options = defaults
 	if not recovery.is_empty() or get_tree().get_meta("cybersand_feature","") == "shared_workbench": paused = true
 	if OS.get_cmdline_user_args().has("--depth-lab") and not get_tree().has_meta("cybersand_depth_lab_visited"):

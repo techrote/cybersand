@@ -657,3 +657,5 @@ Cost (ABBA ×2, 6 workers, mean ms per tick):
 On water-silly-adv2, PF bulk inertia costs 19.3 ms per tick, so the preset has about 20% lower mean tick cost in that historical comparison. The third round accounts for most of the increase.
 
 Making bulk Wave flow faster without more rounds would mean letting a donor send its whole cell through one face when its other face draws nothing. The flux pass updates faces in place across parallel half-chunk strips, so that change needs a start-of-round flux copy and is not made here.
+
+The 001C fidelity recovery keeps accepted main's ordinary PF launch; the dedicated `--workbench --claude-fast-lip` evaluator restores the original #922 Fast Lip/FreeMass startup and staging order. Exact-donor comparison and renewed physical acceptance remain mandatory.

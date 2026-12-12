@@ -1183,6 +1183,8 @@ func new_canvas() -> bool:
 # points and an already applied Water policy retain their selected law.
 func _owner_test_policy(base: PackedInt32Array) -> PackedInt32Array:
 	if not OS.get_cmdline_user_args().has("--workbench"): return base
+	# Exact #922 initial-policy guard: Wave rides the FreeMass carrier.
+	if bool(host.workbench_water_options.get("workbench_wave_flow", false)): return base
 	for choice: Dictionary in _liquids.bridge.liquid_policy_assignment_choices(base, Setup.WATER):
 		if str(choice.get("family", "")) == "pressure_flow_v1" and str(choice.get("variant", "")) == "cached_dormant" 				and bool(choice.get("accepted", false)):
 			return PackedInt32Array(choice.request)
