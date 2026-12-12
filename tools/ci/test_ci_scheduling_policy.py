@@ -111,6 +111,28 @@ class SchedulingPolicyTests(unittest.TestCase):
         report['workflows'][0]['jobs'][0]['strategy']['fail-fast'] = 'true'
         self.assertTrue(check(report))
 
+    def test_broad_godot_capacity_is_local_and_bounded(self):
+        report = inventory(Path(__file__).resolve().parents[2])
+        workflow = next(w for w in report['workflows'] if w['file'].endswith('/gdextension.yml'))
+        selected = [j for j in workflow['jobs'] if j['id'] in {'linux-regression', 'windows-regression'}]
+        self.assertEqual(len(selected), 2)
+        self.assertEqual(sum(j['runner_slots_upper_bound'] for j in selected), 40)
+        self.assertEqual({j['runs_on'] for j in selected}, {'ubuntu-24.04', 'windows-2022'})
+        self.assertEqual(check(report), [])
+        for job in selected:
+            original = job['strategy']['max-parallel']
+            job['strategy']['max-parallel'] = '21'
+            self.assertTrue(check(report))
+            job['strategy']['max-parallel'] = original
+        for filename, job_id in [('example.yml', 'linux-regression'), ('gdextension.yml', 'unrelated')]:
+            changed = self.report()
+            current = changed['workflows'][0]
+            current.update(file='.github/workflows/' + filename,
+                           concurrency=routine_concurrency('gdextension') if filename == 'gdextension.yml' else None)
+            current['jobs'][0]['id'] = job_id
+            current['jobs'][0]['strategy']['max-parallel'] = '20'
+            self.assertTrue(check(changed))
+
     def test_routine_pr_group_and_manual_run_identity_are_enforced(self):
         report = self.report()
         workflow = report['workflows'][0]
