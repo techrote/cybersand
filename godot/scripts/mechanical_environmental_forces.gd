@@ -121,13 +121,23 @@ static func virtual_contacts(sample: Dictionary, body_id: int, contacts: Array,
 	var intents: Array[Dictionary] = []
 	var rows: Array[Dictionary] = []
 	var external := Vector2.ZERO
+	var dynamic_roster: bool = bool(sample.status.get("dynamic_roster", false))
+	var contact_keys: Array = ["generation", "step", "point", "normal", "compression", "support", "friction", "support_id", "support_velocity", "bearing_suppressed"]
+	if dynamic_roster:
+		contact_keys.append("roster_revision")
 	for raw: Variant in contacts:
-		if not raw is Dictionary or not Commands.keys(raw, ["generation", "step", "point", "normal", "compression", "support", "friction", "support_id", "support_velocity", "bearing_suppressed"]):
+		if not raw is Dictionary or not Commands.keys(raw, contact_keys):
 			return Commands.fail("contact_schema")
 		var hit: Dictionary = raw
 		if hit.generation != current.generation or hit.step != current.step \
 			or typeof(hit.generation) != TYPE_INT or typeof(hit.step) != TYPE_INT:
 			return Commands.fail("stale_contact")
+		# A geometry acknowledgement or logical-ID reuse changes the roster
+		# without advancing the solver. A fresh command envelope cannot make
+		# an old support observation valid for that successor body or shape.
+		if dynamic_roster and (typeof(hit.roster_revision) != TYPE_INT \
+				or hit.roster_revision != sample.status.roster_revision):
+			return Commands.fail("stale_contact_roster")
 		if not Commands.vector(hit.point) or not Commands.vector(hit.normal) \
 			or not _close(Vector2(hit.normal).length_squared(), 1.0) \
 			or not Commands.vector(hit.support_velocity) or typeof(hit.support_id) != TYPE_INT \

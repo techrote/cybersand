@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-12",
+  "scope": "Authenticated original archive and campaign receipts; no backend adoption",
+  "records": [
+    {
+      "platform": "linux",
+      "artifact_id": 15928621488,
+      "zip_sha256": "710cdb62c5d5152c27222fc0bde70c1efe3f1b2d346df603d9bf45b90bb2b5fb",
+      "run_id": 47509351908,
+      "source": "ce16c6ae0e93997f1b22e0aa2e53eef04267d9a9",
+      "tree": "6d5a296535b2af6c71918d0d8f8d48c804d9b164",
+      "production_selected": false,
+      "arms": {
+        "retained": {
+          "sha256": "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
+          "physical_passes": 38,
+          "physical_failures": 12,
+          "repeat_equal": true
+        },
+        "fresh": {
+          "sha256": "b8fbaa22b273e1e07aa0e7842b1c62b5b4d8be66cfae80bca9d9272a8c35dfb0",
+          "physical_passes": 38,
+          "physical_failures": 12,
+          "repeat_equal": true
+        },
+        "diagnostic": {
+          "sha256": "ab7d9be365d7d879d12f07557bc606fc7428bd844866d4fd2e5cde2826bfe0fa",
+          "physical_passes": 38,
+          "physical_failures": 12,
+          "repeat_equal": true
+        },
+        "fixed-ball-cuboid": {
+          "sha256": "663cda0aa7fc6a80d86438ceb57762b7888cb2aed1859f74266e5b925534e36d",
+          "physical_passes": 48,
+          "physical_failures": 2,
+          "repeat_equal": true
+        },
+        "relative-translated-pair": {
+          "sha256": "c894b3e8c11f26e81ccb210752145a66b4375876b4074372088b281d0dd5e598",
+          "physical_passes": 50,
+          "physical_failures": 0,
+          "repeat_equal": true
+        }
+      },
+      "supplemental_witness_count": {
+        "fresh": 42,
+        "fixed-ball-cuboid": 42,
+        "relative-translated-pair": 42
+      },
+      "dynamic_differential": {
+        "improved": [
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            6
+          ]
+        ],
+        "regressions": [],
+        "outside_dynamic_family_changes": [],
+        "physical_passes": 50
+      },
+      "dynamic_original_corpus_closed": true
+    },
+    {
+      "platform": "windows",
+      "artifact_id": 15928283475,
+      "zip_sha256": "b3a4bec0643a17e654ae4b7c477c39be13f9c002942ed21fd856695717a565fb",
+      "run_id": 47509351908,
+      "source": "ce16c6ae0e93997f1b22e0aa2e53eef04267d9a9",
+      "tree": "6d5a296535b2af6c71918d0d8f8d48c804d9b164",
+      "production_selected": false,
+      "arms": {
+        "retained": {
+          "sha256": "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
+          "physical_passes": 38,
+          "physical_failures": 12,
+          "repeat_equal": true
+        },
+        "fresh": {
+          "sha256": "721db1b0aa709bdd4d34a0680dd6ca1544acfa3b73877e2f878eef3881582f0d",
+          "physical_passes": 38,
+          "physical_failures": 12,
+          "repeat_equal": true
+        },
+        "diagnostic": {
+          "sha256": "5be90d496d5d88a0467957de11f0fcbcf927be42e0a0812563b0fa5dae8b83f9",
+          "physical_passes": 38,
+          "physical_failures": 12,
+          "repeat_equal": true
+        },
+        "fixed-ball-cuboid": {
+          "sha256": "12b61c29e12c520382de4c24b069d3177aabb65037d89877873b1293969c9301",
+          "physical_passes": 48,
+          "physical_failures": 2,
+          "repeat_equal": true
+        },
+        "relative-translated-pair": {
+          "sha256": "e4eb88510ebe453c84fe3aa067b10bb0a87390b0482bab74d7371663990b44f6",
+          "physical_passes": 50,
+          "physical_failures": 0,
+          "repeat_equal": true
+        }
+      },
+      "supplemental_witness_count": {
+        "fresh": 42,
+        "fixed-ball-cuboid": 42,
+        "relative-translated-pair": 42
+      },
+      "dynamic_differential": {
+        "improved": [
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            6
+          ]
+        ],
+        "regressions": [],
+        "outside_dynamic_family_changes": [],
+        "physical_passes": 50
+      },
+      "dynamic_original_corpus_closed": true
+    }
+  ]
+}
