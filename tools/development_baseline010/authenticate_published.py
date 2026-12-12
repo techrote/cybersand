@@ -20,7 +20,8 @@ import publish_runtime as publisher
 
 publication = publisher.publication
 fetch = publisher.fetch_builds
-REQUIRED_JOBS = ("canonical_linux", "canonical_windows", "linux_application", "windows_delivery", "publish_candidate_runtime")
+REQUIRED_JOBS = ("canonical_linux", "canonical_windows", "linux_application", "windows_delivery",
+                 "palette_linux", "palette_windows", "publish_candidate_runtime")
 
 
 def verify_checkout(root: Path, qualified: str, published: str, tree: str) -> dict:
@@ -67,6 +68,31 @@ def validate_execution(report: dict, source: str, platform: str, native: dict, m
                   "Original native execution has failed or missing cases")
 
 
+def validate_palette(report: dict, source: str, platform: str, native: dict, manifest_sha: str) -> None:
+    from qualify_palette import NAMES
+    c.require(report.get("schema") == "cybersand-development-baseline010-palette-controls-v1" and
+              report.get("status") == "PASS" and report.get("errors") == [] and
+              report.get("source_commit") == source and report.get("platform") == platform and
+              report.get("native_sha256") == native["sha256"] and
+              report.get("runtime_manifest_sha256") == manifest_sha and
+              report.get("immutable_inputs_unchanged") is True and report.get("bounded_subset") is True and
+              report.get("all_rendered_masks_qualified") is False,
+              "Bounded palette evidence differs from the qualified source/runtime or overclaims its scope")
+    rows = report.get("cases", [])
+    c.require([row.get("name") for row in rows] == ["project-import", *NAMES] and
+              all(row.get("status") == "PASS" and row.get("process", {}).get("returncode") == 0 and
+                  row["process"].get("natural_completion") is True for row in rows),
+              "Original bounded palette population is missing or unsuccessful")
+    c.require(rows[1].get("receipt", {}).get("failures") == 0 and
+              rows[1]["receipt"].get("native_domain") is True and rows[1]["receipt"].get("checks", 0) > 0,
+              "Original palette source/ownership guard is incomplete")
+    for row, count in zip(rows[2:], (59, 5)):
+        summary = row.get("numerical", {}).get("summary", {})
+        c.require(summary.get("rows") == summary.get("exact_rows") == summary.get("adverse_rows") == count and
+                  summary.get("failures") == 0 and summary.get("smoke_only") is False,
+                  "Original rendered palette population was reduced or inexact")
+
+
 def authenticate(args) -> dict:
     context = c.context()
     c.require(os.environ.get("GITHUB_SHA") == args.qualified,
@@ -92,7 +118,7 @@ def authenticate(args) -> dict:
               "compiled_inputs_equal": True, "definition_inputs_equal": True, "runtime_relabelled": False,
               "actual_final_windows_execution": False, "final_execution_receipt": "WINDOWS-LAUNCHER.json beside the principal ZIP",
               "owner_physical_acceptance": False, "mainline_promotion": False,
-              "canonical": {}, "execution": {}, "artifacts": {}, "jobs": {}}
+              "canonical": {}, "execution": {}, "artifacts": {}, "palette": {}, "jobs": {}}
     c.write(output / "AUTHENTICATION.json", record)
     for platform in ("linux", "windows"):
         record["canonical"][platform] = {}
@@ -180,6 +206,28 @@ def authenticate(args) -> dict:
         record["artifacts"][platform] = metadata
         c.write(payload / platform / "original-artifact.json", metadata)
         c.write(output / "AUTHENTICATION.json", record)
+    for platform in ("linux", "windows"):
+        name = "baseline010-palette-" + platform + "-" + context["run_id"] + "-" + context["run_attempt"]
+        matches = [item for item in listing.get("artifacts", []) if item.get("name") == name]
+        c.require(len(matches) == 1, "Missing or ambiguous original palette archive: " + name)
+        metadata = matches[0]
+        publication.original_archive(metadata, args.qualified)
+        c.require(metadata.get("expired") is False and str(metadata["workflow_run"]["id"]) == context["run_id"],
+                  "Palette archive is expired or belongs to another run")
+        archive_path = output / (platform + "-original-palette.zip")
+        publisher.download_original(metadata, archive_path)
+        archive = publication.OriginalArchive(archive_path)
+        member = archive.unique("PALETTE-CONTROLS.json")
+        raw = archive.read(member)
+        report = publication.payload(raw)
+        validate_palette(report, args.qualified, platform, record["canonical"][platform]["native"],
+                         request["producer"]["manifest_sha256"][platform])
+        (payload / platform / "PALETTE-CONTROLS.json").write_bytes(raw)
+        c.write(payload / platform / "palette-original-artifact.json", metadata)
+        record["palette"][platform] = {"original_member": member, "sha256": hashlib.sha256(raw).hexdigest(),
+                                       "artifact": metadata, "source_controls": 1, "rendered_rows": 64,
+                                       "bounded_subset": True, "all_rendered_masks_qualified": False}
+        c.write(output / "AUTHENTICATION.json", record)
     rows = ["# CyberSand 010A — authenticated qualification summary", "",
             "This development evaluator preserves the qualified cumulative product. Mainline merge and owner physical acceptance remain separate decisions.", "",
             "| Identity | Exact value |", "| --- | --- |",
@@ -195,7 +243,8 @@ def authenticate(args) -> dict:
         rows.append(f"| {platform.title()} | {record['canonical'][platform]['native']['original_process_count']} | "
                     f"{record['execution'][platform]['APPLICATION-CONTROLS.json']['case_count']} | "
                     f"{record['execution'][platform]['NATIVE-CONTROLS.json']['case_count']} |")
-    rows += ["", "The qualification source passed the actual extracted Windows batch launchers, configuration and loaded-module checks. Its original Claude owner-canvas comparison passed with the authenticated original source/runtime and unchanged physical comparison predicates. Exact original receipts and API artifact identities are under `provenance/qualification/`.", "",
+    rows += ["", "Both platforms also passed the unchanged palette source/ownership fixture covering all 31 source transforms, the original 59-row rendering population, and original five-row mask batch 2. Raw HDR equality and adverse controls are preserved. This bounded rendered subset covers the two production-enabled measured masks (31 and 7); it is not admission of all 31 rendered variants.", "",
+             "The qualification source passed the actual extracted Windows batch launchers, configuration and loaded-module checks. Its original Claude owner-canvas comparison passed with the authenticated original source/runtime and unchanged physical comparison predicates. Exact original receipts and API artifact identities are under `provenance/qualification/`.", "",
              "Benchmark evidence preserves each campaign result, including expected adverse failures. An accepted evidence record does not turn a failed campaign into successful gameplay.", "", "| Benchmark campaign | Evidence qualified | Campaign passed |", "| --- | --- | --- |"]
     for row in record["execution"]["windows"]["BENCHMARK-QUALIFICATION.json"]["campaigns"]:
         rows.append(f"| {row['name']} | {row['evidence_qualified']} | {row['campaign_pass']} |")

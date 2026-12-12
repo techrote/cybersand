@@ -304,6 +304,115 @@ jobs:
           compression-level: 0
           retention-days: 90
 
+  palette_linux:
+    needs: [request, runtime]
+    if: ${{ !cancelled() && needs.request.outputs.deliver == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - name: Preserve exact palette source bytes
+        shell: bash
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: baseline010-runtime-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/baseline010-runtime
+      - name: Prepare authenticated Linux engine and backend
+        run: |
+          set -euo pipefail
+          python -m pip install --require-hashes --only-binary=:all: --no-deps 'https://files.pythonhosted.org/packages/e6/99/fdf65cc539e266ab93546c261bdf98411fe165c6e4e13f9dbf597097192b/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl#sha256=42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca'
+          git lfs install --local
+          includes="$(python tools/development_baseline010/package.py required-lfs --platform linux)"
+          git lfs pull --include="$includes" --exclude=''
+          curl -fL --retry 3 --max-time 300 -o "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          python tools/development_baseline010/prepare_engine.py --archive "$RUNNER_TEMP/godot.zip" --evidence build/baseline010-palette-engine.json
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes xvfb xauth libgl1-mesa-dri libglx-mesa0
+      - name: Stage unchanged cumulative application and genuine runtime inputs
+        run: python tools/development_baseline010/package.py stage --runtime build/baseline010-runtime --output build/baseline010-palette-source
+      - name: Execute original source guard, default59 and mask batch2 on Linux
+        run: >-
+          xvfb-run -a -s '-screen 0 1920x1080x24' python tools/development_baseline010/qualify_palette.py
+          --godot "$GODOT_BIN" --package build/baseline010-palette-source --runtime build/baseline010-runtime
+          --output build/baseline010-palette-controls
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: baseline010-palette-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/baseline010-palette-engine.json
+            build/baseline010-palette-controls/
+          if-no-files-found: warn
+          retention-days: 90
+
+
+  palette_windows:
+    needs: [request, runtime]
+    if: ${{ !cancelled() && needs.request.outputs.deliver == 'true' }}
+    runs-on: windows-2022
+    timeout-minutes: 65
+    steps:
+      - name: Preserve exact palette source bytes
+        shell: bash
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+          git config --global core.longpaths true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: baseline010-runtime-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/baseline010-runtime
+      - name: Prepare authenticated Windows engine and backend
+        shell: pwsh
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: --no-deps 'https://files.pythonhosted.org/packages/ff/cd/73a79ecdc822076002eb24b5e1e4a530b0bb5310fcb6d239abbec877110b/pillow-13.0.0-cp312-cp312-win_amd64.whl#sha256=ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b'
+          if ($LASTEXITCODE -ne 0) { throw 'Original reader dependency installation failed' }
+          git lfs install --local
+          $Includes = python tools/development_baseline010/package.py required-lfs --platform windows
+          if ($LASTEXITCODE -ne 0) { throw 'Exact source inventory failed' }
+          git lfs pull --include="$Includes" --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Source materialization failed' }
+          curl.exe --fail --location --retry 3 --max-time 300 --output "$env:RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine download failed' }
+          python tools/development_baseline010/prepare_engine.py --archive "$env:RUNNER_TEMP/godot.zip" --evidence build/baseline010-palette-engine.json
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine authentication failed' }
+      - name: Stage unchanged cumulative application and genuine runtime inputs
+        run: python tools/development_baseline010/package.py stage --runtime build/baseline010-runtime --output build/baseline010-palette-source
+      - name: Execute original source guard, default59 and mask batch2 on Windows
+        shell: pwsh
+        run: |
+          python tools/development_baseline010/qualify_palette.py --godot $env:GODOT_BIN --package build/baseline010-palette-source --runtime build/baseline010-runtime --output build/baseline010-palette-controls
+          if ($LASTEXITCODE -ne 0) { throw 'Original bounded palette controls failed' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: baseline010-palette-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/baseline010-palette-engine.json
+            build/baseline010-palette-controls/
+          if-no-files-found: warn
+          retention-days: 90
+
+
   canonical_linux:
     needs: request
     if: needs.request.outputs.canonical_registry == 'true'
@@ -391,7 +500,7 @@ jobs:
           retention-days: 90
 
   publish_candidate_runtime:
-    needs: [request, canonical_linux, canonical_windows, linux_application, windows_delivery]
+    needs: [request, canonical_linux, canonical_windows, linux_application, windows_delivery, palette_linux, palette_windows]
     if: needs.request.outputs.publish_runtime == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
