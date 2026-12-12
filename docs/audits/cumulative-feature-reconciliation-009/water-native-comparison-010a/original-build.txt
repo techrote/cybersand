@@ -1,0 +1,38 @@
+mkdir -p build
+g++ -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O3 -DNDEBUG -pthread native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp native/bench/wave_waterwall.cpp -o build/wave_waterwall
+native/src/world.cpp: In member function ‘bool cybersand::World::try_move(cybersand::Material, int64_t, int64_t, int64_t, int64_t, bool, JobEffects*)’:
+native/src/world.cpp:3302:61: warning: conversion from ‘int’ to ‘uint16_t’ {aka ‘short unsigned int’} may change value [-Wconversion]
+ 3302 |             mix_after_motion(material,x,y,target_x,target_y,moved_mass,effects);
+      |                                                             ^~~~~~~~~~
+In file included from native/src/world.cpp:5685:
+native/src/world_pressure.inc: In member function ‘void cybersand::World::resolve_gas_topology(bool)’:
+native/src/world_pressure.inc:1210:26: warning: declaration of ‘position’ shadows a previous local [-Wshadow]
+ 1210 |         for (std::size_t position = 0; position < coordinates.size(); ++position)
+      |                          ^~~~~~~~
+native/src/world_pressure.inc:996:17: note: shadowed declaration is here
+  996 |     std::size_t position = 0;
+      |                 ^~~~~~~~
+native/src/world_pressure.inc: In lambda function:
+native/src/world_pressure.inc:1488:20: warning: declaration of ‘begin’ shadows a previous local [-Wshadow]
+ 1488 |         const auto begin = task.begin, end = task.end, group = task.group;
+      |                    ^~~~~
+native/src/world_pressure.inc:1422:17: note: shadowed declaration is here
+ 1422 |     std::size_t begin = 0, column_task = 0;
+      |                 ^~~~~
+In file included from native/src/world.cpp:5686:
+native/src/world_pressure_bulk.inc: In lambda function:
+native/src/world_pressure_bulk.inc:564:47: warning: declaration of ‘k’ shadows a previous local [-Wshadow]
+  564 |                             for (std::int64_t k = 2; k <= kNotchDepth && !shallow; ++k)
+      |                                               ^
+native/src/world_pressure_bulk.inc:386:19: note: shadowed declaration is here
+  386 |         for (auto k = task.count; k-- > 0;) {
+      |                   ^
+native/src/world_pressure_bulk.inc:679:54: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+  679 |                     if (!run_cell(self, lx, origin_y + ly)) continue;
+      |                                             ~~~~~~~~~^~~~
+native/src/world_pressure_bulk.inc:691:59: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+  691 |                     if (run_cell(above, lx, origin_y + ly - 1)) { carried = quantity; continue; }
+      |                                             ~~~~~~~~~~~~~~^~~
+native/src/world_pressure_bulk.inc:735:63: warning: conversion from ‘long int’ to ‘int32_t’ {aka ‘int’} may change value [-Wconversion]
+  735 |                         if (!run_cell(down, lx, origin_y + ly + d)) break;
+      |                                                 ~~~~~~~~~~~~~~^~~

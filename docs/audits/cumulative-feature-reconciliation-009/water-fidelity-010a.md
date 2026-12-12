@@ -219,6 +219,17 @@ pass. The resulting-source paired runtime campaign remains to be executed on
 the frozen cumulative build. A passing current-profile test or the historical
 #679/#922 comparison must not be substituted for that campaign.
 
+An actual local [original/cumulative native comparison](water-native-comparison-010a/README.md)
+now passes all ten bounded pairs on committed cumulative source
+`6f79c3dceeccee856985f9b649c4064a7860e1bd`: five original apparatus scenes at
+Gameplay and Fast Lip, 600 ticks and six workers. The sampled physical metrics,
+release counters, eleven frame hashes per run and final `state_hash()` match
+exactly, with zero quantity drift. Timings are retained separately, including
+the slower current Fast Lip falls result. This does not execute the original
+owner canvas or qualify Windows application behavior. Compiler input closures
+are retained for reconciliation against the final native freeze; any changed
+compiled input requires repeating the same bounded comparison.
+
 `stage_original_reference.py` stages the original source and runtime beside the
 cumulative source. It pins the hosted artifact API metadata, run, carrier,
 archive and member hashes; rechecks the full 116-input source binding; checks
