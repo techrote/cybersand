@@ -143,6 +143,22 @@ def authenticate(args) -> dict:
             validate_execution(report, args.qualified, platform, record["canonical"][platform]["native"],
                                request["producer"]["manifest_sha256"][platform], kind)
             records[filename]["case_count"] = len(report["cases" if kind == "application" else "results"])
+            if kind == "application":
+                saved_maps = [row.get("receipt", {}) for row in report["cases"] if row.get("label") == "water-original-saves"]
+                c.require(len(saved_maps) == 1 and len(saved_maps[0].get("cases", [])) == 2,
+                          "Original saved-map compatibility observations are incomplete")
+                observations = saved_maps[0]["cases"]
+                for row in observations:
+                    c.require(row.get("outcome") in ("loaded", "safe_refusal"),
+                              "Original saved map has no explicit compatibility outcome")
+                    if row["outcome"] == "safe_refusal":
+                        c.require(bool(row.get("refusal")) and row.get("before") == row.get("after"),
+                                  "Historical save refusal did not preserve its native owner")
+                    else:
+                        c.require(row.get("original_policy_equal") is True,
+                                  "Loaded historical save changed its original policy")
+                records[filename]["historical_save_outcomes"] = [
+                    {key: row.get(key) for key in ("file", "source_sha256", "outcome", "refusal")} for row in observations]
         if platform == "windows":
             launcher = retain("WINDOWS-LAUNCHER.json")
             c.require(launcher.get("schema") == "cybersand-development-baseline010-windows-launcher-v1" and
@@ -183,6 +199,13 @@ def authenticate(args) -> dict:
              "Benchmark evidence preserves each campaign result, including expected adverse failures. An accepted evidence record does not turn a failed campaign into successful gameplay.", "", "| Benchmark campaign | Evidence qualified | Campaign passed |", "| --- | --- | --- |"]
     for row in record["execution"]["windows"]["BENCHMARK-QUALIFICATION.json"]["campaigns"]:
         rows.append(f"| {row['name']} | {row['evidence_qualified']} | {row['campaign_pass']} |")
+    rows += ["", "## Original saved-map compatibility", "",
+             "These are actual ordinary Load outcomes for the unchanged historical JSON saves. A safe refusal is a compatibility limitation and is not a recovered or loaded map. It is separate from the successfully compared original owner-canvas fixture.", "",
+             "| Platform | Original file | Actual outcome | Refusal reason |", "| --- | --- | --- | --- |"]
+    for platform in ("linux", "windows"):
+        for observation in record["execution"][platform]["APPLICATION-CONTROLS.json"]["historical_save_outcomes"]:
+            fields = [platform.title(), observation["file"], observation["outcome"], observation.get("refusal") or "—"]
+            rows.append("| " + " | ".join(str(value).replace("|", "\\|").replace("\n", " ") for value in fields) + " |")
     rows += ["", "## Final package execution", "",
              "This summary is generated before the principal ZIP is independently extracted and executed. The separate `WINDOWS-LAUNCHER.json` delivered beside the ZIP records the actual final-source execution, manifest identity and individual batch/configuration/module results. `SHA256SUMS.txt` identifies the immutable ZIP. Do not infer that final check from this construction-time summary.", "",
              "The committed 39-programme register and remaining-defect register retain their source-freeze findings and historical failures. These scoped application/runtime checks do not establish universal ObjectShard, Water, vehicle, performance or scientific completion.", ""]
