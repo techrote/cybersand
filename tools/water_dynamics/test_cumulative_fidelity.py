@@ -2,10 +2,14 @@
 """Adverse controls for the original-source comparison's evidence boundary."""
 import unittest
 import copy
+import os
+from pathlib import Path
+import subprocess
+import tempfile
 import urllib.request
 
 from run_cumulative_fidelity import fixture_checkout_kind, one_marker
-from stage_original_reference import ARTIFACT, RUN, CARRIER, WORKFLOW, ARCHIVE_SHA, ScopedRedirect, verify_metadata
+from stage_original_reference import ARTIFACT, RUN, CARRIER, WORKFLOW, ARCHIVE_SHA, ScopedRedirect, verify_metadata, hydrate_checkout
 
 
 class EvidenceBoundaryTests(unittest.TestCase):
@@ -54,6 +58,29 @@ class EvidenceBoundaryTests(unittest.TestCase):
         self.assertIsNone(redirected.get_header("Authorization"))
         with self.assertRaises(ValueError):
             handler.redirect_request(request, None, 302, "Found", {}, "http://example.invalid/artifact")
+
+    def test_new_sparse_worktree_materializes_exact_selected_source(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            repository, reference = root / "repository", root / "reference"
+            subprocess.run(["git", "init", "-q", str(repository)], check=True)
+            def git(*args, cwd=repository, **kwargs):
+                return subprocess.check_output(["git", "-C", str(cwd), *args], stderr=subprocess.DEVNULL, **kwargs)
+            git("config", "user.name", "Water staging fixture")
+            git("config", "user.email", "water-staging@example.invalid")
+            for name in ("godot/selected.gd", "unrelated/history.txt"):
+                path = repository / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b"exact fixture\n")
+            git("add", ".")
+            git("commit", "-qm", "Isolated original source")
+            source = git("rev-parse", "HEAD").decode().strip()
+            git("worktree", "add", "--detach", "--no-checkout", str(reference), source)
+            git("sparse-checkout", "set", "--no-cone", "--stdin", cwd=reference, input=b"/godot/\n")
+            hydrate_checkout(reference, source, root / "hydrate.log", os.environ.copy())
+            self.assertEqual((reference / "godot/selected.gd").read_bytes(), b"exact fixture\n")
+            self.assertFalse((reference / "unrelated/history.txt").exists())
+            self.assertEqual(git("rev-parse", "HEAD", cwd=reference).decode().strip(), source)
 
 
 if __name__ == "__main__":

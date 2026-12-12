@@ -126,6 +126,16 @@ def source_coverage(reference: Path, native: dict, provenance: dict) -> dict:
     return verified
 
 
+def hydrate_checkout(reference: Path, source: str, log: Path, environment: dict) -> None:
+    # A newly added --no-checkout worktree has no populated index. Configuring
+    # sparse paths alone can return success without materializing any source.
+    with log.open("w", encoding="utf-8") as stream:
+        code, timed_out = bounded_process(["git", "-C", str(reference), "-c", "core.autocrlf=false",
+                                           "-c", "core.eol=lf", "reset", "--hard", source],
+                                          env=environment, stdout=stream, timeout=900)
+    require(code == 0 and not timed_out, "Original source hydration failed; retain its log")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("candidate", type=Path)
@@ -205,6 +215,7 @@ def main() -> int:
                 code = owner.process.wait(timeout=900)
                 survivors = owner.close()
             require(code == 0 and not survivors, "Original LF checkout did not complete normally")
+        hydrate_checkout(reference, REFERENCE_SHA, out / "original-hydration.log", environment)
         require(git(reference, "rev-parse", "HEAD").decode().strip() == REFERENCE_SHA and
                 git(reference, "rev-parse", "HEAD^{tree}").decode().strip() == REFERENCE_TREE,
                 "Original reference checkout identity mismatch")
