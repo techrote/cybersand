@@ -34,6 +34,15 @@ capacity, preset ordering and actual applied settings also matter. The native
 burst authoring profile in Configure remains experimental; its historical
 complete authoring campaign is not declared qualified here.
 
+The 010A launch profiles explicitly select the limited `baseline010` graphics
+policy. It chooses a palette program from both actual world snapshots; it does
+not change simulation settings or stored materials. **Configure 8 →
+palette-measured** restores the previous measured graphics selection, and
+**Configure 9 → palette-full** uses the complete palette program. These are
+useful comparison and reversal options. The independent tank renderer is
+outside this Main palette policy. The exact selection, observed active mask
+and qualification scope are retained with the package receipts.
+
 ## Ordinary Workbench
 
 The permanent quick actions keep **Play / Pause [P]**, **Step [.]**,

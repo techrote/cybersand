@@ -1,0 +1,133 @@
+{
+  "schema": "cybersand-010a-presentation-focused-controls-v1",
+  "rendered_windows_acceptance": "PENDING: require fresh original full scalar and PAINT controls, unchanged deadlines",
+  "original_resource_counterexample": {
+    "source_inputs": {
+      "scope": "Resource-owner boundary only; no rendered Windows or native simulation claim",
+      "source": "c04bf1149c41ff404d9f768ba3ee2db85c653306",
+      "files": {
+        "godot/scripts/depth/workbench_strata_presentation.gd": "3f5db05e69c30aff86a48c6801fec36ec53fec61d8c5795a3565e8677c7ddf7b",
+        "godot/scripts/depth/workbench_strata_controller.gd": "749216f71564abcb52f0cda1befcafc90f996a69f8f184adc39ec1e2789ec67f",
+        "godot/scripts/palette_material_domain_certificate.gd": "ff47c3546df1fa5f217c8211365c71d1550e4e291be4805a3277418761553dc7",
+        "godot/scripts/palette_shader_selector.gd": "3cda35834a743a62d7548bb8d37b2d1ef56f7c3210d28d2152cf321df293bcd9",
+        "godot/scripts/palette_material_domain_variant.gd": "8463c36904d3c228746e042add7741a0d97781c2082c40b3948fb341f8ae28a2",
+        "godot/shaders/material_palette.gdshader": "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396"
+      }
+    },
+    "raw_output": "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\nSTRATA_DOMAIN_REPRODUCTION {\"checks\":6,\"failures\":[],\"refusal\":\"The prepared Workbench presentation owner changed before adoption\",\"scope\":\"actual source/resource boundary, not GPU timing or native world execution\"}\n",
+    "scope": "Prior-binding resource reproduction using actual certificate retirement; no native-classification or rendered timing claim"
+  },
+  "strata_handoff": {
+    "command": [
+      "/workspace/scratch/fff78be83af3/runtime-evidence/godot-linux/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/workspace/scratch/fff78be83af3/a-evidence/strata-domain-handoff/project",
+      "--script",
+      "res://tests/test_strata_palette_handoff.gd"
+    ],
+    "source": "8a125f238d09108977cd83c586533895fa7adceb",
+    "tree": "d0281153bbc1373a5d41e9d04f6d61e1ba0534bf",
+    "returncode": 0,
+    "timed_out": false,
+    "seconds": 6.508700532000148,
+    "unchanged": true,
+    "inputs": {
+      "godot/scripts/main.gd": "cf2d575d28f82aa5567c70c8628d7283de052d753508f02c53c4192067c68f15",
+      "godot/scripts/depth/workbench_strata_controller.gd": "020eec5da69f85bc63023fb8da1d544d4b57d079cd46883e857ffbeccd4fe879",
+      "godot/scripts/depth/workbench_strata_presentation.gd": "3f5db05e69c30aff86a48c6801fec36ec53fec61d8c5795a3565e8677c7ddf7b",
+      "godot/tests/test_strata_palette_handoff.gd": "6ec98f3b62a194745ae7093bee744cfa1150f25026429fce6777e899627c7afa",
+      "godot/scripts/palette_material_domain_variant.gd": "32372fb9d6302fbc877c2bfd232540673e30b38458b8fe5f4a751171088c0ca8",
+      "godot/scripts/palette_material_domain_certificate.gd": "ff47c3546df1fa5f217c8211365c71d1550e4e291be4805a3277418761553dc7",
+      "godot/scripts/palette_shader_selector.gd": "3cda35834a743a62d7548bb8d37b2d1ef56f7c3210d28d2152cf321df293bcd9",
+      "godot/shaders/material_palette.gdshader": "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396"
+    },
+    "terminal": [
+      {
+        "checks": 27,
+        "failures": [],
+        "scope": "native-classified resource ownership and static candidate cancellation; full rendered Workbench acceptance remains separate"
+      }
+    ],
+    "raw_output": "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\nSTRATA_PALETTE_HANDOFF_RESULT {\"checks\":27,\"failures\":[],\"scope\":\"native-classified resource ownership and static candidate cancellation; full rendered Workbench acceptance remains separate\"}\n",
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "native_sha256": "2b729000685702aae5069cebf19250769bfd777a85ba67daf06793988c12bc18",
+    "compiled_input_count": 299,
+    "definition_input_count": 52,
+    "producer_source": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
+    "complete_build_inputs_equal": true,
+    "complete_definition_inputs_equal": true,
+    "producer_manifest_sha256": "534d175268eaa8a6b992dad1c2676379d69bc576d76e92164182dab2cbc23086"
+  },
+  "baseline010_policy": {
+    "case": "baseline010-policy",
+    "command": [
+      "/workspace/scratch/fff78be83af3/runtime-evidence/godot-linux/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/workspace/scratch/fff78be83af3/a-evidence/strata-domain-handoff/project",
+      "--script",
+      "res://tests/test_palette_baseline010_policy.gd"
+    ],
+    "returncode": 0,
+    "timed_out": false,
+    "seconds": 0.9100734149997152,
+    "script_sha256": "5e79b69cf9805684dbb35961040a898ef9e894ae5d70b50c72f1c7bfb4eea2d8",
+    "unchanged_script": true,
+    "terminal": [
+      {
+        "allowed_masks": [
+          31,
+          30,
+          7
+        ],
+        "checks": 106,
+        "failures": [],
+        "policy": "baseline010",
+        "scope": "exact native-classified current/previous resource custody; rendered pixels and operation deadlines remain separate",
+        "source_sha256": "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396"
+      }
+    ],
+    "log_sha256": "386a0926ac410306daad4564c23773cde97bf79aacd3aaf4d67c99bb7a567f14",
+    "script_errors": false,
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "native_sha256": "2b729000685702aae5069cebf19250769bfd777a85ba67daf06793988c12bc18",
+    "source": "8a125f238d09108977cd83c586533895fa7adceb",
+    "raw_output": "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\nPALETTE_BASELINE010_POLICY_RESULT {\"allowed_masks\":[31,30,7],\"checks\":106,\"failures\":[],\"policy\":\"baseline010\",\"scope\":\"exact native-classified current/previous resource custody; rendered pixels and operation deadlines remain separate\",\"source_sha256\":\"919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396\"}\n"
+  },
+  "original686": {
+    "case": "original686",
+    "command": [
+      "/workspace/scratch/fff78be83af3/runtime-evidence/godot-linux/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/workspace/scratch/fff78be83af3/a-evidence/strata-domain-handoff/project",
+      "--script",
+      "res://tests/test_palette_material_domain.gd"
+    ],
+    "returncode": 0,
+    "timed_out": false,
+    "seconds": 4.895237187998646,
+    "script_sha256": "2e8f73e43e6c67616a3f6c02cbc35c7a97b55722a78f05cea6e09ddd22d0c22a",
+    "unchanged_script": true,
+    "terminal": [
+      {
+        "checks": 686,
+        "failures": 0,
+        "native_domain": true,
+        "scope": "source transform and owned publication controls; not rendered pixels or cold startup",
+        "source_sha256": "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396"
+      }
+    ],
+    "log_sha256": "97613d4e9d5bb9eae3bb83734207dccb35a260ee780b4205fcb76814e1c3bdf6",
+    "script_errors": false,
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "native_sha256": "2b729000685702aae5069cebf19250769bfd777a85ba67daf06793988c12bc18",
+    "source": "8a125f238d09108977cd83c586533895fa7adceb",
+    "raw_output": "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\nPALETTE_QUALIFICATION_CONTEXT {\"backend\":\"opengl3\",\"cache_state\":\"\",\"display_server\":\"headless\",\"engine_path\":\"/workspace/scratch/fff78be83af3/runtime-evidence/godot-linux/Godot_v4.7-stable_linux.x86_64\",\"engine_sha256\":\"f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75\",\"execution_policy\":{\"ok\":true,\"path\":\"res://tests/support/ci_execution_policy.json\",\"scale\":1.0,\"schema_version\":1,\"sha256\":\"9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc\",\"watchdogs\":{\"complex_fixture_seconds\":3600.0,\"diagnostic_capture_seconds\":30.0,\"godot_import_seconds\":1200.0,\"graphical_case_seconds\":1200.0,\"hosted_job_minutes\":180.0,\"main_ack_seconds\":600.0,\"operation_seconds\":300.0,\"terminate_grace_seconds\":10.0}},\"fixture\":\"res://tests/test_palette_material_domain.gd\",\"fixture_sha256\":\"2e8f73e43e6c67616a3f6c02cbc35c7a97b55722a78f05cea6e09ddd22d0c22a\",\"godot\":{\"build\":\"official\",\"hash\":\"5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88\",\"hex\":263936,\"major\":4,\"minor\":7,\"patch\":0,\"status\":\"stable\",\"string\":\"4.7-stable (official)\",\"timestamp\":0},\"nonce\":\"\",\"platform\":\"Linux\",\"process_id\":21,\"schema\":\"palette-qualification-context-v1\",\"shader\":{\"absent_material_families\":0,\"full_history_transport\":false,\"program_specialization\":\"none\",\"source_bound\":true,\"source_file_bound\":true,\"source_file_sha256\":\"919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396\",\"source_path\":\"res://shaders/material_palette.gdshader\",\"source_sha256\":\"919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396\",\"variant\":\"full_crossfade\",\"variant_sha256\":\"919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396\",\"water_neighbour_reuse_006a\":false},\"source_revision\":\"\",\"user_data_dir\":\"/workspace/scratch/fff78be83af3/a-evidence/strata-domain-handoff/user-original686/godot/app_userdata/Strata palette owner boundary\",\"video_adapter\":\"headless\"}\nPALETTE_MATERIAL_DOMAIN_RESULT {\"checks\":686,\"failures\":0,\"native_domain\":true,\"scope\":\"source transform and owned publication controls; not rendered pixels or cold startup\",\"source_sha256\":\"919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396\"}\n"
+  },
+  "initial_isolated_project_setup_failure": {
+    "raw_output": "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\nSCRIPT ERROR: Parse Error: Preload file \"res://examples/thunderbowl/controller_base.gd\" does not exist.\n          at: GDScript::reload (res://scripts/workbench_reactive_policy.gd:7)\nSCRIPT ERROR: Compile Error: Failed to compile depended scripts.\n          at: GDScript::reload (res://scripts/workbench_actor_control.gd:0)\nSCRIPT ERROR: Compile Error: Failed to compile depended scripts.\n          at: GDScript::reload (res://scripts/physical_actor_session.gd:0)\nSCRIPT ERROR: Compile Error: Failed to compile depended scripts.\n          at: GDScript::reload (res://scripts/main.gd:0)\nSCRIPT ERROR: Compile Error: Failed to compile depended scripts.\n          at: GDScript::reload (res://probe_main.gd:0)\nERROR: Failed to load script \"res://probe_main.gd\" with error \"Compilation failed\".\n   at: load (modules/gdscript/gdscript_resource_format.cpp:46)\nMAIN_RESOURCE_PARSE true\n",
+    "classification": "Diagnostic project omitted res://examples; retained initial parse failure, then complete resource links restored. Not a product runtime claim."
+  }
+}
