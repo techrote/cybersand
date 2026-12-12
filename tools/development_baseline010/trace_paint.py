@@ -138,7 +138,7 @@ def main() -> int:
     parser.add_argument("--package", type=Path, required=True)
     parser.add_argument("--runtime", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--policy", choices=(rendering_profile.EVALUATOR_POLICY, rendering_profile.COMPACT_POLICY),
+    parser.add_argument("--policy", choices=(rendering_profile.EVALUATOR_POLICY, rendering_profile.COMPACT_POLICY, rendering_profile.COMPACT_V2_POLICY),
                         default=rendering_profile.EVALUATOR_POLICY)
     args = parser.parse_args()
     result = observe(args.godot.resolve(), args.package.resolve(), args.runtime.resolve(), args.output.resolve(), args.policy)

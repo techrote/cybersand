@@ -135,7 +135,7 @@ jobs:
           retention-days: 90
 
   paint_trace:
-    name: Diagnostic only - cold compact PAINT and mechanical startup
+    name: Diagnostic only - cold compact-v2 PAINT and mechanical startup
     needs: request
     if: needs.request.outputs.paint_trace == 'true'
     runs-on: windows-2022
@@ -183,7 +183,7 @@ jobs:
       - name: Observe original PAINT with unchanged assertions and deadlines
         shell: pwsh
         run: |
-          python tools/development_baseline010/trace_paint.py --godot "$env:GODOT_BIN" --package build/baseline010-paint-trace-source --runtime build/baseline010-runtime --output build/baseline010-paint-trace --policy baseline010-compact
+          python tools/development_baseline010/trace_paint.py --godot "$env:GODOT_BIN" --package build/baseline010-paint-trace-source --runtime build/baseline010-runtime --output build/baseline010-paint-trace --policy baseline010-compact-v2
           if ($LASTEXITCODE -ne 0) { throw 'Original PAINT diagnostic failed; preserve the actual failure and trace' }
       - name: Retain immediate diagnostic evidence without delivery or publication credit
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -202,7 +202,7 @@ jobs:
         run: |
           python tools/development_baseline010/package.py stage --runtime build/baseline010-runtime --output build/baseline010-mechanical-trace-source
           if ($LASTEXITCODE -ne 0) { throw 'Independent mechanical source staging failed' }
-          python tools/development_baseline010/trace_mechanical.py --godot "$env:GODOT_BIN" --package build/baseline010-mechanical-trace-source --runtime build/baseline010-runtime --output build/baseline010-mechanical-trace --policy baseline010-compact
+          python tools/development_baseline010/trace_mechanical.py --godot "$env:GODOT_BIN" --package build/baseline010-mechanical-trace-source --runtime build/baseline010-runtime --output build/baseline010-mechanical-trace --policy baseline010-compact-v2
           if ($LASTEXITCODE -ne 0) { throw 'Original mechanical diagnostic failed; preserve its independent outcome' }
       - name: Retain immediate independent mechanical startup evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -213,20 +213,20 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
 
-      - name: Execute separate cold compact resource and exact36 rendered controls
+      - name: Execute separate cold compact-v2 resource and exact48 rendered controls
         if: always() && steps.trace_stage.outcome == 'success'
         shell: pwsh
         run: |
-          python tools/development_baseline010/package.py stage --runtime build/baseline010-runtime --output build/baseline010-compact-source
+          python tools/development_baseline010/package.py stage --runtime build/baseline010-runtime --output build/baseline010-compact-v2-source
           if ($LASTEXITCODE -ne 0) { throw 'Independent compact source staging failed' }
-          python tools/development_baseline010/qualify_compact_palette.py --godot "$env:GODOT_BIN" --package build/baseline010-compact-source --runtime build/baseline010-runtime --output build/baseline010-compact-palette
+          python tools/development_baseline010/qualify_compact_v2.py --godot "$env:GODOT_BIN" --package build/baseline010-compact-v2-source --runtime build/baseline010-runtime --output build/baseline010-compact-v2-palette
           if ($LASTEXITCODE -ne 0) { throw 'Compact rendering proof failed; preserve independent PAINT, mechanical and rendering outcomes' }
-      - name: Retain immediate independent compact render evidence
+      - name: Retain immediate independent compact-v2 render evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: baseline010-compact-render-windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: build/baseline010-compact-palette/
+          name: baseline010-compact-v2-render-windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/baseline010-compact-v2-palette/
           if-no-files-found: warn
           retention-days: 90
 

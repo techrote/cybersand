@@ -142,7 +142,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("godot", "package", "runtime", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
-    parser.add_argument("--policy", choices=(profile.EVALUATOR_POLICY, profile.COMPACT_POLICY), required=True)
+    parser.add_argument("--policy", choices=(profile.EVALUATOR_POLICY, profile.COMPACT_POLICY, profile.COMPACT_V2_POLICY), required=True)
     args = parser.parse_args()
     result = observe(args.godot.resolve(), args.package.resolve(), args.runtime.resolve(), args.output.resolve(), args.policy)
     print("BASELINE010_MECHANICAL_TRACE_RESULT", json.dumps(result), flush=True)
