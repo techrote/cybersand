@@ -65,7 +65,9 @@ def api_open(path: str, *, archive: bool = False):
     require(bool(token), "GITHUB_TOKEN is required for the pinned hosted artifact")
     request = urllib.request.Request(API + path, headers={
         "Authorization": "Bearer " + token, "X-GitHub-Api-Version": "2022-11-28",
-        "Accept": "application/octet-stream" if archive else "application/vnd.github+json",
+        # Archive downloads first use GitHub's API redirect endpoint. The
+        # storage response is binary; the API request keeps its JSON media type.
+        "Accept": "application/vnd.github+json",
         "User-Agent": "CyberSand-original-Water-reference",
     })
     return urllib.request.build_opener(ScopedRedirect()).open(request, timeout=120)

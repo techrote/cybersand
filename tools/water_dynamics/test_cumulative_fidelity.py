@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """Adverse controls for the original-source comparison's evidence boundary."""
 import unittest
+from unittest import mock
 import copy
+import io
 import os
 from pathlib import Path
 import subprocess
 import tempfile
+import urllib.error
 import urllib.request
 
 from run_cumulative_fidelity import fixture_checkout_kind, one_marker, identity, same_recorded_inputs
-from stage_original_reference import ARTIFACT, RUN, CARRIER, WORKFLOW, ARCHIVE_SHA, ScopedRedirect, verify_metadata, hydrate_checkout
+from stage_original_reference import ARTIFACT, RUN, CARRIER, WORKFLOW, ARCHIVE_SHA, API, ScopedRedirect, api_open, verify_metadata, hydrate_checkout
 
 
 class EvidenceBoundaryTests(unittest.TestCase):
@@ -85,6 +88,35 @@ class EvidenceBoundaryTests(unittest.TestCase):
         self.assertIsNone(redirected.get_header("Authorization"))
         with self.assertRaises(ValueError):
             handler.redirect_request(request, None, 302, "Found", {}, "http://example.invalid/artifact")
+
+    def test_artifact_api_request_uses_github_redirect_media_type(self):
+        # The GitHub API returns a redirect to binary storage. Its own endpoint
+        # still negotiates the documented GitHub JSON API media type.
+        seen = []
+        def endpoint(request, *, timeout):
+            if request.get_header("Accept") != "application/vnd.github+json":
+                raise urllib.error.HTTPError(request.full_url, 415, "Unsupported Media Type", {}, None)
+            self.assertEqual(timeout, 120)
+            self.assertEqual(request.get_header("Authorization"), "Bearer custody-test-token")
+            seen.append(request.full_url)
+            return io.BytesIO(b"unchanged archive response bytes")
+        bad = urllib.request.Request(API + "/actions/artifacts/" + str(ARTIFACT) + "/zip",
+                                     headers={"Accept": "application/octet-stream"})
+        with self.assertRaises(urllib.error.HTTPError) as refused:
+            endpoint(bad, timeout=120)
+        self.assertEqual(refused.exception.code, 415)
+        opener = mock.Mock()
+        opener.open.side_effect = endpoint
+        paths = (("/actions/runs/" + str(RUN), False),
+                 ("/actions/artifacts/" + str(ARTIFACT), False),
+                 ("/actions/artifacts/" + str(ARTIFACT) + "/zip", True))
+        with mock.patch.dict(os.environ, {"GITHUB_TOKEN": "custody-test-token"}, clear=True), \
+                mock.patch("stage_original_reference.urllib.request.build_opener", return_value=opener) as build:
+            for path, archive in paths:
+                with api_open(path, archive=archive) as response:
+                    self.assertEqual(response.read(), b"unchanged archive response bytes")
+            self.assertEqual(seen, [API + path for path, _ in paths])
+            self.assertTrue(all(isinstance(call.args[0], ScopedRedirect) for call in build.call_args_list))
 
     def test_new_sparse_worktree_materializes_exact_selected_source(self):
         with tempfile.TemporaryDirectory() as folder:
