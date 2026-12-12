@@ -68,16 +68,16 @@ all 31 rendered variants or a performance improvement.
 ## Conservative programme candidate after the actual PAINT trace
 
 The independently authenticated Q5 Windows trace retained the same original
-PAINT failure: the Outline finished40 cells but missed its30-second predicate.
+PAINT failure: the Outline finished40 cells but missed its 30-second predicate.
 Its Main callback took219,778µs and the owned pre-draw guard finished with
-program30 already selected. The next returned frame arrived30,786,343µs later.
+program 30 already selected. The next returned frame arrived30,786,343µs later.
 The measured span is after that guard; it is not attributed exclusively to GPU
 execution or to the earlier synchronous complete-program restoration.
 [The complete review](conservative-program-review.json) binds the raw archive,
 member hashes, selected events and failed original result.
 
 The separate exact value `baseline010-conservative` admits only the same exact
-domains31,30 and7, but selects existing program30 for both31 and30. It retains
+domains31,30 and7, but selects existing program 30 for both31 and30. It retains
 the building finish from startup and removes that first-edit program change.
 Every family removed by the selected program must still be absent from both
 complete immutable planes. The status records exact domain and selected mask
@@ -96,6 +96,12 @@ uses the original lossless HDR reader and adverse colour change. It is parsed
 locally; actual rendered equality and both original startup/operation deadlines
 remain hosted obligations. No prewarming, timer relocation or performance
 acceptance is inferred from the source change.
+
+## Actual bounded Q6 outcome
+
+[Run 48950722045](https://github.com/techrote/cybersand/actions/runs/48950722045) on exact source `e792cb52f2fa3518004ae82e82d257072423298e` passed the original Windows PAINT 85 controls naturally. The original readiness predicate returned at 55.807258s, 4.192109s before its 60-second deadline. Outline 81 changed the exact domain 31→30 while retaining the same program 30 and completed 40 cells in 0.261973s. All 17 gesture spans stayed below 0.596s;203 events were retained with zero drops. The maximum measured operation frame gap was 1.225918s. The 55-second first draw remains a real startup cost; this is not a throughput or owner-hardware claim.
+
+A different freshly staged project and independent user profiles then passed 338 resource controls and 18 exact/adverse raw-HDR rows on actual ANGLE. It ran after PAINT and could not warm that PAINT process. The retained archive identities and raw/source replay are in the [review record](conservative-program-review.json). Global driver-cache coldness is not asserted. Earlier Q4/Q5 failures remain failed, and the final full application, original palette populations, Water, canonical publication and independently extracted Windows package still require their own exact-source receipts.
 
 ## Delivery boundary and reversal
 

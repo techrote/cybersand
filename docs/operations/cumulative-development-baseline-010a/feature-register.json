@@ -132,7 +132,7 @@
       "id": "strata",
       "programme": "STRATA environments and district sampler",
       "inherited_disposition": "Partially integrated, with named omissions",
-      "010a_source_action": "All seventeen selected definition paths retained and source-compared, with ordinary navigation and parameter controls. Broader district programmes and historical campaign obligations retain their original scope.",
+      "010a_source_action": "All seventeen selected definition paths retained and source-compared, with ordinary navigation and parameter controls. Broader district programmes and historical campaign obligations retain their original scope. The actual reciprocal controller releases ordinary specialization before borrowing the canonical palette; prepared and retained compositions exclude new specialization until cancellation or retirement. Original strict presentation mount/source predicates remain.",
       "resulting_source_qualification": "Source integration is recorded here. Actual applicable corrected-runtime and application results are identified by the final package qualification summary and original receipts; inherited scientific obligations remain separately scoped.",
       "inherited_obligations_retained": true,
       "original_register_id": "strata"
@@ -204,7 +204,7 @@
       "id": "workbench_art",
       "programme": "Workbench and Art reliability",
       "inherited_disposition": "Integrated but awaiting resulting-source qualification",
-      "010a_source_action": "Richer cumulative Workbench, Art, 198-slot materials, configuration, lifecycle and scenario navigation retained rather than replaced by reduced evaluators. Integrated tickrate reset and original mounted authoring controls; permanent Water/mechanical/metrics access remains part of the actual application campaign.",
+      "010a_source_action": "Richer cumulative Workbench, Art, 198-slot materials, configuration, lifecycle and scenario navigation retained rather than replaced by reduced evaluators. Integrated tickrate reset and original mounted authoring controls; permanent Water/mechanical/metrics access remains part of the actual application campaign. Original scalar input adapters now synchronize the pointer and keep popup press/release within one input transaction; they retain real keyboard selection and every original assertion. Q4 popup and Q5 PAINT failures remain source-bound history.",
       "resulting_source_qualification": "Source integration is recorded here. Actual applicable corrected-runtime and application results are identified by the final package qualification summary and original receipts; inherited scientific obligations remain separately scoped.",
       "inherited_obligations_retained": true,
       "original_register_id": "workbench_art"
@@ -249,10 +249,25 @@
       "id": "rendering",
       "programme": "Rendering and observer performance",
       "inherited_disposition": "Partially integrated, with named omissions",
-      "010a_source_action": "Unchanged from the original register; no new integration or qualification is claimed for this programme.",
+      "010a_source_action": "Recovered the exact cumulative palette source pin and canonical STRATA borrowed-owner handoff. Retained measured31/7 and explicit baseline01031/30/7, then added the separately named baseline010-conservative mapping31→30,30→30,7→7 after the actual failed PAINT trace. Both complete immutable histories must prove every removed family absent. Original shader arithmetic, ownership refusals, rendered populations and startup/operation deadlines remain.",
       "resulting_source_qualification": "No new 010A scientific or completion claim. Inherited source, omissions, original evidence and obligations remain controlling; inclusion in the cumulative application does not declare this programme complete.",
       "inherited_obligations_retained": true,
-      "original_register_id": "rendering"
+      "original_register_id": "rendering",
+      "010a_bounded_followup": {
+        "source_review": "docs/audits/cumulative-development-baseline-010a/presentation-owner-recovery/conservative-program-review.json",
+        "candidate_commit": "e792cb52f2fa3518004ae82e82d257072423298e",
+        "resource_checks": 338,
+        "retained_source_controls": [
+          686,
+          106
+        ],
+        "actual_rendered_supplement_rows_required": 18,
+        "startup_deadline_seconds": 60,
+        "operation_deadline_seconds": 30,
+        "prior_failures_remain_failures": true,
+        "performance_acceptance": false,
+        "scope": "Resource execution establishes proof/ownership only. The separate actual Windows trial and final complete application/package receipts govern graphical and delivery claims."
+      }
     },
     {
       "id": "pubpres",
@@ -414,6 +429,79 @@
       },
       "final_windows_product_delivered": false,
       "scope": "Exact Q4 receipts retain their source. No result is transferred to a later application without the required fresh execution."
+    },
+    "observed_q5_paint_trace": {
+      "source": "f3082948da84755114ce2262485753f1acde890b",
+      "tree": "13432a320139a0d48445ffc9374dee21751ac7fa",
+      "run_id": 48948588507,
+      "artifact_id": 16606081068,
+      "archive_sha256": "42f3bea98cc45b197d7bdc1b2b754967fe8e4903a9d466a55dc58b384f13af5d",
+      "checks": 86,
+      "failures": [
+        "Outline completes / Outline completed · 40 cells confirmed and recorded."
+      ],
+      "native_cells_completed": 40,
+      "events": 235,
+      "dropped_events": 0,
+      "gestures": 17,
+      "main_callback_usec": 219778,
+      "post_guard_frame_gap_usec": 30786343,
+      "selected_program_absent_families": 30,
+      "scope": "Actual original deadline failure. The observed span is after the owned guard; this does not isolate GPU execution. Diagnostic only, no admission/publication credit."
+    },
+    "observed_q4_water": {
+      "source": "ee8ff05cd2a15a092c6a4528f2b5bd98a82f066b",
+      "run_id": 48944904811,
+      "artifact_id": 16603963660,
+      "actual_original_current_processes": 8,
+      "all_processes_natural_exit_zero": true,
+      "strict_whole_record_identity": "FAIL",
+      "strict_actual_exit_code": 1,
+      "separate_source_derived_development_assessment": "PASS",
+      "scope": "All trajectory observations match in the two launch/return conditions. Expanded cumulative catalogue and reviewed inactive configuration metadata remain different. Original strict comparator and raw failed outcome are unchanged; this bounded assessment does not claim full identity or owner physical preference."
+    },
+    "publication_frontier": "Final P must have exactly one parent, the actually qualified application Q. Its actual changed-path set must be a nonempty subset of the original eight allowed runtime/provenance paths; byte-identical retained backend paths need not differ. No application or documentation change is admitted by this frontier.",
+    "observed_q6_bounded_recovery": {
+      "source": "e792cb52f2fa3518004ae82e82d257072423298e",
+      "tree": "17c99af6deb5d2a3c18e080c5ef018ee8cb95b38",
+      "run_id": 48950722045,
+      "native_sha256": "dc7d49d96da2f918defe79f02f2db5f61c4f90e3d9c77e76138f54670f21a3d0",
+      "paint": {
+        "artifact_id": 16606422829,
+        "archive_bytes": 4796942,
+        "archive_sha256": "3285e1a65d6e8bca3af234127fce51a0b963ea843023c0e282263d9666f782cd",
+        "receipt_sha256": "9d2f71fbab372adc2921be9f79167289170177692a9c9a27d25ed82a823f8f90",
+        "checks": 85,
+        "failures": [],
+        "natural_exit_code": 0,
+        "process_seconds": 83.938,
+        "original_startup_limit_ms": 60000,
+        "actual_ready_wait_usec": 55807258,
+        "deadline_margin_usec": 4192109,
+        "outline_81_usec": 261973,
+        "largest_gesture_usec": 595372,
+        "gestures": 17,
+        "events": 203,
+        "dropped": 0,
+        "maximum_frame_gap_usec": 1225918
+      },
+      "render": {
+        "artifact_id": 16606623954,
+        "archive_bytes": 4547831,
+        "archive_sha256": "bd07a719b50d86ced2284d01603eeec71e1e54be73257a570c205a70d0a37372",
+        "receipt_sha256": "3882e662ea67f93c83865b18d75b0704960d248aba84fd42da6b7dd6a79e8818",
+        "resource_checks": 338,
+        "exact_hdr_rows": 18,
+        "adverse_rows": 18,
+        "all_three_processes_natural_exit_zero": true,
+        "actual_driver": "opengl3_angle",
+        "source_checks_and_raw_logs_replayed": true,
+        "shader_sha256": "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396"
+      },
+      "fresh_separate_projects_and_user_profiles": true,
+      "source_and_runtime_immutable": true,
+      "full_qualification_credit": false,
+      "scope": "Bounded diagnostic success; no claim about global driver-cache coldness, paired hardware speedup, owner FPS or full application/portable completion. Final complete source-bound qualification remains required."
     }
   },
   "historical_source_checkpoints": [

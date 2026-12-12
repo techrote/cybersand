@@ -1042,5 +1042,291 @@
     "18-row actual rendered conservative-program comparison on frozen source",
     "Fresh complete ordinary/canonical/palette/Water/package qualification before publication"
   ],
-  "performance_acceptance": false
+  "performance_acceptance": false,
+  "publication_mapping": {
+    "local_production_commit": "7c9ade79b0223cc2e24cfba48dc3d61fe0982c3c",
+    "published_production_commit": "3ef81b66bf58b6d4461fcb00b7c15139b0c61f06",
+    "published_trial_commit": "e792cb52f2fa3518004ae82e82d257072423298e",
+    "published_trial_tree": "17c99af6deb5d2a3c18e080c5ef018ee8cb95b38"
+  },
+  "actual_q6_candidate_trial": {
+    "source": "e792cb52f2fa3518004ae82e82d257072423298e",
+    "tree": "17c99af6deb5d2a3c18e080c5ef018ee8cb95b38",
+    "run_id": 48950722045,
+    "native_sha256": "dc7d49d96da2f918defe79f02f2db5f61c4f90e3d9c77e76138f54670f21a3d0",
+    "paint": {
+      "artifact_id": 16606422829,
+      "archive_bytes": 4796942,
+      "archive_sha256": "3285e1a65d6e8bca3af234127fce51a0b963ea843023c0e282263d9666f782cd",
+      "receipt_sha256": "9d2f71fbab372adc2921be9f79167289170177692a9c9a27d25ed82a823f8f90",
+      "checks": 85,
+      "failures": [],
+      "natural_exit_code": 0,
+      "process_seconds": 83.938,
+      "original_startup_limit_ms": 60000,
+      "actual_ready_wait_usec": 55807258,
+      "deadline_margin_usec": 4192109,
+      "outline_81_usec": 261973,
+      "largest_gesture_usec": 595372,
+      "gestures": 17,
+      "events": 203,
+      "dropped": 0,
+      "maximum_frame_gap_usec": 1225918
+    },
+    "render": {
+      "artifact_id": 16606623954,
+      "archive_bytes": 4547831,
+      "archive_sha256": "bd07a719b50d86ced2284d01603eeec71e1e54be73257a570c205a70d0a37372",
+      "receipt_sha256": "3882e662ea67f93c83865b18d75b0704960d248aba84fd42da6b7dd6a79e8818",
+      "resource_checks": 338,
+      "exact_hdr_rows": 18,
+      "adverse_rows": 18,
+      "all_three_processes_natural_exit_zero": true,
+      "actual_driver": "opengl3_angle",
+      "source_checks_and_raw_logs_replayed": true,
+      "shader_sha256": "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396"
+    },
+    "fresh_separate_projects_and_user_profiles": true,
+    "source_and_runtime_immutable": true,
+    "full_qualification_credit": false,
+    "scope": "Bounded diagnostic success; no claim about global driver-cache coldness, paired hardware speedup, owner FPS or full application/portable completion. Final complete source-bound qualification remains required."
+  },
+  "independent_paint_readback": {
+    "source": "e792cb52f2fa3518004ae82e82d257072423298e",
+    "tree": "17c99af6deb5d2a3c18e080c5ef018ee8cb95b38",
+    "artifact_id": 16606422829,
+    "archive_sha256": "3285e1a65d6e8bca3af234127fce51a0b963ea843023c0e282263d9666f782cd",
+    "report_sha256": "9d2f71fbab372adc2921be9f79167289170177692a9c9a27d25ed82a823f8f90",
+    "observation_hashes": {
+      "paint-author-captures/operations.json": "c52bba4274090738f96ba98665c0f57587f1a27da6013b0271026a8a7ffed43a",
+      "paint-author-captures/startup.json": "1e12002ad62dc08f30eeb328d80ed57bac65e1d9b7ae4191eee4b7efb7cfde97"
+    },
+    "checks": 85,
+    "failures": [],
+    "natural_completion": true,
+    "startup": {
+      "passed": true,
+      "timed_out": false,
+      "terminal_ready": null,
+      "limit_ms": 60000,
+      "default_limit_ms": 30000,
+      "deadline_msec": 70955,
+      "started_usec": 6793200,
+      "wait_started_usec": 10955633,
+      "finished_usec": 66763107,
+      "first_ready_true_usec": 66762891,
+      "first_requested_world_pre_draw_usec": 11593689,
+      "first_requested_world_post_draw_usec": 66755810,
+      "terminal_ready_scope": "Original fixture fills this diagnostic only after a timeout; null is correct on the ordinary pre-deadline path.",
+      "finished_observation_span_usec": 55807474,
+      "ready_wait_usec": 55807258,
+      "deadline_margin_usec": 4192109
+    },
+    "gestures": [
+      {
+        "operation": "Rectangle",
+        "material": 58,
+        "span_usec": 296997,
+        "exact_before": 31,
+        "exact_after": 31,
+        "program_before": 30,
+        "program_after": 30,
+        "status": "Rectangle completed \u00b7 64 cells confirmed and recorded."
+      },
+      {
+        "operation": "Rectangle",
+        "material": 3,
+        "span_usec": 258652,
+        "exact_before": 31,
+        "exact_after": 31,
+        "program_before": 30,
+        "program_after": 30,
+        "status": "Rectangle completed \u00b7 16 cells confirmed and recorded."
+      },
+      {
+        "operation": "Brush",
+        "material": 58,
+        "span_usec": 274287,
+        "exact_before": 31,
+        "exact_after": 31,
+        "program_before": 30,
+        "program_after": 30,
+        "status": "Brush completed \u00b7 1 cells confirmed and recorded."
+      },
+      {
+        "operation": "Line",
+        "material": 77,
+        "span_usec": 265683,
+        "exact_before": 31,
+        "exact_after": 31,
+        "program_before": 30,
+        "program_after": 30,
+        "status": "Line completed \u00b7 21 cells confirmed and recorded."
+      },
+      {
+        "operation": "Taper Line",
+        "material": 58,
+        "span_usec": 563120,
+        "exact_before": 31,
+        "exact_after": 31,
+        "program_before": 30,
+        "program_after": 30,
+        "status": "Taper Line completed \u00b7 109 cells confirmed and recorded."
+      },
+      {
+        "operation": "Outline",
+        "material": 81,
+        "span_usec": 261973,
+        "exact_before": 31,
+        "exact_after": 30,
+        "program_before": 30,
+        "program_after": 30,
+        "status": "Outline completed \u00b7 40 cells confirmed and recorded."
+      },
+      {
+        "operation": "Select",
+        "material": 58,
+        "span_usec": 14956,
+        "exact_before": 30,
+        "exact_after": 30,
+        "program_before": 30,
+        "program_after": 30,
+        "status": "Selected 8 \u00d7 8 \u00b7 Ctrl+C captures native materials."
+      },
+      {
+        "operation": "Outline",
+        "material": 58,
+        "span_usec": 422385,
+        "exact_before": 30,
+        "exact_after": 30,
+        "program_before": 30,
+        "program_after": 30,
+        "status": "Outline completed \u00b7 120 cells confirmed and recorded."
+      },
+      {
+        "operation": "Outline",
+        "material": 58,
+        "span_usec": 501833,
+        "exact_before": 30,
+        "exact_after": 30,
+        "program_before": 30,
+        "program_after": 30,
+        "status": "Outline completed \u00b7 700 cells confirmed and recorded."
+      },
+      {
+        "operation": "Rectangle",
+        "material": 131,
+        "span_usec": 367357,
+        "exact_before": 30,
+        "exact_after": 30,
+        "program_before": 30,
+        "program_after": 30,
+        "status": "Rectangle completed \u00b7 9 cells confirmed and recorded."
+      },
+      {
+        "operation": "Rectangle",
+        "material": 58,
+        "span_usec": 520532,
+        "exact_before": 30,
+        "exact_after": 30,
+        "program_before": 30,
+        "program_after": 30,
+        "status": "Rectangle completed \u00b7 840 cells confirmed and recorded."
+      },
+      {
+        "operation": "Rectangle",
+        "material": 58,
+        "span_usec": 297011,
+        "exact_before": 30,
+        "exact_after": 30,
+        "program_before": 30,
+        "program_after": 30,
+        "status": "Rectangle completed \u00b7 480 cells confirmed and recorded."
+      },
+      {
+        "operation": "Rectangle",
+        "material": 58,
+        "span_usec": 445220,
+        "exact_before": 30,
+        "exact_after": 30,
+        "program_before": 30,
+        "program_after": 30,
+        "status": "Rectangle completed \u00b7 480 cells confirmed and recorded."
+      },
+      {
+        "operation": "Rectangle",
+        "material": 3,
+        "span_usec": 595372,
+        "exact_before": 30,
+        "exact_after": 30,
+        "program_before": 30,
+        "program_after": 30,
+        "status": "Rectangle completed \u00b7 4416 cells confirmed and recorded."
+      },
+      {
+        "operation": "Rectangle",
+        "material": 2,
+        "span_usec": 448393,
+        "exact_before": 30,
+        "exact_after": 30,
+        "program_before": 30,
+        "program_after": 30,
+        "status": "Rectangle completed \u00b7 1404 cells confirmed and recorded."
+      },
+      {
+        "operation": "Rectangle",
+        "material": 28,
+        "span_usec": 440508,
+        "exact_before": 30,
+        "exact_after": 30,
+        "program_before": 30,
+        "program_after": 30,
+        "status": "Rectangle completed \u00b7 296 cells confirmed and recorded."
+      },
+      {
+        "operation": "Select",
+        "material": 58,
+        "span_usec": 13330,
+        "exact_before": 30,
+        "exact_after": 30,
+        "program_before": 30,
+        "program_after": 30,
+        "status": "Selected 104 \u00d7 94 \u00b7 Ctrl+C captures native materials."
+      }
+    ],
+    "event_count": 203,
+    "dropped": 0,
+    "maximum_frame_gap_usec": 1225918,
+    "scope": "Independent read of authenticated original PAINT receipt and trace; not a full application/portable acceptance or paired speedup claim"
+  },
+  "actual_renderer_source_and_log_hashes": {
+    "original_member": "CONSERVATIVE-PALETTE.json",
+    "sha256": "3882e662ea67f93c83865b18d75b0704960d248aba84fd42da6b7dd6a79e8818",
+    "source_checks": 338,
+    "rendered_rows": 18,
+    "adverse_rows": 18,
+    "raw_logs_replayed": true,
+    "source_sha256": {
+      "godot/shaders/material_palette.gdshader": "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396",
+      "godot/tests/test_palette_conservative_program.gd": "6f4316763ef926d64d7bf7461963c58985470590224041caf7183f2aa655c1e9",
+      "godot/tests/test_palette_conservative_program_render.gd": "42ce0e0887fe9c3c765443bc14e48a31c47f8b202e9686937aa1e7f1e46af80d"
+    },
+    "retained_files_sha256": {
+      "CONSERVATIVE-PALETTE.json": "3882e662ea67f93c83865b18d75b0704960d248aba84fd42da6b7dd6a79e8818",
+      "APPLICATION-RUNTIME-JOIN.json": "94ed83f66fd77d31f01827bb9d1933774f0d07734b6305c676c9e9c10b09713e",
+      "project-import/project-import.log": "04899aae8c11eda01b2e039d396562c6ead617310f759043d6d257428c132c5e",
+      "test_palette_conservative_program/test_palette_conservative_program.log": "e1a932a4e47899655cefa41b9e32a4d757e499de0ecb8b060801bbfea5698695",
+      "test_palette_conservative_program_render/test_palette_conservative_program_render.log": "e03af5a26c05354508daf0e5b1cbf8ac6211d13cc9743b528af46b92780673ac"
+    },
+    "selected_program": 30,
+    "exact_domains_rendered": [
+      31,
+      30
+    ],
+    "timing_acceptance": false
+  },
+  "remaining_required_after_q6": [
+    "Fresh complete Linux/Windows application, canonical/native, original+additional palette, Water, launcher and benchmark qualification on final source",
+    "Guarded allowed-frontier publication followed by independently extracted principal Windows execution"
+  ]
 }

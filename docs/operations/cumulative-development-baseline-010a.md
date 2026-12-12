@@ -120,18 +120,22 @@ only when the complete compiled/build input inventories match. The receipt keeps
 the original producer commit, run/attempt and hashes; it is never relabelled as a
 new build.
 
-Corrected native producer source `83608c95362ca6bd174b482b0ef62c6ccf25acbb`
-binds 299 source/build inputs, 228 canonical native inputs and all 52 SWARM
-definition inputs. The ordered SWARM definition remains
+Current native producer S3 is `ae8c4270592be3157af1d0d78b543e71eb26a4e8`,
+tree `7343ba1e1027177df7108e6e97ab5167af089d73`, from actual run48937988579,
+attempt1. It binds299 source/build inputs,228 canonical native inputs and all52
+SWARM definition inputs. Earlier corrected83608 and its dated outcomes remain
+historical; S3 additionally corrects two checkpoint-restore structured bindings
+to const references under the original strict GCC policy and genuinely rebuilds
+both platforms. The ordered SWARM definition remains
 `d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840`.
 The first producer's Windows strict-conversion and Linux ABI-floor failures are
-retained. The two bounded production corrections genuinely rebuild both native
+retained. All bounded production corrections require genuine rebuilt native
 platforms; a previous library is never relabelled as their output. This current
 obligation map does not erase 009's historical five-hold receipt.
 
 The ten-pair original-source Water comparison passes its physical observations,
-including a genuine corrected-source benchmark rebuild. Its 75 actual compiler
-inputs match this freeze; the separate retirement implementation lies outside
+including a genuine corrected-source benchmark rebuild. Its75 actual compiler inputs match S3 after a genuine current-side
+rebuild; the separate retirement implementation lies outside
 that benchmark's compile closure. Measured timing and owner acceptance remain
 distinct from physical equality on those fixtures.
 
@@ -142,7 +146,10 @@ separately before that final frontier. The principal package records exact sourc
 tree, native/backend hashes, artifact identities and extracted-launch evidence.
 The final package also generates a human-readable qualification summary from
 those actual receipts. Source documentation is frozen before qualification; the
-final publication changes only the original eight runtime/provenance paths.
+final publication has the actually qualified Q as its single parent and changes
+only a nonempty subset of the original eight permitted runtime/provenance paths.
+An already identical retained backend path need not change; no source or
+documentation modification is allowed within that publication frontier.
 
 The committed [owner guide](../../tools/development_baseline010/README-OWNER.md)
 is copied into the evaluator as `README-OWNER.md`. `003VERIFY.bat` verifies the

@@ -143,6 +143,33 @@ Resulting-source process receipts, tested commit/tree and platform identities
 are recorded in the 010A delivery evidence. A source inventory alone establishes
 neither visible accessibility nor physical owner acceptance.
 
+## Actual late application evidence and bounded recovery
+
+The final native producer is S3 `ae8c4270592be3157af1d0d78b543e71eb26a4e8`,
+with 299 compiled/build and 52 definition inputs. Later interface corrections reuse
+those genuine bytes only after complete equality. Exact Q4 application
+`ee8ff05cd2a15a092c6a4528f2b5bd98a82f066b` passed 25/25 Linux application cases,
+including full scalar 1440 author / 469 reopen, PAINT 85 author / 15 reopen,
+STRATA ownership 27 and named-policy 106. Fresh Workbench/Taper, Engine Lab,
+tank and boat Water captures were reviewed with their original member hashes.
+This demonstrates those recorded routes on that source, not owner hardware FPS.
+
+Q4 Windows passed 22/25 application cases; its material-popup release failure,
+dependent scalar reopen and PAINT Outline deadline failure remain. The popup
+adapter now sends a normal press/release before a rendered-frame wait, preserving
+real keyboard selection and every original assertion. Q5's exact original
+PAINT trace again failed its 30-second operation limit, with the 40-cell edit
+complete and program 30 selected before a 30.786-second post-guard gap.
+The separately named conservative evaluator retains that existing program for
+both exact31 and30, without changing shader expressions, old defaults or timers.
+The [Design choices and source proof](presentation-owner-recovery/README.md)
+retain every failed attempt, the 338 resource controls and required fresh 18-row
+rendered comparison. The final independent Windows package and its exact
+receipts must establish ordinary acceptance; no Linux or resource result is
+substituted for those remaining controls.
+
+The subsequent bounded Q6 source `e792cb52f2fa3518004ae82e82d257072423298e` passed 85 unchanged Windows PAINT checks naturally, including original 60-second readiness at 55.807258s and the 40-cell Outline at 0.261973s. Its 17 gesture spans were all below 0.596s. Independently staged resource 338 and 18 exact/adverse HDR rows passed on actual ANGLE. The separate projects and user-data roots are recorded; this is no global driver-cache coldness or paired speedup claim. Full current-source qualification remains the final receipt authority.
+
 ## Wave6 admission test reconciliation
 
 The unchanged Windows native gate on published checkpoint
