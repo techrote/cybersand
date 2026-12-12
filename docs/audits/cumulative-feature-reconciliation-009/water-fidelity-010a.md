@@ -266,6 +266,12 @@ native recovery checkpoint `0a8001351518ba244e55403d6723961664143d07` matches al
 difference is the coordinator's Linux portability repair, outside this
 benchmark's compiler closure: 135 of 136 materialized files match, not all 136.
 This result does not qualify the coordinator, extension ABI or Windows apps.
+The corrected published producer source
+`83608c95362ca6bd174b482b0ef62c6ccf25acbb` has the exact same tree as that local
+recovery checkpoint, `4c2c7fcd2b499a35a5ac3a3e8052b5d0b9b63cde`. The separate
+published reconciliation re-reads every recorded hash from that Git revision
+and retains exact equality for all 75 actual compiler inputs and both Make
+inputs, with the one non-compiled materialization difference still explicit.
 
 `stage_original_reference.py` stages the original source and runtime beside the
 cumulative source. It pins the hosted artifact API metadata, run, carrier,

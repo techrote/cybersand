@@ -120,9 +120,19 @@ input requires another bounded current rebuild and execution.
 `input-reconciliation.json`, SHA-256
 `f48dc38f1fb05d43e9ecfb18a67ded84d49f7c7ac56650b6c5945b00cf6c2c8f`,
 records all matching hashes and the one non-compiled difference. It explicitly
-sets `all_materialized_inputs_equal` to false. Canonical published freeze
-identity will be joined separately; the local committed recovery identity is
-not silently represented as a hosted source revision.
+sets `all_materialized_inputs_equal` to false.
+
+The corrected published producer source is
+[`83608c95362ca6bd174b482b0ef62c6ccf25acbb`](https://github.com/techrote/cybersand/commit/83608c95362ca6bd174b482b0ef62c6ccf25acbb).
+Its exact Git tree is `4c2c7fcd2b499a35a5ac3a3e8052b5d0b9b63cde`, identical to
+the local recovery checkpoint. The GitHub commit was authenticated and every
+recorded materialized hash was read again from that published Git revision.
+All 75 actual Water compiler inputs and both Make inputs still match the
+executed current build. The one non-compiled difference remains explicit.
+`published-input-reconciliation.json`, SHA-256
+`c5a8f7ad68c289ba02ea4cb90d79d88658876965739a93e7b397aa31240ac551`,
+records this final source mapping separately without rewriting either actual
+execution report or the earlier local recovery receipt.
 
 ## Evidence and remaining application obligations
 
