@@ -25,6 +25,71 @@ ORIGINAL_M5_REDUCERS = {
     "test_object_shard_m5_continuing_mixed.gd":
         ("tools/objectshard_m5/synthesis_qualification/reduce_continuing_mixed.py", ("--adverse",), "adverse_rejections", 28),
 }
+VEHICLE_RECEIPTS = {
+    "test_cumulative_vehicle_navigation.gd": "cumulative-vehicle-navigation.json",
+    "test_cumulative_vehicle_water_controls.gd": "cumulative-vehicle-water-controls.json",
+    "test_cumulative_vehicle_water_restore.gd": "cumulative-vehicle-water-controls.json",
+    "test_cumulative_vehicle_native_admission.gd": "cumulative-vehicle-native-admission.json",
+}
+
+
+def validate_vehicle_receipt(script: str, receipt: dict, location: Path, source: str, native: str) -> str:
+    c.require(receipt.get("ok") is True and receipt.get("source_revision") == source and
+              receipt.get("native_sha256") == native, "Vehicle witness source or actual native binary differs")
+    stored = location / "observations" / VEHICLE_RECEIPTS[script]
+    c.require(stored.is_file() and json.loads(stored.read_text(encoding="utf-8")) == receipt,
+              "Vehicle terminal differs from its independent stored observation")
+    if script == "test_cumulative_vehicle_navigation.gd":
+        c.require(receipt.get("same_ordinary_application_process") is True,
+                  "Vehicle navigation did not preserve the same ordinary application process")
+        phases = receipt.get("phases", [])
+        for name, second_clock in (("tank-expedition-drive", "semantic_steps"), ("boat-flotation", "physical_steps"),
+                                   ("boat-ordinary-throttle", "physical_steps")):
+            matches = [row for row in phases if row.get("phase") == name]
+            c.require(len(matches) == 1 and matches[0].get("native_steps", 0) > 0 and
+                      matches[0].get(second_clock, 0) > 0,
+                      "Vehicle witness lacks actual native and mechanical progression: " + name)
+    elif script == "test_cumulative_vehicle_water_controls.gd":
+        c.require(receipt.get("checks", 0) >= 58, "Full coupled Water-control assertion population is incomplete")
+    elif script == "test_cumulative_vehicle_water_restore.gd":
+        c.require(receipt.get("checks", 0) >= 23, "Full accepted Water Reset/Restore assertion population is incomplete")
+        rows = receipt.get("records", [])
+
+        def phase(name: str) -> dict:
+            matched = [row for row in rows if row.get("phase") == name]
+            c.require(len(matched) == 1, "Missing or duplicate actual Water phase: " + name)
+            return matched[0]
+
+        accepted = phase("accepted-fast-lip")["native"]
+        expected = {"wave": True, "rounds": 3, "coast": 256, "throw_speed": 512,
+                    "launch_budget": 1024, "parcel_capacity": 32768, "workers": 2}
+        c.require(all(accepted.get(key) == value for key, value in expected.items()),
+                  "Actual boat Fast Lip does not match the full historical profile")
+        c.require(phase("reset-selected-fast-lip")["native"] == accepted and
+                  phase("restore-start-fast-lip")["native"] == accepted and
+                  phase("restore-start-fast-lip").get("staged_rounds") == 4,
+                  "Boat Reset/Restore lost accepted Fast Lip or confused unapplied widgets")
+        restored = phase("restore-start-b2-gas")
+        c.require(restored.get("native") == restored.get("accepted") and
+                  restored["native"]["construction"].get("pressure_bulk_transport") is True and
+                  restored["native"]["construction"].get("pressure_bulk_ballistic_pour") == 8 and
+                  restored["native"]["construction"].get("pressure_bulk_inertia") is True and
+                  restored["native"]["construction"].get("pressure_gas_cadence", 0) > 1 and
+                  restored["native"].get("workers") == 2,
+                  "Boat Restore lost the independently accepted current Water profile")
+    else:
+        rows = receipt.get("records", [])
+        c.require([row.get("phase") for row in rows] ==
+                  ["unpaired-adjunct-refusal", "paired-wet-restore", "conservative-recovery"],
+                  "Native boat admission requires all original wet-custody phases")
+        refusal, paired, recovery = rows
+        c.require(refusal.get("token", 0) > 0 and refusal.get("refused_quantity", 0) > 0 and
+                  "paired native checkpoint" in refusal.get("reason", "") and
+                  paired.get("quantity") == refusal["refused_quantity"] and
+                  recovery.get("native_steps", 0) > 0 and recovery.get("remaining_internal") == 0 and
+                  recovery.get("recovered_external") == paired.get("external", 0) + paired["quantity"],
+                  "Native boat admission did not preserve the candidate and recover all real Water")
+    return c.sha(stored)
 
 
 def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
@@ -193,6 +258,14 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
                     reduction = reducer.reduce_report(reducer.read_report(location / process["log"]))
                     c.write(location / "original-persistence-reduction.json", reduction)
                     entry.update(independent_reduction=reduction, reducer_sha256=c.sha(reducer_path))
+                if script == "test_mechanical_boat_boundaries.gd":
+                    reducer_path = c.ROOT / "tools/objectshard_m5/synthesis_qualification/reduce_boat_boundaries.py"
+                    reducer = c.module("baseline010_original_boat_boundary_reducer", reducer_path)
+                    reduction = reducer.reduce_report(reducer.read_report(location / process["log"]))
+                    c.require(reduction.get("ok") is True and reduction.get("adverse_controls_rejected") == 26,
+                              "Original boat-custody reducer did not reject all 26 adverse mutations")
+                    c.write(location / "original-boat-boundary-reduction.json", reduction)
+                    entry.update(independent_reduction=reduction, reducer_sha256=c.sha(reducer_path))
                 if script in ORIGINAL_M5_REDUCERS:
                     relative, arguments, adverse_key, adverse_count = ORIGINAL_M5_REDUCERS[script]
                     reducer_path = c.ROOT / relative
@@ -207,8 +280,9 @@ def qualify(godot: Path, package: Path, runtime: Path, output: Path) -> dict:
                               "Original M5 independent/adverse population was incomplete")
                     entry.update(independent_reduction=reduction, reducer_sha256=c.sha(reducer_path),
                                  reducer_log_sha256=c.sha(location / "original-m5-reducer.log"), reducer_command=command)
-                if script in ("test_cumulative_vehicle_navigation.gd", "test_cumulative_vehicle_water_controls.gd"):
-                    c.require(receipt.get("native_sha256") == build["native_sha256"], "Vehicle witness executed a different native binary")
+                if script in VEHICLE_RECEIPTS:
+                    entry["stored_receipt_sha256"] = validate_vehicle_receipt(script, receipt, location,
+                        source["source_commit"], build["native_sha256"])
                 if script == "test_cumulative_vehicle_navigation.gd":
                     c.require(receipt.get("source_revision") == source["source_commit"] and
                               receipt.get("same_ordinary_application_process") is True,

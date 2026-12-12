@@ -15,7 +15,8 @@ def main() -> int:
     c.require(c.git("rev-parse", "HEAD") == os.environ["GITHUB_SHA"], "Request checkout differs from workflow source")
     c.require(type(value.get("deliver")) is bool and type(value.get("canonical_registry")) is bool and type(value.get("publish_runtime")) is bool,
               "Request must explicitly select delivery, canonical registry and candidate publication")
-    c.require(not value["publish_runtime"] or value["canonical_registry"], "Publication requires the complete unchanged canonical registry")
+    c.require(not value["publish_runtime"] or (value["canonical_registry"] and value["deliver"]),
+              "Publication requires the complete unchanged registry and actual Linux/Windows application delivery")
     if value["canonical_registry"]:
         c.require(value["mode"] == "reuse", "Canonical registry requires committed exact original artifact selection")
         selected = json.loads((c.ROOT / "tools/cumulative_mechanical/runtime-selection.json").read_text())

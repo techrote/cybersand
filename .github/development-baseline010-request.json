@@ -82,6 +82,24 @@
       "script": "test_water_original_saves.gd",
       "marker": "WATER_ORIGINAL_SAVES_RESULT ",
       "graphical": false
+    },
+    {
+      "name": "cumulative-vehicle-water-restore",
+      "script": "test_cumulative_vehicle_water_restore.gd",
+      "marker": "CUMULATIVE_VEHICLE_WATER_CONTROLS ",
+      "graphical": true
+    },
+    {
+      "name": "cumulative-vehicle-native-admission",
+      "script": "test_cumulative_vehicle_native_admission.gd",
+      "marker": "CUMULATIVE_VEHICLE_NATIVE_ADMISSION ",
+      "graphical": false
+    },
+    {
+      "name": "mechanical-boat-boundaries",
+      "script": "test_mechanical_boat_boundaries.gd",
+      "marker": "MECHANICAL_BOAT_BOUNDARIES ",
+      "graphical": false
     }
   ],
   "disposition": "Produce genuine frozen-input Linux and Windows native/CLI artifacts. Application qualification and portable delivery will pin these original producer receipts after successful builds. Mainline merge remains unauthorized.",
