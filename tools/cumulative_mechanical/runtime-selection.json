@@ -33,11 +33,11 @@
         "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241"
       },
       "native": {
-        "source": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
-        "run_id": 48929659280,
-        "artifact_id": 16598186030,
-        "zip_sha256": "d73cc308e3e1402af055f00cccffe0da411527bde2ece7c0351046934cea2675",
-        "artifact_name": "baseline010-runtime-linux-48929659280-1",
+        "source": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
+        "run_id": 48937988579,
+        "artifact_id": 16601531890,
+        "zip_sha256": "997f2108c81dbb656459d2c52f941519056aacf8da57c1f3ae66b0840085a446",
+        "artifact_name": "baseline010-runtime-linux-48937988579-1",
         "manifest_member": "native/native-candidate.json"
       }
     },
@@ -51,6 +51,36 @@
         "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
       },
       "native": {
+        "source": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
+        "run_id": 48937988579,
+        "artifact_id": 16601347347,
+        "zip_sha256": "bac3990ce34a309d285ad02129bc64d97fa4073f3ea8317246aa8205a1f4b330",
+        "artifact_name": "baseline010-runtime-windows-48937988579-1",
+        "manifest_member": "native/native-candidate.json"
+      }
+    }
+  },
+  "schema": "cybersand.rapier-production.runtime-selection.v1",
+  "scope": "010A genuine S3 producer selection: exact sourceae8c4270, originalrun48937988579/attempt1, authenticated API artifact IDs and complete ZIP SHA256. Current compiled/build inputs and the complete original application registries must independently match. Retained Rapier backend selection remains unchanged. Draft/HOLD; no mainline merge or owner physical acceptance.",
+  "historical_development_009_selection": {
+    "native_source": "51ba0648f4cf0a903b40d99bbc6c59f1a5834731",
+    "native_run_id": 48833335735,
+    "scope": "Original009 runtime selection retained as historical identity. Superseded only by independently authenticated genuine010A producer artifacts; no old receipt is relabelled."
+  },
+  "historical_development_010a_s2_selection": {
+    "native_source": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+    "native_run_id": 48929659280,
+    "selection_sha256": "c230d32f76bbbfda3f26b04bc911d3e3c6f756b2d3a9737837efe7cb04f06a31",
+    "platforms": {
+      "linux": {
+        "source": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
+        "run_id": 48929659280,
+        "artifact_id": 16598186030,
+        "zip_sha256": "d73cc308e3e1402af055f00cccffe0da411527bde2ece7c0351046934cea2675",
+        "artifact_name": "baseline010-runtime-linux-48929659280-1",
+        "manifest_member": "native/native-candidate.json"
+      },
+      "windows": {
         "source": "83608c95362ca6bd174b482b0ef62c6ccf25acbb",
         "run_id": 48929659280,
         "artifact_id": 16598175363,
@@ -58,13 +88,7 @@
         "artifact_name": "baseline010-runtime-windows-48929659280-1",
         "manifest_member": "native/native-candidate.json"
       }
-    }
-  },
-  "schema": "cybersand.rapier-production.runtime-selection.v1",
-  "scope": "010A frozen genuine producer selection: exact source83608, original run48929659280/attempt1, API artifact IDs and full ZIP SHA256. Original canonical application admission and all current compiled/build inputs must independently match. Corrected retained Rapier backend selection is unchanged. Draft/HOLD; no mainline merge or owner physical acceptance.",
-  "historical_development_009_selection": {
-    "native_source": "51ba0648f4cf0a903b40d99bbc6c59f1a5834731",
-    "native_run_id": 48833335735,
-    "scope": "Original009 runtime selection retained as historical identity. Superseded only by independently authenticated genuine010A producer artifacts; no old receipt is relabelled."
+    },
+    "scope": "Genuine S2 producer and original Q1/Q2 outcomes retained. Superseded only after the strict-GCC World source correction and authenticated genuine S3 rebuild; no prior build or failed qualification receipt is relabelled."
   }
 }

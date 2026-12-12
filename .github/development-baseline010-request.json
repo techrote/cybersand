@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "mission": "CUMULATIVE-DEVELOPMENT-BASELINE-010A",
-  "mode": "build",
-  "deliver": false,
-  "canonical_registry": false,
+  "mode": "reuse",
+  "deliver": true,
+  "canonical_registry": true,
   "additional_application_cases": [
     {
       "name": "mechanical-contact-roster-frontier",
@@ -102,7 +102,15 @@
       "graphical": false
     }
   ],
-  "disposition": "Build genuine resulting-source Linux and Windows runtimes after the two strict-GCC const-reference loop corrections. Preserve all S2, Q1 and Q2 producer and qualification outcomes. Delivery, canonical qualification and candidate publication remain disabled until the new actual archives and complete source-input identities are authenticated. The existing sixteen supplemental cases and original full registries are retained for subsequent application qualification. Mainline merge and owner physical acceptance remain unauthorized.",
-  "publish_runtime": false,
-  "producer": {}
+  "disposition": "Qualify the exact resulting cumulative application with genuine S3 producer ae8c4270/run48937988579/attempt1, after the retained strict-GCC source correction. All299 compiled/build and52 ordered definition inputs must match. Preserve every original S2/Q1/Q2 outcome. Execute the complete original canonical registries, actual native/application/portable launcher/benchmark controls, unchanged strict original922 comparison, and bounded original palette source/default59/batch2 controls. Publish only the leased candidate through the original eight-path frontier, then independently extract and execute the principal final-source Windows package. Mainline merge and owner physical acceptance remain unauthorized.",
+  "publish_runtime": true,
+  "producer": {
+    "run_id": 48937988579,
+    "run_attempt": 1,
+    "source_commit": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",
+    "manifest_sha256": {
+      "linux": "534d175268eaa8a6b992dad1c2676379d69bc576d76e92164182dab2cbc23086",
+      "windows": "06a82de0a1300b75f8d9156638854d061f6da8b596c2165e6803140a370681ad"
+    }
+  }
 }
