@@ -124,5 +124,92 @@
     "all_other_function_bytes_identical": true,
     "fixture_before_sha256": "8fb3265f465f50a2e136d97a68e9f5ed6c9f3b7188fb668d6c98b37206632278",
     "fixture_after_sha256": "d62f6a2ac69af3f9039642fc89e5f315e9331dcadbaa3b2b3df00f5378684566"
-  }
+  },
+  "candidate_aligned_timing_repeat": {
+    "held": {
+      "log_sha256": "f047d99e0f7be895c9f394ee1c892bd3f3ce241ffe7ba6fe95d34747d825d3a1",
+      "observation": {
+        "after": {
+          "popup_embedded": true,
+          "popup_position": "(304, 0)",
+          "popup_size": "(456, 600)",
+          "screen_mouse": "(0, 0)",
+          "viewport_mouse": "(528.0, 88.5)"
+        },
+        "before": {
+          "screen_mouse": "(0, 0)",
+          "viewport_mouse": "(0.0, 0.0)"
+        },
+        "display": "headless",
+        "godot": "4.7-stable (official)",
+        "lane": "held",
+        "pass": false,
+        "popup_after_selection": false,
+        "root_embeds_subwindows": true,
+        "root_position": "(100, 80)",
+        "root_size": "(800, 600)",
+        "routes": {
+          "global_pointer_routes": [
+            {
+              "control": "/root/@OptionButton@12",
+              "popup_after_press": true,
+              "popup_after_release": false,
+              "press_to_release_usec": 542932,
+              "pressed": true,
+              "released": true,
+              "requested": "(528.0, 88.5)",
+              "screen_mouse": "(0, 0)",
+              "viewport_mouse": "(0.0, 0.0)",
+              "window_id": 0
+            }
+          ]
+        },
+        "selected": 3,
+        "visible_after_click": false
+      }
+    },
+    "immediate": {
+      "log_sha256": "c5da44a9ff3fc4445b419f265127b161dc9425a1002a9cc076dc4e7c39fd0ee1",
+      "observation": {
+        "after": {
+          "popup_embedded": true,
+          "popup_position": "(304, 0)",
+          "popup_size": "(456, 600)",
+          "screen_mouse": "(0, 0)",
+          "viewport_mouse": "(528.0, 88.5)"
+        },
+        "before": {
+          "screen_mouse": "(0, 0)",
+          "viewport_mouse": "(0.0, 0.0)"
+        },
+        "display": "headless",
+        "godot": "4.7-stable (official)",
+        "lane": "immediate",
+        "pass": true,
+        "popup_after_selection": false,
+        "root_embeds_subwindows": true,
+        "root_position": "(100, 80)",
+        "root_size": "(800, 600)",
+        "routes": {
+          "global_pointer_routes": [
+            {
+              "control": "/root/@OptionButton@12",
+              "popup_after_press": true,
+              "popup_after_release": true,
+              "press_to_release_usec": 8432,
+              "pressed": true,
+              "released": true,
+              "requested": "(528.0, 88.5)",
+              "screen_mouse": "(0, 0)",
+              "viewport_mouse": "(0.0, 0.0)",
+              "window_id": 0
+            }
+          ]
+        },
+        "selected": 40,
+        "visible_after_click": true
+      }
+    }
+  },
+  "candidate_aligned_probe_sha256": "f326d4c019b27f3d47ca26f19ff51707ec692cc892c326d938c23703e3eebbf6"
 }
