@@ -87,6 +87,7 @@ jobs:
           set -euo pipefail
           mkdir -p build/baseline010-build-evidence
           bash tools/build_pinned_godot_cpp.sh ${{ matrix.platform }} > build/baseline010-build-evidence/godot-cpp.log 2>&1
+          echo "PUBPRES_GODOT_CPP_BUILD_LOG=$GITHUB_WORKSPACE/build/baseline010-build-evidence/godot-cpp.log" >> "$GITHUB_ENV"
       - name: Build genuine native and SWARM payloads with original custody
         if: needs.request.outputs.mode == 'build'
         env:
