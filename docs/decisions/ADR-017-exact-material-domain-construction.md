@@ -46,12 +46,29 @@ all five families from both complete histories; mask7 excludes building,
 exotic and living finish families while retaining laboratory and megaflora.
 Both selections require the same complete immutable current/previous proof.
 Exact environment value `0` selects the complete original
-program; exact `1` enables the broader proved-mask investigation. Unknown nonempty
+program; exact `1` enables the broader proved-mask investigation. Apart from the
+explicit `baseline010` evaluator described below, unknown nonempty
 values, unsupported publication modes, custom resources, edited source, foreign
 callbacks and exhausted capacities conservatively retain the complete program.
-Any other complete-domain mask restores that program before drawing; its
+Under the default measured policy, any other complete-domain mask restores that program before drawing; its
 compilation remains inside actual readiness measurements. The explicit internal
 `startup` comparison policy remains mask31-only; default policy is `measured`.
+
+The separately named 010A development evaluator explicitly selects
+`CYBERSAND_PALETTE_MATERIAL_DOMAIN=baseline010`, admitting only31/30/7 through
+the same exact current/previous certificate. Mask30 retains the building finish;
+mask6 and every other unselected mask restore the complete program. The source
+default and original qualification populations remain unchanged. Configure
+provides `palette-measured` and `palette-full` reversals. This is a bounded
+development choice, not default promotion or a performance acceptance; the
+[source-bound Design choices](../audits/cumulative-development-baseline-010a/presentation-owner-recovery/README.md)
+retain the Q3 failures and the required fresh Windows campaign.
+
+When STRATA prepares its borrowed play palette, the actual Workbench controller
+first asks Main to release its domain binding. Prepared and retained layered
+compositions exclude further specialization until cancellation or retirement,
+including during flat inspection. The existing exact presentation-owner and
+shader-resource checks still reject unrelated changes before adoption.
 
 The expanded candidate follows actual source `1829b110b649e54169fe10c781e7e6254b8afbac`
 observations in [run 47989895641](https://github.com/techrote/cybersand/actions/runs/47989895641):

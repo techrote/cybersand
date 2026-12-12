@@ -24,6 +24,12 @@ retained. Both histories participate in the exact domain. Any other resulting
 mask restores the full program before drawing. The internal startup-only
 comparison policy remains mask31-only.
 Explicit0 disables it and explicit1 requests all proved masks for investigation.
+The explicit 010A evaluator value `baseline010` separately admits only31/30/7;
+its building30 arm does not change the empty-environment default. Package
+configuration exposes `palette-measured` and `palette-full` reversals, while
+unknown values and unselected masks retain the complete program. The exact
+[development choice and qualification scope](../audits/cumulative-development-baseline-010a/presentation-owner-recovery/README.md)
+preserve the original controls and actual failed attempts.
 This source policy retains Experimental / Draft / HOLD and grants no admission.
 
 The separate default-off regional cache may derive a shorter vertical prefix
@@ -38,6 +44,11 @@ ordinary play drawable/textures and camera while admitting copied decorative
 publications into three private static surfaces. It adds no play publication,
 ACK, scheduling or physical ownership path. The default renderer remains this
 page's existing path; source-bound integration qualification is separate.
+Before the adapter prepares its private palette, its actual Workbench controller
+requests Main's synchronous canonical-resource handoff. Pending and retained
+compositions reserve that borrowed source even in flat inspection; cancellation
+or retirement releases the reservation. The original strict mount still rejects
+changed source, drawable or material identity.
 
 ## Can rendering read native cells directly?
 
