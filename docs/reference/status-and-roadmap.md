@@ -4,15 +4,19 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-11
+last-reviewed: 2026-12-12
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
 
+## Cumulative development baseline 010A — one usable development product
+
+[010A](../operations/cumulative-development-baseline-010a.md) retains the full #976 product and integrates 010B mechanical containment and 010C vehicles on the same branch. Authentic Water launch/profile comparison, complete interfaces, genuine runtime provenance and independently executed Windows delivery are mandatory. Definitive M5 completion and owner-deferred PF redevelopment are not universal prerequisites. The [39-programme overlay](../operations/cumulative-development-baseline-010a/feature-register.md) preserves every original obligation. Mainline merge remains unauthorized.
+
 ## Cumulative feature reconciliation 009 — source recovery, Draft/HOLD
 
-[009](../operations/cumulative-feature-reconciliation-009.md) joins the selected stability, five-feature and portfolio implementations into one cumulative branch. Resulting-source qualification remains distinct from donor evidence. ObjectShard M5 source is admitted as opt-in with three original mechanical reducer failures; 010 closes its remaining acceptance before materials, world/environmental recovery and vehicles; PressureFlow redevelopment remains on HOLD.
+[009](../operations/cumulative-feature-reconciliation-009.md) joins the selected stability, five-feature and portfolio implementations into one cumulative branch. Resulting-source qualification remains distinct from donor evidence. ObjectShard M5 source is admitted as opt-in with three original mechanical reducer failures; 010B retains its remaining experimental acceptance while 010A/010C advance safely contained vehicles under the current owner mandate; PressureFlow redevelopment remains on HOLD.
 
 ## Cumulative stability 008 — construction correction and delivery
 

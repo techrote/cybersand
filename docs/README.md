@@ -10,6 +10,8 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+Current cumulative delivery: [development baseline 010A](operations/cumulative-development-baseline-010a.md), its [39-programme overlay](operations/cumulative-development-baseline-010a/feature-register.md) and [remaining defects](operations/cumulative-development-baseline-010a/remaining-defects.md). The complete 009 source/register and historical evidence remain retained.
+
 ## Cumulative feature reconciliation 009
 
 The [single cumulative source route](operations/cumulative-feature-reconciliation-009.md) owns the authenticated #974/#970/#971 join, restored Water controls, feature preservation, early opt-in M5 source admission and successive 010–014 qualification. The [39-programme feature register](operations/cumulative-feature-reconciliation-009/feature-register.md) records the remaining portfolio. Existing stability and donor evidence below retain their original source scope.

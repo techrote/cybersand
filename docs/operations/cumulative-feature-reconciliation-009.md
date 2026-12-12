@@ -10,7 +10,9 @@ related-documents: [cumulative-stability008.md, parallel-portfolio-convergence-0
 
 # Cumulative feature reconciliation 009
 
-## Current mandate and source authority
+## Retained 009 mandate and source authority
+
+The current delivery mandate is [010A](cumulative-development-baseline-010a.md). It keeps this complete source/register, authorizes genuine candidate runtime delivery and admits usable vehicles without waiting for definitive M5 completion. The permissions and ordering below record 009's original scope.
 
 Continue `integration/cumulative-feature-reconciliation-009` as the **single cumulative product branch**, Draft/HOLD. The 11 December owner instruction prioritises actual feature recovery. No mainline merge, Ready transition, default promotion, donor deletion or runtime promotion is authorised.
 

@@ -1,5 +1,7 @@
 # CyberSand
 
+**Cumulative development baseline 010A — Draft/HOLD:** the [current owner route](docs/operations/cumulative-development-baseline-010a.md) retains the complete #976 product, admits attributable mechanical/vehicle checkpoints, restores authentic Water comparisons and delivers one source-matched Windows evaluator. Full M5 completion is not a vehicle prerequisite. Mainline merge remains an owner decision.
+
 **Cumulative feature reconciliation 009 — Draft/HOLD:** continue the [single cumulative source route](docs/operations/cumulative-feature-reconciliation-009.md). This joins selected #974/#970/#971 implementation, restores Water access and admits the recovered opt-in ObjectShard M5 source with three retained mechanical failures. Source integration is not final qualification; PressureFlow redevelopment remains on HOLD.
 
 **An extensible pixel-based world engine and integrated environment for creating, simulating, inhabiting and exploring artificial worlds.**

@@ -4,15 +4,19 @@ status: Current
 document-kind: guide
 scope: Short onboarding sequence and checkpoint protocol; product intent, source identity and contracts have canonical homes
 canonical-for: [development-onboarding]
-last-reviewed: 2026-12-11
+last-reviewed: 2026-12-12
 related-documents: [source-checkpoint-and-recovery.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, microscenarios-programme.md, development-claims-remediation-programme.md, water-hybrid-pressure-extension-programme.md, github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Development handover
 
-## Cumulative feature reconciliation 009 — current owner mandate
+## Cumulative development baseline 010A — current owner mandate
 
-Continue [009](cumulative-feature-reconciliation-009.md) on `integration/cumulative-feature-reconciliation-009`, Draft/HOLD. Recover the existing cumulative feature lineages, mature WaveFlow and the recovered opt-in ObjectShard M5 source. Its 11 native fixtures pass; five of eight original engine populations qualify, with three retained mechanical failures for 010. Use the [feature register](cumulative-feature-reconciliation-009/feature-register.md) to continue from the current branch without repeating donor discovery. PressureFlow redevelopment is owner-deferred. The earlier 008 mandate below retains its historical source and delivery scope; future 010–014 work advances this same branch.
+Continue [010A](cumulative-development-baseline-010a.md) on the same authoritative #976 branch. Preserve the complete cumulative product; 010B and 010C publish donors for its sole integrator. Genuine resulting-source runtime builds and one Windows evaluator are authorized. Usable tank/boat integration proceeds with stable mechanics and explicit M5 containment rather than waiting for definitive M5 completion. Original mandatory admission gates, failures, physical-owner acceptance and mainline authorization remain distinct.
+
+## Cumulative feature reconciliation 009 — retained source foundation
+
+[009](cumulative-feature-reconciliation-009.md) established the retained foundation on `integration/cumulative-feature-reconciliation-009`, Draft/HOLD. Recover the existing cumulative feature lineages, mature WaveFlow and the recovered opt-in ObjectShard M5 source. Its 11 native fixtures pass; five of eight original engine populations qualify, with three retained mechanical failures for 010. Use the [feature register](cumulative-feature-reconciliation-009/feature-register.md) to continue from the current branch without repeating donor discovery. PressureFlow redevelopment is owner-deferred. The earlier 008 mandate below retains its historical source and delivery scope; future 010–014 work advances this same branch.
 
 ## Cumulative stability 008 — current owner mandate
 
