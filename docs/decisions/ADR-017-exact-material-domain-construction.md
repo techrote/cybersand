@@ -47,7 +47,7 @@ exotic and living finish families while retaining laboratory and megaflora.
 Both selections require the same complete immutable current/previous proof.
 Exact environment value `0` selects the complete original
 program; exact `1` enables the broader proved-mask investigation. Apart from the
-explicit `baseline010` evaluator described below, unknown nonempty
+explicit `baseline010` and `baseline010-conservative` evaluators described below, unknown nonempty
 values, unsupported publication modes, custom resources, edited source, foreign
 callbacks and exhausted capacities conservatively retain the complete program.
 Under the default measured policy, any other complete-domain mask restores that program before drawing; its
@@ -63,6 +63,19 @@ provides `palette-measured` and `palette-full` reversals. This is a bounded
 development choice, not default promotion or a performance acceptance; the
 [source-bound Design choices](../audits/cumulative-development-baseline-010a/presentation-owner-recovery/README.md)
 retain the Q3 failures and the required fresh Windows campaign.
+
+The separate explicit `baseline010-conservative` evaluator keeps that exact
+31/30/7 domain population but uses the existing building-capable program30 for
+both exact31 and exact30; exact7 still selects program7. Selected absent bits
+must be a subset of the exact complete-domain absent bits. No shader expression
+changes. The source/default and original `baseline010` policy remain intact;
+Configure additionally exposes `palette-baseline010` to restore the latter.
+This trades the smaller initial program31 for avoiding a second program on the
+first building edit. It is not a prewarming exception: original60-second
+startup and30-second operations must both pass. Q5's actual trace located its
+30.786-second frame gap after the owned guard, with program30 already selected;
+that wall boundary does not isolate GPU execution. The original failure and
+bounded supplemental proof are retained in the [source review](../audits/cumulative-development-baseline-010a/presentation-owner-recovery/conservative-program-review.json).
 
 When STRATA prepares its borrowed play palette, the actual Workbench controller
 first asks Main to release its domain binding. Prepared and retained layered
@@ -99,8 +112,11 @@ later explicit call must admit the new consumer from the beginning. See the
 This reduces measured guard work; it does not establish a whole-frame benefit.
 
 An owned immutable publication may retain that exact observed program when the
-new complete current/previous union has the identical admitted absent-family
-mask. Both full records, actual sampler/drawable aliases, original source bytes,
+new complete current/previous union authorizes the same selected program. All
+existing policies require the identical admitted absent-family mask. The
+explicit conservative evaluator additionally permits exact31↔30 while retaining
+program30, with truthful exact-domain readback and the subset proof above.
+Both full records, actual sampler/drawable aliases, original source bytes,
 selected resource, driver and policy are revalidated before submission and
 after return. Retention accepts only the certificate's synchronous texture
 observer and the exact supplied zero-vapour companion's synchronous scalar

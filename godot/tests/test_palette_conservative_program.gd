@@ -79,7 +79,7 @@ func test_conservative_pair(channels: int) -> void:
 	check(not proof.bind(material,drawable,previous,current,"opengl3_angle","measured")
 		and not proof.status().active,"retained measured policy still refuses actual30")
 	check(proof.bind(material,drawable,previous,current,"opengl3_angle",CONSERVATIVE),"explicit conservative policy reacquires")
-	check(proof.publish(previous,exotic) and not proof.status().active
+	check(proof.publish(current,exotic) and not proof.status().active
 		and Selector.material_domain_identity(material.shader).is_empty(),"unselected previous-only exotic restores complete program synchronously")
 	check(not proof.bind(material,drawable,previous,current,"opengl3_angle",CONSERVATIVE),"unselected combined mask cannot bind")
 	check(proof.publish(current,botanical) and proof.publish(previous,legacy)

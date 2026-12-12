@@ -69,8 +69,10 @@ func run() -> void:
 				proof.retire()
 	for arm: String in targets: targets[arm].viewport.queue_free()
 	await process_frame
+	check(rows == 18,"complete supplemental population")
 	print("PALETTE_CONSERVATIVE_PROGRAM_RENDER_RESULT ",JSON.stringify({"rows":rows,"exact_rows":exact_rows,
 		"adverse_rows":adverse_rows,"failures":failures,"driver":RenderingServer.get_current_rendering_driver_name(),
-		"policy":CONSERVATIVE_POLICY,"forced_angle_source":true,
+		"policy":CONSERVATIVE_POLICY,"forced_angle_source":true,"source_sha256":Palette.code.sha256_text(),
+		"readback":"unchanged lossless_rgba16f_via_packed_rgba8",
 		"scope":"supplemental18 R8/RG8 legacy/current-building/previous-building at three blends; original populations retained"}))
 	quit(1 if failures else 0)

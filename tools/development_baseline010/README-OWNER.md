@@ -34,12 +34,15 @@ capacity, preset ordering and actual applied settings also matter. The native
 burst authoring profile in Configure remains experimental; its historical
 complete authoring campaign is not declared qualified here.
 
-The 010A launch profiles explicitly select the limited `baseline010` graphics
-policy. It chooses a palette program from both actual world snapshots; it does
-not change simulation settings or stored materials. **Configure 8 →
+The 010A launch profiles explicitly select `baseline010-conservative`. It uses
+the existing building-capable palette program for ordinary and building worlds,
+with both actual world snapshots checked before binding. This avoids changing
+programs on the first building edit; it does not guarantee a startup speedup.
+Simulation settings and stored materials are unaffected. **Configure 8 →
 palette-measured** restores the previous measured graphics selection, and
-**Configure 9 → palette-full** uses the complete palette program. These are
-useful comparison and reversal options. The independent tank renderer is
+**Configure 9 → palette-full** uses the complete palette program.
+**Configure 10 → palette-baseline010** restores the earlier explicit31/30/7
+program selection. These are comparison and reversal options. The independent tank renderer is
 outside this Main palette policy. The exact selection, observed active mask
 and qualification scope are retained with the package receipts.
 

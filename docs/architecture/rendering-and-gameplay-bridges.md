@@ -25,9 +25,15 @@ mask restores the full program before drawing. The internal startup-only
 comparison policy remains mask31-only.
 Explicit0 disables it and explicit1 requests all proved masks for investigation.
 The explicit 010A evaluator value `baseline010` separately admits only31/30/7;
-its building30 arm does not change the empty-environment default. Package
-configuration exposes `palette-measured` and `palette-full` reversals, while
-unknown values and unselected masks retain the complete program. The exact
+its building30 arm does not change the empty-environment default. The separate
+`baseline010-conservative` value admits those same complete domains and selects
+program30 for exact31/30, preserving program7 for exact7. Selected absent bits
+must remain a subset of exact absent bits; both are reported independently.
+An eligible31↔30 publication can therefore retain the same existing program,
+while every foreign-resource and reentrant refusal remains. Package
+configuration exposes `palette-measured`, `palette-full` and
+`palette-baseline010` reversals. Unknown values and unselected masks retain
+the complete program. The exact
 [development choice and qualification scope](../audits/cumulative-development-baseline-010a/presentation-owner-recovery/README.md)
 preserve the original controls and actual failed attempts.
 This source policy retains Experimental / Draft / HOLD and grants no admission.

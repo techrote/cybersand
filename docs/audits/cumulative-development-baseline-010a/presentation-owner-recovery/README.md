@@ -46,7 +46,7 @@ The retained empty-environment `measured` policy deliberately admits only 31
 and 7, so that domain selects the complete program. The source transition is
 established; the frame gap alone does not prove a GPU compiler attribution.
 
-The 010A evaluator explicitly selects
+The Q4 evaluator explicitly selected
 `CYBERSAND_PALETTE_MATERIAL_DOMAIN=baseline010`, admitting only masks 31, 30 and
 7 through the original exact current/previous certificate. This is a named
 development choice, not a promotion of the source default or an all-mask
@@ -60,9 +60,42 @@ classification, previous-only building custody, unchanged measured rejection,
 mixed-family refusal and foreign-source refusal. The original fixture remains
 byte-identical and passes all 686 controls. Q3 already executed the unchanged
 59-row default render population and five-row mask batch 2 on both platforms;
-mask 30 is included there. Q4 must execute those same rendered populations and
-the original ordinary authoring controls again. These checks do not establish
+mask 30 is included there. Q4 executed those same rendered populations and
+the original ordinary authoring controls again. Its rendered populations
+passed on both platforms, but Windows ordinary authoring still failed. These checks do not establish
 all 31 rendered variants or a performance improvement.
+
+## Conservative programme candidate after the actual PAINT trace
+
+The independently authenticated Q5 Windows trace retained the same original
+PAINT failure: the Outline finished40 cells but missed its30-second predicate.
+Its Main callback took219,778µs and the owned pre-draw guard finished with
+program30 already selected. The next returned frame arrived30,786,343µs later.
+The measured span is after that guard; it is not attributed exclusively to GPU
+execution or to the earlier synchronous complete-program restoration.
+[The complete review](conservative-program-review.json) binds the raw archive,
+member hashes, selected events and failed original result.
+
+The separate exact value `baseline010-conservative` admits only the same exact
+domains31,30 and7, but selects existing program30 for both31 and30. It retains
+the building finish from startup and removes that first-edit program change.
+Every family removed by the selected program must still be absent from both
+complete immutable planes. The status records exact domain and selected mask
+separately, and updates exact31↔30 even when the same shader is retained.
+Unknown/mixed domains, edited source, foreign callbacks, unsupported draw
+ownership and reentry still restore or retain the complete program as before.
+No shader arithmetic, Main, native input, original policy or deadline changes.
+
+The new resource fixture passes338 actual S3/pinned-Godot controls; the
+unchanged686 and106 fixtures also pass. The first new fixture incorrectly
+overwrote the active TextureRect slot and met the existing refusal; that failed
+trial is preserved. The corrected fixture follows actual inactive-slot
+ping-pong and targets the inactive previous slot for its unsafe-family adverse.
+The additive18-row R8/RG8 legacy/current-building/previous-building renderer
+uses the original lossless HDR reader and adverse colour change. It is parsed
+locally; actual rendered equality and both original startup/operation deadlines
+remain hosted obligations. No prewarming, timer relocation or performance
+acceptance is inferred from the source change.
 
 ## Delivery boundary and reversal
 
@@ -71,13 +104,16 @@ same named policy, with actual Main policy and active-mask readbacks retained.
 The independent tank renderer is outside this certificate's scope. The first
 seven Configure profiles retain their positions. **Configure 8 →
 palette-measured** restores the inherited 31/7 selection; **Configure 9 →
-palette-full** disables material-domain specialization. Neither reversal
+palette-full** disables material-domain specialization. **Configure 10 →
+palette-baseline010** restores the prior explicit31/30/7 programme selection.
+The candidate profiles select `baseline010-conservative`. No reversal
 changes simulation settings or stored materials.
 
 All 299 compiled/build inputs and 52 definition inputs remain identical to the
 genuine S3 producer `ae8c4270592be3157af1d0d78b543e71eb26a4e8`. The original
 23 application processes, source and rendering fixtures, and their deadlines
-remain intact; two focused resource/policy cases are added. Source/runtime
+remain intact; the two existing focused resource/policy cases are retained,
+with the new conservative resource and rendered controls additional. Source/runtime
 correspondence, canonical publication, fresh ordinary controls and independent
 Windows extraction remain mandatory. No failed workflow is manually promoted,
 and mainline merge or default promotion still requires the owner.
