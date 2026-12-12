@@ -1,0 +1,3 @@
+# 001C delivery observer correction
+
+Original run 48908462450 passed exact-source MSVC, native build, Linux gallery, Windows source application and extracted GUI tests. Its delivery smoke failed because an independently acquired Get-Process object exposed null ExitCode after exit; the original launcher logged PID 644 exiting 0. Retained failure artifact 16588416351. This retry keeps the product SHA and native artifact 16588220714 unchanged; retains the actual observed process handle and requires natural close, matching unique parent-owned terminal PID/exit code, zero launcher code, both loaded module hashes and post-run immutable payload verification. No product changes or test relaxation. No runtime publication.
