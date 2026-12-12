@@ -1,0 +1,128 @@
+{
+  "scope": "Actual pinned Godot4.7 headless embedded PopupMenu mechanism control, not actual Windows application or physical OS mouse acceptance",
+  "candidate_file_sha256": "d62f6a2ac69af3f9039642fc89e5f315e9331dcadbaa3b2b3df00f5378684566",
+  "original_file_sha256": "8fb3265f465f50a2e136d97a68e9f5ed6c9f3b7188fb668d6c98b37206632278",
+  "change": "Only global click input adapter releases before rendering yield; real popup/keyboard/selection assertions unchanged. No direct popup call or selection signal.",
+  "observations": {
+    "held": {
+      "log_sha256": "5b1c58a8c0a382905ac6efad9caad4715fffa7655e9514879f73bf7484c12f16",
+      "observation": {
+        "after": {
+          "popup_embedded": true,
+          "popup_position": "(304, 0)",
+          "popup_size": "(456, 600)",
+          "screen_mouse": "(0, 0)",
+          "viewport_mouse": "(528.0, 88.5)"
+        },
+        "before": {
+          "screen_mouse": "(0, 0)",
+          "viewport_mouse": "(0.0, 0.0)"
+        },
+        "display": "headless",
+        "godot": "4.7-stable (official)",
+        "lane": "held",
+        "pass": false,
+        "popup_after_selection": false,
+        "root_embeds_subwindows": true,
+        "root_position": "(100, 80)",
+        "root_size": "(800, 600)",
+        "routes": {
+          "global_pointer_routes": [
+            {
+              "control": "/root/@OptionButton@12",
+              "popup_after_press": true,
+              "popup_after_release": false,
+              "press_to_release_usec": 546341,
+              "pressed": true,
+              "released": true,
+              "requested": "(528.0, 88.5)",
+              "screen_mouse": "(0, 0)",
+              "viewport_mouse": "(0.0, 0.0)",
+              "window_id": 0
+            }
+          ]
+        },
+        "selected": 3,
+        "visible_after_click": false
+      }
+    },
+    "immediate": {
+      "log_sha256": "0d7780a6a33a72f5ed560d8afbcb67225631469cf05532dda111b8cc9aa42002",
+      "observation": {
+        "after": {
+          "popup_embedded": true,
+          "popup_position": "(304, 0)",
+          "popup_size": "(456, 600)",
+          "screen_mouse": "(0, 0)",
+          "viewport_mouse": "(528.0, 88.5)"
+        },
+        "before": {
+          "screen_mouse": "(0, 0)",
+          "viewport_mouse": "(0.0, 0.0)"
+        },
+        "display": "headless",
+        "godot": "4.7-stable (official)",
+        "lane": "immediate",
+        "pass": true,
+        "popup_after_selection": false,
+        "root_embeds_subwindows": true,
+        "root_position": "(100, 80)",
+        "root_size": "(800, 600)",
+        "routes": {
+          "global_pointer_routes": [
+            {
+              "control": "/root/@OptionButton@12",
+              "popup_after_press": true,
+              "popup_after_release": true,
+              "press_to_release_usec": 3,
+              "pressed": true,
+              "released": true,
+              "requested": "(528.0, 88.5)",
+              "screen_mouse": "(0, 0)",
+              "viewport_mouse": "(0.0, 0.0)",
+              "window_id": 0
+            }
+          ]
+        },
+        "selected": 40,
+        "visible_after_click": true
+      }
+    }
+  },
+  "source": {
+    "root-evidence/godot-4.7-popup_menu.cpp": "36fbeb18ad3131b86e1fcccea17b27c05e38be5873bc14c2325de690dc9a3457",
+    "root-evidence/godot-4.7-option_button.cpp": "4a0dd023c6483dd58226c39fa8ee9448bce51f501f81b53a7ce6a6b1401ff34d"
+  },
+  "source_urls": [
+    "https://github.com/godotengine/godot/blob/4.7-stable/scene/gui/popup_menu.cpp",
+    "https://github.com/godotengine/godot/blob/4.7-stable/scene/gui/option_button.cpp"
+  ],
+  "q4_observation": {
+    "popup_after_press": true,
+    "popup_after_release": false,
+    "requested": [
+      433,
+      86
+    ],
+    "screen_mouse": [
+      433,
+      86
+    ],
+    "viewport_mouse": [
+      433,
+      86
+    ],
+    "measured_original_press_duration": null
+  },
+  "inference": "Godot source and controlled duration counterexample explain the observed open-on-press/close-on-release route; actual Q4 hold duration was not recorded. Fresh Windows full case is still required.",
+  "actual_q4_source": "ee8ff05cd2a15a092c6a4528f2b5bd98a82f066b",
+  "actual_q4_windows_failure": "Pre-Lab ordinary material change actual popup opens; 559 checks, natural exit 1; press/release positions match but popup closes on release",
+  "function_scope_verification": {
+    "changed_functions": [
+      "func _raw_click"
+    ],
+    "all_other_function_bytes_identical": true,
+    "fixture_before_sha256": "8fb3265f465f50a2e136d97a68e9f5ed6c9f3b7188fb668d6c98b37206632278",
+    "fixture_after_sha256": "d62f6a2ac69af3f9039642fc89e5f315e9331dcadbaa3b2b3df00f5378684566"
+  }
+}

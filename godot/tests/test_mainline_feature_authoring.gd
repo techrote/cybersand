@@ -95,10 +95,14 @@ func _raw_click(control: Control, global_mouse: bool = false) -> void:
 			"viewport_mouse":str(root.get_mouse_position()),"screen_mouse":str(DisplayServer.mouse_get_position())}
 	_motion(control.get_viewport(),point,Vector2.ZERO,false,global_mouse)
 	if global_mouse: Input.flush_buffered_events()
+	var press_usec := Time.get_ticks_usec()
 	_mouse(control.get_viewport(),point,true,global_mouse)
 	if global_mouse: Input.flush_buffered_events()
-	await process_frame
+	# A normal click releases before waiting for a potentially slow render.
+	# Godot treats an opening hold of >=400ms as a drag-to-select gesture.
+	if not global_mouse: await process_frame
 	if global_mouse:
+		pointer_route.press_to_release_usec = Time.get_ticks_usec() - press_usec
 		pointer_route.pressed = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 		if control is OptionButton: pointer_route.popup_after_press = control.get_popup().visible
 	_mouse(control.get_viewport(),point,false,global_mouse)
