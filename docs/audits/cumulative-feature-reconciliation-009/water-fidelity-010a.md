@@ -28,23 +28,36 @@ Live repository intake on 12 December 2026 confirmed these heads and disposition
 The existing [009 recovery record](water-recovery.md) identifies the retained
 native and interface implementations in detail.
 
-| Original or donor | Authenticated source | Disposition relevant to this recovery |
-| --- | --- | --- |
-| [#672](https://github.com/techrote/cybersand/pull/672) exposed-face spill | `5c415245b6ccf45168a60f0afb5e3626618795b7` | Merged; retained native spill and controls |
-| [#676](https://github.com/techrote/cybersand/pull/676) ledge/deep slosh/crest | `57de8e73f93f10e63761b7e8d2430ddafcb970cb` | Merged; retained sheet, coyote and deep response |
-| [#677](https://github.com/techrote/cybersand/pull/677) ramp/gameplay | `f83e959e5ff2a5d14d8543c2e32a8f5666b1317f` | Merged; retained gameplay options/floor response |
-| [#678](https://github.com/techrote/cybersand/pull/678) full-face/downhill | `2beee34807b74a157eadce1adbbf12adab0c39bd` | Merged; retained full-face and fall-speed behavior |
-| [#679](https://github.com/techrote/cybersand/pull/679) Wave/Oil | `e0817d3fe5b83e69b8fd42b4f522788ac4c4c814` | Merged original historical reference |
-| [#920](https://github.com/techrote/cybersand/pull/920) PressureFlow | `cedeb5d48e85c7229dc8f92401d1cbfca4454e3d` | Merged as `05e8049054bc3b7ef8c87a809ffd1c57fcba972e`; accepted ordinary PF launch preserved |
-| [#922](https://github.com/techrote/cybersand/pull/922) original Fast Lip | `27d41d8b8512bab6220be3e6ae707499a44ba84c` | Open; exact original-source comparator, not an accepted-main declaration |
-| [#929](https://github.com/techrote/cybersand/pull/929) reconciliation | `a05c1ef49eecbc202de0f963c48a4652d4d85bc2` | Draft/HOLD; useful source donors `260e8242b4af6c49f5a678cc7d5f627e80bc4751` and `52e06d60946c938820e3a32f9a597193527d9338` already recovered by 009 |
-| [#947](https://github.com/techrote/cybersand/pull/947) Water Dynamics | selected `54f5c6262127045820db8b59e403685b62487d77` | Selected product retained; live head `9f42706e0dab7921290af0010604144bda4e8294` remains Draft/HOLD |
-| [#977](https://github.com/techrote/cybersand/pull/977) reduced evaluator and correction | `676dc22503259c91a481960459f607027d270d0f` | Draft/HOLD; owner rejection retained, launch residuals selected only |
+| Original or donor | Authenticated source | Source inspection and disposition | Compiled/executed evidence boundary |
+| --- | --- | --- | --- |
+| [#672](https://github.com/techrote/cybersand/pull/672) exposed-face spill | `5c415245b6ccf45168a60f0afb5e3626618795b7` | Merged; exact spill configuration/header inspected; retained conserved-face and bounded ballistic release contract | No separate fresh #672-head build/execution; later original #679/#922 evidence is identified separately |
+| [#673](https://github.com/techrote/cybersand/pull/673) SWARM corpus | `521cf47e8bc08cf25b3263e9ef95120b7f3de0fe` | Live PR metadata authenticated; Draft/HOLD SWARM work, not a Water donor | No Water build/execution attributed to this PR |
+| [#674](https://github.com/techrote/cybersand/pull/674) SWARM bridge | `121dbc2f246e456a5256b57071ae66c56d39f332` | Live PR metadata authenticated; Draft/HOLD SWARM work, not a Water donor | No Water build/execution attributed to this PR |
+| #675 | No accessible PR/issue identity | Both live lookups returned not found; no source invented | None claimed |
+| [#676](https://github.com/techrote/cybersand/pull/676) ledge/deep slosh/crest | `57de8e73f93f10e63761b7e8d2430ddafcb970cb` | Merged; exact header's sheet, coyote, deep response and smoothing additions inspected | No separate fresh #676-head build/execution |
+| [#677](https://github.com/techrote/cybersand/pull/677) ramp/gameplay | `f83e959e5ff2a5d14d8543c2e32a8f5666b1317f` | Merged; exact gameplay bootstrap/recovery precedence inspected; original ramp identity and evaluator archive inspected | Original archive authenticated, not executed here; no fresh #677-head build |
+| [#678](https://github.com/techrote/cybersand/pull/678) full-face/downhill | `2beee34807b74a157eadce1adbbf12adab0c39bd` | Merged; exact full-face/deep-draw/floor configuration inspected; original evaluator archive inspected | Original archive authenticated, not executed here; no fresh #678-head build |
+| [#679](https://github.com/techrote/cybersand/pull/679) Wave/Oil | `e0817d3fe5b83e69b8fd42b4f522788ac4c4c814` | Merged; exact original Wave/Oil implementation inspected; original Oil save recovered | Hosted exact #679/#922 paired native campaign and output authenticated; no additional local #679 rebuild claimed |
+| [#920](https://github.com/techrote/cybersand/pull/920) PressureFlow | `cedeb5d48e85c7229dc8f92401d1cbfca4454e3d` | Merged as `05e8049054bc3b7ef8c87a809ffd1c57fcba972e`; ordinary PF launch/policy preservation inspected | Accepted-lineage evidence retained; no new separate #920-head execution claimed |
+| [#922](https://github.com/techrote/cybersand/pull/922) original Fast Lip | `27d41d8b8512bab6220be3e6ae707499a44ba84c` | Exact original app launch, owner policy, profile ordering, native inputs and owner canvas inspected; open comparator source | Fresh local original native apparatus compiled. Hosted Windows DLL/build/81-check result authenticated, including independent 116/116 source binding; resulting-source paired execution remains distinct |
+| [#929](https://github.com/techrote/cybersand/pull/929) reconciliation | `a05c1ef49eecbc202de0f963c48a4652d4d85bc2` | Draft/HOLD; selected donors `260e8242b4af6c49f5a678cc7d5f627e80bc4751` and `52e06d60946c938820e3a32f9a597193527d9338` already retained by 009; selected apply/capacity/cancellation contracts inspected | Retained donor test source is not a new execution of the entire live #929 head |
+| [#947](https://github.com/techrote/cybersand/pull/947) Water Dynamics | selected `54f5c6262127045820db8b59e403685b62487d77` | Selected profiles/scenes/access retained and inspected; live head `9f42706e0dab7921290af0010604144bda4e8294` remains Draft/HOLD | Original selected campaign evidence retained; cumulative runtime requires its own application checks |
+| [#977](https://github.com/techrote/cybersand/pull/977) reduced evaluator and correction | `676dc22503259c91a481960459f607027d270d0f` | Draft/HOLD; exact launch/policy/order residuals and external witness inspected; owner rejection retained | Hosted corrected builds/tests authenticated; original paired application attempt failed before simulation and remains failed |
 
 The requested #672–#679 range is not entirely Water: #673 and #674 are SWARM
 work, and live #675 PR/issue lookups returned not found. They are not fabricated
 Water donors. The original #922 tree is
 `9bbcecd916194401354f71018fdb64ea80dc0d9f`.
+
+The narrow direct source checks above include exact blob identities
+`7abba4660cea0849002d18a8cce5b3aaa0c5c722` (#672 Wave header),
+`be8636141213a790a0e9f263048ecaf1ec02a80c` (#676 Wave header),
+`632680dfee3bcd2c2f77ebda913166656e859af7` (#677 `main.gd`),
+`45e2c62032fe091ed09d13777a39bfb54914acca` (#678 Wave header), and
+`c6eac249af805050a3008ceb12f427058526d8b2` (#679 `world_wave.inc`). These are
+bounded recovery reviews, not a claim that every historical programme was
+requalified. Only an explicitly identified resulting-source run can qualify
+the delivered cumulative implementation.
 
 ## Concrete launch discrepancies and retained product
 
