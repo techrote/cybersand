@@ -648,6 +648,15 @@ REVIEWED_TRANSITIONS += ({'path': 'native/src/world_quantity.inc',
   'pr': 920})
 
 
+# MAINLINE-ADMISSION-001A: reviewed draft certificate source, not runtime approval.
+# The original protected-source lock and preceding transitions remain immutable.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
+    "from_lf_sha256": "6027f44c6bf9b7ebbbe1df177d0711dbdb5f86128be3e436b10419e3e23e22b5",
+    "to_lf_sha256": "6dfdfbd3fbb8a1c7eda468631545aee866725d6964a622ebd46ad88293b0c4d6",
+    "source_commit": "621b35aa13aacc36860dba9ea4002278a4d3e54e",
+    "record": "docs/audits/2026-12-12-admission-001a-epoch-transition.md",
+    "issue": 978, "pr": 978},)
+
 def lf(data: bytes) -> bytes:
     return data.replace(b"\r\n", b"\n")
 
