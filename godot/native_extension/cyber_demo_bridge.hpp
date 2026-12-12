@@ -130,6 +130,7 @@ class CyberDemoBridge final : public RefCounted {
         candidate->set_simulation_region(adapter.world_->simulation_region());
         // All fallible allocation and validation precede these no-throw swaps.
         adapter.retire_shard_for_world_replacement();
+        adapter.terramechanics_.reset(); // Retire the borrowed World before swapping authority.
         adapter.world_.swap(candidate);
         if (legacy_demo) {
             // The candidate is admitted. Retire only the old Workbench owner;

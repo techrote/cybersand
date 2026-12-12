@@ -1,4 +1,5 @@
 #include "cyber_native_cell_world.hpp"
+#include "../../native/experiments/terramechanics/fleet.hpp"
 #include "worker_poll_wait.hpp"
 #include "presentation_particle_bounds.hpp"
 #include "presentation_material_domain.hpp"
@@ -188,6 +189,22 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("mechanical_interval_status", "include_readback"), &CyberNativeCellWorld::mechanical_interval_status, DEFVAL(true));
     ClassDB::bind_method(D_METHOD("get_material_audition_state"), &CyberNativeCellWorld::get_material_audition_state);
     ClassDB::bind_method(D_METHOD("apply_material_audition", "request"), &CyberNativeCellWorld::apply_material_audition);
+    ClassDB::bind_method(D_METHOD("mechanical_terrain_command","request"), &CyberNativeCellWorld::mechanical_terrain_command);
+    ClassDB::bind_method(D_METHOD("mechanical_terramechanics_configure","origin","size"), &CyberNativeCellWorld::mechanical_terramechanics_configure);
+    ClassDB::bind_method(D_METHOD("mechanical_terramechanics_configure_profile","origin","size","consolidated_shear"), &CyberNativeCellWorld::mechanical_terramechanics_configure_profile);
+    ClassDB::bind_method(D_METHOD("mechanical_terramechanics_configure_experiment","origin","size","consolidated_shear","pressure_consolidation"), &CyberNativeCellWorld::mechanical_terramechanics_configure_experiment);
+    ClassDB::bind_method(D_METHOD("mechanical_terramechanics_configure_pressure_profiles","origin","size","consolidated_shear","pressure_consolidation","distributed_pressure","gravity_bounded_berms"), &CyberNativeCellWorld::mechanical_terramechanics_configure_pressure_profiles);
+    ClassDB::bind_method(D_METHOD("mechanical_terramechanics_configure_bearing_profile","origin","size","consolidated_shear","pressure_consolidation","distributed_pressure","gravity_bounded_berms","bearing_redistribution"), &CyberNativeCellWorld::mechanical_terramechanics_configure_bearing_profile);
+    ClassDB::bind_method(D_METHOD("mechanical_terramechanics_step","rows","expected_tick","unloaded"), &CyberNativeCellWorld::mechanical_terramechanics_step);
+    ClassDB::bind_method(D_METHOD("mechanical_terramechanics_fleet_step","rows","expected_tick","tools_idle"), &CyberNativeCellWorld::mechanical_terramechanics_fleet_step);
+    ClassDB::bind_method(D_METHOD("mechanical_terramechanics_save"), &CyberNativeCellWorld::mechanical_terramechanics_save);
+    ClassDB::bind_method(D_METHOD("mechanical_terramechanics_restore","bytes"), &CyberNativeCellWorld::mechanical_terramechanics_restore);
+    ClassDB::bind_method(D_METHOD("mechanical_terrain_snapshot","origin","size"), &CyberNativeCellWorld::mechanical_terrain_snapshot);
+    ClassDB::bind_method(D_METHOD("mechanical_terrain_probe","from","to"), &CyberNativeCellWorld::mechanical_terrain_probe);
+    ClassDB::bind_method(D_METHOD("mechanical_cargo_state"), &CyberNativeCellWorld::mechanical_cargo_state);
+    ClassDB::bind_method(D_METHOD("mechanical_restore_cargo","state"), &CyberNativeCellWorld::mechanical_restore_cargo);
+    ClassDB::bind_method(D_METHOD("mechanical_refresh_coupling"), &CyberNativeCellWorld::mechanical_refresh_coupling);
+    ClassDB::bind_method(D_METHOD("mechanical_prepare_occupancy","states","geometry","owners","session","epoch"), &CyberNativeCellWorld::mechanical_prepare_occupancy);
     ClassDB::bind_method(D_METHOD("diagnostic_reset", "options"), &CyberNativeCellWorld::diagnostic_reset);
     ClassDB::bind_method(D_METHOD("diagnostic_fill_rect", "origin", "size", "material", "state_b"), &CyberNativeCellWorld::diagnostic_fill_rect, DEFVAL(0));
     ClassDB::bind_method(D_METHOD("diagnostic_relocate_cell", "from", "to"),
@@ -624,6 +641,7 @@ bool CyberNativeCellWorld::reset_demo_world(bool gameplay_water) {
 
         candidate->set_simulation_region(world_->simulation_region());
         retire_shard_for_world_replacement();
+        terramechanics_.reset(); // Borrows the retiring authoritative World.
         world_.swap(candidate);
         committed = true;
         tick_failure_count_ = 0; last_tick_error_ = String{};
@@ -669,6 +687,10 @@ Dictionary CyberNativeCellWorld::get_default_demo_identity() const {
 }
 
 void CyberNativeCellWorld::reset_demo_coupling_parameters() noexcept {
+    terramechanics_.reset();
+    mechanical_terrain_.reset();
+    mechanical_last_request_ = 0;
+    mechanical_cargo_import_allowed_ = false;
     diagnostic_fixture_ = false;
     body_diagnostics_.reset();
     displacement_gain_ = kBodyDisplacementReactionImpulse;
@@ -980,6 +1002,7 @@ bool CyberNativeCellWorld::simulation_tick() {
     if (!mechanical_.committing_tick && (mechanical_.bound || mechanical_mutation_fenced() || mechanical_.phase == MechanicalPhase::Ready))
         return false; // A native-issued lease authorizes its own later completion only.
     if (world_ == nullptr || world_->has_failed()) return false;
+    mechanical_cargo_import_allowed_ = false;
     const auto start = std::chrono::steady_clock::now();
     bool succeeded = false;
     const auto shard_before=shard_owner() ? shard_lab_->coordinator_->world_material_revision() : 0;
@@ -1113,7 +1136,11 @@ void CyberNativeCellWorld::emit_disc(std::int64_t centre_x, std::int64_t centre_
     // already does; otherwise NoChanges render packets cannot publish that
     // fictitious revision and a paused material publication waits forever.
     if (shard_owner()) changed = shard_lab_->coordinator_->world_material_revision() != shard_before;
-    if (changed) ++revision_;
+    if (changed) {
+        ++revision_;
+        if (terramechanics_ready()) terramechanics_->invalidate_history(
+            {centre_x-radius,centre_y-radius,radius*2+1,radius*2+1});
+    }
     if (hard_changed) ++hard_surface_revision_;
 } catch (const std::exception& error) {
     record_native_failure("emit_disc", error.what());
@@ -1561,6 +1588,10 @@ void CyberNativeCellWorld::accumulate_boundary_pressure() {
             }
             ++observations_[body_id].contacts;
             if (workbench_ && cybersand::MaterialRules::supports_granular_load(material)) continue;
+            // Hydro owners receive displaced-volume buoyancy and wet-surface drag
+            // from the same native Water; do not add the old boundary approximation.
+            if (workbench_ && material == cybersand::Material::Water &&
+                workbench_->sample.owners[workbench_->sample.owner_of[body_id]].hydro.enabled) continue;
             const Vector2 normal{-static_cast<double>(direction.x),
                                  -static_cast<double>(direction.y)};
             const auto impulse = normal * boundary_gain_ * density_scale(material, 0.01) *
@@ -2899,8 +2930,15 @@ bool CyberNativeCellWorld::diagnostic_reset(const Dictionary& options) {
         if (extent_value.get_type() != Variant::VECTOR2I)
             throw std::invalid_argument("diagnostic extent must be Vector2i");
         const Vector2i extent = extent_value;
-        if (extent.x < 64 || extent.y < 64 || extent.x > 2048 || extent.y > 2048)
-            throw std::invalid_argument("diagnostic extent outside 64..2048");
+        if (options.has("mechanical_world") && options["mechanical_world"].get_type() != Variant::BOOL)
+            throw std::invalid_argument("mechanical_world must be boolean");
+        const bool mechanical_world = options.get("mechanical_world",false);
+        const auto maximum_width = mechanical_world ? 8192 : 2048;
+        if (extent.x < 64 || extent.y < 64 || extent.x > maximum_width || extent.y > 2048 ||
+            static_cast<std::int64_t>(extent.x)*extent.y > 16'777'216)
+            throw std::invalid_argument("extent outside admitted diagnostic/mechanical canvas");
+        auto mechanical_owner = mechanical_world
+            ? std::make_unique<cybersand::MechanicalTerrain>() : nullptr;
         if (options.has("wave_flow") && options["wave_flow"].get_type() != Variant::BOOL)
             throw std::invalid_argument("wave_flow must be boolean");
         if (options.has("wave_substeps") && options["wave_substeps"].get_type() != Variant::INT)
@@ -3001,6 +3039,7 @@ bool CyberNativeCellWorld::diagnostic_reset(const Dictionary& options) {
         // All fallible preparation precedes retirement. The coordinator borrows
         // the current World, so destroy it before swapping that owner away.
         retire_shard_for_world_replacement();
+        terramechanics_.reset(); // Borrows the retiring authoritative World.
         world_.swap(candidate);
         if (replacement_exchange) render_exchange_.swap(replacement_exchange);
         committed = true;
@@ -3011,6 +3050,9 @@ bool CyberNativeCellWorld::diagnostic_reset(const Dictionary& options) {
         ++liquid_policy_session_generation_;
         body_diagnostics_ = std::move(diagnostics);
         diagnostic_fixture_ = true;
+        mechanical_terrain_ = std::move(mechanical_owner);
+        mechanical_last_request_ = 0;
+        mechanical_cargo_import_allowed_ = mechanical_world;
         worker_threads_ = config.worker_threads;
         displacement_gain_ = displacement; boundary_gain_ = boundary;
         contact_gain_ = contact; impulse_cap_ = cap; density_limit_ = density;
@@ -3966,6 +4008,9 @@ std::int64_t CyberNativeCellWorld::get_tick_failure_count() const {
 #include "pressure_optimization_inspection.inc"
 
 #include "workbench_granular_coupling.inc"
+#include "workbench_hydromechanics.inc"
+#include "pixeltanks_terrain_adapter.inc"
+#include "pixeltanks_terramechanics_adapter.inc"
 #include "water_spray_coupling.inc"
 #include "material_audition_adapter.inc"
 #include "mechanical_native_interval.inc"
