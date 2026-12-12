@@ -142,7 +142,9 @@ class CompileTests(unittest.TestCase):
                 "object_shard", "object_shard_coordinator",
                 "material_rules", "scheduler_geometry"]
         paths = []
-        for directory, names in (("godot/native_extension", bridge), ("native/src", core)):
+        for directory, names in (("godot/native_extension", bridge),
+                                 ("native/experiments/terramechanics", ["lab"]),
+                                 ("native/src", core)):
             (project / directory).mkdir(parents=True)
             for name in names:
                 path = project / directory / (name + ".cpp")
@@ -175,7 +177,9 @@ class CompileTests(unittest.TestCase):
         self.assertTrue(self.output.read_bytes().startswith(b"\x7fELF"))
         self.assertEqual(ctypes.CDLL(str(self.output)).observed(), 42)
         success = json.loads((self.root / "second-evidence/compilation.json").read_text())
-        self.assertEqual(len(success["records"]), 20)
+        self.assertEqual(len(paths), 20)
+        self.assertEqual(set(success["source_sha256"]), {str(path) for path in paths})
+        self.assertEqual(len(success["records"]), 21)
         self.assertTrue(success["complete"])
         self.assertFalse(list(self.output.parent.glob(".candidate.so.partial.*")))
 
