@@ -97,6 +97,22 @@ func _ready() -> void:
 		for control: Control in _advanced_controls: control.visible=false
 		_canvases.set_item_disabled(Worlds.CANVASES.find(Vector2i(8192,2048)),true)
 		_canvases.set_item_tooltip(Worlds.CANVASES.find(Vector2i(8192,2048)),"Mechanogenesis currently admits up to 8,388,608 native cells.")
+	# Apply an explicit launch extent after environment recommendations. Exact
+	# catalogue names avoid accepting overflow, partial or unsupported dimensions.
+	for argument: String in OS.get_cmdline_user_args():
+		if not argument.begins_with("--pixeltanks-canvas="): continue
+		var requested: String = argument.trim_prefix("--pixeltanks-canvas=")
+		var selected: int = -1
+		for index: int in range(Worlds.CANVASES.size()):
+			var extent: Vector2i = Worlds.CANVASES[index]
+			if requested == "%dx%d" % [extent.x,extent.y] and extent.x*extent.y <= 8388608:
+				selected = index
+				break
+		if selected < 0:
+			push_error("PixelTanks canvas refused: use a listed widthxheight extent with at most 8,388,608 cells.")
+			get_tree().quit(1)
+			return
+		_canvases.select(selected)
 	_open()
 	if not runtime.active() or runtime.failed or not runtime.last_error.is_empty():
 		push_error("PixelTanks startup refused: "+runtime.last_error)
